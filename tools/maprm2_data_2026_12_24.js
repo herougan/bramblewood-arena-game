@@ -39,7 +39,8 @@ const SOURCE = {
   'red-billed-chough': { kind: 'pack', tier: 7, map: 'muc' }, 'thunder-lizard': { kind: 'pack', tier: 6, map: 'mx' },
   'static-fennec': { kind: 'pack', tier: 8 }, 'naked-mole-rat-digger': { kind: 'pack', tier: 5 } };
 const UNPLACED = ['booming-bittern', 'box-turtle', 'sworn-shieldbearer', 'yeti-chieftain', 'pack-mule', 'static-fennec', 'naked-mole-rat-digger', 'stonedrop-vulture', 'piranha-shoal', 'mad-hatterpillar', 'meerkat-sentry', 'red-billed-chough', 'frost-hare-sprinter'];
-const OFF = { 'red-billed-chough': 'cave-swiftlet', 'stonedrop-vulture': 'scree-goat' }; // reference decks of other maps
+const OFF = { 'red-billed-chough': 'cave-swiftlet', 'stonedrop-vulture': 'scree-goat', 'sworn-shieldbearer': 'quarry-troll', 'pack-mule': 'arctic-tern', 'yeti-chieftain': 'dhole-matriarch', 'booming-bittern': 'barrow-leech-bat', 'box-turtle': 'nutria-reedcutter', 'static-fennec': 'pale-oryx',
+  'naked-mole-rat-digger': 'ember-jackal', 'piranha-shoal': 'river-mink', 'mad-hatterpillar': 'snapstick-turtle', 'meerkat-sentry': 'dhole-runner', 'frost-hare-sprinter': 'hedgerow-shrew' }; // parked cards leave every map's reference decks
 const HEDGE = { out: 'hedgehog-scout', in: 'hazel-coppice', from: 'mf', to: 'mtg' };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];

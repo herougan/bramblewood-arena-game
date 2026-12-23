@@ -9207,7 +9207,7 @@
         "conch-herald"
        ],
        "deck": {
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "conch-crawler": 4,
         "conch-herald": 4,
         "garden-snail": 4,
@@ -9233,11 +9233,10 @@
        "history": [
         {
          "deck": {
-          "box-turtle": 2,
+          "nutria-reedcutter": 4,
           "conch-crawler": 4,
           "conch-herald": 4,
           "garden-snail": 4,
-          "nutria-reedcutter": 2,
           "open-ocean-hermit-crab": 4
          },
          "replacedAt": "2026-11-07 (BAL21)"
@@ -11206,7 +11205,7 @@
         "grey-seal-bull"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "gannet-nestweaver": 4,
         "grey-seal-bull": 4,
         "muskrat-lodgekeeper": 4,
@@ -11242,7 +11241,7 @@
         "grey-seal-bull"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grey-seal-bull": 3,
         "pyrenean-desman": 4,
         "tidepool-trapper-crab": 3,
@@ -11318,7 +11317,7 @@
         "grey-seal-bull"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grey-seal-bull": 4,
         "tidepool-trapper-crab": 4,
         "water-shrew": 4,
@@ -11353,7 +11352,7 @@
         "grey-seal-bull"
        ],
        "deck": {
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "grey-seal-bull": 4,
         "lodge-engineer": 4,
         "muskrat-reedgatherer": 4,
@@ -11391,7 +11390,7 @@
        ],
        "deck": {
         "alley-cat": 3,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "lodge-engineer": 2,
         "muskrat-lodgekeeper": 4,
         "muskrat-reedgatherer": 4,
@@ -11467,7 +11466,7 @@
         "fire-ant-raft"
        ],
        "deck": {
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "duck-paddler": 3,
         "fire-ant-raft": 4,
         "gannet-nestweaver": 3,
@@ -11504,7 +11503,7 @@
         "platypus-spur"
        ],
        "deck": {
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "conch-crawler": 3,
         "fleetfootd": 4,
         "gannet-nestweaver": 3,
@@ -11617,7 +11616,7 @@
         "pyrenean-desman"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-reedgatherer": 4,
         "pyrenean-desman": 4,
         "water-shrew": 4,
@@ -11652,7 +11651,7 @@
         "old-shell"
        ],
        "deck": {
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "lodge-engineer": 4,
         "muskrat-reedgatherer": 3,
         "old-shell": 2,
@@ -11803,7 +11802,7 @@
        ],
        "deck": {
         "alley-cat": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-lodgekeeper": 4,
         "muskrat-reedgatherer": 4,
         "pond-algae": 4
@@ -11841,7 +11840,7 @@
         "snapstick-turtle"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-reedgatherer": 4,
         "pond-algae": 4,
         "snapstick-turtle": 4,
@@ -11877,7 +11876,7 @@
         "old-shell"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-reedgatherer": 4,
         "old-shell": 4,
         "old-sturgeon": 4,
@@ -11913,7 +11912,7 @@
         "old-sturgeon"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-reedgatherer": 4,
         "old-sturgeon": 4,
         "platypus-spur": 4,
@@ -12031,7 +12030,7 @@
        ],
        "deck": {
         "alley-cat": 3,
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "driftwood-crab": 3,
         "fire-ant-raft": 4,
         "muskrat-reedgatherer": 4,
@@ -12105,7 +12104,7 @@
        ],
        "deck": {
         "alley-cat": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "gannet-nestweaver": 3,
         "muskrat-lodgekeeper": 4,
         "old-sturgeon": 3,
@@ -12144,7 +12143,7 @@
         "old-shell"
        ],
        "deck": {
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "conch-crawler": 3,
         "driftwood-crab": 4,
         "newt-doctor": 3,
@@ -12184,7 +12183,7 @@
         "snapstick-turtle"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "muskrat-reedgatherer": 4,
         "pond-algae": 4,
         "snapstick-turtle": 4,
@@ -12274,7 +12273,7 @@
        "level": 1,
        "leaders": [],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "lodge-engineer": 4,
         "old-shell": 4,
         "old-sturgeon": 3,
@@ -16032,7 +16031,7 @@
        ],
        "deck": {
         "bog-leech": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grass-viper": 4,
         "guppy": 1,
         "swamp-alligator": 3,
@@ -16070,7 +16069,7 @@
        ],
        "deck": {
         "bog-leech": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grass-viper": 4,
         "muskrat-reedgatherer": 4,
         "snapstick-turtle": 4
@@ -16104,11 +16103,10 @@
        ],
        "deck": {
         "bog-leech": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 7,
         "cypress-root-lurker": 3,
         "fire-ant-raft": 4,
-        "muskrat-reedgatherer": 3,
-        "nutria-reedcutter": 3
+        "muskrat-reedgatherer": 3
        },
        "source": {
         "file": "docs/balance/bpro2/bench-deck-map05-mw-2026-10-31.json",
@@ -16140,11 +16138,10 @@
        ],
        "deck": {
         "alligator-gar": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 8,
         "constrictor-coil": 4,
         "fire-ant-raft": 4,
-        "muskrat-reedgatherer": 1,
-        "nutria-reedcutter": 4
+        "muskrat-reedgatherer": 1
        },
        "source": {
         "file": "docs/balance/bpro2/bench-deck-map05-mw-2026-10-31.json",
@@ -16177,7 +16174,7 @@
        ],
        "deck": {
         "bog-leech": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "constrictor-coil": 4,
         "muskrat-reedgatherer": 4,
         "old-snapjaw": 3,
@@ -16256,7 +16253,7 @@
        "deck": {
         "anhinga-spearbird": 2,
         "bee-forager": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "fire-ant-raft": 4,
         "gannet-nestweaver": 3,
         "pyrenean-desman": 4
@@ -16291,11 +16288,10 @@
        ],
        "deck": {
         "alligator-gar": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 8,
         "driftwood-crab": 1,
         "grass-viper": 4,
-        "muskrat-lodgekeeper": 4,
-        "nutria-reedcutter": 4
+        "muskrat-lodgekeeper": 4
        },
        "source": {
         "file": "docs/balance/bal16/pro/bench-deck-map05-mw-2026-11-05.json",
@@ -16330,7 +16326,7 @@
        ],
        "deck": {
         "alligator-gar": 2,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "conch-crawler": 4,
         "gannet-nestweaver": 4,
         "grass-viper": 4,
@@ -16369,7 +16365,7 @@
        ],
        "deck": {
         "bog-leech": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "crocodile-ambusher": 4,
         "fire-ant-raft": 4,
         "grass-viper": 4,
@@ -16513,7 +16509,7 @@
        "leaders": [],
        "deck": {
         "anhinga-spearbird": 2,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "constrictor-coil": 4,
         "crocodile-ambusher": 4,
         "cypress-root-lurker": 4,
@@ -16595,7 +16591,7 @@
        "deck": {
         "alley-cat": 3,
         "bog-leech": 4,
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "planarian-splitter": 3,
         "pyrenean-desman": 4,
         "water-vole": 4
@@ -16633,7 +16629,7 @@
        "deck": {
         "alley-cat": 3,
         "bog-leech": 4,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "conch-crawler": 4,
         "driftwood-crab": 3,
         "old-snapjaw": 3
@@ -16895,7 +16891,7 @@
        "deck": {
         "alley-cat": 3,
         "bog-leech": 2,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "mosquito-cloud": 4,
         "muskrat-reedgatherer": 3,
         "planarian-splitter": 4
@@ -16934,7 +16930,7 @@
        ],
        "deck": {
         "alley-cat": 3,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "driftwood-crab": 4,
         "fire-ant-raft": 4,
         "raft-spider": 3,
@@ -16973,7 +16969,7 @@
         "old-snapjaw"
        ],
        "deck": {
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "conch-crawler": 4,
         "driftwood-crab": 2,
         "mudpuppy": 4,
@@ -17020,7 +17016,7 @@
        "deck": {
         "alley-cat": 3,
         "bog-leech": 2,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "mosquito-cloud": 4,
         "muskrat-reedgatherer": 3,
         "planarian-splitter": 4
@@ -17113,7 +17109,7 @@
        ],
        "deck": {
         "bog-leech": 4,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "conch-crawler": 3,
         "driftwood-crab": 4,
         "mosquito-cloud": 3,
@@ -17164,7 +17160,7 @@
        ],
        "deck": {
         "alley-cat": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "fire-ant-raft": 4,
         "grass-snake": 4,
         "marsh-mallow-hare": 2,
@@ -20695,7 +20691,7 @@
        "deck": {
         "adder-ambusher": 2,
         "alligator-gar": 1,
-        "booming-bittern": 1,
+        "barrow-leech-bat": 1,
         "cane-toad": 1,
         "constrictor-coil": 1,
         "marsh-harrier": 2,
@@ -20797,7 +20793,7 @@
        "deck": {
         "adder-ambusher": 3,
         "bogfire-newt": 4,
-        "booming-bittern": 1,
+        "barrow-leech-bat": 1,
         "camouflage-frog": 1,
         "cane-toad": 2,
         "marsh-wisp": 5,
@@ -21113,7 +21109,7 @@
        "level": 1,
        "leaders": [],
        "deck": {
-        "booming-bittern": 4,
+        "barrow-leech-bat": 4,
         "camouflage-frog": 4,
         "constrictor-coil": 4,
         "lamprey": 4,
@@ -21154,7 +21150,7 @@
         "heron-hag"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "cypress-root-lurker": 2,
         "gannet-nestweaver": 4,
         "heron-hag": 3,
@@ -21230,7 +21226,7 @@
        "deck": {
         "alligator-gar": 3,
         "bee-forager": 3,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "fire-ant-raft": 4,
         "guppy": 4,
         "poison-dart-croaker": 3
@@ -21344,7 +21340,7 @@
        ],
        "deck": {
         "adder-ambusher": 3,
-        "booming-bittern": 3,
+        "barrow-leech-bat": 3,
         "heron-hag": 3,
         "marsh-harrier": 3,
         "newt-doctor": 4,
@@ -21417,7 +21413,7 @@
        ],
        "deck": {
         "alligator-gar": 3,
-        "booming-bittern": 2,
+        "barrow-leech-bat": 2,
         "constrictor-coil": 4,
         "newt-doctor": 4,
         "raven-scout": 3,
@@ -21535,7 +21531,7 @@
        "deck": {
         "adder-ambusher": 3,
         "alley-cat": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grass-viper": 4,
         "heron-hag": 3,
         "water-shrew": 3
@@ -21573,7 +21569,7 @@
        "deck": {
         "adder-ambusher": 3,
         "anhinga-spearbird": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "cypress-root-lurker": 3,
         "driftwood-crab": 4,
         "otter-centurion": 2
@@ -21692,7 +21688,7 @@
        "deck": {
         "adder-ambusher": 3,
         "alley-cat": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "grass-viper": 4,
         "heron-hag": 3,
         "water-shrew": 3
@@ -21730,10 +21726,9 @@
        "deck": {
         "adder-ambusher": 3,
         "alley-cat": 2,
-        "box-turtle": 4,
+        "nutria-reedcutter": 8,
         "cypress-root-lurker": 4,
-        "gannet-nestweaver": 3,
-        "nutria-reedcutter": 4
+        "gannet-nestweaver": 3
        },
        "source": {
         "file": "docs/balance/prors1/refdecks/pro/bench-deck-map06-m8-2026-11-11.json",
@@ -21783,7 +21778,7 @@
        ],
        "deck": {
         "alley-cat": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "cypress-root-lurker": 4,
         "grass-viper": 3,
         "mosquito-cloud": 4,
@@ -22039,7 +22034,7 @@
        "deck": {
         "adder-ambusher": 3,
         "anhinga-spearbird": 4,
-        "booming-bittern": 4,
+        "barrow-leech-bat": 4,
         "camouflage-frog": 1,
         "constrictor-coil": 4,
         "venomlord-serpent": 4
@@ -23289,7 +23284,7 @@
        ],
        "deck": {
         "bee-forager": 4,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "compost-grub": 3,
         "fire-ant-raft": 3,
         "hawthorn-shieldbug": 3,
@@ -23597,7 +23592,7 @@
        ],
        "deck": {
         "adder-ambusher": 3,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "gannet-nestweaver": 4,
         "hawthorn-shieldbug": 4,
         "owl-nightwatch": 2,
@@ -23635,7 +23630,7 @@
        ],
        "deck": {
         "bee-forager": 4,
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "cane-toad": 4,
         "fire-ant-raft": 4,
         "hawthorn-shieldbug": 2,
@@ -23860,7 +23855,7 @@
        ],
        "deck": {
         "bee-forager": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "fungus-gnat-cloud": 4,
         "sleepless-shrew": 4,
         "truffle-piglet": 4
@@ -23896,7 +23891,7 @@
        "deck": {
         "adder-ambusher": 3,
         "bee-forager": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "camouflage-frog": 2,
         "leafcutter-gardener": 4,
         "wolf-spider-mother": 3
@@ -24155,7 +24150,7 @@
        ],
        "deck": {
         "bee-forager": 4,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "fungus-gnat-cloud": 4,
         "sleepless-shrew": 4,
         "truffle-piglet": 4
@@ -24191,7 +24186,7 @@
        ],
        "deck": {
         "alley-cat": 3,
-        "box-turtle": 3,
+        "nutria-reedcutter": 3,
         "caiman-hatchling": 3,
         "corpse-flower-beetle": 3,
         "fungus-gnat-cloud": 4,
@@ -38435,7 +38430,7 @@
        "level": 1,
        "leaders": [],
        "deck": {
-        "booming-bittern": 1,
+        "barrow-leech-bat": 1,
         "cane-toad": 4,
         "crocodile-ambusher": 4,
         "mangrove-kingfisher": 3,
@@ -38471,7 +38466,7 @@
        "leaders": [],
        "deck": {
         "banded-sea-krait": 4,
-        "booming-bittern": 4,
+        "barrow-leech-bat": 4,
         "cane-toad": 4,
         "crocodile-ambusher": 4,
         "sea-turtle-elder": 4
@@ -38783,7 +38778,7 @@
        "leaders": [],
        "deck": {
         "banded-sea-krait": 2,
-        "booming-bittern": 4,
+        "barrow-leech-bat": 4,
         "fishing-cat": 3,
         "mangrove-monitor": 4,
         "nutria-reedcutter": 4,
@@ -38820,7 +38815,7 @@
        "deck": {
         "alligator-gar": 3,
         "banded-sea-krait": 4,
-        "booming-bittern": 4,
+        "barrow-leech-bat": 4,
         "fishing-cat": 3,
         "giant-cave-huntsman": 3,
         "ironclaw-fiddler": 3
@@ -39460,7 +39455,7 @@
      "kind": "pro",
      "id": "4-PRO-3",
      "deck": {
-      "box-turtle": 2,
+      "nutria-reedcutter": 2,
       "compost-grub": 1,
       "crossed-eyes": 1,
       "dormouse": 1,
@@ -39532,7 +39527,7 @@
      "kind": "bpro",
      "id": "4-BPRO-2",
      "deck": {
-      "box-turtle": 1,
+      "nutria-reedcutter": 1,
       "dam-keeper-beaver": 1,
       "ember-tetra": 4,
       "pond-algae": 1,
@@ -39568,7 +39563,7 @@
      "kind": "bpro",
      "id": "4-BPRO-3",
      "deck": {
-      "box-turtle": 5,
+      "nutria-reedcutter": 5,
       "ember-tetra": 4,
       "pond-algae": 4,
       "pyrenean-desman": 3,
@@ -39783,7 +39778,7 @@
        ],
        "deck": {
         "beaver-lumberjack": 1,
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "duckling": 2,
         "muskrat-reedgatherer": 2,
         "pond-algae": 4,
@@ -39817,7 +39812,7 @@
        ],
        "deck": {
         "beaver-lumberjack": 1,
-        "box-turtle": 1,
+        "nutria-reedcutter": 1,
         "fire-ant-raft": 1,
         "muskrat-lodgekeeper": 1,
         "muskrat-reedgatherer": 1,
@@ -39875,7 +39870,7 @@
        ],
        "deck": {
         "beaver-lumberjack": 1,
-        "box-turtle": 5,
+        "nutria-reedcutter": 5,
         "muskrat-lodgekeeper": 1,
         "platypus-spur": 1,
         "pond-algae": 3,
@@ -39924,7 +39919,7 @@
        ],
        "deck": {
         "beaver-lumberjack": 2,
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "duckling": 2,
         "muskrat-lodgekeeper": 1,
         "platypus-spur": 1,
@@ -40153,7 +40148,7 @@
         "drowned-matriarch"
        ],
        "deck": {
-        "box-turtle": 2,
+        "nutria-reedcutter": 2,
         "drowned-matriarch": 4,
         "duck-paddler": 2,
         "muskrat-reedgatherer": 4,
@@ -40225,7 +40220,7 @@
         "drowned-matriarch"
        ],
        "deck": {
-        "box-turtle": 4,
+        "nutria-reedcutter": 4,
         "drowned-matriarch": 2,
         "field-vole": 4,
         "muskrat-lodgekeeper": 3,
@@ -46517,7 +46512,7 @@
         "border-collie": 4,
         "bramblewood-lynx": 3,
         "cataphract-destrier": 4,
-        "sworn-shieldbearer": 3,
+        "quarry-troll": 3,
         "tasmanian-devil": 2,
         "village-miller": 4
        },
@@ -48290,7 +48285,7 @@
         "alpine-swift": 4,
         "eagle-owl-quartermaster": 3,
         "mangrove-monitor": 4,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "savanna-cheetah": 1,
         "scree-goat": 4
        },
@@ -48418,7 +48413,7 @@
         "adder-ambusher": 3,
         "dust-hyena": 4,
         "mangrove-monitor": 4,
-        "meerkat-sentry": 3,
+        "dhole-runner": 3,
         "savanna-cheetah": 2,
         "termite-forager": 4
        },
@@ -48541,7 +48536,7 @@
         "dust-hyena": 4,
         "golden-eagle-diver": 4,
         "hollow-belly-rat": 4,
-        "meerkat-sentry": 2
+        "dhole-runner": 2
        },
        "source": {
         "file": "docs/balance/prors1/refdecks/pro/bench-deck-map14-m5-2026-11-11.json",
@@ -48579,7 +48574,7 @@
        "deck": {
         "dust-hyena": 4,
         "golden-eagle-diver": 4,
-        "meerkat-sentry": 3,
+        "dhole-runner": 3,
         "plains-zebra": 4,
         "savanna-cheetah": 2,
         "wolf-spider-mother": 3
@@ -48621,7 +48616,7 @@
         "golden-eagle-diver": 4,
         "ibex-rockcaller": 2,
         "marula-elephant": 3,
-        "meerkat-sentry": 4
+        "dhole-runner": 4
        },
        "source": {
         "file": "docs/balance/prors1/refdecks/pro/bench-deck-map14-m5-2026-11-11.json",
@@ -48700,7 +48695,7 @@
         "dust-hyena": 3,
         "grave-grin-hyena": 3,
         "hoopoe-herald": 4,
-        "meerkat-sentry": 4
+        "dhole-runner": 4
        },
        "source": {
         "file": "docs/balance/prors1/refdecks/bpro/bench-deck-map14-m5-2026-11-11.json",
@@ -48752,7 +48747,7 @@
         "bramblewood-macaque": 2,
         "hollow-belly-rat": 4,
         "hoopoe-herald": 4,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "pride-queen": 2,
         "tasmanian-devil": 4
        },
@@ -48805,7 +48800,7 @@
         "bramblewood-macaque": 2,
         "grave-grin-hyena": 4,
         "hoopoe-herald": 4,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "pride-queen": 2
        },
        "source": {
@@ -48858,7 +48853,7 @@
         "grizzly-vanguard": 4,
         "hoopoe-herald": 1,
         "marula-elephant": 4,
-        "meerkat-sentry": 4
+        "dhole-runner": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/wpro/wpro-map14-m5-2026-11-11.json",
@@ -49681,7 +49676,7 @@
         "frostmoon-howler": 3,
         "grizzly-vanguard": 1,
         "guano-beetle": 1,
-        "piranha-shoal": 1,
+        "river-mink": 1,
         "snow-ermine": 1
        },
        "source": {
@@ -51772,7 +51767,7 @@
       "dung-beetle": 5,
       "field-vole": 1,
       "kinkajou-lurker": 4,
-      "piranha-shoal": 1,
+      "river-mink": 1,
       "raccoon-bandit": 1,
       "stable-colt": 1,
       "subterraneaner": 1,
@@ -52678,7 +52673,7 @@
         "fennec-fox": 4,
         "glimmer-spider": 4,
         "ibex-rockcaller": 2,
-        "meerkat-sentry": 2,
+        "dhole-runner": 2,
         "scree-goat": 4
        },
        "source": {
@@ -52713,7 +52708,7 @@
         "antlion-pit": 4,
         "glasswing-moth": 4,
         "ibex-rockcaller": 1,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "scree-goat": 4,
         "wolf-spider-mother": 3
        },
@@ -52893,7 +52888,7 @@
        "deck": {
         "dune-jackal": 4,
         "dune-jackal-scout": 4,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "sand-widow": 4,
         "sandfish": 4
        },
@@ -52936,7 +52931,7 @@
        "deck": {
         "antlion-pit": 4,
         "ibex-rockcaller": 2,
-        "meerkat-sentry": 4,
+        "dhole-runner": 4,
         "savanna-cheetah": 2,
         "scree-goat": 4,
         "upside-down-bat": 4
@@ -54061,7 +54056,7 @@
        "deck": {
         "fawn-scout": 3,
         "hoopoe-herald": 5,
-        "meerkat-sentry": 3,
+        "dhole-runner": 3,
         "star-nosed-mole": 5,
         "scree-goat": 4
        },
@@ -56533,7 +56528,7 @@
      "deck": {
       "cone-cutter-squirrel": 4,
       "golden-eagle-diver": 4,
-      "sworn-shieldbearer": 4,
+      "quarry-troll": 4,
       "woodland-caribou": 4,
       "grizzly-vanguard": 4
      },
@@ -56684,7 +56679,7 @@
         "alpine-marmot": 4,
         "camouflage-frog": 1,
         "fawn-scout": 3,
-        "frost-hare-sprinter": 1,
+        "hedgerow-shrew": 1,
         "ibex-rockcaller": 2,
         "lovebird": 1,
         "otter-centurion": 3,
@@ -56770,7 +56765,7 @@
        "deck": {
         "cone-cutter-squirrel": 5,
         "dhole-runner": 5,
-        "frost-hare-sprinter": 5,
+        "hedgerow-shrew": 5,
         "snowshoe-hare": 1,
         "taiga-lynx": 1,
         "wolf-pack-runner": 3
@@ -56852,7 +56847,7 @@
         "cone-cutter-squirrel": 5,
         "dhole-matriarch": 2,
         "dhole-runner": 2,
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "snowshoe-hare": 2,
         "trickster-fox": 3,
         "wolf-pack-runner": 2
@@ -57664,7 +57659,7 @@
         "farm-dog": 2,
         "mountain-hare": 4,
         "snowshoe-hare": 4,
-        "sworn-shieldbearer": 4,
+        "quarry-troll": 4,
         "taiga-lynx": 2
        },
        "source": {
@@ -57740,7 +57735,7 @@
         "cone-cutter-squirrel": 3,
         "dhole-matriarch": 2,
         "owl-sentinel": 4,
-        "sworn-shieldbearer": 4,
+        "quarry-troll": 4,
         "taiga-lynx": 3
        },
        "source": {
@@ -57905,7 +57900,7 @@
       "owl-sentinel": 1,
       "puffin-diver": 4,
       "raft-spider": 4,
-      "sworn-shieldbearer": 4,
+      "quarry-troll": 4,
       "taiga-lynx": 3
      },
      "source": {
@@ -57944,7 +57939,7 @@
       "golden-eagle-diver": 3,
       "puffin-diver": 4,
       "snowshoe-hare": 4,
-      "sworn-shieldbearer": 4,
+      "quarry-troll": 4,
       "woodland-caribou": 3
      },
      "source": {
@@ -60657,7 +60652,7 @@
       "golden-eagle-diver": 4,
       "mountain-hare": 4,
       "obsidian-scorpion": 3,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "smoke-raccoon": 2
      },
      "source": {
@@ -60694,7 +60689,7 @@
       "alpine-marmot": 3,
       "apollo-butterfly": 4,
       "mountain-goat-climber": 4,
-      "pack-mule": 2,
+      "arctic-tern": 2,
       "peak-condor": 4,
       "wolf-spider-mother": 3
      },
@@ -60732,7 +60727,7 @@
       "alpine-swift": 3,
       "golden-eagle-diver": 4,
       "mountain-goat-climber": 4,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "pika-hoarder": 2,
       "smoke-raccoon": 3
      },
@@ -60770,7 +60765,7 @@
      "deck": {
       "alpine-swift": 4,
       "blue-ringed-octopus": 2,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "cave-swiftlet": 4,
       "smoke-raccoon": 3,
       "wolf-spider-mother": 3
@@ -60813,7 +60808,7 @@
      "deck": {
       "alpine-marmot": 3,
       "alpine-swift": 4,
-      "pack-mule": 3,
+      "arctic-tern": 3,
       "pika-hoarder": 4,
       "smoke-raccoon": 4,
       "snow-leopard": 2
@@ -60853,7 +60848,7 @@
       "alpine-marmot": 3,
       "alpine-salamander": 1,
       "mountain-goat-climber": 4,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "pika-hoarder": 4,
       "smoke-raccoon": 4
      },
@@ -65309,7 +65304,7 @@
       "cinder-stoker": 1,
       "fire-hawk": 3,
       "magma-salamander": 2,
-      "pack-mule": 3,
+      "arctic-tern": 3,
       "tide-spirit": 3,
       "woodland-brawler": 1
      },
@@ -65346,7 +65341,7 @@
       "magma-salamander": 2,
       "magma-titan": 1,
       "magma-wraith": 2,
-      "pack-mule": 1,
+      "arctic-tern": 1,
       "tide-spirit": 3,
       "woodland-brawler": 2
      },
@@ -65384,7 +65379,7 @@
       "firefly-swarm": 1,
       "glasswing-butterfly": 1,
       "magma-wraith": 2,
-      "pack-mule": 5,
+      "arctic-tern": 5,
       "tide-spirit": 3
      },
      "source": {
@@ -65421,7 +65416,7 @@
       "deep-cave-troll": 2,
       "glasswing-butterfly": 1,
       "magma-salamander": 2,
-      "pack-mule": 3,
+      "arctic-tern": 3,
       "tide-spirit": 2,
       "woodland-brawler": 2
      },
@@ -65755,7 +65750,7 @@
         "magma-salamander": 3,
         "obsidian-scorpion": 1,
         "ossuary-lammergeier": 1,
-        "pack-mule": 5,
+        "arctic-tern": 5,
         "tide-spirit": 3
        },
        "source": {
@@ -65805,7 +65800,7 @@
         "cinder-skeleton": 4,
         "eagle-owl-quartermaster": 3,
         "magma-salamander": 2,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "stoat-cutthroat": 3
        },
        "source": {
@@ -65842,7 +65837,7 @@
         "cave-olm": 4,
         "ember-jackal": 3,
         "magma-salamander": 2,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "obsidian-scorpion": 3
        },
        "source": {
@@ -65879,7 +65874,7 @@
         "ember-jackal": 3,
         "fire-salamander": 4,
         "magma-wraith": 4,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "tide-spirit": 2,
         "obsidian-scorpion": 3
        },
@@ -65919,7 +65914,7 @@
         "cinder-stoker": 4,
         "ember-jackal": 3,
         "obsidian-scorpion": 3,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "tide-spirit": 2
        },
        "source": {
@@ -65955,7 +65950,7 @@
         "cinder-stoker": 4,
         "ember-jackal": 3,
         "magma-salamander": 2,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "obsidian-scorpion": 3
        },
        "source": {
@@ -66103,7 +66098,7 @@
         "eagle-owl-quartermaster": 3,
         "ember-jackal": 3,
         "magma-salamander": 2,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "spitting-spider": 4
        },
        "source": {
@@ -66139,7 +66134,7 @@
         "fire-salamander": 4,
         "lantern-spark-fly": 3,
         "obsidian-scorpion": 3,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "wolf-spider-mother": 3
        },
        "source": {
@@ -66215,7 +66210,7 @@
         "cinder-stoker": 4,
         "magma-wraith": 4,
         "obsidian-scorpion": 3,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "stalactite-golem": 4
        },
        "source": {
@@ -66286,7 +66281,7 @@
         "ash-cloud-condor": 3,
         "deep-cave-troll": 4,
         "granite-ox-golem": 3,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "stalactite-golem": 2,
         "vampire-roost": 4
        },
@@ -67536,7 +67531,7 @@
      "deck": {
       "badger-berserker": 3,
       "border-collie": 4,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "pronghorn-racer": 4,
       "raccoon-bandit": 3,
       "leafy-sea-dragon": 2
@@ -67579,7 +67574,7 @@
       "badger-berserker": 2,
       "house-cat": 4,
       "howdah-archers": 3,
-      "pack-mule": 4,
+      "arctic-tern": 4,
       "pronghorn-racer": 4
      },
      "source": {
@@ -71294,7 +71289,7 @@
      "id": "17-A-BPRO-1",
      "deck": {
       "arctic-tern": 1,
-      "frost-hare-sprinter": 1,
+      "hedgerow-shrew": 1,
       "frostmoon-howler": 3,
       "harbor-seal": 1,
       "ice-crevasse-wolf": 1,
@@ -71367,7 +71362,7 @@
      "id": "17-A-BPRO-3",
      "deck": {
       "alpha-howler": 1,
-      "frost-hare-sprinter": 3,
+      "hedgerow-shrew": 3,
       "frostmoon-howler": 1,
       "ice-crevasse-wolf": 1,
       "krill-swarm": 3,
@@ -71593,7 +71588,7 @@
         "alpha-howler": 1,
         "arctic-fox-raider": 1,
         "cone-cutter-squirrel": 1,
-        "frost-hare-sprinter": 1,
+        "hedgerow-shrew": 1,
         "glacial-ape-king": 1,
         "harp-seal-pup": 1,
         "krill-swarm": 2,
@@ -71633,7 +71628,7 @@
        "deck": {
         "arctic-fox-raider": 1,
         "cone-cutter-squirrel": 2,
-        "frost-hare-sprinter": 1,
+        "hedgerow-shrew": 1,
         "harbor-seal": 4,
         "harp-seal-pup": 1,
         "krill-swarm": 3,
@@ -71685,7 +71680,7 @@
        ],
        "deck": {
         "cone-cutter-squirrel": 1,
-        "frost-hare-sprinter": 2,
+        "hedgerow-shrew": 2,
         "harbor-seal": 2,
         "harp-seal-pup": 1,
         "krill-swarm": 2,
@@ -71809,7 +71804,7 @@
         "wolf-spider-mother"
        ],
        "deck": {
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "ravenous-wolverine": 3,
         "snow-bunting-archer": 3,
         "snow-ermine": 4,
@@ -71847,7 +71842,7 @@
         "wolf-spider-mother"
        ],
        "deck": {
-        "frost-hare-sprinter": 3,
+        "hedgerow-shrew": 3,
         "mountain-hare": 3,
         "snow-bunting-archer": 3,
         "talus-pika": 4,
@@ -71921,7 +71916,7 @@
        ],
        "deck": {
         "ashbone-ghoul": 4,
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "snow-ermine": 4,
         "stoat-cutthroat": 3,
         "walrus-icebreaker": 2,
@@ -71960,7 +71955,7 @@
         "wolfsbane-alpha"
        ],
        "deck": {
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "snow-bunting-archer": 2,
         "snow-ermine": 4,
         "spitting-spider": 4,
@@ -71997,7 +71992,7 @@
         "walrus-icebreaker"
        ],
        "deck": {
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "ravenous-wolverine": 2,
         "snow-bunting-archer": 4,
         "spitting-spider": 4,
@@ -72068,7 +72063,7 @@
        "level": 1,
        "leaders": [],
        "deck": {
-        "frost-hare-sprinter": 3,
+        "hedgerow-shrew": 3,
         "glacial-ape-king": 4,
         "greenland-shark": 3,
         "harbor-seal": 4,
@@ -72111,7 +72106,7 @@
        ],
        "deck": {
         "beluga": 3,
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "grave-grin-hyena": 3,
         "mountain-hare": 4,
         "ravenous-wolverine": 2,
@@ -72184,7 +72179,7 @@
         "stoat-cutthroat"
        ],
        "deck": {
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "grave-grin-hyena": 4,
         "ravenous-wolverine": 3,
         "stoat-cutthroat": 3,
@@ -72224,7 +72219,7 @@
         "walrus-icebreaker"
        ],
        "deck": {
-        "frost-hare-sprinter": 4,
+        "hedgerow-shrew": 4,
         "snow-bunting-archer": 2,
         "snow-ermine": 4,
         "spitting-spider": 4,
@@ -72262,7 +72257,7 @@
        "level": 1,
        "leaders": [],
        "deck": {
-        "frost-hare-sprinter": 2,
+        "hedgerow-shrew": 2,
         "greenland-shark": 3,
         "harbor-seal": 4,
         "ravenous-wolverine": 3,
@@ -74643,7 +74638,7 @@
      "deck": {
       "archerfish": 1,
       "beetle-grunt": 1,
-      "box-turtle": 1,
+      "nutria-reedcutter": 1,
       "buzzed-chipmunk": 1,
       "carrion-beetle": 1,
       "cleaner-wrasse": 1,
@@ -79359,7 +79354,7 @@
         "cinder-stoker": 4,
         "fire-salamander": 4,
         "tide-spirit": 2,
-        "yeti-chieftain": 2
+        "dhole-matriarch": 2
        },
        "source": {
         "file": "docs/balance/bpro2/bench-deck-map19-m9-2026-10-31.json",
@@ -81325,7 +81320,7 @@
       "ant-warrior": 4,
       "ashbone-ghoul": 3,
       "beachcomber-sanderling": 1,
-      "box-turtle": 1,
+      "nutria-reedcutter": 1,
       "cinder-stoker": 2,
       "frostmoon-howler": 1,
       "guano-beetle": 1,
@@ -81361,7 +81356,7 @@
       "ant-warrior": 1,
       "ashbone-ghoul": 4,
       "beachcomber-sanderling": 1,
-      "box-turtle": 1,
+      "nutria-reedcutter": 1,
       "cinder-skeleton": 2,
       "cinder-stoker": 2,
       "frostmoon-howler": 1,
@@ -81398,7 +81393,7 @@
      "deck": {
       "ant-warrior": 4,
       "ashbone-ghoul": 2,
-      "box-turtle": 1,
+      "nutria-reedcutter": 1,
       "hoopoe-herald": 5,
       "magma-salamander": 2,
       "porcupine-roller": 1,
@@ -81449,7 +81444,7 @@
       "glasswing-butterfly": 1,
       "magma-salamander": 2,
       "obsidian-lich": 2,
-      "pack-mule": 2
+      "arctic-tern": 2
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map20-me-2026-10-25-pro3-bpro.json",
@@ -81605,7 +81600,7 @@
        "deck": {
         "ant-warrior": 4,
         "ashbone-ghoul": 2,
-        "box-turtle": 1,
+        "nutria-reedcutter": 1,
         "hoopoe-herald": 5,
         "magma-salamander": 2,
         "porcupine-roller": 1,
@@ -81753,7 +81748,7 @@
         "cinder-gecko": 2,
         "cinder-skeleton": 3,
         "magma-salamander": 3,
-        "pack-mule": 5,
+        "arctic-tern": 5,
         "woodland-brawler": 2
        },
        "source": {
@@ -82025,7 +82020,7 @@
         "cinder-skeleton": 4,
         "cinder-stoker": 4,
         "obsidian-scorpion": 2,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "woodland-brawler": 2
        },
        "source": {
@@ -82062,7 +82057,7 @@
         "ashbone-ghoul": 4,
         "cinder-stoker": 4,
         "ossuary-lammergeier": 1,
-        "pack-mule": 4
+        "arctic-tern": 4
        },
        "source": {
         "file": "docs/balance/bpro2/bench-deck-map20-me-2026-10-31.json",
@@ -82175,7 +82170,7 @@
         "ash-moth": 4,
         "ashbone-ghoul": 2,
         "grave-grin-hyena": 4,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "polar-bear": 2,
         "skull-vulture": 4
        },
@@ -82216,7 +82211,7 @@
         "cinder-stoker": 4,
         "magma-wraith": 4,
         "ossuary-lammergeier": 1,
-        "pack-mule": 4
+        "arctic-tern": 4
        },
        "source": {
         "file": "docs/balance/bal16/bpro/bench-deck-map20-me-2026-11-05.json",
@@ -82252,7 +82247,7 @@
         "cinder-skeleton": 3,
         "cinder-stoker": 3,
         "obsidian-scorpion": 3,
-        "pack-mule": 4,
+        "arctic-tern": 4,
         "stalactite-golem": 4
        },
        "source": {

@@ -73,5 +73,9 @@ for (const [key, deck] of Object.entries(K14)) {
   const j = lines.findIndex((l, k) => k >= i && l.includes('/*PVP-TEST-DECKS-END*/')); let block = lines.slice(i, j + 1).join('\n'); const d = P.find(x => x.id === 'pvp1-27');
   const a = block.indexOf('/*PVP-TEST-DECKS-START*/') + 24, b = block.indexOf('/*PVP-TEST-DECKS-END*/'), baked = JSON.parse(block.slice(a, b)), x = baked.find(y => y.id === 'pvp1-27'); if (!x) throw new Error('MAPRM2: pvp1-27 is not baked');
   if (x.leader !== d.leader) { let t = block.slice(a, b); t = t.split(x.code).join(d.code); const at = t.indexOf('"pvp1-27"'), head = t.slice(0, at), tail = t.slice(at).replace(`"${x.leader}"`, `"${d.leader}"`); block = block.slice(0, a) + head + tail + block.slice(b); lines.splice(i, j - i + 1, ...block.split('\n')); done.push('pvp1-27 leader ' + d.leader); } }
+// the winrate reference decks (what a player holds on the road): the parked cards leave them too
+{ const i = one('const WINRATE_REF_DECKS = ', 'WINRATE_REF_DECKS'); let t = lines[i];
+  for (const [o, n] of Object.entries({ 'red-billed-chough': 'cave-swiftlet', 'stonedrop-vulture': 'scree-goat' })) t = t.replace(/\{[^{}]*\}/g, d => { if (!d.includes(`"${o}":`)) return d; const out = {}; for (const [k, c] of Object.entries(JSON.parse(d))) { const id = k === o ? n : k; out[id] = (out[id] || 0) + c; } return JSON.stringify(out); });
+  if (t !== lines[i]) { lines[i] = t; done.push('reference decks drop the parked cards'); } }
 fs.writeFileSync(APP, lines.join('\n'));
 console.log('MAPRM2 apply:', done.join('; ') || 'already applied');
