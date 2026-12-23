@@ -1,3 +1,6 @@
+## 2026-12-24 Package NAV6: the main menu and the conquest map (owner 02:25)
+- **Fixed (live bug):** a fight started on the main menu (the sheet's Fight) now shows the match; it was starting behind the menu. `startConquestMatch` switches to Play when the screen is elsewhere.
+- **Tests:** `tests/nav6-2026-12-24.js` (new).
 ## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
 - **Players:** nothing changes.
 - **Code:** `bramblewood-cinematic.js` (FX8) rides at the end of the app script, not in the engine script (only the AV1CINE block in fights calls it, at run time). Engine 3,430,670 -> 3,380,048 bytes, app 8,500,762 -> 8,551,384, total unchanged. perf1205d's ceiling 3.5 -> 3.4 MB. (The other FX ideas files were already Lab only.)
