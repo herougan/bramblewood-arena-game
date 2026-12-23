@@ -42,7 +42,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); local
     const br = await pg.evaluate(`(()=>({cards: document.querySelectorAll('#brGrid .bramble-codex-card').length, flavor: document.querySelectorAll('#brGrid .flavor').length, filters: document.querySelectorAll('#brFx, #brOwn, #brSort, #brSearch').length,
       from: document.querySelectorAll('[data-brorigin]').length, words: [...document.querySelectorAll('[data-brorigin] .br2-lbl')].filter(x=> x.getClientRects().length).length,
       box: getComputedStyle(document.querySelector('#brGrid .bramble-codex-card')).borderTopWidth}))()`);
-    ok(br.cards > 10 && !br.flavor && br.filters === 4 && br.from === 6 && br.words === 1 && br.box === '0px' && await wide(), `${t} brambles: unboxed grid, 4 filters, source icons with one label (${JSON.stringify(br)})`);
+    ok(br.cards > 10 && !br.flavor && br.filters === 4 && br.from === 6 && br.words === (w < 500 ? 1 : 6) && br.box === '0px' && await wide(), `${t} brambles: unboxed grid, 4 filters, source chips, icons on a phone (${JSON.stringify(br)})`);
     // maps
     await pg.evaluate("adminModeEnabled = true"); await go('maps');
     const cur = ()=> pg.evaluate("(document.querySelector('.mx-hero') || {dataset: {}}).dataset.mxmap");
