@@ -1,3 +1,7 @@
+## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
+- **Players:** nothing changes.
+- **Code:** `bramblewood-cinematic.js` (FX8) rides at the end of the app script, not in the engine script (only the AV1CINE block in fights calls it, at run time). Engine 3,430,670 -> 3,380,048 bytes, app 8,500,762 -> 8,551,384, total unchanged. perf1205d's ceiling 3.5 -> 3.4 MB. (The other FX ideas files were already Lab only.)
+
 ## 2026-12-23 Package ARMOR1: one Armor sum for hits and shields
 - **Players:** while a round replays, a unit whose Tempered token Corrode strips now loses those shields at once (they read too high until the round ended). No fight result changes.
 - **Code:** `nominalArmorOf(c, u)` in the engine is the one Armor sum (printed less stripped, Shell, tide, Prayer Ward, Shieldwall / Guard + Tempered, Cower, Armoured Shield, chains, field aura); the swing (`computeHitDamage`), the arrow / spit (`damageCardFlat`) and `engine.armorNow` all call it (were three copies). Corrode's `armorShred` event carries `tempered` (its Tempered part); the replay takes that off the token. Card-matrix golden unchanged. Engine script ceiling in perf1205d 3.4 -> 3.5 MB (DOPA1's FX.V and texts grew it 39 KB since 12-19). Test `tests/armor1-2026-12-23.js`.
