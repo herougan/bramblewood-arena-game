@@ -35,7 +35,7 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
   const RM = R['global|remember=1+T:onDeath>exileSelf'].test.worthRuler;
   ok(SK.remember && SK.remember.pow < 0 && (Math.abs(SK.remember.value - (W('remember=1+T:onDeath>exileSelf') + 0.08)) < Math.max(0.02, SK.remember.measuredSE || 0) || (SK.remember.value >= RM.lo && SK.remember.value <= RM.hi)) /* 2026-11-22 (TESTFIX9): the price is SKILL2's applied 4.63; the pipeline's later re-measure reads 4.34 (SE 0.62): within the measure's error is the pin now */, `Remember ${SK.remember.value} x N^${SK.remember.pow} from its once-a-card measures (reading ${RM.m} [${RM.lo}, ${RM.hi}])`);
   // 2026-12-23 (SKMEASURE2): BAL10 kept the logic 2 because the old step wrote the whole worth (shot included) into value; PRICESTEP1's price tool
-  // re-scales only the own part (a `plus` skill held at its price), so SKMEASURE2's reading (bola=2 8.49 [7.60, 9.38] @400 vs 7.34) set the Pin 2 -> 3.15
+  // re-scales only the own part (a `plus` skill held at its price), so SKMEASURE2's readings (bola=1 6.26 [5.43, 7.34] @200, bola=2 8.49 [7.60, 9.38] @400) set the Pin 2 -> 3.26
   const BO = SK.bola; ok(BO.plus === 'arrow' && (BO.value === 2 || (BO.priceWas && BO.priceWas.value === 2 && BO.value === BO.measuredS && /tools\/pipeline\/price\.js/.test(BO.priced || ''))), `Bola's value is the Pin alone (plus: arrow): BAL10's logic 2, or its measured own part (${BO.value})`);
   const ap = fs.readFileSync(path.join(ROOT, 'tools', 'skill2_apply_2026_10_31.js'), 'utf8'); ok(/w: r\.nCards \|\| 1/.test(ap), 'the price tool weighs an ad hoc measure (a skill on no card) 1, not 0'); }
 
