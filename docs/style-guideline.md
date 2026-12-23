@@ -234,7 +234,9 @@ for wide layouts (side-by-side columns). Their complements are `min-width:561px`
 bands are phone (up to 560), middle (561-899), wide (900 and up). Add a new responsive rule inside the existing
 `@media` block nearest your component; never write a new width. Kept on purpose: `min-width` 1000, 1100, 1200,
 1300, 1500, `max-width` 1100, 1199, 1299, 1499, and the two big-screen pairs with `min-height` (1700x950, 2300x1250):
-they only scale a layout up on very large monitors, they never change the layout. Script media queries
+they only scale a layout up on very large monitors, they never change the layout. Also kept (2026-12-23,
+FIXB-UI1): `min-width:768px` and its `not all and` complement, layout A's switch between the phone's bottom bar
+and the side rail (UIUX1-A: tablets in portrait get the rail); use it only for that frame. Script media queries
 (`matchMedia`) use the same two widths. `tests/uisweep3-2026-11-27.js` fails on any other width. `.topbar-wrap` must never change
 width based on the current tab; only `.content-wrap` toggles between the narrow (1220px-capped)
 and wide (`min(1900px, 98-99vw)`, in-match/map views) layouts — a nav bar that visibly resizes

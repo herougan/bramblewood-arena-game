@@ -21,7 +21,8 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
     for(const q of rd(f).match(/@media[^{;]*(?=\{)/g) || []) for(const m of q.matchAll(/(max|min)-width:\s*(\d+)px/g)) widths[m[1] + m[2]] = (widths[m[1] + m[2]] || 0) + 1;
   // the two breakpoints (560 phone, 900 wide) and their complements (561, 899); KEPT: big-screen scaling only (a bigger layout, not a layout change)
   const KEPT = ['min1000', 'min1100', 'min1200', 'min1300', 'min1500', 'min1700', 'min2300', 'max1100', 'max1199', 'max1299', 'max1499'];
-  const allowed = ['max560', 'min561', 'max899', 'min900'].concat(KEPT);
+  // 2026-12-23 (FIXB-UI1, B40): min768 is layout A's own switch (UIUX1-A / NAV3): from 768 px (tablet portrait up) the phone's bottom bar is a side rail
+  const allowed = ['max560', 'min561', 'max899', 'min900', 'min768'].concat(KEPT);
   const stray = Object.keys(widths).filter(k=> !allowed.includes(k));
   ok(stray.length === 0, 'every width media query is 560 / 900 (or a kept big-screen one): stray ' + stray.join(', '));
   ok(widths.max560 > 100 && widths.max899 > 20 && widths.min900 > 5, 'the two breakpoints carry the rules (560: ' + widths.max560 + ', 899: ' + widths.max899 + ', 900: ' + widths.min900 + ')');
