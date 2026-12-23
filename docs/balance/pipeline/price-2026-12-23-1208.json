@@ -1,0 +1,91 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-23T04:08:03.268Z",
+ "finished": "2026-12-23T04:08:05.912Z",
+ "durationSec": 2.6,
+ "args": [
+  "--keys-file=docs/balance/pipeline/state/pricestep1-keys.json",
+  "--pkg=PRICESTEP1"
+ ],
+ "head": "c424f5d14",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": null,
+  "keys": [
+   "global|daunt=2",
+   "global|daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "global|kinRally=1",
+   "global|esprit={\"v\":0,\"hp\":1}",
+   "global|arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}"
+  ],
+  "newReadings": [
+   "global|daunt=2",
+   "global|daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "global|kinRally=1",
+   "global|esprit={\"v\":0,\"hp\":1}",
+   "global|arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}"
+  ],
+  "bramble": 15,
+  "pkg": "PRICESTEP1",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": false,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 5,
+  "entries named": 5,
+  "set": 4,
+  "kept": 1,
+  "listed": 0,
+  "table entries changed": 4
+ },
+ "changed": [
+  {
+   "id": "daunt",
+   "field": "value",
+   "old": "1.72^0.572",
+   "new": "2.33^0.572"
+  },
+  {
+   "id": "waterBolt",
+   "field": "value",
+   "old": "0.5",
+   "new": "1.16"
+  },
+  {
+   "id": "weaken",
+   "field": "value",
+   "old": "2.64^0.318",
+   "new": "3.1^0.318"
+  },
+  {
+   "id": "shorthand kinRally",
+   "field": "mult",
+   "old": 0.49,
+   "new": 0.36
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "espritHp kept: reads nothing on the vanilla carriers (every reading <= 0.3): esprit={\"v\":0,\"hp\":1} 0.24 [0, 0.5] @400 vs 0.88"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-23-1208.json"
+}

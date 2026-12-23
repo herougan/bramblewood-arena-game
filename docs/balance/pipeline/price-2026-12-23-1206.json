@@ -1,0 +1,126 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-23T04:06:03.129Z",
+ "finished": "2026-12-23T04:06:05.730Z",
+ "durationSec": 2.6,
+ "args": [
+  "--dry",
+  "--since=2026-12-19T02:10:00Z",
+  "--pkg=PRICESTEP1"
+ ],
+ "head": "c424f5d14",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": "2026-12-19T02:10:00Z",
+  "keys": null,
+  "newReadings": [
+   "global|fletcher=1",
+   "global|regen=1",
+   "global|thorns=1",
+   "global|thorns=2",
+   "global|T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"}",
+   "global|corrode=2",
+   "global|counterattack",
+   "global|daunt=2",
+   "global|kinRally=1",
+   "global|sap",
+   "global|scavenge=1",
+   "global|sturdy",
+   "global|sweep=4",
+   "global|sleepPowder=1",
+   "global|poisonPowder=1",
+   "global|poisonPowder=2",
+   "global|forestry=1",
+   "global|daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "global|esprit={\"v\":0,\"hp\":1}",
+   "global|paralysisPowder=1",
+   "global|arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
+   "global|arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "global|arrow={\"v\":2,\"bramble\":true}",
+   "global|bludgeon",
+   "global|esprit={\"v\":1,\"hp\":1}",
+   "global|fencing",
+   "global|fortify={\"armor\":1}",
+   "global|strangle=2",
+   "global|paralysisPowder=2",
+   "global|prepare=2",
+   "global|prepare=1",
+   "global|huge",
+   "global|hype=2",
+   "global|momentum",
+   "global|pounce=4",
+   "global|tiny",
+   "global|arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}"
+  ],
+  "bramble": 15,
+  "pkg": "PRICESTEP1",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": true,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 37,
+  "entries named": 33,
+  "set": 4,
+  "kept": 28,
+  "listed": 1,
+  "table entries changed": 4
+ },
+ "changed": [
+  {
+   "id": "daunt",
+   "field": "value",
+   "old": "1.72^0.572",
+   "new": "2.33^0.572"
+  },
+  {
+   "id": "waterBolt",
+   "field": "value",
+   "old": "0.5",
+   "new": "1.16"
+  },
+  {
+   "id": "weaken",
+   "field": "value",
+   "old": "2.64^0.318",
+   "new": "3.1^0.318"
+  },
+  {
+   "id": "shorthand kinRally",
+   "field": "mult",
+   "old": 0.49,
+   "new": 0.36
+  }
+ ],
+ "flagged": [
+  {
+   "id": "skill forestry",
+   "why": "context-priced (a resource maker; RESBENCH / lumberGainS): forestry=1 6.65 [6.65, 6.65] @200 vs 3"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "dry: the changes above are not written",
+  "espritHp kept: reads nothing on the vanilla carriers (every reading <= 0.3): esprit={\"v\":0,\"hp\":1} 0.24 [0, 0.5] @400 vs 0.88",
+  "fletcher kept: reads nothing on the vanilla carriers (every reading <= 0.3): fletcher=1 0.11 [0.03, 0.36] @200 vs 3.19",
+  "momentum kept: reads nothing on the vanilla carriers (every reading <= 0.3): momentum 0.22 [0.07, 0.73] @200 vs 1.5"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-23-1206.json"
+}

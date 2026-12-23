@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-19T03:07:59.903Z",
+ "savedAt": "2026-12-23T04:08:05.903Z",
  "constants": {
   "cap2SScale": 0.5,
   "missMultBy": {
@@ -2130,12 +2130,20 @@
    {
     "id": "prepare",
     "scale": "n",
-    "value": 2,
-    "theoretical": true,
+    "value": 0.48,
+    "theoretical": false,
     "ownerSet": false,
     "pricedAt": "2026-12-02 (package ENG1202)",
-    "measuredWhy": "estimate, not measured (4-round rule, until a bench)",
-    "note": "2026-12-02 (package ENG1202, PREPARE1; 4-round rule, estimate): Prepare N, On Play: one random ally still Waiting loses N Wait. Reduce Wait is 4 a round (measured, always on a waiting unit); On Play fires once (1.05); about half the plays find a waiting ally: 2.0 a point."
+    "note": "2026-12-02 (package ENG1202, PREPARE1; 4-round rule, estimate): Prepare N, On Play: one random ally still Waiting loses N Wait. Reduce Wait is 4 a round (measured, always on a waiting unit); On Play fires once (1.05); about half the plays find a waiting ally: 2.0 a point.",
+    "pow": 0.403,
+    "measuredS": 0.48,
+    "measuredConf": "high",
+    "measuredSE": 0.17,
+    "reprice1219Was": {
+     "value": 2,
+     "scale": "n"
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): prepare=1 0.48 [0.3, 1.27] @400 2026-12-19 vs 2; prepare=2 0.64 [0.41, 1.31] @1000 2026-12-19 vs 4"
    },
    {
     "id": "huge",
@@ -2160,8 +2168,8 @@
     "id": "tiny",
     "label": "Tiny",
     "scale": "fixed",
-    "value": 4.17,
-    "measuredS": 4.17,
+    "value": 2.59,
+    "measuredS": 2.59,
     "measuredConf": "high",
     "ownerSet": false,
     "pricedAt": "2026-12-13 (package PRICE2)",
@@ -2174,7 +2182,7 @@
      "pricedAt": "2026-12-12 (package BLOOM2)",
      "measuredHow": "2026-12-12 (BLOOM2): tools/pipeline/run.sh measure --skills tiny=1 (ad hoc item, on no card; the canon's vanilla carriers, bramble 15, global context, game fingerprint 4d9803cc3b76; the CPU puts its Tiny cards down besides its play): worth 2.4361 [1.6885, 3.0988] at 400 fights, converged. docs/balance/pipeline/measures.json key global|tiny=1."
     },
-    "measuredSE": 0.56,
+    "measuredSE": 0.35,
     "prevValue": 0.43,
     "appliedAt": "2026-12-13 (package PRICE2; owner 2026-12-06 11:43: measured skill prices apply without asking)",
     "price1Was": {
@@ -2192,7 +2200,12 @@
      "measuredConf": "high",
      "measuredSE": 0.29,
      "measuredHow": "2026-12-13 (PRICE2): tools/pipeline/run.sh measure --only tiny (global context, the canon's vanilla carriers, bramble 15, game fingerprint c926690edb43): worth 2.4867 [1.8539, 2.9976] at 400 fights, converged (stages 2.56 / 2.49); measures.json global|tiny. value = the price tool's least squares over the two global readings (this one and BLOOM2's tiny=1, 2.44 at 400 fights; run.sh price --dry, docs/balance/pipeline/price-2026-12-13-2249.json). PRICE1's home-map reading (Map 35, 0.43 [0.30, 1.52] at 2000 fights) stayed wide, and the carriers priced on it read strong at the budget floor (card power 300 games: Paper Wasp 89, Mayfly Dancer 93)"
-    }
+    },
+    "reprice1219Was": {
+     "value": 4.17,
+     "scale": "fixed"
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): tiny 2.66 [1.68, 3.05] @400 2026-12-19 vs 4.17; tiny=1 2.44 [1.69, 3.1] @400 2026-12-11 vs 1. Why it moved: PRICE2-2 b (12-13) priced Tiny 4.17 from its cost-0 reading (measuredHow, 4.171 on cards that cost 0 Lumber); BALROAD3 (12-14) made both Tiny cards cost 1 Lumber, where PRICE2-2 reads 2.5, so the cost-0 price no longer fits; the global reading (vanilla carriers) agrees"
    },
    {
     "id": "desperado",
@@ -2330,8 +2343,8 @@
    {
     "id": "fortify",
     "scale": "fixed",
-    "value": 9.06,
-    "theoretical": true,
+    "value": 11.19,
+    "theoretical": false,
     "ownerSet": false,
     "note": "2026-11-03 (package ENG22, owner SKILL-BUILD-1: \"Fortify (new skill) - {} would then be, to give {} to the bramble. E.g. Fortify - {Thorns 1, +1 Health}\"; theoretical, on no card): on play the bramble gets the braces for the fight. Priced at the owner's example from the matching bramble prices: Thorns 1 at Thorns' 2.83 a point (the bramble takes every unblocked swing, about as often as a front unit is hit), +1 Health at Rebuild bramble's 0.2 a point x On Spawn 1.05 = 0.21: 3.04. Per part, for other braces: Health / Shield 0.21 a point, Thorns 2.83, Regen 2.3 (Regen's, one wounded ally a round), Bolt 4.26 (Arrow's, a random enemy unit a round). The table prices the braces at this fixed value whatever they hold (tools/skill_costs.js reads no braces for it).",
     "eng27Note": "2026-11-06 (package ENG27, owner item 10: \"Fortify - (Armor 1)\"): + the Armor N part (the bramble takes N less a hit): 2.83 a point, as Thorns on the bramble (every unblocked swing reaches it).",
@@ -2339,7 +2352,15 @@
      "scale": "fixed",
      "value": 3.04
     },
-    "skmprice": "2026-11-22 (package SKMPRICE, SKM4-1 b): fortify={\"armor\":1} 9.06 [8.41, 10.18] (1000 fights, price on the carriers 3.04)"
+    "skmprice": "2026-11-22 (package SKMPRICE, SKM4-1 b): fortify={\"armor\":1} 9.06 [8.41, 10.18] (1000 fights, price on the carriers 3.04)",
+    "measuredS": 11.19,
+    "measuredConf": "high",
+    "measuredSE": 0.86,
+    "reprice1219Was": {
+     "value": 9.06,
+     "scale": "fixed"
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): fortify={\"armor\":1} 11.19 [9.74, 13.11] @200 2026-12-19 vs 9.06"
    },
    {
     "id": "rageAt",
@@ -2352,10 +2373,18 @@
    {
     "id": "hype",
     "scale": "n",
-    "value": 2.25,
-    "theoretical": true,
+    "value": 3.01,
+    "theoretical": false,
     "ownerSet": false,
-    "note": "2026-11-06 (package ENG27, owner item 22: \"Hype N: N allies take their action again, right after\"): on play the N strongest Ready allies act at once: one extra swing of a typical 3-Attack ally = 3 damage once, 3/4 of +1 Attack held 4 rounds, x attackWeight 3 = 2.25 a point. On the Crimson Wing Drumcaller (Hype 1)."
+    "note": "2026-11-06 (package ENG27, owner item 22: \"Hype N: N allies take their action again, right after\"): on play the N strongest Ready allies act at once: one extra swing of a typical 3-Attack ally = 3 damage once, 3/4 of +1 Attack held 4 rounds, x attackWeight 3 = 2.25 a point. On the Crimson Wing Drumcaller (Hype 1).",
+    "measuredS": 3.01,
+    "measuredConf": "high",
+    "measuredSE": 0.33,
+    "reprice1219Was": {
+     "value": 2.25,
+     "scale": "n"
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): hype=2 6.02 [4.84, 7.42] @200 2026-12-19 vs 4.5"
    },
    {
     "id": "grantSkill",
@@ -8112,10 +8141,10 @@
    {
     "id": "sturdy",
     "scale": "half",
-    "value": 2.81,
-    "measuredS": 2.81,
+    "value": 3.41,
+    "measuredS": 3.41,
     "measuredConf": "high",
-    "measuredSE": 0.19,
+    "measuredSE": 0.3,
     "prevValue": 8,
     "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
     "recost1Was": {
@@ -8134,7 +8163,12 @@
      "measuredConf": "high",
      "measuredSE": 0.31,
      "measuredHow": "2026-10-30 (RECOST1): node tools/bench/bench.js skill sturdy --games 200 --carriers 4 (global context, 6 copies, Level 1): worth +0.69 +/- 0.61 budget points against a price of +8.00 on pangolin-roller, grovebearer-dragon-turtle (net -7.31, z -23.64); value = worth / mean(1 + floor(N/2)); docs/balance/bench-skills-2026-10-30-remeasure.json"
-    }
+    },
+    "reprice1219Was": {
+     "value": 2.81,
+     "scale": "half"
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): sturdy 3.41 [2.9, 4.09] @200 2026-12-19 vs 2.81"
    },
    {
     "id": "sunshy",
@@ -8347,11 +8381,11 @@
    {
     "id": "thorns",
     "scale": "n",
-    "value": 2.7,
-    "pow": 0.838,
-    "measuredS": 2.7,
+    "value": 2.78,
+    "pow": 0.879,
+    "measuredS": 2.78,
     "measuredConf": "high",
-    "measuredSE": 0.22,
+    "measuredSE": 0.07,
     "prevValue": 1,
     "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
     "note": "re-measured 2026-10-19 (BF3) after package TS, 5 runs, 177k games: S per point 2.5-7.2, median 3.23; the head-to-head saturates (the Thorns side wins 96-100%), so 3.23 is a floor, not a ceiling; 2026-10-23 (BF11, owner 11:11: \"Thorn 1 is roughly worse than Attack +1. So it must be less than 2\"): 1.25 a point, the robust test's measure (Thorns 2 worth 2.48)",
@@ -8377,7 +8411,13 @@
      "scale": "n",
      "pow": 0.658
     },
-    "price6": "2026-12-15 (package PRICE6, the stale-measure pass: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json): thorns=1 2.7 [2.5, 2.92] @1000 vs 2.48; thorns=2 4.82 [4.59, 5.09] @1000 vs 4.09; v x N^pow through 2 N (first read: thorns=1 2.48 [1.76, 2.92] @200 vs 3.22; thorns=2 4.09 [3.34, 4.85] @200 vs 5.08; v x N^pow through 2 N)"
+    "price6": "2026-12-15 (package PRICE6, the stale-measure pass: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json): thorns=1 2.7 [2.5, 2.92] @1000 vs 2.48; thorns=2 4.82 [4.59, 5.09] @1000 vs 4.09; v x N^pow through 2 N (first read: thorns=1 2.48 [1.76, 2.92] @200 vs 3.22; thorns=2 4.09 [3.34, 4.85] @200 vs 5.08; v x N^pow through 2 N)",
+    "reprice1219Was": {
+     "value": 2.7,
+     "scale": "n",
+     "pow": 0.838
+    },
+    "reprice1219": "2026-12-19 (package REPRICE1219, re-measured on the batch after DEATH0 / POWDER2 / FIELDKINDS2: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json; set by run.sh price, its other entries put back): thorns=1 2.78 [2.65, 2.95] @1000 2026-12-19 vs 2.7; thorns=2 5.17 [4.92, 5.41] @1000 2026-12-19 vs 4.83; thorns=3 6.91 [6.51, 7.88] @1000 2026-11-21 vs 6.63"
    },
    {
     "id": "tide",

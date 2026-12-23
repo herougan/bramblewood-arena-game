@@ -1,18 +1,30 @@
 'use strict';
-// SPEED1 (2026-10-31): the `price` step. Writes the measured prices into canonical/skill-costs.json (tools/skill2_apply_2026_10_31.js prices)
-// and, when told to, the budget constants (tools/pipeline/constants.js).
-//   run.sh price [--dry] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13] [--include-map] [--map-keys-file F]
-// Measures read: docs/balance/skill2-measures-2026-10-31.json (SKILL2) with docs/balance/pipeline/measures.json (global context) laid over it,
-// per plan key, the newer one winning. Home-map measures (--map N) are recorded only: a skill that needs a map is raised to its reading, never
-// lowered (the CONDITIONAL rule of the price tool), and that reading is for the owner (SKILL2-4), unless --include-map.
-// 2026-12-13 (PRICE1, SKMAP1-3 c): --map-keys-file F, a JSON list of store keys ('map5|flying' ...): only those home-map readings priced, laid over the global ones.
-// The table before is kept in docs/balance/pipeline/state/skill-costs.before-price.json with the budget constants at that time, so `refit`
-// can tell which cards the new prices (or constants) pushed out. Half-miss skills (Flying, Evasive) are read from their measures and reported
-// as the multiplier they imply; they change only through --set-const (an owner call).
+// SPEED1 (2026-10-31): the `price` step. Writes measured prices into canonical/skill-costs.json and, when told to, the budget constants
+// (tools/pipeline/constants.js).
+// 2026-12-23 (PRICESTEP1, REPRICE1219): prices only the table entries a new reading names, from the table as it is now (PRICE6's interval rule,
+// tools/price6/plan_2026_12_15.js). It no longer re-derives every entry from its SKILL2-era base (skill2Was) through every reading back to 10-31,
+// so a run with no new reading changes nothing.
+//   run.sh price [--dry] [--since=ISO] [--keys-file=F] [--include-map] [--pkg=NAME] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13]
+// (the new flags take their value after '=': tools/pipeline/run.js lists the valued flags)
+// New readings (docs/balance/pipeline/measures.json, at config.json measure.bramble): the global ones measured at or after --since (default: the
+// start of the last price step that wrote, from its summary here); --keys-file F names them instead, a JSON list of store keys ('global|daunt=2',
+// 'map5|flying'; a bare key is global; --map-keys-file is the same flag, PRICE1); home-map readings by --since only with --include-map.
+// Each reading names the entry tools/skill_costs.js prices it with (a typed arrow's own kind such as waterBolt, Daunt (lasting)'s weaken, a
+// parameter such as espritHp, a shorthand, a trigger's pair on>do) and is read against its price on the canon's carriers on today's table.
+// An entry is kept when every reading holds that price inside its 95% interval; else its own part is re-scaled along its curve (k = Σ w W p / Σ w p²,
+// a `plus` skill held at its price), or set to v x N^pow when its readings span 2+ N and that halves the squared error. The price tool's rules
+// hold: canon anchors kept, a conditional skill never lowered, a price keeps its sign, a positive skill whose readings all sit at or under 0.3
+// (NOTHING) kept. Listed (flagged), not set: half-miss qualities (--set-const), context-priced resource makers, logic prices, readings priced by
+// two parts, a saturated ruler, own-field triggers. A written entry keeps its line, its numbers before (priceWas) and the readings (priced,
+// labelled with the date and --pkg). The table before is kept in docs/balance/pipeline/state/skill-costs.before-price.json for `refit`.
 const fs = require('fs'), path = require('path');
 const P = require('./lib.js'), K = require('./constants.js');
-const TABLE = path.join(P.ROOT, 'canonical', 'skill-costs.json');
-const BEFORE = path.join(P.STATE, 'skill-costs.before-price.json'), MERGED = path.join(P.STATE, 'merged-measures.json'), PLAN = path.join(P.STATE, 'price-plan.json');
+const TABLE = process.env.PRICE_TABLE || path.join(P.ROOT, 'canonical', 'skill-costs.json'); // PRICE_TABLE: a test's own copy (PRICESTEP1)
+const BEFORE = path.join(P.STATE, 'skill-costs.before-price.json'), PLAN = path.join(P.STATE, 'price-plan.json');
+const SKA = path.join(P.ROOT, 'tools', 'skill2_apply_2026_10_31.js'), NOTHING = 0.3;
+const CONTEXT = ['delivery', 'deliveryRes', 'deliveryEvery', 'stockpile', 'pearl', 'plunderRes', 'tribeDelivery', 'forestry' /* RESBENCH3 (REPRICE1219) */];
+const r3 = v => Math.round(v * 1000) / 1000, rv = v => Math.abs(v) < 0.1 ? Math.round(v * 10000) / 10000 : P.r2(v); // BAL15: a small power-curve value keeps 4 decimals
+const numN = n => typeof n === 'number' ? n : n && typeof n === 'object' && typeof n.v === 'number' ? n.v : 1;
 
 function diffTables(a, b) {
   const out = [], by = t => { const o = {}; t.skills.forEach(e => { o[e.id] = e; }); return o; }, A = by(a), B = by(b);
@@ -35,43 +47,109 @@ function halfMissReadings(R, table, now) {
     out[id] = { measured: P.r2(1 + W / stat), lo: P.r2(1 + (r.test.worthRuler.lo - z) / stat), hi: P.r2(1 + (r.test.worthRuler.hi - z) / stat), now: mNow, statBase: P.r2(stat), worth: W, from: r.ctx ? 'pipeline measures' : 'SKILL2 measures', fingerprint: r.fingerprint }; });
   return out;
 }
+// the start of the last price step that wrote (its summary in the pipeline folder): readings since then are new
+function lastWrite() { let t = null;
+  fs.readdirSync(P.OUTDIR).filter(f => /^price-\d{4}-\d\d-\d\d-\d{4}\.json$/.test(f)).forEach(f => { const s = P.readJson(path.join(P.OUTDIR, f), null);
+    if (s && s.status === 'ok' && !(s.args || []).includes('--dry') && (!t || s.started > t)) t = s.started; });
+  return t;
+}
+// a reading's price on the canon's carriers on today's table, as the measure took it (tools/skill_canon_2026_10_31.js run: the carriers' mean
+// budget x1 with the skill less without; Esprit's Kin part reads 0 on a carrier with no Type)
+let GM = null; const CTX = {};
+function carrierPrice(r) {
+  const L = require('../bench/lib.js'), C = require('../skill_canon_2026_10_31.js'); GM = GM || L.O.loadGame(L.ROOT);
+  const ck = r.ctx + '|' + r.bramble; if (!CTX[ck]) { const X = L.contextOf(GM, L.csOf(Object.assign(L.defaults(), { bramble: r.bramble, map: r.ctx === 'global' ? null : r.ctx.slice(3) }))); CTX[ck] = { X, cs: C.carriersOf(GM, X) }; }
+  const { X, cs } = CTX[ck], add = Object.assign({}, r.test.effects), trig = add.triggers, v = { }; delete add.triggers; // the canon tool's variantFor
+  if (add.dmgType) { v.dmg = add.dmgType; delete add.dmgType; } if (Object.keys(add).length) v.add = add; if (Array.isArray(trig) && trig.length) v.addTrig = trig;
+  const x1 = c => L.budgetOf(L.printedDef(GM, Object.assign({ base: c }, v)), X.level).x1 - L.budgetOf(L.printedDef(GM, { base: c }), X.level).x1;
+  return cs.length ? cs.reduce((t, c) => t + x1(c), 0) / cs.length : 0;
+}
+// the plan: one row per table entry the readings name
+function planOf(table, readings, priceOf) {
+  const T = require('../skill_costs.js').make(table), BB = require('../../bramblewood-budget.js'), A = require(SKA);
+  const CONDITIONAL = new Function('return ' + /const CONDITIONAL = (\{[\s\S]*?\});/.exec(fs.readFileSync(SKA, 'utf8'))[1])(); // the price tool's list, not exported
+  const SK = {}, groups = {}, HALF = (table.halfMiss || []).concat(['speed']); table.skills.forEach(e => { SK[e.id] = e; });
+  readings.forEach(r => { const eff = r.test.effects || {}, w = r.test.worthRuler, c = T.cardS(eff, { attack: 3, health: 8 });
+    const pt = { key: r.ctx + '|' + r.key, n: numN(r.n), W: w.m, lo: w.lo, hi: w.hi, p: priceOf(r), S: c.S, w: r.nCards || 1, fights: r.fights }; let id, kind = 'skill';
+    if (eff.triggers) { const t = eff.triggers[0]; id = t.on + '>' + ((table.aliases || {})[t.do] || t.do); pt.own = c.S;
+      kind = A.ownFieldOf(r) ? 'ownField' : BB.lumberGainS && BB.lumberGainS(1, t) != null ? 'lumberGain' : 'pair'; }
+    else { const parts = c.parts.filter(x => ['skill', 'shorthand', 'context'].includes(x[0])), main = parts.slice().sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]))[0], e = main && SK[main[1]];
+      id = main ? main[1] : Object.keys(eff)[0]; if (main && main[0] === 'shorthand') kind = 'shorthand';
+      if (parts.filter(x => x[2]).length > 1) pt.mixed = parts.map(x => x[1] + ' ' + x[2]).join(' + ');
+      pt.own = main ? main[2] - (e && e.plus && r.n !== true && pt.n > 0 ? T.skillCost(e.plus, pt.n) || 0 : 0) : 0; } // its own part: a `plus` skill (Water Bolt's Arrow) keeps its price
+    pt.cf = pt.S ? pt.p / pt.S : 0; pt.target = pt.cf ? pt.W / pt.cf - (pt.S - pt.own) : null; // the reading in table points, less what the entry does not price
+    (groups[kind + ':' + id] = groups[kind + ':' + id] || { id, kind, pts: [] }).pts.push(pt); });
+  return Object.values(groups).sort((a, b) => a.id < b.id ? -1 : 1).map(g => {
+    const pts = g.pts, e0 = SK[g.id], use = pts.filter(p => p.own && p.target != null), num = use.reduce((t, p) => t + p.w * p.target * p.own, 0), den = use.reduce((t, p) => t + p.w * p.own * p.own, 0), k = den ? num / den : 1;
+    const row = { id: g.id, kind: g.kind, k: r3(k), pts: pts.map(p => `${p.key.replace(/^global\|/, '')} ${P.r2(p.W)} [${P.r2(p.lo)}, ${P.r2(p.hi)}] @${p.fights} vs ${P.r2(p.p)}${p.mixed ? ' (' + p.mixed + ')' : ''}`) }, is = v => { row.verdict = v; return row; };
+    const cond = CONDITIONAL[g.id] || CONDITIONAL[g.id.split('>')[0]];
+    if (!pts.some(p => p.p < p.lo || p.p > p.hi)) return is('kept: every price inside its interval');
+    if (HALF.includes(g.id)) return is('listed: a half-miss quality (a budget constant: --set-const)');
+    if (g.kind === 'lumberGain' || CONTEXT.includes(g.id)) return is('listed: context-priced (a resource maker; RESBENCH / lumberGainS)');
+    if (g.kind === 'ownField') return is('listed: an own-field trigger reading (BAL15): its action entry by hand');
+    if (e0 && e0.logic) return is(`listed: a logic price (${e0.logic}), measured for the record`);
+    if (pts.some(p => p.mixed)) return is('listed: priced by more than one part');
+    if (pts.some(p => !(p.hi > p.lo))) return is('listed: no interval (the ruler saturates)');
+    if (!den || use.length < pts.length) return is('kept: priced 0 on the carriers (not a multiple of a reading)');
+    if (e0 && e0.canon) return is('kept: a canon anchor (sets the ruler)');
+    if (cond && k < 1) return is(`kept: conditional (${cond}), a low reading is not applied`);
+    if (pts.every(p => p.W <= NOTHING) && k < 1 && !(e0 && e0.value < 0)) return is('kept: reads nothing on the vanilla carriers (every reading <= 0.3)');
+    if (g.kind === 'pair' || g.kind === 'shorthand') { const sec = g.kind === 'pair' ? table.pairs || {} : table.shorthands, old = +((sec[g.id] || {}).mult || 1);
+      row.set = { [g.kind]: g.id, old, mult: P.r2(old * k) }; return is(row.set.mult === old ? 'kept: the same after rounding' : 'set'); }
+    if (!e0) return is('listed: no table entry');
+    const e = { value: rv(e0.value * k), scale: e0.scale, pow: e0.pow }, q = use.filter(p => p.target > 0 && p.n > 0);
+    if (new Set(q.map(p => p.n)).size >= 2 && e0.scale !== 'fixed') { // two or more N: a power curve when it halves the squared error of the re-scaled one
+      const X = q.map(p => Math.log(p.n)), Y = q.map(p => Math.log(p.target)), Wt = q.map(p => p.w), sw = Wt.reduce((a, b) => a + b, 0), mx = X.reduce((t, x, i) => t + Wt[i] * x, 0) / sw, my = Y.reduce((t, y, i) => t + Wt[i] * y, 0) / sw;
+      const sxx = X.reduce((t, x, i) => t + Wt[i] * (x - mx) ** 2, 0), sxy = X.reduce((t, x, i) => t + Wt[i] * (x - mx) * (Y[i] - my), 0), pw = sxx ? sxy / sxx : 1, v = Math.exp(my - pw * mx), sse = f => use.reduce((t, p) => t + p.w * (p.target - f(p)) ** 2, 0);
+      if (sse(p => v * Math.pow(Math.max(1, p.n), pw)) < 0.5 * sse(p => k * p.own)) { e.scale = 'n'; e.value = rv(v); e.pow = r3(pw); row.why = 'v x N^pow through ' + q.length + ' N'; } }
+    if (e0.value * e.value < 0) return is('kept: a price keeps its sign (a drawback stays <= 0)');
+    if (e.value === e0.value && e.pow === e0.pow && e.scale === e0.scale) return is('kept: the same after rounding');
+    const m = use.find(p => p.n === 1) || use[0], se = P.r2((m.hi - m.lo) / 3.92); // PRICE6 (TESTFIX1215B): the confidence of the N 1 reading, tools/skill_worth.js's levels
+    row.conf = { measuredConf: se <= Math.max(0.6, Math.abs(m.W) * 0.25) ? 'high' : se <= Math.max(1.5, Math.abs(m.W) * 0.5) ? 'medium' : 'low', measuredSE: se };
+    row.set = { skill: g.id, old: { value: e0.value, scale: e0.scale, pow: e0.pow }, new: e }; return is('set'); });
+}
+// the set rows into the table text: a skill's line (tools/skill2_apply_2026_10_31.js writeSkills), the one-line pairs and shorthands
+function write(text, rows, label) {
+  const t = JSON.parse(text), SK = {}, out = {}; t.skills.forEach(e => { SK[e.id] = e; });
+  rows.filter(r => r.set.skill).forEach(r => { const e0 = SK[r.id], e = Object.assign({}, e0, r.conf), n = r.set.new;
+    e.priceWas = { value: e0.value, scale: e0.scale }; if (e0.pow != null) e.priceWas.pow = e0.pow;
+    e.value = n.value; e.scale = n.scale; if (n.pow != null) e.pow = n.pow; else delete e.pow; e.measuredS = n.value; delete e.measuredWhy; if (e.theoretical) e.theoretical = false;
+    e.priced = `${label}: ${r.pts.join('; ')}${r.why ? '; ' + r.why : ''}`; out[r.id] = e; });
+  if (Object.keys(out).length) text = require(SKA).writeSkills(text, out);
+  const lines = text.split('\n');
+  [['pairs', 'pair'], ['shorthands', 'shorthand']].forEach(([sec, key]) => { const rs = rows.filter(r => r.set[key]); if (!rs.length) return;
+    const li = lines.findIndex(l => l.startsWith(` "${sec}": `)); if (li < 0) throw new Error(`no "${sec}" line in the table`);
+    const obj = JSON.parse(lines[li].slice(sec.length + 5).replace(/,$/, ''));
+    rs.forEach(r => { const o = obj[r.id] = obj[r.id] || {}; o.priceWas = { mult: r.set.old }; o.mult = r.set.mult; o.priced = `${label}: ${r.pts.join('; ')}`; });
+    lines[li] = ` "${sec}": ${JSON.stringify(obj)}${lines[li].endsWith(',') ? ',' : ''}`; });
+  text = lines.join('\n'); JSON.parse(text); return text;
+}
 
 async function step(args, S) {
-  const SM = require('../skill2_measure_2026_10_31.js'), t = P.readJson(TABLE);
-  const skill2 = P.readJson(SM.OUT, { results: {} }).results, mine = P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results, R = JSON.parse(JSON.stringify(skill2));
-  let overlay = 0, mapOnly = 0; const homeKeys = new Set(args['map-keys-file'] ? JSON.parse(fs.readFileSync(String(args['map-keys-file']), 'utf8')) : []), useMap = k => !!args['include-map'] || homeKeys.has(k);
-  Object.keys(mine).forEach(k => { const [ctx, key] = [k.slice(0, k.indexOf('|')), k.slice(k.indexOf('|') + 1)];
-    if (ctx !== 'global' && !useMap(k)) { mapOnly++; return; } R[key] = mine[k]; overlay++; });
-  P.writeJson(MERGED, { _about: 'SPEED1 price step: SKILL2 measures with the pipeline measures laid over them', results: R });
-  process.env.SKILL2_MEAS = MERGED; process.env.SKILL2_PRICES_OUT = PLAN; const A = require('../skill2_apply_2026_10_31.js'); // its MEAS is read when it loads
-  const consts = K.read(), want = K.parse(args['set-const']);
-  P.writeJson(BEFORE, { savedAt: new Date().toISOString(), constants: { cap2SScale: consts.cap2SScale, missMultBy: { flying: consts.flying, evasive: consts.evasive, shadow: consts.shadow } }, table: t });
-  S.inputs = { measures: path.relative(P.ROOT, MERGED), skill2Items: Object.keys(skill2).length, pipelineItems: overlay, mapRecordedOnly: mapOnly, constantsBefore: consts, setConst: want, dry: !!args.dry };
-  // the price tool: its console is the plan; keep it out of the 20-line summary
-  const log = console.log; const lines = []; console.log = (...a) => lines.push(a.join(' '));
-  let plan; try { plan = A.prices.call(null, { dry: !!args.dry }) || P.readJson(PLAN); } finally { console.log = log; }
-  if (!plan) plan = P.readJson(PLAN);
-  // only skills with a measure in the pipeline's own store are priced here: the price tool re-fits a canon curve through its own rounded point, so
-  // a re-run drifts in the third digit on entries nobody measured; those, the shorthands and the trigger pairs go back unless a new measure names them
-  if (!args.dry) {
-    const mine = new Set(Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).filter(k => useMap(k) || k.startsWith('global|')).map(k => (P.readJson(path.join(P.OUTDIR, 'measures.json')).results[k] || {}).id)), trig = Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).some(k => /\|T:/.test(k));
-    // 2026-11-03 (package BAL15): a trigger measure that prices its own field (Grant Shield's allies ...) names that entry (grantShield.allies)
-    Object.values(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).forEach(r => { const o = A.ownFieldOf && A.ownFieldOf(r); if (o && (useMap(r.ctx + '|' + r.key) || r.ctx === 'global')) mine.add(o.id); });
-    const text = fs.readFileSync(TABLE, 'utf8'), cur = JSON.parse(text), back = {}; const bySkill = {}; t.skills.forEach(e => { bySkill[e.id] = e; });
-    cur.skills.forEach(e => { if (!mine.has(e.id) && JSON.stringify(e) !== JSON.stringify(bySkill[e.id])) back[e.id] = bySkill[e.id]; });
-    let out = Object.keys(back).length ? A.writeSkills(text, back) : text; const lines = out.split('\n');
-    if (!trig) { const si = lines.findIndex(l => /^ "shorthands": /.test(l)), pi = lines.findIndex(l => /^ "pairs": /.test(l)); if (si >= 0) lines[si] = ' "shorthands": ' + JSON.stringify(t.shorthands) + ','; if (pi >= 0) { if (t.pairs) lines[pi] = ' "pairs": ' + JSON.stringify(t.pairs) + ','; else lines.splice(pi, 1); } }
-    out = lines.join('\n'); JSON.parse(out); if (out !== text) fs.writeFileSync(TABLE, out);
-    if (Object.keys(back).length) S.notes.push(`left as they were (no new measure): ${Object.keys(back).join(', ')}`);
-  }
-  const after = P.readJson(TABLE), changed = diffTables(t, after);
-  S.changed.push(...changed);
-  const kinds = {}; (plan.rows || []).forEach(r => { kinds[r.kind] = (kinds[r.kind] || 0) + 1; });
-  S.counts = { 'skills set': kinds.set || 0, 'kept': kinds.kept || 0, 'canon (curve kept)': kinds.canon || 0, 'table entries changed': changed.length, 'trigger pairs': (plan.pairs || []).length };
-  S.files.push(path.relative(P.ROOT, PLAN), path.relative(P.ROOT, MERGED));
-  // recorded only: the measured points of canon curves (Armor 4, 5) and the half-miss readings
-  const rec = (plan.rows || []).filter(r => r.kind === 'canon').map(r => r.note).filter(Boolean);
-  rec.slice(0, 6).forEach(n => S.notes.push('record: ' + n));
+  const text = fs.readFileSync(TABLE, 'utf8'), t = JSON.parse(text), store = P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results;
+  ['since', 'keys-file', 'map-keys-file', 'pkg'].forEach(f => { if (args[f] === true) throw new Error(`--${f} needs a value: --${f}=...`); });
+  const bramble = P.CONFIG.measure.bramble || 30, named = args['keys-file'] || args['map-keys-file'], day = P.stamp().slice(0, 10), pkg = args.pkg ? String(args.pkg) : 'pipeline price step';
+  const keys = named ? JSON.parse(fs.readFileSync(String(named), 'utf8')).map(k => /^(global|map\d+)\|/.test(k) ? k : 'global|' + k) : null;
+  const since = args.since ? String(args.since) : keys ? null : lastWrite(), ok = r => r && r.test && r.test.worthRuler && r.test.worthRuler.m != null && (r.bramble || 30) === bramble;
+  const fresh = keys ? keys.filter(k => ok(store[k])).map(k => store[k])
+    : since ? Object.values(store).filter(r => ok(r) && (r.ctx === 'global' || (args['include-map'] && /^map\d+$/.test(r.ctx))) && (r.measuredAt || '') >= since) : [];
+  if (keys) keys.filter(k => !ok(store[k])).forEach(k => S.flagged.push({ id: k, why: `no reading at bramble ${bramble} in the store` }));
+  if (!keys && !since) S.notes.push('no earlier price step wrote: name the readings (--since ISO or --keys-file F)');
+  const rows = fresh.length ? planOf(t, fresh, carrierPrice) : [], set = rows.filter(r => r.verdict === 'set');
+  P.writeJson(PLAN, { _about: 'PRICESTEP1 price step: one row per table entry the new readings name (tools/pipeline/price.js)', since, keys, rows });
+  const out = set.length ? write(text, set, `${day} (${pkg}, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble ${bramble})`) : text;
+  const consts = K.read(), want = K.parse(args['set-const']), before = () => P.writeJson(BEFORE, { savedAt: new Date().toISOString(), constants: { cap2SScale: consts.cap2SScale, missMultBy: { flying: consts.flying, evasive: consts.evasive, shadow: consts.shadow } }, table: t });
+  if (!args.dry && out !== text) { before(); fs.writeFileSync(TABLE, out); }
+  const changed = diffTables(t, JSON.parse(out)); S.changed.push(...changed);
+  if (args.dry && changed.length) S.notes.push('dry: the changes above are not written');
+  S.inputs = { table: path.relative(P.ROOT, TABLE), since, keys, newReadings: fresh.map(r => r.ctx + '|' + r.key), bramble, pkg, constantsBefore: consts, setConst: want, dry: !!args.dry };
+  const n = v => rows.filter(r => r.verdict.startsWith(v)).length;
+  S.counts = { 'new readings': fresh.length, 'entries named': rows.length, set: set.length, kept: n('kept'), listed: n('listed'), 'table entries changed': changed.length };
+  rows.filter(r => r.verdict.startsWith('listed')).forEach(r => S.flagged.push({ id: `${r.kind} ${r.id}`, why: `${r.verdict.slice(8)}: ${r.pts.join('; ')}` }));
+  rows.filter(r => r.verdict.startsWith('kept') && !/inside/.test(r.verdict)).forEach(r => S.notes.push(`${r.id} ${r.verdict}: ${r.pts.join('; ')}`));
+  S.files.push(path.relative(P.ROOT, PLAN));
+  // the half-miss readings among the new ones: the multiplier they imply (an owner call: --set-const)
+  const R = {}; fresh.filter(r => r.ctx === 'global').forEach(r => { R[r.key] = r; });
   const hm = halfMissReadings(R, t, { flying: consts.flying, evasive: consts.evasive, shadow: consts.shadow }); S.inputs.halfMiss = hm;
   Object.keys(hm).forEach(id => { const h = hm[id]; if (Math.abs(h.measured - h.now) > 0.02 && !want[id]) S.flagged.push({ id: id + ' multiplier', why: `measures imply x${h.measured} [${h.lo}, ${h.hi}] on stat terms of ${h.statBase}, the budget has x${h.now} (an owner call: --set-const ${id}=${h.measured})` }); });
   // the constants: only those named, by value, with the measure that backs them
@@ -79,11 +157,11 @@ async function step(args, S) {
     if (args.dry) S.notes.push('dry: constants not written (' + Object.keys(want).join(', ') + ')');
     else {
       Object.keys(want).forEach(k => { if (hm[k] && Math.abs(hm[k].measured - want[k]) > 0.03) S.flagged.push({ id: k + ' multiplier', why: `set to x${want[k]} but the measure reads x${hm[k].measured} [${hm[k].lo}, ${hm[k].hi}]` }); });
-      const why = { cap2SScale: 'owner SKILL2-1', miss: 'owner SKILL2-2, the measured value (docs/balance/skill2-measures-2026-10-31.json)' };
-      const done = K.apply(want, why, '2026-10-31'); S.changed.push(...done); S.counts['constants set'] = done.length;
+      if (out === text) before();
+      const done = K.apply(want, { cap2SScale: pkg, miss: pkg + ', the measured value (docs/balance/pipeline/measures.json)' }, day); S.changed.push(...done); S.counts['constants set'] = done.length;
       S.inputs.constantsAfter = K.read();
     }
   }
   S.files.push(path.relative(P.ROOT, TABLE));
 }
-module.exports = { step, BEFORE, diffTables, halfMissReadings };
+module.exports = { step, BEFORE, diffTables, halfMissReadings, planOf };
