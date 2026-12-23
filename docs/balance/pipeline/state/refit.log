@@ -1,3 +1,4 @@
-cards measured: 798 in play, 192 out of play; pushed out by the new prices: 0 in play, 0 out of play; outside before (left): 126
-changes: 0 in play (0 trims, 0 lifts, 0 named), 0 out of play; held 0
+cards measured: 798 in play, 192 out of play; pushed out by the new prices: 0 in play, 1 out of play; outside before (left): 125
+changes: 0 in play (0 trims, 0 lifts, 0 named), 1 out of play; held 0
+  out trim   feral-tuskboar               rare          3/9 -> 1/8    use 0.99 -> 1.28 -> 0.97  S 3.99 -> 10.53
 wrote docs/balance/pipeline/state/refit-plan.json
