@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-23T09:42:01.474Z",
+ "savedAt": "2026-12-23T16:19:22.688Z",
  "constants": {
   "cap2SScale": 0.5,
   "missMultBy": {
@@ -1595,6 +1595,20 @@
     },
     "mult": 1.84,
     "budget3": "2026-12-03 (package BUDGET3, owner 12-03 00:56 \"Budget pass now\"): decision RES1-2 a (On Attacked: gain 1 Lumber = 3.5): On Attacked 1.9 x Gain 1 x 1.84 = 3.5; RESBENCH1/2 read 3.2-4.2 on its home maps. Was 1.9."
+   },
+   "onAttacked>buff": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 2.64,
+    "priced": "2026-12-23 (SKMEASURE1, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 2.5 [1.67, 2.9] @700 vs 0.95"
+   },
+   "onDeath>drawCard": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 0.63,
+    "priced": "2026-12-23 (SKMEASURE1, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1} 2.05 [1.15, 2.51] @1000 vs 3.28"
    }
   },
   "numRange": {
@@ -2833,13 +2847,13 @@
    {
     "id": "ambush",
     "scale": "n",
-    "value": 0.59,
+    "value": 0.3,
     "pow": 1.268,
-    "measuredS": 1.44,
+    "measuredS": 0.3,
     "measuredConf": "high",
-    "measuredSE": 0.13,
+    "measuredSE": 0.1,
     "prevValue": 2,
-    "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
+    "appliedAt": "2026-12-23 (SKMEASURE1, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
     "noteEN7": "2026-10-24 (package EN7, owner 13:12 #5): a unit's Poison / Bleed (Rabid, Greater Poison) now ride on its Ambush strike too; a card with both pays 0.3 x their price on top (bramblewood-budget.js EN7_EXTRA_HIT, tools/skill_costs.js cardS: one more landing early in a 4-round life of about 3 landed swings). This skill's own price is unchanged.",
     "recost1Was": {
      "prevValue": 1,
@@ -2863,7 +2877,13 @@
      "scale": "n",
      "value": 1.44,
      "pow": 0.637
-    }
+    },
+    "priceWas": {
+     "value": 0.59,
+     "scale": "n",
+     "pow": 1.268
+    },
+    "priced": "2026-12-23 (SKMEASURE1, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): ambush=1 0.3 [0.17, 0.57] @400 vs 0.59"
    },
    {
     "id": "amore",

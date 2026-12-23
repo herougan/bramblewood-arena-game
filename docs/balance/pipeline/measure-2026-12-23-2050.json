@@ -1,0 +1,64 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-23T12:50:26.195Z",
+ "finished": "2026-12-23T13:00:24.752Z",
+ "durationSec": 598.6,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure2/shard01-rest.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "603fb0ad9",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "blast={\"v\":1,\"type\":\"water\"}",
+   "bulldoze=2",
+   "gorge",
+   "wet",
+   "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+  ]
+ },
+ "counts": {
+  "items": 5,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 4
+ },
+ "changed": [
+  {
+   "id": "blast={\"v\":1,\"type\":\"water\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "4.1806 [3.4943, 4.8046] at 400 fights, price on carriers 3.89"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [
+  "4 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2050.json"
+}

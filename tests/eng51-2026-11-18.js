@@ -88,8 +88,10 @@ const boltOf = uid=> x=> x.type === 'bolt' && x.uid === uid;
   const K = require('../tools/skill_costs.js').make(J('canonical/skill-costs.json')), r = K.budget(af);
   ok(r.ok && !r.wellUnder, `Archerfish is within budget (S ${r.S}, x1 ${r.x1} of N ${r.N})`);
   const S = n=> K.budget({id:'x', attack:1, health:3, effects:{waterBolt:n}, rarity:'common', level:1}).S, A = n=> K.budget({id:'x', attack:1, health:3, effects:{arrow:n}, rarity:'common', level:1}).S;
-  ok(Math.abs(S(1) - (A(1) + 0.5)) < 0.02 && Math.abs(S(2) - (A(2) + 0.5)) < 0.02, `priced as Arrow N's shot + 0.5 for the Soak (Water Bolt 1 ${S(1)}, 2 ${S(2)}; Arrow ${A(1)}, ${A(2)})`);
-  const row = J('canonical/skill-costs.json').skills.find(x=> x.id === 'waterBolt');
+  // 2026-12-23 (SKMEASURE2): the Soak's part is the row's own price, not ENG51's 0.5 guess: PRICESTEP1 measured it (1.16, decision PRICESTEP1-1)
+  // and later measures may move it again, so the check reads the priced row
+  const row = J('canonical/skill-costs.json').skills.find(x=> x.id === 'waterBolt'), soak = row && row.value;
+  ok(soak > 0 && Math.abs(S(1) - (A(1) + soak)) < 0.02 && Math.abs(S(2) - (A(2) + soak)) < 0.02, `priced as Arrow N's shot + ${soak} for the Soak (Water Bolt 1 ${S(1)}, 2 ${S(2)}; Arrow ${A(1)}, ${A(2)})`);
   ok(row && row.kindOf === 'arrow.type=water,form=bolt' && row.plus === 'arrow' && /4-round rule/.test(row.note), 'its price row names the 4-round rule');
   const BB = require('../bramblewood-budget.js');
   ok(BB.BOLT_FAMILY.includes('waterBolt'), 'Water Bolt is in the bolt family (counts as one skill with the other bolts)');

@@ -1,0 +1,78 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T15:09:04.762Z",
+ "finished": "2026-12-23T15:10:29.436Z",
+ "durationSec": 84.7,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard08.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "ac9c64049",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "ambush",
+   "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "bloodlust",
+   "bola=2",
+   "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "coffee=2",
+   "earthquake=2",
+   "embolden={\"v\":2,\"when\":\"hit\"}",
+   "enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "excavate={\"v\":2,\"kind\":\"raise\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 2,
+  "reused": 8,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5534 [1.6512, 2.8437] at 400 fights, price on carriers 2.1"
+  },
+  {
+   "id": "excavate={\"v\":2,\"kind\":\"raise\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "8.3599 [7.4505, 9.455] at 400 fights, price on carriers 5"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "excavate={\"v\":2,\"kind\":\"raise\"}",
+   "why": "under-priced: worth 8.3599 against 5 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 8,
+  "played": 2
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2309.json"
+}

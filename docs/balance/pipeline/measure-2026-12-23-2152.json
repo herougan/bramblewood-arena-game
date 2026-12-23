@@ -1,0 +1,146 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T13:52:00.272Z",
+ "finished": "2026-12-23T14:00:16.851Z",
+ "durationSec": 496.6,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard05.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "b3575a437",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "pickpocket",
+   "quarrying=1",
+   "shield=2",
+   "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "trap=2",
+   "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "pickpocket",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0195 [-0.0467, 0.0841] at 400 fights, price on carriers 0.02"
+  },
+  {
+   "id": "quarrying=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0 [0, 0] at 400 fights, price on carriers 3.6"
+  },
+  {
+   "id": "shield=2",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5447 [1.7456, 2.8747] at 400 fights, price on carriers 1.6"
+  },
+  {
+   "id": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "field": "worth",
+   "old": "-",
+   "new": "10.6434 [9.7216, 11.6988] at 400 fights, price on carriers 12.36"
+  },
+  {
+   "id": "stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.0621 [4.3671, 5.4967] at 400 fights, price on carriers 0.68"
+  },
+  {
+   "id": "trap=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4969 [0.3298, 1.1982] at 400 fights, price on carriers 0.95"
+  },
+  {
+   "id": "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "3.2546 [2.9906, 3.958] at 400 fights, price on carriers 3.72"
+  },
+  {
+   "id": "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.94 [2.7279, 3.4769] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "1.0182 [0.4568, 2.0686] at 400 fights, price on carriers 0.8"
+  },
+  {
+   "id": "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.0195 [-0.0633, 0.02] at 400 fights, price on carriers 1"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "quarrying=1",
+   "why": "over-priced: worth 0 against 3.6 on the carriers"
+  },
+  {
+   "id": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "why": "over-priced: worth 10.6434 against 12.36 on the carriers"
+  },
+  {
+   "id": "stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "why": "under-priced: worth 5.0621 against 0.68 on the carriers"
+  },
+  {
+   "id": "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "why": "under-priced: worth 2.94 against 0 on the carriers"
+  },
+  {
+   "id": "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "interval still wide at 400 fights (se 0.41); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "why": "over-priced: worth -0.0195 against 1 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2152.json"
+}

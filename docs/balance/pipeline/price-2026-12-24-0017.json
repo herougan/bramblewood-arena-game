@@ -1,0 +1,29 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "fail",
+ "started": "2026-12-23T16:17:53.013Z",
+ "finished": "2026-12-23T16:17:53.024Z",
+ "durationSec": 0,
+ "args": [
+  "--dry",
+  "--keys-file=docs/balance/pipeline/state/skmeasure2/measured-keys.json",
+  "--pkg=SKMEASURE2"
+ ],
+ "head": "e09d76bc5",
+ "inputs": {},
+ "counts": {},
+ "changed": [],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "error: Identifier 'named' has already been declared"
+ ],
+ "files": [],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-24-0017.json"
+}

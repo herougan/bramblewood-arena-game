@@ -1,0 +1,80 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T13:03:30.089Z",
+ "finished": "2026-12-23T13:06:53.911Z",
+ "durationSec": 203.8,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure2/shard01-rest.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "53dc37242",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "blast={\"v\":1,\"type\":\"water\"}",
+   "bulldoze=2",
+   "gorge",
+   "wet",
+   "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+  ]
+ },
+ "counts": {
+  "items": 5,
+  "measured": 4,
+  "reused": 1,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "bulldoze=2",
+   "field": "worth",
+   "old": "-",
+   "new": "4.0814 [3.3197, 4.9105] at 400 fights, price on carriers 4.7"
+  },
+  {
+   "id": "gorge",
+   "field": "worth",
+   "old": "-",
+   "new": "3.9821 [3.0415, 4.9309] at 400 fights, price on carriers 3.99"
+  },
+  {
+   "id": "wet",
+   "field": "worth",
+   "old": "-",
+   "new": "0.039 [-0.0084, 0.1056] at 400 fights, price on carriers 0.06"
+  },
+  {
+   "id": "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "3.04 [2.8235, 3.6528] at 400 fights, price on carriers 3.5"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 1,
+  "played": 4
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2103.json"
+}

@@ -77,7 +77,10 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json'), SC = J('canonical/skill-costs.json'), sk = {}; SC.skills.forEach(s=> sk[s.id] = s);
   ok(D.delivery.wound === 'none' && D.delivery.crack === 'none' && D.delivery.unearth === 'none' && D.rides.wound === 'melee' && D.rides.crack === 'any', '4. delivery: riders (Wound melee, Crack any), Unearth (SKNEW2: was Excavate) no hit');
   ok(C.counters.wound && C.counters.wound.counters.some(x=> x.skill === 'cure') && C.counters.crack && C.counters.crack.counters.some(x=> x.skill === 'armor') && C.noCounter.includes('unearth'), '4. counters: Cure for Wound, Armor for Crack; Unearth none');
-  ok(['wound', 'crack', 'unearth'].every(k=> sk[k] && sk[k].theoretical && /estimate/.test(sk[k].measuredWhy || '')), '4. prices are flagged estimates (SKNEW2: Unearth carries the old Excavate estimate)');
+  // 2026-12-23 (SKMEASURE2): the price tool measured Unearth (excavate={v:2,kind:raise} 8.36 [7.45, 9.46] @400 vs 5): 2.5 -> 4.18 a card, no longer an
+  // estimate; it counts when its estimate (2.5) is its priceWas and the priced record names the tool
+  const measuredFrom = (e, was)=> !!(e && e.theoretical === false && e.priceWas && e.priceWas.value === was && /tools\/pipeline\/price\.js/.test(e.priced || ''));
+  ok(['wound', 'crack', 'unearth'].every(k=> sk[k] && ((sk[k].theoretical && /estimate/.test(sk[k].measuredWhy || '')) || (k === 'unearth' && measuredFrom(sk[k], 2.5)))), '4. prices are flagged estimates, or measured since (SKNEW2: Unearth carried the old Excavate estimate; SKMEASURE2 measured it)');
   const SCN = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(SC), S = fx=> SCN.budget(Object.assign({attack:2, health:10, cost:1, wait:1, rarity:'common'}, {effects: fx}), {level: 1});
   ok(!S({wound:2}).missing.length && !S({crack:2}).missing.length && !S({unearth:1}).missing.length, '4. the budget prices all three');
   ['wound', 'crack', 'excavate', 'unearth'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));

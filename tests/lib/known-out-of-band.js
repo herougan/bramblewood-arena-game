@@ -16,4 +16,8 @@ KNOWN.push('cave-pseudoscorpion');
 // 2026-12-19 (POWDER2-2): Map 10's two Paralysis Powder commons, held over from the road (Clouded Yellow 1/1 108% of N, Garden Tiger Moth 1/1 119%): their powder reaches
 // three enemies now; Wait 1 fitted the budget but put 10-4 / 10-5 / 10-7 out of band (GitHub road measure, seeds 7300 / 9100), 1/1 keeps Map 10 in band.
 KNOWN.push('clover-butterfly', 'garden-tiger-moth');
-module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
+// 2026-12-23 (SKMEASURE2, decision SKMEASURE2-1: re-price only, no card changes in the package): out of band under the measured prices (Petrify,
+// Ice Dart, Tsunami 1, Absolute Zero, On Round Start +Health; 2026-12-24 review re-run); card-pass reads the same list; for SKMEASURE3's refit (run.sh refit)
+const SKMEASURE2 = ['malachite-golem', 'snow-ermine', 'sperm-whale-elder', 'ice-fish', 'nightgrazer-tapir'];
+KNOWN.push(...SKMEASURE2.filter(id=> !KNOWN.includes(id)));
+module.exports = { KNOWN, SKMEASURE2, isKnown: id => KNOWN.includes(id) };

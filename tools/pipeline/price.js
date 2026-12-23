@@ -16,6 +16,9 @@
 // (NOTHING) kept. Listed (flagged), not set: half-miss qualities (--set-const), context-priced resource makers, logic prices, readings priced by
 // two parts, a saturated ruler, own-field triggers. A written entry keeps its line, its numbers before (priceWas) and the readings (priced,
 // labelled with the date and --pkg). The table before is kept in docs/balance/pipeline/state/skill-costs.before-price.json for `refit`.
+// 2026-12-24 (SKMEASURE2 review): the new readings choose the entries; each is fitted on all its readings in the store (same context, bramble), and a
+// move is written only when every one of them sits inside its interval at the new price (else listed). Wide readings (converged false), config.json
+// price.skipReadings and price.holdEntries are used for nothing / listed.
 const fs = require('fs'), path = require('path');
 const P = require('./lib.js'), K = require('./constants.js');
 const TABLE = process.env.PRICE_TABLE || path.join(P.ROOT, 'canonical', 'skill-costs.json'); // 2026-12-23 (PRICESTEP1): PRICE_TABLE, a test's own copy
@@ -65,25 +68,31 @@ function carrierPrice(r) {
   return cs.length ? cs.reduce((t, c) => t + x1(c), 0) / cs.length : 0;
 }
 // the plan: one row per table entry the readings name
-function planOf(table, readings, priceOf) {
+// 2026-12-24 (SKMEASURE2 review): opts.named (a Set of store keys): only the entries a named reading prices are looked at, but each is fitted on every
+// reading given for it (step passes the store's other bramble readings of the same context too), so an older reading is never left outside the new price;
+// opts.hold {entry id: why}: listed, never set. A set row is checked on the table it would write: every reading's price inside its interval, or refused.
+function planOf(table, readings, priceOf, opts = {}) {
   const T = require('../skill_costs.js').make(table), BB = require('../../bramblewood-budget.js'), A = require(SKA);
   const CONDITIONAL = new Function('return ' + /const CONDITIONAL = (\{[\s\S]*?\});/.exec(fs.readFileSync(SKA, 'utf8'))[1])(); // the price tool's list, not exported
-  const SK = {}, groups = {}, HALF = table.halfMiss || []; table.skills.forEach(e => { SK[e.id] = e; });
+  const SK = {}, groups = {}, HALF = table.halfMiss || [], hold = opts.hold || {}; table.skills.forEach(e => { SK[e.id] = e; });
   readings.forEach(r => { const eff = r.test.effects || {}, w = r.test.worthRuler, c = T.cardS(eff, { attack: 3, health: 8 });
-    const pt = { key: r.ctx + '|' + r.key, n: numN(r.n), W: w.m, lo: w.lo, hi: w.hi, p: priceOf(r), S: c.S, w: r.nCards || 1, fights: r.fights }; let id, kind = 'skill';
+    const pt = { key: r.ctx + '|' + r.key, n: numN(r.n), W: w.m, lo: w.lo, hi: w.hi, r, eff, S: c.S, w: r.nCards || 1, fights: r.fights }; let id, kind = 'skill';
     if (eff.triggers) { const t = eff.triggers[0]; id = t.on + '>' + ((table.aliases || {})[t.do] || t.do); pt.own = c.S;
       kind = A.ownFieldOf(r) ? 'ownField' : BB.lumberGainS && BB.lumberGainS(1, t) != null ? 'lumberGain' : 'pair'; }
     else { const parts = c.parts.filter(x => ['skill', 'shorthand', 'context'].includes(x[0])), main = parts.slice().sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]))[0], e = main && SK[main[1]];
       id = main ? main[1] : Object.keys(eff)[0]; if (main && main[0] === 'shorthand') kind = 'shorthand';
       if (parts.filter(x => x[2]).length > 1) pt.mixed = parts.map(x => x[1] + ' ' + x[2]).join(' + ');
       pt.own = main ? main[2] - (e && e.plus && r.n !== true && pt.n > 0 ? T.skillCost(e.plus, pt.n) || 0 : 0) : 0; } // its own part: a `plus` skill (Water Bolt's Arrow) keeps its price
-    pt.cf = pt.S ? pt.p / pt.S : 0; pt.target = pt.cf ? pt.W / pt.cf - (pt.S - pt.own) : null; // the reading in table points, less what the entry does not price
     (groups[kind + ':' + id] = groups[kind + ':' + id] || { id, kind, pts: [] }).pts.push(pt); });
-  return Object.values(groups).sort((a, b) => a.id < b.id ? -1 : 1).map(g => {
+  const look = Object.values(groups).filter(g => !opts.named || g.pts.some(p => opts.named.has(p.key)));
+  look.forEach(g => g.pts.forEach(pt => { pt.p = priceOf(pt.r); delete pt.r; // the carriers' price only for the entries looked at
+    pt.cf = pt.S ? pt.p / pt.S : 0; pt.target = pt.cf ? pt.W / pt.cf - (pt.S - pt.own) : null; })); // the reading in table points, less what the entry does not price
+  return look.sort((a, b) => a.id < b.id ? -1 : 1).map(g => fitsAll(table, g.pts, plan1(g))); function plan1(g) {
     const pts = g.pts, e0 = SK[g.id], use = pts.filter(p => p.own && p.target != null), num = use.reduce((t, p) => t + p.w * p.target * p.own, 0), den = use.reduce((t, p) => t + p.w * p.own * p.own, 0), k = den ? num / den : 1;
     const row = { id: g.id, kind: g.kind, k: r3(k), pts: pts.map(p => `${p.key.replace(/^global\|/, '')} ${P.r2(p.W)} [${P.r2(p.lo)}, ${P.r2(p.hi)}] @${p.fights} vs ${P.r2(p.p)}${p.mixed ? ' (' + p.mixed + ')' : ''}`) }, is = v => { row.verdict = v; return row; };
     const cond = CONDITIONAL[g.id] || CONDITIONAL[g.id.split('>')[0]];
     if (!pts.some(p => p.p < p.lo || p.p > p.hi)) return is('kept: every price inside its interval');
+    if (hold[g.id]) return is(`listed: held (${hold[g.id]})`);
     if (HALF.includes(g.id)) return is('listed: a half-miss quality (a budget constant: --set-const)');
     if (g.kind === 'lumberGain' || CONTEXT.includes(g.id)) return is('listed: context-priced (a resource maker; RESBENCH / lumberGainS)');
     if (g.kind === 'ownField') return is('listed: an own-field trigger reading (BAL15): its action entry by hand');
@@ -101,12 +110,26 @@ function planOf(table, readings, priceOf) {
     if (new Set(q.map(p => p.n)).size >= 2 && e0.scale !== 'fixed') { // two or more N: a power curve when it halves the squared error of the re-scaled one
       const X = q.map(p => Math.log(p.n)), Y = q.map(p => Math.log(p.target)), Wt = q.map(p => p.w), sw = Wt.reduce((a, b) => a + b, 0), mx = X.reduce((t, x, i) => t + Wt[i] * x, 0) / sw, my = Y.reduce((t, y, i) => t + Wt[i] * y, 0) / sw;
       const sxx = X.reduce((t, x, i) => t + Wt[i] * (x - mx) ** 2, 0), sxy = X.reduce((t, x, i) => t + Wt[i] * (x - mx) * (Y[i] - my), 0), pw = sxx ? sxy / sxx : 1, v = Math.exp(my - pw * mx), sse = f => use.reduce((t, p) => t + p.w * (p.target - f(p)) ** 2, 0);
-      if (sse(p => v * Math.pow(Math.max(1, p.n), pw)) < 0.5 * sse(p => k * p.own)) { e.scale = 'n'; e.value = rv(v); e.pow = r3(pw); row.why = 'v x N^pow through ' + q.length + ' N'; } }
+      // 2026-12-24 (SKMEASURE2 review): not a curve that falls with N (pow < 0: a higher N cheaper; old readings of another form drive it), by hand
+      if (pw >= 0 && sse(p => v * Math.pow(Math.max(1, p.n), pw)) < 0.5 * sse(p => k * p.own)) { e.scale = 'n'; e.value = rv(v); e.pow = r3(pw); row.why = 'v x N^pow through ' + q.length + ' N'; } }
     if (e0.value * e.value < 0) return is('kept: a price keeps its sign (a drawback stays <= 0)');
     if (e.value === e0.value && e.pow === e0.pow && e.scale === e0.scale) return is('kept: the same after rounding');
     const m = use.find(p => p.n === 1) || use[0], se = P.r2((m.hi - m.lo) / 3.92); // PRICE6 (TESTFIX1215B): the confidence of the N 1 reading, tools/skill_worth.js's levels
     row.conf = { measuredConf: se <= Math.max(0.6, Math.abs(m.W) * 0.25) ? 'high' : se <= Math.max(1.5, Math.abs(m.W) * 0.5) ? 'medium' : 'low', measuredSE: se };
-    row.set = { skill: g.id, old: { value: e0.value, scale: e0.scale, pow: e0.pow }, new: e }; return is('set'); });
+    row.set = { skill: g.id, old: { value: e0.value, scale: e0.scale, pow: e0.pow }, new: e }; return is('set'); }
+}
+// 2026-12-24 (SKMEASURE2 review): a set row on the table it would write: each reading's price there (its carriers' price scaled by S'/S) must sit inside
+// its interval, or the move is refused (listed); a write that changes no reading's price (an entry another rule prices, Meld {quick}) is refused too
+function fitsAll(table, pts, row) {
+  if (row.verdict !== 'set') return row;
+  const t = JSON.parse(JSON.stringify(table)), s = row.set;
+  if (s.skill) { const e = t.skills.find(x => x.id === s.skill); e.value = s.new.value; e.scale = s.new.scale; if (s.new.pow != null) e.pow = s.new.pow; else delete e.pow; }
+  else { const sec = s.pair ? (t.pairs = t.pairs || {}) : (t.shorthands = t.shorthands || {}), id = s.pair || s.shorthand; sec[id] = Object.assign({}, sec[id] || {}, { mult: s.mult }); }
+  const T2 = require('../skill_costs.js').make(t), at = pts.map(p => ({ p, now: p.S ? p.p * T2.cardS(p.eff, { attack: 3, health: 8 }).S / p.S : p.p }));
+  if (at.every(x => Math.abs(x.now - x.p.p) < 0.005)) { delete row.set; row.verdict = 'listed: the write changes no reading\'s price (another rule prices it)'; return row; }
+  const out = at.filter(x => x.now < x.p.lo - 0.005 || x.now > x.p.hi + 0.005);
+  if (out.length) { row.refused = row.set; delete row.set; row.verdict = 'listed: no price on its curve holds every reading (' + out.map(x => `${x.p.key.replace(/^global\|/, '')} would be ${P.r2(x.now)}`).join('; ') + ')'; }
+  return row;
 }
 // the set rows into the table text: a skill's line (tools/skill2_apply_2026_10_31.js writeSkills), the one-line pairs and shorthands
 function write(text, rows, label) {
@@ -135,16 +158,21 @@ async function step(args, S) {
     : since ? Object.values(store).filter(r => ok(r) && (r.ctx === 'global' || (args['include-map'] && /^map\d+$/.test(r.ctx))) && (r.measuredAt || '') >= since) : [];
   if (keys) keys.filter(k => !ok(store[k])).forEach(k => S.flagged.push({ id: k, why: `no reading at bramble ${bramble} in the store` }));
   if (!keys && !since) S.notes.push('no earlier price step wrote: name the readings (--since ISO or --keys-file F)');
-  const rows = fresh.length ? planOf(t, fresh, carrierPrice) : [], set = rows.filter(r => r.verdict === 'set');
+  // 2026-12-24 (SKMEASURE2 review): a reading the measure left wide (converged false: "interval still wide") or one config.json price.skipReadings names
+  // is used for nothing; each entry the rest name is fitted on all its readings of the same context in the store (the named keys choose the entries only)
+  const PC = P.CONFIG.price || {}, skip = PC.skipReadings || {}, keyOf = r => r.ctx + '|' + r.key, usable = r => r.converged !== false && !skip[keyOf(r)];
+  fresh.filter(r => !usable(r)).forEach(r => S.flagged.push({ id: keyOf(r), why: skip[keyOf(r)] ? `skipped: ${skip[keyOf(r)]}` : `held: interval still wide at ${r.fights} fights; re-measure (--fights ${r.fights},${r.fights * 2}) before it moves a price` }));
+  const picked = fresh.filter(usable), ctxs = new Set(picked.map(r => r.ctx)), all = Object.values(store).filter(r => ok(r) && ctxs.has(r.ctx) && usable(r));
+  const rows = picked.length ? planOf(t, all, carrierPrice, { named: new Set(picked.map(keyOf)), hold: PC.holdEntries || {} }) : [], set = rows.filter(r => r.verdict === 'set');
   P.writeJson(PLAN, { _about: 'PRICESTEP1 price step: one row per table entry the new readings name (tools/pipeline/price.js)', since, keys, rows });
   const out = set.length ? write(text, set, `${day} (${pkg}, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble ${bramble})`) : text;
   const consts = K.read(), want = K.parse(args['set-const']), before = () => P.writeJson(BEFORE, { savedAt: new Date().toISOString(), constants: { cap2SScale: consts.cap2SScale, missMultBy: { flying: consts.flying, evasive: consts.evasive, shadow: consts.shadow } }, table: t });
   if (!args.dry && out !== text) { before(); fs.writeFileSync(TABLE, out); }
   const changed = diffTables(t, JSON.parse(out)); S.changed.push(...changed);
   if (args.dry && changed.length) S.notes.push('dry: the changes above are not written');
-  S.inputs = { table: path.relative(P.ROOT, TABLE), since, keys, newReadings: fresh.map(r => r.ctx + '|' + r.key), bramble, pkg, constantsBefore: consts, setConst: want, dry: !!args.dry };
+  S.inputs = { table: path.relative(P.ROOT, TABLE), since, keys, newReadings: fresh.map(r => r.ctx + '|' + r.key), fittedWith: rows.reduce((t, r) => t + r.pts.length, 0), bramble, pkg, constantsBefore: consts, setConst: want, dry: !!args.dry };
   const n = v => rows.filter(r => r.verdict.startsWith(v)).length;
-  S.counts = { 'new readings': fresh.length, 'entries named': rows.length, set: set.length, kept: n('kept'), listed: n('listed'), 'table entries changed': changed.length };
+  S.counts = { 'new readings': fresh.length, 'held or skipped': fresh.length - picked.length, 'entries named': rows.length, set: set.length, kept: n('kept'), listed: n('listed'), 'table entries changed': changed.length };
   rows.filter(r => r.verdict.startsWith('listed')).forEach(r => S.flagged.push({ id: `${r.kind} ${r.id}`, why: `${r.verdict.slice(8)}: ${r.pts.join('; ')}` }));
   rows.filter(r => r.verdict.startsWith('kept') && !/inside/.test(r.verdict)).forEach(r => S.notes.push(`${r.id} ${r.verdict}: ${r.pts.join('; ')}`));
   S.files.push(path.relative(P.ROOT, PLAN));

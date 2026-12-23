@@ -1,0 +1,146 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T13:29:09.359Z",
+ "finished": "2026-12-23T13:35:52.552Z",
+ "durationSec": 403.2,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard03.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "e9f51c6da",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "bounty=2",
+   "brittle={\"v\":1,\"who\":\"foe\"}",
+   "brittle={\"v\":2,\"when\":\"hit\"}",
+   "carrion={\"v\":1,\"kind\":\"empower\"}",
+   "dart={\"v\":2,\"type\":\"ice\"}",
+   "dart={\"v\":3,\"type\":\"fire\"}",
+   "dart={\"v\":3,\"type\":\"poison\"}",
+   "dart={\"v\":3,\"type\":\"serrated\"}",
+   "delivery=2",
+   "desperado"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "bounty=2",
+   "field": "worth",
+   "old": "-",
+   "new": "5.0783 [4.2415, 5.596] at 400 fights, price on carriers 6.85"
+  },
+  {
+   "id": "brittle={\"v\":1,\"who\":\"foe\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.253 [5.6464, 7.0597] at 400 fights, price on carriers 6.33"
+  },
+  {
+   "id": "brittle={\"v\":2,\"when\":\"hit\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.885 [2.6897, 3.2] at 400 fights, price on carriers 3.15"
+  },
+  {
+   "id": "carrion={\"v\":1,\"kind\":\"empower\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "4.9001 [4.2659, 5.3595] at 400 fights, price on carriers 4.62"
+  },
+  {
+   "id": "dart={\"v\":2,\"type\":\"ice\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.4834 [4.8847, 6.0047] at 400 fights, price on carriers 4.22"
+  },
+  {
+   "id": "dart={\"v\":3,\"type\":\"fire\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.83 [2.5707, 3.2788] at 400 fights, price on carriers 1.56"
+  },
+  {
+   "id": "dart={\"v\":3,\"type\":\"poison\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.9314 [6.2555, 7.8327] at 400 fights, price on carriers 6.36"
+  },
+  {
+   "id": "dart={\"v\":3,\"type\":\"serrated\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.7183 [5.0669, 6.4177] at 400 fights, price on carriers 4.32"
+  },
+  {
+   "id": "delivery=2",
+   "field": "worth",
+   "old": "-",
+   "new": "6.2773 [5.8404, 6.6138] at 400 fights, price on carriers 2.99"
+  },
+  {
+   "id": "desperado",
+   "field": "worth",
+   "old": "-",
+   "new": "0.7101 [0.3855, 1.9201] at 400 fights, price on carriers 0.87"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "bounty=2",
+   "why": "over-priced: worth 5.0783 against 6.85 on the carriers"
+  },
+  {
+   "id": "dart={\"v\":2,\"type\":\"ice\"}",
+   "why": "under-priced: worth 5.4834 against 4.22 on the carriers"
+  },
+  {
+   "id": "dart={\"v\":3,\"type\":\"fire\"}",
+   "why": "under-priced: worth 2.83 against 1.56 on the carriers"
+  },
+  {
+   "id": "dart={\"v\":3,\"type\":\"serrated\"}",
+   "why": "under-priced: worth 5.7183 against 4.32 on the carriers"
+  },
+  {
+   "id": "delivery=2",
+   "why": "under-priced: worth 6.2773 against 2.99 on the carriers"
+  },
+  {
+   "id": "desperado",
+   "why": "interval still wide at 400 fights (se 0.39); measure again with --fights 400,800"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2129.json"
+}

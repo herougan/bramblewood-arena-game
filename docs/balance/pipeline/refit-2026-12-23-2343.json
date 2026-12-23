@@ -1,0 +1,103 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-23T15:43:41.923Z",
+ "finished": "2026-12-23T15:43:46.302Z",
+ "durationSec": 4.4,
+ "args": [
+  "--dry"
+ ],
+ "head": "7806038e6",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "075e3f75a0",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 798,
+  "pushed out": 6,
+  "rule-clean": 3,
+  "flagged": 3,
+  "out of play (not touched)": 0,
+  "outside before (left)": 128,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "nightgrazer-tapir",
+   "field": "attack/health (dry)",
+   "old": "5/16",
+   "new": "5/14",
+   "kind": "trim"
+  },
+  {
+   "id": "sperm-whale-elder",
+   "field": "attack/health (dry)",
+   "old": "6/18",
+   "new": "6/16",
+   "kind": "trim"
+  },
+  {
+   "id": "snow-ermine",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "fathom-leviathan",
+   "why": "7/25 -> 7/16 proposed (trim): 9 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "7/25",
+    "to": "7/16",
+    "kind": "trim",
+    "useBefore": 0.98,
+    "useNow": 1.15,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "ice-fish",
+   "why": "6/18 -> 5/16 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "6/18",
+    "to": "5/16",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.12,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "malachite-golem",
+   "why": "6/19 -> 6/15 proposed (trim): 4 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "6/19",
+    "to": "6/15",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.07,
+    "useAfter": 0.98
+   }
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-23-2343.json"
+}

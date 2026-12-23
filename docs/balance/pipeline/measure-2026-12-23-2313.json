@@ -1,0 +1,146 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T15:13:02.774Z",
+ "finished": "2026-12-23T15:19:14.824Z",
+ "durationSec": 372.1,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard09.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "43faf95a5",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "fieldBreaker=1",
+   "gash=2",
+   "greaterPoison=2",
+   "harden={\"v\":1,\"when\":\"hit\"}",
+   "harden={\"v\":2,\"when\":\"hit\"}",
+   "herbalist=2",
+   "inherentDarkness=1",
+   "kinRally=2",
+   "kingSlayer=4",
+   "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "fieldBreaker=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0926 [-0.1565, 0.3694] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "gash=2",
+   "field": "worth",
+   "old": "-",
+   "new": "2.391 [1.1186, 2.8213] at 400 fights, price on carriers 1.42"
+  },
+  {
+   "id": "greaterPoison=2",
+   "field": "worth",
+   "old": "-",
+   "new": "5.0621 [4.4803, 5.4605] at 400 fights, price on carriers 5.68"
+  },
+  {
+   "id": "harden={\"v\":1,\"when\":\"hit\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.391 [0.7943, 2.7394] at 400 fights, price on carriers 2"
+  },
+  {
+   "id": "harden={\"v\":2,\"when\":\"hit\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.67 [1.9363, 2.9884] at 400 fights, price on carriers 2.3"
+  },
+  {
+   "id": "herbalist=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.5505 [0.3383, 2.0403] at 400 fights, price on carriers 1.35"
+  },
+  {
+   "id": "inherentDarkness=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0487 [0, 0.1407] at 400 fights, price on carriers 2"
+  },
+  {
+   "id": "kinRally=2",
+   "field": "worth",
+   "old": "-",
+   "new": "3.5853 [3.1706, 4.3683] at 400 fights, price on carriers 5.2"
+  },
+  {
+   "id": "kingSlayer=4",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0195 [0, 0.0585] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "field": "worth",
+   "old": "-",
+   "new": "1.6065 [0.5304, 2.495] at 400 fights, price on carriers 3"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "gash=2",
+   "why": "interval still wide at 400 fights (se 0.43); measure again with --fights 400,800"
+  },
+  {
+   "id": "harden={\"v\":1,\"when\":\"hit\"}",
+   "why": "interval still wide at 400 fights (se 0.5); measure again with --fights 400,800"
+  },
+  {
+   "id": "herbalist=2",
+   "why": "interval still wide at 400 fights (se 0.43); measure again with --fights 400,800"
+  },
+  {
+   "id": "inherentDarkness=1",
+   "why": "over-priced: worth 0.0487 against 2 on the carriers"
+  },
+  {
+   "id": "kinRally=2",
+   "why": "over-priced: worth 3.5853 against 5.2 on the carriers"
+  },
+  {
+   "id": "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "why": "interval still wide at 400 fights (se 0.5); measure again with --fights 400,800"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2313.json"
+}

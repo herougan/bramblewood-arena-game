@@ -1,0 +1,132 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-23T14:49:13.377Z",
+ "finished": "2026-12-23T14:58:52.712Z",
+ "durationSec": 579.3,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard08.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "4c4df6d2e",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "ambush",
+   "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "bloodlust",
+   "bola=2",
+   "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "coffee=2",
+   "earthquake=2",
+   "embolden={\"v\":2,\"when\":\"hit\"}",
+   "enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "excavate={\"v\":2,\"kind\":\"raise\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 8,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 2
+ },
+ "changed": [
+  {
+   "id": "ambush",
+   "field": "worth",
+   "old": "-",
+   "new": "2.61 [2.0087, 2.9285] at 400 fights, price on carriers 0.3"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "7.1262 [6.4292, 7.9699] at 400 fights, price on carriers 7.06"
+  },
+  {
+   "id": "bloodlust",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.3654 [-0.8208, -0.1353] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "bola=2",
+   "field": "worth",
+   "old": "-",
+   "new": "8.4898 [7.6013, 9.3836] at 400 fights, price on carriers 7.34"
+  },
+  {
+   "id": "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "field": "worth",
+   "old": "-",
+   "new": "-1.6759 [-3.306, -1.1157] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "coffee=2",
+   "field": "worth",
+   "old": "-",
+   "new": "2.2789 [0.8183, 2.681] at 400 fights, price on carriers 1.15"
+  },
+  {
+   "id": "earthquake=2",
+   "field": "worth",
+   "old": "-",
+   "new": "1.0463 [0.299, 2.5669] at 400 fights, price on carriers 0.42"
+  },
+  {
+   "id": "embolden={\"v\":2,\"when\":\"hit\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.99 [2.7668, 3.4784] at 400 fights, price on carriers 3.68"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "ambush",
+   "why": "under-priced: worth 2.61 against 0.3 on the carriers"
+  },
+  {
+   "id": "bola=2",
+   "why": "under-priced: worth 8.4898 against 7.34 on the carriers"
+  },
+  {
+   "id": "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "why": "interval still wide at 400 fights (se 0.56); measure again with --fights 400,800"
+  },
+  {
+   "id": "coffee=2",
+   "why": "interval still wide at 400 fights (se 0.48); measure again with --fights 400,800"
+  },
+  {
+   "id": "earthquake=2",
+   "why": "interval still wide at 400 fights (se 0.58); measure again with --fights 400,800"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 8
+ },
+ "notes": [
+  "2 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2249.json"
+}
