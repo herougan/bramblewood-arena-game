@@ -249145,6 +249145,180 @@
    "statBase": 16.8,
    "measuredAt": "2026-12-23T14:58:52.662Z",
    "seconds": 40
+  },
+  "global|enfeeble={\"v\":1,\"when\":\"hit\"}": {
+   "key": "enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "enfeeble",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 1,
+    "when": "hit"
+   },
+   "nCards": 1,
+   "cards": [
+    "booming-bittern"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 400,
+     "m": 2.5534,
+     "lo": 1.6512,
+     "hi": 2.8437
+    }
+   ],
+   "fingerprint": "8fc61856d5f7",
+   "canonRate": {
+    "m": 0.0231,
+    "lo": 0.02,
+    "hi": 0.026
+   },
+   "statRate": {
+    "m": 0.0224,
+    "lo": 0.0175,
+    "hi": 0.0271
+   },
+   "kappa": {
+    "m": 0.9713,
+    "lo": 0.7542,
+    "hi": 1.1835
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0135,
+    "worthStat": {
+     "m": -0.6017,
+     "lo": -1.2703,
+     "hi": -0.102
+    }
+   },
+   "test": {
+    "effects": {
+     "enfeeble": {
+      "v": 1,
+      "when": "hit"
+     }
+    },
+    "gain": 0.0507,
+    "worth": {
+     "m": 2.1969,
+     "lo": 1.7699,
+     "hi": 2.5794
+    },
+    "worthRuler": {
+     "m": 2.5534,
+     "lo": 1.6512,
+     "hi": 2.8437
+    },
+    "worthStat": {
+     "m": 2.2618,
+     "lo": 1.6667,
+     "hi": 3.1586
+    },
+    "price": 2.1,
+    "net": 0.4534,
+    "verdict": "within its interval",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-23T15:09:49.185Z",
+   "seconds": 42
+  },
+  "global|excavate={\"v\":2,\"kind\":\"raise\"}": {
+   "key": "excavate={\"v\":2,\"kind\":\"raise\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "excavate",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 2,
+    "kind": "raise"
+   },
+   "nCards": 1,
+   "cards": [
+    "naked-mole-rat-digger"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 400,
+     "m": 8.3599,
+     "lo": 7.4505,
+     "hi": 9.455
+    }
+   ],
+   "fingerprint": "8fc61856d5f7",
+   "canonRate": {
+    "m": 0.0231,
+    "lo": 0.02,
+    "hi": 0.026
+   },
+   "statRate": {
+    "m": 0.0224,
+    "lo": 0.0175,
+    "hi": 0.0271
+   },
+   "kappa": {
+    "m": 0.9713,
+    "lo": 0.7542,
+    "hi": 1.1835
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0135,
+    "worthStat": {
+     "m": -0.6017,
+     "lo": -1.2703,
+     "hi": -0.102
+    }
+   },
+   "test": {
+    "effects": {
+     "excavate": {
+      "v": 2,
+      "kind": "raise"
+     }
+    },
+    "gain": 0.2065,
+    "worth": {
+     "m": 8.9392,
+     "lo": 7.9446,
+     "hi": 10.2634
+    },
+    "worthRuler": {
+     "m": 8.3599,
+     "lo": 7.4505,
+     "hi": 9.455
+    },
+    "worthStat": {
+     "m": 9.2033,
+     "lo": 7.4383,
+     "hi": 11.9143
+    },
+    "price": 5,
+    "net": 3.3599,
+    "verdict": "under-priced",
+    "between": [
+     "onReadyGold 1 (6.65)",
+     "-"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-23T15:10:29.389Z",
+   "seconds": 40
   }
  }
 }
