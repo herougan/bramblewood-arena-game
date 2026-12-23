@@ -72,7 +72,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
       await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
       await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); });
-      const off = [];
+      const off = []; let measured = 0;
       for(const js of TITLE){
         await pg.evaluate(js); await pg.waitForTimeout(900);
         const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s), L = e=> e.getBoundingClientRect().left, P = e=> L(e) + parseFloat(getComputedStyle(e).paddingLeft);
@@ -81,9 +81,11 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
             : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
           const row = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs')].find(e=> e.getClientRects().length && e.getBoundingClientRect().top < 120); // 2026-12-24 (NAV6): the page chip is gone on PC; the pill row under it keeps the line-up
           return {at: currentTab === 'play' ? playSubTab : currentTab, title: row ? L(row) : null, x}; });
+        if(r.title !== null) measured++;
         if(r.title !== null && !(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
       }
-      ok(!off.length, `[${w}] the pill row lines up with the content on every page that has one (${off.join(', ')})`);
+      console.log(`     [${w}] pill rows measured: ${measured} of ${TITLE.length}`);
+      ok(!off.length && measured >= 16, `[${w}] the pill row lines up with the content on the ${measured} pages that have one (${off.join(', ')})`);
       await pg.close();
     }
     // ---- POLISH1223: the closed Ascend and locked places say so; "Main Menu" is layout A's word

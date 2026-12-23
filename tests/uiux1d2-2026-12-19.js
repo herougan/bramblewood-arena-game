@@ -71,7 +71,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); claimTutorialWin('otters'); window.deckSizeOkOrWarn = ()=> true; 1");
     for(const id of ['m1', 'm5', 'm20', 'm36']){
       const R = await pg.evaluate(async (id)=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showCoachTip = ()=>{};
-        const m = CONQUEST_MAPS.find(x=> x.id === id); if(!m) return null; switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = id; conquestWorldView = false; conquestDockScrolled = null; renderPlay(); await sleep(3200);
+        const m = CONQUEST_MAPS.find(x=> x.id === id); if(!m) return null; switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = id; conquestWorldView = false; renderPlay(); await sleep(3200);
         const hit = (a, c)=> a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top, bars = ['.topbar-wrap', '#cqMapPill', '#mapDock', '#nav3Tabs'].map(q=> document.querySelector(q)).filter(e=> e && e.getClientRects().length).map(e=> [q => q, e.getBoundingClientRect()][1]);
         const bad = [...document.querySelectorAll('#conquestCanvas .map-node:not(.map-node-hidden), #mapBoss')].filter(e=> e.getClientRects().length && e.getBoundingClientRect().width > 0).filter(e=> { const r = e.getBoundingClientRect(); return bars.some(b=> hit(r, b)); }).map(e=> e.dataset.lkey || e.id);
         return {bad, trail: !!document.querySelector('.cq-trail'), boss: !!document.querySelector('#mapBoss')}; }, id);

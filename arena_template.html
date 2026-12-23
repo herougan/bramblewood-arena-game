@@ -16749,12 +16749,14 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 @keyframes mbMistL{to{transform:translateX(-110%); opacity:0;}} @keyframes mbMistR{to{transform:translateX(110%); opacity:0;}}
 @keyframes mbEyes{0%{opacity:0; transform:scale(.4);} 35%{opacity:.9; transform:none;} 70%{opacity:.9;} 100%{opacity:0;}} @keyframes mbName{from{opacity:0; transform:translateY(-14px) scale(.9);} to{opacity:1; transform:none;}} @keyframes mbFade{from{opacity:0;} to{opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .map-boss.reveal-mist *, .map-boss.is-locked .mb-mist b, .map-boss.is-locked .mb-eyes i{animation:none !important;} } /* the fade (reveal-fade) is the reduced-motion version */
-/* 2026-12-19 (UIUX1-D2, owner 12-19 02:42): Conquest uses the map list as a pill + sheet (its icon-only rail went in NAV5: one rail on every page), the world map has no band label, a map's far trail sits under fog (board 7) */
+/* 2026-12-19 (UIUX1-D2, owner 12-19 02:42): Conquest uses the map list as a pill (its icon-only rail went in NAV5: one rail on every page), the world map has no band label, a map's far trail sits under fog (board 7) */
 @media (min-width:900px){ body.conquest-full:not(.play-full) #conquestMapList.conquest-maps{display:none !important;} }
 /* 2026-12-24 (package NAV6): the map's right column: pill, description, list and (PC) the fight sheet, all one width, under the profile icon */
 .conquest-layout{--cq-col:240px;}
 .cq-pill-row{position:absolute; top:8px; right:max(10px, env(safe-area-inset-right, 0px)); width:var(--cq-col); z-index:11; height:0; display:none; flex-direction:column; align-items:stretch; gap:6px; pointer-events:none;}
-@media (min-width:900px){ .cq-pill-row{display:flex;} .conquest-main.has-note > .conquest-headline{display:none;} }
+@media (min-width:900px){ .cq-pill-row{display:flex;} .conquest-main.has-note > .conquest-headline{display:none;}
+  html body.conquest-full .conquest-layout .conquest-main.has-note:not(.cq-trail){padding-right:calc(var(--cq-col) + 24px) !important;} /* 2026-12-24 (NAV6): spire, tower and side maps keep clear of the right column */
+  .conquest-main.has-note:not(.cq-trail) .conquest-fs-btn{right:calc(var(--cq-col) + 24px) !important;} .conquest-main.has-note:not(.cq-trail) .conquest-world-btn{right:calc(var(--cq-col) + 76px) !important;} }
 .cq-pill, .cq-row{box-sizing:border-box; flex:none; height:40px; padding:0 14px; border-radius:999px; color:var(--ink); border:1px solid transparent; font:800 15px/1 'Baloo 2', system-ui, sans-serif; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;}
 .cq-pill{pointer-events:auto; background:var(--surface); border-color:var(--surface-border); box-shadow:0 2px 8px rgba(0,0,0,.3);}
 .cq-row{background:transparent;} .cq-row.is-here{background:var(--surface-2); border-color:var(--surface-border);} .cq-row.is-locked{opacity:.5;}
@@ -16785,7 +16787,7 @@ body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-
 .map-dock{position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px, 100%); z-index:9; box-sizing:border-box; max-height:52%; overflow:auto; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); border-bottom:0; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.35); padding:10px 14px 12px;}
 .map-dock .hv2-reward{display:none;} .map-dock .hv2-fight{background:var(--wm-gold); color:var(--wm-ink); border-color:var(--wm-gold);} .map-dock .hv2-sheet{margin:0;} .map-dock-details{display:block; margin:6px auto 0;}
 @media (max-width:899px){ body.cq-trail-on.conquest-full #conquestMapList.conquest-maps{display:none !important;} } /* the pill replaces the phone's map strip */
-body.cq-trail-on .world-edge, body.cq-trail-on .world-edge-here{display:none !important;} /* the pill's sheet lists the maps; the dock sits where the prev / next arrows were */
+body.cq-trail-on .world-edge, body.cq-trail-on .world-edge-here{display:none !important;} /* the pill's list has the maps (2026-12-24, NAV6); the dock sits where the prev / next arrows were */
 html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var(--cq-head, 60px) !important;}
 @media (min-width:900px){
   html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:64px !important; padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px);}

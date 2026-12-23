@@ -88,6 +88,10 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       ok(L.n > 5 && L.here && /Windfall Orchard/.test(L.first), tag + 'the list opens with the current map as its first row ' + JSON.stringify(L));
       ok(L.dx <= 2 && L.dy <= 2 && L.dw <= 2 && Math.abs(L.h) <= 1, tag + 'that row lies exactly where the pill is ' + JSON.stringify(L));
       ok(L.w <= 302 && L.inView, tag + 'a slim list, on screen (' + L.w + ')');
+      const k0 = await pg.evaluate(()=> [conquestSelectedMap, [...document.querySelectorAll('.cq-map-menu .cq-row')].indexOf(document.activeElement)]);
+      await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowUp'); await pg.keyboard.press('ArrowUp'); await pg.waitForTimeout(400);
+      const k1 = await pg.evaluate(()=> [conquestSelectedMap, [...document.querySelectorAll('.cq-map-menu .cq-row')].indexOf(document.activeElement), document.querySelectorAll('.cq-map-menu .cq-row').length]);
+      ok(k1[0] === k0[0] && k1[2] > 1 && k1[1] === (k0[1] - 1 + k1[2]) % k1[2], tag + 'arrows move between the rows, the map stays ' + JSON.stringify([k0, k1]));
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
       ok(await pg.evaluate(()=> !document.querySelector('.cq-map-menu') && document.activeElement.id === 'cqMapPill'), tag + 'Escape closes the list, focus back on the pill');
       await pg.click('#cqMapPill'); await pg.click('.cq-map-menu .cq-row.is-here'); await pg.waitForTimeout(150);
@@ -131,6 +135,16 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         if(o.length) onFight.push(id + ': ' + o.join(' '));
       }
       ok(!onFight.length, tag + 'no landmark sits on a fight or the fog note part-way through (' + onFight.join(' | ') + ')');
+      // 900 px+: a map that is not a trail (spire, tower, side map) keeps clear of the pill and its description
+      if(w >= 900){
+        const others = await pg.evaluate(()=> CONQUEST_MAPS.filter(m=> !mapTrailOn(m) && !isDailyDungeonMap(m) && m.nodes.length && m.id !== 'mtut' && m.id !== 'm1').map(m=> m.id)), under = []; let seen = 0;
+        for(const id of others.slice(0, 8)){
+          await pg.evaluate((id)=>{ cqNoteFolded = null; return showMap(id, 1); }, id); await pg.waitForTimeout(1500);
+          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !c || !c.getClientRects().length) return null; return Math.round(c.getBoundingClientRect().right - n.getBoundingClientRect().left); });
+          if(u !== null){ seen++; if(u > 0) under.push(id + ' ' + u + 'px'); }
+        }
+        ok(seen >= 2 && !under.length, tag + 'the description is beside the map, not over it, on ' + seen + ' other maps (' + under.join(', ') + ')');
+      }
       ok(ids.length > 40, tag + 'trail maps checked: ' + ids.length);
       ok(!bad.length, tag + 'stops and boss clear of each other and the sheet, boss centred on top, one ground picture (' + bad.slice(0, 8).join(' | ') + ')');
       ok(!links.length, tag + 'every authored link is drawn (' + links.slice(0, 5).join(' | ') + ')');
