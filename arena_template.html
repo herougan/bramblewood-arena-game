@@ -16183,7 +16183,7 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
   .card-tile .armor-row .ar-n{font:800 max(10px, calc(var(--cw, 120px) * .12))/1 'Baloo 2', sans-serif; color:var(--card-atk-color); text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; margin-left:1px;}
   .statrow .armor-row{display:inline-flex; gap:3px; align-items:center;} .statrow .armor-row svg{width:15px; height:auto; fill:var(--ink-muted); stroke:var(--ink); stroke-width:1;}
   .statrow .armor-row svg.amend-up{fill:var(--health);} .statrow .armor-row svg.amend-down{fill:var(--attack);} .statrow .armor-row .mk{fill:none; stroke:var(--surface); stroke-width:2.6;}
-  .statrow .ar-run{display:inline-flex; align-items:center;} .statrow .ar-note{display:block; font:400 12px/1.3 'Nunito', sans-serif; color:var(--ink-muted);}
+  .statrow .ar-run{display:inline-flex; align-items:center;}
   /* a Shield's blue and lethal Poison's green keep the whole number */
   .board-card.has-shield .stats .hp [class^="amend-"], .board-card.pl1-lethal .stats .hp [class^="amend-"]{color:inherit;}
   .card-tile .stats .hp.is-unhealth{color:#b9bcc0 !important; text-shadow:0 1px 1px rgba(0,0,0,.6) !important;}
@@ -16571,8 +16571,9 @@ html[data-layout="C"] #appWrap.tab-home .home-grid .home-tile{min-height:132px;}
 /* A: no top bar (NAV5, owner 2026-12-23: "Just the controls hanging at the top is okay"): the controls float at the top right, the page's title and sub-nav scroll with the page; a bottom tab bar on a phone, a side rail from 768 px */
 html[data-layout="A"] .topbar-wrap{position:absolute !important; padding-left:max(10px, env(safe-area-inset-left, 0px)) !important; padding-right:max(10px, env(safe-area-inset-right, 0px)) !important;}
 html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar-wrap{top:0;}
-html[data-layout="A"] .topbar, html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar{pointer-events:none; max-width:1184px; margin:0 auto !important; padding:6px 0 0 !important; min-height:44px; align-items:center; border-radius:0 !important;}
+html[data-layout="A"] .topbar, html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar{pointer-events:none; margin:0 auto !important; padding:6px 0 0 !important; min-height:44px; align-items:center; border-radius:0 !important;}
 html[data-layout="A"] .topbar :is(button, a, [role="button"], .settings-panel, .pb-shortcuts){pointer-events:auto;}
+html[data-layout="A"] .topbar-wrap{max-width:80%;} /* 2026-12-23 (POLISH1223): the title starts where the page content does (.content-wrap) */
 html[data-layout="A"] .topbar::before{display:none;}
 html[data-layout="A"] .topbar::after{display:none !important;}
 html[data-layout="A"] #n5Ctrls{position:fixed; z-index:2; top:calc(4px + env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); display:flex; align-items:center; gap:6px; min-height:44px;}
@@ -16826,18 +16827,19 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 .n5-explore{position:relative; min-width:0;}
 .n5-play{display:flex; flex-direction:column; gap:8px; height:100%;}
 .n5-explore .n5-h{position:absolute; z-index:1; top:10px; left:14px; margin:0; pointer-events:none;}
-.n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; color:#f8eedb; text-shadow:0 2px 6px rgba(0,0,0,.8);}
+.n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; color:var(--scrim-ink); text-shadow:0 2px 6px rgba(0,0,0,.8);}
 .n5-explore .hv2-ribbon{height:150px; flex:0 0 auto;}
 .n5-explore .hv2-sheet{flex:1 1 auto; justify-content:center;}
 .n5-explore:not(:has(.hv2-ribbon)) .n5-h{position:static; margin:0 0 6px;}
-.n5-ascend{position:relative; min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:14px; border-radius:16px; border:1px solid var(--surface-border); background:var(--surface-3) center/cover no-repeat; image-rendering:pixelated; color:#f8eedb; font:700 14px 'Nunito', system-ui, sans-serif; text-shadow:0 1px 4px #000; cursor:pointer; box-shadow:inset 0 -90px 60px -20px rgba(0,0,0,.75);}
+.n5-ascend{position:relative; min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:14px; border-radius:16px; border:1px solid var(--surface-border); background:var(--surface-3) center/cover no-repeat; image-rendering:pixelated; color:var(--scrim-ink); font:700 14px 'Nunito', system-ui, sans-serif; text-shadow:0 1px 4px var(--card-edge); cursor:pointer; box-shadow:inset 0 -90px 60px -20px rgba(0,0,0,.75);}
 .n5-cta{margin-top:4px; min-height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 22px; border-radius:12px; background:var(--accent); color:var(--accent-ink); text-shadow:none; font:800 16px 'Baloo 2', system-ui, sans-serif;}
 .n5-dest{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;}
 .n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 2px; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); box-shadow:0 3px 0 var(--surface-border); cursor:pointer;}
 .n5-go span{font-size:28px; line-height:1;} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 13px/1.15 'Baloo 2', system-ui, sans-serif;}
 .n5-go.is-locked{opacity:.5;}
+.n5-ascend.is-locked{filter:grayscale(1);} .n5-ascend.is-locked .n5-cta{background:var(--surface-3); color:var(--ink);} /* 2026-12-23 (POLISH1223): the Expedition is still closed */
 .n5-go:focus-visible, .n5-ascend:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
-@media (hover:hover){ .n5-go:hover{background:var(--surface-2);} .n5-ascend:hover{filter:brightness(1.08);} }
+@media (hover:hover){ .n5-go:hover{background:var(--surface-2);} .n5-ascend:not(.is-locked):hover{filter:brightness(1.08);} }
 .n5-foot{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;} .n5-foot .hv2-chips{display:contents;}
 @media (min-width:561px){ .n5-play{flex-direction:row; align-items:stretch;} .n5-play > *{flex:1 1 0; min-width:0;} .n5-play > .hv2-ribbon{flex-grow:1.2;} .n5-explore .hv2-ribbon{height:auto; min-height:260px;} }
 @media (min-width:900px){

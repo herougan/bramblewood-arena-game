@@ -198,12 +198,12 @@ async def test_zoom(b, url):
             need = n * full + (n - 1) * r['gap']
             fits = need <= r['rowW'] + 1
             tag = f'{w}x{h} {n} units (card {r["cw"]}px, full {full}px, row {round(r["rowW"])}px, scale {r["scale"]})'
-            nU = n if n % 2 else n + 1  # the units' columns, centred on the middle one
-            if r['phone']: ok(r['inside'] and r['cw'] >= min(full, (r['rowW'] - (nU - 1) * r['gap']) / nU) - 1.5, 'phone: ' + tag + ': as big as the units\' columns allow (not the spare edge columns), all inside the field')
+            nU = min(9, n if n % 2 else n + 1)  # the units' columns, centred on the middle one; BATTLE2 (owner 12-23): the zoom-out stops at 9 and the outer ones are covered
+            if r['phone']: ok((n > 9 or r['inside']) and r['cw'] >= min(full, (r['rowW'] - (nU - 1) * r['gap']) / nU) - 1.5, 'phone: ' + tag + ': as big as the units\' columns allow (not the spare edge columns), up to 9 inside the field')
             else:
                 ok(r['scale'] == 1, 'no zoom-out: ' + tag)
                 ok(r['cw'] >= full - 1 if fits else r['cw'] < full, ('kept full size: ' if fits else 'shrinks only past the edge: ') + tag)
-                ok(r['inside'], 'every unit inside the field: ' + tag)
+                ok(r['inside'] == (n <= 9), ('every unit inside the field: ' if n <= 9 else 'past 9 the outer units run off the frame: ') + tag)
             if n in (7, 9, 12): await shot(pg, f'zoom-{w}x{h}-{n}')
         await close(pg)
 

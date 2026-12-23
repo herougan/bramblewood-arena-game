@@ -1,3 +1,7 @@
+## 2026-12-23 Package POLISH1223: review follow-ups
+- **Players:** at wide screens the page title starts where the page does; Ascend shows a lock while the Expedition is closed (was "Play"); layouts B / C say "Home" again; a fight row of up to 9 units no longer shrinks for its empty end slots; the card detail no longer repeats the Armor text under its shields.
+- **Code:** locked destinations carry `aria-disabled`; one tutorial lock line; NAV5 colours are tokens.
+- **Tests:** ui2 re-pointed to BATTLE2's 9 column limit (12 units run off the frame); daunt2 to the green plate (CARDSTAT2 made numbers cream); eng27 to the bramble's shields.
 ## 2026-12-23 Package CARDSTAT2: Armor as shields; green is higher, red is lower
 - **Players:** a card face shows Armor as shields between Attack and Health (no chip; from 5, one shield and a number), on the board, hand, decks, Codex, detail, packs and rewards; added Armor (Shell, auras, tide, Temper, Fortify on the bramble) green, lowered (Corrode) red. Every amended number (Attack, Health, a raised skill number, Speed) is green when higher than the card's own, red when lower; unchanged numbers are cream. The pink low Attack, blue preview and red heat tiers are gone (decision CARDSTAT2-1).
 - **Code:** `amendCls` + `.amend-up` / `.amend-down`; `armorRowOf`; read-only `engine.armorNow` (no rule change). Test `tests/cardstat2-2026-12-23.js`.
@@ -20,7 +24,7 @@
 - **Tools:** `tools/road4160c/trials.js` `--grow` / `--hp` / `--need`; `tools/road4160d/ghtrials.js` (trial lists, picks and the accept run built on GitHub's runners), `tools/road4160d/s41.js` (the Maps 41-49 line of a rows file).
 ## 2026-12-23 Package NAV5: central main menu, one nav bar, no top strip (owner 15:02)
 - Layout A has no top bar: energy, Maple Leaves and the avatar float at the top right; the page's title and sub-nav scroll with the page.
-- Home is a centred main menu (MENUFRAME-1 a): Exploration (next stop, one-tap Fight) with Ascend beside it, then Map, Codex, Camp, Shop, Arena, Dungeons, Profile, Settings, chips and More. No nav bar there.
+- Home is a centred main menu (MENUFRAME-1 a; the tab reads "Main Menu" in layout A, "Home" in B and C): Exploration (next stop, one-tap Fight) with Ascend beside it, then Map, Codex, Camp, Shop, Arena, Dungeons, Profile, Settings, chips and More. No nav bar there.
 - Every second-level page has the same nav (side rail from 768 px, bottom bar on a phone), "Main Menu" first. The collapse was Conquest's own 64 px icon-only rail (UIUX1-D2): removed.
 - Test: `tests/nav5-2026-12-23.js`. Layouts B / C unchanged.
 
