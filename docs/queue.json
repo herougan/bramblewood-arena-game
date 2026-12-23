@@ -2156,6 +2156,48 @@
    "updated": "2026-12-23T19:33:59",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "POLISH1223",
+   "kind": "package",
+   "branch": "polish1223",
+   "worktree": "/home/claude/wt-polish1223",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T20:47:46",
+   "updated": "2026-12-23T20:47:46",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "ARMOR1",
+   "kind": "package",
+   "branch": "armor1",
+   "worktree": "/home/claude/wt-armor1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T20:47:46",
+   "updated": "2026-12-23T20:47:46",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SKMEASURE2",
+   "kind": "package",
+   "branch": "skmeasure2",
+   "worktree": "/home/claude/wt-skmeasure2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T20:47:46",
+   "updated": "2026-12-23T20:47:46",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
