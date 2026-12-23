@@ -40,9 +40,10 @@ console.log('K2 Coffee N');
   ok(c.wait === 0 && !c.coffeeCrash, 'no Wait change and no old crash timer on play'); }
 { const SC = require('../tools/skill_costs.js'); const T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));
   const S = n=> T.budget(Object.assign({}, defs['e11-plain'], {effects:{coffee:n}})).S;
-  // 2026-11-04 (TESTFIX1): SKILL2 (2026-10-31, call BUDGET2-1) re-measured Coffee's base 1.5 -> 2.29 (skill2Was keeps ENG11's 1.5); the owner's K2 shape, base / N, stays
+  // 2026-11-04 (TESTFIX1): SKILL2 (2026-10-31, call BUDGET2-1) re-measured Coffee's base 1.5 -> 2.29 (skill2Was keeps ENG11's 1.5); the owner's K2 shape, base / N, stays (until SKMEASURE3's measure, below)
   const cf = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')).skills.find(x=> x.id === 'coffee'), b0 = cf.value;
-  ok(cf.pow === -1 && cf.skill2Was.value === 1.5 && Math.abs(S(1) - b0) < 0.01 && Math.abs(S(2) - b0 / 2) < 0.01 && Math.abs(S(3) - b0 / 3) < 0.01, `priced ${b0} / N (ENG11 1.5 / N) (S ${S(1)}, ${S(2)}, ${S(3)})`); }
+  // 2026-12-24 (SKMEASURE3): the measured curve replaces base / N: Coffee 2 read 2.42 [1.30, 2.59] at 800 fights against 1.15 (2.29 x N^0.084, tools/pipeline/price.js)
+  ok(cf.skill2Was.value === 1.5 && [1, 2, 3].every(n=> Math.abs(S(n) - b0 * Math.pow(n, cf.pow == null ? 1 : cf.pow)) < 0.01), `priced ${b0} x N^${cf.pow} (ENG11 1.5 / N) (S ${S(1)}, ${S(2)}, ${S(3)})`); }
 // 2026-10-31 (package BUDGET2): re-fit again under 3A + H (3/14 -> 3/13; its creatorNote carries the line)
 // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped it 3/13 -> 4/10, Coffee 2 kept
 { const chip = base['buzzed-chipmunk']; ok(chip && chip.effects && chip.effects.coffee === 2 && ((chip.attack === 3 && (chip.health === 14 || (chip.health === 13 && /BUDGET2 re-fit/.test(chip.creatorNote || '')))) || require('./lib/redesign.js').shapedTo('buzzed-chipmunk')), `Buzzed Chipmunk (Map 5) keeps Coffee 2 at 3/14 (re-fit: its line holds; 3/13 after BUDGET2; ${chip && chip.attack}/${chip && chip.health} since SHAPE1)`); }
