@@ -56,20 +56,20 @@ async def run(b, url, w):
       __P(st, 'pointerdown', cx, cy, 'touch', 8); for(let i = 1; i <= 4; i++) __P(st, 'pointermove', cx + i * 20, cy + i * 2, 'touch', 8); out.midRy = __ry(sp) - ry0; out.dragging = dc.classList.contains('is-dragging');
       __P(st, 'pointerup', cx + 80, cy + 8, 'touch', 8); await new Promise(z=> setTimeout(z, 100)); out.endRy = __ry(sp); out.endFace = dc.dataset.face;
       // the Spin button: a full turn; Esc closes
-      ov.querySelector('[data-dc-spin]').click(); await new Promise(z=> setTimeout(z, 50)); out.spinRy = __ry(sp) - out.endRy;
+      
       document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})); await new Promise(z=> setTimeout(z, 100)); out.closed = ov.hidden;
       return out; })()""")
     ok(r is not None, 'the Card Detail overlay holds the Detail card')
     if r:
         want = 400 if w >= 1100 else min(400, round(w * .86))
         ok(abs(r['w'] - want) <= 2 and r['inView'], f"the Detail size: {r['w']}px (want {want}), on screen")
-        ok('bw-back' in r['back'] and not r['inspectBtn'] and r['btns'] == 2, f"the decorative back ({r['back']}), Spin and Flip under it, no 🔍 Inspect")
+        ok('bw-back' in r['back'] and not r['inspectBtn'] and r['btns'] == 0, f"the decorative back ({r['back']}), no Spin / Flip (CARD2), no 🔍 Inspect")
         ok(r['touch'] == 'pan-y' and not r['still'] and r['face0'] == 'front', f"touch-action {r['touch']}, face up")
         ok(r['tiltRy'] and r['tiltRy'] > 5 and r['hot'] and r['restRy'] == 0, f"the mouse tilts it ({r['tiltRy']}°) and it rests flat after ({r['restRy']})")
         ok(r['face1'] == 'back' and r['ry1'] == 180 and r['face2'] == 'front', f"a tap flips it to the back and back ({r['face1']} {r['ry1']}°, {r['face2']})")
         ok(r['vertRy'] == 0 and r['vertFace'] == 'front' and not r['vertDrag'], f"a vertical touch drag turns nothing (the page scrolls): {r['vertRy']}°")
         ok(r['dragging'] and 20 < r['midRy'] < 180 and r['endRy'] % 180 == 0, f"a sideways drag turns it live ({r['midRy']:.0f}°) and it settles on a face ({r['endRy']}°, {r['endFace']})")
-        ok(r['spinRy'] == 360 and r['closed'], f"Spin turns it once round ({r['spinRy']}°), Esc closes")
+        ok(r['closed'], 'Esc closes')
     # 2. the Nest's viewer opens the Card Detail; the pack-results viewer keeps its own overlay with the same card
     r = await pg.evaluate("""(async()=>{ openCardInspector('otter-centurion', {}); await new Promise(z=> setTimeout(z, 400)); const a = {cd: !document.getElementById('cardDetailOverlay').hidden, ci: !!document.querySelector('.card-inspect')};
       document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})); await new Promise(z=> setTimeout(z, 100));

@@ -113,7 +113,7 @@ ok(/ov\.className = 'card-inspect ci-split'/.test(fnSrc('openCardInspector')) &&
   ok(/gsap\.to\(g, \{left: \(dx\/sc\) \+ 'px', top: \(dy\/sc\) \+ 'px'/.test(g) && /Math\.max\(200, hitAt \* \.6\)/.test(g) && !/onUpdate:put/.test(g), 'EN5 the Guardian\'s step-in tweens the card itself over 200 ms or more'); }
 // ---- texts
 const KEYS = Object.keys(TEXT).filter(k=> k.startsWith('ui.ne-'));
-ok(KEYS.length >= 19 /* 2026-11-05 (UI21): three nest-lock texts replaced by ui.ui21-nest-* */, `the NE texts are TX keys (${KEYS.length})`);
+ok(KEYS.length >= 18 /* 2026-11-05 (UI21); 2026-12-23 (CARD2): ui.ne-cx-tap-level gone */, `the NE texts are TX keys (${KEYS.length})`);
 ok(KEYS.every(k=> src.includes(`'${k}'`)), 'every NE key is used: ' + KEYS.filter(k=> !src.includes(`'${k}'`)).join(', '));
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
