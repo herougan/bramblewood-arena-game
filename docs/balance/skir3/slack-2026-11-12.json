@@ -150,37 +150,37 @@
   "m23": {
    "extra": 1,
    "thin": false,
-   "why": "secretary-bird-stomper 5/4 (23-2, 23-4, 23-6, 23-7, 23-8); sworn-shieldbearer 5/4 (23-3, 23-4, 23-5, 23-6, 23-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Sworn Shieldbearer and Secretary Bird Stomper in 5 of 8 fights: 41-5 Under the Walls (A 7300 87.3 -> 57) and 41-8 Marshal Tuskwell (59.5 -> 37.3) needed the list's sturdiest walls to reach their band"
   },
   "m24": {
    "extra": 1,
    "thin": false,
-   "why": "balloon-archer 5/4 (24-1, 24-2, 24-4, 24-5, 24-6); raccoon-bandit 5/4 (24-1, 24-2, 24-3, 24-5, 24-7); duckling-squadron 5/4 (24-1, 24-2, 24-3, 24-4, 24-8); caddisfly-casemaker 5/4 (24-4, 24-5, 24-6, 24-7, 24-8): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Balloon Archer, Caddisfly Casemaker, Raccoon Bandit and Duckling Squadron in 5 of 8 fights: Goldfeather Keep's small decks 42-1 (10 cards, A 99.5 -> 79.3), 42-2 (98.5 -> 86.5) and 42-5 (97.8 -> 68.8) had no stronger list card left inside the line"
   },
   "mif": {
    "extra": 1,
    "thin": false,
-   "why": "bearded-seal 4/3 (22-A-1, 22-A-2, 22-A-4, 22-A-5); arctic-tern 4/3 (22-A-2, 22-A-3, 22-A-4, 22-A-5): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Bearded Seal and Arctic Tern in 4 of 5 fights: 43-A-4 Narwhal Pod (A 85.8 -> 64.8) and 43-A-2 Seal Hole (96.2 -> 74.8) moved only with them"
   },
   "m22": {
    "extra": 1,
    "thin": false,
-   "why": "cinder-stoker 5/4 (22-1, 22-4, 22-5, 22-7, 22-8): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Cinder Stoker in 5 of 8 fights: 45-4 Hailstone Ridge holds Rimefire's own cards at their copy caps, and Stoker was its one move (A 97.2 -> 90.8)"
   },
   "m10": {
    "extra": 1,
    "thin": false,
-   "why": "dung-beetle 7/6 (11-1, 11-10, 11-4, 11-5, 11-6, 11-7, 11-9): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Dung Beetle in 7 of 10 fights (one over SKIR1's slack too): 46-4 Ridge Fork, 46-6 East Ledge, 46-7 Eyrie Wardens and 46-10 The Avalanche Colossus took it, the swaps that moved Eyrie's too-easy fights most"
   },
   "mbb": {
    "extra": 1,
    "thin": false,
-   "why": "bamboo-pit-viper 5/4 (35-1, 35-3, 35-5, 35-6, 35-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Bamboo Pit Viper in 5 of 7 fights: 47-5 Sett Under the Roots (A 90.5 -> 60) and 47-1 Stem Thicket (88.8 -> 78.5) took it"
   },
   "mcm": {
    "extra": 1,
    "thin": false,
-   "why": "drongo-mocker 5/4 (26-2, 26-3, 26-4, 26-6, 26-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+   "why": "ROAD4160-C (12-23): Drongo Mocker in 5 of 7 fights: 48-6 The Bazaar Guard took it for Tithe Collector, its only swap that reached the band (A 90.5 -> 54)"
   }
  }
 }
