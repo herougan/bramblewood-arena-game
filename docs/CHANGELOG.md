@@ -1,3 +1,6 @@
+## 2026-12-23 Package CARDSTAT2: Armor as shields; green is higher, red is lower
+- **Players:** a card face shows Armor as shields between Attack and Health (no chip; from 5, one shield and a number), on the board, hand, decks, Codex, detail, packs and rewards; added Armor (Shell, auras, tide, Temper, Fortify on the bramble) green, lowered (Corrode) red. Every amended number (Attack, Health, a raised skill number, Speed) is green when higher than the card's own, red when lower; unchanged numbers are cream. The pink low Attack, blue preview and red heat tiers are gone (decision CARDSTAT2-1).
+- **Code:** `amendCls` + `.amend-up` / `.amend-down`; `armorRowOf`; read-only `engine.armorNow` (no rule change). Test `tests/cardstat2-2026-12-23.js`.
 ## 2026-12-23 BATTLE2 follow-up (lagscan)
 - The hand's rise / retreat now follows the pointer once a frame and measures the hand when it is laid out, not on every pointer move (lagscan1 found the per-move layout reads after the merge). The remaining once-per-render hand measures are reviewed into docs/perf/lagscan-baseline.json.
 
