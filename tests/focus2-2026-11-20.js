@@ -122,7 +122,8 @@ const H_ = k=> k + 'Hit';
   const S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1}).S;
   // 2026-11-22 (SKMPRICE: SKM3-1 a, REFIT11-1 b, FOCUS2-1 from sims): Harden 2.11 -> 2.8, Embolden 3.59 -> 4.54, Enfeeble 2.5 -> 1.81
   // 2026-11-27 (SKILLS3-B, SKILLS3-9 / -10, 4-round rule): On Hit, tokens: Harden 2.8 -> 2, Embolden 4.54 -> 3.2, Enfeeble 1.81 -> 2.1
-  ok(Math.abs(S({hardenHit:1}) - 2) < 0.01 && Math.abs(S({emboldenHit:1}) - 3.2) < 0.01 && Math.abs(S({enfeebleHit:1}) - 2.1) < 0.01, `6. prices at N 1 (the On Hit kinds): Harden ${S({hardenHit:1})}, Embolden ${S({emboldenHit:1})}, Enfeeble ${S({enfeebleHit:1})}`);
+  // 2026-12-24 (SKMEASURE3): Embolden (hit) 3.2 -> 2.6 x N^0.2 was SKMEASURE2's measured price (decision SKMEASURE2-1 c); the pin follows it
+  ok(Math.abs(S({hardenHit:1}) - 2) < 0.01 && Math.abs(S({emboldenHit:1}) - 2.6) < 0.01 && Math.abs(S({enfeebleHit:1}) - 2.1) < 0.01, `6. prices at N 1 (the On Hit kinds): Harden ${S({hardenHit:1})}, Embolden ${S({emboldenHit:1})}, Enfeeble ${S({enfeebleHit:1})}`);
   ok(S({hardenHit:2}) > S({hardenHit:1}) && S({hardenHit:2}) < 1.2 * S({hardenHit:1}) && S({enfeebleHit:2}) < 1.2 * S({enfeebleHit:1}), '6. N adds little (refreshed, not stacked: pow 0.2, as Embrittle)');
   const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json');
   ok(D.delivery.harden === 'none' && D.delivery.embolden === 'none' && C.noCounter.includes('harden') && C.noCounter.includes('embolden'), '6. delivery none, no counter (ally buffs)');

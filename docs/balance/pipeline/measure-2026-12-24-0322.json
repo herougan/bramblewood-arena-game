@@ -1,0 +1,179 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-23T19:22:07.549Z",
+ "finished": "2026-12-23T19:32:42.168Z",
+ "durationSec": 634.6,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure3/queue.json",
+  "--fights",
+  "800",
+  "--minutes",
+  "9"
+ ],
+ "head": "96de28ff4",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "806e3d313812",
+  "stages": [
+   800
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 800,
+  "items": [
+   "ambush=2",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "desperado",
+   "haste={\"v\":1,\"who\":\"ally\"}",
+   "ink",
+   "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "coffee=2",
+   "earthquake=2",
+   "gash=2",
+   "harden={\"v\":1,\"when\":\"hit\"}",
+   "herbalist=2",
+   "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "rainmaker=3",
+   "shell=3",
+   "shield=1",
+   "ambush=1",
+   "ambush=3",
+   "ambush=4",
+   "bounty=1",
+   "bounty=2",
+   "brittle=1",
+   "brittle=2",
+   "brittle={\"v\":1,\"who\":\"foe\"}",
+   "embolden=1",
+   "embolden=2",
+   "embolden={\"v\":1,\"who\":\"ally\"}",
+   "enfeeble=1",
+   "enfeeble=2",
+   "enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "fireArrow=1",
+   "fireArrow=2",
+   "arrow={\"v\":1,\"type\":\"fire\"}",
+   "arrow={\"v\":2,\"type\":\"fire\"}",
+   "fireDart=3",
+   "fireDart=4",
+   "fireDart=5",
+   "dart={\"v\":3,\"type\":\"fire\"}",
+   "harden=1",
+   "harden=2",
+   "harden={\"v\":1,\"who\":\"ally\"}",
+   "kinRally=1",
+   "kinRally=2",
+   "trap=2",
+   "trap=5",
+   "trap=6",
+   "T:onDeath>damage {\"do\":\"damage\",\"on\":\"onDeath\",\"sub\":\"adjacent\",\"who\":\"enemy\",\"amount\":2,\"dmgType\":\"heat\"}",
+   "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":5,\"dmgType\":\"heat\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "gash=3",
+   "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}"
+  ]
+ },
+ "counts": {
+  "items": 63,
+  "measured": 7,
+  "reused": 55,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 1
+ },
+ "changed": [
+  {
+   "id": "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+   "field": "worth",
+   "old": "8.6578",
+   "new": "10.644 [9.858, 11.342] at 800 fights, price on carriers 9.12"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "0.5044",
+   "new": "1.1697 [0.4792, 2.2773] at 800 fights, price on carriers 0.45"
+  },
+  {
+   "id": "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "field": "worth",
+   "old": "0.4677",
+   "new": "0.5236 [0.3607, 1.2142] at 800 fights, price on carriers 1.19"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "field": "worth",
+   "old": "2.4794",
+   "new": "2.5628 [2.3349, 2.9061] at 800 fights, price on carriers 0.9"
+  },
+  {
+   "id": "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "field": "worth",
+   "old": "15.416",
+   "new": "16.0408 [14.7607, 17.0847] at 800 fights, price on carriers 18.24"
+  },
+  {
+   "id": "gash=3",
+   "field": "worth",
+   "old": "2.29",
+   "new": "3.2451 [3.0579, 3.8712] at 800 fights, price on carriers 2.73"
+  },
+  {
+   "id": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "field": "worth",
+   "old": "2.6735",
+   "new": "2.9203 [2.7534, 3.1479] at 800 fights, price on carriers 1.81"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+   "why": "under-priced: worth 10.644 against 9.12 on the carriers"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "why": "interval still wide at 800 fights (se 0.46); measure again with --fights 800,1600"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "why": "under-priced: worth 2.5628 against 0.9 on the carriers"
+  },
+  {
+   "id": "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "why": "over-priced: worth 16.0408 against 18.24 on the carriers"
+  },
+  {
+   "id": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "why": "under-priced: worth 2.9203 against 1.81 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 55,
+  "played": 7
+ },
+ "notes": [
+  "1 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-24-0322.json"
+}

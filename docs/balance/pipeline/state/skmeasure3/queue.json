@@ -1,0 +1,317 @@
+[
+ "ambush=2",
+ "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+ "desperado",
+ "haste={\"v\":1,\"who\":\"ally\"}",
+ "ink",
+ "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+ "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+ "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+ "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+ "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+ "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+ "chained={\"breakOn\":\"damage\",\"amount\":4}",
+ "coffee=2",
+ "earthquake=2",
+ "gash=2",
+ "harden={\"v\":1,\"when\":\"hit\"}",
+ "herbalist=2",
+ "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+ "rainmaker=3",
+ "shell=3",
+ "shield=1",
+ "ambush=1",
+ "ambush=3",
+ "ambush=4",
+ "bounty=1",
+ "bounty=2",
+ {
+  "key": "brittle=1",
+  "id": "brittle",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 1,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "brittle": 1
+  },
+  "adhoc": true
+ },
+ {
+  "key": "brittle=2",
+  "id": "brittle",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 2,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "brittle": 2
+  },
+  "adhoc": true
+ },
+ "brittle={\"v\":1,\"who\":\"foe\"}",
+ {
+  "key": "embolden=1",
+  "id": "embolden",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 1,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "embolden": 1
+  },
+  "adhoc": true
+ },
+ {
+  "key": "embolden=2",
+  "id": "embolden",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 2,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "embolden": 2
+  },
+  "adhoc": true
+ },
+ "embolden={\"v\":1,\"who\":\"ally\"}",
+ {
+  "key": "enfeeble=1",
+  "id": "enfeeble",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 1,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "enfeeble": 1
+  },
+  "adhoc": true
+ },
+ {
+  "key": "enfeeble=2",
+  "id": "enfeeble",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 2,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "enfeeble": 2
+  },
+  "adhoc": true
+ },
+ "enfeeble={\"v\":1,\"who\":\"foe\"}",
+ {
+  "key": "fireArrow=1",
+  "id": "fireArrow",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 1,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "fireArrow": 1
+  },
+  "adhoc": true
+ },
+ {
+  "key": "fireArrow=2",
+  "id": "fireArrow",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 2,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "fireArrow": 2
+  },
+  "adhoc": true
+ },
+ "arrow={\"v\":1,\"type\":\"fire\"}",
+ "arrow={\"v\":2,\"type\":\"fire\"}",
+ {
+  "key": "fireDart=3",
+  "id": "fireDart",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 3,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "fireDart": 3
+  },
+  "adhoc": true
+ },
+ {
+  "key": "fireDart=4",
+  "id": "fireDart",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 4,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "fireDart": 4
+  },
+  "adhoc": true
+ },
+ {
+  "key": "fireDart=5",
+  "id": "fireDart",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 5,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "fireDart": 5
+  },
+  "adhoc": true
+ },
+ "dart={\"v\":3,\"type\":\"fire\"}",
+ {
+  "key": "harden=1",
+  "id": "harden",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 1,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "harden": 1
+  },
+  "adhoc": true
+ },
+ {
+  "key": "harden=2",
+  "id": "harden",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 2,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "harden": 2
+  },
+  "adhoc": true
+ },
+ "harden={\"v\":1,\"who\":\"ally\"}",
+ "kinRally=1",
+ "kinRally=2",
+ "trap=2",
+ {
+  "key": "trap=5",
+  "id": "trap",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 5,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "trap": 5
+  },
+  "adhoc": true
+ },
+ {
+  "key": "trap=6",
+  "id": "trap",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 6,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "trap": 6
+  },
+  "adhoc": true
+ },
+ "T:onDeath>damage {\"do\":\"damage\",\"on\":\"onDeath\",\"sub\":\"adjacent\",\"who\":\"enemy\",\"amount\":2,\"dmgType\":\"heat\"}",
+ {
+  "key": "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":5,\"dmgType\":\"heat\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "id": "onDeath>damage",
+  "class": "trigger",
+  "kind": "measure",
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "triggers": [
+    {
+     "on": "onDeath",
+     "do": "damage",
+     "amount": 5,
+     "dmgType": "heat",
+     "who": "enemy",
+     "sub": "adjacent"
+    }
+   ]
+  },
+  "adhoc": true
+ },
+ "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ {
+  "key": "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+  "id": "perTurn>spawnCard",
+  "class": "trigger",
+  "kind": "measure",
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "triggers": [
+    {
+     "do": "spawnCard",
+     "on": "perTurn",
+     "count": 1,
+     "defId": "ant-scout",
+     "turnOf": "self"
+    }
+   ]
+  },
+  "adhoc": true
+ },
+ "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+ "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+ "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+ "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+ {
+  "key": "gash=3",
+  "id": "gash",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 3,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "gash": 3
+  },
+  "adhoc": true
+ },
+ {
+  "key": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+  "id": "onReady>damage",
+  "class": "trigger",
+  "kind": "measure",
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "triggers": [
+    {
+     "on": "onReady",
+     "do": "damage",
+     "amount": 2,
+     "dmgType": "physical",
+     "who": "enemy",
+     "sub": "random"
+    }
+   ]
+  },
+  "adhoc": true
+ },
+ "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}",
+ "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}"
+]
