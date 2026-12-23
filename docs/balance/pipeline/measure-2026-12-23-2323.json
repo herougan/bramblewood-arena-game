@@ -1,0 +1,146 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T15:23:29.695Z",
+ "finished": "2026-12-23T15:32:33.297Z",
+ "durationSec": 543.6,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard10.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "8733f80d6",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+   "meld={\"quick\":true}",
+   "packHowl=2",
+   "pierce=5",
+   "prospecting=1",
+   "prospecting=2",
+   "rainmaker=3",
+   "refining=1",
+   "refining=2",
+   "salvage=2"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.99 [2.8052, 3.426] at 400 fights, price on carriers 3"
+  },
+  {
+   "id": "meld={\"quick\":true}",
+   "field": "worth",
+   "old": "-",
+   "new": "0.5554 [0.3725, 1.5291] at 400 fights, price on carriers 1.63"
+  },
+  {
+   "id": "packHowl=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0 [-0.076, 0.0916] at 400 fights, price on carriers 5"
+  },
+  {
+   "id": "pierce=5",
+   "field": "worth",
+   "old": "-",
+   "new": "0.1169 [0.0492, 0.238] at 400 fights, price on carriers 0.44"
+  },
+  {
+   "id": "prospecting=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0097 [0, 0.0397] at 400 fights, price on carriers 0.5"
+  },
+  {
+   "id": "prospecting=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0097 [0, 0.0397] at 400 fights, price on carriers 1"
+  },
+  {
+   "id": "rainmaker=3",
+   "field": "worth",
+   "old": "-",
+   "new": "0.419 [0.1193, 1.5107] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "refining=1",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.0195 [-0.0877, 0.0483] at 400 fights, price on carriers 1.5"
+  },
+  {
+   "id": "refining=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0 [-0.0789, 0.076] at 400 fights, price on carriers 3"
+  },
+  {
+   "id": "salvage=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0682 [0.0197, 0.1503] at 400 fights, price on carriers 1.5"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "meld={\"quick\":true}",
+   "why": "over-priced: worth 0.5554 against 1.63 on the carriers"
+  },
+  {
+   "id": "packHowl=2",
+   "why": "over-priced: worth 0 against 5 on the carriers"
+  },
+  {
+   "id": "rainmaker=3",
+   "why": "interval still wide at 400 fights (se 0.35); measure again with --fights 400,800"
+  },
+  {
+   "id": "refining=1",
+   "why": "over-priced: worth -0.0195 against 1.5 on the carriers"
+  },
+  {
+   "id": "refining=2",
+   "why": "over-priced: worth 0 against 3 on the carriers"
+  },
+  {
+   "id": "salvage=2",
+   "why": "over-priced: worth 0.0682 against 1.5 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2323.json"
+}
