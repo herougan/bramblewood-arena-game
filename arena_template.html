@@ -17004,7 +17004,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 /* 2026-12-17 (package MAPUI1): the cleared map's ground, sliding away while the new map travels in (mapTravelPlay); a tap on it skips */
 .map-travel-ghost{z-index:51; background-color:var(--map-ground); cursor:pointer;}
 /* UIUX1E:BEGIN 2026-12-19 (package UIUX1-E): the hand fans low with bigger cards and a cost pip each; a left rail of both castles' Health / Lumber / Energy; the right rail's tools are 44 px icons (the board, rules and Pass colour stay) */
-#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * 7.5deg); translate:0 calc(.75px + var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
+#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * var(--fan-deg, 7.5deg)); translate:0 calc(.75px + var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
 #handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -12px;}
 #handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
 @media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
@@ -17076,6 +17076,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
 @media (prefers-reduced-motion:reduce){ #appWrap.in-match .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){transition:none;} }
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((var(--hand-room, 100%) - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), 6px) !important;}
 @media (min-width:900px){ /* the Deck and Graveyard are smaller and side by side, so a centred hand has room */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{min-height:calc(var(--match-card-h) + 20px);} /* the row keeps a board card's height, so the window fit (--res3-fit) sizes the board as before */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row .graveyard-pile{margin-left:12px !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:nowrap !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:none !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row #leaderWidgetWrap{order:4 !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:5 !important; flex:0 0 auto !important; overflow:visible;} /* as wide as its cards (--hand-room caps it); translate places it */
@@ -17086,13 +17087,16 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
 #appWrap.in-match:not(.mb2-raid) #view-play{overflow-y:clip;} /* the retreated hand adds no page scroll */
 .battlefield.pannable{overflow-clip-margin:0px;} /* covered units are cut at the frame, never over the rails */
 /* BATTLE390: a group dungeon's match fills the window, so its fan is flatter and sits higher */
-#appWrap.gd-match #handStrip > .card-tile[data-handuid]:not(:hover):not(.armed):not(:focus-visible){rotate:calc(var(--fan, 0) * 3deg); translate:0 calc(-8px + var(--fan, 0) * var(--fan, 0) * 2px);}
+#appWrap.gd-match #handStrip{--fan-deg:3deg;}
+#appWrap.gd-match #handStrip > .card-tile[data-handuid]:not(:hover):not(.armed):not(:focus-visible){translate:0 calc(-8px + var(--fan, 0) * var(--fan, 0) * 2px);}
 /* max zoom-out: a row past the framed columns keeps its card size and runs off both edges (drag to pan) */
 .board-row.zoom-cap{justify-content:center;} .board-row.zoom-cap > .board-card{flex-shrink:0;}
 /* field VFX: always under the cards. Field layers are z 0-3 in .battlefield, the card wrapper is 5. Above the cards only: the cloud drift (faint), the lantern darkness (unit-lights cut out) and a lightning strike */
 .battlefield > .battlefield-inner{position:relative; z-index:5;}
 .battlefield > .dark-veil{z-index:2;}
-.battlefield > .cold-wave{z-index:3;}
+.battlefield > .cold-wave, .battlefield > .raid-tide-crest{z-index:3;}
+.battlefield > .bf-hp{z-index:6;} /* the castle bars are information, not weather: over the cards as before */
+.battlefield > .battlefield-inner:has(.coach-anchor, .tk-subject), body.tk-picking .battlefield > .battlefield-inner, body.bw-holding .battlefield > .battlefield-inner:has(.bounty-bubble), body.bounty-peek .battlefield > .battlefield-inner:has(.bounty-bubble){z-index:7;} /* an outlined or bubbled card rises over the bars */
 .field-fog span{background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.46), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.38), transparent 55%);}
 /* BATTLE2:END */
 </style>
