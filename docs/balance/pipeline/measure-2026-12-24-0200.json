@@ -1,0 +1,172 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-23T18:00:58.887Z",
+ "finished": "2026-12-23T18:10:16.371Z",
+ "durationSec": 557.5,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure3/queue.json",
+  "--fights",
+  "800",
+  "--minutes",
+  "9"
+ ],
+ "head": "1e1e0bc30",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "806e3d313812",
+  "stages": [
+   800
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 800,
+  "items": [
+   "ambush=2",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "desperado",
+   "haste={\"v\":1,\"who\":\"ally\"}",
+   "ink",
+   "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "coffee=2",
+   "earthquake=2",
+   "gash=2",
+   "harden={\"v\":1,\"when\":\"hit\"}",
+   "herbalist=2",
+   "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "rainmaker=3",
+   "shell=3",
+   "shield=1",
+   "ambush=1",
+   "ambush=3",
+   "ambush=4",
+   "bounty=1",
+   "bounty=2",
+   "brittle=1",
+   "brittle=2",
+   "brittle={\"v\":1,\"who\":\"foe\"}",
+   "embolden=1",
+   "embolden=2",
+   "embolden={\"v\":1,\"who\":\"ally\"}",
+   "enfeeble=1",
+   "enfeeble=2",
+   "enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "fireArrow=1",
+   "fireArrow=2",
+   "arrow={\"v\":1,\"type\":\"fire\"}",
+   "arrow={\"v\":2,\"type\":\"fire\"}",
+   "fireDart=3",
+   "fireDart=4",
+   "fireDart=5",
+   "dart={\"v\":3,\"type\":\"fire\"}",
+   "harden=1",
+   "harden=2",
+   "harden={\"v\":1,\"who\":\"ally\"}",
+   "kinRally=1",
+   "kinRally=2",
+   "trap=2",
+   "trap=5",
+   "trap=6",
+   "T:onDeath>damage {\"do\":\"damage\",\"on\":\"onDeath\",\"sub\":\"adjacent\",\"who\":\"enemy\",\"amount\":2,\"dmgType\":\"heat\"}",
+   "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":5,\"dmgType\":\"heat\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}"
+  ]
+ },
+ "counts": {
+  "items": 60,
+  "measured": 7,
+  "reused": 23,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 30
+ },
+ "changed": [
+  {
+   "id": "ambush=3",
+   "field": "worth",
+   "old": "2.61",
+   "new": "2.6356 [2.536, 2.9223] at 800 fights, price on carriers 1.21"
+  },
+  {
+   "id": "ambush=4",
+   "field": "worth",
+   "old": "3.12",
+   "new": "3.1896 [3.0215, 3.7263] at 800 fights, price on carriers 1.74"
+  },
+  {
+   "id": "bounty=1",
+   "field": "worth",
+   "old": "3.4276",
+   "new": "2.9896 [2.7819, 3.2457] at 800 fights, price on carriers 3.43"
+  },
+  {
+   "id": "bounty=2",
+   "field": "worth",
+   "old": "5.0783",
+   "new": "5.2551 [4.8467, 5.621] at 800 fights, price on carriers 6.85"
+  },
+  {
+   "id": "brittle=1",
+   "field": "worth",
+   "old": "6.325",
+   "new": "5.7113 [5.4255, 6.1044] at 800 fights, price on carriers 6.33"
+  },
+  {
+   "id": "brittle=2",
+   "field": "worth",
+   "old": "2.9745",
+   "new": "5.7867 [5.5109, 6.1879] at 800 fights, price on carriers 12.66"
+  },
+  {
+   "id": "brittle={\"v\":1,\"who\":\"foe\"}",
+   "field": "worth",
+   "old": "6.253",
+   "new": "6.1411 [5.7639, 6.6313] at 800 fights, price on carriers 6.33"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "ambush=3",
+   "why": "under-priced: worth 2.6356 against 1.21 on the carriers"
+  },
+  {
+   "id": "ambush=4",
+   "why": "under-priced: worth 3.1896 against 1.74 on the carriers"
+  },
+  {
+   "id": "bounty=2",
+   "why": "over-priced: worth 5.2551 against 6.85 on the carriers"
+  },
+  {
+   "id": "brittle=2",
+   "why": "over-priced: worth 5.7867 against 12.66 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 23,
+  "played": 7
+ },
+ "notes": [
+  "30 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-24-0200.json"
+}
