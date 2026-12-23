@@ -5,6 +5,9 @@
 //   3. a typed arrow, Daunt (lasting) and a parameter name their own entries (waterBolt with its Arrow held, weaken, espritHp), not Arrow / Daunt / Esprit;
 //   4. a shorthand (Kin Rally) and a trigger pair (On Spawn > Magnet) write their mult on their one line each (priceWas, priced);
 //   5. the default "since" is the last price step that wrote and judged every new reading: a --dry or --keys-file run does not count.
+//   6. (SKMEASURE2 review, 2026-12-24) an entry is fitted on all its readings, not only the named one: an old reading and a new one both inside the
+//      new price (Daunt 1 old, Daunt 2 new: a curve through both) or the move is refused (Kin Rally 1 old, 2 new: no mult holds both);
+//   7. a reading the measure left wide (converged false) moves nothing and is flagged held.
 // Works on a copy of canonical/skill-costs.json and its own measures (PRICE_TABLE, PIPELINE_OUT); loads the game once for the carriers' prices.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -48,6 +51,15 @@ const since = '2026-12-22T00:00:00Z', D2 = x2({ daunt: 2 }), far = { 'global|dau
       P.writeJson(path.join(TMP, 'price-2026-12-24-0900.json'), { status: 'ok', args: ['--keys-file', 'k.json'], started: '2026-12-24T01:00:00.000Z' });
       P.writeJson(path.join(TMP, 'price-2026-12-24-1000.json'), { status: 'ok', args: ['--dry'], started: '2026-12-24T02:00:00.000Z' });
       const { S } = await run(far, { dry: true }); ok(S.inputs.since === '2026-12-22T01:00:00.000Z' && S.changed.length === 1 && S.changed[0].id === 'daunt', `5. a later --keys-file or --dry run is not the last write: the default run still sees the 12-23 reading (since ${S.inputs.since})`); }
+    { const S1 = T.cardS({ daunt: 1 }, { attack: 3, health: 8 }).S, D = x2({ daunt: 2 }), K1 = T.cardS({ kinRally: 1 }, { attack: 3, health: 8 }).S, KR2 = x2({ kinRally: 2 }), kf = path.join(TMP, 'keys.json');
+      fs.writeFileSync(kf, JSON.stringify(['global|daunt=2', 'global|kinRally=2']));
+      const old = { 'global|daunt=1': reading('daunt=1', { daunt: 1 }, 1, S1, S1 - 0.1, S1 + 0.1), 'global|kinRally=1': reading('kinRally=1', { kinRally: 1 }, 1, K1, K1 - 0.1, K1 + 0.1) };
+      const { S, text } = await run(Object.assign({ 'global|daunt=2': reading('daunt=2', { daunt: 2 }, 2, ...D), 'global|kinRally=2': reading('kinRally=2', { kinRally: 2 }, 2, ...KR2) }, old), { 'keys-file': kf, pkg: 'PRICESTEP1-test' });
+      const T2 = require('../tools/skill_costs.js').make(JSON.parse(text)), d1 = T2.cardS({ daunt: 1 }, { attack: 3, health: 8 }).S, d2 = T2.cardS({ daunt: 2 }, { attack: 3, health: 8 }).S, t1 = JSON.parse(text);
+      ok(S.changed.some(c => c.id === 'daunt') && Math.abs(d1 - S1) <= 0.1 && d2 >= D[1] - 0.01 && d2 <= D[2] + 0.01, `6. Daunt fitted on the old Daunt 1 reading and the new Daunt 2: both inside the new price (Daunt 1 ${P.r2(d1)} in ${P.r2(S1)} +/- 0.1, Daunt 2 ${P.r2(d2)} in [${P.r2(D[1])}, ${P.r2(D[2])}])`);
+      ok(!S.changed.some(c => /kinRally/.test(c.id)) && t1.shorthands.kinRally.mult === JSON.parse(TABLE).shorthands.kinRally.mult && S.flagged.some(f => /kinRally/.test(f.id) && /no price on its curve holds every reading/.test(f.why)), '6. Kin Rally: no mult holds the old Kin Rally 1 and the new Kin Rally 2: the move is refused, listed, the table unchanged'); }
+    { const { S, text } = await run({ 'global|daunt=2': Object.assign(reading('daunt=2', { daunt: 2 }, 2, ...D2), { converged: false }) }, { since, pkg: 'PRICESTEP1-test' });
+      ok(text === TABLE && !S.changed.length && S.flagged.some(f => f.id === 'global|daunt=2' && /interval still wide/.test(f.why)), '7. a wide reading (converged false) moves nothing and is flagged held'); }
   } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
   console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });

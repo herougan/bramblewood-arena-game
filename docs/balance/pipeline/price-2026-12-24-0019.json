@@ -1,0 +1,576 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-23T16:19:20.060Z",
+ "finished": "2026-12-23T16:19:22.698Z",
+ "durationSec": 2.6,
+ "args": [
+  "--keys-file=docs/balance/pipeline/state/skmeasure2/measured-keys.json",
+  "--pkg=SKMEASURE2"
+ ],
+ "head": "e09d76bc5",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": null,
+  "keys": [
+   "global|ambush=2",
+   "global|ambush=4",
+   "global|ambush=3",
+   "global|blast={\"v\":1,\"type\":\"water\"}",
+   "global|bulldoze=2",
+   "global|gorge",
+   "global|wet",
+   "global|T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "global|arrow={\"v\":2,\"type\":\"fire\"}",
+   "global|arrow={\"v\":2,\"type\":\"poison\"}",
+   "global|arrow={\"v\":2,\"type\":\"serrated\"}",
+   "global|barter",
+   "global|blast={\"v\":1,\"type\":\"fire\"}",
+   "global|blast={\"v\":1,\"type\":\"poison\"}",
+   "global|bounty=2",
+   "global|brittle={\"v\":1,\"who\":\"foe\"}",
+   "global|brittle={\"v\":2,\"when\":\"hit\"}",
+   "global|carrion={\"v\":1,\"kind\":\"empower\"}",
+   "global|dart={\"v\":2,\"type\":\"ice\"}",
+   "global|dart={\"v\":3,\"type\":\"fire\"}",
+   "global|dart={\"v\":3,\"type\":\"poison\"}",
+   "global|dart={\"v\":3,\"type\":\"serrated\"}",
+   "global|delivery=2",
+   "global|desperado",
+   "global|embolden={\"v\":1,\"who\":\"ally\"}",
+   "global|endurance",
+   "global|enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "global|harden={\"v\":1,\"who\":\"ally\"}",
+   "global|haste={\"v\":1,\"who\":\"ally\"}",
+   "global|injured=1",
+   "global|ink",
+   "global|liege",
+   "global|masonry=1",
+   "global|mining=1",
+   "global|pickpocket",
+   "global|quarrying=1",
+   "global|shield=2",
+   "global|spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "global|stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "global|trap=2",
+   "global|T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "global|T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "global|T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "global|T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+   "global|T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "global|T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "global|T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "global|T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "global|T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>swapPositions",
+   "global|T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "global|absoluteZero",
+   "global|ambush",
+   "global|arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "global|bloodlust",
+   "global|bola=2",
+   "global|chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "global|coffee=2",
+   "global|earthquake=2",
+   "global|embolden={\"v\":2,\"when\":\"hit\"}",
+   "global|enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "global|excavate={\"v\":2,\"kind\":\"raise\"}",
+   "global|fieldBreaker=1",
+   "global|gash=2",
+   "global|greaterPoison=2",
+   "global|harden={\"v\":1,\"when\":\"hit\"}",
+   "global|harden={\"v\":2,\"when\":\"hit\"}",
+   "global|herbalist=2",
+   "global|inherentDarkness=1",
+   "global|kinRally=2",
+   "global|kingSlayer=4",
+   "global|kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "global|kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+   "global|meld={\"quick\":true}",
+   "global|packHowl=2",
+   "global|pierce=5",
+   "global|prospecting=1",
+   "global|prospecting=2",
+   "global|rainmaker=3",
+   "global|refining=1",
+   "global|refining=2",
+   "global|salvage=2",
+   "global|scavenge=2",
+   "global|shell=3",
+   "global|shield=1",
+   "global|strangle=3",
+   "global|swarm=[\"Fish\"]",
+   "global|sweep={\"v\":1,\"form\":\"wide\"}",
+   "global|sweep={\"v\":2,\"form\":\"wide\"}",
+   "global|tsunami=1",
+   "global|usurper=[3,0]",
+   "global|web=2"
+  ],
+  "newReadings": [
+   "global|ambush=2",
+   "global|ambush=4",
+   "global|ambush=3",
+   "global|blast={\"v\":1,\"type\":\"water\"}",
+   "global|bulldoze=2",
+   "global|gorge",
+   "global|wet",
+   "global|T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "global|arrow={\"v\":2,\"type\":\"fire\"}",
+   "global|arrow={\"v\":2,\"type\":\"poison\"}",
+   "global|arrow={\"v\":2,\"type\":\"serrated\"}",
+   "global|barter",
+   "global|blast={\"v\":1,\"type\":\"fire\"}",
+   "global|blast={\"v\":1,\"type\":\"poison\"}",
+   "global|bounty=2",
+   "global|brittle={\"v\":1,\"who\":\"foe\"}",
+   "global|brittle={\"v\":2,\"when\":\"hit\"}",
+   "global|carrion={\"v\":1,\"kind\":\"empower\"}",
+   "global|dart={\"v\":2,\"type\":\"ice\"}",
+   "global|dart={\"v\":3,\"type\":\"fire\"}",
+   "global|dart={\"v\":3,\"type\":\"poison\"}",
+   "global|dart={\"v\":3,\"type\":\"serrated\"}",
+   "global|delivery=2",
+   "global|desperado",
+   "global|embolden={\"v\":1,\"who\":\"ally\"}",
+   "global|endurance",
+   "global|enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "global|harden={\"v\":1,\"who\":\"ally\"}",
+   "global|haste={\"v\":1,\"who\":\"ally\"}",
+   "global|injured=1",
+   "global|ink",
+   "global|liege",
+   "global|masonry=1",
+   "global|mining=1",
+   "global|pickpocket",
+   "global|quarrying=1",
+   "global|shield=2",
+   "global|spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "global|stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "global|trap=2",
+   "global|T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "global|T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "global|T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "global|T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+   "global|T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "global|T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "global|T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "global|T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "global|T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "global|T:onSpawn>swapPositions",
+   "global|T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "global|absoluteZero",
+   "global|ambush",
+   "global|arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "global|bloodlust",
+   "global|bola=2",
+   "global|chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "global|coffee=2",
+   "global|earthquake=2",
+   "global|embolden={\"v\":2,\"when\":\"hit\"}",
+   "global|enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "global|excavate={\"v\":2,\"kind\":\"raise\"}",
+   "global|fieldBreaker=1",
+   "global|gash=2",
+   "global|greaterPoison=2",
+   "global|harden={\"v\":1,\"when\":\"hit\"}",
+   "global|harden={\"v\":2,\"when\":\"hit\"}",
+   "global|herbalist=2",
+   "global|inherentDarkness=1",
+   "global|kinRally=2",
+   "global|kingSlayer=4",
+   "global|kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "global|kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+   "global|meld={\"quick\":true}",
+   "global|packHowl=2",
+   "global|pierce=5",
+   "global|prospecting=1",
+   "global|prospecting=2",
+   "global|rainmaker=3",
+   "global|refining=1",
+   "global|refining=2",
+   "global|salvage=2",
+   "global|scavenge=2",
+   "global|shell=3",
+   "global|shield=1",
+   "global|strangle=3",
+   "global|swarm=[\"Fish\"]",
+   "global|sweep={\"v\":1,\"form\":\"wide\"}",
+   "global|sweep={\"v\":2,\"form\":\"wide\"}",
+   "global|tsunami=1",
+   "global|usurper=[3,0]",
+   "global|web=2"
+  ],
+  "fittedWith": 159,
+  "bramble": 15,
+  "pkg": "SKMEASURE2",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": false,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 108,
+  "held or skipped": 23,
+  "entries named": 80,
+  "set": 19,
+  "kept": 41,
+  "listed": 20,
+  "table entries changed": 19
+ },
+ "changed": [
+  {
+   "id": "emboldenHit",
+   "field": "value",
+   "old": "3.2^0.2",
+   "new": "2.6^0.2"
+  },
+  {
+   "id": "absoluteZero",
+   "field": "value",
+   "old": "1",
+   "new": "9.04"
+  },
+  {
+   "id": "greaterPoison",
+   "field": "value",
+   "old": "4.37^0.378",
+   "new": "3.69^0.457"
+  },
+  {
+   "id": "scavenge",
+   "field": "value",
+   "old": "2.99^0.227",
+   "new": "2.84^0.054"
+  },
+  {
+   "id": "tsunami",
+   "field": "value",
+   "old": "5.99",
+   "new": "10.76^0.154"
+  },
+  {
+   "id": "bola",
+   "field": "value",
+   "old": "2",
+   "new": "3.26"
+  },
+  {
+   "id": "iceDart",
+   "field": "value",
+   "old": "2.11",
+   "new": "2.55"
+  },
+  {
+   "id": "serratedDart",
+   "field": "value",
+   "old": "1.44",
+   "new": "1.75"
+  },
+  {
+   "id": "fireBlast",
+   "field": "value",
+   "old": "4.42",
+   "new": "4.86"
+  },
+  {
+   "id": "sweepWide",
+   "field": "value",
+   "old": "3.59",
+   "new": "4.12^0.689"
+  },
+  {
+   "id": "unearth",
+   "field": "value",
+   "old": "2.5",
+   "new": "4.18"
+  },
+  {
+   "id": "shorthand spawner",
+   "field": "mult",
+   "old": 1.03,
+   "new": 0.89
+  },
+  {
+   "id": "shorthand petrify",
+   "field": "mult",
+   "new": 7.44
+  },
+  {
+   "id": "pair onReady>grant",
+   "field": "mult",
+   "old": "-",
+   "new": 0.86
+  },
+  {
+   "id": "pair onReady>heal",
+   "field": "mult",
+   "old": "-",
+   "new": 1.61
+  },
+  {
+   "id": "pair onRoundStart>buff",
+   "field": "mult",
+   "old": "-",
+   "new": 1.68
+  },
+  {
+   "id": "pair onRoundStart>debuff",
+   "field": "mult",
+   "old": "-",
+   "new": 0.75
+  },
+  {
+   "id": "pair onSpawn>damage",
+   "field": "mult",
+   "old": "-",
+   "new": 3.91
+  },
+  {
+   "id": "pair onSpawn>spawnCard",
+   "field": "mult",
+   "old": "-",
+   "new": 1.25
+  }
+ ],
+ "flagged": [
+  {
+   "id": "global|ambush=2",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|desperado",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|haste={\"v\":1,\"who\":\"ally\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|ink",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|ambush",
+   "why": "skipped: SKMEASURE2 (2026-12-23): ambush: true plays as Ambush 3 (engine AMBUSH_DEF) but the table prices it as Ambush 1; skip until SKMEASURE3 prices it as 3"
+  },
+  {
+   "id": "global|chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|coffee=2",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|earthquake=2",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|gash=2",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|harden={\"v\":1,\"when\":\"hit\"}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|herbalist=2",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|rainmaker=3",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|shell=3",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "global|shield=1",
+   "why": "held: interval still wide at 400 fights; re-measure (--fights 400,800) before it moves a price"
+  },
+  {
+   "id": "skill ambush",
+   "why": "no price on its curve holds every reading (ambush=1 would be 0.58): ambush=4 3.12 [2.91, 3.87] @400 vs 1.74; ambush=3 2.61 [2.01, 2.93] @400 vs 1.21; ambush=1 0.3 [0.17, 0.57] @400 vs 0.3"
+  },
+  {
+   "id": "shorthand bounty",
+   "why": "no price on its curve holds every reading (bounty=1 would be 2.78): bounty=1 3.43 [2.97, 4.14] @1000 vs 3.43; bounty=2 5.08 [4.24, 5.6] @400 vs 6.85"
+  },
+  {
+   "id": "skill brittle",
+   "why": "no price on its curve holds every reading (brittle=1 would be 3.54; brittle=2 would be 7.08; brittle={\"v\":1,\"who\":\"foe\"} would be 3.54): brittle=1 6.33 [5.27, 7.5] @200 vs 6.33; brittle=2 2.97 [2.8, 3.41] @1000 vs 12.66; brittle={\"v\":1,\"who\":\"foe\"} 6.25 [5.65, 7.06] @400 vs 6.33"
+  },
+  {
+   "id": "skill delivery",
+   "why": "context-priced (a resource maker; RESBENCH / lumberGainS): delivery=1 4.29 [3.1, 5.25] @200 vs 2.5; delivery={\"v\":1,\"res\":\"metal\"} -0.62 [-1.13, -0.3] @700 vs 0.94 (delivery 2.5 + deliveryRes -1.56); delivery={\"v\":1,\"res\":\"pearl\"} 3.5 [2.95, 4.46] @400 vs 0.94 (delivery 2.5 + deliveryRes -1.56); delivery={\"v\":1,\"res\":\"uranium\"} -0.45 [-0.96, -0.2] @400 vs 0.94 (delivery 2.5 + deliveryRes -1.56); delivery={\"v\":1,\"res\":\"stone\"} -0.64 [-1.16, -0.32] @700 vs 0.94 (delivery 2.5 + deliveryRes -1.56); delivery=2 6.28 [5.84, 6.61] @400 vs 2.99"
+  },
+  {
+   "id": "skill embolden",
+   "why": "no price on its curve holds every reading (embolden=1 would be 3; embolden=2 would be 6; embolden={\"v\":1,\"who\":\"ally\"} would be 3): embolden=1 4.7 [4.05, 6.03] @200 vs 4.7; embolden=2 3.06 [2.88, 3.64] @1000 vs 9.4; embolden={\"v\":1,\"who\":\"ally\"} 5.09 [4.35, 5.63] @400 vs 4.7"
+  },
+  {
+   "id": "skill enfeeble",
+   "why": "no price on its curve holds every reading (enfeeble=1 would be 1.75; enfeeble=2 would be 3.5; enfeeble={\"v\":1,\"who\":\"foe\"} would be 1.75): enfeeble=1 3.46 [2.81, 4.04] @200 vs 3.46; enfeeble=2 2.52 [2.07, 2.89] @1000 vs 6.92; enfeeble={\"v\":1,\"who\":\"foe\"} 2.83 [2.32, 3.22] @400 vs 3.46"
+  },
+  {
+   "id": "skill fireArrow",
+   "why": "no price on its curve holds every reading (fireArrow=1 would be 6.15; fireArrow=2 would be 7.54): fireArrow=1 6.56 [6.19, 7.98] @200 vs 6.56; fireArrow=2 8.04 [7.57, 9.74] @200 vs 8.04; arrow={\"v\":1,\"type\":\"fire\"} 5.89 [5.31, 6.86] @1000 vs 6.56; arrow={\"v\":2,\"type\":\"fire\"} 7.02 [6.28, 7.86] @400 vs 8.04"
+  },
+  {
+   "id": "skill fireDart",
+   "why": "no price on its curve holds every reading (fireDart=5 would be 3.35; dart={\"v\":3,\"type\":\"fire\"} would be 2.01): fireDart=5 2.59 [1.91, 3.05] @400 vs 2.6; fireDart=4 2.44 [1.7, 2.95] @400 vs 2.08; dart={\"v\":3,\"type\":\"fire\"} 2.83 [2.57, 3.28] @400 vs 1.56"
+  },
+  {
+   "id": "skill harden",
+   "why": "no price on its curve holds every reading (harden=1 would be 1.41; harden=2 would be 2.82; harden={\"v\":1,\"who\":\"ally\"} would be 1.41): harden=1 3.02 [2.31, 3.98] @200 vs 3.02; harden=2 1.53 [1.06, 1.91] @2000 vs 6.04; harden={\"v\":1,\"who\":\"ally\"} 3.18 [2.91, 4.14] @400 vs 3.02"
+  },
+  {
+   "id": "skill injured",
+   "why": "held (owner-set (BF6, -N x 0.99); SKMEASURE2-1 c: the reading -0.37 lies below the lowest anchor (Shell 2, 0.57) and the other estimators read -0.82 / -0.85): injured=1 -0.37 [-0.75, -0.2] @400 vs -1"
+  },
+  {
+   "id": "shorthand kinRally",
+   "why": "no price on its curve holds every reading (kinRally=1 would be 1.95): kinRally=1 2.6 [2.06, 2.92] @400 vs 2.6; kinRally=2 3.59 [3.17, 4.37] @400 vs 5.2"
+  },
+  {
+   "id": "skill liege",
+   "why": "no interval (the ruler saturates): liege 0 [0, 0] @400 vs 2.03"
+  },
+  {
+   "id": "skill meld",
+   "why": "the write changes no reading's price (another rule prices it): meld={quick} 1.64 [1.25, 2.04] @200 vs 1.63; meld={\"quick\":true} 0.56 [0.37, 1.53] @400 vs 1.63"
+  },
+  {
+   "id": "pair onDeath>damage",
+   "why": "no price on its curve holds every reading (T:onDeath>damage {\"do\":\"damage\",\"on\":\"onDeath\",\"sub\":\"adjacent\",\"who\":\"enemy\",\"amount\":2,\"dmgType\":\"heat\"} would be 0.92; T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":5,\"dmgType\":\"heat\",\"who\":\"enemy\",\"sub\":\"adjacent\"} would be 2.3): T:onDeath>damage {\"do\":\"damage\",\"on\":\"onDeath\",\"sub\":\"adjacent\",\"who\":\"enemy\",\"amount\":2,\"dmgType\":\"heat\"} 1.25 [1, 1.52] @1000 vs 1.19; T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":5,\"dmgType\":\"heat\",\"who\":\"enemy\",\"sub\":\"adjacent\"} 2.53 [2.36, 2.82] @1000 vs 2.98; T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"} 0.47 [0.32, 1.08] @400 vs 1.19"
+  },
+  {
+   "id": "pair onReady>buff",
+   "why": "held (SKMEASURE2 review (2026-12-24): its readings sit at the measure's width limit (1.21 [0.40, 2.50], 2.48 [1.36, 2.78] @400); hold until the 800-fight re-measure (SKMEASURE3)): T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 0.5 [0.34, 1.36] @400 vs 0.45; T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2} 2.48 [1.36, 2.78] @400 vs 0.9"
+  },
+  {
+   "id": "lumberGain onSpawn>gain",
+   "why": "context-priced (a resource maker; RESBENCH / lumberGainS): T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1} 5.1 [3.86, 5.77] @200 vs 2.59; T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":2} 4.75 [4.44, 6.14] @200 vs 4.24; T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} 4.05 [3.17, 4.81] @400 vs 2.59; T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"} 6.49 [6.06, 6.93] @400 vs 4.24"
+  },
+  {
+   "id": "ownField onSpawn>grantShield",
+   "why": "an own-field trigger reading (BAL15): its action entry by hand: T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":3} 6.29 [5.81, 7.32] @1000 vs 6.12; T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2} 5.24 [4.7, 5.77] @400 vs 4.08"
+  },
+  {
+   "id": "pair perTurn>spawnCard",
+   "why": "no price on its curve holds every reading (T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"} would be 7.92): T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"} 8.66 [8.14, 10.38] @200 vs 9.12; T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true} 15.42 [14.19, 16.81] @400 vs 18.24"
+  },
+  {
+   "id": "skill quarrying",
+   "why": "no interval (the ruler saturates): quarrying=1 0 [0, 0] @400 vs 3.6"
+  },
+  {
+   "id": "skill trap",
+   "why": "no price on its curve holds every reading (trap=5 would be 2.46): trap=5 2.8 [2.51, 2.92] @1000 vs 2.98; trap=6 2.93 [2.84, 3.25] @1000 vs 3.74; trap=2 0.5 [0.33, 1.2] @400 vs 0.95"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "barter kept: reads nothing on the vanilla carriers (every reading <= 0.3): barter 0.06 [0.01, 0.15] @400 vs 0.47",
+  "bloodlust kept: priced 0 on the carriers (not a multiple of a reading): bloodlust -0.37 [-0.82, -0.14] @400 vs 0",
+  "inherentDarkness kept: reads nothing on the vanilla carriers (every reading <= 0.3): inherentDarkness=1 0.05 [0, 0.14] @400 vs 2",
+  "kinship kept: conditional (needs its type beside it), a low reading is not applied: kinship={\"type\":\"Bee\",\"atk\":1,\"hp\":0} 0 [-0.08, 0.06] @200 vs 3; kinship={\"type\":\"Otter\",\"atk\":1,\"hp\":1} 1.84 [1.28, 2.29] @200 vs 3; kinship={\"type\":\"River\",\"atk\":1,\"hp\":0} 2.99 [2.81, 3.43] @400 vs 3",
+  "masonry kept: reads nothing on the vanilla carriers (every reading <= 0.3): masonry=2 -0.32 [-0.6, -0.15] @700 vs 2.4; masonry=1 -0.19 [-0.37, -0.07] @400 vs 1.2",
+  "mining kept: reads nothing on the vanilla carriers (every reading <= 0.3): mining=1 0.02 [0, 0.07] @400 vs 5.4",
+  "onAllyPlayed>grant kept: priced 0 on the carriers (not a multiple of a reading): T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"sturdy\",\"sturdy\":true} 2.94 [2.81, 3.23] @1000 vs 2.95; T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"swift\",\"swift\":true} 4.72 [4.61, 5.63] @1000 vs 4.72; T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true} 2.94 [2.73, 3.48] @400 vs 0",
+  "onHealed>gain kept: reads nothing on the vanilla carriers (every reading <= 0.3): T:onHealed>gain {\"do\":\"gain\",\"on\":\"onHealed\",\"amount\":1,\"resource\":\"lumber\"} 0.08 [0, 0.27] @200 vs 1; T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} -0.02 [-0.06, 0.02] @400 vs 1",
+  "packHowl kept: reads nothing on the vanilla carriers (every reading <= 0.3): packHowl=2 0 [-0.08, 0.09] @400 vs 5",
+  "pierce kept: reads nothing on the vanilla carriers (every reading <= 0.3): pierce=1 0.15 [0.09, 0.21] @1000 vs 0.13; pierce=2 0.16 [0.1, 0.23] @1000 vs 0.22; pierce=3 0.17 [0, 0.5] @200 vs 0.3; pierce 0.17 [0.11, 0.24] @1000 vs 0.13; pierce=5 0.12 [0.05, 0.24] @400 vs 0.44",
+  "prospecting kept: reads nothing on the vanilla carriers (every reading <= 0.3): prospecting=1 0.01 [0, 0.04] @400 vs 0.5; prospecting=2 0.01 [0, 0.04] @400 vs 1",
+  "refining kept: reads nothing on the vanilla carriers (every reading <= 0.3): refining=1 -0.02 [-0.09, 0.05] @400 vs 1.5; refining=2 0 [-0.08, 0.08] @400 vs 3",
+  "salvage kept: reads nothing on the vanilla carriers (every reading <= 0.3): salvage=1 0.01 [-0.01, 0.03] @1000 vs 0.75; salvage=2 0.07 [0.02, 0.15] @400 vs 1.5",
+  "shield kept: priced 0 on the carriers (not a multiple of a reading): shield=3 3.04 [2.32, 3.47] @200 vs 2.4; shield=4 2.78 [2.34, 3.2] @200 vs 3.2; shield=2 2.54 [1.75, 2.87] @400 vs 1.6",
+  "swarm kept: conditional (needs its own type beside it), a low reading is not applied: swarm 2.94 [2.36, 3.23] @200 vs 3.13; swarm=[\"Ants\"] 0.04 [0, 0.17] @200 vs 3.13; swarm=[\"Arachnid\"] 0.15 [-0.02, 0.49] @200 vs 3.13; swarm={\"v\":[\"Ants\"],\"n\":2} 0.78 [0.4, 1.35] @400 vs 3.13; swarm=[\"Fish\"] 0.14 [0.07, 0.27] @400 vs 3.13",
+  "web kept: reads nothing on the vanilla carriers (every reading <= 0.3): web=1 0.11 [0.02, 0.19] @1000 vs 0.97; web=2 0.08 [-0.02, 0.19] @400 vs 1.94"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-24-0019.json"
+}

@@ -67,6 +67,7 @@
  "global|T:onSpawn>swapPositions",
  "global|T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
  "global|absoluteZero",
+ "global|ambush",
  "global|arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
  "global|bloodlust",
  "global|bola=2",
@@ -105,6 +106,5 @@
  "global|sweep={\"v\":2,\"form\":\"wide\"}",
  "global|tsunami=1",
  "global|usurper=[3,0]",
- "global|web=2",
- "global|ambush=1"
+ "global|web=2"
 ]
