@@ -36,7 +36,7 @@ R({id:'fun-cd1-boss', name:'Boss entrance: the name sweeps in its map\'s colours
 const TILES = [['deepWater', 'DW', 'Deep Water: slow ripples at the feet'], ['lava', 'HC', 'Hot Coal: embers rise at its sides'], ['spores', 'SP', 'Confusion Spores: puffs over the card'],
   ['highGround', 'HG', 'High Ground: a faint lift at its sides'], ['camouflage', 'CA', 'Camouflage: leaves sway at its sides'], ['stage', 'ST', 'Stage: a spotlight on the unit']];
 const tile = (ctx, k)=>{ if(typeof cd1TileHTML !== 'function') return; const host = ctx.board.foe[1], empty = ctx.board.foe[2];
-  [host, empty].forEach(el=>{ if(el) el.insertAdjacentHTML('beforeend', cd1TileHTML(k)); }); try{ cd1TilePhase(ctx.root); }catch(e){}
+  [host, empty].forEach(el=>{ if(el) el.insertAdjacentHTML('beforeend', cd1TileHTML(k)); el.classList.add('has-cd1'); }); try{ cd1TilePhase(ctx.root); }catch(e){}
   return ctx.wait(4000).then(()=> document.querySelectorAll('.fxl-stage .cd1-tile, .cd1-tile').forEach(x=> x.remove())); };
 R({id:'fun-cd1-tiles', name:'Living tiles: each tile moves like what it is', area:'field', trigger:'a TILES1-CORE tile lies on a slot (eqSlotMarks): its loop behind the card (Effects Medium+; still in reduced motion)', stage:'board', inGameHook:'eqSlotMarks -> cd1TileHTML; renderBoard -> cd1TilePhase', variants:
   TILES.map(([k, key, label])=> ({key, label, play:ctx=> tile(ctx, k)}))});

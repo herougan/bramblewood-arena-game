@@ -115,7 +115,8 @@ async def cluster_part(b, w, h, phone):
         check('ui14MapNavBtn' in ids and [k['here'] for k in r['kids'] if k['id'] == 'ui14MapNavBtn'] == [r['sub'] == 'conquest'], f'{tag} {tab}: 🗺️ is in the core on every page, filled (is-here) only on the map itself (sub {r["sub"]}, {ids})')
         btns = [k for k in r['kids'] if k['id'] in ('homeNavBtn', 'settingsBtn')]
         check(all(k['l'] >= 0 and k['r'] <= r['vw'] + 0.5 for k in r['kids']), f'{tag} {tab}: the whole bar is on screen ({[(k["id"], round(k["l"]), round(k["r"])) for k in r["kids"]]})')
-        check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids'] if 'pb-sc' not in k['id']}) == 1, f'{tag} {tab}: every button of the top row shares one line ({[(k["id"], k["t"]) for k in btns]})')
+        check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids'] if 'pb-sc' not in k['id'] and k['id'] != 'dungeonKeyBtnTop'}) == 1,  # 2026-12-23 (FIXB-UI1): on a phone the 🗝️ is on the places row under the core (B41)
+              f'{tag} {tab}: every button of the top row shares one line ({[(k["id"], k["t"]) for k in btns]})')
         check(not r['scroller'], f'{tag} {tab}: no sideways-scrolling box around the bar ({r["scroller"]})')
         await shot(pg, f'cluster-{tab}-{tag}')
     # the Forge button goes to the Forge (2026-11-27, TESTFIX13: still #forgeNavBtnPlay, now the bar's slot)

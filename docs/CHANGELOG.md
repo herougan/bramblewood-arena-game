@@ -1,3 +1,8 @@
+## 2026-12-23 Package FIXB-UI1: phone top bar in layout B, board style cost, breakpoints
+- **Players:** layout B (Settings > Layout) on a phone: back, Home, Map, Energy, Account and Settings stay on one row; Codex, Camp, Shop, Arena and Dungeons sit on their own row below (the Map button had scrolled off the left edge). The bar is one row taller. Layout A is unchanged.
+- Board cells with a living tile carry `.has-cd1`; the CSS no longer asks `:has()` on every card child. Forced style pass after a class and child change on 22 cards (medians of 5): 16.1 -> 2.9 ms at 390, 19.1 -> 4.1 ms at 1366 (4x CPU: 91 -> 33, 100 -> 30); a full board rematch is unchanged within noise.
+- Breakpoints: the dialogue portrait switches at 900 (was 820), the energy pill's tap rule at 560 (was 640); 768 / 767 is listed as kept (layout A's bottom bar / rail).
+- TESTDEBT4-B36 (resting effects over row-mates): already passes on this head, no change.
 ## 2026-12-23 BATTLE2 follow-up (lagscan)
 - The hand's rise / retreat now follows the pointer once a frame and measures the hand when it is laid out, not on every pointer move (lagscan1 found the per-move layout reads after the merge). The remaining once-per-render hand measures are reviewed into docs/perf/lagscan-baseline.json.
 
