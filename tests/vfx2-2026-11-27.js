@@ -90,7 +90,7 @@ const EVENTS = [
   ['Herbalist', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'red-billed-chough', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2})`, 150, 5, 2],
   ['Repair', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'beaver-feller', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2, cause:'repair'})`, 150, 7, 1],
   ['Repair (bramble)', `fxBatchVfx({type:'rebuild', side:'A', defId:'beaver-feller', uid:${U('1:1')}, amount:1, repair:true})`, 150, 7, 1],
-  ['Pack Leader', `(getCardDefs()['dhole-matriarch'].effects.packLeader = true /* MAPRM2 2026-12-24: no card in play carries Pack Leader now */, fxBatchVfx({type:'play', side:'B', defId:'dhole-matriarch', uid:${U('2:0')}, boardSide:'center', slot:0}))`, 600, 7, 3],
+  ['Pack Leader', `(delete getCardDefs()['dhole-matriarch'].effects.intimidate, getCardDefs()['dhole-matriarch'].effects.packLeader = true /* MAPRM2 2026-12-24: no card in play carries Pack Leader now */, fxBatchVfx({type:'play', side:'B', defId:'dhole-matriarch', uid:${U('2:0')}, boardSide:'center', slot:0}))`, 600, 7, 3],
   ['On Play trigger', `fxBatchVfx({type:'triggerFired', side:'A', defId:'booming-bittern', uid:${U('1:0')}, hook:'onSpawn', action:'stun'})`, 150, 4, 1],
   ['On Death trigger', `fxBatchVfx({type:'triggerFired', side:'A', defId:'booming-bittern', uid:${U('1:0')}, hook:'onDeath', action:'damage'})`, 150, 2, 1],
   ['On Attack trigger', `fxBatchVfx({type:'triggerFired', side:'A', defId:'booming-bittern', uid:${U('1:0')}, hook:'onAttack', action:'draw'})`, 150, 3, 1],
