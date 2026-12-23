@@ -19960,7 +19960,7 @@ function renderPlay(){
   const root = document.getElementById('view-play');
   syncTextFilterPage(); // 2026-10-18: a new Play sub-tab starts with empty search boxes
   if(matchState) noteMatchReturnSpot(); // 2026-10-17: where you were, before the fight takes over the page
-  document.body.classList.remove('conquest-full', 'play-full');
+  document.body.classList.remove('conquest-full', 'play-full', 'play-ex');
   if(!matchState){
     const wrap = document.getElementById('appWrap');
     if(wrap) wrap.classList.remove('in-match'); document.body.classList.remove('bw-in-match'); // task #94: back to the normal-width layout outside a match // 2026-11-19 (package REL2): body flag hides the guest sign-in strip in fights
@@ -20027,7 +20027,7 @@ function renderPlay(){
     if(playSubTab === 'dungeons' && !dungeonsTabOpen()) playSubTab = 'conquest';
     // 2026-10-10 (user: "if the Arena mode follows the style of the conquest map, full screen with the tab buttons on
     // the bottom, centered, it'll look more consistent. Same for test lab."): the same full-window frame as Conquest.
-    if(playSubTab==='arena' || playSubTab==='practice' || playSubTab==='sandbox' || playSubTab==='raid' || playSubTab==='dungeons' || playSubTab==='expedition' /* ROGUE5 (2026-12-16): the same wood frame */){ document.body.classList.add('conquest-full', 'play-full'); }
+    if(playSubTab==='arena' || playSubTab==='practice' || playSubTab==='sandbox' || playSubTab==='raid' || playSubTab==='dungeons' || playSubTab==='expedition' /* ROGUE5 (2026-12-16): the same wood frame */){ document.body.classList.add('conquest-full', 'play-full'); if(playSubTab === 'expedition') document.body.classList.add('play-ex'); /* 2026-12-23 (POLISH1223): its column is narrower (the title follows) */ }
     if(playSubTab==='dungeons'){ renderDungeonsSubTab(body); placePlayFullHud(); return; } // 2026-10-15
     if(playSubTab==='arena'){ renderArenaSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='practice'){ renderPracticeSubTab(body); placePlayFullHud(); return; } // 2026-11-26 (UISWEEP2)
@@ -45346,7 +45346,7 @@ function renderBoard(opts){
   // the opponent's flank still has to shift how many invisible spacers line up on this side, or
   // the two rows' columns drift out of alignment.
   function cardSigPiece(c){
-    return `${m.unmasked && m.unmasked.has(String(c.uid)) ? 'u' : ''}${c.uid}:${c.defId}:${c.hp}:${c.maxHp}:${c.atk}:${pl1AuraAtk(c)}:${c.poison||0}:${c.bleed||0}:${c.scar||0}:${c.exposed||0}:${c.exploit||0}:${c.vulnerable||0}:${c.feeble||0}:${c.ffCounters||0}:${c.sk1Atk||0}:${c.creativity||0}:${c.prayerTokens||0}:${c.inspTokens||0}:${c.pounceSpent?1:0}:${c.stunned?1:0}:${c.wait||0}:${c.chained?1:0}:${c.frozen||0}:${c.asleep||0}:${c.paralyzed||0}:${c.rallyBonus||0}:${c.evoStack ? c.evoStack.length : 0}:${c.en5On != null ? c.en5On : (c._en5On || '')}:${c.ctxOn != null ? c.ctxOn : (c._ctxOn || '')}:${c._hasteQuick ? 1 : 0}${c.diveAloft != null ? 'd' : ''}`; /* HASTENUI (2026-12-09): + Hasten's Quick and Dive, so the boot redraws */ // + the Evolute stack (EV, 2026-10-21); 2026-11-15 (package E2EFIX1): + the lit state chips (ENG25 #7 draws them from en5On / ctxOn, which the signature missed, so a chip stayed dark until something else changed)
+    return `${m.unmasked && m.unmasked.has(String(c.uid)) ? 'u' : ''}${c.uid}:${c.defId}:${c.hp}:${c.maxHp}:${c.atk}:${pl1AuraAtk(c)}:${c.poison||0}:${c.bleed||0}:${c.scar||0}:${c.exposed||0}:${c.exploit||0}:${c.vulnerable||0}:${c.feeble||0}:${c.ffCounters||0}:${c.sk1Atk||0}:${c.creativity||0}:${c.prayerTokens||0}:${c.inspTokens||0}:${c.pounceSpent?1:0}:${c.helmetGone?1:0}${c.rememberSpent?1:0}${c.enduranceUsed?1:0}${c.inkUsed?1:0 /* 2026-12-23 (POLISH1223): a block does no damage; without these the used pip kept the old card */}:${c.stunned?1:0}:${c.wait||0}:${c.chained?1:0}:${c.frozen||0}:${c.asleep||0}:${c.paralyzed||0}:${c.rallyBonus||0}:${c.evoStack ? c.evoStack.length : 0}:${c.en5On != null ? c.en5On : (c._en5On || '')}:${c.ctxOn != null ? c.ctxOn : (c._ctxOn || '')}:${c._hasteQuick ? 1 : 0}${c.diveAloft != null ? 'd' : ''}`; /* HASTENUI (2026-12-09): + Hasten's Quick and Dive, so the boot redraws */ // + the Evolute stack (EV, 2026-10-21); 2026-11-15 (package E2EFIX1): + the lit state chips (ENG25 #7 draws them from en5On / ctxOn, which the signature missed, so a chip stayed dark until something else changed)
   }
   function rowSignature(rows, dance){
     // Fixed-slot modes: column range, each card's slot and the viewer's legal "+" targets are all
@@ -66766,7 +66766,7 @@ function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} n
 // 2026-12-18 (UIUX1-A, owner 12-18 01:05 "Execute on the choices we made"): A is the default; the phone bar is Home, Map, Camp, Shop, More; the rail (768 px up) lists the Tier 1 places, Profile and Settings at the foot.
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home') /* POLISH1223 */, go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
+  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home') /* 2026-12-23 (POLISH1223): "Main Menu" is NAV5's layout A only */, go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
@@ -71197,7 +71197,7 @@ function switchTab(tab, covered){
   // 2026-10-08 (user: "the deck editor should land on the Manage decks page first"): entering Deck
   // shows the deck list, unless a button asked to open the builder directly (deckOpenBuilderOnce).
   if(tab!=='play' || playSubTab!=='conquest') document.body.classList.remove('cq-node-focus');
-  if(tab!=='play'){ const aw = document.getElementById('appWrap'); if(aw) aw.classList.remove('cq-hud', 'cq-no-tabs'); document.body.classList.remove('conquest-full', 'play-full'); }
+  if(tab!=='play'){ const aw = document.getElementById('appWrap'); if(aw) aw.classList.remove('cq-hud', 'cq-no-tabs'); document.body.classList.remove('conquest-full', 'play-full', 'play-ex'); }
   if(tab==='deck' && currentTabBeforeSwitch!=='deck'){ try{ deckHeroView = false; }catch(e){} }
   if(tab!=='deck' && currentTabBeforeSwitch==='deck'){ try{ restoreMainDeck(); }catch(e){} }
   if(tab==='deck' && currentTabBeforeSwitch!=='deck'){ if(!deckOpenBuilderOnce){ deckShowList = true; deckEditingId = null; } deckOpenBuilderOnce = false; }

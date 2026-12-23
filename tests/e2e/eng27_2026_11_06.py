@@ -53,9 +53,10 @@ async def run(b, url, w):
     await pg.evaluate(V.BOARD + "(%s, %s)" % (json.dumps([['otter-kit', 0, 9]]), json.dumps([['helmeted-otter', 0, 9]])))
     hu = await pg.evaluate("(()=>{ const c = matchState.players[2].row.center[0]; return c && c.uid; })()")
     h0 = await pg.evaluate("(()=>{ const el = boardCardEl(%d); return !!(el && el.querySelector('.ab-helm')); })()" % hu)
-    await pg.evaluate("(()=>{ const c = matchState.players[2].row.center[0]; c.helmetGone = true; renderVfxForEvent({type:'deflect', side:'B', uid:c.uid, defId:c.defId, helmetGone:true}); renderMatchUI(); })()"); await pg.wait_for_timeout(300)
-    h1 = await pg.evaluate("(()=>{ const el = boardCardEl(%d); return !!(el && el.querySelector('.ab-helm')); })()" % hu)
-    ok(h0 and not h1, f'[{w}] #32 the helmet pip goes once it has blocked ({h0} -> {h1})')
+    await pg.evaluate("(()=>{ const c = matchState.players[2].row.center[0]; c.helmetGone = true; renderVfxForEvent({type:'deflect', side:'B', uid:c.uid, defId:c.defId, helmetGone:true}); renderMatchUI(); })()"); await pg.wait_for_timeout(150)
+    HELM = "(()=>{ const el = boardCardEl(%d), x = el && el.querySelector('.ab-helm'), w = x && x.closest('.p2-pip'); return {anim: !!w && getComputedStyle(w).animationName, seen: !!(x && x.getClientRects().length)}; })()" % hu
+    g = await pg.evaluate(HELM); await pg.wait_for_timeout(2500); h1 = await pg.evaluate(HELM)
+    ok(h0 and g['anim'] == 'p3-spent' and not h1['seen'], f'[{w}] #32 the helmet pip greys, then is hidden once it has blocked ({h0} -> {g} -> {h1})')  # PIPS3
     p = f'{OUT}/eng27-helmet-{w}.png'; await pg.screenshot(path=p); shots.append(p)
     ok(not errs, f'[{w}] no page errors ({errs[:2]})')
     await ctx.close()
