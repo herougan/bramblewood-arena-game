@@ -1,0 +1,1497 @@
+{
+ "mcm:26-6": {
+  "code": "48-6",
+  "map": "mcm",
+  "key": "26-6",
+  "deck": {
+   "elephant": 4,
+   "caustic-scorpion": 1,
+   "howdah-archers": 1,
+   "crown-pretender": 3,
+   "rinkhals-spitter": 3,
+   "drongo-mocker": 3
+  },
+  "why": "tithe-collector -3 / drongo-mocker +3 (slack: drongo-mocker)",
+  "a0": 90.5,
+  "a": 54,
+  "target": 53.2,
+  "lo": 45.2,
+  "hi": 61.2,
+  "deck0": {
+   "elephant": 4,
+   "tithe-collector": 3,
+   "caustic-scorpion": 1,
+   "howdah-archers": 1,
+   "crown-pretender": 3,
+   "rinkhals-spitter": 3
+  },
+  "start": 90.5,
+  "id": "48-6~28"
+ },
+ "mcm:26-7": {
+  "code": "48-7",
+  "map": "mcm",
+  "key": "26-7",
+  "deck": {
+   "raccoon-warlord": 4,
+   "dromedary": 4,
+   "raccoon-bandit": 1,
+   "drongo-mocker": 3,
+   "rinkhals-spitter": 3,
+   "crown-pretender": 3
+  },
+  "why": "tithe-collector -3 / crown-pretender +3",
+  "a0": 62.2,
+  "a": 32.7,
+  "target": 33.2,
+  "lo": 25.2,
+  "hi": 41.2,
+  "deck0": {
+   "raccoon-warlord": 4,
+   "dromedary": 4,
+   "raccoon-bandit": 1,
+   "tithe-collector": 3,
+   "drongo-mocker": 3,
+   "rinkhals-spitter": 3
+  },
+  "start": 62.2,
+  "id": "48-7~58"
+ },
+ "m23:23-5": {
+  "code": "41-5",
+  "map": "m23",
+  "key": "23-5",
+  "deck": {
+   "siege-rhino": 2,
+   "badger-trench-digger": 5,
+   "pack-mule": 1,
+   "beetle-battering-ram": 2,
+   "howdah-archers": 3,
+   "sworn-shieldbearer": 3
+  },
+  "shieldOverride": 82,
+  "why": "cape-buffalo-bulwark -3 / sworn-shieldbearer +3 (slack: sworn-shieldbearer); Shield 41 -> 82 (rule 41)",
+  "a0": 87.3,
+  "a": 57,
+  "target": 53.3,
+  "lo": 45.3,
+  "hi": 61.3,
+  "deck0": {
+   "siege-rhino": 2,
+   "badger-trench-digger": 5,
+   "pack-mule": 1,
+   "beetle-battering-ram": 2,
+   "cape-buffalo-bulwark": 3,
+   "howdah-archers": 3
+  },
+  "start": 60.5,
+  "id": "41-5~4"
+ },
+ "m6:17-7": {
+  "code": "43-7",
+  "map": "m6",
+  "key": "17-7",
+  "deck": {
+   "arctic-tern": 4,
+   "frostmoon-howler": 3,
+   "snowshoe-hare": 1,
+   "ringed-seal": 4,
+   "snow-owl-sentinel": 1,
+   "icefletch-fox": 3,
+   "snow-bunting-archer": 3
+  },
+  "why": "common-eider -3 / snow-bunting-archer +3",
+  "a0": 80.7,
+  "a": 57.5,
+  "target": 54.5,
+  "lo": 46.5,
+  "hi": 62.5,
+  "deck0": {
+   "arctic-tern": 4,
+   "frostmoon-howler": 3,
+   "snowshoe-hare": 1,
+   "ringed-seal": 4,
+   "snow-owl-sentinel": 1,
+   "common-eider": 3,
+   "icefletch-fox": 3
+  },
+  "start": 80.7,
+  "id": "43-7~2"
+ },
+ "m23:23-8": {
+  "code": "41-8",
+  "map": "m23",
+  "key": "23-8",
+  "deck": {
+   "siege-rhino": 2,
+   "marshal-tuskwell": 1,
+   "triumvirate": 1,
+   "pangolin-roller": 1,
+   "village-miller": 4,
+   "cape-buffalo-bulwark": 3,
+   "pack-mule": 1,
+   "secretary-bird-stomper": 3
+  },
+  "why": "bison-bulldozer -1 / pack-mule +1; meerkat-burrower -3 / secretary-bird-stomper +3 (slack: secretary-bird-stomper) (slack: secretary-bird-stomper)",
+  "a0": 59.5,
+  "a": 37.3,
+  "target": 35,
+  "lo": 27,
+  "hi": 43,
+  "deck0": {
+   "siege-rhino": 2,
+   "marshal-tuskwell": 1,
+   "triumvirate": 1,
+   "bison-bulldozer": 1,
+   "pangolin-roller": 1,
+   "village-miller": 4,
+   "cape-buffalo-bulwark": 3,
+   "meerkat-burrower": 3
+  },
+  "start": 47,
+  "id": "41-8~1"
+ },
+ "m6:17-3": {
+  "code": "43-3",
+  "map": "m6",
+  "key": "17-3",
+  "deck": {
+   "ringed-seal": 1,
+   "icefletch-fox": 4,
+   "polar-bear": 1,
+   "snowshoe-hare": 3,
+   "frost-hare-sprinter": 1,
+   "musk-ox-matriarch": 3
+  },
+  "why": "ringed-seal -3 / musk-ox-matriarch +3",
+  "a0": 51.3,
+  "a": 71.8,
+  "target": 71.2,
+  "lo": 63.2,
+  "hi": 79.2,
+  "deck0": {
+   "ringed-seal": 4,
+   "icefletch-fox": 4,
+   "polar-bear": 1,
+   "snowshoe-hare": 3,
+   "frost-hare-sprinter": 1
+  },
+  "start": 51.3,
+  "id": "43-3~8"
+ },
+ "mcm:26-1": {
+  "code": "48-1",
+  "map": "mcm",
+  "key": "26-1",
+  "deck": {
+   "tithe-collector": 1,
+   "crown-pretender": 4,
+   "dune-packrat": 1,
+   "magpie-collector": 4,
+   "raccoon-bandit": 1,
+   "prospector-mole": 3
+  },
+  "why": "tithe-collector -3 / prospector-mole +3",
+  "a0": 97.3,
+  "a": 79,
+  "target": 78.2,
+  "lo": 70.2,
+  "hi": 86.2,
+  "deck0": {
+   "tithe-collector": 4,
+   "crown-pretender": 4,
+   "dune-packrat": 1,
+   "magpie-collector": 4,
+   "raccoon-bandit": 1
+  },
+  "start": 97.3,
+  "id": "48-1~15"
+ },
+ "mi:17-A-3": {
+  "code": "44-3",
+  "map": "mi",
+  "key": "17-A-3",
+  "deck": {
+   "badger-berserker": 3,
+   "moon-jelly": 1,
+   "ice-worm": 4,
+   "dormouse": 1,
+   "ice-crevasse-wolf": 3,
+   "arctic-cod": 2
+  },
+  "why": "lemming-swarm -2 / arctic-cod +2 (slack: arctic-cod)",
+  "a0": 86.5,
+  "a": 67.8,
+  "target": 69.2,
+  "lo": 61.2,
+  "hi": 77.2,
+  "deck0": {
+   "lemming-swarm": 2,
+   "badger-berserker": 3,
+   "moon-jelly": 1,
+   "ice-worm": 4,
+   "dormouse": 1,
+   "ice-crevasse-wolf": 3
+  },
+  "start": 86.5,
+  "id": "44-3~2"
+ },
+ "m23:23-2": {
+  "code": "41-2",
+  "map": "m23",
+  "key": "23-2",
+  "deck": {
+   "testudo-tortoise": 3,
+   "beetle-battering-ram": 2,
+   "pangolin-roller": 1,
+   "meerkat-burrower": 3,
+   "secretary-bird-stomper": 3,
+   "village-miller": 4
+  },
+  "why": "badger-trench-digger -4 / village-miller +4",
+  "a0": 96,
+  "a": 81.3,
+  "target": 75.8,
+  "lo": 67.8,
+  "hi": 83.8,
+  "deck0": {
+   "testudo-tortoise": 3,
+   "beetle-battering-ram": 2,
+   "badger-trench-digger": 4,
+   "pangolin-roller": 1,
+   "meerkat-burrower": 3,
+   "secretary-bird-stomper": 3
+  },
+  "start": 96,
+  "id": "41-2~4"
+ },
+ "mi:17-A-6": {
+  "code": "44-5",
+  "map": "mi",
+  "key": "17-A-6",
+  "deck": {
+   "lemming-swarm": 4,
+   "badger-berserker": 1,
+   "arctic-cod": 4,
+   "moon-jelly": 1,
+   "chipmunk-hoarder": 3,
+   "arc-bat": 2
+  },
+  "why": "badger-berserker -2 / arc-bat +2",
+  "a0": 72,
+  "a": 59.2,
+  "target": 59.2,
+  "lo": 51.2,
+  "hi": 67.2,
+  "deck0": {
+   "lemming-swarm": 4,
+   "badger-berserker": 3,
+   "arctic-cod": 4,
+   "moon-jelly": 1,
+   "chipmunk-hoarder": 3
+  },
+  "start": 72,
+  "id": "44-5~30"
+ },
+ "m24:24-7": {
+  "code": "42-7",
+  "map": "m24",
+  "key": "24-7",
+  "deck": {
+   "iron-warden": 1,
+   "star-nosed-mole": 1,
+   "raccoon-bandit": 1,
+   "siege-rhino": 1,
+   "land-tiller": 1,
+   "caddisfly-casemaker": 3,
+   "tax-collector-teal": 3
+  },
+  "shieldOverride": 126,
+  "why": "mallard-halberdier -3 / tax-collector-teal +3 (slack: tax-collector-teal); Shield 63 -> 126 (rule 63)",
+  "a0": 78.8,
+  "a": 63.3,
+  "target": 54.7,
+  "lo": 46.7,
+  "hi": 62.7,
+  "deck0": {
+   "iron-warden": 1,
+   "star-nosed-mole": 1,
+   "mallard-halberdier": 3,
+   "raccoon-bandit": 1,
+   "siege-rhino": 1,
+   "land-tiller": 1,
+   "caddisfly-casemaker": 3
+  },
+  "start": 66,
+  "id": "42-7~17"
+ },
+ "mif:22-A-5": {
+  "code": "43-A-5",
+  "map": "mif",
+  "key": "22-A-5",
+  "deck": {
+   "ice-petrel": 4,
+   "polar-bear": 1,
+   "arctic-tern": 1,
+   "narwhal-lancer": 3,
+   "bearded-seal": 4,
+   "beluga": 2,
+   "snow-owl-sentinel": 1
+  },
+  "shieldOverride": 264,
+  "why": "Shield 132 -> 264 (rule 132); polar-bear -1 / ice-petrel +1; arctic-tern -2 / bearded-seal +2",
+  "a0": 66,
+  "a": 41.8,
+  "target": 30.3,
+  "lo": 22.3,
+  "hi": 38.3,
+  "deck0": {
+   "ice-petrel": 3,
+   "polar-bear": 2,
+   "arctic-tern": 3,
+   "narwhal-lancer": 3,
+   "bearded-seal": 2,
+   "beluga": 2,
+   "snow-owl-sentinel": 1
+  },
+  "start": 53.5,
+  "id": "43-A-5~47"
+ },
+ "mbb:35-5": {
+  "code": "47-5",
+  "map": "mbb",
+  "key": "35-5",
+  "deck": {
+   "badger-sapper": 1,
+   "woodpecker-sapper": 1,
+   "porcupine-roller": 4,
+   "red-panda": 4,
+   "takin": 2,
+   "bamboo-pit-viper": 3
+  },
+  "shieldOverride": 94,
+  "why": "badger-sapper -3 / bamboo-pit-viper +3 (slack: bamboo-pit-viper); Shield 47 -> 94 (rule 47)",
+  "a0": 90.5,
+  "a": 75.3,
+  "target": 58.4,
+  "lo": 50.4,
+  "hi": 66.4,
+  "deck0": {
+   "badger-sapper": 4,
+   "woodpecker-sapper": 1,
+   "porcupine-roller": 4,
+   "red-panda": 4,
+   "takin": 2
+  },
+  "start": 78.3,
+  "id": "47-5~30"
+ },
+ "mbb:35-6": {
+  "code": "47-6",
+  "map": "mbb",
+  "key": "35-6",
+  "deck": {
+   "porcupine-roller": 4,
+   "badger-sapper": 2,
+   "acorn-pelter-squirrel": 1,
+   "bullet-ant-sentry": 1,
+   "cone-cutter-squirrel": 1,
+   "bamboo-pit-viper": 4,
+   "takin": 2
+  },
+  "why": "badger-sapper -2 / takin +2",
+  "a0": 69,
+  "a": 57.3,
+  "target": 53.4,
+  "lo": 45.4,
+  "hi": 61.4,
+  "deck0": {
+   "porcupine-roller": 4,
+   "badger-sapper": 4,
+   "acorn-pelter-squirrel": 1,
+   "bullet-ant-sentry": 1,
+   "cone-cutter-squirrel": 1,
+   "bamboo-pit-viper": 4
+  },
+  "start": 69,
+  "id": "47-6~35"
+ },
+ "m10:11-7": {
+  "code": "46-7",
+  "map": "m10",
+  "key": "11-7",
+  "deck": {
+   "eyrie-warden": 4,
+   "anvil-thrush": 1,
+   "apollo-butterfly": 4,
+   "alpine-swift": 1,
+   "glasswing-moth": 4,
+   "pika-hoarder": 1,
+   "dung-beetle": 1
+  },
+  "why": "golden-eagle-diver -4 / glasswing-moth +4; snowcock -1 / pika-hoarder +1; himalayan-jumping-spider -1 / dung-beetle +1",
+  "a0": 77.8,
+  "a": 59.8,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "eyrie-warden": 4,
+   "anvil-thrush": 1,
+   "apollo-butterfly": 4,
+   "golden-eagle-diver": 4,
+   "alpine-swift": 1,
+   "himalayan-jumping-spider": 1,
+   "snowcock": 1
+  },
+  "start": 67,
+  "id": "46-7~5"
+ },
+ "mbb:35-7": {
+  "code": "47-7",
+  "map": "mbb",
+  "key": "35-7",
+  "deck": {
+   "bamboo-rat": 4,
+   "mud-dauber-wasp": 1,
+   "night-monkey-lookout": 1,
+   "bamboo-pit-viper": 4,
+   "slow-loris": 1,
+   "porcupine-roller": 4,
+   "badger-sapper": 3
+  },
+  "why": "rainmaker-frog -4 / porcupine-roller +4 (slack: porcupine-roller); red-panda -3 / badger-sapper +3",
+  "a0": 85.3,
+  "a": 51.8,
+  "target": 33.4,
+  "lo": 25.4,
+  "hi": 41.4,
+  "deck0": {
+   "bamboo-rat": 4,
+   "mud-dauber-wasp": 1,
+   "night-monkey-lookout": 1,
+   "rainmaker-frog": 4,
+   "red-panda": 3,
+   "bamboo-pit-viper": 4,
+   "slow-loris": 1
+  },
+  "start": 74.8,
+  "id": "47-7~26"
+ },
+ "mif:22-A-4": {
+  "code": "43-A-4",
+  "map": "mif",
+  "key": "22-A-4",
+  "deck": {
+   "narwhal-lancer": 2,
+   "ringed-seal": 3,
+   "beluga": 3,
+   "snow-owl-sentinel": 1,
+   "arctic-tern": 3,
+   "bearded-seal": 4
+  },
+  "why": "harbor-seal -3 / bearded-seal +3 (slack: bearded-seal); narwhal-lancer -1 / bearded-seal +1",
+  "a0": 85.8,
+  "a": 67.8,
+  "target": 49.8,
+  "lo": 41.8,
+  "hi": 57.8,
+  "deck0": {
+   "narwhal-lancer": 3,
+   "ringed-seal": 3,
+   "harbor-seal": 3,
+   "beluga": 3,
+   "snow-owl-sentinel": 1,
+   "arctic-tern": 3
+  },
+  "start": 75.3,
+  "id": "43-A-4~3"
+ },
+ "mbb:35-1": {
+  "code": "47-1",
+  "map": "mbb",
+  "key": "35-1",
+  "deck": {
+   "porcupine-roller": 3,
+   "rainmaker-frog": 2,
+   "muntjac-barker": 3,
+   "bamboo-pit-viper": 4,
+   "night-monkey-lookout": 1,
+   "pack-mule": 1
+  },
+  "why": "rainmaker-frog -2 / bamboo-pit-viper +2",
+  "a0": 88.8,
+  "a": 78.5,
+  "target": 78.4,
+  "lo": 70.4,
+  "hi": 86.4,
+  "deck0": {
+   "porcupine-roller": 3,
+   "rainmaker-frog": 4,
+   "muntjac-barker": 3,
+   "bamboo-pit-viper": 2,
+   "night-monkey-lookout": 1,
+   "pack-mule": 1
+  },
+  "start": 88.8,
+  "id": "47-1~7"
+ },
+ "mif:22-A-2": {
+  "code": "43-A-2",
+  "map": "mif",
+  "key": "22-A-2",
+  "deck": {
+   "harbor-seal": 3,
+   "ice-petrel": 4,
+   "bearded-seal": 3,
+   "ringed-seal": 3,
+   "arctic-tern": 3
+  },
+  "why": "narwhal-lancer -3 / arctic-tern +3 (slack: arctic-tern); harbor-seal -1 / ice-petrel +1",
+  "a0": 96.2,
+  "a": 84,
+  "target": 67.2,
+  "lo": 59.2,
+  "hi": 75.2,
+  "deck0": {
+   "harbor-seal": 4,
+   "ice-petrel": 3,
+   "narwhal-lancer": 3,
+   "bearded-seal": 3,
+   "ringed-seal": 3
+  },
+  "start": 86,
+  "id": "43-A-2~8"
+ },
+ "m10:11-1": {
+  "code": "46-1",
+  "map": "m10",
+  "key": "11-1",
+  "deck": {
+   "dung-beetle": 4,
+   "pika-hoarder": 1,
+   "scree-goat": 1,
+   "apollo-butterfly": 3,
+   "golden-eagle-diver": 3
+  },
+  "why": "alpine-salamander -3 / golden-eagle-diver +3",
+  "a0": 92.5,
+  "a": 83,
+  "target": 78.7,
+  "lo": 70.7,
+  "hi": 86.7,
+  "deck0": {
+   "dung-beetle": 4,
+   "pika-hoarder": 1,
+   "scree-goat": 1,
+   "alpine-salamander": 3,
+   "apollo-butterfly": 3
+  },
+  "start": 92.5,
+  "id": "46-1~43"
+ },
+ "mo:0-B-2": {
+  "code": "49-2",
+  "map": "mo",
+  "key": "0-B-2",
+  "deck": {
+   "smoke-raccoon": 3,
+   "beetle-grunt": 3,
+   "carrion-fly-swarm": 3,
+   "glow-worm": 2,
+   "moonlit-assassin-bug": 3
+  },
+  "why": "firetail-trickster -3 / moonlit-assassin-bug +3",
+  "a0": 75.5,
+  "a": 64.5,
+  "target": 65.4,
+  "lo": 57.4,
+  "hi": 73.4,
+  "deck0": {
+   "smoke-raccoon": 3,
+   "beetle-grunt": 3,
+   "firetail-trickster": 3,
+   "carrion-fly-swarm": 3,
+   "glow-worm": 2
+  },
+  "start": 75.5,
+  "id": "49-2~55"
+ },
+ "m10:11-3": {
+  "code": "46-3",
+  "map": "m10",
+  "key": "11-3",
+  "deck": {
+   "nightshade-moth": 2,
+   "chamois-leaper": 3,
+   "eagle-owl-quartermaster": 1,
+   "golden-eagle-diver": 3,
+   "pika-hoarder": 1,
+   "apollo-butterfly": 2
+  },
+  "why": "nightshade-moth -2 / apollo-butterfly +2",
+  "a0": 93.5,
+  "a": 84.5,
+  "target": 72.5,
+  "lo": 64.5,
+  "hi": 80.5,
+  "deck0": {
+   "nightshade-moth": 4,
+   "chamois-leaper": 3,
+   "eagle-owl-quartermaster": 1,
+   "golden-eagle-diver": 3,
+   "pika-hoarder": 1
+  },
+  "start": 93.5,
+  "id": "46-3~9"
+ },
+ "mbb:35-2": {
+  "code": "47-2",
+  "map": "mbb",
+  "key": "35-2",
+  "deck": {
+   "muntjac-barker": 3,
+   "badger-sapper": 3,
+   "porcupine-roller": 3,
+   "bamboo-rat": 3,
+   "red-panda": 3,
+   "cone-cutter-squirrel": 1
+  },
+  "why": "muntjac-barker -1 / cone-cutter-squirrel +1",
+  "a0": 98.2,
+  "a": 93.5,
+  "target": 73.4,
+  "lo": 65.4,
+  "hi": 81.4,
+  "deck0": {
+   "muntjac-barker": 4,
+   "badger-sapper": 3,
+   "porcupine-roller": 3,
+   "bamboo-rat": 3,
+   "red-panda": 3
+  },
+  "start": 98.2,
+  "id": "47-2~6"
+ },
+ "mi:17-A-4": {
+  "code": "44-7",
+  "map": "mi",
+  "key": "17-A-4",
+  "deck": {
+   "greenland-shark": 2,
+   "moon-jelly": 1,
+   "pincushion-urchin": 1,
+   "lemming-swarm": 4,
+   "ice-crawler": 4,
+   "arctic-cod": 4,
+   "glow-worm": 1
+  },
+  "why": "greenland-shark -1 / glow-worm +1",
+  "a0": 42.5,
+  "a": 34.2,
+  "target": 34.2,
+  "lo": 26.2,
+  "hi": 42.2,
+  "deck0": {
+   "greenland-shark": 3,
+   "moon-jelly": 1,
+   "pincushion-urchin": 1,
+   "lemming-swarm": 4,
+   "ice-crawler": 4,
+   "arctic-cod": 4
+  },
+  "start": 42.5,
+  "id": "44-7~9"
+ },
+ "mif:22-A-3": {
+  "code": "43-A-3",
+  "map": "mif",
+  "key": "22-A-3",
+  "deck": {
+   "narwhal-lancer": 3,
+   "arctic-tern": 4,
+   "walrus-icebreaker": 2,
+   "beluga": 3,
+   "ice-petrel": 4
+  },
+  "why": "harbor-seal -4 / ice-petrel +4",
+  "a0": 67,
+  "a": 58.8,
+  "target": 58.3,
+  "lo": 50.3,
+  "hi": 66.3,
+  "deck0": {
+   "narwhal-lancer": 3,
+   "arctic-tern": 4,
+   "harbor-seal": 4,
+   "walrus-icebreaker": 2,
+   "beluga": 3
+  },
+  "start": 67,
+  "id": "43-A-3~10"
+ },
+ "mbb:35-3": {
+  "code": "47-3",
+  "map": "mbb",
+  "key": "35-3",
+  "deck": {
+   "muntjac-barker": 4,
+   "badger-sapper": 4,
+   "porcupine-roller": 4,
+   "bamboo-pit-viper": 3,
+   "slow-loris": 1
+  },
+  "shieldOverride": 94,
+  "why": "Shield 47 -> 94 (rule 47)",
+  "a0": 81.5,
+  "a": 73.5,
+  "target": 68.4,
+  "lo": 60.4,
+  "hi": 76.4,
+  "deck0": {
+   "muntjac-barker": 4,
+   "badger-sapper": 4,
+   "porcupine-roller": 4,
+   "bamboo-pit-viper": 3,
+   "slow-loris": 1
+  },
+  "start": 81.5,
+  "id": "47-3~98"
+ },
+ "mcm:26-4": {
+  "code": "48-4",
+  "map": "mcm",
+  "key": "26-4",
+  "deck": {
+   "raccoon-warlord": 3,
+   "alley-cat": 2,
+   "village-miller": 1,
+   "gravel-mole": 1,
+   "drongo-mocker": 2,
+   "pack-mule": 1,
+   "dromedary": 2
+  },
+  "why": "drongo-mocker -2 / dromedary +2",
+  "a0": 55.3,
+  "a": 63.3,
+  "target": 63.2,
+  "lo": 55.2,
+  "hi": 71.2,
+  "deck0": {
+   "raccoon-warlord": 3,
+   "alley-cat": 2,
+   "village-miller": 1,
+   "gravel-mole": 1,
+   "drongo-mocker": 4,
+   "pack-mule": 1
+  },
+  "start": 55.3,
+  "id": "48-4~49"
+ },
+ "m10:11-8": {
+  "code": "46-8",
+  "map": "m10",
+  "key": "11-8",
+  "deck": {
+   "caldera-snow-leopard": 2,
+   "scree-goat": 1,
+   "peregrine-stooper": 4,
+   "himalayan-jumping-spider": 1,
+   "alpine-marmot": 1,
+   "glasswing-moth": 4,
+   "pika-hoarder": 1
+  },
+  "why": "anvil-thrush -1 / pika-hoarder +1",
+  "a0": 64.8,
+  "a": 57,
+  "target": 56.8,
+  "lo": 48.8,
+  "hi": 64.8,
+  "deck0": {
+   "caldera-snow-leopard": 2,
+   "scree-goat": 1,
+   "anvil-thrush": 1,
+   "peregrine-stooper": 4,
+   "himalayan-jumping-spider": 1,
+   "alpine-marmot": 1,
+   "glasswing-moth": 4
+  },
+  "start": 64.8,
+  "id": "46-8~15"
+ },
+ "m24:24-5": {
+  "code": "42-5",
+  "map": "m24",
+  "key": "24-5",
+  "deck": {
+   "battlement-heron": 3,
+   "mallard-halberdier": 1,
+   "tax-collector-teal": 4,
+   "balloon-archer": 4,
+   "caddisfly-casemaker": 2,
+   "raccoon-bandit": 1
+  },
+  "why": "elderhorn-monarch -4 / balloon-archer +4 (slack: balloon-archer); mallard-halberdier -2 / caddisfly-casemaker +2 (slack: caddisfly-casemaker); acacia-giraffe -1 / raccoon-bandit +1 (slack: caddisfly-casemaker)",
+  "a0": 97.8,
+  "a": 76.5,
+  "target": 63,
+  "lo": 55,
+  "hi": 71,
+  "deck0": {
+   "battlement-heron": 3,
+   "mallard-halberdier": 3,
+   "elderhorn-monarch": 4,
+   "tax-collector-teal": 4,
+   "acacia-giraffe": 1
+  },
+  "start": 90,
+  "id": "42-5~63"
+ },
+ "mcm:26-5": {
+  "code": "48-5",
+  "map": "mcm",
+  "key": "26-5",
+  "deck": {
+   "prospector-mole": 4,
+   "buzzed-chipmunk": 2,
+   "gravel-mole": 1,
+   "rinkhals-spitter": 3,
+   "alley-cat": 4,
+   "village-miller": 1
+  },
+  "shieldOverride": 96,
+  "why": "buzzed-chipmunk -1 / village-miller +1; Shield 48 -> 96 (rule 48)",
+  "a0": 80.5,
+  "a": 69.5,
+  "target": 58.2,
+  "lo": 50.2,
+  "hi": 66.2,
+  "deck0": {
+   "prospector-mole": 4,
+   "buzzed-chipmunk": 3,
+   "gravel-mole": 1,
+   "rinkhals-spitter": 3,
+   "alley-cat": 4
+  },
+  "start": 73,
+  "id": "48-5~35"
+ },
+ "m6:17-8": {
+  "code": "43-8",
+  "map": "m6",
+  "key": "17-8",
+  "deck": {
+   "walrus-icebreaker": 2,
+   "ashwing-ptarmigan": 1,
+   "musk-ox-matriarch": 4,
+   "trickster-fox": 3,
+   "yeti-tracker": 3,
+   "icefletch-fox": 3
+  },
+  "why": "yeti-tracker -1 / musk-ox-matriarch +1",
+  "a0": 26.5,
+  "a": 35.3,
+  "target": 34.5,
+  "lo": 26.5,
+  "hi": 42.5,
+  "deck0": {
+   "walrus-icebreaker": 2,
+   "ashwing-ptarmigan": 1,
+   "musk-ox-matriarch": 3,
+   "trickster-fox": 3,
+   "yeti-tracker": 4,
+   "icefletch-fox": 3
+  },
+  "start": 26.5,
+  "id": "43-8~77"
+ },
+ "m10:11-10": {
+  "code": "46-10",
+  "map": "m10",
+  "key": "11-10",
+  "deck": {
+   "great-horned-owl": 4,
+   "ibex-rockcaller": 2,
+   "yeti": 3,
+   "red-billed-chough": 1,
+   "golden-eagle-diver": 4,
+   "snowcock": 1,
+   "alpine-swift": 1
+  },
+  "shieldOverride": 184,
+  "why": "Shield 92 -> 184 (rule 92); yeti -1 / golden-eagle-diver +1; himalayan-jumping-spider -1 / alpine-swift +1",
+  "a0": 80.3,
+  "a": 61.5,
+  "target": 33.7,
+  "lo": 25.7,
+  "hi": 41.7,
+  "deck0": {
+   "great-horned-owl": 4,
+   "ibex-rockcaller": 2,
+   "yeti": 4,
+   "red-billed-chough": 1,
+   "golden-eagle-diver": 3,
+   "himalayan-jumping-spider": 1,
+   "snowcock": 1
+  },
+  "start": 73.2,
+  "id": "46-10~46"
+ },
+ "m23:23-3": {
+  "code": "41-3",
+  "map": "m23",
+  "key": "23-3",
+  "deck": {
+   "siege-rhino": 2,
+   "howdah-archers": 3,
+   "badger-trench-digger": 4,
+   "sworn-shieldbearer": 4,
+   "pack-mule": 1,
+   "village-miller": 2
+  },
+  "why": "beetle-battering-ram -2 / village-miller +2",
+  "a0": 81.3,
+  "a": 74.3,
+  "target": 71.7,
+  "lo": 63.7,
+  "hi": 79.7,
+  "deck0": {
+   "siege-rhino": 2,
+   "beetle-battering-ram": 2,
+   "howdah-archers": 3,
+   "badger-trench-digger": 4,
+   "sworn-shieldbearer": 4,
+   "pack-mule": 1
+  },
+  "start": 81.3,
+  "id": "41-3~4"
+ },
+ "m10:11-6": {
+  "code": "46-6",
+  "map": "m10",
+  "key": "11-6",
+  "deck": {
+   "chamois-leaper": 3,
+   "ibex-rockcaller": 2,
+   "peregrine-stooper": 2,
+   "alpine-marmot": 1,
+   "glasswing-moth": 4,
+   "himalayan-jumping-spider": 1,
+   "alpine-swift": 1
+  },
+  "why": "chamois-leaper -1 / alpine-swift +1",
+  "a0": 81.8,
+  "a": 74.8,
+  "target": 63.1,
+  "lo": 55.1,
+  "hi": 71.1,
+  "deck0": {
+   "chamois-leaper": 4,
+   "ibex-rockcaller": 2,
+   "peregrine-stooper": 2,
+   "alpine-marmot": 1,
+   "glasswing-moth": 4,
+   "himalayan-jumping-spider": 1
+  },
+  "start": 81.8,
+  "id": "46-6~4"
+ },
+ "mo:0-B-3": {
+  "code": "49-3",
+  "map": "mo",
+  "key": "0-B-3",
+  "deck": {
+   "strangler-vine": 3,
+   "carrion-fly-swarm": 3,
+   "glow-worm": 3,
+   "beetle-grunt": 4,
+   "tusked-vanguard": 3,
+   "night-watchman": 4
+  },
+  "why": "glow-worm -1 / night-watchman +1",
+  "a0": 59.5,
+  "a": 53,
+  "target": 52.9,
+  "lo": 44.9,
+  "hi": 60.9,
+  "deck0": {
+   "strangler-vine": 3,
+   "carrion-fly-swarm": 3,
+   "glow-worm": 4,
+   "beetle-grunt": 4,
+   "tusked-vanguard": 3,
+   "night-watchman": 3
+  },
+  "start": 59.5,
+  "id": "49-3~5"
+ },
+ "m22:22-4": {
+  "code": "45-4",
+  "map": "m22",
+  "key": "22-4",
+  "deck": {
+   "badger-berserker": 3,
+   "glacier-wolf-pack": 4,
+   "caldera-snow-leopard": 2,
+   "ashwing-ptarmigan": 3,
+   "ice-petrel": 4,
+   "cinder-stoker": 4
+  },
+  "why": "cinder-gecko -4 / cinder-stoker +4 (slack: cinder-stoker)",
+  "a0": 97.2,
+  "a": 90.8,
+  "target": 66.4,
+  "lo": 58.4,
+  "hi": 74.4,
+  "deck0": {
+   "badger-berserker": 3,
+   "glacier-wolf-pack": 4,
+   "caldera-snow-leopard": 2,
+   "ashwing-ptarmigan": 3,
+   "cinder-gecko": 4,
+   "ice-petrel": 4
+  },
+  "start": 97.2,
+  "id": "45-4~5"
+ },
+ "m10:11-5": {
+  "code": "46-5",
+  "map": "m10",
+  "key": "11-5",
+  "deck": {
+   "golden-eagle-diver": 3,
+   "apollo-butterfly": 3,
+   "peregrine-stooper": 3,
+   "dung-beetle": 3,
+   "glasswing-moth": 4
+  },
+  "shieldOverride": 104,
+  "why": "ibex-rockcaller -2 / glasswing-moth +2; Shield 69 -> 104 (rule 69)",
+  "a0": 79.5,
+  "a": 68,
+  "target": 66.2,
+  "lo": 58.2,
+  "hi": 74.2,
+  "deck0": {
+   "ibex-rockcaller": 2,
+   "golden-eagle-diver": 3,
+   "apollo-butterfly": 3,
+   "peregrine-stooper": 3,
+   "dung-beetle": 3,
+   "glasswing-moth": 2
+  },
+  "start": 73.5,
+  "id": "46-5~6"
+ },
+ "m10:11-9": {
+  "code": "46-9",
+  "map": "m10",
+  "key": "11-9",
+  "deck": {
+   "peak-condor": 4,
+   "golden-eagle-diver": 4,
+   "eagle-owl-quartermaster": 1,
+   "dung-beetle": 4,
+   "apollo-butterfly": 4,
+   "snowcock": 1,
+   "glasswing-moth": 1
+  },
+  "shieldOverride": 138,
+  "why": "himalayan-jumping-spider -1 / glasswing-moth +1; Shield 69 -> 138 (rule 69)",
+  "a0": 71.8,
+  "a": 60.8,
+  "target": 53.7,
+  "lo": 45.7,
+  "hi": 61.7,
+  "deck0": {
+   "peak-condor": 4,
+   "golden-eagle-diver": 4,
+   "eagle-owl-quartermaster": 1,
+   "dung-beetle": 4,
+   "apollo-butterfly": 4,
+   "himalayan-jumping-spider": 1,
+   "snowcock": 1
+  },
+  "start": 66.5,
+  "id": "46-9~56"
+ },
+ "mcm:26-2": {
+  "code": "48-2",
+  "map": "mcm",
+  "key": "26-2",
+  "deck": {
+   "dromedary": 4,
+   "elephant": 4,
+   "gravel-mole": 1,
+   "alley-cat": 4,
+   "drongo-mocker": 1,
+   "raccoon-warlord": 2
+  },
+  "why": "magpie-collector -2 / raccoon-warlord +2",
+  "a0": 79.3,
+  "a": 74.2,
+  "target": 73.2,
+  "lo": 65.2,
+  "hi": 81.2,
+  "deck0": {
+   "dromedary": 4,
+   "elephant": 4,
+   "magpie-collector": 2,
+   "gravel-mole": 1,
+   "alley-cat": 4,
+   "drongo-mocker": 1
+  },
+  "start": 79.3,
+  "id": "48-2~13"
+ },
+ "mif:22-A-1": {
+  "code": "43-A-1",
+  "map": "mif",
+  "key": "22-A-1",
+  "deck": {
+   "harp-seal-pup": 4,
+   "ringed-seal": 3,
+   "snow-owl-sentinel": 1,
+   "bearded-seal": 4,
+   "ice-petrel": 4
+  },
+  "shieldOverride": 88,
+  "why": "harbor-seal -4 / ice-petrel +4; Shield 44 -> 88 (rule 44)",
+  "a0": 87.3,
+  "a": 81.3,
+  "target": 76.2,
+  "lo": 68.2,
+  "hi": 84.2,
+  "deck0": {
+   "harp-seal-pup": 4,
+   "harbor-seal": 4,
+   "ringed-seal": 3,
+   "snow-owl-sentinel": 1,
+   "bearded-seal": 4
+  },
+  "start": 84,
+  "id": "43-A-1~7"
+ },
+ "m22:22-3": {
+  "code": "45-3",
+  "map": "m22",
+  "key": "22-3",
+  "deck": {
+   "glacier-wolf-pack": 2,
+   "ice-petrel": 4,
+   "scree-goat": 4,
+   "glacier-yak": 1,
+   "ur-elk": 2,
+   "cinder-gecko": 3
+  },
+  "why": "lava-lizard -1 / cinder-gecko +1; glacier-wolf-pack -2 / cinder-gecko +2",
+  "a0": 97,
+  "a": 86.5,
+  "target": 70.6,
+  "lo": 62.6,
+  "hi": 78.6,
+  "deck0": {
+   "glacier-wolf-pack": 4,
+   "ice-petrel": 4,
+   "scree-goat": 4,
+   "glacier-yak": 1,
+   "lava-lizard": 1,
+   "ur-elk": 2
+  },
+  "start": 93.8,
+  "id": "45-3~3"
+ },
+ "m24:24-3": {
+  "code": "42-3",
+  "map": "m24",
+  "key": "24-3",
+  "deck": {
+   "mallard-halberdier": 3,
+   "duckling-squadron": 3,
+   "tax-collector-teal": 4,
+   "howdah-archers": 1,
+   "beetle-battering-ram": 1
+  },
+  "why": "elderhorn-monarch -2 / tax-collector-teal +2; badger-trench-digger -1 / beetle-battering-ram +1",
+  "a0": 100,
+  "a": 92.3,
+  "target": 71.4,
+  "lo": 63.4,
+  "hi": 79.4,
+  "deck0": {
+   "mallard-halberdier": 3,
+   "duckling-squadron": 3,
+   "elderhorn-monarch": 2,
+   "tax-collector-teal": 2,
+   "howdah-archers": 1,
+   "badger-trench-digger": 1
+  },
+  "start": 96.8,
+  "id": "42-3~52"
+ },
+ "m6:17-4": {
+  "code": "43-4",
+  "map": "m6",
+  "key": "17-4",
+  "deck": {
+   "arctic-tern": 4,
+   "ringed-seal": 4,
+   "snowshoe-hare": 1,
+   "snow-bunting-archer": 4,
+   "icefletch-fox": 3,
+   "frostmoon-howler": 3
+  },
+  "shieldOverride": 86,
+  "why": "Shield 0 -> 86 (rule 43); trickster-fox -3 / icefletch-fox +3; musk-ox-matriarch -3 / frostmoon-howler +3",
+  "a0": 99.5,
+  "a": 91.8,
+  "target": 67,
+  "lo": 59,
+  "hi": 75,
+  "deck0": {
+   "arctic-tern": 4,
+   "ringed-seal": 4,
+   "snowshoe-hare": 1,
+   "snow-bunting-archer": 4,
+   "musk-ox-matriarch": 3,
+   "trickster-fox": 3
+  },
+  "start": 96.8,
+  "id": "43-4~19"
+ },
+ "m22:22-1": {
+  "code": "45-1",
+  "map": "m22",
+  "key": "22-1",
+  "deck": {
+   "scree-goat": 3,
+   "cinder-gecko": 2,
+   "ice-petrel": 3,
+   "cinder-stoker": 3,
+   "snowcock": 1
+  },
+  "shieldOverride": 68,
+  "why": "cinder-stoker -1 / ice-petrel +1; Shield 45 -> 68 (rule 45)",
+  "a0": 92.8,
+  "a": 86.7,
+  "target": 78.9,
+  "lo": 70.9,
+  "hi": 86.9,
+  "deck0": {
+   "scree-goat": 3,
+   "cinder-gecko": 2,
+   "ice-petrel": 2,
+   "cinder-stoker": 4,
+   "snowcock": 1
+  },
+  "start": 90.3,
+  "id": "45-1~30"
+ },
+ "m6:17-2": {
+  "code": "43-2",
+  "map": "m6",
+  "key": "17-2",
+  "deck": {
+   "ringed-seal": 1,
+   "snow-bunting-archer": 4,
+   "frostmoon-howler": 3,
+   "common-eider": 4,
+   "icefletch-fox": 2,
+   "snow-owl-sentinel": 1
+  },
+  "why": "icefletch-fox -1 / snow-owl-sentinel +1; ringed-seal -1 / common-eider +1; ringed-seal -1 / snow-bunting-archer +1",
+  "a0": 93.3,
+  "a": 82.5,
+  "target": 75.3,
+  "lo": 67.3,
+  "hi": 83.3,
+  "deck0": {
+   "ringed-seal": 3,
+   "snow-bunting-archer": 3,
+   "frostmoon-howler": 3,
+   "common-eider": 3,
+   "icefletch-fox": 3
+  },
+  "start": 90.8,
+  "id": "43-2~23"
+ },
+ "m24:24-2": {
+  "code": "42-2",
+  "map": "m24",
+  "key": "24-2",
+  "deck": {
+   "mallard-halberdier": 3,
+   "duckling-squadron": 4,
+   "tax-collector-teal": 4,
+   "howdah-archers": 1,
+   "balloon-archer": 4
+  },
+  "why": "elderhorn-monarch -1 / balloon-archer +1; elderhorn-monarch -1 / tax-collector-teal +1; elderhorn-monarch -1 / duckling-squadron +1",
+  "a0": 98.5,
+  "a": 92,
+  "target": 75.5,
+  "lo": 67.5,
+  "hi": 83.5,
+  "deck0": {
+   "mallard-halberdier": 3,
+   "duckling-squadron": 3,
+   "elderhorn-monarch": 3,
+   "tax-collector-teal": 3,
+   "howdah-archers": 1,
+   "balloon-archer": 3
+  },
+  "start": 96.2,
+  "id": "42-2~26"
+ },
+ "m22:22-7": {
+  "code": "45-7",
+  "map": "m22",
+  "key": "22-7",
+  "deck": {
+   "tardigrade": 3,
+   "cinder-gecko": 4,
+   "scree-goat": 3,
+   "caldera-wyrm": 1,
+   "snowcock": 1,
+   "dust-hyena": 1,
+   "cinder-stoker": 4
+  },
+  "shieldOverride": 102,
+  "why": "Shield 68 -> 102 (rule 68)",
+  "a0": 70.8,
+  "a": 68.8,
+  "target": 53.9,
+  "lo": 45.9,
+  "hi": 61.9,
+  "deck0": {
+   "tardigrade": 3,
+   "cinder-gecko": 4,
+   "scree-goat": 3,
+   "caldera-wyrm": 1,
+   "snowcock": 1,
+   "dust-hyena": 1,
+   "cinder-stoker": 4
+  },
+  "start": 70.8,
+  "id": "45-7~35"
+ },
+ "m24:24-1": {
+  "code": "42-1",
+  "map": "m24",
+  "key": "24-1",
+  "deck": {
+   "mallard-halberdier": 2,
+   "tax-collector-teal": 2,
+   "balloon-archer": 3,
+   "acacia-giraffe": 1,
+   "beetle-battering-ram": 1,
+   "raccoon-bandit": 1
+  },
+  "why": "mallard-halberdier -1 / beetle-battering-ram +1; elderhorn-monarch -1 / raccoon-bandit +1; elderhorn-monarch -1 / balloon-archer +1",
+  "a0": 99.5,
+  "a": 90.5,
+  "target": 79.7,
+  "lo": 71.7,
+  "hi": 87.7,
+  "deck0": {
+   "mallard-halberdier": 3,
+   "tax-collector-teal": 2,
+   "elderhorn-monarch": 2,
+   "balloon-archer": 2,
+   "acacia-giraffe": 1
+  },
+  "start": 97.5,
+  "id": "42-1~32"
+ },
+ "m6:17-6": {
+  "code": "43-6",
+  "map": "m6",
+  "key": "17-6",
+  "deck": {
+   "elderhorn-monarch": 4,
+   "snowshoe-hare": 1,
+   "ringed-seal": 3,
+   "snow-bunting-archer": 3,
+   "trickster-fox": 3,
+   "yeti-tracker": 3,
+   "arctic-tern": 3
+  },
+  "why": "common-eider -3 / arctic-tern +3",
+  "a0": 96.8,
+  "a": 96,
+  "target": 58.7,
+  "lo": 50.7,
+  "hi": 66.7,
+  "deck0": {
+   "elderhorn-monarch": 4,
+   "snowshoe-hare": 1,
+   "ringed-seal": 3,
+   "snow-bunting-archer": 3,
+   "common-eider": 3,
+   "trickster-fox": 3,
+   "yeti-tracker": 3
+  },
+  "start": 96.8,
+  "id": "43-6~1"
+ },
+ "m22:22-6": {
+  "code": "45-6",
+  "map": "m22",
+  "key": "22-6",
+  "deck": {
+   "caldera-snow-leopard": 2,
+   "ashwing-ptarmigan": 3,
+   "bramblewood-macaque": 1,
+   "snowcock": 1,
+   "glacier-wolf-pack": 2,
+   "scree-goat": 4,
+   "pumice-beetle": 1
+  },
+  "why": "sulfur-vent-crab -4 / pumice-beetle +1, scree-goat +3",
+  "a0": 82,
+  "a": 94,
+  "target": 58.1,
+  "lo": 50.1,
+  "hi": 66.1,
+  "deck0": {
+   "caldera-snow-leopard": 2,
+   "ashwing-ptarmigan": 3,
+   "bramblewood-macaque": 1,
+   "snowcock": 1,
+   "sulfur-vent-crab": 4,
+   "glacier-wolf-pack": 2,
+   "scree-goat": 1
+  },
+  "start": 82,
+  "id": "45-6~24"
+ },
+ "m10:11-4": {
+  "code": "46-4",
+  "map": "m10",
+  "key": "11-4",
+  "deck": {
+   "great-horned-owl": 1,
+   "nightshade-moth": 2,
+   "apollo-butterfly": 4,
+   "eagle-owl-quartermaster": 1,
+   "alpine-salamander": 2,
+   "dung-beetle": 2
+  },
+  "why": "great-horned-owl -2 / apollo-butterfly +2; peregrine-stooper -2 / dung-beetle +2",
+  "a0": 99.8,
+  "a": 96.8,
+  "target": 69.3,
+  "lo": 61.3,
+  "hi": 77.3,
+  "deck0": {
+   "great-horned-owl": 3,
+   "nightshade-moth": 2,
+   "apollo-butterfly": 2,
+   "eagle-owl-quartermaster": 1,
+   "peregrine-stooper": 2,
+   "alpine-salamander": 2
+  },
+  "start": 99.8,
+  "id": "46-4~43"
+ }
+}
