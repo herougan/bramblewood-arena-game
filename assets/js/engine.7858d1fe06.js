@@ -26483,16 +26483,19 @@ function dopaRun(kind, root, total, settle, o, build){
   const timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
   const S = (ms, name, ...a)=> timer(ms, ()=>{ const K = soundKit() || (typeof SoundKit !== 'undefined' ? SoundKit : null); if(K && typeof K[name] === 'function') K[name](...a); });
   document.body.appendChild(root); build(T, S);
-  let settled = false, closing = false, skipped = false, resolve = null; const done = new Promise(r=> resolve = r);
-  const onSettle = ()=>{ if(settled || closing) return; settled = true; root.classList.add('is-settled'); if(modal && o.dwell > 0) timer(o.dwell, ()=> close()); };
+  let settled = false, closing = false, skipped = false, hit = false, resolve = null; const done = new Promise(r=> resolve = r);
+  const impact = ()=>{ if(hit) return; hit = true; try{ o.onImpact && o.onImpact(); }catch(e){} };
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; root.classList.add('is-settled'); impact(); if(modal && o.dwell > 0) timer(o.dwell, ()=> close()); };
   const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onAny, true);
-    A.forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(dopaCur === api) dopaCur = null; resolve({skipped, shown:true}); };
+    A.forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(dopaCur === api) dopaCur = null; impact(); try{ o.onDone && o.onDone(); }catch(e){} resolve({skipped, shown:true}); };
   const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
     if(now || !modal) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
     let gone = false; const fin = ()=>{ if(gone) return; gone = true; end(); }; if(f) f.onfinish = fin; setTimeout(fin, 420); };
-  const skip = ()=>{ if(settled || closing) return; skipped = true; timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.currentTime = settle; a.pause(); }catch(e){} }); onSettle(); };
+  const skip = ()=>{ if(settled || closing) return; skipped = true; timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.currentTime = settle; if(modal) a.pause(); }catch(e){} });
+    if(!modal) timer(Math.max(0, total - settle), ()=> close(true)); onSettle(); };
   const onKey = e=>{ if(closing || !modal) return; const k = e.key; if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); } };
-  const onAny = e=>{ if(closing) return; if(o.tapEl){ if(o.tapEl.contains(e.target)){ skipped = true; try{ o.onTap && o.onTap(); }catch(err){} close(true); } return; } skipped = true; close(true); };
+  const onAny = e=>{ if(closing) return; if(o.tap === 'skip'){ if(settled) close(true); else skip(); return; }
+    if(o.tapEl){ if(o.tapEl.contains(e.target)){ skipped = true; try{ o.onTap && o.onTap(); }catch(err){} close(true); } return; } skipped = true; close(true); };
   if(modal){ root.addEventListener('pointerdown', ()=>{ if(closing) return; if(!settled) skip(); else close(); }); document.addEventListener('keydown', onKey, true); try{ root.focus({preventScroll:true}); }catch(e){} }
   else document.addEventListener('pointerdown', onAny, true);
   timer(settle, onSettle); if(!modal) timer(total, ()=> close(true));
@@ -26621,6 +26624,123 @@ M.itemGet = function(items, o){
 };
 M.dopaStop = function(){ if(dopaCur) dopaCur.close(true); };
 M.dopaState = function(){ const c = dopaCur; return c ? {open:true, kind:c.kind, plan:c.plan, timers:c.timers.size, anims:c.anims, freeze:()=>{ c.timers.forEach(clearTimeout); c.timers.clear(); }} : {open:false, kind:null, plan:null, timers:0, anims:[], freeze:()=>{}}; };
+const DOPA_RANK_FILL = {A:'#d9a62a', S:'linear-gradient(135deg,#ff6fc8,#7a6bff)', SS:'linear-gradient(135deg,#ffcf4a,#ff7a3a)', SSS:'linear-gradient(135deg,#ff4f7b,#ffd36e,#ff8a3a)'};
+const dopaRect = a=>{ const r = a && a.getBoundingClientRect ? a.getBoundingClientRect() : a; return r && r.width != null ? {x: r.left + r.width/2, y: r.top + r.height/2, w: r.width, h: r.height, top: r.top, bottom: r.top + r.height} : null; };
+const dopaSeen = r=> !!(r && r.w > 0 && r.bottom > 0 && r.top < innerHeight);
+css('dopa2', `@property --fxv-n{syntax:'<integer>'; inherits:false; initial-value:0;}
+.fxv-dp-star{position:relative; flex:none; width:52px; height:52px; display:grid; place-items:center;}
+.fxv-dp-star > i{position:absolute; inset:0; display:grid; place-items:center; font-size:48px; line-height:1; text-shadow:0 3px 0 rgba(0,0,0,.25);}
+.fxv-dp-star > b{position:relative; padding-top:5px; font:900 17px/1 'Baloo 2',system-ui,sans-serif; color:#4a2a06; text-shadow:0 1px 0 rgba(255,255,255,.6);}
+.fxv-dp-gifts{display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; max-width:min(70vw, 330px);}
+.fxv-dp-gift{position:relative; display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:800; line-height:1.25; opacity:0;}
+.fxv-dp-gift > i{font-size:22px; line-height:1;} .fxv-dp-gift > .sp{position:absolute; left:11px; top:50%; width:0; height:0;}
+.fxv-dp-gift.is-go::after{content:'\\203A'; margin-left:1px; font-size:22px; line-height:.8; color:var(--c);}
+.fxv-dp-stamp, .fxv-dp-stat, .fxv-dp-sealat, .fxv-dp-sealw, .fxv-dp-stamp > .sp, .fxv-dp-sealat > .sp{position:absolute; left:0; top:0; width:0; height:0;}
+.fxv-dp-stamp > .m{position:absolute; left:calc(var(--w)*-.5); top:calc(var(--w)*-.5); width:var(--w); height:var(--w); border-radius:50%; display:grid; place-items:center; opacity:0;
+  font-size:calc(var(--w)*.46); line-height:1; background:var(--mg); box-shadow:0 0 0 2px rgba(43,23,9,.85), 0 calc(var(--w)*.22) calc(var(--w)*.3) rgba(0,0,0,.35);}
+.fxv-dp-stamp > .ok{position:absolute; left:calc(var(--w)*.5 - 18px); top:calc(var(--w)*.5 - 18px); width:22px; height:22px; border-radius:50%; display:grid; place-items:center; scale:0;
+  background:#3f8a3a; color:#fff; font:900 13px/1 system-ui,sans-serif; box-shadow:0 0 0 2px #fff8e6;}
+.fxv-dp-stamp > .fxv-dp-ring, .fxv-dp-sealat > .fxv-dp-ring{left:calc(var(--w)*-.5); top:calc(var(--w)*-.5); width:var(--w); height:var(--w); box-shadow:0 0 0 3px var(--c);}
+.fxv-dp-stat > .p{position:absolute; left:0; top:0; translate:-50% -50%; display:inline-flex; align-items:center; gap:3px; padding:2px 9px 2px 7px; border-radius:999px; white-space:nowrap; opacity:0;
+  font:900 var(--fs)/1.15 'Baloo 2',system-ui,sans-serif; color:#fff8e6; background:linear-gradient(180deg, #3b3024, #1a140e); box-shadow:0 0 0 2px var(--c), 0 6px 14px rgba(0,0,0,.45);}
+.fxv-dp-num{font-variant-numeric:tabular-nums; counter-reset:fxvn var(--fxv-n);} .fxv-dp-num::before{content:counter(fxvn);}
+.fxv-dp-stat > .up{position:absolute; left:0; top:calc(var(--fs)*-1.6); translate:-50% 0; white-space:nowrap; opacity:0;
+  font:900 calc(var(--fs)*.85)/1 'Baloo 2',system-ui,sans-serif; color:#8cf59a; text-shadow:0 2px 0 #1d4a22, 0 0 8px rgba(124,240,138,.6);}
+.fxv-dp-seal{position:absolute; left:calc(var(--S)*-.5); top:calc(var(--S)*-.5); width:var(--S); height:var(--S);}
+.fxv-dp-seal > .w{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 36% 30%, #ff8a7a, #c0392b 46%, #6e140d 100%);
+  box-shadow:inset 0 0 0 calc(var(--S)*.07) rgba(0,0,0,.16), inset 0 0 0 calc(var(--S)*.12) rgba(255,255,255,.12), 0 3px 0 rgba(60,10,6,.4);}
+.fxv-dp-seal > .hx{position:absolute; left:23%; top:21%; width:54%; height:58%; display:grid; place-items:center; background:var(--rk); clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.fxv-dp-seal > .hx > b{font:900 calc(var(--S)*.27)/1 'Baloo 2',system-ui,sans-serif; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.35);}
+.fxv-dp-seal > .ic{position:absolute; inset:0; display:grid; place-items:center; font-size:calc(var(--S)*.42); line-height:1; text-shadow:0 2px 0 rgba(60,10,6,.45);}
+.fxv-dp-sealh{position:absolute; left:calc(var(--S)*-.5); top:calc(var(--S)*-.5); width:var(--S); height:var(--S);}
+.fxv-dp-sealh.l{clip-path:polygon(0 0, 55% 0, 45% 36%, 59% 60%, 47% 100%, 0 100%);} .fxv-dp-sealh.r{clip-path:polygon(53% 0, 100% 0, 100% 100%, 45% 100%, 57% 60%, 43% 36%);}
+.fxv-dp-sealh > .fxv-dp-seal{left:0; top:0;}`);
+M.levelGift = function(o){
+  o = o || {}; const level = dopaLevel(o), L = o.labels || {}, gifts = (o.gifts || []).filter(g=> g && g.icon).slice(0, 3), opens = (o.opens || []).filter(g=> g && g.icon).slice(0, 1);
+  if(level === 'none' || !(gifts.length + opens.length) || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const red = level === 'reduced', lo = level === 'low', all = gifts.concat(opens), go = !!(opens.length && o.onOpen), head = L.head || ('Level ' + (o.n | 0));
+  const chip = (g, i)=> `<span class="fxv-dp-gift${i >= gifts.length && go ? ' is-go' : ''}"><i>${dopaEsc(g.icon)}</i><span>${dopaEsc(g.name || '')}</span><em class="sp"></em></span>`;
+  const root = dopaRoot('fxv-dp-level', `<div class="fxv-dp-card" style="--c:#ffd56e"><span class="fxv-dp-star"><i>⭐</i><b>${o.n | 0}</b></span><span class="t"><b>${dopaEsc(head)}</b><div class="fxv-dp-gifts">${all.map(chip).join('')}</div></span></div>`,
+    head + ': ' + all.map(g=> g.name).join(', '), false);
+  const card = root.querySelector('.fxv-dp-card'), P = i=> 420 + i*170, total = red ? 3000 : 3400;
+  if(go) card.classList.add('is-tap');
+  return dopaRun('levelGift', root, total, red ? 300 : P(all.length - 1) + 300, go ? {tapEl: card, onTap: o.onOpen} : {}, (T, S)=>{
+    const els = root.querySelectorAll('.fxv-dp-gift'), star = root.querySelector('.fxv-dp-star'), hd = root.querySelector('.t > b');
+    if(red){ T(card, 'opacity', [[0, 0], [220, 1], [total - 220, 1], [total, 0]]); els.forEach(e=> T(e, 'opacity', [[0, 1]])); S(80, 'lootPop', 0); return; }
+    T(card, 'opacity', [[0, 0], [120, 1], [total - 320, 1], [total, 0]]);
+    T(card, 'translate', [[0, '-50% -140%', 'cubic-bezier(.2,.9,.4,1.25)'], [360, '-50% 6px', 'ease-in-out'], [460, '-50% 0px'], [total - 320, '-50% 0px', 'ease-in'], [total, '-50% -140%']]);
+    T(star, 'scale', [[120, '.4', 'cubic-bezier(.2,.9,.4,1.5)'], [380, '1.2'], [480, '1']]); if(!lo) T(star, 'rotate', [[120, '-25deg', 'ease-out'], [460, '0deg']]);
+    T(hd, 'opacity', [[180, 0], [330, 1]]);
+    els.forEach((e, i)=>{ const p = P(i);
+      T(e, 'opacity', [[p, 0], [p + 60, 1]]); T(e, 'scale', [[p, '.3', 'cubic-bezier(.2,.9,.4,1.5)'], [p + 160, '1.25'], [p + 280, '1']]);
+      if(!lo) dopaBits(T, e.querySelector('.sp'), 6, ['#fff6c8', '#ffd56e', '#ffffff'], p + 90, 30, 4);
+      S(p, i >= gifts.length ? 'unlockChime' : 'lootPop', i); });
+  });
+};
+M.achvStamp = function(rows, o){
+  o = o || {}; const level = dopaLevel(o); if(level === 'none' || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const list = (rows || []).filter(r=> r && r.el).map(r=>{ const b = dopaRect(r.el); let mg = ''; try{ const cs = getComputedStyle(r.el), a = cs.getPropertyValue('--m-a').trim(), z = cs.getPropertyValue('--m-b').trim(); if(a && z) mg = `radial-gradient(circle at 35% 30%, ${a}, ${z})`; }catch(e){}
+    return Object.assign({}, r, {b, mg, m: DOPA_METAL[Math.max(0, Math.min(4, r.tier | 0))]}); }).filter(r=> dopaSeen(r.b)).slice(0, 8);
+  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', D = red ? 0 : 110, I = red ? 200 : 260, n = list.length;
+  const settle = n ? (n - 1)*D + I : 0, total = n ? (red ? 900 : settle + 520) : 60;
+  const root = dopaRoot('fxv-dp-achv-stamp', list.map(r=>{ const m = r.m;
+    return `<div class="fxv-dp-stamp" style="left:${r.b.x.toFixed(0)}px; top:${r.b.y.toFixed(0)}px; --w:${Math.round(r.b.w)}px; --c:${m}; --mg:${r.mg || `radial-gradient(circle at 35% 30%, #fff, ${m} 45%, color-mix(in srgb, ${m} 55%, #000) 100%)`}"><i class="fxv-dp-ring"></i><span class="m">${dopaEsc(r.icon || '🏅')}</span><b class="ok">✓</b><em class="sp"></em></div>`; }).join(''), o.sr || '', false);
+  return dopaRun('achvStamp', root, total, settle, {tap: 'skip', onImpact: o.onImpact, onDone: o.onDone}, (T, S)=>{
+    root.querySelectorAll('.fxv-dp-stamp').forEach((st, i)=>{ const d = i*D, m = st.querySelector('.m'), ok = st.querySelector('.ok'), row = list[i];
+      if(red){ T(m, 'opacity', [[0, 0], [200, 1], [700, 1], [900, 0]]); T(ok, 'scale', [[0, '1']]); T(ok, 'opacity', [[0, 0], [200, 1]]); return; }
+      T(m, 'opacity', [[d, 0], [d + 70, 1], [d + I + 260, 1], [d + I + 420, 0]]);
+      T(m, 'scale', [[d, '2.4', 'cubic-bezier(.55,0,.9,.45)'], [d + I, '.88', 'ease-out'], [d + I + 110, '1.06', 'ease-in-out'], [d + I + 200, '1']]);
+      T(m, 'translate', [[d, '0px -22px', 'cubic-bezier(.55,0,.9,.45)'], [d + I, '0px 0px']]); if(!lo) T(m, 'rotate', [[d, '-16deg', 'cubic-bezier(.55,0,.9,.45)'], [d + I, '0deg']]);
+      T(st.querySelector('.fxv-dp-ring'), 'opacity', [[d + I, .95], [d + I + 420, 0]]); T(st.querySelector('.fxv-dp-ring'), 'scale', [[d + I, '.7', 'ease-out'], [d + I + 420, '2.3']]);
+      T(ok, 'scale', [[d + I + 40, '0', 'cubic-bezier(.2,.9,.4,1.6)'], [d + I + 180, '1.4'], [d + I + 300, '1']]);
+      T(row.el, 'scale', [[d + I, '1'], [d + I + 60, '.86', 'ease-out'], [d + I + 200, '1.08', 'ease-in-out'], [d + I + 320, '1']]);
+      if(hi && row.tile) T(row.tile, 'translate', [[d + I, '0px 0px'], [d + I + 40, '0px 3px'], [d + I + 100, '0px -1px'], [d + I + 160, '0px 0px']]);
+      if(!lo) dopaBits(T, st.querySelector('.sp'), 8, [row.m, '#ffffff', '#fff6c8'], d + I, row.b.w*.9, 4);
+      if(i < 3) S(d + I, 'woodKnock'); });
+    if(n) S(red ? 80 : I + 30, 'achievement');
+  });
+};
+M.statCount = function(card, stats, o){
+  o = o || {}; const level = dopaLevel(o); stats = (stats || []).filter(s=> s && s.to > s.from).slice(0, 3);
+  const cr = dopaRect(card); if(level === 'none' || !stats.length || !cr || !cr.w || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const red = level === 'reduced', n = stats.length, G = n > 1 ? Math.min(200, 380/(n - 1)) : 0, COL = {atk:'#ff9a5a', hp:'#ff6b8b'};
+  const at = stats.map((s, i)=>{ const pl = card.querySelector && card.querySelector(`.stats .${s.k}`), r = dopaRect(pl);
+    return r && r.w ? {x: r.x, y: r.y, fs: Math.max(14, Math.min(22, r.h*.85))} : {x: cr.x + (i - (n - 1)/2)*64, y: cr.bottom + 22, fs: 18}; });
+  const t0 = i=> 40 + i*G, steps = s=> Math.max(1, Math.min(4, s.to - s.from)), c1 = i=> t0(i) + 110 + steps(stats[i])*45;
+  const settle = red ? 200 : c1(n - 1) + 150, total = red ? 1400 : settle + 200;
+  const root = dopaRoot('fxv-dp-stats', stats.map((s, i)=> `<div class="fxv-dp-stat" style="left:${at[i].x.toFixed(0)}px; top:${at[i].y.toFixed(0)}px; --fs:${at[i].fs.toFixed(0)}px; --c:${COL[s.k] || '#ffd56e'}"><span class="p"><i>${dopaEsc(s.icon || '')}</i><b class="fxv-dp-num" style="--fxv-n:${s.to | 0}"></b></span><b class="up">+${(s.to - s.from) | 0}</b></div>`).join(''),
+    stats.map(s=> `${s.icon} ${s.from} → ${s.to}`).join(', '), false);
+  return dopaRun('statCount', root, total, settle, {tap: 'skip'}, (T, S)=>{
+    root.querySelectorAll('.fxv-dp-stat').forEach((e, i)=>{ const p = e.querySelector('.p'), up = e.querySelector('.up'), s = stats[i];
+      if(red){ T(p, 'opacity', [[0, 0], [200, 1], [total - 250, 1], [total, 0]]); T(up, 'opacity', [[0, 0], [200, 1], [total - 250, 1], [total, 0]]); return; }
+      const a = t0(i), b = c1(i), end = Math.min(total, b + 360);
+      T(p, 'opacity', [[a, 0], [a + 60, 1], [total - 200, 1], [total, 0]]);
+      T(p, 'scale', [[a, '.6', 'cubic-bezier(.2,.9,.4,1.5)'], [a + 110, '1.5'], [b, '1.5', 'ease-out'], [b + 70, '1.75', 'ease-in-out'], [b + 150, '1.5'], [total - 200, '1.5', 'ease-in'], [total, '1']]);
+      T(p.querySelector('.fxv-dp-num'), '--fxv-n', [[a + 110, String(s.from | 0)], [b, String(s.to | 0)]]);
+      T(up, 'opacity', [[b - 30, 0], [b + 40, 1], [end - 120, 1], [end, 0]]); T(up, 'translate', [[b - 30, '-50% 6px', 'ease-out'], [end, '-50% -22px']]);
+      S(a + 110, 'countTick', steps(s)); });
+  });
+};
+M.sealCrack = function(at, o){
+  o = o || {}; const level = dopaLevel(o), r = dopaRect(at); if(level === 'none' || !r || !r.w || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', S0 = Math.round(Math.max(54, Math.min(84, r.w*.42))), rk = DOPA_RANK_FILL[o.rank] ? o.rank : null;
+  const seal = `<div class="fxv-dp-seal"><i class="w"></i>${rk ? `<span class="hx" style="--rk:${DOPA_RANK_FILL[rk]}"><b>${dopaEsc(rk)}</b></span>` : `<span class="ic">${dopaEsc(o.icon || '📜')}</span>`}</div>`;
+  const y = Math.max(r.top + S0*.6, Math.min(r.bottom - S0*.6, r.y)), C = red ? 300 : 480, total = red ? 600 : 820;
+  const root = dopaRoot('fxv-dp-seal-crack', `<div class="fxv-dp-sealat" style="left:${r.x.toFixed(0)}px; top:${y.toFixed(0)}px; --S:${S0}px; --w:${S0}px; --c:#ffd56e"><i class="fxv-dp-ring"></i><div class="fxv-dp-sealw"><div class="fxv-dp-sealh l">${seal}</div><div class="fxv-dp-sealh r">${seal}</div></div><em class="sp"></em></div>`, o.sr || '', false);
+  return dopaRun('sealCrack', root, total, C, {tap: 'skip', onImpact: o.onImpact, onDone: o.onDone}, (T, S)=>{
+    const q = s=> root.querySelector(s), w = q('.fxv-dp-sealw'), halves = root.querySelectorAll('.fxv-dp-sealh');
+    if(red){ T(w, 'opacity', [[0, 0], [160, 1], [C, 1], [total, 0]]); S(C, 'lockBreak'); return; }
+    T(w, 'opacity', [[0, 0], [70, 1]]);
+    T(w, 'scale', [[0, '2.3', 'cubic-bezier(.55,0,.9,.45)'], [220, '.9', 'ease-out'], [300, '1.06', 'ease-in-out'], [360, '1']]);
+    T(w, 'rotate', lo ? [[0, '-18deg', 'cubic-bezier(.55,0,.9,.45)'], [220, '0deg']] : [[0, '-18deg', 'cubic-bezier(.55,0,.9,.45)'], [220, '0deg'], [370, '0deg'], [395, '4deg'], [420, '-4deg'], [445, '3deg'], [470, '0deg']]);
+    T(q('.fxv-dp-ring'), 'opacity', [[220, .9], [560, 0]]); T(q('.fxv-dp-ring'), 'scale', [[220, '.8', 'ease-out'], [560, '2.1']]);
+    if(hi && o.paper) T(o.paper, 'scale', [[220, '1'], [260, '.97'], [360, '1']]);
+    halves.forEach((h, i)=>{ const s = i ? 1 : -1; T(h, 'translate', [[C, '0px 0px', 'cubic-bezier(.2,.7,.4,1)'], [C + 320, `${(s*S0*.7).toFixed(0)}px ${(S0*.4).toFixed(0)}px`]]);
+      T(h, 'rotate', [[C, '0deg'], [C + 320, (s*28) + 'deg']]); T(h, 'opacity', [[C + 120, 1], [C + 320, 0]]); });
+    if(!lo) dopaBits(T, q('.sp'), 10, ['#e0504a', '#9e1f1a', '#ffd56e', '#fff6c8'], C, S0*1.1, 5);
+    S(220, 'woodKnock'); S(C, 'lockBreak');
+  });
+};
 const lvOK = ()=>{ try{ return typeof fxAtLeast !== 'function' || fxAtLeast('low'); }catch(e){ return true; } };
 M.owns = function(ev){
   if(!ev || RM() || !lvOK()) return false; const T = ev.type;
@@ -28004,7 +28124,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7b15111773", "es": "assets/lang/es.js?v=6dca6c0385", "fr": "assets/lang/fr.js?v=015e4e5d5c", "id": "assets/lang/id.js?v=8406f2c6d5", "it": "assets/lang/it.js?v=7afd0a2fdc", "ja": "assets/lang/ja.js?v=561ba738b3", "ko": "assets/lang/ko.js?v=1464b0bea7", "pt": "assets/lang/pt.js?v=33b92c33fc", "ta": "assets/lang/ta.js?v=0bc654d051", "tl": "assets/lang/tl.js?v=61060218d2", "zh-Hans": "assets/lang/zh-Hans.js?v=6f49590532", "zh-Hant": "assets/lang/zh-Hant.js?v=0c9697be0a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8e120c4941", "es": "assets/lang/es.js?v=9f9ff754f5", "fr": "assets/lang/fr.js?v=4d20831124", "id": "assets/lang/id.js?v=ca40640929", "it": "assets/lang/it.js?v=c15ac52caa", "ja": "assets/lang/ja.js?v=5353bf7bfd", "ko": "assets/lang/ko.js?v=f968acdb5f", "pt": "assets/lang/pt.js?v=564eb42b57", "ta": "assets/lang/ta.js?v=b354625f6e", "tl": "assets/lang/tl.js?v=661901e621", "zh-Hans": "assets/lang/zh-Hans.js?v=3a15fc9bfa", "zh-Hant": "assets/lang/zh-Hant.js?v=5dc3ef4265"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -33253,7 +33373,8 @@ const TEXT =  {
   "ui.ex-a-aegisWood": "Aegis of the Wood",
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
-  "ui.nav5-ascend": "Ascend"
+  "ui.nav5-ascend": "Ascend",
+  "ui.dopa2-look": "New look: {name}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

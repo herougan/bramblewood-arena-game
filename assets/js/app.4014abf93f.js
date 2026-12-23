@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd6686b82f244', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '9400a3b9d80e', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9921,7 +9921,7 @@ function achievementsPanelHTML(){
   const claimAllOpen = adminModeEnabled || playerMapReach() >= ACHV_CLAIM_ALL_MAP;
   const tile = ({def, st})=>{ const p = Math.round((st.current/def.target)*100), tier = def.tier || 1, tierName = TX('ui.achv2-' + ACHV_TIER[tier]);
     const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked') + (ui36AchvCardCount(def) ? (st.claimed ? ' has-card' : ' has-card is-card-hot') : '');
-    return `<article class="achv-tile ${state} tier-${tier}" aria-label="${escapeAttr(def.title)}: ${st.claimed ? 'claimed' : st.claimable ? 'ready to claim' : st.current + ' of ' + def.target}">
+    return `<article class="achv-tile ${state} tier-${tier}" data-achv-tile="${escapeAttr(def.id)}" aria-label="${escapeAttr(def.title)}: ${st.claimed ? 'claimed' : st.claimable ? 'ready to claim' : st.current + ' of ' + def.target}">
       <div class="achv-medal" title="${escapeAttr(tierName)}"><span>${def.icon}</span>${st.claimed ? '<i class="achv-stamp" aria-hidden="true">✓</i>' : ''}</div>
       <div class="achv-body"><b class="achv-title">${escapeHtml(def.title)}</b><p class="achv-desc">${escapeHtml(def.desc)}</p>
         <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.claimed ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
@@ -9950,17 +9950,20 @@ function wireAchievementsPanel(){
   const redraw = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel(); };
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
   { const t = document.getElementById('achvTierSel'), w = document.getElementById('achvRewardSel'); if(t) t.onchange = ()=>{ achvTier = t.value; redraw(); }; if(w) w.onchange = ()=>{ achvReward = w.value; redraw(); }; }
-  { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return; rewardRush(all.getBoundingClientRect(), sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); redraw(); ui27RevealAchvCards();   }; }
+  { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}, ids = []; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; ids.push(d.id); Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return;
+    const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, done = ()=>{ redraw(); ui27RevealAchvCards();   };
+    if(!dopa2AchvStamp(ids, rush, done)){ rush(); done(); } }; }
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.getAttribute('data-achv');
       if(!claimAchievement(id)) return;
+      const def = ACHIEVEMENT_DEFS.find(a=> a.id===id), r = btn.getBoundingClientRect(), rush = ()=> rewardRush(r, def ? def.reward : {});
+      const done = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel();
+        ui27RevealAchvCards(); };
+      btn.disabled = true;
+      if(dopa2AchvStamp([id], rush, done)) return;
       SoundKit.achievement();
-      { const def = ACHIEVEMENT_DEFS.find(a=> a.id===id); rewardRush(btn.getBoundingClientRect(), def ? def.reward : {}); }
-      const panel = document.querySelector('.achievements-panel');
-      if(panel) panel.outerHTML = achievementsPanelHTML();
-      wireAchievementsPanel();
-      ui27RevealAchvCards();
+      rush(); done();
     });
   });
 }
@@ -16482,6 +16485,7 @@ function awardXp(n, reason){
   if(rel3MomentOn()){ rel3Moment.xp += Math.round(n); if(after > before) rel3Moment.lvl = after; rel3PaintMoment(); refreshLevelBadge(); return; }
   if(rewardXpBarUp()){ try{ syncRewardXpBar(); }catch(e){} refreshLevelBadge(); return; }
   try{ fxHook('xpGain', Math.round(n), before, after); }catch(e){}
+  if(after > before) dopaXpHookAt = performance.now();
   if(after > before) setTimeout(()=> showToast(TX('toast.level', {after, v2: reason ? ' — ' + reason : ''}), 'ok'), 400);
   refreshLevelBadge();
 }
@@ -16616,23 +16620,38 @@ function checkXpMilestones(){
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok');
 }
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .rr-ico, .qf-ribbon, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
-let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null;
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
+const DOPA_SOFT = '.rr-ico, .qf-ribbon, .fxf-lvlh, .pl1-xp-float';
+const DOPA_AGAIN = new Set(['rank', 'achv', 'level']);
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null, dopaCurJob = null;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
-function dopaFree(kind){
+function dopaFree(kind, j){
+  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2;
   if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
-  return ok && ![...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  const free = ok && ![...document.querySelectorAll(kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  if(kind !== 'level' || !j) return free;
+  let packs = 1; try{ packs = packRevealQueue.length; }catch(e){}
+  if(!free || pl1XpPending || packs){ j.freeAt = 0; return false; }
+  const now = performance.now(); j.freeAt = j.freeAt || now;
+  return j.star !== 1 || now - j.freeAt > 1500;
 }
-function dopaQueue(kind, play){ if(kind === 'rank') dopaResultsAt = 0; const ok = dopaQ.length < 6; if(ok) dopaQ.push({kind, play}); dopaPump(); return ok; }
+function dopaQueue(kind, play, extra){
+  if(kind === 'rank') dopaResultsAt = 0; if(dopaQ.length >= 6) return false;
+  const j = Object.assign({kind, play}, extra);
+  if(kind === 'claim'){ dopaQ.unshift(j); const st = window.FX && FX.V && FX.V.dopaState ? FX.V.dopaState() : null;
+    if(st && st.open && !st.plan.modal){ const cut = dopaCurJob; if(cut && DOPA_AGAIN.has(cut.kind)) dopaQ.splice(1, 0, cut); FX.V.dopaStop(); } }
+  else dopaQ.push(j);
+  dopaPump(); return true;
+}
 function dopaPump(){
   clearTimeout(dopaQT); if(!dopaQ.length) return;
-  const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
-  const j = dopaQ.splice(i, 1)[0]; let p = null; try{ p = j.play(); }catch(e){}
-  const next = ()=>{ dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
+  const i = dopaQ.findIndex(j=> dopaFree(j.kind, j)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
+  const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
+  const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
 }
 function dopaRankNote(before, after){
   const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
@@ -16663,6 +16682,45 @@ function dopaItemGot(ids, delay){
     if(dopaItems){ dopaItems.push(...items); return; }
     dopaItems = items.slice();
     if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
+}
+var dopaXpHookAt = 0;
+const DOPA2_LOOK_ICON = {bg:'🖼️', border:'🔲', font:'🔤', prefix:'🏷️', suffix:'🏷️'};
+function dopa2On(fn){ return dopaFxLevel() !== 'none' && !!(window.FX && FX.V && typeof FX.V[fn] === 'function'); }
+function dopa2LevelGot(from, to, got){
+  if(!dopa2On('levelGift') || dopaQ.length >= 6) return false;
+  const defs = getCardDefs(), gifts = [], by = {};
+  got.forEach(g=> (by[g.k] = by[g.k] || []).push(g));
+  Object.entries(by).forEach(([k, l])=>{
+    if(k === 'leaves'){ gifts.push({icon: '🍁', name: TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold*l.length, dust: RES4_LEVEL_LEAVES.dust*l.length})}); return; }
+    const ids = k === 'card' ? [].concat(...l.map(g=> g.ids || [])).filter(id=> defs[id]) : [];
+    if(ids.length){ ids.forEach(id=> gifts.push({icon: defs[id].icon || '🃏', name: defs[id].name})); return; }
+    gifts.push({icon: res3LevelRewardIcon(k), name: res3LevelRewardName(k) + (l.length > 1 ? ' ×' + l.length : '')}); });
+  const opens = [];
+  for(let n = from; n <= to; n++) UI16_LOOK_KINDS.forEach(kind=> UI16_LOOKS[kind].forEach(o=>{ if(o.level === n) opens.push({icon: DOPA2_LOOK_ICON[kind] || '🎨', name: TX('ui.dopa2-look', {name: ui16LookName(kind, o.id)})}); }));
+  if(!gifts.length && !opens.length) return false;
+  const level = dopaFxLevel(), star = performance.now() - dopaXpHookAt < 100 && fxAtLeast('med') ? 1 : 0;
+  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=> openCharacterEditor() : null}), {star});
+}
+function dopa2AchvStamp(ids, rush, done){
+  if(!dopa2On('achvStamp')) return false;
+  const level = dopaFxLevel(), sr = ids.map(id=> (ACHIEVEMENT_DEFS.find(d=> d.id === id) || {}).title || id).join(', ');
+  return dopaQueue('claim', ()=>{ const rows = ids.map(id=>{ const t = document.querySelector(`.achv-tile[data-achv-tile="${CSS.escape(id)}"]`), d = ACHIEVEMENT_DEFS.find(a=> a.id === id);
+      return t && d ? {el: t.querySelector('.achv-medal'), tile: t, icon: d.icon, tier: d.tier || 1} : null; }).filter(Boolean);
+    return FX.V.achvStamp(rows, {level, sr, onImpact: rush, onDone: done}); });
+}
+function dopa2NoticeSeal(kind, id, r, res){
+  if(!res || !dopa2On('sealCrack')) return false;
+  const x = kind === 'daily' ? (loadQuestState().dailyList || []).find(n=> n.id === id) : null, rank = x && QUEST_SHOWN_RANKS.has(x.rank) ? x.rank : null;
+  const level = dopaFxLevel(), icon = x ? (QUEST_ICON[x.counter] || '📜') : '📜';
+  return dopaQueue('claim', ()=>{ const n = document.querySelector(`#authGateOverlay [data-qid="${CSS.escape((kind === 'daily' ? 'd:' : 'w:') + id)}"]`), nr = n && n.getBoundingClientRect();
+    const on = nr && nr.width && nr.bottom > 0 && nr.top < innerHeight, at = on ? nr : r;
+    return FX.V.sealCrack(at, {level, rank, icon, paper: on ? n : null, sr: res.title, onImpact: ()=> questRewardFlight(at, res)}); });
+}
+function dopa2ForgeCount(bd, ad){
+  if(!bd || !ad || !dopa2On('statCount')) return;
+  const card = document.querySelector('#anvilStage .forge-preview-wrap .card-tile'), level = dopaFxLevel();
+  const stats = [['atk', atkGlyphOf(ad), 'attack'], ['hp', '❤', 'health']].map(([k, icon, f])=> ({k, icon, from: Number(bd[f]) || 0, to: Number(ad[f]) || 0})).filter(s=> s.to > s.from);
+  if(card && stats.length) dopaQueue('claim', ()=> FX.V.statCount(card, stats, {level}));
 }
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;
@@ -17297,7 +17355,8 @@ function openQuestsModal(focus){
   document.addEventListener('keydown', questsKeyHandler);
   document.getElementById('qsClose').onclick = close;
   overlay.onclick = e=>{ if(e.target===overlay) close(); };
-  overlay.querySelectorAll('[data-claim-id]').forEach(b=> b.addEventListener('click', ()=>{ const r = b.getBoundingClientRect(); const res = claimQuest(b.dataset.claimKind, b.dataset.claimId); openQuestsModal(); questRewardFlight(r, res); }));
+  overlay.querySelectorAll('[data-claim-id]').forEach(b=> b.addEventListener('click', ()=>{ const r = b.getBoundingClientRect(), k = b.dataset.claimKind, id = b.dataset.claimId; const res = claimQuest(k, id); openQuestsModal();
+    if(!dopa2NoticeSeal(k, id, r, res)) questRewardFlight(r, res); }));
   overlay.querySelectorAll('[data-qid]').forEach(n=>{ const seen = ()=>{ questMarkSeen(n.dataset.qid); const t = n.querySelector('.qn-new'); if(t) t.remove(); };
     n.addEventListener('mouseenter', seen); n.addEventListener('click', seen, true); n.addEventListener('focus', seen); });
   overlay.querySelectorAll('[data-claim-id][role="button"], [data-errand-claim][role="button"]').forEach(n=> n.addEventListener('keydown', e=>{ if((e.key === 'Enter' || e.key === ' ') && e.target === n){ e.preventDefault(); n.click(); } }));
@@ -45402,15 +45461,15 @@ async function forgeTemper(btn){
   const id = forgeSelectedId, uid = forgeUid(id), L = forgeCopyLevel(id, uid);
   if(L>=playerLevelCap(id) || L < 1 || !canAffordLevelUp(L, id, uid)){ denyShake(btn); if(L >= 1 && L < playerLevelCap(id)) cobbleWhyNot(L, id, uid); return; }
   forgeBusy = true; btn.disabled = true; if(reducedMotion() || !hasGsap()) try{ SoundKit.forgeStrike(); }catch(e){}
-  const c = levelUpCost(L, id, uid), keep = (copyByUid(id, uid) || {}).uid;
-  const beforeHTML = cardTileHTML(forgeCopyDef(id, getCardDefs()[id]), {size:'full', extraClass:'forge-preview'});
+  const c = levelUpCost(L, id, uid), keep = (copyByUid(id, uid) || {}).uid, bd = Object.assign({}, forgeCopyDef(id, getCardDefs()[id]));
+  const beforeHTML = cardTileHTML(bd, {size:'full', extraClass:'forge-preview'});
   myCurrencies.dust -= c.dust; myCurrencies.gold -= c.gold; saveCurrencies();
   if(c.credit && (c.credit.dust || c.credit.gold)) spendForgeCredit(id, c.credit, uid);
   Object.entries(c.mats||{}).forEach(([mid, n])=> spendCopies(mid, n));
   forgeSetCopyLevel(id, uid, L+1); if(keep) forgeCopyPick = {id, uid: keep};
   try{ bumpQuestCounter('forgeLevels', 1); }catch(e){}
-  const afterHTML = cardTileHTML(forgeCopyDef(id, getCardDefs()[id]), {size:'full', extraClass:'forge-preview'});
-  let centred = false; try{ centred = await forgeCentreStage(()=> forgeTemperAnimation(beforeHTML, afterHTML), {burst: {kind: 'levelUp', text: 'LEVEL ' + (L+1) + '!'}, hold: 900}); }catch(e){}
+  const ad = forgeCopyDef(id, getCardDefs()[id]), afterHTML = cardTileHTML(ad, {size:'full', extraClass:'forge-preview'});
+  let centred = false; try{ centred = await forgeCentreStage(()=> forgeTemperAnimation(beforeHTML, afterHTML).then(()=>{ try{ dopa2ForgeCount(bd, ad); }catch(e){} }), {burst: {kind: 'levelUp', text: 'LEVEL ' + (L+1) + '!'}, hold: 900}); }catch(e){}
   forgeBusy = false; renderForge();
   const pop = document.querySelector('#forgeDetail .forge-level-label');
   if(pop){ pop.classList.add('pop'); }
@@ -48966,15 +49025,15 @@ function res4LevelPackId(k){ return k === 'packT' ? res4PackTierId() : RES3_LEVE
 function myFactionPackIdSafe(){ try{ const f = loadFactionChoice(); return f === 'hummingbirds' ? 'hummingbird' : 'otter'; }catch(e){ return 'otter'; } }
 function res3LevelTrackState(){ try{ const v = JSON.parse(localStorage.getItem(RES3_LEVEL_TRACK_KEY) || 'null'); return v && typeof v.granted === 'number' ? v : null; }catch(e){ return null; } }
 function res3SaveLevelTrack(v){ try{ localStorage.setItem(RES3_LEVEL_TRACK_KEY, JSON.stringify(v)); }catch(e){} }
-function res3GrantLevelReward(k, L){
-  if(k === 'leaves'){ Object.entries(RES4_LEVEL_LEAVES).forEach(([c, v])=> grantCurrency(c, v)); try{ showToast('⭐ ' + TX('ui.res4-lt-leaves-toast', {n: L, gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust}), 'ok'); }catch(e){} return; }
+function res3GrantLevelReward(k, L, quiet){
+  if(k === 'leaves'){ Object.entries(RES4_LEVEL_LEAVES).forEach(([c, v])=> grantCurrency(c, v)); if(!quiet) try{ showToast('⭐ ' + TX('ui.res4-lt-leaves-toast', {n: L, gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust}), 'ok'); }catch(e){} return; }
   if(!armouryOpen()){ holdPackForArmoury({kind:'res3level', id:k, level:L}); return; }
   if(k === 'faction'){ grantFactionPack(myFactionPackId(), 1); return; }
   const base = getShopPacks().find(p=> p.id === res4LevelPackId(k)); if(!base) return;
   const pack = Object.assign({}, base, {cards: k === 'card' ? 1 : 3, metal:0, kroon:0, endReward:true, name: TX('ui.res3-lt-pack-name', {n: L, name: k === 'card' ? TX('ui.res3-lt-card') : base.name})});
   const o = purchasePackOnce(pack, true, {newFirst: true, gated: true}); if(!o) return;
   saveCurrencies(); if(o.leveledId) saveCardLevels(); try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
-  if(k === 'card'){ ui23LevelCardShown(o.results || [], L); return; }
+  if(k === 'card'){ if(!quiet || document.querySelector('.winloss-overlay')) ui23LevelCardShown(o.results || [], L); return (o.results || []).map(r=> r && r.id).filter(Boolean); }
   queuePackReveal(pack, o);
 }
 function ui23LevelCardShown(results, L){
@@ -48992,7 +49051,9 @@ function res3CheckLevelTrack(){
     if(!st){ st = {granted: L}; res3SaveLevelTrack(st); return; }
     if(L <= st.granted) return;
     const from = st.granted + 1; st.granted = L; res3SaveLevelTrack(st);
-    for(let n = from; n <= L; n++) res3LevelRewardsAt(n).forEach(k=> res3GrantLevelReward(k, n));
+    let quiet = false; try{ quiet = dopa2On('levelGift') && dopaQ.length < 6; }catch(e){}
+    const got = []; for(let n = from; n <= L; n++) res3LevelRewardsAt(n).forEach(k=>{ let ids; try{ ids = res3GrantLevelReward(k, n, quiet); }catch(e){} got.push({k, n, ids}); });
+    try{ if(quiet) dopa2LevelGot(from, L, got); }catch(e){}
   }catch(e){}
 }
 setTimeout(res3CheckLevelTrack, 1200);
