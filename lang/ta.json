@@ -6096,5 +6096,8 @@
  "Maps": "வரைபடங்கள்",
  "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
  "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்",
- "Fight {n} of {m}": "சண்டை {n} / {m}"
+ "Fight {n} of {m}": "சண்டை {n} / {m}",
+ "Rank up!": "தரம் உயர்வு!",
+ "New tier!": "புதிய படி!",
+ "Achievement unlocked": "சாதனை திறந்தது"
 }

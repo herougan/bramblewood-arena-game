@@ -6095,5 +6095,8 @@
  "Maps": "Peta",
  "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
  "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak",
- "Fight {n} of {m}": "Pertarungan {n} dari {m}"
+ "Fight {n} of {m}": "Pertarungan {n} dari {m}",
+ "Rank up!": "Naik peringkat!",
+ "New tier!": "Tingkat baru!",
+ "Achievement unlocked": "Pencapaian terbuka"
 }

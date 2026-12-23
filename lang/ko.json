@@ -6096,5 +6096,8 @@
  "Maps": "지도",
  "Choose a map (now: {name})": "지도 선택 (현재: {name})",
  "Clear {name} to reveal more": "{name} 클리어로 더 보기",
- "Fight {n} of {m}": "{m}전 중 {n}번째"
+ "Fight {n} of {m}": "{m}전 중 {n}번째",
+ "Rank up!": "랭크 업!",
+ "New tier!": "새 등급!",
+ "Achievement unlocked": "업적 달성"
 }

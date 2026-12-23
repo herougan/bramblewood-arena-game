@@ -6094,5 +6094,8 @@
  "Maps": "地图",
  "Choose a map (now: {name})": "选择地图(当前:{name})",
  "Clear {name} to reveal more": "通关{name}以揭开更多",
- "Fight {n} of {m}": "第 {n} 战,共 {m} 战"
+ "Fight {n} of {m}": "第 {n} 战,共 {m} 战",
+ "Rank up!": "段位提升！",
+ "New tier!": "新阶级！",
+ "Achievement unlocked": "成就已解锁"
 }

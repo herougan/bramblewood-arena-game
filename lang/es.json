@@ -6093,5 +6093,8 @@
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Elegir un mapa (ahora: {name})",
  "Clear {name} to reveal more": "Vence a {name} para revelar más",
- "Fight {n} of {m}": "Combate {n} de {m}"
+ "Fight {n} of {m}": "Combate {n} de {m}",
+ "Rank up!": "¡Subes de rango!",
+ "New tier!": "¡Nuevo nivel!",
+ "Achievement unlocked": "Logro desbloqueado"
 }

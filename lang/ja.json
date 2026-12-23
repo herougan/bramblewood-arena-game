@@ -6094,5 +6094,8 @@
  "Maps": "マップ",
  "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
  "Clear {name} to reveal more": "{name}をクリアしてもっと見る",
- "Fight {n} of {m}": "{m}戦中の{n}戦目"
+ "Fight {n} of {m}": "{m}戦中の{n}戦目",
+ "Rank up!": "ランクアップ！",
+ "New tier!": "新しい階級！",
+ "Achievement unlocked": "実績解除"
 }

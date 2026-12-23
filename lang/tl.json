@@ -6094,5 +6094,8 @@
  "Maps": "Mga mapa",
  "Choose a map (now: {name})": "Pumili ng mapa (ngayon: {name})",
  "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa",
- "Fight {n} of {m}": "Laban {n} sa {m}"
+ "Fight {n} of {m}": "Laban {n} sa {m}",
+ "Rank up!": "Umakyat ng ranggo!",
+ "New tier!": "Bagong antas!",
+ "Achievement unlocked": "Na-unlock ang tagumpay"
 }

@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f75bb26b856f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = '5448209a6488', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -10715,7 +10715,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
+function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} }
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
   try{
@@ -16527,7 +16527,7 @@ var milestoneCheckTimer = null;
 function soonCheckMilestones(){
   if(typeof window === 'undefined') return;
   clearTimeout(milestoneCheckTimer);
-  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 700);
+  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){}   }, 700);
 }
 function checkXpMilestones(){
   const x = loadXp(); const have = new Set(x.milestones);
@@ -16540,6 +16540,52 @@ function checkXpMilestones(){
   const total = fresh.reduce((t,m)=> t+m.xp, 0);
   awardXp(total, fresh.length===1 ? fresh[0].label : `${fresh.length} milestones`);
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok');
+}
+const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay:not([hidden]), .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage';
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0;
+if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
+function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
+function dopaFree(kind){
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn() || document.querySelector(DOPA_BUSY)) return false;
+  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length);
+  dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
+  if(kind === 'rank') return up ? performance.now() - dopaResultsAt > 2200 : !document.body.classList.contains('bw-in-match');
+  return !up && !document.body.classList.contains('bw-in-match');
+}
+function dopaQueue(kind, play){ if(dopaQ.length < 6) dopaQ.push({kind, play}); dopaPump(); }
+function dopaPump(){
+  clearTimeout(dopaQT); if(!dopaQ.length) return;
+  const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
+  const j = dopaQ.splice(i, 1)[0]; let p = null; try{ p = j.play(); }catch(e){}
+  const next = ()=>{ dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
+}
+function dopaRankNote(before, after){
+  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
+  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
+  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
+  if(!isFinite(best)) best = a.tierIndex;
+  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
+  if(step <= 0) return;
+  const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
+  if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+}
+function dopaAchvCheck(){
+  if(!loadTutorialDone() || document.body.classList.contains('bw-in-match')) return;
+  let seen; try{ seen = new Set(JSON.parse(localStorage.getItem(ACHV_ANNOUNCED_KEY) || '[]')); }catch(e){ seen = new Set(); }
+  const ctx = achievementContext(), fresh = ACHIEVEMENT_DEFS.filter(d=> !seen.has(d.id) && achievementStatus(d, ctx).claimable);
+  if(!fresh.length) return;
+  fresh.forEach(d=> seen.add(d.id)); try{ localStorage.setItem(ACHV_ANNOUNCED_KEY, JSON.stringify([...seen])); }catch(e){}
+  const level = dopaFxLevel(), head = TX('ui.dopa1-achv'), list = fresh.map(d=> ({icon: d.icon, title: d.title || d.id, tier: d.tier}));
+  if(level === 'none'){ showToast('🏆 ' + head + ': ' + list.map(a=> a.title).join(', '), 'ok'); return; }
+  dopaQueue('achv', ()=> FX.V.achvPop(list, {level, labels: {head}, onOpen: ()=> homeGo('achievements')}));
+}
+function dopaItemGot(ids, delay){
+  const level = dopaFxLevel(), items = ids.filter(id=> ITEM_DEFS[id]).map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]}));
+  const tap = dopaTap && performance.now() - dopaTap.t < 4000 ? {x: dopaTap.x, y: dopaTap.y} : null;
+  setTimeout(()=>{ if(level === 'none'){ try{ showToast(TX('toast.field-kit', {v1: items.map(it=> it.icon + ' ' + it.name).join(', ')}), 'ok'); }catch(e){} return; }
+    dopaQueue('item', ()=> FX.V.itemGet(items, {at: tap, level})); }, delay);
 }
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;
@@ -16712,7 +16758,7 @@ function grantKitItems(n){
   const o = loadItems(), ids = Object.keys(ITEM_DEFS), got = [];
   for(let i = 0; i < n; i++){ const id = ids[Math.floor(Math.random()*ids.length)]; if((o.counts[id]||0) >= ITEM_CAP) continue; o.counts[id] = (o.counts[id]||0) + 1; got.push(id); }
   saveItems(o);
-  if(got.length) setTimeout(()=>{ try{ showToast(TX('toast.field-kit', {v1: got.map(id=> ITEM_DEFS[id].icon + ' ' + ITEM_DEFS[id].name).join(', ')}), 'ok'); }catch(e){} }, 1200);
+  if(got.length) dopaItemGot(got, 1200);
   return got;
 }
 const SKIRMISH_KIT_PER_DAY = 3, KIT_DROP_PER_ENERGY = 0.02;
