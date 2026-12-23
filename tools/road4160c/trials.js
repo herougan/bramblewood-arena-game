@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+// 2026-12-23 (package ROAD4160-C, Maps 41-49 round 3 on the REF4160-1 series line): legal one-move trials for the Maps 41-49 curve fights, played
+// on GitHub (gauntlet.yml, input tool) against the series reference exactly as `skirmish_pass measure` plays them (tools/ref4160/series_ref.js
+// measureFight, the same seeds K + 37g), so a trial row reads like that fight's road-measure row with the trial deck / Shield in place.
+// Deck rules for a trial (each against the deck it starts from, so an old break may stay but no new one comes):
+//   skir1's (tools/road50/skir1_rules.js breaks with anyMap: pool, size, different cards, copy and rank caps, K14, kept first-clear / leader /
+//   showcase cards, the showcase leader, the boon, the map's reuse line and mix, two-card families); SKSPREAD2's new-skill spread read on Maps
+//   41-49 (a fight debuts at most one of its map's premieres, the first fight keeps its count); a skirmish's Rare-or-better share stays at a
+//   quarter or does not fall; no more repeated animals (cards of one family) than the deck had. A card off the fight's pool leaves first
+//   (22-6's Sulfur Vent Crab, 17-6 / 17-7's Common Eider: REWARDS4160 made them other fights' exclusives).
+//   gen   --base <rows.jsonl> --out <variants.json> [--picks picks.json] [--fights code,code] [--margin 2] [--shield]
+//   run   --variants <json> --games G --seed S --shard i --of n --workers k --out f      (gauntlet.yml's CLI; --seed a number, e.g. 7300)
+//   sum   rows.jsonl [more]                                                               per fight: its start and the closest trials
+//   pick  --base <rows.jsonl> --rows a.jsonl[,b] --out picks.json [--picks prev.json]     per fight the trial closest to target, kept if it closes
+//         the gap by 2+ on these seeds; the map rules re-read on the combined set (a pick that breaks one with the others falls to its next best)
+//   fixes --picks picks.json --a <A rows> --b <B rows> --base-b <B base rows> --out <fixes.jsonl> [--tag text]   picks whose B closes 2+ ->
+//         rows for `node tools/skirmish_pass.js apply --fixes=<path under docs/balance, no .jsonl>`
+'use strict';
+const fs = require('fs'), path = require('path'), cp = require('child_process');
+const ROOT = path.resolve(__dirname, '..', '..');
+const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const SET = 'docs/balance/ref4160/series-ref-21-40.json';
+const readRows = files => [].concat(...files.map(f => fs.readFileSync(path.resolve(ROOT, f), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))));
+const size = d => Object.values(d).reduce((t, k) => t + k, 0);
+const keyOf = d => Object.keys(d).sort().map(id => id + ':' + d[id]).join(',');
+const fk = (map, key) => map + ':' + key;
+let _L = null; const lib = () => _L || (_L = require('../lib_bramble.js'));
+
+// ---------------------------------------------------------------- one trial node
+function nodeOf(G, mapId, key) { const m = G.CONQUEST_MAPS.find(x => x.id === mapId); return { m, n: m && (m.nodes || []).find(x => x.key === key) }; }
+function trialNode(n, v) {
+  const nn = Object.assign({}, n); if (v.deck) nn.deck = Object.assign({}, v.deck);
+  ['shieldOverride', 'hqHp'].forEach(k => { if (v[k] === undefined) return; if (v[k] === null) delete nn[k]; else nn[k] = v[k]; });
+  return nn;
+}
+
+// ---------------------------------------------------------------- the rules
+let R = null;
+function rules() {
+  if (R) return R;
+  const S = require('../road50/skir1_rules.js'); S.anyMap();
+  const L = require('../skir1/lib_fight_2026_11_11.js'), SKS = require('../skspread1_2026_12_06.js'), G = L.G, D = L.D;
+  const A = SKS.analyse(49);
+  const rare = id => ['common', 'uncommon', 'starter', 'quest'].indexOf((D[id] || {}).rarity || 'common') < 0;
+  const share = d => { const t = size(d); return t ? Object.entries(d).reduce((a, [id, k]) => a + (rare(id) ? k : 0), 0) / t : 0; };
+  const repeats = d => { const by = {}; Object.keys(d).forEach(id => { const f = S.family(id); by[f] = (by[f] || 0) + 1; }); return Object.values(by).reduce((t, c) => t + c - 1, 0); };
+  // SKSPREAD2 on Maps 41-49: premieres debuted per fight (road order), for the map's decks as given
+  const spread = (mapId, decks) => { const o = A.maps.find(x => x.id === mapId); if (!o) return null; const ds = o.fights.map(f => decks[f[0]] || {});
+    const c = o.fights.map(() => 0); o.premieres.forEach(p => { const i = ds.findIndex(d => Object.keys(d).some(id => (A.kit[id] || []).includes(p))); if (i >= 0) c[i]++; }); return c; };
+  const spreadOk = (mapId, before, after) => { const w = spread(mapId, before), n = spread(mapId, after); if (!w) return true; return n.every((c, i) => i === 0 ? (c === w[0] || c === 1) : c <= Math.max(w[i], 1)); };
+  const fightOf = (m, n) => L.fight(m, n);
+  return (R = { S, L, G, D, share, repeats, spreadOk, fightOf, rare });
+}
+// a trial deck d for fight key on map m, the map's decks `decks` (key -> deck) as they would stand with it, against `from` (the map's decks before).
+// With SLACK (--slack), a card one fight over the map's reuse line is allowed and reported (the skir1 / SKIR3 slack: docs/balance/skir3/slack-2026-11-12.json
+// gives the map one fight more, with the reason, as SKIR3 did for Maps 0-20 fights that could not reach their band inside the line).
+const SLACK = argv.includes('--slack');
+const overLine = b => { const x = /^(\S+) in (\d+) of the map's fights \(at most (\d+)\)$/.exec(b); return x && SLACK && +x[2] === +x[3] + 1 ? x[1] : null; };
+function legal(mapId, key, d, decks, from, kind) {
+  const r = rules(), slack = new Set(), fresh = (k, dk, before) => { const was = new Set(r.S.breaks(mapId, k, before[k], before)); return r.S.breaks(mapId, k, dk[k], dk).filter(x => !was.has(x)); };
+  for (const b of fresh(key, decks, from)) { const id = overLine(b); if (!id) return { bad: b }; slack.add(id); }
+  const m = r.G.CONQUEST_MAPS.find(x => x.id === mapId);
+  for (const n of r.L.fightsOf(m)) { if (n.key === key) continue; for (const b of fresh(n.key, decks, from)) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); } }
+  if (!r.spreadOk(mapId, from, decks)) return { bad: 'SKSPREAD2' };
+  if (kind === 'skirmish' && r.share(d) < 0.25 && r.share(d) < r.share(from[key]) - 1e-9) return { bad: 'Rare share' };
+  if (r.repeats(d) > r.repeats(from[key])) return { bad: 'repeated animal' };
+  return { bad: null, slack: [...slack] };
+}
+const mapDecks = (G, mapId, picks) => { const m = G.CONQUEST_MAPS.find(x => x.id === mapId), out = {}; rules().L.fightsOf(m).forEach(n => { const p = picks[fk(mapId, n.key)]; out[n.key] = Object.assign({}, p && p.deck ? p.deck : n.deck); }); return out; };
+
+// ---------------------------------------------------------------- gen
+function moves(F, s) {
+  const out = [], ids = Object.keys(s), keepK = id => F.keep.get(id) || 0, add = (d, why) => out.push({ d, why });
+  const offPool = ids.filter(id => !F.pool.includes(id));
+  const outs = offPool.length ? offPool : ids;
+  for (const x of outs) {
+    const free = s[x] - keepK(x); if (free <= 0) continue;
+    for (const y of F.pool) { if (s[y]) continue; const c = F.cap(y);
+      for (const j of [...new Set([free, 1, 2])].filter(j => j >= 1 && j <= free && j <= c)) { if (offPool.length && j !== s[x]) continue;
+        const d = Object.assign({}, s); d[x] -= j; if (!d[x]) delete d[x]; d[y] = j; add(d, `${x} -${j} / ${y} +${j}`); } }
+    for (const z of ids) { if (z === x) continue; const room = F.cap(z) - s[z];
+      for (const j of [...new Set([free, 1, 2])].filter(j => j >= 1 && j <= free && j <= room)) { if (offPool.length && j !== s[x]) continue;
+        const d = Object.assign({}, s); d[x] -= j; if (!d[x]) delete d[x]; d[z] += j; add(d, `${x} -${j} / ${z} +${j}`); } }
+  }
+  if (offPool.length) { // two cards share the copies when no one card can take them all
+    for (const x of offPool) for (const y of F.pool) for (const z of F.pool.concat(ids)) { if (y >= z || s[y] || (s[z] && z === x)) continue; for (let a = 1; a < s[x]; a++) { const b = s[x] - a;
+      if (a > F.cap(y) || (s[z] || 0) + b > F.cap(z)) continue; const d = Object.assign({}, s); delete d[x]; d[y] = a; d[z] = (d[z] || 0) + b; add(d, `${x} -${s[x]} / ${y} +${a}, ${z} +${b}`); } } }
+  return out;
+}
+function cmdGen() {
+  const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { if (x.curve && Math.max(x.mapNo, x.unlock || 0) >= 41 && Math.max(x.mapNo, x.unlock || 0) <= 49) base[fk(x.map, x.key)] = x; });
+  const picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, margin = +arg('margin', 2);
+  const only = (arg('fights', '') || '').split(',').filter(Boolean), vars = [], tally = [];
+  for (const [k, b] of Object.entries(base)) {
+    const p = picks[k], win = p ? p.a : b.win, off = (b.lo <= b.win && b.win <= b.hi) ? 0 : 1;
+    if (only.length ? !only.includes(b.code) : (win >= b.lo + margin && win <= b.hi - margin && !(p && p.forceOff))) continue;
+    const { m, n } = nodeOf(G, b.map, b.key), F = r.fightOf(m, n), from = mapDecks(G, b.map, picks), s = from[b.key];
+    const easy = win > b.target, sh = p && p.shieldOverride !== undefined ? p.shieldOverride : undefined, hq = p && p.hqHp !== undefined ? p.hqHp : undefined;
+    const common = { map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: win };
+    vars.push(Object.assign({ id: b.code + '~0', why: 'start', deck: s, shieldOverride: sh, hqHp: hq }, common));
+    let i = 0, ok = 0; const seen = new Set([keyOf(s)]), why = {};
+    for (const mv of moves(F, s)) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
+      const lg = legal(b.map, b.key, mv.d, Object.assign({}, from, { [b.key]: mv.d }), from, F.kind), bad = lg.bad; if (bad) { const w = bad.replace(/[0-9]+/g, '#').slice(0, 50); why[w] = (why[w] || 0) + 1; continue; }
+      ok++; vars.push(Object.assign({ id: b.code + '~' + (++i), why: mv.why + (lg.slack.length ? ' (slack: ' + lg.slack.join(', ') + ')' : ''), deck: mv.d, shieldOverride: sh, hqHp: hq }, common)); }
+    // Shield / Health (the item's levers): a too-easy fight's Shield up to 1.5x / 2x its rule, or back to the rule from under it; a lowered Health back
+    if (argv.includes('--shield') && easy) { const nn = trialNode(n, { deck: s, shieldOverride: sh, hqHp: hq }); G.NODE_MAP_HINT.set(nn, b.map); const rule = G.ruleShieldOf(nn), now = nn.shieldOverride != null ? Number(nn.shieldOverride) : rule;
+      [rule, Math.round(rule * 1.5), rule * 2].filter(x => x > now).forEach(x => vars.push(Object.assign({ id: b.code + '~' + (++i), why: `Shield ${now} -> ${x} (rule ${rule})`, deck: s, shieldOverride: x, hqHp: hq }, common)));
+      if (nn.hqHp != null && Number(nn.hqHp) > 0) vars.push(Object.assign({ id: b.code + '~' + (++i), why: `Health back to the bramble's own (hqHp ${nn.hqHp} out)`, deck: s, shieldOverride: sh, hqHp: null }, common)); }
+    tally.push(`${b.code.padEnd(7)} ${easy ? 'easy' : 'hard'} win ${win} t ${b.target}: ${ok} legal moves${Object.keys(why).length ? ' (out: ' + Object.entries(why).sort((a, c) => c[1] - a[1]).slice(0, 3).map(([w, c]) => c + ' ' + w).join('; ') + ')' : ''}`);
+  }
+  fs.writeFileSync(path.resolve(ROOT, arg('out')), JSON.stringify({ about: 'ROAD4160-C trials (tools/road4160c/trials.js gen)', variants: vars }) + '\n');
+  tally.forEach(t => console.log(t)); console.log(vars.length, 'variants ->', arg('out'));
+}
+
+// ---------------------------------------------------------------- run (gauntlet.yml)
+function cmdRun() {
+  const V = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('variants')), 'utf8')), only = (arg('only', '') || '').split(',').filter(Boolean);
+  const games = +arg('games', 400), seed = Number(arg('seed', 7300)) || 7300, shard = +arg('shard', 0), of = +arg('of', 1), workers = +arg('workers', 1), out = path.resolve(arg('out', 'part.jsonl'));
+  if (workers > 1) { const kids = []; for (let w = 0; w < workers; w++) { const o = out + '.w' + w; kids.push({ o, p: cp.spawn(process.execPath, [__filename, 'run', '--variants', arg('variants'), '--games', String(games), '--seed', String(seed), '--shard', String(shard * workers + w), '--of', String(of * workers), '--workers', '1', '--out', o].concat(only.length ? ['--only', only.join(',')] : []), { stdio: 'inherit' }) }); }
+    let left = kids.length; kids.forEach(k => k.p.on('exit', () => { if (--left) return; kids.forEach(x => { if (fs.existsSync(x.o)) { fs.appendFileSync(out, fs.readFileSync(x.o)); fs.unlinkSync(x.o); } }); })); return; }
+  // longest first is unknown; interleave by fight so each shard gets a spread
+  const list = V.variants.filter(v => !only.length || only.includes(v.id)), mine = list.filter((v, i) => i % of === shard);
+  fs.appendFileSync(out, ''); if (!mine.length) return;
+  const G = lib().G, SR = require('../ref4160/series_ref.js');
+  for (const v of mine) { const t = Date.now(), { m, n } = nodeOf(G, v.map, v.key); if (!n) { console.log('no fight', v.id); continue; }
+    const nn = trialNode(n, v); G.NODE_MAP_HINT.set(nn, m.id); const r = SR.measureFight(G, { map: m.id }, nn, games, seed, SET);
+    fs.appendFileSync(out, JSON.stringify({ id: v.id, map: v.map, key: v.key, code: v.code, why: v.why, target: v.target, lo: v.lo, hi: v.hi, start: v.start, games, seed, win: r.win, loss: r.loss, rounds: r.rounds, hp: r.hp, shield: r.shield, overridden: r.overridden, series: r.series, deck: v.deck, shieldOverride: v.shieldOverride, hqHp: v.hqHp, ms: Date.now() - t }) + '\n');
+    console.log(v.id, r.win, Date.now() - t + 'ms'); }
+}
+
+// ---------------------------------------------------------------- sum
+function cmdSum(files) {
+  const by = {}; readRows(files).forEach(r => (by[r.code] = by[r.code] || []).push(r));
+  Object.keys(by).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(c => { const rs = by[c], s = rs.find(r => /~0$/.test(r.id)), t = rs[0].target;
+    const best = rs.filter(r => !/~0$/.test(r.id)).sort((a, b) => Math.abs(a.win - t) - Math.abs(b.win - t)).slice(0, 3);
+    console.log(`${c.padEnd(7)} t ${t} start ${s ? s.win : '?'} (${rs.length} rows) | ` + best.map(r => `${r.win} ${r.why}`).join(' | ')); });
+}
+
+// ---------------------------------------------------------------- pick
+function cmdPick() {
+  const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { base[fk(x.map, x.key)] = x; });
+  const prev = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, out = JSON.parse(JSON.stringify(prev));
+  const rows = readRows(arg('rows').split(',')).filter(x => x.games >= 400), by = {}; rows.forEach(x => (by[fk(x.map, x.key)] = by[fk(x.map, x.key)] || []).push(x));
+  const cand = Object.entries(by).map(([k, rs]) => { const b = base[k], t = b.target, now = prev[k] ? prev[k].a : b.win;
+    const list = rs.filter(x => !/~0$/.test(x.id) && Math.abs(x.win - t) <= Math.abs(now - t) - 2).sort((a, c) => Math.abs(a.win - t) - Math.abs(c.win - t) || size(a.deck) - size(c.deck));
+    const st = rs.find(x => /~0$/.test(x.id)); return { k, b, t, now, list, start: st ? st.win : null }; }).filter(c => c.list.length)
+    .sort((a, c) => (Math.abs(c.now - c.t) - Math.abs(c.list[0].win - c.t)) - (Math.abs(a.now - a.t) - Math.abs(a.list[0].win - a.t)));
+  const orig = {}; // the map's decks before the package (the checkout)
+  for (const c of cand) { const mapId = c.b.map; if (!orig[mapId]) orig[mapId] = mapDecks(G, mapId, {});
+    let took = null; for (const x of c.list) { const trial = Object.assign({}, out, { [c.k]: Object.assign({}, out[c.k] || {}, { deck: x.deck }) }), decks = mapDecks(G, mapId, trial)
+      const lg = legalSet(mapId, decks, orig[mapId]); if (lg.bad) continue; took = Object.assign({}, x, { slack: lg.slack }); break; }
+    if (!took) { console.log(`${c.b.code.padEnd(7)} no pick keeps the map's rules (${c.list.length} candidates)`); continue; }
+    out[c.k] = { code: c.b.code, map: c.b.map, key: c.b.key, deck: took.deck, shieldOverride: took.shieldOverride, hqHp: took.hqHp, why: ((prev[c.k] || {}).why ? prev[c.k].why + '; ' : '') + took.why, a0: (prev[c.k] || {}).a0 != null ? prev[c.k].a0 : c.b.win, a: took.win, target: c.t, lo: c.b.lo, hi: c.b.hi, deck0: (prev[c.k] || {}).deck0 || c.b.deck, start: c.start, id: took.id };
+    console.log(`${c.b.code.padEnd(7)} t ${c.t} A ${c.now} -> ${took.win}  ${took.why}${took.slack.length ? '  [map slack: ' + took.slack.join(', ') + ']' : ''}`); }
+  fs.writeFileSync(path.resolve(ROOT, arg('out')), JSON.stringify(out, null, 1) + '\n'); console.log(Object.keys(out).length, 'picks ->', arg('out'));
+}
+// every fight of the map against the map's decks before the package: no new break (a card one fight over the reuse line with --slack, reported),
+// the spread and share and repeats held
+function legalSet(mapId, decks, orig) {
+  const r = rules(), m = r.G.CONQUEST_MAPS.find(x => x.id === mapId), slack = new Set();
+  for (const n of r.L.fightsOf(m)) { const was = new Set(r.S.breaks(mapId, n.key, orig[n.key], orig));
+    for (const b of r.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !was.has(x))) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); }
+    if (keyOf(decks[n.key]) !== keyOf(orig[n.key])) { if ((n.kind || 'skirmish') === 'skirmish' && r.share(decks[n.key]) < 0.25 && r.share(decks[n.key]) < r.share(orig[n.key]) - 1e-9) return { bad: n.key + ': Rare share' }; if (r.repeats(decks[n.key]) > r.repeats(orig[n.key])) return { bad: n.key + ': repeated animal' }; } }
+  if (!r.spreadOk(mapId, orig, decks)) return { bad: 'SKSPREAD2' };
+  return { bad: null, slack: [...slack] };
+}
+
+// ---------------------------------------------------------------- fixes (accept on B)
+function cmdFixes() {
+  const picks = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')), B = {}, B0 = {}, A = {};
+  readRows(arg('b').split(',')).forEach(x => { B[fk(x.map, x.key)] = x; }); readRows(arg('base-b').split(',')).forEach(x => { B0[fk(x.map, x.key)] = x; });
+  if (arg('a')) readRows(arg('a').split(',')).forEach(x => { A[fk(x.map, x.key)] = x; });
+  const tag = arg('tag', 'ROAD4160-C'), rows = [], date = '2026-12-23';
+  for (const [k, p] of Object.entries(picks)) { const b = B[k], b0 = B0[k]; if (!b || !b0) { console.log(p.code, 'no B row'); continue; }
+    const g0 = Math.abs(b0.win - p.target), g1 = Math.abs(b.win - p.target), keep = g1 <= g0 - 2;
+    console.log(`${p.code.padEnd(7)} t ${p.target} A ${p.a0} -> ${p.a} | B ${b0.win} -> ${b.win} ${keep ? 'KEEP' : 'drop'}  ${p.why}`);
+    if (!keep) continue;
+    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 round 3 on the series line): ${p.why}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` };
+    if (keyOf(p.deck) !== keyOf(p.deck0)) row.deck = p.deck;
+    if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp !== undefined) row.hqHp = p.hqHp;
+    rows.push(row); }
+  fs.writeFileSync(path.resolve(ROOT, arg('out')), rows.map(x => JSON.stringify(x)).join('\n') + (rows.length ? '\n' : '')); console.log(rows.length, 'fixes ->', arg('out'));
+}
+
+if (require.main === module) {
+  const c = argv[0];
+  if (c === 'gen') cmdGen(); else if (c === 'run') cmdRun(); else if (c === 'sum') cmdSum(argv.slice(1).filter(x => !x.startsWith('--'))); else if (c === 'pick') cmdPick(); else if (c === 'fixes') cmdFixes();
+  else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }
+}
+module.exports = { trialNode, legal, legalSet };

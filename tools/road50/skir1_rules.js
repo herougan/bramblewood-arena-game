@@ -37,7 +37,7 @@ function breaks(mapId, key, deck, decks){
   return out;
 }
 const ok = (mapId, key, trial, current)=>{ const was = new Set(breaks(mapId, key, current)); return breaks(mapId, key, trial).every(b=> was.has(b)); };
-module.exports = {breaks, ok, anyMap};
+module.exports = {breaks, ok, anyMap, family}; // 2026-12-23 (ROAD4160-C): family, for its no-repeated-animal check
 
 if(require.main === module){
   const argv = process.argv.slice(2), cmd = argv[0] || 'check', opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
