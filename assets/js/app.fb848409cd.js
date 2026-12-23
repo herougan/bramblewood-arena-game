@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f75bb26b856f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = 'd0c895b2fa00', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -15837,7 +15837,7 @@ function ui23DarkLevel(m){ try{ if(!m || m.over) return ''; const r = matchField
 function matchFieldRules(m){ const r = matchFieldRulesBase(m);
   let cast = false; try{ cast = !!(m && !m.over && m.engine && m.engine.darkCastNow && m.engine.darkCastNow(m.players)); }catch(e){}
   return cast && !(r && r.dark) ? Object.assign({}, r || {}, {dark:'dark', darkCast:true}) : r; }
-function matchFieldRulesBase(m){ try{ return m && m.conquestNode ? fightRules(m.conquestNode.mapId, findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node) : (m && m.raidFieldRules) || (m && m.arenaRuleset && m.arenaRuleset.rules) || null; }catch(e){ return null; } }
+function matchFieldRulesBase(m){ try{ return m && m.mode === 'rogue' && m.rogue && m.rogue.rules ? m.rogue.rules   : m && m.conquestNode ? fightRules(m.conquestNode.mapId, findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node) : (m && m.raidFieldRules) || (m && m.arenaRuleset && m.arenaRuleset.rules) || null; }catch(e){ return null; } }
 function skirmishFieldHTML(mapId, node){
   if(!node || node.virtual) return ''; let r = null; try{ r = fightRules(mapId, node); }catch(e){ return ''; }
   let fkDefs = null; try{ fkDefs = fieldKindDefsOf(node.deck, myDeckCounts); }catch(e){}
@@ -24757,8 +24757,9 @@ function expeditionArmyDeck(run, base, overlay){
   Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
     const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
     const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
-    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: Object.assign(effectsAtLevel(b, L), p.add || {})});
-    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0)); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0));
+    const m = BramblewoodRogue.cardMods(base, run, id);
+    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: BramblewoodRogue.mergeEffects(Object.assign(effectsAtLevel(b, L), p.add || {}), m)});
+    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0) + m.atk); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0) + m.hp);
     overlay[did] = o; out[did] = (out[did] || 0) + n; });
   return out;
 }
@@ -24786,7 +24787,9 @@ function expeditionFightSetup(run){
     sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
     const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
     invalidateCardDefs(); }
-  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
+  const fm = BramblewoodRogue.fightMods(run);
+  if(fm.foeHp > 0){ sc.character = Object.assign({}, sc.character, {health: Math.max(1, Math.round(sc.character.health * (1 - fm.foeHp / 100)))}); sc.hp = sc.character.health; sc.total = sc.hp + (sc.shield || 0); }
+  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: BramblewoodRogue.fieldRules(fightRules(mapId, node), run), cpu: cpuAiLevelForNode(mapId, node), fm,
     mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
     myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
 }
@@ -24795,7 +24798,10 @@ function expeditionDeal(engine, f, run, stats, events){
   P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
   Object.assign(P[2].hq, s.hq); if(s.hq.shieldLayers) P[2].hq.shieldLayers = s.hq.shieldLayers.slice();
   if(s.reserveLeaders) P[2].reserveLeaders = s.reserveLeaders.slice(); if(s.openingExtra) P[2].openingExtra = s.openingExtra; P[2].loopCards = [];
-  engine.draw(P[1], 3, 'A', stats, events); engine.draw(P[2], 3, 'B', stats, events);
+  const fm = f.fm || BramblewoodRogue.fightMods(run);
+  if(fm.arm) P[1].hqArmor = (P[1].hqArmor || 0) + fm.arm; if(fm.sh){ P[1].hq.shield = (P[1].hq.shield || 0) + fm.sh; P[1].hq.maxShield = Math.max(P[1].hq.maxShield || 0, P[1].hq.shield); }
+  if(fm.lumber) P[1].lumber = (P[1].lumber || 0) + fm.lumber;
+  engine.draw(P[1], 3 + fm.draw, 'A', stats, events); engine.draw(P[2], Math.max(1, 3 - fm.foeHand), 'B', stats, events);
   applyPerkRanks(BramblewoodRogue.relicRanks(run), engine, P[1], stats);
   if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
   return P;
@@ -24869,16 +24875,41 @@ const bwExpedition = {
 try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
 let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
-function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival') : TX('ui.ex-k-boss'); }
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️'};
+function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
+  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
+const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'};
 function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
 function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
 function expRelicInfo(id){
-  const app = {oldMap:['🗺️', TX('ui.ex-r-oldmap'), TX('ui.ex-r-oldmap-d')], satchel:['🎒', TX('ui.ex-r-satchel'), TX('ui.ex-r-satchel-d')], mossyStone:['🪨', TX('ui.ex-r-moss'), TX('ui.ex-r-moss-d')], purse:['👛', TX('ui.ex-r-purse'), TX('ui.ex-r-purse-d')]};
-  if(app[id]) return {icon: app[id][0], name: app[id][1], desc: app[id][2]};
-  for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n) return {icon: n.icon, name: n.name, desc: n.desc}; }
-  return {icon: '🏰', name: id, desc: ''};
+  const R = BramblewoodRogue, a = R.ARTS[id] || {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: id, lines: [], r: a.r, t: a.t};
+  const old = {oldMap: 'oldmap', satchel: 'satchel', mossyStone: 'moss', purse: 'purse'}[id];
+  if(old){ out.name = TX('ui.ex-r-' + old); out.lines = [TX('ui.ex-r-' + old + '-d')]; }
+  else if(R.PERK_TOP[id]){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
+  else { out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
+  out.desc = out.lines.join(' · ');
+  return out;
 }
+const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
+function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
+function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
+function expFxLines(fx){
+  const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
+  ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
+  ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
+  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
+  if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
+  [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
+  const m = fx.army; if(m){ const who = expWhoText(m.f);
+    if(m.atk && m.hp) out.push(TX('ui.ex-fx-army-ah', {who, n: m.atk, v: m.hp})); else if(m.atk) out.push(TX('ui.ex-fx-army-a', {who, n: m.atk})); else if(m.hp) out.push(TX('ui.ex-fx-army-h', {who, n: m.hp}));
+    Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
+  return out;
+}
+function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
+function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
+function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
+  return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}><i aria-hidden="true">${a.icon}</i><span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
+try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
+  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
 function expStarterText(id){ return id === 'riverbank' ? [TX('ui.ex-st-riverbank'), TX('ui.ex-st-riverbank-d')] : id === 'skyward' ? [TX('ui.ex-st-skyward'), TX('ui.ex-st-skyward-d')] : [TX('ui.ex-st-bogland'), TX('ui.ex-st-bogland-d')]; }
 function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {};
   return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}</${o.tag || 'span'}>`; }
@@ -24887,14 +24918,22 @@ function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
   return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria', {n, relics: run.relics.length}))}">🃏 ${n} · 🏰 ${run.relics.length}</button>
+    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
     <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
-    ${expArmyOpen ? `<div class="ex-army panel">${run.relics.length ? `<div class="ex-relics">${run.relics.map(id=>{ const r = expRelicInfo(id); return `<span class="ex-relic" title="${escapeAttr(r.name + ': ' + r.desc)}"><i aria-hidden="true">${r.icon}</i>${escapeHtml(r.name)}</span>`; }).join('')}</div>` : ''}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
+    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
+}
+function expKitHTML(run){
+  const R = BramblewoodRogue, fm = R.fightMods(run), chip = (icon, name, tip, style)=> `<span class="ex-relic" ${style || ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(name + ': ' + tip)}"><i aria-hidden="true">${icon}</i>${escapeHtml(name)}</span>`;
+  const arts = run.relics.map(id=>{ const a = expRelicInfo(id); return chip(a.icon, a.name, a.desc, expRarityStyle(a.r)); }).join('');
+  const fields = (run.field || []).filter(id=> R.TEMPLE[id]).map(id=> chip(R.TEMPLE[id].i, TX('ui.ex-op-' + id), expFxLines(R.TEMPLE[id].fx).join(' · '))).join('');
+  const br = [fm.arm ? TX('ui.ex-fx-arm', {n: fm.arm}) : '', fm.sh ? TX('ui.ex-fx-sh', {n: fm.sh}) : '', R.brOf(run).mend ? TX('ui.ex-fx-winHeal', {n: R.brOf(run).mend}) : ''].filter(Boolean);
+  return (arts ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-artefacts'))}</p><div class="ex-relics">${arts}</div>` : '') + (fields ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-fields'))}</p><div class="ex-relics">${fields}</div>` : '')
+    + (br.length ? `<p class="ex-chips">${br.map(t=> `<span class="ex-chip">🌿 ${escapeHtml(t)}</span>`).join('')}</p>` : '');
 }
 function expTile(id, defs, run, attrs, label){ const d = defs[id]; if(!d) return ''; return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 function expMapHTML(run){
-  const R = BramblewoodRogue, map = R.makeMap(run.seed)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
+  const R = BramblewoodRogue, map = R.makeMap(run.seed, run.v)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
   const at = (r, l)=> r === 4 ? [50, Y[4]] : [X[l], Y[r]], went = (r, l)=> path[r - 1] === String(l);
   let lines = '', nodes = '';
   for(let r = 1; r < 4; r++) for(let l = 0; l < 3; l++) [l - 1, l, l + 1].filter(n=> n >= 0 && n < 3).forEach(n=>{
@@ -24906,19 +24945,20 @@ function expMapHTML(run){
     nodes += nextOk ? `<button type="button" class="${cls}" style="${st}" data-ex="enter" data-v="${r === 4 ? 1 : l}" aria-label="${escapeAttr(TX('ui.ex-stop-aria', {kind: name, row: r}))}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></button>`
       : `<span class="${cls}" style="${st}" role="img" aria-label="${escapeAttr(name)}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></span>`; }
   return `<div class="ex-board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div>
-    <p class="ex-legend">${['fight', 'elite', 'event', 'peddler', 'camp', 'boss'].map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`;
+    <p class="ex-legend">${['fight', 'elite', 'event', 'lab', 'forge', 'altar', 'temple', 'peddler', 'camp', 'boss'].filter(k=> k === 'boss' || map.some(row=> row.includes(k))).map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`; 
 }
 function expHandoffHTML(run){
   const p = run.pending, foe = expeditionFoeNode(run), defs = referenceBaseDefs(), rule = expeditionFightRule(run, loadResumeSnapshot()), name = foe ? foe.node.name : expKindText(p.kind);
-  let old = ''; if(foe && run.relics.includes('oldMap') && foe.node.deck){ const ids = Object.keys(foe.node.deck);
+  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){
     old = `<p class="ex-sub">${escapeHtml(TX('ui.ex-oldmap'))}</p><div class="ex-thumbs">${ids.sort().map(id=> expThumb(id, defs, {n: foe.node.deck[id]})).join('')}</div>`; }
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.kind] || '⚔️'}</div><h2>${escapeHtml(name)}</h2><p class="ex-sub">${escapeHtml(expKindText(p.kind))} · ${escapeHtml(TX('ui.ex-act', {n: run.act}))}</p>${old}
     ${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-cutshort'))}</p>` : ''}${expTipHTML(run.done)}
     <button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.ex-tobattle'))}</button></div>`;
 }
 function expSelectHTML(run, defs){
-  const need = expSelect.need, pool = expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2><div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id)})).join('')}</div>
+  const need = expSelect.need, R = BramblewoodRogue, opt = expSelect.opt;
+  const pool = opt ? [...new Set(R.optTargets(expeditionCtx(), run, opt, Math.min(expSelect.ids.length, need - 1)).concat(expSelect.ids))] : expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
+  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2>${opt && opt.id === 'devour' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-devour-hint'))}</p>` : ''}<div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id)})).join('')}</div>
     <div class="ex-row"><button type="button" class="btn ghost" data-ex="selcancel">${escapeHtml(TX('ui.ex-cancel'))}</button><button type="button" class="btn primary" data-ex="selok" ${expSelect.ids.length === need ? '' : 'disabled'}>${escapeHtml(TX('ui.ex-confirm'))}</button></div></div>`;
 }
 function expStepHTML(run, defs){
@@ -24926,7 +24966,7 @@ function expStepHTML(run, defs){
   if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
     <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
   if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
-  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-relic'))}</h2><div class="ex-list">${s.o.map((id, i)=>{ const r = expRelicInfo(id); return `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})}><i aria-hidden="true">${r.icon}</i><span><b>${escapeHtml(r.name)}</b><span class="ex-s">${escapeHtml(r.desc)}</span></span></button>`; }).join('')}</div></div>`;
+  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-art'))}</h2><div class="ex-list">${s.o.map((id, i)=> expArtLine(id, `data-ex="choose" ${expC({pick: i})}`)).join('')}</div></div>`;
   return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
 }
 function expOutcomeText(o){ const out = [];
@@ -24938,18 +24978,48 @@ function expEventHTML(run){
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b>${escapeHtml(expOutcomeText(o))}</b></span></button>`).join('')}</div></div>`;
 }
 function expCampHTML(run){
-  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST)), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><div class="ex-list">
+  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
+  const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-camp-d'))}</p><div class="ex-list">
     <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-heal', {n: heal}))}</span></span></button>
-    <button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button></div></div>`;
+    ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
+}
+const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
+  temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
+  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵'};
+function expOptText(run, o){
+  const R = BramblewoodRogue, X = R.EX.ACT, id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
+  if(R.TEMPLE[id]) return {name, lines: expFxLines(R.TEMPLE[id].fx), tag: TX('ui.ex-c-' + R.TEMPLE[id].c)};
+  const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', 3]}[id];
+  const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
+  const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
+    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X.catalyst}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X.plating}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X.cook})
+    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X.grace))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
+    : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
+    : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
+    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X[id] || 0})
+    : ['distil', 'strip', 'tithe', 'drain', 'essence'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X[id]}) : TX('ui.ex-op-' + id + '-d');
+  const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines);
+  return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
+}
+function expOptLine(run, o, v){
+  const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
+  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${expArtLines(t.lines)}</span></button>`;
+}
+function expActHTML(run){
+  const p = run.pending;
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.a] || '✨'}</div><h2>${escapeHtml(expKindText(p.a))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-' + p.a + '-d'))}</p>
+    <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
+    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
 }
 function expShopHTML(run, defs){
-  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor;
-  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
+  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor, leanOk = run.floor > R.EX.MIN_FLOOR;
+  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk) || (it.t === 'lean' && !leanOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
       const a = `data-ex="${it.t === 'trim' ? 'trim' : 'choose'}" ${it.t === 'trim' ? `data-v="${i}"` : expC({buy: i})} ${off ? 'disabled' : ''}`;
       if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(defs[it.id], {inPlay: true})}${price}</button>`;
       if(it.t === 'boon') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}>${expThumb(it.o.card, defs, {})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
-      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${price}</button>`; }
+      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text ex-art${sold ? ' sold' : ''}" ${expRarityStyle(r.r)} ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}${price}</button>`; }
+      if(it.t === 'lean') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(TX('ui.ex-s-lean-d'))}"><i class="ex-ico" aria-hidden="true">🪶</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-lean'))}</span><span class="ex-s">${escapeHtml(TX('ui.ex-s-lean-d'))}</span>${price}</button>`;
       return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
@@ -24973,7 +25043,7 @@ function expFrontHTML(st){
     ${pick}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex-ledger'))}</h2><p class="ex-chips">
       <span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex-clears', {n: meta.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex-bestn', {n: meta.n.best}))}</span><span class="ex-chip">🔥 ${escapeHtml(TX('ui.ex-streak', {n: meta.n.streak}))}</span>
-      <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏰 ${escapeHtml(TX('ui.ex-relics-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
+      <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏺 ${escapeHtml(TX('ui.ex-arts-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
       ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))} · ${escapeHtml(TX('ui.ex-soon'))}</span>`).join('')}</p>` : ''}</div>
     <details class="panel ex-how"><summary>${escapeHtml(TX('ui.ex-how'))}</summary><ol><li>${escapeHtml(TX('ui.ex-how1'))}</li><li>${escapeHtml(TX('ui.ex-how2'))}</li><li>${escapeHtml(TX('ui.ex-how3'))}</li><li>${escapeHtml(TX('ui.ex-how4'))}</li></ol><button type="button" class="btn" data-ex="replay">${escapeHtml(TX('ui.ex-tut-replay'))}</button></details>`;
 }
@@ -24996,7 +25066,7 @@ function renderExpeditionSubTab(body){
   else if(expView === 'front' || !run) html = expFrontHTML(st);
   else if(run.over) html = expEndHTML(run, st.meta);
   else { hud = expHudHTML(run); const p = run.pending;
-    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : expEventHTML(run); }
+    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : p.k === 'act' ? expActHTML(run) : expEventHTML(run); }
   body.innerHTML = `<div class="ex ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${expView === 'play' && run ? (run.over ? 'end' : run.pending ? run.pending.k : 'map') : expView}">${hud}${html}</div>`;
   body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
   expTutMoment(run, expView);
@@ -25029,6 +25099,13 @@ function expeditionAct(a, b){
   else if(a === 'shape'){ const k = b.dataset.k; expSelect = {need: 1, ids: [], only: k === 'prime', c: {pick: Number(v)}, key: 'card'}; }
   else if(a === 'trim'){ expSelect = {need: 1, ids: [], c: {buy: Number(v)}, key: 'card'}; }
   else if(a === 'train'){ expSelect = {need: Number(b.dataset.need), ids: [], c: {pick: 'train'}, key: 'cards'}; }
+  else if(a === 'opt'){
+    const p = (expeditionLoad().run || {}).pending, camp = p && p.k === 'camp', o = !p ? null : camp ? (p.o || []).find(x=> x.id === v) : (p.o || [])[Number(v)];
+    if(!o) return draw(); const need = R.OPT[o.id] ? R.OPT[o.id].need : 0, pick = camp ? o.id : Number(v);
+    if(need){ expSelect = {need, ids: [], c: {pick}, key: need === 1 ? 'card' : 'cards', opt: o}; return draw(); }
+    if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick}, Date.now()))) return draw();
+    if(o.id === 'temper') showToast(o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + o.s, {n: R.BR_UP[o.s]}), 'good');
+  }
   else if(a === 'selcard'){ const i = expSelect.ids.indexOf(v); if(i >= 0) expSelect.ids.splice(i, 1); else if(expSelect.need === 1) expSelect.ids = [v]; else if(expSelect.ids.length < expSelect.need) expSelect.ids.push(v); }
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
@@ -51647,12 +51724,18 @@ const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys
 function Gh(){ return root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null); }
 function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null); }
 const KEY = 'bramblewood_expedition_v1';
-const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2, MOSS:3, PURSE:5,
-  SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, relic:120, trim:50},
+const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2,
+  SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, trim:50},
   SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
-  FOE:{fight:0.8, elite:[0.72, 0.75, 0.75], boss:[0.75, 0.7, 0.68], rival:0.75}};
+  FOE:{fight:0.8, elite:[0.72, 0.75, 0.75], boss:[0.75, 0.7, 0.68], rival:0.75},
+  TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
+  ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
+  ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5}};
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
-function makeMap(seed){ return [1, 2, 3].map(act=> ROW_STOPS.map((stops, i)=> shuffle(stops, rngFor(seed, act, i + 1, 'map')))); }
+const SLOTS = ['event', 'lab', 'forge', 'altar', 'temple'];
+function makeMap(seed, v){ return [1, 2, 3].map(act=>{ const rows = ROW_STOPS.map((stops, i)=> shuffle(stops, rngFor(seed, act, i + 1, 'map')));
+  if(v === 1) return rows; const slot = shuffle(SLOTS, rngFor(seed, act, 'slots')); let k = 0;
+  return rows.map(row=> row.map(s=> s === 'event' ? slot[k++] : s)); }); }
 const STARTERS = [
   {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'grass-snake':1, 'lodge-engineer':1, 'river-dolphin':1}},
   {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'great-skua':2, 'hawk-arrowkeeper':1, 'razorbill':1, 'eagle-sharpshooter':1}},
@@ -51661,7 +51744,66 @@ const STARTERS = [
 function starters(meta){ const u = (meta && meta.unlocks) || []; return STARTERS.filter(s=> !s.unlock || u.includes(s.unlock)); }
 function starterArmy(id){ const s = STARTERS.find(x=> x.id === id); return s ? Object.assign({}, s.deck) : null; }
 const PERK_TOP = {r1:3, r2:1, r3:1, r4:2, r5:1, r6:1, r7:1, t1:2, t2:1, t3:1, t4:2, t5:1, t6:1, t7:1, b1:2, b2:1, b4:1, b5:2, b6:1, b7:1};
-const RELICS = Object.keys(PERK_TOP).concat(['oldMap', 'satchel', 'mossyStone', 'purse']);
+const ART_ROWS = [
+  ['purse', 1, 'starter', 'player', '👛', {winShells:5}], ['acorn', 1, 'starter', 'player', '🌰', {shells:40}], ['twine', 1, 'starter', 'bramble', '🧶', {hp:4}],
+  ['pebble', 1, 'starter', 'deck', '⚪', {skip:10}], ['kettle', 1, 'starter', 'bramble', '🫖', {rest:5}], ['seedPouch', 1, 'starter', 'deck', '🌱', {addCard:1}],
+  ['oldMap', 1, 'common', 'player', '🗺️', {scout:1}], ['mossyStone', 1, 'common', 'bramble', '🪨', {winHeal:3}], ['r2', 1, 'common', 'cards', null, {}], ['t3', 1, 'common', 'cards', null, {}],
+  ['wolfTooth', 1, 'common', 'cards', '🦷', {army:{f:'cheap', hp:1}}], ['featherCharm', 1, 'common', 'cards', '🪶', {army:{f:'fly', hp:1}}], ['barkCup', 1, 'common', 'bramble', '🍵', {heal:15}],
+  ['warmEmber', 1, 'common', 'cards', '🔥', {lvRand:2}], ['shellNecklace', 1, 'common', 'player', '📿', {price:10}], ['rootStaff', 1, 'common', 'cards', '🪵', {army:{f:'ground', hp:1}}],
+  ['pinecone', 1, 'common', 'bramble', '🌲', {sh:3}], ['dewdrop', 1, 'common', 'bramble', '💧', {heal:6, winHeal:2}], ['hornbeam', 1, 'common', 'cards', '🏏', {army:{f:'skill:guardian', hp:2}}],
+  ['pricklyBur', 1, 'common', 'cards', '🦔', {army:{f:'skill:thorns', add:{thorns:1}}}],
+  ['r1', 1, 'uncommon', 'bramble', null, {}], ['t2', 1, 'uncommon', 'cards', null, {}], ['t6', 1, 'uncommon', 'cards', null, {}], ['b5', 1, 'uncommon', 'cards', null, {}],
+  ['satchel', 1, 'uncommon', 'deck', '🎒', {picks:1}], ['venomGland', 1, 'uncommon', 'cards', '🐍', {army:{f:'skill:poison', add:{poison:1}}}], ['sling', 1, 'uncommon', 'cards', '🏹', {army:{f:'skill:arrow', atk:1}}],
+  ['ironShell', 1, 'uncommon', 'cards', '🐚', {army:{f:'skill:armor', add:{armor:1}}}], ['waxSeal', 1, 'uncommon', 'deck', '🕯️', {floor:-1}], ['honeycomb', 1, 'uncommon', 'bramble', '🍯', {hp:7}],
+  ['glowJar', 1, 'uncommon', 'field', '🫙', {clear:1}], ['windVane', 1, 'uncommon', 'field', '🎐', {calm:1}], ['bleedingMoss', 1, 'uncommon', 'cards', '🩸', {army:{f:'skill:bleed', add:{bleed:1}}}],
+  ['r3', 2, 'rare', 'bramble', null, {}], ['r4', 2, 'rare', 'cards', null, {}], ['r6', 2, 'rare', 'bramble', null, {}], ['b4', 2, 'rare', 'player', null, {}],
+  ['copperBell', 2, 'rare', 'player', '🔔', {lumber:1}], ['oakHeart', 2, 'rare', 'bramble', '🌳', {hp:10}], ['tradersScale', 2, 'rare', 'player', '⚖️', {price:20}],
+  ['brambleBark', 2, 'rare', 'bramble', '🛡️', {sh:6}], ['scoutsCompass', 2, 'rare', 'player', '🧭', {options:1}], ['herbPouch', 2, 'rare', 'bramble', '🌿', {winHeal:4}],
+  ['r5', 2, 'veryrare', 'cards', null, {}], ['t5', 2, 'veryrare', 'cards', null, {}], ['whetstone', 2, 'veryrare', 'cards', '🔷', {army:{f:'cheap', atk:1}}],
+  ['falconHood', 2, 'veryrare', 'cards', '🦅', {army:{f:'fly', atk:1}}], ['tortoiseComb', 2, 'veryrare', 'cards', '🐢', {army:{f:'big', hp:3}}], ['sunstone', 2, 'veryrare', 'field', '☀️', {phase:'day'}],
+  ['moonstone', 2, 'veryrare', 'field', '🌙', {phase:'night'}], ['riverPearl', 2, 'veryrare', 'field', '🦪', {tide:1}], ['goldenThread', 2, 'veryrare', 'cards', '🧵', {lvRand:4}],
+  ['t4', 2, 'superrare', 'cards', null, {}], ['b2', 2, 'superrare', 'player', null, {}], ['drumskin', 2, 'superrare', 'cards', '🥁', {army:{f:'all', hp:1}}],
+  ['thornMail', 2, 'superrare', 'cards', '🌹', {army:{f:'all', add:{thorns:1}}}], ['rainStick', 2, 'superrare', 'field', '🌧️', {fk:'mend'}], ['bountyLedger', 2, 'superrare', 'player', '📜', {winShells:12}],
+  ['briarMoat', 2, 'superrare', 'field', '🏰', {foeHp:10}], ['twinFigurine', 2, 'superrare', 'deck', '🪆', {twin:2}],
+  ['t1', 3, 'epic', 'cards', null, {}], ['b6', 3, 'epic', 'cards', null, {}], ['stoneSkin', 3, 'epic', 'bramble', '🗿', {arm:1}],
+  ['mudBoots', 3, 'epic', 'cards', '🥾', {army:{f:'ground', add:{armor:1}}}], ['elderBark', 3, 'epic', 'bramble', '🪓', {hp:15, sh:3}], ['heraldHorn', 3, 'epic', 'field', '📯', {fk:'tithe'}],
+  ['frostCharm', 3, 'epic', 'field', '❄️', {fk:'chill'}], ['alchemistKit', 3, 'epic', 'cards', '⚗️', {lvAll:1}],
+  ['b1', 3, 'heroic', 'player', null, {}], ['serpentFang', 3, 'heroic', 'cards', '🧪', {army:{f:'all', add:{poison:1}}}], ['huntersMark', 3, 'heroic', 'field', '🎯', {foeHand:1}],
+  ['ravenQuill', 3, 'heroic', 'deck', '✒️', {picks:1, skip:15}], ['hearthstone', 3, 'heroic', 'bramble', '🏮', {winHeal:6}], ['royalCharter', 3, 'heroic', 'player', '📃', {price:30, shells:50}],
+  ['guardianIdol', 3, 'heroic', 'field', '⛩️', {fk:'guards', army:{f:'skill:guardian', hp:2}}],
+  ['mirrorShard', 3, 'unique', 'deck', '🪞', {twin:2, lvRand:2}], ['stormGlass', 3, 'unique', 'field', '⛈️', {fk:'sting'}], ['antlerCrown', 3, 'unique', 'cards', '🦌', {army:{f:'big', atk:2}}],
+  ['swiftRibbon', 3, 'unique', 'cards', '🎀', {army:{f:'fly', add:{evasive:true}}}], ['cartographerSet', 3, 'unique', 'player', '📐', {options:2}], ['amberHeart', 3, 'unique', 'bramble', '🧡', {hp:20}],
+  ['vineWhip', 3, 'unique', 'cards', '🍃', {army:{f:'cheap', atk:1, hp:1}}],
+  ['r7', 4, 'legendary', 'bramble', null, {}], ['t7', 4, 'legendary', 'cards', null, {}], ['warBanner', 4, 'legendary', 'cards', '🚩', {army:{f:'all', atk:1}}],
+  ['ironRoots', 4, 'legendary', 'bramble', '⚓', {arm:1, sh:8}], ['lionsMane', 4, 'legendary', 'player', '🦁', {draw:1, lumber:1}], ['ancientMap', 4, 'legendary', 'deck', '🧾', {floor:-2, picks:1}],
+  ['spiritDrum', 4, 'legendary', 'field', '🪘', {fk:'armour'}], ['goldenAcorn', 4, 'legendary', 'cards', '🏆', {lvAll:2}], ['thunderHorn', 4, 'legendary', 'field', '🌩️', {foeHp:20}],
+  ['queensJelly', 4, 'legendary', 'cards', '🐝', {army:{f:'all', hp:2}}],
+  ['b7', 4, 'mythic', 'player', null, {}], ['dragonScale', 4, 'mythic', 'cards', '🐉', {army:{f:'all', add:{armor:1}}}], ['hydraBlood', 4, 'mythic', 'cards', '🐲', {army:{f:'all', add:{regen:1}}}],
+  ['worldSeed', 4, 'mythic', 'bramble', '🫘', {hp:25, winHeal:5}], ['tricksterDice', 4, 'mythic', 'player', '🎲', {options:1, price:40, picks:1}], ['kingsRansom', 4, 'mythic', 'player', '💰', {shells:200}],
+  ['eclipseStone', 4, 'mythic', 'field', '🌑', {foeHand:1, fk:'chill'}],
+  ['firstOak', 5, 'ancient', 'bramble', '🏯', {hp:30, arm:1}], ['crownOfAges', 5, 'ancient', 'cards', '💠', {army:{f:'all', atk:1, hp:1}}], ['elderRune', 5, 'ancient', 'cards', '🔮', {lvAll:3}],
+  ['wildHuntHorn', 5, 'ancient', 'cards', '🐺', {army:{f:'fly', add:{twinStrike:true}}}], ['crownOfTides', 5, 'ancient', 'field', '🌊', {tide:1, army:{f:'skill:tide', atk:1, hp:1}}],
+  ['starMap', 5, 'ancient', 'deck', '🌌', {floor:-3, options:2, scout:1}], ['voidLantern', 5, 'ancient', 'field', '🪔', {foeHp:25, foeHand:1}], ['everspring', 5, 'ancient', 'bramble', '⛲', {winHeal:10, rest:20}],
+  ['sunCrown', 5, 'divine', 'cards', '🌞', {army:{f:'all', atk:1, hp:2}}], ['worldTree', 5, 'divine', 'bramble', '🌄', {hp:40, lvAll:1}], ['aegisWood', 5, 'divine', 'bramble', '🔰', {arm:2, sh:10}],
+  ['genesisSpark', 5, 'divine', 'field', '✴️', {fk:['hardy', 'armour'], draw:1}],
+];
+const ARTS = {}; ART_ROWS.forEach(([id, t, r, g, i, fx])=>{ ARTS[id] = {id, t, r, g, i, fx: Object.freeze(fx)}; });
+const RELICS = ART_ROWS.map(a=> a[0]);
+const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
+const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
+  guards:{me:1, on:'aura', match:{keyword:['guardian']}, armor:1}, raptors:{me:1, on:'aura', match:{keyword:['flying']}, atk:1},
+  chill:{me:0, on:'spawn', wait:1}, sting:{me:0, on:'round', every:2, dmg:1}, wetFoe:{me:0, on:'spawn', status:{wet:1}}};
+const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
+const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night'}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
+  highWater:{c:'env', i:'🌊', fx:{tide:1}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
+  hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards'}},
+  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:10}},
+  vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
+const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
+  clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
+const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
+const ENHANCE = {armor:1, thorns:1, poison:1, bleed:1, regen:1, shield:2};
+const BR_UP = {hp:6, sh:4, arm:1, mend:2};
 const BOONS = {hearty:{atk:2, hp:2}, armor:{key:'armor', v:2}, thorns:{key:'thorns', v:2}, flying:{key:'flying', v:true}, poison:{key:'poison', v:1}};
 const EVENTS = [{id:'toll', a:{shells:-30}, b:{hp:-6}}, {id:'rival', a:{fight:'rival'}, b:{}}, {id:'spring', a:{hp:8}, b:{shells:25}}];
 function rngFor(...parts){ return Gh().mulberry32(Gh().hashStr(parts.join('|'))); }
@@ -51715,7 +51857,160 @@ function applyBoon(ctx, run, o){
   if(!run.boons.includes(o.b)) run.boons.push(o.b);
   return true;
 }
-function relicOffers(run, n, tag){ return shuffle(RELICS.filter(id=> !has(run, id)), rngFor(run.seed, ...here(run), tag)).slice(0, n); }
+const pickOf = (a, r)=> a[Math.floor(r() * a.length)];
+const cardsOf = run=> Object.keys(run.army).sort();
+const above = run=> armySize(run) > run.floor;
+function fxList(run){ const out = [];
+  (run.relics || []).forEach(id=>{ if(ARTS[id]) out.push(ARTS[id].fx); });
+  (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(TEMPLE[id]) out.push(TEMPLE[id].fx); });
+  (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
+  return out; }
+function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
+const brOf = run=> Object.assign({arm:0, sh:0, mend:0}, isObj(run.br) ? run.br : {});
+function artRoll(run, r, src, skip, tier){
+  const odds = EX.TIER_ODDS[Math.min(EX.TIER_ODDS.length - 1, run.act - 1 + (src === 'boss' ? 1 : 0))], free = id=> !has(run, id) && !(skip || []).includes(id);
+  let t = tier; if(!t){ let x = r() * odds.reduce((a, b)=> a + b, 0); t = 1; for(let i = 0; i < odds.length; i++){ x -= odds[i]; if(x < 0){ t = i + 1; break; } } }
+  for(let d = 0; d < 5; d++) for(const tt of [t + d, t - d]){ const ids = RELICS.filter(id=> ARTS[id].t === tt && free(id)); if(ids.length) return pickOf(ids, r); }
+  return null;
+}
+function artOffers(run, n, src, tag){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
+  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, out); if(!id) break; out.push(id); } return out; }
+const relicOffers = (run, n, tag)=> artOffers(run, n, 'boss', tag);
+function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id].t : 1) - 1]); }
+function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
+function gainArt(ctx, run, id){
+  if(!ARTS[id] || has(run, id)) return false;
+  run.relics.push(id); applyOnce(ctx, run, ARTS[id].fx, rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
+}
+function applyOnce(ctx, run, f, r){
+  if(f.hp){ run.maxHp += f.hp; run.hp = Math.min(run.maxHp, run.hp + f.hp); }
+  if(f.heal) run.hp = Math.min(run.maxHp, run.hp + f.heal);
+  if(f.shells) run.shells += f.shells;
+  if(f.floor) run.floor = Math.max(EX.MIN_FLOOR, run.floor + f.floor);
+  if(f.lvAll) Object.keys(run.levels).forEach(k=> run.levels[k] += f.lvAll);
+  if(f.lvRand) shuffle(cardsOf(run), r).slice(0, f.lvRand).forEach(k=> run.levels[k]++);
+  for(let i = 0; i < (f.twin | 0); i++){ const ok = cardsOf(run).filter(k=> canAdd(ctx, run, k)); if(ok.length) run.army[pickOf(ok, r)]++; }
+  for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
+}
+function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, p.tech && TECH[p.tech] || {}); }
+function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
+  return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
+function cardMods(defs, run, id){
+  const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
+  const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
+  fxList(run).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
+  put(p.enh); if(p.tech && TECH[p.tech]) put(TECH[p.tech]);
+  if(Array.isArray(p.trig)) out.trig = p.trig.filter(isObj);
+  return out;
+}
+function mergeEffects(eff, m){
+  const out = Object.assign({}, eff || {});
+  Object.keys(m.add || {}).forEach(k=>{ const v = m.add[k], cur = out[k];
+    if(cur == null || cur === false) out[k] = v; else if(typeof v === 'number' && typeof cur === 'number') out[k] = cur + v; });
+  if((m.trig || []).length) out.triggers = (Array.isArray(out.triggers) ? out.triggers : []).concat(m.trig.map(t=> Object.assign({}, t)));
+  return out;
+}
+function fightMods(run){ const br = brOf(run);
+  return {arm: Math.min(EX.ARM_CAP, fxSum(run, 'arm') + br.arm), sh: fxSum(run, 'sh') + br.sh, lumber: fxSum(run, 'lumber'), draw: fxSum(run, 'draw'),
+    foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand'))}; }
+function fieldRules(rules, run){
+  const r = Object.assign({}, rules || {}), L = fxList(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop();
+  if(ph && !r.crushingDepths) r.phase = ph;
+  if(L.some(f=> f.clear)){ delete r.dark; delete r.misty; delete r.darkCast; if(r.field === 'fog') delete r.field; }
+  if(L.some(f=> f.calm)){ delete r.wind; delete r.heavyWind; delete r.crosswind; }
+  if(L.some(f=> f.tide)) r.permaTide = true;
+  const homeA = r.fieldKindsHome === 'A', kinds = [];
+  L.forEach(f=> [].concat(f.fk || []).forEach(k=>{ if(FK[k] && !kinds.includes(k)) kinds.push(k); }));
+  if(kinds.length) r.fieldKinds = [].concat(r.fieldKinds || [], kinds.map(k=>{ const e = Object.assign({id: fkId(k)}, FK[k]); delete e.me;
+    e.side = (FK[k].me === 1) === homeA ? 'home' : 'away'; return e; }));
+  return r;
+}
+const patchOf = (run, id)=> run.patches[id] = run.patches[id] || {atk:0, hp:0, add:{}};
+const statUp = (a, h)=> (ctx, run, o, [id])=>{ const p = patchOf(run, id); p.atk += a; p.hp += h; return true; };
+const gives = (k, v)=> (run, id)=>{ const p = patchOf(run, id), e = p.enh = p.enh || {}; e[k] = v === true ? true : (Number(e[k]) || 0) + v; return true; };
+const lacks = (ctx, run, id, k)=> !effOf(ctx.defs, run, id)[k];
+function transmuteTo(ctx, run, id, s){
+  const want = rk(ctx, id) + 1, pool = cardPool(ctx, run.act).filter(k=> k !== id && canAdd(ctx, run, k)); if(!pool.length) return null;
+  const gap = k=> Math.abs(rk(ctx, k) - want) + (rk(ctx, k) < want ? 0.5 : 0), best = Math.min(...pool.map(gap)), band = pool.filter(k=> gap(k) === best);
+  return band[Math.floor(rngFor(run.seed, s, id)() * band.length)];
+}
+function dropOne(run, id){ if(!--run.army[id]){ delete run.army[id]; delete run.levels[id]; delete run.patches[id]; } }
+const OPT = {
+  mutate:{need:1, roll:(ctx, run, r)=>{ const k = pickOf(Object.keys(MUTATE), r); return {k, v: MUTATE[k]}; }, can:(ctx, run, o, id)=> o.v !== true || lacks(ctx, run, id, o.k), go:(ctx, run, o, [id])=> gives(o.k, o.v)(run, id)},
+  transmute:{need:1, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), can:(ctx, run, o, id)=> !!transmuteTo(ctx, run, id, o.s),
+    go:(ctx, run, o, [id])=>{ const to = transmuteTo(ctx, run, id, o.s); if(!to) return false; const L = run.levels[id] || 1; dropOne(run, id); addCard(run, to); run.levels[to] = Math.max(run.levels[to], L); return true; }},
+  clone:{need:1, can:(ctx, run, o, id)=> canAdd(ctx, run, id), go:(ctx, run, o, [id])=>{ run.army[id]++; return true; }},
+  splice:{need:1, ok:(ctx, run)=> above(run), can:(ctx, run, o, id)=> run.army[id] >= 2, go:(ctx, run, o, [id])=>{ run.army[id]--; return statUp(2, 2)(ctx, run, o, [id]); }},
+  distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += EX.ACT.distil; return true; }},
+  catalyst:{need:0, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), go:(ctx, run, o)=>{ shuffle(cardsOf(run), rngFor(run.seed, o.s, 'catalyst')).slice(0, EX.ACT.catalyst).forEach(k=> run.levels[k]++); return true; }},
+  stimulant:{need:1, go:statUp(2, -1)},
+  compress:{need:0, ok:(ctx, run)=> run.floor > EX.MIN_FLOOR, go:(ctx, run)=>{ run.floor--; return true; }},
+  culture:{need:0, roll:(ctx, run, r)=>{ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); return {card: ok.length ? pickOf(ok, r) : null}; },
+    ok:(ctx, run, o)=> !!o.card && canAdd(ctx, run, o.card), go:(ctx, run, o)=>{ for(let i = 0; i < 2 && canAdd(ctx, run, o.card); i++) addCard(run, o.card); return true; }},
+  reagent:{need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.hp > EX.ACT.reagent,
+    go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
+  stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
+  temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1), r)}),
+    go:(ctx, run, o)=>{ if(!BR_UP[o.s]) return false; if(o.s === 'hp'){ run.maxHp += BR_UP.hp; run.hp += BR_UP.hp; } else { const br = run.br = brOf(run); br[o.s] += BR_UP[o.s]; } return true; }},
+  hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:statUp(0, 3)}, sharpen:{need:1, go:statUp(2, 0)},
+  tech:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), can:(ctx, run, o, id)=> !(run.patches[id] || {}).tech, go:(ctx, run, o, [id])=>{ patchOf(run, id).tech = o.t; return true; }},
+  refit:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), ok:(ctx, run, o)=> cardsOf(run).some(id=> OPT.refit.can(ctx, run, o, id)),
+    can:(ctx, run, o, id)=>{ const t = (run.patches[id] || {}).tech; return !!t && t !== o.t; }, go:(ctx, run, o, [id])=>{ run.patches[id].tech = o.t; return true; }},
+  strip:{need:1, ok:(ctx, run)=> cardsOf(run).some(id=> (run.patches[id] || {}).tech), can:(ctx, run, o, id)=> !!(run.patches[id] || {}).tech,
+    go:(ctx, run, o, [id])=>{ delete run.patches[id].tech; run.shells += EX.ACT.strip; return true; }},
+  enhance:{need:1, roll:(ctx, run, r)=>{ const k = pickOf(Object.keys(ENHANCE), r); return {k, v: ENHANCE[k]}; }, go:(ctx, run, o, [id])=> gives(o.k, o.v)(run, id)},
+  anneal:{need:1, go:(ctx, run, o, [id])=>{ run.levels[id]++; return true; }},
+  plating:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.plating; run.hp += EX.ACT.plating; return true; }},
+  fletch:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'reach'), go:(ctx, run, o, [id])=> gives('reach', true)(run, id)},
+  whet:{need:0, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([{army:{f:'cheap', atk:1}}]); return true; }},
+  blessing:{c:'bestow', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art), go:(ctx, run, o)=> gainArt(ctx, run, o.art)},
+  anoint:{c:'bestow', need:1, go:(ctx, run, o, [id])=> gives('shield', 3)(run, id)},
+  vigil:{c:'bestow', need:1, can:(ctx, run, o, id)=> !((run.patches[id] || {}).trig || []).some(t=> t.on === 'onKill' && t.do === 'buff'),
+    go:(ctx, run, o, [id])=>{ const p = patchOf(run, id); p.trig = (p.trig || []).concat([{on:'onKill', do:'buff', amount:1, amount2:1, who:'self'}]); return true; }},
+  grace:{c:'bestow', need:0, ok:(ctx, run)=> run.hp < run.maxHp, go:(ctx, run)=>{ run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.ACT.grace)); return true; }},
+  bloodPrice:{c:'sacrifice', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'boss')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.maxHp > 3 * EX.ACT.bloodPrice,
+    go:(ctx, run, o)=>{ run.maxHp -= EX.ACT.bloodPrice; run.hp = Math.max(1, Math.min(run.hp, run.maxHp)); return gainArt(ctx, run, o.art); }},
+  offering:{c:'sacrifice', need:1, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> above(run) && !!o.art && !has(run, o.art),
+    go:(ctx, run, o, [id])=> removeCard(run, id) && gainArt(ctx, run, o.art)},
+  tithe:{c:'sacrifice', need:0, ok:(ctx, run)=> run.shells >= EX.ACT.tithe, go:(ctx, run)=>{ run.shells -= EX.ACT.tithe; Object.keys(run.levels).forEach(k=> run.levels[k]++); return true; }},
+  vow:{c:'sacrifice', need:0, ok:(ctx, run)=> armySize(run) > run.floor, go:(ctx, run)=>{ run.floor++; run.fx = (run.fx || []).concat([{picks:1}]); return true; }},
+  devour:{c:'consume', need:2, ok:(ctx, run)=> above(run) && cardsOf(run).length >= 2,
+    go:(ctx, run, o, [a, b])=>{ const d = ctx.defs[a] || {}; if(a === b || !removeCard(run, a) || !own(run.army, b)) return false;
+      return statUp(Math.ceil((Number(d.attack) || 0) / 2), Math.ceil((Number(d.health) || 0) / 2))(ctx, run, o, [b]); }},
+  drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain, go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
+  essence:{c:'consume', need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.maxHp += EX.ACT.essence; run.hp += EX.ACT.essence; return true; }},
+  meltdown:{c:'consume', need:0, roll:(ctx, run, r)=>{ const held = run.relics.filter(id=> ARTS[id] && ARTS[id].t < 5).sort(); if(!held.length) return {lose: null, art: null};
+      const lose = pickOf(held, r); return {lose, art: artRoll(run, r, 'act', [], ARTS[lose].t + 1)}; },
+    ok:(ctx, run, o)=> !!o.lose && has(run, o.lose) && !!o.art && !has(run, o.art), go:(ctx, run, o)=>{ run.relics = run.relics.filter(x=> x !== o.lose); return gainArt(ctx, run, o.art); }},
+  train:{need:2, go:(ctx, run, o, ids)=>{ ids.forEach(id=> run.levels[id]++); return true; }},
+  cook:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.cook; run.hp += EX.ACT.cook; return true; }},
+  kindle:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=> removeCard(run, id)},
+};
+const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent', 'stabilise'],
+  forge:['temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
+  altar:['blessing', 'anoint', 'vigil', 'grace', 'bloodPrice', 'offering', 'tithe', 'vow', 'devour', 'drain', 'essence', 'meltdown'], camp:['train', 'cook', 'kindle'], temple: Object.keys(TEMPLE)};
+const optOk = (ctx, run, o)=> o.id in TEMPLE ? !(run.field || []).includes(o.id) : !!OPT[o.id] && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
+const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OPT[o.id].can(ctx, run, o, id, i));
+function actOffers(ctx, run, kind){
+  const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {});
+  if(kind === 'camp') return shuffle(POOLS.camp, r).slice(0, n).map(make);
+  const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
+  const cand = shuffle(POOLS[kind], r).map(make).filter(o=> optOk(ctx, run, o));
+  if(kind === 'altar' || kind === 'temple') cand.forEach(o=>{ if(out.length < n && !out.some(x=> group(x.id) === group(o.id))) out.push(o); });
+  cand.forEach(o=>{ if(out.length < n && !out.includes(o)) out.push(o); });
+  return out;
+}
+function optTargets(ctx, run, o, i){ return o && OPT[o.id] ? cardsOf(run).filter(id=> optCan(ctx, run, o, id, i | 0)) : []; }
+function runOpt(ctx, run, o, c){
+  if(o.id in TEMPLE){ if((run.field = Array.isArray(run.field) ? run.field : []).includes(o.id)) return false; run.field.push(o.id); return true; }
+  const spec = OPT[o.id]; if(!spec || !optOk(ctx, run, o)) return false;
+  const ids = spec.need === 0 ? [] : spec.need === 1 ? [c.card] : Array.isArray(c.cards) ? c.cards.slice() : [];
+  if(ids.length !== spec.need || new Set(ids).size !== ids.length || !ids.every((id, i)=> typeof id === 'string' && optCan(ctx, run, o, id, i))) return false;
+  const before = JSON.stringify(run), ok = spec.go(ctx, run, o, ids);
+  if(!ok){ const back = JSON.parse(before); Object.keys(run).forEach(k=> delete run[k]); Object.assign(run, back); }
+  return !!ok;
+}
 function shapeOffers(ctx, run){
   const ids = Object.keys(run.army), size = armySize(run);
   const ok = {lean: run.floor > EX.MIN_FLOOR, trim: size > run.floor, twin: ids.some(id=> canAdd(ctx, run, id)), prime: size > run.floor && ids.some(id=> run.army[id] >= 2)};
@@ -51738,13 +52033,13 @@ function score(run){ return EX.SCORE.act * run.bosses + EX.SCORE.stop * run.done
 function newRun(seed, starter, now){
   const army = starterArmy(starter); if(!army) return null;
   const levels = {}; Object.keys(army).forEach(id=> levels[id] = 1);
-  return {v:1, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter, army, floor: EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], shells:0, hp: EX.HP, maxHp: EX.HP,
+  return {v:2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter, army, floor: EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
 }
 function touch(run, now){ run.updatedAt = Math.max(Number(now) || 0, (run.updatedAt || 0) + 1); return true; }
 function reachable(run){
   if(run.over || run.pending) return [];
-  const row = run.row + 1, map = makeMap(run.seed)[run.act - 1];
+  const row = run.row + 1, map = makeMap(run.seed, run.v)[run.act - 1];
   if(row === EX.ROWS) return [{row, lane: 1, kind: 'boss'}];
   const lanes = row === 1 ? [0, 1, 2] : [run.lane - 1, run.lane, run.lane + 1].filter(l=> l >= 0 && l < EX.LANES);
   return lanes.map(lane=> ({row, lane, kind: map[row - 1][lane]}));
@@ -51755,13 +52050,16 @@ function fightPending(ctx, run, kind){
 function enter(ctx, run, lane, now){
   const s = reachable(run).find(x=> x.lane === lane); if(!s) return false;
   run.row = s.row; run.lane = lane; run.path += lane;
-  if(s.kind === 'camp') run.pending = {k:'camp'};
+  if(s.kind === 'camp') run.pending = run.v === 1 ? {k:'camp'} : {k:'camp', o: actOffers(ctx, run, 'camp')};
   else if(s.kind === 'event') run.pending = {k:'event', id: EVENTS[Math.floor(rngFor(run.seed, ...here(run), 'event')() * EVENTS.length)].id};
+  else if(POOLS[s.kind]) run.pending = {k:'act', a: s.kind, o: actOffers(ctx, run, s.kind)};
   else if(s.kind === 'peddler'){
-    const stock = cardOffers(ctx, run, 'shop', 3).map(id=> ({t:'card', id, price: EX.PRICE.card[Math.min(3, Math.max(0, rk(ctx, id) - 1))]}));
-    boonOffers(ctx, run, 1, 'shopboon').forEach(o=> stock.push({t:'boon', o, price: EX.PRICE.boon}));
-    relicOffers(run, 1, 'relic').forEach(id=> stock.push({t:'relic', id, price: EX.PRICE.relic}));
-    run.pending = {k:'shop', stock: stock.concat([{t:'trim', price: EX.PRICE.trim}]), sold:[]};
+    const svc = rngFor(run.seed, ...here(run), 'shop:svc'), more = svc() < EX.SHOP.more, lean = svc() < EX.SHOP.lean && run.floor > EX.MIN_FLOOR;
+    const stock = cardOffers(ctx, run, 'shop', more ? 6 : 3).map(id=> ({t:'card', id, price: priceOf(run, EX.PRICE.card[Math.min(3, Math.max(0, rk(ctx, id) - 1))])}));
+    boonOffers(ctx, run, 1, 'shopboon').forEach(o=> stock.push({t:'boon', o, price: priceOf(run, EX.PRICE.boon)}));
+    artOffers(run, 1, 'act', 'relic').forEach(id=> stock.push({t:'relic', id, price: artPrice(run, id)}));
+    if(lean) stock.push({t:'lean', price: priceOf(run, EX.SHOP.leanPrice)});
+    run.pending = {k:'shop', stock: stock.concat([{t:'trim', price: priceOf(run, EX.PRICE.trim)}]), sold:[]};
   } else run.pending = fightPending(ctx, run, s.kind);
   return touch(run, now);
 }
@@ -51770,11 +52068,11 @@ function fightDone(ctx, run, won, hp, now){
   run.hp = Math.max(0, Math.min(run.maxHp, Math.round(Number(hp) || 0)));
   if(!won || !run.hp){ run.hp = 0; run.pending = null; run.over = 'fell'; return touch(run, now); }
   const [lo, hi] = EX.SHELLS[p.kind];
-  run.shells += lo + Math.floor(rngFor(run.seed, ...here(run), 'shells')() * (hi - lo + 1)) + (has(run, 'purse') ? EX.PURSE : 0);
-  if(has(run, 'mossyStone')) run.hp = Math.min(run.maxHp, run.hp + EX.MOSS);
+  run.shells += lo + Math.floor(rngFor(run.seed, ...here(run), 'shells')() * (hi - lo + 1)) + fxSum(run, 'winShells');
+  run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(p.kind === 'boss'){ run.bosses++; Object.keys(run.levels).forEach(id=> run.levels[id]++); }
   const steps = [], push = (t, o)=>{ if(o.length) steps.push({t, o}); };
-  if(p.kind !== 'rival') push('card', cardOffers(ctx, run, p.kind, EX.PICKS + (has(run, 'satchel') ? 1 : 0)));
+  if(p.kind !== 'rival') push('card', cardOffers(ctx, run, p.kind, EX.PICKS + fxSum(run, 'picks')));
   if(p.kind === 'elite' || p.kind === 'rival') push('boon', boonOffers(ctx, run, 3, 'boon'));
   if(p.kind === 'boss'){ push('relic', relicOffers(run, 3, 'relic')); push('shape', shapeOffers(ctx, run)); }
   run.pending = {k:'steps', steps};
@@ -51789,25 +52087,32 @@ function stopDone(run){
 }
 function choose(ctx, run, c, now){
   const p = run.pending; if(run.over || !p || !c || typeof c !== 'object') return false;
-  const ok = p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(run, c) : p.k === 'event' ? chooseEvent(ctx, run, c) : p.k === 'shop' ? chooseShop(ctx, run, p, c) : false;
+  const ok = p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c) : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : false;
   return ok && touch(run, now);
 }
 function chooseStep(ctx, run, p, c){
   const s = p.steps[0], o = item(s.o, c.pick);
-  if(c.skip){ if(s.t === 'card') run.shells += EX.SKIP_SHELLS; }
+  if(c.skip){ if(s.t === 'card') run.shells += EX.SKIP_SHELLS + fxSum(run, 'skip'); }
   else if(o === undefined) return false;
   else if(s.t === 'card'){ if(!canAdd(ctx, run, o)) return false; addCard(run, o); }
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
-  else if(s.t === 'relic'){ if(has(run, o)) return false; run.relics.push(o); }
+  else if(s.t === 'relic'){ if(!gainArt(ctx, run, o)) return false; }
   else if(s.t === 'shape'){ if(!applyShape(ctx, run, o, c.card)) return false; }
   p.steps.shift(); if(!p.steps.length) stopDone(run);
   return true;
 }
-function chooseCamp(run, c){
-  if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST));
-  else if(c.pick === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id));
-    if(ids.length !== Math.min(EX.TRAIN, Object.keys(run.army).length) || ids.length !== (c.cards || []).length) return false; ids.forEach(id=> run.levels[id]++); }
-  else return false;
+function chooseCamp(ctx, run, p, c){
+  if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest'));
+  else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> x && x.id === c.pick);
+    if(!o) return false;
+    if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id));
+      if(ids.length !== Math.min(EX.TRAIN, Object.keys(run.army).length) || ids.length !== (c.cards || []).length) return false; ids.forEach(id=> run.levels[id]++); }
+    else if(!runOpt(ctx, run, o, c)) return false; }
+  stopDone(run); return true;
+}
+function chooseAct(ctx, run, p, c){
+  if(c.leave){ stopDone(run); return true; }
+  const o = item(p.o, c.pick); if(!o || !runOpt(ctx, run, o, c)) return false;
   stopDone(run); return true;
 }
 function chooseEvent(ctx, run, c){
@@ -51823,8 +52128,9 @@ function chooseShop(ctx, run, p, c){
   const it = item(p.stock, c.buy); if(!it || p.sold.includes(c.buy) || run.shells < it.price) return false;
   if(it.t === 'card'){ if(!canAdd(ctx, run, it.id)) return false; addCard(run, it.id); }
   else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; }
-  else if(it.t === 'relic'){ if(has(run, it.id)) return false; run.relics.push(it.id); }
+  else if(it.t === 'relic'){ if(!gainArt(ctx, run, it.id)) return false; }
   else if(it.t === 'trim'){ if(!removeCard(run, c.card)) return false; }
+  else if(it.t === 'lean'){ if(run.floor <= EX.MIN_FLOOR) return false; run.floor--; }
   run.shells -= it.price; p.sold.push(c.buy); return true;
 }
 function abandon(run, now){ if(run.over) return false; run.over = 'left'; run.pending = null; return touch(run, now); }
@@ -51879,7 +52185,8 @@ function keepRun(x, y){
   const rank = r=> x.id !== y.id ? 0 : r.counted ? 2 : r.over ? 1 : 0, at = r=> r.updatedAt || 0;
   return rank(x) !== rank(y) ? (rank(y) > rank(x) ? y : x) : at(x) !== at(y) ? (at(y) > at(x) ? y : x) : (y.counted && !x.counted ? y : x);
 }
-const api = {KEY, EX, ROW_STOPS, STARTERS, PERK_TOP, RELICS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
+const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
+  artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
   offerable, newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
