@@ -625,6 +625,7 @@ run node tests/engsk1208-2026-12-08.js   # 2026-12-08 (package ENGSK1208, owner 
 run node tests/perfcodex-2026-12-08.js   # 2026-12-08 (package PERFCODEX): the Codex still lists every card; lazy async art, defs kept, type counts and seen-skill keys unchanged
 run node tests/perfcodex2-2026-12-09.js   # 2026-12-09 (package PERFCODEX2): the seen-skill set equals the old scan; sleeve proportions still measured; kind row; cuts in place
 run node tests/codexsk1-2026-12-09.js   # 2026-12-09 (package CODEXSK1): the Codex's Planned chapter lists every planned skill, tagged, favourites starred, none counted as seen or offered in the editor
+run node tests/codex2-2026-12-23.js   # 2026-12-23 (package CODEX2): skill rows + details window, brambles grid, one map at a time, Hall of Fame slots
 run node tests/codexdisc1-2026-12-12.js   # 2026-12-12 (package CODEXDISC1): skill filters list only met skills; an unmet skill reads (?)
 run node tests/skilllist2-2026-12-09.js   # 2026-12-09 (package SKILLLIST2): the 12 SKILLGAP1 picks are in PLANNED_SKILLS, have TX rows in all 12 packs and show in the Planned chapter
 run node tests/social1-2026-12-09.js   # 2026-12-09 (package SOCIAL1): social pipeline: the four agents and the skill, post specs (scene, 1.5 s hook, captions, facts, copy), edit.py limits (30 s, 50 MB, safe area, sizes), calendar with 3 hooks a post

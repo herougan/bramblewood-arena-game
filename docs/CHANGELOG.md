@@ -1,3 +1,7 @@
+## 2026-12-23 Package CODEX2 - Codex skills, brambles, maps, Hall of Fame
+- Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
+- Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.
+- Maps: one map at a time, neighbours peeking (arrows, swipe, keys, number strip). Hall of Fame: newest Antique large, empty slots.
 ## 2026-12-23 Package DECK2: deck list and deck editor (owner 07:37)
 - **Deck list** (board 22.4): a tile grid, 2 across on a phone. Each tile shows 4 cards with the Bramble as one of them; a plain star marks or sets the main deck. Share and Delete (two taps) by swiping left, or the tile's ⋯ on PC.
 - **Deck editor:** 🔍 Add cards jumps to the search and filters; pool cards are big (2 across on a phone). A 📊 Stats toggle (off by default) holds the averages and charts above the deck's cards. The broken bottom "Stats" button is gone.
