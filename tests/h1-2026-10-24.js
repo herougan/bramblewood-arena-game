@@ -155,7 +155,7 @@ ok(/forgeCopyPickerHTML\(id\)/.test(anv) && /forgeSocketRemoveBtn/.test(anv) && 
 ok(/forgeMode !== 'enchant'/.test(fnSrc('forgeCopyPickerHTML')) && /forgeMode === 'enchant'/.test(fnSrc('forgeCopiesWorthASheet')), '8. the Socket tab works on one copy (picker, copies sheet)');
 ok(/if\(forgeMode==='enchant'\) ids = ids\.filter\(id=> cardHasSocket\(defs\[id\]\)/.test(src), '8. the Socket tab\'s pool: cards with a socket');
 ok(/socketSlotHTML\(d\)/.test(fnSrc('cardTileHTML')) && /h1-slot/.test(fnSrc('socketSlotHTML')), '8. the card tile shows the socket slot');
-ok(/cardSocketDetailHTML\(defId, d\)/.test(fnSrc('openCardDetail')), '8. the card detail has the socket line');
+ok(/cardSocketDetailHTML\(baseId, d,/.test(fnSrc('openCardDetail')), '8. the card detail has the socket line');
 ok(/forgeSocketRemove\(sr\)/.test(src), '8. the remove button is wired');
 
 // 9. texts

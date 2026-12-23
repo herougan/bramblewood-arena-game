@@ -56,28 +56,23 @@ const T = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(JSON.parse(rd
 // ---- 4. the app
 const app = rd('arena_app.js'), texts = rd('bramblewood-texts.js'), css = rd('arena_template.html');
 const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js'));
-const rangeOf = (o)=> new Function('copyBaseDef', 'cardBaseLevel', 'cardMaxLevel', 'LIMIT_BREAK_LEVEL', 'adminModeEnabled', 'ownedCopiesOf', 'getCardLevel', LB.grab('lvl11SliderRange') + '\nreturn lvl11SliderRange;')(
-  ()=> ({attack: 2, health: 3, token: o.token}), ()=> (o.base == null ? 1 : o.base), ()=> 10, 11, !!o.admin, ()=> o.owned || 0, ()=> o.best)('x');
-const rs = o=>{ const r = rangeOf(o); return r.lo + '-' + r.hi; };
-ok(rs({owned: 0}) === '1-1' && rangeOf({owned: 0}).unowned, '4. not owned: its base level only (the bar locked)');
-ok(rs({owned: 1, best: 1}) === '1-2' && rs({owned: 2, best: 4}) === '1-5', '4. owned: base to its best level + 1');
-ok(rs({owned: 1, best: 10}) === '1-10' && rs({owned: 1, best: 11}) === '1-11', '4. Level 10 tops at 10; a limit-broken card (11) reaches 11');
-ok(rs({owned: 1, best: 0, base: 0}) === '0-1', '4. a Level 0 card: 0 to 1');
-ok(rs({admin: true}) === '1-11', '4. Admin Mode: every level to 11');
-ok(/fromCodex \? lvl11SliderHTML\(defId, d\) : ''/.test(app) && /querySelector\('#lvl11Range'\)[^\n]*addEventListener\('input'/.test(app), '4. the Codex card view carries the bar; moving it redraws the read-out');
-ok(/function lvl11ReadHTML\(id, L\)\{[\s\S]{0,200}defAtShownLevel\(id, L\)[\s\S]{0,500}eng28LaterSkillsHTML\(d\)/.test(app), '4. the read-out: Attack, Health and skills at that level, later skills as "?"');
+// 2026-12-23 (CARD2, owner 07:37: "levels toggleable (up to your max ever unlocked for that card"): the slider (up to best + 1) is now a Level toggle up to the best
+const maxOf = o=> new Function('copyBaseDef', 'cardBaseLevel', 'cardMaxLevel', 'LIMIT_BREAK_LEVEL', 'adminModeEnabled', 'getCardLevel', 'myCardCopies', 'copyLevel', LB.grab('card2MaxLevel') + '\nreturn card2MaxLevel;')(
+  ()=> ({token: o.token}), ()=> 1, ()=> 10, 11, !!o.admin, ()=> o.best || 1, {x: o.copies || []}, (id, c)=> c.level)('x');
+ok(maxOf({}) === 1 && maxOf({best: 4}) === 4 && maxOf({best: 2, copies: [{level: 5}]}) === 5 && maxOf({best: 4, token: true}) === 1, '4. the toggle stops at your highest unlocked level');
+ok(maxOf({admin: true}) === 11, '4. Admin Mode: every level to 11');
+ok(/\[data-cdlv\]/.test(app) && /function card2LevelsHTML/.test(app), '4. the Codex card view carries the toggle');
 ok(/function eng28LaterSkillsHTML\(d\)\{\s*try\{ const tip = TX\('ui\.lvl11-grows'\)/.test(app), '4. the hover\'s "?" chips read "Will learn another skill as it grows"');
 ok(!/lvl11GrowsChipHTML/.test(app), '4. no "?" chip on the card face (UIQ2 2026-11-21, owner: no mystery-skill context pip; the hover line says it)');
 ok(/<h3>Abilities<\/h3>\$\{abilityHTML\}\$\{eng28LaterSkillsHTML\(d\)/.test(app), '4. the Codex card view lists them under Abilities');
 ok(/tokenDef: id=> \(typeof liveCards/.test(app), '4. the card editor\'s budget sees the grown token (sbCanon tokenDef)');
 { const rows = new Function('copyBaseDef', 'cardBaseLevel', 'ui18CardSkillKeys', LB.grab('lvl11LaterRows') + '\nreturn lvl11LaterRows;')(()=> null, ()=> 1, d=> Object.keys(d.levelSkills).flatMap(L=> Object.keys(d.levelSkills[L]).map(k=> ({key: k, lvl: +L}))));
   ok(rows({id: 'x', level: 1, levelSkills: {3: {armor: 1}}}).length === 1 && rows({id: 'x', level: 3, levelSkills: {3: {armor: 1}}}).length === 0, '4. a skill shows as "?" below its level and normally from it'); }
-const keys = ['ui.lvl11-grows', 'ui.lvl11-slider', 'ui.lvl11-slider-tip', 'ui.lvl11-own'];
+const keys = ['ui.lvl11-grows', 'ui.card2-levels'];
 ok(keys.every(k=> texts.includes(`"${k}":`) && app.includes(`'${k}'`)), '4. TX keys');
 { const en = keys.map(k=> (new RegExp(`"${k.replace('.', '\\.')}": "([^"]+)"`).exec(texts) || [])[1]);
   const codes = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'], miss = [];
   codes.forEach(c=>{ const pk = JSON.parse(rd(`lang/${c}.json`)); en.forEach(t=>{ if(!t || !pk[t]) miss.push(c + ':' + t); }); });
   ok(!miss.length, '4. 12 packs: ' + miss.slice(0, 4).join(', ')); }
-ok(/\.lvl11-bar\{/.test(css) && /\.lvl11-lab input\[type=range\]\{[^}]*width:100%/.test(css), '4. the bar\'s styles');
 console.log(`lvl11-2026-11-19: ${n - fail}/${n} checks passed`);
 process.exit(fail ? 1 : 0);

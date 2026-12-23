@@ -94,7 +94,7 @@ ok(!/\{key:'map', icon:'🗺️'/.test(src) && /id="ui14MapNavBtn"/.test(tpl) &&
 ok(/id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠<\/span><\/button>/.test(tpl), '#21 Home is just the icon');
 // ---- #12
 ok(/fromCodex \? neCodexCopiesHTML\(defId\)/.test(fnSrc('openCardDetail')) && /forgeCopyTreatment\(c\)/.test(fnSrc('neCodexCopiesHTML')) && /ne-cx-lv/.test(fnSrc('neCodexCopiesHTML')), '#12 the Codex detail shows each copy as a card, by treatment, with its level');
-ok(/classList\.add\('is-shown'\)/.test(fnSrc('openCardDetail')) && /\.ne-cx-copy\.is-shown \.ne-cx-lv\{opacity:1/.test(tpl), '#12 tapping a copy shows its level');
+ok(/openCardDetail\(defId, \{copy: b\.dataset\.neCxCopy/.test(fnSrc('openCardDetail')) && /\.ne-cx-lv\{position:absolute/.test(tpl), '#12 each copy shows its level; a tap opens that copy (CARD2, owner 12-23)');
 // ---- 11:26
 { const f = fnSrc('skirmishFieldHTML');
   ok(/cnp-field cnp-field-pills/.test(f) && !/cnp-field-k">Field</.test(f), '11:26 the field is a row of pills, no "Field" heading');
