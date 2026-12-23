@@ -1,0 +1,12 @@
+[
+ "ambush",
+ "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+ "bloodlust",
+ "bola=2",
+ "chained={\"breakOn\":\"damage\",\"amount\":4}",
+ "coffee=2",
+ "earthquake=2",
+ "embolden={\"v\":2,\"when\":\"hit\"}",
+ "enfeeble={\"v\":1,\"when\":\"hit\"}",
+ "excavate={\"v\":2,\"kind\":\"raise\"}"
+]

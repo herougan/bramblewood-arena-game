@@ -1,0 +1,665 @@
+{
+ "about": "SKMEASURE1 (2026-12-23): the 110 in-play skill items without a bramble-15 measure, most carriers first (nCards = in-play cards carrying it); shards of 10, played with --fights 400,700,1000",
+ "items": [
+  {
+   "key": "sweep=1",
+   "n": 5,
+   "id": "sweep",
+   "class": "keyword"
+  },
+  {
+   "key": "ambush=1",
+   "n": 4,
+   "id": "ambush",
+   "class": "keyword"
+  },
+  {
+   "key": "mimic",
+   "n": 4,
+   "id": "mimic",
+   "class": "keyword"
+  },
+  {
+   "key": "T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "n": 3,
+   "id": "onAttacked>buff",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}",
+   "n": 3,
+   "id": "onDeath>drawCard",
+   "class": "trigger"
+  },
+  {
+   "key": "blast={\"v\":1,\"type\":\"water\"}",
+   "n": 3,
+   "id": "blast",
+   "class": "keyword"
+  },
+  {
+   "key": "bulldoze=2",
+   "n": 3,
+   "id": "bulldoze",
+   "class": "keyword"
+  },
+  {
+   "key": "gorge",
+   "n": 3,
+   "id": "gorge",
+   "class": "keyword"
+  },
+  {
+   "key": "wet",
+   "n": 3,
+   "id": "wet",
+   "class": "keyword"
+  },
+  {
+   "key": "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "n": 2,
+   "id": "onAttacked>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "n": 2,
+   "id": "onDeath>damage",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "n": 2,
+   "id": "onReady>heal",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "n": 2,
+   "id": "onSpawn>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "n": 2,
+   "id": "onSpawn>spawnCard",
+   "class": "trigger"
+  },
+  {
+   "key": "arrow={\"v\":2,\"type\":\"fire\"}",
+   "n": 2,
+   "id": "arrow",
+   "class": "keyword"
+  },
+  {
+   "key": "arrow={\"v\":2,\"type\":\"poison\"}",
+   "n": 2,
+   "id": "arrow",
+   "class": "keyword"
+  },
+  {
+   "key": "arrow={\"v\":2,\"type\":\"serrated\"}",
+   "n": 2,
+   "id": "arrow",
+   "class": "keyword"
+  },
+  {
+   "key": "barter",
+   "n": 2,
+   "id": "barter",
+   "class": "keyword"
+  },
+  {
+   "key": "blast={\"v\":1,\"type\":\"fire\"}",
+   "n": 2,
+   "id": "blast",
+   "class": "keyword"
+  },
+  {
+   "key": "blast={\"v\":1,\"type\":\"poison\"}",
+   "n": 2,
+   "id": "blast",
+   "class": "keyword"
+  },
+  {
+   "key": "bounty=2",
+   "n": 2,
+   "id": "bounty",
+   "class": "shorthand"
+  },
+  {
+   "key": "brittle={\"v\":1,\"who\":\"foe\"}",
+   "n": 2,
+   "id": "brittle",
+   "class": "keyword"
+  },
+  {
+   "key": "brittle={\"v\":2,\"when\":\"hit\"}",
+   "n": 2,
+   "id": "brittle",
+   "class": "keyword"
+  },
+  {
+   "key": "carrion={\"v\":1,\"kind\":\"empower\"}",
+   "n": 2,
+   "id": "carrion",
+   "class": "keyword"
+  },
+  {
+   "key": "dart={\"v\":2,\"type\":\"ice\"}",
+   "n": 2,
+   "id": "dart",
+   "class": "keyword"
+  },
+  {
+   "key": "dart={\"v\":3,\"type\":\"fire\"}",
+   "n": 2,
+   "id": "dart",
+   "class": "keyword"
+  },
+  {
+   "key": "dart={\"v\":3,\"type\":\"poison\"}",
+   "n": 2,
+   "id": "dart",
+   "class": "keyword"
+  },
+  {
+   "key": "dart={\"v\":3,\"type\":\"serrated\"}",
+   "n": 2,
+   "id": "dart",
+   "class": "keyword"
+  },
+  {
+   "key": "delivery=2",
+   "n": 2,
+   "id": "delivery",
+   "class": "keyword"
+  },
+  {
+   "key": "desperado",
+   "n": 2,
+   "id": "desperado",
+   "class": "keyword"
+  },
+  {
+   "key": "embolden={\"v\":1,\"who\":\"ally\"}",
+   "n": 2,
+   "id": "embolden",
+   "class": "keyword"
+  },
+  {
+   "key": "endurance",
+   "n": 2,
+   "id": "endurance",
+   "class": "keyword"
+  },
+  {
+   "key": "enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "n": 2,
+   "id": "enfeeble",
+   "class": "keyword"
+  },
+  {
+   "key": "harden={\"v\":1,\"who\":\"ally\"}",
+   "n": 2,
+   "id": "harden",
+   "class": "keyword"
+  },
+  {
+   "key": "haste={\"v\":1,\"who\":\"ally\"}",
+   "n": 2,
+   "id": "haste",
+   "class": "keyword"
+  },
+  {
+   "key": "injured=1",
+   "n": 2,
+   "id": "injured",
+   "class": "keyword"
+  },
+  {
+   "key": "ink",
+   "n": 2,
+   "id": "ink",
+   "class": "keyword"
+  },
+  {
+   "key": "liege",
+   "n": 2,
+   "id": "liege",
+   "class": "keyword"
+  },
+  {
+   "key": "masonry=1",
+   "n": 2,
+   "id": "masonry",
+   "class": "keyword"
+  },
+  {
+   "key": "mining=1",
+   "n": 2,
+   "id": "mining",
+   "class": "keyword"
+  },
+  {
+   "key": "pickpocket",
+   "n": 2,
+   "id": "pickpocket",
+   "class": "keyword"
+  },
+  {
+   "key": "quarrying=1",
+   "n": 2,
+   "id": "quarrying",
+   "class": "keyword"
+  },
+  {
+   "key": "shield=2",
+   "n": 2,
+   "id": "shield",
+   "class": "keyword"
+  },
+  {
+   "key": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "n": 2,
+   "id": "spawner",
+   "class": "shorthand"
+  },
+  {
+   "key": "stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+   "n": 2,
+   "id": "stunOnHit",
+   "class": "keyword"
+  },
+  {
+   "key": "trap=2",
+   "n": 2,
+   "id": "trap",
+   "class": "keyword"
+  },
+  {
+   "key": "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onAction>damage",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+   "n": 1,
+   "id": "onAllyPlayed>grant",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onDeath>heal",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "n": 1,
+   "id": "onHealed>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "n": 1,
+   "id": "onKill>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "n": 1,
+   "id": "onPitch>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onReady>buff",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "n": 1,
+   "id": "onReady>buff",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+   "n": 1,
+   "id": "onReady>buffAll",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "n": 1,
+   "id": "onReady>damage",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+   "n": 1,
+   "id": "onReady>grant",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "n": 1,
+   "id": "onReady>heal",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "n": 1,
+   "id": "onReady>heal",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "n": 1,
+   "id": "onRoundStart>buff",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onRoundStart>debuff",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onSpawn>addWait",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "n": 1,
+   "id": "onSpawn>damage",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "n": 1,
+   "id": "onSpawn>gain",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "n": 1,
+   "id": "onSpawn>grantShield",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "n": 1,
+   "id": "onSpawn>grantShield",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "n": 1,
+   "id": "onSpawn>poison",
+   "class": "trigger"
+  },
+  {
+   "key": "T:onSpawn>swapPositions",
+   "n": 1,
+   "id": "onSpawn>swapPositions",
+   "class": "trigger"
+  },
+  {
+   "key": "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "n": 1,
+   "id": "perTurn>spawnCard",
+   "class": "trigger"
+  },
+  {
+   "key": "absoluteZero",
+   "n": 1,
+   "id": "absoluteZero",
+   "class": "keyword"
+  },
+  {
+   "key": "ambush",
+   "n": 1,
+   "id": "ambush",
+   "class": "keyword"
+  },
+  {
+   "key": "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "n": 1,
+   "id": "arrow",
+   "class": "keyword"
+  },
+  {
+   "key": "bloodlust",
+   "n": 1,
+   "id": "bloodlust",
+   "class": "keyword"
+  },
+  {
+   "key": "bola=2",
+   "n": 1,
+   "id": "bola",
+   "class": "keyword"
+  },
+  {
+   "key": "chained={\"breakOn\":\"damage\",\"amount\":4}",
+   "n": 1,
+   "id": "chained",
+   "class": "keyword"
+  },
+  {
+   "key": "coffee=2",
+   "n": 1,
+   "id": "coffee",
+   "class": "keyword"
+  },
+  {
+   "key": "earthquake=2",
+   "n": 1,
+   "id": "earthquake",
+   "class": "keyword"
+  },
+  {
+   "key": "embolden={\"v\":2,\"when\":\"hit\"}",
+   "n": 1,
+   "id": "embolden",
+   "class": "keyword"
+  },
+  {
+   "key": "enfeeble={\"v\":1,\"when\":\"hit\"}",
+   "n": 1,
+   "id": "enfeeble",
+   "class": "keyword"
+  },
+  {
+   "key": "excavate={\"v\":2,\"kind\":\"raise\"}",
+   "n": 1,
+   "id": "excavate",
+   "class": "keyword"
+  },
+  {
+   "key": "fieldBreaker=1",
+   "n": 1,
+   "id": "fieldBreaker",
+   "class": "keyword"
+  },
+  {
+   "key": "gash=2",
+   "n": 1,
+   "id": "gash",
+   "class": "keyword"
+  },
+  {
+   "key": "greaterPoison=2",
+   "n": 1,
+   "id": "greaterPoison",
+   "class": "keyword"
+  },
+  {
+   "key": "harden={\"v\":1,\"when\":\"hit\"}",
+   "n": 1,
+   "id": "harden",
+   "class": "keyword"
+  },
+  {
+   "key": "harden={\"v\":2,\"when\":\"hit\"}",
+   "n": 1,
+   "id": "harden",
+   "class": "keyword"
+  },
+  {
+   "key": "herbalist=2",
+   "n": 1,
+   "id": "herbalist",
+   "class": "keyword"
+  },
+  {
+   "key": "inherentDarkness=1",
+   "n": 1,
+   "id": "inherentDarkness",
+   "class": "keyword"
+  },
+  {
+   "key": "kinRally=2",
+   "n": 1,
+   "id": "kinRally",
+   "class": "shorthand"
+  },
+  {
+   "key": "kingSlayer=4",
+   "n": 1,
+   "id": "kingSlayer",
+   "class": "keyword"
+  },
+  {
+   "key": "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+   "n": 1,
+   "id": "kinship",
+   "class": "keyword"
+  },
+  {
+   "key": "kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+   "n": 1,
+   "id": "kinship",
+   "class": "keyword"
+  },
+  {
+   "key": "meld={\"quick\":true}",
+   "n": 1,
+   "id": "meld",
+   "class": "keyword"
+  },
+  {
+   "key": "packHowl=2",
+   "n": 1,
+   "id": "packHowl",
+   "class": "shorthand"
+  },
+  {
+   "key": "pierce=5",
+   "n": 1,
+   "id": "pierce",
+   "class": "keyword"
+  },
+  {
+   "key": "prospecting=1",
+   "n": 1,
+   "id": "prospecting",
+   "class": "keyword"
+  },
+  {
+   "key": "prospecting=2",
+   "n": 1,
+   "id": "prospecting",
+   "class": "keyword"
+  },
+  {
+   "key": "rainmaker=3",
+   "n": 1,
+   "id": "rainmaker",
+   "class": "keyword"
+  },
+  {
+   "key": "refining=1",
+   "n": 1,
+   "id": "refining",
+   "class": "keyword"
+  },
+  {
+   "key": "refining=2",
+   "n": 1,
+   "id": "refining",
+   "class": "keyword"
+  },
+  {
+   "key": "salvage=2",
+   "n": 1,
+   "id": "salvage",
+   "class": "keyword"
+  },
+  {
+   "key": "scavenge=2",
+   "n": 1,
+   "id": "scavenge",
+   "class": "keyword"
+  },
+  {
+   "key": "shell=3",
+   "n": 1,
+   "id": "shell",
+   "class": "keyword"
+  },
+  {
+   "key": "shield=1",
+   "n": 1,
+   "id": "shield",
+   "class": "keyword"
+  },
+  {
+   "key": "strangle=3",
+   "n": 1,
+   "id": "strangle",
+   "class": "keyword"
+  },
+  {
+   "key": "swarm=[\"Fish\"]",
+   "n": 1,
+   "id": "swarm",
+   "class": "keyword"
+  },
+  {
+   "key": "sweep={\"v\":1,\"form\":\"wide\"}",
+   "n": 1,
+   "id": "sweep",
+   "class": "keyword"
+  },
+  {
+   "key": "sweep={\"v\":2,\"form\":\"wide\"}",
+   "n": 1,
+   "id": "sweep",
+   "class": "keyword"
+  },
+  {
+   "key": "tsunami=1",
+   "n": 1,
+   "id": "tsunami",
+   "class": "keyword"
+  },
+  {
+   "key": "usurper=[3,0]",
+   "n": 1,
+   "id": "usurper",
+   "class": "keyword"
+  },
+  {
+   "key": "web=2",
+   "n": 1,
+   "id": "web",
+   "class": "keyword"
+  }
+ ]
+}

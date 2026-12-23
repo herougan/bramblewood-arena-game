@@ -1,0 +1,12 @@
+[
+ "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+ "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+ "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+ "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+ "arrow={\"v\":2,\"type\":\"fire\"}",
+ "arrow={\"v\":2,\"type\":\"poison\"}",
+ "arrow={\"v\":2,\"type\":\"serrated\"}",
+ "barter",
+ "blast={\"v\":1,\"type\":\"fire\"}",
+ "blast={\"v\":1,\"type\":\"poison\"}"
+]

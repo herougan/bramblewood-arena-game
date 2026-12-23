@@ -1,0 +1,12 @@
+[
+ "bounty=2",
+ "brittle={\"v\":1,\"who\":\"foe\"}",
+ "brittle={\"v\":2,\"when\":\"hit\"}",
+ "carrion={\"v\":1,\"kind\":\"empower\"}",
+ "dart={\"v\":2,\"type\":\"ice\"}",
+ "dart={\"v\":3,\"type\":\"fire\"}",
+ "dart={\"v\":3,\"type\":\"poison\"}",
+ "dart={\"v\":3,\"type\":\"serrated\"}",
+ "delivery=2",
+ "desperado"
+]

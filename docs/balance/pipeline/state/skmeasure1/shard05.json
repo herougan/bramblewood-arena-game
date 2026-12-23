@@ -1,0 +1,12 @@
+[
+ "pickpocket",
+ "quarrying=1",
+ "shield=2",
+ "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+ "stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+ "trap=2",
+ "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+ "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+ "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+]

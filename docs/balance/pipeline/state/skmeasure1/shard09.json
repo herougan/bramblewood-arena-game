@@ -1,0 +1,12 @@
+[
+ "fieldBreaker=1",
+ "gash=2",
+ "greaterPoison=2",
+ "harden={\"v\":1,\"when\":\"hit\"}",
+ "harden={\"v\":2,\"when\":\"hit\"}",
+ "herbalist=2",
+ "inherentDarkness=1",
+ "kinRally=2",
+ "kingSlayer=4",
+ "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}"
+]

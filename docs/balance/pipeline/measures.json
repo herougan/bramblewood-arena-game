@@ -242423,6 +242423,91 @@
    "statBase": 16.8,
    "measuredAt": "2026-12-15T06:42:30.753Z",
    "seconds": 510
+  },
+  "global|sweep=1": {
+   "key": "sweep=1",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "sweep",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 1,
+   "nCards": 5,
+   "cards": [
+    "cataphract-destrier",
+    "boreal-elk",
+    "mangrove-monitor",
+    "stag-beetle",
+    "fishing-cat"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 400,
+     "m": 2.72,
+     "lo": 2.28,
+     "hi": 3.0351
+    }
+   ],
+   "fingerprint": "74eb6c260bbd",
+   "canonRate": {
+    "m": 0.0231,
+    "lo": 0.0202,
+    "hi": 0.0266
+   },
+   "statRate": {
+    "m": 0.0224,
+    "lo": 0.0174,
+    "hi": 0.0276
+   },
+   "kappa": {
+    "m": 0.9713,
+    "lo": 0.7713,
+    "hi": 1.1844
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0135,
+    "worthStat": {
+     "m": -0.6017,
+     "lo": -1.2946,
+     "hi": -0.1026
+    }
+   },
+   "test": {
+    "effects": {
+     "sweep": 1
+    },
+    "gain": 0.0595,
+    "worth": {
+     "m": 2.5757,
+     "lo": 2.0176,
+     "hi": 3.0469
+    },
+    "worthRuler": {
+     "m": 2.72,
+     "lo": 2.28,
+     "hi": 3.0351
+    },
+    "worthStat": {
+     "m": 2.6518,
+     "lo": 1.9006,
+     "hi": 3.6388
+    },
+    "price": 3.59,
+    "net": -0.87,
+    "verdict": "over-priced",
+    "between": [
+     "armor 1 (2.33)",
+     "poison 1 (2.72)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-23T07:12:55.666Z",
+   "seconds": 721
   }
  }
 }
