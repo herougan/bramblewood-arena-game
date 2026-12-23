@@ -1,0 +1,138 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T13:20:51.705Z",
+ "finished": "2026-12-23T13:27:36.544Z",
+ "durationSec": 404.8,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard02.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "9b966ecee",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "arrow={\"v\":2,\"type\":\"fire\"}",
+   "arrow={\"v\":2,\"type\":\"poison\"}",
+   "arrow={\"v\":2,\"type\":\"serrated\"}",
+   "barter",
+   "blast={\"v\":1,\"type\":\"fire\"}",
+   "blast={\"v\":1,\"type\":\"poison\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4677 [0.3151, 1.0772] at 400 fights, price on carriers 1.19"
+  },
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4774 [0.2805, 1.4755] at 400 fights, price on carriers 0.18"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "4.0483 [3.1741, 4.8086] at 400 fights, price on carriers 2.59"
+  },
+  {
+   "id": "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.2403 [4.6282, 5.7487] at 400 fights, price on carriers 4.2"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"fire\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "7.018 [6.2845, 7.856] at 400 fights, price on carriers 8.04"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"poison\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.7041 [6.1661, 7.5695] at 400 fights, price on carriers 6.74"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"serrated\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "7.3859 [6.5855, 8.2223] at 400 fights, price on carriers 7.62"
+  },
+  {
+   "id": "barter",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0585 [0.0099, 0.15] at 400 fights, price on carriers 0.47"
+  },
+  {
+   "id": "blast={\"v\":1,\"type\":\"fire\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.0783 [4.4833, 5.5017] at 400 fights, price on carriers 4.42"
+  },
+  {
+   "id": "blast={\"v\":1,\"type\":\"poison\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.91 [2.6919, 3.2214] at 400 fights, price on carriers 2.97"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "interval still wide at 400 fights (se 0.3); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "why": "under-priced: worth 4.0483 against 2.59 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+   "why": "under-priced: worth 5.2403 against 4.2 on the carriers"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"fire\"}",
+   "why": "over-priced: worth 7.018 against 8.04 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2120.json"
+}
