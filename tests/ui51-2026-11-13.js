@@ -61,7 +61,7 @@ ok(/ui51MapLinksHTML\(mapId, top\)/.test(fnSrc('pk1OpenMapCards')) && /mpSubsOf\
 // 13
 ok(!/vis4-mc-card(\.is-large)?\{outline:2px dashed/.test(css), '13 no dashed review outlines on map-card tiles');
 // 15
-ok(/id="deckDeleteBtn"/.test(src) && /ui\.ui51-deck-delete-again/.test(src) && /deleteDeck\(deckEditingId\)/.test(src), '15 Delete deck in the editor, tap twice');
+ok(/id="deckDeleteBtn"/.test(src) && /ui\.ui51-deck-delete-again/.test(src) && /armDeckDelete\(document\.getElementById\('deckDeleteBtn'\), deckEditingId/.test(src) && /deleteDeck\(id\)/.test(fnSrc('armDeckDelete')), '15 Delete deck in the editor, tap twice');
 ok(!/confirm\(TX\('dialog\.delete-this-deck/.test(src), '15 no browser confirm for decks');
 const texts = rd('bramblewood-texts.js');
 ['ui.ui51-deck-delete', 'ui.ui51-deck-delete-tip', 'ui.ui51-deck-delete-only', 'ui.ui51-deck-delete-again', 'ui.ui51-deck-deleted', 'ui.ui51-side-maps', 'ui.ui51-main-map'].forEach(k=> ok(texts.includes(`"${k}"`), 'text ' + k));

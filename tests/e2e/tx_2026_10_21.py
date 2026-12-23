@@ -115,7 +115,7 @@ async def run(p, tag, vp, mobile):
         check(await pg.evaluate(f"document.getElementById('{P}Sort').value === 'health' && !!document.getElementById('{P}SortDir')"), f'[{tag}] {where}: sorts (Health) with a direction')
         check(not await pg.evaluate(hs), f'[{tag}] {where}: no horizontal scroll')
 
-    await pg.evaluate("playSubTab = 'player'; playerStatsOpen = false; switchTab('play'); 1"); await pg.wait_for_timeout(1500)
+    await pg.evaluate("playSubTab = 'player'; switchTab('play'); 1"); await pg.wait_for_timeout(1500)
     await bar('dk', 'Play deck editor', '#myDeckPool .pool-stack')
     await pg.evaluate("document.getElementById('dkPanel').scrollIntoView({block:'start'})"); await pg.wait_for_timeout(300)
     await shot(pg, f'deck-play-{tag}.png')

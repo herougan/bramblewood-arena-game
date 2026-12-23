@@ -1822,7 +1822,9 @@ H.resultsShown = (card, m, env)=>{
   add(c=> c.querySelector('.rw-card.rw-castle, .rw-act.rw-castle') || (()=>{ const s = sec(c, 'Spare bramble'); return s && s.querySelector('.rw-act'); })(), el=> M.castleDrop(el, {text:(el.classList.contains('rw-card') ? !el.classList.contains('is-spare') : /New (?:bramble|castle)/.test(el.textContent)) ? 'New bramble!' : 'Spare bramble'}));
   add(c=> [...c.querySelectorAll('.rw-act')].find(x=> /Your character/.test(x.getAttribute('data-tip') || '')), el=> M.avatarUnlock(el));
   add(c=> c.querySelector('.rw-card.is-seen'), (_, c)=> [...c.querySelectorAll('.rw-card.is-seen')].slice(0, 3).forEach((s, i)=> later(()=> M.codexNew(s), i*180)));
-  add(c=> c.querySelector('.winloss-achv'), el=> M.achvUnlocked(el));
+  // 2026-12-23 (package DOPA1): a field-kit item found springs out of the pack over its chip (FX.V.itemGet); the achievement medal has its chime
+  add(c=> c.querySelector('.rw-kit:not(.rw-token)'), el=>{ const V = root.FX && root.FX.V; if(V && V.itemGet) V.itemGet([...el.parentNode.querySelectorAll('.rw-kit:not(.rw-token)')].map(k=> ({icon:k.textContent.trim(), name:k.getAttribute('aria-label') || ''})), {at:el, level:env.fxAtLeast('high') ? 'high' : 'med'}); });
+  add(c=> c.querySelector('.winloss-achv'), el=>{ M.achvUnlocked(el); later(()=> env.sound('achievement'), 650); });
   const nb = m.nextBattle && m.nextBattle.node, fl = m.winner === 1 && nb && /floor (\d+)/i.exec(nb.name || '');
   add(()=> !!fl, ()=> M.dungeonFloor(null, {floor:fl[1]}));
   // 2026-10-16 (user: "On win, there is a golden glow effect - it is placed wrongly and highlighting nothing, randomly"): the "+3 XP"

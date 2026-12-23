@@ -90,7 +90,7 @@ async def run(b, url, w):
     pg = await fresh(b, url, w, "localStorage.removeItem('bramblewood_deck_slots_v1');")
     r = await pg.evaluate("""(async()=>{ deckEditingId = null; deckShowList = true; switchTab('deck'); await new Promise(r=> setTimeout(r, 600));
       const nb = document.getElementById('newDeckBtn'); const n0 = myDecks.length; nb.click(); await new Promise(r=> setTimeout(r, 300));
-      return {slots: deckSlotsOwned(), decks0: n0, decks1: myDecks.length, ribbon: !!document.querySelector('.dmp-main-ribbon'), panel: !!document.getElementById('campDeckSlots')}; })()""")
+      return {slots: deckSlotsOwned(), decks0: n0, decks1: myDecks.length, ribbon: !!document.querySelector('.dl-star[aria-pressed="true"]'), panel: !!document.getElementById('campDeckSlots')}; })()""")
     ok(r['slots'] == 1 and r['decks1'] == r['decks0'] == 1, f'5. a new player has 1 deck slot and New Deck is held back {r}')
     ok(r['ribbon'] and r['panel'], '5. the main deck has its ribbon, the Camp shows the deck slots')
     await pg.wait_for_timeout(600); await shot(pg, 'camp-new', w)

@@ -84,7 +84,8 @@ ok(/stack\.classList\.toggle\('ne-full', full\)/.test(fnSrc('tentQuickCount')) &
 ok(/#myDeckPool \.pool-stack\.ne-full \.card-tile\{filter:grayscale/.test(tpl), '#17 a full card is greyed in the pool');
 // ---- #19
 ok(/ne-main-tag/.test(src) && /<small>\$\{escapeHtml\(TX\('ui\.ui4-main-deck-sub'\)\)\}<\/small><\/span>/.test(src), '#19 the editor\'s Main deck tag has "You play with this one"');
-ok(/deckTypeEmojisHTML\(d, sig\)/.test(fnSrc('deckMediumPreviewHTML')) && /dmp-type-emo/.test(fnSrc('deckTypeEmojisHTML')) && /\.dmp-types\{position:absolute; right:12px/.test(tpl), '#19 the type emojis, large, on the right of the deck card');
+// 2026-12-23 (package DECK2): the deck list is a tile grid (board 22.4); the type emojis sit at the right of the tile's numbers row
+ok(/deckTypeEmojisHTML\(d, deckSignature\(d\)\)/.test(fnSrc('dlTileHTML')) && /dmp-type-emo/.test(fnSrc('deckTypeEmojisHTML')) && /\.dmp-types\{display:flex; gap:4px; margin-left:auto/.test(tpl), '#19 the type emojis on the right of the deck tile');
 // ---- #13
 ok(/\+ neEmptySlotsHTML\(\)/.test(src) && /deckSlotsOwned\(\) - myDecks\.length/.test(fnSrc('neEmptySlotsHTML')) && /\.dmp-btn\.ne-slot\{position:relative; height:150px/.test(tpl), '#13 every open slot is a leather deck case the size of a deck preview');
 ok(/neSlotJustOpened = Date\.now\(\)/.test(fnSrc('wireDeckSlots')) && /@keyframes neSlotIn/.test(tpl), '#13 the slot just opened appears with a stitch-in');

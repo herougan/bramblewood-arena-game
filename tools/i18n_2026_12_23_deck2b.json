@@ -1,0 +1,49 @@
+{
+ "tx": {
+  "ui.deck2-my-decks": {
+   "en": "My Decks",
+   "fr": "Mes decks",
+   "de": "Meine Decks",
+   "es": "Mis mazos",
+   "it": "I miei mazzi",
+   "pt": "Os meus baralhos",
+   "tl": "Mga Deck Ko",
+   "ta": "என் டெக்குகள்",
+   "id": "Deck Saya",
+   "zh-Hans": "我的卡组",
+   "zh-Hant": "我的牌組",
+   "ja": "マイデッキ",
+   "ko": "내 덱"
+  },
+  "ui.deck2-make-main": {
+   "en": "Make main deck",
+   "fr": "Définir comme deck principal",
+   "de": "Als Hauptdeck festlegen",
+   "es": "Usar como mazo principal",
+   "it": "Imposta come mazzo principale",
+   "pt": "Tornar baralho principal",
+   "tl": "Gawing pangunahing deck",
+   "ta": "முதன்மை டெக் ஆக்கு",
+   "id": "Jadikan deck utama",
+   "zh-Hans": "设为主卡组",
+   "zh-Hant": "設為主牌組",
+   "ja": "メインデッキにする",
+   "ko": "주 덱으로 설정"
+  },
+  "ui.deck2-rating": {
+   "en": "Battle rating",
+   "fr": "Cote de combat",
+   "de": "Kampfwertung",
+   "es": "Valoración de combate",
+   "it": "Valutazione in battaglia",
+   "pt": "Classificação de combate",
+   "tl": "Battle rating",
+   "ta": "போர் மதிப்பீடு",
+   "id": "Peringkat tempur",
+   "zh-Hans": "战斗评分",
+   "zh-Hant": "戰鬥評分",
+   "ja": "バトルレーティング",
+   "ko": "전투 평점"
+  }
+ }
+}

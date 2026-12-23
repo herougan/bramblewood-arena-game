@@ -1,3 +1,20 @@
+## 2026-12-23 Package CODEX2 - Codex skills, brambles, maps, Hall of Fame
+- Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
+- Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.
+- Maps: one map at a time, neighbours peeking (arrows, swipe, keys, number strip). Hall of Fame: newest Antique large, empty slots.
+## 2026-12-23 Package DECK2: deck list and deck editor (owner 07:37)
+- **Deck list** (board 22.4): a tile grid, 2 across on a phone. Each tile shows 4 cards with the Bramble as one of them; a plain star marks or sets the main deck. Share and Delete (two taps) by swiping left, or the tile's ⋯ on PC.
+- **Deck editor:** 🔍 Add cards jumps to the search and filters; pool cards are big (2 across on a phone). A 📊 Stats toggle (off by default) holds the averages and charts above the deck's cards. The broken bottom "Stats" button is gone.
+- **Suggest swap:** for the whole deck, or for one card by its ⇄. No AI: the game's own "clearly better" rule; never a leader; Swap, Next, Undo.
+## 2026-12-23: LORE0100 + SUBDROP1 (design, docs only)
+- The owner's Maps 0-100 arc is in the lore bible and the Maps 40-60 plan; seven places where today's cards disagree are items LORE0100-F1 to F7.
+- Clan tokens and boosters designed (docs/design/subdrop1-2026-12-23.md); nothing in the game changed yet.
+## 2026-12-23 Package DOPA1 - rank up, achievement unlocked, item found (the dopamine audit's three weakest moments)
+- **Players:** reaching a new ranked tier after a PvP / ranked fight now plays over the results: the screen dims, your old crest trembles and cracks, the new one slams down with rays and sparks, its name and five pips (tap skips); a sub-rank climb drops a small card from the top whose label turns over and whose new pip pops. An achievement completed outside a fight (packs, the Forge, the road) drops its own medal from the top on a ribbon (bronze to crystal by tier); tap it to go claim. Field-kit items from a notice, weekly tier or the Trail pop out of a pack where you tapped, each with its name, then drop back in; a kit item on a fight's results does the same over its chip. The results' "New achievement" medal now chimes. Reduced motion: fades; Effects None: the old toasts.
+- **Review fixes:** a moment now also waits for a claim's own reward rush, the boot loader and the name prompt; a rank-up plays once per fight (a sign-in's cloud pull no longer plays one); "Claim all" shows one item moment with all its items; the queue checks the page only when nothing cheaper stops it; the Lab uses fixed ranks.
+- **Audit:** `docs/design/dopa1-audit-2026-12-23.md` (8 moments x 7 checks, the field's best named; puzzles are not in the game yet). Strips `docs/screens/dopa1/`.
+- **Code:** `bramblewood-fx-v.js` section 10b (`FX.V.rankUp`, `achvPop`, `itemGet` on the chest's `chestTrack`), `arena_app.js` DOPA1 block (one queue; `saveRatingLocal`, `soonCheckMilestones`, `grantKitItems` call it), `bramblewood-fx-f.js` `H.resultsShown` (2 lines); 3 TX keys in 12 packs; Lab `manifest/dopa1.js` (DP); `tools/dopa1_frames_2026_12_23.js`; `tests/dopa1-2026-12-23.js`. No new cue, no reward or rule changed.
+
 ## 2026-12-23 Package OWNER1223-CARD2 - card detail, the original improved
 - **Players:** a tap on the big card flips it slowly (Spin and Flip buttons gone; a booster's viewer keeps them). The Codex shows the base card with a Level toggle up to your highest unlocked level; a card you own, or a tap on a copy, shows that copy (level, socket, look). In a fight a tap on an opponent's unit opens their card. No dated designer notes; fewer boxes; centred on a phone.
 - **Files:** `arena_app.js` (card2View, openCardDetail; the old level chip and level slider are gone), `arena_template.html`, `tests/card2-2026-12-23.js`. Shots: docs/screens/card2/.

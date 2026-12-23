@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2a82079656e4', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '1ec71ab1e4ec', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7045,24 +7045,22 @@ document.addEventListener('keydown', e=>{
   const B = codexBookState; if(B && B.L && document.getElementById('bkBook') && (bookLayout().key !== B.L.key || Math.abs((window.innerWidth||0) - (B.vw||0)) > 40 || Math.abs((window.innerHeight||0) - (B.vh||0)) > 80)) bookBuild(true); }catch(e){} }, 180); }); }
 function hallOfFameTabHTML(){
   const defs = getCardDefs();
-  const all = Object.values(defs).filter(d=> isHofVariant(d) && (adminModeEnabled || !d.hallOfFame.draft) && (adminModeEnabled || !isCardHiddenForPlayer(d)));
-  const block = (variant, title, blurb)=>{
-    const list = all.filter(d=> d.hallOfFame.variant===variant).sort((a,b)=> a.name.localeCompare(b.name));
-    const tiles = list.map(d=>{
-      const base = defs[d.hallOfFame.baseId];
-      const chk = variant==='antique' ? antiqueCheck(d, defs) : {ok:true};
-      return `<div class="hof-entry">
-        <div class="hof-tile">${cardTileHTML(d, {extraClass:`hof-${variant}`, inPlay:true})}<span class="hof-ribbon hof-ribbon-${variant}">${variant==='classic'?'🏛 Classic':'🏺 Antique'}</span></div>
-        <div class="hof-meta">
-          ${base ? `<div>${variant==='classic'?'Classic of':'Revived from'} <b>${escapeHtml(base.name)}</b></div>` : ''}
-          ${variant==='antique' && d.hallOfFame.improvement ? `<div class="hof-improve">⬆ ${escapeHtml(d.hallOfFame.improvement)}</div>` : ''}
-          ${d.hallOfFame.draft ? `<div class="hof-draft">Draft — not live yet</div>` : ''}
-          ${adminModeEnabled && !chk.ok ? `<div class="hof-warn">⚠ ${escapeHtml(chk.reason)}</div>` : ''}
-        </div></div>`;
-    }).join('');
-    return `<div class="panel hof-panel"><h3>${title}</h3><p class="panel-sub">${blurb}</p><div class="hof-grid">${tiles || '<p class="panel-sub">None yet.</p>'}</div></div>`;
+  const every = Object.values(defs).filter(d=> isHofVariant(d) && d.hallOfFame.variant === 'antique' && (adminModeEnabled || !isCardHiddenForPlayer(d)));
+  const list = every.filter(d=> adminModeEnabled || !d.hallOfFame.draft).reverse();
+  const entry = d=>{
+    const base = defs[d.hallOfFame.baseId], chk = antiqueCheck(d, defs);
+    return `<div class="hof-entry">
+      <div class="hof-tile">${cardTileHTML(d, {extraClass: 'hof-antique', inPlay: true})}<span class="hof-ribbon hof-ribbon-antique">🏺 Antique</span></div>
+      <div class="hof-meta">
+        ${base ? `<div>Revived from <b>${escapeHtml(base.name)}</b></div>` : ''}
+        ${d.hallOfFame.improvement ? `<div class="hof-improve">⬆ ${escapeHtml(d.hallOfFame.improvement)}</div>` : ''}
+        ${d.hallOfFame.draft ? `<div class="hof-draft">Draft — not live yet</div>` : ''}
+        ${adminModeEnabled && !chk.ok ? `<div class="hof-warn">⚠ ${escapeHtml(chk.reason)}</div>` : ''}
+      </div></div>`;
   };
-  return block('antique', '🏺 Antique', 'Forgotten, humble cards brought back as they were, each with one small improvement. Never strong, never abusable, one copy per deck.');
+  const slot = `<div class="hof-slot" aria-hidden="true">?</div>`, waiting = Math.max(3, every.length - list.length);
+  return `<div class="panel hof-panel"><div class="hof-first">${list[0] ? entry(list[0]) : `<div class="hof-slot is-big" role="img" aria-label="${escapeAttr(TX('ui.codex2-hof-soon'))}">🏺</div>`}<p class="hof-soon">${escapeHtml(TX('ui.codex2-hof-soon'))}</p></div>
+    <div class="hof-grid">${list.slice(1).map(entry).join('') + slot.repeat(waiting)}</div></div>`;
 }
 const warmedArt = new Set();
 function artWarmAffordsAll(){
@@ -8072,11 +8070,85 @@ function bookFirstMapHTML(e){
   const n = skillFirstMaps()[e.key];
   return `<small class="bk-firstmap">🗺️ ${escapeHtml(n == null ? TX('ui.ui52-first-map-none') : TX('ui.pg-map-n', {n}))}</small>`;
 }
-function bookEntryHTML(e){
-  const show = e.ch === 'sk' && !e.hint ? `<button type="button" class="bk-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : '';
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.fav ? ` <span class="bk-fav" role="img" title="${escapeAttr(TX('ui.codexsk1-fav'))}" aria-label="${escapeAttr(TX('ui.codexsk1-fav'))}">★</span>` : ''}${e.planned ? ` <b class="kw bk-planned">${escapeHtml(TX('ui.codexsk1-tag'))}</b>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
+function bookEntryHTML(e, letter){
+  const open = e.hint ? '' : ' role="button" tabindex="0" data-bkopen="' + escapeAttr(e.key || '') + '"', kind = bookKindOf(e);
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses'), sub:()=> TX('ui.codex-statuses-sub')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
+function bookKindOf(e){
+  if(e.ch !== 'sk' || e.hint) return null;
+  try{ const groups = ['damage', 'heal', 'status', 'defense', 'summon', 'movement', 'cards', 'resources', 'daynight', 'tide'].map(skillAggregateOf).filter(Boolean), keys = skillFamilyKeys(e.key);
+    const named = groups.find(a=> a.re.test(e.name)); if(named) return named;
+    const M = skillAggregateMembers(); return groups.find(a=> keys.some(k=> M[a.id].skills.has(k))) || null; }catch(_){ return null; }
+}
+function skillDetails(key){
+  const all = skillBookEntries(), e = all.find(x=> x.key === key && !x.hint); if(!e) return null;
+  const out = {e, values: [], delivery: '', answers: [], beats: [], hidden: 0, combos: [], cards: [], givers: []};
+  if(e.ch !== 'sk' && e.ch !== 'st') return out;
+  const known = new Map(); all.forEach(x=>{ if(x.ch === 'sk' && !x.hint) skillFamilyKeys(x.key).forEach(k=> known.set(k, x)); });
+  const T = (typeof SKILL_COUNTER_TABLE !== 'undefined' && SKILL_COUNTER_TABLE) || {};
+  const hidden = new Set(), pick = (keys, into)=> keys.forEach(k=>{ if(ui34StatusId(k)) return; const x = known.get(k); if(!x){ if(ui34DefOk(k)) hidden.add(k); } else if(x.key !== key && !into.includes(x)) into.push(x); });
+  if(e.ch === 'st'){
+    const st = key.slice(3);
+    pick(((T.statuses || {})[st] || {counters: []}).counters.map(c=> c.skill), out.answers);
+    out.hidden = hidden.size;
+    pick(Object.keys(T.applies || {}).filter(k=> T.applies[k] === st), out.combos);
+    return out;
+  }
+  const fam = skillFamilyKeys(key), counterKeys = k=> ui34CountersOf(k).map(c=> c.skill).concat(SKILL_COUNTERS[k] || []);
+  pick(fam.flatMap(counterKeys), out.answers);
+  out.hidden = hidden.size;
+  pick(Object.keys(Object.assign({}, T.counters || {}, T.applies || {}, SKILL_COUNTERS)).filter(k=> counterKeys(k).some(c=> fam.includes(c))), out.beats);
+  try{ const d = skillDeliveryOf(key); if(d === 'melee' || d === 'ranged') out.delivery = TX('ui.eng35-dl-' + d); }catch(_){}
+  const defs = getCardDefs(), grants = (o, deep)=> !!o && typeof o === 'object' && Object.keys(o).some(k=>{ const v = o[k], isGive = /Grant$|^gives$/.test(k);
+    return (deep && fam.includes(k)) || grants(v, deep || isGive); });
+  const together = new Map(), values = new Set();
+  Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.test || d.token) return;
+    if(!adminModeEnabled){ if(isCardHiddenForPlayer(d) || !codexRevealedForPlayer(id, d)) return; const ra = cardRevealAfter(d); if(ra && !revealAfterMet(ra)) return; }
+    const m = maskHiddenSkills(d), fx = m.effects || {};
+    if(fam.some(k=> cardHasSkill(m, k))){ out.cards.push(id);
+      fam.forEach(k=>{ let v = fx[k]; if(v && typeof v === 'object' && !Array.isArray(v)) v = v.v; if(typeof v === 'number' && v > 0) values.add(v); });
+      new Set(Object.keys(fx).filter(k=> skillValOn(fx[k])).map(k=> known.get(k)).filter(x=> x && x.key !== key)).forEach(x=> together.set(x, (together.get(x) || 0) + 1)); }
+    if(grants(fx, false)) out.givers.push(id); });
+  out.values = [...values].sort((a, b)=> a - b);
+  const byName = (a, b)=> String(defs[a].name).localeCompare(String(defs[b].name)); out.cards.sort(byName); out.givers.sort(byName);
+  const nm = String(e.name).replace(/\s*[{(–].*$/, '').trim().toLowerCase(), named = nm.length > 3 ? all.filter(x=> x.ch === 'sk' && !x.hint && x.key !== key && String(x.html).replace(/<[^>]*>/g, '').toLowerCase().includes(nm)) : [];
+  out.combos = [...new Set([...together.entries()].filter(x=> x[1] > 1).sort((a, b)=> b[1] - a[1]).slice(0, 4).map(x=> x[0]).concat(named.slice(0, 4)))].sort((a, b)=> a.name.localeCompare(b.name));
+  return out;
+}
+const SKILL_DETAIL_CARDS = 12;
+function skillDetailsHTML(S){
+  const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
+  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${escapeHtml(x.name)}</button>`).join('');
+  const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
+  const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
+  const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);
+  const q = S.hidden ? `<span class="sd-q" title="${escapeAttr(TX('ui.codex2-unmet'))}" aria-label="${escapeAttr(TX('ui.codex2-unmet'))}">? ×${S.hidden}</span>` : '';
+  return `<div class="sd" data-sdkey="${escapeAttr(e.key)}">
+    <div class="sd-head"><span class="bk-ico" data-sk="${escapeAttr(e.key)}" aria-hidden="true">${e.icon}</span>${facts.length ? `<p class="sd-facts">${facts.map(f=> `<span>${escapeHtml(f)}</span>`).join('')}</p>` : ''}${legendaryTagHTML(e)}</div>
+    <p class="sd-text">${e.html}</p>
+    ${kind && kind.id === 'damage' ? `<details class="sd-key"><summary>${escapeHtml(TX('ui.codex-dmg-key-title'))}</summary><p>${escapeHtml(TX('ui.codex-dmg-key'))}</p></details>` : ''}
+    ${sec(TX('ui.codex2-answers'), S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
+    ${sec(TX('ui.codex2-beats'), S.beats.length ? `<div class="sd-chips">${chips(S.beats)}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : '')}
+    ${sec(TX('ui.ui54-cards'), tiles(S.cards))}
+    ${sec(TX('ui.codex2-givers'), tiles(S.givers))}
+    ${S.cards.length ? `<button type="button" class="btn small sd-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : ''}
+  </div>`;
+}
+function openSkillDetails(key){
+  const S = skillDetails(key); if(!S) return;
+  bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
+    ov.classList.add('sd-ov');
+    ov.addEventListener('click', ev=>{
+      const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
+      if(chip) openSkillDetails(chip.dataset.bkopen);
+      else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard, {generic:true}); }
+      else if(show){ bwSheetClose(); codexShowCardsWithSkill(show.dataset.bkskill); }
+    });
+    try{ wireCardTileFlourish(ov); }catch(_){}
+  }});
+}
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
@@ -8101,8 +8173,9 @@ function bookBuild(keepPage){
   const items = [], brk = [];
   BOOK_CHAPTERS.forEach(c=>{ const list = S.entries.filter(e=> e.ch === c.ch); if(!list.length) return;
     const seen = list.filter(e=> !e.hint).length;
-    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n: list.length}) : TX('ui.book-chapter-seen', {n: seen}))}</small></h3>${c.sub ? `<p class="bk-ch-sub">${escapeHtml(c.sub())}</p>` : ''}</div>`}); brk.push(true);
-    list.forEach(e=>{ items.push({ch:c.ch, e, html:bookEntryHTML(e)}); brk.push(false); }); });
+    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n: list.length}) : TX('ui.book-chapter-seen', {n: seen}))}</small></h3></div>`}); brk.push(true);
+    let last = '';
+    list.forEach(e=>{ const L = c.ch === 'sk' && !e.hint ? (e.name[0] || '').toUpperCase() : ''; items.push({ch:c.ch, e, html:bookEntryHTML(e, c.ch === 'sk' ? (L !== last ? L : '') : null)}); if(L) last = L; brk.push(false); }); });
   S.items = items;
   book.innerHTML = bookSpreadHTML(S.L.pages === 2 ? [{blank:true}, {blank:true}] : [{blank:true}], 0, S.L.pages);
   const pageBody = book.querySelector('.bk-body'); let cap = 520, gap = 12, heights = items.map(()=> 120);
@@ -8130,9 +8203,7 @@ function bookTocHTML(S){
   const letters = Object.keys(S.az).sort();
   const words = skillCodexQuery.trim();
   return `<h3 class="bk-title">${escapeHtml(TX('ui.book-contents'))}</h3>
-    <p class="bk-intro">${escapeHtml(adminModeEnabled ? TX('ui.book-intro-admin') : TX('ui.book-intro'))}</p>
     ${chapters ? `<ol class="bk-toc">${chapters}</ol>` : `<p class="bk-intro">${escapeHtml(words ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`}
-    <p class="bk-intro bk-dmg-key"><b>${escapeHtml(TX('ui.codex-dmg-key-title'))}</b><br>${escapeHtml(TX('ui.codex-dmg-key'))}</p>${''  }
     ${letters.length > 1 ? `<h4 class="bk-az-h">${escapeHtml(TX('ui.book-az'))}</h4><div class="bk-az">${letters.map(L=> `<button type="button" data-bkgo="${S.az[L]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.az[L] + 1}))}">${escapeHtml(L)}</button>`).join('')}</div>` : ''}`;
 }
 function bookSpreadHTML(pages, first, per, tabs){
@@ -8156,7 +8227,8 @@ function bookDraw(){
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
   book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
-  book.querySelectorAll('[data-bkskill]').forEach(b=> b.addEventListener('click', ()=> codexShowCardsWithSkill(b.dataset.bkskill)));
+  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt > 400) openSkillDetails(b.dataset.bkopen); };
+    b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
   codexTurnFn = bookTurn;
 }
 function bookTurn(dir){
@@ -8176,7 +8248,7 @@ const SKILL_CODEX_NOTE = {smokeBomb: ()=> TX('ui.skx-smoke-bomb'), rocket: ()=> 
   [[B.ARROW_FAMILY, 'ui.sk-arrow-family-codex'], [B.BOLT_FAMILY, 'ui.sk-bolt-family-codex'], [B.POWDER_FAMILY, 'ui.sk-powder-family-codex'  ]].forEach(([ks, tx])=> (ks || []).forEach(k=>{
     const own = SKILL_CODEX_NOTE[k]; SKILL_CODEX_NOTE[k] = own ? ()=> own() + ' ' + TX(tx) : ()=> TX(tx); })); }
 const MCX_LAST_W1 = 40;
-let mcxOpen = new Set(['w1']), mcxFirstMemo = null;
+let mcxOpen = new Set(), mcxFirstMemo = null;
 function mcxWorldOf(n){ return n != null && n > MCX_LAST_W1 ? 2 : 1; }
 function mcxFirstMaps(){
   if(mcxFirstMemo) return mcxFirstMemo; const out = new Map();
@@ -8185,9 +8257,8 @@ function mcxFirstMaps(){
 }
 function mcxMaps(){
   const pr = loadConquestProgress(), all = CONQUEST_MAPS.filter(m=> !m.reserved && m.nodes.length && !m.endless), shown = m=> adminModeEnabled || isMapUnlocked(m, pr);
-  const total = {1: 0, 2: 0}; all.filter(m=> !m.sub).forEach(m=>{ total[mcxWorldOf(mapNumberOf(m.id))]++; });
   const subs = {}; all.filter(m=> m.sub && shown(m)).forEach(m=>{ (subs[m.parent] = subs[m.parent] || []).push(m); });
-  return {pr, mains: all.filter(m=> !m.sub && shown(m)), subs, total};
+  return {pr, mains: all.filter(m=> !m.sub && shown(m)), subs};
 }
 function mcxFights(m, pr){ const f = m.nodes.filter(n=> n.kind !== 'tutorial'); return {n: f.length, done: f.filter(n=> pr.completed.includes(conquestNodeId(m.id, n.key))).length}; }
 function mcxScrollHTML(m, S, open){
@@ -8215,24 +8286,49 @@ function mcxMapBody(m, S){
   if(subs.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-sides'))}</h4><div class="mx-subs">${subs.map(s=> mcxScrollHTML(s, S, mcxOpen.has('m:' + s.id))).join('')}</div>`);
   return out.join('');
 }
-function mcxWorldBody(n, S){ return S.mains.filter(m=> mcxWorldOf(mapNumberOf(m.id)) === n).map(m=> mcxScrollHTML(m, S, mcxOpen.has('m:' + m.id))).join(''); }
+let mcxAt = null;
+function mcxCurrent(S){
+  const ids = S.mains.map(m=> m.id); if(ids.includes(mcxAt)) return mcxAt;
+  const open = S.mains.find(m=>{ const f = mcxFights(m, S.pr); return f.done < f.n; });
+  return (mcxAt = adminModeEnabled && open ? open.id : ids[ids.length - 1] || null);
+}
+function mcxArtClass(id){ const a = MAP_ART_ALIAS[id]; return `map-theme-${id}${a ? ' map-theme-' + a : ''}`; }
+function mcxOneHTML(S){
+  const id = mcxCurrent(S), i = S.mains.findIndex(m=> m.id === id), m = S.mains[i]; if(!m) return '';
+  const num = mapNumberOf(m.id), f = mcxFights(m, S.pr), w = mcxWorldOf(num), here = i === S.mains.length - 1 && !adminModeEnabled;
+  const arrow = (d, key, ch)=>{ const x = S.mains[i + d];
+    return `<button type="button" class="mx-arrow ${x ? escapeAttr(mcxArtClass(x.id)) : ''}" data-mxstep="${d}" aria-label="${escapeAttr(TX(key))}" title="${escapeAttr(TX(key))}" ${x ? '' : 'disabled'}>${ch}</button>`; };
+  return `<div class="mx-stage">${arrow(-1, 'ui.ui37-prev', '‹')}<div class="mx-hero ${escapeAttr(mcxArtClass(m.id))}" data-mxmap="${escapeAttr(m.id)}"><span class="mx-hico" aria-hidden="true">${m.icon}</span></div>${arrow(1, 'ui.ui37-next', '›')}</div>
+    <div class="mx-title"><h3>${escapeHtml(m.name)}</h3>
+      <p>${escapeHtml(TX('ui.ui54-world', {n: w}))} · ${escapeHtml(TX('ui.pg-map-n', {n: num ?? '?'}))} · ${escapeHtml(TX('ui.ui54-cleared', {n: f.done, total: f.n}))}${here ? ` · <b>📍 ${escapeHtml(TX('ui.codex2-here'))}</b>` : ''}</p></div>
+    <nav class="mx-strip">${S.mains.map(x=>{ const n = mapNumberOf(x.id); return `<button type="button" class="mx-pip ${escapeAttr(mcxArtClass(x.id))}" data-mxgo="${escapeAttr(x.id)}" aria-label="${escapeAttr(x.name)}" title="${escapeAttr(x.name)}"${x.id === id ? ' aria-current="true"' : ''}>${n ?? x.icon}</button>`; }).join('')}</nav>
+    <div class="mx-page">${mcxMapBody(m, S)}</div>`;
+}
+function mcxStripScroll(host){ const cur = host.querySelector('.mx-pip[aria-current]'); if(cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.clientWidth / 2; }
+function mcxShow(panel, id, dir){
+  const S = mcxMaps(); if(!S.mains.some(m=> m.id === id)) return;
+  mcxAt = id; const host = panel.querySelector('.mx-one'); host.innerHTML = mcxOneHTML(S);
+  mcxStripScroll(host);
+  if(dir && panel.classList.contains('mx-anim')){ host.classList.remove('is-fwd', 'is-back'); void host.offsetWidth; host.classList.add(dir > 0 ? 'is-fwd' : 'is-back'); }
+  try{ if(dir && typeof SoundKit !== 'undefined' && SoundKit.mapUnroll) SoundKit.mapUnroll(); }catch(e){}
+}
+function mcxStep(panel, d){ const S = mcxMaps(), i = S.mains.findIndex(m=> m.id === mcxCurrent(S)), m = S.mains[i + d]; if(m) mcxShow(panel, m.id, d); }
 function mapCodexHTML(){
-  mcxFirstMemo = null; const S = mcxMaps(), worlds = [1, 2].filter(w=> S.total[w]);
-  const head = w=>{ const mains = S.mains.filter(m=> mcxWorldOf(mapNumberOf(m.id)) === w), open = mcxOpen.has('w' + w);
-    let done = 0, all = 0; mains.forEach(m=>{ const f = mcxFights(m, S.pr); done += f.done; all += f.n; });
-    return `<section class="mx-world${open ? ' is-open' : ''}" data-mxs="w${w}"><button type="button" class="mx-roll mx-wroll" aria-expanded="${open}"><span class="mx-thumb" aria-hidden="true">🌍</span>
-      <span class="mx-t"><b>${escapeHtml(TX('ui.ui54-world', {n: w}))}</b><small>${escapeHtml(w === 1 ? TX('ui.ui54-range', {a: 0, b: MCX_LAST_W1}) : TX('ui.ui54-range-open', {a: MCX_LAST_W1 + 1}))} · ${escapeHtml(TX('ui.ui54-reached', {n: mains.length, total: S.total[w]}))} · ${escapeHtml(TX('ui.ui54-cleared', {n: done, total: all}))}</small></span><i class="mx-rod" aria-hidden="true"></i></button>
-      <div class="mx-fold"><div class="mx-in mx-list">${open ? mcxWorldBody(w, S) : ''}</div></div></section>`; };
-  return `<div class="panel mx-panel${fxAtLeast('med') && !reducedMotion() ? ' mx-anim' : ''}"><h2>🗺️ Maps</h2><p class="panel-sub">${escapeHtml(TX('ui.ui54-intro'))}</p>${worlds.map(head).join('')}</div>`;
+  mcxFirstMemo = null; const S = mcxMaps();
+  return `<div class="panel mx-panel${fxAtLeast('med') && !reducedMotion() ? ' mx-anim' : ''}"><div class="mx-one">${mcxOneHTML(S)}</div></div>`;
 }
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
+  mcxStripScroll(panel);
+  codexWireSwipe(panel.querySelector('.mx-one'));
+  codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
+    const step = ev.target.closest('[data-mxstep]'); if(step){ mcxStep(panel, +step.dataset.mxstep); return; }
+    const go = ev.target.closest('[data-mxgo]'); if(go){ mcxShow(panel, go.dataset.mxgo, 1); return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
     const el = btn.parentElement, id = el.getAttribute('data-mxs'), open = !el.classList.contains('is-open'), inner = el.querySelector(':scope > .mx-fold > .mx-in');
-    if(open){ mcxOpen.add(id); if(!inner.firstChild){ const S = mcxMaps();
-      if(id[0] === 'w') inner.innerHTML = mcxWorldBody(+id.slice(1), S); else { const m = mpMapById(id.slice(2)); if(m) inner.innerHTML = mcxMapBody(m, S); } } }
+    if(open){ mcxOpen.add(id); if(!inner.firstChild){ const m = mpMapById(id.slice(2)); if(m) inner.innerHTML = mcxMapBody(m, mcxMaps()); } }
     else mcxOpen.delete(id);
     el.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
     try{ if(typeof SoundKit !== 'undefined' && SoundKit.mapUnroll) SoundKit.mapUnroll(); }catch(e){}
@@ -10736,7 +10832,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
+function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} }
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
   try{
@@ -12152,6 +12248,7 @@ function deckMiniChartsHTML(counts){
   return `<figure class="dt-chart"><figcaption><i class="sw cost"></i>Cost <i class="sw wait"></i>Wait <small>cards per value</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards by cost and by wait">${axis}${line(cost, 'cost')}${line(wait, 'wait')}</svg></figure>
     <figure class="dt-chart"><figcaption><i class="sw atk"></i>Attack by Wait <small>average</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average attack at each wait">${axis}${bars}</svg></figure>`;
 }
+let deckStatsOn = false;
 function deckHeroBannerHTML(){
   const defs = getCardDefs();
   const castle = CHARACTER_DEFS[myCharacterId] || Object.values(CHARACTER_DEFS)[0];
@@ -12171,14 +12268,15 @@ function deckHeroBannerHTML(){
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>
-      <div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}">📊 ${escapeHtml(TX('ui.deck2-stats'))}</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      ${deckStatsOn ? `<div class="dt-stats-sec"><div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button></div>
       <div class="ds-arch">${sig.archetypes.length ? sig.archetypes.map(a=> `<span class="ds-arch-chip">${escapeHtml(a)}</span>`).join('') : '<span class="ds-arch-chip is-mixed">Mixed</span>'}</div>
       <div class="dt-stats">
         <span><b>${sig.avgAtk}</b><small>⚔ avg attack</small></span>
         <span><b>${sig.avgHp}</b><small>❤ avg health</small></span>
         <span><b>${sig.avgCost}</b><small>🪵 avg cost</small></span>
       </div>
-      <details class="dt-charts-fold" ${window.innerWidth > 700 ? 'open' : ''}><summary>📊 ${escapeHtml(TX('ui.rel2-charts'))}</summary><div class="dt-charts">${deckMiniChartsHTML(d.counts)}</div></details>${''  }
+      <details class="dt-charts-fold" open><summary>📊 ${escapeHtml(TX('ui.rel2-charts'))}</summary><div class="dt-charts">${deckMiniChartsHTML(d.counts)}</div></details>${''  }</div>` : ''}
       ${hero ? `<div class="dt-hero">🦸 <b>${escapeHtml(hero.name)}</b> rides with this deck · Lv ${heroLevelOf(hero).level}</div>` : ''}
     </div>
   </div>`;
@@ -12201,6 +12299,7 @@ function startDeckRename(el, deckId, after){
   inp.addEventListener('click', e=> e.stopPropagation());
 }
 function wireDeckTop(){
+  { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.onclick = ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }; }
   document.querySelectorAll('#deckHeroBanner [data-loadout]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker(b.dataset.loadout)));
   const nm = document.querySelector('#deckHeroBanner [data-rename-deck]');
   if(nm){ nm.addEventListener('click', ()=> startDeckRename(nm, nm.dataset.renameDeck));
@@ -12359,15 +12458,15 @@ let brambleFilter = Object.assign({q:'', origin:'', fx:'', own:'', sort:''}, uiS
 function bramblesTabHTML(){
   const all = brambleCodexEntries(), c = brambleCounts(all), f = brambleFilter;
   const opt = (v, cur, label)=> `<option value="${escapeAttr(v)}" ${cur === v ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-  return `<div class="panel ux2-brambles"><h2>🌿 Brambles</h2><p class="panel-sub">A Bramble is the base you bring into battle — it sets your max HP and gives your whole team a passive for the match. Pick one from the Player tab, inside Build your deck.</p>
+  return `<div class="panel ux2-brambles">
     <div class="codex-toolbar ux2-br-bar">
       <input data-text-filter autocomplete="off" type="search" id="brSearch" placeholder="${escapeAttr(TX('ui.ux2-br-search'))}" aria-label="${escapeAttr(TX('ui.ux2-br-search'))}" value="${escapeAttr(f.q || '')}">
       <select id="brFx" aria-label="${escapeAttr(TX('ui.ux2-fx-label'))}">${opt('', f.fx, '✨ ' + TX('ui.ux2-fx-all'))}${BRAMBLE_FX.filter(x=> c.fx[x.key] || f.fx === x.key).map(x=> opt(x.key, f.fx, `${x.icon} ${x.label()} (${c.fx[x.key] || 0})`)).join('')}</select>
       <select id="brOwn" aria-label="${escapeAttr(TX('ui.ux2-own-label'))}">${opt('', f.own, TX('ui.ux2-own-any'))}${opt('owned', f.own, '✓ ' + TX('ui.ux2-own-yes'))}${opt('not', f.own, TX('ui.ux2-own-no'))}</select>
       <select id="brSort" aria-label="${escapeAttr(TX('ui.ux2-sort-label'))}">${opt('', f.sort, TX('ui.ux2-sort-game'))}${opt('hp-desc', f.sort, TX('ui.ux2-sort-hp-desc'))}${opt('hp-asc', f.sort, TX('ui.ux2-sort-hp-asc'))}${opt('name', f.sort, TX('ui.ux2-sort-name'))}</select>
     </div>
-    <div class="ux-cx-kinds"><div class="ux-kind-chips" role="group" aria-label="${escapeAttr(TX('ui.ux2-br-from'))}">${[{key:'', icon:'🗂️', label:()=> TX('ui.ux-kind-all')}].concat(BRAMBLE_ORIGINS).map(o=>{ const n = o.key ? (c.origins[o.key] || 0) : all.length, on = (f.origin || '') === o.key;
-      return `<button type="button" class="chip ux-kind ${on ? 'on' : ''} ${n ? '' : 'is-empty'}" data-brorigin="${o.key}" aria-pressed="${on}">${o.icon} ${escapeHtml(o.label())} <b class="ux-kind-n">${n}</b></button>`; }).join('')}</div></div>
+    <div class="ux-cx-kinds br2-from"><div class="ux-kind-chips" role="group" aria-label="${escapeAttr(TX('ui.ux2-br-from'))}">${[{key:'', icon:'🗂️', label:()=> TX('ui.ux-kind-all')}].concat(BRAMBLE_ORIGINS).map(o=>{ const n = o.key ? (c.origins[o.key] || 0) : all.length, on = (f.origin || '') === o.key;
+      return `<button type="button" class="chip ux-kind ${on ? 'on' : ''} ${n ? '' : 'is-empty'}" data-brorigin="${o.key}" aria-pressed="${on}" aria-label="${escapeAttr(o.label())}" title="${escapeAttr(o.label())}">${o.icon} <span class="br2-lbl">${escapeHtml(o.label())}</span> <b class="ux-kind-n">${n}</b></button>`; }).join('')}</div></div>
     <p class="ux2-br-count" id="brCount" aria-live="polite"></p>
     <div class="char-picker bramble-codex-grid" id="brGrid"></div>
   </div>`;
@@ -12378,8 +12477,7 @@ function brambleCardHTML(e){
   return `<div class="char-card bramble-codex-card ${e.owned ? 'is-owned' : ''}" data-brid="${escapeAttr(ch.id)}">
     ${e.owned ? `<span class="ux2-br-owned" title="${escapeAttr(TX('ui.ux2-own-yes'))}">✓</span>` : ''}${tags ? `<span class="ux2-br-tags">${tags}</span>` : ''}
     ${cardTileHTML(ch, {isCastle:true, magnetic:true, extraClass:'castle-picker-tile'})}
-    ${isRaid ? raidDesc : `<div class="desc">${characterDescHTML(ch)}</div>`}
-    <div class="flavor">${ch.flavor || ''}</div></div>`;
+    ${isRaid ? raidDesc : `<div class="desc">${characterDescHTML(ch)}</div>`}</div>`;
 }
 function renderBrambleGrid(){
   const grid = document.getElementById('brGrid'), cnt = document.getElementById('brCount'); if(!grid) return;
@@ -12898,26 +12996,6 @@ function deckTypeEmojisHTML(d, sig){
     return best ? {a, icon: best.icon} : null; }).filter(Boolean);
   return icons.length ? `<div class="dmp-types" aria-hidden="true">${icons.map(x=> `<span class="dmp-type-emo" title="${escapeAttr(x.a)}">${escapeHtml(x.icon)}</span>`).join('')}</div>` : '';
 }
-function deckMediumPreviewHTML(d){
-  const defs = getCardDefs();
-  const castle = CHARACTER_DEFS[d.characterId] || CHARACTER_DEFS.castle;
-  const leader = d.leaderId && defs[d.leaderId];
-  const sig = deckSignature(d), total = deckTotal(d.counts||{});
-  const tot = Object.entries(d.counts||{}).reduce((a, [id, n])=>{ const c = defs[id]; if(c && n > 0){ a.atk += (c.attack||0) * n; a.hp += (c.health||0) * n; } return a; }, {atk:0, hp:0});
-  const leaderBg = leader && leader.art ? `background-image:url(${leader.art})` : '';
-  return `<div class="deck-medium-preview ${d.id===mainDeckId?'is-main':''}" data-deckid="${d.id}">
-    <div class="dmp-bg" aria-hidden="true">
-      <div class="dmp-castle ${castle && castle.art ? 'has-art' : ''}" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · Lv ' + castleLevelOf(castle && castle.id))}"${castle && castle.art ? ` style="background-image:url(${castle.art})"` : ''}>${castle && castle.art ? '' : `<span>${castle ? castle.icon || '🏰' : '🏰'}</span>`}</div>
-      <div class="dmp-leader ${leader && leader.art ? 'has-art' : ''}" title="${escapeAttr(leader ? 'Leader: ' + leader.name : 'No leader')}" style="${leaderBg}">${leader && !leader.art ? `<span>${leader.icon||'👑'}</span>` : ''}</div>
-    </div>
-    ${deckTypeEmojisHTML(d, sig)  }
-    ${d.id===mainDeckId ? `<div class="dmp-main-ribbon"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></div>` : ''  }
-    <div class="dmp-top"><b class="dmp-name">${escapeHtml(d.name)}</b></div>
-    <div class="dmp-foot">
-      <span class="dmp-meta"><span class="dmp-rating" title="Battle rating: how strong this deck plays overall">⚔ ${mainDeckLevel(d.counts||{}, d.leaderId)}</span><span class="dmp-tot" title="Total Attack of the cards in this deck">🗡️ ${tot.atk}</span><span class="dmp-tot" title="Total Health of the cards in this deck">❤️ ${tot.hp}</span>${total===DECK_SIZE ? '' : `<span class="short" title="A deck needs exactly ${DECK_SIZE} cards to play">🃏 ${total}/${DECK_SIZE}</span>`}${sig.archetypes.slice(0, 2).map(a=> `<span>${escapeHtml(a)}</span>`).join('')}</span>
-    </div>
-  </div>`;
-}
 function deckShowcaseHTML(d, opts){
   opts = opts || {};
   const defs = getCardDefs();
@@ -13163,7 +13241,7 @@ function renderPlay(){
         </div>
       </div>
       <div id="playSubBody"></div>`;
-    root.querySelectorAll('[data-playtab]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = b.getAttribute('data-playtab'); playerStatsOpen = false; if(playSubTab!=='conquest') exitConquestImmersive(); renderPlay(); }));
+    root.querySelectorAll('[data-playtab]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = b.getAttribute('data-playtab'); if(playSubTab!=='conquest') exitConquestImmersive(); renderPlay(); }));
     root.querySelectorAll('.play-subtabs .tab-btn').forEach(b=> b.setAttribute('aria-selected', String(b.getAttribute('data-playtab')===playSubTab)));
     refreshPageBar('play');
     const conquestTabBtn = root.querySelector('[data-playtab="conquest"]');
@@ -13191,17 +13269,14 @@ function renderPlay(){
   }
   renderMatchUI();
 }
-let playerStatsOpen = false;
 let deckPoolFilters = {q:'', arch:'', kind:'', lvl:'', sort:'cost'};
 let battleLogOpen = (()=>{ try{ return localStorage.getItem('bramblewood_battlelog_open') === '1'; }catch(e){ return false; } })();
 function renderPlayerSubTab(body){
-  if(playerStatsOpen){ renderPlayerStatsSubpage(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(getDraftableIds().flatMap(id=>archetypesOf(defs[id])))].sort();
   body.innerHTML = `
     <div class="panel deckbuilder-panel">
       ${deckHeroBannerHTML()}
-      <h2>🃏 Your Loadout</h2><p class="panel-sub">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
       ${''  }
       <!-- 2026-09-20, per explicit request ("the 20/20 cards label and warning should be just
            above the deck preview"): this used to sit up in the panel-sub line right under the
@@ -13211,7 +13286,10 @@ function renderPlayerSubTab(body){
       ${'' 
 }
       <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
+      <div class="deck-do"><button type="button" class="btn small primary" id="deckFindBtn">🔍 ${escapeHtml(TX('ui.deck2-add-cards'))}</button><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button></div>${''  }
       <div class="deck-list-mini" id="myDeckList"></div>
+      <h3 class="deck-add-head" id="deckAddHead">${escapeHtml(TX('ui.deck2-add-cards'))}</h3>
+      <p class="panel-sub deck-add-help">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
       <div class="codex-toolbar deck-toolbar">
         <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 Search card name…">
         ${cfBarHTML(deckCfState, 'dk', defs)  }
@@ -13222,9 +13300,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="pool-grid" id="myDeckPool"></div>
     </div>
-    <div class="panel player-stats-cta" style="text-align:center;">
-      <button class="btn primary" id="openPlayerStatsBtn">📊 Stats</button>
-    </div>`;
+`;
   stickyControls('camp', ['deckSearch', 'deckKindFilter', 'deckLevelFilter']);
   renderMyDeckPanels();
   wireCardTileFlourish(body);
@@ -13240,7 +13316,8 @@ function renderPlayerSubTab(body){
   document.getElementById('deckLevelFilter').addEventListener('change', renderMyDeckPanels);
   { const sh = document.getElementById('neShiftHint'); if(sh) sh.addEventListener('click', ()=>{ neShowLimits = !neShowLimits; sh.classList.toggle('is-on', neShowLimits); sh.setAttribute('aria-pressed', neShowLimits); const pool = document.getElementById('myDeckPool'); if(pool) pool.classList.toggle('ne-show-limits', neShowLimits); }); }
   { const sb = document.getElementById('deckStackFx'); if(sb) sb.addEventListener('click', ()=>{ deckStackTreatments = !deckStackTreatments; try{ localStorage.setItem('bramblewood_deck_stackfx', deckStackTreatments ? 'stacked' : 'apart'); }catch(e){} sb.textContent = deckStackTreatments ? '🗂 Finishes stacked' : '🗂 Finishes apart'; sb.setAttribute('aria-pressed', deckStackTreatments); renderMyDeckPanels(); }); }
-  document.getElementById('openPlayerStatsBtn').addEventListener('click', ()=>{ playerStatsOpen = true; renderPlay(); });
+  document.getElementById('deckFindBtn').addEventListener('click', ()=>{ const q = document.getElementById('deckSearch'); document.getElementById('deckAddHead').scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); q.focus({preventScroll: true}); });
+  document.getElementById('deckSwapBtn').addEventListener('click', ()=> openDeckSwapSheet(null));
   wireDeckTop();
   wireDeckListDrop();
 }
@@ -13266,56 +13343,6 @@ function wireDeckListDrop(){
     renderMyDeckPanels();
     try{ vis4CapTip(defId, myDeckCounts, '#myDeckList'); }catch(e){}
   });
-}
-function renderPlayerStatsSubpage(body){
-  const s = loadMatchStats();
-  const winPct = s.played ? Math.round((s.wins/s.played)*100) : 0;
-  const progress = ensureTutorialMarkersComplete(loadConquestProgress());
-  const allNodes = CONQUEST_MAPS.flatMap(m=>m.nodes).filter(n=>n.kind!=='tutorial');
-  const totalNodes = allNodes.length;
-  const tutorialIds = CONQUEST_MAPS.flatMap(m=> m.nodes.filter(n=>n.kind==='tutorial').map(n=> conquestNodeId(m.id, n.key)));
-  const clearedNodes = progress.completed.filter(id=> !tutorialIds.includes(id)).length;
-  const mapsFullyCleared = CONQUEST_MAPS.filter(m=> m.nodes.some(n=> n.kind!=='tutorial') && m.nodes.filter(n=>n.kind!=='tutorial').every(n=> progress.completed.includes(conquestNodeId(m.id, n.key)))).length;
-  const raidBossesTotal = allNodes.filter(n=>n.kind==='raidboss').length;
-  const raidBossesUnlocked = progress.raidUnlocked.length;
-  const bramble = CHARACTER_DEFS[myCharacterId] || CHARACTER_DEFS['castle'];
-  const streakLabel = s.curStreak>0 ? `${s.curStreak} ${s.curStreakType==='win'?'🔥 Win':'💧 Loss'} streak` : '—';
-  body.innerHTML = `
-    <div class="panel">
-      <h2>📊 Player Stats</h2><p class="panel-sub">Tracked locally in your browser, across all vs-AI matches.</p>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${s.played}</div><div class="stat-lbl">Matches</div></div>
-        <div class="stat-box"><div class="stat-num">${s.wins}</div><div class="stat-lbl">Wins</div></div>
-        <div class="stat-box"><div class="stat-num">${s.losses}</div><div class="stat-lbl">Losses</div></div>
-        <div class="stat-box"><div class="stat-num">${s.draws}</div><div class="stat-lbl">Draws</div></div>
-        <div class="stat-box"><div class="stat-num">${winPct}%</div><div class="stat-lbl">Win rate</div></div>
-      </div>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${streakLabel}</div><div class="stat-lbl">Current streak</div></div>
-        <div class="stat-box"><div class="stat-num">${s.bestWinStreak}</div><div class="stat-lbl">Best win streak</div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>🗺️ Conquest Progress</h2>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${clearedNodes}/${totalNodes}</div><div class="stat-lbl">Nodes cleared</div></div>
-        <div class="stat-box"><div class="stat-num">${mapsFullyCleared}/${CONQUEST_MAPS.length}</div><div class="stat-lbl">Maps fully cleared</div></div>
-        <div class="stat-box"><div class="stat-num">${raidBossesUnlocked}/${raidBossesTotal}</div><div class="stat-lbl">Raid Bosses unlocked</div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>🌿 Current Loadout</h2>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${bramble.icon} ${bramble.name}</div><div class="stat-lbl">Bramble</div></div>
-        <div class="stat-box"><div class="stat-num">${deckTotal(myDeckCounts)}/${DECK_SIZE}</div><div class="stat-lbl">Deck size</div></div>
-      </div>
-    </div>
-    <div class="panel" style="text-align:center; display:flex; gap:10px; justify-content:center;">
-      ${backBtnHTML('statsBackBtn', 'Back')}
-      <button class="btn ghost" id="statsExitBtn">Exit</button>
-    </div>`;
-  document.getElementById('statsBackBtn').addEventListener('click', ()=>{ playerStatsOpen = false; renderPlay(); });
-  document.getElementById('statsExitBtn').addEventListener('click', goHome);
 }
 const GAUNTLET_GOAL = 10;
 const GAUNTLET_STREAK_KEY = 'bramblewood_gauntlet_streak_v1';
@@ -16548,7 +16575,7 @@ var milestoneCheckTimer = null;
 function soonCheckMilestones(){
   if(typeof window === 'undefined') return;
   clearTimeout(milestoneCheckTimer);
-  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 700);
+  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){}   }, 700);
 }
 function checkXpMilestones(){
   const x = loadXp(); const have = new Set(x.milestones);
@@ -16561,6 +16588,55 @@ function checkXpMilestones(){
   const total = fresh.reduce((t,m)=> t+m.xp, 0);
   awardXp(total, fresh.length===1 ? fresh[0].label : `${fresh.length} milestones`);
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok');
+}
+const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .rr-ico, .qf-ribbon, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null;
+if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
+function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
+function dopaFree(kind){
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
+  dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
+  const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
+  return ok && ![...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+}
+function dopaQueue(kind, play){ if(kind === 'rank') dopaResultsAt = 0; const ok = dopaQ.length < 6; if(ok) dopaQ.push({kind, play}); dopaPump(); return ok; }
+function dopaPump(){
+  clearTimeout(dopaQT); if(!dopaQ.length) return;
+  const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
+  const j = dopaQ.splice(i, 1)[0]; let p = null; try{ p = j.play(); }catch(e){}
+  const next = ()=>{ dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
+}
+function dopaRankNote(before, after){
+  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
+  if(m.dopaRank) return; m.dopaRank = 1;
+  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
+  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
+  if(!isFinite(best)) best = a.tierIndex;
+  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
+  if(step <= 0) return;
+  const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
+  if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+}
+function dopaAchvCheck(){
+  if(!loadTutorialDone() || document.body.classList.contains('bw-in-match')) return;
+  let seen; try{ seen = new Set(JSON.parse(localStorage.getItem(ACHV_ANNOUNCED_KEY) || '[]')); }catch(e){ seen = new Set(); }
+  const ctx = achievementContext(), fresh = ACHIEVEMENT_DEFS.filter(d=> !seen.has(d.id) && achievementStatus(d, ctx).claimable);
+  if(!fresh.length) return;
+  fresh.forEach(d=> seen.add(d.id)); try{ localStorage.setItem(ACHV_ANNOUNCED_KEY, JSON.stringify([...seen])); }catch(e){}
+  const level = dopaFxLevel(), head = TX('ui.dopa1-achv'), list = fresh.map(d=> ({icon: d.icon, title: d.title || d.id, tier: d.tier}));
+  if(level === 'none'){ showToast('🏆 ' + head + ': ' + list.map(a=> a.title).join(', '), 'ok'); return; }
+  dopaQueue('achv', ()=> FX.V.achvPop(list, {level, labels: {head}, onOpen: ()=> homeGo('achievements')}));
+}
+function dopaItemGot(ids, delay){
+  const level = dopaFxLevel(), items = ids.filter(id=> ITEM_DEFS[id]).map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]}));
+  const tap = dopaTap && performance.now() - dopaTap.t < 4000 ? {x: dopaTap.x, y: dopaTap.y} : null;
+  setTimeout(()=>{ if(level === 'none'){ try{ showToast(TX('toast.field-kit', {v1: items.map(it=> it.icon + ' ' + it.name).join(', ')}), 'ok'); }catch(e){} return; }
+    if(dopaItems){ dopaItems.push(...items); return; }
+    dopaItems = items.slice();
+    if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
 }
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;
@@ -16733,7 +16809,7 @@ function grantKitItems(n){
   const o = loadItems(), ids = Object.keys(ITEM_DEFS), got = [];
   for(let i = 0; i < n; i++){ const id = ids[Math.floor(Math.random()*ids.length)]; if((o.counts[id]||0) >= ITEM_CAP) continue; o.counts[id] = (o.counts[id]||0) + 1; got.push(id); }
   saveItems(o);
-  if(got.length) setTimeout(()=>{ try{ showToast(TX('toast.field-kit', {v1: got.map(id=> ITEM_DEFS[id].icon + ' ' + ITEM_DEFS[id].name).join(', ')}), 'ok'); }catch(e){} }, 1200);
+  if(got.length) dopaItemGot(got, 1200);
   return got;
 }
 const SKIRMISH_KIT_PER_DAY = 3, KIT_DROP_PER_ENERGY = 0.02;
@@ -20534,7 +20610,7 @@ function openDungeonsFromKey(){
   if(!dailyDungeonsOpen() && !tabOpen('raid')) return;
   if(nav4Of(currentTab) === 'dungeons') return;
   try{ SoundKit.woodKnock(); }catch(e){}
-  playSubTab = dailyDungeonsOpen() ? 'dungeons' : 'raid'; try{ playerStatsOpen = false; }catch(e){} try{ exitConquestImmersive(); }catch(e){}
+  playSubTab = dailyDungeonsOpen() ? 'dungeons' : 'raid'; try{ exitConquestImmersive(); }catch(e){}
   if(currentTab !== 'play') switchTab('play'); else renderPlay();
 }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('.dungeon-key-btn'); if(b){ e.preventDefault(); openDungeonsFromKey(); } });
@@ -21410,12 +21486,12 @@ function starterDeckCardIds(){
   ['starterShared', 'starterOtters', 'starterHummingbirds', 'starterBoth', 'starterFiller'].forEach(k=> Object.keys(cfg[k] || STARTER_CFG_DEFAULT[k] || {}).forEach(id=> out.add(id)));
   return out;
 }
-function swapOutAllowed(outId, newId){
+function swapOutAllowed(outId, newId, chosen){
   const defs = getCardDefs(), o = defs[outId], d = defs[newId]; if(!o || !d || outId === newId || o.isLeader || o.hero) return false;
   if(swapRarityIndex(o.rarity) > swapRarityIndex(d.rarity)) return false;
   { const after = Object.assign({}, myDeckCounts); after[outId] = (after[outId]||0) - 1; if(deckRankBlockFor(after, newId, defs, deckLeaderIds())) return false; }
   if((myDeckCounts[newId]||0) >= deckCopyLimit(newId, defs)) return false;
-  return starterDeckCardIds().has(outId) || (o.attack||0) + (o.health||0) <= 3 || o.rarity === 'starter' || o.rarity === 'basic' || !!o.tutorial;
+  return !!chosen || starterDeckCardIds().has(outId) || (o.attack||0) + (o.health||0) <= 3 || o.rarity === 'starter' || o.rarity === 'basic' || !!o.tutorial;
 }
 function weakestDeckCard(exceptId, opts){
   const defs = getCardDefs(), ids = Object.keys(myDeckCounts).filter(k=> myDeckCounts[k] > 0 && defs[k] && k !== exceptId && !defs[k].isLeader && (!exceptId || (swapOutAllowed(k, exceptId) && swapClearlyBetter(defs[exceptId], defs[k], opts))));
@@ -21452,6 +21528,37 @@ function swapClearlyBetter(d, o, opts){
   return strictlyDominates(d, o) || a - b >= Math.max(1, b * SWAP_CLEAR_MARGIN);
 }
 function swapOptsFor(item){ return item && item.teach === 'lumber' ? {anyCost: true, legacy: true} : item && item.forced ? {legacy: true} : null; }
+function deckSwapSuggestion(outId, skip){
+  const defs = getCardDefs();
+  const pool = getDraftableIds().filter(id=> defs[id] && !defs[id].locked && ownedForDeck(id) && (!(defs[id].cost > 0) || pitchingUnlocked()) && !pl1SwapNeverOffer(id, defs));
+  return window.BramblewoodDeckCheck.suggest(myDeckCounts, pool, {defs, swapClearlyBetter, swapOutAllowed: (o, i)=> swapOutAllowed(o, i, !!outId), strength: swapStrength,
+    eligible: swapEligibleDef, copyLimit: id=> deckCopyLimit(id, defs), costBracket: swapCostBracket, levelOf: getCardLevel, leaderId: myLeaderId, only: outId}, skip);
+}
+function deckSwapApply(s){
+  const was = [s.out, s.in].map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
+  myDeckCounts[s.out]--; if(myDeckCounts[s.out] <= 0) delete myDeckCounts[s.out];
+  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + 1;
+  setDeckCopyPicks(s.out, was[0].picks.slice(0, myDeckCounts[s.out] | 0));
+  saveMyDeck(); renderMyDeckPanels();
+  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); renderMyDeckPanels(); };
+}
+function openDeckSwapSheet(outId){
+  const el = document.createElement('div'); el.className = 'deck-swap'; const skip = [];
+  const card = (id, cls, label)=> `<figure class="ds2-card ${cls}"><figcaption>${escapeHtml(label)}</figcaption>${cardTileHTML(getCardDefs()[id], {inPlay:true, size:'full'})}</figure>`;
+  const pair = s=> `<div class="ds2-pair">${card(s.out, 'is-out', TX('ui.deck2-out'))}<span class="ds2-arrow" aria-hidden="true">→</span>${card(s.in, 'is-in', TX('ui.deck2-in'))}</div>`;
+  const btn = (act, key, cls)=> `<button type="button" class="btn ${cls}" data-ds="${act}">${escapeHtml(TX(key))}</button>`;
+  let cur = null, undo = null;
+  const draw = ()=>{ cur = deckSwapSuggestion(outId, skip);
+    el.innerHTML = cur.none ? `<p class="ds2-why">${escapeHtml(TX(skip.length ? 'ui.deck2-no-more' : 'ui.deck2-none'))}</p>`
+      : pair(cur) + `<p class="ds2-why">${escapeHtml(TX('ui.deck2-why-' + cur.reason))}</p><div class="ds2-acts">${btn('swap', 'ui.deck2-swap', 'primary')}${btn('next', 'ui.deck2-next', '')}</div>`; };
+  el.addEventListener('click', e=>{ const b = e.target.closest('[data-ds]'); if(!b) return; const act = b.dataset.ds;
+    if(act === 'next'){ skip.push(cur.key); draw(); }
+    else if(act === 'swap'){ undo = deckSwapApply(cur); el.innerHTML = pair(cur) + `<p class="ds2-why" role="status">✓ ${escapeHtml(TX('ui.deck2-swapped'))}</p><div class="ds2-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`; }
+    else if(act === 'undo'){ undo(); draw(); }
+    const f = el.querySelector('[data-ds]'); if(f) f.focus(); });
+  draw();
+  return bwSheet({title: TX('ui.deck2-suggest'), body: el});
+}
 function swapEligibleDef(d){ return !!(d && !d.token && !d.test && !d.hero && !d.isLeader && !isEggRewardCard(d)   && (!d.cardType || d.cardType === 'unit') && d.id !== 'wandering-traveller' && typeof d.attack === 'number' && (d.health || 0) > 0); }
 function dominatedDeckCard(id){
   const defs = getCardDefs(), d = defs[id]; if(!swapEligibleDef(d)) return null;
@@ -28989,6 +29096,7 @@ function ui35PoolTileHTML(id, defs){
   const tip = d.name + (owned === Infinity ? '' : ' \u00b7 ' + TX('ui.ui35-pool-left', {left, owned})) + ' \u00b7 ' + TX('ui.ui35-pool-how');
   return `<button type="button" class="ui35-pool-tile${full ? ' is-spent ne-full' : ''}${(myDeckCounts[id] | 0) > 0 ? ' has-in' : ''}" draggable="true" data-defid="${escapeAttr(id)}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(d.name + (owned === Infinity ? '' : ', ' + TX('ui.ui35-pool-left', {left, owned})))}">${cardChipHTML(d, {noDefid: true})}<b class="ui35-n">\u00d7${left === Infinity ? '\u221e' : left}</b></button>`;
 }
+function deckSwapCornerHTML(id, d){ return swapEligibleDef(d) && id !== myLeaderId ? `<button type="button" class="dchip-swap" data-swap="${id}" aria-label="${escapeAttr(TX('ui.deck2-suggest-for', {name: d.name}))}" title="${escapeAttr(TX('ui.deck2-suggest-for', {name: d.name}))}">⇄</button>` : ''; }
 function renderMyDeckPanels(){
   const defs = getCardDefs();
   const searchEl = document.getElementById('deckSearch');
@@ -29008,6 +29116,7 @@ function renderMyDeckPanels(){
     const looks = deckLooksFor(id), plainN = n - deckLookCount(looks);
     const chip = (look, k)=> compact ? ui35DeckChipHTML(id, defs[id], look, k) : `<span class="dchip deck-stack ${look ? 'is-look' : ''}" draggable="true" data-defid="${id}" ${look ? `data-look="${escapeAttr(look)}" style="${lookStyle(id, look)}"` : ''} title="${escapeAttr(defs[id].name + (look ? ' (' + lookLabel(id, look) + ')' : ''))} ×${k}: click to add one, Shift+click to take one out">${stackHTML(cardTileHTML(defs[id], {inPlay:true, extraClass: lookTileClass(id, look), size:'full'  }), k, '×' + k)}${look ? `<span class="look-tag" aria-hidden="true">${look === 'shiny' ? '✦' : '🎨'}</span>` : ''}<button type="button" class="dchip-minus" data-minus="${id}" ${look ? `data-minus-look="${escapeAttr(look)}"` : ''} aria-label="Take one ${escapeAttr(defs[id].name)} out" title="Take one out">−</button></span>`;
     return (plainN > 0 ? chip('', plainN) : '') + Object.keys(looks).map(k=> chip(k, looks[k])).join(''); }).join('') || '<span class="empty-hint">No cards yet — add some below.</span>';
+  listEl.querySelectorAll('.dchip:not(.is-look)').forEach(el=> el.insertAdjacentHTML('beforeend', deckSwapCornerHTML(el.dataset.defid, defs[el.dataset.defid])));
   const baseSort = cfSort;
   const sortFn = (a,b)=>{ if(lvlMode==='sort'){ const d = (myCardLevels[b]||0) - (myCardLevels[a]||0); if(d) return d; } return baseSort(a, b); };
   const allIds = (defs[HERO_ID] ? [HERO_ID] : []).concat(getDraftableIds())
@@ -29038,7 +29147,7 @@ function renderMyDeckPanels(){
       deckCardClick({}, id, myDeckCounts, '#myDeckPool', '#myDeckList', ()=>{ const p = deckCopyPicks(id).filter(u=> u !== uid); p.push(uid); setDeckCopyPicks(id, p.slice(-(myDeckCounts[id] | 0)));
         if(c.shiny){ const lk = deckLooksFor(id); if((lk.shiny | 0) < (myDeckCounts[id] | 0)) setDeckLook(id, 'shiny', +1); } after(); }, true); };
     document.querySelectorAll('#myDeckList .dchip').forEach(el=>{ const id = el.getAttribute('data-defid'), look = el.getAttribute('data-look');
-      el.addEventListener('click', e=>{ if(e.target.closest('.dchip-minus')){ e.stopPropagation(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); return; } if(look) lookClick(e, id, look); else deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); });
+      el.addEventListener('click', e=>{ if(e.target.closest('.dchip-swap')){ e.stopPropagation(); openDeckSwapSheet(id); return; } if(e.target.closest('.dchip-minus')){ e.stopPropagation(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); return; } if(look) lookClick(e, id, look); else deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); });
       el.addEventListener('contextmenu', e=>{ e.preventDefault(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); }); });
     document.querySelectorAll('#myDeckPool .ui35-pool-tile').forEach(el=>{ const id = el.getAttribute('data-defid');
       el.addEventListener('click', e=> deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true));
@@ -30061,7 +30170,7 @@ function renderMatchUI(){
          concretely, the actual thing poking off the bottom of the screen in every real match
          screenshot taken while investigating that report: a permanent, always-expanded panel of
          scrolling text below everything else a player actually interacts with each turn. Made it
-         collapsed by default (battleLogOpen, same toggle pattern playerStatsOpen already uses
+         collapsed by default (battleLogOpen, a module-level flag
          elsewhere in this file) — the header is now a real button that expands it back open on
          request, same information, just not claiming permanent screen space nobody asked for. The
          underlying #battleLog div and its content are untouched either way (renderLogLine still
@@ -46234,11 +46343,7 @@ function renderDeckSectionInner(){
     const mm = document.getElementById('deckMakeMainBtn');
     if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
     document.getElementById('deckManageBtn').addEventListener('click', ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; renderDeckSection(); }));
-    { const del = document.getElementById('deckDeleteBtn');
-      del.addEventListener('click', ()=>{ if(myDecks.length <= 1){ showToast(TX('ui.ui51-deck-delete-only'), 'warn'); return; }
-        if(!del.dataset.armed){ del.dataset.armed = '1'; del.textContent = TX('ui.ui51-deck-delete-again'); setTimeout(()=>{ if(del.isConnected){ delete del.dataset.armed; del.textContent = '🗑 ' + TX('ui.ui51-deck-delete'); } }, 4000); return; }
-        const d = myDecks.find(x=> x.id === deckEditingId), name = d ? d.name : ''; discardDeckDraft(); endDeckDraft();
-        if(deleteDeck(deckEditingId)){ showToast(TX('ui.ui51-deck-deleted', {name}), 'ok'); deckEditingId = null; deckShowList = true; renderDeckSection(); } }); }
+    armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); });
     pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); });
     renderPlayerSubTab(document.getElementById('deckBuilderBody'));
     { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn');
@@ -46270,12 +46375,61 @@ function renderDeckSectionInner(){
   if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
   renderDeckListTab(body);
 }
-let deckListView = 'medium';
+function dlFourCards(d, defs){
+  const counts = d.counts || {}, lead = d.leaderId && defs[d.leaderId] ? d.leaderId : null;
+  const rest = Object.keys(counts).filter(id=> counts[id] > 0 && defs[id] && id !== lead).sort((a, b)=> counts[b] - counts[a] || swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));
+  return (lead ? [lead] : []).concat(rest).slice(0, 3);
+}
+function dlTileHTML(d){
+  const defs = getCardDefs(), main = d.id === mainDeckId, total = deckTotal(d.counts||{}), leader = d.leaderId && defs[d.leaderId];
+  const ch = CHARACTER_DEFS[d.characterId] || CHARACTER_DEFS.castle, lc = castleLeveled(ch, castleLevelOf(ch.id));
+  const cards = [matchCastleTileHTML(lc, lc.health, lc.health, 'preview', '')].concat(dlFourCards(d, defs).map(id=> cardTileHTML(defs[id], {inPlay:true})));
+  const four = [0, 1, 2, 3].map(i=> `<span class="dl-c${i ? '' : ' is-bramble'}">${cards[i] || '<i class="dl-blank"></i>'}</span>`).join('');
+  const star = TX(main ? 'ui.ui4-main-deck' : 'ui.deck2-make-main');
+  return `<div class="dl-row ${main ? 'is-main' : ''}" data-deckrow="${escapeAttr(d.id)}">
+    <div class="dl-acts"><button type="button" data-dl-share>📤 ${escapeHtml(TX('ui.deck2-share'))}</button><button type="button" class="dl-del" data-dl-del>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button></div>
+    <div class="dl-face">
+      <button type="button" class="dl-open" data-editdeck="${escapeAttr(d.id)}" aria-label="${escapeAttr((main ? TX('ui.ui4-main-deck') + ': ' : '') + TX('ui.deck2-edit') + ' ' + d.name)}">
+        <b class="dl-name">${escapeHtml(d.name)}</b>
+        <span class="dl-four" aria-hidden="true">${four}</span>
+        <span class="dl-meta">${total === DECK_SIZE ? `<span>🃏 ${total}/${DECK_SIZE}</span>` : `<em class="dl-short">🃏 ${total}/${DECK_SIZE}</em>`}<span title="${escapeAttr(TX('ui.deck2-rating'))}">⚔ ${mainDeckLevel(d.counts||{}, d.leaderId)}</span>${deckTypeEmojisHTML(d, deckSignature(d))}</span>
+        <span class="dl-lead">${leader ? '👑 ' + escapeHtml(leader.name) : '&nbsp;'}</span>
+      </button>
+      <button type="button" class="dl-star" data-dl-main aria-pressed="${main}" aria-label="${escapeAttr(star)}" title="${escapeAttr(star)}">${main ? '★' : '☆'}</button>
+      <button type="button" class="dl-more" data-dl-more aria-expanded="false" aria-label="${escapeAttr(TX('ui.deck2-more', {name: d.name}))}">⋯</button>
+    </div>
+  </div>`;
+}
+function armDeckDelete(btn, id, after, before){
+  const label = btn.innerHTML;
+  btn.addEventListener('click', ()=>{ if(myDecks.length <= 1){ showToast(TX('ui.ui51-deck-delete-only'), 'warn'); return; }
+    if(!btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.ui51-deck-delete-again'); setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.armed; btn.innerHTML = label; } }, 4000); return; }
+    const d = myDecks.find(x=> x.id === id), name = d ? d.name : ''; if(before) before();
+    if(deleteDeck(id)){ showToast(TX('ui.ui51-deck-deleted', {name}), 'ok'); after(); } });
+}
+function wireDeckRows(grid){
+  const open = (row, on)=>{ grid.querySelectorAll('.dl-row.is-open').forEach(r=>{ if(r !== row) open(r, false); }); row.classList.toggle('is-open', on); row.querySelector('[data-dl-more]').setAttribute('aria-expanded', on); };
+  grid.querySelectorAll('[data-deckrow]').forEach(row=>{
+    const id = row.dataset.deckrow, face = row.querySelector('.dl-face'), deck = ()=> myDecks.find(d=> d.id === id);
+    let x0 = null, y0 = 0, swiped = false;
+    face.addEventListener('pointerdown', e=>{ swiped = false; if(e.pointerType !== 'mouse'){ x0 = e.clientX; y0 = e.clientY; } });
+    face.addEventListener('pointermove', e=>{ if(x0 == null) return; const dx = e.clientX - x0; if(Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; swiped = true; x0 = null; open(row, dx < 0); });
+    ['pointerup', 'pointercancel'].forEach(t=> face.addEventListener(t, ()=>{ x0 = null; }));
+    face.addEventListener('click', e=>{ const more = e.target.closest('[data-dl-more]');
+      if(swiped){ swiped = false; return; }
+      if(more){ open(row, !row.classList.contains('is-open')); return; }
+      if(e.target.closest('[data-dl-main]')){ if(id !== mainDeckId){ setMainDeck(id); renderDeckSection(); } return; }
+      if(row.classList.contains('is-open')){ open(row, false); return; }
+      deckHeroView = false; deckEditingId = id; deckShowList = false; renderDeckSection(); });
+    row.addEventListener('keydown', e=>{ if(e.key === 'Escape' && row.classList.contains('is-open')){ open(row, false); row.querySelector('[data-dl-more]').focus(); } });
+    row.querySelector('[data-dl-share]').addEventListener('click', e=>{ const d = deck(); if(d) exportDeckCode(d, e.currentTarget); });
+    armDeckDelete(row.querySelector('[data-dl-del]'), id, ()=> renderDeckSection());
+  });
+}
 function renderDeckListTab(body){
-  body.innerHTML = `<div class="panel"><div class="dl-head"><h2>🃏 My Decks</h2>
-</div>
-      <p class="panel-sub">Your ★ main deck is the one you play with. Decks can hold any number of cards while you build; only a ${DECK_SIZE}-card deck can be played.</p>
-      <div class="deck-menu-grid ${deckListView==='medium'?'is-medium':''}" id="deckMenuGrid"></div>
+  body.innerHTML = `<div class="dl-page">
+      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2></div>
+      <div class="dl-list" id="deckMenuGrid"></div>
       <div class="deck-menu-bottom-actions">
         <button class="btn primary ${deckSlotFree() ? '' : 'is-slot-full'}" id="newDeckBtn" ${deckSlotFree() ? '' : 'aria-disabled="true"'}>${deckSlotFree() ? '➕' : '🔒'} New Deck</button>
         <button class="btn" id="importDeckCodeBtn">📥 Import Deck Code</button>
@@ -46284,15 +46438,12 @@ function renderDeckListTab(body){
     </div>`;
   wireDeckSlots(body, ()=> renderDeckSection());
   const grid = document.getElementById('deckMenuGrid');
-  if(deckListView==='medium'){
-    grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(d=> `<button type="button" class="dmp-btn ${d.id === mainDeckId ? 'is-main' : 'is-other'}" data-editdeck="${d.id}" aria-label="${escapeAttr((d.id === mainDeckId ? TX('ui.ui4-main-deck') + ': ' : '') + 'Edit ' + d.name)}">${deckMediumPreviewHTML(d)}</button>`).join('')
-      + neEmptySlotsHTML();
-    grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
-    grid.querySelectorAll('[data-editdeck]').forEach(b=> b.addEventListener('click', ()=>{ deckHeroView = false; deckEditingId = b.getAttribute('data-editdeck'); deckShowList = false; renderDeckSection(); }));
-    document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
-    document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
-    return;
-  }
+  grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(dlTileHTML).join('')
+    + neEmptySlotsHTML();
+  wireDeckRows(grid);
+  grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
+  document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
+  document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
 }
 function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwChoice({title, body, choices}){
@@ -46704,7 +46855,7 @@ function nav4Of(tab){
 }
 const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
 function nav4Title(tab){ const f = NAV4_TITLE[nav4Of(tab || currentTab)]; return f ? f() : ''; }
-function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; try{ playerStatsOpen = false; }catch(e){} exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
+function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
 function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && document.querySelector('[data-nav1shop="' + mode + '"]'); if(b){ b.click(); return; } shopMode = mode; shopSelected = null; switchTab('shop'); }; }
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
@@ -46775,7 +46926,7 @@ const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
   {k: 'home', ico: '🏠', label: ()=> _t('Home'), go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
-    go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return; ui14GoToMap(); }},
+    go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
   {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
   {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
@@ -50052,8 +50203,8 @@ function ui14SyncMapNav(tab){
 function ui14GoToMap(){
   if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;
   try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){}
-  if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return;
-  playSubTab = 'conquest'; try{ playerStatsOpen = false; }catch(e){} try{ conquestWorldView = false; }catch(e){}
+  if(currentTab === 'play' && playSubTab === 'conquest') return;
+  playSubTab = 'conquest'; try{ conquestWorldView = false; }catch(e){}
   if(currentTab !== 'play') switchTab('play'); else renderPlay();
 }
 document.getElementById('ui14MapNavBtn').addEventListener('click', ui14GoToMap);
@@ -50142,7 +50293,6 @@ try{ Feedback.wire(); }catch(e){}
 })();
 loadRaidBosses();
 function goHome(){
-  playerStatsOpen = false;
   playSubTab = 'conquest';
   switchTab('home');
 }
@@ -52305,7 +52455,7 @@ function checks(deck, pool, ctx){
 function suggest(deck, pool, ctx, skip){
   deck = deck || {}; const defs = ctx.defs, seen = skipSet(skip), S = strengthFn(ctx), ok = eligibleOf(ctx), t = tally(deck, ctx);
   const lead = ctx.leaderId && defs[ctx.leaderId], Tx = Tax(), share = d=> !!(lead && d && (Tx && Tx.shares ? Tx.shares(d, lead) : (d.archetypes || []).some(a=> (lead.archetypes || []).includes(a))));
-  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]));
+  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]) && (!ctx.only || id === ctx.only));
   if(!outs.length) return {none: true, reason: 'none-better', tried: 0};
   const wOf = id=> +defs[id].wait || 0, bOf = ctx.costBracket ? id=> ctx.costBracket(defs[id]) : ()=> 0, sOf = id=> S ? S(defs[id]) : 0;
   const maxWait = Math.max(...outs.map(wOf)), maxB = Math.max(...outs.map(bOf)), minS = Math.min(...outs.map(sOf));
