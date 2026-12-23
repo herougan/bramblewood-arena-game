@@ -34,7 +34,7 @@ const NEWHOME = { 'eagle-owl-quartermaster': 'm10', 'blue-ringed-octopus': 'm2' 
 const SPECIAL_OUT = { m10: ['eagle-owl-quartermaster'], m23: ['pack-mule'] };
 // card -> its source now (first-clear rewards move with the card or pass to a same-rarity card of the map; unplaced cards carry no fight)
 const SOURCE = {
-  'eagle-owl-quartermaster': { kind: 'map', id: 'm10', node: '11-2' }, 'blue-ringed-octopus': { kind: 'map', id: 'm2', node: '4-6' },
+  'eagle-owl-quartermaster': { kind: 'map', id: 'm10', node: '11-2' }, 'blue-ringed-octopus': { kind: 'map', id: 'm2', node: '4-4' },
   'saiga': { kind: 'map', id: 'm21', node: '21-6' }, 'voltwing-bat': { kind: 'map', id: 'msn', node: '30-5' }, 'pangolin-roller': { kind: 'map', id: 'mbc', node: '69-3' },
   'red-billed-chough': { kind: 'pack', tier: 7, map: 'muc' }, 'thunder-lizard': { kind: 'pack', tier: 6, map: 'mx' },
   'static-fennec': { kind: 'pack', tier: 8 }, 'naked-mole-rat-digger': { kind: 'pack', tier: 5 } };
@@ -81,6 +81,8 @@ if (swap(HEDGE.from, HEDGE.out, [HEDGE.in])) { if (!pools[HEDGE.to].cards.includ
 P._changes = (P._changes || []).concat(ch);
 for (const [id, src] of Object.entries(SOURCE)) if (JSON.stringify(by[id].source) !== JSON.stringify(src)) {
   by[id].creatorNote = ((by[id].creatorNote || '') + ` 2026-12-24 (MAPRM2): source ${JSON.stringify(by[id].source)} -> ${JSON.stringify(src)}.`).trim(); by[id].source = src; }
+// moved to an earlier map: 2% over the cap at Level 1 there, one Health off
+for (const id of ['blue-ringed-octopus', 'thunder-lizard']) if (!/MAPRM2\): refit/.test(by[id].creatorNote || '')) { const c = by[id]; c.creatorNote = ((c.creatorNote || '') + ` 2026-12-24 (MAPRM2): refit for its new, earlier map: ${c.attack}/${c.health} -> ${c.attack}/${c.health - 1}.`).trim(); c.health--; }
 for (const id of UNPLACED) if (!by[id].unattainable) { by[id].unattainable = true; by[id].creatorNote = ((by[id].creatorNote || '') + ' 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME).').trim(); }
 // picks: Yes = the list again on every map whose picks showed a To remove skill (the owner's window counts Yes, not the list)
 const picksTxt = read('canonical/map-picks.json'), K = JSON.parse(picksTxt), flagged = J('docs/balance/maprm2/to-remove.json').maps.filter(m => m.remove.length).map(m => m.id);

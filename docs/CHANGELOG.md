@@ -1,3 +1,7 @@
+## 2026-12-24 Package MAPRM2: no "To remove" skills left on the maps
+- **Players:** a card whose skill no map row takes leaves that map (list, CPU decks, first clear) for a same-rarity card, or loses / changes the skill (stats refit): 7 redesigned (Dhole Matriarch, Snow Petrel, Frostbitten Wolverine, Musk Ox Calf, Meerkat, Yeti Tracker, Stripeleg Okapi). Eagle-Owl Quartermaster moves to Map 46, Blue-ringed Octopus to Map 14, 13 cards are unplaced for now. Hedgehog Scout moves to Map 11; Hazel Coppice (Regenerate, new flavour line) takes its place on Map 1 and in The Thistle Baron. At Level 1 the redesigns use within 2 points of their old share of the budget; Hazel Coppice 94% -> 88%.
+- **Admin view:** Map cards picks match the lists again (To remove tiles 49 -> 0).
+- **Files:** `tools/maprm2_data_2026_12_24.js`, `docs/balance/maprm2/` (plan, apply.js for the arena_app.js half).
 ## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
 - **Players:** nothing changes.
 - **Code:** `bramblewood-cinematic.js` (FX8) rides at the end of the app script, not in the engine script (only the AV1CINE block in fights calls it, at run time). Engine 3,430,670 -> 3,380,048 bytes, app 8,500,762 -> 8,551,384, total unchanged. perf1205d's ceiling 3.5 -> 3.4 MB. (The other FX ideas files were already Lab only.)
