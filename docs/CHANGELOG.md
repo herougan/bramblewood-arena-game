@@ -1,3 +1,9 @@
+## 2026-12-23 Package TESTFIX1223: the smaller bars keep their tap sizes, deck swipe once a frame
+- Phones: the energy pill no longer starts 2 px above the screen; the avatar button is 40 px (36 px face, 44 px hit area); page-bar shortcuts are 44 px wide.
+- My Decks: the swipe is handled once a frame; the card being cut in Suggest fades instead of using a filter.
+- Texts: the Expedition's Venom Needle and Venom Gland are now Poison Needle and Poison Gland (12 packs).
+- Tests: ui1203 counts the live Diurnal pill and skips a strip with only the hidden Wet chip; uxd reads `.dl-page`; uiux1d sets the Tutorial II flag again after its reload. lagscan baseline rewritten for DOPA1 / CODEX2 findings (reviewed: one query per page turn, and a 400 ms poll only while a moment is queued).
+
 ## 2026-12-23 Package CODEX2 - Codex skills, brambles, maps, Hall of Fame
 - Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
 - Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.

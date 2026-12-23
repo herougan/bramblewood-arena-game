@@ -6169,7 +6169,6 @@
  "Briar Coil": "Espiral de zarza",
  "Spyglass": "Catalejo",
  "Glider Wings": "Alas planeadoras",
- "Venom Needle": "Aguja de veneno",
  "Saw Edge": "Filo de sierra",
  "Clockwork Heart": "Corazón de relojería",
  "Mirror Cloak": "Capa espejo",
@@ -6269,7 +6268,6 @@
  "Dewdrop Vial": "Frasco de rocío",
  "Hornbeam Club": "Garrote de carpe",
  "Prickly Bur": "Abrojo espinoso",
- "Venom Gland": "Glándula de veneno",
  "Sling": "Honda",
  "Iron Shell": "Concha de hierro",
  "Wax Seal": "Sello de cera",
@@ -6363,5 +6361,7 @@
  "Enhancers": "Potenciadores",
  "Skills you haven't met yet": "Habilidades aún no vistas",
  "You are here": "Estás aquí",
- "More Antiques are coming.": "Vienen más Antigüedades."
+ "More Antiques are coming.": "Vienen más Antigüedades.",
+ "Poison Needle": "Aguja de veneno",
+ "Poison Gland": "Glándula de veneno"
 }

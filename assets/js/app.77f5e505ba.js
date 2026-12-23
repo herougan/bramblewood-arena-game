@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'a5c9a4f17de2', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = 'b8da5bda9df4', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -46403,13 +46403,17 @@ function armDeckDelete(btn, id, after, before){
     if(deleteDeck(id)){ showToast(TX('ui.ui51-deck-deleted', {name}), 'ok'); after(); } });
 }
 function wireDeckRows(grid){
-  const open = (row, on)=>{ grid.querySelectorAll('.dl-row.is-open').forEach(r=>{ if(r !== row) open(r, false); }); row.classList.toggle('is-open', on); row.querySelector('[data-dl-more]').setAttribute('aria-expanded', on); };
+  let shown = null;
+  const set = (row, on)=>{ row.classList.toggle('is-open', on); row.dlMore.setAttribute('aria-expanded', on); };
+  const open = (row, on)=>{ if(shown && shown !== row) set(shown, false); set(row, on); shown = on ? row : null; };
   grid.querySelectorAll('[data-deckrow]').forEach(row=>{
     const id = row.dataset.deckrow, face = row.querySelector('.dl-face'), deck = ()=> myDecks.find(d=> d.id === id);
-    let x0 = null, y0 = 0, swiped = false;
-    face.addEventListener('pointerdown', e=>{ swiped = false; if(e.pointerType !== 'mouse'){ x0 = e.clientX; y0 = e.clientY; } });
-    face.addEventListener('pointermove', e=>{ if(x0 == null) return; const dx = e.clientX - x0; if(Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; swiped = true; x0 = null; open(row, dx < 0); });
-    ['pointerup', 'pointercancel'].forEach(t=> face.addEventListener(t, ()=>{ x0 = null; }));
+    row.dlMore = row.querySelector('[data-dl-more]');
+    let x0 = null, y0 = 0, x = 0, y = 0, raf = 0, swiped = false;
+    const swipe = ()=>{ cancelAnimationFrame(raf); raf = 0; const dx = x - x0; if(x0 == null || Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(y - y0)) return; swiped = true; x0 = null; open(row, dx < 0); };
+    face.addEventListener('pointerdown', e=>{ swiped = false; if(e.pointerType !== 'mouse'){ x = x0 = e.clientX; y = y0 = e.clientY; } });
+    face.addEventListener('pointermove', e=>{ if(x0 == null) return; x = e.clientX; y = e.clientY; if(!raf) raf = requestAnimationFrame(swipe); }, {passive: true});
+    ['pointerup', 'pointercancel'].forEach(t=> face.addEventListener(t, ()=>{ if(raf) swipe(); x0 = null; }));
     face.addEventListener('click', e=>{ const more = e.target.closest('[data-dl-more]');
       if(swiped){ swiped = false; return; }
       if(more){ open(row, !row.classList.contains('is-open')); return; }

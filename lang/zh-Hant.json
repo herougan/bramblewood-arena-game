@@ -6170,7 +6170,6 @@
  "Briar Coil": "荊棘線圈",
  "Spyglass": "望遠鏡",
  "Glider Wings": "滑翔翼",
- "Venom Needle": "毒針",
  "Saw Edge": "鋸齒刃",
  "Clockwork Heart": "發條之心",
  "Mirror Cloak": "鏡面斗篷",
@@ -6270,7 +6269,6 @@
  "Dewdrop Vial": "露珠瓶",
  "Hornbeam Club": "鵝耳櫪棒",
  "Prickly Bur": "刺果",
- "Venom Gland": "毒腺",
  "Sling": "投石索",
  "Iron Shell": "鐵殼",
  "Wax Seal": "蠟封",
@@ -6364,5 +6362,7 @@
  "Enhancers": "賦予者",
  "Skills you haven't met yet": "尚未遇到的技能",
  "You are here": "你在這裡",
- "More Antiques are coming.": "更多古董卡即將到來。"
+ "More Antiques are coming.": "更多古董卡即將到來。",
+ "Poison Needle": "毒針",
+ "Poison Gland": "毒腺"
 }

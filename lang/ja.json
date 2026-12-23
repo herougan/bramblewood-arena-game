@@ -6170,7 +6170,6 @@
  "Briar Coil": "いばらのコイル",
  "Spyglass": "望遠鏡",
  "Glider Wings": "グライダーの翼",
- "Venom Needle": "毒針",
  "Saw Edge": "ノコギリ刃",
  "Clockwork Heart": "ぜんまい仕掛けの心臓",
  "Mirror Cloak": "鏡のマント",
@@ -6270,7 +6269,6 @@
  "Dewdrop Vial": "露のしずく瓶",
  "Hornbeam Club": "シデの棍棒",
  "Prickly Bur": "トゲの実",
- "Venom Gland": "毒腺",
  "Sling": "スリング",
  "Iron Shell": "鉄の殻",
  "Wax Seal": "封蝋",
@@ -6364,5 +6362,7 @@
  "Enhancers": "付与カード",
  "Skills you haven't met yet": "まだ出会っていない技",
  "You are here": "現在地",
- "More Antiques are coming.": "アンティークは今後追加。"
+ "More Antiques are coming.": "アンティークは今後追加。",
+ "Poison Needle": "毒針",
+ "Poison Gland": "毒腺"
 }

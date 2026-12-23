@@ -6170,7 +6170,6 @@
  "Briar Coil": "Ikid ng Tinik",
  "Spyglass": "Teleskopyo",
  "Glider Wings": "Pakpak na Pang-glide",
- "Venom Needle": "Karayom ng Kamandag",
  "Saw Edge": "Talim na Lagari",
  "Clockwork Heart": "Pusong Makina",
  "Mirror Cloak": "Balabal na Salamin",
@@ -6270,7 +6269,6 @@
  "Dewdrop Vial": "Bote ng Hamog",
  "Hornbeam Club": "Pamalong Hornbeam",
  "Prickly Bur": "Matinik na Amorseko",
- "Venom Gland": "Glandula ng Kamandag",
  "Sling": "Tirador",
  "Iron Shell": "Bakal na Kabibe",
  "Wax Seal": "Selyong Waks",
@@ -6363,5 +6361,7 @@
  "Enhancers": "Mga pampalakas",
  "Skills you haven't met yet": "Mga kasanayang hindi mo pa nakikita",
  "You are here": "Nandito ka",
- "More Antiques are coming.": "May darating pang mga Antique."
+ "More Antiques are coming.": "May darating pang mga Antique.",
+ "Poison Needle": "Karayom ng Lason",
+ "Poison Gland": "Glandula ng Lason"
 }

@@ -6172,7 +6172,6 @@
  "Briar Coil": "가시 코일",
  "Spyglass": "망원경",
  "Glider Wings": "활공 날개",
- "Venom Needle": "독침",
  "Saw Edge": "톱날",
  "Clockwork Heart": "태엽 심장",
  "Mirror Cloak": "거울 망토",
@@ -6272,7 +6271,6 @@
  "Dewdrop Vial": "이슬방울 병",
  "Hornbeam Club": "서어나무 곤봉",
  "Prickly Bur": "가시 열매",
- "Venom Gland": "독샘",
  "Sling": "투석끈",
  "Iron Shell": "강철 껍데기",
  "Wax Seal": "밀랍 인장",
@@ -6365,5 +6363,7 @@
  "Enhancers": "부여 카드",
  "Skills you haven't met yet": "아직 못 만난 스킬",
  "You are here": "현재 위치",
- "More Antiques are coming.": "더 많은 앤티크가 곧 옵니다."
+ "More Antiques are coming.": "더 많은 앤티크가 곧 옵니다.",
+ "Poison Needle": "독침",
+ "Poison Gland": "독샘"
 }

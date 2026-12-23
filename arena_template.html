@@ -15094,7 +15094,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .deck-swap{display:flex; flex-direction:column; align-items:center; gap:10px;}
 .ds2-pair{display:flex; align-items:center; justify-content:center; gap:8px; width:100%;}
 .ds2-card{margin:0; flex:0 1 160px; min-width:0; text-align:center; font-weight:800;} .ds2-card .card-tile{width:100% !important; height:auto !important; aspect-ratio:4/5; margin:4px 0 0;}
-.ds2-card.is-out .card-tile{filter:saturate(.6);}
+.ds2-card.is-out .card-tile{opacity:.75;} /* 2026-12-23 (TESTFIX1223): no per-card filter */
 .ds2-arrow{font-size:24px;} .ds2-why{margin:14px 0 0; text-align:center; font-weight:700;} .ds2-acts{display:flex; gap:10px;}
 /* #13: an open deck slot is an empty leather deck case, the size of a deck preview */
 .dmp-btn.ne-slot{position:relative; height:150px; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; color:#f6e3c4;
@@ -16629,10 +16629,10 @@ html[data-layout="A"] #appWrap .play-subtabs .tab-btn, html[data-layout="A"] #ap
 html[data-layout="A"] .topbar .energy-pill, html[data-layout="A"] #nav3Coins{font-size:12px;}
 html[data-layout="A"] #nav3Coins{height:30px;}
 html[data-layout="A"] .topbar .energy-pill{height:30px !important;}
-html[data-layout="A"] #nav3Avatar{position:relative; width:36px; height:36px; min-width:36px;}
-html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-5px;} /* 2026-12-23: a 36 px face, a 44 px target */
+html[data-layout="A"] #nav3Avatar{position:relative; margin:0; width:40px; height:40px; min-width:40px; border:2px solid transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--surface-border);}
+html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4px;} /* 2026-12-23 (TESTFIX1223): a 36 px face in a 40 px button, a 44 px target */
 @media (max-width:640px), (pointer:coarse){ /* the energy pill is drawn 32 px tall and taps at 44 */
-  html[data-layout="A"] .topbar .energy-pill{height:44px !important; margin:-2px 2px; border:6px solid transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--surface-border);}
+  html[data-layout="A"] .topbar .energy-pill{height:44px !important; margin:0 2px -4px; border:solid transparent; border-width:4px 6px 8px; /* 2026-12-23 (TESTFIX1223): grows downward; margin -2px put its top off the screen */ background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--surface-border);}
 }
 @media (min-width:768px){
   html[data-layout="A"]{--n3-rail:92px;}
@@ -16784,7 +16784,7 @@ html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:cal
 @media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
 /* Tier 2 (UIFILTER1-1 rule 5): icons, the active one labelled; the full name stays in aria-label and title */
 html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc:not(.is-here) b{display:none;}
-html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc{min-width:40px; justify-content:center;}
+html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc{min-width:44px; justify-content:center;}
 /* A and C in fights: the HUD's quick actions move to one bottom bar (the real buttons stay, hidden, and get clicked) */
 html[data-layout="B"] #appWrap.in-match .top-row-controls > .btn, html[data-layout="B"] #appWrap.in-match .top-row-controls .settings-btn{min-width:40px; height:40px;}
 html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-end; gap:6px;}

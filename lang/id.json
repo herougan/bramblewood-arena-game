@@ -6171,7 +6171,6 @@
  "Briar Coil": "Gulungan Duri",
  "Spyglass": "Teropong",
  "Glider Wings": "Sayap Layang",
- "Venom Needle": "Jarum Bisa",
  "Saw Edge": "Mata Gergaji",
  "Clockwork Heart": "Jantung Mekanis",
  "Mirror Cloak": "Jubah Cermin",
@@ -6271,7 +6270,6 @@
  "Dewdrop Vial": "Botol Embun",
  "Hornbeam Club": "Gada Hornbeam",
  "Prickly Bur": "Duri Lekat",
- "Venom Gland": "Kelenjar Bisa",
  "Sling": "Ketapel",
  "Iron Shell": "Cangkang Besi",
  "Wax Seal": "Segel Lilin",
@@ -6364,5 +6362,7 @@
  "Enhancers": "Penguat",
  "Skills you haven't met yet": "Skill yang belum kamu temui",
  "You are here": "Kamu di sini",
- "More Antiques are coming.": "Antik lainnya segera hadir."
+ "More Antiques are coming.": "Antik lainnya segera hadir.",
+ "Poison Needle": "Jarum Racun",
+ "Poison Gland": "Kelenjar Racun"
 }
