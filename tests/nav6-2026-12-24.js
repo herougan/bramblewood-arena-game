@@ -98,6 +98,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map');
       await pg.click('#cqMapPill'); await pg.waitForTimeout(200); await pg.click('.cq-map-menu .cq-row[data-mapid="mc"]'); await pg.waitForTimeout(1500);
       ok(await pg.evaluate(()=> conquestSelectedMap === 'mc' && !!document.getElementById('cqMapNote')), tag + 'a row opens its map, which shows its own description');
+      // a first visit (the description open): the canvas starts under it, not under the pill
+      await pg.evaluate(()=>{ localStorage.removeItem(MAP_HEAD_SEEN_KEY); cqNoteFolded = null; }); await go("switchTab('home')"); await go("showMap('mtg', 1)", 2000);
+      ok(await pg.evaluate(()=> document.getElementById('conquestCanvas').getBoundingClientRect().top >= (innerWidth < 900 ? document.getElementById('cqMapNote').getBoundingClientRect().bottom - 1 : 0)), tag + 'the trail starts under the description on a phone');
       // 6: every trail map, all stops on show: one screen, no two stops on each other, the authored links
       const ids = await pg.evaluate(()=> mainConquestMaps().filter(m=> mapTrailOn(m) && m.nodes.length).map(m=> m.id));
       const bad = [], links = [], scroll = [];
@@ -105,12 +108,13 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         const r = await pg.evaluate(async (id)=>{ await showMap(id, 99); document.querySelectorAll('.ds2-overlay').forEach(e=> e.remove()); const m = CONQUEST_MAPS.find(x=> x.id === id), main = document.getElementById('conquestMain'), note = document.getElementById('cqMapNote'); if(note){ note.click(); await new Promise(r=> setTimeout(r, 500)); }
           const stops = [...main.querySelectorAll('#conquestCanvas .map-node')].filter(e=> e.getClientRects().length).map(e=> [e.dataset.lkey, e.getBoundingClientRect()]), boss = document.querySelector('#mapBoss .mb-face'), dk = document.getElementById('mapDock'), d = dk && dk.getBoundingClientRect();
           if(boss) stops.push(['boss', boss.getBoundingClientRect()]);
+          main.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{ if(e.getClientRects().length) stops.push([e.dataset.lkey || e.className.split(' ')[1], e.getBoundingClientRect()]); });
           const over = []; stops.forEach(([k, a], i)=>{ stops.slice(i + 1).forEach(([k2, c])=>{ if(a.left < c.right - 6 && a.right > c.left + 6 && a.top < c.bottom - 6 && a.bottom > c.top + 6) over.push(k + '/' + k2); });
             if(d && a.left < d.right && a.right > d.left && a.bottom > d.top + 4) over.push(k + ' under the sheet'); });
           const shown = new Set([...main.querySelectorAll('.map-trail-svg [data-a]')].map(e=> e.dataset.a + '>' + e.dataset.b)), prog = loadConquestProgress(), want = [];
           m.nodes.forEach((n, i)=>{ if(n.ambush || !isNodeVisible(m, n, i, prog) && n !== mapBossNode(m)) return; (Array.isArray(n.requires) ? n.requires : i > 0 ? [m.nodes[i-1].key] : []).forEach(k=>{ const j = m.nodes.findIndex(x=> x.key === k); if(j >= 0 && !m.nodes[j].ambush && isNodeVisible(m, m.nodes[j], j, prog)) want.push(k + '>' + n.key); }); });
           return {over, missing: want.filter(x=> !shown.has(x)), hint: /Scroll for the trail/.test(main.textContent), scroll: main.scrollHeight - main.clientHeight, side: main.scrollWidth - main.clientWidth, seam: getComputedStyle(document.getElementById('conquestLayout')).backgroundImage.split('url(').length - 1,
-            boss: boss ? (()=>{ const f = boss.getBoundingClientRect(), c = document.getElementById('conquestCanvas').getBoundingClientRect(), top = Math.min(...stops.filter(s=> s[0] !== 'boss').map(s=> s[1].top)); return {dx: Math.abs((f.left + f.width / 2) - (c.left + c.width / 2)), above: top >= f.bottom - 6, y: f.top}; })() : null}; }, id);
+            boss: boss ? (()=>{ const f = boss.getBoundingClientRect(), c = document.getElementById('conquestCanvas').getBoundingClientRect(), top = Math.min(...[...main.querySelectorAll('#conquestCanvas .map-node')].filter(e=> e.getClientRects().length).map(e=> e.getBoundingClientRect().top)); return {dx: Math.abs((f.left + f.width / 2) - (c.left + c.width / 2)), above: top >= f.bottom - 6, y: f.top}; })() : null}; }, id);
         if(r.over.length) bad.push(id + ': ' + r.over.join(' '));
         if(r.missing.length) links.push(id + ': ' + r.missing.join(' '));
         if(r.scroll > 2) scroll.push(id + ' ' + r.scroll);

@@ -30,17 +30,19 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       const g = await pg.evaluate(()=>{ const nf = homeNextFight(), v = document.getElementById('view-home'), prim = [...v.querySelectorAll('.btn.primary, button.primary')].filter(e=> e.getClientRects().length);
         const nxt = document.querySelector('.hv2-stop.is-next b'), bar = document.getElementById('nav3Tabs');
         return {prim: prim.map(e=> e.id), next: nxt && nxt.textContent, want: nf && nf.node.name, cards: document.querySelectorAll('.hv2-card').length, nav: !!bar.getClientRects().length, iw: innerWidth, sw: document.documentElement.scrollWidth, tiles: document.querySelectorAll('.home-grid, .home-notes').length}; });
-      ok(g.prim.length === 1 && g.prim[0] === 'homeFightBtn', `${w}: Fight is the one gold control (${g.prim})`);
-      ok(g.next && g.next === g.want, `${w}: the ribbon's lit stop is the next fight (${g.next} / ${g.want})`);
-      ok(g.cards === 3, `${w}: three enemy cards (${g.cards})`);
+      // 2026-12-24 (NAV6): the boxes are the buttons: no gold button, ribbon or cards; Exploration names the next stop (B / C keep the board, below)
+      ok(!g.prim.length && !g.cards, `${w}: no button or enemy card inside the menu (${g.prim})`);
+      ok(await pg.evaluate(()=> document.getElementById('homeExploreBtn').textContent.includes(homeNextFight().node.name)), `${w}: Exploration names the next stop`);
       ok(g.tiles === 0, `${w}: the old tiles and notes are gone`);
       ok(g.sw <= g.iw, `${w}: no sideways scroll`);
       ok(!g.nav, `${w}: no nav bar on the main menu`);
       ok(await pg.evaluate(()=> document.querySelectorAll('.n5-go').length === 8 && [...document.querySelectorAll('.n5-go')].every(e=> e.textContent.trim().length > 2)), `${w}: the 8 places, each named`);
       if(w === 390){
-        // the Fight button starts the next fight
-        const call = await pg.evaluate(()=>{ let a = null; window.startConquestMatch = (...x)=>{ a = x; }; document.getElementById('homeFightBtn').click(); return a && a.slice(0, 2); });
-        ok(call && call[0] && call[1], 'Fight calls startConquestMatch with the next stop ' + call);
+        // 2026-12-24 (NAV6): Exploration opens the road at the next stop's map
+        await pg.evaluate(()=> document.getElementById('homeExploreBtn').click()); await pg.waitForTimeout(700);
+        const at = await pg.evaluate(()=> [currentTab, playSubTab, conquestSelectedMap, homeNextFight().map.id]);
+        ok(at[0] === 'play' && at[1] === 'conquest' && (at[2] === at[3] || (at[3] === 'm1' && at[2] === 'mtut') /* before Tutorial II the Outskirts is the Tutorial map */), 'Exploration opens the next stop\'s map ' + at);
+        await pg.evaluate(()=>{ switchTab('home'); renderHome(); }); await pg.waitForTimeout(300);
         // each chip opens its place
         ok(await pg.evaluate(()=> !!document.getElementById('homeChipEgg') && !!document.getElementById('homeChipRaid')), 'chips: raid and egg show');
         await pg.evaluate(()=>{ document.getElementById('homeChipRaid').click(); }); await pg.waitForTimeout(400);
@@ -74,12 +76,12 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       const r = await pg.evaluate(()=>{ const main = mainConquestMaps(), m23 = main[23], done = [];
         main.slice(0, 23).forEach(m=> m.nodes.forEach(n=> done.push(conquestNodeId(m.id, n.key)))); m23.nodes.filter(n=> n.kind !== 'tutorial').slice(0, 4).forEach(n=> done.push(conquestNodeId(m23.id, n.key)));
         const p = loadConquestProgress(); p.completed = [...new Set((p.completed || []).concat(done))]; saveConquestProgress(p); renderHome();
-        const nf = homeNextFight(), want = m23.nodes.filter(n=> n.kind !== 'tutorial')[4]; return {map: nf && nf.map.id, want: m23.id, main: !!nf && main.includes(nf.map), node: nf && nf.node.key, wantNode: want && want.key, lit: (document.querySelector('.hv2-stop.is-next b') || {}).textContent, name: want && want.name}; });
+        const nf = homeNextFight(), want = m23.nodes.filter(n=> n.kind !== 'tutorial')[4]; return {map: nf && nf.map.id, want: m23.id, main: !!nf && main.includes(nf.map), node: nf && nf.node.key, wantNode: want && want.key, lit: document.getElementById('homeExploreBtn').textContent, name: want && want.name}; });
       ok(r.map === r.want && r.main && r.node === r.wantNode, 'late road: the next stop is Map 23\'s 5th fight, a main-road map ' + JSON.stringify(r));
-      ok(r.lit === r.name, 'late road: the ribbon lights it (' + r.lit + ')');
+      ok(r.lit.includes(r.name), 'late road: Exploration names it (' + r.lit + ')');
       await pg.close(); }
     // hidden enemy cards: three face-down backs, never a padlock while Fight is open
-    { const pg = await open(390); const r = await pg.evaluate(()=>{ window.conquestDeckRevealed = ()=> false; renderHome(); return {backs: document.querySelectorAll('.hv2-back').length, lock: /🔒/.test(document.querySelector('.hv2-sheet').textContent), fight: !!document.getElementById('homeFightBtn')}; });
+    { const pg = await open(390); const r = await pg.evaluate(()=>{ window.conquestDeckRevealed = ()=> false; nav3SetLayout('C'); renderHome(); /* NAV6: the board is B / C's */ return {backs: document.querySelectorAll('.hv2-back').length, lock: /🔒/.test(document.querySelector('.hv2-sheet').textContent), fight: !!document.getElementById('homeFightBtn')}; });
       ok(r.backs === 3 && !r.lock && r.fight, 'hidden enemies: three card backs, no padlock, Fight shown ' + JSON.stringify(r)); await pg.close(); }
     // layouts B and C on a phone: the tray's ... is the way into More; a paused fight keeps a plain Continue, no sheet over it
     for(const lay of ['B', 'C']){ const pg = await open(390);
