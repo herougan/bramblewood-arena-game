@@ -9,6 +9,8 @@
 //   quarter or does not fall; no more repeated animals (cards of one family) than the deck had. A card off the fight's pool leaves first
 //   (22-6's Sulfur Vent Crab, 17-6 / 17-7's Common Eider: REWARDS4160 made them other fights' exclusives).
 //   gen   --base <rows.jsonl> --out <variants.json> [--picks picks.json] [--fights code,code] [--margin 2] [--shield]
+//         [--grow [--top 6] [--model rows]] [--hp] [--need id]   (ROAD4160-D: decks grown toward 20 cards, ROADFIX8-1 a; Health back to the
+//         bramble's own; only decks holding card id)
 //   run   --variants <json> --games G --seed S --shard i --of n --workers k --out f      (gauntlet.yml's CLI; --seed a number, e.g. 7300)
 //   sum   rows.jsonl [more]                                                               per fight: its start and the closest trials
 //   pick  --base <rows.jsonl> --rows a.jsonl[,b] --out picks.json [--picks prev.json]     per fight the trial closest to target, kept if it closes
@@ -57,8 +59,12 @@ function rules() {
 // gives the map one fight more, with the reason, as SKIR3 did for Maps 0-20 fights that could not reach their band inside the line).
 const SLACK = argv.includes('--slack');
 const overLine = b => { const x = /^(\S+) in (\d+) of the map's fights \(at most (\d+)\)$/.exec(b); return x && SLACK && +x[2] === +x[3] + 1 ? x[1] : null; };
+// 2026-12-23 (ROAD4160-D): --grow lets a deck grow toward 20 cards (ROADFIX8-1 a, owner 12-01: too-easy small decks), so "N cards, not S" is no
+// break when S < N <= 20 (the copy caps, K14 and the 5-6 / 5-7 different cards still hold)
+const GROW = argv.includes('--grow'), GROW_MAX = 20;
+const grownOk = b => { const x = GROW && /^(\d+) cards, not (\d+)$/.exec(b); return !!x && +x[1] > +x[2] && +x[1] <= GROW_MAX; };
 function legal(mapId, key, d, decks, from, kind) {
-  const r = rules(), slack = new Set(), fresh = (k, dk, before) => { const was = new Set(r.S.breaks(mapId, k, before[k], before)); return r.S.breaks(mapId, k, dk[k], dk).filter(x => !was.has(x)); };
+  const r = rules(), slack = new Set(), fresh = (k, dk, before) => { const was = new Set(r.S.breaks(mapId, k, before[k], before)); return r.S.breaks(mapId, k, dk[k], dk).filter(x => !was.has(x) && !grownOk(x)); };
   for (const b of fresh(key, decks, from)) { const id = overLine(b); if (!id) return { bad: b }; slack.add(id); }
   const m = r.G.CONQUEST_MAPS.find(x => x.id === mapId);
   for (const n of r.L.fightsOf(m)) { if (n.key === key) continue; for (const b of fresh(n.key, decks, from)) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); } }
@@ -137,6 +143,27 @@ function modelled(F, s, b, win, from) {
     if (!front.length) break; }
   return out;
 }
+// 2026-12-23 (ROAD4160-D) --grow [--top 6]: the fight's deck, or it less one card (not a kept one), grown by copies of pool cards to every size
+// S+1..20 (copy caps, K14's carried cap and the different-card range pruned here, the rest by legal()); per size the --top decks the map's card
+// values (--model, else none: every size's first decks) put closest to the target
+function grown(F, s, b, win, ok) {
+  const S0 = size(s), out = [], seen = new Set(), dir = win > b.target ? 1 : -1, top = +arg('top', 6);
+  const V = MODEL ? (modelValues()[b.map] || {}) : {}, pred = d => Object.entries(d).reduce((t, [id, c]) => t + c * (V[id] || 0), 0);
+  const capOf = (id, have) => F.U && !F.U.has(id) && !F.L0.includes(id) ? Math.max(have, F.carriedMax) : F.cap(id);
+  const bases = [s].concat(Object.keys(s).filter(x => !F.keep.has(x)).map(x => { const d = Object.assign({}, s); delete d[x]; return d; }));
+  const bySize = {};
+  for (const b0 of bases) { const rec = (i, d) => { const t = size(d); if (t > GROW_MAX || Object.keys(d).length > F.dMax) return;
+      if (t > S0) { const k = keyOf(d); if (!seen.has(k)) { seen.add(k); (bySize[t] = bySize[t] || []).push(d); } }
+      if (i >= F.pool.length) return; const id = F.pool[i], have = d[id] || 0, room = capOf(id, have) - have;
+      for (let k = 0; k <= room && t + k <= GROW_MAX; k++) { const dd = Object.assign({}, d); if (have + k) dd[id] = have + k; rec(i + 1, dd); } };
+    rec(0, Object.assign({}, b0)); }
+  const tell = d => { const parts = []; new Set(Object.keys(d).concat(Object.keys(s))).forEach(id => { const v = (d[id] || 0) - (s[id] || 0); if (v) parts.push(`${id} ${v > 0 ? '+' : ''}${v}`); }); return `grow ${S0} -> ${size(d)}: ${parts.join(', ')}`; };
+  Object.keys(bySize).forEach(t => { let got = 0; for (const d of bySize[t].sort((a, c) => dir * (pred(a) - pred(c)))) { if (got >= top) break; const lg = ok(d); if (lg.bad) continue; got++; out.push({ d, why: tell(d), lg }); } });
+  return out;
+}
+// --hp: a too-easy fight whose hqHp cuts its bramble's Health gets that Health back (the hqHp that plays its own Health, as skirmish_pass --hpup)
+const HP = argv.includes('--hp'), NEED = arg('need', null); // --need <card id>: only trial decks that hold that card (ROAD4160-D: Trickster Fox's Scurry debut)
+const ownHq = (G, n, mapId) => { const bare = Object.assign({}, n); delete bare.hqHp; delete bare.shieldOverride; G.NODE_MAP_HINT.set(bare, mapId); return Math.round(G.skirmishCastle(bare).hp / G.BRAMBLE_SCALE); };
 function cmdGen() {
   const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { if (x.curve && Math.max(x.mapNo, x.unlock || 0) >= 41 && Math.max(x.mapNo, x.unlock || 0) <= 49) base[fk(x.map, x.key)] = x; });
   const picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, margin = +arg('margin', 2);
@@ -149,13 +176,19 @@ function cmdGen() {
     const common = { map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: win };
     vars.push(Object.assign({ id: b.code + '~0', why: 'start', deck: s, shieldOverride: sh, hqHp: hq }, common));
     let i = 0, ok = 0; const seen = new Set([keyOf(s)]), why = {};
-    for (const mv of (MODEL ? modelled(F, s, b, win, from) : !COMPOSE ? moves(F, s) : FULL.includes(b.code) ? moves(F, s).concat(composed(k, s, b, win)) : composed(k, s, b, win))) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
-      const lg = mv.pre ? { bad: null, slack: [] } : legal(b.map, b.key, mv.d, Object.assign({}, from, { [b.key]: mv.d }), from, F.kind), bad = lg.bad; if (bad) { const w = bad.replace(/[0-9]+/g, '#').slice(0, 50); why[w] = (why[w] || 0) + 1; continue; }
-      ok++; vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: mv.why + (lg.slack.length ? ' (slack: ' + lg.slack.join(', ') + ')' : ''), deck: mv.d, shieldOverride: sh, hqHp: hq }, common)); }
+    const shown = []; // 2026-12-23 (ROAD4160-D): the legal grown decks in order, for the Shield / Health trials on top of the first few
+    for (const mv of (GROW ? grown(F, s, b, win, d => NEED && !d[NEED] ? { bad: 'no ' + NEED } : legal(b.map, b.key, d, Object.assign({}, from, { [b.key]: d }), from, F.kind)) : MODEL ? modelled(F, s, b, win, from) : !COMPOSE ? moves(F, s) : FULL.includes(b.code) ? moves(F, s).concat(composed(k, s, b, win)) : composed(k, s, b, win))) { const kk = keyOf(mv.d); if (seen.has(kk) || (NEED && !mv.d[NEED])) continue; seen.add(kk);
+      const lg = mv.lg || (mv.pre ? { bad: null, slack: [] } : legal(b.map, b.key, mv.d, Object.assign({}, from, { [b.key]: mv.d }), from, F.kind)), bad = lg.bad; if (bad) { const w = bad.replace(/[0-9]+/g, '#').slice(0, 50); why[w] = (why[w] || 0) + 1; continue; }
+      ok++; const why1 = mv.why + (lg.slack.length ? ' (slack: ' + lg.slack.join(', ') + ')' : ''); shown.push({ d: mv.d, why: why1 }); vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: why1, deck: mv.d, shieldOverride: sh, hqHp: hq }, common)); }
+    // --hp: Health back on the deck and on the first 3 grown decks (by size, largest first)
+    const own = ownHq(G, n, b.map), cut = easy && HP && Number(n.hqHp) > 0 && Number(n.hqHp) < own;
+    if (cut) [{ d: s, why: 'start' }].concat(shown.slice().sort((a, c) => size(c.d) - size(a.d)).slice(0, 3)).forEach(x => vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: (x.why === 'start' ? '' : x.why + '; ') + `Health back: hqHp ${n.hqHp} -> ${own}`, deck: x.d, shieldOverride: sh, hqHp: own }, common)));
     // Shield (the item's lever): a too-easy fight's Shield up to 1.5x / 2x its rule, or back to the rule from under it (2026-12-23 review: no Health
     // clear trial, since skirmish_pass apply reads hqHp null as "leave Health alone", the way curve writes it)
     if (argv.includes('--shield') && easy) { const nn = trialNode(n, { deck: s, shieldOverride: sh, hqHp: hq }); G.NODE_MAP_HINT.set(nn, b.map); const rule = G.ruleShieldOf(nn), now = nn.shieldOverride != null ? Number(nn.shieldOverride) : rule;
-      [rule, Math.round(rule * 1.5), rule * 2].filter(x => x > now).forEach(x => vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: `Shield ${now} -> ${x} (rule ${rule})`, deck: s, shieldOverride: x, hqHp: hq }, common)));
+      // 2026-12-23 (ROAD4160-D): with --grow, also on the best grown deck of each of the two largest sizes (and with --hp, at the bramble's own Health)
+      const big = GROW ? [...new Set(shown.map(x => size(x.d)))].sort((a, c) => c - a).slice(0, 2).map(t => shown.find(x => size(x.d) === t)) : [];
+      [{ d: s, why: '' }].concat(big).forEach(x => [rule, Math.round(rule * 1.5), rule * 2].filter(v => v > now).forEach(v => vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: (x.why ? x.why + '; ' : '') + `Shield ${now} -> ${v} (rule ${rule})` + (cut ? `; Health back: hqHp ${n.hqHp} -> ${own}` : ''), deck: x.d, shieldOverride: v, hqHp: cut ? own : hq }, common))));
     }
     tally.push(`${b.code.padEnd(7)} ${easy ? 'easy' : 'hard'} win ${win} t ${b.target}: ${ok} legal moves${Object.keys(why).length ? ' (out: ' + Object.entries(why).sort((a, c) => c[1] - a[1]).slice(0, 3).map(([w, c]) => c + ' ' + w).join('; ') + ')' : ''}`);
   }
@@ -214,7 +247,7 @@ function cmdPick() {
 function legalSet(mapId, decks, orig) {
   const r = rules(), m = r.G.CONQUEST_MAPS.find(x => x.id === mapId), slack = new Set();
   for (const n of r.L.fightsOf(m)) { const was = new Set(r.S.breaks(mapId, n.key, orig[n.key], orig));
-    for (const b of r.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !was.has(x))) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); }
+    for (const b of r.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !was.has(x) && !grownOk(x))) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); }
     if (keyOf(decks[n.key]) !== keyOf(orig[n.key])) { if ((n.kind || 'skirmish') === 'skirmish' && r.share(decks[n.key]) < 0.25 && r.share(decks[n.key]) < r.share(orig[n.key]) - 1e-9) return { bad: n.key + ': Rare share' }; if (r.repeats(decks[n.key]) > r.repeats(orig[n.key])) return { bad: n.key + ': repeated animal' }; } }
   if (!r.spreadOk(mapId, orig, decks)) return { bad: 'SKSPREAD2' };
   return { bad: null, slack: [...slack] };
