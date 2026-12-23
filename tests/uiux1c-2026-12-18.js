@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// 2026-12-23 (NAV5): layout A's Home is the main menu: the tray became .n5-dest and Home has no nav bar (B / C keep the v2 board below).
 // 2026-12-18 (package UIUX1-C): Home v2: Fight is the one gold control; the ribbon shows the next stop; each chip opens its place; nothing sits under the bar at 390 and 1366; the More sheet lists the 7.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -27,17 +28,15 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     for(const w of [390, 1366]){
       const pg = await open(w);
       const g = await pg.evaluate(()=>{ const nf = homeNextFight(), v = document.getElementById('view-home'), prim = [...v.querySelectorAll('.btn.primary, button.primary')].filter(e=> e.getClientRects().length);
-        const nxt = document.querySelector('.hv2-stop.is-next b'), bar = document.getElementById('nav3Tabs'), tray = document.querySelector('.hv2-tray').getBoundingClientRect(), br = bar.getBoundingClientRect();
-        window.scrollTo(0, 1e5); const tray2 = document.querySelector('.hv2-tray').getBoundingClientRect(), hv = document.querySelector('.hv2').getBoundingClientRect();
-        return {prim: prim.map(e=> e.id), next: nxt && nxt.textContent, want: nf && nf.node.name, cards: document.querySelectorAll('.hv2-card').length, trayBottom: tray2.bottom, barTop: br.top, barW: br.width, barLeft: br.left, hvLeft: hv.left, hvRight: hv.right, iw: innerWidth, sw: document.documentElement.scrollWidth, tiles: document.querySelectorAll('.home-grid, .home-notes').length}; });
+        const nxt = document.querySelector('.hv2-stop.is-next b'), bar = document.getElementById('nav3Tabs'), 
+        return {prim: prim.map(e=> e.id), next: nxt && nxt.textContent, want: nf && nf.node.name, cards: document.querySelectorAll('.hv2-card').length, nav: !!bar.getClientRects().length, iw: innerWidth, sw: document.documentElement.scrollWidth, tiles: document.querySelectorAll('.home-grid, .home-notes').length}; });
       ok(g.prim.length === 1 && g.prim[0] === 'homeFightBtn', `${w}: Fight is the one gold control (${g.prim})`);
       ok(g.next && g.next === g.want, `${w}: the ribbon's lit stop is the next fight (${g.next} / ${g.want})`);
       ok(g.cards === 3, `${w}: three enemy cards (${g.cards})`);
       ok(g.tiles === 0, `${w}: the old tiles and notes are gone`);
       ok(g.sw <= g.iw, `${w}: no sideways scroll`);
-      if(w < 768) ok(g.trayBottom <= g.barTop + 1, `${w}: the tray ends above the bar (${g.trayBottom} / ${g.barTop})`);
-      else ok(g.hvLeft >= g.barW - 1, `${w}: the board starts right of the rail`);
-      ok(await pg.evaluate(()=> document.querySelectorAll('.hv2-place').length >= 3 && [...document.querySelectorAll('.hv2-place')].every(e=> e.getAttribute('aria-label'))), `${w}: the tray has painted places, each with an aria-label`);
+      ok(!g.nav, `${w}: no nav bar on the main menu`);
+      ok(await pg.evaluate(()=> document.querySelectorAll('.n5-go').length === 8 && [...document.querySelectorAll('.n5-go')].every(e=> e.textContent.trim().length > 2)), `${w}: the 8 places, each named`);
       if(w === 390){
         // the Fight button starts the next fight
         const call = await pg.evaluate(()=>{ let a = null; window.startConquestMatch = (...x)=>{ a = x; }; document.getElementById('homeFightBtn').click(); return a && a.slice(0, 2); });
@@ -69,7 +68,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     // a fresh profile with the tutorial not done keeps the lock line
     { const pg = await b.newPage({viewport: {width: 390, height: 844}}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript("sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','low');"); await pg.goto(`http://127.0.0.1:${port}/`);
       await pg.waitForFunction(()=> typeof renderHome === 'function', null, {timeout: 120000}); await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; switchTab('home'); renderHome(); });
-      ok(await pg.evaluate(()=> !!document.querySelector('.home-tutorial-lock') && !document.querySelector('.hv2')), 'tutorial not done: the lock line shows and the board does not'); await pg.close(); }
+      ok(await pg.evaluate(()=> !!document.querySelector('.home-tutorial-lock') && !document.querySelector('.hv2-cards')), 'tutorial not done: the lock line shows and the board does not'); await pg.close(); }
     // a late-road save (Map 23 cleared through its 4th fight): the next stop is the road's next main fight, not a side map or a dungeon
     { const pg = await open(390);
       const r = await pg.evaluate(()=>{ const main = mainConquestMaps(), m23 = main[23], done = [];

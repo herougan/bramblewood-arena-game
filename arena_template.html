@@ -16855,6 +16855,12 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
   .n5-dest{grid-template-columns:repeat(8, minmax(0, 1fr));}
   .n5-go{min-height:96px;} .n5-go span{font-size:34px;}
 }
+@media (max-width:767px){ /* the whole menu on one phone screen: the title is for screen readers, the flavour line waits on the map, Ascend is a slim row */
+  #view-home .home-menu.is-hv2.is-n5{margin-top:0;} #view-home .home-menu.is-n5 .home-menu-title{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+  .n5-menu{gap:8px;} .n5-explore .hv2-ribbon{height:108px;} .n5-h{font-size:22px;} .n5-explore .hv2-flavor{display:none;} .n5-explore .hv2-sheet{padding:8px;}
+  .n5-ascend{min-height:72px; flex-direction:row; flex-wrap:nowrap; justify-content:flex-start; align-items:center; align-content:center; column-gap:10px; box-shadow:inset 0 0 0 100px rgba(0,0,0,.45);} .n5-cta{margin:0 0 0 auto;}
+  .n5-go{min-height:64px;} .n5-go span{font-size:24px;}
+}
 /* NAV5:END */
 /* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
 .uxd-info{margin:4px 0 8px;} .uxd-info > summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; min-height:40px; font-weight:700; color:var(--ink);} .uxd-info > summary::-webkit-details-marker{display:none;}

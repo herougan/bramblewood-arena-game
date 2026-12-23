@@ -70,7 +70,8 @@ async function browser(){
       ok(acts.length === 1 && idles.length === 1 && idles[0] === 'rgba(0, 0, 0, 0)', `390: one active fill and clear idle buttons (active ${acts}, idle ${idles})`);
       // the Home on a phone is one column
       await pg.evaluate("homeGo('home'); 1"); await pg.waitForTimeout(500);
-      ok(await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-sheet').getBoundingClientRect(), n = document.querySelector('.hv2-tray').getBoundingClientRect(); return n.top >= g.bottom - 1; })()"), '390 Home (UIUX1-C): the tray of places sits under the fight sheet');
+      // 2026-12-23 (NAV5): layout A's Home is the main menu: the tray became the destination buttons
+      ok(await pg.evaluate("(()=>{ const g = document.querySelector('.n5-explore').getBoundingClientRect(), n = document.querySelector('.n5-dest').getBoundingClientRect(); return n.top >= g.bottom - 1; })()"), '390 Home: the destinations sit under Exploration');
       // Settings is a bottom sheet
       await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]') /* 2026-12-18 (TESTFIX1218B): layout A opens Settings from the avatar menu */; await pg.waitForTimeout(300);
       const s = await pg.evaluate("(()=>{ const r = document.getElementById('settingsPanel').getBoundingClientRect(); return {l: r.left, r: r.right, b: r.bottom}; })()");
@@ -89,9 +90,9 @@ async function browser(){
     for(const [w, h] of [[820, 1180], [1180, 820]]){
       const {ctx, pg} = await open(w, h, true);
       await pg.evaluate("homeGo('home'); 1"); await pg.waitForTimeout(600);
-      const r = await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-ribbon').getBoundingClientRect(), n = document.querySelector('.hv2-sheet').getBoundingClientRect(), t = document.querySelector('.hv2-tray').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom, cols: getComputedStyle(document.querySelector('#view-home .hv2')).gridTemplateColumns.split(' ').length}; })()"); // 2026-12-18 (UIUX1-C): the ribbon left, the sheet right
+      const r = await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-ribbon').getBoundingClientRect(), n = document.querySelector('.hv2-sheet').getBoundingClientRect(), t = document.querySelector('.n5-dest').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom, cols: getComputedStyle(document.querySelector('#view-home .n5-menu')).gridTemplateColumns.split(' ').length > 1 ? 2 : 1}; })()"); // 2026-12-23 (NAV5): the ribbon left of the sheet, Ascend beside them
       ok(r.cols === 2 && r.nl >= r.gr && Math.abs(r.nt - r.gt) < 4, `${w}x${h} Home: two columns, the sheet beside the ribbon (${JSON.stringify(r)})`);
-      ok(r.nb <= h, `${w}x${h} Home: the tray is above the fold (${Math.round(r.nb)} <= ${h})`);
+      ok(r.nb <= h, `${w}x${h} Home: the destinations are above the fold (${Math.round(r.nb)} <= ${h})`);
       await pg.evaluate("homeGo('codex','browse'); 1"); await pg.waitForTimeout(900);
       const c = await pg.evaluate("(()=>{ const a = document.querySelector('#codexBody > .nav2-rail').getBoundingClientRect(), g = document.getElementById('codexGrid').getBoundingClientRect(); return {ar: a.right, gl: g.left, at: a.top, gt: g.top, gw: g.width, plaque: getComputedStyle(document.getElementById('view-codex'), '::after').content}; })()");
       ok(c.gl >= c.ar && Math.abs(c.gt - c.at) < 60 && c.gw > 380 /* 2026-12-18 (TESTFIX1218B): layout A's 92 px rail narrows the page at 820 */, `${w}x${h} Codex Browse: the filter rail left of the grid (${JSON.stringify(c)})`);
