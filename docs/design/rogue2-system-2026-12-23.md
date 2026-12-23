@@ -190,4 +190,6 @@ The activities add power (they replace two thirds of the old events). Tier odds 
 - Measured: `tools/rogue/sim.js local --games 50 --seed rogue7`, 150 first runs on the real engine. The sim now takes an activity's first doable option.
 - Result: Act 1 75%, full clear 36% (Riverbank 18%, Skyward 36%, Bogland 54%), 7 fights, 22 min for a clear.
 - ROGUE4-1 tuned for 66% and 26% (the spec band is 60-70% and 20-30%), so a clear now comes about 10 points too often.
-- FOE (the foe's share of its road strength) is not re-tuned here. That is the next balance step: about +0.03 on elites and bosses, by ROGUE4's slope (0.75 to 0.7 moved Act 1 by 14 points).
+- Re-tuned (ROGUE7-2, same day). 1,350 runs on three seeds read Act 1 67%, clear 33%: Act 1 was in band, Acts 2-3 too easy (Act 3 boss won 90%, elites 94-100%).
+- FOE now (fight / elite / boss by act): [.8 .8 .84] / [.72 .77 .8] / [.78 .74 .78], rival .75. Fresh seeds r7e, r7f (450 runs each): Act 1 69% / 66%, clear 26% / 26%; boss wins by act 77 / 79 / 83%.
+- A share crossing .75 is a step, not a slope (a 2 stays 2 at .75, drops to 1 below): the Act 2 boss at .75 won 63%, at .74 84%. The grid is in `tools/rogue/variants-2026-12-23.json`.
