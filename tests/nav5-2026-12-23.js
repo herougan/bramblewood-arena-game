@@ -77,7 +77,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
         await pg.evaluate(js); await pg.waitForTimeout(900);
         const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s), L = e=> e.getBoundingClientRect().left, P = e=> L(e) + parseFloat(getComputedStyle(e).paddingLeft);
           const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', inventory: '.inv-page', profile: '.pf'}[currentTab];
-          const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' || playSubTab === 'dungeons' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
+          const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
             : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
           return {at: currentTab === 'play' ? playSubTab : currentTab, title: L(q('#pbTitle')), x}; });
         if(!(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
