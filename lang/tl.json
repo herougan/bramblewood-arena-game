@@ -6094,5 +6094,20 @@
  "Maps": "Mga mapa",
  "Choose a map (now: {name})": "Pumili ng mapa (ngayon: {name})",
  "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa",
- "Fight {n} of {m}": "Laban {n} sa {m}"
+ "Fight {n} of {m}": "Laban {n} sa {m}",
+ "Share": "Ibahagi",
+ "Share or delete {name}": "Ibahagi o burahin ang {name}",
+ "Suggest swap": "Magmungkahi ng palit",
+ "Suggest a swap for {name}": "Magmungkahi ng kapalit ng {name}",
+ "Out": "Alis",
+ "In": "Pasok",
+ "Swapped. Save deck to keep it.": "Napalitan. I-save ang deck para manatili.",
+ "No clearly better card to swap in.": "Walang malinaw na mas mahusay na card.",
+ "No more suggestions.": "Wala nang mungkahi.",
+ "The new card is clearly stronger.": "Mas malakas ang bagong card.",
+ "Stronger and ready sooner.": "Mas malakas at mas maagang handa.",
+ "Stronger and fits your leader.": "Mas malakas at bagay sa lider mo.",
+ "Gives your deck an answer to Flyers.": "May panlaban na sa mga lumilipad.",
+ "More of your deck is ready early.": "Mas maraming card ang maagang handa.",
+ "Replaces a card far below your deck's level.": "Pinapalitan ang card na malayo sa level."
 }

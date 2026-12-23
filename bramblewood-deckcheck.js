@@ -80,7 +80,7 @@ function checks(deck, pool, ctx){
 function suggest(deck, pool, ctx, skip){
   deck = deck || {}; const defs = ctx.defs, seen = skipSet(skip), S = strengthFn(ctx), ok = eligibleOf(ctx), t = tally(deck, ctx);
   const lead = ctx.leaderId && defs[ctx.leaderId], Tx = Tax(), share = d=> !!(lead && d && (Tx && Tx.shares ? Tx.shares(d, lead) : (d.archetypes || []).some(a=> (lead.archetypes || []).includes(a))));
-  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]));
+  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]) && (!ctx.only || id === ctx.only)); // only (2026-12-23, DECK2): the deck card the player picked
   if(!outs.length) return {none: true, reason: 'none-better', tried: 0};
   // necessary for the rule, so skipping them changes nothing: room for a copy (swapOutAllowed); Wait and cost bracket no higher and a higher
   // swapStrength (swapClearlyBetter)

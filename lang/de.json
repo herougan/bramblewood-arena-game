@@ -6093,5 +6093,21 @@
  "Maps": "Karten",
  "Choose a map (now: {name})": "Karte wählen (jetzt: {name})",
  "Clear {name} to reveal more": "Besiege {name}, um mehr zu enthüllen",
- "Fight {n} of {m}": "Kampf {n} von {m}"
+ "Fight {n} of {m}": "Kampf {n} von {m}",
+ "Share": "Teilen",
+ "Share or delete {name}": "{name} teilen oder löschen",
+ "Suggest swap": "Tausch vorschlagen",
+ "Suggest a swap for {name}": "Tausch für {name} vorschlagen",
+ "Out": "Raus",
+ "In": "Rein",
+ "Swap": "Tauschen",
+ "Swapped. Save deck to keep it.": "Getauscht. Deck speichern, um es zu behalten.",
+ "No clearly better card to swap in.": "Keine klar bessere Karte zum Tauschen.",
+ "No more suggestions.": "Keine weiteren Vorschläge.",
+ "The new card is clearly stronger.": "Die neue Karte ist klar stärker.",
+ "Stronger and ready sooner.": "Stärker und früher bereit.",
+ "Stronger and fits your leader.": "Stärker und passt zum Anführer.",
+ "Gives your deck an answer to Flyers.": "Gibt deinem Deck eine Antwort auf Flieger.",
+ "More of your deck is ready early.": "Mehr Karten sind früh bereit.",
+ "Replaces a card far below your deck's level.": "Ersetzt eine Karte weit unter dem Decklevel."
 }

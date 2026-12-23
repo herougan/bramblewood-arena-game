@@ -6095,5 +6095,20 @@
  "Maps": "Peta",
  "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
  "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak",
- "Fight {n} of {m}": "Pertarungan {n} dari {m}"
+ "Fight {n} of {m}": "Pertarungan {n} dari {m}",
+ "Share": "Bagikan",
+ "Share or delete {name}": "Bagikan atau hapus {name}",
+ "Suggest swap": "Sarankan tukar",
+ "Suggest a swap for {name}": "Sarankan pengganti {name}",
+ "Out": "Keluar",
+ "In": "Masuk",
+ "Swapped. Save deck to keep it.": "Sudah ditukar. Simpan deck agar tetap.",
+ "No clearly better card to swap in.": "Tidak ada kartu yang jelas lebih baik.",
+ "No more suggestions.": "Tidak ada saran lagi.",
+ "The new card is clearly stronger.": "Kartu baru jelas lebih kuat.",
+ "Stronger and ready sooner.": "Lebih kuat dan lebih cepat siap.",
+ "Stronger and fits your leader.": "Lebih kuat dan cocok dengan pemimpin.",
+ "Gives your deck an answer to Flyers.": "Memberi jawaban untuk yang Terbang.",
+ "More of your deck is ready early.": "Lebih banyak kartu siap lebih awal.",
+ "Replaces a card far below your deck's level.": "Mengganti kartu yang jauh di bawah level deck."
 }

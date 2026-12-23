@@ -1,6 +1,11 @@
 ## 2026-12-19 Package UIUX1-D3 - conquest map follow-ups
 - **Players:** on PC the map-name pill no longer covers the boss portrait (the trail starts under it and the first scroll stops short of it); the world map now draws its path on PC (the pane squeezed it to 0 wide and one screen tall: all stops stood in a column), the Map 20 -> 21 stretch reads in lighter blue; the level XP bar after a win sits under the pill, not over it.
 - **Files:** `arena_app.js` (mapDockMount, pl1XpOnMapShow), `arena_template.html` (.cq-trail, .world-atlas, tier-2 path), `tests/uiux1d2-2026-12-19.js`. Shots: docs/screens/uiux1d3/.
+## 2026-12-23 Package DECK2: deck list and deck editor (owner 07:37)
+- **Deck list** (board 22.4): a tile grid, 2 across on a phone. Each tile shows 4 cards with the Bramble as one of them; a plain star marks or sets the main deck. Share and Delete (two taps) by swiping left, or the tile's ⋯ on PC.
+- **Deck editor:** 🔍 Add cards jumps to the search and filters; pool cards are big (2 across on a phone). A 📊 Stats toggle (off by default) holds the averages and charts above the deck's cards. The broken bottom "Stats" button is gone.
+- **Suggest swap:** for the whole deck, or for one card by its ⇄. No AI: the game's own "clearly better" rule; never a leader; Swap, Next, Undo.
+
 ## 2026-12-19 Package SWEEP1219 - every mode and the engine re-swept after today's changes
 - **Players:** nothing changed in the game. Found for other packages (docs/action-items.md): PLAYRAIL1, the Arena, Practice, Raid, Dungeons and Test Lab pages slide 91 px under the left nav rail at 1366 (layout A, 768 px and up; a CSS line in the template, checked in the browser); at 390 a board card sits 3 px off the left edge in every fight, and the co-op e2e's hand / edge-tap checks (battle screen).
 - **Engine:** fuzzer 100,000 seeded CPU-vs-CPU games on the DEATH0 + POWDER2 engine, 0 invariant violations, every game replayed identically (run 50440058998); pairwise boards 319 items x 152,801 boards, 0 failures (run 50440087096); e5det passed.
