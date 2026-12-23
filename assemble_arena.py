@@ -25,13 +25,13 @@ engine_src = "var __SKILL_DELIVERY__ = " + _page_json("canonical/skill-delivery.
 # not added to ghosts_src again (the page block is engine_src + ghosts_src).
 engine_src = open(SCRATCH + "bramblewood-budget.js", encoding="utf-8").read() + "\n" + engine_src
 # Ghost decks for Async Arena + offline Raid (2026-10-03) — DOM-free, shared with tests/async-raid.js.
-# 2026-11-12 (package FX8): + bramblewood-cinematic.js (window.BramblewoodCinematic, 11 staged board effects; Lab only, not wired into fights), after fx-g.
+# 2026-12-24 (package FXMOVE1): bramblewood-cinematic.js (FX8, window.BramblewoodCinematic) moved to the end of the app script below (engine ceiling).
 # 2026-10-16: + bramblewood-fx-g.js (FX.G: map titles, map grandeur, the fun set).
 # 2026-11-16 (package FX11): + bramblewood-fx-h.js (FX.H: the crab's claw, the irradiated air, Healing / Worship / Gorge, Meiosis's death).
 # 2026-11-27 (package VFX1): + bramblewood-fx-v.js (FX.V: skill, field and boss looks), after fx-h.
 # 2026-10-15: the six effect batches (bramblewood-fx-a.js … -f.js, window.FX.A…F) load right after unitfx; see
 # docs/effects-lab-contract.md. They only define functions, so the order among them doesn't matter.
-ghosts_src = open(SCRATCH + "bramblewood-ghosts.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-autobattle.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-raid.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-trench.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-coop.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-integrity.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-shaders.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-skillfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-procfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-unitfx.js", encoding="utf-8").read() + "\n" + "".join(open(SCRATCH + "bramblewood-fx-%s.js" % _b, encoding="utf-8").read() + "\n" for _b in "abcdefghv") + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-splash.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-i18n.js", encoding="utf-8").read()
+ghosts_src = open(SCRATCH + "bramblewood-ghosts.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-autobattle.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-raid.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-trench.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-coop.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-integrity.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-shaders.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-skillfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-procfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-unitfx.js", encoding="utf-8").read() + "\n" + "".join(open(SCRATCH + "bramblewood-fx-%s.js" % _b, encoding="utf-8").read() + "\n" for _b in "abcdefghv") + open(SCRATCH + "bramblewood-splash.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-i18n.js", encoding="utf-8").read()
 # Game texts (2026-10-15, user: "offload it into a excel so I can edit the text from there"): the TEXT table and TX(), after the
 # translation layer it hands its strings to. Edited through docs/game-texts.xlsx (tools/text/import_texts.py).
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-texts.js", encoding="utf-8").read()
@@ -64,6 +64,7 @@ app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read(
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
+app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>
