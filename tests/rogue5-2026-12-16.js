@@ -67,6 +67,12 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     ok(su.inKeys && su.has && su.kept, w + ' px: a guest who signs up keeps the run (key in PROGRESS_KEYS, merge keeps it)');
     await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)); o.run.hp = 31; localStorage.setItem(k, JSON.stringify(o)); expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(200);
     ok(/31/.test(await pg.locator('.ex-hud').innerText()), w + ' px: a pulled save redraws the open screen');
+    // 2026-12-23 (OWNER1223-ROGUE2 review): the hand-off with the Old Map (an artefact now, fx scout) shows the foe's deck and throws nothing (a save holding it got stuck)
+    const errs0 = errs.length;
+    await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)), R = BramblewoodRogue, ctx = expeditionCtx(), run = o.run; run.relics = ['oldMap'];
+      run.pending = null; run.row = 0; run.lane = -1; const st = R.reachable(run).find(x=> x.kind === 'fight'); R.enter(ctx, run, st.lane, 1);
+      localStorage.setItem(k, JSON.stringify(o)); expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(250);
+    ok(await screen() === 'fight' && await pg.locator('#playSubBody .ex-thumbs .ex-th').count() > 0 && errs.length === errs0, w + ' px: the hand-off with the Old Map shows the foe\'s deck (' + errs.slice(errs0).join(' | ') + ')');
     // camp, Peddler, event, end screens drawn from the run (a look at each)
     for(const [name, mk] of [['camp', "{k:'camp'}"], ['shop', 'SHOP'], ['event', "{k:'event', id:'toll'}"], ['steps-relic', 'RELIC'], ['steps-shape', 'SHAPE']]){
       await pg.evaluate(([k, mk])=>{ const o = JSON.parse(localStorage.getItem(k)), R = BramblewoodRogue, ctx = expeditionCtx(), run = o.run; run.shells = 200;
