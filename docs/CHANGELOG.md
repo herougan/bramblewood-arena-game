@@ -1,3 +1,7 @@
+## 2026-12-24 Package MAPRM2: no "To remove" skills left on the maps
+- **Players:** 11 cards redesigned (a skill no map row takes leaves or changes; stats refit to the same budget use): Dhole Matriarch, Snow Petrel, Frost Hare Sprinter, Frostbitten Wolverine, Musk Ox Calf, Meerkat Sentry, Meerkat, Yeti Tracker, Red-bellied Piranha, Mad Hatterpillar, Stripeleg Okapi. Hedgehog Scout moves to Map 11; Hazel Coppice (Regenerate) takes its place on Map 1 and in The Thistle Baron. 13 owner / signature cards move to their map's Special list and a carried card takes each one's place.
+- **Admin view:** Map cards picks match the lists again (To remove tiles 49 -> 0).
+- **Files:** `tools/maprm2_data_2026_12_24.js`, `docs/balance/maprm2/` (plan, apply.js for the arena_app.js half).
 ## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
 - **Players:** nothing changes.
 - **Code:** `bramblewood-cinematic.js` (FX8) rides at the end of the app script, not in the engine script (only the AV1CINE block in fights calls it, at run time). Engine 3,430,670 -> 3,380,048 bytes, app 8,500,762 -> 8,551,384, total unchanged. perf1205d's ceiling 3.5 -> 3.4 MB. (The other FX ideas files were already Lab only.)

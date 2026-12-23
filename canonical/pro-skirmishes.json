@@ -1633,7 +1633,7 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "hedgehog-scout": 2,
+      "hazel-coppice": 2,
       "hedgerow-shrew": 4,
       "honey-bee": 4,
       "slow-worm": 2,
@@ -1701,7 +1701,7 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "hedgehog-scout": 4,
+      "hazel-coppice": 4,
       "hedgerow-shrew": 2,
       "mole-cricket-megaphone": 4,
       "slow-worm": 4,
@@ -3330,7 +3330,7 @@
      "deck": {
       "bramble-sprout": 4,
       "cricket-drummer": 4,
-      "hedgehog-scout": 4,
+      "hazel-coppice": 4,
       "hedgerow-shrew": 4,
       "honey-bee": 4
      },
@@ -3361,7 +3361,7 @@
      "leaders": [],
      "deck": {
       "bramble-sprout": 2,
-      "hedgehog-scout": 4,
+      "hazel-coppice": 4,
       "hedgerow-shrew": 4,
       "honey-bee": 4,
       "slow-worm": 4,

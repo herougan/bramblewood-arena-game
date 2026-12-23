@@ -97,3 +97,7 @@ if (!DRY) {
 }
 log.forEach(x => console.log(x.id, x.from[0] + '/' + x.from[1], '->', x.to[0] + '/' + x.to[1], 'use', x.use.join(' -> '), x.band ? '' : 'OUT OF BAND', JSON.stringify(x.to[2])));
 console.log(ch.join('\n')); console.log('picks', synced.join('; '));
+// the Map 1 reference decks (PRO / BPRO / WPRO) play the replacement too: the old card is off the list
+{ const f = at('canonical/pro-skirmishes.json'), t = read('canonical/pro-skirmishes.json'), a = t.indexOf('\n  "mf": {'), m = /\n  "\w+": \{/g; m.lastIndex = a + 5; const e = m.exec(t), b = e ? e.index : t.length; // the mf block only
+  const block = t.slice(a, b).replace(/"deck": \{[^}]*\}/g, d => d.replace('"hedgehog-scout":', '"hazel-coppice":'));
+  if (!DRY && block !== t.slice(a, b)) fs.writeFileSync(f, t.slice(0, a) + block + t.slice(b)); }

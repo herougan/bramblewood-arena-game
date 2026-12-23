@@ -15,6 +15,7 @@ const FIRST = { // map: [new skills in its first fight, why]
   27: [3, 'Map 27: every card of its list carries a premiere; the first fight cannot reach 5 different cards on one skill (Haste: 2 cards)'],
   33: [0, 'Map 33: its premiere, Mimic, rides only on cards above the first fight\'s road rarity cap'],
   // 40: back to 1 (2026-12-19, REPRICE1219): 20-1's Rimeheart Colossus (Huge) swapped for a Snow Owl Sentinel (no new skill), so Loyal (Pack Mule) is its one new skill
+  40: [0, 'Map 40: its premieres (Stun, Huge, Refining) debut in later fights; Loyal left its list with the Pack Mule (MAPRM2 2026-12-24)'],
   37: [0, 'Map 37: its premiere, Brittle, rides only on cards above the first fight\'s road rarity cap'],
 };
 let fail = 0, pass = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };

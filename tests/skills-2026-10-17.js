@@ -142,7 +142,7 @@ ok(require('./lib/redesign.js').skillsAt10('mirror-moth').reflect === true /* 20
   ok(B.atk === 5, `an old Bloodlust 1 is just Bloodlust: no more Attack for drawing blood (${B.atk})`); }
 { const {e, P} = mk({mode:'gravity'}); const B = play(e, P, 1, 's7-blood', 'center'); play(e, P, 2, 's7-frail', 'center'); play(e, P, 2, 's7-wall', 'left'); const ev = [];
   e.debugAttack(P, so, B.uid, {}, ev); ok(!ev.some(x=> x.type === 'bloodlustLeap'), 'packed rows (gravity): no leap, the row closes up by itself'); }
-ok(byId['piranha-shoal'].effects.bloodlust === true, 'cards: Piranha Shoal is Bloodlust (no number)');
+ok(!byId['piranha-shoal'].effects.bloodlust && byId['piranha-shoal'].effects.devour, 'cards: Piranha Shoal keeps Devour; Bloodlust left it (MAPRM2 2026-12-24: on no map row)');
 
 // ---- 23b. Ambush: any enemy unit entering the slot facing it
 { const {e, P} = mk(); const A = put(e, P, 1, 's7-amb', 0); const X = put(e, P, 2, 's7-wall', 1); const Wv = put(e, P, 1, 's7-wave', 1); const ev = [];

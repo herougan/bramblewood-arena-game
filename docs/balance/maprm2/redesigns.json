@@ -67,22 +67,18 @@
    }
   ],
   "to": [
-   1,
+   2,
    6,
    {
-    "evasive": true,
-    "brittle": {
-     "v": 1,
-     "when": "hit"
-    }
+    "evasive": true
    }
   ],
   "use": [
    0.646,
-   0.655
+   0.694
   ],
   "band": true,
-  "why": "Frostbite -> Embrittle on hit (Map 37 row)"
+  "why": "Frostbite is on no map row; a plain dodger now"
  },
  {
   "id": "frostbitten-wolverine",
@@ -96,21 +92,17 @@
   ],
   "to": [
    2,
-   7,
+   10,
    {
-    "twinStrike": true,
-    "brittle": {
-     "v": 1,
-     "when": "hit"
-    }
+    "twinStrike": true
    }
   ],
   "use": [
    0.904,
-   0.882
+   0.892
   ],
   "band": true,
-  "why": "Frostbite -> Embrittle on hit (Map 37 row)"
+  "why": "Frostbite is on no map row; Twin Strike stays"
  },
  {
   "id": "musk-ox-calf",
@@ -154,7 +146,10 @@
    5,
    {
     "pack": 2,
-    "embolden": 1
+    "embolden": {
+     "v": 1,
+     "who": "ally"
+    }
    }
   ],
   "use": [
@@ -163,64 +158,6 @@
   ],
   "band": true,
   "why": "On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead"
- },
- {
-  "id": "naked-mole-rat-digger",
-  "from": [
-   2,
-   8,
-   {
-    "excavate": {
-     "v": 2,
-     "kind": "raise"
-    }
-   }
-  ],
-  "to": [
-   3,
-   9,
-   {
-    "excavate": 1
-   }
-  ],
-  "use": [
-   0.76,
-   0.758
-  ],
-  "band": true,
-  "why": "Unearth is on no map row; it Excavates Fossils (Map 31 row) instead"
- },
- {
-  "id": "stonedrop-vulture",
-  "from": [
-   8,
-   13,
-   {
-    "flying": true,
-    "arrow": {
-     "v": 3,
-     "swings": "never",
-     "style": "drop"
-    }
-   }
-  ],
-  "to": [
-   4,
-   6,
-   {
-    "flying": true,
-    "arrow": {
-     "v": 3,
-     "style": "drop"
-    }
-   }
-  ],
-  "use": [
-   0.982,
-   0.973
-  ],
-  "band": true,
-  "why": "Archer (never swings) is on no map row; a plain dropped-stone Arrow that also swings"
  },
  {
   "id": "meerkat-burrower",
@@ -314,7 +251,10 @@
    2,
    11,
    {
-    "weaken": 1
+    "daunt": {
+     "v": 1,
+     "lasts": "lasting"
+    }
    }
   ],
   "use": [

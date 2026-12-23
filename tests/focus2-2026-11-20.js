@@ -100,7 +100,7 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
 
 // ================= 6. carriers, prices, delivery, counters =================
 // 2026-11-25 (TESTFIX11): CARDVET1a took Harden off the Ladybird Guard (Poison Barbs 1) and Enfeeble off the Bittern (no Maps 0-20 row uses them)
-const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], enfeeble: [], brittle: ['glacier-wolf-pack']};
+const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: [] /* 2026-12-24 (MAPRM2): the Meerkat Sentry's is plain Embolden now */, enfeeble: [], brittle: ['glacier-wolf-pack']};
 // 2026-12-12 (SKNEW1, TOKSK1): the cards' On Hit rule is the {when: hit} kind now (hardenHit ...; the plain key gives tokens every turn), so the
 // carriers are read expanded and through that kind (H_: the key a card holds for the old rule); the prices of the On Hit rule moved with it
 const H_ = k=> k + 'Hit';
