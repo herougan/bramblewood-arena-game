@@ -2282,6 +2282,20 @@
    "updated": "2026-12-24T02:32:26",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "CHESTVID1",
+   "kind": "package",
+   "branch": "chestvid1",
+   "worktree": "/home/claude/wt-chestvid1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T02:38:45",
+   "updated": "2026-12-24T02:38:45",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
