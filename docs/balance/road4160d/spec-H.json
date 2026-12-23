@@ -1,0 +1,2 @@
+{"about": "ROAD4160-D Health back (owner 11-04: no lower bramble Health; BALROAD6 --hpup) on the too-easy Maps 41-49 fights whose hqHp cuts their Health, from the applied decks; played on 7300 and 9100 (picked on 7300, accepted on 9100)",
+ "gens": [["--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--fights", "43-4,47-3,47-6,49-3", "--hp", "--need", "no-such-card", "--tag", "hp"]]}
