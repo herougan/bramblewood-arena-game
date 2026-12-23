@@ -1,3 +1,6 @@
+## 2026-12-23 Package LVLCAP1 - level tables of the cards over the caps (landed by FINISH1223)
+- **Data:** 22 cards' Level 2-10 steps re-fit (Level 1 stats and skills unchanged; Sunspire / Sunfeather birds, Electric Catfish, Greater Siren, Chipmunk Stockpiler ...). The road rows stay the same (GitHub runs 50453777437 / 50453779391, seeds 7300 / 9100). 41 cards stay over at some level, listed in tests/lib/known-out-of-band.js: 29 whose re-fit moved road fights (all 51 re-fits: 277 -> 265 fights in band on 7300), 9 with no table-only fit, 3 first on Maps 41+ (LVLCAP1-1).
+- **Tool:** `fit_2026_12_03.js --keep-printed` fits the level table only. Record: docs/balance/budget3/fixes-LVLCAP1-safe-2026-12-03.json.
 ## 2026-12-19 Package UIUX1-D3 - conquest map follow-ups
 - **Players:** on PC the map-name pill no longer covers the boss portrait (the trail starts under it and the first scroll stops short of it); the world map now draws its path on PC (the pane squeezed it to 0 wide and one screen tall: all stops stood in a column), the Map 20 -> 21 stretch reads in lighter blue; the level XP bar after a win sits under the pill, not over it.
 - **Files:** `arena_app.js` (mapDockMount, pl1XpOnMapShow), `arena_template.html` (.cq-trail, .world-atlas, tier-2 path), `tests/uiux1d2-2026-12-19.js`. Shots: docs/screens/uiux1d3/.

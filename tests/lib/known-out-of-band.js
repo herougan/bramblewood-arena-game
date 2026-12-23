@@ -16,4 +16,14 @@ KNOWN.push('cave-pseudoscorpion');
 // 2026-12-19 (POWDER2-2): Map 10's two Paralysis Powder commons, held over from the road (Clouded Yellow 1/1 108% of N, Garden Tiger Moth 1/1 119%): their powder reaches
 // three enemies now; Wait 1 fitted the budget but put 10-4 / 10-5 / 10-7 out of band (GitHub road measure, seeds 7300 / 9100), 1/1 keeps Map 10 in band.
 KNOWN.push('clover-butterfly', 'garden-tiger-moth');
+// 2026-12-19 (LVLCAP1-1): cards still over a cap at Levels 2-10 after the level-table re-fit (tools/budget3/fit_2026_12_03.js --keep-printed, Level 1 stats kept because the road plays them).
+// No table-only fit exists for nine (snail-mail, field-crow, marula-elephant, hercules-beetle, amber-cicada, mosquito-cloud, ford-dragonfly, royal-flush-sea-slug, burrowing-owl: a printed-stat cut
+// would move road fights); three are first listed on Maps 41+, not tuned yet (duckling-squadron, lyrebird-mimic, caddisfly-casemaker).
+KNOWN.push('snail-mail', 'field-crow', 'marula-elephant', 'hercules-beetle', 'amber-cicada', 'mosquito-cloud', 'ford-dragonfly', 'royal-flush-sea-slug', 'burrowing-owl', 'duckling-squadron', 'lyrebird-mimic', 'caddisfly-casemaker');
+// 2026-12-23 (LVLCAP1-1, landed by FINISH1223): 29 re-fits kept back, since the road decks play these cards at their levels: all 51 re-fits took Maps 0-40 from 277 to 265 fights in band on
+// seed 7300 and 268 to 263 on 9100 (GitHub runs 50450403092 / 50450404977 against 50452482934 / 50452485590); the 22 kept left every row the same (50453777437 / 50453779391).
+KNOWN.push('sand-widow', 'eagle-sharpshooter', 'howler-monkey', 'cave-bat-swarm', 'owl-nightwatch', 'sulfur-cinder-moth', 'plague-gnat-cloud', 'gold-throated-acolyte', 'sunthroat-courier',
+  'crimson-wing-duelist-cadet', 'cobalt-talon-skirmisher', 'dominion-nestguard', 'sunspire-envoy', 'night-watchman', 'upside-down-bat', 'reef-admiral', 'daily-post', 'lantern-bearer', 'hush-wing-spy',
+  'ruby-throat-duelist', 'riverside-peddler', 'hummingbird-needler', 'lions-mane-jelly', 'dust-devil-kestrel', 'razorbill', 'anhinga-spearbird', 'swordbill-challenger', 'gannet-nestweaver',
+  'cobalt-talon-honour-guard');
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
