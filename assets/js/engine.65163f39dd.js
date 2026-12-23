@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5fc3993e66", "es": "assets/lang/es.js?v=2dc552592f", "fr": "assets/lang/fr.js?v=16d59f87ea", "id": "assets/lang/id.js?v=792f51f610", "it": "assets/lang/it.js?v=4ddd30453a", "ja": "assets/lang/ja.js?v=4aeb3e49f9", "ko": "assets/lang/ko.js?v=5a661bafa5", "pt": "assets/lang/pt.js?v=1f60a58fc9", "ta": "assets/lang/ta.js?v=690049f236", "tl": "assets/lang/tl.js?v=24ddc965cd", "zh-Hans": "assets/lang/zh-Hans.js?v=036c30c037", "zh-Hant": "assets/lang/zh-Hant.js?v=46e86de3d9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=036e8fb968", "es": "assets/lang/es.js?v=8a6bea5029", "fr": "assets/lang/fr.js?v=c9002a439e", "id": "assets/lang/id.js?v=57484f0791", "it": "assets/lang/it.js?v=c97fd72a6c", "ja": "assets/lang/ja.js?v=c3155697e3", "ko": "assets/lang/ko.js?v=230f17e1ae", "pt": "assets/lang/pt.js?v=29b84ceb12", "ta": "assets/lang/ta.js?v=ce6905a4f4", "tl": "assets/lang/tl.js?v=973b70e996", "zh-Hans": "assets/lang/zh-Hans.js?v=96cf9732f7", "zh-Hant": "assets/lang/zh-Hant.js?v=7b8f4806da"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32732,7 +32732,16 @@ const TEXT =  {
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
-  "ui.uiux1d2-fightn": "Fight {n} of {m}"
+  "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.achv2-bronze": "Bronze",
+  "ui.achv2-silver": "Silver",
+  "ui.achv2-gold": "Gold",
+  "ui.achv2-dragon": "Dragon",
+  "ui.achv2-any-tier": "Any tier",
+  "ui.achv2-any-reward": "Any reward",
+  "ui.achv2-cards": "Cards",
+  "ui.achv2-cosmetics": "Cosmetics",
+  "ui.achv2-none": "No achievement matches these filters."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

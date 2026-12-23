@@ -6095,5 +6095,10 @@
  "Maps": "Peta",
  "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
  "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak",
- "Fight {n} of {m}": "Pertarungan {n} dari {m}"
+ "Fight {n} of {m}": "Pertarungan {n} dari {m}",
+ "Bronze": "Perunggu",
+ "Any tier": "Semua tingkat",
+ "Any reward": "Semua hadiah",
+ "Cosmetics": "Kosmetik",
+ "No achievement matches these filters.": "Tidak ada pencapaian yang cocok dengan filter ini."
 }

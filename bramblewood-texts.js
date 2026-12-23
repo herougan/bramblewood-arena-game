@@ -4833,7 +4833,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
-  "ui.uiux1d2-fightn": "Fight {n} of {m}"
+  "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.achv2-bronze": "Bronze",
+  "ui.achv2-silver": "Silver",
+  "ui.achv2-gold": "Gold",
+  "ui.achv2-dragon": "Dragon",
+  "ui.achv2-any-tier": "Any tier",
+  "ui.achv2-any-reward": "Any reward",
+  "ui.achv2-cards": "Cards",
+  "ui.achv2-cosmetics": "Cosmetics",
+  "ui.achv2-none": "No achievement matches these filters."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

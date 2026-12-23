@@ -6093,5 +6093,10 @@
  "Maps": "Karten",
  "Choose a map (now: {name})": "Karte wählen (jetzt: {name})",
  "Clear {name} to reveal more": "Besiege {name}, um mehr zu enthüllen",
- "Fight {n} of {m}": "Kampf {n} von {m}"
+ "Fight {n} of {m}": "Kampf {n} von {m}",
+ "Bronze": "Bronze",
+ "Any tier": "Jede Stufe",
+ "Any reward": "Jede Belohnung",
+ "Cosmetics": "Kosmetik",
+ "No achievement matches these filters.": "Kein Erfolg passt zu diesen Filtern."
 }

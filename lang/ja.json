@@ -6094,5 +6094,10 @@
  "Maps": "マップ",
  "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
  "Clear {name} to reveal more": "{name}をクリアしてもっと見る",
- "Fight {n} of {m}": "{m}戦中の{n}戦目"
+ "Fight {n} of {m}": "{m}戦中の{n}戦目",
+ "Bronze": "ブロンズ",
+ "Any tier": "全ランク",
+ "Any reward": "全報酬",
+ "Cosmetics": "見た目アイテム",
+ "No achievement matches these filters.": "この条件に合う実績はありません。"
 }

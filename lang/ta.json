@@ -6096,5 +6096,10 @@
  "Maps": "வரைபடங்கள்",
  "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
  "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்",
- "Fight {n} of {m}": "சண்டை {n} / {m}"
+ "Fight {n} of {m}": "சண்டை {n} / {m}",
+ "Bronze": "வெண்கலம்",
+ "Any tier": "எல்லா நிலைகளும்",
+ "Any reward": "எல்லா பரிசுகளும்",
+ "Cosmetics": "அலங்காரங்கள்",
+ "No achievement matches these filters.": "இந்த வடிகட்டிகளுக்கு பொருந்தும் சாதனை இல்லை."
 }

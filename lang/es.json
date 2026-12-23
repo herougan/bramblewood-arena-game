@@ -6093,5 +6093,10 @@
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Elegir un mapa (ahora: {name})",
  "Clear {name} to reveal more": "Vence a {name} para revelar más",
- "Fight {n} of {m}": "Combate {n} de {m}"
+ "Fight {n} of {m}": "Combate {n} de {m}",
+ "Bronze": "Bronce",
+ "Any tier": "Cualquier nivel",
+ "Any reward": "Cualquier premio",
+ "Cosmetics": "Cosméticos",
+ "No achievement matches these filters.": "Ningún logro coincide con estos filtros."
 }
