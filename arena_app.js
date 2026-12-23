@@ -8357,7 +8357,7 @@ function castleHoverHTML(hqSide){
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding'); // no text selection or iOS callout while the finger rests (CSS)
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
-      stripHeld = !pop.hidden; if(stripHeld){ pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); } // a fogged unit has no detail sheet (2026-10-21, package FOG)
+      stripHeld = !pop.hidden; if(stripHeld){ pop._c2 = card2UnitOpts(el); pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); } // a fogged unit has no detail sheet (2026-10-21, package FOG)
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){} }, matchState ? TOUCH_HOLD_MS : STRIP_HOLD_MS);
   }, true);
   document.addEventListener('pointermove', e=>{ if(holdT && Math.hypot(e.clientX - holdX, e.clientY - holdY) > HOLD_SLOP_PX) cancelHold(); }, {passive:true, capture:true});
@@ -8487,7 +8487,7 @@ function castleHoverHTML(hqSide){
     // first the lift's own click (the details may have opened right under the finger), then a real tap on the details
     if(Date.now() < swallowClickUntil || Date.now() - holdOpenedAt < 250){ swallowClickUntil = 0; holdOpenedAt = 0; e.preventDefault(); e.stopPropagation(); return; }
     if(stripHeld && !pop.hidden && pop.contains(e.target)){ e.preventDefault(); e.stopPropagation(); const id = pop.dataset.heldDefid; pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; popSrc = null;
-      if(id && getCardDefs()[id]) try{ openCardDetail(id); }catch(_){} return; }
+      const u = pop._c2; if(id && getCardDefs()[id]) try{ u ? openCardDetail(u.id, {unit: u.unit}) : openCardDetail(id); }catch(_){} return; }
     if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; }, true);
   function positionPop(el){
     const r = el.getBoundingClientRect();
@@ -8932,7 +8932,7 @@ function renderCodex(){
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
-    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'))));
+    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
     return;
   }
   if(codexSubTab==='deleted' && adminModeEnabled){ renderDeletedTab(body); return; }
@@ -11800,7 +11800,7 @@ function mapCodexHTML(){
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
   panel.addEventListener('click', ev=>{
-    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard')); }catch(e){} return; }
+    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
     const el = btn.parentElement, id = el.getAttribute('data-mxs'), open = !el.classList.contains('is-open'), inner = el.querySelector(':scope > .mx-fold > .mx-in');
     if(open){ mcxOpen.add(id); if(!inner.firstChild){ const S = mcxMaps(); // built on the first unroll
@@ -12328,27 +12328,78 @@ let cardDetailOpenId = null;
 // of a paragraph telling you to go find one).
 // 2026-10-24 (package H1): the card detail's socket line: the gems in your copies' sockets (and how many are empty), or the empty socket
 // of a card you don't own yet. Nothing for a card without a socket.
-function cardSocketDetailHTML(defId, d){
+function cardSocketDetailHTML(defId, d, one){ // 2026-12-23 (CARD2): one = {gem}: the socket of the one card shown (your copy, an enemy unit)
   let ok = false; try{ ok = cardHasSocket(d); }catch(e){} if(!ok) return '';
-  const a = (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
-  if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
+  const a = one ? [] : (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
+  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
+  else if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
     parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small></div>`;
+  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}${one ? '' : `<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small>`}</div>`;
 }
 let cardDetailCtl = null; // 2026-10-30 (package CS-C): the open Card Detail overlay's Detail card
 let cardDetailUnbind = null; // 2026-11-13 (package AUDIT1): removes the open Card Detail's Escape and outside-click listeners
+// 2026-12-23 (CARD2, owner 07:37: "there's two card details - generic card detail, and specific card detail. One is of cards of that name, one is THAT
+// card specifically, that you own" and "Card detail (battle) - shows the original stats of that card by the opponent, including socket, levels, alt-art"):
+//  generic  (the Codex; {generic:true}; a card you hold no copy of): the card's own stats, with a Level toggle up to the highest level you ever unlocked;
+//  specific ({copy: uid}, or a card you own opened outside the Codex: your best copy): that copy's stats, level, socket and look;
+//  unit     ({unit}: an opponent's unit in a fight): its printed card at its level, with its socket and look.
+function card2MaxLevel(id){ // the highest level ever unlocked for the card (Admin Mode: every level)
+  const b = copyBaseDef(id); if(!b) return 0;
+  if(adminModeEnabled) return cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
+  if(b.token) return cardBaseLevel(b);
+  return (myCardCopies[id] || []).filter(Boolean).reduce((m, c)=> Math.max(m, copyLevel(id, c)), getCardLevel(id));
+}
+function card2View(defId, opts){
+  const d0 = getCardDefs()[defId];
+  if(opts.unit){ const d = d0; return d && {kind:'unit', d, id: d.derivedFrom || defId, level: d.level != null ? Number(d.level) : cardBaseLevel(d)}; }
+  if(!d0) return null;
+  if(opts.shownLevel != null && isFinite(opts.shownLevel)) return {kind:'enemy', d: defAtShownLevel(defId, opts.shownLevel), id: defId, level: Number(opts.shownLevel)}; // 2026-10-21 (package ED): an enemy card at its fight's level
+  if(!opts.codex && !opts.generic){
+    try{ if(copyModelOn()) copyModelSync(defId); }catch(e){}
+    const a = (myCardCopies[defId] || []).filter(Boolean), c = (opts.copy && a.find(x=> x.uid === opts.copy)) || a[bestCopyIdx(defId)];
+    if(c){ const level = copyLevel(defId, c), gem = socketGemOfCopy(defId, c); return {kind:'copy', d: copyDefAt(defId, level, gem) || d0, id: defId, level, gem, copy: c}; }
+  }
+  const b = copyBaseDef(defId); if(!b) return {kind:'card', d: d0, id: defId};
+  const hi = card2MaxLevel(defId), lo = Math.min(cardBaseLevel(b), hi), pick = opts.level != null ? opts.level : codexLevelMode() === 'best' ? hi : lo, level = Math.max(lo, Math.min(hi, pick));
+  return {kind:'card', d: Object.assign({}, defAtShownLevel(defId, level), {locked: d0.locked}), id: defId, level, lo, hi};
+}
+function card2LevelsHTML(v){
+  if(v.kind !== 'card' || !(v.hi > v.lo)) return '';
+  let out = ''; for(let L = v.lo; L <= v.hi; L++) out += `<button type="button" data-cdlv="${L}" aria-pressed="${L === v.level}" aria-label="${escapeAttr(TX('ui.nf-copy-level', {n: L}))}">${L}</button>`;
+  return `<div class="c2-levels" role="group" aria-label="${escapeAttr(TX('ui.card2-levels'))}"><span aria-hidden="true">${escapeHtml(TX('ui.card2-levels'))}</span>${out}</div>`;
+}
+// What an opponent's unit on the board is: its card (a disguise stays a disguise), and the look its tile wears. null: yours, fogged or unknown.
+function card2UnitOpts(el){
+  const m = matchState; if(!m || !el) return null;
+  const bc = el.closest('.board-card[data-uid]'); if(!bc || bc.classList.contains('is-fogged')) return null;
+  const uid = Number(bc.getAttribute('data-uid')), mine = m.players[localPid(m)];
+  if(!liveCardFromHoverEl(bc) || (mine && ['left','center','right'].some(k=> (mine.row[k] || []).some(c=> c.uid === uid)))) return null;
+  const src = bc.matches('[data-defid]') ? bc : bc.querySelector('[data-defid]'); const id = src && src.getAttribute('data-defid'); if(!id || !getCardDefs()[id]) return null;
+  const tile = bc.querySelector('.card-tile');
+  return {id, unit: {shiny: !!(tile && tile.classList.contains('is-shiny')), skin: (tile && tile.classList.contains('has-skin') && tile.dataset.skin) || null}};
+}
+// A tap on an opponent's unit (no card of yours armed: then the tap is a play) opens its card.
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{
+  const m = matchState; if(!m || m.selectedUid != null || e.defaultPrevented || !e.target.closest) return;
+  const u = card2UnitOpts(e.target.closest('.battlefield .board-card[data-uid]'));
+  if(u) openCardDetail(u.id, {unit: u.unit});
+});
 function openCardDetail(defId, opts){
-  // 2026-10-19 (package UX): opened from the Codex, the card shows at the Codex's level (codexShownDef: its base level unless "My best")
-  const d0 = getCardDefs()[defId], fromCodex = !!(opts && opts.codex), shownLv = opts && opts.shownLevel != null && isFinite(opts.shownLevel) ? opts.shownLevel : null;
-  const d = shownLv != null ? defAtShownLevel(defId, shownLv) /* 2026-10-21 (package ED): an enemy card at its fight's level */ : fromCodex ? codexShownDef(defId, d0) : d0;
-  const overlay = document.getElementById('cardDetailOverlay');
+  opts = opts || {};
+  const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
+  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
   const ownsFoil = (typeof myCardCopies !== 'undefined') && (myCardCopies[defId] || []).some(c=>c && c.foil);
-  const cdSt = {finish: (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0] /* 2026-12-02 (package PERSONAL3): the Wardrobe's finish */ || (ownsFoil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: false}; // CS-C: the look the Detail card wears
+  const isUnit = v.kind === 'unit', c2 = v.copy, baseId = v.id;
+  const worn = isUnit ? '' : (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0]; // 2026-12-02 (package PERSONAL3): the Wardrobe's finish
+  const foil = c2 ? !!c2.foil : !isUnit && ownsFoil;
+  const cdSt = {finish: worn || (foil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: c2 ? !!c2.shiny : !!(isUnit && opts.unit.shiny), slow: true /* CARD2: a tap flips it slowly; no Spin / Flip */}; // CS-C: the look the Detail card wears
+  if(c2) cdSt.skin = c2.skin || null;
+  if(isUnit){ cdSt.skin = opts.unit.skin; cdSt.skins = []; cdSt.theirs = true; }
   const lines = describeEffects(d, null, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -12358,7 +12409,8 @@ function openCardDetail(defId, opts){
     : '<p class="panel-sub">No special abilities — a plain stat card.</p>';
   // "all the quotes should end with - Jz" — the creator's own signature, not shown at all when
   // there's no note yet (nothing useful to say with no heading to explain what the block is).
-  const noteHTML = d.creatorNote
+  // 2026-12-23 (CARD2, owner 07:37: "the comments like "2026-10-19 retune...." is not needed"): a dated designer note is for Admin Mode only
+  const noteHTML = d.creatorNote && (adminModeEnabled || !/\b20\d\d-\d\d-\d\d\b/.test(d.creatorNote))
     ? `<p class="creator-note">“${escapeHtml(d.creatorNote).replace(/\n/g,'<br>')}” <span class="creator-note-sig">— Jz</span></p>`
     : '';
   // 2026-10-05 (user: "the card view ... should be displayed as nicely" as the Hero editor): two
@@ -12370,7 +12422,8 @@ function openCardDetail(defId, opts){
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
     .concat((()=>{ const mo = d.mimicOf && getCardDefs()[d.mimicOf]; return mo ? [`<span class="cd-chip">🪞 ${escapeHtml(TX('ui.mimic-copying', {name: mo.name}))}</span>`] : []; })()) // Package MT (2026-10-21): a Mimic shows whom it copies.concat(d.hero ? ['<span class="cd-chip cd-hero">🦸 Your Hero</span>'] : [])
-    .concat(fromCodex ? [codexDetailLevelChipHTML(defId, d0, d)] : []).join(''); // 2026-10-19 (package UX): Base level / My best
+    .concat(v.kind === 'card' && v.hi > v.lo || v.level == null ? [] : [`<span class="cd-chip c2-lv">${escapeHtml(TX('ui.nf-copy-level', {n: v.level}))}</span>`])
+    .concat(c2 ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-yours'))} · ${escapeHtml(forgeCopyTreatment(c2))}</span>`] : isUnit ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-theirs'))}</span>`] : []).join('');
   // A card that brings another card (2026-10-13, user: "If a card spawns another card - show the other card's detail on the right
   // side"): every other card named in its skills or triggers, shown beside it with its abilities.
   const spawnIds = (()=>{ const defsAll = getCardDefs(), txt = JSON.stringify(d.effects||{}) + JSON.stringify(d.triggers||[]) + JSON.stringify(d.onDeath||'') + JSON.stringify(d.spawn||'');
@@ -12386,28 +12439,28 @@ function openCardDetail(defId, opts){
   overlay.innerHTML = `<div class="modal card-detail-card ${spawnIds.length ? 'has-spawns' : ''} ${mechLine === 'devilry' || mechLine === 'grace' ? 'cd-grp-' + mechLine : ''}">
       <button type="button" class="modal-close-btn cd-x-solo" id="cdCloseXBtn" title="Close" aria-label="Close">✕</button>
       <div class="cd-grid">
-      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to spin, tap to flip to its back) with the Inspector's
-           controls under it (Spin, Flip, an admin's finishes, skins, ▶ Attack); the 🔍 Inspect button and its second overlay are gone */}
-      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${ownsFoil ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}</div>
+      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to turn, a tap flips it slowly, CARD2 2026-12-23) with
+           an admin's finishes, skins and ▶ Attack under it; the 🔍 Inspect button and its second overlay are gone */}
+      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${foil /* 2026-12-23 (CARD2): the viewed card's own finish, not any foil copy you own */ ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
       <div class="cd-info">
       ${'' /* 2026-10-13 (user: "Don't repeat the name of the card in the card detail. Don't repeat its stats too!"): the card shows both */}
       <h2 class="cd-name sr-only">${escapeHtml(d.name||'')}</h2>
       <div class="cd-chips">${chips}</div>
       ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
-      ${cardSocketDetailHTML(defId, d) /* 2026-10-24 (package H1): the socket */}
+      ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null) /* 2026-10-24 (package H1): the socket */}
       <div class="cd-abilities"><h3>Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
       ${fromCodex ? neCodexCopiesHTML(defId) : '' /* 2026-10-24 (package NE, owner 17:01 #12) */}
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
-      <div class="cd-stats-block">${cardUsageStatsHTML(defId)}</div>
-      ${cardRecordHTML(defId)}
-      ${adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
-      ${fromCodex ? lvl11SliderHTML(defId, d) : ''}
+      ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
+      ${isUnit ? '' : `<div class="cd-stats-block">${cardUsageStatsHTML(baseId)}</div>
+      ${cardRecordHTML(baseId)}`}
+      ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
       </div>
       ${spawnHTML}
       </div>
       <div class="modal-actions">
-        ${adminModeEnabled ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
+        ${adminModeEnabled && !isUnit ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
         <button class="btn primary" id="cdCloseBtn" type="button">Close</button>
       </div>
     </div>`;
@@ -12428,18 +12481,14 @@ function openCardDetail(defId, opts){
   // Admin (2026-10-12, user: "a 'get this card' button in the Codex card detail view").
   { const gb = document.getElementById('cdGetBtn'); if(gb) gb.addEventListener('click', ()=>{ try{ unlockCardForPlayer(defId, 'adminGrant'); grantCardCopy && myUnlockedCardIds.has(defId); }catch(e){} invalidateCardDefs(); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(TX('toast.is-in-your-nest', {v1: (getCardDefs()[defId]||{}).name || defId}), 'ok'); }); }
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt); // 2026-10-30 (package CS-C)
-  try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
-  { const sl = overlay.querySelector('#lvl11Range'), rd = overlay.querySelector('#lvl11Read'); if(sl && rd) sl.addEventListener('input', ()=>{ rd.innerHTML = lvl11ReadHTML(defId, Number(sl.value)); }); } // LVL11 (2026-11-19)
-  if(adminModeEnabled) wireCodexPlacement(defId);
-  if(adminModeEnabled) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
+  try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
+  overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); })); // 2026-12-23 (CARD2)
+  { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
+  if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
+  if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
-  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ const on = !b.classList.contains('is-shown'); // 2026-10-24 (package NE, #12): a copy shows its level
-    overlay.querySelectorAll('[data-ne-cx-copy].is-shown').forEach(x=>{ x.classList.remove('is-shown'); x.setAttribute('aria-pressed', 'false'); });
-    if(on){ b.classList.add('is-shown'); b.setAttribute('aria-pressed', 'true'); try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} } }));
-  { const lc = document.getElementById('uxCdLevel'); if(lc) lc.addEventListener('click', ()=>{ setCodexLevelMode(codexLevelMode() === 'base' ? 'best' : 'base'); // 2026-10-19 (package UX)
-      try{ const row = document.getElementById('cxKindRow'); if(row){ row.querySelectorAll('[data-cxlevel]').forEach(x=>{ const on = x.dataset.cxlevel === codexLevelMode(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); renderCodexGrid(true); } }catch(e){}
-      openCardDetail(defId, opts); try{ const n = document.getElementById('uxCdLevel'); if(n) n.focus(); }catch(e){} }); }
+  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
   // Signed-in players' match history loads lazily (see loadMatchHistory) — if it's still in
   // flight when this modal opens, refresh just the stats section once it resolves instead of
   // leaving "Loading…" stuck forever.
@@ -12461,46 +12510,8 @@ function neCodexCopiesHTML(defId){
   const groups = new Map(); copyOrder(defId).forEach(i=>{ const c = (myCardCopies[defId] || [])[i]; if(!c) return; const t = forgeCopyTreatment(c); if(!groups.has(t)) groups.set(t, []); groups.get(t).push(c); });
   const plain = TX('ui.nf-copy-plain'), keys = [...groups.keys()].sort((x, y)=> (x === plain ? -1 : y === plain ? 1 : x.localeCompare(y)));
   const tile = c=>{ const L = copyLevel(defId, c), cls = [copyFinishClass(d, c), c.shiny ? 'is-shiny' : ''].filter(Boolean).join(' ');
-    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-pressed="false" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.ne-cx-tap-level'))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv" aria-live="polite">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
-  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} <small>${escapeHtml(TX('ui.ne-cx-tap-level'))}</small></h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
-}
-// The detail's level chip (2026-10-19, package UX): which level the Codex shows the card at; a button that flips Base level / My best
-// when you own it above its base level, a plain chip otherwise.
-function codexDetailLevelChipHTML(defId, d0, d){
-  let bl = null; try{ const b = copyBaseDef(defId); bl = b ? cardBaseLevel(b) : null; }catch(e){}
-  const lvOf = x=> x && x.level != null && Number.isFinite(Number(x.level)) ? Number(x.level) : bl; // a card at its base level may carry no level
-  const lv = lvOf(d), best = lvOf(d0), mode = codexLevelMode();
-  const lvTxt = lv != null ? ' · ' + escapeHtml(TX('ui.nf-copy-level', {n: lv})) : '';
-  const label = (mode === 'base' ? '🌱 ' + escapeHtml(TX('ui.ux-level-base')) : '⭐ ' + escapeHtml(TX('ui.ux-level-best'))) + lvTxt;
-  const differs = best != null && bl != null && best !== bl; // you own it above its base level: the two views differ
-  return differs ? `<button type="button" class="cd-chip ux-cd-lv" id="uxCdLevel" title="${escapeAttr(TX('ui.ux-level-tip'))}" aria-pressed="${mode === 'best'}">${label} ⇄</button>` : `<span class="cd-chip ux-cd-lv">${label}</span>`;
-}
-// LVL11 (2026-11-19, owner 11-18 21:29: "In the codex, let players move a small bar at the bottom to discover the stats at different levels. They can only
-// move at most to their highest unlocked level for that card + 1."): the Codex card view's level bar, from the card's base level to (your best copy's level
-// + 1), never past Level 10 (11 once that card is limit-broken). A card you don't own stays at its base level (the next level you could reach is that one),
-// the bar shown but locked. Admin Mode: every level to 11. Below it: Attack, Health and the skills at that level (defAtShownLevel), a skill still to come as
-// the gold "?" (ui.lvl11-grows). The big card keeps the Codex level.
-function lvl11SliderRange(id){
-  const b = copyBaseDef(id); if(!b || (b.attack == null && b.health == null)) return null;
-  const lo = cardBaseLevel(b), top = cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
-  if(adminModeEnabled) return {lo, hi: top};
-  if(b.token || !(ownedCopiesOf(id) > 0)) return {lo, hi: lo, unowned: true};
-  const best = getCardLevel(id), cap = best >= LIMIT_BREAK_LEVEL ? LIMIT_BREAK_LEVEL : Math.min(10, top);
-  return {lo, hi: Math.max(lo, Math.min(cap, best + 1))};
-}
-function lvl11ReadHTML(id, L){
-  const d = defAtShownLevel(id, L); if(!d) return '';
-  const lines = describeEffects(d, null, {terse:true});
-  return `<div class="lvl11-stats"><b>${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b> <span class="atk-red">⚔ ${d.attack || 0}</span> <span class="hp-max">❤ ${d.health || 0}</span></div>`
-    + (lines.length ? abilityListHTML(lines) : '') + eng28LaterSkillsHTML(d);
-}
-function lvl11SliderHTML(id, d){
-  const r = lvl11SliderRange(id); if(!r) return '';
-  const cur = Math.max(r.lo, Math.min(r.hi, Number.isFinite(Number(d && d.level)) ? Number(d.level) : r.lo)), tip = TX(r.unowned ? 'ui.lvl11-own' : 'ui.lvl11-slider-tip');
-  return `<div class="lvl11-bar${r.unowned ? ' is-locked' : ''}"><label class="lvl11-lab" for="lvl11Range" title="${escapeAttr(tip)}">${escapeHtml(TX('ui.lvl11-slider'))}
-    <input type="range" id="lvl11Range" min="${r.lo}" max="${r.hi}" step="1" value="${cur}"${r.hi <= r.lo ? ' disabled' : ''} aria-describedby="lvl11Tip"></label>
-    <span class="lvl11-ends" aria-hidden="true"><i>${r.lo}</i><i>${r.hi}</i></span><small class="lvl11-tip" id="lvl11Tip">${escapeHtml(tip)}</small>
-    <div class="lvl11-read" id="lvl11Read" aria-live="polite">${lvl11ReadHTML(id, cur)}</div></div>`;
+    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.nf-copy-level', {n: L}))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
+  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} </h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
 }
 // Card inspector (2026-10-08, user: "Cards should be displayed prominently and in large size, to
 // appreciate the card. In the codex, the player can somehow open the card in large and spin the
@@ -12607,9 +12618,10 @@ function mountDetailCard(root, o){
       tile.style.setProperty('--hbx', (50 + (hx - 0.5) * 90).toFixed(1) + '%'); tile.style.setProperty('--hby', (50 + (hy - 0.5) * 90).toFixed(1) + '%');
       tile.classList.add('holo-active'); }
   };
-  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); };
+  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); spin.classList.toggle('is-slow', m === 'slow'); };
+  let slowUntil = 0; // 2026-12-23 (CARD2): a slow flip (o.slow) isn't cut short by the pointer's tilt
   const settle = ()=>{ dc.dataset.face = faceOf(turn); stage && stage.setAttribute('aria-pressed', dc.dataset.face === 'back' ? 'true' : 'false'); if(o.onFace) try{ o.onFace(dc.dataset.face); }catch(e){} };
-  const flip = dir=>{ if(dead) return; mode(''); heat(650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
+  const flip = dir=>{ if(dead) return; mode(o.slow ? 'slow' : ''); if(o.slow) slowUntil = Date.now() + 1300; heat(o.slow ? 1400 : 650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
   const show = (face, instant)=>{ if(dead) return; if(faceOf(turn) !== face) turn += 180; if(instant){ spin.classList.add('no-anim'); } mode(''); paint(); settle(); if(instant){ void spin.offsetWidth; spin.classList.remove('no-anim'); } };
   // 2026-10-31 (package UI9, DD3; owner: "the card detail's Spin button does nothing"): at Effects Low / None or under reduced motion the card is "still"
   // (no 3D) and the button returned at once: nothing happened. Still now: reduced motion turns the card face over (no motion); Effects Low turns it
@@ -12620,7 +12632,7 @@ function mountDetailCard(root, o){
   const tiltTo = (e)=>{ const r = stage.getBoundingClientRect(); if(!r.width) return;
     px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
     tx = -py * 10; ty = px * 12; hover = true; dc.classList.add('is-hot'); mode('live'); paint(); };
-  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; dc.classList.remove('is-hot'); mode(''); paint(); };
+  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; if(Date.now() >= slowUntil){ dc.classList.remove('is-hot'); mode(''); } paint(); };
   const onMove = e=>{
     if(drag && drag.id === e.pointerId){
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -12633,7 +12645,7 @@ function mountDetailCard(root, o){
       if(!still()){ turn = drag.turn0 + dx / w * 180; drag.v = (turn - drag.lastTurn) / Math.max(8, now - drag.lastT) * 1000; drag.lastTurn = turn; drag.lastT = now; paint(); }
       return;
     }
-    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still()) tiltTo(e);
+    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still() && Date.now() >= slowUntil) tiltTo(e);
   };
   const onDown = e=>{ if(e.button > 0) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, turn0: turn, lastTurn: turn, lastT: performance.now(), v: 0, on: false}; };
   const onUp = e=>{
@@ -12670,10 +12682,10 @@ function detailBarHTML(d, st, o){
   const skins = st.skins || [];
   return `<div class="ci-bar dc-bar">
       ${o.name ? `<b class="ci-name">${escapeHtml(d.name || '')}</b>` : ''}
-      <div class="ci-actions"><button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
+      <div class="ci-actions">${st.slow ? '' /* 2026-12-23 (CARD2): the card detail: a tap flips it, no buttons */ : `<button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>`}${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
       ${finishes.length > 1 ? `<div class="ci-finishes" role="group" aria-label="${'Finish'}">${finishes.map(f=> `<button type="button" class="ci-fin${f === st.finish ? ' is-on' : ''}" data-fin="${f}">${escapeHtml(CI_FINISH_NAMES[f] || f)}</button>`).join('')}</div>` : ''}
       ${skins.length ? `<div class="ci-finishes ci-skins" role="group" aria-label="Skin"><button type="button" class="ci-fin ci-skin${!st.skin ? ' is-on' : ''}" data-skin="">Default</button>${skins.map(k=> `<button type="button" class="ci-fin ci-skin${k.id === st.skin ? ' is-on' : ''}" data-skin="${escapeAttr(k.id)}" title="${escapeAttr(k.blurb || '')}">${escapeHtml(k.icon || '')} ${escapeHtml(k.name)}${k.owned ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
-      <small class="ci-hint ci-skin-msg" aria-live="polite">${escapeHtml(TX('ui.csc-hint'))}</small>
+      <small class="ci-hint ci-skin-msg" aria-live="polite">${st.slow ? '' : escapeHtml(TX('ui.csc-hint'))}</small>
     </div>`;
 }
 // The Detail card with its look (finish, Shiny, skin) and its bar, wired. host holds both; returns the card's controller.
@@ -12682,9 +12694,9 @@ function mountDetailView(host, d, st){
   st.skins = st.skins || (window.UnitFX ? UnitFX.skinsFor(defId) : []);
   if(st.skin === undefined) st.skin = window.UnitFX ? UnitFX.equippedSkin(defId) : null;
   const faceHTML = ()=>{ const skinCls = st.skin && window.UnitFX && UnitFX.SKINS[st.skin] ? ' has-skin ' + (UnitFX.SKINS[st.skin].tileClass || '') : '';
-    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + p3TileCls(defId, 'detail') /* 2026-12-02 (package PERSONAL3): the worn skin */}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
+    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + (st.theirs ? '' : p3TileCls(defId, 'detail')) /* 2026-12-02 (package PERSONAL3): the worn skin */}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
   host.querySelector('.dc-slot').innerHTML = detailCardHTML(d, {tile: faceHTML(), shadow: true, cls: 'dc-main', alias: {stage: 'ci-stage-in', spin: 'ci-spin', face: 'ci-face', front: 'ci-front', back: 'ci-back'}});
-  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {});
+  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {slow: st.slow});
   const front = host.querySelector('.dc-front');
   const redraw = ()=>{ ctl.setFront(faceHTML()); if(st.finish) try{ decorateHolo(front); }catch(e){} };
   if(st.finish) try{ decorateHolo(front); }catch(e){}
@@ -15160,41 +15172,52 @@ function ui36CardsRowHTML(def, st){
   return `<div class="achv-cards" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-lbl">🃏 ${escapeHtml(label)}</span><span class="achv-cards-row">${chips}</span></div>`;
 }
 // UI36_ACHVCARDS:END
-const ACHV_CATS = [['battle','⚔️','Battles'], ['road','🗺️','The road'], ['boss','👑','Bosses and raids'], ['collection','🗂️','Collection'], ['forge','🔨','The Forge']];
-const ACHV_TIER = {1:'Bronze', 2:'Silver', 3:'Gold', 4:'Dragon'};
+// 2026-12-23 (package OWNER1223-ACHV2, owner 12-23 #20): board 5 "grid based, but not in card format": squares on narrow screens, two columns of
+// rows on wide ones (CSS), each with its description, tier and rewards; filters by state, tier and reward. Ready ones first, claimed last.
+const ACHV_TIER = {1:'bronze', 2:'silver', 3:'gold', 4:'dragon'};
 const ACHV_CLAIM_ALL_MAP = 15; // 2026-11-26 (FIXPACK1, owner 11-24 #10): Claim all (was the Card Rewards filter) opens on Map 15, a quiet map (only a free pack and the 4th deck slot)
-let achvFilter = 'all';
+let achvFilter = 'all', achvTier = '', achvReward = '';
+function achvRewardKinds(def){ return Object.keys(def.reward).concat(ui36AchvCardCount(def) ? ['cards'] : [], cos2AchvChipsHTML(def.id) ? ['cosmetics'] : []); }
+function achvRewardName(kind){ return kind === 'cards' || kind === 'cosmetics' ? TX('ui.achv2-' + kind) : _t((CURRENCY_META[kind] || {}).label || kind); }
 function achievementsPanelHTML(){
   const ctx = achievementContext();
   const rows = ACHIEVEMENT_DEFS.map(def=> ({def, st: achievementStatus(def, ctx)}));
   const claimed = rows.filter(r=> r.st.claimed).length, ready = rows.filter(r=> r.st.claimable).length, total = rows.length;
   const pct = Math.round(claimed / Math.max(1, total) * 100);
-  const show = r=> achvFilter === 'all' || (achvFilter === 'ready' && r.st.claimable) || (achvFilter === 'open' && !r.st.complete) || (achvFilter === 'done' && r.st.claimed);
+  const show = r=> (achvFilter === 'all' || (achvFilter === 'ready' && r.st.claimable) || (achvFilter === 'open' && !r.st.complete) || (achvFilter === 'done' && r.st.claimed))
+    && (!achvTier || String(r.def.tier || 1) === achvTier) && (!achvReward || achvRewardKinds(r.def).includes(achvReward));
   const claimAllOpen = adminModeEnabled || playerMapReach() >= ACHV_CLAIM_ALL_MAP;
-  const tile = ({def, st})=>{ const p = Math.round((st.current/def.target)*100), tier = def.tier || 1;
+  const tile = ({def, st})=>{ const p = Math.round((st.current/def.target)*100), tier = def.tier || 1, tierName = TX('ui.achv2-' + ACHV_TIER[tier]);
     const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked') + (ui36AchvCardCount(def) ? (st.claimed ? ' has-card' : ' has-card is-card-hot') : '');
     return `<article class="achv-tile ${state} tier-${tier}" aria-label="${escapeAttr(def.title)}: ${st.claimed ? 'claimed' : st.claimable ? 'ready to claim' : st.current + ' of ' + def.target}">
-      <div class="achv-medal" title="${ACHV_TIER[tier] || ''} medal"><span>${def.icon}</span>${st.claimed ? '<i class="achv-stamp" aria-hidden="true">✓</i>' : ''}</div>
-      <div class="achv-body"><b class="achv-title">${escapeHtml(def.title)}</b><p class="achv-desc">${escapeHtml(def.desc)}</p>${ui36CardsRowHTML(def, st)}
-        ${st.claimed ? '' : `<div class="achv-meter"><div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current} / ${def.target}</small></div>`}
-        <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${st.claimed ? `<span class="achv-claimed-badge">Claimed</span>` : st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div></div>
+      <div class="achv-medal" title="${escapeAttr(tierName)}"><span>${def.icon}</span>${st.claimed ? '<i class="achv-stamp" aria-hidden="true">✓</i>' : ''}</div>
+      <div class="achv-body"><b class="achv-title">${escapeHtml(def.title)}</b><p class="achv-desc">${escapeHtml(def.desc)}</p>
+        <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.claimed ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
+      <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${ui36CardsRowHTML(def, st)}${st.claimed ? `<span class="achv-claimed-badge">Claimed</span>` : st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div>
     </article>`; };
-  const groups = ACHV_CATS.map(([k, ico, name])=>{ const rs = rows.filter(r=> (r.def.cat || 'battle') === k), vis = rs.filter(show); if(!vis.length) return '';
-    return `<section class="achv-group"><h3>${ico} ${escapeHtml(name)} <small>${rs.filter(r=> r.st.claimed).length}/${rs.length}</small></h3><div class="achv-grid">${vis.map(tile).join('')}</div></section>`; }).join('');
-  const f = (k, label, n)=> `<button type="button" class="chip achv-f${achvFilter === k ? ' is-on' : ''}" data-achv-filter="${k}" aria-pressed="${achvFilter === k}">${label}${n != null ? ` <small>${n}</small>` : ''}</button>`;
+  const order = r=> r.st.claimable ? 0 : r.st.claimed ? 2 : 1;
+  const tiles = rows.filter(show).sort((a, b)=> order(a) - order(b)).map(tile).join('');
+  const f = (k, ico, label, n)=> `<button type="button" class="chip achv-f${achvFilter === k ? ' is-on' : ''}" data-achv-filter="${k}" aria-pressed="${achvFilter === k}" aria-label="${escapeAttr(_t(label))} ${n}" title="${escapeAttr(_t(label))}"><span aria-hidden="true">${ico}</span>${achvFilter === k ? ` <span>${label}</span>` : ''} <small>${n}</small></button>`;
+  const opt = (v, label, cur)=> `<option value="${v}"${cur === v ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+  const kinds = [...new Set([].concat(...ACHIEVEMENT_DEFS.map(achvRewardKinds)))].map(k=> [k, achvRewardName(k)]).sort((a, b)=> a[1].localeCompare(b[1]));
+  const sel = (id, any, cur, opts)=> `<select class="achv-sel" id="${id}" aria-label="${escapeAttr(any)}">${opt('', any, cur)}${opts}</select>`;
   return `<div class="panel achievements-panel">
     <header class="achv-head">
       <div class="achv-ring" style="--p:${pct}" aria-hidden="true"><span><b>${claimed}</b><small>of ${total}</small></span></div>
       <div class="achv-head-txt"><h2>🏆 Achievements</h2><p class="panel-sub">${claimed} of ${total} claimed${ready ? ` · <b>${ready} ready to claim</b>` : ''}</p></div>
     </header>
     <button type="button" class="achv-cardbtn${claimAllOpen && ready ? ' has-ready' : ''}" id="achvClaimAll" ${claimAllOpen && ready ? '' : 'disabled'}><span class="acb-ico" aria-hidden="true">${claimAllOpen ? '🎁' : '🔒'}</span><span class="acb-txt">${escapeHtml(TX('ui.ui36-card-rewards'))}</span>${claimAllOpen ? `<b class="acb-n">${ready}</b>` : `<small class="acb-ready">${escapeHtml(TX('ui.pg-map-n', {n: ACHV_CLAIM_ALL_MAP}))}</small>`}</button>
-    <div class="achv-filters" role="group" aria-label="Show">${f('all', 'All', total)}${f('ready', 'Ready', ready)}${f('open', 'In progress', rows.filter(r=> !r.st.complete).length)}${f('done', 'Claimed', claimed)}</div>
-    ${groups || `<p class="panel-sub achv-empty">Nothing here yet.</p>`}
+    <div class="achv-bar-row">
+      <div class="achv-filters" role="group" aria-label="Show">${f('all', '🏅', 'All', total)}${f('ready', '🎁', 'Ready', ready)}${f('open', '⏳', 'In progress', rows.filter(r=> !r.st.complete).length)}${f('done', '✅', 'Claimed', claimed)}</div>
+      <div class="achv-picks">${sel('achvTierSel', TX('ui.achv2-any-tier'), achvTier, Object.keys(ACHV_TIER).map(t=> opt(t, TX('ui.achv2-' + ACHV_TIER[t]), achvTier)).join(''))}${sel('achvRewardSel', TX('ui.achv2-any-reward'), achvReward, kinds.map(k=> opt(k[0], k[1], achvReward)).join(''))}</div>
+    </div>
+    ${tiles ? `<div class="achv-grid">${tiles}</div>` : `<p class="panel-sub achv-empty">${escapeHtml(TX('ui.achv2-none'))}</p>`}
   </div>`;
 }
 function wireAchievementsPanel(){
   const redraw = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel(); };
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
+  { const t = document.getElementById('achvTierSel'), w = document.getElementById('achvRewardSel'); if(t) t.onchange = ()=>{ achvTier = t.value; redraw(); }; if(w) w.onchange = ()=>{ achvReward = w.value; redraw(); }; } // 2026-12-23 (ACHV2)
   { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return; rewardRush(all.getBoundingClientRect(), sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); redraw(); ui27RevealAchvCards(); /* UI27 #12 */ }; }
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -23554,7 +23577,7 @@ function ui23DarkLevel(m){ try{ if(!m || m.over) return ''; const r = matchField
 function matchFieldRules(m){ const r = matchFieldRulesBase(m);
   let cast = false; try{ cast = !!(m && !m.over && m.engine && m.engine.darkCastNow && m.engine.darkCastNow(m.players)); }catch(e){}
   return cast && !(r && r.dark) ? Object.assign({}, r || {}, {dark:'dark', darkCast:true}) : r; }
-function matchFieldRulesBase(m){ try{ return m && m.conquestNode ? fightRules(m.conquestNode.mapId, findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node) : (m && m.raidFieldRules) || (m && m.arenaRuleset && m.arenaRuleset.rules) || null; }catch(e){ return null; } } // + the raid's field (2026-10-17)
+function matchFieldRulesBase(m){ try{ return m && m.mode === 'rogue' && m.rogue && m.rogue.rules ? m.rogue.rules /* ROGUE7 (2026-12-23): an Expedition fight's own rules, the run's fields in them */ : m && m.conquestNode ? fightRules(m.conquestNode.mapId, findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node) : (m && m.raidFieldRules) || (m && m.arenaRuleset && m.arenaRuleset.rules) || null; }catch(e){ return null; } } // + the raid's field (2026-10-17)
 function skirmishFieldHTML(mapId, node){
   if(!node || node.virtual) return ''; let r = null; try{ r = fightRules(mapId, node); }catch(e){ return ''; }
   let fkDefs = null; try{ fkDefs = fieldKindDefsOf(node.deck, myDeckCounts); }catch(e){} // FIELDKINDS2 (2026-12-18): a field kind's `when` can hold by a card of either deck
@@ -36681,8 +36704,9 @@ function expeditionArmyDeck(run, base, overlay){
   Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
     const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
     const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
-    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: Object.assign(effectsAtLevel(b, L), p.add || {})});
-    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0)); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0));
+    const m = BramblewoodRogue.cardMods(base, run, id); // ROGUE7 (2026-12-23): + the artefacts' army add-ons, the Forge's enhancements, its Tech, gained triggers
+    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: BramblewoodRogue.mergeEffects(Object.assign(effectsAtLevel(b, L), p.add || {}), m)});
+    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0) + m.atk); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0) + m.hp);
     overlay[did] = o; out[did] = (out[did] || 0) + n; });
   return out;
 }
@@ -36713,7 +36737,10 @@ function expeditionFightSetup(run){
     sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
     const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
     invalidateCardDefs(); }
-  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
+  // ROGUE7 (2026-12-23): the run's artefacts and fields: the foe's bramble weaker by foeHp %, the fight's rules with the Temple's fields (BramblewoodRogue.fieldRules)
+  const fm = BramblewoodRogue.fightMods(run);
+  if(fm.foeHp > 0){ sc.character = Object.assign({}, sc.character, {health: Math.max(1, Math.round(sc.character.health * (1 - fm.foeHp / 100)))}); sc.hp = sc.character.health; sc.total = sc.hp + (sc.shield || 0); }
+  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: BramblewoodRogue.fieldRules(fightRules(mapId, node), run), cpu: cpuAiLevelForNode(mapId, node), fm,
     mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
     myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
 }
@@ -36723,7 +36750,11 @@ function expeditionDeal(engine, f, run, stats, events){
   P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
   Object.assign(P[2].hq, s.hq); if(s.hq.shieldLayers) P[2].hq.shieldLayers = s.hq.shieldLayers.slice();
   if(s.reserveLeaders) P[2].reserveLeaders = s.reserveLeaders.slice(); if(s.openingExtra) P[2].openingExtra = s.openingExtra; P[2].loopCards = [];
-  engine.draw(P[1], 3, 'A', stats, events); engine.draw(P[2], 3, 'B', stats, events);
+  // ROGUE7 (2026-12-23): the run's Bramble Armour and Shield, starting Lumber, opening cards, and the foe's smaller hand (fightMods)
+  const fm = f.fm || BramblewoodRogue.fightMods(run);
+  if(fm.arm) P[1].hqArmor = (P[1].hqArmor || 0) + fm.arm; if(fm.sh){ P[1].hq.shield = (P[1].hq.shield || 0) + fm.sh; P[1].hq.maxShield = Math.max(P[1].hq.maxShield || 0, P[1].hq.shield); }
+  if(fm.lumber) P[1].lumber = (P[1].lumber || 0) + fm.lumber;
+  engine.draw(P[1], 3 + fm.draw, 'A', stats, events); engine.draw(P[2], Math.max(1, 3 - fm.foeHand), 'B', stats, events);
   applyPerkRanks(BramblewoodRogue.relicRanks(run), engine, P[1], stats);
   if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
   return P;
@@ -36807,16 +36838,45 @@ try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catc
 // The screen follows the saved run (a reload or a cloud merge lands on the same one); expView only holds the pages that are not the run's own.
 let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); } // after Tutorial Part 1, signed in or not (spec 8)
-function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival') : TX('ui.ex-k-boss'); }
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️'};
+function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
+  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
+const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'}; // ROGUE7 (2026-12-23): + the activities
 function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
 function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
+// ROGUE7 (2026-12-23, OWNER1223-ROGUE2): an artefact's look: icon, name, its effect lines (one TX text each, so each translates), rarity and tier.
+// The four first relics keep their texts; a perk artefact reads as its Wildpaths perk.
 function expRelicInfo(id){
-  const app = {oldMap:['🗺️', TX('ui.ex-r-oldmap'), TX('ui.ex-r-oldmap-d')], satchel:['🎒', TX('ui.ex-r-satchel'), TX('ui.ex-r-satchel-d')], mossyStone:['🪨', TX('ui.ex-r-moss'), TX('ui.ex-r-moss-d')], purse:['👛', TX('ui.ex-r-purse'), TX('ui.ex-r-purse-d')]};
-  if(app[id]) return {icon: app[id][0], name: app[id][1], desc: app[id][2]};
-  for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n) return {icon: n.icon, name: n.name, desc: n.desc}; }
-  return {icon: '🏰', name: id, desc: ''};
+  const R = BramblewoodRogue, a = Object.prototype.hasOwnProperty.call(R.ARTS, id) ? R.ARTS[id] : {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: String(id), lines: [], r: a.r, t: a.t};
+  const old = {oldMap: 'oldmap', satchel: 'satchel', mossyStone: 'moss', purse: 'purse'}[id];
+  if(old){ out.name = TX('ui.ex-r-' + old); out.lines = [TX('ui.ex-r-' + old + '-d')]; }
+  else if(Object.prototype.hasOwnProperty.call(R.PERK_TOP, id)){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
+  else if(a.i){ out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
+  out.desc = out.lines.join(' · ');
+  return out;
 }
+const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
+function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
+function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
+// The fx language as lines a player reads (bramblewood-rogue.js ROGUE7 lists the keys).
+function expFxLines(fx){
+  const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
+  ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
+  ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
+  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
+  if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
+  [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
+  const m = fx.army; if(m){ const who = expWhoText(m.f);
+    if(m.atk && m.hp) out.push(TX('ui.ex-fx-army-ah', {who, n: m.atk, v: m.hp})); else if(m.atk) out.push(TX('ui.ex-fx-army-a', {who, n: m.atk})); else if(m.hp) out.push(TX('ui.ex-fx-army-h', {who, n: m.hp}));
+    Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
+  return out;
+}
+function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
+function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
+function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
+  return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}><i aria-hidden="true">${a.icon}</i><span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
+// FIELDKINDS1 rows for the run's fields in a fight (icon and card colour; words: TX ui.fk-ex<Kind>-name / ui.fk-ex<Kind>)
+try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
+  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
 function expStarterText(id){ return id === 'riverbank' ? [TX('ui.ex-st-riverbank'), TX('ui.ex-st-riverbank-d')] : id === 'skyward' ? [TX('ui.ex-st-skyward'), TX('ui.ex-st-skyward-d')] : [TX('ui.ex-st-bogland'), TX('ui.ex-st-bogland-d')]; }
 function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {};
   return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}</${o.tag || 'span'}>`; }
@@ -36825,15 +36885,24 @@ function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
   return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria', {n, relics: run.relics.length}))}">🃏 ${n} · 🏰 ${run.relics.length}</button>
+    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
     <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
-    ${expArmyOpen ? `<div class="ex-army panel">${run.relics.length ? `<div class="ex-relics">${run.relics.map(id=>{ const r = expRelicInfo(id); return `<span class="ex-relic" title="${escapeAttr(r.name + ': ' + r.desc)}"><i aria-hidden="true">${r.icon}</i>${escapeHtml(r.name)}</span>`; }).join('')}</div>` : ''}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
+    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
+}
+// ROGUE7 (2026-12-23): what the run carries besides cards: artefacts (rarity colour, tap for the effect), the Temple's fields, the Forge's Bramble stats
+function expKitHTML(run){
+  const R = BramblewoodRogue, fm = R.fightMods(run), chip = (icon, name, tip, style)=> `<span class="ex-relic" ${style || ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(name + ': ' + tip)}"><i aria-hidden="true">${icon}</i>${escapeHtml(name)}</span>`;
+  const arts = run.relics.map(id=>{ const a = expRelicInfo(id); return chip(a.icon, a.name, a.desc, expRarityStyle(a.r)); }).join('');
+  const fields = (run.field || []).filter(id=> R.TEMPLE[id]).map(id=> chip(R.TEMPLE[id].i, TX('ui.ex-op-' + id), expFxLines(R.TEMPLE[id].fx).join(' · '))).join('');
+  const br = [fm.arm ? TX('ui.ex-fx-arm', {n: fm.arm}) : '', fm.sh ? TX('ui.ex-fx-sh', {n: fm.sh}) : '', R.brOf(run).mend ? TX('ui.ex-fx-winHeal', {n: R.brOf(run).mend}) : ''].filter(Boolean);
+  return (arts ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-artefacts'))}</p><div class="ex-relics">${arts}</div>` : '') + (fields ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-fields'))}</p><div class="ex-relics">${fields}</div>` : '')
+    + (br.length ? `<p class="ex-chips">${br.map(t=> `<span class="ex-chip">🌿 ${escapeHtml(t)}</span>`).join('')}</p>` : '');
 }
 function expTile(id, defs, run, attrs, label){ const d = defs[id]; if(!d) return ''; return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 // The map is drawn here and nowhere else (ROGUE2-1: lanes); a different shape replaces expMapHTML and reachable() only.
 function expMapHTML(run){
-  const R = BramblewoodRogue, map = R.makeMap(run.seed)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
+  const R = BramblewoodRogue, map = R.makeMap(run.seed, run.v)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
   const at = (r, l)=> r === 4 ? [50, Y[4]] : [X[l], Y[r]], went = (r, l)=> path[r - 1] === String(l);
   let lines = '', nodes = '';
   for(let r = 1; r < 4; r++) for(let l = 0; l < 3; l++) [l - 1, l, l + 1].filter(n=> n >= 0 && n < 3).forEach(n=>{
@@ -36845,19 +36914,21 @@ function expMapHTML(run){
     nodes += nextOk ? `<button type="button" class="${cls}" style="${st}" data-ex="enter" data-v="${r === 4 ? 1 : l}" aria-label="${escapeAttr(TX('ui.ex-stop-aria', {kind: name, row: r}))}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></button>`
       : `<span class="${cls}" style="${st}" role="img" aria-label="${escapeAttr(name)}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></span>`; }
   return `<div class="ex-board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div>
-    <p class="ex-legend">${['fight', 'elite', 'event', 'peddler', 'camp', 'boss'].map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`;
+    <p class="ex-legend">${['fight', 'elite', 'event', 'lab', 'forge', 'altar', 'temple', 'peddler', 'camp', 'boss'].filter(k=> k === 'boss' || map.some(row=> row.includes(k))).map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`; // ROGUE7 (2026-12-23): only this act's kinds
 }
 function expHandoffHTML(run){
   const p = run.pending, foe = expeditionFoeNode(run), defs = referenceBaseDefs(), rule = expeditionFightRule(run, loadResumeSnapshot()), name = foe ? foe.node.name : expKindText(p.kind);
-  let old = ''; if(foe && run.relics.includes('oldMap') && foe.node.deck){ const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
+  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){ // ROGUE7 (2026-12-23): the Old Map and the Star Map (fx scout)
+    const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
     old = `<p class="ex-sub">${escapeHtml(TX('ui.ex-oldmap'))}</p><div class="ex-thumbs">${ids.sort().map(id=> expThumb(id, defs, {n: foe.node.deck[id]})).join('')}</div>`; }
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.kind] || '⚔️'}</div><h2>${escapeHtml(name)}</h2><p class="ex-sub">${escapeHtml(expKindText(p.kind))} · ${escapeHtml(TX('ui.ex-act', {n: run.act}))}</p>${old}
     ${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-cutshort'))}</p>` : ''}${expTipHTML(run.done)}
     <button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.ex-tobattle'))}</button></div>`;
 }
 function expSelectHTML(run, defs){
-  const need = expSelect.need, pool = expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2><div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id)})).join('')}</div>
+  const need = expSelect.need, R = BramblewoodRogue, opt = expSelect.opt; // ROGUE7 (2026-12-23): an activity's option names the cards each pick may take (optTargets)
+  const pool = opt ? [...new Set(R.optTargets(expeditionCtx(), run, opt, Math.min(expSelect.ids.length, need - 1)).concat(expSelect.ids))] : expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
+  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2>${opt && opt.id === 'devour' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-devour-hint'))}</p>` : ''}<div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id)})).join('')}</div>
     <div class="ex-row"><button type="button" class="btn ghost" data-ex="selcancel">${escapeHtml(TX('ui.ex-cancel'))}</button><button type="button" class="btn primary" data-ex="selok" ${expSelect.ids.length === need ? '' : 'disabled'}>${escapeHtml(TX('ui.ex-confirm'))}</button></div></div>`;
 }
 function expStepHTML(run, defs){
@@ -36865,7 +36936,7 @@ function expStepHTML(run, defs){
   if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
     <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
   if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
-  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-relic'))}</h2><div class="ex-list">${s.o.map((id, i)=>{ const r = expRelicInfo(id); return `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})}><i aria-hidden="true">${r.icon}</i><span><b>${escapeHtml(r.name)}</b><span class="ex-s">${escapeHtml(r.desc)}</span></span></button>`; }).join('')}</div></div>`;
+  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-art'))}</h2><div class="ex-list">${s.o.map((id, i)=> expArtLine(id, `data-ex="choose" ${expC({pick: i})}`)).join('')}</div></div>`;
   return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
 }
 function expOutcomeText(o){ const out = [];
@@ -36876,19 +36947,52 @@ function expEventHTML(run){
   const story = id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b>${escapeHtml(expOutcomeText(o))}</b></span></button>`).join('')}</div></div>`;
 }
+// ROGUE7 (2026-12-23, owner v0.2 Campfire): Rest always, and the two of Train, Cook and Kindle this camp offers (a camp saved before: Train)
 function expCampHTML(run){
-  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST)), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><div class="ex-list">
+  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
+  const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-camp-d'))}</p><div class="ex-list">
     <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-heal', {n: heal}))}</span></span></button>
-    <button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button></div></div>`;
+    ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
+}
+// ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
+const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
+  temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
+  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵'};
+function expOptText(run, o){
+  const R = BramblewoodRogue, X = R.EX.ACT, id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
+  if(R.TEMPLE[id]) return {name, lines: expFxLines(R.TEMPLE[id].fx), tag: TX('ui.ex-c-' + R.TEMPLE[id].c)};
+  const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', 3]}[id];
+  const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
+  const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
+    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X.catalyst}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X.plating}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X.cook})
+    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X.grace))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
+    : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
+    : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
+    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X[id] || 0})
+    : ['distil', 'strip', 'tithe', 'drain', 'essence'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X[id]}) : TX('ui.ex-op-' + id + '-d');
+  const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
+  return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
+}
+function expOptLine(run, o, v){
+  const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
+  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${expArtLines(t.lines)}</span></button>`;
+}
+// ROGUE7 (2026-12-23): the Laboratory, Forge, Altar and Temple: the visit's options, or walk on
+function expActHTML(run){
+  const p = run.pending;
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.a] || '✨'}</div><h2>${escapeHtml(expKindText(p.a))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-' + p.a + '-d'))}</p>
+    <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
+    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
 }
 function expShopHTML(run, defs){
-  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor;
-  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
+  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor, leanOk = run.floor > R.EX.MIN_FLOOR;
+  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk) || (it.t === 'lean' && !leanOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
       const a = `data-ex="${it.t === 'trim' ? 'trim' : 'choose'}" ${it.t === 'trim' ? `data-v="${i}"` : expC({buy: i})} ${off ? 'disabled' : ''}`;
       if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(defs[it.id], {inPlay: true})}${price}</button>`;
       if(it.t === 'boon') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}>${expThumb(it.o.card, defs, {})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
-      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${price}</button>`; }
+      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text ex-art${sold ? ' sold' : ''}" ${expRarityStyle(r.r)} ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}${price}</button>`; } // ROGUE7: an artefact, its rarity colour and effect
+      if(it.t === 'lean') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(TX('ui.ex-s-lean-d'))}"><i class="ex-ico" aria-hidden="true">🪶</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-lean'))}</span><span class="ex-s">${escapeHtml(TX('ui.ex-s-lean-d'))}</span>${price}</button>`; // ROGUE7 (owner v0.2 Shop): reduce the minimum deck size
       return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
@@ -36912,7 +37016,7 @@ function expFrontHTML(st){
     ${pick}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex-ledger'))}</h2><p class="ex-chips">
       <span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex-clears', {n: meta.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex-bestn', {n: meta.n.best}))}</span><span class="ex-chip">🔥 ${escapeHtml(TX('ui.ex-streak', {n: meta.n.streak}))}</span>
-      <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏰 ${escapeHtml(TX('ui.ex-relics-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
+      <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏺 ${escapeHtml(TX('ui.ex-arts-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
       ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))} · ${escapeHtml(TX('ui.ex-soon'))}</span>`).join('')}</p>` : ''}</div>
     <details class="panel ex-how"><summary>${escapeHtml(TX('ui.ex-how'))}</summary><ol><li>${escapeHtml(TX('ui.ex-how1'))}</li><li>${escapeHtml(TX('ui.ex-how2'))}</li><li>${escapeHtml(TX('ui.ex-how3'))}</li><li>${escapeHtml(TX('ui.ex-how4'))}</li></ol><button type="button" class="btn" data-ex="replay">${escapeHtml(TX('ui.ex-tut-replay'))}</button></details>`;
 }
@@ -36935,7 +37039,7 @@ function renderExpeditionSubTab(body){
   else if(expView === 'front' || !run) html = expFrontHTML(st);
   else if(run.over) html = expEndHTML(run, st.meta);
   else { hud = expHudHTML(run); const p = run.pending;
-    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : expEventHTML(run); }
+    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : p.k === 'act' ? expActHTML(run) : expEventHTML(run); }
   body.innerHTML = `<div class="ex ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${expView === 'play' && run ? (run.over ? 'end' : run.pending ? run.pending.k : 'map') : expView}">${hud}${html}</div>`;
   body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
   expTutMoment(run, expView);
@@ -36969,6 +37073,13 @@ function expeditionAct(a, b){
   else if(a === 'shape'){ const k = b.dataset.k; expSelect = {need: 1, ids: [], only: k === 'prime', c: {pick: Number(v)}, key: 'card'}; }
   else if(a === 'trim'){ expSelect = {need: 1, ids: [], c: {buy: Number(v)}, key: 'card'}; }
   else if(a === 'train'){ expSelect = {need: Number(b.dataset.need), ids: [], c: {pick: 'train'}, key: 'cards'}; }
+  else if(a === 'opt'){ // ROGUE7 (2026-12-23): an activity's option (or a camp's Cook / Kindle): done now, or its cards picked first
+    const p = (expeditionLoad().run || {}).pending, camp = p && p.k === 'camp', o = !p ? null : camp ? (p.o || []).find(x=> x.id === v) : (p.o || [])[Number(v)];
+    if(!o) return draw(); const need = R.OPT[o.id] ? R.OPT[o.id].need : 0, pick = camp ? o.id : Number(v);
+    if(need){ expSelect = {need, ids: [], c: {pick}, key: need === 1 ? 'card' : 'cards', opt: o}; return draw(); }
+    if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick}, Date.now()))) return draw();
+    if(o.id === 'temper') showToast(o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + o.s, {n: R.BR_UP[o.s]}), 'good'); // the random stat, shown
+  }
   else if(a === 'selcard'){ const i = expSelect.ids.indexOf(v); if(i >= 0) expSelect.ids.splice(i, 1); else if(expSelect.need === 1) expSelect.ids = [v]; else if(expSelect.ids.length < expSelect.need) expSelect.ids.push(v); }
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
@@ -64732,7 +64843,7 @@ function homeGo(tab, sub){
   if(tab === 'play') playSubTab = sub || 'conquest';
   if(tab === 'codex') codexSubTab = sub || 'browse';
   if(tab === 'deck'){ deckSubTab = 'list'; deckHeroView = false; deckOpenBuilderOnce = false; }
-  if(tab === 'achievements') achvFilter = 'all';
+  if(tab === 'achievements'){ achvFilter = 'all'; achvTier = ''; achvReward = ''; }
   switchTab(tab);
 }
 // Home 2.5D scene (2026-10-03, D11: "some of the otters and hummingbirds on the main screen should be
@@ -66416,7 +66527,7 @@ function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap 
   document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades; 2026-12-16 (LAG3): a live fight's mutations (the tab bars are not on screen) no longer re-arm it
 // UX1207:END
 // UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
-function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
+function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('play-full'); /* 2026-12-23 (PLAYRAIL1): a transform would hold the fixed play page inside #view-play, off by the rail: fade only */ el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
   setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });
 // UXB:END

@@ -94,7 +94,7 @@ ok(!/\{key:'map', icon:'🗺️'/.test(src) && /id="ui14MapNavBtn"/.test(tpl) &&
 ok(/id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠<\/span><\/button>/.test(tpl), '#21 Home is just the icon');
 // ---- #12
 ok(/fromCodex \? neCodexCopiesHTML\(defId\)/.test(fnSrc('openCardDetail')) && /forgeCopyTreatment\(c\)/.test(fnSrc('neCodexCopiesHTML')) && /ne-cx-lv/.test(fnSrc('neCodexCopiesHTML')), '#12 the Codex detail shows each copy as a card, by treatment, with its level');
-ok(/classList\.add\('is-shown'\)/.test(fnSrc('openCardDetail')) && /\.ne-cx-copy\.is-shown \.ne-cx-lv\{opacity:1/.test(tpl), '#12 tapping a copy shows its level');
+ok(/openCardDetail\(defId, \{copy: b\.dataset\.neCxCopy/.test(fnSrc('openCardDetail')) && /\.ne-cx-lv\{position:absolute/.test(tpl), '#12 each copy shows its level; a tap opens that copy (CARD2, owner 12-23)');
 // ---- 11:26
 { const f = fnSrc('skirmishFieldHTML');
   ok(/cnp-field cnp-field-pills/.test(f) && !/cnp-field-k">Field</.test(f), '11:26 the field is a row of pills, no "Field" heading');
@@ -113,7 +113,7 @@ ok(/ov\.className = 'card-inspect ci-split'/.test(fnSrc('openCardInspector')) &&
   ok(/gsap\.to\(g, \{left: \(dx\/sc\) \+ 'px', top: \(dy\/sc\) \+ 'px'/.test(g) && /Math\.max\(200, hitAt \* \.6\)/.test(g) && !/onUpdate:put/.test(g), 'EN5 the Guardian\'s step-in tweens the card itself over 200 ms or more'); }
 // ---- texts
 const KEYS = Object.keys(TEXT).filter(k=> k.startsWith('ui.ne-'));
-ok(KEYS.length >= 19 /* 2026-11-05 (UI21): three nest-lock texts replaced by ui.ui21-nest-* */, `the NE texts are TX keys (${KEYS.length})`);
+ok(KEYS.length >= 18 /* 2026-11-05 (UI21); 2026-12-23 (CARD2): ui.ne-cx-tap-level gone */, `the NE texts are TX keys (${KEYS.length})`);
 ok(KEYS.every(k=> src.includes(`'${k}'`)), 'every NE key is used: ' + KEYS.filter(k=> !src.includes(`'${k}'`)).join(', '));
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
