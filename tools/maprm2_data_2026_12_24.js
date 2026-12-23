@@ -13,24 +13,32 @@ const hit = v => ({ v, when: 'hit' });
 const R = {
   'dhole-matriarch': { drop: ['packLeader'], add: { intimidate: 1 }, why: 'Pack Leader is on no map row; her whistle now Intimidates (Map 18 row)' },
   'ice-petrel': { drop: ['frostbite'], why: 'Frostbite is on no map row; its Ice bolt (Map 22 row) stays' },
-  'frost-hare-sprinter': { drop: ['frostbite'], why: 'Frostbite is on no map row; a plain dodger now' },
   'frostbitten-wolverine': { drop: ['frostbite'], why: 'Frostbite is on no map row; Twin Strike stays' },
   'musk-ox-calf': { drop: ['frostbite'], why: 'Frostbite is on no map row; Armor and Hatchling stay' },
-  'meerkat-sentry': { set: { embolden: { v: 1, who: 'ally' } }, lv: { 7: { embolden: { v: 2, who: 'ally' } } }, drop: [], why: 'On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead' },
   'meerkat-burrower': { set: { keenSense: true }, drop: [], why: 'Darksight is on no map row; plain Keen Sense (Map 12 row) instead' },
   'yeti-tracker': { drop: ['keenEye'], set: { bola: 2 }, lv: { 7: { bola: 3 } }, why: 'True Sight is on no map row; the Bola (Map 43 row) grows instead' },
-  'piranha-shoal': { drop: ['bloodlust'], why: 'Bloodlust is on no map row; Devour (Map 52 row) stays' },
-  'mad-hatterpillar': { drop: ['helmet', 'molting'], add: { daunt: { v: 1, lasts: 'lasting' } }, why: 'Helmet and Molting are on no map row; its stinging hairs Weaken (Map 52 row)' },
   'okapi': { drop: ['confuse'], add: { momentum: 1 }, why: 'Confuse is on no map row; Momentum (Map 53 row) instead' },
-  'hazel-coppice': { drop: ['coppice'], add: { regen: 1 }, lv: { 7: { regen: 2 } }, card: { cost: 0, attack: 1, health: 5, archetypes: ['Tree', 'Forest'] }, use: 0.9, why: 'the plant that takes Hedgehog Scout\'s place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed)' } };
-// ---- map lists
-const SPECIAL = { // the owner's cards and signature mechanics (pinned by their own tests) with no map whose row takes the skill: MAP list -> that map's Special list (decks and rewards unchanged)
-  'booming-bittern': ['mtr', 'm9'], 'red-billed-chough': ['m21', 'm10'], 'box-turtle': ['mwg'], 'sworn-shieldbearer': ['m23'], 'eagle-owl-quartermaster': ['mv', 'm23'],
-  'yeti-chieftain': ['m11'], 'pack-mule': ['m11', 'mbb', 'mcm'], 'static-fennec': ['msn'], 'thunder-lizard': ['msn', 'me'], 'blue-ringed-octopus': ['mtp', 'mj'], 'octopus-tactician': ['mkf'], 'naked-mole-rat-digger': ['mbc'], 'stonedrop-vulture': ['m21'] };
-const ADD = { // the carried card (shown on an earlier map, so nothing new) that takes each one's place on the list
-  mtr: ['anhinga-spearbird'], m9: ['woodpecker-finch'], m21: ['gale-swift', 'cliff-swallow'], mbc: ['badger-stonemason'], m10: ['cliff-swallow'], mwg: ['nutria-reedcutter'], m23: ['otter-riverguard', 'golden-pheasant'],
-  mv: ['eagle-sharpshooter'], m11: ['caldera-snow-leopard', 'ember-centipede'], mbb: ['plains-zebra'], mcm: ['tax-collector-teal'], msn: ['fennec-fox', 'bamboo-pit-viper'],
-  me: ['land-iguana'], mtp: ['grotto-lobster'], mj: ['glass-octopus'], mkf: ['leafy-sea-dragon'] };
+  'hazel-coppice': { drop: ['coppice'], add: { regen: 1 }, lv: { 7: { regen: 2 } }, card: { cost: 0, attack: 1, health: 5, archetypes: ['Tree', 'Forest'], flavor: 'Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.' }, use: 0.9, why: 'the plant that takes Hedgehog Scout\'s place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed)' } };
+// ---- map lists (second pass, review 12-24): a card whose skill a map's rows do not take leaves that map (list, Special, decks, rewards) for a
+// same-rarity card; it goes to a map whose row takes the skill, or stays unplaced. LIST: map -> {out: in}; in null = nothing takes its place
+const LIST = {
+  mtr: { 'booming-bittern': 'barrow-leech-bat' }, m9: { 'booming-bittern': 'golden-eagle-diver' },
+  m21: { 'red-billed-chough': 'cave-swiftlet', 'stonedrop-vulture': 'scree-goat' }, m10: { 'red-billed-chough': 'cliff-swallow' },
+  mwg: { 'box-turtle': 'nutria-reedcutter' }, m23: { 'sworn-shieldbearer': 'quarry-troll', 'eagle-owl-quartermaster': 'mangrove-kingfisher', 'meerkat-sentry': 'chipmunk-cavalry' },
+  mv: { 'eagle-owl-quartermaster': 'firetail-trickster' }, m11: { 'yeti-chieftain': 'dhole-matriarch', 'pack-mule': 'arctic-tern' },
+  mbb: { 'pack-mule': 'hooded-pitohui' }, mcm: { 'pack-mule': 'tax-collector-teal' },
+  msn: { 'static-fennec': 'pale-oryx', 'thunder-lizard': 'salamander-pyromancer' }, me: { 'thunder-lizard': 'gloomcanopy-harpy' },
+  mtp: { 'blue-ringed-octopus': 'beluga' }, mbc: { 'naked-mole-rat-digger': 'ember-jackal' }, mjr: { 'piranha-shoal': 'river-mink', 'mad-hatterpillar': 'snapstick-turtle' },
+  mbs: { 'meerkat-sentry': 'dhole-runner' }, mfj: { 'frost-hare-sprinter': 'gannet-nestweaver' }, m6: { 'frost-hare-sprinter': 'hedgerow-shrew' } };
+const NEWHOME = { 'eagle-owl-quartermaster': 'm10', 'blue-ringed-octopus': 'm2' }; // Fletcher (Map 46 Special column), Octolash (Map 14 Special column)
+const SPECIAL_OUT = { m10: ['eagle-owl-quartermaster'], m23: ['pack-mule'] };
+// card -> its source now (first-clear rewards move with the card or pass to a same-rarity card of the map; unplaced cards carry no fight)
+const SOURCE = {
+  'eagle-owl-quartermaster': { kind: 'map', id: 'm10', node: '11-2' }, 'blue-ringed-octopus': { kind: 'map', id: 'm2', node: '4-6' },
+  'saiga': { kind: 'map', id: 'm21', node: '21-6' }, 'voltwing-bat': { kind: 'map', id: 'msn', node: '30-5' }, 'pangolin-roller': { kind: 'map', id: 'mbc', node: '69-3' },
+  'red-billed-chough': { kind: 'pack', tier: 7, map: 'muc' }, 'thunder-lizard': { kind: 'pack', tier: 6, map: 'mx' },
+  'static-fennec': { kind: 'pack', tier: 8 }, 'naked-mole-rat-digger': { kind: 'pack', tier: 5 } };
+const UNPLACED = ['booming-bittern', 'box-turtle', 'sworn-shieldbearer', 'yeti-chieftain', 'pack-mule', 'static-fennec', 'naked-mole-rat-digger', 'stonedrop-vulture', 'piranha-shoal', 'mad-hatterpillar', 'meerkat-sentry', 'red-billed-chough', 'frost-hare-sprinter'];
 const HEDGE = { out: 'hedgehog-scout', in: 'hazel-coppice', from: 'mf', to: 'mtg' };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];
@@ -64,17 +72,19 @@ if (hs.source.kind === 'map' && hs.source.id === 'mf') { hs.source = { kind: 'pa
 
 const P = J('canonical/map-pools.json'), pools = P.maps, ch = [];
 const swap = (m, out, ins) => { const l = pools[m].cards, i = l.indexOf(out); if (i < 0) return false; l.splice(i, 1, ...ins.filter(x => !l.includes(x))); return true; };
-const queue = clone(ADD);
-for (const [id, maps] of Object.entries(SPECIAL)) for (const m of maps) {
-  const add = queue[m] && queue[m][0];
-  if (swap(m, id, add ? [add] : [])) { queue[m].shift(); pools[m].special = [...new Set([...(pools[m].special || []), id])]; ch.push(`2026-12-24 MAPRM2 ${m}: ${id} MAP -> SPECIAL` + (add ? `, ${add} takes its place on the list` : '')); }
-}
-if (swap(HEDGE.from, HEDGE.out, [HEDGE.in])) { if (!pools[HEDGE.to].cards.includes(HEDGE.out)) pools[HEDGE.to].cards.push(HEDGE.out); ch.push(`2026-12-24 MAPRM2 ${HEDGE.from}: ${HEDGE.out} -> ${HEDGE.to}, ${HEDGE.in} takes its place`); }
+const note = t => ch.push('2026-12-24 MAPRM2 ' + t);
+for (const [m, t] of Object.entries(LIST)) for (const [out, ins] of Object.entries(t)) {
+  const l = pools[m].cards, i = l.indexOf(out); if (i < 0) continue; l.splice(i, 1, ...(ins && !l.includes(ins) ? [ins] : [])); note(`${m}: ${out} -> ${ins || 'nothing'}`); }
+for (const [m, ids] of Object.entries(SPECIAL_OUT)) for (const id of ids) { const l = pools[m].special || [], i = l.indexOf(id); if (i >= 0) { l.splice(i, 1); note(`${m} special: ${id} leaves`); } }
+for (const [id, m] of Object.entries(NEWHOME)) if (!pools[m].cards.includes(id)) { pools[m].cards.push(id); note(`${m}: + ${id}`); }
+if (swap(HEDGE.from, HEDGE.out, [HEDGE.in])) { if (!pools[HEDGE.to].cards.includes(HEDGE.out)) pools[HEDGE.to].cards.push(HEDGE.out); note(`${HEDGE.from}: ${HEDGE.out} -> ${HEDGE.to}, ${HEDGE.in} takes its place`); }
 P._changes = (P._changes || []).concat(ch);
-
+for (const [id, src] of Object.entries(SOURCE)) if (JSON.stringify(by[id].source) !== JSON.stringify(src)) {
+  by[id].creatorNote = ((by[id].creatorNote || '') + ` 2026-12-24 (MAPRM2): source ${JSON.stringify(by[id].source)} -> ${JSON.stringify(src)}.`).trim(); by[id].source = src; }
+for (const id of UNPLACED) if (!by[id].unattainable) { by[id].unattainable = true; by[id].creatorNote = ((by[id].creatorNote || '') + ' 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME).').trim(); }
 // picks: Yes = the list again on every map whose picks showed a To remove skill (the owner's window counts Yes, not the list)
 const picksTxt = read('canonical/map-picks.json'), K = JSON.parse(picksTxt), flagged = J('docs/balance/maprm2/to-remove.json').maps.filter(m => m.remove.length).map(m => m.id);
-const touched = new Set([...flagged, ...Object.values(SPECIAL).flat(), HEDGE.from, HEDGE.to]);
+const touched = new Set([...flagged, ...Object.keys(LIST), ...Object.values(NEWHOME), HEDGE.from, HEDGE.to]);
 let lines = picksTxt.split('\n'); const synced = [];
 for (const m of touched) {
   const e = K.maps[m]; if (!e) continue; const list = pools[m].cards, yes = [...e.yes.filter(x => list.includes(x)), ...list.filter(x => !e.yes.includes(x))], no = (e.no || []).filter(x => !list.includes(x));
@@ -97,7 +107,14 @@ if (!DRY) {
 }
 log.forEach(x => console.log(x.id, x.from[0] + '/' + x.from[1], '->', x.to[0] + '/' + x.to[1], 'use', x.use.join(' -> '), x.band ? '' : 'OUT OF BAND', JSON.stringify(x.to[2])));
 console.log(ch.join('\n')); console.log('picks', synced.join('; '));
-// the Map 1 reference decks (PRO / BPRO / WPRO) play the replacement too: the old card is off the list
-{ const f = at('canonical/pro-skirmishes.json'), t = read('canonical/pro-skirmishes.json'), a = t.indexOf('\n  "mf": {'), m = /\n  "\w+": \{/g; m.lastIndex = a + 5; const e = m.exec(t), b = e ? e.index : t.length; // the mf block only
-  const block = t.slice(a, b).replace(/"deck": \{[^}]*\}/g, d => d.replace('"hedgehog-scout":', '"hazel-coppice":'));
-  if (!DRY && block !== t.slice(a, b)) fs.writeFileSync(f, t.slice(0, a) + block + t.slice(b)); }
+// the reference decks (PRO / BPRO / WPRO) of a changed map play the replacement too: the old card is off the list
+{ const f = at('canonical/pro-skirmishes.json'); let t = read('canonical/pro-skirmishes.json'); const before = t;
+  const maps = Object.assign({ mf: { [HEDGE.out]: HEDGE.in } }, LIST);
+  for (const [id, swaps] of Object.entries(maps)) {
+    const a = t.indexOf(`\n  "${id}": {`); if (a < 0) continue; const m = /\n  "\w+": \{/g; m.lastIndex = a + 5; const e = m.exec(t), b = e ? e.index : t.length;
+    const block = t.slice(a, b).replace(/"deck": (\{[^}]*\})/g, (all, d) => { const deck = JSON.parse(d), out = {}; let hitIt = false;
+      for (const [k, n] of Object.entries(deck)) { const to = swaps[k]; if (to) hitIt = true; const key = to || k; out[key] = (out[key] || 0) + n; }
+      if (!hitIt) return all; const ind = /\{\n(\s+)"/.exec(d), end = /\n(\s*)\}$/.exec(d), rows = Object.entries(out).map(([k, n]) => `${JSON.stringify(k)}: ${n}`);
+      return '"deck": ' + (ind ? `{\n${ind[1]}${rows.join(',\n' + ind[1])}\n${end[1]}}` : `{${rows.join(', ')}}`); });
+    t = t.slice(0, a) + block + t.slice(b); }
+  JSON.parse(t); if (!DRY && t !== before) fs.writeFileSync(f, t); }

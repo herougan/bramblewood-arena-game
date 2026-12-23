@@ -57,30 +57,6 @@
   "why": "Frostbite is on no map row; its Ice bolt (Map 22 row) stays"
  },
  {
-  "id": "frost-hare-sprinter",
-  "from": [
-   2,
-   5,
-   {
-    "evasive": true,
-    "frostbite": 1
-   }
-  ],
-  "to": [
-   2,
-   6,
-   {
-    "evasive": true
-   }
-  ],
-  "use": [
-   0.646,
-   0.694
-  ],
-  "band": true,
-  "why": "Frostbite is on no map row; a plain dodger now"
- },
- {
   "id": "frostbitten-wolverine",
   "from": [
    2,
@@ -127,37 +103,6 @@
   ],
   "band": true,
   "why": "Frostbite is on no map row; Armor and Hatchling stay"
- },
- {
-  "id": "meerkat-sentry",
-  "from": [
-   2,
-   7,
-   {
-    "pack": 2,
-    "embolden": {
-     "v": 2,
-     "when": "hit"
-    }
-   }
-  ],
-  "to": [
-   1,
-   5,
-   {
-    "pack": 2,
-    "embolden": {
-     "v": 1,
-     "who": "ally"
-    }
-   }
-  ],
-  "use": [
-   0.908,
-   0.775
-  ],
-  "band": true,
-  "why": "On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead"
  },
  {
   "id": "meerkat-burrower",
@@ -207,62 +152,6 @@
   ],
   "band": true,
   "why": "True Sight is on no map row; the Bola (Map 43 row) grows instead"
- },
- {
-  "id": "piranha-shoal",
-  "from": [
-   3,
-   9,
-   {
-    "bloodlust": true,
-    "devour": {
-     "attack": 2,
-     "health": 2
-    }
-   }
-  ],
-  "to": [
-   3,
-   9,
-   {
-    "devour": {
-     "attack": 2,
-     "health": 2
-    }
-   }
-  ],
-  "use": [
-   0.681,
-   0.681
-  ],
-  "band": true,
-  "why": "Bloodlust is on no map row; Devour (Map 52 row) stays"
- },
- {
-  "id": "mad-hatterpillar",
-  "from": [
-   3,
-   11,
-   {
-    "helmet": true
-   }
-  ],
-  "to": [
-   2,
-   11,
-   {
-    "daunt": {
-     "v": 1,
-     "lasts": "lasting"
-    }
-   }
-  ],
-  "use": [
-   0.634,
-   0.624
-  ],
-  "band": true,
-  "why": "Helmet and Molting are on no map row; its stinging hairs Weaken (Map 52 row)"
  },
  {
   "id": "okapi",

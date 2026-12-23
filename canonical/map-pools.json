@@ -341,26 +341,34 @@
   "2026-12-18 (MAPS4060-DATA1) drop rot-swollen-carcass off m22: off-biome on the springs; it stays on Map 7 (m8) and the Morel Hollow",
   "2026-12-18 FIXB-DATA (TESTDEBT4-B22) mw (Map 6): -caiman-hatchling (the owner's 11-01 cut; TESTDEBT1-1 ruled it off Gatorback Swamp)",
   "2026-12-19 (FIELDFIX1) drop salamander-pyromancer off m3: it carries Fire Blast, which premieres on Map 40 (the owner's table, TESTDEBT4-B35); it stays on The Sundered Peak (m11, Map 40); BALROAD15 (12-17) had put it here for the Horned Lizard. Road deck 19-5 (Sky Scraper Sentinel) still holds one (action item FIELDFIX1-19-5)",
-  "2026-12-24 MAPRM2 mtr: booming-bittern MAP -> SPECIAL, anhinga-spearbird takes its place on the list",
-  "2026-12-24 MAPRM2 m9: booming-bittern MAP -> SPECIAL, woodpecker-finch takes its place on the list",
-  "2026-12-24 MAPRM2 m21: red-billed-chough MAP -> SPECIAL, gale-swift takes its place on the list",
-  "2026-12-24 MAPRM2 m10: red-billed-chough MAP -> SPECIAL, cliff-swallow takes its place on the list",
-  "2026-12-24 MAPRM2 mwg: box-turtle MAP -> SPECIAL, nutria-reedcutter takes its place on the list",
-  "2026-12-24 MAPRM2 m23: sworn-shieldbearer MAP -> SPECIAL, otter-riverguard takes its place on the list",
-  "2026-12-24 MAPRM2 mv: eagle-owl-quartermaster MAP -> SPECIAL, eagle-sharpshooter takes its place on the list",
-  "2026-12-24 MAPRM2 m23: eagle-owl-quartermaster MAP -> SPECIAL, golden-pheasant takes its place on the list",
-  "2026-12-24 MAPRM2 m11: yeti-chieftain MAP -> SPECIAL, caldera-snow-leopard takes its place on the list",
-  "2026-12-24 MAPRM2 m11: pack-mule MAP -> SPECIAL, ember-centipede takes its place on the list",
-  "2026-12-24 MAPRM2 mbb: pack-mule MAP -> SPECIAL, plains-zebra takes its place on the list",
-  "2026-12-24 MAPRM2 mcm: pack-mule MAP -> SPECIAL, tax-collector-teal takes its place on the list",
-  "2026-12-24 MAPRM2 msn: static-fennec MAP -> SPECIAL, fennec-fox takes its place on the list",
-  "2026-12-24 MAPRM2 msn: thunder-lizard MAP -> SPECIAL, bamboo-pit-viper takes its place on the list",
-  "2026-12-24 MAPRM2 me: thunder-lizard MAP -> SPECIAL, land-iguana takes its place on the list",
-  "2026-12-24 MAPRM2 mtp: blue-ringed-octopus MAP -> SPECIAL, grotto-lobster takes its place on the list",
-  "2026-12-24 MAPRM2 mj: blue-ringed-octopus MAP -> SPECIAL, glass-octopus takes its place on the list",
-  "2026-12-24 MAPRM2 mkf: octopus-tactician MAP -> SPECIAL, leafy-sea-dragon takes its place on the list",
-  "2026-12-24 MAPRM2 mbc: naked-mole-rat-digger MAP -> SPECIAL, badger-stonemason takes its place on the list",
-  "2026-12-24 MAPRM2 m21: stonedrop-vulture MAP -> SPECIAL, cliff-swallow takes its place on the list",
+  "2026-12-24 MAPRM2 mtr: booming-bittern -> barrow-leech-bat",
+  "2026-12-24 MAPRM2 m9: booming-bittern -> golden-eagle-diver",
+  "2026-12-24 MAPRM2 m21: red-billed-chough -> cave-swiftlet",
+  "2026-12-24 MAPRM2 m21: stonedrop-vulture -> scree-goat",
+  "2026-12-24 MAPRM2 m10: red-billed-chough -> cliff-swallow",
+  "2026-12-24 MAPRM2 mwg: box-turtle -> nutria-reedcutter",
+  "2026-12-24 MAPRM2 m23: sworn-shieldbearer -> quarry-troll",
+  "2026-12-24 MAPRM2 m23: eagle-owl-quartermaster -> mangrove-kingfisher",
+  "2026-12-24 MAPRM2 m23: meerkat-sentry -> chipmunk-cavalry",
+  "2026-12-24 MAPRM2 mv: eagle-owl-quartermaster -> firetail-trickster",
+  "2026-12-24 MAPRM2 m11: yeti-chieftain -> dhole-matriarch",
+  "2026-12-24 MAPRM2 m11: pack-mule -> arctic-tern",
+  "2026-12-24 MAPRM2 mbb: pack-mule -> hooded-pitohui",
+  "2026-12-24 MAPRM2 mcm: pack-mule -> tax-collector-teal",
+  "2026-12-24 MAPRM2 msn: static-fennec -> pale-oryx",
+  "2026-12-24 MAPRM2 msn: thunder-lizard -> salamander-pyromancer",
+  "2026-12-24 MAPRM2 me: thunder-lizard -> gloomcanopy-harpy",
+  "2026-12-24 MAPRM2 mtp: blue-ringed-octopus -> beluga",
+  "2026-12-24 MAPRM2 mbc: naked-mole-rat-digger -> ember-jackal",
+  "2026-12-24 MAPRM2 mjr: piranha-shoal -> river-mink",
+  "2026-12-24 MAPRM2 mjr: mad-hatterpillar -> snapstick-turtle",
+  "2026-12-24 MAPRM2 mbs: meerkat-sentry -> dhole-runner",
+  "2026-12-24 MAPRM2 mfj: frost-hare-sprinter -> gannet-nestweaver",
+  "2026-12-24 MAPRM2 m6: frost-hare-sprinter -> hedgerow-shrew",
+  "2026-12-24 MAPRM2 m10 special: eagle-owl-quartermaster leaves",
+  "2026-12-24 MAPRM2 m23 special: pack-mule leaves",
+  "2026-12-24 MAPRM2 m10: + eagle-owl-quartermaster",
+  "2026-12-24 MAPRM2 m2: + blue-ringed-octopus",
   "2026-12-24 MAPRM2 mf: hedgehog-scout -> mtg, hazel-coppice takes its place"
  ],
  "maps": {
@@ -788,7 +796,8 @@
     "nurse-shark",
     "flashlight-fish",
     "drowned-matriarch",
-    "lamprey"
+    "lamprey",
+    "blue-ringed-octopus"
    ],
    "submaps": {},
    "special": [
@@ -827,7 +836,7 @@
     "humpback-elder",
     "cleaner-wrasse",
     "coral-reef-shark",
-    "glass-octopus",
+    "blue-ringed-octopus",
     "great-barracuda",
     "mantis-shrimp",
     "coral-polyp-colony",
@@ -844,8 +853,7 @@
    ],
    "submaps": {},
    "special": [
-    "kraken-spawnling",
-    "blue-ringed-octopus"
+    "kraken-spawnling"
    ]
   },
   "m5": {
@@ -995,7 +1003,7 @@
     "icefletch-fox",
     "snow-bunting-archer",
     "musk-ox-matriarch",
-    "frost-hare-sprinter",
+    "hedgerow-shrew",
     "snow-owl-sentinel",
     "frostbitten-wolverine",
     "ashwing-ptarmigan",
@@ -1071,7 +1079,8 @@
     "alpine-marmot",
     "snowcock",
     "alpine-swift",
-    "himalayan-jumping-spider"
+    "himalayan-jumping-spider",
+    "eagle-owl-quartermaster"
    ],
    "submaps": {
     "muc": [
@@ -1163,10 +1172,8 @@
     ]
    },
    "special": [
-    "eagle-owl-quartermaster",
     "swamp-alligator",
-    "sparrow-chick",
-    "red-billed-chough"
+    "sparrow-chick"
    ]
   },
   "mv": {
@@ -1174,7 +1181,7 @@
     "owl-fletcher",
     "snow-leopard",
     "gale-swift",
-    "eagle-sharpshooter",
+    "firetail-trickster",
     "anvil-thrush",
     "pika-hoarder",
     "quill-flinger-porcupine",
@@ -1190,8 +1197,7 @@
    "special": [
     "frostbitten-wolverine",
     "gangrenous-leech",
-    "swamp-alligator",
-    "eagle-owl-quartermaster"
+    "swamp-alligator"
    ]
   },
   "m21": {
@@ -1201,7 +1207,7 @@
     "mountain-goat-climber",
     "snow-leopard",
     "apollo-butterfly",
-    "gale-swift",
+    "cave-swiftlet",
     "glacier-yak",
     "peak-condor",
     "snow-owl-sentinel",
@@ -1209,7 +1215,6 @@
     "alpine-marmot",
     "musk-ox-matriarch",
     "frost-thistle-lynx",
-    "cliff-swallow",
     "snowcock",
     "himalayan-jumping-spider",
     "scree-goat",
@@ -1218,10 +1223,7 @@
     "alpine-avalanche"
    ],
    "submaps": {},
-   "special": [
-    "red-billed-chough",
-    "stonedrop-vulture"
-   ]
+   "special": []
   },
   "m22": {
    "cards": [
@@ -1298,7 +1300,7 @@
     "kamchatka-bear",
     "grindstone-boar",
     "peak-condor",
-    "woodpecker-finch",
+    "golden-eagle-diver",
     "stoat-cutthroat",
     "obsidian-scorpion",
     "cinder-hornet",
@@ -1308,9 +1310,7 @@
     "quarry-troll"
    ],
    "submaps": {},
-   "special": [
-    "booming-bittern"
-   ]
+   "special": []
   },
   "me": {
    "cards": [
@@ -1319,7 +1319,7 @@
     "deep-cave-troll",
     "nene-goose",
     "carrion-beetle",
-    "land-iguana",
+    "gloomcanopy-harpy",
     "basalt-boar",
     "ur-elk",
     "obsidian-scorpion",
@@ -1332,14 +1332,13 @@
    "submaps": {},
    "special": [
     "giant-tube-worm",
-    "stalactite-golem",
-    "thunder-lizard"
+    "stalactite-golem"
    ]
   },
   "m11": {
    "cards": [
     "mountain-hare",
-    "ember-centipede",
+    "arctic-tern",
     "rockslide-ram",
     "ash-cloud-condor",
     "deep-cave-troll",
@@ -1360,7 +1359,7 @@
     "granite-ox-golem",
     "glacial-ape-king",
     "rimeheart-colossus",
-    "caldera-snow-leopard",
+    "dhole-matriarch",
     "alpha-howler",
     "salamander-pyromancer",
     "fire-chaser-beetle",
@@ -1394,9 +1393,7 @@
     "ancient-sloth-titan",
     "ash-moth",
     "vampire-roost",
-    "fire-drake-hatchling",
-    "yeti-chieftain",
-    "pack-mule"
+    "fire-drake-hatchling"
    ]
   },
   "m4": {
@@ -1487,9 +1484,7 @@
     "termite-mound"
    ],
    "submaps": {},
-   "special": [
-    "box-turtle"
-   ]
+   "special": []
   },
   "mbb": {
    "cards": [
@@ -1504,7 +1499,7 @@
     "porcupine-roller",
     "golden-pheasant",
     "quill-volley",
-    "plains-zebra",
+    "hooded-pitohui",
     "slow-loris",
     "night-monkey-lookout",
     "woodpecker-sapper",
@@ -1517,14 +1512,12 @@
     "cone-cutter-squirrel"
    ],
    "submaps": {},
-   "special": [
-    "pack-mule"
-   ]
+   "special": []
   },
   "mjr": {
    "cards": [
     "hoatzin",
-    "piranha-shoal",
+    "river-mink",
     "anaconda-coil",
     "tapir",
     "voltaic-eel",
@@ -1533,7 +1526,7 @@
     "glass-frog",
     "giant-otter",
     "river-dolphin",
-    "mad-hatterpillar",
+    "snapstick-turtle",
     "clinging-leech"
    ],
    "submaps": {},
@@ -1543,7 +1536,7 @@
    "cards": [
     "testudo-tortoise",
     "village-miller",
-    "otter-riverguard",
+    "quarry-troll",
     "meerkat-burrower",
     "secretary-bird-stomper",
     "badger-trench-digger",
@@ -1552,7 +1545,7 @@
     "siege-rhino",
     "mouse-sapper",
     "stoat-cutthroat",
-    "golden-pheasant",
+    "mangrove-kingfisher",
     "border-collie",
     "bison-bulldozer",
     "pangolin-roller",
@@ -1560,17 +1553,14 @@
     "hoopoe-herald",
     "raccoon-bandit",
     "cape-buffalo-bulwark",
-    "meerkat-sentry",
+    "chipmunk-cavalry",
     "proboscis-monkey"
    ],
    "submaps": {},
    "special": [
     "marshal-tuskwell",
     "triumvirate",
-    "pack-mule",
-    "lodge-engineer",
-    "sworn-shieldbearer",
-    "eagle-owl-quartermaster"
+    "lodge-engineer"
    ]
   },
   "m24": {
@@ -1656,9 +1646,7 @@
     "border-collie"
    ],
    "submaps": {},
-   "special": [
-    "pack-mule"
-   ]
+   "special": []
   },
   "mrf": {
    "cards": [
@@ -1725,7 +1713,7 @@
   "msn": {
    "cards": [
     "voltwing-bat",
-    "fennec-fox",
+    "pale-oryx",
     "gloomcanopy-harpy",
     "fossa-ambusher",
     "okapi",
@@ -1736,13 +1724,10 @@
     "kakapo",
     "night-monkey-lookout",
     "margay",
-    "bamboo-pit-viper"
+    "salamander-pyromancer"
    ],
    "submaps": {},
-   "special": [
-    "static-fennec",
-    "thunder-lizard"
-   ]
+   "special": []
   },
   "mfs": {
    "cards": [
@@ -1773,16 +1758,14 @@
     "pincushion-urchin",
     "sea-hare",
     "cleaner-wrasse",
-    "grotto-lobster",
+    "beluga",
     "shingle-urchin",
     "giant-clam",
     "limpet-clinger",
     "tide-pool-crab"
    ],
    "submaps": {},
-   "special": [
-    "blue-ringed-octopus"
-   ]
+   "special": []
   },
   "msr": {
    "cards": [
@@ -1829,7 +1812,7 @@
     "woodpecker-sapper",
     "trebuchet-crew",
     "beetle-battering-ram",
-    "meerkat-sentry",
+    "dhole-runner",
     "golden-pheasant",
     "cape-buffalo-bulwark",
     "rockslide-ram",
@@ -1890,12 +1873,10 @@
     "skull-vulture",
     "bison-bulldozer",
     "corpse-flower-beetle",
-    "anhinga-spearbird"
+    "barrow-leech-bat"
    ],
    "submaps": {},
-   "special": [
-    "booming-bittern"
-   ]
+   "special": []
   },
   "mbc": {
    "cards": [
@@ -1907,7 +1888,7 @@
     "ent",
     "night-watchman",
     "ossuary-lammergeier",
-    "badger-stonemason",
+    "ember-jackal",
     "flagellant-vulture",
     "sabretooth-fossil",
     "dire-wolf-fossil",
@@ -1916,9 +1897,7 @@
     "tasmanian-devil"
    ],
    "submaps": {},
-   "special": [
-    "naked-mole-rat-digger"
-   ]
+   "special": []
   },
   "mkf": {
    "cards": [
@@ -1926,7 +1905,7 @@
     "glass-octopus",
     "selkie-wavebinder",
     "kelpborn-otter",
-    "leafy-sea-dragon",
+    "octopus-tactician",
     "leopard-seal",
     "sea-bass",
     "river-mink",
@@ -1936,9 +1915,7 @@
     "moray-ambusher"
    ],
    "submaps": {},
-   "special": [
-    "octopus-tactician"
-   ]
+   "special": []
   },
   "mbk": {
    "cards": [
@@ -1967,7 +1944,7 @@
     "glacier-wolf-pack",
     "glasswing-moth",
     "bowhead-whale",
-    "frost-hare-sprinter",
+    "gannet-nestweaver",
     "frostbitten-wolverine",
     "mammoth-fossil",
     "arctic-fox-raider",
