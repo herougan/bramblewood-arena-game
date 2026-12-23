@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// 2026-12-23 (package NAV5, owner 15:02): Home is the central main menu (no nav bar), every second-level page has the same nav bar, and no top bar strip.
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http');
+const ROOT = path.join(__dirname, '..');
+let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
+function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
+const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css'};
+const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','low');"
+  + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
+const PAGES = {map: "playSubTab='conquest'; switchTab('play')", codex: "homeGo('codex')", camp: "homeGo('deck')", shop: "homeGo('shop')",
+  arena: "homeGo('play','arena')", dungeons: "homeGo('play','dungeons')", profile: "switchTab('profile')"};
+const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', 'settings'];
+(async()=>{
+  const srv = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('?')[0]); if(p === '/') p = '/index.html';
+    fs.readFile(path.join(ROOT, p), (e, d)=>{ if(e){ r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': TYPES[path.extname(p)] || 'application/octet-stream'}); r.end(d); }); });
+  await new Promise(r=> srv.listen(0, r)); const port = srv.address().port;
+  const b = await pw().chromium.launch({executablePath: EXE}); const errs = [];
+  try{
+    for(const [w, h] of [[390, 844], [1366, 768], [2560, 1300]]){
+      const tag = `[${w}] `, pg = await b.newPage({viewport: {width: w, height: h}}); pg.on('pageerror', e=> errs.push(String(e)));
+      await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
+      await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
+      await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} });
+      const go = async js=>{ await pg.evaluate(js); await pg.waitForTimeout(900); };
+      // ---- the main menu
+      await go("switchTab('home')");
+      const m = await pg.evaluate(()=>{ const box = s=>{ const e = document.querySelector(s); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height, r: r.right}; };
+        return {nav: box('#nav3Tabs'), fight: box('#homeFightBtn'), explore: box('.n5-explore'), ascend: box('.n5-ascend'), ascendBtn: box('#homeAscendBtn'), menu: box('.n5-menu'),
+          dest: [...document.querySelectorAll('#view-home [data-n5]')].map(e=> [e.dataset.n5, e.getBoundingClientRect().height]), side: document.documentElement.scrollWidth - innerWidth}; });
+      ok(!m.nav, tag + 'no nav bar on the main menu');
+      ok(m.fight && m.explore && m.ascend && m.ascendBtn, tag + 'Exploration (with Fight) and Ascend are on the menu');
+      ok(JSON.stringify(m.dest.map(d=> d[0])) === JSON.stringify(DEST), tag + 'the 8 destinations: ' + m.dest.map(d=> d[0]));
+      ok(m.dest.every(d=> d[1] >= 44), tag + 'destination buttons are 44 px or more');
+      ok(m.menu && Math.abs(m.menu.x - (w - m.menu.r)) <= 8, tag + 'the menu is centred (' + (m.menu && [m.menu.x, w - m.menu.r].map(Math.round)) + ')');
+      if(w > 768) ok(m.ascend.x >= m.explore.x + m.explore.w && m.explore.w > m.ascend.w, tag + 'Ascend sits beside the bigger Exploration panel');
+      ok(m.side <= 0, tag + 'no sideways scroll');
+      // ---- the floating controls: no strip, pills at the top right
+      const top = async()=> pg.evaluate(()=>{ const wr = document.querySelector('.topbar-wrap'), s = getComputedStyle(wr), p = getComputedStyle(document.querySelector('.topbar'), '::before');
+        const c = ['#energyPill', '#nav3Coins', '#nav3Avatar'].map(q=>{ const e = document.querySelector(q); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.right), Math.round(r.top), Math.round(r.height)]; });
+        return {bg: s.backgroundColor, border: s.borderBottomWidth, shadow: s.boxShadow, before: p.content, c}; });
+      const t = await top();
+      ok(t.bg === 'rgba(0, 0, 0, 0)' && t.border === '0px' && t.shadow === 'none' && t.before === 'none', tag + 'no top bar strip (' + [t.bg, t.border, t.shadow, t.before] + ')');
+      ok(t.c.every(Boolean) && w - t.c[2][0] <= 24 && t.c[2][1] <= 16, tag + 'energy, currency and avatar float at the top right (' + JSON.stringify(t.c) + ')');
+      // ---- Ascend opens the roguelite
+      await pg.click('#homeAscendBtn'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'expedition'), tag + 'Ascend opens the roguelite');
+      // ---- every second-level page: one nav bar, the same box and items
+      const sig = {}; const ctl = {};
+      for(const [k, js] of Object.entries(PAGES)){ await go(js);
+        sig[k] = await pg.evaluate(()=>{ const nav = document.getElementById('nav3Tabs'), R = e=>{ const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(','); };
+          return nav && nav.getClientRects().length ? JSON.stringify([R(nav), [...nav.children].filter(c=> c.getClientRects().length).map(c=> [c.dataset.n3, R(c), c.textContent.trim()])]) : 'hidden'; });
+        ctl[k] = JSON.stringify((await top()).c.map(c=> c && c.slice(1))); }
+      const ref = sig.codex, diff = Object.keys(sig).filter(k=> sig[k] !== ref);
+      ok(ref !== 'hidden' && !diff.length, tag + 'the nav bar is identical on every page' + (diff.length ? ' (differs: ' + diff.map(k=> k + ' ' + sig[k].slice(0, 60)) + ' vs ' + ref.slice(0, 60) + ')' : ''));
+      ok(new Set(Object.values(ctl)).size === 1, tag + 'the floating controls sit at one height on every page ' + JSON.stringify(ctl));
+      const first = JSON.parse(ref === 'hidden' ? '["",[["",""]]]' : ref)[1][0];
+      ok(first[0] === 'home' && /Main menu/.test(first[2]), tag + 'Main menu is the first entry (' + first + ')');
+      // ---- from a page, the Main menu entry goes back
+      await go("homeGo('deck')"); await pg.click('#nav3Tabs [data-n3="home"]'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate(()=> currentTab === 'home'), tag + 'the Main menu entry returns');
+      await pg.click('#view-home [data-n5="shop"]'); await pg.waitForTimeout(1500);
+      ok(await pg.evaluate(()=> currentTab === 'shop'), tag + 'a menu button opens its page');
+      await pg.close();
+    }
+  }catch(e){ ok(false, 'threw: ' + (e && e.stack || e)); }
+  ok(!errs.length, 'no page errors ' + errs.slice(0, 3).join(' | '));
+  await b.close(); srv.close();
+  console.log(fail ? `FAIL nav5: ${fail} of ${n} checks` : `ok nav5: ${n} checks`); process.exit(fail ? 1 : 0);
+})();

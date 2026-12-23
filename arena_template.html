@@ -16583,13 +16583,20 @@ html[data-layout="B"] #appWrap:not(.in-match) .codex-sub-tabs{position:sticky; t
 html[data-layout="C"] #appWrap:not(.tab-home) #nav3Back{display:inline-flex; order:1; align-items:center; justify-content:center; width:44px; height:44px; font-size:28px; line-height:1; padding:0 0 3px; border-radius:50%; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); cursor:pointer;}
 html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #homeNavBtn, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
 html[data-layout="C"] #appWrap.tab-home .home-grid .home-tile{min-height:132px;}
-/* A: a 44 px strip (energy, coins, avatar; Settings, Wardrobe, Profile in the avatar menu) and a bottom tab bar */
-html[data-layout="A"] .topbar-wrap{padding-left:0 !important; padding-right:0 !important; background:var(--surface); border-bottom:1px solid var(--surface-border); box-shadow:0 2px 10px rgba(0,0,0,.18);}
-html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar-wrap{background:var(--surface);}
-html[data-layout="A"] .topbar{max-width:none; margin:0 !important; padding:0 10px !important; min-height:44px; align-items:center; border-radius:0 !important;}
+/* A: no top bar (NAV5, owner 2026-12-23: "Just the controls hanging at the top is okay"): the controls float at the top right, the page's title and sub-nav scroll with the page; a bottom tab bar on a phone, a side rail from 768 px */
+html[data-layout="A"] .topbar-wrap{position:absolute !important; padding-left:max(10px, env(safe-area-inset-left, 0px)) !important; padding-right:max(10px, env(safe-area-inset-right, 0px)) !important;}
+html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar-wrap{top:0;}
+html[data-layout="A"] .topbar, html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar{pointer-events:none; max-width:1184px; margin:0 auto !important; padding:6px 0 0 !important; min-height:44px; align-items:center; border-radius:0 !important;}
+html[data-layout="A"] .topbar :is(button, a, [role="button"], .settings-panel, .pb-shortcuts){pointer-events:auto;}
 html[data-layout="A"] .topbar::before{display:none;}
-html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar{padding:0 10px; border-radius:0;}
 html[data-layout="A"] .topbar::after{display:none !important;}
+html[data-layout="A"] #n5Ctrls{position:fixed; z-index:2; top:calc(4px + env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); display:flex; align-items:center; gap:6px; min-height:44px;}
+html[data-layout="A"] #n5Ctrls > :not(#nav3Avatar){box-shadow:0 3px 10px rgba(0,0,0,.3);}
+html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 214px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
+html[data-layout="A"] body[data-tab="home"]{--n3-rail:0px;}
+html[data-layout="A"] body[data-tab="home"] #nav3Tabs{display:none;}
+html[data-layout="A"] body[data-tab="home"] .wrap{padding-bottom:34px;}
+html[data-layout="A"] body[data-tab="home"] .signin-banner{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important;}
 html[data-layout="A"] #homeNavBtn, html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
 html[data-layout="A"] .topbar .settings-wrap{position:static; order:9; width:0; height:0;}
 html[data-layout="A"] #nav3Coins{display:inline-flex; height:34px;} html[data-layout="A"] #nav3Coins svg{width:16px; height:16px;}
@@ -16597,10 +16604,10 @@ html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
 /* 2026-12-18 (TESTFIX1218B): the energy pill is a button: 44 px tap target on a phone */
 @media (max-width:640px), (pointer:coarse){ html[data-layout="A"] .topbar .energy-pill{height:44px !important; min-width:44px; margin:0 2px;} }
 html[data-layout="A"] #nav3Avatar{margin:2px 0; display:inline-flex; order:8; width:40px; height:40px; min-width:40px; padding:0; justify-content:center; align-items:center; border-radius:50%;}
-html[data-layout="A"] .topbar:not(:has(.pb-back))::before{content:none;}
-html[data-layout="A"] body[data-tab="home"] .topbar::before{content:'Bramblewood'; display:block; position:static; inset:auto; flex:1 1 0; font:800 17px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:none; border:0; box-shadow:none; z-index:auto;}
 html[data-layout="A"] body.n3-root .topbar .pb-back{display:none;}
-html[data-layout="A"] #appWrap .topbar .pb-shortcuts{order:20; padding:2px 0 6px; background:none; border:0; box-shadow:none;}
+html[data-layout="A"] #appWrap .topbar .pb-shortcuts{order:20; margin:2px 0 4px; flex:0 1 auto;}
+html[data-layout="A"] #appWrap .topbar::after{display:block !important; content:''; order:19; flex:0 0 100%; height:0;} /* the sub-nav starts its own row, under the title */
+#n5Ctrls{display:contents;}
 html[data-layout="A"] #appWrap:not(.in-match):not(.tab-play) .content-wrap{padding-top:calc(var(--nav2-bar-h, 44px) + env(safe-area-inset-top, 0px) + 12px);}
 html[data-layout="A"] #appWrap:not(.in-match) .play-subtabs-row{margin-top:calc(var(--nav2-bar-h, 44px) + env(safe-area-inset-top, 0px) + 6px);}
 html[data-layout="A"] .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px));}
@@ -16654,7 +16661,6 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
 }
 @media (min-width:1200px){
   html[data-layout="A"]{--n3-rail:224px;}
-  html[data-layout="A"] body[data-tab="home"] .topbar::before{content:'';}
   html[data-layout="A"] #nav3Tabs::before{content:'Bramblewood'; display:block; position:absolute; top:12px; left:20px; font:800 20px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
   html[data-layout="A"] #nav3Tabs button{flex-direction:row; justify-content:flex-start; gap:14px; padding:0 18px; min-height:52px; font-size:15px;}
 }
@@ -16741,14 +16747,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 @keyframes mbMistL{to{transform:translateX(-110%); opacity:0;}} @keyframes mbMistR{to{transform:translateX(110%); opacity:0;}}
 @keyframes mbEyes{0%{opacity:0; transform:scale(.4);} 35%{opacity:.9; transform:none;} 70%{opacity:.9;} 100%{opacity:0;}} @keyframes mbName{from{opacity:0; transform:translateY(-14px) scale(.9);} to{opacity:1; transform:none;}} @keyframes mbFade{from{opacity:0;} to{opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .map-boss.reveal-mist *, .map-boss.is-locked .mb-mist b, .map-boss.is-locked .mb-eyes i{animation:none !important;} } /* the fade (reveal-fade) is the reduced-motion version */
-/* 2026-12-19 (UIUX1-D2, owner 12-19 02:42): Conquest uses the mini-fied shell (an icon-only rail, the map list as a pill + sheet), the world map has no band label, a map's far trail sits under fog (board 7) */
-@media (min-width:768px){
-  html[data-layout="A"] body.conquest-full:not(.play-full):not(.conquest-immersive){--n3-rail:64px;}
-  html[data-layout="A"] body.conquest-full:not(.play-full) #nav3Tabs .n3l{display:none;}
-  html[data-layout="A"] body.conquest-full:not(.play-full) #nav3Tabs::before{content:'';}
-  html[data-layout="A"] body.conquest-full:not(.play-full) #nav3Tabs{padding-left:6px; padding-right:6px;}
-  html[data-layout="A"] body.conquest-full:not(.play-full) #nav3Tabs button{flex-direction:column; justify-content:center; gap:0; padding:0; min-height:48px;}
-}
+/* 2026-12-19 (UIUX1-D2, owner 12-19 02:42): Conquest uses the map list as a pill + sheet (its icon-only rail went in NAV5: one rail on every page), the world map has no band label, a map's far trail sits under fog (board 7) */
 @media (min-width:900px){ body.conquest-full:not(.play-full) #conquestMapList.conquest-maps{display:none !important;} }
 .cq-pill-row{position:absolute; top:8px; left:0; right:0; z-index:8; height:0; display:none; justify-content:center; pointer-events:none;}
 @media (min-width:900px){ .cq-pill-row{display:flex;} }
@@ -16829,6 +16828,34 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
 html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout="A"] .topbar .page-back-bar .pb-back, html[data-layout="A"] body[data-tab="home"] .topbar .pb-title{display:none !important;} /* layout A: the frame's own back and names; the bar's copies stay in the page for the code that clicks them */
 /* NAV4:END */
+/* NAV5:BEGIN 2026-12-23 (package NAV5): layout A's main menu: Exploration big, Ascend beside it, the places as big buttons; one column on a phone */
+#view-home .home-menu.is-hv2.is-n5{width:100%; align-items:stretch;} #view-home .home-menu.is-n5 .home-menu-title{text-align:center;}
+.n5-menu{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px; text-align:left;}
+.n5-explore{position:relative; min-width:0;}
+.n5-play{display:flex; flex-direction:column; gap:8px; height:100%;}
+.n5-explore .n5-h{position:absolute; z-index:1; top:10px; left:14px; margin:0; pointer-events:none;}
+.n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; color:#f8eedb; text-shadow:0 2px 6px rgba(0,0,0,.8);}
+.n5-explore .hv2-ribbon{height:150px; flex:0 0 auto;}
+.n5-explore .hv2-sheet{flex:1 1 auto; justify-content:center;}
+.n5-explore:not(:has(.hv2-ribbon)) .n5-h{position:static; margin:0 0 6px;}
+.n5-ascend{position:relative; min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:14px; border-radius:16px; border:1px solid var(--surface-border); background:var(--surface-3) center/cover no-repeat; image-rendering:pixelated; color:#f8eedb; font:700 14px 'Nunito', system-ui, sans-serif; text-shadow:0 1px 4px #000; cursor:pointer; box-shadow:inset 0 -90px 60px -20px rgba(0,0,0,.75);}
+.n5-cta{margin-top:4px; min-height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 22px; border-radius:12px; background:var(--accent); color:var(--accent-ink); text-shadow:none; font:800 16px 'Baloo 2', system-ui, sans-serif;}
+.n5-dest{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;}
+.n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 2px; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); box-shadow:0 3px 0 var(--surface-border); cursor:pointer;}
+.n5-go span{font-size:28px; line-height:1;} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 13px/1.15 'Baloo 2', system-ui, sans-serif;}
+.n5-go.is-locked{opacity:.5;}
+.n5-go:focus-visible, .n5-ascend:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
+@media (hover:hover){ .n5-go:hover{background:var(--surface-2);} .n5-ascend:hover{filter:brightness(1.08);} }
+.n5-foot{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;} .n5-foot .hv2-chips{display:contents;}
+@media (min-width:768px){
+  .n5-menu{grid-template-columns:minmax(0, 2.6fr) minmax(220px, 1fr); column-gap:16px;}
+  .n5-play{flex-direction:row; align-items:stretch;} .n5-play > *{flex:1 1 0; min-width:0;} .n5-play > .hv2-ribbon{flex-grow:1.2;}
+  .n5-explore .hv2-ribbon{height:auto; min-height:260px;}
+  .n5-dest, .n5-foot{grid-column:1 / -1;}
+  .n5-dest{grid-template-columns:repeat(8, minmax(0, 1fr));}
+  .n5-go{min-height:96px;} .n5-go span{font-size:34px;}
+}
+/* NAV5:END */
 /* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
 .uxd-info{margin:4px 0 8px;} .uxd-info > summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; min-height:40px; font-weight:700; color:var(--ink);} .uxd-info > summary::-webkit-details-marker{display:none;}
 .uxd-info > summary i{font-style:normal; flex:0 0 auto; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink);}
