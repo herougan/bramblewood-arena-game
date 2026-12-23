@@ -43,7 +43,7 @@ const drawThing = (thing, x, y, w, tier, o = {})=>{
     ctx.font = L.font(Math.round(w * .17)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = '#1a0d05'; ctx.lineJoin = 'round';
     ctx.strokeText(thing[1], x, y + w * .36); ctx.fillStyle = '#fff6d0'; ctx.fillText(thing[1], x, y + w * .36); ctx.restore(); }
 };
-L.clip('gilded-grid', {n:2, chest:'Gilded chest', roll:'3x4 grid: rarity, then item', win:'God rays', dur:12.4, key:[1.9, 3.1, 4.9, 8.3, 11.6],
+L.clip('gilded-grid', {n:2, chest:'Gilded chest', roll:'3x4 grid: rarity, then item', win:'God rays', dur:12.0, key:[1.9, 3.1, 4.9, 8.3, 11.6],
   init(){
     bg = L.bg('art/battlefields/tw.png', {y:.4, tint:'#c8a070', dark:.2});
     steps = SLOTS.map(flicker); reels = SLOTS.map(reelOf);
@@ -107,7 +107,7 @@ L.clip('gilded-grid', {n:2, chest:'Gilded chest', roll:'3x4 grid: rarity, then i
     }
     // god rays: beams from a light above the frame onto the Legendary slot (they build while it rolls, full once it locks), then onto the card
     const [tx, ty] = cellXY(6), god = clamp(seg(t, T_LOCK - 1.1, T_LOCK) * .45 + seg(t, T_LOCK, T_LOCK + .3) * .55), liftK = E.out3(seg(t, T_LIFT, T_LIFT + .6));
-    if(liftK > 0) L.flash('#000', .5 * liftK);
+    if(liftK > 0) L.flash('#000', .62 * liftK);
     if(god > 0){ const gx = lerp(tx, GX, liftK), gy = lerp(ty, 300, liftK); ctx.save(); ctx.globalCompositeOperation = 'lighter';
       const sxp = gx + 70, syp = -300;
       for(let i = 0; i < 11; i++){ const a0 = Math.atan2(gx - sxp, gy - syp), a = a0 + (i - 5) * .06 + Math.sin(t * .7 + i * 1.7) * .018, len = 1250, wd = .02 + .02 * L.hash(i * 3.1);

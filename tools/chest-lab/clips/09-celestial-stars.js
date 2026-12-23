@@ -2,7 +2,7 @@
 // them climbs the rarity, the last one slowly; the shape is an owl) · a starfall.
 (()=>{
 const {ctx, W, H, E, seg, lerp, clamp} = L;
-const PX = 8, CHX = 640, CHY = 704, T_STAR = .15, T_HIT = .85, T_OPEN = 1.8, T_ORBS = 1.85, T_LINES = 3.0, T_DONE = 7.0, T_FALL = 7.15, T_LIFT = 7.9;
+const PX = 8, CHX = 640, CHY = 704, T_STAR = .15, T_HIT = .85, T_OPEN = 1.8, T_ORBS = 1.85, T_LINES = 3.0, T_DONE = 7.62, T_FALL = 7.75, T_LIFT = 8.5;
 // the owl: ear tufts, crown, eyes, wings, feet
 const PTS = [[548, 92], [732, 92], [584, 160], [696, 160], [610, 205], [670, 205], [520, 290], [760, 290], [640, 372]];
 const EDGES = [[0, 2], [2, 3], [3, 1], [2, 6], [6, 8], [3, 7], [7, 8], [4, 5]];
@@ -11,7 +11,7 @@ const LINE_T = EDGES.map((e, i)=> i < EDGES.length - 1 ? [T_LINES + i * .5, .3] 
 const TIER_AT = [[0, 'common'], [2, 'uncommon'], [4, 'rare'], [6, 'epic'], [8, 'legendary']];
 let bg, meteors = [];
 const linesDone = t=> LINE_T.filter(([s, d])=> t >= s + d).length;
-L.clip('celestial-stars', {n:9, chest:'Celestial chest', roll:'Constellation', win:'Starfall', dur:11.0, key:[.9, 2.6, 5.2, 7.5, 9.8],
+L.clip('celestial-stars', {n:9, chest:'Celestial chest', roll:'Constellation', win:'Starfall', dur:11.0, key:[1.15, 2.6, 5.2, 7.85, 10.2],
   init(){
     bg = L.bg('art/battlefields/msf.png', {y:.35, tint:'#4a5aa8', dark:.3});
     const r = L.rng(23); for(let i = 0; i < 46; i++) meteors.push({t0:T_FALL + r() * 2.6, x:300 + r() * 1300, y:-60 - r() * 200, len:120 + r() * 220, v:900 + r() * 700, big:r() < .12});

@@ -360,7 +360,12 @@ L.drawCard = (id, x, y, w, o = {})=>{
   const c = face ? L.cardCanvas(id, o) : L.cardBack(); ctx.drawImage(c, -w / 2, -h / 2, w, h);
   if(face && (o.sheen != null || o.foil)){ ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, w * .083); ctx.clip();
     const ga = ctx.globalAlpha; if(o.foil){ ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = ga * clamp(o.foil) * .85; const f = ctx.createLinearGradient(-w, -h, w, h), off = (o.foilShift || 0);
-      ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff4d6d'].forEach((cc, i)=> f.addColorStop(clamp((i / 5 + off) % 1.0001), cc)); ctx.fillStyle = f; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = ga; }
+      ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff4d6d'].forEach((cc, i)=> f.addColorStop(clamp((i / 5 + off) % 1.0001), cc)); ctx.fillStyle = f; ctx.fillRect(-w / 2, -h / 2, w, h);
+      // holo stripes: two rainbow cycles running diagonally, added on top
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = ga * clamp(o.foil) * .22; const sh = ((o.foilShift || 0) % 1) * .8;
+      const f2 = ctx.createLinearGradient(-w * (1.2 - sh), -h * (1.2 - sh), w * (1.2 + sh), h * (1.2 + sh));
+      for(let i = 0; i <= 18; i++) f2.addColorStop(i / 18, ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff4d6d'][i % 6]);
+      ctx.fillStyle = f2; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = ga; }
     if(o.sheen != null && o.sheen > 0 && o.sheen < 1){ const sx2 = lerp(-w * 1.2, w * 1.2, o.sheen); ctx.globalCompositeOperation = 'lighter'; const s = ctx.createLinearGradient(sx2 - w * .3, 0, sx2 + w * .3, 0);
       s.addColorStop(0, 'rgba(255,255,255,0)'); s.addColorStop(.5, 'rgba(255,255,255,.75)'); s.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = s; ctx.transform(1, 0, -.35, 1, 0, 0); ctx.fillRect(-w * 2, -h / 2, w * 4, h); }
     ctx.restore(); }

@@ -6,11 +6,13 @@ const PX = 8, CHX = 640, CHY = 704, WX = 640, WY = 292, R = 232;
 const T_ERUPT = .25, T_LAND = 1.05, T_OPEN = 1.85, T_WHEEL = 2.0, T_SPIN = 2.65, T_STOP = 7.45, T_FW = 7.65, T_LIFT = 8.15;
 // slices: [tier, relative size]; sized by the odds, the Mythic one thin
 const SL = [['common', 3], ['uncommon', 2], ['common', 3], ['rare', 2], ['common', 3], ['uncommon', 2], ['epic', 1.5], ['common', 3], ['uncommon', 2], ['rare', 2],
-  ['common', 3], ['uncommon', 2], ['epic', 1.5], ['legendary', 1], ['mythic', .75], ['rare', 2], ['common', 3], ['uncommon', 2]];
-const TOT = SL.reduce((s, x)=> s + x[1], 0), MYTH = 14;
-let bg, wheel, start = [], theta1 = 0, shells = [];
+  ['common', 3], ['uncommon', 2], ['mythic', .75], ['legendary', 1], ['epic', 1.5], ['rare', 2], ['common', 3], ['uncommon', 2]];
+// the pointer meets slices in falling index order, so Epic, Legendary, Mythic come last
+const TOT = SL.reduce((s, x)=> s + x[1], 0), MYTH = 12, T_CRAWL = 6.05;
+let bg, wheel, start = [], theta1 = 0, delta = 0, shells = [];
 const GEM = ['...kkk...', '..kHHhk..', '.kHhhhhk.', 'kHhhhhhhk', 'khhhhhhdk', '.khhhhdk.', '..khhdk..', '...kdk...', '....k....'];
-const ang = t=>{ if(t < T_SPIN) return 0; return theta1 * E.out4(seg(t, T_SPIN, T_STOP)); };
+// a fast spin that slows to the Epic slice, then a crawl across Legendary into the thin Mythic
+const ang = t=>{ if(t < T_SPIN) return 0; if(t < T_CRAWL) return (theta1 - delta) * E.out3(seg(t, T_SPIN, T_CRAWL)); return lerp(theta1 - delta, theta1, E.inOut3(seg(t, T_CRAWL, T_STOP))); };
 // the slice under the pointer (the pointer at the top: wheel angle a puts angle -a - PI/2 under it)
 const under = a=>{ let p = ((-Math.PI / 2 - a) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2); for(let i = 0; i < SL.length; i++){ if(p < start[i + 1]) return i; } return SL.length - 1; };
 const pegs = a=> Math.floor((a) / (Math.PI * 2) * SL.length * 4);
@@ -19,7 +21,7 @@ L.clip('ember-wheel', {n:7, chest:'Ember chest', roll:'Wheel', win:'Fireworks', 
     bg = L.bg('art/battlefields/m11.png', {y:.08, tint:'#8a5a6a', dark:.32});
     let s = 0; SL.forEach(([, w])=>{ start.push(s); s += w / TOT * Math.PI * 2; }); start.push(Math.PI * 2);
     // land in the middle of the Mythic slice after 5 turns
-    const mid = (start[MYTH] + start[MYTH + 1]) / 2; theta1 = Math.PI * 2 * 5 + ((-Math.PI / 2 - mid) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const mid = (start[MYTH] + start[MYTH + 1]) / 2; theta1 = Math.PI * 2 * 5 + ((-Math.PI / 2 - mid) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); delta = (start[MYTH + 2] + start[MYTH + 3]) / 2 - mid;
     // the wheel, drawn once
     let g; [wheel, g] = L.mk(R * 2 + 40, R * 2 + 40); const c = R + 20; g.translate(c, c);
     g.fillStyle = '#1a0805'; g.beginPath(); g.arc(0, 0, R + 18, 0, Math.PI * 2); g.fill();
@@ -52,12 +54,11 @@ L.clip('ember-wheel', {n:7, chest:'Ember chest', roll:'Wheel', win:'Fireworks', 
     shells.forEach(([t0, x, hy, cols, sz, seed])=>{ const a = t - t0; if(a < 0) return;
       if(a < .55){ const k = E.out2(a / .55), y = lerp(CHY - 160, hy, k), xx = lerp(CHX, x, k); ctx.fillStyle = '#fff6c8'; ctx.fillRect(xx - 3, y - 3, 6, 6);
         for(let j = 1; j < 10; j++){ const kk = E.out2(Math.max(0, a - j * .025) / .55); ctx.globalAlpha = (1 - j / 10) * .8; ctx.fillStyle = '#ffb347'; ctx.fillRect(lerp(CHX, x, kk) - 2, lerp(CHY - 160, hy, kk) - 2, 4, 4); } ctx.globalAlpha = 1; return; }
-      const b = a - .55; if(b < .08) L.glow(x, hy, 160 * sz, '#ffffff', 1 - b / .08, .4);
-      L.burst({seed, n:72, t0:t0 + .55, x, y:hy, spd:[330 * sz, 420 * sz], life:[1.3, 1.9], drag:1.6, g:180}, t, (px, py, k, i, r1, r2, r3, age)=>{
-        const q = L.ballistic(x, hy, Math.cos(i / 72 * Math.PI * 2) * 380 * sz * (.85 + r1 * .3), Math.sin(i / 72 * Math.PI * 2) * 380 * sz * (.85 + r1 * .3), 180, 1.6, Math.max(0, age - .07));
-        const p2 = L.ballistic(x, hy, Math.cos(i / 72 * Math.PI * 2) * 380 * sz * (.85 + r1 * .3), Math.sin(i / 72 * Math.PI * 2) * 380 * sz * (.85 + r1 * .3), 180, 1.6, age);
+      const b = a - .55; if(b < .08) L.glow(x, hy, 90 * sz, '#ffffff', .8 * (1 - b / .08), .2);
+      L.burst({seed, n:90, t0:t0 + .55, x, y:hy, spd:[330 * sz, 420 * sz], life:[1.3, 1.9], drag:1.6, g:180}, t, (px, py, k, i, r1, r2, r3, age)=>{
+        const vx = Math.cos(i / 90 * Math.PI * 2) * 400 * sz * (.85 + r1 * .3), vy = Math.sin(i / 90 * Math.PI * 2) * 400 * sz * (.85 + r1 * .3), q = L.ballistic(x, hy, vx, vy, 180, 1.6, Math.max(0, age - .08)), p2 = L.ballistic(x, hy, vx, vy, 180, 1.6, age);
         const col = cols[i % cols.length], al = k < .7 ? 1 : 1 - (k - .7) / .3, tw = k > .55 ? (Math.sin(age * 40 + i) > 0 ? 1 : .3) : 1;
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al * tw; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al * tw; ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
         ctx.fillStyle = '#ffffff'; ctx.fillRect(p2[0] - 2, p2[1] - 2, 4, 4); ctx.restore(); }); });
     // the chest erupts from a crack in the ground
     const crack = seg(t, 0, T_ERUPT);
@@ -82,7 +83,7 @@ L.clip('ember-wheel', {n:7, chest:'Ember chest', roll:'Wheel', win:'Fireworks', 
       ctx.save(); ctx.globalAlpha = clamp(wk * 2) * wf; ctx.translate(WX, WY - R - 6); ctx.rotate(-flap); ctx.fillStyle = '#1a0805'; ctx.beginPath(); ctx.moveTo(-22, -34); ctx.lineTo(22, -34); ctx.lineTo(0, 22); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#ff8a2a'; ctx.beginPath(); ctx.moveTo(-15, -29); ctx.lineTo(15, -29); ctx.lineTo(0, 12); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffe08a'; ctx.beginPath(); ctx.moveTo(-6, -26); ctx.lineTo(6, -26); ctx.lineTo(0, -4); ctx.closePath(); ctx.fill(); ctx.restore();
       L.glow(WX, WY - R - 10, 50, '#ff9a3a', .6 * wk * wf, .3);
-      const ui = under(a), tier = SL[ui][0]; if(t > T_SPIN + 3.2 && t < T_LIFT) L.text(L.rl(tier), WX, WY + R + 46, {size:34, color:L.rc(tier), alpha:wf, lw:6}); }
+      const ui = under(a), tier = SL[ui][0]; if(t > T_SPIN + 2.6 && t < T_LIFT) L.text(L.rl(tier), WX + R + 150, WY, {size:44, color:L.rc(tier), alpha:wf, lw:7}); }
     if(t >= T_STOP){ const k = t - T_STOP; L.flash('#ffe8d0', .5 * (1 - k / .25)); }
     if(t >= T_LIFT){ const k = E.out3(seg(t, T_LIFT, T_LIFT + .6)), y = lerp(WY, 300, k);
       L.rays(640, y, 560, '#ff6a3a', .3 * k, t * .25, 18);

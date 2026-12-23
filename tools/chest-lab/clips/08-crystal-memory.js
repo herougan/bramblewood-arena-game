@@ -16,7 +16,7 @@ function face(i, t){
     const k = seg(t, up, up + dur); if(match) f = Math.max(f, k); else { const down = s + .62 - .1; f = Math.max(f, k * (1 - seg(t, down, down + .14))); } });
   return f; }
 const matchedAt = i=>{ for(const [a, b, s] of TURNS){ if((i === a || i === b) && TILES[a] === TILES[b]) return s + .36; } return 99; };
-L.clip('crystal-memory', {n:8, chest:'Crystal chest', roll:'Memory board', win:'Foil shimmer sweep', dur:11.2, key:[.75, 3.4, 6.2, 7.75, 9.9],
+L.clip('crystal-memory', {n:8, chest:'Crystal chest', roll:'Memory board', win:'Foil shimmer sweep', dur:11.2, key:[.75, 3.4, 6.2, 7.75, 9.45],
   init(){ bg = L.bg('art/battlefields/mn.png', {y:.45, dark:.3}); },
   cues(){
     const c = [];
@@ -60,7 +60,7 @@ L.clip('crystal-memory', {n:8, chest:'Crystal chest', roll:'Memory board', win:'
       if(up && eagle && t < T_MATCH) L.glow(x, y, 120, '#facc15', (.35 + .2 * Math.sin(t * 10)) * board, .1);
       if(pop > 0 && pop < 1.2 && t < matchedAt(i) + .5) L.ring(x, y, 60 + (t - matchedAt(i)) * 220, 5, '#3fb950', 1 - (t - matchedAt(i)) / .5);
     }
-    if(t > TURNS[7][2] + .2 && t < T_MATCH) L.text('!', tileXY(7)[0], tileXY(7)[1] - 110, {size:64, color:'#ffe066', scale:1 + .12 * Math.sin(t * 12)});
+    if(t > TURNS[7][2] + .2 && t < T_MATCH) L.text('!', tileXY(7)[0] + 96, tileXY(7)[1] - 40, {size:64, color:'#ffe066', scale:1 + .12 * Math.sin(t * 12)});
     // the match: the two Legendary tiles fly together into one card, which turns to foil
     if(t >= T_MATCH){ const k = t - T_MATCH, mk = E.in2(clamp(k / .3)); const [ax, ay] = tileXY(2), [bx, by] = tileXY(7);
       L.flash('#ffffff', .6 * (1 - k / .25));

@@ -47,8 +47,8 @@ L.clip('frost-scratch', {n:6, chest:'Frost chest', roll:'Scratch-off', win:'Auro
     const au = seg(t, T_WIN - .1, T_WIN + 1.4);
     if(au > 0){ ctx.save(); ctx.globalCompositeOperation = 'lighter';
       [['#3dffa8', '#1fd0ff', 0, 1], ['#7affc8', '#a67cff', 2.1, .8], ['#2affd0', '#ff7ad8', 4.2, .6]].forEach(([c1, c2, ph, amp], li)=>{
-        for(let x = -20; x < W + 20; x += 8){ const k = x / W, yb = 120 + 70 * Math.sin(k * 5 + t * .6 + ph) + 30 * Math.sin(k * 13 - t * .9 + ph * 2) + li * 40;
-          const hgt = 170 + 90 * Math.sin(k * 7 + t * .8 + ph), a = au * amp * (.25 + .22 * Math.sin(k * 21 + t * 1.6 + ph) + .12 * L.noise1(k * 30 + t));
+        for(let x = -20; x < W + 20; x += 8){ const k = x / W, yb = 190 + 60 * Math.sin(k * 5 + t * .6 + ph) + 30 * Math.sin(k * 13 - t * .9 + ph * 2) + li * 30;
+          const hgt = 230 + 100 * Math.sin(k * 7 + t * .8 + ph), a = au * amp * 1.5 * (.3 + .22 * Math.sin(k * 21 + t * 1.6 + ph) + .12 * L.noise1(k * 30 + t));
           if(a <= 0) continue; const g = ctx.createLinearGradient(0, yb - hgt, 0, yb); g.addColorStop(0, L.hexA(c2, 0)); g.addColorStop(.7, L.hexA(c1, a * .7)); g.addColorStop(1, L.hexA(c1, 0));
           ctx.fillStyle = g; ctx.fillRect(x, yb - hgt, 8, hgt); } });
       ctx.restore();
@@ -104,7 +104,7 @@ L.clip('frost-scratch', {n:6, chest:'Frost chest', roll:'Scratch-off', win:'Auro
     if(t >= T_WIN){ const k = t - T_WIN; L.flash('#e8fbff', .5 * (1 - k / .3)); }
     // the card rises into the aurora
     if(t >= T_LIFT){ const k = E.out3(seg(t, T_LIFT, T_LIFT + .7)), [ex, ey] = cellXY(4), x = lerp(ex, 640, k), y = lerp(ey, 300, k);
-      L.glow(x, y, 420, '#9ffff0', .35 * k, 0);
+      L.glow(x, y, 360, '#9ffff0', .18 * k, 0);
       L.drawCard('white-dragon', x, y + Math.sin(t * 2) * 4 * k, lerp(CELL, 250, k), {glow:1, sheen:seg(t, T_LIFT + .6, T_LIFT + 1.3)});
       L.banner('Divine', 'White Dragon', 'divine', 640, 600, seg(t, T_LIFT + .4, T_LIFT + 1.1)); }
   },

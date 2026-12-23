@@ -22,11 +22,11 @@ function mimic(x, y, gap, o){
     // tongue
     ctx.fillStyle = '#b03050'; ctx.beginPath(); ctx.ellipse(x, top - PX * .2, bw * .3, Math.min(g * .45, PX * 3), 0, Math.PI, 0); ctx.fill();
     ctx.fillStyle = '#e0607a'; ctx.beginPath(); ctx.ellipse(x, top - PX * .2, bw * .22, Math.min(g * .3, PX * 2), 0, Math.PI, 0); ctx.fill();
+    const ts = PX * 1.6 * clamp((gap - 1.8) / 2); if(ts > 2) TEETH(x - bw / 2 + PX, x + bw / 2 - PX, top + PX * .2, -1, ts);
     // eyes, glowing in the dark of the mouth
-    if(o.eye > 0){ [-1, 1].forEach(s=>{ const ex = x + s * PX * 4.5, ey = top - g * .62, r = PX * 1.6 * o.eye; L.glow(ex, ey, r * 3, '#ffd04a', .45 * o.eye, 0);
+    if(o.eye > 0){ [-1, 1].forEach(s=>{ const ex = x + s * PX * 4.5, ey = top - g * (gap > 3 ? .45 : .5), r = PX * 1.4 * o.eye; L.glow(ex, ey, r * 3, '#ffd04a', .45 * o.eye, 0);
       ctx.fillStyle = '#ffe680'; if(o.happy){ ctx.lineWidth = PX * .7; ctx.strokeStyle = '#ffe680'; ctx.beginPath(); ctx.arc(ex, ey + r * .4, r, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
       else { ctx.fillRect(ex - r, ey - r * Math.min(1, gap / 2), r * 2, r * 2 * Math.min(1, gap / 2)); ctx.fillStyle = '#1a0505'; ctx.fillRect(ex - r * .35 + (o.look || 0) * r * .4, ey - r * .5 * Math.min(1, gap / 2), r * .7, r * Math.min(1, gap / 2)); } }); }
-    const ts = PX * 1.6 * clamp((gap - 1.8) / 2); if(ts > 2) TEETH(x - bw / 2 + PX, x + bw / 2 - PX, top + PX * .2, -1, ts);
   }
   ctx.save(); ctx.translate(x, top - gap * PX); ctx.rotate(-Math.min(.5, gap * .03)); ctx.drawImage(c.lid, -bw / 2, -8 * PX, bw, 8 * PX);
   const ts2 = PX * 1.6 * clamp((gap - 1.8) / 2); if(ts2 > 2) TEETH(-bw / 2 + PX * 1.8, bw / 2 - PX, 0, 1, ts2);
@@ -104,7 +104,7 @@ L.clip('mimic-slots', {n:4, chest:'Mimic', roll:'3-reel slot machine', win:'Coin
       L.text('JACKPOT!', FX, 86, {size:84, color:'#ffd04a', scale:lerp(2, 1, E.back(clamp(k * 3.5), 2.6)) * (1 + .04 * Math.sin(t * 10)), alpha:clamp(k * 6), rot:-.04, shine:true}); }
     coins.forEach(k=>{ const a = t - k.t0; if(a < 0) return; const p = coinAt(k, a); if(!p) return; L.drawCoin(p[0], p[1], k.px * 1.4, k.ph + a * k.spin, p[2]); });
     if(t >= T_SPEW){ const k = seg(t, T_SPEW + .3, 9.6), n = Math.round(750 * E.out3(k));
-      const bx = 222, by = 560, pop = E.back(seg(t, T_SPEW, T_SPEW + .3), 2);
+      const bx = 222, by = 560, pop = E.back(seg(t, T_SPEW + .25, T_SPEW + .55), 2);
       ctx.save(); ctx.globalAlpha = clamp(pop); ctx.fillStyle = 'rgba(16,9,4,.85)'; L.rr(ctx, bx - 175, by - 40, 350, 80, 18); ctx.fill(); ctx.strokeStyle = '#ffd04a'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
       ctx.drawImage(L.e('coin'), bx - 160, by - 31, 62, 62); L.text('+' + n + ' Gold', bx + 30, by, {size:48, color:'#fff0a0', alpha:clamp(pop), scale:pop * (1 + .08 * (k < 1 ? Math.abs(Math.sin(t * 30)) : 0))}); }
   },

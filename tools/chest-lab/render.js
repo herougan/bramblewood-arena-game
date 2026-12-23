@@ -72,6 +72,10 @@ const args = (()=>{ const a = process.argv.slice(2), o = {out: '/home/claude/out
       ...(audio.length ? ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : ['-an']),
       '-t', meta.dur.toFixed(3), '-movflags', '+faststart', '-threads', '2', mp4]);
     const mb = fs.statSync(mp4).size / 1e6;
+    // the clip list the contact sheet reads (tools/chest-lab/sheet.py)
+    const listF = path.join(out, 'clips.json'), list = fs.existsSync(listF) ? JSON.parse(fs.readFileSync(listF, 'utf8')) : {};
+    list[id] = Object.assign({}, meta, {file: path.basename(mp4), mb: +mb.toFixed(2), frames: n, renderSecs: Math.round(secs), audio: !args['no-audio']}); delete list[id].errors;
+    fs.writeFileSync(listF, JSON.stringify(list, null, 1));
     console.log(`${tag}: ${n} frames in ${secs.toFixed(0)} s, ${meta.dur} s, ${mb.toFixed(2)} MB -> ${mp4}${errs.length ? '  ERRORS: ' + errs.slice(0, 4).join(' | ') : ''}`);
     if(errs.length || mb >= 8) failed++;
     if(!args.keep) fs.rmSync(fdir, {recursive: true, force: true});
