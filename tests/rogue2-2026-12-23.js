@@ -227,6 +227,15 @@ function walk(seed, starter, pr){
   ok(J(R.fightMods(old)) === J({arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0}) && J(R.fieldRules({phase: 'cycle'}, old)) === '{"phase":"cycle"}', 'v1: no add-ons where none were');
 }
 
+// a tampered save (a prototype key as an id) is refused, never thrown on
+{
+  const bad = R.newRun('bad', 'riverbank', 1); bad.relics = ['constructor', '__proto__']; bad.field = ['toString']; bad.patches[Object.keys(bad.army)[0]] = {atk: 0, hp: 0, add: {}, tech: 'constructor', enh: 5};
+  let threw = false; try{ R.fxList(bad); R.fightMods(bad); R.fieldRules({}, bad); Object.keys(bad.army).forEach(id=> R.cardMods(defs, bad, id)); }catch(e){ threw = e; }
+  ok(!threw && R.fxList(bad).length === 0, 'unknown artefact, field and Tech ids are skipped (' + threw + ')');
+  bad.pending = {k: 'act', a: 'lab', o: [{id: 'constructor'}, {id: 'hasOwnProperty'}, null]};
+  ok(!R.choose(ctx, bad, {pick: 0}, 1) && !R.choose(ctx, bad, {pick: 1}, 1) && !R.choose(ctx, bad, {pick: 2}, 1) && !R.gainArt(ctx, bad, 'toString'), 'prototype-key options and artefacts are refused');
+}
+
 // ---- 7. the fields on the engine's hook (FIELDKINDS1): your side and the foe's
 {
   const run = R.newRun('fields', 'riverbank', 1); run.field = ['hardyGround', 'coldWelcome', 'sunlit', 'clearSky', 'stillAir', 'highWater'];

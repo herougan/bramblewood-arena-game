@@ -176,8 +176,8 @@ const cardsOf = run=> Object.keys(run.army).sort();
 const above = run=> armySize(run) > run.floor;
 // every fx the run holds: its artefacts, its Temple fields, the activities' gifts (run.fx)
 function fxList(run){ const out = [];
-  (run.relics || []).forEach(id=>{ if(ARTS[id]) out.push(ARTS[id].fx); });
-  (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(TEMPLE[id]) out.push(TEMPLE[id].fx); });
+  (run.relics || []).forEach(id=>{ if(own(ARTS, id)) out.push(ARTS[id].fx); }); // own(): a saved id is data, never a prototype key
+  (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   return out; }
 function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
@@ -196,7 +196,7 @@ function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
 // An artefact's once-effects land when it is gained, seeded by the stop and the artefact (no re-roll).
 function gainArt(ctx, run, id){
-  if(!ARTS[id] || has(run, id)) return false;
+  if(!own(ARTS, id) || has(run, id)) return false;
   run.relics.push(id); applyOnce(ctx, run, ARTS[id].fx, rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
 }
 function applyOnce(ctx, run, f, r){
@@ -210,14 +210,14 @@ function applyOnce(ctx, run, f, r){
   for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
 }
 // A card's run add-ons beyond its boons (which stay in patches.atk / hp / add): army-wide fx, the Forge's enhancements (enh), its Tech, gained triggers.
-function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, p.tech && TECH[p.tech] || {}); }
+function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
 function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
   return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
 function cardMods(defs, run, id){
   const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
   const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
   fxList(run).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
-  put(p.enh); if(p.tech && TECH[p.tech]) put(TECH[p.tech]);
+  put(isObj(p.enh) ? p.enh : null); if(own(TECH, p.tech)) put(TECH[p.tech]);
   if(Array.isArray(p.trig)) out.trig = p.trig.filter(isObj);
   return out;
 }
@@ -317,7 +317,7 @@ const OPT = {
 const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent', 'stabilise'],
   forge:['temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
   altar:['blessing', 'anoint', 'vigil', 'grace', 'bloodPrice', 'offering', 'tithe', 'vow', 'devour', 'drain', 'essence', 'meltdown'], camp:['train', 'cook', 'kindle'], temple: Object.keys(TEMPLE)};
-const optOk = (ctx, run, o)=> o.id in TEMPLE ? !(run.field || []).includes(o.id) : !!OPT[o.id] && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
+const optOk = (ctx, run, o)=> !isObj(o) ? false : own(TEMPLE, o.id) ? !(run.field || []).includes(o.id) : own(OPT, o.id) && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
 const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OPT[o.id].can(ctx, run, o, id, i));
 // A visit's options: n from the pool (more with the run's `options`), each rolled now; the Altar and the Temple first take one from each way / group.
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
@@ -332,11 +332,12 @@ function actOffers(ctx, run, kind){
   return out;
 }
 // The cards an option's i-th pick may take (the app's chooser).
-function optTargets(ctx, run, o, i){ return o && OPT[o.id] ? cardsOf(run).filter(id=> optCan(ctx, run, o, id, i | 0)) : []; }
+function optTargets(ctx, run, o, i){ return isObj(o) && own(OPT, o.id) ? cardsOf(run).filter(id=> optCan(ctx, run, o, id, i | 0)) : []; }
 // Run one option: its picks checked first, then done; false leaves the run as it was (the save is the caller's copy, so a half-done go is thrown away).
 function runOpt(ctx, run, o, c){
-  if(o.id in TEMPLE){ if((run.field = Array.isArray(run.field) ? run.field : []).includes(o.id)) return false; run.field.push(o.id); return true; }
-  const spec = OPT[o.id]; if(!spec || !optOk(ctx, run, o)) return false;
+  if(!isObj(o)) return false;
+  if(own(TEMPLE, o.id)){ if((run.field = Array.isArray(run.field) ? run.field : []).includes(o.id)) return false; run.field.push(o.id); return true; }
+  const spec = own(OPT, o.id) ? OPT[o.id] : null; if(!spec || !optOk(ctx, run, o)) return false;
   const ids = spec.need === 0 ? [] : spec.need === 1 ? [c.card] : Array.isArray(c.cards) ? c.cards.slice() : [];
   if(ids.length !== spec.need || new Set(ids).size !== ids.length || !ids.every((id, i)=> typeof id === 'string' && optCan(ctx, run, o, id, i))) return false;
   const before = JSON.stringify(run), ok = spec.go(ctx, run, o, ids);
@@ -444,7 +445,7 @@ function chooseStep(ctx, run, p, c){
 // (a camp saved before offers Train, as it did).
 function chooseCamp(ctx, run, p, c){
   if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest'));
-  else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> x && x.id === c.pick);
+  else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id)); // a one-card army trains its one card
       if(ids.length !== Math.min(EX.TRAIN, Object.keys(run.army).length) || ids.length !== (c.cards || []).length) return false; ids.forEach(id=> run.levels[id]++); }
