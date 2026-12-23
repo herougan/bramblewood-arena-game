@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9c7d5aa486ec', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '551b12ebf799', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20206,21 +20206,30 @@ function ambushRoadSpot(map, positions){
 }
 function ambushOnRoad(map, pos){ const sp = ambushRoadSpot(map, pos); if(sp) pos[sp.index] = {x: sp.x, y: sp.y}; return pos; }
 function mapTrailOn(map){ return !conquestLayoutEdit && !adminModeEnabled && !(map.id === 'm1' && !loadTutorial2Done()) && !map.endless && !map.tower && !map.sub && map.id !== 'mtut' && !isDailyDungeonMap(map) && !!map.sequential; }
-const MAP_TRAIL_STEP = 124;
-function mapTrailHeight(map){ const d = mapTrailDepths(map); return Math.max(...d.filter(x=> x >= 0), 0) * MAP_TRAIL_STEP + 190; }
 function mapTrailDepths(map){
   const idx = {}; map.nodes.forEach((n,i)=>{ idx[n.key] = i; }); const memo = {};
-  const dep = i=>{ if(memo[i] != null) return memo[i]; memo[i] = 0; const n = map.nodes[i], rq = (Array.isArray(n.requires) ? n.requires : (i > 0 ? [map.nodes[i-1].key] : [])).map(k=> idx[k]).filter(j=> j != null && j !== i && !map.nodes[j].ambush && !map.nodes[j].secret);
+  const dep = i=>{ if(memo[i] != null) return memo[i]; memo[i] = 0; const n = map.nodes[i], rq = (Array.isArray(n.requires) ? n.requires : (i > 0 ? [map.nodes[i-1].key] : [])).map(k=> idx[k]).filter(j=> j != null && j !== i && !map.nodes[j].secret);
     return memo[i] = rq.length ? 1 + Math.max(...rq.map(dep)) : 0; };
   return map.nodes.map((n,i)=> (n.secret || n.jumper || n.ambush || n.kind === 'tutorial' || n.chance > 0) ? -1 : dep(i));
 }
 function mapTrailPositions(map, raw){
-  const dp = mapTrailDepths(map), H = mapTrailHeight(map), by = {}; dp.forEach((d,i)=>{ if(d >= 0) (by[d] = by[d] || []).push(i); });
+  const dp = mapTrailDepths(map), bi = map.nodes.indexOf(mapBossNode(map)), by = {}; dp.forEach((d,i)=>{ if(d >= 0 && i !== bi) (by[d] = by[d] || []).push(i); });
+  const ds = Object.keys(by).map(Number).sort((a, b)=> a - b), per = innerWidth < 768 ? 4 : 6, rows = Math.max(1, Math.ceil(ds.length / per)), cols = Math.min(per, ds.length);
   const out = raw.slice();
-  Object.keys(by).forEach(k=>{ const d = +k, ids = by[k], y = 100 * (H - 80 - d * MAP_TRAIL_STEP) / H, lane = d % 2 ? 68 : 32;
-    const xs = ids.length === 1 ? [lane] : ids.length === 2 ? [lane, 100 - lane] : ids.map((_, j)=> 18 + j * 64 / (ids.length - 1));
-    ids.forEach((i, j)=>{ out[i] = Object.assign({}, raw[i], {x: xs[j], y: Math.max(4, y)}); }); });
-  return out;
+  ds.forEach((d, r)=>{
+    const row = Math.floor(r / per), c = r % per, col = row % 2 ? cols - 1 - c : c, ids = by[d];
+    const up = i=>{ const ys = (map.nodes[i].requires || []).map(k=> map.nodes.findIndex(n=> n.key === k)).filter(j=> j >= 0 && out[j]).map(j=> out[j].y); return ys.length ? ys.reduce((a, b)=> a + b, 0) / ys.length : 50; };
+    ids.sort((a, b)=> up(a) - up(b));
+    const x = cols === 1 ? 50 : 11 + col * 78 / (cols - 1), y = 100 * (rows - row - .5) / rows + (c % 2 ? -1 : 1) * (rows === 1 ? 7 : 9 / rows);
+    const gap = rows === 1 ? 72 / Math.max(2, ids.length) : Math.min(64 / rows, 80 / rows / Math.max(1, ids.length - 1));
+    ids.forEach((i, j)=>{ out[i] = Object.assign({}, raw[i], {x: x + (ids.length > 2 && j % 2 ? 6 : 0), y: Math.min(88, Math.max(8, y + (j - (ids.length - 1) / 2) * gap))}); });
+  });
+  if(bi >= 0) out[bi] = Object.assign({}, raw[bi], {x: 50, y: 0});
+  const taken = out.filter((p, i)=> dp[i] >= 0 && i !== bi), far = p=> Math.min(100, ...taken.map(q=> Math.hypot(p.x - q.x, (p.y - q.y) * .8)));
+  map.nodes.forEach((n, i)=>{ if(dp[i] >= 0 || n.ambush || n.kind === 'tutorial') return;
+    let at = out[i]; if(far(at) < 18) [12, 32, 52, 72, 88].forEach(y=> [11, 24, 37, 50, 63, 76, 89].forEach(x=>{ if(far({x, y}) > far(at)) at = {x, y}; }));
+    out[i] = Object.assign({}, raw[i], {x: at.x, y: at.y}); taken.push(out[i]); });
+  return ambushOnRoad(map, out);
 }
 function mapNodePositions(map){
   const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
@@ -21335,19 +21344,37 @@ function worldDungeonStopsHTML(maps, pts, narrow, progress, firstLocked){
   }).join('');
 }
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
-function cqMapPillMount(mainEl, label){
+let cqNoteFolded = null;
+function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
-  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
-  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; const bar = document.querySelector('.topbar-wrap'); b.parentElement.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 8) + 'px'; }
+  if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
+  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '';
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote">${escapeHtml(note)}</button>` : ''}</div>`);
+  mainEl.classList.toggle('has-note', !!map);
+  const b = lay.querySelector('#cqMapPill'), row = b.parentElement, bar = document.querySelector('.topbar-wrap');
+  const head = ()=>{ const last = row.querySelector('.cq-note:not(.is-gone)') || b; mainEl.style.setProperty('--cq-head', Math.round(row.offsetTop + last.offsetTop + last.offsetHeight + lay.offsetTop - mainEl.offsetTop + 8) + 'px'); };
+  row.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 4) + 'px';
+  head(); b.onclick = ()=> cqMapMenu(b);
+  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); head(); setTimeout(()=> n.remove(), reducedMotion() ? 0 : 350); };
 }
-function cqMapListSheet(){
-  const list = document.getElementById('conquestMapList'); if(!list) return;
-  const box = document.createElement('div'); box.className = 'cq-map-sheet';
-  list.querySelectorAll('.conquest-map-item').forEach(chip=>{ const c = chip.cloneNode(true); c.removeAttribute('id'); c.classList.add('in-sheet'); box.appendChild(c);
-    if(chip.classList.contains('locked')) return;
-    const go = ()=>{ bwSheetClose(); chip.click(); };
-    c.addEventListener('click', go); c.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); });
-  bwSheet({title: TX('ui.uiux1d2-maps'), body: box});
+function cqMapMenu(pill){
+  const row = pill.parentElement, list = document.getElementById('conquestMapList'); if(!list || row.querySelector('.cq-map-menu')) return;
+  const menu = document.createElement('div'); menu.className = 'cq-map-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', TX('ui.uiux1d2-maps'));
+  const close = focus=>{ menu.remove(); pill.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', out, true); if(focus) pill.focus({preventScroll: true}); };
+  const out = e=>{ if(!menu.isConnected || !menu.contains(e.target)){ close(false); if(e.target.closest && e.target.closest('#cqMapPill')) e.preventDefault(); } };
+  let cur = null;
+  list.querySelectorAll('.conquest-map-item').forEach(chip=>{
+    const here = chip.classList.contains('selected'), locked = chip.classList.contains('locked'), it = document.createElement('button'), q = c=> (chip.querySelector(c) || {}).textContent || '';
+    it.type = 'button'; it.className = 'cq-row' + (here ? ' is-here' : '') + (locked ? ' is-locked' : ''); it.setAttribute('role', 'menuitem'); if(chip.dataset.mapid) it.dataset.mapid = chip.dataset.mapid;
+    it.textContent = here ? pill.querySelector('span').textContent + ' ▴' : `${locked ? '🔒' : q('.cmi-ico')} ${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}`.trim();
+    if(chip.title) it.title = chip.title; if(here){ it.setAttribute('aria-current', 'true'); cur = it; } if(locked) it.setAttribute('aria-disabled', 'true');
+    it.onclick = ()=>{ if(locked){ denyShake(it); showToast(chip.title, 'warn'); return; } close(here); if(!here) chip.click(); };
+    menu.appendChild(it);
+  });
+  row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
+  menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); } });
+  if(cur){ const tail = document.createElement('i'); tail.style.cssText = `flex:none; height:${Math.max(0, menu.clientHeight - (menu.scrollHeight - cur.offsetTop))}px`; menu.appendChild(tail); menu.scrollTop = cur.offsetTop; cur.focus({preventScroll: true}); }
+  setTimeout(()=> document.addEventListener('pointerdown', out, true), 0);
 }
 function renderConquestWorld(mainEl, body, progress){
   const maps = mainConquestMaps();
@@ -21868,7 +21895,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
   const ib = m.querySelector('#smIdle'); if(ib) ib.onchange = ()=>{ setIdleSweepTarget(ib.checked ? map.id : null, node.key); showToast(ib.checked ? TX('toast.keep-auto-sweeping-here-spare-energy') : TX('toast.stopped-auto-sweeping-here'), 'ok'); };
 }
 const conquestFogSeen = {}, conquestFogLift = {};
-let conquestDetailsKey = null, mapBossRevealRuns = 0; const mapBossPad = {};
+let conquestDetailsKey = null, mapBossRevealRuns = 0;
 const MAP_BOSS_SEEN_KEY = 'bramblewood_boss_reveal_v1';
 function mapStopFaceHTML(map, node, progress, done){
   let id = null; const tick = done ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '';
@@ -21886,12 +21913,11 @@ function mapBossHTML(map, progress, visibleFlags){
   const idx = map.nodes.indexOf(bn), ready = !!visibleFlags[idx], won = progress.completed.includes(conquestNodeId(map.id, bn.key));
   const lead = (()=>{ try{ return leadersShownFor(bn, map.id)[0] || null; }catch(e){ return null; } })(), d = lead && getCardDefs()[lead];
   const face = d && d.art ? cardIcoHTML(d, true) : `<span class="mb-emoji">${bn.icon || '👑'}</span>`;
-  const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && n !== bn && !(n.chance > 0) && !n.secret && !n.ambush), cleared = stops.filter(n=> progress.completed.includes(conquestNodeId(map.id, n.key)));
   const name = escapeHtml(bn.name || '');
-  return `<section class="map-boss ${ready ? 'is-ready' : 'is-locked'}${won ? ' is-won' : ''}" id="mapBoss" data-boss="${escapeAttr(bn.key)}"${ready && mapBossPad[map.id] ? ` style="margin-top:${mapBossPad[map.id]}px"` : ''}${ready ? ` role="button" tabindex="0" aria-label="${escapeAttr(TX('ui.uiux1d-ready', {name: bn.name || ''}))}"` : ` role="img" aria-label="${escapeAttr(TX('ui.uiux1d-locked'))}"`}>
+  return `<section class="map-boss ${ready ? 'is-ready' : 'is-locked'}${won ? ' is-won' : ''}" id="mapBoss" data-boss="${escapeAttr(bn.key)}"${ready ? ` role="button" tabindex="0" aria-label="${escapeAttr(TX('ui.uiux1d-ready', {name: bn.name || ''}))}"` : ` role="img" aria-label="${escapeAttr(TX('ui.uiux1d-locked'))}"`}>
+    ${ready ? `<p class="mb-kicker">${escapeHtml(won ? TX('ui.nv-vs-boss') : TX('ui.nav6-boss'))}</p><b class="mb-name">${name}</b>` : ''}
     <div class="mb-face">${face}<span class="mb-eyes" aria-hidden="true"><i></i><i></i></span><span class="mb-mist" aria-hidden="true"><b class="ml"></b><b class="mr"></b></span></div>
-    ${ready ? `<b class="mb-name">${name}</b><p class="mb-sub">${escapeHtml(TX('ui.uiux1d-scroll'))} ↓</p>` : `<p class="mb-sub">${escapeHtml(TX('ui.uiux1d-locked'))}</p>`}
-    ${ready ? `<ol class="mb-ticks" aria-hidden="true">${stops.map(n=> `<li class="${cleared.includes(n) ? 'on' : ''}"></li>`).join('')}</ol>` : ''}</section>`;
+    ${ready ? '' : `<p class="mb-sub">${escapeHtml(TX('ui.uiux1d-locked'))}</p>`}</section>`;
 }
 function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf-lvlh, .fxf-lvl')); }catch(e){ return false; } }
 function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
@@ -21904,8 +21930,6 @@ function mapBossWire(map, body, fresh){
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
     if(mapBossBusy()){ if(++tries < 60) return setTimeout(go, 400); return; }
-    const main = document.getElementById('conquestMain'); if(main){ const ch = main.clientHeight, eh = el.offsetHeight, ot = el.offsetTop, cur = mapBossPad[map.id] || 0, mt = Math.max(0, Math.round(ch / 2 - eh / 2 - 24));
-      requestAnimationFrame(()=>{ if(!el.isConnected) return; mapBossPad[map.id] = mt; el.style.marginTop = mt + 'px';   main.scrollTo({top: Math.max(0, ot - cur + mt + eh / 2 - ch / 2), behavior: calm ? 'auto' : 'smooth'}); }); }
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } };
   setTimeout(go, 700);
 }
@@ -21913,10 +21937,11 @@ function mapDockNode(map, visibleFlags, fogShown){
   const sel = map.nodes.find(n=> n.key === conquestSelectedNodeKey), ok = n=> n && mapUsesSheet(map, n);
   const idx = n=> map.nodes.indexOf(n);
   if(ok(sel) && visibleFlags[idx(sel)]) return sel;
-  const cur = fogShown.map(o=> o.n).find(n=> visibleFlags[idx(n)] && ok(n)); return cur || null;
+  const cur = fogShown.map(o=> o.n).find(n=> visibleFlags[idx(n)] && ok(n)), boss = mapBossNode(map);
+  return cur || (ok(boss) && visibleFlags[idx(boss)] ? boss : null);
 }
 function dockKicker(map, node){ const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && !(n.chance > 0) && !n.secret && !n.ambush), i = stops.indexOf(node); return i < 0 ? '' : TX('ui.uiux1d2-fightn', {n: i + 1, m: stops.length}); }
-function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh){
+function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const lay = mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .map-dock').forEach(d=> d.remove()); mainEl.classList.remove('has-dock');
   if(!trailOn || matchState) return; const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
   const key = node.key; lay.insertAdjacentHTML('beforeend', `<div class="map-dock" id="mapDock">${fightSheetHTML(map, node, {id: 'mapDockFight', one: true, kicker: dockKicker(map, node)})}<button type="button" class="btn ghost map-dock-details" id="mapDockDetails">${escapeHtml(_t('Details'))}</button></div>`);
@@ -21924,13 +21949,8 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
   const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
-  if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
-    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, bossKey = (mapBossNode(map) || {}).key, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].filter(e=> e.dataset.lkey !== bossKey).map(e=> e.getBoundingClientRect());
-    const pill = document.getElementById('cqMapPill'), base = pill ? pill.getBoundingClientRect().bottom : mr.top + 40, topMost = Math.min(...rects.map(r=> r.top)), cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
-    const bossEl = document.getElementById('mapBoss'), cap = bossEl ? bossEl.getBoundingClientRect().top - (base + 8) : 1e9;
-    mainEl.scrollBy({top: Math.max(Math.min(topMost - (base + 70), Math.max(cap, 0)), lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
+  mainEl.style.setProperty('--dock-h', lay.querySelector('#mapDock').offsetHeight + 'px');
 }
-let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function openMapSheet(map, node, body){
   const key = node.key; let fought = false, details = false;
@@ -22071,7 +22091,7 @@ function renderConquestSubTab(body){
   mainEl.dataset.mapId = map.id;
   { const lay = mainEl.parentElement; if(lay){ lay.querySelectorAll(':scope > .season-veil').forEach(v=> v.remove()); lay.insertAdjacentHTML('beforeend', `<div class="season-veil season-${currentSeason()}" aria-hidden="true"></div>`); if(getComputedStyle(lay).position==='static') lay.style.position = 'relative'; } }
   const fogShown = map.nodes.map((n,i)=> ({n, i})).filter(o=> !fogged[o.i] && !isDone(o.n) && o.n.kind !== 'tutorial' && !o.n.secret && !(o.n.chance > 0) && o.n !== fogBoss);
-  const fogEdge = fogN && fogShown.length ? Math.min(...fogShown.map(o=> positions[o.i].y)) - 5 : 0;
+  const fogEdge = fogN && fogShown.length ? Math.min(...map.nodes.map((n,i)=> !fogged[i] && n !== fogBoss && !n.secret && !(n.chance > 0) && n.kind !== 'tutorial' ? positions[i].y : 100)) - 8 : 0;
   const fogNext = fogShown.find(o=> visibleFlags[o.i]) || fogShown[0];
   if(conquestFogSeen[map.id] > fogN) conquestFogLift[map.id] = Date.now() + 900; conquestFogSeen[map.id] = fogN;
   const fogLift = (conquestFogLift[map.id] || 0) > Date.now();
@@ -22079,7 +22099,7 @@ function renderConquestSubTab(body){
   mainEl.innerHTML = `<button type="button" class="conquest-world-btn" id="conquestWorldBtn" aria-label="World map" title="World map — every map at once">🧭</button>${adminModeEnabled ? `<button type="button" class="conquest-admin-btn ${conquestAdminBarOpen ? 'is-on' : ''}" id="conquestAdminBtn" aria-pressed="${conquestAdminBarOpen}" title="Admin tools for this map">🚨</button>` : ''}${''  }<button type="button" class="conquest-home-btn" id="conquestHomeBtn" aria-label="${escapeAttr(TX('ui.back-to-home'))}" title="${escapeAttr(TX('ui.back-to-home'))}"><span class="tab-emoji" aria-hidden="true">🌰</span></button>${''  }<button type="button" class="conquest-fs-btn" id="conquestFsBtn" aria-label="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen' : 'Full-screen map'}" title="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen (Esc)' : 'Full-screen map'}">${document.body.classList.contains('conquest-immersive') ? '✕' : '⛶'}</button>${mapHeadlineHTML(map)  }
     ${adminModeEnabled && (conquestAdminBarOpen || conquestLayoutEdit || conquestLinkEdit) ? mapLayoutToolbarHTML(map) : ''}
     ${tutPhase || conquestLayoutEdit ? '' : mapBossHTML(map, progress, visibleFlags)  }
-    <div class="conquest-map-canvas${trailOn ? ' trail-b1' : ''} ${conquestLayoutEdit&&adminModeEnabled?'layout-editing'+(mapLayoutGrid?' ml-grid':''):''} ${tutPhase || tutZoomOut ? 'tut-zoom' : ''} ${map.endless ? 'endless-map' + (map.axis === 'x' ? ' endless-x' : '') : ''}" id="conquestCanvas" style="${trailOn ? `--trail-h:${mapTrailHeight(map)}px;` : ''}${map.endless ? (map.axis === 'x' ? `width:${map.nodes.length * 96}px;` : `min-height:${map.nodes.length * 86}px; --endless-h:${map.nodes.length * 86}px;`) : ''}${conquestLayoutEdit&&adminModeEnabled&&mapLayoutGrid?`--grid-step:${mapLayoutGrid}%;`:''}${zoomAt && (tutPhase || tutZoomOut) ? `--tut-x:${zoomAt.x}%; --tut-y:${zoomAt.y}%;` : ''}">
+    <div class="conquest-map-canvas${trailOn ? ' trail-b1' : ''} ${conquestLayoutEdit&&adminModeEnabled?'layout-editing'+(mapLayoutGrid?' ml-grid':''):''} ${tutPhase || tutZoomOut ? 'tut-zoom' : ''} ${map.endless ? 'endless-map' + (map.axis === 'x' ? ' endless-x' : '') : ''}" id="conquestCanvas" style="${map.endless ? (map.axis === 'x' ? `width:${map.nodes.length * 96}px;` : `min-height:${map.nodes.length * 86}px; --endless-h:${map.nodes.length * 86}px;`) : ''}${conquestLayoutEdit&&adminModeEnabled&&mapLayoutGrid?`--grid-step:${mapLayoutGrid}%;`:''}${zoomAt && (tutPhase || tutZoomOut) ? `--tut-x:${zoomAt.x}%; --tut-y:${zoomAt.y}%;` : ''}">
       <svg class="map-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${trailGrads.length ? `<defs>${trailGrads.join('')}</defs>` : ''}${edgeLines.join('')}</svg>
       ${mapDecorHTML(map.id)}
       ${tutPhase ? '' : mapSpotsHTML(map, positions, progress)}
@@ -22201,8 +22221,9 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
     if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){}
   if(fogLift){ const cvf = document.getElementById('conquestCanvas'); if(cvf) cvf.classList.add('fog-lift'); }
-  cqMapPillMount(mainEl, `🗺️ ${map.name}`); mainEl.classList.toggle('cq-trail', trailOn); document.body.classList.toggle('cq-trail-on', trailOn);
-  try{ mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, !sameMapRerender); }catch(e){ console.error('[dock]', e); }
+  if(trailOn && fogBoss){ const a = mainEl.querySelector(`.map-node[data-lkey="${fogBoss.key}"]`); if(a) a.remove(); }
+  cqMapPillMount(mainEl, `🗺️ ${map.name}`, isDailyDungeonMap(map) ? null : map); mainEl.classList.toggle('cq-trail', trailOn); document.body.classList.toggle('cq-trail-on', trailOn);
+  try{ mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags); }catch(e){ console.error('[dock]', e); }
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){}
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}

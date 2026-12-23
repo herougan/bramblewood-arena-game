@@ -6015,7 +6015,6 @@
  "An egg is ready to hatch": "May itlog na handang mapisa",
  "Mist hides the end of the trail.": "Natatakpan ng hamog ang dulo ng landas.",
  "{name} awaits.": "Naghihintay si {name}.",
- "Scroll for the trail": "Mag-scroll sa landas",
  "Replay": "Ulitin",
  "Beaver Dams": "Dam ng Beaver",
  "Beavers get 1 Lumber on spawn.": "May 1 Kahoy ang Beaver pagdating.",
@@ -6366,5 +6365,6 @@
  "Poison Gland": "Glandula ng Lason",
  "Exploration": "Paggalugad",
  "Ascend": "Pag-akyat",
- "New look: {name}": "Bagong itsura: {name}"
+ "New look: {name}": "Bagong itsura: {name}",
+ "Boss unlocked": "Bukas na ang boss"
 }

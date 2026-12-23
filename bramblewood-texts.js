@@ -4754,7 +4754,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uiux1c-chip-claim": "{n} ready to claim",
   "ui.uiux1d-locked": "Mist hides the end of the trail.",
   "ui.uiux1d-ready": "{name} awaits.",
-  "ui.uiux1d-scroll": "Scroll for the trail",
   "ui.uiux1d-replay": "Replay",
   "ui.fk-beaverLumber-name": "Beaver Dams",
   "ui.fk-beaverLumber": "Beavers get 1 Lumber on spawn.",
@@ -5145,7 +5144,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
   "ui.nav5-ascend": "Ascend",
-  "ui.dopa2-look": "New look: {name}"
+  "ui.dopa2-look": "New look: {name}",
+  "ui.nav6-boss": "Boss unlocked"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

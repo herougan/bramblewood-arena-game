@@ -68,6 +68,62 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       ok(await pg.evaluate(()=> !document.getElementById('factionScreen').hidden || !!(matchState && matchState.mode === 'tutorial' && !document.getElementById('view-play').hidden)), tag + 'before the tutorial, Exploration starts it');
       await ctx.close();
     }
+    // ---- 4, 5, 6: the conquest map
+    for(const [w, h] of [[390, 844], [1366, 860]]){
+      const tag = `[${w}] `, {ctx, pg, go} = await open(w, h);
+      await pg.evaluate(()=>{ adminModeEnabled = false; devModeEnabled = false; localStorage.setItem(TUTORIAL2_KEY, '1'); claimTutorialWin('otters'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showMapVeil = ()=>{}; window.maybeOfferDeckSwap = ()=>{}; window.storyGuideArrive = ()=>{};
+        localStorage.setItem(MAP_REVEALED_KEY, JSON.stringify(['*'])); window.showMap = async (id, clear)=>{ const m = CONQUEST_MAPS.find(x=> x.id === id), p = loadConquestProgress(), boss = mapBossNode(m); p.completed = p.completed.filter(x=> !x.startsWith(id + ':'));
+          m.nodes.filter(n=> n !== boss && !n.secret && !(n.chance > 0) && !n.ambush).slice(0, clear).forEach(n=> p.completed.push(conquestNodeId(id, n.key))); saveConquestProgress(p);
+          switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = id; conquestSelectedNodeKey = null; conquestWorldView = false; renderPlay(); await new Promise(r=> setTimeout(r, 1300)); }; });
+      await pg.evaluate(()=> showMap('mtg', 1));
+      // 4: the pill under the profile icon, the list over it with the current map first
+      const at = ()=> pg.evaluate(()=>{ const R = q=>{ const r = document.querySelector(q).getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height}; }; return {av: R('#nav3Avatar'), pill: R('#cqMapPill'), note: R('#cqMapNote')}; });
+      const A = await at();
+      ok(Math.abs(A.pill.r - A.av.r) <= 4 && A.pill.t >= A.av.b - 1 && A.pill.h >= 40, tag + 'the map pill sits under the profile icon ' + JSON.stringify([A.av, A.pill]));
+      ok(A.note.t >= A.pill.b && Math.abs(A.note.r - A.pill.r) <= 2, tag + 'the description sits under the pill');
+      await pg.click('#cqMapPill'); await pg.waitForTimeout(300);
+      const L = await pg.evaluate(()=>{ const m = document.querySelector('.cq-map-menu'), pl = document.getElementById('cqMapPill').getBoundingClientRect(), mr = m.getBoundingClientRect(), rows = [...m.querySelectorAll('.cq-row')];
+        const first = rows.find(x=> x.getBoundingClientRect().bottom > mr.top + 4), f = first.getBoundingClientRect();
+        return {n: rows.length, first: first.textContent, here: first.classList.contains('is-here'), dx: Math.abs(f.left - pl.left), dy: Math.abs(f.top - pl.top), dw: Math.abs(f.width - pl.width), h: f.height - pl.height, w: mr.width, inView: mr.right <= innerWidth && mr.bottom <= innerHeight}; });
+      ok(L.n > 5 && L.here && /Windfall Orchard/.test(L.first), tag + 'the list opens with the current map as its first row ' + JSON.stringify(L));
+      ok(L.dx <= 2 && L.dy <= 2 && L.dw <= 2 && Math.abs(L.h) <= 1, tag + 'that row lies exactly where the pill is ' + JSON.stringify(L));
+      ok(L.w <= 302 && L.inView, tag + 'a slim list, on screen (' + L.w + ')');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      ok(await pg.evaluate(()=> !document.querySelector('.cq-map-menu') && document.activeElement.id === 'cqMapPill'), tag + 'Escape closes the list, focus back on the pill');
+      await pg.click('#cqMapPill'); await pg.click('.cq-map-menu .cq-row.is-here'); await pg.waitForTimeout(150);
+      ok(await pg.evaluate(()=> !document.querySelector('.cq-map-menu')), tag + 'a second tap on the pill row closes it');
+      // 5: a tap folds the description; it stays folded on this map and returns on the next
+      await pg.click('#cqMapNote'); await pg.waitForTimeout(600);
+      ok(!(await pg.$('#cqMapNote')), tag + 'a tap folds the description away');
+      await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map');
+      await pg.click('#cqMapPill'); await pg.waitForTimeout(200); await pg.click('.cq-map-menu .cq-row[data-mapid="mc"]'); await pg.waitForTimeout(1500);
+      ok(await pg.evaluate(()=> conquestSelectedMap === 'mc' && !!document.getElementById('cqMapNote')), tag + 'a row opens its map, which shows its own description');
+      // 6: every trail map, all stops on show: one screen, no two stops on each other, the authored links
+      const ids = await pg.evaluate(()=> mainConquestMaps().filter(m=> mapTrailOn(m) && m.nodes.length).map(m=> m.id));
+      const bad = [], links = [], scroll = [];
+      for(const id of ids){
+        const r = await pg.evaluate(async (id)=>{ await showMap(id, 99); document.querySelectorAll('.ds2-overlay').forEach(e=> e.remove()); const m = CONQUEST_MAPS.find(x=> x.id === id), main = document.getElementById('conquestMain'), note = document.getElementById('cqMapNote'); if(note){ note.click(); await new Promise(r=> setTimeout(r, 500)); }
+          const stops = [...main.querySelectorAll('#conquestCanvas .map-node')].filter(e=> e.getClientRects().length).map(e=> [e.dataset.lkey, e.getBoundingClientRect()]), boss = document.querySelector('#mapBoss .mb-face'), dk = document.getElementById('mapDock'), d = dk && dk.getBoundingClientRect();
+          if(boss) stops.push(['boss', boss.getBoundingClientRect()]);
+          const over = []; stops.forEach(([k, a], i)=>{ stops.slice(i + 1).forEach(([k2, c])=>{ if(a.left < c.right - 6 && a.right > c.left + 6 && a.top < c.bottom - 6 && a.bottom > c.top + 6) over.push(k + '/' + k2); });
+            if(d && a.left < d.right && a.right > d.left && a.bottom > d.top + 4) over.push(k + ' under the sheet'); });
+          const shown = new Set([...main.querySelectorAll('.map-trail-svg [data-a]')].map(e=> e.dataset.a + '>' + e.dataset.b)), prog = loadConquestProgress(), want = [];
+          m.nodes.forEach((n, i)=>{ if(n.ambush || !isNodeVisible(m, n, i, prog) && n !== mapBossNode(m)) return; (Array.isArray(n.requires) ? n.requires : i > 0 ? [m.nodes[i-1].key] : []).forEach(k=>{ const j = m.nodes.findIndex(x=> x.key === k); if(j >= 0 && !m.nodes[j].ambush && isNodeVisible(m, m.nodes[j], j, prog)) want.push(k + '>' + n.key); }); });
+          return {over, missing: want.filter(x=> !shown.has(x)), hint: /Scroll for the trail/.test(main.textContent), scroll: main.scrollHeight - main.clientHeight, side: main.scrollWidth - main.clientWidth, seam: getComputedStyle(document.getElementById('conquestLayout')).backgroundImage.split('url(').length - 1,
+            boss: boss ? (()=>{ const f = boss.getBoundingClientRect(), c = document.getElementById('conquestCanvas').getBoundingClientRect(), top = Math.min(...stops.filter(s=> s[0] !== 'boss').map(s=> s[1].top)); return {dx: Math.abs((f.left + f.width / 2) - (c.left + c.width / 2)), above: top >= f.bottom - 6, y: f.top}; })() : null}; }, id);
+        if(r.over.length) bad.push(id + ': ' + r.over.join(' '));
+        if(r.missing.length) links.push(id + ': ' + r.missing.join(' '));
+        if(r.scroll > 2) scroll.push(id + ' ' + r.scroll);
+        if(r.hint) bad.push(id + ' still has the scroll hint');
+        if(r.seam > 1) bad.push(id + ' stitches ' + r.seam + ' pictures');
+        if(r.boss && !(r.boss.dx <= 4 && r.boss.above && r.boss.y < h / 2)) bad.push(id + ' boss ' + JSON.stringify(r.boss));
+      }
+      ok(ids.length > 40, tag + 'trail maps checked: ' + ids.length);
+      ok(!bad.length, tag + 'stops and boss clear of each other and the sheet, boss centred on top, one ground picture (' + bad.slice(0, 8).join(' | ') + ')');
+      ok(!links.length, tag + 'every authored link is drawn (' + links.slice(0, 5).join(' | ') + ')');
+      ok(!scroll.length, tag + 'no map scrolls (' + scroll.slice(0, 8).join(', ') + ')');
+      await ctx.close();
+    }
   } finally { await b.close(); srv.close(); }
   ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));
   console.log(`nav6: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);

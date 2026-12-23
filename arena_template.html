@@ -16726,7 +16726,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .map-node-face .card-art-img{width:100%; height:100%; object-fit:cover; display:block;} .map-node-face .ico-emoji-fallback{width:100%; height:100%; align-items:center; justify-content:center;}
 .map-node-tick{position:absolute; right:-3px; top:-3px; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font:800 12px/1 'Baloo 2', system-ui, sans-serif; font-style:normal; background:var(--accent); color:var(--accent-ink); border:2px solid var(--surface); pointer-events:none; z-index:2;}
 .conquest-main{scrollbar-width:thin;}
-.map-boss{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 auto 10px; padding:6px 0 4px; max-width:340px; color:var(--ink); text-align:center;}
+.map-boss{position:relative; flex:none; align-self:center; z-index:4; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 auto; padding:0 0 4px; max-width:340px; color:var(--ink); text-align:center;}
 .map-boss.is-ready{cursor:pointer;} .map-boss.is-ready:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
 .mb-face{position:relative; width:112px; height:112px; border-radius:50%; overflow:hidden; background:var(--surface-3); border:3px solid var(--surface-border); display:grid; place-items:center; font-size:56px;}
 .mb-face .card-art-img{width:100%; height:100%; object-fit:cover; display:block;} .mb-face .ico-emoji-fallback{width:100%; height:100%; align-items:center; justify-content:center; font-size:56px;}
@@ -16742,27 +16742,36 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 @keyframes mbDrift{from{transform:translateX(-12%);} to{transform:translateX(12%);}} @keyframes mbGlow{from{opacity:.65;} to{opacity:1;}}
 .map-boss.reveal-mist .mb-mist{display:block;} .map-boss.reveal-mist .mb-mist .ml{animation:mbMistL 1.4s ease-in forwards;} .map-boss.reveal-mist .mb-mist .mr{animation:mbMistR 1.4s ease-in forwards;}
 .map-boss.reveal-mist .mb-name{animation:mbName .6s 1.2s both cubic-bezier(.2,1.4,.4,1);} .map-boss.reveal-fade .mb-face, .map-boss.reveal-fade .mb-name{animation:mbFade .5s both;}
+.mb-kicker{margin:0; padding:2px 12px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font:800 12px/1.4 'Baloo 2', system-ui, sans-serif;}
+@media (min-width:768px) and (min-height:720px){ .map-boss .mb-face{width:176px; height:176px;} }
 .mb-name, .mb-sub{padding:3px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-border); box-shadow:0 2px 6px rgba(0,0,0,.25);} /* a chip, so the words read over the map decor in both themes */
 .mb-name{font:800 18px/1.1 'Baloo 2', system-ui, sans-serif; color:var(--ink);} .mb-sub{margin:0; font-size:12px; color:var(--ink);} .map-boss.is-locked .mb-sub{font-style:italic;}
-.mb-ticks{display:flex; gap:5px; list-style:none; margin:0; padding:0;} .mb-ticks li{width:10px; height:10px; border-radius:50%; background:var(--surface-3); border:1px solid var(--surface-border);} .mb-ticks li.on{background:var(--accent); border-color:var(--accent-strong);}
 @keyframes mbMistL{to{transform:translateX(-110%); opacity:0;}} @keyframes mbMistR{to{transform:translateX(110%); opacity:0;}}
 @keyframes mbEyes{0%{opacity:0; transform:scale(.4);} 35%{opacity:.9; transform:none;} 70%{opacity:.9;} 100%{opacity:0;}} @keyframes mbName{from{opacity:0; transform:translateY(-14px) scale(.9);} to{opacity:1; transform:none;}} @keyframes mbFade{from{opacity:0;} to{opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .map-boss.reveal-mist *, .map-boss.is-locked .mb-mist b, .map-boss.is-locked .mb-eyes i{animation:none !important;} } /* the fade (reveal-fade) is the reduced-motion version */
 /* 2026-12-19 (UIUX1-D2, owner 12-19 02:42): Conquest uses the map list as a pill + sheet (its icon-only rail went in NAV5: one rail on every page), the world map has no band label, a map's far trail sits under fog (board 7) */
 @media (min-width:900px){ body.conquest-full:not(.play-full) #conquestMapList.conquest-maps{display:none !important;} }
-.cq-pill-row{position:absolute; top:8px; left:0; right:0; z-index:8; height:0; display:none; justify-content:center; pointer-events:none;}
-@media (min-width:900px){ .cq-pill-row{display:flex;} }
-.cq-pill{pointer-events:auto; height:36px; padding:0 16px; border-radius:999px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); box-shadow:0 2px 8px rgba(0,0,0,.3); font:800 15px/1 'Baloo 2', system-ui, sans-serif; cursor:pointer; max-width:60%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.cq-pill:hover{background:var(--surface-2);} .cq-pill:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
-.cq-map-sheet{display:flex; flex-direction:column; gap:8px;} .cq-map-sheet .conquest-map-item{width:100%; cursor:pointer;}
+/* 2026-12-24 (package NAV6): the map's right column: pill, description, list and (PC) the fight sheet, all one width, under the profile icon */
+.conquest-layout{--cq-col:240px;}
+.cq-pill-row{position:absolute; top:8px; right:max(10px, env(safe-area-inset-right, 0px)); width:var(--cq-col); z-index:11; height:0; display:none; flex-direction:column; align-items:stretch; gap:6px; pointer-events:none;}
+@media (min-width:900px){ .cq-pill-row{display:flex;} .conquest-main.has-note > .conquest-headline{display:none;} }
+.cq-pill, .cq-row{box-sizing:border-box; flex:none; height:40px; padding:0 14px; border-radius:999px; color:var(--ink); border:1px solid transparent; font:800 15px/1 'Baloo 2', system-ui, sans-serif; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;}
+.cq-pill{pointer-events:auto; background:var(--surface); border-color:var(--surface-border); box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.cq-row{background:transparent;} .cq-row.is-here{background:var(--surface-2); border-color:var(--surface-border);} .cq-row.is-locked{opacity:.5;}
+.cq-pill:hover, .cq-row:hover{background:var(--surface-2);} .cq-pill:focus-visible, .cq-row:focus-visible{outline:3px solid var(--accent-strong); outline-offset:-3px;}
+.cq-map-menu{position:absolute; top:-1px; left:-1px; right:-1px; z-index:1; display:flex; flex-direction:column; max-height:min(440px, 62dvh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; background:var(--surface); border:1px solid var(--surface-border); border-radius:21px; box-shadow:0 8px 24px rgba(0,0,0,.4); pointer-events:auto;}
+.cq-note{pointer-events:auto; flex:none; overflow:hidden; padding:8px 14px; border-radius:16px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font:600 13px/1.4 'Nunito', system-ui, sans-serif; text-align:left; box-shadow:0 2px 8px rgba(0,0,0,.3); cursor:pointer; transition:opacity .25s ease, max-height .3s ease, padding .3s ease, margin .3s ease;}
+.cq-note.is-gone{opacity:0; max-height:0 !important; padding-top:0; padding-bottom:0; border-width:0; pointer-events:none;}
+@media (prefers-reduced-motion:reduce){ .cq-note{transition:none;} }
 .conquest-main.cq-trail{overflow-x:hidden;} .map-fog{position:absolute; left:-60vw; right:-60vw; top:0; z-index:3; pointer-events:none; display:flex; align-items:flex-end; justify-content:center; padding-bottom:14px; box-sizing:border-box; background:linear-gradient(to top, rgba(47,32,19,.92), rgba(47,32,19,.75) 60%, rgba(47,32,19,0));}
 .map-fog-tag{padding:5px 14px; border-radius:999px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); font:700 13px/1.2 'Baloo 2', system-ui, sans-serif; text-align:center; max-width:86%;}
 .map-fog.is-lifting{animation:fogLift .7s ease-out both;} .conquest-map-canvas.fog-lift .map-node:not(.done){animation:fogNew .6s ease-out both;}
 @keyframes fogLift{from{opacity:0; transform:translateY(18%);} to{opacity:1; transform:none;}} @keyframes fogNew{from{opacity:0;} to{opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .map-fog.is-lifting{animation-name:fogNew;} }
 /* 2026-12-19 (UIUX1-D2): board 1, the winding trail: one dotted cream curve, 64 px portraits, a name tag under each; the stops to fight are lantern-gold, later ones dim */
-body.conquest-full .conquest-main > .conquest-map-canvas.trail-b1{flex:none !important; height:var(--trail-h) !important; min-height:var(--trail-h) !important;}
-.conquest-map-canvas.trail-b1{max-width:560px; margin-left:auto; margin-right:auto;}
+/* 2026-12-24 (package NAV6): no scrolling: the trail takes what the boss and the sheet leave */
+.conquest-map-canvas.trail-b1{flex:1 1 0; max-width:920px; align-self:center;}
+body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-b1{min-height:180px !important;}
 .conquest-layout .conquest-map-canvas.trail-b1 .map-trail-svg path{fill:none; stroke:rgba(255,248,225,.85); stroke-width:5px !important; stroke-dasharray:2 12 !important; stroke-linecap:round; vector-effect:non-scaling-stroke; filter:none;}
 .trail-b1 .map-trail-svg .trl-on{stop-color:rgba(255,248,225,.85);} .trail-b1 .map-trail-svg .trl-off{stop-color:rgba(255,248,225,.3);}
 .trail-b1 .map-trail-svg path.is-dark{stroke:rgba(255,248,225,.3) !important;}
@@ -16777,9 +16786,22 @@ body.conquest-full .conquest-main > .conquest-map-canvas.trail-b1{flex:none !imp
 .map-dock .hv2-reward{display:none;} .map-dock .hv2-fight{background:var(--wm-gold); color:var(--wm-ink); border-color:var(--wm-gold);} .map-dock .hv2-sheet{margin:0;} .map-dock-details{display:block; margin:6px auto 0;}
 @media (max-width:899px){ body.cq-trail-on.conquest-full #conquestMapList.conquest-maps{display:none !important;} } /* the pill replaces the phone's map strip */
 body.cq-trail-on .world-edge, body.cq-trail-on .world-edge-here{display:none !important;} /* the pill's sheet lists the maps; the dock sits where the prev / next arrows were */
-.conquest-main.has-dock .conquest-map-canvas{margin-bottom:70vh;}
-.conquest-main.cq-trail{padding-top:52px;} /* 2026-12-19 (UIUX1-D3): the first thing (the boss) starts under the pill, not behind it */
-@media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:46%;} }
+html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var(--cq-head, 60px) !important;}
+@media (min-width:900px){
+  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:64px !important; padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px);}
+  .map-dock.map-dock{left:auto; right:max(10px, env(safe-area-inset-right, 0px)); transform:none; width:var(--cq-col); bottom:14px; max-height:calc(100% - 200px); border-bottom:1px solid var(--surface-border); border-radius:18px; padding:8px 10px 10px;}
+  .cq-trail-on .conquest-world-btn, .cq-trail-on .conquest-fs-btn{right:calc(var(--cq-col) + 24px) !important;}
+}
+@media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:40%; padding:8px 8px 10px; display:flex; gap:6px; align-items:flex-end;}
+  .map-dock .hv2-sheet{flex:1 1 auto; min-width:0; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:4px 10px; align-content:center; padding:8px;}
+  .map-dock .hv2-cards{grid-column:1; grid-row:1 / span 3; align-self:center;} .map-dock .hv2-sheet > :not(.hv2-cards){grid-column:2; margin:0;} .map-dock .hv2-flavor{display:none;} .map-dock .hv2-fight{min-height:44px;}
+  .map-dock-details{flex:none; margin:0; padding:0 8px; min-height:44px;} .map-dock .hv2-card:nth-child(n+2){display:none;} /* one enemy card (or one card back) */
+  .cq-note{align-self:flex-end; width:calc(100vw - 20px); padding:6px 12px;} .map-boss{gap:2px;}
+  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:calc(72px + var(--dock-h, 150px) + env(safe-area-inset-bottom, 0px)) !important;}
+  .conquest-layout{--cq-col:min(300px, calc(100% - 20px));} .cq-pill, .cq-row{height:44px;}
+  .map-boss .mb-face{width:72px; height:72px;} .trail-b1 .map-node, .trail-b1 .map-node-hidden{width:52px; height:52px; font-size:24px;} .trail-b1 .map-node-tag{max-width:92px; padding:1px 7px; font-size:11px;}
+}
+@media (min-width:768px) and (max-width:899px){ html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:calc(var(--dock-h, 200px) + 12px) !important;} }
 @media (max-width:899px){ .conquest-main.cq-trail > .conquest-headline{display:none;} body.cq-trail-on .cq-pill-row{display:flex;} }
 /* the dialogue dock and toasts sit above the bar (the Traveller's dock covered the Forge's bottom) */
 html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px));}

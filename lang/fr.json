@@ -6015,7 +6015,6 @@
  "An egg is ready to hatch": "Un œuf est prêt à éclore",
  "Mist hides the end of the trail.": "La brume cache la fin du sentier.",
  "{name} awaits.": "{name} vous attend.",
- "Scroll for the trail": "Faites défiler le sentier",
  "Replay": "Rejouer",
  "Beaver Dams": "Barrages de castors",
  "Beavers get 1 Lumber on spawn.": "Les castors gagnent 1 Bois en arrivant.",
@@ -6367,5 +6366,6 @@
  "Poison Gland": "Glande à poison",
  "Exploration": "Exploration",
  "Ascend": "Ascension",
- "New look: {name}": "Nouveau style : {name}"
+ "New look: {name}": "Nouveau style : {name}",
+ "Boss unlocked": "Boss débloqué"
 }
