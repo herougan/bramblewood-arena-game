@@ -51,8 +51,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       if(L === 'A'){
         for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
         const h = await pg.evaluate(()=> { const r = document.getElementById('nav3Tabs').getBoundingClientRect(); return Math.round(innerHeight - r.top); });
-        ok(h >= 56 && h <= 100, tag + 'tab bar 56 px plus the safe area (' + h + ')');
-        const st = await pg.evaluate(()=> Math.round(document.querySelector('.topbar').getBoundingClientRect().height)); ok(st === 44 || st === 45 || st === 46, tag + 'strip about 44 px on Home (' + st + ')');
+        ok(h >= 50 && h <= 100, tag + 'tab bar 50 px plus the safe area (' + h + ')'); // 2026-12-23 (ACHV2, owner: "very slightly smaller"): was 56
+        const st = await pg.evaluate(()=> Math.round(document.querySelector('.topbar').getBoundingClientRect().height)); ok(st >= 40 && st <= 42, tag + 'strip about 40 px on Home (' + st + ')');
         // the avatar menu: Profile, Wardrobe, Settings
         await pg.click('#nav3Avatar'); const mi = await pg.evaluate(()=> [...document.querySelectorAll('#nav3Menu [data-i]')].map(x=> x.textContent.trim()));
         ok(mi.length >= 3, tag + 'avatar menu has Profile, Wardrobe, Settings (' + mi.join('|') + ')');

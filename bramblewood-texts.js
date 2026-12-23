@@ -4836,7 +4836,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.card2-levels": "Level",
   "ui.card2-yours": "Your copy",
   "ui.card2-theirs": "Opponent's card",
-  "ui.card2-generic": "See the base card"
+  "ui.card2-generic": "See the base card",
+  "ui.achv2-bronze": "Bronze",
+  "ui.achv2-silver": "Silver",
+  "ui.achv2-gold": "Gold",
+  "ui.achv2-dragon": "Dragon",
+  "ui.achv2-any-tier": "Any tier",
+  "ui.achv2-any-reward": "Any reward",
+  "ui.achv2-cards": "Cards",
+  "ui.achv2-cosmetics": "Cosmetics",
+  "ui.achv2-none": "No achievement matches these filters."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

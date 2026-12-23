@@ -27999,7 +27999,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=822a822220", "es": "assets/lang/es.js?v=8e2ab7add4", "fr": "assets/lang/fr.js?v=b1eff0cbb3", "id": "assets/lang/id.js?v=2c2a71b617", "it": "assets/lang/it.js?v=d5c7fb52ee", "ja": "assets/lang/ja.js?v=1e1253a27c", "ko": "assets/lang/ko.js?v=f40d83016a", "pt": "assets/lang/pt.js?v=c97f6f99c4", "ta": "assets/lang/ta.js?v=4358c8721d", "tl": "assets/lang/tl.js?v=4ce21ab27c", "zh-Hans": "assets/lang/zh-Hans.js?v=26fe3c7c5a", "zh-Hant": "assets/lang/zh-Hant.js?v=782210227f"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2334fb9d8e", "es": "assets/lang/es.js?v=4d2a6bd82c", "fr": "assets/lang/fr.js?v=c96f026a6d", "id": "assets/lang/id.js?v=49aeb54326", "it": "assets/lang/it.js?v=e71000153d", "ja": "assets/lang/ja.js?v=6bd7f7d01a", "ko": "assets/lang/ko.js?v=1d06970d18", "pt": "assets/lang/pt.js?v=38871000fd", "ta": "assets/lang/ta.js?v=ad6b00bbe6", "tl": "assets/lang/tl.js?v=1e434a81a4", "zh-Hans": "assets/lang/zh-Hans.js?v=02ea79a529", "zh-Hant": "assets/lang/zh-Hant.js?v=e89a66f6be"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32940,7 +32940,16 @@ const TEXT =  {
   "ui.card2-levels": "Level",
   "ui.card2-yours": "Your copy",
   "ui.card2-theirs": "Opponent's card",
-  "ui.card2-generic": "See the base card"
+  "ui.card2-generic": "See the base card",
+  "ui.achv2-bronze": "Bronze",
+  "ui.achv2-silver": "Silver",
+  "ui.achv2-gold": "Gold",
+  "ui.achv2-dragon": "Dragon",
+  "ui.achv2-any-tier": "Any tier",
+  "ui.achv2-any-reward": "Any reward",
+  "ui.achv2-cards": "Cards",
+  "ui.achv2-cosmetics": "Cosmetics",
+  "ui.achv2-none": "No achievement matches these filters."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
