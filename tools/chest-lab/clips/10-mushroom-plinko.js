@@ -26,7 +26,7 @@ function ball(t){
 // the cap the ball touched at row r: x of that peg, and when
 const hits = (()=>{ const h = []; let x = slotX(START); for(let r = 0; r < ROWS; r++){ h.push([r, x, T_DROP + r * HOP]); x += PATH[r] * D / 2; } return h; })();
 const PEG = ['..kkkk..', '.kccCck.', 'kccCcccc', 'kkkkkkkk', '...ss...', '...ss...'];
-L.clip('mushroom-plinko', {n:10, chest:'Mushroom chest', roll:'Plinko', win:'Spore confetti', dur:10.8, key:[.95, 2.4, 4.0, 5.6, 8.9],
+L.clip('mushroom-plinko', {n:10, chest:'Mushroom chest', roll:'Plinko', win:'Spore confetti', dur:10.8, key:[.95, 2.6, 4.9, 6.25, 8.9],
   init(){ bg = L.bg('art/battlefields/mz.png', {y:.4, dark:.22}); },
   cues(){
     const c = [[T_SPROUT, 'mightyThud'], [T_CAP, 'boing', 2], [T_CAP + .05, 'pop', 1], [1.3, 'chestRattle', 0], [1.6, 'chestRattle', 1], [T_OPEN, 'boing', 4], [T_OPEN + .02, 'sporeWarp'], [T_LAUNCH, 'whoosh', true]];

@@ -6,10 +6,10 @@ const {ctx, W, H, E, seg, lerp, clamp} = L;
 const AX = 400, AY = 420, EX = 880, EY = 380, CW = 196;
 const T_HIT1 = .75, T_CHARGE = 1.4, T_WIND = 2.05, T_DASH = 2.42, T_HIT = 2.55, STOP = .22, T_KO = 3.75;
 const tw = t=> t < T_HIT ? t : t < T_HIT + STOP ? T_HIT : t - STOP;
-const num = (s, x, y, size, col, k, split)=>{ // a damage number: slammed on big, settles with a squash
+const num = (s, x, y, size, col, k, split, a = 1)=>{ // a damage number: slammed on big, settles with a squash
   const sc = lerp(2.6, 1, E.elastic(clamp(k * 1.4))), sy = 1 + .25 * Math.sin(clamp(k * 3) * Math.PI) * (1 - clamp(k * 2));
-  if(split > 0){ L.text(s, x - 8 * split, y, {size, color:'#ff3b5c', scale:sc, sy, alpha:.7 * split, stroke:false, shadow:false}); L.text(s, x + 8 * split, y, {size, color:'#3bd5ff', scale:sc, sy, alpha:.7 * split, stroke:false, shadow:false}); }
-  L.text(s, x, y, {size, color:col, scale:sc, sy, lw:size * .14, shine:true}); };
+  if(split > 0){ L.text(s, x - 8 * split, y, {size, color:'#ff3b5c', scale:sc, sy, alpha:.7 * split * a, stroke:false, shadow:false}); L.text(s, x + 8 * split, y, {size, color:'#3bd5ff', scale:sc, sy, alpha:.7 * split * a, stroke:false, shadow:false}); }
+  L.text(s, x, y, {size, color:col, scale:sc, sy, lw:size * .14, shine:true, alpha:a}); };
 let bg;
 L.clip('superbonk', {n:'D1', chest:'Dopamine', roll:'Superbonk', win:'Where: a crit or a killing blow', dur:6.6, key:[.85, 2.2, 2.6, 2.95, 4.4],
   init(){ bg = L.bg('art/battlefields/m1.png', {y:.5, dark:.25}); },
@@ -52,7 +52,7 @@ L.clip('superbonk', {n:'D1', chest:'Dopamine', roll:'Superbonk', win:'Where: a c
       L.ring(EX - 60, EY, 30 + after * 1400, 30 * (1 - clamp(after / .5)) + 3, '#ffffff', 1 - clamp(after / .5));
       L.sparks({seed:8, n:80, t0:T_HIT + STOP, x:EX - 60, y:EY, spd:[700, 1800], life:[.4, .9], colors:['#ffffff', '#ffd04a', '#ff6a3a'], size:12, g:900}, t);
       L.burst({seed:9, n:24, t0:T_HIT + STOP, x:EX, y:EY, spd:[400, 1000], ang:[-1.3, .9], life:[.7, 1.2], g:1800}, t, (x, y, k, i, r1, r2)=>{ ctx.save(); ctx.translate(x, y); ctx.rotate(k * 10 * (r1 - .5)); ctx.fillStyle = r2 > .5 ? '#5a3a1e' : '#8a6a4a'; ctx.fillRect(-8, -6, 16, 12); ctx.restore(); });
-      num('48', EX - 40, EY - 150, 120, '#ffd04a', after, clamp(1 - after / .2));
+      num('48', EX - 40, EY - 150, 120, '#ffd04a', after, clamp(1 - after / .2), 1 - seg(t, T_KO - .1, T_KO + .25));
       L.text('SUPERBONK!', 640, 120, {size:76, color:'#ff8a3a', scale:lerp(2.2, 1, E.back(clamp(after * 4), 2.4)), rot:-.06, alpha:clamp(after * 8) * (1 - seg(t, 5.9, 6.4)), shine:true}); }
     if(t >= T_KO){ const k = t - T_KO; L.text('K.O.', 1010, 330, {size:110, color:'#fff6e4', scale:lerp(2.4, 1, E.back(clamp(k * 5), 3)), rot:.12, alpha:clamp(k * 10), stroke:'#c0303a', lw:16}); if(k < .3) L.flash('#fff', .3 * (1 - k / .3)); }
   },

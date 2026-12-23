@@ -3,7 +3,7 @@
 // colour floods in from them).
 (()=>{
 const {ctx, W, H, E, seg, lerp, clamp} = L;
-const PX = 8, CHX = 640, CHY = 704, GX = 640, GY = 262, GR = 168, CX2 = 640, CY2 = 540;
+const PX = 8, CHX = 380, CHY = 704, GX = 840, GY = 262, GR = 168, CX2 = 840, CY2 = 612;
 const T_RISE = .1, T_OPEN = 1.8, T_GLOBE = 1.95, CRANK = [2.75, 3.15, 3.55], T_DROP = 3.85, T_LANDC = 4.3, SHIFT = [[4.3, 'rare'], [5.0, 'epic'], [5.65, 'legendary']], T_CRACK = 6.15, T_LIFT = 6.7;
 let bg, caps = [];
 const capsule = (x, y, r, col, o = {})=>{
@@ -20,7 +20,7 @@ L.clip('tide-gacha', {n:11, chest:'Coral chest', roll:'Gacha capsule', win:'Rari
   init(){
     bg = L.bg('art/battlefields/m7.png', {y:.4, dark:.2});
     const r = L.rng(51), tiers = ['common', 'common', 'uncommon', 'rare', 'common', 'uncommon', 'epic', 'common', 'rare', 'uncommon', 'common', 'legendary', 'uncommon', 'rare', 'common'];
-    tiers.forEach((tier, i)=> caps.push({tier, a:r() * 6.28, d:r() * .78, ph:r() * 6.28, sp:.6 + r() * .9, r:30 + r() * 6}));
+    tiers.forEach((tier, i)=> caps.push({tier, a:r() * 6.28, d:.25 + r() * .6, ph:r() * 6.28, sp:.6 + r() * .9, r:30 + r() * 6}));
   },
   cues(){
     const c = [[T_RISE, 'seaSurge'], [.95, 'tideLap'], [1.3, 'chestRattle', 1], [1.55, 'chestRattle', 2], [T_OPEN, 'chestBurst', 2], [T_GLOBE, 'tideLap'], [T_GLOBE + .25, 'pop', 3]];
@@ -48,7 +48,7 @@ L.clip('tide-gacha', {n:11, chest:'Coral chest', roll:'Gacha capsule', win:'Rari
     L.seam(CHX, cy, PX, '#8fe0cf', st.open ? 0 : st.seam);
     // the globe: a bubble of capsules, a nautilus crank, a chute
     const gk = E.back(seg(t, T_GLOBE, T_GLOBE + .6), 1.6), gf = 1 - seg(t, T_LIFT, T_LIFT + .5);
-    if(gk > 0 && gf > 0){ const gx = GX, gy = lerp(cy - 18 * PX, GY, E.out3(seg(t, T_GLOBE, T_GLOBE + .6))), gr = GR * gk;
+    if(gk > 0 && gf > 0){ const gm = E.out3(seg(t, T_GLOBE, T_GLOBE + .6)), gx = lerp(CHX, GX, gm), gy = lerp(cy - 18 * PX, GY, gm), gr = GR * gk;
       ctx.save(); ctx.globalAlpha = gf;
       ctx.fillStyle = '#1d5560'; L.rr(ctx, gx - 46, gy + gr * .8, 92, 92, 14); ctx.fill(); ctx.fillStyle = '#04121a'; L.rr(ctx, gx - 26, gy + gr * .8 + 50, 52, 34, 8); ctx.fill();
       ctx.fillStyle = 'rgba(140,220,240,.18)'; ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
@@ -69,17 +69,17 @@ L.clip('tide-gacha', {n:11, chest:'Coral chest', roll:'Gacha capsule', win:'Rari
       const pulse = Math.max(...SHIFT.map(([s])=> L.bump(t, s, s + .3)));
       L.glow(x, y, 90 + 160 * pulse + 120 * seg(t, 5.65, T_CRACK), L.rglow(tier), .45 + .4 * pulse, .2);
       const cs = cr * (1 + .2 * pulse) * (1 + .5 * E.out3(seg(t, T_CRACK, T_CRACK + .3)));
-      capsule(x, y, cs, L.rc(tier), {rot:shake, cracks:seg(t, 5.3, T_CRACK), open:t >= T_CRACK ? E.out3(seg(t, T_CRACK, T_CRACK + .4)) : 0, });
+      ctx.save(); ctx.globalAlpha = 1 - seg(t, T_LIFT, T_LIFT + .4); capsule(x, y, cs, L.rc(tier), {rot:shake, cracks:seg(t, 5.3, T_CRACK), open:t >= T_CRACK ? E.out3(seg(t, T_CRACK, T_CRACK + .4)) : 0}); ctx.restore();
       if(t >= T_CRACK){ const kk = t - T_CRACK; L.rays(x, y - 20, 700 * clamp(kk * 3), gold, .6 * (1 - seg(t, T_LIFT, T_LIFT + 1)), t * .4, 14); L.flash('#fff6c8', .55 * (1 - kk / .3)); } }
     // the rarity tide: the edges glow, then gold floods in from them and settles into a pulsing frame
     if(t >= T_CRACK - .4){ const pre = seg(t, T_CRACK - .4, T_CRACK), flood = E.out3(seg(t, T_CRACK, T_CRACK + .7)), back = E.inOut(seg(t, T_CRACK + .7, T_CRACK + 1.6));
-      L.edgeGlow(gold, .6 * pre + .4 * flood, 90 + 600 * flood * (1 - back) + 60 * back);
-      if(flood > 0){ ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .5 * flood; ctx.fillStyle = gold; ctx.fillRect(0, 0, W, H); ctx.restore();
+      L.edgeGlow(gold, .45 * pre * (1 - flood) + .5 * flood * (1 - back) + .2 * back, 90 + 380 * flood * (1 - back));
+      if(flood > 0){ ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .32 * flood * (1 - back) + .12 * back; ctx.fillStyle = gold; ctx.fillRect(0, 0, W, H); ctx.restore();
         for(let i = 0; i < 3; i++){ const p = seg(t, T_CRACK + i * .18, T_CRACK + .9 + i * .18); if(p <= 0 || p >= 1) continue; const ins = lerp(0, 330, E.out2(p));
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .55 * (1 - p); ctx.strokeStyle = gold; ctx.lineWidth = 18 * (1 - p) + 4; L.rr(ctx, ins, ins * .56, W - ins * 2, H - ins * 1.12, 60); ctx.stroke(); ctx.restore(); }
-        if(back >= 1) L.edgeGlow(gold, .35 + .15 * Math.sin(t * 4), 110); } }
+        if(back >= 1) L.edgeGlow(gold, .08 + .07 * Math.sin(t * 4), 100); } }
     if(t >= T_LIFT){ const k = E.out3(seg(t, T_LIFT, T_LIFT + .7)), y = lerp(CY2, 300, k);
-      L.drawCard('fathom-leviathan', 640, y + Math.sin(t * 2) * 4 * k, lerp(60, 250, k), {glow:1, sheen:seg(t, T_LIFT + .6, T_LIFT + 1.3)});
+      L.drawCard('fathom-leviathan', lerp(CX2, 640, k), y + Math.sin(t * 2) * 4 * k, lerp(60, 250, k), {glow:1, sheen:seg(t, T_LIFT + .6, T_LIFT + 1.3)});
       L.banner('Legendary', 'Fathom Leviathan', 'legendary', 640, 600, seg(t, T_LIFT + .4, T_LIFT + 1.1)); }
   },
 });

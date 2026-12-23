@@ -41,8 +41,8 @@ L.clip('set-slam', {n:'D6', chest:'Dopamine', roll:'Set complete slam', win:'Whe
     // the stamp
     if(t >= T_STAMP){ const k = t - T_STAMP, sc = lerp(2.6, 1, E.in2(clamp(k / .12))), land = k >= .12;
       ctx.save(); ctx.translate(640, 380); ctx.rotate(-.18); ctx.scale(sc, sc); ctx.globalAlpha = land ? .92 : .6;
-      ctx.strokeStyle = '#c0303a'; ctx.lineWidth = 10; L.rr(ctx, -270, -62, 540, 124, 18); ctx.stroke(); ctx.lineWidth = 4; L.rr(ctx, -252, -46, 504, 92, 12); ctx.stroke(); ctx.restore();
-      L.text('SET COMPLETE', 640, 380, {size:70, color:'#c0303a', stroke:false, shadow:false, rot:-.18, scale:sc, alpha:land ? .95 : .6});
+      ctx.strokeStyle = '#c0303a'; ctx.lineWidth = 10; L.rr(ctx, -320, -70, 640, 140, 18); ctx.stroke(); ctx.lineWidth = 4; L.rr(ctx, -300, -52, 600, 104, 12); ctx.stroke(); ctx.restore();
+      L.text('SET COMPLETE', 640, 380, {size:64, color:'#c0303a', stroke:false, shadow:false, rot:-.18, scale:sc, alpha:land ? .95 : .6});
       if(land){ const r = L.rng(9); for(let i = 0; i < 16; i++){ const a = r() * 6.28, d = 300 + r() * 80, z = 6 + r() * 12; ctx.globalAlpha = .8 * clamp(k * 10); ctx.fillStyle = '#c0303a'; ctx.beginPath(); ctx.arc(640 + Math.cos(a) * d, 380 + Math.sin(a) * d * .5, z, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1; }
       if(k < .2 && land) L.flash('#fff', .25 * (1 - k / .2)); }
     // the set's medal drops in by the title

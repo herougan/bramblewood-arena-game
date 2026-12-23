@@ -34,12 +34,12 @@ L.clip('xp-overflow', {n:'D4', chest:'Dopamine', roll:'XP bar overflow fountain'
     const bgc = ctx.createRadialGradient(0, -20, 6, 0, 0, 60); bgc.addColorStop(0, '#b8f08a'); bgc.addColorStop(1, '#2e6a2a'); ctx.fillStyle = bgc; ctx.beginPath(); ctx.arc(0, 0, 55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     L.text(String(fk < .5 && t >= OVER[0] && t < OVER[0] + .3 ? 11 : fk < .5 && t >= OVER[1] && t < OVER[1] + .3 ? 12 : lvl), LX, LY, {size:58, color:'#ffffff', scale:Math.max(.03, scx) * (1 + .25 * big), lw:8});
     // XP pouring in: a chip flies into the bar
-    GAIN.forEach(([g0, label])=>{ const k = seg(t, g0, g0 + .35), out = seg(t, g0 + .35, g0 + 1.1); if(k <= 0 || out >= 1) return; L.text(label, lerp(640, BX + BW * .5, k), lerp(620, BY - 52, E.out3(k)), {size:44, color:'#d8ffb0', alpha:1 - out, scale:lerp(1.3, 1, k)}); });
+    GAIN.forEach(([g0, label])=>{ const k = seg(t, g0, g0 + .35), out = seg(t, g0 + .35, g0 + 1.1); if(k <= 0 || out >= 1) return; L.text(label, lerp(640, BX + BW * barAt(g0 + .35)[1], E.out3(k)), lerp(620, BY + 18, E.out3(k)) - 40 * out, {size:44, color:'#d8ffb0', alpha:1 - out, scale:lerp(1.3, 1, k) * (1 - .4 * out)}); });
     // the overflow: light spills off the bar's end in a fountain, then rains down
     OVER.forEach((o, i)=>{ if(t < o) return; const k = t - o, power = i ? 1.5 : 1; if(k < .25) L.flash('#efffe0', .45 * (1 - k / .25));
       L.ring(BX + BW, BY + BH / 2, 20 + k * 600 * power, 10 * (1 - clamp(k / .6)) + 2, '#d8ffb0', 1 - clamp(k / .6));
-      L.burst({seed:60 + i, n:Math.round(90 * power), t0:o, x:BX + BW, y:BY, spd:[500, 1000 * power], ang:[Math.PI * 1.25, Math.PI * 1.75], life:[1.4, 2.2], stagger:.5, drag:.3, g:1300}, t, (x, y, kk, j, r1, r2)=>{
-        const yy = Math.min(y, 690 - r2 * 20), z = 6 + r1 * 8; ctx.globalAlpha = clamp((1 - kk) * 2.5); ctx.fillStyle = j % 3 ? '#b8f08a' : (j % 2 ? '#ffffff' : '#ffd04a'); ctx.fillRect(x - z / 2, yy - z / 2, z, z); ctx.globalAlpha = 1; });
+      L.burst({seed:60 + i, n:Math.round(150 * power), t0:o, x:BX + BW, y:BY, spd:[550, 1050 * power], ang:[Math.PI * 1.22, Math.PI * 1.78], life:[1.4, 2.2], stagger:.65, drag:.3, g:1300}, t, (x, y, kk, j, r1, r2)=>{
+        const yy = Math.min(y, 690 - r2 * 20), z = 8 + r1 * 10, a = clamp((1 - kk) * 2.5); if(j % 4 === 0) L.glow(x, yy, 26, '#d8ffb0', .5 * a, .3); ctx.globalAlpha = a; ctx.fillStyle = j % 3 ? '#b8f08a' : (j % 2 ? '#ffffff' : '#ffd04a'); ctx.fillRect(x - z / 2, yy - z / 2, z, z); ctx.globalAlpha = 1; });
       L.text(i ? 'LEVEL UP x2!' : 'LEVEL UP!', 640, 200, {size:i ? 78 : 64, color:i ? '#ffd04a' : '#d8ffb0', scale:lerp(2, 1, E.back(clamp(k * 4), 2.6)), alpha:clamp(k * 8) * (i ? 1 : 1 - seg(t, OVER[1] - .3, OVER[1])), rot:-.04, shine:true}); });
   },
 });

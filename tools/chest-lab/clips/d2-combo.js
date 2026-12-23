@@ -25,7 +25,7 @@ L.clip('combo', {n:'D2', chest:'Dopamine', roll:'Combo counter', win:'Where: Exp
     // each link: a bolt from the card to the castle, a number on the castle
     LINKS.forEach((lt, j)=>{ const [, x] = ROW[j % 5], k = seg(t, lt, lt + .14); if(t < lt || t > lt + .9) return;
       if(k < 1){ const px = lerp(x, HQX, E.in2(k)), py = lerp(RY - 90, HQY + 30, E.in2(k)); L.glow(px, py, 40, HEAT[j], 1, .4); }
-      else { const a = t - lt - .14; if(a < .3) L.ring(HQX, HQY, 40 + a * 400, 6, HEAT[j], 1 - a / .3); L.text(String(DMG[j]), HQX - 60 + (j % 3) * 50, HQY - 20 - a * 80, {size:40 + j * 3, color:HEAT[j], alpha:1 - seg(a, .5, .76), scale:lerp(1.6, 1, E.out3(clamp(a * 5)))}); } });
+      else { const a = t - lt - .14; if(a < .3) L.ring(HQX, HQY, 40 + a * 400, 6, HEAT[j], 1 - a / .3); L.text(String(DMG[j]), HQX + Math.cos(j * 2.1) * 110, HQY - 10 + Math.sin(j * 2.1) * 40 - a * 80, {size:40 + j * 3, color:HEAT[j], alpha:1 - seg(a, .5, .76), scale:lerp(1.6, 1, E.out3(clamp(a * 5)))}); } });
     // the counter: each step bigger and hotter, flames once it reaches x5
     if(n >= 2){ const pop = E.elastic(clamp(sinceHit * 2.2)), size = 66 + n * 11, col = n >= 9 ? `hsl(${(t * 360) % 360},95%,62%)` : HEAT[n - 1];
       if(n >= 5){ const fl = n - 4; L.field({seed:12, n:16 + fl * 8, per:[.5, .9], x:CX - 90, w:180}, t, (x, k, i, r1)=>{ const y = CY2 + 40 - k * (120 + fl * 30); ctx.globalAlpha = (1 - k) * .9; ctx.fillStyle = k < .3 ? '#fff0a0' : k < .6 ? '#ff9a3a' : '#ff4d2a'; const z = (14 - 10 * k) * (1 + fl * .15); ctx.fillRect(x - z / 2, y, z, z); ctx.globalAlpha = 1; });

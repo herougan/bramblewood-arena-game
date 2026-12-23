@@ -3,12 +3,12 @@
 // haul. Where: the end of a fight, the round's Leaves, Gold and Dust flying to the wallet.
 (()=>{
 const {ctx, W, H, E, seg, lerp, clamp} = L;
-const WX = 1090, WY = 70, T_PULSE = .9, T_LIFT = 1.25, N = 26;
+const WX = 1090, WY = 70, T_PULSE = .9, T_LIFT = 1.25, N = 32;
 let bg, drops = [];
 const counts = t=>{ let leaves = 1240, gold = 380; drops.forEach(d=>{ if(t >= d.arrive){ if(d.kind === 'leaf') leaves += 10; else if(d.kind === 'coin') gold += 5; } }); return [leaves, gold]; };
 L.clip('loot-magnet', {n:'D5', chest:'Dopamine', roll:'Loot magnet', win:'Where: the end of a fight', dur:6.6, key:[.6, 1.6, 2.6, 3.4, 5.2],
   init(){
-    bg = L.bg('art/battlefields/m5.png', {y:.5, dark:.3});
+    bg = L.bg('art/battlefields/marena.png', {y:.5, dark:.25});
     const r = L.rng(81); let at = 1.75, gap = .2;
     for(let i = 0; i < N; i++){ const kind = i % 7 === 3 ? 'dust' : i % 11 === 5 ? 'gem' : i % 2 ? 'coin' : 'leaf';
       drops.push({kind, x:120 + r() * 900, y:330 + r() * 330, ph:r() * 6, bend:(r() - .5) * 500, depart:0, arrive:0}); }
@@ -24,7 +24,7 @@ L.clip('loot-magnet', {n:'D5', chest:'Dopamine', roll:'Loot magnet', win:'Where:
     // the magnet's pulse from the wallet
     [0, .18, .36].forEach(d=>{ const k = seg(t, T_PULSE + d, T_PULSE + d + .8); if(k > 0 && k < 1) L.ring(WX, WY, 40 + k * 1300, 10 * (1 - k) + 2, '#ffd04a', .6 * (1 - k)); });
     // the drops: they bob, lift and wobble, then fly in along a curve, accelerating, with a short trail
-    drops.forEach(d=>{ const e = L.e(d.kind), sz = d.kind === 'gem' ? 58 : 46;
+    drops.forEach(d=>{ const e = L.e(d.kind), sz = d.kind === 'gem' ? 66 : 54;
       if(t >= d.arrive) return;
       let x = d.x, y = d.y + Math.sin(t * 3 + d.ph) * 5, rot = 0;
       const lift = E.out2(seg(t, T_LIFT, T_LIFT + .3)); y -= 18 * lift; rot = Math.sin(t * 22 + d.ph) * .25 * lift * (t < d.depart ? 1 : 0);
