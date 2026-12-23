@@ -18,6 +18,7 @@
 - Hand: the leader and every hand card one size, centred on the board; risen under the pointer / while touched, retreated over the board and during the battle.
 - Field effects sit under the cards. Over them only: a faint cloud drift, the lantern darkness (units cut out), a lightning strike.
 - Zoom-out stops at 9 columns (eases from 8); outer units are cut at the frame and the board pans.
+- BATTLE390: no card off the 390 frame; a group dungeon's hand stays inside the window.
 
 ## 2026-12-23 Package LVLCAP1 - level tables of the cards over the caps (landed by FINISH1223)
 - **Players:** on 17 of the 22 re-fit cards the Level 10 form gets weaker (Truce Heron, Electric Catfish, Sunfeather Nectar Steward -1 Attack; Glintsnatch Magpie -2 Health; the other 13 -1 Health); Level 1 is unchanged.
