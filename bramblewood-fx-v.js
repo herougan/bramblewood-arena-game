@@ -1488,7 +1488,7 @@ function dopaRun(kind, root, total, settle, o, build){
 // a new root: the overlay, its screen-reader line (role status) and the look (aria-hidden)
 function dopaRoot(cls, html, sr, modal){
   const r = document.createElement('div'); r.className = 'fxv-dp ' + cls + (modal ? ' is-modal' : '');
-  if(modal){ r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.tabIndex = -1; }
+  if(modal){ r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', sr); r.tabIndex = -1; }
   r.innerHTML = `<span class="fxv-dp-sr" role="status">${dopaEsc(sr)}</span><div class="fxv-dp-look" aria-hidden="true">${html}</div>`;
   return r;
 }

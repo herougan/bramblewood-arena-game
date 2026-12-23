@@ -25378,12 +25378,12 @@ function checkXpMilestones(){
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay:not([hidden]), .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage';
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen'; // shown ones only (dopaFree)
 let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true}); // where a claim was tapped
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
 function dopaFree(kind){
-  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn() || document.querySelector(DOPA_BUSY)) return false;
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn() || [...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')) return false;
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length);
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   if(kind === 'rank') return up ? performance.now() - dopaResultsAt > 2200 : !document.body.classList.contains('bw-in-match');
