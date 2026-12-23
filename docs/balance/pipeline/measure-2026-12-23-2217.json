@@ -1,0 +1,150 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T14:17:17.940Z",
+ "finished": "2026-12-23T14:24:17.129Z",
+ "durationSec": 419.2,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard06.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "ca3ccfdc5",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+   "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "0.654 [0.3667, 1.864] at 400 fights, price on carriers 0.9"
+  },
+  {
+   "id": "T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.88 [2.6508, 3.2593] at 400 fights, price on carriers 3"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "1.2143 [0.4024, 2.4973] at 400 fights, price on carriers 0.45"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.4794 [1.3554, 2.782] at 400 fights, price on carriers 0.9"
+  },
+  {
+   "id": "T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+   "field": "worth",
+   "old": "-",
+   "new": "4.1971 [3.3352, 5.0423] at 400 fights, price on carriers 4.5"
+  },
+  {
+   "id": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "1.9987 [0.6602, 2.6407] at 400 fights, price on carriers 1.81"
+  },
+  {
+   "id": "T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.72 [2.4459, 3.025] at 400 fights, price on carriers 3.15"
+  },
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4774 [0.2805, 1.4755] at 400 fights, price on carriers 0.18"
+  },
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.89 [2.5807, 3.4674] at 400 fights, price on carriers 1.8"
+  },
+  {
+   "id": "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.94 [2.7609, 3.352] at 400 fights, price on carriers 1.75"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "why": "interval still wide at 400 fights (se 0.38); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+   "why": "interval still wide at 400 fights (se 0.53); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+   "why": "under-priced: worth 2.4794 against 0.9 on the carriers"
+  },
+  {
+   "id": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+   "why": "interval still wide at 400 fights (se 0.51); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+   "why": "interval still wide at 400 fights (se 0.3); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+   "why": "under-priced: worth 2.89 against 1.8 on the carriers"
+  },
+  {
+   "id": "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "why": "under-priced: worth 2.94 against 1.75 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2217.json"
+}
