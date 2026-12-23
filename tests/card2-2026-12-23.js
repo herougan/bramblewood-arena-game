@@ -44,6 +44,10 @@ const done = ()=>{ console.log(`card2-2026-12-23: ${n - fail}/${n} checks passed
   await pg.evaluate(`myCardCopies['${ID}'] = [{uid:'c2a', level:3, shiny:true, foil:false, m:1}, {uid:'c2b', level:4, foil:false, m:1}]; myCardLevels['${ID}'] = 4; openCardDetail('${ID}', {copy:'c2a'})`); await pg.waitForTimeout(500);
   s = await see(); const c3 = await pg.evaluate(`(()=>{ const d = copyDefAt('${ID}', 3, null) || getCardDefs()['${ID}']; return {atk: String(d.attack), hp: String(d.health), sock: cardHasSocket(d)}; })()`);
   ok(s.atk === c3.atk && s.hp === c3.hp && /3/.test(s.lv) && /Your copy/.test(s.who) && s.shiny && !s.levels.length && (!c3.sock || s.socket), '3. specific: that copy at Level 3, Shiny ' + JSON.stringify([s, c3]));
+  await pg.evaluate(`myCardCopies['${ID}'].push({uid:'c2f', level:3, foil:true, m:1}); openCardDetail('${ID}', {copy:'c2a'})`); await pg.waitForTimeout(400);
+  ok(!(await pg.evaluate("!!document.querySelector('#cardDetailOverlay .cd-foil-chip')")), '3. a plain-foil-less copy shows no Foil chip though you own a foil one');
+  ok(await pg.evaluate("(()=>{ const x = document.querySelector('#cardDetailOverlay .cd-x-solo').getBoundingClientRect(), c = document.querySelector('.cd-dc .dc-front').getBoundingClientRect(); return x.bottom <= c.top; })()"), '3. the close X is clear of the card at 390');
+  await pg.evaluate(`myCardCopies['${ID}'] = myCardCopies['${ID}'].filter(c=> c.uid !== 'c2f')`);
   await pg.click('#c2GenericBtn'); await pg.waitForTimeout(500); s = await see(); ok(!s.who && s.levels.length > 1, '3. "See the base card" goes to the generic detail');
   await pg.click('[data-ne-cx-copy="c2a"]'); await pg.waitForTimeout(500); ok(/Your copy/.test((await see()).who), '3. a tap on a copy opens that copy');
   await pg.keyboard.press('Escape');
@@ -54,12 +58,14 @@ const done = ()=>{ console.log(`card2-2026-12-23: ${n - fail}/${n} checks passed
     if(!['left','center','right'].some(k=> (m.players[foe].row[k] || []).length)){ const c = m.players[foe].hand.concat(m.players[foe].deck || [])[0]; const id = (c && (c.defId || c)) || 'otter-centurion', d = getCardDefs()[id];
       m.players[foe].row.center.push({uid: 99001, defId: id, atk: d.attack, hp: d.health, maxHp: d.health, wait: 0}); renderMatchUI(); }
     const u = ['left','center','right'].flatMap(k=> m.players[foe].row[k] || [])[0]; const el = document.querySelector('.battlefield .board-card[data-uid="' + u.uid + '"]'); if(!el) return null;
+    el.querySelector('.card-tile').classList.add('is-shiny'); // the look is read off the unit's tile
     m.selectedUid = null; (el.querySelector('.card-tile') || el).dispatchEvent(new MouseEvent('click', {bubbles:true}));
     const d = getCardDefs()[u.defId]; return {atk: String(d.attack), hp: String(d.health), level: d.level != null ? d.level : cardBaseLevel(d)}; })()`);
   await pg.waitForTimeout(800);
   if(!found) ok(false, '4. an enemy unit on the board');
   else { const open = await pg.evaluate("!document.getElementById('cardDetailOverlay').hidden"); ok(open, '4. a tap on the opponent\'s unit opens the detail');
     if(open){ s = await see(); ok(s.atk === found.atk && s.hp === found.hp && s.lv.includes(String(found.level)) && /Opponent/.test(s.who) && !s.record && !s.levels.length, '4. its printed card at its level ' + JSON.stringify([s, found]));
+      ok(s.shiny && !(await pg.evaluate("!!document.querySelector('#cardDetailOverlay .cd-foil-chip')")), '4. Shiny as its tile is; no Foil chip');
       ok(await pg.evaluate(`(()=>{ const r = document.querySelector('.card-detail-card').getBoundingClientRect(); return !!document.elementFromPoint(r.left + 20, r.top + 60).closest('#cardDetailOverlay'); })()`), '4. it sits above the board'); } }
   // socket and look of an enemy unit: a levelled def with a gem
   const sk = await pg.evaluate(`(()=>{ const id = Object.keys(getCardDefs()).find(k=> cardHasSocket(getCardDefs()[k]) && !k.includes('~')); if(!id) return null;

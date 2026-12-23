@@ -108,7 +108,7 @@ async def run(b, url, w):
       openCardDetail('pond-duck', {codex:true}); await new Promise(r=>setTimeout(r,300));
       const cps = document.querySelectorAll('#cardDetailOverlay .ne-cx-copy'), groups = document.querySelectorAll('#cardDetailOverlay .ne-cx-group').length;
       cps[0].click(); await new Promise(r=>setTimeout(r,250));
-      return {reset, n: cps.length, groups, lv: 1, text: (document.querySelector('#cardDetailOverlay .c2-lv') || {}).textContent, who: !!document.querySelector('#cardDetailOverlay .c2-who')};"""))
+      return {reset, n: cps.length, groups, text: (document.querySelector('#cardDetailOverlay .c2-lv') || {}).textContent, who: !!document.querySelector('#cardDetailOverlay .c2-who')};"""))
     ok(r['reset'], '19:27 the Codex opens with its filters reset')
     ok(r['n'] == 5 and r['groups'] == 3 and r['who'] and r['text'] == 'Lv 4', f'#12 five copies in three treatments; a tapped one opens as that copy {r}')
     await shot(pg, 'codex-copies', w); await pg.close()

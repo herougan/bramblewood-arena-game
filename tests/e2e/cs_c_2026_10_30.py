@@ -56,7 +56,6 @@ async def run(b, url, w):
       __P(st, 'pointerdown', cx, cy, 'touch', 8); for(let i = 1; i <= 4; i++) __P(st, 'pointermove', cx + i * 20, cy + i * 2, 'touch', 8); out.midRy = __ry(sp) - ry0; out.dragging = dc.classList.contains('is-dragging');
       __P(st, 'pointerup', cx + 80, cy + 8, 'touch', 8); await new Promise(z=> setTimeout(z, 100)); out.endRy = __ry(sp); out.endFace = dc.dataset.face;
       // the Spin button: a full turn; Esc closes
-      
       document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})); await new Promise(z=> setTimeout(z, 100)); out.closed = ov.hidden;
       return out; })()""")
     ok(r is not None, 'the Card Detail overlay holds the Detail card')
