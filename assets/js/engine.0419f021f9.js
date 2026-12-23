@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ceb60b26e7", "es": "assets/lang/es.js?v=29260e017f", "fr": "assets/lang/fr.js?v=a1d64c663d", "id": "assets/lang/id.js?v=544127da3f", "it": "assets/lang/it.js?v=e025e4eed3", "ja": "assets/lang/ja.js?v=4f3c075d4f", "ko": "assets/lang/ko.js?v=b1f7aac1ef", "pt": "assets/lang/pt.js?v=556aa58e6f", "ta": "assets/lang/ta.js?v=7681a394df", "tl": "assets/lang/tl.js?v=e73fffa272", "zh-Hans": "assets/lang/zh-Hans.js?v=50bc986585", "zh-Hant": "assets/lang/zh-Hant.js?v=c33c7bb30d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=bb4da2a656", "es": "assets/lang/es.js?v=04ca8b1851", "fr": "assets/lang/fr.js?v=70acbf65df", "id": "assets/lang/id.js?v=9a4bb443be", "it": "assets/lang/it.js?v=df93819985", "ja": "assets/lang/ja.js?v=8613fce967", "ko": "assets/lang/ko.js?v=0b75a78e7f", "pt": "assets/lang/pt.js?v=9651942418", "ta": "assets/lang/ta.js?v=bb27c47988", "tl": "assets/lang/tl.js?v=7786d9e881", "zh-Hans": "assets/lang/zh-Hans.js?v=535b414713", "zh-Hant": "assets/lang/zh-Hant.js?v=32cd90c0d5"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30439,7 +30439,6 @@ const TEXT =  {
   "ui.ne-slot-empty": "Empty deck slot",
   "ui.ne-slot-tap": "Tap to build a deck here",
   "ui.ne-cx-copies": "Your copies ({n})",
-  "ui.ne-cx-tap-level": "Tap a copy to see its level",
   "ui.csc-flip": "Flip",
   "ui.csc-hint": "Drag sideways to turn it · tap to flip it over",
   "ui.csc-card-aria": "{name}: drag sideways to turn it, Enter to flip it over",
@@ -31715,9 +31714,6 @@ const TEXT =  {
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
   "ui.rel2-pvp-note": "Win to climb the ranks: your rating picks who you face, and each match uses one 🎟️ ticket.",
   "ui.lvl11-grows": "Will learn another skill as it grows",
-  "ui.lvl11-slider": "See it at other levels",
-  "ui.lvl11-slider-tip": "Slide to see it at another level, up to one past your best copy.",
-  "ui.lvl11-own": "Own a copy to look further ahead.",
   "ui.raidgate-open": "🐲 First raid open: {name}.",
   "ui.rel3-deck-line": "These {n} go with you",
   "ui.rel3-xp": "+{n} XP",
@@ -32756,7 +32752,11 @@ const TEXT =  {
   "ui.deck2-why-fix-level": "Replaces a card far below your deck's level.",
   "ui.deck2-my-decks": "My Decks",
   "ui.deck2-make-main": "Make main deck",
-  "ui.deck2-rating": "Battle rating"
+  "ui.deck2-rating": "Battle rating",
+  "ui.card2-levels": "Level",
+  "ui.card2-yours": "Your copy",
+  "ui.card2-theirs": "Opponent's card",
+  "ui.card2-generic": "See the base card"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -2540,7 +2540,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ne-slot-empty": "Empty deck slot",
   "ui.ne-slot-tap": "Tap to build a deck here",
   "ui.ne-cx-copies": "Your copies ({n})",
-  "ui.ne-cx-tap-level": "Tap a copy to see its level",
   "ui.csc-flip": "Flip",
   "ui.csc-hint": "Drag sideways to turn it · tap to flip it over",
   "ui.csc-card-aria": "{name}: drag sideways to turn it, Enter to flip it over",
@@ -3816,9 +3815,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
   "ui.rel2-pvp-note": "Win to climb the ranks: your rating picks who you face, and each match uses one 🎟️ ticket.",
   "ui.lvl11-grows": "Will learn another skill as it grows",
-  "ui.lvl11-slider": "See it at other levels",
-  "ui.lvl11-slider-tip": "Slide to see it at another level, up to one past your best copy.",
-  "ui.lvl11-own": "Own a copy to look further ahead.",
   "ui.raidgate-open": "🐲 First raid open: {name}.",
   "ui.rel3-deck-line": "These {n} go with you",
   "ui.rel3-xp": "+{n} XP",
@@ -4857,7 +4853,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.deck2-why-fix-level": "Replaces a card far below your deck's level.",
   "ui.deck2-my-decks": "My Decks",
   "ui.deck2-make-main": "Make main deck",
-  "ui.deck2-rating": "Battle rating"
+  "ui.deck2-rating": "Battle rating",
+  "ui.card2-levels": "Level",
+  "ui.card2-yours": "Your copy",
+  "ui.card2-theirs": "Opponent's card",
+  "ui.card2-generic": "See the base card"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -92,7 +92,7 @@ async def run(b, url, w):
     r = await pg.evaluate(E("""localStorage.setItem(DECK_SLOTS_KEY, '3'); switchTab('deck'); await new Promise(r=>setTimeout(r,700));
       const slots = document.querySelectorAll('#deckMenuGrid .ne-slot'), m = document.querySelector('#deckMenuGrid .dl-row'), pr = m.getBoundingClientRect(), sr = slots[0] && slots[0].getBoundingClientRect();
       const em = document.querySelector('#deckMenuGrid .dmp-types'), er = em && em.getBoundingClientRect();
-      return {slots: slots.length, sameH: sr && Math.abs(sr.height - pr.height) < 3, emojiRight: !!er && er.left > pr.left + pr.width * .6, sub: !!m.querySelector('.dmp-main-ribbon[aria-pressed="true"]'),
+      return {slots: slots.length, sameH: sr && Math.abs(sr.height - pr.height) < 3, emojiRight: !!er && er.left > pr.left + pr.width * .6, sub: !!m.querySelector('.dl-star[aria-pressed="true"]'),
         map: !document.querySelector('#pageBackBar [data-pbsc="map"]') && !document.getElementById('ui14MapNavBtn').hidden, home: document.getElementById('homeNavBtn').textContent.trim()};"""))
     ok(r['slots'] == 2 and r['sameH'], f"#13 two empty leather slots, deck-preview sized {r['slots'], r['sameH']}")
     ok(r['emojiRight'] and r['sub'], f"#19 the type emojis on the right; the main deck's star {r['emojiRight'], r['sub']}")
@@ -108,9 +108,9 @@ async def run(b, url, w):
       openCardDetail('pond-duck', {codex:true}); await new Promise(r=>setTimeout(r,300));
       const cps = document.querySelectorAll('#cardDetailOverlay .ne-cx-copy'), groups = document.querySelectorAll('#cardDetailOverlay .ne-cx-group').length;
       cps[0].click(); await new Promise(r=>setTimeout(r,250));
-      return {reset, n: cps.length, groups, lv: getComputedStyle(cps[0].querySelector('.ne-cx-lv')).opacity, text: cps[0].querySelector('.ne-cx-lv').textContent};"""))
+      return {reset, n: cps.length, groups, text: (document.querySelector('#cardDetailOverlay .c2-lv') || {}).textContent, who: !!document.querySelector('#cardDetailOverlay .c2-who')};"""))
     ok(r['reset'], '19:27 the Codex opens with its filters reset')
-    ok(r['n'] == 5 and r['groups'] == 3 and r['lv'] == '1' and r['text'] == 'Lv 4', f'#12 five copies in three treatments; a tapped one shows its level {r}')
+    ok(r['n'] == 5 and r['groups'] == 3 and r['who'] and r['text'] == 'Lv 4', f'#12 five copies in three treatments; a tapped one opens as that copy {r}')
     await shot(pg, 'codex-copies', w); await pg.close()
     # ---- the fight panel
     pg = await page(b, url, w)
