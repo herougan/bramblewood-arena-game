@@ -64,7 +64,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       ok(await pg.evaluate(()=> currentTab === 'shop'), tag + 'a menu button opens its page');
       await pg.close();
     }
-    // ---- 2026-12-23 (POLISH1223): on every page the title starts where the page's content does
+    // ---- 2026-12-23 (POLISH1223): on every page the bar's pills start where the page's content does
     const TITLE = ["homeGo('codex')", "homeGo('deck')", "switchTab('nest')", "homeGo('shop')", "switchTab('market')", "switchTab('trail')", "switchTab('profile')", "switchTab('achievements')", "switchTab('inventory')",
       "switchTab('friends')", "switchTab('ranking')", "switchTab('guild')", "playSubTab='conquest'; switchTab('play')"].concat(['arena', 'practice', 'sandbox', 'raid', 'dungeons', 'expedition'].map(s=> `homeGo('play','${s}')`));
     for(const [w, h] of [[900, 800], [1366, 768], [2560, 1300]]){
@@ -79,10 +79,11 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
           const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', inventory: '.inv-page', profile: '.pf'}[currentTab];
           const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
             : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
-          return {at: currentTab === 'play' ? playSubTab : currentTab, title: L(q('#pbTitle')), x}; });
-        if(!(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
+          const row = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs')].find(e=> e.getClientRects().length && e.getBoundingClientRect().top < 120); // 2026-12-24 (NAV6): the page chip is gone on PC; the pill row under it keeps the line-up
+          return {at: currentTab === 'play' ? playSubTab : currentTab, title: row ? L(row) : null, x}; });
+        if(r.title !== null && !(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
       }
-      ok(!off.length, `[${w}] the title lines up with the content on all ${TITLE.length} pages (${off.join(', ')})`);
+      ok(!off.length, `[${w}] the pill row lines up with the content on every page that has one (${off.join(', ')})`);
       await pg.close();
     }
     // ---- POLISH1223: the closed Ascend and locked places say so; "Main Menu" is layout A's word

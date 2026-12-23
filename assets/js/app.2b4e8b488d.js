@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '284358bd5e74', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '18747b012e33', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14861,7 +14861,7 @@ function spreadMapSpots(canvas){
 }
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect());
-  const taken = [...cv.querySelectorAll('.map-node')].filter(e=> e.offsetParent).flatMap(k);
+  const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
   cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{
     const mine = k(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
@@ -22210,7 +22210,7 @@ ${fogHTML}
   }
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } }
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ const cv = document.getElementById('conquestCanvas'); setTimeout(()=>{ if(cv.isConnected){ mapLandmarksOffStops(cv); spreadMapSpots(cv); } }, 1000); }catch(e){}
+  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2600].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ spreadMapSpots(cv); mapLandmarksOffStops(cv); } }, t)); }catch(e){}
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){}
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }

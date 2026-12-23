@@ -22134,7 +22134,7 @@ function spreadMapSpots(canvas){
 // 2026-12-24 (package NAV6): on a trail map a side cave or place never stands on a fight: it moves to the nearest free spot
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect());
-  const taken = [...cv.querySelectorAll('.map-node')].filter(e=> e.offsetParent).flatMap(k);
+  const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
   cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{
     const mine = k(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
@@ -32706,7 +32706,7 @@ ${fogHTML}
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ const cv = document.getElementById('conquestCanvas'); setTimeout(()=>{ if(cv.isConnected){ mapLandmarksOffStops(cv); spreadMapSpots(cv); } }, 1000); }catch(e){} // after the label fit (900 ms, POLISH1) has placed the names, so only stops that still overlap move // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
+  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2600].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ spreadMapSpots(cv); mapLandmarksOffStops(cv); } }, t)); }catch(e){} /* 2026-12-24 (NAV6): twice, the labels and the fog tag settle late */ // after the label fit (900 ms, POLISH1) has placed the names, so only stops that still overlap move // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }

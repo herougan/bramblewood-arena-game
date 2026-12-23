@@ -122,6 +122,15 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         if(r.seam > 1) bad.push(id + ' stitches ' + r.seam + ' pictures');
         if(r.boss && !(r.boss.dx <= 4 && r.boss.above && r.boss.y < h / 2)) bad.push(id + ' boss ' + JSON.stringify(r.boss));
       }
+      // part-way through a map the landmarks show: they stay off the fights once the label fit has run
+      const onFight = [];
+      for(const id of ['mtg', ...ids.slice(0, 6)]){
+        await pg.evaluate((id)=> showMap(id, 1), id); await pg.waitForTimeout(3200);
+        const o = await pg.evaluate(()=>{ const box = e=> e.getBoundingClientRect(), stops = [...document.querySelectorAll('#conquestCanvas :is(.map-node, .map-fog-tag)')].filter(e=> e.getClientRects().length).map(box);
+          return [...document.querySelectorAll('#conquestCanvas :is(.map-subcave, .map-spot:not(.ui6-map-hidden))')].filter(e=> e.getClientRects().length && stops.some(c=>{ const a = box(e); return a.left < c.right - 6 && a.right > c.left + 6 && a.top < c.bottom - 6 && a.bottom > c.top + 6; })).map(e=> e.dataset.lkey || e.className); });
+        if(o.length) onFight.push(id + ': ' + o.join(' '));
+      }
+      ok(!onFight.length, tag + 'no landmark sits on a fight or the fog note part-way through (' + onFight.join(' | ') + ')');
       ok(ids.length > 40, tag + 'trail maps checked: ' + ids.length);
       ok(!bad.length, tag + 'stops and boss clear of each other and the sheet, boss centred on top, one ground picture (' + bad.slice(0, 8).join(' | ') + ')');
       ok(!links.length, tag + 'every authored link is drawn (' + links.slice(0, 5).join(' | ') + ')');
