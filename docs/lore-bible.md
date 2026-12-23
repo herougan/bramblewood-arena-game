@@ -9,6 +9,23 @@ Almost every animal in Bramblewood can talk, but talking doesn't make it civilis
 - the **other mammals** who sell to, mend and feed both armies;
 - the **beasts**, who mostly just want to eat.
 
+## The road, Maps 0-100 (owner 12-23 10:52)
+
+| Maps | What the road feels like | Power and materials |
+|---|---|---|
+| 0-40 | the border war, natural animals | no magic; fossils turn up from 35 |
+| 40-45 | a long, pensive walk through Death Valley, the dead land after the eruption | quiet; no magic |
+| 45-50 | signs of civilisation again | Scrap arrives (the Goldfeather Siege) |
+| 50 | a font of magic, stumbled upon in the desert | magic begins here |
+| 50-60 | more civilisation | very basic magic |
+| 60+ | | fossils can be converted |
+| 66 | | Devilry |
+| 70+ | | the undead and ghosts |
+| 77 | | Ecclesia |
+
+- "Death Valley" for 40-45 is the owner's phrase for the walk. Map 29 already carries that name; the two are not yet told apart.
+- The word for the devils' side (as "Ecclesia" is for the holy) is open: decision LORE0100-1.
+
 ## The peoples
 
 ### Otters: the Rivergate Legion
