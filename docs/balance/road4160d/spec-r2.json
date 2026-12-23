@@ -1,0 +1,4 @@
+{"about": "ROAD4160-D round 2 (seed 7300): decks grown toward 20 (ROADFIX8-1 a) for the other fights out of band on 7300 or 9100, a second step from the round 1 picks, Shield steps within ROAD4160-C's 2x",
+ "gens": [
+  ["--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--picks", "docs/balance/road4160d/picks-r1.json", "--fights", "44-7,43-A-3,43-A-5,45-3,46-9,41-5,46-6,42-1,43-A-1,43-A-2,47-3,42-5,43-1,46-10,43-A-4,42-7,45-1", "--grow", "--top", "8", "--model", "docs/balance/road4160c/trials-r1-7300.jsonl,docs/balance/road4160c/trials-r2-7300.jsonl,docs/balance/road4160c/trials-r3-7300.jsonl,docs/balance/road4160c/trials-r4-7300.jsonl,docs/balance/road4160d/trials-r1-7300.jsonl", "--shield", "--tag", "h"]
+ ]}

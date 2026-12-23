@@ -1,0 +1,62 @@
+{
+ "m10:11-10": {
+  "code": "46-10",
+  "map": "m10",
+  "key": "11-10",
+  "deck": {
+   "great-horned-owl": 4,
+   "ibex-rockcaller": 2,
+   "yeti": 3,
+   "red-billed-chough": 1,
+   "alpine-swift": 1,
+   "dung-beetle": 4,
+   "glasswing-moth": 4
+  },
+  "why": "grow 16 -> 19: glasswing-moth +4, snowcock -1",
+  "a0": 56.8,
+  "a": 51.5,
+  "target": 33.7,
+  "lo": 25.7,
+  "hi": 41.7,
+  "deck0": {
+   "great-horned-owl": 4,
+   "ibex-rockcaller": 2,
+   "yeti": 3,
+   "red-billed-chough": 1,
+   "snowcock": 1,
+   "alpine-swift": 1,
+   "dung-beetle": 4
+  },
+  "start": 56.8,
+  "id": "46-10~g13"
+ },
+ "m6:17-3": {
+  "code": "43-3",
+  "map": "m6",
+  "key": "17-3",
+  "deck": {
+   "ringed-seal": 1,
+   "polar-bear": 1,
+   "snowshoe-hare": 3,
+   "frost-hare-sprinter": 1,
+   "musk-ox-matriarch": 3,
+   "trickster-fox": 4
+  },
+  "why": "icefletch-fox -4 / trickster-fox +4",
+  "a0": 71.8,
+  "a": 66.3,
+  "target": 71.2,
+  "lo": 63.2,
+  "hi": 79.2,
+  "deck0": {
+   "ringed-seal": 1,
+   "icefletch-fox": 4,
+   "polar-bear": 1,
+   "snowshoe-hare": 3,
+   "frost-hare-sprinter": 1,
+   "musk-ox-matriarch": 3
+  },
+  "start": 71.8,
+  "id": "43-3~s1"
+ }
+}
