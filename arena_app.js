@@ -66537,7 +66537,7 @@ function handCentre(){
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
-  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.lead ? g.lead.r - g.lead.l + 8 : 0) - (innerWidth < 900 ? 16 : 0) /* the fan's tilted corners */, rv = Math.floor(Math.max(120, Math.min(room, g.strip.r - g.strip.l))) + 'px';
+  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.lead ? g.lead.r - g.lead.l + 8 : 0) - (innerWidth < 900 ? 16 : 0) /* the fan's tilted corners */, rv = Math.floor(Math.max(120, (innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room))) + 'px';
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); return handCentre(); } // the overlap changed: measure once more
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
@@ -66561,7 +66561,8 @@ if(typeof document !== 'undefined'){
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
   set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
   try{ fightRailSync(); }catch(e){} set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
-  fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } }); }
+  fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } });
+  try{ handCentre(); }catch(e){} /* BATTLE2: Pass is in place now, the hand stays clear of it */ }
 function nav3Sync(){
   try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
   const L = nav3Layout(); document.documentElement.dataset.layout = L;

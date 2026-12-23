@@ -16972,7 +16972,10 @@ html[data-hand="up"] #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#ha
 html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){translate:var(--hand-dx, 0px) calc(var(--match-card-h) * .32);}
 @media (prefers-reduced-motion:reduce){ #appWrap.in-match .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){transition:none;} }
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((var(--hand-room, 100%) - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), 6px) !important;}
-@media (min-width:900px){ /* the Deck and Graveyard are smaller, so a centred hand has room */
+@media (min-width:900px){ /* the Deck and Graveyard are smaller and side by side, so a centred hand has room */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row .graveyard-pile{margin-left:12px !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:nowrap !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:none !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row #leaderWidgetWrap{order:4 !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:5 !important; flex:0 0 auto !important; overflow:visible;} /* as wide as its cards (--hand-room caps it); translate places it */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#deckWidgetBottom, .graveyard-pile){--match-card-w:clamp(64px, 6.2vw, 150px); --match-card-h:calc(var(--match-card-w) * 1.25);}
 }
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{justify-content:flex-start !important;} /* leader and cards sit together; --hand-dx centres the pair */

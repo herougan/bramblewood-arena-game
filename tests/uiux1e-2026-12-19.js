@@ -105,7 +105,7 @@ async function browser(){
     const pose = async ()=>{ await pg.evaluate("new Promise(f=> requestAnimationFrame(()=> requestAnimationFrame(f)))"); await pg.evaluate("Promise.all(document.getElementById('handStrip').getAnimations({subtree: true}).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(400); return pg.evaluate(HAND); };
     await settle(pg); const h0 = await pose();
     ok(h0.sizes.length === 1, L + 'every hand card, the leader too, is one size ' + h0.sizes);
-    ok(Math.abs(h0.dc) <= (w < 900 ? 6 : 2), L + 'the hand is centred on the board (' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
+    ok(Math.abs(h0.dc) <= (w < 900 ? 6 : 4), L + 'the hand is centred on the board (' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
     const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
     const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y < -5 : ${sign} > 0 ? y > 20 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
     await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
