@@ -26116,7 +26116,7 @@
     "animal": "mole",
     "effects": {
       "stealth": true,
-      "ambush": true
+      "ambush": 3
     },
     "flavor": "Nobody has seen its face. The tunnel always comes up right under the bramble.",
     "numericId": 501,
@@ -26661,7 +26661,7 @@
     ],
     "animal": "raccoon",
     "effects": {
-      "ambush": true
+      "ambush": 3
     },
     "flavor": "Out of the horse and into the fight.",
     "numericId": 511,
