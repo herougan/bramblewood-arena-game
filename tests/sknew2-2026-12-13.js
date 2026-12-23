@@ -100,7 +100,7 @@ const NAMES = {wet:'Wet', sweepWide:'Sweep', excavate:'Excavate', unearth:'Unear
   const SK = {}; costs.skills.forEach(s=> SK[s.id] = s);
   LIST.forEach(k=> ok(SK[k] && typeof SK[k].value === 'number', `8. skill-costs.json prices ${k}`));
   ['wet', 'sweepWide', 'unearth', 'excavate', 'counterattack', 'blind', 'brittleHit'].forEach(k=> ok(D.delivery[k] && (C.counters[k] || C.applies[k] || C.noCounter.includes(k)), `8. ${k}: a delivery and a counters row`));
-  ok(SK.sweepWide.kindOf === 'sweep.form=wide' && SK.unearth.kindOf === 'excavate.kind=raise' && SK.unearth.value === 2.5, '8. the kinds\' prices: Sweep (Cleave), Unearth keeps the old Excavate price');
+  ok(SK.sweepWide.kindOf === 'sweep.form=wide' && SK.unearth.kindOf === 'excavate.kind=raise' && (SK.unearth.value === 2.5 || (SK.unearth.priceWas && SK.unearth.priceWas.value === 2.5 && /tools\/pipeline\/price\.js/.test(SK.unearth.priced || ''))) /* 2026-12-23 (SKMEASURE2): measured 2.5 -> 4.18 by the price tool; the old Excavate price is its priceWas */, '8. the kinds\' prices: Sweep (Cleave), Unearth keeps the old Excavate price until measured');
   ok(/function sknew2Vfx\(ev\)/.test(app) && /try\{ sknew2Vfx\(ev\); \}catch\(e\)\{\}/.test(app) && /const k = sknew2LogText\(ev, nm\)/.test(app), '8. the board looks and log lines are wired');
   ok(/'excavate', 'unearth' \/\* SKNEW2/.test(app) && /'counterattack' \/\* SKNEW2 \(2026-12-13\): it strikes back only while Ready/.test(app), '8. pips: Unearth on arrival, Counterattack Ready-only');
   ok(/sknew2Mine\(ev\) \? cardName\(ev\.drewDefId\)/.test(app) && /ui\.sknew2-log-excavate-foe/.test(app), '8. a foe\'s dug card stays hidden (float and log)');
