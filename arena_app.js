@@ -36895,7 +36895,8 @@ function expMapHTML(run){
 }
 function expHandoffHTML(run){
   const p = run.pending, foe = expeditionFoeNode(run), defs = referenceBaseDefs(), rule = expeditionFightRule(run, loadResumeSnapshot()), name = foe ? foe.node.name : expKindText(p.kind);
-  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){ // ROGUE7: the Old Map and the Star Map const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
+  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){ // ROGUE7 (2026-12-23): the Old Map and the Star Map (fx scout)
+    const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
     old = `<p class="ex-sub">${escapeHtml(TX('ui.ex-oldmap'))}</p><div class="ex-thumbs">${ids.sort().map(id=> expThumb(id, defs, {n: foe.node.deck[id]})).join('')}</div>`; }
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.kind] || '⚔️'}</div><h2>${escapeHtml(name)}</h2><p class="ex-sub">${escapeHtml(expKindText(p.kind))} · ${escapeHtml(TX('ui.ex-act', {n: run.act}))}</p>${old}
     ${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-cutshort'))}</p>` : ''}${expTipHTML(run.done)}

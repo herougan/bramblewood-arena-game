@@ -4,7 +4,7 @@
 - **Fights:** artefacts and fields work through existing hooks: card patches, the fight's rules (FIELDKINDS1 field kinds on your side or the foe's), bramble Armour and Shield, Lumber and the opening hand. No engine change. A run saved before keeps its old map and camp.
 - Behaviour change: the event places that were all events now hold Event / Laboratory / Forge / Altar / Temple, so rival fights (from events) are rarer. tests/rogue3's walker answers the new stops; its map check reads the slots. tools/rogue/sim.js answers activities and gives the rival's node a TX (it crashed on a rival).
 - Balance (to re-tune): 150 sim runs give Act 1 75% and a full clear 36%, against ROGUE4-1's 66% and 26%.
-- Texts: 274 TX keys x 12 packs (tools/i18n_2026-12-23_rogue2.py; tl / ta / ja / ko drafts). Decision ROGUE7-1 (DONE, reversible). Design: docs/design/rogue2-system-2026-12-23.md. Tests: tests/rogue2-2026-12-23.js. Shots: docs/screens/rogue2/ (390, 1366, 390 dark; shoot.js walks a whole run by taps).
+- Texts: 274 TX keys x 12 packs (tools/i18n_2026-12-23_rogue2.py; tl / ta / ja / ko drafts). Decision ROGUE7-1 (DONE, reversible). Design: docs/design/rogue2-system-2026-12-23.md. Tests: tests/rogue2-2026-12-23.js. Shots: docs/screens/rogue2/ (WebP: 390, 1366, 390 dark; tools/rogue/shoot_rogue2.js walks a whole run by taps).
 
 ## 2026-12-23 Package ROAD4160-B - Maps 41-49 second retune round (landed by FINISH1223)
 - **Players:** 21 Maps 41-49 CPU decks swap cards (same leaders, first-clear cards, sizes and Shields); the too-easy fights get harder (48-4 The Gate Toll 97% -> 55%, 41-4 Siege Camp 96% -> 68%), two too-hard ones easier (41-6 The Elephant Line 46% -> 61%, 43-8 The Walrus Icebreaker 22% -> 27%).

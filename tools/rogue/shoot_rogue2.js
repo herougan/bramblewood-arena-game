@@ -2,12 +2,14 @@
 // 2026-12-23 (package OWNER1223-ROGUE2): an Expedition run end to end on the built page (index.html) by taps, as a phone (390) and a desktop (1366):
 // every stop the path meets is answered through its screen (activities first where the map offers one), fights are won by force (as tests/rogue5),
 // then each new screen is shot here (the four activities, the Campfire, the Peddler, an artefact pick, the army panel with artefacts and fields).
-// Findings: a page error, a run that does not reach the end, a screen with overlapping controls or sideways scroll. Usage: node docs/screens/rogue2/shoot.js [390,1366]
+// Findings: a page error, a run that does not reach the end, a screen with overlapping controls or sideways scroll.
+// Usage: bash tools/pipeline/locked.sh --class ui node tools/rogue/shoot_rogue2.js [390,1366] (DARK=1 for the dark look); PNGs land in tests/out/rogue2-shots,
+// keep the ones worth keeping with python3 tools/agent/webp.py tests/out/rogue2-shots/X.png --to docs/screens/rogue2 (docs/screens holds WebP only).
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
-const ROOT = path.join(__dirname, '..', '..', '..'), OUT = __dirname;
+const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, 'tests', 'out', 'rogue2-shots'); fs.mkdirSync(OUT, {recursive: true});
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/node22/lib/node_modules/playwright'); } } }
-const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+const EXE = process.env.BW_CHROMIUM || (()=>{ try{ const d = '/opt/pw-browsers', hs = fs.readdirSync(d).filter(x=> /^chromium_headless_shell-\d+$/.test(x)).sort().pop(); return path.join(d, hs, 'chrome-headless-shell-linux64', 'chrome-headless-shell'); }catch(e){ return ''; } })(); // as tests/run.js finds it
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.css': 'text/css', '.svg': 'image/svg+xml'};
 const INIT = "localStorage.setItem('bramblewood_ex_tut_v1','{\"seen\":{},\"off\":1}'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying'])); localStorage.setItem('bramblewood_arena_tutorial_done','1');";
 const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-chip')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
