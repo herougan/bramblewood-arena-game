@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '985d92474fd4', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '71de9da8e067', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9951,19 +9951,19 @@ function wireAchievementsPanel(){
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
   { const t = document.getElementById('achvTierSel'), w = document.getElementById('achvRewardSel'); if(t) t.onchange = ()=>{ achvTier = t.value; redraw(); }; if(w) w.onchange = ()=>{ achvReward = w.value; redraw(); }; }
   { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}, ids = []; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; ids.push(d.id); Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return;
-    const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, done = ()=>{ redraw(); ui27RevealAchvCards();   };
-    if(!dopa2AchvStamp(ids, rush, done)){ rush(); done(); } }; }
+    const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, afterStamp = ()=>{ redraw(); ui27RevealAchvCards();   };
+    if(!dopa2AchvStamp(ids, rush, afterStamp)){ rush(); afterStamp(); } }; }
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.getAttribute('data-achv');
       if(!claimAchievement(id)) return;
       const def = ACHIEVEMENT_DEFS.find(a=> a.id===id), r = btn.getBoundingClientRect(), rush = ()=> rewardRush(r, def ? def.reward : {});
-      const done = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel();
+      const afterStamp = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel();
         ui27RevealAchvCards(); };
       btn.disabled = true;
-      if(dopa2AchvStamp([id], rush, done)) return;
+      if(dopa2AchvStamp([id], rush, afterStamp)) return;
       SoundKit.achievement();
-      rush(); done();
+      rush(); afterStamp();
     });
   });
 }
@@ -16621,7 +16621,8 @@ function checkXpMilestones(){
 }
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
 const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
-const DOPA_SOFT = '.rr-ico, .qf-ribbon, .fxf-lvlh, .pl1-xp-float';
+const DOPA_SOFT = '.rr-ico, .qf-ribbon';
+const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']);
 let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null, dopaCurJob = null;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
@@ -16632,7 +16633,8 @@ function dopaFree(kind, j){
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
-  const free = ok && ![...document.querySelectorAll(kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  const sel = kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT + (kind === 'level' ? ', ' + DOPA_AFTER_LEVEL : '');
+  const free = ok && ![...document.querySelectorAll(sel)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
   if(kind !== 'level' || !j) return free;
   let packs = 1; try{ packs = packRevealQueue.length; }catch(e){}
   if(!free || pl1XpPending || packs){ j.freeAt = 0; return false; }

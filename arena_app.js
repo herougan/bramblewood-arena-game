@@ -15350,19 +15350,19 @@ function wireAchievementsPanel(){
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
   { const t = document.getElementById('achvTierSel'), w = document.getElementById('achvRewardSel'); if(t) t.onchange = ()=>{ achvTier = t.value; redraw(); }; if(w) w.onchange = ()=>{ achvReward = w.value; redraw(); }; } // 2026-12-23 (ACHV2)
   { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}, ids = []; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; ids.push(d.id); Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return;
-    const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, done = ()=>{ redraw(); ui27RevealAchvCards(); /* UI27 #12 */ };
-    if(!dopa2AchvStamp(ids, rush, done)){ rush(); done(); } }; } // 2026-12-24 (DOPA2): each medal stamps onto its row, then the rush
+    const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, afterStamp = ()=>{ redraw(); ui27RevealAchvCards(); /* UI27 #12 */ };
+    if(!dopa2AchvStamp(ids, rush, afterStamp)){ rush(); afterStamp(); } }; } // 2026-12-24 (DOPA2): each medal stamps onto its row, then the rush
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.getAttribute('data-achv');
       if(!claimAchievement(id)) return; // already claimed / not actually complete — silent no-op
       const def = ACHIEVEMENT_DEFS.find(a=> a.id===id), r = btn.getBoundingClientRect(), rush = ()=> rewardRush(r, def ? def.reward : {});
-      const done = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel();
+      const afterStamp = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel();
         ui27RevealAchvCards(); }; // 2026-11-07 (package UI27 #12): its cards, then "N cards added"
       btn.disabled = true;
-      if(dopa2AchvStamp([id], rush, done)) return; // 2026-12-24 (DOPA2): the medal stamps onto the row (its knock and the achievement chime), then the rush; the row redraws after
+      if(dopa2AchvStamp([id], rush, afterStamp)) return; // 2026-12-24 (DOPA2): the medal stamps onto the row (its knock and the achievement chime), then the rush; the row redraws after
       SoundKit.achievement(); // 2026-12-07 (package SFX3): its own chime, was buffUp (a fight buff)
-      rush(); done();
+      rush(); afterStamp();
     });
   });
 }
@@ -25449,7 +25449,8 @@ function checkXpMilestones(){
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
 const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
-const DOPA_SOFT = '.rr-ico, .qf-ribbon, .fxf-lvlh, .pl1-xp-float'; // a claim's reward rush, the level star, the map's XP bar: the moments wait for them; a claim (DOPA2) does not
+const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
+const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']); // 2026-12-24 (DOPA2): a moment a claim cut short plays again after it (the item moment's list is spent)
 let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null, dopaCurJob = null; // dopaItems: the items of the one waiting item moment
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true}); // where a claim was tapped
@@ -25460,7 +25461,8 @@ function dopaFree(kind, j){ // 2026-12-23 (DOPA1 review): the cheap checks first
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
-  const free = ok && ![...document.querySelectorAll(kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  const sel = kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT + (kind === 'level' ? ', ' + DOPA_AFTER_LEVEL : '');
+  const free = ok && ![...document.querySelectorAll(sel)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
   if(kind !== 'level' || !j) return free;
   let packs = 1; try{ packs = packRevealQueue.length; }catch(e){} // (declared further down the file)
   if(!free || pl1XpPending || packs){ j.freeAt = 0; return false; } // 2026-12-24 (DOPA2): after the map's XP bar and the packs the level gave

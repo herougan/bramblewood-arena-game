@@ -1,5 +1,5 @@
 // Package DOPA2 (2026-12-24, owner 12-23 07:37: "perfect dopamine cycles ... levelling up ... collecting quests/notices and achievements"): the four reward
-// moments built after DOPA1 (docs/design/dopa1-audit-2026-12-23.md "After DOPA2"), bramblewood-fx-v.js section 10c (window.FX.V), key D2 (labels start "DOPA2 ·").
+// moments built after DOPA1 (docs/design/dopa1-audit-2026-12-23.md "After DOPA2"), bramblewood-fx-v.js section 10c (window.FX.V), key D2 (labels start "DOPA2 ·"; the Lab upper-cases keys, so each is distinct in capitals).
 // Each play closes itself. The achievement stamp, the Forge count and the seal land on a stand-in medal / card / notice drawn here. Frame strips: tools/dopa2_frames_2026_12_24.js.
 (function(){
 const R = FXLAB.register, V = ()=> window.FX.V;
@@ -18,24 +18,24 @@ R({id:'level-gift', stage:'screen', note:'DOPA2: right after "Level N!", what th
   {key:'D2L', label:'DOPA2 · Level 7: 100 Maple Leaves + 50 Dust', play:()=> V().levelGift({level:'high', n:7, gifts:[{icon:'🍁', name:'100 Maple Leaves + 50 Dust'}], labels:{head:'Level 7'}})},
   {key:'D2K', label:'DOPA2 · Level 10: a pack and a new look (tap: the editor)', play:()=> V().levelGift({level:'high', n:10, gifts:[{icon:'🌿', name:'Hedgerow Pouch'}], opens:[{icon:'🔤', name:'New look: Old Kingdom'}], onOpen:()=>{}, labels:{head:'Level 10'}})},
   {key:'D2C', label:'DOPA2 · Level 3: the card it gave', play:()=> V().levelGift({level:'high', n:3, gifts:[{icon:'🦔', name:'Hedge Scout'}], labels:{head:'Level 3'}})},
-  {key:'D2r', label:'DOPA2 · Reduced motion: a fade', play:()=> V().levelGift({level:'reduced', n:7, gifts:[{icon:'🍁', name:'100 Maple Leaves + 50 Dust'}], labels:{head:'Level 7'}})},
+  {key:'D2Q', label:'DOPA2 · Reduced motion: a fade', play:()=> V().levelGift({level:'reduced', n:7, gifts:[{icon:'🍁', name:'100 Maple Leaves + 50 Dust'}], labels:{head:'Level 7'}})},
 ]});
 R({id:'achv-stamp', stage:'screen', note:'DOPA2: an achievement claimed: its medal, big and tilted, slams down onto the row\'s medal (woodKnock), which squashes; a ring, sparks, the ✓ pops; the achievement chime; then the game\'s reward rush starts from it and the row redraws claimed. Claim all: the rows stamp one after another (110 ms apart), one rush. A tap skips to the stamp. Reduced motion: the medal and ✓ fade in.',
   inGameHook:'dopa2AchvStamp from the Achievements page\'s Claim and Claim all (wireAchievementsPanel); a claim goes first in the DOPA queue', variants:[
   {key:'D2A', label:'DOPA2 · One claim (bronze)', play:()=> stamp(1, 'high')},
   {key:'D2B', label:'DOPA2 · Claim all: three rows', play:()=> stamp(3, 'high')},
-  {key:'D2a', label:'DOPA2 · Reduced motion: a fade', play:()=> stamp(1, 'reduced')},
+  {key:'D2X', label:'DOPA2 · Reduced motion: a fade', play:()=> stamp(1, 'reduced')},
 ]});
 R({id:'stat-count', stage:'screen', note:'DOPA2: a card levelled in the Forge: as the temper ends, each stat that grew pops over its plate on the card and counts up, a tick a step (countTick), a green +N rising; the counted one steps back for the next; all shrink into the card. Fits the Forge\'s 0.9 s hold after the LEVEL burst (its length is unchanged). A tap skips to the end values. Reduced motion: the end values fade in.',
   inGameHook:'dopa2ForgeCount from forgeTemper, as forgeTemperAnimation resolves (not awaited)', variants:[
   {key:'D2S', label:'DOPA2 · Attack 4 to 6, Health 10 to 13', play:()=> count('high')},
-  {key:'D2s', label:'DOPA2 · Reduced motion: the end values', play:()=> count('reduced')},
+  {key:'D2T', label:'DOPA2 · Reduced motion: the end values', play:()=> count('reduced')},
 ]});
 R({id:'seal-crack', stage:'screen', note:'DOPA2: a notice claimed: a wax seal with the notice\'s rank hex (or the quest\'s icon) stamps onto the paper (woodKnock), trembles, cracks in two with wax bits (lockBreak); at the crack the game\'s "Rank A notice!" ribbon and reward rush start. A tap skips to the crack. Low: no tremble, no bits; reduced motion: a fade.',
   inGameHook:'dopa2NoticeSeal from the Notices board\'s claim (openQuestsModal, [data-claim-id]); a claim goes first in the DOPA queue', variants:[
   {key:'D2N', label:'DOPA2 · An S notice', play:()=> seal({level:'high', rank:'S'})},
   {key:'D2M', label:'DOPA2 · An A notice', play:()=> seal({level:'high', rank:'A'})},
   {key:'D2P', label:'DOPA2 · A plain notice (its icon)', play:()=> seal({level:'high', icon:'⚔️'})},
-  {key:'D2n', label:'DOPA2 · Reduced motion: a fade', play:()=> seal({level:'reduced', rank:'S'})},
+  {key:'D2O', label:'DOPA2 · Reduced motion: a fade', play:()=> seal({level:'reduced', rank:'S'})},
 ]});
 })();
