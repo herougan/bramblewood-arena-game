@@ -86,7 +86,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
     await pg.reload(); await pg.waitForFunction(()=> typeof bwSheet === 'function', null, {timeout: 120000}); await pg.waitForTimeout(800);
     ok(!(await sheetOpen(pg)) && (await inertCount(pg)) === 0, 'after a reload nothing is open or inert');
     // ---- dock and toasts above the bar (phone)
-    await pg.evaluate(()=>{ switchTab('home'); showToast('hello there'); const d = document.querySelector('.dialogue-dock'); if(d){ d.classList.add('has-lines'); } }); await pg.waitForTimeout(500);
+    await pg.evaluate(()=>{ switchTab('codex'); /* 2026-12-23 (NAV5): the main menu has no bar */ showToast('hello there'); const d = document.querySelector('.dialogue-dock'); if(d){ d.classList.add('has-lines'); } }); await pg.waitForTimeout(500);
     const pos = await pg.evaluate(()=>{ const bar = document.getElementById('nav3Tabs').getBoundingClientRect().top, t = document.querySelector('.toast-host .toast'), d = document.querySelector('.dialogue-dock'); return {bar, toast: t ? t.getBoundingClientRect().bottom : null, dock: d ? d.getBoundingClientRect().bottom : null}; });
     ok(pos.toast !== null && pos.toast <= pos.bar + 1, 'toasts sit above the bar (' + JSON.stringify(pos) + ')');
     ok(pos.dock === null || pos.dock <= pos.bar + 1, 'the dialogue dock sits above the bar (' + JSON.stringify(pos) + ')');
