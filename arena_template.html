@@ -16583,7 +16583,6 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-5
   html[data-layout="A"] #nav3Tabs button.is-here{background:var(--surface-2);}
   html[data-layout="A"] #nav3Tabs button.is-here .n3i{width:34px; height:34px; margin-top:0; font-size:20px; border-width:0;}
   html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important; left:var(--n3-rail);}
-  body.play-full #view-play{transform:none !important;} /* 2026-12-23 (PLAYRAIL1): the view's entry slide made it the fixed page's containing block for a moment */
   /* 2026-12-23 (PLAYRAIL1): the full-window play pages (Arena, Practice, Raid, Dungeons, Test Lab) are fixed, so they ignored the rail's gutter */
   html[data-layout="A"] body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{left:var(--n3-rail); padding-left:max(16px, calc((100vw - var(--n3-rail) - 1100px)/2)); padding-right:max(16px, calc((100vw - var(--n3-rail) - 1100px)/2));}
 }
