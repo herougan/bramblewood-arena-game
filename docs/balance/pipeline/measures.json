@@ -242871,6 +242871,95 @@
    "statBase": 16.8,
    "measuredAt": "2026-12-23T08:34:31.306Z",
    "seconds": 600
+  },
+  "global|blast={\"v\":1,\"type\":\"water\"}": {
+   "key": "blast={\"v\":1,\"type\":\"water\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "blast",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 1,
+    "type": "water"
+   },
+   "nCards": 3,
+   "cards": [
+    "river-mink",
+    "kelpborn-otter",
+    "selkie-wavebinder"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 400,
+     "m": 4.1806,
+     "lo": 3.4943,
+     "hi": 4.8046
+    }
+   ],
+   "fingerprint": "8fc61856d5f7",
+   "canonRate": {
+    "m": 0.0231,
+    "lo": 0.02,
+    "hi": 0.026
+   },
+   "statRate": {
+    "m": 0.0224,
+    "lo": 0.0175,
+    "hi": 0.0271
+   },
+   "kappa": {
+    "m": 0.9713,
+    "lo": 0.7542,
+    "hi": 1.1835
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0135,
+    "worthStat": {
+     "m": -0.6017,
+     "lo": -1.2703,
+     "hi": -0.102
+    }
+   },
+   "test": {
+    "effects": {
+     "blast": {
+      "v": 1,
+      "type": "water"
+     }
+    },
+    "gain": 0.0985,
+    "worth": {
+     "m": 4.264,
+     "lo": 3.7241,
+     "hi": 4.7931
+    },
+    "worthRuler": {
+     "m": 4.1806,
+     "lo": 3.4943,
+     "hi": 4.8046
+    },
+    "worthStat": {
+     "m": 4.39,
+     "lo": 3.5278,
+     "hi": 5.6546
+    },
+    "price": 3.89,
+    "net": 0.2906,
+    "verdict": "within its interval",
+    "between": [
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-23T13:00:24.717Z",
+   "seconds": 596
   }
  }
 }

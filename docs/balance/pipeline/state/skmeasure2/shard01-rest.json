@@ -1,0 +1,7 @@
+[
+ "blast={\"v\":1,\"type\":\"water\"}",
+ "bulldoze=2",
+ "gorge",
+ "wet",
+ "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+]
