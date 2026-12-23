@@ -16465,7 +16465,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
+function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} } // 2026-12-23 (package DOPA1): a climb's moment
 // A raid trophy shard map, cleaned (2026-10-19, package RC): {raidId: whole n >= 0}; anything else is dropped.
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
@@ -25296,7 +25296,7 @@ var milestoneCheckTimer = null; // var, not let: saves during start-up run befor
 function soonCheckMilestones(){
   if(typeof window === 'undefined') return;
   clearTimeout(milestoneCheckTimer);
-  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 700);
+  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){} /* 2026-12-23 (DOPA1) */ }, 700);
 }
 function checkXpMilestones(){
   const x = loadXp(); const have = new Set(x.milestones);
@@ -25311,6 +25311,64 @@ function checkXpMilestones(){
   awardXp(total, fresh.length===1 ? fresh[0].label : `${fresh.length} milestones`);
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok'); // the tutorial's own XP: the Level 1 toast says it (2026-10-12: fewer toasts)
 }
+// DOPA1:BEGIN (tests/dopa1-2026-12-23.js evaluates this block)
+// 2026-12-23 (package DOPA1, owner 07:37 "perfect dopamine cycles ... and of course, ranking up"): the rank-up, achievement and item-get moments
+// (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
+// story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
+// with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
+const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .rr-ico, .qf-ribbon, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): a claim's own reward rush and the boot loader / name prompt count too
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null; // dopaItems: the items of the one waiting item moment
+if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true}); // where a claim was tapped
+function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
+function dopaFree(kind){ // 2026-12-23 (DOPA1 review): the cheap checks first, so a moment queued before a fight does not scan the page every 400 ms
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
+  dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
+  const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
+  return ok && ![...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+}
+function dopaQueue(kind, play){ if(kind === 'rank') dopaResultsAt = 0; const ok = dopaQ.length < 6; if(ok) dopaQ.push({kind, play}); dopaPump(); return ok; } // rank: the results' 2.2 s counts from now, not from the last fight
+function dopaPump(){
+  clearTimeout(dopaQT); if(!dopaQ.length) return;
+  const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
+  const j = dopaQ.splice(i, 1)[0]; let p = null; try{ p = j.play(); }catch(e){}
+  const next = ()=>{ dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
+}
+// a rating change (saveRatingLocal): a climb at the end of a fight, not a rating a sign-in brought
+function dopaRankNote(before, after){
+  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
+  if(m.dopaRank) return; m.dopaRank = 1; // 2026-12-23 (DOPA1 review): each fight saves its rating once; a later save (a sign-in's cloud pull) is not its climb
+  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
+  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
+  if(!isFinite(best)) best = a.tierIndex;
+  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
+  if(step <= 0) return;
+  const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
+  if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+}
+// achievements ready to claim that nobody announced yet (the milestone check after a save)
+function dopaAchvCheck(){
+  if(!loadTutorialDone() || document.body.classList.contains('bw-in-match')) return; // a fight's own are its results chip's
+  let seen; try{ seen = new Set(JSON.parse(localStorage.getItem(ACHV_ANNOUNCED_KEY) || '[]')); }catch(e){ seen = new Set(); }
+  const ctx = achievementContext(), fresh = ACHIEVEMENT_DEFS.filter(d=> !seen.has(d.id) && achievementStatus(d, ctx).claimable);
+  if(!fresh.length) return;
+  fresh.forEach(d=> seen.add(d.id)); try{ localStorage.setItem(ACHV_ANNOUNCED_KEY, JSON.stringify([...seen])); }catch(e){}
+  const level = dopaFxLevel(), head = TX('ui.dopa1-achv'), list = fresh.map(d=> ({icon: d.icon, title: d.title || d.id, tier: d.tier}));
+  if(level === 'none'){ showToast('🏆 ' + head + ': ' + list.map(a=> a.title).join(', '), 'ok'); return; }
+  dopaQueue('achv', ()=> FX.V.achvPop(list, {level, labels: {head}, onOpen: ()=> homeGo('achievements')}));
+}
+// field-kit items a claim brought (grantKitItems): the pack pops where the claim was tapped
+function dopaItemGot(ids, delay){
+  const level = dopaFxLevel(), items = ids.filter(id=> ITEM_DEFS[id]).map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]}));
+  const tap = dopaTap && performance.now() - dopaTap.t < 4000 ? {x: dopaTap.x, y: dopaTap.y} : null;
+  setTimeout(()=>{ if(level === 'none'){ try{ showToast(TX('toast.field-kit', {v1: items.map(it=> it.icon + ' ' + it.name).join(', ')}), 'ok'); }catch(e){} return; }
+    if(dopaItems){ dopaItems.push(...items); return; } // 2026-12-23 (DOPA1 review): "Claim all" joins the item moment already waiting (itemGet shows up to 3)
+    dopaItems = items.slice();
+    if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
+}
+// DOPA1:END
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;
   return `<div class="player-level" id="playerLevelBadge" title="${L.into} / ${L.need} XP to level ${L.level+1}">
@@ -25539,7 +25597,7 @@ function grantKitItems(n){
   const o = loadItems(), ids = Object.keys(ITEM_DEFS), got = [];
   for(let i = 0; i < n; i++){ const id = ids[Math.floor(Math.random()*ids.length)]; if((o.counts[id]||0) >= ITEM_CAP) continue; o.counts[id] = (o.counts[id]||0) + 1; got.push(id); }
   saveItems(o);
-  if(got.length) setTimeout(()=>{ try{ showToast(TX('toast.field-kit', {v1: got.map(id=> ITEM_DEFS[id].icon + ' ' + ITEM_DEFS[id].name).join(', ')}), 'ok'); }catch(e){} }, 1200);
+  if(got.length) dopaItemGot(got, 1200); // 2026-12-23 (package DOPA1): the items spring out of the pack (Effects None: the toast)
   return got;
 }
 // Field-kit items from the road (2026-10-17, user: "How do I earn field kit items as we travel? What about from the first few

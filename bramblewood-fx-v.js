@@ -1383,6 +1383,235 @@ M.chestStop = function(){ if(chestCur) chestCur.close(true); };
 // for tests and the GIF tool: the open chest's plan, its timers and its timeline animations
 M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
 
+// =====================================================================================================================
+// 10b. DOPA1 (2026-12-23, owner 07:37: "we need to perfect dopamine cycles ... getting items ... achievements, and of course, ranking up"): the
+//    three reward moments that were only a pill or a toast (docs/design/dopa1-audit-2026-12-23.md). Built like the chest: one keyframe track per
+//    element and property over one total (chestTrack), sounds on timers, so a skip is finish() and a frame strip steps currentTime. One rect
+//    read, then writes; no filter, no blend mode. Levels: high; med (no shake); low (no tremble, fewer sparks); reduced (a fade, no motion);
+//    none (nothing). Cues: SoundKit's rareRise, leaderSlam, heroLevel, unlockChime, achievement, shelfPick, pickup and CHEST1's lootPop.
+//    M.rankUp(o)        a ranked tier reached for the first time (o.big): the dim, the old crest trembles and cracks in two, the new one slams in
+//                       with rays and sparks, its name and its five pips; a tap / Enter / Space / Esc skips to the end, a second (or the dwell)
+//                       closes. Else the small one: a card drops from the top, the label turns over and the new pip pops. o.from / o.to:
+//                       rankForRating's {tierIndex, sub, label}.
+//    M.achvPop(list, o) achievements became ready outside a fight: a card drops from the top, its medal (the achievement's icon, metal by its
+//                       tier) swings in on a ribbon and shines; a tap calls o.onOpen (the game opens Achievements).
+//    M.itemGet(items, o) field-kit items found: a pack pops up at o.at, wobbles, each item springs out with its name, then drops back in. Never
+//                       blocks: any tap ends it (the tap goes through).
+//    M.dopaStop() closes the one showing; M.dopaState() its plan and tracks (tests, tools/dopa1_frames_2026_12_23.js). Lab: manifest/dopa1.js.
+// =====================================================================================================================
+const DOPA_TIERS = [{icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
+  {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}];
+const DOPA_METAL = ['#e0a06a', '#e0a06a', '#dfe6ee', '#ffd56e', '#b9f3ff']; // an achievement's medal by its tier (1 bronze ... 4 crystal)
+const dopaEsc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, ch=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
+const dopaLevel = o=> (o && (CHEST_LEVELS.includes(o.level) || o.level === 'none')) ? o.level : (RM() ? 'reduced' : 'high');
+css('dopa', `.fxv-dp{position:fixed; inset:0; z-index:11990; pointer-events:none; overflow:hidden; font-family:'Baloo 2',system-ui,sans-serif; color:#fff8e6;}
+.fxv-dp.is-modal{pointer-events:auto; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; outline:none;}
+.fxv-dp i, .fxv-dp b, .fxv-dp span{font-style:normal;}
+.fxv-dp-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+.fxv-dp-dim{position:absolute; inset:0; opacity:0; background:radial-gradient(ellipse 80% 60% at 50% 42%, rgba(24,40,34,.9), rgba(4,8,8,.96));}
+.fxv-dp-at{position:absolute; left:50%; top:40%; width:0; height:0;}
+.fxv-dp-rays{position:absolute; left:calc(var(--R)*-.5); top:calc(var(--R)*-.5); width:var(--R); height:var(--R); border-radius:50%; opacity:0;
+  background:repeating-conic-gradient(from 0deg, var(--c) 0deg 7deg, transparent 7deg 21deg);
+  -webkit-mask:radial-gradient(circle, #000 7%, rgba(0,0,0,.5) 28%, transparent 62%); mask:radial-gradient(circle, #000 7%, rgba(0,0,0,.5) 28%, transparent 62%);}
+.fxv-dp-flash{position:absolute; left:calc(var(--W)*-1); top:calc(var(--W)*-1); width:calc(var(--W)*2); height:calc(var(--W)*2); border-radius:50%; opacity:0;
+  background:radial-gradient(circle, #fff 0, rgba(255,255,255,.85) 20%, var(--c) 44%, transparent 68%);}
+.fxv-dp-crest{position:absolute; left:calc(var(--W)*-.5); top:calc(var(--W)*-.56); width:var(--W); height:calc(var(--W)*1.12);}
+.fxv-dp-crest > i{position:absolute; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.fxv-dp-crest > .o{inset:0; background:linear-gradient(180deg, #fff3c4, #2b1709 14%, #2b1709 86%, #000);}
+.fxv-dp-crest > .i{inset:calc(var(--W)*.05); overflow:hidden; background:radial-gradient(circle at 50% 30%, #fffbe8 0, var(--c) 34%, var(--d) 100%);}
+.fxv-dp-crest > .i > b{position:absolute; top:0; bottom:0; left:0; width:40%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.8), transparent); translate:-140% 0;}
+.fxv-dp-crest > span{position:absolute; inset:0; display:grid; place-items:center; font-size:calc(var(--W)*.46); line-height:1; text-shadow:0 3px 0 rgba(0,0,0,.25);}
+.fxv-dp-half{position:absolute; left:calc(var(--W)*-.5); top:calc(var(--W)*-.56); width:var(--W); height:calc(var(--W)*1.12);}
+.fxv-dp-half.l{clip-path:polygon(0 0, 55.5% 0, 45.5% 38%, 57.5% 62%, 47.5% 100%, 0 100%);} .fxv-dp-half.r{clip-path:polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 56% 62%, 44% 38%);}
+.fxv-dp-half > .fxv-dp-crest{left:0; top:0;}
+.fxv-dp-txt{position:absolute; left:0; width:min(92vw, 560px); margin-left:calc(min(92vw, 560px) / -2); text-align:center;}
+.fxv-dp-head{top:calc(var(--W)*.66); font-weight:800; font-size:clamp(14px, 3.8vw, 18px); letter-spacing:.14em; text-transform:uppercase; color:var(--c); opacity:0;}
+.fxv-dp-name{top:calc(var(--W)*.66 + 22px); font-weight:900; font-size:clamp(34px, 10vw, 58px); line-height:1.05; color:#fff8e6; opacity:0;
+  text-shadow:0 3px 0 var(--d), 0 0 18px var(--c), 0 6px 14px rgba(0,0,0,.6);}
+.fxv-dp-pips{position:absolute; left:0; top:calc(var(--W)*.66 + 22px + clamp(42px, 12vw, 70px)); display:flex; gap:8px; translate:-50% 0; opacity:0;}
+.fxv-dp-pip{position:relative; width:22px; height:25px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:rgba(255,248,230,.22);}
+.fxv-dp-pip > i{position:absolute; inset:3px; clip-path:inherit; background:var(--c); scale:0;} .fxv-dp-pip.on > i{scale:1;}
+.fxv-dp-bit{position:absolute; left:0; top:0; opacity:0;}
+.fxv-dp-hint{position:absolute; left:0; right:0; bottom:max(28px, env(safe-area-inset-bottom)); text-align:center; font:600 13px/1 system-ui,sans-serif; color:rgba(255,246,220,.8); opacity:0;}
+.fxv-dp-card{position:absolute; left:50%; top:max(62px, calc(env(safe-area-inset-top) + 54px)); width:max-content; max-width:min(92vw, 420px); translate:-50% 0;
+  display:flex; align-items:center; gap:12px; padding:10px 18px 10px 12px; border-radius:16px; opacity:0;
+  background:linear-gradient(135deg, #3b3024, #1a140e); box-shadow:0 0 0 2px var(--c), 0 12px 28px rgba(0,0,0,.5);}
+.fxv-dp-card.is-tap{pointer-events:auto; cursor:pointer;}
+.fxv-dp-card .t{display:flex; flex-direction:column; min-width:0;}
+.fxv-dp-card .t > b{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c); line-height:1.2;}
+.fxv-dp-card .t > b + span{position:relative; font-size:17px; font-weight:800; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.fxv-dp-card .t > .sw{display:grid;} .fxv-dp-card .t > .sw > em{grid-area:1/1; font-style:normal;}
+.fxv-dp-card .fxv-dp-pips{position:relative; left:auto; top:auto; translate:none; opacity:1; gap:5px; margin-top:3px;}
+.fxv-dp-card .fxv-dp-pip{width:12px; height:13px;} .fxv-dp-card .fxv-dp-pip > i{inset:2px;}
+.fxv-dp-card .fxv-dp-crest{position:relative; left:auto; top:auto; flex:none;}
+.fxv-dp-ring{position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; box-shadow:0 0 0 2px var(--c); opacity:0;}
+.fxv-dp-medal{position:relative; flex:none; width:46px; height:62px; margin-top:-26px; transform-origin:50% 0;}
+.fxv-dp-medal > .rib{position:absolute; left:15px; top:0; width:16px; height:34px; background:linear-gradient(90deg, #c8322a 0 33%, #f4efdc 33% 66%, #2a6fb0 66%); clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);}
+.fxv-dp-medal > .disc{position:absolute; left:0; bottom:0; width:46px; height:46px; border-radius:50%; overflow:hidden; display:grid; place-items:center; font-size:24px; line-height:1;
+  background:radial-gradient(circle at 35% 30%, #fff, var(--m) 45%, color-mix(in srgb, var(--m) 55%, #000) 100%); box-shadow:0 0 0 2px #2b1709, 0 4px 8px rgba(0,0,0,.45);}
+.fxv-dp-medal > .sp{position:absolute; left:23px; top:39px; width:0; height:0;}
+.fxv-dp-medal > .disc > b{position:absolute; top:0; bottom:0; left:0; width:45%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); translate:-140% 0;}
+.fxv-dp-item{position:absolute; left:-40px; top:-40px; width:80px; height:80px; opacity:0;}
+.fxv-dp-item > i{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, var(--c) 0, color-mix(in srgb, var(--c) 40%, transparent) 42%, transparent 70%); opacity:.85;}
+.fxv-dp-item > span{position:absolute; inset:0; display:grid; place-items:center; font-size:48px; line-height:1; text-shadow:0 3px 0 rgba(0,0,0,.3);}
+.fxv-dp-item > b{position:absolute; left:50%; top:80px; translate:-50% 0; padding:2px 8px; border-radius:8px; white-space:nowrap; font:800 12px/1.3 'Baloo 2',system-ui,sans-serif;
+  background:rgba(26,20,14,.9); box-shadow:0 0 0 1px var(--c);}
+.fxv-dp-pack{position:absolute; left:-30px; top:-30px; width:60px; height:60px; display:grid; place-items:center; font-size:46px; line-height:1; opacity:0; transform-origin:50% 90%; text-shadow:0 4px 0 rgba(0,0,0,.25);}`);
+let dopaCur = null;
+// one moment: build(T, S) adds its tracks and cues; modal: a tap skips to the end, a second (or o.dwell) closes; else the tracks end it at total
+// and a tap closes it (o.tapEl: only a tap on that element, which calls o.onTap first; else any tap anywhere, which still goes through)
+function dopaRun(kind, root, total, settle, o, build){
+  if(dopaCur) dopaCur.close(true);
+  const A = [], timers = new Set(), modal = !!o.modal;
+  const T = (el, prop, pts)=>{ if(!el) return; const a = chestTrack(el, prop, pts, total); if(a) A.push(a); };
+  const timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
+  const S = (ms, name, ...a)=> timer(ms, ()=>{ const K = soundKit() || (typeof SoundKit !== 'undefined' ? SoundKit : null); if(K && typeof K[name] === 'function') K[name](...a); });
+  document.body.appendChild(root); build(T, S);
+  let settled = false, closing = false, skipped = false, resolve = null; const done = new Promise(r=> resolve = r);
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; root.classList.add('is-settled'); if(modal && o.dwell > 0) timer(o.dwell, ()=> close()); };
+  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onAny, true);
+    A.forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(dopaCur === api) dopaCur = null; resolve({skipped, shown:true}); };
+  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
+    if(now || !modal) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
+    let gone = false; const fin = ()=>{ if(gone) return; gone = true; end(); }; if(f) f.onfinish = fin; setTimeout(fin, 420); };
+  const skip = ()=>{ if(settled || closing) return; skipped = true; timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.currentTime = settle; a.pause(); }catch(e){} }); onSettle(); };
+  const onKey = e=>{ if(closing || !modal) return; const k = e.key; if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); } };
+  const onAny = e=>{ if(closing) return; if(o.tapEl){ if(o.tapEl.contains(e.target)){ skipped = true; try{ o.onTap && o.onTap(); }catch(err){} close(true); } return; } skipped = true; close(true); };
+  if(modal){ root.addEventListener('pointerdown', ()=>{ if(closing) return; if(!settled) skip(); else close(); }); document.addEventListener('keydown', onKey, true); try{ root.focus({preventScroll:true}); }catch(e){} }
+  else document.addEventListener('pointerdown', onAny, true);
+  timer(settle, onSettle); if(!modal) timer(total, ()=> close(true));
+  const api = {kind, root, plan:{total, settle, modal}, close, skip, timers, anims:A, done};
+  dopaCur = api;
+  if(document.hidden) modal ? skip() : close(true); // a hidden tab: no moment plays unseen
+  return done;
+}
+// a new root: the overlay, its screen-reader line (role status) and the look (aria-hidden)
+function dopaRoot(cls, html, sr, modal){
+  const r = document.createElement('div'); r.className = 'fxv-dp ' + cls + (modal ? ' is-modal' : '');
+  if(modal){ r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', sr); r.tabIndex = -1; }
+  r.innerHTML = `<span class="fxv-dp-sr" role="status">${dopaEsc(sr)}</span><div class="fxv-dp-look" aria-hidden="true">${html}</div>`;
+  return r;
+}
+const dopaCrest = (t, W, cls)=> `<div class="fxv-dp-crest${cls ? ' ' + cls : ''}" style="--W:${W}px; --c:${t.c}; --d:${t.d}"><i class="o"></i><i class="i"><b></b></i><span>${t.icon}</span></div>`;
+const dopaPips = (on, c)=> `<span class="fxv-dp-pips" style="--c:${c}">${[1, 2, 3, 4, 5].map(k=> `<span class="fxv-dp-pip${k < on ? ' on' : ''}" data-k="${k}"><i></i></span>`).join('')}</span>`;
+// small square sparks out of (x, y) in a parent, from t0 (ms), over a total
+function dopaBits(T, host, n, cols, t0, reach, sz){
+  for(let k = 0; k < n; k++){ const e = document.createElement('i'), a = (k/n)*Math.PI*2 + Math.random()*.5, d = reach*(.55 + Math.random()*.6), s = Math.max(3, Math.round(sz*(k % 3 ? .7 : 1.2))), d0 = t0 + Math.random()*60, dur = 520 + Math.random()*380;
+    e.className = 'fxv-dp-bit'; e.style.cssText = `width:${s}px; height:${s}px; margin:${-s/2}px 0 0 ${-s/2}px; background:${cols[k % cols.length]};`; host.appendChild(e);
+    T(e, 'opacity', [[d0, 0], [d0 + 20, 1], [d0 + dur*.7, 1], [d0 + dur, 0]]);
+    T(e, 'translate', [[d0, '0px 0px', 'cubic-bezier(.15,.8,.35,1)'], [d0 + dur, `${(Math.cos(a)*d).toFixed(1)}px ${(Math.sin(a)*d + reach*.25).toFixed(1)}px`]]); }
+}
+M.rankUp = function(o){
+  o = o || {}; const level = dopaLevel(o), L = o.labels || {};
+  if(level === 'none' || !o.to || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const to = o.to, from = o.from || to, tt = DOPA_TIERS[Math.max(0, Math.min(5, to.tierIndex | 0))], ft = DOPA_TIERS[Math.max(0, Math.min(5, from.tierIndex | 0))];
+  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', sr = (L.title || 'Rank up') + ': ' + (to.label || '');
+  if(!o.big){ // the small one: a card from the top, the label turns over, the new pip pops
+    const W = 46, html = `<div class="fxv-dp-card" style="--c:${tt.c}">${dopaCrest(tt, W)}<span class="t"><b>${dopaEsc(L.title || 'Rank up!')}</b><span class="sw"><em>${dopaEsc(from.label || '')}</em><em>${dopaEsc(to.label || '')}</em></span>${dopaPips(to.sub, tt.c)}</span></div>`;
+    const root = dopaRoot('fxv-dp-rank is-small', html, sr, false), total = red ? 2600 : 2900, P = red ? 120 : 520;
+    return dopaRun('rankUp', root, total, red ? 300 : 900, {tapEl: null}, (T, S)=>{
+      const card = root.querySelector('.fxv-dp-card'), crest = card.querySelector('.fxv-dp-crest'), ems = card.querySelectorAll('.sw > em'), pip = card.querySelector(`.fxv-dp-pip[data-k="${to.sub}"]`);
+      card.classList.add('is-tap'); T(card, 'opacity', [[0, 0], [red ? 200 : 160, 1], [total - 300, 1], [total, 0]]);
+      if(!red) T(card, 'translate', [[0, '-50% -26px', 'cubic-bezier(.2,.9,.4,1.3)'], [300, '-50% 0px'], [total - 300, '-50% 0px', 'ease-in'], [total, '-50% -18px']]);
+      if(!red) T(crest, 'scale', [[100, '.6', 'cubic-bezier(.2,.9,.4,1.5)'], [340, '1']]);
+      T(ems[0], 'opacity', [[P, 1], [P + 120, 0]]); T(ems[1], 'opacity', [[P + 40, 0], [P + 160, 1]]);
+      if(!red){ T(ems[0], 'translate', [[P, '0px 0px'], [P + 120, '0px -14px']]); T(ems[1], 'translate', [[P + 40, '0px 14px', 'cubic-bezier(.2,.9,.4,1.4)'], [P + 200, '0px 0px']]); }
+      if(pip){ const i = pip.querySelector('i'); if(red){ T(i, 'scale', [[0, '1']]); T(i, 'opacity', [[P, 0], [P + 160, 1]]); } else T(i, 'scale', [[P, '0', 'cubic-bezier(.2,.9,.4,1.6)'], [P + 140, '1.5'], [P + 300, '1']]);
+        if(!red){ const ring = document.createElement('i'); ring.className = 'fxv-dp-ring'; pip.parentNode.style.position = 'relative';
+          const box = document.createElement('i'); box.style.cssText = `position:absolute; left:${pip.offsetLeft + 6}px; top:${pip.offsetTop + 6}px; width:0; height:0`; box.appendChild(ring); pip.parentNode.appendChild(box);
+          T(ring, 'opacity', [[P, .95], [P + 420, 0]]); T(ring, 'scale', [[P, '.4', 'ease-out'], [P + 420, '2.2']]); if(!lo) dopaBits(T, box, 6, [tt.c, '#ffffff'], P, 26, 4); } }
+      S(P, 'unlockChime');
+    });
+  }
+  // the big one: a new tier
+  const W = Math.round(Math.max(120, Math.min(190, Math.min(innerWidth*.42, innerHeight*.26)))), R = Math.round(Math.min(Math.max(innerWidth, innerHeight)*1.3, 1100));
+  const html = `<div class="fxv-dp-dim"></div><div class="fxv-dp-at" style="--W:${W}px; --R:${R}px; --c:${tt.c}; --d:${tt.d}"><i class="fxv-dp-rays"></i>
+    <div class="fxv-dp-shake"><div class="fxv-dp-old"><div class="fxv-dp-half l" style="--W:${W}px">${dopaCrest(ft, W)}</div><div class="fxv-dp-half r" style="--W:${W}px">${dopaCrest(ft, W)}</div></div>
+    ${dopaCrest(tt, W, 'is-new')}<i class="fxv-dp-flash"></i><i class="fxv-dp-sparks"></i>
+    <div class="fxv-dp-txt fxv-dp-head">${dopaEsc(L.tierUp || 'New tier!')}</div><div class="fxv-dp-txt fxv-dp-name">${dopaEsc(to.tier || to.label || '')}</div>${dopaPips(to.sub, tt.c)}</div></div>
+    <div class="fxv-dp-hint">${dopaEsc(L.skip || 'Tap to skip')}</div>`;
+  const root = dopaRoot('fxv-dp-rank is-big', html, sr, true), C = red ? 0 : 1100, settle = red ? 520 : C + 1300, total = settle;
+  return dopaRun('rankUp', root, total, settle, {modal:true, dwell:o.dwell != null ? o.dwell : (red ? 2400 : 2600)}, (T, S)=>{
+    const q = s=> root.querySelector(s), halves = root.querySelectorAll('.fxv-dp-half'), nw = q('.is-new'), pip = q(`.fxv-dp-pip[data-k="${to.sub}"] > i`);
+    T(q('.fxv-dp-dim'), 'opacity', [[0, 0], [red ? 160 : 220, .94]]);
+    if(red){ T(q('.fxv-dp-old'), 'opacity', [[0, 0]]); T(nw, 'opacity', [[60, 0], [260, 1]]); T(q('.fxv-dp-rays'), 'opacity', [[60, 0], [300, .55]]);
+      [q('.fxv-dp-head'), q('.fxv-dp-name'), q('.fxv-dp-pips')].forEach(e=> T(e, 'opacity', [[160, 0], [400, 1]])); if(pip) T(pip, 'scale', [[0, '1']]); S(100, 'heroLevel'); return; }
+    // the old crest lands, trembles (not Low) while the new tier's light builds behind it, then cracks in two
+    T(q('.fxv-dp-old'), 'opacity', [[80, 0], [200, 1]]); T(q('.fxv-dp-old'), 'scale', [[80, '.6', 'cubic-bezier(.2,.9,.4,1.4)'], [320, '1']]);
+    if(!lo){ const rot = [[420, '0deg']]; for(let k = 0, t = 460; t < C - 20; k++, t += 70) rot.push([t, ((k % 2 ? -1 : 1)*(1.2 + 4*(t - 420)/(C - 420))).toFixed(2) + 'deg']); rot.push([C, '0deg']); T(q('.fxv-dp-old'), 'rotate', rot); }
+    T(q('.fxv-dp-rays'), 'opacity', [[420, 0], [C - 20, lo ? .2 : .38], [C + 260, lo ? .55 : .95], [total, lo ? .5 : .8]]);
+    T(q('.fxv-dp-rays'), 'scale', [[420, '.45'], [C - 20, '.62', 'cubic-bezier(.2,.9,.4,1)'], [C + 520, '1.04']]); if(!lo) T(q('.fxv-dp-rays'), 'rotate', [[420, '0deg'], [total, '26deg']]);
+    halves.forEach((h, i)=>{ const s = i ? 1 : -1; T(h, 'translate', [[C, '0px 0px', 'cubic-bezier(.2,.7,.4,1)'], [C + 440, `${(s*W*.62).toFixed(0)}px ${(W*.34).toFixed(0)}px`]]);
+      T(h, 'rotate', [[C, '0deg'], [C + 440, (s*26) + 'deg']]); T(h, 'opacity', [[C + 140, 1], [C + 440, 0]]); });
+    T(q('.fxv-dp-flash'), 'opacity', [[C, 0], [C + 50, lo ? .7 : .95, 'ease-out'], [C + 440, 0]]); T(q('.fxv-dp-flash'), 'scale', [[C, '.3'], [C + 440, lo ? '1.1' : '1.7']]);
+    // the new crest slams down; the screen jolts (High); sparks
+    T(nw, 'opacity', [[C + 30, 0], [C + 70, 1]]);
+    T(nw, 'scale', [[C + 30, '2.3', 'cubic-bezier(.55,0,.9,.4)'], [C + 230, '.9', 'ease-out'], [C + 330, '1.06', 'ease-in-out'], [C + 440, '1']]);
+    if(hi) T(q('.fxv-dp-shake'), 'translate', [[C + 230, '0px 0px'], [C + 260, '0px 7px'], [C + 300, '-5px -3px'], [C + 340, '3px 2px'], [C + 400, '0px 0px']]);
+    dopaBits(T, q('.fxv-dp-sparks'), lo ? 6 : 16, [tt.c, '#ffffff', tt.c, '#ffd04a'], C + 230, W*1.25, Math.max(4, W/22));
+    T(q('.is-new .i > b'), 'translate', [[C + 700, '-140% 0'], [C + 1120, '320% 0']]);
+    // its name, the line over it, its pips: the reached one pops
+    T(q('.fxv-dp-head'), 'opacity', [[C + 420, 0], [C + 560, 1]]); T(q('.fxv-dp-head'), 'translate', [[C + 420, '0px 12px', 'ease-out'], [C + 560, '0px 0px']]);
+    T(q('.fxv-dp-name'), 'opacity', [[C + 380, 0], [C + 500, 1]]); T(q('.fxv-dp-name'), 'scale', [[C + 380, '.55', 'cubic-bezier(.2,.9,.4,1.5)'], [C + 540, '1.1'], [C + 680, '1']]);
+    T(q('.fxv-dp-pips'), 'opacity', [[C + 620, 0], [C + 740, 1]]);
+    if(pip) T(pip, 'scale', [[C + 820, '0', 'cubic-bezier(.2,.9,.4,1.6)'], [C + 960, '1.6'], [C + 1120, '1']]);
+    T(q('.fxv-dp-hint'), 'opacity', [[300, 0], [500, .8], [settle - 200, .8], [settle, 0]]);
+    S(420, 'rareRise', true); S(C, 'leaderSlam'); S(C + 420, 'heroLevel'); S(C + 820, 'unlockChime');
+  });
+};
+M.achvPop = function(list, o){
+  o = o || {}; const level = dopaLevel(o), L = o.labels || {}; list = (list || []).filter(a=> a && a.title);
+  if(level === 'none' || !list.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const top = list.reduce((a, b)=> ((b.tier | 0) > (a.tier | 0) ? b : a), list[0]), m = DOPA_METAL[Math.max(0, Math.min(4, top.tier | 0))], red = level === 'reduced', lo = level === 'low';
+  const title = top.title + (list.length > 1 ? ` +${list.length - 1}` : ''), head = L.head || 'Achievement unlocked';
+  const root = dopaRoot('fxv-dp-achv', `<div class="fxv-dp-card" style="--c:#ffd56e"><span class="fxv-dp-medal" style="--m:${m}"><i class="rib"></i><span class="disc">${dopaEsc(top.icon || '🏅')}<b></b></span><em class="sp"></em></span><span class="t"><b>${dopaEsc(head)}</b><span>${dopaEsc(title)}</span></span></div>`,
+    head + ': ' + list.map(a=> a.title).join(', '), false);
+  const total = red ? 3000 : 3320;
+  const card = root.querySelector('.fxv-dp-card'); card.classList.add('is-tap');
+  return dopaRun('achvPop', root, total, red ? 300 : 1100, {tapEl: card, onTap: o.onOpen}, (T, S)=>{
+    const q = s=> root.querySelector(s), medal = q('.fxv-dp-medal'), txt = root.querySelectorAll('.t > *');
+    if(red){ T(card, 'opacity', [[0, 0], [220, 1], [total - 220, 1], [total, 0]]); S(80, 'achievement'); return; }
+    T(card, 'opacity', [[0, 0], [120, 1], [total - 320, 1], [total, 0]]);
+    T(card, 'translate', [[0, '-50% -140%', 'cubic-bezier(.2,.9,.4,1.25)'], [360, '-50% 6px', 'ease-in-out'], [460, '-50% 0px'], [total - 320, '-50% 0px', 'ease-in'], [total, '-50% -140%']]);
+    T(medal, 'translate', [[120, '0px -90px', 'cubic-bezier(.3,1.5,.6,1)'], [460, '0px 0px']]);
+    if(!lo) T(medal, 'rotate', [[120, '18deg', 'ease-in-out'], [600, '-12deg', 'ease-in-out'], [800, '7deg', 'ease-in-out'], [960, '-3deg', 'ease-in-out'], [1100, '0deg']]);
+    T(q('.fxv-dp-medal .disc > b'), 'translate', [[620, '-140% 0'], [1000, '320% 0']]);
+    txt.forEach((e, i)=>{ T(e, 'opacity', [[180 + i*80, 0], [330 + i*80, 1]]); T(e, 'translate', [[180 + i*80, '0px 8px', 'ease-out'], [330 + i*80, '0px 0px']]); });
+    if(!lo) dopaBits(T, q('.fxv-dp-medal > .sp'), 8, ['#fff6c8', m, '#ffd56e'], 520, 34, 4);
+    S(400, 'achievement');
+  });
+};
+M.itemGet = function(items, o){
+  o = o || {}; const level = dopaLevel(o); items = (items || []).filter(it=> it && it.icon).slice(0, 3);
+  if(level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  const red = level === 'reduced', lo = level === 'low', n = items.length, gx = innerWidth >= 600 ? 112 : 96, rise = 112;
+  let x = innerWidth/2, y = innerHeight*.58; const a = o.at; if(a){ const r = a.getBoundingClientRect ? a.getBoundingClientRect() : a; if(r.width != null && r.left != null){ x = r.left + r.width/2; y = r.top + r.height/2; } else if(r.x != null){ x = r.x; y = r.y; } }
+  x = Math.max(gx*(n - 1)/2 + 46, Math.min(innerWidth - gx*(n - 1)/2 - 46, x)); y = Math.max(rise + 70, Math.min(innerHeight - 50, y));
+  const html = `<div class="fxv-dp-at" style="left:${x.toFixed(0)}px; top:${y.toFixed(0)}px">${items.map(it=> `<div class="fxv-dp-item" style="--c:${it.color || '#ffd56e'}"><i></i><span>${dopaEsc(it.icon)}</span><b>${dopaEsc(it.name || '')}</b></div>`).join('')}<div class="fxv-dp-pack">🎒</div></div>`;
+  const root = dopaRoot('fxv-dp-item-get', html, items.map(it=> it.icon + ' ' + (it.name || '')).join(', '), false);
+  const t0 = i=> red ? 120 : 600 + i*150, hold = red ? 2000 : t0(n - 1) + 380 + 900, land = i=> hold + i*90 + 260, total = red ? 2300 : land(n - 1) + 420;
+  return dopaRun('itemGet', root, total, red ? 300 : t0(n - 1) + 380, {}, (T, S)=>{
+    const pack = root.querySelector('.fxv-dp-pack'), els = root.querySelectorAll('.fxv-dp-item');
+    const at = i=> `${((i - (n - 1)/2)*gx).toFixed(0)}px ${-rise}px`;
+    if(red){ T(pack, 'opacity', [[0, 0], [200, 1], [total - 300, 1], [total, 0]]);
+      els.forEach((e, i)=>{ T(e, 'translate', [[0, at(i)]]); T(e, 'opacity', [[100, 0], [300, 1], [total - 300, 1], [total, 0]]); }); S(100, 'pickup'); return; }
+    T(pack, 'opacity', [[0, 0], [80, 1], [land(n - 1) + 200, 1], [total, 0]]);
+    T(pack, 'scale', [[0, '0', 'cubic-bezier(.2,.9,.4,1.5)'], [220, '1.18'], [320, '1']].concat(items.map((_, i)=> [[land(i), '1.22 .8', 'ease-out'], [land(i) + 140, '1 1']]).flat(), [[land(n - 1) + 200, '1', 'ease-in'], [total, '.2']]));
+    if(!lo) T(pack, 'rotate', [[320, '0deg'], [400, '-10deg'], [480, '8deg'], [540, '-4deg'], [600, '0deg']]);
+    els.forEach((e, i)=>{ const s = t0(i), [dx] = at(i).split(' ').map(parseFloat);
+      T(e, 'opacity', [[s, 0], [s + 60, 1], [land(i) - 120, 1], [land(i), 0]]);
+      T(e, 'translate', [[s, '0px 0px', 'cubic-bezier(.2,.75,.45,1)'], [s + 220, `${(dx*.6).toFixed(0)}px ${-rise - 34}px`, 'cubic-bezier(.5,0,.75,.4)'], [s + 380, at(i)], [hold + i*90, at(i), 'cubic-bezier(.5,0,.9,.5)'], [land(i), '0px 0px']]);
+      T(e, 'scale', [[s, '.3'], [s + 220, '1.3'], [s + 380, '1'], [s + 460, '1.12 .9'], [s + 560, '1'], [hold + i*90, '1'], [land(i), '.3']]);
+      T(e.querySelector('i'), 'scale', [[s + 160, '.5', 'ease-out'], [s + 300, '1.6'], [s + 520, '1.05']]);
+      T(e.querySelector('b'), 'opacity', [[s + 300, 0], [s + 420, 1], [hold + i*90, 1], [hold + i*90 + 120, 0]]);
+      S(s + 150, 'lootPop', i); if(i < 2) S(land(i), 'pickup'); });
+    if(!lo) dopaBits(T, root.querySelector('.fxv-dp-at'), 8, ['#fff6c8', '#ffd56e'], 560, 46, 4);
+    S(0, 'shelfPick');
+  });
+};
+M.dopaStop = function(){ if(dopaCur) dopaCur.close(true); };
+M.dopaState = function(){ const c = dopaCur; return c ? {open:true, kind:c.kind, plan:c.plan, timers:c.timers.size, anims:c.anims, freeze:()=>{ c.timers.forEach(clearTimeout); c.timers.clear(); }} : {open:false, kind:null, plan:null, timers:0, anims:[], freeze:()=>{}}; }; // freeze: no cue and no auto close (frame strips)
+
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /
 // Effects None, so the shared look (or none) stays there.
