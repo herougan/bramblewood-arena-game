@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '086ef0cbd629', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = 'f3bd9b25ac91', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -12182,7 +12182,7 @@ function startDeckRename(el, deckId, after){
   inp.addEventListener('click', e=> e.stopPropagation());
 }
 function wireDeckTop(){
-  { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.addEventListener('click', ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }); }
+  { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.onclick = ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }; }
   document.querySelectorAll('#deckHeroBanner [data-loadout]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker(b.dataset.loadout)));
   const nm = document.querySelector('#deckHeroBanner [data-rename-deck]');
   if(nm){ nm.addEventListener('click', ()=> startDeckRename(nm, nm.dataset.renameDeck));
