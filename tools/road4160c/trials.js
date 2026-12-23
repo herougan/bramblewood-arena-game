@@ -87,6 +87,23 @@ function moves(F, s) {
       if (a > F.cap(y) || (s[z] || 0) + b > F.cap(z)) continue; const d = Object.assign({}, s); delete d[x]; d[y] = a; d[z] = (d[z] || 0) + b; add(d, `${x} -${s[x]} / ${y} +${a}, ${z} +${b}`); } } }
   return out;
 }
+// --compose rows.jsonl[,more] [--top K]: round 2+, the K best earlier trials of each fight (by how far they moved it toward its target) re-applied as
+// deltas on its pick (or start), alone and in pairs, instead of every move again
+const COMPOSE = arg('compose', null), FULL = (arg('full', '') || '').split(',').filter(Boolean); // --full code,..: these fights scan every move again
+let _cr = null;
+function composed(k, s, b, win) {
+  if (!_cr) { _cr = {}; readRows(COMPOSE.split(',')).forEach(x => { (_cr[fk(x.map, x.key)] = _cr[fk(x.map, x.key)] || []).push(x); }); }
+  const rs = _cr[k] || [], st = rs.find(x => /~0$/.test(x.id)); if (!st) return [];
+  const top = +arg('top', 12), dir = win > b.target ? -1 : 1, t = b.target;
+  const delta = x => { const d = {}; new Set(Object.keys(x.deck).concat(Object.keys(st.deck))).forEach(id => { const v = (x.deck[id] || 0) - (st.deck[id] || 0); if (v) d[id] = v; }); return d; };
+  const good = rs.filter(x => !/~0$/.test(x.id) && (x.win - st.win) * dir > 0 && x.shieldOverride === st.shieldOverride && x.hqHp === st.hqHp && Object.keys(delta(x)).length)
+    .sort((a, c) => Math.abs(a.win - t) - Math.abs(c.win - t)).slice(0, top);
+  const add = (base, d) => { const o = Object.assign({}, base); for (const [id, v] of Object.entries(d)) { o[id] = (o[id] || 0) + v; if (o[id] < 0) return null; if (!o[id]) delete o[id]; } return o; };
+  const same = keyOf(s) === keyOf(st.deck); // no pick yet: the singles were measured already (same seeds), only pairs are new
+  const out = []; good.forEach((x, i) => { const d1 = delta(x), one = add(s, d1); if (one && !same) out.push({ d: one, why: x.why });
+    good.slice(i + 1).forEach(y => { const two = one && add(one, delta(y)); if (two) out.push({ d: two, why: x.why + '; ' + y.why }); }); });
+  return out;
+}
 function cmdGen() {
   const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { if (x.curve && Math.max(x.mapNo, x.unlock || 0) >= 41 && Math.max(x.mapNo, x.unlock || 0) <= 49) base[fk(x.map, x.key)] = x; });
   const picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, margin = +arg('margin', 2);
@@ -99,7 +116,7 @@ function cmdGen() {
     const common = { map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: win };
     vars.push(Object.assign({ id: b.code + '~0', why: 'start', deck: s, shieldOverride: sh, hqHp: hq }, common));
     let i = 0, ok = 0; const seen = new Set([keyOf(s)]), why = {};
-    for (const mv of moves(F, s)) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
+    for (const mv of (!COMPOSE ? moves(F, s) : FULL.includes(b.code) ? moves(F, s).concat(composed(k, s, b, win)) : composed(k, s, b, win))) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
       const lg = legal(b.map, b.key, mv.d, Object.assign({}, from, { [b.key]: mv.d }), from, F.kind), bad = lg.bad; if (bad) { const w = bad.replace(/[0-9]+/g, '#').slice(0, 50); why[w] = (why[w] || 0) + 1; continue; }
       ok++; vars.push(Object.assign({ id: b.code + '~' + (++i), why: mv.why + (lg.slack.length ? ' (slack: ' + lg.slack.join(', ') + ')' : ''), deck: mv.d, shieldOverride: sh, hqHp: hq }, common)); }
     // Shield / Health (the item's levers): a too-easy fight's Shield up to 1.5x / 2x its rule, or back to the rule from under it; a lowered Health back
@@ -137,12 +154,16 @@ function cmdSum(files) {
 }
 
 // ---------------------------------------------------------------- pick
+const FORCE = (arg('force', '') || '').split(',').filter(Boolean);
 function cmdPick() {
   const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { base[fk(x.map, x.key)] = x; });
   const prev = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, out = JSON.parse(JSON.stringify(prev));
   const rows = readRows(arg('rows').split(',')).filter(x => x.games >= 400), by = {}; rows.forEach(x => (by[fk(x.map, x.key)] = by[fk(x.map, x.key)] || []).push(x));
   const cand = Object.entries(by).map(([k, rs]) => { const b = base[k], t = b.target, now = prev[k] ? prev[k].a : b.win;
-    const list = rs.filter(x => !/~0$/.test(x.id) && Math.abs(x.win - t) <= Math.abs(now - t) - 2).sort((a, c) => Math.abs(a.win - t) - Math.abs(c.win - t) || size(a.deck) - size(c.deck));
+    // a move that needs the map's slack (one fight over the reuse line) counts 2 points further, so a move inside the line wins a near tie;
+    // --force code,..: a fight whose deck holds a card off its pool takes its best deck move even if it closes nothing (a rule fix)
+    const cost = x => Math.abs(x.win - t) + (/\(slack: /.test(x.why) ? 2 : 0), forced = FORCE.includes(b.code) && !prev[k];
+    const list = rs.filter(x => !/~0$/.test(x.id) && (forced ? keyOf(x.deck) !== keyOf((rs.find(y => /~0$/.test(y.id)) || x).deck) : Math.abs(x.win - t) <= Math.abs(now - t) - 2)).sort((a, c) => cost(a) - cost(c) || size(a.deck) - size(c.deck));
     const st = rs.find(x => /~0$/.test(x.id)); return { k, b, t, now, list, start: st ? st.win : null }; }).filter(c => c.list.length)
     .sort((a, c) => (Math.abs(c.now - c.t) - Math.abs(c.list[0].win - c.t)) - (Math.abs(a.now - a.t) - Math.abs(a.list[0].win - a.t)));
   const orig = {}; // the map's decks before the package (the checkout)
