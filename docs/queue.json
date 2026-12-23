@@ -2207,9 +2207,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T00:00:11",
-   "updated": "2026-12-24T01:24:12",
+   "updated": "2026-12-24T02:30:47",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2221,9 +2221,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T00:10:51",
-   "updated": "2026-12-24T02:27:28",
+   "updated": "2026-12-24T02:30:47",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2238,6 +2238,34 @@
    "status": "running",
    "started": "2026-12-24T00:53:46",
    "updated": "2026-12-24T00:53:46",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "NAV6",
+   "kind": "package",
+   "branch": "nav6",
+   "worktree": "/home/claude/wt-nav6",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T02:30:47",
+   "updated": "2026-12-24T02:30:47",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "MAPRM2",
+   "kind": "package",
+   "branch": "maprm2",
+   "worktree": "/home/claude/wt-maprm2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T02:30:47",
+   "updated": "2026-12-24T02:30:47",
    "last_log_line": "",
    "review": ""
   }
