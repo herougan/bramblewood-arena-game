@@ -10,7 +10,7 @@ ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand 
 { const fb = new Function(app.match(/function speedFallback[^\n]*/)[0].replace(/\/\/.*$/, '') + '; return speedFallback;')(); // a kept 4x with 5x open falls back to 3x
   ok(fb(4, [1, 1.5, 2, 3, 5, 0.5]) === 3 && fb(5, [1, 5]) === 5 && fb(6, [1, 1.5]) === 1.5, 'saved-speed fallback: 4x with 5x open gives 3x'); }
 ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
-const settle = async pg=>{ let last = ''; for(let i = 0; i < 25; i++){ const now = await pg.evaluate("JSON.stringify([...document.querySelectorAll('#handStrip > .card-tile, #leaderWidgetWrap, .match-castle-tile')].map(e=>{ const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; }))"); if(now === last) return; last = now; await pg.waitForTimeout(700); } }; // deals, castle entrances
+const settle = async pg=>{ let last = '', same = 0; await pg.waitForTimeout(2000); await pg.waitForFunction("!document.querySelector('.draw-back') && [...document.querySelectorAll('#handStrip > .card-tile')].every(c=> !gsap.isTweening(c))", null, {timeout: 40000}).catch(()=>{}); for(let i = 0; i < 30; i++){ const now = await pg.evaluate("JSON.stringify([...document.querySelectorAll('#handStrip > .card-tile, #leaderWidgetWrap, .match-castle-tile')].map(e=>{ const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; }))"); same = now === last ? same + 1 : 0; if(same >= 2) return; last = now; await pg.waitForTimeout(700); } }; // deals, castle entrances
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -107,14 +107,15 @@ async function browser(){
     ok(h0.sizes.length === 1, L + 'every hand card, the leader too, is one size ' + h0.sizes);
     ok(Math.abs(h0.dc) <= (w < 900 ? 6 : 2), L + 'the hand is centred on the board (' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
     const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
-    await pg.mouse.move(hb.x, hb.y); const h1 = await pose();
-    await pg.mouse.move(w / 2, hb.over - 40); const h2 = await pose();
-    await pg.mouse.move(w < 900 ? w / 2 : 2, w < 900 ? hb.gap : h - 2); const h3 = await pose();
+    const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y < -5 : ${sign} > 0 ? y > 20 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
+    await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
+    await pg.mouse.move(w / 2, hb.over - 40); await rest(1); const h2 = await pose();
+    await pg.mouse.move(w < 900 ? w / 2 : 2, w < 900 ? hb.gap : h - 2); await rest(0); const h3 = await pose();
     ok(h1.pose === 'up' && h1.ty < -5 && h2.pose === 'down' && h2.ty > 20 && h3.pose === '' && h3.ty === 0, L + 'hover: risen over the hand, retreated over the board, neutral otherwise ' + JSON.stringify([h1.pose, h1.ty, h2.pose, h2.ty, h3.pose]));
     ok(h2.sh <= h0.sh + 1, L + 'a retreated hand adds no page scroll (' + h0.sh + ' -> ' + h2.sh + ')');
     const t = await pg.evaluate("(()=>{ const c = document.querySelector('#handStrip > .card-tile'), ev = n=> { const e = new Event(n, {bubbles: true}), p = [{clientX: 5, clientY: 5, identifier: 1, target: c}]; Object.defineProperties(e, {touches: {value: n === 'touchend' ? [] : p}, changedTouches: {value: p}}); c.dispatchEvent(e); }; ev('touchstart'); const a = document.documentElement.dataset.hand; ev('touchend'); return [a, document.documentElement.dataset.hand || '']; })()");
     ok(t[0] === 'up' && t[1] === '', L + 'touch: risen only while a hand card is touched ' + JSON.stringify(t));
-    await pg.evaluate("document.documentElement.classList.add('bw-resolving')"); await pg.mouse.move(hb.x, hb.y); const h4 = await pose();
+    await pg.evaluate("document.documentElement.classList.add('bw-resolving')"); await pg.mouse.move(hb.x, hb.y); await rest(1); const h4 = await pose();
     ok(h4.ty > 20, L + 'retreated during the battle, even under the pointer (' + h4.ty + ')');
     await pg.evaluate("document.documentElement.classList.remove('bw-resolving')"); await pg.mouse.move(2, h - 2);
     const fx = await pg.evaluate(`(()=>{ const bf = document.getElementById('battlefieldEl'), inner = document.getElementById('battlefieldInner'), z = c=>{ const e = document.createElement('div'); e.className = c; bf.appendChild(e); const v = +getComputedStyle(e).zIndex || 0; e.remove(); return v; }; SkillFX.cloudShadows(bf, true);

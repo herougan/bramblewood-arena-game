@@ -46399,7 +46399,7 @@ function mb2FitPhoneBoard(m, battlefield, inner, rowMine){
   let ulo = occ ? Math.min(0, occ[0]) : 0, uhi = occ ? Math.max(0, occ[1]) : 0;
   { const k = Math.max(-ulo, uhi); if(2*k + 1 - (uhi - ulo + 1) <= MB2_CENTRE_SLACK){ ulo = -k; uhi = k; } }
   ulo = Math.max(ulo, win.lo); uhi = Math.min(uhi, win.hi);
-  const nU = Math.max(1, uhi - ulo + 1), nF = bfCapped(m) ? bfFramedCols(nU) : nU, wU = (availW - padX - (nF - 1)*gap) / nF; // 2026-12-23 (BATTLE2)
+  const nU = Math.max(1, uhi - ulo + 1), nF = bfCapped(m) ? Math.min(nU, bfFramedCols(nU + 2)) : nU, wU = (availW - padX - (nF - 1)*gap) / nF; // 2026-12-23 (BATTLE2)
   let w = Math.max(24, Math.min(handW, Math.max(cols.wV, wU), wFromH)); w = Math.floor(w*2)/2;
   const all = cols.wN >= w - 0.5, winFits = cols.wV >= w - 0.5;
   app.style.setProperty('--mb2-bw', w + 'px'); app.style.setProperty('--mb2-gap', gap + 'px');
@@ -46445,12 +46445,12 @@ function ui2UnitSpan(rowsList){
   let far = -1; (rowsList || []).forEach(rows=>{ if(rows) [...(rows.left||[]), ...(rows.center||[]), ...(rows.right||[])].forEach(c=>{ if(c && Number.isInteger(c.slot)) far = Math.max(far, Math.abs(c.slot)); }); });
   return far < 0 ? 1 : 2*far + 1;
 }
-// 2026-12-23 (BATTLE2, owner point 4): columns the camera frames for n in use: all up to 7, then the zoom-out eases to 9 (reached at 11) and the outer units are covered
+// 2026-12-23 (BATTLE2, owner point 4): columns framed for a row of n (units and open ends): all up to 7, then the zoom-out eases to 9 (from 11) and the outer ones are covered
 function bfFramedCols(n){ if(!(n > 7)) return n; const t = Math.min(1, (n - 7) / 4); return 7 + 2 * t * (2 - t); }
 function bfCapped(m){ return !!(m && !m.coop && !m.raidFull); }
 function ui2SetRowSpan(m, rowsList, rowEls){
-  const n = ui2UnitSpan(rowsList), f = bfCapped(m) ? bfFramedCols(n) : n; if(m) m._ui2Span = n;
-  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, on = all > f; if(on) el.style.setProperty('--row-n', String(f)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); el.classList.toggle('zoom-cap', f < n); });
+  const n = ui2UnitSpan(rowsList); if(m) m._ui2Span = n;
+  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, f = bfCapped(m) ? bfFramedCols(all) : all, cap = f < all, on = all > n; if(on || cap) el.style.setProperty('--row-n', String(cap ? f : n)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); el.classList.toggle('zoom-cap', cap); });
 }
 function fitBattlefieldZoom(){
   const inner = document.getElementById('battlefieldInner');
@@ -46795,7 +46795,7 @@ function fitBattlefieldZoomNowCore(instant){
   // 2026-12-23 (BATTLE2): the scale frames bfFramedCols columns; the pan reaches the covered ones (fullWidth)
   const fullWidth = mb2Span ? widthForCount(mb2Span.units || mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length));
   const nCols = Math.max(ui2Span || Math.max(rowEnemy.children.length, rowMine.children.length), 0);
-  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols || !bfCapped(matchState) ? fullWidth : widthForCount(bfFramedCols(nCols));
+  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols || !bfCapped(matchState) ? fullWidth : widthForCount(Math.min(nCols, bfFramedCols(nCols + 2)));
   const panFor = (scale, cw)=>{ const v = Math.max(0, (fullWidth * scale - cw) / 2); return v > 2 ? v : 0; };
 
   // 2026-09-20 (explicit bug report: "Cards are not fitting in reduced PC screen size mode"):
@@ -66528,7 +66528,7 @@ function fightRailSync(){
 function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
-  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * 7.5 * Math.PI / 180) * (q.b - q.t) / 2 - strip.scrollLeft; return {l: Math.max(s.l, q.l + lean), r: Math.min(s.r, q.r + lean), t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
+  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * 7.5 * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
   const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length};
 }

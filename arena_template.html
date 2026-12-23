@@ -16472,7 +16472,10 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 @media (min-width:561px) and (max-width:1199px) and (orientation:portrait){
   #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.6;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:wrap; justify-content:center; row-gap:10px;}
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9; flex:1 0 100%; justify-content:center;}
+  /* 2026-12-23 (BATTLE2): the leader joins the hand's own row, so the two centre together */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:block !important; content:''; order:7; flex-basis:100%; height:0;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{order:8 !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9 !important; flex:1 1 0 !important; min-width:0;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-h:clamp(110px, (100vw - 140px) / 4.3, 200px); --match-card-w:calc(var(--match-card-h) * .8);}
 }
 /* NAV2:END */
