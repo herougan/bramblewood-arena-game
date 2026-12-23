@@ -19,5 +19,8 @@ KNOWN.push('clover-butterfly', 'garden-tiger-moth');
 // 2026-12-23 (SKMEASURE2, decision SKMEASURE2-1: re-price only, no card changes in the package): out of band under the measured prices (Petrify,
 // Ice Dart, Tsunami 1, Absolute Zero, On Round Start +Health; 2026-12-24 review re-run); card-pass reads the same list; for SKMEASURE3's refit (run.sh refit)
 const SKMEASURE2 = ['malachite-golem', 'snow-ermine', 'sperm-whale-elder', 'ice-fish', 'nightgrazer-tapir'];
+// 2026-12-24 (SKMEASURE3, decision SKMEASURE3-1: no card refits in the package): + Subterraneaner, whose `ambush: true` (played as Ambush 3)
+// is now written ambush: 3 and priced as 3 (1.21, was Ambush 1's 0.30): use 0.971 -> 1.006 of N; the nine price moves pushed no card out (refit dry)
+SKMEASURE2.push('subterraneaner');
 KNOWN.push(...SKMEASURE2.filter(id=> !KNOWN.includes(id)));
 module.exports = { KNOWN, SKMEASURE2, isKnown: id => KNOWN.includes(id) };

@@ -96,7 +96,8 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
 // prices, the family's kinds, registry and texts
 { const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1});
   // 2026-12-12 (SKNEW1, TOKSK1): the On Hit prices moved with their rule to the {when: hit} kinds (enfeebleHit, hardenHit, emboldenHit), unchanged
-  const want = {rend:4.3, enfeebleHit:2.1, hardenHit:2, emboldenHit:3.2, rendPlay:1, rendDeath:0.5, rendAround:-0.3, enfeeblePlay:0.8, enfeebleDeath:0.5, hardenPlay:1.2, hardenDeath:0.9, emboldenPlay:2.2, emboldenDeath:1.7};
+  // 2026-12-24 (SKMEASURE3): emboldenHit 3.2 -> 2.6, SKMEASURE2's measured price (decision SKMEASURE2-1 c)
+  const want = {rend:4.3, enfeebleHit:2.1, hardenHit:2, emboldenHit:2.6, rendPlay:1, rendDeath:0.5, rendAround:-0.3, enfeeblePlay:0.8, enfeebleDeath:0.5, hardenPlay:1.2, hardenDeath:0.9, emboldenPlay:2.2, emboldenDeath:1.7};
   const bad = Object.keys(want).filter(k=> { const r = S({[k]: 1}); return r.missing.length || Math.abs(r.S - want[k]) > 0.005; });
   ok(!bad.length, '2. prices at N 1 (canonical/skill-costs.json): ' + Object.keys(want).map(k=> k + ' ' + S({[k]: 1}).S).join(', '));
   ok(S({rend:{v:2, when:'play'}}).S === S({rendPlay:2}).S && S({harden:{v:1, when:'death'}}).S === S({hardenDeath:1}).S, '2. the fused kind reads the same price');

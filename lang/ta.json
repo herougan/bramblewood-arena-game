@@ -6017,7 +6017,6 @@
  "An egg is ready to hatch": "ஒரு முட்டை பொரிக்கத் தயார்",
  "Mist hides the end of the trail.": "பாதையின் முடிவை மூடுபனி மறைக்கிறது.",
  "{name} awaits.": "{name} காத்திருக்கிறது.",
- "Scroll for the trail": "பாதைக்கு உருட்டவும்",
  "Replay": "மீண்டும் விளையாடு",
  "Beaver Dams": "பீவர் அணைகள்",
  "Beavers get 1 Lumber on spawn.": "பீவர்கள் வந்ததும் 1 மரம் தரும்.",
@@ -6368,5 +6367,6 @@
  "Poison Gland": "நச்சுச் சுரப்பி",
  "Exploration": "ஆய்வுப் பயணம்",
  "Ascend": "உயர்வு",
- "New look: {name}": "புதிய தோற்றம்: {name}"
+ "New look: {name}": "புதிய தோற்றம்: {name}",
+ "Boss unlocked": "பாஸ் திறக்கப்பட்டது"
 }

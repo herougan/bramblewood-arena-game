@@ -6015,7 +6015,6 @@
  "An egg is ready to hatch": "有蛋可以孵化了",
  "Mist hides the end of the trail.": "迷雾遮住了小路的尽头。",
  "{name} awaits.": "{name}在等你。",
- "Scroll for the trail": "下滑查看小路",
  "Replay": "重玩",
  "Beaver Dams": "河狸水坝",
  "Beavers get 1 Lumber on spawn.": "河狸登场时获得 1 木材。",
@@ -6367,5 +6366,6 @@
  "Poison Gland": "毒腺",
  "Exploration": "探索",
  "Ascend": "登顶",
- "New look: {name}": "新外观：{name}"
+ "New look: {name}": "新外观：{name}",
+ "Boss unlocked": "首领已解锁"
 }

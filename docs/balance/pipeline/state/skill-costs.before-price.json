@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-23T16:19:22.688Z",
+ "savedAt": "2026-12-23T20:16:21.123Z",
  "constants": {
   "cap2SScale": 0.5,
   "missMultBy": {
@@ -1393,8 +1393,12 @@
     "measuredHow": "2026-10-21 (BF6): tools/skill_worth.js --world=half (baselines 1/4 W1, 2/7 W2, 3/11 W3, brambles 50), 30 games a point; S per N (its trigger x action prices it)",
     "measuredS": 14.78,
     "measuredConf": "low",
-    "mult": 1.03,
-    "price1": "2026-12-13 (PRICE1, SKMAP1-3 c): mult 1 -> 1.03, Spawner (Anadromous Fry) measured on its home map (Coral Current, Map 15; carriers soldier-ant, glass-golem, blessed-avatar, rivergate-recruit, riverwing-envoy, otter-shieldback; bramble 15): 12.33 [9.70, 14.88] at 200 fights, converged, against 12 on the carriers (measures.json map15|spawner={...})"
+    "mult": 0.89,
+    "price1": "2026-12-13 (PRICE1, SKMAP1-3 c): mult 1 -> 1.03, Spawner (Anadromous Fry) measured on its home map (Coral Current, Map 15; carriers soldier-ant, glass-golem, blessed-avatar, rivergate-recruit, riverwing-envoy, otter-shieldback; bramble 15): 12.33 [9.70, 14.88] at 200 fights, converged, against 12 on the carriers (measures.json map15|spawner={...})",
+    "priceWas": {
+     "mult": 1.03
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): spawner={\"defId\":\"anadromous-fry\",\"count\":1} 10.64 [9.72, 11.7] @400 vs 12.36"
    },
    "harbinger": {
     "trigger": "onAnyDeath",
@@ -1463,7 +1467,12 @@
     "measuredHow": "estimate SK3 (2026-10-19): trigger x action",
     "measuredWhy": "not yet measured: added by package SK3 after the skill-worth (SW) runs; it is costed as trigger x action. Pending a measurement pass (2026-10-21, package TT2: after BF5's halving and owner call B11; tools/skill_worth.js's baselines are still on the full-size scale)",
     "kindOf": "stunOnHit.kind=stone",
-    "sknew1": "2026-12-12 (SKNEW1, decision SKMAP1-1 a): a listed skill again, Stun {kind: stone}; price unchanged"
+    "sknew1": "2026-12-12 (SKNEW1, decision SKMAP1-1 a): a listed skill again, Stun {kind: stone}; price unchanged",
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 7.44,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): stunOnHit={\"v\":1,\"kind\":\"stone\"} 5.06 [4.37, 5.5] @400 vs 0.68"
    },
    "exploit": {
     "trigger": "onHit",
@@ -1609,6 +1618,48 @@
     },
     "mult": 0.63,
     "priced": "2026-12-23 (SKMEASURE1, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1} 2.05 [1.15, 2.51] @1000 vs 3.28"
+   },
+   "onReady>grant": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 0.86,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1} 2.72 [2.45, 3.03] @400 vs 3.15"
+   },
+   "onReady>heal": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 1.61,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"} 2.89 [2.58, 3.47] @400 vs 1.8"
+   },
+   "onRoundStart>buff": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 1.68,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 2.94 [2.76, 3.35] @400 vs 1.75"
+   },
+   "onRoundStart>debuff": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 0.75,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"} 5.49 [4.95, 5.91] @400 vs 7.35"
+   },
+   "onSpawn>damage": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 3.91,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"} 4.93 [4.22, 5.39] @400 vs 1.26"
+   },
+   "onSpawn>spawnCard": {
+    "priceWas": {
+     "mult": 1
+    },
+    "mult": 1.25,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1} 5.24 [4.63, 5.75] @400 vs 4.2"
    }
   },
   "numRange": {
@@ -1947,12 +1998,11 @@
    {
     "id": "emboldenHit",
     "scale": "n",
-    "value": 3.2,
+    "value": 2.6,
     "pow": 0.2,
-    "theoretical": true,
+    "theoretical": false,
     "ownerSet": false,
     "pricedAt": "2026-11-20 (package FOCUS2); 2026-11-27 (package SKILLS3-B)",
-    "measuredWhy": "estimate, not measured",
     "note": "2026-11-27 (package SKILLS3-B, SKILLS3-9 / SKILLS3-10; 4-round rule, estimate): Embolden N = On Hit: an ally beside it gets N Mighty tokens (SKILLS3-10: no aura), as Harden: the measured 4.54 x 0.7 = 3.2 (pow 0.2: N 2 3.68, N 3 3.99).",
     "skmpriceWas": {
      "scale": "n",
@@ -1967,7 +2017,17 @@
      "note": "2026-11-20 (package FOCUS2, owner 00:39: Mighty needs a skill to apply it; 4-round rule, estimate): Embolden N = On Play and every round start: an ally beside it is Mighty (deals double) for N rounds, refreshed, not stacked. About one ally Mighty the whole fight: a Grant {Mighty} (Mighty 4.79 x 0.75 = 3.59). N adds little while it lives (pow 0.2: N 2 4.12, N 3 4.47)."
     },
     "kindOf": "embolden.when=hit",
-    "sknew1": "2026-12-12 (package SKNEW1): the old embolden row, now its {when: hit} kind (TOKSK1); price unchanged"
+    "sknew1": "2026-12-12 (package SKNEW1): the old embolden row, now its {when: hit} kind (TOKSK1); price unchanged",
+    "measuredConf": "high",
+    "measuredSE": 0.18,
+    "priceWas": {
+     "value": 3.2,
+     "scale": "n",
+     "pow": 0.2
+    },
+    "measuredS": 2.6,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): embolden={\"v\":2,\"when\":\"hit\"} 2.99 [2.77, 3.48] @400 vs 3.68",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)"
    },
    {
     "id": "rendPlay",
@@ -2807,10 +2867,16 @@
    {
     "id": "absoluteZero",
     "scale": "half",
-    "value": 1,
-    "measuredS": 20.93,
-    "measuredConf": "low",
-    "measuredSE": 3.86
+    "value": 9.04,
+    "measuredS": 9.04,
+    "measuredConf": "high",
+    "measuredSE": 0.59,
+    "priceWas": {
+     "value": 1,
+     "scale": "half"
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): absoluteZero 9.04 [8.03, 10.34] @400 vs 1",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)"
    },
    {
     "id": "acidBolt",
@@ -4829,11 +4895,11 @@
    {
     "id": "greaterPoison",
     "scale": "n",
-    "value": 4.37,
-    "pow": 0.378,
+    "value": 3.69,
+    "pow": 0.457,
     "note": "2026-10-23 (package EN4, owner 22:23 #7; how it ticks: call EN4-2): its landed swing turns the target's Poison into Greater Poison (1 a stack each round, never wears off; owner 23:45) and adds N. 4-round logic beside Poison 2: Poison 2 alone ticks 2+3+4 = 9 in 4 rounds, with Greater Poison 1 the same unit's ticks are 3+5+7 = 15, about 6 more damage = 3 stat points if the target lives all 4 rounds, about 2 at a usual 2/3; alone (no Poison) 1+2+3 = 6, about 2. Priced 2.5. tools/skill_test_robust.js (enabler Poison 2) is censored at the floor (the enabler deck loses nearly every game), so the logic price stands: docs/balance/en4-skill-test-2026-10-23.md.",
     "prevValue": 2.5,
-    "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
     "measuredS": 3.69,
     "measuredConf": "high",
     "measuredSE": 0.32,
@@ -4851,7 +4917,13 @@
     "bal32Was": {
      "scale": "half",
      "value": 3.69
-    }
+    },
+    "priceWas": {
+     "value": 4.37,
+     "scale": "n",
+     "pow": 0.378
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): greaterPoison=1 3.69 [3.39, 4.65] @200 vs 4.37; greaterPoison=2 5.06 [4.48, 5.46] @400 vs 5.68; v x N^pow through 2 N"
    },
    {
     "id": "shoreUp",
@@ -7550,10 +7622,10 @@
    {
     "id": "scavenge",
     "scale": "n",
-    "value": 2.99,
-    "pow": 0.227,
+    "value": 2.84,
+    "pow": 0.054,
     "note": "2026-10-24 (package EN8, owner 22:28 #2, LUM-1; 4-round rule, not measured): Scavenge N is now LUM-1's plain rule: when another of your units dies, +N Lumber (was SK2's Scavenge N, M points). About 2 of your units die in a unit's 4 rounds x 0.75: 1.5 a point. Was 0.75 (SK2 estimate).",
-    "measuredS": 2.27,
+    "measuredS": 2.84,
     "measuredConf": "high",
     "measuredHow": "2026-10-31 (SKILL2): node tools/skill2_measure_2026_10_31.js run (tools/skill_canon_2026_10_31.js measure, global context, the canon's six vanilla carriers, 6 copies, Level 1): scavenge=1 2.27 [1.77, 2.65] (200 fights, 1 in-play card; price before 3.56); docs/balance/skill2-measures-2026-10-31.json",
     "recost1Was": {
@@ -7562,8 +7634,8 @@
      "measuredHow": "estimate EN8 (4-round rule)"
     },
     "prevValue": 1.5,
-    "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
-    "measuredSE": 0.22,
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
+    "measuredSE": 0.24,
     "skill2Was": {
      "scale": "n",
      "value": 3.28,
@@ -7577,7 +7649,13 @@
     "bal29Was": {
      "scale": "n",
      "value": 2.27
-    }
+    },
+    "priceWas": {
+     "value": 2.99,
+     "scale": "n",
+     "pow": 0.227
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): scavenge=1 2.84 [2.31, 3.26] @200 vs 2.99; scavenge=2 2.95 [2.69, 3.4] @400 vs 3.5; v x N^pow through 2 N"
    },
    {
     "id": "scavengeEvery",
@@ -8615,12 +8693,12 @@
    },
    {
     "id": "tsunami",
-    "scale": "half",
-    "value": 5.99,
-    "measuredS": 5.99,
+    "scale": "n",
+    "value": 10.76,
+    "measuredS": 10.76,
     "measuredConf": "high",
     "measuredOff": ">",
-    "measuredSE": 0.32,
+    "measuredSE": 0.69,
     "measuredHow": "2026-10-31 (SKILL2): node tools/skill2_measure_2026_10_31.js run (tools/skill_canon_2026_10_31.js measure, global context, the canon's six vanilla carriers, 6 copies, Level 1): tsunami=2 8.35 [7.69, 10.18] (200 fights, 1 in-play card; price before 8.04); docs/balance/skill2-measures-2026-10-31.json",
     "recost1Was": {
      "measuredS": 60.96,
@@ -8629,7 +8707,7 @@
      "measuredHow": "2026-10-19 (package DC): damage-equivalent in a mixed deck: 5 copies among 20 vanilla, inverted on 5 copies of On Spawn: Damage D (D 0-48) vs SW's calibrated mix, 800 games a point; S = D × the damage action's measuredS per point (low confidence: the bridge puts this scale at 0.15-2.6x SW's); beyond the ladder on every baseline: more than Damage 48 (a kill a play), so only a bound"
     },
     "prevValue": 15,
-    "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
     "skill2Was": {
      "scale": "half",
      "value": 3.48,
@@ -8643,7 +8721,13 @@
      "value": 4.17,
      "scale": "half"
     },
-    "price6": "2026-12-15 (package PRICE6, the stale-measure pass: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json): tsunami=2 11.97 [11.13, 12.93] @1000 vs 12.82; the 1,000-fight re-read (above the base 4.17: a raise, so the conditional rule does not hold it) (first read: tsunami=2 12.82 [10.61, 15.47] @200 vs 8.34)"
+    "price6": "2026-12-15 (package PRICE6, the stale-measure pass: pipeline, global context, bramble 15, docs/balance/pipeline/measures.json): tsunami=2 11.97 [11.13, 12.93] @1000 vs 12.82; the 1,000-fight re-read (above the base 4.17: a raise, so the conditional rule does not hold it) (first read: tsunami=2 12.82 [10.61, 15.47] @200 vs 8.34)",
+    "priceWas": {
+     "value": 5.99,
+     "scale": "half"
+    },
+    "pow": 0.154,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): tsunami=2 11.97 [11.13, 12.93] @1000 vs 11.98; tsunami=1 10.76 [9.58, 12.27] @400 vs 5.99; v x N^pow through 2 N"
    },
    {
     "id": "twin",
@@ -9333,7 +9417,7 @@
    {
     "id": "bola",
     "scale": "fixed",
-    "value": 2,
+    "value": 3.26,
     "plus": "arrow",
     "bal10": "2026-11-02 (BAL10): the pipeline price step wrote the whole measured worth of Bola 1 (5.58 on the Net Thrower, Arrow shot included) into value, but value is only the Pin (plus: arrow adds the shot), so it counted the shot twice and pushed the Net Thrower to 1.16 of its budget; kept at the logic price 2 (5.58 - Arrow 1 4.43 = 1.15 would be the measured Pin, within noise of 2 at 200 fights)",
     "note": "2026-10-30 (package ENG14, owner X26: \"Bola! Works like arrow, but pins targets down somehow... maybe they can't move and attack? but can use skills?\"): priced by logic, not measured. Bola N = Arrow N's price for the shot (plus: arrow, scale half value 3: 3 x (1 + floor(N/2))) + the Pin, a fixed 2. The Pin by the 4-round rule (bramblewood-budget.js SHOCK's bolt constants): 4 rounds x 0.9 landed x 0.5 (a unit that broke free can't be pinned the round after, so at most every other swing) = 1.8 lost swings, x a mean enemy swing of about 2 damage x 0.67 (a point of damage at units) x 0.8 (the round still to come) = 1.93, rounded to 2. Bola 1 = 5, Bola 2 = 8. On no card yet; a bench measure (tools/bench/bench.js skill bola) can replace it once a card carries it.",
@@ -9341,11 +9425,16 @@
      "scale": "fixed",
      "value": 2
     },
-    "measuredS": 5.58,
+    "measuredS": 3.26,
     "measuredConf": "high",
-    "measuredSE": 0.33,
-    "appliedAt": "2026-10-31 (package SKILL2, decision BUDGET2-1: re-measured against the re-canonised anchors, in 3A + H stat points)",
-    "measuredHow": "2026-10-31 (SKILL2): node tools/skill2_measure_2026_10_31.js run (tools/skill_canon_2026_10_31.js measure, global context, the canon's six vanilla carriers, 6 copies, Level 1): bola=1 5.58 [5.13, 6.42] (200 fights, 1 in-play card; price before 6.02); docs/balance/skill2-measures-2026-10-31.json"
+    "measuredSE": 0.49,
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
+    "measuredHow": "2026-10-31 (SKILL2): node tools/skill2_measure_2026_10_31.js run (tools/skill_canon_2026_10_31.js measure, global context, the canon's six vanilla carriers, 6 copies, Level 1): bola=1 5.58 [5.13, 6.42] (200 fights, 1 in-play card; price before 6.02); docs/balance/skill2-measures-2026-10-31.json",
+    "priceWas": {
+     "value": 2,
+     "scale": "fixed"
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): bola=1 6.26 [5.43, 7.34] @200 vs 4.89; bola=2 8.49 [7.6, 9.38] @400 vs 7.34"
    },
    {
     "id": "anadromous",
@@ -9601,7 +9690,7 @@
     "label": "Ice Dart",
     "kindOf": "dart.type=ice",
     "scale": "n",
-    "value": 2.11,
+    "value": 2.55,
     "theoretical": false,
     "ownerSet": false,
     "sknew1": "2026-12-12 (package SKNEW1) (decision SKMAP1-1 a): Ice Dart N: when played, one shot: Frozen N rounds; estimate (4-round rule), to be measured by the pipeline",
@@ -9609,11 +9698,16 @@
      "scale": "n",
      "value": 3
     },
-    "measuredS": 2.11,
+    "measuredS": 2.55,
     "measuredConf": "high",
-    "measuredSE": 0.21,
+    "measuredSE": 0.34,
     "measuredHow": "2026-12-12 (SKNEW1): tools/pipeline/run.sh measure --skills iceDart=2 --fights 200,400 (ad hoc item; the canon's vanilla carriers, bramble 15, global context): worth 4.2231 [3.5879, 5.2544] at 200 fights; value = worth / N",
-    "appliedAt": "2026-12-12 (package SKNEW1, owner 2026-12-06 11:43: measured skill prices apply without asking)"
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
+    "priceWas": {
+     "value": 2.11,
+     "scale": "n"
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): iceDart=1 2.76 [2.15, 3.5] @400 vs 2.11; iceDart=2 4.22 [3.59, 5.25] @200 vs 4.22; dart={\"v\":2,\"type\":\"ice\"} 5.48 [4.88, 6] @400 vs 4.22"
    },
    {
     "id": "fireDart",
@@ -9639,7 +9733,7 @@
     "label": "Serrated Dart",
     "kindOf": "dart.type=serrated",
     "scale": "n",
-    "value": 1.44,
+    "value": 1.75,
     "theoretical": false,
     "ownerSet": false,
     "sknew1": "2026-12-12 (package SKNEW1) (decision SKMAP1-1 a): Serrated Dart N: when played, one shot: N Bleed; estimate (4-round rule), to be measured by the pipeline",
@@ -9647,11 +9741,16 @@
      "scale": "n",
      "value": 0.9
     },
-    "measuredS": 1.44,
+    "measuredS": 1.75,
     "measuredConf": "high",
-    "measuredSE": 0.15,
+    "measuredSE": 0.44,
     "measuredHow": "2026-12-12 (SKNEW1): tools/pipeline/run.sh measure --skills serratedDart=3 --fights 200,400 (ad hoc item; the canon's vanilla carriers, bramble 15, global context): worth 4.3316 [3.7853, 5.5173] at 200 fights; value = worth / N",
-    "appliedAt": "2026-12-12 (package SKNEW1, owner 2026-12-06 11:43: measured skill prices apply without asking)"
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
+    "priceWas": {
+     "value": 1.44,
+     "scale": "n"
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): serratedDart=3 4.33 [3.79, 5.52] @200 vs 4.32; dart={\"v\":3,\"type\":\"serrated\"} 5.72 [5.07, 6.42] @400 vs 4.32"
    },
    {
     "id": "blast",
@@ -9676,7 +9775,7 @@
     "label": "Fire Blast",
     "kindOf": "blast.type=fire",
     "scale": "n",
-    "value": 4.42,
+    "value": 4.86,
     "theoretical": false,
     "ownerSet": false,
     "sknew1": "2026-12-12 (package SKNEW1) (decision SKMAP1-1 a): Fire Blast N: as Ice Blast, Fire Bolts; estimate (4-round rule), to be measured by the pipeline",
@@ -9684,11 +9783,16 @@
      "scale": "n",
      "value": 4.5
     },
-    "measuredS": 4.42,
+    "measuredS": 4.86,
     "measuredConf": "high",
     "measuredSE": 0.45,
     "measuredHow": "2026-12-12 (SKNEW1): tools/pipeline/run.sh measure --skills fireBlast=1 --fights 200,400 (ad hoc item; the canon's vanilla carriers, bramble 15, global context): worth 4.4183 [3.9571, 5.73] at 200 fights; value = worth / N",
-    "appliedAt": "2026-12-12 (package SKNEW1, owner 2026-12-06 11:43: measured skill prices apply without asking)"
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
+    "priceWas": {
+     "value": 4.42,
+     "scale": "n"
+    },
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): fireBlast=1 4.42 [3.96, 5.73] @200 vs 4.42; blast={\"v\":1,\"type\":\"fire\"} 5.08 [4.48, 5.5] @400 vs 4.42"
    },
    {
     "id": "waterBlast",
@@ -9887,7 +9991,7 @@
     "label": "Sweep",
     "kindOf": "sweep.form=wide",
     "scale": "n",
-    "value": 3.59,
+    "value": 4.12,
     "theoretical": false,
     "ownerSet": false,
     "sknew2": "2026-12-13 (package SKNEW2) (decision SKMAP2-1 a): Sweep N (Cleave {form: wide}): its swing also deals N to every other enemy in the target's row; estimate (4-round rule), to be measured by the pipeline",
@@ -9895,27 +9999,41 @@
      "scale": "n",
      "value": 3
     },
-    "measuredS": 3.59,
-    "measuredConf": "low",
+    "measuredS": 4.12,
+    "measuredConf": "high",
     "measuredSE": 0.44,
     "measuredHow": "2026-12-13 (SKNEW2): tools/pipeline/run.sh measure --skills sweepWide=1 (ad hoc item; the canon's vanilla carriers, bramble 15, global context): worth 3.5888 [2.8227, 4.5516] at 200 fights; value = worth / N (N 1)",
-    "appliedAt": "2026-12-13 (package SKNEW2, owner 2026-12-06 11:43: measured skill prices apply without asking)",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)",
     "sknew2Was": {
      "scale": "n",
      "value": 3
-    }
+    },
+    "priceWas": {
+     "value": 3.59,
+     "scale": "n"
+    },
+    "pow": 0.689,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): sweepWide=1 3.59 [2.82, 4.55] @200 vs 3.59; sweep={\"v\":1,\"form\":\"wide\"} 4.74 [3.87, 5.26] @400 vs 3.59; sweep={\"v\":2,\"form\":\"wide\"} 6.65 [6.08, 7.61] @400 vs 7.18; v x N^pow through 3 N"
    },
    {
     "id": "unearth",
     "label": "Unearth",
     "kindOf": "excavate.kind=raise",
     "scale": "n",
-    "value": 2.5,
-    "theoretical": true,
+    "value": 4.18,
+    "theoretical": false,
     "ownerSet": false,
     "sknew2": "2026-12-13 (package SKNEW2) (decision SKMAP2-1 a): MAPORDER1-E's Excavate N (N graveyard creatures back as Fossils), now Excavate {kind: raise}; the old row's price unchanged (2.5 a card, NEWCARDS3's estimate)",
     "pricedAt": "2026-12-01 (package MAPORDER1-E)",
-    "measuredWhy": "estimate, not measured (NEWCARDS3's estimate, until a bench)"
+    "measuredConf": "high",
+    "measuredSE": 0.51,
+    "priceWas": {
+     "value": 2.5,
+     "scale": "n"
+    },
+    "measuredS": 4.18,
+    "priced": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15): excavate={\"v\":2,\"kind\":\"raise\"} 8.36 [7.45, 9.46] @400 vs 5",
+    "appliedAt": "2026-12-24 (SKMEASURE2, tools/pipeline/price.js: docs/balance/pipeline/measures.json, bramble 15)"
    }
   ],
   "measured": "2026-10-19 (package SW, + package DC's scenarios): measuredS = the entry's value as measured by tools/skill_worth.js (docs/skill-worth-2026-10-19.md) or, where measuredHow says so, tools/skill_combo.js (docs/skill-combos-2026-10-19.md); value is unchanged, the owner applies it in the hub | 2026-10-21 (package BF6): the new and changed entries (Injured, Rally, War Banner, the spawns after the nearest-slot rule, SK3's actions and keywords, EQ's) measured in the halved world by tools/skill_worth.js --world=half; the rest keep their 10-19 measure (owner 15:22: simulate only what has no measured worth)",

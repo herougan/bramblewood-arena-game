@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f001c2c05", "es": "assets/lang/es.js?v=13cca0e9c1", "fr": "assets/lang/fr.js?v=5da48fe21a", "id": "assets/lang/id.js?v=e76dd53850", "it": "assets/lang/it.js?v=77bdbfc303", "ja": "assets/lang/ja.js?v=0fed400331", "ko": "assets/lang/ko.js?v=44dbe7328e", "pt": "assets/lang/pt.js?v=dd77787cf1", "ta": "assets/lang/ta.js?v=76cdcc2a91", "tl": "assets/lang/tl.js?v=9e3369f203", "zh-Hans": "assets/lang/zh-Hans.js?v=c8e783a60a", "zh-Hant": "assets/lang/zh-Hant.js?v=51efb87824"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=892fd98dbe", "es": "assets/lang/es.js?v=cb3827475c", "fr": "assets/lang/fr.js?v=b9022507be", "id": "assets/lang/id.js?v=9d28eb8b2d", "it": "assets/lang/it.js?v=9bf076e80e", "ja": "assets/lang/ja.js?v=3476b01404", "ko": "assets/lang/ko.js?v=ff8db82884", "pt": "assets/lang/pt.js?v=8a940541cc", "ta": "assets/lang/ta.js?v=fc7cfc5a00", "tl": "assets/lang/tl.js?v=3f90e86e98", "zh-Hans": "assets/lang/zh-Hans.js?v=d2b2970ded", "zh-Hant": "assets/lang/zh-Hant.js?v=ad0a44ddbf"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32539,7 +32539,6 @@ const TEXT =  {
   "ui.uiux1c-chip-claim": "{n} ready to claim",
   "ui.uiux1d-locked": "Mist hides the end of the trail.",
   "ui.uiux1d-ready": "{name} awaits.",
-  "ui.uiux1d-scroll": "Scroll for the trail",
   "ui.uiux1d-replay": "Replay",
   "ui.fk-beaverLumber-name": "Beaver Dams",
   "ui.fk-beaverLumber": "Beavers get 1 Lumber on spawn.",
@@ -32930,7 +32929,8 @@ const TEXT =  {
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
   "ui.nav5-ascend": "Ascend",
-  "ui.dopa2-look": "New look: {name}"
+  "ui.dopa2-look": "New look: {name}",
+  "ui.nav6-boss": "Boss unlocked"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

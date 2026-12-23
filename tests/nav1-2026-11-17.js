@@ -51,7 +51,7 @@ async function browser(){
       const t = `@${w}`;
       const r = await pg.evaluate(`(async()=>{ const wait = ms=> new Promise(r=> setTimeout(r, ms)); const skip = ()=>{ try{ BramblewoodPlaces.skip(); }catch(e){} }; const out = {};
         switchTab('home'); await wait(300);
-        out.tiles = [...document.querySelectorAll('#view-home [data-n5]')].map(e=> e.dataset.n5); /* 2026-12-23 (NAV5): layout A's Home is the main menu */ out.fight = !!document.getElementById('homeFightBtn') || !!document.querySelector('#view-home [data-hometab="play"]'); // 2026-12-18 (UIUX1-C)
+        out.tiles = [...document.querySelectorAll('#view-home [data-n5]')].map(e=> e.dataset.n5); /* 2026-12-23 (NAV5): layout A's Home is the main menu */ out.fight = !!document.getElementById('homeExploreBtn') /* 2026-12-24 (NAV6) */ || !!document.getElementById('homeFightBtn') || !!document.querySelector('#view-home [data-hometab="play"]'); // 2026-12-18 (UIUX1-C)
         // Camp -> Forge -> back to Camp
         homeGo('deck'); skip(); await wait(400);
         const camp = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc).filter(k=> k !== 'sim' /* the admin-only Simulator */); out.camp = camp; out.wp = wildpathsOpen();

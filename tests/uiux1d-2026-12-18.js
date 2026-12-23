@@ -9,7 +9,7 @@ const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell
 const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','low'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
 (async()=>{
   const tx = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
-  for(const k of ['locked', 'ready', 'scroll']){ ok(tx.includes(`"ui.uiux1d-${k}"`), 'key ' + k);
+  for(const k of ['locked', 'ready']){ /* 2026-12-24 (NAV6): the scroll hint and its key are gone */ ok(tx.includes(`"ui.uiux1d-${k}"`), 'key ' + k);
     const en = new RegExp(`"ui\\.uiux1d-${k}": "([^"]+)"`).exec(tx)[1];
     const bad = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].filter(c=> !JSON.parse(fs.readFileSync(path.join(ROOT, 'lang/' + c + '.json'), 'utf8'))[en]);
     ok(!bad.length, k + ' translated ' + bad); }
@@ -40,14 +40,14 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     const reopen = ()=> pg.evaluate(async ()=>{ document.querySelector('#conquestCanvas button.map-node[data-nodekey]:not(.done)').click(); await new Promise(r=> setTimeout(r, 400)); return !!document.querySelector('.bw-sheet'); });
     ok(await reopen(), `${w}: it opens again`); await pg.mouse.click(w / 2, 20); await pg.waitForTimeout(300); ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet'))), `${w}: the scrim closes it`);
     ok(await reopen(), `${w}: and again`); await pg.goBack().catch(()=>{}); await pg.waitForTimeout(400); ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet'))), `${w}: Back closes it`);
-    // unlocked boss: scrolled to the centre, the reveal runs once
+    // unlocked boss: centred over the trail (2026-12-24, NAV6: no scroll), the reveal runs once
     await go(true); await pg.waitForFunction('mapBossRevealRuns >= 1', null, {timeout: 40000}).catch(async()=>{ console.log('  busy:', await pg.evaluate(()=> JSON.stringify({s1l: s1lBusy(), story: storyWindowUp(), title: mapTitleHold(), pl2: !!window.__pl2MapReturnBusy, dlg: dialoguesPending.size, lvl: !!document.querySelector('.fxf-lvlh, .fxf-lvl')}))); }); await pg.waitForTimeout(1500);
-    const U = await pg.evaluate(()=>{ const bs = document.getElementById('mapBoss'), mn = document.getElementById('conquestMain'), r = bs.getBoundingClientRect(), mr = mn.getBoundingClientRect();
-      return {ready: bs.classList.contains('is-ready'), dy: Math.abs((r.top + r.height / 2) - (mr.top + mr.height / 2)), cls: bs.className, runs: mapBossRevealRuns, name: !!bs.querySelector('.mb-name'), ticks: bs.querySelectorAll('.mb-ticks li.on').length}; });
-    ok(U.ready && U.name, `${w}: the boss is lit with his name once the stops are cleared`); ok(U.dy < 60, `${w}: the boss is centred after the scroll (off by ${U.dy})`);
+    const U = await pg.evaluate(()=>{ const bs = document.getElementById('mapBoss'), r = bs.getBoundingClientRect(), cv = document.getElementById('conquestCanvas').getBoundingClientRect();
+      return {ready: bs.classList.contains('is-ready'), dx: Math.abs((r.left + r.width / 2) - (cv.left + cv.width / 2)), over: r.bottom <= cv.top + 2 && r.top >= 0, cls: bs.className, runs: mapBossRevealRuns, name: !!bs.querySelector('.mb-name'), ticks: document.querySelectorAll('#conquestCanvas .map-node-tick').length}; });
+    ok(U.ready && U.name, `${w}: the boss is lit with his name once the stops are cleared`); ok(U.dx <= 4 && U.over, `${w}: the boss is centred above the trail (off by ${U.dx})`);
     ok(U.runs === 1, `${w}: the reveal ran once (${U.runs})`); ok(U.cls.includes(calm ? 'reveal-fade' : 'reveal-mist'), `${w}: ${calm ? 'a fade under reduced motion' : 'the mist lifts'} (${U.cls})`);
     await go(true); ok((await pg.evaluate(()=> mapBossRevealRuns)) === 1, `${w}: a second visit does not replay it`);
-    ok(U.ticks >= 1, `${w}: cleared stops show as ticks under the boss`);
+    ok(U.ticks >= 1, `${w}: cleared stops carry ticks`);
     // never sticks after a reload
     await pg.evaluate(async ()=>{ document.querySelector('#conquestCanvas button.map-node[data-nodekey]').click(); await new Promise(r=> setTimeout(r, 400)); });
     await pg.reload(); await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
