@@ -1,0 +1,85 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T15:40:44.772Z",
+ "finished": "2026-12-23T15:42:55.526Z",
+ "durationSec": 130.8,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure2/ambush-recheck.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "235c4fca7",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "ambush=2",
+   "ambush=3",
+   "ambush=4"
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "measured": 3,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "ambush=2",
+   "field": "worth",
+   "old": "1.564",
+   "new": "1.1023 [0.466, 2.242] at 400 fights, price on carriers 0.72"
+  },
+  {
+   "id": "ambush=3",
+   "field": "worth",
+   "old": "2.4493",
+   "new": "2.61 [2.0087, 2.9285] at 400 fights, price on carriers 1.21"
+  },
+  {
+   "id": "ambush=4",
+   "field": "worth",
+   "old": "3.1379",
+   "new": "3.12 [2.9076, 3.8662] at 400 fights, price on carriers 1.74"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "ambush=2",
+   "why": "interval still wide at 400 fights (se 0.45); measure again with --fights 400,800"
+  },
+  {
+   "id": "ambush=3",
+   "why": "under-priced: worth 2.61 against 1.21 on the carriers"
+  },
+  {
+   "id": "ambush=4",
+   "why": "under-priced: worth 3.12 against 1.74 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 3
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2340.json"
+}
