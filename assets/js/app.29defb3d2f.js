@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6c8bb9939c13', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = '76953f4ebc8a', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16563,18 +16563,18 @@ function checkXpMilestones(){
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok');
 }
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen';
-let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0;
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .rr-ico, .qf-ribbon, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
 function dopaFree(kind){
-  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn() || [...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')) return false;
-  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length);
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
-  if(kind === 'rank') return up ? performance.now() - dopaResultsAt > 2200 : !document.body.classList.contains('bw-in-match');
-  return !up && !document.body.classList.contains('bw-in-match');
+  const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
+  return ok && ![...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
 }
-function dopaQueue(kind, play){ if(dopaQ.length < 6) dopaQ.push({kind, play}); dopaPump(); }
+function dopaQueue(kind, play){ if(kind === 'rank') dopaResultsAt = 0; const ok = dopaQ.length < 6; if(ok) dopaQ.push({kind, play}); dopaPump(); return ok; }
 function dopaPump(){
   clearTimeout(dopaQT); if(!dopaQ.length) return;
   const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
@@ -16583,6 +16583,7 @@ function dopaPump(){
 }
 function dopaRankNote(before, after){
   const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
+  if(m.dopaRank) return; m.dopaRank = 1;
   const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
   let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
   if(!isFinite(best)) best = a.tierIndex;
@@ -16606,7 +16607,9 @@ function dopaItemGot(ids, delay){
   const level = dopaFxLevel(), items = ids.filter(id=> ITEM_DEFS[id]).map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]}));
   const tap = dopaTap && performance.now() - dopaTap.t < 4000 ? {x: dopaTap.x, y: dopaTap.y} : null;
   setTimeout(()=>{ if(level === 'none'){ try{ showToast(TX('toast.field-kit', {v1: items.map(it=> it.icon + ' ' + it.name).join(', ')}), 'ok'); }catch(e){} return; }
-    dopaQueue('item', ()=> FX.V.itemGet(items, {at: tap, level})); }, delay);
+    if(dopaItems){ dopaItems.push(...items); return; }
+    dopaItems = items.slice();
+    if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
 }
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;

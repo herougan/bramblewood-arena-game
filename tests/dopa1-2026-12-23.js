@@ -112,6 +112,16 @@ const RUN = `window.__m = {
       ok(w.s3.join() === 'small,small,big', 'a tier\'s first reach: the big moment ' + w.s3);
       ok(w.s4.join() === 'small,small,big,small' && w.s5.length === 4 && w.s6.length === 4, `again: small; a drop or a sign-in's rating: none (${w.s4} | ${w.s5.length} | ${w.s6.length})`);
       ok(w.best === '3', 'the best tier is kept (' + w.best + ')'); }
+    // d2. 2026-12-23 (DOPA1 review): one rank-up per fight (a sign-in's cloud pull while its results are up plays none); "Claim all" makes one item moment
+    { const g = await pg.evaluate(async()=>{ const seen = []; const o = FX.V.rankUp; FX.V.rankUp = x=>{ seen.push(1); return Promise.resolve(); };
+        matchState = {over: true}; localStorage.setItem('bramblewood_arena_rating', '1560'); myRating = 1600; saveRatingLocal();
+        myRating = 1700; saveRatingLocal(); await new Promise(r=> setTimeout(r, 900)); FX.V.rankUp = o; matchState = null;
+        const calls = []; const oi = FX.V.itemGet; FX.V.itemGet = (l)=>{ calls.push(l.length); return Promise.resolve(); };
+        const ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov);
+        dopaItemGot(['firepot'], 0); dopaItemGot(['honeycake'], 0); dopaItemGot(['scoutmap'], 0); await new Promise(r=> setTimeout(r, 300)); ov.remove();
+        await new Promise(r=> setTimeout(r, 900)); FX.V.itemGet = oi; return {ranks: seen.length, calls}; });
+      ok(g.ranks === 1, 'a second rating save in the same fight plays no second rank-up (' + g.ranks + ')');
+      ok(g.calls.length === 1 && g.calls[0] === 3, 'three claims at once: one item moment (' + JSON.stringify(g.calls) + ')'); }
     // e. a rank-up at the end of a fight waits for the results to have shown for a moment; nothing plays over the pack opener
     { const r = await pg.evaluate(async()=>{ document.body.classList.add('bw-in-match'); const card = document.createElement('div'); card.className = 'winloss-card'; card.style.cssText = 'position:fixed; left:10px; top:10px; width:50px; height:50px';
         dopaQueue('rank', ()=> __m.small()); const at = []; for(let t = 0; t < 12; t++){ await new Promise(r=> setTimeout(r, 400)); at.push(FX.V.dopaState().open ? 1 : 0); if(t === 1) document.body.appendChild(card); }

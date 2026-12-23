@@ -25401,18 +25401,18 @@ function checkXpMilestones(){
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
 const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen'; // shown ones only (dopaFree)
-let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0;
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .rr-ico, .qf-ribbon, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): a claim's own reward rush and the boot loader / name prompt count too
+let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null; // dopaItems: the items of the one waiting item moment
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true}); // where a claim was tapped
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
-function dopaFree(kind){
-  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn() || [...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')) return false;
-  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length);
+function dopaFree(kind){ // 2026-12-23 (DOPA1 review): the cheap checks first, so a moment queued before a fight does not scan the page every 400 ms
+  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
-  if(kind === 'rank') return up ? performance.now() - dopaResultsAt > 2200 : !document.body.classList.contains('bw-in-match');
-  return !up && !document.body.classList.contains('bw-in-match');
+  const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
+  return ok && ![...document.querySelectorAll(DOPA_BUSY)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
 }
-function dopaQueue(kind, play){ if(dopaQ.length < 6) dopaQ.push({kind, play}); dopaPump(); }
+function dopaQueue(kind, play){ if(kind === 'rank') dopaResultsAt = 0; const ok = dopaQ.length < 6; if(ok) dopaQ.push({kind, play}); dopaPump(); return ok; } // rank: the results' 2.2 s counts from now, not from the last fight
 function dopaPump(){
   clearTimeout(dopaQT); if(!dopaQ.length) return;
   const i = dopaQ.findIndex(j=> dopaFree(j.kind)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
@@ -25422,6 +25422,7 @@ function dopaPump(){
 // a rating change (saveRatingLocal): a climb at the end of a fight, not a rating a sign-in brought
 function dopaRankNote(before, after){
   const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
+  if(m.dopaRank) return; m.dopaRank = 1; // 2026-12-23 (DOPA1 review): each fight saves its rating once; a later save (a sign-in's cloud pull) is not its climb
   const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
   let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
   if(!isFinite(best)) best = a.tierIndex;
@@ -25447,7 +25448,9 @@ function dopaItemGot(ids, delay){
   const level = dopaFxLevel(), items = ids.filter(id=> ITEM_DEFS[id]).map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]}));
   const tap = dopaTap && performance.now() - dopaTap.t < 4000 ? {x: dopaTap.x, y: dopaTap.y} : null;
   setTimeout(()=>{ if(level === 'none'){ try{ showToast(TX('toast.field-kit', {v1: items.map(it=> it.icon + ' ' + it.name).join(', ')}), 'ok'); }catch(e){} return; }
-    dopaQueue('item', ()=> FX.V.itemGet(items, {at: tap, level})); }, delay);
+    if(dopaItems){ dopaItems.push(...items); return; } // 2026-12-23 (DOPA1 review): "Claim all" joins the item moment already waiting (itemGet shows up to 3)
+    dopaItems = items.slice();
+    if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
 }
 // DOPA1:END
 function levelBadgeHTML(L){ const own = !L;
