@@ -103,7 +103,7 @@ L.clip('mimic-slots', {n:4, chest:'Mimic', roll:'3-reel slot machine', win:'Coin
     if(t >= T_JACK){ const k = t - T_JACK; L.flash('#fff6c8', .5 * (1 - k / .25));
       L.text('JACKPOT!', FX, 86, {size:84, color:'#ffd04a', scale:lerp(2, 1, E.back(clamp(k * 3.5), 2.6)) * (1 + .04 * Math.sin(t * 10)), alpha:clamp(k * 6), rot:-.04, shine:true}); }
     coins.forEach(k=>{ const a = t - k.t0; if(a < 0) return; const p = coinAt(k, a); if(!p) return; L.drawCoin(p[0], p[1], k.px * 1.4, k.ph + a * k.spin, p[2]); });
-    if(t >= T_SPEW){ const k = seg(t, T_SPEW + .3, 9.6), n = Math.round(750 * E.out3(k));
+    if(t >= T_SPEW){ const k = seg(t, T_SPEW + .25, 9.6), n = Math.round(750 * E.out3(k));
       const bx = 222, by = 560, pop = E.back(seg(t, T_SPEW + .25, T_SPEW + .55), 2);
       ctx.save(); ctx.globalAlpha = clamp(pop); ctx.fillStyle = 'rgba(16,9,4,.85)'; L.rr(ctx, bx - 175, by - 40, 350, 80, 18); ctx.fill(); ctx.strokeStyle = '#ffd04a'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
       ctx.drawImage(L.e('coin'), bx - 160, by - 31, 62, 62); L.text('+' + n + ' Gold', bx + 30, by, {size:48, color:'#fff0a0', alpha:clamp(pop), scale:pop * (1 + .08 * (k < 1 ? Math.abs(Math.sin(t * 30)) : 0))}); }

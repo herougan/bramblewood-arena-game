@@ -8,10 +8,10 @@ let bg;
 // a flame: rising pixel squares, white at the root, then gold, orange, red; blue-hot when hot = 1
 function flame(x, y, size, t, seed, hot = 0, alpha = 1){
   const cols = hot > .5 ? ['#e8f8ff', '#9fdcff', '#4f9cff', '#2a4fd0'] : ['#fff0b0', '#ffc23a', '#ff7a1a', '#d8361a'];
-  L.field({seed, n:Math.round(14 + size / 2.5), per:[.42, .75], x:x - size * .3, w:size * .6}, t, (fx, k, i, r1)=>{
-    const yy = y - k * size * (1.05 + r1 * .55), xx = fx + (x - fx) * Math.min(1, k * 1.3) * .9 + Math.sin(t * 9 + i) * size * .05, z = size * (.2 - .15 * k) * (.7 + r1 * .5);
-    ctx.globalAlpha = alpha * clamp((1 - k) * 1.8); ctx.fillStyle = cols[k < .18 ? 0 : k < .42 ? 1 : k < .7 ? 2 : 3]; ctx.fillRect(Math.round(xx - z / 2), Math.round(yy - z / 2), z, z); ctx.globalAlpha = 1; });
-  L.glow(x, y - size * .4, size * 1.2, hot > .5 ? '#60b4ff' : '#ff8a2a', .45 * alpha, .15);
+  L.glow(x, y - size * .4, size * 1.1, hot > .5 ? '#60b4ff' : '#ff8a2a', .4 * alpha, 0);
+  L.field({seed, n:Math.round(14 + size / 2.5), per:[.42, .75], x:x - size * .24, w:size * .48}, t, (fx, k, i, r1)=>{
+    const yy = y - k * size * (1.05 + r1 * .55), xx = fx + (x - fx) * Math.min(1, k * 1.3) * .9 + Math.sin(t * 9 + i) * size * .05, core = k < .1, z = size * (.17 - .12 * k) * (.7 + r1 * .5) * (core ? .7 : 1);
+    ctx.globalAlpha = alpha * clamp((1 - k) * 1.8); ctx.fillStyle = cols[core ? 0 : k < .4 ? 1 : k < .7 ? 2 : 3]; ctx.fillRect(Math.round(xx - z / 2), Math.round(yy - z / 2), z, z); ctx.globalAlpha = 1; });
 }
 L.clip('streak', {n:'D3', chest:'Dopamine', roll:'Streak flame', win:'Where: results screen and map', dur:7.0, key:[1.5, 2.9, 3.7, 4.6, 6.2],
   init(){ bg = L.bg('art/battlefields/mf.png', {y:.5, dark:.5}); },

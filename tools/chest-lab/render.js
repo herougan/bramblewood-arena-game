@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 2026-12-24 (package CHESTVID1, owner 12-24 02:35: chest-opening videos to review): films the chest lab's clips. Each clip is draw(t), so this
 // steps its clock at 30 fps, takes a JPEG of the canvas per frame (canvas.toDataURL), renders the clip's cues to a WAV in the page (the SoundKit's
-// maths) and encodes once: H.264 high, yuv420p (BT.709, limited range), 1280x720, 30 fps, AAC 48 kHz. Writes OUT/<n>-<id>.mp4 (not committed).
+// maths) and encodes once: H.264 high, CRF 19 capped at 5 Mb/s (every clip under 8 MB; the cap also keeps the box's ffmpeg launcher from swapping in its
+// veryfast preset), yuv420p (BT.709, limited range), 1280x720, 30 fps, AAC 48 kHz. Writes OUT/<n>-<id>.mp4 (not committed).
 //   bash tools/pipeline/locked.sh --class ui node tools/chest-lab/render.js                       # every clip
 //   ... node tools/chest-lab/render.js --clip iron-reel,gilded-grid --out DIR
 //   ... node tools/chest-lab/render.js --clip iron-reel --stills 1.5,4,8.2      # JPEG stills only (key = the clip's key times), to look at
@@ -67,7 +68,7 @@ const args = (()=>{ const a = process.argv.slice(2), o = {out: '/home/claude/out
     const mp4 = path.join(out, tag + '.mp4');
     // JPEG frames are full-range BT.601: zscale converts to BT.709 limited (a plain scale darkens them)
     execFileSync(FFMPEG, ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(fdir, '%05d.jpg'), ...audio,
-      '-vf', 'zscale=min=170m:rin=full:m=709:r=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-profile:v', 'high', '-level', '4.1',
+      '-vf', 'zscale=min=170m:rin=full:m=709:r=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '5000k', '-bufsize', '10000k', '-profile:v', 'high', '-level', '4.1',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', String(FPS),
       ...(audio.length ? ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : ['-an']),
       '-t', meta.dur.toFixed(3), '-movflags', '+faststart', '-threads', '2', mp4]);

@@ -73,8 +73,8 @@ L.clip('tide-gacha', {n:11, chest:'Coral chest', roll:'Gacha capsule', win:'Rari
       if(t >= T_CRACK){ const kk = t - T_CRACK; L.rays(x, y - 20, 700 * clamp(kk * 3), gold, .6 * (1 - seg(t, T_LIFT, T_LIFT + 1)), t * .4, 14); L.flash('#fff6c8', .55 * (1 - kk / .3)); } }
     // the rarity tide: the edges glow, then gold floods in from them and settles into a pulsing frame
     if(t >= T_CRACK - .4){ const pre = seg(t, T_CRACK - .4, T_CRACK), flood = E.out3(seg(t, T_CRACK, T_CRACK + .7)), back = E.inOut(seg(t, T_CRACK + .7, T_CRACK + 1.6));
-      L.edgeGlow(gold, .45 * pre * (1 - flood) + .5 * flood * (1 - back) + .2 * back, 90 + 380 * flood * (1 - back));
-      if(flood > 0){ ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .32 * flood * (1 - back) + .12 * back; ctx.fillStyle = gold; ctx.fillRect(0, 0, W, H); ctx.restore();
+      L.edgeGlow(gold, .45 * pre * (1 - flood) + .42 * flood * (1 - back) + .2 * back, 90 + 320 * flood * (1 - back));
+      if(flood > 0){ ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .22 * flood * (1 - back) + .1 * back; ctx.fillStyle = gold; ctx.fillRect(0, 0, W, H); ctx.restore();
         for(let i = 0; i < 3; i++){ const p = seg(t, T_CRACK + i * .18, T_CRACK + .9 + i * .18); if(p <= 0 || p >= 1) continue; const ins = lerp(0, 330, E.out2(p));
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .55 * (1 - p); ctx.strokeStyle = gold; ctx.lineWidth = 18 * (1 - p) + 4; L.rr(ctx, ins, ins * .56, W - ins * 2, H - ins * 1.12, 60); ctx.stroke(); ctx.restore(); }
         if(back >= 1) L.edgeGlow(gold, .08 + .07 * Math.sin(t * 4), 100); } }

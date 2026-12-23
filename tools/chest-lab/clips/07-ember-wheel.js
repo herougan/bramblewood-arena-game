@@ -54,7 +54,7 @@ L.clip('ember-wheel', {n:7, chest:'Ember chest', roll:'Wheel', win:'Fireworks', 
     shells.forEach(([t0, x, hy, cols, sz, seed])=>{ const a = t - t0; if(a < 0) return;
       if(a < .55){ const k = E.out2(a / .55), y = lerp(CHY - 160, hy, k), xx = lerp(CHX, x, k); ctx.fillStyle = '#fff6c8'; ctx.fillRect(xx - 3, y - 3, 6, 6);
         for(let j = 1; j < 10; j++){ const kk = E.out2(Math.max(0, a - j * .025) / .55); ctx.globalAlpha = (1 - j / 10) * .8; ctx.fillStyle = '#ffb347'; ctx.fillRect(lerp(CHX, x, kk) - 2, lerp(CHY - 160, hy, kk) - 2, 4, 4); } ctx.globalAlpha = 1; return; }
-      const b = a - .55; if(b < .08) L.glow(x, hy, 90 * sz, '#ffffff', .8 * (1 - b / .08), .2);
+      const b = a - .55; if(b < .08) L.glow(x, hy, 70 * sz, '#ffffff', .6 * (1 - b / .08), .15);
       L.burst({seed, n:90, t0:t0 + .55, x, y:hy, spd:[330 * sz, 420 * sz], life:[1.3, 1.9], drag:1.6, g:180}, t, (px, py, k, i, r1, r2, r3, age)=>{
         const vx = Math.cos(i / 90 * Math.PI * 2) * 400 * sz * (.85 + r1 * .3), vy = Math.sin(i / 90 * Math.PI * 2) * 400 * sz * (.85 + r1 * .3), q = L.ballistic(x, hy, vx, vy, 180, 1.6, Math.max(0, age - .08)), p2 = L.ballistic(x, hy, vx, vy, 180, 1.6, age);
         const col = cols[i % cols.length], al = k < .7 ? 1 : 1 - (k - .7) / .3, tw = k > .55 ? (Math.sin(age * 40 + i) > 0 ? 1 : .3) : 1;
