@@ -43,16 +43,18 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       // ---- destinations: a visible control on Home (tiles and notes) or in the frame
       await go(pg, "switchTab('home')");
       const home = {};
-      for(const [k, sel] of Object.entries({play: '#homeFightBtn', arena: '#homeArenaBtn', raid: '#homeRaidBtn', camp: '[data-hometab="deck"]', shop: '[data-hometab="shop"]', codex: '[data-hometab="codex"]'})){ // 2026-12-18 (UIUX1-C): Play is the sheet's Fight; Profile and Achievements are in the More sheet
+      const at = (n5, old)=> L === 'A' ? `[data-n5="${n5}"]` : old; // 2026-12-23 (NAV5): layout A's Home is the main menu
+      for(const [k, sel] of Object.entries({play: '#homeFightBtn', arena: at('arena', '#homeArenaBtn'), raid: at('dungeons', '#homeRaidBtn'), camp: at('camp', '[data-hometab="deck"]'), shop: at('shop', '[data-hometab="shop"]'), codex: at('codex', '[data-hometab="codex"]')})){ // 2026-12-18 (UIUX1-C): Play is the sheet's Fight; Profile and Achievements are in the More sheet
         // a tile below the fold is still reachable by scrolling: only its existence and display are asked
         home[k] = await pg.evaluate(`(()=>{ const e = document.querySelector(${JSON.stringify(sel)}); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 4; })()`); }
       ok(Object.values(home).every(Boolean), tag + 'Home reaches Fight, Arena, Raid, Camp, Shop, Codex ' + JSON.stringify(home));
       ok(await pg.evaluate(vis('#settingsBtn')) || L === 'A', tag + 'Settings button in the bar');
       if(L === 'A'){
+        await go(pg, "switchTab('codex')"); // 2026-12-23 (NAV5): the main menu has no nav bar; the tabs are checked on a page
         for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
         const h = await pg.evaluate(()=> { const r = document.getElementById('nav3Tabs').getBoundingClientRect(); return Math.round(innerHeight - r.top); });
         ok(h >= 50 && h <= 100, tag + 'tab bar 50 px plus the safe area (' + h + ')'); // 2026-12-23 (ACHV2, owner: "very slightly smaller"): was 56
-        const st = await pg.evaluate(()=> Math.round(document.querySelector('.topbar').getBoundingClientRect().height)); ok(st >= 40 && st <= 42, tag + 'strip about 40 px on Home (' + st + ')');
+        ok(await pg.evaluate(()=> getComputedStyle(document.querySelector('.topbar-wrap')).backgroundColor) === 'rgba(0, 0, 0, 0)', tag + 'no top bar strip (NAV5)');
         // the avatar menu: Profile, Wardrobe, Settings
         await pg.click('#nav3Avatar'); const mi = await pg.evaluate(()=> [...document.querySelectorAll('#nav3Menu [data-i]')].map(x=> x.textContent.trim()));
         ok(mi.length >= 3, tag + 'avatar menu has Profile, Wardrobe, Settings (' + mi.join('|') + ')');

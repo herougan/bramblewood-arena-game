@@ -30,6 +30,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
     for(const [w, rail] of [[768, 92], [1024, 92], [1366, 224]]){
       const pg = await open(w);
       ok(await pg.evaluate(()=> document.documentElement.dataset.layout) === 'A', `${w}: A is the default`);
+      await pg.evaluate(()=> switchTab('codex')); await pg.waitForTimeout(600); // 2026-12-23 (NAV5): the main menu has no nav bar; it is checked on a page
       const r = await pg.evaluate(()=>{ const t = document.getElementById('nav3Tabs').getBoundingClientRect(); return {w: Math.round(t.width), left: Math.round(t.left), sw: document.documentElement.scrollWidth, iw: innerWidth}; });
       ok(r.w === rail && r.left === 0 && r.sw <= r.iw, `${w}: rail ${rail} px (${JSON.stringify(r)})`);
       for(const k of ['home', 'road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', 'settings']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), `${w}: rail has ${k}`);
@@ -39,13 +40,13 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       await pg.close();
     }
     { // the rail's Settings opens by mouse and by keyboard, and Esc gives focus back to it
-      const rp = await open(1366); const open2 = ()=> rp.evaluate(()=> { const p = document.getElementById('settingsPanel'); return !!p && !p.hidden; });
+      const rp = await open(1366); await rp.evaluate(()=> switchTab('codex')); await rp.waitForTimeout(600); const open2 = ()=> rp.evaluate(()=> { const p = document.getElementById('settingsPanel'); return !!p && !p.hidden; });
       await rp.click('#nav3Tabs [data-n3="settings"]'); await rp.waitForTimeout(500); ok(await open2(), 'rail Settings opens by mouse');
       await rp.keyboard.press('Escape'); await rp.waitForTimeout(400); ok(!(await open2()), 'Esc closes Settings');
       ok(await rp.evaluate(()=> document.activeElement && document.activeElement.dataset.n3 === 'settings'), 'focus is back on the rail Settings button');
       await rp.keyboard.press('Enter'); await rp.waitForTimeout(500); ok(await open2(), 'rail Settings opens by keyboard (Enter)');
       await rp.keyboard.press('Escape'); await rp.close(); }
-    const pg = await open(390);
+    const pg = await open(390); await pg.evaluate(()=> switchTab('codex')); await pg.waitForTimeout(600);
     for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), 'phone bar has ' + k);
     for(const k of ['codex', 'arena', 'dungeons', 'profile', 'settings']) ok(!(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`))), 'phone bar leaves out ' + k);
     // ---- More sheet: opens, holds the five places, traps focus, closes four ways
@@ -85,7 +86,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
     await pg.reload(); await pg.waitForFunction(()=> typeof bwSheet === 'function', null, {timeout: 120000}); await pg.waitForTimeout(800);
     ok(!(await sheetOpen(pg)) && (await inertCount(pg)) === 0, 'after a reload nothing is open or inert');
     // ---- dock and toasts above the bar (phone)
-    await pg.evaluate(()=>{ switchTab('home'); showToast('hello there'); const d = document.querySelector('.dialogue-dock'); if(d){ d.classList.add('has-lines'); } }); await pg.waitForTimeout(500);
+    await pg.evaluate(()=>{ switchTab('codex'); /* 2026-12-23 (NAV5): the main menu has no bar */ showToast('hello there'); const d = document.querySelector('.dialogue-dock'); if(d){ d.classList.add('has-lines'); } }); await pg.waitForTimeout(500);
     const pos = await pg.evaluate(()=>{ const bar = document.getElementById('nav3Tabs').getBoundingClientRect().top, t = document.querySelector('.toast-host .toast'), d = document.querySelector('.dialogue-dock'); return {bar, toast: t ? t.getBoundingClientRect().bottom : null, dock: d ? d.getBoundingClientRect().bottom : null}; });
     ok(pos.toast !== null && pos.toast <= pos.bar + 1, 'toasts sit above the bar (' + JSON.stringify(pos) + ')');
     ok(pos.dock === null || pos.dock <= pos.bar + 1, 'the dialogue dock sits above the bar (' + JSON.stringify(pos) + ')');

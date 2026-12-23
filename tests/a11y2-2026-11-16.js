@@ -76,7 +76,7 @@ async function browser(){
         ok(!anim.includes('splashBob'), 'reduced motion: the chestnut bob is not running (' + anim + ')');
       }
       // Escape closes the settings panel and gives focus back
-      await pg.evaluate("switchTab('home')"); await pg.waitForTimeout(800);
+      await pg.evaluate(L === 'A' ? "switchTab('codex')" : "switchTab('home')"); await pg.waitForTimeout(800); // 2026-12-23 (NAV5): layout A's main menu has no rail
       if(L === 'A') await pg.click('#nav3Tabs [data-n3="settings"]'); else await pg.evaluate("(()=>{ const b = document.querySelector('[id^=settingsBtn]'); b.focus(); b.click(); })()"); await pg.waitForTimeout(900);
       ok(await pg.evaluate("(()=>{ const p = document.getElementById('settingsPanel'); return !!p && !p.hidden && p.contains(document.activeElement) && p.getAttribute('role') === 'dialog'; })()"), `${tag}: settings opens as a dialog with focus inside`);
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(700);

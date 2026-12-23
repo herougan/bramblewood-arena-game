@@ -51,7 +51,7 @@ async function browser(){
       const t = `@${w}`;
       const r = await pg.evaluate(`(async()=>{ const wait = ms=> new Promise(r=> setTimeout(r, ms)); const skip = ()=>{ try{ BramblewoodPlaces.skip(); }catch(e){} }; const out = {};
         switchTab('home'); await wait(300);
-        out.tiles = [...document.querySelectorAll('#view-home .hv2-place')].map(e=> e.dataset.hometab || e.id); out.fight = !!document.getElementById('homeFightBtn') || !!document.querySelector('#view-home [data-hometab="play"]'); // 2026-12-18 (UIUX1-C)
+        out.tiles = [...document.querySelectorAll('#view-home [data-n5]')].map(e=> e.dataset.n5); /* 2026-12-23 (NAV5): layout A's Home is the main menu */ out.fight = !!document.getElementById('homeFightBtn') || !!document.querySelector('#view-home [data-hometab="play"]'); // 2026-12-18 (UIUX1-C)
         // Camp -> Forge -> back to Camp
         homeGo('deck'); skip(); await wait(400);
         const camp = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc).filter(k=> k !== 'sim' /* the admin-only Simulator */); out.camp = camp; out.wp = wildpathsOpen();
@@ -75,7 +75,7 @@ async function browser(){
         out.conq = {tabs: tabsOf(), dr: false, key: !document.getElementById('dungeonKeyBtnTop').hidden, n: document.querySelectorAll('#pageBackBar .pb-sc').length};
         homeGo('play', 'arena'); await wait(700); out.arena = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden};
         switchTab('home'); await wait(200); return out; })()`);
-      ok(r.fight && ['homeArenaBtn', 'homeRaidBtn', 'deck', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home: the fight sheet and the tray's pages (${r.tiles})`);
+      ok(r.fight && ['arena', 'dungeons', 'camp', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home: the fight sheet and the menu's pages (${r.tiles})`);
       ok(r.camp.join() === 'deck,forge,nest,stomp,inventory' + (r.wp ? ',paths' : ''), `${t} the Camp bar: Camp, Forge, Nest, Stomping Grounds, Chest, Wildpaths once open (${r.camp}; Wildpaths open: ${r.wp})`);
       ok(r.forge && r.backToCamp === 'deck' && r.nestToCamp === 'deck', `${t} Camp -> Forge -> back to Camp; Nest -> Camp (${r.forge}, ${r.backToCamp}, ${r.nestToCamp})`);
       ok(r.codex, `${t} the Codex is its own page (Browse, no Camp bar)`);

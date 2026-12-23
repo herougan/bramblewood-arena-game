@@ -29,7 +29,8 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     const pc = w >= 900;
     const R = await pg.evaluate(()=>{ const rail = document.getElementById('nav3Tabs'), lab = [...rail.querySelectorAll('.n3l')].filter(e=> e.getClientRects().length).length, ml = document.getElementById('conquestMapList');
       return {railW: rail.getBoundingClientRect().width, lab, listShown: !!ml && ml.getClientRects().length > 0, pill: !!document.getElementById('cqMapPill')}; });
-    if(pc){ ok(R.railW <= 80 && R.lab === 0, `${w}: the rail is icons only (${R.railW}px, ${R.lab} labels)`); ok(!R.listShown, `${w}: no map-list window`); ok(R.pill, `${w}: the map-name pill`); }
+    if(pc){ ok(R.railW === (w >= 1200 ? 224 : 92) && R.lab > 0, `${w}: the rail is the same as on every page (${R.railW}px, ${R.lab} labels)`); // 2026-12-23 (NAV5, owner: the side nav collapsed here)
+      ok(!R.listShown, `${w}: no map-list window`); ok(R.pill, `${w}: the map-name pill`); }
     else ok(R.pill, `${w}: the map-name pill`);
     if(pc){ await pg.click('#cqMapPill'); await pg.waitForTimeout(300);
     const S = await pg.evaluate(()=> ({sheet: !!document.querySelector('.bw-sheet'), items: document.querySelectorAll('.bw-sheet .conquest-map-item').length, world: !!document.querySelector('.bw-sheet .world-chip')}));
