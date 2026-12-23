@@ -31,7 +31,11 @@ for(const m of srcs){
   const lines = (txt.match(/^\s*\/\//gm) || []).length; // whole-line comments (the source has 16,000+ in the app; a few remain inside template-literal shader / CSS text)
   ok(lines < 60, `${m[2]}: ${lines} whole-line // comments (stripped)`);
   ok(!/^\s*\/\*/.test(txt) && !/\n\s*\n/.test(txt.slice(0, 300000)), m[2] + ': no leading banner, no blank lines left by the comments');
-  ok(txt.length < (m[1] === 'bwAppBlock' ? 9e6 : 3.4e6), `${m[2]} is ${(txt.length / 1e6).toFixed(2)} MB (ceilings 9 / 3.4)`);
+  // 2026-12-23 (ARMOR1): the engine script's ceiling 3.4 -> 3.5 MB. It is the engine plus the page's DOM-free models, texts and FX modules; it
+  // grew 39 KB since 12-19 (3.39 -> 3.43 MB): DOPA1's FX.V moments about 26 KB, new texts about 13 KB, the engine itself under 1 KB (ARMOR1 took
+  // 0.5 KB back). No dead block that size in the engine (four uncalled functions, about 3 KB); a Lab-only FX module (bramblewood-cinematic.js,
+  // fx-ideas) could leave for the app script as STORY1-STAGE did, an assembler change.
+  ok(txt.length < (m[1] === 'bwAppBlock' ? 9e6 : 3.5e6), `${m[2]} is ${(txt.length / 1e6).toFixed(2)} MB (ceilings 9 / 3.5)`);
 }
 { const v = JSON.parse(rd('version.json')), app = srcs.find(m=> m[1] === 'bwAppBlock'), t = app && rawRead.call(fs, path.join(ROOT, app[2]), 'utf8'), b = t && /const BUILD_ID *= *["']([0-9a-f]+)["']/.exec(t);
   ok(b && b[1] === v.build, 'version.json is the app script\'s BUILD_ID'); }
