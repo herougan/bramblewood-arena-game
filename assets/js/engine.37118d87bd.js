@@ -26632,7 +26632,7 @@ css('dopa2', `@property --fxv-n{syntax:'<integer>'; inherits:false; initial-valu
 .fxv-dp-star > i{position:absolute; inset:0; display:grid; place-items:center; font-size:48px; line-height:1; text-shadow:0 3px 0 rgba(0,0,0,.25);}
 .fxv-dp-star > b{position:relative; padding-top:5px; font:900 17px/1 'Baloo 2',system-ui,sans-serif; color:#4a2a06; text-shadow:0 1px 0 rgba(255,255,255,.6);}
 .fxv-dp-gifts{display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; max-width:min(70vw, 330px);}
-.fxv-dp-gift{position:relative; display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:800; line-height:1.25; opacity:0;}
+.fxv-dp-gift{position:relative; display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:800; line-height:1.25; opacity:0; transform-origin:12px 50%;}
 .fxv-dp-gift > i{font-size:22px; line-height:1;} .fxv-dp-gift > .sp{position:absolute; left:11px; top:50%; width:0; height:0;}
 .fxv-dp-gift.is-go::after{content:'\\203A'; margin-left:1px; font-size:22px; line-height:.8; color:var(--c);}
 .fxv-dp-stamp, .fxv-dp-stat, .fxv-dp-sealat, .fxv-dp-sealw, .fxv-dp-stamp > .sp, .fxv-dp-sealat > .sp{position:absolute; left:0; top:0; width:0; height:0;}
@@ -26705,7 +26705,8 @@ M.statCount = function(card, stats, o){
   const cr = dopaRect(card); if(level === 'none' || !stats.length || !cr || !cr.w || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
   const red = level === 'reduced', n = stats.length, G = n > 1 ? Math.min(200, 380/(n - 1)) : 0, COL = {atk:'#ff9a5a', hp:'#ff6b8b'};
   const at = stats.map((s, i)=>{ const pl = card.querySelector && card.querySelector(`.stats .${s.k}`), r = dopaRect(pl);
-    return r && r.w ? {x: r.x, y: r.y, fs: Math.max(14, Math.min(22, r.h*.85))} : {x: cr.x + (i - (n - 1)/2)*64, y: cr.bottom + 22, fs: 18}; });
+    const fs = r && r.w ? Math.max(14, Math.min(22, r.h*.85)) : 18;
+    return r && r.w ? {x: r.x + (r.x < cr.x ? -1 : 1)*fs*.8, y: r.y, fs} : {x: cr.x + (i - (n - 1)/2)*64, y: cr.bottom + 22, fs}; });
   const t0 = i=> 40 + i*G, steps = s=> Math.max(1, Math.min(4, s.to - s.from)), c1 = i=> t0(i) + 110 + steps(stats[i])*45;
   const settle = red ? 200 : c1(n - 1) + 150, total = red ? 1400 : settle + 200;
   const root = dopaRoot('fxv-dp-stats', stats.map((s, i)=> `<div class="fxv-dp-stat" style="left:${at[i].x.toFixed(0)}px; top:${at[i].y.toFixed(0)}px; --fs:${at[i].fs.toFixed(0)}px; --c:${COL[s.k] || '#ffd56e'}"><span class="p"><i>${dopaEsc(s.icon || '')}</i><b class="fxv-dp-num" style="--fxv-n:${s.to | 0}"></b></span><b class="up">+${(s.to - s.from) | 0}</b></div>`).join(''),
@@ -26715,7 +26716,8 @@ M.statCount = function(card, stats, o){
       if(red){ T(p, 'opacity', [[0, 0], [200, 1], [total - 250, 1], [total, 0]]); T(up, 'opacity', [[0, 0], [200, 1], [total - 250, 1], [total, 0]]); return; }
       const a = t0(i), b = c1(i), end = Math.min(total, b + 360);
       T(p, 'opacity', [[a, 0], [a + 60, 1], [total - 200, 1], [total, 0]]);
-      T(p, 'scale', [[a, '.6', 'cubic-bezier(.2,.9,.4,1.5)'], [a + 110, '1.5'], [b, '1.5', 'ease-out'], [b + 70, '1.75', 'ease-in-out'], [b + 150, '1.5'], [total - 200, '1.5', 'ease-in'], [total, '1']]);
+      const rest = i < n - 1 ? '1.15' : '1.5';
+      T(p, 'scale', [[a, '.6', 'cubic-bezier(.2,.9,.4,1.5)'], [a + 110, '1.5'], [b, '1.5', 'ease-out'], [b + 70, '1.75', 'ease-in-out'], [b + 150, '1.5', 'ease-in-out'], [b + 270, rest], [total - 200, rest, 'ease-in'], [total, '1']]);
       T(p.querySelector('.fxv-dp-num'), '--fxv-n', [[a + 110, String(s.from | 0)], [b, String(s.to | 0)]]);
       T(up, 'opacity', [[b - 30, 0], [b + 40, 1], [end - 120, 1], [end, 0]]); T(up, 'translate', [[b - 30, '-50% 6px', 'ease-out'], [end, '-50% -22px']]);
       S(a + 110, 'countTick', steps(s)); });
