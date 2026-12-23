@@ -2226,6 +2226,20 @@
    "updated": "2026-12-24T00:10:51",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "SKMEASURE3",
+   "kind": "package",
+   "branch": "skmeasure3",
+   "worktree": "/home/claude/wt-skmeasure3",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T00:53:46",
+   "updated": "2026-12-24T00:53:46",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
