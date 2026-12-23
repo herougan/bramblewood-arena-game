@@ -13,6 +13,7 @@
 //   sum   rows.jsonl [more]                                                               per fight: its start and the closest trials
 //   pick  --base <rows.jsonl> --rows a.jsonl[,b] --out picks.json [--picks prev.json]     per fight the trial closest to target, kept if it closes
 //         the gap by 2+ on these seeds; the map rules re-read on the combined set (a pick that breaks one with the others falls to its next best)
+//   final --picks picks.json --out <variants.json>                                         the picks as one trial each (run it on B)
 //   fixes --picks picks.json --a <A rows> --b <B rows> --base-b <B base rows> --out <fixes.jsonl> [--tag text]   picks whose B closes 2+ ->
 //         rows for `node tools/skirmish_pass.js apply --fixes=<path under docs/balance, no .jsonl>`
 'use strict';
@@ -218,6 +219,13 @@ function legalSet(mapId, decks, orig) {
   return { bad: null, slack: [...slack] };
 }
 
+// ---------------------------------------------------------------- final: the picks as one trial each (the B reading: run on --seed 9100)
+function cmdFinal() {
+  const picks = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8'));
+  const vars = Object.values(picks).map(p => ({ id: p.code + '~B', map: p.map, key: p.key, code: p.code, why: p.why, target: p.target, lo: p.lo, hi: p.hi, start: p.a0, deck: p.deck, shieldOverride: p.shieldOverride, hqHp: p.hqHp }));
+  fs.writeFileSync(path.resolve(ROOT, arg('out')), JSON.stringify({ about: 'ROAD4160-C final picks (tools/road4160c/trials.js final)', variants: vars }) + '\n'); console.log(vars.length, 'variants ->', arg('out'));
+}
+const tidy = w => { const sl = new Set(); return w.replace(/ \(slack: ([^)]*)\)/g, (m, ids) => { ids.split(', ').forEach(x => sl.add(x)); return ''; }) + (sl.size ? ' (one fight over the reuse line: ' + [...sl].join(', ') + ')' : ''); };
 // ---------------------------------------------------------------- fixes (accept on B)
 function cmdFixes() {
   const picks = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')), B = {}, B0 = {}, A = {};
@@ -225,10 +233,10 @@ function cmdFixes() {
   if (arg('a')) readRows(arg('a').split(',')).forEach(x => { A[fk(x.map, x.key)] = x; });
   const tag = arg('tag', 'ROAD4160-C'), rows = [], date = '2026-12-23';
   for (const [k, p] of Object.entries(picks)) { const b = B[k], b0 = B0[k]; if (!b || !b0) { console.log(p.code, 'no B row'); continue; }
-    const g0 = Math.abs(b0.win - p.target), g1 = Math.abs(b.win - p.target), keep = g1 <= g0 - 2;
-    console.log(`${p.code.padEnd(7)} t ${p.target} A ${p.a0} -> ${p.a} | B ${b0.win} -> ${b.win} ${keep ? 'KEEP' : 'drop'}  ${p.why}`);
+    const g0 = Math.abs(b0.win - p.target), g1 = Math.abs(b.win - p.target), forced = FORCE.includes(p.code), keep = g1 <= g0 - 2 || forced; // --force: a rule fix stays
+    console.log(`${p.code.padEnd(7)} t ${p.target} A ${p.a0} -> ${p.a} | B ${b0.win} -> ${b.win} ${keep ? (forced && g1 > g0 - 2 ? 'KEEP (rule fix)' : 'KEEP') : 'drop'}  ${tidy(p.why)}`);
     if (!keep) continue;
-    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 round 3 on the series line): ${p.why}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` };
+    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 round 3 on the series line${forced ? '; the card off its pool out' : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` };
     if (keyOf(p.deck) !== keyOf(p.deck0)) row.deck = p.deck;
     if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp !== undefined) row.hqHp = p.hqHp;
     rows.push(row); }
@@ -237,7 +245,7 @@ function cmdFixes() {
 
 if (require.main === module) {
   const c = argv[0];
-  if (c === 'gen') cmdGen(); else if (c === 'run') cmdRun(); else if (c === 'sum') cmdSum(argv.slice(1).filter(x => !x.startsWith('--'))); else if (c === 'pick') cmdPick(); else if (c === 'fixes') cmdFixes();
+  if (c === 'gen') cmdGen(); else if (c === 'run') cmdRun(); else if (c === 'sum') cmdSum(argv.slice(1).filter(x => !x.startsWith('--'))); else if (c === 'pick') cmdPick(); else if (c === 'fixes') cmdFixes(); else if (c === 'final') cmdFinal();
   else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }
 }
 module.exports = { trialNode, legal, legalSet };
