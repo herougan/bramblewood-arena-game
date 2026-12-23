@@ -125,7 +125,7 @@ function modelValues() {
     _mv[map] = Object.fromEntries(ids.map((id, i) => [id, bv[i] / A[i][i]])); }
   return _mv;
 }
-function modelled(k, F, s, b, win, from) {
+function modelled(F, s, b, win, from) {
   const V = modelValues()[b.map] || {}, depth = +arg('depth', 5), beam = +arg('beam', 6), goal = logit(b.target) - logit(win);
   const pred = d => Object.entries(d).reduce((t, [id, c]) => t + c * (V[id] || 0), 0) - Object.entries(s).reduce((t, [id, c]) => t + c * (V[id] || 0), 0);
   let front = [{ d: s, why: [] }]; const seen = new Set([keyOf(s)]), out = [];
@@ -142,20 +142,21 @@ function cmdGen() {
   const picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, margin = +arg('margin', 2);
   const only = (arg('fights', '') || '').split(',').filter(Boolean), vars = [], tally = [];
   for (const [k, b] of Object.entries(base)) {
-    const p = picks[k], win = p ? p.a : b.win, off = (b.lo <= b.win && b.win <= b.hi) ? 0 : 1;
+    const p = picks[k], win = p ? p.a : b.win;
     if (only.length ? !only.includes(b.code) : (win >= b.lo + margin && win <= b.hi - margin && !(p && p.forceOff))) continue;
     const { m, n } = nodeOf(G, b.map, b.key), F = r.fightOf(m, n), from = mapDecks(G, b.map, picks), s = from[b.key];
     const easy = win > b.target, sh = p && p.shieldOverride !== undefined ? p.shieldOverride : undefined, hq = p && p.hqHp !== undefined ? p.hqHp : undefined;
     const common = { map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: win };
     vars.push(Object.assign({ id: b.code + '~0', why: 'start', deck: s, shieldOverride: sh, hqHp: hq }, common));
     let i = 0, ok = 0; const seen = new Set([keyOf(s)]), why = {};
-    for (const mv of (MODEL ? modelled(k, F, s, b, win, from) : !COMPOSE ? moves(F, s) : FULL.includes(b.code) ? moves(F, s).concat(composed(k, s, b, win)) : composed(k, s, b, win))) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
+    for (const mv of (MODEL ? modelled(F, s, b, win, from) : !COMPOSE ? moves(F, s) : FULL.includes(b.code) ? moves(F, s).concat(composed(k, s, b, win)) : composed(k, s, b, win))) { const kk = keyOf(mv.d); if (seen.has(kk)) continue; seen.add(kk);
       const lg = mv.pre ? { bad: null, slack: [] } : legal(b.map, b.key, mv.d, Object.assign({}, from, { [b.key]: mv.d }), from, F.kind), bad = lg.bad; if (bad) { const w = bad.replace(/[0-9]+/g, '#').slice(0, 50); why[w] = (why[w] || 0) + 1; continue; }
       ok++; vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: mv.why + (lg.slack.length ? ' (slack: ' + lg.slack.join(', ') + ')' : ''), deck: mv.d, shieldOverride: sh, hqHp: hq }, common)); }
-    // Shield / Health (the item's levers): a too-easy fight's Shield up to 1.5x / 2x its rule, or back to the rule from under it; a lowered Health back
+    // Shield (the item's lever): a too-easy fight's Shield up to 1.5x / 2x its rule, or back to the rule from under it (2026-12-23 review: no Health
+    // clear trial, since skirmish_pass apply reads hqHp null as "leave Health alone", the way curve writes it)
     if (argv.includes('--shield') && easy) { const nn = trialNode(n, { deck: s, shieldOverride: sh, hqHp: hq }); G.NODE_MAP_HINT.set(nn, b.map); const rule = G.ruleShieldOf(nn), now = nn.shieldOverride != null ? Number(nn.shieldOverride) : rule;
       [rule, Math.round(rule * 1.5), rule * 2].filter(x => x > now).forEach(x => vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: `Shield ${now} -> ${x} (rule ${rule})`, deck: s, shieldOverride: x, hqHp: hq }, common)));
-      if (nn.hqHp != null && Number(nn.hqHp) > 0) vars.push(Object.assign({ id: b.code + '~' + TAG + (++i), why: `Health back to the bramble's own (hqHp ${nn.hqHp} out)`, deck: s, shieldOverride: sh, hqHp: null }, common)); }
+    }
     tally.push(`${b.code.padEnd(7)} ${easy ? 'easy' : 'hard'} win ${win} t ${b.target}: ${ok} legal moves${Object.keys(why).length ? ' (out: ' + Object.entries(why).sort((a, c) => c[1] - a[1]).slice(0, 3).map(([w, c]) => c + ' ' + w).join('; ') + ')' : ''}`);
   }
   fs.writeFileSync(path.resolve(ROOT, arg('out')), JSON.stringify({ about: 'ROAD4160-C trials (tools/road4160c/trials.js gen)', variants: vars }) + '\n');
@@ -238,7 +239,7 @@ function cmdFixes() {
     if (!keep) continue;
     const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 round 3 on the series line${forced ? '; the card off its pool out' : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` };
     if (keyOf(p.deck) !== keyOf(p.deck0)) row.deck = p.deck;
-    if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp !== undefined) row.hqHp = p.hqHp;
+    if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp != null) row.hqHp = p.hqHp;
     rows.push(row); }
   fs.writeFileSync(path.resolve(ROOT, arg('out')), rows.map(x => JSON.stringify(x)).join('\n') + (rows.length ? '\n' : '')); console.log(rows.length, 'fixes ->', arg('out'));
 }

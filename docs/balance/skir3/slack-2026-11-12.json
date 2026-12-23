@@ -146,6 +146,41 @@
    "extra": 1,
    "thin": false,
    "why": "sand-widow 6/5 (18-A-1, 18-A-2, 18-A-3, 18-A-4, 18-A-5, 18-A-8); sandstorm-roc 6/5 (18-A-1, 18-A-2, 18-A-3, 18-A-6, 18-A-8, 18-A-9): the 11-12 list's own cards were all at the line when SKIR3 refilled / searched its fights (18-A-1, 18-A-2, 18-A-4, 18-A-9)"
+  },
+  "m23": {
+   "extra": 1,
+   "thin": false,
+   "why": "secretary-bird-stomper 5/4 (23-2, 23-4, 23-6, 23-7, 23-8); sworn-shieldbearer 5/4 (23-3, 23-4, 23-5, 23-6, 23-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "m24": {
+   "extra": 1,
+   "thin": false,
+   "why": "balloon-archer 5/4 (24-1, 24-2, 24-4, 24-5, 24-6); raccoon-bandit 5/4 (24-1, 24-2, 24-3, 24-5, 24-7); duckling-squadron 5/4 (24-1, 24-2, 24-3, 24-4, 24-8); caddisfly-casemaker 5/4 (24-4, 24-5, 24-6, 24-7, 24-8): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "mif": {
+   "extra": 1,
+   "thin": false,
+   "why": "bearded-seal 4/3 (22-A-1, 22-A-2, 22-A-4, 22-A-5); arctic-tern 4/3 (22-A-2, 22-A-3, 22-A-4, 22-A-5): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "m22": {
+   "extra": 1,
+   "thin": false,
+   "why": "cinder-stoker 5/4 (22-1, 22-4, 22-5, 22-7, 22-8): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "m10": {
+   "extra": 1,
+   "thin": false,
+   "why": "dung-beetle 7/6 (11-1, 11-10, 11-4, 11-5, 11-6, 11-7, 11-9): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "mbb": {
+   "extra": 1,
+   "thin": false,
+   "why": "bamboo-pit-viper 5/4 (35-1, 35-3, 35-5, 35-6, 35-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
+  },
+  "mcm": {
+   "extra": 1,
+   "thin": false,
+   "why": "drongo-mocker 5/4 (26-2, 26-3, 26-4, 26-6, 26-7): ROAD4160-C (2026-12-23, decision ROAD4160-C-1), Maps 41-49 round 3 on the series line: the swaps that brought these too-easy fights toward their band (400 games, seeds 7300 and 9100) put the card in one fight more than the line"
   }
  }
 }
