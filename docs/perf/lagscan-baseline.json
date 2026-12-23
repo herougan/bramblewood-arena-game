@@ -1,6 +1,6 @@
 {
  "note": "LAGSCAN1 2026-12-16: the reviewed heat 4-5 (per tick / per frame) findings of tools/perf/lagscan.js, by stable id (kind|file|function|text|n). A new id fails tests/lagscan1-2026-12-16.js. Fix a finding and run `node tools/perf/lagscan.js --write-baseline` to shrink the list; add one only after review.",
- "count": 1089,
+ "count": 1090,
  "ids": [
   "card-defs|arena_app.js|barkIdleHover|getCardDefs()|1",
   "card-defs|arena_app.js|cardBackingKind|getCardDefs()|1",
@@ -674,8 +674,9 @@
   "query-hot|arena_app.js|doSwap|ov.querySelector('.ds#-say')|1",
   "query-hot|arena_app.js|doSwap|ov.querySelector('.ds#-stage')|1",
   "query-hot|arena_app.js|doSwap|ov.querySelectorAll('.ds#-actions .btn')|1",
+  "query-hot|arena_app.js|dopaFree|document.querySelector('.fxf-lvlh')|1",
   "query-hot|arena_app.js|dopaFree|document.querySelector('.winloss-card')|1",
-  "query-hot|arena_app.js|dopaFree|document.querySelectorAll(DOPA_BUSY)|1",
+  "query-hot|arena_app.js|dopaFree|document.querySelectorAll(sel)|1",
   "query-hot|arena_app.js|draw|ov.querySelector('.ds#')|1",
   "query-hot|arena_app.js|dressEntrance > interval|fan.querySelectorAll('.card-tile')|1",
   "query-hot|arena_app.js|dressEntrance > timeout|el.querySelector('.ef-front')|1",

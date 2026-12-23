@@ -5144,7 +5144,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-a-aegisWood": "Aegis of the Wood",
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
-  "ui.nav5-ascend": "Ascend"
+  "ui.nav5-ascend": "Ascend",
+  "ui.dopa2-look": "New look: {name}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
