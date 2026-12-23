@@ -2198,6 +2198,34 @@
    "updated": "2026-12-23T20:47:46",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "FXMOVE1",
+   "kind": "package",
+   "branch": "fxmove1",
+   "worktree": "/home/claude/wt-fxmove1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T00:00:11",
+   "updated": "2026-12-24T00:00:11",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DOPA2",
+   "kind": "package",
+   "branch": "dopa2",
+   "worktree": "/home/claude/wt-dopa2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T00:10:51",
+   "updated": "2026-12-24T00:10:51",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
