@@ -11627,7 +11627,7 @@ function bookFirstMapHTML(e){
 }
 function bookEntryHTML(e, letter){
   // 2026-12-23 (package CODEX2): one row (icon, name, kind, one line); the rest is in openSkillDetails
-  const open = e.hint ? '' : ` role="button" tabindex="0" data-bkopen="${escapeAttr(e.key || '')}"`, kind = bookKindOf(e);
+  const open = e.hint ? '' : ' role="button" tabindex="0" data-bkopen="' + escapeAttr(e.key || '') + '"', kind = bookKindOf(e);
   return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e) /* 2026-10-18 (owner 23:05); 2026-12-09 TESTFIX44: right after the name */}${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
 // a skill's kind: the first skill group (the card filter's) that holds it
