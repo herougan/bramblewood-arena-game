@@ -2,6 +2,10 @@
 - **Players:** 21 Maps 41-49 CPU decks swap cards (same leaders, first-clear cards, sizes and Shields); the too-easy fights get harder (48-4 The Gate Toll 97% -> 55%, 41-4 Siege Camp 96% -> 68%), two too-hard ones easier (41-6 The Elephant Line 46% -> 61%, 43-8 The Walrus Icebreaker 22% -> 27%).
 - **Measured (GitHub, 400 games, Maps 41-49, 72 fights; in band / within 10 / beyond 20):** seed 7300 17/20/32 -> 24/27/26; 9100 19/21/33 -> 27/28/28. Maps 0-40 rows identical to the base (runs 51203031023 / 51203040983 against 50444994236 / 50444996899). Since REWARDS4160, 48-5 keeps Buzzed Chipmunk and 45-7 / 45-8 take Cinder Stoker for Sulfur Vent Crab (22-5's exclusive) (ROAD4160-B-1).
 - **Files:** `arena_app.js` (road decks through `tools/skirmish_pass.js apply`), `docs/balance/road4160b/fixes.jsonl`, the measures `docs/balance/road4160b/skirmish-pass-road4160b-after-{7300,9100}.jsonl`. Scratch branch `road4160b-try` (never merged).
+## 2026-12-23 Package CODEX2 - Codex skills, brambles, maps, Hall of Fame
+- Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
+- Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.
+- Maps: one map at a time, neighbours peeking (arrows, swipe, keys, number strip). Hall of Fame: newest Antique large, empty slots.
 ## 2026-12-23 Package LVLCAP1 - level tables of the cards over the caps (landed by FINISH1223)
 - **Players:** on 17 of the 22 re-fit cards the Level 10 form gets weaker (Truce Heron, Electric Catfish, Sunfeather Nectar Steward -1 Attack; Glintsnatch Magpie -2 Health; the other 13 -1 Health); Level 1 is unchanged.
 - **Data:** 22 cards' Level 2-10 steps re-fit (Level 1 stats and skills unchanged; Sunspire / Sunfeather birds, Electric Catfish, Greater Siren, Chipmunk Stockpiler ...). The road rows stay the same (GitHub runs 50453777437 / 50453779391, seeds 7300 / 9100). 41 cards stay over at some level, listed per level in tests/lvl10-2026-11-18.js KNOWN_OVER (the Level 1 checks still hold them): 29 whose re-fit moved road fights (all 51 re-fits: 277 -> 265 fights in band on 7300), 9 with no table-only fit, 3 first on Maps 41+ (LVLCAP1-1).
@@ -9,11 +13,6 @@
 ## 2026-12-19 Package UIUX1-D3 - conquest map follow-ups
 - **Players:** on PC the map-name pill no longer covers the boss portrait (the trail starts under it and the first scroll stops short of it); the world map now draws its path on PC (the pane squeezed it to 0 wide and one screen tall: all stops stood in a column), the Map 20 -> 21 stretch reads in lighter blue; the level XP bar after a win sits under the pill, not over it.
 - **Files:** `arena_app.js` (mapDockMount, pl1XpOnMapShow), `arena_template.html` (.cq-trail, .world-atlas, tier-2 path), `tests/uiux1d2-2026-12-19.js`. Shots: docs/screens/uiux1d3/.
-## 2026-12-23: Codex skills, brambles, maps, Hall of Fame (Package CODEX2)
-- Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
-- Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.
-- Maps: one map at a time, neighbours peeking (arrows, swipe, keys, number strip). Hall of Fame: newest Antique large, empty slots.
-
 ## 2026-12-19 Package SWEEP1219 - every mode and the engine re-swept after today's changes
 - **Players:** nothing changed in the game. Found for other packages (docs/action-items.md): PLAYRAIL1, the Arena, Practice, Raid, Dungeons and Test Lab pages slide 91 px under the left nav rail at 1366 (layout A, 768 px and up; a CSS line in the template, checked in the browser); at 390 a board card sits 3 px off the left edge in every fight, and the co-op e2e's hand / edge-tap checks (battle screen).
 - **Engine:** fuzzer 100,000 seeded CPU-vs-CPU games on the DEATH0 + POWDER2 engine, 0 invariant violations, every game replayed identically (run 50440058998); pairwise boards 319 items x 152,801 boards, 0 failures (run 50440087096); e5det passed.

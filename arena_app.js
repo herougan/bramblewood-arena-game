@@ -11630,11 +11630,12 @@ function bookEntryHTML(e, letter){
   const open = e.hint ? '' : ' role="button" tabindex="0" data-bkopen="' + escapeAttr(e.key || '') + '"', kind = bookKindOf(e);
   return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e) /* 2026-10-18 (owner 23:05); 2026-12-09 TESTFIX44: right after the name */}${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
-// a skill's kind: the first skill group (the card filter's) that holds it
+// 2026-12-23 (package CODEX2): a skill's kind is the card filter's skill group its name says, else the first that holds it (Armor's text says "arrow")
 function bookKindOf(e){
   if(e.ch !== 'sk' || e.hint) return null;
-  try{ const M = skillAggregateMembers(), keys = skillFamilyKeys(e.key);
-    return ['damage', 'heal', 'status', 'defense', 'summon', 'movement', 'cards', 'resources', 'daynight', 'tide'].map(skillAggregateOf).find(a=> a && keys.some(k=> M[a.id].skills.has(k))) || null; }catch(_){ return null; }
+  try{ const groups = ['damage', 'heal', 'status', 'defense', 'summon', 'movement', 'cards', 'resources', 'daynight', 'tide'].map(skillAggregateOf).filter(Boolean), keys = skillFamilyKeys(e.key);
+    const named = groups.find(a=> a.re.test(e.name)); if(named) return named;
+    const M = skillAggregateMembers(); return groups.find(a=> keys.some(k=> M[a.id].skills.has(k))) || null; }catch(_){ return null; }
 }
 // 2026-12-23 (package CODEX2, owner 07:37 "click the skill to go into a new Skills details subwindow"). CODEXDISC1: a skill not in
 // the book (never met) is only a "?" count, and only cards the Codex reveals are listed.
@@ -11648,13 +11649,14 @@ function skillDetails(key){
   if(e.ch === 'st'){
     const st = key.slice(3);
     pick(((T.statuses || {})[st] || {counters: []}).counters.map(c=> c.skill), out.answers);
+    out.hidden = hidden.size; // the "? ×n" under Countered by counts that list only
     pick(Object.keys(T.applies || {}).filter(k=> T.applies[k] === st), out.combos);
-    out.hidden = hidden.size; return out;
+    return out;
   }
   const fam = skillFamilyKeys(key), counterKeys = k=> ui34CountersOf(k).map(c=> c.skill).concat(SKILL_COUNTERS[k] || []);
   pick(fam.flatMap(counterKeys), out.answers);
-  pick(Object.keys(Object.assign({}, T.counters || {}, T.applies || {}, SKILL_COUNTERS)).filter(k=> counterKeys(k).some(c=> fam.includes(c))), out.beats);
   out.hidden = hidden.size;
+  pick(Object.keys(Object.assign({}, T.counters || {}, T.applies || {}, SKILL_COUNTERS)).filter(k=> counterKeys(k).some(c=> fam.includes(c))), out.beats);
   try{ const d = skillDeliveryOf(key); if(d === 'melee' || d === 'ranged') out.delivery = TX('ui.eng35-dl-' + d); }catch(_){}
   const defs = getCardDefs(), grants = (o, deep)=> !!o && typeof o === 'object' && Object.keys(o).some(k=>{ const v = o[k], isGive = /Grant$|^gives$/.test(k);
     return (deep && fam.includes(k)) || grants(v, deep || isGive); });
@@ -11684,7 +11686,7 @@ function skillDetailsHTML(S){
     <div class="sd-head"><span class="bk-ico" data-sk="${escapeAttr(e.key)}" aria-hidden="true">${e.icon}</span>${facts.length ? `<p class="sd-facts">${facts.map(f=> `<span>${escapeHtml(f)}</span>`).join('')}</p>` : ''}${legendaryTagHTML(e)}</div>
     <p class="sd-text">${e.html}</p>
     ${kind && kind.id === 'damage' ? `<details class="sd-key"><summary>${escapeHtml(TX('ui.codex-dmg-key-title'))}</summary><p>${escapeHtml(TX('ui.codex-dmg-key'))}</p></details>` : ''}
-    ${sec(TX('ui.codex2-answers'), S.answers.length || (e.ch === 'sk' && S.hidden) ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
+    ${sec(TX('ui.codex2-answers'), S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
     ${sec(TX('ui.codex2-beats'), S.beats.length ? `<div class="sd-chips">${chips(S.beats)}</div>` : '')}
     ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : '')}
     ${sec(TX('ui.ui54-cards'), tiles(S.cards))}
@@ -11815,10 +11817,8 @@ const SKILL_CODEX_NOTE = {smokeBomb: ()=> TX('ui.skx-smoke-bomb'), rocket: ()=> 
   [[B.ARROW_FAMILY, 'ui.sk-arrow-family-codex'], [B.BOLT_FAMILY, 'ui.sk-bolt-family-codex'], [B.POWDER_FAMILY, 'ui.sk-powder-family-codex' /* POWDER1 (2026-11-17) */]].forEach(([ks, tx])=> (ks || []).forEach(k=>{
     const own = SKILL_CODEX_NOTE[k]; SKILL_CODEX_NOTE[k] = own ? ()=> own() + ' ' + TX(tx) : ()=> TX(tx); })); }
 // Map Codex (2026-10-13, user: "2 maps after the skill codex, add the map codex + list of field effects learned from each map").
-// 2026-11-14 (package UI54, owner 11:11: "the maps section of the codex should look like rolls of maps, each holding info about each map and each world. (Map 0-40 is
-// world 1)"): a header roll per world (World 1 = Maps 0-40; later maps fall in World 2), a scroll per reached main map (side maps inside their parent's), each one tap
-// to unroll. Only the heads are drawn at first; a world's scrolls and a scroll's contents are built when it opens (the old page ran every fight's rules on open).
-// Which maps show is the rule from before (reached maps; admins see all); an effect still reads ? until seen; a card shows once the Codex shows it; the boss is ? until beaten.
+// 2026-12-23 (package CODEX2, owner 07:37 "One map at a time"): one reached main map at a time (World 1 = Maps 0-40, later World 2), its side maps as scrolls built when
+// opened. An admin sees all maps; an effect reads ? until seen; a card shows once the Codex shows it; the boss is ? until beaten.
 const MCX_LAST_W1 = 40;
 let mcxOpen = new Set(), mcxFirstMemo = null; // the side maps unrolled
 function mcxWorldOf(n){ return n != null && n > MCX_LAST_W1 ? 2 : 1; }
@@ -11827,11 +11827,10 @@ function mcxFirstMaps(){ // card id -> the first main map whose list holds it (s
   mainConquestMaps().forEach(m=>{ const n = mapNumberOf(m.id); if(n == null) return; try{ mpEntry(m.id).cards.forEach(id=>{ if(!out.has(id) || out.get(id) > n) out.set(id, n); }); }catch(e){} });
   return (mcxFirstMemo = out);
 }
-function mcxMaps(){ // the shown main maps, the shown side maps by parent, every main map counted by world
+function mcxMaps(){ // the shown main maps and the shown side maps by parent
   const pr = loadConquestProgress(), all = CONQUEST_MAPS.filter(m=> !m.reserved && m.nodes.length && !m.endless), shown = m=> adminModeEnabled || isMapUnlocked(m, pr);
-  const total = {1: 0, 2: 0}; all.filter(m=> !m.sub).forEach(m=>{ total[mcxWorldOf(mapNumberOf(m.id))]++; });
   const subs = {}; all.filter(m=> m.sub && shown(m)).forEach(m=>{ (subs[m.parent] = subs[m.parent] || []).push(m); });
-  return {pr, mains: all.filter(m=> !m.sub && shown(m)), subs, total};
+  return {pr, mains: all.filter(m=> !m.sub && shown(m)), subs};
 }
 function mcxFights(m, pr){ const f = m.nodes.filter(n=> n.kind !== 'tutorial'); return {n: f.length, done: f.filter(n=> pr.completed.includes(conquestNodeId(m.id, n.key))).length}; }
 function mcxScrollHTML(m, S, open){
@@ -11881,10 +11880,11 @@ function mcxOneHTML(S){
     <nav class="mx-strip">${S.mains.map(x=>{ const n = mapNumberOf(x.id); return `<button type="button" class="mx-pip ${escapeAttr(mcxArtClass(x.id))}" data-mxgo="${escapeAttr(x.id)}" aria-label="${escapeAttr(x.name)}" title="${escapeAttr(x.name)}"${x.id === id ? ' aria-current="true"' : ''}>${n ?? x.icon}</button>`; }).join('')}</nav>
     <div class="mx-page">${mcxMapBody(m, S)}</div>`;
 }
+function mcxStripScroll(host){ const cur = host.querySelector('.mx-pip[aria-current]'); if(cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.clientWidth / 2; }
 function mcxShow(panel, id, dir){
   const S = mcxMaps(); if(!S.mains.some(m=> m.id === id)) return;
   mcxAt = id; const host = panel.querySelector('.mx-one'); host.innerHTML = mcxOneHTML(S);
-  const cur = host.querySelector('.mx-pip[aria-current]'), strip = host.querySelector('.mx-strip'); if(cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2;
+  mcxStripScroll(host);
   if(dir && panel.classList.contains('mx-anim')){ host.classList.remove('is-fwd', 'is-back'); void host.offsetWidth; host.classList.add(dir > 0 ? 'is-fwd' : 'is-back'); }
   try{ if(dir && typeof SoundKit !== 'undefined' && SoundKit.mapUnroll) SoundKit.mapUnroll(); }catch(e){}
 }
@@ -11895,7 +11895,7 @@ function mapCodexHTML(){
 }
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
-  mcxShow(panel, mcxAt);
+  mcxStripScroll(panel);
   codexWireSwipe(panel.querySelector('.mx-one'));
   codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
