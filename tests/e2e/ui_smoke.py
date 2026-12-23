@@ -66,7 +66,7 @@ async def main():
         # 2: Home
         await pg.evaluate("switchTab('home'); 1"); await pg.wait_for_timeout(300)
         # 2026-11-17 (package NAV1): the grid holds the pages (Play, Arena, Dungeons & Raids, Camp, Shop, Codex, as opened); the notes sit on the board under it
-        check(await pg.evaluate("!!document.querySelector('.hv2 .hv2-fight') && document.querySelectorAll('.hv2-place').length>=3 && !document.querySelector('.home-grid, .home-notes')"), 'Home (UIUX1-C) should have the ribbon, the fight sheet with one Fight, and a tray of places')
+        check(await pg.evaluate("!!document.querySelector('.n5-explore .hv2-fight') && !!document.querySelector('#homeAscendBtn') && document.querySelectorAll('.n5-go').length===8"), 'Home (NAV5) should have Exploration with one Fight, Ascend and the 8 places')
         await pg.evaluate("document.getElementById('settingsBtn').click()"); await pg.wait_for_timeout(150)
         links = await pg.evaluate("[...document.querySelectorAll('#settingsLinks button')].map(b=>b.textContent)")
         check(any('Workshop' in l for l in links), 'Settings should link to the Workshop')

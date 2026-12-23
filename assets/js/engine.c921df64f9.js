@@ -28003,7 +28003,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a8562a0560", "es": "assets/lang/es.js?v=d7653d0d43", "fr": "assets/lang/fr.js?v=b97e81d420", "id": "assets/lang/id.js?v=a9e8598742", "it": "assets/lang/it.js?v=4f3f110400", "ja": "assets/lang/ja.js?v=7e31057fd2", "ko": "assets/lang/ko.js?v=b84b01006d", "pt": "assets/lang/pt.js?v=56411753ae", "ta": "assets/lang/ta.js?v=a15d920066", "tl": "assets/lang/tl.js?v=0a059bc0e4", "zh-Hans": "assets/lang/zh-Hans.js?v=81ed2c35ef", "zh-Hant": "assets/lang/zh-Hant.js?v=455fd0e87c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7b15111773", "es": "assets/lang/es.js?v=6dca6c0385", "fr": "assets/lang/fr.js?v=015e4e5d5c", "id": "assets/lang/id.js?v=8406f2c6d5", "it": "assets/lang/it.js?v=7afd0a2fdc", "ja": "assets/lang/ja.js?v=561ba738b3", "ko": "assets/lang/ko.js?v=1464b0bea7", "pt": "assets/lang/pt.js?v=33b92c33fc", "ta": "assets/lang/ta.js?v=0bc654d051", "tl": "assets/lang/tl.js?v=61060218d2", "zh-Hans": "assets/lang/zh-Hans.js?v=6f49590532", "zh-Hant": "assets/lang/zh-Hant.js?v=0c9697be0a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -33250,7 +33250,9 @@ const TEXT =  {
   "ui.ex-a-sunCrown": "Sun Crown",
   "ui.ex-a-worldTree": "Seed of the World Tree",
   "ui.ex-a-aegisWood": "Aegis of the Wood",
-  "ui.ex-a-genesisSpark": "Genesis Spark"
+  "ui.ex-a-genesisSpark": "Genesis Spark",
+  "ui.nav5-explore": "Exploration",
+  "ui.nav5-ascend": "Ascend"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
