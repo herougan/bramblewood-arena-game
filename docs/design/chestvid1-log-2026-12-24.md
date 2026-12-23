@@ -31,3 +31,6 @@ Twelve ways a chest can open, each its own chest, roll and payoff, so the owner 
 
 ## Steps
 - 02:40 read the brief, CHEST3 log, DOPA1 / DOPA2, capture.js, edit.py, code-quality, style guide; picked the matrix and pulls (card art viewed).
+- 02:55 lab.js (clock, chest kinds from the CHEST3 sprite, card / token tiles, glows, rays, closed-form particles, the SoundKit maths for WAVs), render.js (Playwright steps the clock, JPEG frames, one ffmpeg encode); clip 01 stills viewed: pipeline works.
+- 03:05 clips 02-05 written; stills viewed. Fixes: alphas multiply (a faded group faded its cards), the text shine (source-atop painted a band across the whole frame; now a gradient fill), clip 02's god rays moved over the grid and onto the lifted card with a dim behind it, clip 03 one label a rung (gem left), denser petals, clip 04 eyes show before the teeth grow, the gold counter beside the mimic.
+- 03:15 clips 06-12 and D1-D6 written (D clips: superbonk, combo counter, streak flame, XP overflow, loot magnet, set slam). Mushroom pull changed to Grovebearer Dragon-Turtle (Legendary: a mossy forest turtle; a Unique slot would break the plinko's symmetric slots). Waiting on the ui lock for stills (other packages' tests ahead).

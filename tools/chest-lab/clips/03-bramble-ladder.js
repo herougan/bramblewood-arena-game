@@ -19,6 +19,8 @@ const head = t=>{ // how far the vine has grown at t
   return sAt[4];
 };
 const reached = t=> STOPS.filter(([a])=> t >= a).length;
+const GEM = ['...kkk...', '..kHHhk..', '.kHhhhhk.', 'kHhhhhhhk', 'khhhhhhdk', '.khhhhdk.', '..khhdk..', '...kdk...', '....k....'];
+const gem = i=>{ const c = L.rc(L.TIERS[i]); return L.spr('lgem' + i, GEM, {k:'#1a0d05', H:L.mix(c, '#ffffff', .55), h:c, d:L.mix(c, '#000000', .4)}); };
 L.clip('bramble-ladder', {n:3, chest:'Bramble chest', roll:'Rarity ladder climb', win:'Petal storm', dur:10.6, key:[1.0, 3.6, 5.3, 6.4, 9.0],
   init(){
     bg = L.bg('art/battlefields/mh.png', {y:.42, tint:'#9a86b8', dark:.2});
@@ -48,8 +50,8 @@ L.clip('bramble-ladder', {n:3, chest:'Bramble chest', roll:'Rarity ladder climb'
       if(k > 0){ const g = ctx.createLinearGradient(POLE - 150, 0, POLE + 150, 0); g.addColorStop(0, L.hexA(col, .15)); g.addColorStop(.5, L.hexA(col, .85 * k)); g.addColorStop(1, L.hexA(col, .15)); ctx.fillStyle = g; L.rr(ctx, POLE - 146, y - 18, 292, 36, 8); ctx.fill(); }
       ctx.strokeStyle = lit ? col : '#4a3420'; ctx.lineWidth = 3; L.rr(ctx, POLE - 150, y - 22, 300, 44, 10); ctx.stroke(); });
     ctx.restore();
-    RUNG_Y.forEach((y, i)=>{ const lit = i < reached(t); L.text(L.rl(L.TIERS[i]), POLE + 96, y, {size:24, color:lit ? '#fff6e4' : '#7a6a58', alpha:fadeLadder * E.out2(seg(t, 2.1, 2.5)), lw:5});
-      L.text(L.rl(L.TIERS[i]), POLE - 96, y, {size:24, color:lit ? '#fff6e4' : '#7a6a58', alpha:fadeLadder * E.out2(seg(t, 2.1, 2.5)), lw:5});
+    RUNG_Y.forEach((y, i)=>{ const lit = i < reached(t), a = fadeLadder * E.out2(seg(t, 2.1, 2.5)); L.text(L.rl(L.TIERS[i]), POLE + 84, y, {size:26, color:lit ? '#fff6e4' : '#7a6a58', alpha:a, lw:5});
+      L.drawSpr(gem(i), POLE - 96, y, 4, {alpha:a * (lit ? 1 : .45)});
       if(i < reached(t)){ const k = t - STOPS[i][0]; if(k < .6) L.glow(POLE, y, 120 + k * 300, L.rglow(L.TIERS[i]), (1 - k / .6) * .7, .2); } });
     // the chest rises out of the ground, vines curling round it
     const rise = E.back(seg(t, .2, 1.0), 1.6), st = L.chestBeat(t, {land:1.0, open:T_OPEN, px:PX, wobbles:2, dropH:0}), cy = CHY + (1 - rise) * 22 * PX;
@@ -85,8 +87,8 @@ L.clip('bramble-ladder', {n:3, chest:'Bramble chest', roll:'Rarity ladder climb'
       if(t - T_BLOOM < .3) L.flash('#ffe8f0', .55 * (1 - (t - T_BLOOM) / .3)); }
     // the petal storm: a gust from the left, then petals circling the card
     const petal = (x, y, sc, rot, i, a)=>{ const pal = [{p:'#e0507a', P:'#ff86a8'}, {p:'#ff86a8', P:'#ffd0de'}, {p:'#f5f0e0', P:'#ffffff'}, {p:'#ffd04a', P:'#fff2a8'}][i % 4]; L.drawSpr(L.spr('petal' + (i % 4), L.PX.petal, pal), x, y, sc, {rot, alpha:a}); };
-    L.burst({seed:21, n:150, t0:T_BLOOM + .1, x:-40, y:360, spd:[650, 1250], ang:[-.18, .18], life:[1.6, 2.4], stagger:2.6, drag:.25, g:40, h:820}, t, (x, y, k, i, r1, r2, r3, age)=>{
-      petal(x, y + Math.sin(age * (3 + r1 * 4) + i) * (40 + r2 * 80), 4 + r3 * 4, age * (4 + r1 * 6), i, clamp(1.3 - k) * clamp(age * 4)); });
+    L.burst({seed:21, n:300, t0:T_BLOOM + .1, x:-60, y:360, spd:[650, 1300], ang:[-.2, .16], life:[1.6, 2.6], stagger:3.4, drag:.25, g:40, h:860}, t, (x, y, k, i, r1, r2, r3, age)=>{
+      petal(x, y + Math.sin(age * (3 + r1 * 4) + i) * (40 + r2 * 80), 5 + r3 * 5, age * (4 + r1 * 6), i, clamp(1.3 - k) * clamp(age * 4)); });
     L.burst({seed:22, n:70, t0:T_BLOOM, x:tip4.x, y:by, spd:[200, 700], life:[1.2, 2.2], drag:1.1, g:120}, t, (x, y, k, i, r1, r2, r3, age)=>{ petal(x + Math.sin(age * 3 + i) * 30, y, 4 + r3 * 3, age * 6 * (r1 - .5), i + 1, 1 - k); });
     if(t >= T_LIFT){ const k = E.out3(seg(t, T_LIFT, T_LIFT + .7)), x = lerp(tip4.x, 640, k), y = lerp(by, 300, k);
       for(let i = 0; i < 64; i++){ const a = i / 64 * Math.PI * 2 + t * (1.1 + (i % 3) * .2), r = (230 + (i % 5) * 22) * k; petal(x + Math.cos(a) * r, y + Math.sin(a) * r * .55, 4 + (i % 3), a * 2, i, .9 * k); }

@@ -63,15 +63,6 @@ L.clip('gilded-grid', {n:2, chest:'Gilded chest', roll:'3x4 grid: rarity, then i
     ctx.translate(sx + lx, sy + ly);
     L.drawBg(bg);
     L.vignette(.45);
-    // god rays: beams from a light above the frame onto the Legendary slot (they build while it rolls, full once it locks)
-    const [tx, ty] = cellXY(6), god = clamp(seg(t, T_LOCK - 1.1, T_LOCK) * .45 + seg(t, T_LOCK, T_LOCK + .3) * .55);
-    if(god > 0){ ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const sxp = tx + 60, syp = -260;
-      for(let i = 0; i < 9; i++){ const a = (i - 4) * .075 + Math.sin(t * .7 + i * 1.7) * .02, len = 1100, wd = .022 + .018 * L.hash(i * 3.1);
-        const g = ctx.createLinearGradient(sxp, syp, sxp + Math.sin(a) * len, syp + Math.cos(a) * len); g.addColorStop(0, 'rgba(255,240,180,0)'); g.addColorStop(.35, `rgba(255,226,140,${.22 * god})`); g.addColorStop(1, 'rgba(255,210,110,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(sxp, syp); ctx.lineTo(sxp + Math.sin(a - wd) * len, syp + Math.cos(a - wd) * len); ctx.lineTo(sxp + Math.sin(a + wd) * len, syp + Math.cos(a + wd) * len); ctx.closePath(); ctx.fill(); }
-      ctx.restore();
-      L.field({seed:4, n:46, per:[5, 9], x:tx - 260, w:520}, t, (x, k, i, r1, r2)=>{ const y = lerp(ty + 260, ty - 360, k) , xx = x + Math.sin(t * .8 + i) * 18; const s = 3 + r1 * 4; ctx.globalAlpha = god * .8 * Math.sin(k * Math.PI); ctx.fillStyle = r2 > .5 ? '#fff6c8' : '#ffd970'; ctx.fillRect(xx, y, s, s); ctx.globalAlpha = 1; }); }
     // the chest
     const st = L.chestBeat(t, {land:.75, open:T_OPEN, px:PX, t0:.1, wobbles:2}), cy = CHY + st.dy;
     if(st.open) L.glow(CHX, cy - 18 * PX, 220 + 30 * Math.sin(t * 5), '#ffd04a', .45, .25);
@@ -114,10 +105,21 @@ L.clip('gilded-grid', {n:2, chest:'Gilded chest', roll:'3x4 grid: rarity, then i
       ctx.restore();
       if(t >= s.b && t < s.b + .4) L.ring(x, y, CELL * .5 + (t - s.b) * 160, 6, glowCol, 1 - (t - s.b) / .4);
     }
+    // god rays: beams from a light above the frame onto the Legendary slot (they build while it rolls, full once it locks), then onto the card
+    const [tx, ty] = cellXY(6), god = clamp(seg(t, T_LOCK - 1.1, T_LOCK) * .45 + seg(t, T_LOCK, T_LOCK + .3) * .55), liftK = E.out3(seg(t, T_LIFT, T_LIFT + .6));
+    if(liftK > 0) L.flash('#000', .5 * liftK);
+    if(god > 0){ const gx = lerp(tx, GX, liftK), gy = lerp(ty, 300, liftK); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const sxp = gx + 70, syp = -300;
+      for(let i = 0; i < 11; i++){ const a0 = Math.atan2(gx - sxp, gy - syp), a = a0 + (i - 5) * .06 + Math.sin(t * .7 + i * 1.7) * .018, len = 1250, wd = .02 + .02 * L.hash(i * 3.1);
+        const g = ctx.createLinearGradient(sxp, syp, sxp + Math.sin(a) * len, syp + Math.cos(a) * len); g.addColorStop(0, 'rgba(255,240,180,0)'); g.addColorStop(.3, `rgba(255,228,150,${.34 * god})`); g.addColorStop(.62, `rgba(255,214,120,${.2 * god})`); g.addColorStop(1, 'rgba(255,210,110,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(sxp, syp); ctx.lineTo(sxp + Math.sin(a - wd) * len, syp + Math.cos(a - wd) * len); ctx.lineTo(sxp + Math.sin(a + wd) * len, syp + Math.cos(a + wd) * len); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      L.glow(gx, gy, 260, '#ffe9a0', .35 * god, 0);
+      L.field({seed:4, n:60, per:[5, 9], x:gx - 280, w:560}, t, (x, k, i, r1, r2)=>{ const y = lerp(gy + 300, gy - 380, k), xx = x + Math.sin(t * .8 + i) * 18, s = 3 + r1 * 4; ctx.globalAlpha = god * .85 * Math.sin(k * Math.PI); ctx.fillStyle = r2 > .5 ? '#fff6c8' : '#ffd970'; ctx.fillRect(xx, y, s, s); ctx.globalAlpha = 1; }); }
     // the Legendary locks: flash, then it lifts out as a full card
     if(t >= T_LOCK){ const k = t - T_LOCK; L.flash('#fff6c8', .6 * (1 - k / .3)); if(k < 1.2) L.sparks({seed:12, n:56, t0:T_LOCK, x:tx, y:ty, spd:[350, 1000], life:[.5, 1.1], colors:['#ffffff', '#fff0a0', '#facc15'], size:10}, t); }
-    if(lifted){ const k = E.out3(seg(t, T_LIFT, T_LIFT + .6)), x = lerp(tx, GX, k), y = lerp(ty, 300, k), w = lerp(CELL, 250, k);
-      L.rays(x, y, 640, '#ffe27a', .4 * k, t * .2, 20);
+    if(lifted){ const k = liftK, x = lerp(tx, GX, k), y = lerp(ty, 300, k), w = lerp(CELL, 250, k);
+      L.rays(x, y, 520, '#ffe27a', .18 * k, t * .2, 20);
       L.drawCard('blue-dragon', x, y + Math.sin(t * 2.2) * 4 * k, w, {glow:1, sheen:seg(t, T_LIFT + .5, T_LIFT + 1.2)});
       L.banner('Legendary', 'Blue Dragon', 'legendary', GX, 600, seg(t, T_LIFT + .3, T_LIFT + 1.0), {w:520}); }
   },

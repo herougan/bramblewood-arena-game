@@ -89,6 +89,9 @@ L.CARDS = {
   'grovebearer-dragon-turtle':['Grovebearer Dragon-Turtle', 'legendary'], 'egg-red-dragon':['Red Dragon Egg', 'legendary'],
   'red-dragon':['Red Dragon', 'mythic'], 'green-dragon':['Green Dragon', 'mythic'], 'unicorn':['Unicorn', 'mythic'], 'griffin':['Griffin', 'mythic'], 'sphinx':['Sphinx', 'mythic'],
   'black-dragon':['Black Dragon', 'ancient'], 'white-dragon':['White Dragon', 'divine'],
+  // the dopamine clips' fighters and the otter set
+  'woodland-brawler':['Woodland Brawler', 'veryrare'], 'yeti':['Wild Yak', 'common'], 'honey-bee':['Honey Bee', 'starter'], 'soldier-ant':['Soldier Ant', 'common'], 'war-hound':['War Hound', 'rare'], 'owl-fletcher':['Owl Fletcher', 'rare'],
+  'otter-kit':['Otter Kit', 'starter'], 'otter-paddler':['River Otter', 'starter'], 'otter-shieldback':['Otter Shieldback', 'uncommon'], 'otter-centurion':['Otter Centurion', 'rare'], 'otter-royal-guard':['Royal Guard', 'superrare'],
 };
 L.byRarity = r=> Object.keys(L.CARDS).filter(id=> L.CARDS[id][1] === r);
 // a chest tier's pool: Epic also draws Very / Super Rare, Legendary also Heroic / Unique
@@ -120,7 +123,7 @@ L.emo = code=>{
 // the emoji the clips use, by name
 L.EM = {leaf:'1f342', maple:'1f341', coin:'1fa99', dust:'2728', gem:'1f48e', key:'1f511', egg:'1f95a', star:'2b50', skull:'1f480', mushroom:'1f344', fire:'1f525',
   snow:'2744', moon:'1f319', shell:'1f41a', blossom:'1f338', rose:'1f339', cherry:'1f352', bell:'1f514', trophy:'1f3c6', crown:'1f451', honey:'1f36f', bolt:'26a1',
-  bone:'1f9b4', orb:'1f52e', boom:'1f4a5', gift:'1f381', clover:'1f340', herb:'1f33f', moneybag:'1f4b0', glow:'1f31f', ring:'1f48d', dice:'1f3b2'};
+  bone:'1f9b4', orb:'1f52e', boom:'1f4a5', gift:'1f381', clover:'1f340', herb:'1f33f', moneybag:'1f4b0', glow:'1f31f', ring:'1f48d', dice:'1f3b2', otter:'1f9a6'};
 L.e = name=> L.emo(L.EM[name] || name);
 // backgrounds: a battlefield (256 px) or scene (128 px) cut to 16:9 at row `y` (0 top .. 1 bottom), scaled with hard pixels to 1344x756
 // (a 5% overscan, so a shake never shows an edge), tinted once
@@ -295,8 +298,10 @@ L.text = (s, x, y, o = {})=>{
   const dy = size * .06; // Baloo's box sits low: centre the caps
   if(o.shadow !== false){ ctx.fillStyle = o.shadowColor || 'rgba(0,0,0,.45)'; ctx.fillText(s, 0, dy + size * .07); }
   if(o.stroke !== false){ ctx.lineJoin = 'round'; ctx.lineWidth = o.lw || Math.max(3, size * .16); ctx.strokeStyle = o.stroke || '#1a0d05'; ctx.strokeText(s, 0, dy); }
-  ctx.fillStyle = o.color || '#fff6e4'; ctx.fillText(s, 0, dy);
-  if(o.shine){ ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-2000, -size * .55, 4000, size * .42); ctx.restore(); }
+  const col = o.color || '#fff6e4';
+  if(o.shine){ const g = ctx.createLinearGradient(0, dy - size * .45, 0, dy + size * .4); g.addColorStop(0, L.mix(col, '#ffffff', .6)); g.addColorStop(.48, L.mix(col, '#ffffff', .2)); g.addColorStop(.52, col); g.addColorStop(1, L.mix(col, '#000000', .18)); ctx.fillStyle = g; }
+  else ctx.fillStyle = col;
+  ctx.fillText(s, 0, dy);
   ctx.restore();
 };
 // a card tile (house look: dark wood frame, rarity border, pixel art, parchment name plate, the rarity bar), drawn once at 240 px
