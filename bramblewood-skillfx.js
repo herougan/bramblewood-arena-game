@@ -1824,9 +1824,11 @@ function w2Css(){
   background:rgba(40,28,18,.82); color:#ffe9c0; box-shadow:0 1px 3px rgba(0,0,0,.4);}
 .w2-hazard-mark.scorch{background:rgba(120,30,8,.85); color:#ffd9a0; animation:sfxW2Smoulder 1.4s ease-in-out infinite;}
 @keyframes sfxW2Smoulder{0%,100%{box-shadow:0 0 4px rgba(255,120,30,.5);} 50%{box-shadow:0 0 12px rgba(255,140,40,.95);}}
-.w2-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:40; border-radius:inherit; mix-blend-mode:multiply;} /* above the cards: the shadows pass over them too */
-.w2-clouds i{position:absolute; display:block; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.42), rgba(30,34,52,.26) 45%, rgba(30,34,52,0) 70%);
+.w2-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:40; border-radius:inherit; mix-blend-mode:multiply;} /* 2026-12-23 (BATTLE2): a faint drift over the cards */
+.w2-clouds.is-under{z-index:3; mix-blend-mode:normal;} /* 2026-12-23 (BATTLE2): one blended, blurred cloud layer only */
+.w2-clouds i{position:absolute; display:block; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.14), rgba(30,34,52,.08) 45%, rgba(30,34,52,0) 70%);
   filter:blur(12px); animation:sfxW2Drift linear infinite; will-change:transform;}
+.w2-clouds.is-under i{background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.5), rgba(30,34,52,.3) 45%, rgba(30,34,52,0) 70%); filter:none;}
 @keyframes sfxW2Drift{from{transform:translateX(-45vw);} to{transform:translateX(145vw);}}
 @media (prefers-reduced-motion: reduce){ .w2-clouds i{animation:none;} .board-card.is-invisible .card-tile, .board-card.is-invincible .card-tile, .w2-hazard-mark.scorch{animation:none;} }
 `;
@@ -1979,14 +1981,15 @@ function tauntCall(target, attacker, o){
   later(o.onDone, 600);
 }
 // Cloudy (field): soft cloud shadows drift across the battlefield, slow and seamless. on=false removes them.
-function cloudShadows(host, on){
-  if(!host) return; w2Css(); let lay = host.querySelector(':scope > .w2-clouds');
+function cloudShadowLayer(host, on, cls){
+  if(!host) return; w2Css(); let lay = host.querySelector(':scope > .' + cls.replace(' ', '.') + (cls.includes(' ') ? '' : ':not(.is-under)'));
   if(on === false){ if(lay) lay.remove(); return; } if(lay) return lay;
-  lay = document.createElement('div'); lay.className = 'w2-clouds'; lay.setAttribute('aria-hidden', 'true');
+  lay = document.createElement('div'); lay.className = cls; lay.setAttribute('aria-hidden', 'true');
   const C = [[-.05, .9, .62, 58], [.22, 1.15, .7, 74], [.48, .8, .5, 66], [.7, 1.3, .8, 86], [.05, .7, .45, 92]];
   C.forEach(([top, w, h, dur], i)=>{ const b = document.createElement('i'); b.style.cssText = `top:${(top*100).toFixed(0)}%; left:0; width:${(w*36).toFixed(1)}vw; height:${(h*40).toFixed(1)}%; animation-duration:${dur}s; animation-delay:${-(dur*(i*.23 + .1)).toFixed(1)}s;`; lay.appendChild(b); });
   host.insertBefore(lay, host.firstChild); return lay;
 }
+function cloudShadows(host, on){ cloudShadowLayer(host, on, 'w2-clouds is-under'); return cloudShadowLayer(host, on, 'w2-clouds'); } // 2026-12-23 (BATTLE2): under the cards, and faintly over them
 // Heal: a few ➕ rise from the card (the heal's own plus, 2026-10-16: "The heal animation should include the + emoji.").
 function healPlus(target, o){
   o = o || {}; if(!target || !w2ready()){ call(o.onDone); return; } const g = G(), c = centre(target);

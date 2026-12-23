@@ -7,6 +7,12 @@
 - My Decks: the swipe is handled once a frame; the card being cut in Suggest fades instead of using a filter.
 - Texts: the Expedition's Venom Needle and Venom Gland are now Poison Needle and Poison Gland (12 packs).
 - Tests: ui1203 counts the live Diurnal pill and skips a strip with only the hidden Wet chip; uxd reads `.dl-page`; uiux1d sets the Tutorial II flag again after its reload. lagscan baseline rewritten for DOPA1 / CODEX2 findings (reviewed: one query per page turn, and a 400 ms poll only while a moment is queued).
+## 2026-12-23 OWNER1223-BATTLE2: battle screen fixes
+- Settings opens again in a fight (the rail tap closed it at once, and the panel sat in an invisible wrapper).
+- Hand: the leader and every hand card one size, centred on the board; risen under the pointer / while touched, retreated over the board and during the battle.
+- Field effects sit under the cards. Over them only: a faint cloud drift, the lantern darkness (units cut out), a lightning strike.
+- Zoom-out stops at 9 columns: up to 9 units show whole; from 10 the outer ones are cut at the frame and the board pans.
+- BATTLE390: no card off the 390 frame; a group dungeon's hand stays inside the window.
 
 ## 2026-12-23 Package CODEX2 - Codex skills, brambles, maps, Hall of Fame
 - Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".

@@ -10,6 +10,7 @@ ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand 
 { const fb = new Function(app.match(/function speedFallback[^\n]*/)[0].replace(/\/\/.*$/, '') + '; return speedFallback;')(); // a kept 4x with 5x open falls back to 3x
   ok(fb(4, [1, 1.5, 2, 3, 5, 0.5]) === 3 && fb(5, [1, 5]) === 5 && fb(6, [1, 1.5]) === 1.5, 'saved-speed fallback: 4x with 5x open gives 3x'); }
 ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
+const settle = async pg=>{ let last = '', same = 0; await pg.waitForTimeout(2000); await pg.waitForFunction("!document.querySelector('.draw-back') && [...document.querySelectorAll('#handStrip > .card-tile')].every(c=> !gsap.isTweening(c))", null, {timeout: 40000}).catch(()=>{}); for(let i = 0; i < 30; i++){ const now = await pg.evaluate("JSON.stringify([...document.querySelectorAll('#handStrip > .card-tile, #leaderWidgetWrap, .match-castle-tile')].map(e=>{ const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; }))"); same = now === last ? same + 1 : 0; if(same >= 2) return; last = now; await pg.waitForTimeout(700); } }; // deals, castle entrances
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -20,7 +21,7 @@ async function browser(){
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
   for(const [w, h] of (process.env.BW_W ? JSON.parse(process.env.BW_W) : [[390, 844], [820, 1000], [1024, 768], [1366, 860], [1920, 1080], [2560, 1300]])){
-    const pg = await b.newPage({viewport: {width: w, height: h}}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
+    const pg = await b.newPage({viewport: {width: w, height: h}}); const errs = []; pg.on('pageerror', e=> errs.push(String(e.stack || e)));
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
     await pg.evaluate(OWN); await pg.evaluate("switchTab('play'); startConquestMatch('m11', '20-7');");
     await pg.waitForFunction("document.querySelectorAll('#handStrip > .card-tile').length >= 3 && !document.querySelector('.vs-intro, .match-intro')", null, {timeout: 30000}).catch(()=>{});
@@ -45,6 +46,8 @@ async function browser(){
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
     // UIUX1-E2: from 900 px both castles ride the rails (the left one above yours chips, the right one above the tools), Health shows once, the board's cards are taller, a hit lands on the rail castle
     if(w >= 900){
+      await pg.evaluate("Promise.all([hqTileEl('A'), hqTileEl('B')].flatMap(e=> e.getAnimations()).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(800);
+      await settle(pg);
       const ce = await pg.evaluate(`(()=>{ const R = e=> e.getBoundingClientRect(), a = hqTileEl('A'), b = hqTileEl('B'), bar = document.getElementById('nav3FightBar'), rl = document.getElementById('fightRailL'); const ra = R(a), rb = R(b); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
         return {a: [Math.round(ra.left), Math.round(ra.right), Math.round(ra.bottom)], aTop: Math.round(ra.top), railBot: Math.round(R(rl).bottom), a2: (()=>{ const row = document.querySelector('.bottom-play-row'); row.classList.add('is-turn-played'); const q = R(a); row.classList.remove('is-turn-played'); return [Math.round(q.left), Math.round(q.top)]; })(), b: [Math.round(rb.left), Math.round(rb.right), Math.round(rb.bottom)], vw: innerWidth, barTop: Math.round(R(bar).top), railTop: Math.round(R(rl).top), railL: R(rl).right,
           hpChips: [...document.querySelectorAll('.fr-chip.fr-hp')].filter(x=> x.getClientRects().length).length, flashIsRail: !!fl && fl === b && R(fl).left > R(document.getElementById('battlefieldEl')).right, bfL: R(document.getElementById('battlefieldEl')).left, bfR: R(document.getElementById('battlefieldEl')).right, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0, top: Math.round(R(document.querySelector('.top-play-row')).height) }; })()`);
@@ -85,15 +88,55 @@ async function browser(){
         const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
         const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
         const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right)), pitch = cs.length ? (rx - lx - cs[0].width) / (Math.max(${n}, 2) - 1) : 0;
-        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
+        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, pan: document.getElementById('battlefieldEl').classList.contains('pannable'), bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
       const b7 = await pg.evaluate(board(7)), b10 = await pg.evaluate(board(10));
       ok(b7.n >= 14 && b10.n >= 20, L + 'boards built (' + b7.n + ', ' + b10.n + ')');
       ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
       ok(b7.bl >= b7.railL - 1 && b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({l: b7.bl, rl: b7.railL, r: b7.br, rr: b7.railR}) + ')');
       ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
-      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && Math.abs(b10.bw / b10.pitch - 11.4) <= 0.57, L + '10 a side: every card at least 90% visible and an 11-column board (10 plus the mirrored centre) less the 10% cut, plus padding, within 5% of 11.4 (' + b10.minVis.toFixed(2) + ', ' + (b10.bw / b10.pitch).toFixed(2) + ' columns, card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
+      // 2026-12-23 (BATTLE2): the max zoom-out: 10 a side (11 columns) frames 9, the outer units are cut at the frame, cards keep a 9-column size
+      ok(b10.w <= b7.w * 1.015 /* RES3 settles the window fit within 1.5% between two renders */ && b10.bw / b10.pitch >= 8.6 && (b10.bw / b10.pitch <= 9.9 || b10.minVis >= 0.99) && b10.minVis < 0.9 && b10.pan, L + '10 a side: the zoom stops at 9 columns, the rest covered, the board pans (' + (b10.bw / b10.pitch).toFixed(2) + ' columns, seen ' + b10.minVis.toFixed(2) + ', pan ' + b10.pan + ', card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
     }
-    ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 120));
+    // ---- 2026-12-23 (BATTLE2): hand one size, centred on the board, its poses; every tool acts; field layers under the cards; nothing off the frame's edge
+    await pg.mouse.move(2, h - 2); await pg.evaluate("document.documentElement.classList.remove('bw-resolving'); adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7')"); // a fresh fight: the drag above set a round going
+    await pg.waitForFunction("document.querySelectorAll('#handStrip > .card-tile').length >= 3 && !document.querySelector('.vs-intro, .match-intro')", null, {timeout: 30000}).catch(()=>{}); await pg.waitForTimeout(3500);
+    const HAND = `(()=>{ const lw = document.querySelector('#leaderWidgetWrap'), cs = [...document.querySelectorAll('#handStrip > .card-tile')], all = cs.concat(lw ? [lw.querySelector('.card-tile')] : []), bf = document.getElementById('battlefieldEl').getBoundingClientRect(), lr = lw.getBoundingClientRect(), last = cs[cs.length - 1].getBoundingClientRect();
+      return {sizes: [...new Set(all.map(c=> c.offsetWidth + 'x' + c.offsetHeight))], dc: (lr.left + (last.left + last.right) / 2 + cs[0].offsetWidth / 2) / 2 - (bf.left + bf.right) / 2, pose: document.documentElement.dataset.hand || '', ty: parseFloat((getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0), sh: document.documentElement.scrollHeight - innerHeight, dbg: [document.documentElement.style.cssText.slice(0, 40), Math.round(bf.left), Math.round(lr.left), cs.map(c=> Math.round(c.getBoundingClientRect().left)), Math.round(handBox().l), Math.round(handBox().r)]}; })()`;
+    const pose = async ()=>{ await pg.evaluate("new Promise(f=> requestAnimationFrame(()=> requestAnimationFrame(f)))"); await pg.evaluate("Promise.all(document.getElementById('handStrip').getAnimations({subtree: true}).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(400); return pg.evaluate(HAND); };
+    await settle(pg); const h0 = await pose();
+    ok(h0.sizes.length === 1, L + 'every hand card, the leader too, is one size ' + h0.sizes);
+    ok(Math.abs(h0.dc) <= 2, L + 'the hand is centred on the board (' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
+    const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
+    const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y < -5 : ${sign} > 0 ? y > 20 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
+    await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
+    await pg.mouse.move(w / 2, hb.over - 40); await rest(1); const h2 = await pose();
+    await pg.mouse.move(w < 900 ? w / 2 : 2, w < 900 ? hb.gap : h - 2); await rest(0); const h3 = await pose();
+    ok(h1.pose === 'up' && h1.ty < -5 && h2.pose === 'down' && h2.ty > 20 && h3.pose === '' && h3.ty === 0, L + 'hover: risen over the hand, retreated over the board, neutral otherwise ' + JSON.stringify([h1.pose, h1.ty, h2.pose, h2.ty, h3.pose]));
+    ok(h2.sh <= h0.sh + 1, L + 'a retreated hand adds no page scroll (' + h0.sh + ' -> ' + h2.sh + ')');
+    const t = await pg.evaluate("(()=>{ const c = document.querySelector('#handStrip > .card-tile'), ev = n=> { const e = new Event(n, {bubbles: true}), p = [{clientX: 5, clientY: 5, identifier: 1, target: c}]; Object.defineProperties(e, {touches: {value: n === 'touchend' ? [] : p}, changedTouches: {value: p}}); c.dispatchEvent(e); }; ev('touchstart'); const a = document.documentElement.dataset.hand; ev('touchend'); return [a, document.documentElement.dataset.hand || '']; })()");
+    ok(t[0] === 'up' && t[1] === '', L + 'touch: risen only while a hand card is touched ' + JSON.stringify(t));
+    await pg.evaluate("document.documentElement.classList.add('bw-resolving')"); await pg.mouse.move(hb.x, hb.y); await rest(1); const h4 = await pose();
+    ok(h4.ty > 20, L + 'retreated during the battle, even under the pointer (' + h4.ty + ')');
+    await pg.evaluate("document.documentElement.classList.remove('bw-resolving')"); await pg.mouse.move(2, h - 2);
+    const fx = await pg.evaluate(`(()=>{ const bf = document.getElementById('battlefieldEl'), inner = document.getElementById('battlefieldInner'), z = c=>{ const e = document.createElement('div'); e.className = c; bf.appendChild(e); const v = +getComputedStyle(e).zIndex || 0; e.remove(); return v; }; SkillFX.cloudShadows(bf, true);
+      const o = {inner: +getComputedStyle(inner).zIndex, under: ['field-fx field-fog', 'field-fx field-heat', 'field-snow', 'dark-veil', 'sky-fx', 'night-veil', 'tide-scene', 'bf-cave-lamp', 'cold-wave', 'raid-tide-crest', 'fxb-flayer', 'fxv-field', 'night-cursor-light', 'w2-clouds is-under'].map(c=> [c, z(c)]), over: getComputedStyle(bf.querySelector(':scope > .w2-clouds:not(.is-under)')).zIndex}; SkillFX.cloudShadows(bf, false); o.left = bf.querySelectorAll(':scope > .w2-clouds').length; return o; })()`);
+    ok(fx.under.every(x=> x[1] < fx.inner) && +fx.over > fx.inner && fx.left === 0, L + 'every field layer sits under the cards; only the faint cloud drift is over ' + JSON.stringify(fx.under.filter(x=> x[1] >= fx.inner)) + ' ' + fx.over);
+    const tools = async (lay)=>{ const res = {};
+      const vis = sel=> pg.evaluate(`(()=>{ const p = document.querySelector('${sel}'); if(!p || !p.getClientRects().length) return false; let o = 1; for(let e = p; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; const r = p.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(30, r.height / 2)); return o > .9 && r.right <= innerWidth + 1 && r.left >= -1 && p.contains(hit); })()`);
+      const tool = async id=>{ const rail = pg.locator('#nav3FightBar [data-real="' + id + '"]'); if(await rail.isVisible()) return rail.click(); const real = pg.locator('#' + id); if(await real.isVisible()) return real.click(); await pg.locator('#trcMoreBtn').click(); await pg.locator('.trc-pop .trc-item').first().waitFor(); };
+      await tool('settingsBtnHud'); await pg.waitForTimeout(500); res.settings = await vis('#settingsPanelHud'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      const open = ()=> pg.evaluate("!!document.querySelector('.battle-log-panel:not(.collapsed)')"), l0 = await open(); await tool('battleLogHudBtn'); await pg.waitForTimeout(300); res.log = (await open()) !== l0; if(!l0){ await tool('battleLogHudBtn'); await pg.waitForTimeout(200); }
+      const sp0 = await pg.evaluate("matchState.speedMult"); await tool('ffBtn'); await pg.waitForTimeout(300); res.speed = (await pg.evaluate("matchState.speedMult")) !== sp0;
+      if(lay !== 'B'){ await pg.locator('#n3fMore').click(); await pg.waitForTimeout(300); res.more = await vis('#nav3Sheet'); await pg.locator('#nav3Sheet [data-real="settingsBtnHud"]').click(); await pg.waitForTimeout(500); res.moreSettings = await vis('#settingsPanelHud'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+        await pg.locator('#n3fQuit').click(); await pg.waitForTimeout(200); res.quit = await pg.evaluate("document.getElementById('n3fQuit').classList.contains('is-armed') && !matchState.over"); }
+      else { await tool('quitMatchBtn'); await pg.waitForTimeout(300); res.quit = await pg.evaluate("!!document.querySelector('#quitMatchBtn.is-armed, .bw-confirm, .modal-overlay, [role=dialog]') || !matchState || matchState.over"); }
+      return res; };
+    if([390, 1366, 2560].includes(w)) for(const lay of ['A', 'B', 'C']){
+      await pg.evaluate("if(!matchState || matchState.over){ switchTab('play'); startConquestMatch('m11', '20-7'); }");
+      await pg.evaluate("nav3SetLayout('" + lay + "'); renderMatchUI()"); await pg.waitForTimeout(1500);
+      const r = await tools(lay).catch(e=> ({threw: String(e).slice(0, 160)}));
+      ok(Object.values(r).every(v=> v === true), L + 'layout ' + lay + ': every tool opens or acts ' + JSON.stringify(r)); }
+    ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 600));
     await pg.close(); }
   await b.close(); srv.close();
 }
