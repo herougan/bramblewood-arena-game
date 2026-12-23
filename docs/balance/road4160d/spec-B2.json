@@ -1,0 +1,2 @@
+{"about": "ROAD4160-D round 2 picks (from the kept 46-10 / 43-3 and the round 1 + 2 rows on 7300), played on B 9100",
+ "pick": ["--grow", "--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--rows", "docs/balance/road4160d/trials-r1-7300.jsonl,docs/balance/road4160d/trials-r2-7300.jsonl", "--picks", "docs/balance/road4160d/picks-kept1.json"]}

@@ -270,7 +270,7 @@ function cmdFixes() {
     const g0 = Math.abs(b0.win - p.target), g1 = Math.abs(b.win - p.target), forced = FORCE.includes(p.code), keep = g1 <= g0 - 2 || forced; // --force: a rule fix stays
     console.log(`${p.code.padEnd(7)} t ${p.target} A ${p.a0} -> ${p.a} | B ${b0.win} -> ${b.win} ${keep ? (forced && g1 > g0 - 2 ? 'KEEP (rule fix)' : 'KEEP') : 'drop'}  ${tidy(p.why)}`);
     if (!keep) continue;
-    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 round 3 on the series line${forced ? '; the card off its pool out' : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` };
+    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 ${arg('round', 'round 3')} on the series line${forced ? '; ' + arg('forced-why', 'the card off its pool out') : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` }; // 2026-12-23 (ROAD4160-D): --round / --forced-why name the round and a forced pick's reason
     if (keyOf(p.deck) !== keyOf(p.deck0)) row.deck = p.deck;
     if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp != null) row.hqHp = p.hqHp;
     rows.push(row); }
