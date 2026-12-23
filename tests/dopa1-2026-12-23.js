@@ -48,6 +48,7 @@ const RUN = `window.__m = {
   achv: o=> FX.V.achvPop([{icon: '🗂️', title: 'Card Collector', tier: 1}, {icon: '🏆', title: 'Battle-Hardened', tier: 3}], Object.assign({labels: {head: TX('ui.dopa1-achv')}}, o)),
   item: o=> FX.V.itemGet(['firepot', 'honeycake'].map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]})), Object.assign({at: {x: 195, y: 520}}, o)) };
   dopaQ.length = 0; FX.V.dopaStop(); localStorage.setItem(ACHV_ANNOUNCED_KEY, JSON.stringify(ACHIEVEMENT_DEFS.map(d=> d.id))); // nothing of the page's own queued
+  res3SaveLevelTrack({granted: 999}); // 2026-12-24 (DOPA2): nor a level's gifts (the rating milestones' XP levels the save up; tests/dopa2 covers that moment)
   window.__go = (k, o)=>{ const t = performance.now(); window.__p = __m[k](o || {}); const ms = performance.now() - t, st = FX.V.dopaState();
     return {ms, open: st.open, kind: st.kind, plan: st.plan, anims: st.anims.length, nodes: document.querySelectorAll('.fxv-dp *').length}; };
   // a track that moves: any property but opacity whose keyframes are not all the same

@@ -64889,8 +64889,8 @@ async function forgeTemper(btn){
   const id = forgeSelectedId, uid = forgeUid(id), L = forgeCopyLevel(id, uid);
   if(L>=playerLevelCap(id) || L < 1 || !canAffordLevelUp(L, id, uid)){ denyShake(btn); if(L >= 1 && L < playerLevelCap(id)) cobbleWhyNot(L, id, uid); return; } // Level 0 → 1 is the Nest's (2026-10-12); BAL2: a Base card's top is Lv 4
   forgeBusy = true; btn.disabled = true; if(reducedMotion() || !hasGsap()) try{ SoundKit.forgeStrike(); }catch(e){} // with the animation, each blow sounds on its hammer impact (2026-10-15)
-  const c = levelUpCost(L, id, uid), keep = (copyByUid(id, uid) || {}).uid, bd = Object.assign({}, forgeCopyDef(id, getCardDefs()[id])); // (a copy: its numbers before the level)
-  const beforeHTML = cardTileHTML(bd, {size:'full', extraClass:'forge-preview'});
+  const c = levelUpCost(L, id, uid), keep = (copyByUid(id, uid) || {}).uid, b0 = forgeCopyDef(id, getCardDefs()[id]), bd = Object.assign({}, b0); // bd: its numbers before the level (DOPA2)
+  const beforeHTML = cardTileHTML(b0, {size:'full', extraClass:'forge-preview'});
   myCurrencies.dust -= c.dust; myCurrencies.gold -= c.gold; saveCurrencies();
   if(c.credit && (c.credit.dust || c.credit.gold)) spendForgeCredit(id, c.credit, uid);
   Object.entries(c.mats||{}).forEach(([mid, n])=> spendCopies(mid, n));
