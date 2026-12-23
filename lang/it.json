@@ -6096,6 +6096,11 @@
  "Choose a map (now: {name})": "Scegli una mappa (ora: {name})",
  "Clear {name} to reveal more": "Sconfiggi {name} per svelare di più",
  "Fight {n} of {m}": "Scontro {n} di {m}",
+ "Bronze": "Bronzo",
+ "Any tier": "Ogni grado",
+ "Any reward": "Ogni premio",
+ "Cosmetics": "Estetici",
+ "No achievement matches these filters.": "Nessun obiettivo corrisponde a questi filtri.",
  "Your copy": "La tua copia",
  "Opponent's card": "Carta avversaria",
  "See the base card": "Vedi la carta base"

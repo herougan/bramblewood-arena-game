@@ -6097,6 +6097,11 @@
  "Choose a map (now: {name})": "지도 선택 (현재: {name})",
  "Clear {name} to reveal more": "{name} 클리어로 더 보기",
  "Fight {n} of {m}": "{m}전 중 {n}번째",
+ "Bronze": "브론즈",
+ "Any tier": "모든 등급",
+ "Any reward": "모든 보상",
+ "Cosmetics": "꾸미기",
+ "No achievement matches these filters.": "이 필터에 맞는 업적이 없습니다.",
  "Your copy": "내 카드",
  "Opponent's card": "상대의 카드",
  "See the base card": "기본 카드 보기"
