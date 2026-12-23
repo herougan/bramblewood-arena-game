@@ -1,0 +1,154 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T14:35:39.454Z",
+ "finished": "2026-12-23T14:42:54.033Z",
+ "durationSec": 434.6,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard07.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "69e0a820e",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onSpawn>swapPositions",
+   "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "absoluteZero"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.4915 [4.9531, 5.9089] at 400 fights, price on carriers 7.35"
+  },
+  {
+   "id": "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.447 [1.1617, 2.7998] at 400 fights, price on carriers 0.76"
+  },
+  {
+   "id": "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "4.9325 [4.2211, 5.3894] at 400 fights, price on carriers 1.26"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.488 [6.0629, 6.933] at 400 fights, price on carriers 4.24"
+  },
+  {
+   "id": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5229 [1.186, 2.8738] at 400 fights, price on carriers 3.18"
+  },
+  {
+   "id": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.2403 [4.6985, 5.7654] at 400 fights, price on carriers 4.08"
+  },
+  {
+   "id": "T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.66 [2.19, 3.0148] at 400 fights, price on carriers 2.94"
+  },
+  {
+   "id": "T:onSpawn>swapPositions",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0682 [-0.2405, 0.37] at 400 fights, price on carriers 0.21"
+  },
+  {
+   "id": "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "field": "worth",
+   "old": "-",
+   "new": "15.416 [14.1906, 16.81] at 400 fights, price on carriers 18.24"
+  },
+  {
+   "id": "absoluteZero",
+   "field": "worth",
+   "old": "-",
+   "new": "9.0417 [8.0285, 10.342] at 400 fights, price on carriers 1"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "why": "over-priced: worth 5.4915 against 7.35 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "why": "interval still wide at 400 fights (se 0.42); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+   "why": "under-priced: worth 4.9325 against 1.26 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+   "why": "under-priced: worth 6.488 against 4.24 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+   "why": "interval still wide at 400 fights (se 0.43); measure again with --fights 400,800"
+  },
+  {
+   "id": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+   "why": "under-priced: worth 5.2403 against 4.08 on the carriers"
+  },
+  {
+   "id": "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+   "why": "over-priced: worth 15.416 against 18.24 on the carriers"
+  },
+  {
+   "id": "absoluteZero",
+   "why": "under-priced: worth 9.0417 against 1 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2235.json"
+}
