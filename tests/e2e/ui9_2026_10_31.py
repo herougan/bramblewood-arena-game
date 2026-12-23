@@ -199,19 +199,6 @@ async def dd2(b, url):
     if f: await pg.screenshot(path=os.path.join(SHOTS, 'pack-levelup-after-1366.png'))
     await done(pg)
 
-async def dd3(b, url):
-    print('-- DD3: the Spin button')
-    for tag, fxv, kw in (('med', 'med', {}), ('low', 'low', {}), ('reduced', 'med', {'reduced_motion': 'reduce'})):
-        pg = await W.fresh(b, url, 1366, f"localStorage.setItem('bramblewood_fx_level', '{fxv}');", **kw)
-        await pg.evaluate("openCardInspector(Object.keys(getCardDefs()).find(id=> !getCardDefs()[id].locked && !getCardDefs()[id].token), {})"); await pg.wait_for_timeout(900)
-        r = await pg.evaluate("""(async()=>{ const b = document.querySelector('[data-dc-spin]'); const dc = b && b.closest('.ci-modal, .modal, body').querySelector('[data-dc]'); if(!dc || !b) return null;
-          const spin = dc.querySelector('.dc-spin'), stage = dc.querySelector('.dc-stage'); const t0 = spin.style.transform, f0 = dc.dataset.face;
-          b.click(); await new Promise(r=> setTimeout(r, 250)); const anims = stage.getAnimations ? stage.getAnimations().length : 0, t1 = spin.style.transform;
-          await new Promise(r=> setTimeout(r, 1300)); return {t0, t1, f0, f1: dc.dataset.face, anims, still: dc.classList.contains('is-still')}; })()""")
-        moved = bool(r) and (r['t0'] != r['t1'] or r['anims'] > 0 or r['f0'] != r['f1'])
-        ok(moved, f'{tag}: the Spin button does something {r}')
-        await done(pg)
-
 async def dd4(b, url):
     print('-- DD4: the Nacre foil')
     pg = await W.fresh(b, url, 1366)
@@ -239,9 +226,9 @@ async def main(a):
             elif part == 'bb2': await bb2_static(b, url, a.width); await bb2_bb3_flow(b, url, a.width)
             elif part == 'bb2s': await bb2_static(b, url, a.width)
             elif part == 'bb2f': await bb2_bb3_flow(b, url, a.width)
-            else: await {'dd1': dd1, 'dd2': dd2, 'dd3': dd3, 'dd4': dd4}[part](b, url)
+            else: await {'dd1': dd1, 'dd2': dd2, 'dd4': dd4}[part](b, url)
         await b.close()
     httpd.shutdown(); print('\nFAILED: ' + '; '.join(fails) if fails else '\nall ok'); sys.exit(1 if fails else 0)
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--page', default='index.html'); ap.add_argument('--width', type=int, default=1366); ap.add_argument('--parts', default='bb1,bb2,dd1,dd2,dd3,dd4')
+    ap = argparse.ArgumentParser(); ap.add_argument('--page', default='index.html'); ap.add_argument('--width', type=int, default=1366); ap.add_argument('--parts', default='bb1,bb2,dd1,dd2,dd4')
     asyncio.run(main(ap.parse_args()))

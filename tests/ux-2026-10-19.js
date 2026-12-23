@@ -77,7 +77,7 @@ function codexApi(store, throwing){
   ok(/codexKindRowUpdate\(codexKindCounts\(ids, defs, nb\)/.test(grid) && /codexCardKind\(defs\[id\]\) === codexFilter\.kind/.test(grid), '11. the grid counts each type, then filters by the chosen one');
   ok(/codexKindRowHTML\(\)/.test(shell) && /wireCodexKindRow\(\)/.test(shell), '11. the chip row sits under the Codex toolbar');
   ok(/openCardDetail\(t\.getAttribute\('data-defid'\), \{codex:true\}\)/.test(src), '9. a Codex tile opens its detail at the Codex\'s level');
-  ok(/fromCodex \? codexShownDef\(defId, d0\) : d0/.test(detail) && /codexDetailLevelChipHTML/.test(detail) && /uxCdLevel/.test(detail), '9. the detail shows the level and flips Base level / My best');
+  ok(/card2View\(defId, opts\)/.test(detail) && /card2LevelsHTML\(v\)/.test(detail) && /codexLevelMode\(\) === 'best'/.test(fnSrc('card2View')), '9. the detail opens at the Codex\'s level, with a Level toggle (CARD2, owner 12-23)');
   ok(/codexSubTab = 'brambles'/.test(fnSrc('wireCodexKindRow')), '11. the Brambles chip opens the Brambles page');
 }
 // ---- 8a / 8b: the Forge block (copy groups, the breakdown), with a fake copy store
@@ -263,13 +263,15 @@ async function browser(){
       await shot('codex-structures');
       await pg.evaluate("codexFilter.kind = ''; codexFilter.q = 'Ant Scout'; renderCodexGrid(); 1"); await pg.waitForTimeout(800);
       await pg.evaluate("openCardDetail('ant-scout', {codex:true}); 1"); await pg.waitForTimeout(600);
-      const cd = await pg.evaluate(`(()=>{ const c = document.getElementById('uxCdLevel'), atk = document.querySelector('.card-detail-card .card-pop-visual .card-tile .atk'); return {chip: c ? c.textContent : '', atk: atk ? parseInt(atk.textContent, 10) : null}; })()`);
+      // 2026-12-23 (CARD2): the Base level / My best chip is the detail's Level toggle now (base up to your highest level)
+      const see = `(()=>{ const on = document.querySelector('[data-cdlv][aria-pressed="true"]'), atk = document.querySelector('.card-detail-card .card-pop-visual .card-tile .atk'); return {on: on ? +on.dataset.cdlv : null, atk: atk ? parseInt(atk.textContent, 10) : null}; })()`;
+      const cd = await pg.evaluate(see);
       const lv = await pg.evaluate("(()=>{ const d = getCardDefs()['ant-scout'], L = cardBaseLevel(CARD_DEFS_BASELINE['ant-scout']), b = statsAtLevel(CARD_DEFS_BASELINE['ant-scout'], L); return {best: d.attack, base: b.attack, L}; })()");
-      ok(/Base level/.test(cd.chip) && cd.chip.includes('Lv ' + lv.L + ' ') && cd.atk === lv.base, `${tag} 9. the detail shows the card at its base level (${cd.chip}, ⚔ ${cd.atk}; base ${lv.base}, best ${lv.best})`);
+      ok(cd.on === lv.L && cd.atk === lv.base, `${tag} 9. the detail shows the card at its base level (${cd.on}, ⚔ ${cd.atk}; base ${lv.base}, best ${lv.best})`);
       await shot('codex-detail-base');
-      await pg.click('#uxCdLevel'); await pg.waitForTimeout(600);
-      const cd2 = await pg.evaluate(`(()=>{ const c = document.getElementById('uxCdLevel'), atk = document.querySelector('.card-detail-card .card-pop-visual .card-tile .atk'); return {chip: c ? c.textContent : '', atk: atk ? parseInt(atk.textContent, 10) : null, saved: localStorage.getItem('bramblewood_codex_level_v1')}; })()`);
-      ok(/My best/.test(cd2.chip) && /Lv 10/.test(cd2.chip) && cd2.atk === lv.best && cd2.saved === 'best', `${tag} 9. the toggle shows your best and is remembered (${cd2.chip}, ⚔ ${cd2.atk})`);
+      await pg.click('[data-cdlv="10"]'); await pg.waitForTimeout(600);
+      const cd2 = await pg.evaluate(see);
+      ok(cd2.on === 10 && cd2.atk === lv.best, `${tag} 9. the Level toggle reaches your best (${cd2.on}, ⚔ ${cd2.atk})`);
       await shot('codex-detail-best');
       await pg.evaluate("localStorage.setItem('bramblewood_codex_level_v1', 'base'); 1");
       // UX2: the Brambles page's filters

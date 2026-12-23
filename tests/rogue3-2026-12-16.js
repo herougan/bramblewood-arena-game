@@ -73,9 +73,14 @@ function walk(seed, starter, pr, opts){
       if(opts.onStep) opts.onStep(run, s);
       const c = pr() < 0.2 ? {skip: true} : {pick: Math.floor(pr() * s.o.length), card: pick(Object.keys(run.army).sort())};
       if(!R.choose(ctx, run, c)) ok(R.choose(ctx, run, {skip: true}), 'a step can always be skipped');
-    } else if(p.k === 'camp'){
-      const ids = Object.keys(run.army).sort(), a = pick(ids), b = pick(ids.filter(x=> x !== a));
-      ok(R.choose(ctx, run, pr() < 0.5 ? {pick: 'rest'} : {pick: 'train', cards: [a, b]}), 'camp');
+    } else if(p.k === 'camp'){ // ROGUE7 (2026-12-23): Rest, or one of the two the camp offers (Train, Cook, Kindle)
+      const ids = Object.keys(run.army).sort(), a = pick(ids), b = pick(ids.filter(x=> x !== a)), o = pick(p.o || [{id: 'train'}]);
+      const c = pr() < 0.5 ? {pick: 'rest'} : o.id === 'train' ? {pick: 'train', cards: [a, b]} : {pick: o.id, card: pick(R.optTargets(ctx, run, o, 0).concat(['none']))};
+      ok(R.choose(ctx, run, c) || R.choose(ctx, run, {pick: 'rest'}), 'camp');
+    } else if(p.k === 'act'){ // ROGUE7 (2026-12-23): an activity: a random option with legal picks, else walk on
+      const o = p.o.length && pr() < 0.85 ? pick(p.o) : null, need = o && R.OPT[o.id] ? R.OPT[o.id].need : 0, cards = [];
+      for(let i = 0; o && i < need; i++){ const t = R.optTargets(ctx, run, o, i).filter(x=> !cards.includes(x)); if(t.length) cards.push(pick(t)); }
+      if(!o || !R.choose(ctx, run, need === 1 ? {pick: p.o.indexOf(o), card: cards[0]} : {pick: p.o.indexOf(o), cards})) ok(R.choose(ctx, run, {leave: true}), 'an activity can always be left');
     } else if(p.k === 'event'){ if(!R.choose(ctx, run, {pick: pr() < 0.5 ? 0 : 1})) ok(R.choose(ctx, run, {pick: 1}), 'an event\'s second choice is always open'); }
     else if(p.k === 'shop'){ const i = Math.floor(pr() * p.stock.length); R.choose(ctx, run, {buy: i, card: pick(Object.keys(run.army).sort())}); ok(R.choose(ctx, run, {leave: true}), 'leave the Peddler'); }
     const size = JSON.stringify({meta: R.newMeta(), run}).length; if(size > trace.maxSave) trace.maxSave = size;
@@ -91,7 +96,10 @@ eq(w1.trace, w2.trace, 'same seed and choices give the same offers');
 eq(R.makeMap('same-seed'), R.makeMap('same-seed'), 'same seed, same map');
 let differ = 0; for(let i = 0; i < 50; i++) if(JSON.stringify(R.makeMap('s' + i)) !== JSON.stringify(R.makeMap('s' + (i + 50)))) differ++;
 ok(differ >= 45, 'other seeds give other maps (' + differ + '/50)');
-for(let i = 0; i < 20; i++) R.makeMap('m' + i).forEach(rows=> rows.forEach((row, r)=> eq(row.slice().sort(), R.ROW_STOPS[r].slice().sort(), 'row ' + (r + 1) + ' holds its stops')));
+// ROGUE7 (2026-12-23): an act's three 'event' places hold three different stops of R.SLOTS; a run saved before (v 1) keeps the old map
+for(let i = 0; i < 20; i++) R.makeMap('m' + i).forEach(rows=>{ rows.forEach((row, r)=> eq(row.map(k=> R.SLOTS.includes(k) ? 'event' : k).sort(), R.ROW_STOPS[r].slice().sort(), 'row ' + (r + 1) + ' holds its stops'));
+  const slots = rows.flat().filter(k=> R.SLOTS.includes(k)); ok(slots.length === 3 && new Set(slots).size === 3, 'three different activity stops an act (' + slots + ')'); });
+for(let i = 0; i < 5; i++) R.makeMap('m' + i, 1).forEach(rows=> rows.forEach((row, r)=> eq(row.slice().sort(), R.ROW_STOPS[r].slice().sort(), 'v1: row ' + (r + 1) + ' holds its old stops')));
 // a fight's seed and foe follow the run seed and the stop: the same on another device, whatever the clock
 const f1 = R.newRun('clock', 'skyward', 5), f2 = R.newRun('clock', 'skyward', 9e12);
 const lane0 = R.reachable(f1).find(s=> s.kind === 'fight').lane; R.enter(ctx, f1, lane0, 6); R.enter(ctx, f2, lane0, 9e12 + 1);
