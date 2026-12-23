@@ -39,7 +39,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       // ---- the floating controls: no strip, pills at the top right
       const top = async()=> pg.evaluate(()=>{ const wr = document.querySelector('.topbar-wrap'), s = getComputedStyle(wr), p = getComputedStyle(document.querySelector('.topbar'), '::before');
         const c = ['#energyPill', '#nav3Coins', '#nav3Avatar'].map(q=>{ const e = document.querySelector(q); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.right), Math.round(r.top), Math.round(r.height)]; });
-        return {bg: s.backgroundColor, border: s.borderBottomWidth, shadow: s.boxShadow, before: p.content, c}; });
+        return {bg: s.backgroundColor, border: s.borderBottomWidth, shadow: s.boxShadow, before: p.display, c}; });
       const t = await top();
       ok(t.bg === 'rgba(0, 0, 0, 0)' && t.border === '0px' && t.shadow === 'none' && t.before === 'none', tag + 'no top bar strip (' + [t.bg, t.border, t.shadow, t.before] + ')');
       ok(t.c.every(Boolean) && w - t.c[2][0] <= 24 && t.c[2][1] <= 16, tag + 'energy, currency and avatar float at the top right (' + JSON.stringify(t.c) + ')');
@@ -56,7 +56,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       ok(ref !== 'hidden' && !diff.length, tag + 'the nav bar is identical on every page' + (diff.length ? ' (differs: ' + diff.map(k=> k + ' ' + sig[k].slice(0, 60)) + ' vs ' + ref.slice(0, 60) + ')' : ''));
       ok(new Set(Object.values(ctl)).size === 1, tag + 'the floating controls sit at one height on every page ' + JSON.stringify(ctl));
       const first = JSON.parse(ref === 'hidden' ? '["",[["",""]]]' : ref)[1][0];
-      ok(first[0] === 'home' && /Main menu/.test(first[2]), tag + 'Main menu is the first entry (' + first + ')');
+      ok(first[0] === 'home' && /Main menu/i.test(first[2]), tag + 'Main menu is the first entry (' + first + ')');
       // ---- from a page, the Main menu entry goes back
       await go("homeGo('deck')"); await pg.click('#nav3Tabs [data-n3="home"]'); await pg.waitForTimeout(900);
       ok(await pg.evaluate(()=> currentTab === 'home'), tag + 'the Main menu entry returns');

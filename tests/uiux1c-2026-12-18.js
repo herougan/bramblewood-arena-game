@@ -28,7 +28,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     for(const w of [390, 1366]){
       const pg = await open(w);
       const g = await pg.evaluate(()=>{ const nf = homeNextFight(), v = document.getElementById('view-home'), prim = [...v.querySelectorAll('.btn.primary, button.primary')].filter(e=> e.getClientRects().length);
-        const nxt = document.querySelector('.hv2-stop.is-next b'), bar = document.getElementById('nav3Tabs'), 
+        const nxt = document.querySelector('.hv2-stop.is-next b'), bar = document.getElementById('nav3Tabs');
         return {prim: prim.map(e=> e.id), next: nxt && nxt.textContent, want: nf && nf.node.name, cards: document.querySelectorAll('.hv2-card').length, nav: !!bar.getClientRects().length, iw: innerWidth, sw: document.documentElement.scrollWidth, tiles: document.querySelectorAll('.home-grid, .home-notes').length}; });
       ok(g.prim.length === 1 && g.prim[0] === 'homeFightBtn', `${w}: Fight is the one gold control (${g.prim})`);
       ok(g.next && g.next === g.want, `${w}: the ribbon's lit stop is the next fight (${g.next} / ${g.want})`);

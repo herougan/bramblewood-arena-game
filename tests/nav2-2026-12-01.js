@@ -90,7 +90,7 @@ async function browser(){
     for(const [w, h] of [[820, 1180], [1180, 820]]){
       const {ctx, pg} = await open(w, h, true);
       await pg.evaluate("homeGo('home'); 1"); await pg.waitForTimeout(600);
-      const r = await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-ribbon').getBoundingClientRect(), n = document.querySelector('.hv2-sheet').getBoundingClientRect(), t = document.querySelector('.n5-dest').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom, cols: getComputedStyle(document.querySelector('#view-home .n5-menu')).gridTemplateColumns.split(' ').length > 1 ? 2 : 1}; })()"); // 2026-12-23 (NAV5): the ribbon left of the sheet, Ascend beside them
+      const r = await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-ribbon').getBoundingClientRect(), n = document.querySelector('.hv2-sheet').getBoundingClientRect(), t = document.querySelector('.n5-dest').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom, cols: getComputedStyle(document.querySelector('#view-home .n5-play')).flexDirection === 'row' ? 2 : 1}; })()"); // 2026-12-23 (NAV5): the ribbon left of the sheet inside Exploration
       ok(r.cols === 2 && r.nl >= r.gr && Math.abs(r.nt - r.gt) < 4, `${w}x${h} Home: two columns, the sheet beside the ribbon (${JSON.stringify(r)})`);
       ok(r.nb <= h, `${w}x${h} Home: the destinations are above the fold (${Math.round(r.nb)} <= ${h})`);
       await pg.evaluate("homeGo('codex','browse'); 1"); await pg.waitForTimeout(900);
