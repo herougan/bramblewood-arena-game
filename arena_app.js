@@ -46399,11 +46399,11 @@ function mb2FitPhoneBoard(m, battlefield, inner, rowMine){
   let ulo = occ ? Math.min(0, occ[0]) : 0, uhi = occ ? Math.max(0, occ[1]) : 0;
   { const k = Math.max(-ulo, uhi); if(2*k + 1 - (uhi - ulo + 1) <= MB2_CENTRE_SLACK){ ulo = -k; uhi = k; } }
   ulo = Math.max(ulo, win.lo); uhi = Math.min(uhi, win.hi);
-  const nU = Math.max(1, uhi - ulo + 1), wU = (availW - padX - (nU - 1)*gap) / nU;
+  const nU = Math.max(1, uhi - ulo + 1), nF = bfCapped(m) ? bfFramedCols(nU) : nU, wU = (availW - padX - (nF - 1)*gap) / nF; // 2026-12-23 (BATTLE2)
   let w = Math.max(24, Math.min(handW, Math.max(cols.wV, wU), wFromH)); w = Math.floor(w*2)/2;
   const all = cols.wN >= w - 0.5, winFits = cols.wV >= w - 0.5;
   app.style.setProperty('--mb2-bw', w + 'px'); app.style.setProperty('--mb2-gap', gap + 'px');
-  return {win, cols: all ? cols.N : winFits ? cols.V : nU, mid: all ? 0 : winFits ? cols.mid : (ulo + uhi)/2, pitch: w + gap};
+  return {win, cols: all ? cols.N : winFits ? cols.V : nF, units: all || winFits ? 0 : nU, mid: all ? 0 : winFits ? cols.mid : (ulo + uhi)/2, pitch: w + gap};
 }
 // The one-step re-frame (300 ms): the board is laid out at its new size at once, then drawn from where it was (a transform that
 // matches the old size and pan) and eased to the new framing. Cards are measured where they are drawn, so lines and FX follow.
@@ -46445,9 +46445,12 @@ function ui2UnitSpan(rowsList){
   let far = -1; (rowsList || []).forEach(rows=>{ if(rows) [...(rows.left||[]), ...(rows.center||[]), ...(rows.right||[])].forEach(c=>{ if(c && Number.isInteger(c.slot)) far = Math.max(far, Math.abs(c.slot)); }); });
   return far < 0 ? 1 : 2*far + 1;
 }
+// 2026-12-23 (BATTLE2, owner point 4): columns the camera frames for n in use: all up to 7, then the zoom-out eases to 9 (reached at 11) and the outer units are covered
+function bfFramedCols(n){ if(!(n > 7)) return n; const t = Math.min(1, (n - 7) / 4); return 7 + 2 * t * (2 - t); }
+function bfCapped(m){ return !!(m && !m.coop && !m.raidFull); }
 function ui2SetRowSpan(m, rowsList, rowEls){
-  const n = ui2UnitSpan(rowsList); if(m) m._ui2Span = n;
-  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, on = all > n; if(on) el.style.setProperty('--row-n', String(n)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); });
+  const n = ui2UnitSpan(rowsList), f = bfCapped(m) ? bfFramedCols(n) : n; if(m) m._ui2Span = n;
+  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, on = all > f; if(on) el.style.setProperty('--row-n', String(f)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); el.classList.toggle('zoom-cap', f < n); });
 }
 function fitBattlefieldZoom(){
   const inner = document.getElementById('battlefieldInner');
@@ -46789,9 +46792,11 @@ function fitBattlefieldZoomNowCore(instant){
   const raidCols = matchState && matchState.raidFull && matchState._slotRange ? 2*matchState._slotRange + 1 : 0;
   // 2026-10-29 (UI2, R1): a slot board counts the columns its units stand in (ui2UnitSpan), not its empty edge columns
   const ui2Span = !mb2Span && !raidCols && matchState && isSlotMatch(matchState) && matchState._ui2Span ? Math.min(matchState._ui2Span, Math.max(rowEnemy.children.length, rowMine.children.length)) : 0;
-  // 2026-12-19 (UIUX1-E, owner: "At >7 cards per side, just zoom out enough to see all cards... the last col(s) on both side can be slightly covered up (e.g. 10%)"): above 7 columns the outermost one each side may be 10% cut
-  const uiCols = Math.max(ui2Span || 0, ui2Span ? 0 : Math.max(rowEnemy.children.length, rowMine.children.length)), uiCut = (!mb2Span && !raidCols && uiCols > 7) ? 0.2 * cardWidth : 0;
-  const neededWidth = (mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length))) - uiCut;
+  // 2026-12-23 (BATTLE2): the scale frames bfFramedCols columns; the pan reaches the covered ones (fullWidth)
+  const fullWidth = mb2Span ? widthForCount(mb2Span.units || mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length));
+  const nCols = Math.max(ui2Span || Math.max(rowEnemy.children.length, rowMine.children.length), 0);
+  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols || !bfCapped(matchState) ? fullWidth : widthForCount(bfFramedCols(nCols));
+  const panFor = (scale, cw)=>{ const v = Math.max(0, (fullWidth * scale - cw) / 2); return v > 2 ? v : 0; };
 
   // 2026-09-20 (explicit bug report: "Cards are not fitting in reduced PC screen size mode"):
   // this function used to ONLY ever measure horizontal overflow, so a browser window that was
@@ -46854,27 +46859,27 @@ function fitBattlefieldZoomNowCore(instant){
   if(zoomIn > 1){
     const natH = inner.offsetHeight || 1, frameH = mb2FrameInnerHeight(battlefield);
     smoothIfChanged(()=>{
-      battlefieldScale = zoomIn; battlefieldCenterY = (frameH - natH * zoomIn) / 2; battlefieldPanX = 0; battlefieldPanMaxX = 0;
-      setBoardLean(lean, zoomIn, 0);
+      battlefieldScale = zoomIn; battlefieldCenterY = (frameH - natH * zoomIn) / 2; battlefieldPanMaxX = panFor(zoomIn, m.containerWidth); if(!battlefieldPanMaxX) battlefieldPanX = 0;
+      setBoardLean(lean, zoomIn, battlefieldPanMaxX); battlefield.classList.toggle('pannable', battlefieldPanMaxX > 0);
       applyBattlefieldTransform();
     });
-    battlefield.classList.remove('pannable', 'panning');
+    if(!battlefieldPanMaxX) battlefield.classList.remove('pannable', 'panning');
     return;
   }
   if(m.scale>=0.995){ // fits already (both dimensions, at whichever width this landed on) — stay at 1:1, no zoom
     smoothIfChanged(()=>{
-      battlefieldScale = 1; battlefieldCenterY = 0; battlefieldPanX = 0; battlefieldPanMaxX = 0;
-      if(mb2Span) mb2SetSpanLean(mb2Span, 1); else setBoardLean(lean, 1, 0);
+      battlefieldScale = 1; battlefieldCenterY = 0; battlefieldPanMaxX = panFor(1, m.containerWidth); if(!battlefieldPanMaxX) battlefieldPanX = 0;
+      if(mb2Span) mb2SetSpanLean(mb2Span, 1); else setBoardLean(lean, 1, battlefieldPanMaxX); battlefield.classList.toggle('pannable', battlefieldPanMaxX > 0);
       applyBattlefieldTransform();
     });
-    battlefield.classList.remove('pannable', 'panning');
+    if(!battlefieldPanMaxX) battlefield.classList.remove('pannable', 'panning');
     return;
   }
   // Floor it: past a certain point, cards become illegible rather than useful — that's a
   // signal to let the elastic pan (battlefieldPanMaxX below) and the pre-existing per-row
   // horizontal-scroll fallback (still declared in the stylesheet) take back over instead of
   // shrinking further.
-  const clampedScale = Math.max(0.55, m.scale);
+  const clampedScale = Math.max(Math.min(0.55, m.containerWidth / widthForCount(9)), m.scale); // 2026-12-23 (BATTLE2): never so large that 9 columns don't fit
 
   // Vertical centering (item 3 — "when the field zooms out, it should still be vertically
   // centered"): transform-origin is 50% 0% (top-center — see .battlefield-inner's own CSS
@@ -46916,10 +46921,10 @@ function fitBattlefieldZoomNowCore(instant){
     // edge of the content would pull in from the frame's own edge, i.e. panning never reveals empty
     // space past the real edge of the board — which is also what keeps "my own row" from ever
     // being pannable fully off-screen, per item 5).
-    battlefieldPanMaxX = Math.max(0, (neededWidth*clampedScale - m.containerWidth)/2);
+    battlefieldPanMaxX = panFor(clampedScale, m.containerWidth);
     battlefield.classList.toggle('pannable', battlefieldPanMaxX>0.5);
     if(battlefieldPanMaxX<=0.5) battlefieldPanX = 0;
-    if(mb2Span){ battlefieldPanMaxX = 0; battlefield.classList.remove('pannable'); battlefieldPanX = 0; mb2SetSpanLean(mb2Span, clampedScale); }
+    if(mb2Span){ if(!battlefieldPanMaxX) battlefieldPanX = 0; mb2SetSpanLean(mb2Span, clampedScale); }
     else setBoardLean(lean, clampedScale, battlefieldPanMaxX);
 
     applyBattlefieldTransform();
@@ -47984,6 +47989,7 @@ function renderHand(){
   // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it) and a cost pip (a free card shows 0)
   { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
     cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
+  handCentre(); // 2026-12-23 (BATTLE2)
   ui5TideHandFx(m, strip); // 2026-10-30 (package UI5, W5): red fade-out / green fade-in of a hand card's Tide chip
   applyHandPreviewStats(m, me, strip); // 2026-10-23 (package UI4): blue numbers for what a card would have if played now
   drawFlipNewHandCards(m, strip);
@@ -66512,11 +66518,46 @@ function fightRailSync(){
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
   const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
-  r.hidden = false;
+  r.hidden = false; handCentre();
+  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the rails, castles and hand follow the frame when the fit widens it
   { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); } // 2026-12-19 (UIUX1-E2): the rails and castles sit beside the board, never further than the window allows
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }
+// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; risen over the hand or while touched, retreated over the board; CSS retreats it in the battle
+function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
+  const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
+  const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
+  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * 7.5 * Math.PI / 180) * (q.b - q.t) / 2 - strip.scrollLeft; return {l: Math.max(s.l, q.l + lean), r: Math.min(s.r, q.r + lean), t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
+  const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
+  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length};
+}
+function handCentre(){
+  const root = document.documentElement, g = handBox(); if(!g) return;
+  const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
+  const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
+  let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
+  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.lead ? g.lead.r - g.lead.l + 8 : 0) - (innerWidth < 900 ? 16 : 0) /* the fan's tilted corners */, rv = Math.floor(Math.max(120, Math.min(room, g.strip.r - g.strip.l))) + 'px';
+  if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); return handCentre(); } // the overlap changed: measure once more
+  const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
+  if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
+}
+function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
+function handPoseAt(x, y){
+  const g = handBox(); if(!g) return handPose('');
+  const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
+  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
+  handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
+}
+if(typeof document !== 'undefined'){
+  document.addEventListener('pointermove', e=>{ if(e.pointerType !== 'touch') handPoseAt(e.clientX, e.clientY); }, {passive: true});
+  document.addEventListener('dragover', e=>{ if(matchMedia('(hover: hover)').matches) handPoseAt(e.clientX, e.clientY); }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch') handPose(''); });
+  document.addEventListener('touchstart', e=>{ if(e.target.closest && e.target.closest('#handStrip > .card-tile, #leaderWidgetWrap')) handPose('up'); }, {passive: true, capture: true});
+  ['touchend', 'touchcancel'].forEach(t=> document.addEventListener(t, ()=> handPose(''), {passive: true, capture: true}));
+  addEventListener('resize', ()=> requestAnimationFrame(()=>{ try{ handCentre(); }catch(e){} }), {passive: true});
+}
+// HANDPOSE:END
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
   set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
   try{ fightRailSync(); }catch(e){} set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
@@ -72154,7 +72195,7 @@ function closeAnyOpenSettingsPanel(){
 // closes Settings. A click outside the panel more than 0.8 s after the last change still does.
 var settingsChangedAt = -1e9;
 ['change', 'input'].forEach(t=> document.addEventListener(t, e=>{ if(e.target && e.target.closest && e.target.closest('.settings-panel')) settingsChangedAt = performance.now(); }, true));
-function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
+function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap, [data-real="settingsBtnHud"]')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
 document.addEventListener('click', settingsOutsideTap);
 document.addEventListener('pointerup', e=>{ if(e.pointerType === 'touch') settingsOutsideTap(e); }); // 2026-12-15 (package MOBFIX1): iOS Safari sends no click for a tap on a plain spot of the page
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAnyOpenSettingsPanel(); });

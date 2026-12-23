@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f75bb26b856f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = '38936e7ff1fd', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -31399,11 +31399,11 @@ function mb2FitPhoneBoard(m, battlefield, inner, rowMine){
   let ulo = occ ? Math.min(0, occ[0]) : 0, uhi = occ ? Math.max(0, occ[1]) : 0;
   { const k = Math.max(-ulo, uhi); if(2*k + 1 - (uhi - ulo + 1) <= MB2_CENTRE_SLACK){ ulo = -k; uhi = k; } }
   ulo = Math.max(ulo, win.lo); uhi = Math.min(uhi, win.hi);
-  const nU = Math.max(1, uhi - ulo + 1), wU = (availW - padX - (nU - 1)*gap) / nU;
+  const nU = Math.max(1, uhi - ulo + 1), nF = bfCapped(m) ? bfFramedCols(nU) : nU, wU = (availW - padX - (nF - 1)*gap) / nF;
   let w = Math.max(24, Math.min(handW, Math.max(cols.wV, wU), wFromH)); w = Math.floor(w*2)/2;
   const all = cols.wN >= w - 0.5, winFits = cols.wV >= w - 0.5;
   app.style.setProperty('--mb2-bw', w + 'px'); app.style.setProperty('--mb2-gap', gap + 'px');
-  return {win, cols: all ? cols.N : winFits ? cols.V : nU, mid: all ? 0 : winFits ? cols.mid : (ulo + uhi)/2, pitch: w + gap};
+  return {win, cols: all ? cols.N : winFits ? cols.V : nF, units: all || winFits ? 0 : nU, mid: all ? 0 : winFits ? cols.mid : (ulo + uhi)/2, pitch: w + gap};
 }
 function mb2FlipReframe(inner, before, after){
   if(!inner || !before || !after || !(before.pitch > 0) || !(after.pitch > 0)) return;
@@ -31433,9 +31433,11 @@ function ui2UnitSpan(rowsList){
   let far = -1; (rowsList || []).forEach(rows=>{ if(rows) [...(rows.left||[]), ...(rows.center||[]), ...(rows.right||[])].forEach(c=>{ if(c && Number.isInteger(c.slot)) far = Math.max(far, Math.abs(c.slot)); }); });
   return far < 0 ? 1 : 2*far + 1;
 }
+function bfFramedCols(n){ if(!(n > 7)) return n; const t = Math.min(1, (n - 7) / 4); return 7 + 2 * t * (2 - t); }
+function bfCapped(m){ return !!(m && !m.coop && !m.raidFull); }
 function ui2SetRowSpan(m, rowsList, rowEls){
-  const n = ui2UnitSpan(rowsList); if(m) m._ui2Span = n;
-  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, on = all > n; if(on) el.style.setProperty('--row-n', String(n)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); });
+  const n = ui2UnitSpan(rowsList), f = bfCapped(m) ? bfFramedCols(n) : n; if(m) m._ui2Span = n;
+  (rowEls || []).forEach(el=>{ if(!el) return; const all = el.children.length, on = all > f; if(on) el.style.setProperty('--row-n', String(f)); else el.style.removeProperty('--row-n'); el.classList.toggle('ui2-span', on); el.classList.toggle('zoom-cap', f < n); });
 }
 function fitBattlefieldZoom(){
   const inner = document.getElementById('battlefieldInner');
@@ -31662,8 +31664,10 @@ function fitBattlefieldZoomNowCore(instant){
   const widthForCount = (n)=> n<=0 ? 0 : (n*cardWidth + Math.max(0,n-1)*gap + padX);
   const raidCols = matchState && matchState.raidFull && matchState._slotRange ? 2*matchState._slotRange + 1 : 0;
   const ui2Span = !mb2Span && !raidCols && matchState && isSlotMatch(matchState) && matchState._ui2Span ? Math.min(matchState._ui2Span, Math.max(rowEnemy.children.length, rowMine.children.length)) : 0;
-  const uiCols = Math.max(ui2Span || 0, ui2Span ? 0 : Math.max(rowEnemy.children.length, rowMine.children.length)), uiCut = (!mb2Span && !raidCols && uiCols > 7) ? 0.2 * cardWidth : 0;
-  const neededWidth = (mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length))) - uiCut;
+  const fullWidth = mb2Span ? widthForCount(mb2Span.units || mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length));
+  const nCols = Math.max(ui2Span || Math.max(rowEnemy.children.length, rowMine.children.length), 0);
+  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols || !bfCapped(matchState) ? fullWidth : widthForCount(bfFramedCols(nCols));
+  const panFor = (scale, cw)=>{ const v = Math.max(0, (fullWidth * scale - cw) / 2); return v > 2 ? v : 0; };
   function measure(){
     inner.style.transform = '';
     const containerWidth = inner.clientWidth;
@@ -31692,23 +31696,23 @@ function fitBattlefieldZoomNowCore(instant){
   if(zoomIn > 1){
     const natH = inner.offsetHeight || 1, frameH = mb2FrameInnerHeight(battlefield);
     smoothIfChanged(()=>{
-      battlefieldScale = zoomIn; battlefieldCenterY = (frameH - natH * zoomIn) / 2; battlefieldPanX = 0; battlefieldPanMaxX = 0;
-      setBoardLean(lean, zoomIn, 0);
+      battlefieldScale = zoomIn; battlefieldCenterY = (frameH - natH * zoomIn) / 2; battlefieldPanMaxX = panFor(zoomIn, m.containerWidth); if(!battlefieldPanMaxX) battlefieldPanX = 0;
+      setBoardLean(lean, zoomIn, battlefieldPanMaxX); battlefield.classList.toggle('pannable', battlefieldPanMaxX > 0);
       applyBattlefieldTransform();
     });
-    battlefield.classList.remove('pannable', 'panning');
+    if(!battlefieldPanMaxX) battlefield.classList.remove('pannable', 'panning');
     return;
   }
   if(m.scale>=0.995){
     smoothIfChanged(()=>{
-      battlefieldScale = 1; battlefieldCenterY = 0; battlefieldPanX = 0; battlefieldPanMaxX = 0;
-      if(mb2Span) mb2SetSpanLean(mb2Span, 1); else setBoardLean(lean, 1, 0);
+      battlefieldScale = 1; battlefieldCenterY = 0; battlefieldPanMaxX = panFor(1, m.containerWidth); if(!battlefieldPanMaxX) battlefieldPanX = 0;
+      if(mb2Span) mb2SetSpanLean(mb2Span, 1); else setBoardLean(lean, 1, battlefieldPanMaxX); battlefield.classList.toggle('pannable', battlefieldPanMaxX > 0);
       applyBattlefieldTransform();
     });
-    battlefield.classList.remove('pannable', 'panning');
+    if(!battlefieldPanMaxX) battlefield.classList.remove('pannable', 'panning');
     return;
   }
-  const clampedScale = Math.max(0.55, m.scale);
+  const clampedScale = Math.max(Math.min(0.55, m.containerWidth / widthForCount(9)), m.scale);
   const naturalHeight = m.fill ? inner.offsetHeight : inner.scrollHeight;
   const scaledHeight = naturalHeight*clampedScale;
   const freeInFrame = naturalHeight - scaledHeight;
@@ -31716,10 +31720,10 @@ function fitBattlefieldZoomNowCore(instant){
   smoothIfChanged(()=>{
     battlefieldCenterY = m.fill ? freeInFrame/2 : Math.max(0, Math.min(freeInFrame, freeInViewport))/2;
     battlefieldScale = clampedScale;
-    battlefieldPanMaxX = Math.max(0, (neededWidth*clampedScale - m.containerWidth)/2);
+    battlefieldPanMaxX = panFor(clampedScale, m.containerWidth);
     battlefield.classList.toggle('pannable', battlefieldPanMaxX>0.5);
     if(battlefieldPanMaxX<=0.5) battlefieldPanX = 0;
-    if(mb2Span){ battlefieldPanMaxX = 0; battlefield.classList.remove('pannable'); battlefieldPanX = 0; mb2SetSpanLean(mb2Span, clampedScale); }
+    if(mb2Span){ if(!battlefieldPanMaxX) battlefieldPanX = 0; mb2SetSpanLean(mb2Span, clampedScale); }
     else setBoardLean(lean, clampedScale, battlefieldPanMaxX);
     applyBattlefieldTransform();
   });
@@ -32525,6 +32529,7 @@ function renderHand(){
   }).join('');
   { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
     cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
+  handCentre();
   ui5TideHandFx(m, strip);
   applyHandPreviewStats(m, me, strip);
   drawFlipNewHandCards(m, strip);
@@ -46736,10 +46741,43 @@ function fightRailSync(){
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
   const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0;
-  r.hidden = false;
+  r.hidden = false; handCentre();
+  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); }
   { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); }
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; }
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
+}
+function handBox(){
+  const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
+  const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
+  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * 7.5 * Math.PI / 180) * (q.b - q.t) / 2 - strip.scrollLeft; return {l: Math.max(s.l, q.l + lean), r: Math.min(s.r, q.r + lean), t: q.t, b: q.b}; });
+  const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
+  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length};
+}
+function handCentre(){
+  const root = document.documentElement, g = handBox(); if(!g) return;
+  const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
+  const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
+  let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
+  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.lead ? g.lead.r - g.lead.l + 8 : 0) - (innerWidth < 900 ? 16 : 0)  , rv = Math.floor(Math.max(120, Math.min(room, g.strip.r - g.strip.l))) + 'px';
+  if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); return handCentre(); }
+  const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
+  if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
+}
+function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
+function handPoseAt(x, y){
+  const g = handBox(); if(!g) return handPose('');
+  const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
+  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0);
+  handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
+}
+if(typeof document !== 'undefined'){
+  document.addEventListener('pointermove', e=>{ if(e.pointerType !== 'touch') handPoseAt(e.clientX, e.clientY); }, {passive: true});
+  document.addEventListener('dragover', e=>{ if(matchMedia('(hover: hover)').matches) handPoseAt(e.clientX, e.clientY); }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch') handPose(''); });
+  document.addEventListener('touchstart', e=>{ if(e.target.closest && e.target.closest('#handStrip > .card-tile, #leaderWidgetWrap')) handPose('up'); }, {passive: true, capture: true});
+  ['touchend', 'touchcancel'].forEach(t=> document.addEventListener(t, ()=> handPose(''), {passive: true, capture: true}));
+  addEventListener('resize', ()=> requestAnimationFrame(()=>{ try{ handCentre(); }catch(e){} }), {passive: true});
 }
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
   set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
@@ -50831,7 +50869,7 @@ function closeAnyOpenSettingsPanel(){
 }
 var settingsChangedAt = -1e9;
 ['change', 'input'].forEach(t=> document.addEventListener(t, e=>{ if(e.target && e.target.closest && e.target.closest('.settings-panel')) settingsChangedAt = performance.now(); }, true));
-function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
+function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap, [data-real="settingsBtnHud"]')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
 document.addEventListener('click', settingsOutsideTap);
 document.addEventListener('pointerup', e=>{ if(e.pointerType === 'touch') settingsOutsideTap(e); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAnyOpenSettingsPanel(); });
