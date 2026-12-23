@@ -45,7 +45,7 @@ const PERK_TOP = {r1:3, r2:1, r3:1, r4:2, r5:1, r6:1, r7:1, t1:2, t2:1, t3:1, t4
 //   once, on gaining it: hp heal shells floor lvRand lvAll addCard twin
 //   the run: picks price winShells winHeal skip rest options scout
 //   each fight: arm sh lumber draw foeHp foeHand phase clear calm tide fk (field kinds: the engine's FIELDKINDS1 hook, rules.fieldKinds)
-//   cards: army {f, atk, hp, add} (f: all fly ground cheap big skill:<key>), baked into the army's run copies by the app (expeditionArmyDeck)
+//   cards: army {f, atk, hp, add} (f: all fly ground, cheap = costs 0, big = costs 2+, skill:<key>; most cards cost 0-1), baked into the army's run copies by the app (expeditionArmyDeck)
 const ART_ROWS = [
   ['purse', 1, 'starter', 'player', '👛', {winShells:5}], ['acorn', 1, 'starter', 'player', '🌰', {shells:40}], ['twine', 1, 'starter', 'bramble', '🧶', {hp:4}],
   ['pebble', 1, 'starter', 'deck', '⚪', {skip:10}], ['kettle', 1, 'starter', 'bramble', '🫖', {rest:5}], ['seedPouch', 1, 'starter', 'deck', '🌱', {addCard:1}],
@@ -104,7 +104,7 @@ const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'
   coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:10}},
   vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
-const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true, pierce:1}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
+const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
 const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
 const ENHANCE = {armor:1, thorns:1, poison:1, bleed:1, regen:1, shield:2};
@@ -212,7 +212,7 @@ function applyOnce(ctx, run, f, r){
 // A card's run add-ons beyond its boons (which stay in patches.atk / hp / add): army-wide fx, the Forge's enhancements (enh), its Tech, gained triggers.
 function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, p.tech && TECH[p.tech] || {}); }
 function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
-  return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 1) || (f === 'big' && cost >= 3) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
+  return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
 function cardMods(defs, run, id){
   const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
   const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
