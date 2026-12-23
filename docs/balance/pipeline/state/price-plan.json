@@ -2,19 +2,149 @@
  "_about": "PRICESTEP1 price step: one row per table entry the new readings name (tools/pipeline/price.js)",
  "since": null,
  "keys": [
-  "global|sweep=1",
-  "global|ambush=1",
-  "global|mimic",
-  "global|T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
-  "global|T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}"
+  "global|ambush=2",
+  "global|ambush=4",
+  "global|ambush=3",
+  "global|blast={\"v\":1,\"type\":\"water\"}",
+  "global|bulldoze=2",
+  "global|gorge",
+  "global|wet",
+  "global|T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+  "global|T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+  "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+  "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+  "global|T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1}",
+  "global|arrow={\"v\":2,\"type\":\"fire\"}",
+  "global|arrow={\"v\":2,\"type\":\"poison\"}",
+  "global|arrow={\"v\":2,\"type\":\"serrated\"}",
+  "global|barter",
+  "global|blast={\"v\":1,\"type\":\"fire\"}",
+  "global|blast={\"v\":1,\"type\":\"poison\"}",
+  "global|bounty=2",
+  "global|brittle={\"v\":1,\"who\":\"foe\"}",
+  "global|brittle={\"v\":2,\"when\":\"hit\"}",
+  "global|carrion={\"v\":1,\"kind\":\"empower\"}",
+  "global|dart={\"v\":2,\"type\":\"ice\"}",
+  "global|dart={\"v\":3,\"type\":\"fire\"}",
+  "global|dart={\"v\":3,\"type\":\"poison\"}",
+  "global|dart={\"v\":3,\"type\":\"serrated\"}",
+  "global|delivery=2",
+  "global|desperado",
+  "global|embolden={\"v\":1,\"who\":\"ally\"}",
+  "global|endurance",
+  "global|enfeeble={\"v\":1,\"who\":\"foe\"}",
+  "global|harden={\"v\":1,\"who\":\"ally\"}",
+  "global|haste={\"v\":1,\"who\":\"ally\"}",
+  "global|injured=1",
+  "global|ink",
+  "global|liege",
+  "global|masonry=1",
+  "global|mining=1",
+  "global|pickpocket",
+  "global|quarrying=1",
+  "global|shield=2",
+  "global|spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+  "global|stunOnHit={\"v\":1,\"kind\":\"stone\"}",
+  "global|trap=2",
+  "global|T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "global|T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true}",
+  "global|T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+  "global|T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+  "global|T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+  "global|T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+  "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"}",
+  "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
+  "global|T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+  "global|T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
+  "global|T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1}",
+  "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"}",
+  "global|T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}",
+  "global|T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+  "global|T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "global|T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "global|T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+  "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+  "global|T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "global|T:onSpawn>swapPositions",
+  "global|T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+  "global|absoluteZero",
+  "global|arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"}",
+  "global|bloodlust",
+  "global|bola=2",
+  "global|chained={\"breakOn\":\"damage\",\"amount\":4}",
+  "global|coffee=2",
+  "global|earthquake=2",
+  "global|embolden={\"v\":2,\"when\":\"hit\"}",
+  "global|enfeeble={\"v\":1,\"when\":\"hit\"}",
+  "global|excavate={\"v\":2,\"kind\":\"raise\"}",
+  "global|fieldBreaker=1",
+  "global|gash=2",
+  "global|greaterPoison=2",
+  "global|harden={\"v\":1,\"when\":\"hit\"}",
+  "global|harden={\"v\":2,\"when\":\"hit\"}",
+  "global|herbalist=2",
+  "global|inherentDarkness=1",
+  "global|kinRally=2",
+  "global|kingSlayer=4",
+  "global|kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0}",
+  "global|kinship={\"type\":\"River\",\"atk\":1,\"hp\":0}",
+  "global|meld={\"quick\":true}",
+  "global|packHowl=2",
+  "global|pierce=5",
+  "global|prospecting=1",
+  "global|prospecting=2",
+  "global|rainmaker=3",
+  "global|refining=1",
+  "global|refining=2",
+  "global|salvage=2",
+  "global|scavenge=2",
+  "global|shell=3",
+  "global|shield=1",
+  "global|strangle=3",
+  "global|swarm=[\"Fish\"]",
+  "global|sweep={\"v\":1,\"form\":\"wide\"}",
+  "global|sweep={\"v\":2,\"form\":\"wide\"}",
+  "global|tsunami=1",
+  "global|usurper=[3,0]",
+  "global|web=2",
+  "global|ambush=1"
  ],
  "rows": [
   {
+   "id": "absoluteZero",
+   "kind": "skill",
+   "k": 9.042,
+   "pts": [
+    "absoluteZero 9.04 [8.03, 10.34] @400 vs 1"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.59
+   },
+   "set": {
+    "skill": "absoluteZero",
+    "old": {
+     "value": 1,
+     "scale": "half"
+    },
+    "new": {
+     "value": 9.04,
+     "scale": "half"
+    }
+   },
+   "verdict": "set"
+  },
+  {
    "id": "ambush",
    "kind": "skill",
-   "k": 0.512,
+   "k": 1.698,
    "pts": [
-    "ambush=1 0.3 [0.17, 0.57] @400 vs 0.59"
+    "ambush=2 1.1 [0.47, 2.24] @400 vs 0.72",
+    "ambush=4 3.12 [2.91, 3.87] @400 vs 1.74",
+    "ambush=3 2.61 [2.01, 2.93] @400 vs 1.21",
+    "ambush=1 0.3 [0.17, 0.57] @400 vs 0.3"
    ],
    "conf": {
     "measuredConf": "high",
@@ -23,12 +153,12 @@
    "set": {
     "skill": "ambush",
     "old": {
-     "value": 0.59,
+     "value": 0.3,
      "scale": "n",
      "pow": 1.268
     },
     "new": {
-     "value": 0.3,
+     "value": 0.51,
      "scale": "n",
      "pow": 1.268
     }
@@ -36,50 +166,1148 @@
    "verdict": "set"
   },
   {
-   "id": "mimic",
+   "id": "barter",
    "kind": "skill",
-   "k": 1.008,
+   "k": 0.124,
    "pts": [
-    "mimic 5.04 [4.36, 5.63] @400 vs 5"
+    "barter 0.06 [0.01, 0.15] @400 vs 0.47"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "bloodlust",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "bloodlust -0.37 [-0.82, -0.14] @400 vs 0"
+   ],
+   "verdict": "kept: priced 0 on the carriers (not a multiple of a reading)"
+  },
+  {
+   "id": "bola",
+   "kind": "skill",
+   "k": 1.575,
+   "pts": [
+    "bola=2 8.49 [7.6, 9.38] @400 vs 7.34"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.45
+   },
+   "set": {
+    "skill": "bola",
+    "old": {
+     "value": 2,
+     "scale": "fixed"
+    },
+    "new": {
+     "value": 3.15,
+     "scale": "fixed"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "bounty",
+   "kind": "shorthand",
+   "k": 0.741,
+   "pts": [
+    "bounty=2 5.08 [4.24, 5.6] @400 vs 6.85"
+   ],
+   "set": {
+    "shorthand": "bounty",
+    "old": 1.37,
+    "mult": 1.02
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "brittle",
+   "kind": "skill",
+   "k": 0.988,
+   "pts": [
+    "brittle={\"v\":1,\"who\":\"foe\"} 6.25 [5.65, 7.06] @400 vs 6.33"
    ],
    "verdict": "kept: every price inside its interval"
   },
   {
-   "id": "onAttacked>buff",
-   "kind": "pair",
-   "k": 2.636,
-   "pts": [
-    "T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 2.5 [1.67, 2.9] @700 vs 0.95"
-   ],
-   "set": {
-    "pair": "onAttacked>buff",
-    "old": 1,
-    "mult": 2.64
-   },
-   "verdict": "set"
-  },
-  {
-   "id": "onDeath>drawCard",
-   "kind": "pair",
-   "k": 0.625,
-   "pts": [
-    "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1} 2.05 [1.15, 2.51] @1000 vs 3.28"
-   ],
-   "set": {
-    "pair": "onDeath>drawCard",
-    "old": 1,
-    "mult": 0.63
-   },
-   "verdict": "set"
-  },
-  {
-   "id": "sweep",
+   "id": "brittleHit",
    "kind": "skill",
-   "k": 0.758,
+   "k": 0.916,
    "pts": [
-    "sweep=1 2.72 [2.28, 3.04] @400 vs 3.59"
+    "brittle={\"v\":2,\"when\":\"hit\"} 2.89 [2.69, 3.2] @400 vs 3.15"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "bulldoze",
+   "kind": "skill",
+   "k": 0.868,
+   "pts": [
+    "bulldoze=2 4.08 [3.32, 4.91] @400 vs 4.7"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "chained",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "chained={\"breakOn\":\"damage\",\"amount\":4} -1.68 [-3.31, -1.12] @400 vs 0"
+   ],
+   "verdict": "kept: priced 0 on the carriers (not a multiple of a reading)"
+  },
+  {
+   "id": "coffee",
+   "kind": "skill",
+   "k": 1.982,
+   "pts": [
+    "coffee=2 2.28 [0.82, 2.68] @400 vs 1.15"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "delivery",
+   "kind": "skill",
+   "k": 2.099,
+   "pts": [
+    "delivery=2 6.28 [5.84, 6.61] @400 vs 2.99"
+   ],
+   "verdict": "listed: context-priced (a resource maker; RESBENCH / lumberGainS)"
+  },
+  {
+   "id": "desperado",
+   "kind": "skill",
+   "k": 0.816,
+   "pts": [
+    "desperado 0.71 [0.39, 1.92] @400 vs 0.87"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "earthquake",
+   "kind": "skill",
+   "k": 2.491,
+   "pts": [
+    "earthquake=2 1.05 [0.3, 2.57] @400 vs 0.42"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "embolden",
+   "kind": "skill",
+   "k": 1.084,
+   "pts": [
+    "embolden={\"v\":1,\"who\":\"ally\"} 5.09 [4.35, 5.63] @400 vs 4.7"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "emboldenHit",
+   "kind": "skill",
+   "k": 0.813,
+   "pts": [
+    "embolden={\"v\":2,\"when\":\"hit\"} 2.99 [2.77, 3.48] @400 vs 3.68"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.18
+   },
+   "set": {
+    "skill": "emboldenHit",
+    "old": {
+     "value": 3.2,
+     "scale": "n",
+     "pow": 0.2
+    },
+    "new": {
+     "value": 2.6,
+     "scale": "n",
+     "pow": 0.2
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "endurance",
+   "kind": "skill",
+   "k": 0.984,
+   "pts": [
+    "endurance 2.75 [2.48, 3.08] @400 vs 2.79"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "enfeeble",
+   "kind": "skill",
+   "k": 0.818,
+   "pts": [
+    "enfeeble={\"v\":1,\"who\":\"foe\"} 2.83 [2.32, 3.22] @400 vs 3.46"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.23
+   },
+   "set": {
+    "skill": "enfeeble",
+    "old": {
+     "value": 3.46,
+     "scale": "n"
+    },
+    "new": {
+     "value": 2.83,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "enfeebleHit",
+   "kind": "skill",
+   "k": 1.216,
+   "pts": [
+    "enfeeble={\"v\":1,\"when\":\"hit\"} 2.55 [1.65, 2.84] @400 vs 2.1"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "fieldBreaker",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "fieldBreaker=1 0.09 [-0.16, 0.37] @400 vs 0"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "fireArrow",
+   "kind": "skill",
+   "k": 0.873,
+   "pts": [
+    "arrow={\"v\":2,\"type\":\"fire\"} 7.02 [6.28, 7.86] @400 vs 8.04"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.4
+   },
+   "set": {
+    "skill": "fireArrow",
+    "old": {
+     "value": 6.56,
+     "scale": "n",
+     "pow": 0.294
+    },
+    "new": {
+     "value": 5.73,
+     "scale": "n",
+     "pow": 0.294
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "fireBlast",
+   "kind": "skill",
+   "k": 1.149,
+   "pts": [
+    "blast={\"v\":1,\"type\":\"fire\"} 5.08 [4.48, 5.5] @400 vs 4.42"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.26
+   },
+   "set": {
+    "skill": "fireBlast",
+    "old": {
+     "value": 4.42,
+     "scale": "n"
+    },
+    "new": {
+     "value": 5.08,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "fireDart",
+   "kind": "skill",
+   "k": 1.814,
+   "pts": [
+    "dart={\"v\":3,\"type\":\"fire\"} 2.83 [2.57, 3.28] @400 vs 1.56"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.18
+   },
+   "set": {
+    "skill": "fireDart",
+    "old": {
+     "value": 0.52,
+     "scale": "n"
+    },
+    "new": {
+     "value": 0.94,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "gash",
+   "kind": "skill",
+   "k": 1.684,
+   "pts": [
+    "gash=2 2.39 [1.12, 2.82] @400 vs 1.42"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "gorge",
+   "kind": "skill",
+   "k": 0.998,
+   "pts": [
+    "gorge 3.98 [3.04, 4.93] @400 vs 3.99"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "greaterPoison",
+   "kind": "skill",
+   "k": 0.891,
+   "pts": [
+    "greaterPoison=2 5.06 [4.48, 5.46] @400 vs 5.68"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.25
+   },
+   "set": {
+    "skill": "greaterPoison",
+    "old": {
+     "value": 4.37,
+     "scale": "n",
+     "pow": 0.378
+    },
+    "new": {
+     "value": 3.89,
+     "scale": "n",
+     "pow": 0.378
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "harbinger",
+   "kind": "shorthand",
+   "k": 1.061,
+   "pts": [
+    "carrion={\"v\":1,\"kind\":\"empower\"} 4.9 [4.27, 5.36] @400 vs 4.62"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "harden",
+   "kind": "skill",
+   "k": 1.053,
+   "pts": [
+    "harden={\"v\":1,\"who\":\"ally\"} 3.18 [2.91, 4.14] @400 vs 3.02"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "hardenHit",
+   "kind": "skill",
+   "k": 1.176,
+   "pts": [
+    "harden={\"v\":1,\"when\":\"hit\"} 2.39 [0.79, 2.74] @400 vs 2",
+    "harden={\"v\":2,\"when\":\"hit\"} 2.67 [1.94, 2.99] @400 vs 2.3"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "haste",
+   "kind": "skill",
+   "k": 0.692,
+   "pts": [
+    "haste={\"v\":1,\"who\":\"ally\"} 1.44 [0.38, 2.61] @400 vs 2.08"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "herbalist",
+   "kind": "skill",
+   "k": 0.408,
+   "pts": [
+    "herbalist=2 0.55 [0.34, 2.04] @400 vs 1.35"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "iceDart",
+   "kind": "skill",
+   "k": 1.299,
+   "pts": [
+    "dart={\"v\":2,\"type\":\"ice\"} 5.48 [4.88, 6] @400 vs 4.22"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.29
+   },
+   "set": {
+    "skill": "iceDart",
+    "old": {
+     "value": 2.11,
+     "scale": "n"
+    },
+    "new": {
+     "value": 2.74,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "inherentDarkness",
+   "kind": "skill",
+   "k": 0.024,
+   "pts": [
+    "inherentDarkness=1 0.05 [0, 0.14] @400 vs 2"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "injured",
+   "kind": "skill",
+   "k": 0.37,
+   "pts": [
+    "injured=1 -0.37 [-0.75, -0.2] @400 vs -1"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.14
+   },
+   "set": {
+    "skill": "injured",
+    "old": {
+     "value": -1,
+     "scale": "n"
+    },
+    "new": {
+     "value": -0.37,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "ink",
+   "kind": "skill",
+   "k": 1.06,
+   "pts": [
+    "ink 2.52 [1.24, 2.92] @400 vs 2.38"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "kinRally",
+   "kind": "shorthand",
+   "k": 0.689,
+   "pts": [
+    "kinRally=2 3.59 [3.17, 4.37] @400 vs 5.2"
+   ],
+   "set": {
+    "shorthand": "kinRally",
+    "old": 0.4,
+    "mult": 0.28
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "kingSlayer",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "kingSlayer=4 0.02 [0, 0.06] @400 vs 0"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "kinship",
+   "kind": "skill",
+   "k": 0.766,
+   "pts": [
+    "kinship={\"type\":\"Hummingbird\",\"atk\":1,\"hp\":0} 1.61 [0.53, 2.5] @400 vs 3",
+    "kinship={\"type\":\"River\",\"atk\":1,\"hp\":0} 2.99 [2.81, 3.43] @400 vs 3"
+   ],
+   "verdict": "kept: conditional (needs its type beside it), a low reading is not applied"
+  },
+  {
+   "id": "liege",
+   "kind": "skill",
+   "k": 0,
+   "pts": [
+    "liege 0 [0, 0] @400 vs 2.03"
+   ],
+   "verdict": "listed: no interval (the ruler saturates)"
+  },
+  {
+   "id": "masonry",
+   "kind": "skill",
+   "k": -0.154,
+   "pts": [
+    "masonry=1 -0.19 [-0.37, -0.07] @400 vs 1.2"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "meld",
+   "kind": "skill",
+   "k": 0.341,
+   "pts": [
+    "meld={\"quick\":true} 0.56 [0.37, 1.53] @400 vs 1.63"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.3
+   },
+   "set": {
+    "skill": "meld",
+    "old": {
+     "value": 1.64,
+     "scale": "fixed"
+    },
+    "new": {
+     "value": 0.56,
+     "scale": "fixed"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "mining",
+   "kind": "skill",
+   "k": 0.004,
+   "pts": [
+    "mining=1 0.02 [0, 0.07] @400 vs 5.4"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "onAction>damage",
+   "kind": "pair",
+   "k": 0.875,
+   "pts": [
+    "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"water\",\"who\":\"enemy\",\"sub\":\"adjacent\"} 3.25 [2.99, 3.96] @400 vs 3.72"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onAllyPlayed>grant",
+   "kind": "pair",
+   "k": 1,
+   "pts": [
+    "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"flying\",\"flying\":true} 2.94 [2.73, 3.48] @400 vs 0"
+   ],
+   "verdict": "kept: priced 0 on the carriers (not a multiple of a reading)"
+  },
+  {
+   "id": "onAttacked>gain",
+   "kind": "pair",
+   "k": 0.869,
+   "pts": [
+    "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} 3.04 [2.82, 3.65] @400 vs 3.5"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onDeath>damage",
+   "kind": "pair",
+   "k": 0.393,
+   "pts": [
+    "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"} 0.47 [0.32, 1.08] @400 vs 1.19"
+   ],
+   "set": {
+    "pair": "onDeath>damage",
+    "old": 1.86,
+    "mult": 0.73
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onDeath>heal",
+   "kind": "pair",
+   "k": 1.273,
+   "pts": [
+    "T:onDeath>heal {\"on\":\"onDeath\",\"do\":\"heal\",\"amount\":5,\"who\":\"ally\",\"sub\":\"adjacent\"} 1.02 [0.46, 2.07] @400 vs 0.8"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onHealed>gain",
+   "kind": "pair",
+   "k": -0.019,
+   "pts": [
+    "T:onHealed>gain {\"on\":\"onHealed\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} -0.02 [-0.06, 0.02] @400 vs 1"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "onKill>gain",
+   "kind": "pair",
+   "k": 0.727,
+   "pts": [
+    "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"} 0.65 [0.37, 1.86] @400 vs 0.9"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onPitch>gain",
+   "kind": "pair",
+   "k": 0.96,
+   "pts": [
+    "T:onPitch>gain {\"on\":\"onPitch\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} 2.88 [2.65, 3.26] @400 vs 3"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onReady>buff",
+   "kind": "pair",
+   "k": 2.744,
+   "pts": [
+    "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"ally\",\"sub\":\"adjacent\"} 1.21 [0.4, 2.5] @400 vs 0.45",
+    "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2} 2.48 [1.36, 2.78] @400 vs 0.9"
+   ],
+   "set": {
+    "pair": "onReady>buff",
+    "old": 1,
+    "mult": 2.74
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onReady>buffAll",
+   "kind": "pair",
+   "k": 0.933,
+   "pts": [
+    "T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1} 4.2 [3.34, 5.04] @400 vs 4.5"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onReady>damage",
+   "kind": "pair",
+   "k": 1.104,
+   "pts": [
+    "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"} 2 [0.66, 2.64] @400 vs 1.81"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onReady>grant",
+   "kind": "pair",
+   "k": 0.863,
+   "pts": [
+    "T:onReady>grant {\"on\":\"onReady\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"all\",\"skill\":\"armor\",\"armor\":1} 2.72 [2.45, 3.03] @400 vs 3.15"
+   ],
+   "set": {
+    "pair": "onReady>grant",
+    "old": 1,
+    "mult": 0.86
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onReady>heal",
+   "kind": "pair",
+   "k": 1.636,
+   "pts": [
+    "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"ally\",\"sub\":\"adjacent\"} 0.48 [0.28, 1.48] @400 vs 0.18",
+    "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":1,\"who\":\"self\"} 0.48 [0.28, 1.48] @400 vs 0.18",
+    "T:onReady>heal {\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"} 2.89 [2.58, 3.47] @400 vs 1.8"
+   ],
+   "set": {
+    "pair": "onReady>heal",
+    "old": 1,
+    "mult": 1.64
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onRoundStart>buff",
+   "kind": "pair",
+   "k": 1.68,
+   "pts": [
+    "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 2.94 [2.76, 3.35] @400 vs 1.75"
+   ],
+   "set": {
+    "pair": "onRoundStart>buff",
+    "old": 1,
+    "mult": 1.68
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onRoundStart>debuff",
+   "kind": "pair",
+   "k": 0.747,
+   "pts": [
+    "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"} 5.49 [4.95, 5.91] @400 vs 7.35"
+   ],
+   "set": {
+    "pair": "onRoundStart>debuff",
+    "old": 1,
+    "mult": 0.75
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onSpawn>addWait",
+   "kind": "pair",
+   "k": 3.22,
+   "pts": [
+    "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"} 2.45 [1.16, 2.8] @400 vs 0.76"
+   ],
+   "set": {
+    "pair": "onSpawn>addWait",
+    "old": 0.26,
+    "mult": 0.84
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onSpawn>damage",
+   "kind": "pair",
+   "k": 3.915,
+   "pts": [
+    "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"} 4.93 [4.22, 5.39] @400 vs 1.26"
+   ],
+   "set": {
+    "pair": "onSpawn>damage",
+    "old": 1,
+    "mult": 3.91
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onSpawn>gain",
+   "kind": "lumberGain",
+   "k": 1.544,
+   "pts": [
+    "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} 4.05 [3.17, 4.81] @400 vs 2.59",
+    "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"} 6.49 [6.06, 6.93] @400 vs 4.24"
+   ],
+   "verdict": "listed: context-priced (a resource maker; RESBENCH / lumberGainS)"
+  },
+  {
+   "id": "onSpawn>grantShield",
+   "kind": "ownField",
+   "k": 1.099,
+   "pts": [
+    "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2} 2.52 [1.19, 2.87] @400 vs 3.18",
+    "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2} 5.24 [4.7, 5.77] @400 vs 4.08"
+   ],
+   "verdict": "listed: an own-field trigger reading (BAL15): its action entry by hand"
+  },
+  {
+   "id": "onSpawn>poison",
+   "kind": "pair",
+   "k": 0.905,
+   "pts": [
+    "T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"} 2.66 [2.19, 3.01] @400 vs 2.94"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "onSpawn>spawnCard",
+   "kind": "pair",
+   "k": 1.248,
+   "pts": [
+    "T:onSpawn>spawnCard {\"on\":\"onSpawn\",\"do\":\"spawnCard\",\"defId\":\"growth-sprout\",\"count\":1} 5.24 [4.63, 5.75] @400 vs 4.2"
+   ],
+   "set": {
+    "pair": "onSpawn>spawnCard",
+    "old": 1,
+    "mult": 1.25
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "onSpawn>swapPositions",
+   "kind": "pair",
+   "k": 0.325,
+   "pts": [
+    "T:onSpawn>swapPositions 0.07 [-0.24, 0.37] @400 vs 0.21"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "packHowl",
+   "kind": "shorthand",
+   "k": 0,
+   "pts": [
+    "packHowl=2 0 [-0.08, 0.09] @400 vs 5"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "perTurn>spawnCard",
+   "kind": "pair",
+   "k": 0.845,
+   "pts": [
+    "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true} 15.42 [14.19, 16.81] @400 vs 18.24"
+   ],
+   "set": {
+    "pair": "perTurn>spawnCard",
+    "old": 1.52,
+    "mult": 1.28
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "petrify",
+   "kind": "shorthand",
+   "k": 7.444,
+   "pts": [
+    "stunOnHit={\"v\":1,\"kind\":\"stone\"} 5.06 [4.37, 5.5] @400 vs 0.68"
+   ],
+   "set": {
+    "shorthand": "petrify",
+    "old": 1,
+    "mult": 7.44
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "pickpocket",
+   "kind": "skill",
+   "k": 0.975,
+   "pts": [
+    "pickpocket 0.02 [-0.05, 0.08] @400 vs 0.02"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "pierce",
+   "kind": "skill",
+   "k": 0.266,
+   "pts": [
+    "pierce=5 0.12 [0.05, 0.24] @400 vs 0.44"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "poisonArrow",
+   "kind": "skill",
+   "k": 0.995,
+   "pts": [
+    "arrow={\"v\":2,\"type\":\"poison\"} 6.7 [6.17, 7.57] @400 vs 6.74"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "poisonBlast",
+   "kind": "skill",
+   "k": 0.98,
+   "pts": [
+    "blast={\"v\":1,\"type\":\"poison\"} 2.91 [2.69, 3.22] @400 vs 2.97"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "poisonBolt",
+   "kind": "skill",
+   "k": 1.009,
+   "pts": [
+    "arrow={\"v\":2,\"type\":\"poison\",\"form\":\"bolt\"} 7.13 [6.43, 7.97] @400 vs 7.06"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "poisonDart",
+   "kind": "skill",
+   "k": 1.09,
+   "pts": [
+    "dart={\"v\":3,\"type\":\"poison\"} 6.93 [6.26, 7.83] @400 vs 6.36"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "prospecting",
+   "kind": "skill",
+   "k": 0.012,
+   "pts": [
+    "prospecting=1 0.01 [0, 0.04] @400 vs 0.5",
+    "prospecting=2 0.01 [0, 0.04] @400 vs 1"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "quarrying",
+   "kind": "skill",
+   "k": 0,
+   "pts": [
+    "quarrying=1 0 [0, 0] @400 vs 3.6"
+   ],
+   "verdict": "listed: no interval (the ruler saturates)"
+  },
+  {
+   "id": "rainmaker",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "rainmaker=3 0.42 [0.12, 1.51] @400 vs 0"
+   ],
+   "verdict": "kept: priced 0 on the carriers (not a multiple of a reading)"
+  },
+  {
+   "id": "refining",
+   "kind": "skill",
+   "k": -0.003,
+   "pts": [
+    "refining=1 -0.02 [-0.09, 0.05] @400 vs 1.5",
+    "refining=2 0 [-0.08, 0.08] @400 vs 3"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "salvage",
+   "kind": "skill",
+   "k": 0.045,
+   "pts": [
+    "salvage=2 0.07 [0.02, 0.15] @400 vs 1.5"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "scavenge",
+   "kind": "skill",
+   "k": 0.843,
+   "pts": [
+    "scavenge=2 2.95 [2.69, 3.4] @400 vs 3.5"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.18
+   },
+   "set": {
+    "skill": "scavenge",
+    "old": {
+     "value": 2.99,
+     "scale": "n",
+     "pow": 0.227
+    },
+    "new": {
+     "value": 2.52,
+     "scale": "n",
+     "pow": 0.227
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "serratedArrow",
+   "kind": "skill",
+   "k": 0.969,
+   "pts": [
+    "arrow={\"v\":2,\"type\":\"serrated\"} 7.39 [6.59, 8.22] @400 vs 7.62"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "serratedDart",
+   "kind": "skill",
+   "k": 1.324,
+   "pts": [
+    "dart={\"v\":3,\"type\":\"serrated\"} 5.72 [5.07, 6.42] @400 vs 4.32"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.34
+   },
+   "set": {
+    "skill": "serratedDart",
+    "old": {
+     "value": 1.44,
+     "scale": "n"
+    },
+    "new": {
+     "value": 1.91,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "shell",
+   "kind": "skill",
+   "k": 1.625,
+   "pts": [
+    "shell=3 1.19 [0.74, 2.3] @400 vs 0.73"
    ],
    "verdict": "kept: a canon anchor (sets the ruler)"
+  },
+  {
+   "id": "shield",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "shield=2 2.54 [1.75, 2.87] @400 vs 1.6",
+    "shield=1 0.82 [0.43, 2.27] @400 vs 0.8"
+   ],
+   "verdict": "kept: priced 0 on the carriers (not a multiple of a reading)"
+  },
+  {
+   "id": "spawner",
+   "kind": "shorthand",
+   "k": 0.861,
+   "pts": [
+    "spawner={\"defId\":\"anadromous-fry\",\"count\":1} 10.64 [9.72, 11.7] @400 vs 12.36"
+   ],
+   "set": {
+    "shorthand": "spawner",
+    "old": 1.03,
+    "mult": 0.89
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "strangle",
+   "kind": "skill",
+   "k": 0.96,
+   "pts": [
+    "strangle=3 6.31 [5.79, 7.03] @400 vs 6.57"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "swarm",
+   "kind": "skill",
+   "k": 0.044,
+   "pts": [
+    "swarm=[\"Fish\"] 0.14 [0.07, 0.27] @400 vs 3.13"
+   ],
+   "verdict": "kept: conditional (needs its own type beside it), a low reading is not applied"
+  },
+  {
+   "id": "sweepWide",
+   "kind": "skill",
+   "k": 1.005,
+   "pts": [
+    "sweep={\"v\":1,\"form\":\"wide\"} 4.74 [3.87, 5.26] @400 vs 3.59",
+    "sweep={\"v\":2,\"form\":\"wide\"} 6.65 [6.08, 7.61] @400 vs 7.18"
+   ],
+   "why": "v x N^pow through 2 N",
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.35
+   },
+   "set": {
+    "skill": "sweepWide",
+    "old": {
+     "value": 3.59,
+     "scale": "n"
+    },
+    "new": {
+     "value": 4.74,
+     "scale": "n",
+     "pow": 0.489
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "trap",
+   "kind": "skill",
+   "k": 0.523,
+   "pts": [
+    "trap=2 0.5 [0.33, 1.2] @400 vs 0.95"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "tsunami",
+   "kind": "skill",
+   "k": 1.797,
+   "pts": [
+    "tsunami=1 10.76 [9.58, 12.27] @400 vs 5.99"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.69
+   },
+   "set": {
+    "skill": "tsunami",
+    "old": {
+     "value": 5.99,
+     "scale": "half"
+    },
+    "new": {
+     "value": 10.76,
+     "scale": "half"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "unearth",
+   "kind": "skill",
+   "k": 1.672,
+   "pts": [
+    "excavate={\"v\":2,\"kind\":\"raise\"} 8.36 [7.45, 9.46] @400 vs 5"
+   ],
+   "conf": {
+    "measuredConf": "high",
+    "measuredSE": 0.51
+   },
+   "set": {
+    "skill": "unearth",
+    "old": {
+     "value": 2.5,
+     "scale": "n"
+    },
+    "new": {
+     "value": 4.18,
+     "scale": "n"
+    }
+   },
+   "verdict": "set"
+  },
+  {
+   "id": "usurper",
+   "kind": "skill",
+   "k": 1,
+   "pts": [
+    "usurper=[3,0] 0 [0, 0] @400 vs 0"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "waterBlast",
+   "kind": "skill",
+   "k": 1.075,
+   "pts": [
+    "blast={\"v\":1,\"type\":\"water\"} 4.18 [3.49, 4.8] @400 vs 3.89"
+   ],
+   "verdict": "kept: every price inside its interval"
+  },
+  {
+   "id": "web",
+   "kind": "skill",
+   "k": 0.04,
+   "pts": [
+    "web=2 0.08 [-0.02, 0.19] @400 vs 1.94"
+   ],
+   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+  },
+  {
+   "id": "wet",
+   "kind": "skill",
+   "k": 0.65,
+   "pts": [
+    "wet 0.04 [-0.01, 0.11] @400 vs 0.06"
+   ],
+   "verdict": "kept: every price inside its interval"
   }
  ]
 }

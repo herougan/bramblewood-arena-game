@@ -5,9 +5,9 @@
  "counts": {
   "inPlay": 798,
   "outOfPlay": 192,
-  "inPlayPushed": 0,
-  "outPushed": 1,
-  "outsideBefore": 125,
+  "inPlayPushed": 6,
+  "outPushed": 0,
+  "outsideBefore": 128,
   "outsideBeforeIds": [
    "bee-drone",
    "forager-ant",
@@ -28,11 +28,13 @@
    "gull-thief",
    "pelican-diver (out of play)",
    "wound-reaver (out of play)",
+   "feral-tuskboar (out of play)",
    "phoenix-fledgling (out of play)",
    "glacier-yak",
    "cinder-hornet",
    "bee-forager",
    "worker-ant",
+   "dominion-nestguard",
    "bramblewood-bonebreaker (out of play)",
    "pill-bug (out of play)",
    "echo-keeper (out of play)",
@@ -42,6 +44,7 @@
    "weredog (out of play)",
    "yeti-chieftain",
    "echo-matriarch",
+   "ford-kingfisher",
    "iron-shard (out of play)",
    "river-pearl (out of play)",
    "ember-core (out of play)",
@@ -138,40 +141,225 @@
  },
  "changes": [
   {
-   "id": "feral-tuskboar",
-   "name": "Feral Tuskboar",
-   "rarity": "rare",
-   "inPlay": false,
-   "stats": "3/9",
+   "id": "fathom-leviathan",
+   "name": "Fathom Leviathan",
+   "rarity": "legendary",
+   "inPlay": true,
+   "stats": "7/25",
    "old": {
-    "use": 0.99,
-    "N": 22.21,
-    "x1": 21.99,
-    "S": 3.99,
+    "use": 0.98,
+    "N": 59.4,
+    "x1": 58.48,
+    "S": 12.48,
     "verdict": "ok"
    },
    "new": {
-    "use": 1.28,
-    "N": 22.21,
-    "x1": 28.53,
-    "x2": 54.72,
-    "N2": 86.05,
-    "S": 10.53,
+    "use": 1.15,
+    "N": 59.4,
+    "x1": 68.02,
+    "x2": 296.22,
+    "N2": 615.5,
+    "S": 22.02,
     "verdict": "over"
    },
    "kind": "trim",
-   "dA": -2,
-   "dH": -1,
-   "attack": 1,
-   "health": 8,
-   "to": "1/8",
+   "dA": 0,
+   "dH": -9,
+   "attack": 7,
+   "health": 16,
+   "to": "7/16",
+   "plainOk": true,
+   "after": {
+    "use": 0.99,
+    "N": 59.4,
+    "x1": 59.02,
+    "x2": 233.22,
+    "cap2": 0.38
+   }
+  },
+  {
+   "id": "ice-fish",
+   "name": "Ice Fish",
+   "rarity": "epic",
+   "inPlay": true,
+   "stats": "6/18",
+   "old": {
+    "use": 0.92,
+    "N": 40.19,
+    "x1": 37,
+    "S": 1,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.12,
+    "N": 40.19,
+    "x1": 45.04,
+    "x2": 128.43,
+    "N2": 281.77,
+    "S": 9.04,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": -1,
+   "dH": -2,
+   "attack": 5,
+   "health": 16,
+   "to": "5/16",
+   "plainOk": true,
+   "after": {
+    "use": 1,
+    "N": 40.19,
+    "x1": 40.04,
+    "x2": 100.43,
+    "cap2": 0.36
+   }
+  },
+  {
+   "id": "malachite-golem",
+   "name": "Glyptodon",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "6/19",
+   "old": {
+    "use": 0.97,
+    "N": 42.64,
+    "x1": 41.38,
+    "S": 4.38,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.07,
+    "N": 42.64,
+    "x1": 45.72,
+    "x2": 133.01,
+    "N2": 317.17,
+    "S": 8.72,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -4,
+   "attack": 6,
+   "health": 15,
+   "to": "6/15",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 42.64,
+    "x1": 41.72,
+    "x2": 109.01,
+    "cap2": 0.34
+   }
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "name": "Nightgrazer Tapir",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "5/16",
+   "old": {
+    "use": 1,
+    "N": 32.89,
+    "x1": 32.75,
+    "S": 1.75,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.03,
+    "N": 32.89,
+    "x1": 33.94,
+    "x2": 82.16,
+    "N2": 188.71,
+    "S": 2.94,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 5,
+   "health": 14,
+   "to": "5/14",
    "plainOk": true,
    "after": {
     "use": 0.97,
-    "N": 22.21,
-    "x1": 21.53,
-    "x2": 35.72,
-    "cap2": 0.42
+    "N": 32.89,
+    "x1": 31.94,
+    "x2": 72.16,
+    "cap2": 0.38
+   }
+  },
+  {
+   "id": "sperm-whale-elder",
+   "name": "Sperm Whale Elder",
+   "rarity": "epic",
+   "inPlay": true,
+   "stats": "6/18",
+   "old": {
+    "use": 0.93,
+    "N": 42.52,
+    "x1": 39.4,
+    "S": 3.4,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.04,
+    "N": 42.52,
+    "x1": 44.17,
+    "x2": 124.69,
+    "N2": 315.39,
+    "S": 8.17,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 6,
+   "health": 16,
+   "to": "6/16",
+   "plainOk": true,
+   "after": {
+    "use": 0.99,
+    "N": 42.52,
+    "x1": 42.17,
+    "x2": 112.69,
+    "cap2": 0.36
+   }
+  },
+  {
+   "id": "snow-ermine",
+   "name": "Snow Ermine",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "2/8",
+   "old": {
+    "use": 0.96,
+    "N": 21.56,
+    "x1": 20.74,
+    "S": 4.22,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.02,
+    "N": 21.56,
+    "x1": 22,
+    "x2": 26.39,
+    "N2": 81.09,
+    "S": 5.48,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 2,
+   "health": 7,
+   "to": "2/7",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 21.56,
+    "x1": 20.82,
+    "x2": 24.03,
+    "cap2": 0.3
    }
   }
  ],
