@@ -4975,23 +4975,31 @@
     background:conic-gradient(var(--accent-strong) calc(var(--p)*1%), rgba(127,127,127,.22) 0);}
   .achv-ring::before{content:''; position:absolute; inset:7px; border-radius:50%; background:var(--surface);}
   .achv-ring > span{position:relative; display:flex; flex-direction:column; align-items:center; line-height:1; font-family:'Baloo 2';} .achv-ring b{font-size:22px;} .achv-ring small{font-size:10.5px; opacity:.7; margin-top:2px; font-variant-numeric:tabular-nums;}
-  .achv-filters{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;}
-  .achv-f{font:inherit; font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--surface-border); background:transparent; color:inherit; cursor:pointer;}
+  /* 2026-12-23 (OWNER1223-ACHV2): not cards: squares (two or more across) on narrow screens, two columns of rows from 820 px */
+  .achv-bar-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
+  .achv-filters{display:flex; gap:6px;}
+  .achv-f{font:inherit; font-weight:700; font-size:13px; min-width:44px; min-height:40px; padding:6px 12px; border-radius:999px; border:1px solid var(--surface-border); background:transparent; color:inherit; cursor:pointer; white-space:nowrap;}
   .achv-f small{opacity:.8; font-variant-numeric:tabular-nums;} .achv-f.is-on small{opacity:.95;} /* 2026-12-16 (package A11Y2): the count on the lit filter was 3.1:1 */ .achv-f.is-on{background:var(--accent-strong); border-color:var(--accent-strong); color:#fff;}
   .achv-f:focus-visible{outline:2px solid var(--accent-strong); outline-offset:2px;}
-  .achv-group{margin-bottom:16px;} .achv-group h3{font-family:'Baloo 2'; font-size:16px; margin:0 0 8px; display:flex; align-items:baseline; gap:8px;} .achv-group h3 small{font-size:12px; opacity:.8; /* 2026-12-16 (package A11Y2): .6 -> .8, 3.4:1 */ font-variant-numeric:tabular-nums;}
-  .achv-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px;}
-  .achv-tile{display:grid; grid-template-columns:52px 1fr; align-items:start; gap:12px; padding:12px; border-radius:14px; background:var(--surface-2); border:1px solid var(--surface-border); min-width:0;}
-  .achv-tile .achv-title{display:block; font-family:'Baloo 2'; font-size:15px; line-height:1.2; text-wrap:balance;}
-  .achv-meter{display:flex; align-items:center; gap:8px; margin-top:6px;} .achv-meter .achv-bar{flex:1; margin:0;}
-  .achv-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px;} .achv-foot .achv-reward-preview{justify-content:flex-start;}
-  .achv-tile .achv-body{min-width:0;} .achv-tile .achv-desc{margin:2px 0 0; font-size:12px; color:var(--ink-muted);}
+  .achv-picks{display:flex; gap:6px; flex:1 1 240px; min-width:0;}
+  .achv-sel{flex:1 1 0; min-width:0; min-height:44px; padding:0 10px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:700 13px 'Baloo 2',system-ui,sans-serif;}
+  .achv-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px;}
+  .achv-tile{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; aspect-ratio:1; padding:12px 8px; border-radius:14px; background:var(--surface-2); min-width:0;}
+  .achv-tile .achv-body{width:100%; min-width:0;} .achv-tile .achv-title{display:block; font-family:'Baloo 2'; font-size:15px; line-height:1.2; text-wrap:balance;}
+  .achv-tile .achv-desc{margin:2px 0 0; font-size:12px; color:var(--ink-muted);}
+  .achv-meter{display:flex; align-items:center; gap:6px; margin-top:6px; justify-content:center;} .achv-meter .achv-bar{flex:1; margin:0;}
+  .achv-tier{font-size:11px; font-weight:800; color:var(--ink-muted);}
+  .achv-foot{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:auto;}
+  .achv-foot .achv-reward-preview{justify-content:center; gap:4px 8px;}
+  .achv-tile .achv-reward-preview .hud-pill{background:none; border:0; box-shadow:none; padding:0; font-size:12px; gap:3px;} /* one line of icons and numbers, no pills */
+  html #appWrap .achievements-panel .achv-f{min-height:40px;}
+  html #appWrap .achievements-panel :is(.achv-sel, .achv-claim-btn){min-height:44px !important;} /* over the game's 40 px select rule; the state chips keep the shared chip height (uxb) */
   .achv-medal{width:52px; height:52px; border-radius:50%; display:grid; place-items:center; position:relative; font-size:24px;
     background:radial-gradient(circle at 35% 30%, var(--m-a), var(--m-b)); box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.18);}
   .achv-tile.tier-1{--m-a:var(--achv-bronze-a); --m-b:var(--achv-bronze-b);} .achv-tile.tier-2{--m-a:var(--achv-silver-a); --m-b:var(--achv-silver-b);}
   .achv-tile.tier-3{--m-a:var(--achv-gold-a); --m-b:var(--achv-gold-b);} .achv-tile.tier-4{--m-a:var(--achv-dragon-a); --m-b:var(--achv-dragon-b);}
   .achv-tile.is-locked .achv-medal{filter:grayscale(1) brightness(.85); opacity:.6;} .achv-tile.is-going .achv-medal{filter:grayscale(.55);}
-  .achv-tile.is-ready{border-color:var(--accent-strong); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent-strong) 35%, transparent);}
+  .achv-tile.is-ready{box-shadow:inset 0 0 0 2px var(--accent-strong);}
   .achv-tile.is-ready .achv-medal{animation:achvGlow 1.8s ease-in-out infinite;}
   @keyframes achvGlow{0%,100%{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,210,90,.0);} 50%{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 0 14px 4px rgba(255,210,90,.55);}}
   /* 2026-11-08 (package UI36): the card chips on the rows that give a card; 2026-11-26 (FIXPACK1): the button is Claim all (gold when something is ready, dashed when not or locked) */
@@ -5006,13 +5014,24 @@
   .achv-cardbtn:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
   .achv-cards{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-top:6px;} .achv-cards-lbl{font-size:12px; font-weight:800;} .achv-cards-row{display:inline-flex; gap:4px; flex-wrap:wrap; min-width:0;}
   .achv-cards .card-chip{padding-right:0; max-width:none;} .achv-cards .card-chip.is-mystery{opacity:.92;} .achv-cards .card-chip .cc-nm{display:none;}
-  .achv-tile.has-card.is-card-hot{background:linear-gradient(135deg,color-mix(in srgb,#ffd56e 22%,var(--surface-2)),var(--surface-2)); border-color:#d9a93a;}
-  .achv-tile.has-card.is-ready{box-shadow:0 0 0 2px #d9a93a, 0 0 16px rgba(240,184,74,.45);}
+  .achv-tile.has-card.is-card-hot{background:linear-gradient(135deg,color-mix(in srgb,#ffd56e 22%,var(--surface-2)),var(--surface-2));}
+  .achv-tile.has-card.is-ready{box-shadow:inset 0 0 0 2px #d9a93a, 0 0 16px rgba(240,184,74,.45);}
   .achv-tile.has-card.is-claimed .achv-cards{opacity:.85;}
+  .achv-tile .achv-cards{margin:0; justify-content:center;}
   .achv-tile.is-claimed{opacity:.8;} .achv-stamp{position:absolute; right:-4px; bottom:-4px; width:22px; height:22px; border-radius:50%; background:var(--health, #3f5c3a); color:#fff; font-style:normal; font-size:13px; display:grid; place-items:center; border:2px solid var(--surface-2);}
-  .achv-tile .achv-bar{height:6px; border-radius:4px; background:rgba(127,127,127,.25); overflow:hidden; margin-top:6px;} .achv-tile .achv-bar i{display:block; height:100%; background:var(--accent-strong); border-radius:inherit;}
+  .achv-tile .achv-bar{height:6px; border-radius:4px; background:rgba(127,127,127,.25); overflow:hidden; margin-top:0;} .achv-tile .achv-bar i{display:block; height:100%; background:var(--accent-strong); border-radius:inherit;}
   .achv-tile .achv-progress{font-size:11px; color:var(--ink-muted); font-variant-numeric:tabular-nums;}
-  @media (max-width:560px){ .achv-tile{grid-template-columns:44px 1fr;} .achv-medal{width:44px; height:44px; font-size:20px;} }
+  .achv-medal{flex-shrink:0;}
+  @media (min-width:900px){ /* rows */
+    .achv-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:16px;}
+    .achv-tile{display:grid; grid-template-columns:52px minmax(0, 1fr); grid-template-rows:auto 1fr; column-gap:12px; text-align:left; aspect-ratio:auto; align-content:start;}
+    .achv-medal{grid-row:1 / span 2; align-self:start;}
+    .achv-meter{justify-content:flex-start;} .achv-foot{grid-column:2; flex-direction:row; flex-wrap:wrap; gap:6px 10px; margin-top:0;}
+    .achv-foot .achv-reward-preview, .achv-tile .achv-cards{justify-content:flex-start;} .achv-foot .achv-claim-btn{margin-left:auto;}
+  }
+  @media (max-width:560px){ .achv-medal{width:44px; height:44px; font-size:20px;}
+    body[data-tab="achievements"] #appWrap .content-wrap{width:100%; max-width:100%; margin-left:0; margin-right:0;} .panel.achievements-panel{padding:14px 10px;}
+    .achv-tile{padding:10px 6px;} .achv-sel{padding:0 8px;} }
   @media (prefers-reduced-motion: reduce){ .achv-tile.is-ready .achv-medal{animation:none;} }
 
   /* ---- Conquest / Raid (2026-09-16) ---- */
@@ -16312,7 +16331,7 @@ body.bw-in-match .signin-banner{display:none;}
   .codex-sub-tabs::-webkit-scrollbar{display:none;} .codex-sub-tabs > *{flex:none;}
   .ux-cx-kinds{flex-wrap:nowrap; margin-bottom:6px;} .ux-cx-kinds .ux-cx-level{flex:none;}
   #view-codex #codexResultCount{display:none;}
-  .achv-head{gap:8px; margin-bottom:6px;} .achv-head-txt{min-width:0;} .achv-cardbtn{margin-bottom:6px; padding:8px 12px;} .achv-filters{margin-bottom:8px;}
+  .achv-head{gap:8px; margin-bottom:6px;} .achv-head-txt{min-width:0;} .achv-cardbtn{margin-bottom:6px; padding:8px 12px;} .achv-bar-row{margin-bottom:8px;}
 }
 /* 2026-11-26 (UISWEEP2, owner 11-24 22:29 #14): the Arena's nav (Ranked | Casual | Multiplayer) is one pill track on the sand, and every control sits inside one tent panel (.ar3-tent): chips, the PvP pair, the mode tiles. The Practice page uses the same tent. */
 .ar3-scene .pl2-arena-tabs{align-self:center; margin:0; gap:2px; padding:3px; border-radius:999px; background:rgba(22,12,5,.78); border:1px solid rgba(255,220,150,.32); box-shadow:0 3px 8px rgba(0,0,0,.25); max-width:100%; overflow-x:auto; scrollbar-width:none;}
@@ -16539,6 +16558,27 @@ html[data-layout="A"] #nav3Menu:not([hidden]){display:block; position:fixed; z-i
 html[data-layout="A"] #nav3Menu button{display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; background:none; border:0; border-radius:10px; color:var(--ink); font:700 15px 'Baloo 2', system-ui, sans-serif; text-align:left; cursor:pointer;}
 html[data-layout="A"] #nav3Menu button:hover{background:var(--surface-2);}
 html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(66px + env(safe-area-inset-bottom, 0px)) !important;}
+/* 2026-12-23 (OWNER1223-ACHV2, owner: "can we make it very slightly smaller? same for small nav/info bar at the top"): about 10% smaller; what you tap stays 44 px or more */
+@media not all and (min-width:768px){ /* the phone's bottom bar */
+  html[data-layout="A"] #nav3Tabs{height:calc(50px + env(safe-area-inset-bottom, 0px));}
+  html[data-layout="A"] #nav3Tabs button{min-height:50px; gap:1px;}
+  html[data-layout="A"] #nav3Tabs .n3i{width:27px; height:27px; font-size:18px;}
+  html[data-layout="A"] #nav3Tabs button.is-here .n3i{width:40px; height:40px; margin-top:-20px; font-size:21px;}
+  html[data-layout="A"] .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom, 0px));}
+  html[data-layout="A"] .signin-banner{bottom:calc(64px + env(safe-area-inset-bottom, 0px)) !important;}
+  html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(60px + env(safe-area-inset-bottom, 0px)) !important;}
+}
+html[data-layout="A"] .topbar{min-height:40px;}
+html[data-layout="A"] #appWrap .topbar .pb-title{font-size:14px;}
+html[data-layout="A"] #appWrap .play-subtabs .tab-btn, html[data-layout="A"] #appWrap .topbar .pb-sc{font-size:13px; padding:0 11px;}
+html[data-layout="A"] .topbar .energy-pill, html[data-layout="A"] #nav3Coins{font-size:12px;}
+html[data-layout="A"] #nav3Coins{height:30px;}
+html[data-layout="A"] .topbar .energy-pill{height:30px !important;}
+html[data-layout="A"] #nav3Avatar{position:relative; width:36px; height:36px; min-width:36px;}
+html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-5px;} /* 2026-12-23: a 36 px face, a 44 px target */
+@media (max-width:640px), (pointer:coarse){ /* the energy pill is drawn 32 px tall and taps at 44 */
+  html[data-layout="A"] .topbar .energy-pill{height:44px !important; margin:-2px 2px; border:6px solid transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--surface-border);}
+}
 @media (min-width:768px){
   html[data-layout="A"]{--n3-rail:92px;}
   html[data-layout="A"] #appWrap{padding-left:var(--n3-rail);}
@@ -16550,6 +16590,8 @@ html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-
   html[data-layout="A"] #nav3Tabs button.is-here{background:var(--surface-2);}
   html[data-layout="A"] #nav3Tabs button.is-here .n3i{width:34px; height:34px; margin-top:0; font-size:20px; border-width:0;}
   html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important; left:var(--n3-rail);}
+  /* 2026-12-23 (PLAYRAIL1): the full-window play pages (Arena, Practice, Raid, Dungeons, Test Lab) are fixed, so they ignored the rail's gutter */
+  html[data-layout="A"] body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{left:var(--n3-rail); padding-left:max(16px, calc((100vw - var(--n3-rail) - 1100px)/2)); padding-right:max(16px, calc((100vw - var(--n3-rail) - 1100px)/2));}
 }
 @media (min-width:1200px){
   html[data-layout="A"]{--n3-rail:224px;}
