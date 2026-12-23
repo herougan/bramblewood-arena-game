@@ -13,27 +13,25 @@ const hit = v => ({ v, when: 'hit' });
 const R = {
   'dhole-matriarch': { drop: ['packLeader'], add: { intimidate: 1 }, why: 'Pack Leader is on no map row; her whistle now Intimidates (Map 18 row)' },
   'ice-petrel': { drop: ['frostbite'], why: 'Frostbite is on no map row; its Ice bolt (Map 22 row) stays' },
-  'frost-hare-sprinter': { drop: ['frostbite'], add: { brittle: hit(1) }, lv: { 7: { brittle: hit(2) } }, why: 'Frostbite -> Embrittle on hit (Map 37 row)' },
-  'frostbitten-wolverine': { drop: ['frostbite'], add: { brittle: hit(1) }, lv: { 7: { brittle: hit(2) } }, why: 'Frostbite -> Embrittle on hit (Map 37 row)' },
+  'frost-hare-sprinter': { drop: ['frostbite'], why: 'Frostbite is on no map row; a plain dodger now' },
+  'frostbitten-wolverine': { drop: ['frostbite'], why: 'Frostbite is on no map row; Twin Strike stays' },
   'musk-ox-calf': { drop: ['frostbite'], why: 'Frostbite is on no map row; Armor and Hatchling stay' },
-  'meerkat-sentry': { set: { embolden: 1 }, lv: { 7: { embolden: 2 } }, drop: [], why: 'On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead' },
-  'naked-mole-rat-digger': { set: { excavate: 1 }, lv: { 4: { excavate: 2 }, 10: { excavate: 2 } }, drop: [], why: 'Unearth is on no map row; it Excavates Fossils (Map 31 row) instead' },
-  'stonedrop-vulture': { set: { arrow: { v: 3, style: 'drop' } }, lv: { 4: { arrow: { v: 4, style: 'drop' } }, 7: { arrow: { v: 5, style: 'drop' } }, 10: { arrow: { v: 6, style: 'drop' } } }, drop: [], why: 'Archer (never swings) is on no map row; a plain dropped-stone Arrow that also swings' },
+  'meerkat-sentry': { set: { embolden: { v: 1, who: 'ally' } }, lv: { 7: { embolden: { v: 2, who: 'ally' } } }, drop: [], why: 'On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead' },
   'meerkat-burrower': { set: { keenSense: true }, drop: [], why: 'Darksight is on no map row; plain Keen Sense (Map 12 row) instead' },
   'yeti-tracker': { drop: ['keenEye'], set: { bola: 2 }, lv: { 7: { bola: 3 } }, why: 'True Sight is on no map row; the Bola (Map 43 row) grows instead' },
   'piranha-shoal': { drop: ['bloodlust'], why: 'Bloodlust is on no map row; Devour (Map 52 row) stays' },
-  'mad-hatterpillar': { drop: ['helmet', 'molting'], add: { weaken: 1 }, why: 'Helmet and Molting are on no map row; its stinging hairs Weaken (Map 52 row)' },
+  'mad-hatterpillar': { drop: ['helmet', 'molting'], add: { daunt: { v: 1, lasts: 'lasting' } }, why: 'Helmet and Molting are on no map row; its stinging hairs Weaken (Map 52 row)' },
   'okapi': { drop: ['confuse'], add: { momentum: 1 }, why: 'Confuse is on no map row; Momentum (Map 53 row) instead' },
   'hazel-coppice': { drop: ['coppice'], add: { regen: 1 }, lv: { 7: { regen: 2 } }, card: { cost: 0, attack: 1, health: 5, archetypes: ['Tree', 'Forest'] }, use: 0.9, why: 'the plant that takes Hedgehog Scout\'s place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed)' } };
 // ---- map lists
-const SPECIAL = { // the owner's cards and signature cards with no map whose row takes the skill: MAP list -> that map's Special list (decks and rewards unchanged)
+const SPECIAL = { // the owner's cards and signature mechanics (pinned by their own tests) with no map whose row takes the skill: MAP list -> that map's Special list (decks and rewards unchanged)
   'booming-bittern': ['mtr', 'm9'], 'red-billed-chough': ['m21', 'm10'], 'box-turtle': ['mwg'], 'sworn-shieldbearer': ['m23'], 'eagle-owl-quartermaster': ['mv', 'm23'],
-  'yeti-chieftain': ['m11'], 'pack-mule': ['m11', 'mbb', 'mcm'], 'static-fennec': ['msn'], 'thunder-lizard': ['msn', 'me'], 'blue-ringed-octopus': ['mtp', 'mj'], 'octopus-tactician': ['mkf'] };
+  'yeti-chieftain': ['m11'], 'pack-mule': ['m11', 'mbb', 'mcm'], 'static-fennec': ['msn'], 'thunder-lizard': ['msn', 'me'], 'blue-ringed-octopus': ['mtp', 'mj'], 'octopus-tactician': ['mkf'], 'naked-mole-rat-digger': ['mbc'], 'stonedrop-vulture': ['m21'] };
 const ADD = { // the carried card (shown on an earlier map, so nothing new) that takes each one's place on the list
-  mtr: ['anhinga-spearbird'], m9: ['flagellant-vulture'], m21: ['gale-swift'], m10: ['cliff-swallow'], mwg: ['nutria-reedcutter'], m23: ['otter-riverguard', 'golden-pheasant'],
+  mtr: ['anhinga-spearbird'], m9: ['woodpecker-finch'], m21: ['gale-swift', 'cliff-swallow'], mbc: ['badger-stonemason'], m10: ['cliff-swallow'], mwg: ['nutria-reedcutter'], m23: ['otter-riverguard', 'golden-pheasant'],
   mv: ['eagle-sharpshooter'], m11: ['caldera-snow-leopard', 'ember-centipede'], mbb: ['plains-zebra'], mcm: ['tax-collector-teal'], msn: ['fennec-fox', 'bamboo-pit-viper'],
   me: ['land-iguana'], mtp: ['grotto-lobster'], mj: ['glass-octopus'], mkf: ['leafy-sea-dragon'] };
-const HEDGE = { out: 'hedgehog-scout', in: 'hazel-coppice', from: 'mf', to: 'mh' };
+const HEDGE = { out: 'hedgehog-scout', in: 'hazel-coppice', from: 'mf', to: 'mtg' };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];
 const useAt = (c, Lv) => L.at(ctx, c, Lv, ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[c.id] || c));
@@ -62,7 +60,7 @@ for (const [id, r] of Object.entries(R)) {
   log.push({ id, from: [old.attack, old.health, old.effects], to: [c.attack, c.health, c.effects], use: [useAt(old, 1).u1, best.u], band: best.band, why: r.why });
 }
 const hs = by[HEDGE.out];
-if (hs.source.kind === 'map' && hs.source.id === 'mf') { hs.source = { kind: 'pack', tier: 2, map: HEDGE.to }; hs.creatorNote += ' 2026-12-24 (MAPRM2, owner 02:28): moved from Map 1 to Map 10, the Briar Garden (the Hazel Coppice takes its place and its 1-5 first clear).'; }
+if (hs.source.kind === 'map' && hs.source.id === 'mf') { hs.source = { kind: 'pack', tier: 2, map: HEDGE.to }; hs.creatorNote += ' 2026-12-24 (MAPRM2, owner 02:28): moved from Map 1 to Map 11, Windfall Orchard (the Hazel Coppice takes its place and its 1-5 first clear).'; }
 
 const P = J('canonical/map-pools.json'), pools = P.maps, ch = [];
 const swap = (m, out, ins) => { const l = pools[m].cards, i = l.indexOf(out); if (i < 0) return false; l.splice(i, 1, ...ins.filter(x => !l.includes(x))); return true; };

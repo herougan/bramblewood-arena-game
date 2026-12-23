@@ -342,7 +342,7 @@
   "2026-12-18 FIXB-DATA (TESTDEBT4-B22) mw (Map 6): -caiman-hatchling (the owner's 11-01 cut; TESTDEBT1-1 ruled it off Gatorback Swamp)",
   "2026-12-19 (FIELDFIX1) drop salamander-pyromancer off m3: it carries Fire Blast, which premieres on Map 40 (the owner's table, TESTDEBT4-B35); it stays on The Sundered Peak (m11, Map 40); BALROAD15 (12-17) had put it here for the Horned Lizard. Road deck 19-5 (Sky Scraper Sentinel) still holds one (action item FIELDFIX1-19-5)",
   "2026-12-24 MAPRM2 mtr: booming-bittern MAP -> SPECIAL, anhinga-spearbird takes its place on the list",
-  "2026-12-24 MAPRM2 m9: booming-bittern MAP -> SPECIAL, flagellant-vulture takes its place on the list",
+  "2026-12-24 MAPRM2 m9: booming-bittern MAP -> SPECIAL, woodpecker-finch takes its place on the list",
   "2026-12-24 MAPRM2 m21: red-billed-chough MAP -> SPECIAL, gale-swift takes its place on the list",
   "2026-12-24 MAPRM2 m10: red-billed-chough MAP -> SPECIAL, cliff-swallow takes its place on the list",
   "2026-12-24 MAPRM2 mwg: box-turtle MAP -> SPECIAL, nutria-reedcutter takes its place on the list",
@@ -359,7 +359,9 @@
   "2026-12-24 MAPRM2 mtp: blue-ringed-octopus MAP -> SPECIAL, grotto-lobster takes its place on the list",
   "2026-12-24 MAPRM2 mj: blue-ringed-octopus MAP -> SPECIAL, glass-octopus takes its place on the list",
   "2026-12-24 MAPRM2 mkf: octopus-tactician MAP -> SPECIAL, leafy-sea-dragon takes its place on the list",
-  "2026-12-24 MAPRM2 mf: hedgehog-scout -> mh, hazel-coppice takes its place"
+  "2026-12-24 MAPRM2 mbc: naked-mole-rat-digger MAP -> SPECIAL, badger-stonemason takes its place on the list",
+  "2026-12-24 MAPRM2 m21: stonedrop-vulture MAP -> SPECIAL, cliff-swallow takes its place on the list",
+  "2026-12-24 MAPRM2 mf: hedgehog-scout -> mtg, hazel-coppice takes its place"
  ],
  "maps": {
   "m1": {
@@ -681,8 +683,7 @@
     "field-crow",
     "garden-tiger-moth",
     "quarry-mole",
-    "robin-redbreast",
-    "hedgehog-scout"
+    "robin-redbreast"
    ],
    "submaps": {},
    "special": []
@@ -1208,7 +1209,7 @@
     "alpine-marmot",
     "musk-ox-matriarch",
     "frost-thistle-lynx",
-    "stonedrop-vulture",
+    "cliff-swallow",
     "snowcock",
     "himalayan-jumping-spider",
     "scree-goat",
@@ -1218,7 +1219,8 @@
    ],
    "submaps": {},
    "special": [
-    "red-billed-chough"
+    "red-billed-chough",
+    "stonedrop-vulture"
    ]
   },
   "m22": {
@@ -1296,7 +1298,7 @@
     "kamchatka-bear",
     "grindstone-boar",
     "peak-condor",
-    "flagellant-vulture",
+    "woodpecker-finch",
     "stoat-cutthroat",
     "obsidian-scorpion",
     "cinder-hornet",
@@ -1622,7 +1624,8 @@
     "nectar-vintner",
     "bee-forager",
     "bee-sentry",
-    "dormouse"
+    "dormouse",
+    "hedgehog-scout"
    ],
    "submaps": {},
    "special": []
@@ -1904,7 +1907,7 @@
     "ent",
     "night-watchman",
     "ossuary-lammergeier",
-    "naked-mole-rat-digger",
+    "badger-stonemason",
     "flagellant-vulture",
     "sabretooth-fossil",
     "dire-wolf-fossil",
@@ -1913,7 +1916,9 @@
     "tasmanian-devil"
    ],
    "submaps": {},
-   "special": []
+   "special": [
+    "naked-mole-rat-digger"
+   ]
   },
   "mkf": {
    "cards": [
