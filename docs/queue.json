@@ -1997,9 +1997,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/rogue2.md",
    "log": "/home/claude/wt-rogue2/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T07:47:20",
-   "updated": "2026-12-23T10:39:40",
+   "updated": "2026-12-23T10:57:17",
    "last_log_line": "",
    "review": "SHIP"
   },
