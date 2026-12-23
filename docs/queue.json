@@ -2291,9 +2291,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T02:38:45",
-   "updated": "2026-12-24T05:15:41",
+   "updated": "2026-12-24T05:30:24",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2305,9 +2305,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T05:25:36",
-   "updated": "2026-12-24T05:25:36",
+   "updated": "2026-12-24T05:30:24",
    "last_log_line": "",
    "review": "SHIP"
   }
