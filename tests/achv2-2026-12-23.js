@@ -29,12 +29,12 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       const g = await pg.evaluate(()=>{ const t = [...document.querySelectorAll('.achv-tile')], r = t.map(e=> e.getBoundingClientRect());
         return {n: t.length, total: ACHIEVEMENT_DEFS.length, cols: new Set(r.map(x=> Math.round(x.left))).size, w: r[1].width, h: r[1].height, row: getComputedStyle(t[0]).display === 'grid',
           desc: t.every(e=> e.querySelector('.achv-desc').textContent && e.querySelector('.achv-tier').textContent && e.querySelector('.achv-reward-preview').children.length),
-          small: [...document.querySelectorAll('.achv-f, .achv-sel, .achv-claim-btn')].filter(e=> e.getBoundingClientRect().height < 43.5).length, sw: document.documentElement.scrollWidth - innerWidth,
+          small: [...document.querySelectorAll('.achv-f, .achv-sel, .achv-claim-btn')].filter(e=> e.getBoundingClientRect().height < (e.classList.contains('achv-f') ? 39.5 : 43.5)).length, sw: document.documentElement.scrollWidth - innerWidth,
           clip: [...document.querySelectorAll('.achv-f')].some(e=> e.getBoundingClientRect().right > document.querySelector('.achievements-panel').getBoundingClientRect().right)}; });
       ok(g.n === g.total && g.desc, `${w}: every achievement with description, tier and reward (${g.n}/${g.total})`);
-      ok(g.cols === 2 && g.row === (w >= 820), `${w}: two columns, ${w >= 820 ? 'rows' : 'squares'} (${g.cols}, ${g.w}x${g.h})`);
+      ok(g.cols === 2 && g.row === (w >= 900), `${w}: two columns, ${w >= 900 ? 'rows' : 'squares'} (${g.cols}, ${g.w}x${g.h})`);
       if(w === 390) ok(g.w >= 150 && g.h >= g.w - 1, `390: squares (${g.w}x${g.h})`);
-      ok(!g.small && !g.clip && g.sw <= 0, `${w}: filters are 44 px and inside the panel (${g.small}, ${g.clip}, ${g.sw})`);
+      ok(!g.small && !g.clip && g.sw <= 0, `${w}: filters are tall enough and inside the panel (${g.small}, ${g.clip}, ${g.sw})`);
       const pick = async(id, v)=>{ await pg.selectOption(id, v); return pg.evaluate(()=> [...document.querySelectorAll('.achv-tile')].map(e=> [...e.classList].find(c=> c.startsWith('tier-')))); };
       const gold = await pick('#achvTierSel', '3'); ok(gold.length && gold.every(c=> c === 'tier-3'), `${w}: tier filter (${gold.length})`);
       await pick('#achvTierSel', '');

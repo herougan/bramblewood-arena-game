@@ -4988,7 +4988,7 @@
   /* 2026-12-23 (OWNER1223-ACHV2): not cards: squares (two or more across) on narrow screens, two columns of rows from 820 px */
   .achv-bar-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
   .achv-filters{display:flex; gap:6px;}
-  .achv-f{font:inherit; font-weight:700; font-size:13px; min-width:44px; min-height:44px; padding:6px 12px; border-radius:999px; border:1px solid var(--surface-border); background:transparent; color:inherit; cursor:pointer; white-space:nowrap;}
+  .achv-f{font:inherit; font-weight:700; font-size:13px; min-width:44px; min-height:40px; padding:6px 12px; border-radius:999px; border:1px solid var(--surface-border); background:transparent; color:inherit; cursor:pointer; white-space:nowrap;}
   .achv-f small{opacity:.8; font-variant-numeric:tabular-nums;} .achv-f.is-on small{opacity:.95;} /* 2026-12-16 (package A11Y2): the count on the lit filter was 3.1:1 */ .achv-f.is-on{background:var(--accent-strong); border-color:var(--accent-strong); color:#fff;}
   .achv-f:focus-visible{outline:2px solid var(--accent-strong); outline-offset:2px;}
   .achv-picks{display:flex; gap:6px; flex:1 1 240px; min-width:0;}
@@ -5002,7 +5002,7 @@
   .achv-foot{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:auto;}
   .achv-foot .achv-reward-preview{justify-content:center; gap:4px 8px;}
   .achv-tile .achv-reward-preview .hud-pill{background:none; border:0; box-shadow:none; padding:0; font-size:12px; gap:3px;} /* one line of icons and numbers, no pills */
-  html #appWrap .achievements-panel :is(.achv-f, .achv-sel, .achv-claim-btn){min-height:44px !important;} /* over the 40 px touch rule below */
+  html #appWrap .achievements-panel :is(.achv-sel, .achv-claim-btn){min-height:44px !important;} /* over the game's 40 px select rule; the state chips keep the shared chip height (uxb) */
   .achv-medal{width:52px; height:52px; border-radius:50%; display:grid; place-items:center; position:relative; font-size:24px;
     background:radial-gradient(circle at 35% 30%, var(--m-a), var(--m-b)); box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.18);}
   .achv-tile.tier-1{--m-a:var(--achv-bronze-a); --m-b:var(--achv-bronze-b);} .achv-tile.tier-2{--m-a:var(--achv-silver-a); --m-b:var(--achv-silver-b);}
@@ -5031,7 +5031,7 @@
   .achv-tile .achv-bar{height:6px; border-radius:4px; background:rgba(127,127,127,.25); overflow:hidden; margin-top:0;} .achv-tile .achv-bar i{display:block; height:100%; background:var(--accent-strong); border-radius:inherit;}
   .achv-tile .achv-progress{font-size:11px; color:var(--ink-muted); font-variant-numeric:tabular-nums;}
   .achv-medal{flex-shrink:0;}
-  @media (min-width:820px){ /* rows */
+  @media (min-width:900px){ /* rows */
     .achv-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:16px;}
     .achv-tile{display:grid; grid-template-columns:52px minmax(0, 1fr); grid-template-rows:auto 1fr; column-gap:12px; text-align:left; aspect-ratio:auto; align-content:start;}
     .achv-medal{grid-row:1 / span 2; align-self:start;}
@@ -16552,7 +16552,7 @@ html[data-layout="A"] #nav3Menu button{display:flex; align-items:center; gap:10p
 html[data-layout="A"] #nav3Menu button:hover{background:var(--surface-2);}
 html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(66px + env(safe-area-inset-bottom, 0px)) !important;}
 /* 2026-12-23 (OWNER1223-ACHV2, owner: "can we make it very slightly smaller? same for small nav/info bar at the top"): about 10% smaller; what you tap stays 44 px or more */
-@media (max-width:767px){
+@media not all and (min-width:768px){ /* the phone's bottom bar */
   html[data-layout="A"] #nav3Tabs{height:calc(50px + env(safe-area-inset-bottom, 0px));}
   html[data-layout="A"] #nav3Tabs button{min-height:50px; gap:1px; font-size:11px;}
   html[data-layout="A"] #nav3Tabs .n3i{width:27px; height:27px; font-size:18px;}
