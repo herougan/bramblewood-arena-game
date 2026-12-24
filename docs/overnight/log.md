@@ -42,3 +42,8 @@
 - 06:54 EXRULES1 launched in lane R (Campfire choices, the three open Expedition rules from measures, Devour at Level 10, Trail Tree tip).
 - 06:58 server restart: resumed CARDNAME1-FIX, gd4kit (fixes committed, not pushed), EXRULES1, CRITC1 re-review; critic 2 auto-resumed. CRITC1-2 (rank tip, rules wording) YET for the owner.
 - 07:05 CRITC1 merged (re-review SHIP; tests 3 passed 3 cached, smoke ok).
+- 07:06 wake-up 5: merged since 06:20: FK2FIX, LABDOD1-SIM, CRITC1 (all with fresh tests; re-reviews SHIP).
+- 07:06 DoD matrix: done 175 -> 181, missing 65 -> 50 (activities' balance D; AI and art partial).
+- 07:06 running: CARDNAME1-FIX (A, after the restart), gd4kit fixes testing (B), EXRULES1 (R), critic 2.
+- 07:06 next: gd4kit merge -> TESTDEBT6 (pref / bal24 / ref6 / winrate-panel); CRIT1-2 then LANESPLIT in lane A after CARDNAME1-FIX.
+- 07:06 batch-1023e waiting for the owner's release yes; main untouched.
