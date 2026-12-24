@@ -14,3 +14,10 @@
 - 04:05 next in lane A after EXPASYNC5L-2: CARDNAME1-FIX, then PUZZLE2 wiring on PUZZLE-CORE.
 - 04:05 batch-1023e: 14 packages waiting for the owner's release yes; nothing pushed to main.
 - 04:35 EXPASYNC5L-2 merged after review fixes (smoke 1 passed 6 cached; package tests 3 passed 4 cached); CARDNAME1-FIX launched in lane A.
+- 04:50 wake-up 2: nothing finished since 04:35 (EXPASYNC5L-2 merged then).
+- 04:50 critic launched: plays RPG + Expedition at 390 / 1366 light / dark, writes 10 ranked briefs to /home/claude/briefs/critic-0450.md.
+- 04:50 running: CARDNAME1-FIX (lane A), LABDOD1-SIM (R), FACTIONKIT1+GUESTDECK4 (B), PUZZLE-CORE (C), critic.
+- 04:50 DoD matrix refreshed: done 153 -> 160, missing 87 -> 85 (X15, P1).
+- 04:50 batch-1023e: 15 packages waiting for the owner's release yes.
+- 05:05 PUZZLE-CORE finished -> package review; LOAD3 queued (app script near its 9 M ceiling) before PUZZLE2's screens.
+- 05:15 PUZZLE-CORE review: FIX FIRST (Next round answers unpinned, Map 4 hand-computed); sent back. Save merge, content, rewards, texts OK; security: no findings.
