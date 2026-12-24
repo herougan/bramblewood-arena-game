@@ -1,3 +1,8 @@
+## 2026-12-24 Package ALTART1: alt-art framework and the first eight alt portraits (docs and art only, no game change)
+- **Framework:** `docs/design/altart1-2026-12-24.md` (tiers, where it shows, how it is earned, data record, art rules).
+- **Alt art** in `art/alt/`: wandering-traveller, otter-centurion, dormouse (PixelLab); the-gannet-queen, ent, magma-titan, banana-slug, river-carp (NightCafe: PixelLab's monthly generations ran out). Prompts beside each picture.
+- **Sheets:** `docs/review/altart1-sheet.webp`, `altart1-tiles.webp`. Decisions ALTART1-1 / -2.
+
 ## 2026-12-24 Package HUBPREM1: Premier skills tab in the Master Hub (hub only, no game change)
 - **Premier skills** is a main tab (`#premier`): one row per map (0-40, then 41+) with its premier skills (ours marked †) and the owner's ride-along skills; each element has its own colour (the game's --el-* values) and lettering, with a legend.
 - **Symmetries** sub-tab (`#symm`): new skills per band against his rule; element x shape (Arrow, Bolt, Dart, Blast, Beam, Powder); Flying / Tide and Diurnal / Nocturnal; the four x2 / half statuses by trigger; attack down / up and take more / less, short or long. Gaps are marked.
