@@ -2310,6 +2310,20 @@
    "updated": "2026-12-24T05:30:24",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "MAPRM2-ROAD",
+   "kind": "package",
+   "branch": "maprm2road",
+   "worktree": "/home/claude/wt-maprm2road",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T08:21:23",
+   "updated": "2026-12-24T08:21:23",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
