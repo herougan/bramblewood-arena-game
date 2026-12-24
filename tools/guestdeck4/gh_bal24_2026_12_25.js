@@ -18,7 +18,7 @@ const ls = d => fs.existsSync(d) ? fs.readdirSync(d).filter(x => x.endsWith('.js
 if (a[0] === 'run') {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gd4-bal24-')), dirs = { BAL24_OPT_DIR: path.join(tmp, 'opt'), BAL24_CKPT_DIR: path.join(tmp, 'ckpt'), BAL24_SIM_DIR: path.join(tmp, 'sim') };
   Object.values(dirs).forEach(d => fs.mkdirSync(d, { recursive: true }));
-  const sh = `${opt('shard', 0)}/${opt('of', 1)}`, out = opt('out', 'part.jsonl'), env = Object.assign({}, process.env, dirs), mode = opt('only', 'opt');
+  const sh = `${opt('shard', 0)}/${opt('of', 1)}`, out = opt('out', 'part.jsonl'), env = Object.assign({}, process.env, dirs, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() /* deckopt, a child, reads the .gz pools too */ }), mode = opt('only', 'opt');
   const node = args => cp.execFileSync('node', ['-r', './tools/lib/gzfs.js', SIM].concat(args), { cwd: ROOT, env, stdio: 'inherit' });
   if (mode === 'opt') {
     node(['opt', '--shard', sh, '--workers', String(opt('workers', 1))]);

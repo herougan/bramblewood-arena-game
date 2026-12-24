@@ -22,7 +22,7 @@ if (a[0] === 'run') {
     const pf = path.join(tmp, 'pools.json'); fs.writeFileSync(pf, JSON.stringify({ maps: { [n]: { mapId: mains[n].id, name: mains[n].name, seeds: { [s]: entry } } } }));
     cp.execFileSync('node', [path.join(ROOT, 'tools/opt/deckopt.js'), '--map', String(n), '--mode', 'prog', '--prog-seed', String(s), '--pool-file', pf, '--level', 'ref', '--budget', opt('budget', '3000'), '--final-games', '4',
       '--ladder', 'none', '--distinct-max', '1', '--seed-ref', '--pop', '8', '--children', '16', '--g0', '1', '--gmax', '8', '--restarts', '1', '--workers', String(opt('workers', 1)), '--tag', TAG + '-s' + s, '--seed', 'ref5-s' + s,
-      '--quiet', '--no-summary', '--out', tmp, '--ckpt-dir', path.join(tmp, 'ckpt')], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+      '--quiet', '--no-summary', '--out', tmp, '--ckpt-dir', path.join(tmp, 'ckpt')], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: Object.assign({}, process.env, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() }) });
     const f = fs.readdirSync(tmp).find(x => x.startsWith(`deckopt-map${String(n).padStart(2, '0')}-`) && x.endsWith(`-${TAG}-s${s}.json`)), d = JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')), best = (d.optima || [])[0] || d[d.optimum].best, counts = best.deck;
     const bad = Object.keys(counts).filter(id => !entry.pool.includes(id) || (entry.copies[id] != null && counts[id] > entry.copies[id])); if (bad.length) throw new Error(`Map ${n} seed ${s}: the optimum breaks the collection: ${bad.join(', ')}`);
     chosen[n] = counts;
