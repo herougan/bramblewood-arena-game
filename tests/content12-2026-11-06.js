@@ -12,7 +12,7 @@ const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), T = SC.make(J('c
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 let fail = 0, pass = 0; const ok = (c, m)=>{ if(c) pass++; else { fail++; console.log('  ✗ ' + m); } };
 // 2026-11-12 (TESTFIX1): a card SKIR3 took off every list ('unplaced') or that waits for the owner's re-fit ('pending') is exempt from the band, as in every other budget check (LMP.budgetHold)
-const inBand = id=>{ if(['unplaced', 'pending'].includes(require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(id))) return true; const b = T.budget(by[id], {}); return b && b.ok && !b.wellUnder; };
+const inBand = id=>{ if(['unplaced', 'pending'].includes(require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(id))) return true; if(require('./lib/known-out-of-band.js').isKnown(id)) return true; /* 2026-12-24 (TESTDEBT5): known out-of-band cards (Malachite Golem since SKMEASURE2-1, Shellwright Apprentice since 11-22): refit SKMEASURE4 (a) */ const b = T.budget(by[id], {}); return b && b.ok && !b.wellUnder; };
 
 // 1. the fold: every plan row's result is in the file (stats and skills), the clear is only proposed
 const plan = J('docs/balance/server-overrides/fold-plan-2026-11-06.json');

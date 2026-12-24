@@ -26,7 +26,7 @@ ok(/const FX_BATCHES = \['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'V'\];/.test(ap
 ok(/try\{ fxHook\('bossEntrance', node, lair\); \}catch\(e\)\{\}/.test(app) && /fxHook\('raidEntrance', def\)/.test(app), 'bossEntrance and the raid opener fire the boss hooks');
 ok(/\(SoundKit\.swiftZip \|\| SoundKit\.quick\)\(\);/.test(app) && /if\(ev\.twin && SoundKit\.twinShing\) SoundKit\.twinShing\(\); else SoundKit\.frenzyTone\(\);/.test(app), 'Swift and Twin Strike have their own cues');
 ok(/!\(FX\.V && FX\.V\.swiftDash\)/.test(rd('bramblewood-fx-a.js')) && /!\(FX\.V && FX\.V\.cageClose\)/.test(rd('bramblewood-fx-d.js')), 'FX.A.swiftBlur and FX.D.cageDrop step aside');
-ok(/for _b in "abcdefghv"/.test(rd('assemble_arena.py')) && /for b in 'abcdefghv'/.test(rd('tools/effects-lab/build.py')), 'the game and the Lab bundle bramblewood-fx-v.js');
+ok(/bramblewood-fx-v\.js/.test(rd('assemble_arena.py')) /* 2026-12-24 (TESTDEBT5): FX.V moved from the engine's fx batch loop ("abcdefghv") to the end of the app script */ && /for b in 'abcdefghv'/.test(rd('tools/effects-lab/build.py')), 'the game and the Lab bundle bramblewood-fx-v.js');
 ok(/\$\{rt1RiteHTML\(c\) \/\*[^*]*\*\/\}\$\{ritualChipHTML\(c, opts\.pid\)\}/.test(app) && /rc1SyncChainPips\(el, c\); rt1Sync\(el, c\);/.test(app), 'the rite is in the card markup and the incremental update');
 ok(/'\.board-card\.is-ritual \.card-tile\{opacity:\.82;\}/.test(app), 'a unit in its Ritual: no per-card filter (the veil darkens it)');
 ok(/pg = liveCard && typeof rc1InRitual === 'function' && rc1InRitual\(liveCard\) \? rt1Conds\(liveCard\) : null/.test(app), 'the hover\'s ritual line shows the progress');

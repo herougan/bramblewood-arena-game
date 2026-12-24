@@ -84,7 +84,9 @@ const BOLT2_ON = { m21: 'archerfish' }, BOLT2_OFF = { muc: ['archerfish', 'fire-
     // 2026-12-18 (TESTFIX1218C): MAPS4060-DATA1 (12-18) re-wrote the Map 41-49 lists as whole entries (docs/design/maps4060-lists-41-49-2026-12-18.json,
     // `mapPools`, reasons in `perMap`); where that record has the list it is the expectation, compared as a set
     const M4 = J('docs/design/maps4060-lists-41-49-2026-12-18.json'), m4 = !L.sub && M4.mapPools[L.map];
-    if(m4){ ok(live && sameSet(live, m4.cards), `4. ${k}: the live list is MAPS4060-DATA1's (${live && live.length} vs ${m4.cards.length})`); return; }
+    // 2026-12-24 (TESTDEBT5): + the later dated moves MAPRM2 (12-24) logs on those maps (tests/lib/maprm2.js moves)
+    const m4Now = m4 && require('./lib/maprm2.js').moves(J('canonical/map-pools.json')._changes).filter(([, , m])=> m === L.map).reduce((acc, [op, id])=> op === 'drop' ? acc.filter(x=> x !== id) : acc.includes(id) ? acc : acc.concat(id), m4.cards.slice());
+    if(m4){ ok(live && sameSet(live, m4Now), `4. ${k}: the live list is MAPS4060-DATA1's, with MAPRM2's moves (${live && live.length} vs ${m4Now.length})`); return; }
     if(t2 && l1){ const want1 = L.sub ? l1.ownerYes.concat(l1.keptCarried) : ((s3r && s3r.list) || []).filter(id=> !(l1.dropped || []).includes(id)).concat(l1.added || []);
       ok(live && sameSet(live, withListMoves(L.map, L.sub, want1, live).concat(BOLT2_ON[L.sub || L.map] && live.includes(BOLT2_ON[L.sub || L.map]) ? [BOLT2_ON[L.sub || L.map]] : [])), `4. ${k}: the live list is LIST1's (the owner's 11-13 picks; ${live && live.length} vs ${new Set(want1).size})`); return; }
     if(t2){ const want = ((s3r && s3r.list) || (T3[L.sub || L.map]) || t2.proposed).filter(id=> L.sub || RELFIX3_BOSS[L.map] !== id || !(pools[L.map].special || []).includes(id));

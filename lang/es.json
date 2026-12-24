@@ -6697,5 +6697,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "Mientras está Lista, en cada mantenimiento: {n} de daño de frío al enemigo de enfrente, que se Congela si el daño entra.",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "En cada mantenimiento que está Lista, golpea al enemigo de enfrente (o el más cercano) por {n} de daño de frío. Si el daño entra, la unidad queda Congelada hasta el fin de la ronda (frenado por la Armadura: 1 entre 2; no a uno ya Congelado). Los proyectiles van a Velocidad 2, antes de los demás golpes; todos cuentan como una habilidad.",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "En cada mantenimiento que está Lista, dispara al enemigo de enfrente (o el más cercano) por {n} de daño de frío. Si el daño entra, la unidad queda Congelada hasta el fin de la ronda (frenado por la Armadura: 1 entre 2; no a una ya Congelada). Las flechas van a Velocidad 0, tras los golpes; todas cuentan como una habilidad.",
- "Dropped by enemies you defeated": "Soltado por los enemigos derrotados"
+ "Dropped by enemies you defeated": "Soltado por los enemigos derrotados",
+ "Rabbits arrive at Speed 2.": "Los conejos llegan con Velocidad 2.",
+ "{kind}: {name} arrives at Speed 2.": "{kind}: {name} llega con Velocidad 2.",
+ "Speed 2!": "¡Velocidad 2!",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "Rayo: lo Mojado que deja recibe 1 de descarga más y la pasa. Golpes rápidos: una Congelación antes de que el objetivo actúe le cuesta su golpe."
 }

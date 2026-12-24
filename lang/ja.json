@@ -6698,5 +6698,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "準備OKの間、毎アップキープ：正面の敵に冷気ダメージ{n}。ダメージが通れば凍結。",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "準備OKの間、毎アップキープに正面（または最寄り）の敵へ冷気ダメージ{n}。ダメージが通ればそのラウンドの終わりまで凍結（アーマーに止められたら2分の1、凍結中の相手は除く）。弾はスピード2でほかの攻撃より先。弾のスキルはすべてで1スキル扱い。",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "準備OKの間、毎アップキープに正面（または最寄り）の敵を射って冷気ダメージ{n}。ダメージが通ればそのラウンドの終わりまで凍結（アーマーに止められたら2分の1、凍結中の相手は除く）。矢はスピード0で攻撃の後。矢のスキルはすべてで1スキル扱い。",
- "Dropped by enemies you defeated": "倒した敵が落としたもの"
+ "Dropped by enemies you defeated": "倒した敵が落としたもの",
+ "Rabbits arrive at Speed 2.": "ウサギは速度2で登場。",
+ "{kind}: {name} arrives at Speed 2.": "{kind}：{name}が速度2で登場。",
+ "Speed 2!": "速度2！",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "雷：残した濡れ状態の相手は電撃を1多く受け、さらに伝える。素早い攻撃：相手が動く前に凍結させれば、その攻撃を封じる。"
 }

@@ -6698,5 +6698,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "可進行期間，每個維持階段：對正對的敵人造成{n}點冰冷傷害；造成傷害則冰凍。",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "可進行期間每個維持階段，對正對（或最近）的敵人造成{n}點冰冷傷害。造成傷害則使其冰凍到本回合結束（被護甲擋下：1/2機率；已冰凍的單位除外）。彈以速度2在其他揮擊前發出；所有彈類技能算作一個技能。",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "可進行期間每個維持階段，向正對（或最近）的敵人射箭，造成{n}點冰冷傷害。造成傷害則使其冰凍到本回合結束（被護甲擋下：1/2機率；已冰凍的單位除外）。箭以速度0在揮擊之後發出；所有箭類技能算作一個技能。",
- "Dropped by enemies you defeated": "被你擊敗的敵人掉落的"
+ "Dropped by enemies you defeated": "被你擊敗的敵人掉落的",
+ "Rabbits arrive at Speed 2.": "兔子入場時速度為 2。",
+ "{kind}: {name} arrives at Speed 2.": "{kind}：{name}入場時速度為 2。",
+ "Speed 2!": "速度 2！",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "雷電：它留下的潮溼單位多受1點電擊並傳導出去。快速攻擊：在目標行動前冰凍它，使其失去這次攻擊。"
 }

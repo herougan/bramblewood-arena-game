@@ -276,8 +276,8 @@
     "fumarole-ibex": 3,
     "fawn-scout": 3,
     "bar-headed-goose-leader": 2,
-    "red-billed-chough": 2,
-    "stonedrop-vulture": 2
+    "cave-swiftlet": 2,
+    "golden-eagle-diver": 2
    },
    "seed": "pvp1-09",
    "gauntletWin": 72.1,
@@ -286,7 +286,8 @@
    "shape": "Tempo",
    "anchor": "Mountain",
    "avgCost": 0.5,
-   "code": "BWD1:eyJuIjoiTW91bnRhaW4gVGVtcG86IER1Y2sgUGFkZGxlciIsImMiOiJjYXN0bGUiLCJsIjoidGhpc3RsZS1iYXJvbiIsImQiOnsic2xvdy13b3JtIjoxLCJzY3JlZS1nb2F0IjozLCJkdWNrLXBhZGRsZXIiOjMsImdhbGUtc3dpZnQiOjEsImZ1bWFyb2xlLWliZXgiOjMsImZhd24tc2NvdXQiOjMsImJhci1oZWFkZWQtZ29vc2UtbGVhZGVyIjoyLCJyZWQtYmlsbGVkLWNob3VnaCI6Miwic3RvbmVkcm9wLXZ1bHR1cmUiOjJ9fQ=="
+   "code": "BWD1:eyJuIjoiTW91bnRhaW4gVGVtcG86IER1Y2sgUGFkZGxlciIsImMiOiJjYXN0bGUiLCJsIjoidGhpc3RsZS1iYXJvbiIsImQiOnsic2xvdy13b3JtIjoxLCJzY3JlZS1nb2F0IjozLCJkdWNrLXBhZGRsZXIiOjMsImdhbGUtc3dpZnQiOjEsImZ1bWFyb2xlLWliZXgiOjMsImZhd24tc2NvdXQiOjMsImJhci1oZWFkZWQtZ29vc2UtbGVhZGVyIjoyLCJjYXZlLXN3aWZ0bGV0IjoyLCJnb2xkZW4tZWFnbGUtZGl2ZXIiOjJ9fQ==",
+   "note": "2026-12-24 (TESTDEBT5): MAPRM2-11 parked red-billed-chough, stonedrop-vulture (out of play): swapped for cave-swiftlet, golden-eagle-diver (MAPRM2's own stand-ins); win rates are the 11-06 measure"
   },
   {
    "id": "pvp1-10",
@@ -434,7 +435,7 @@
     "fruit-bat": 3,
     "fawn-scout": 3,
     "otter-centurion": 3,
-    "red-billed-chough": 2,
+    "cave-swiftlet": 2,
     "ur-elk": 2
    },
    "seed": "pvp1-16",
@@ -444,7 +445,8 @@
    "shape": "Tempo",
    "anchor": "Tundra",
    "avgCost": 0.45,
-   "code": "BWD1:eyJuIjoiQmlyZCBUZW1wbzogQXNod2luZyBQdGFybWlnYW4iLCJjIjoiY2FzdGxlIiwibCI6InN1bnNwaXJlLXNreS1zb3ZlcmVpZ24iLCJkIjp7ImFzaHdpbmctcHRhcm1pZ2FuIjozLCJncmVhdC1jcmVzdGVkLWdyZWJlIjozLCJyYXZlbm91cy13b2x2ZXJpbmUiOjEsImZydWl0LWJhdCI6MywiZmF3bi1zY291dCI6Mywib3R0ZXItY2VudHVyaW9uIjozLCJyZWQtYmlsbGVkLWNob3VnaCI6MiwidXItZWxrIjoyfX0="
+   "code": "BWD1:eyJuIjoiQmlyZCBUZW1wbzogQXNod2luZyBQdGFybWlnYW4iLCJjIjoiY2FzdGxlIiwibCI6InN1bnNwaXJlLXNreS1zb3ZlcmVpZ24iLCJkIjp7ImFzaHdpbmctcHRhcm1pZ2FuIjozLCJncmVhdC1jcmVzdGVkLWdyZWJlIjozLCJyYXZlbm91cy13b2x2ZXJpbmUiOjEsImZydWl0LWJhdCI6MywiZmF3bi1zY291dCI6Mywib3R0ZXItY2VudHVyaW9uIjozLCJjYXZlLXN3aWZ0bGV0IjoyLCJ1ci1lbGsiOjJ9fQ==",
+   "note": "2026-12-24 (TESTDEBT5): MAPRM2-11 parked red-billed-chough (out of play): swapped for cave-swiftlet (MAPRM2's own stand-ins); win rates are the 11-06 measure"
   },
   {
    "id": "pvp1-17",

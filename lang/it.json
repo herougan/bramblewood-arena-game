@@ -6698,5 +6698,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "Finché è Pronta, a ogni mantenimento: {n} danni da freddo al nemico di fronte, che si Congela se il danno passa.",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "A ogni mantenimento in cui è Pronta, colpisce il nemico di fronte (o il più vicino) per {n} danni da freddo. Se il danno passa, l’unità resta Congelata fino a fine round (fermato dall’Armatura: 1 su 2; non un’unità già Congelata). I dardi partono a Velocità 2, prima degli altri colpi; tutti contano come un’abilità.",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "A ogni mantenimento in cui è Pronta, tira al nemico di fronte (o al più vicino) per {n} danni da freddo. Se il danno passa, l’unità resta Congelata fino a fine round (fermato dall’Armatura: 1 su 2; non un’unità già Congelata). Le frecce partono a Velocità 0, dopo i colpi; tutte contano come un’abilità.",
- "Dropped by enemies you defeated": "Lasciato dai nemici sconfitti"
+ "Dropped by enemies you defeated": "Lasciato dai nemici sconfitti",
+ "Rabbits arrive at Speed 2.": "I conigli arrivano con Velocità 2.",
+ "{kind}: {name} arrives at Speed 2.": "{kind}: {name} arriva con Velocità 2.",
+ "Speed 2!": "Velocità 2!",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "Fulmine: il Bagnato che lascia subisce 1 di scossa in più e la passa oltre. Colpi rapidi: un Congelamento prima che il bersaglio agisca gli costa il colpo."
 }
