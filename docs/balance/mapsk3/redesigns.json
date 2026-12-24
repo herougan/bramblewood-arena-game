@@ -28,61 +28,6 @@
   "why": "Pebble Beach is Map 2 and Guardian premieres on Map 3 (Clovermead): a thousand waving claws are a Swarm (Map 0 row) instead"
  },
  {
-  "id": "old-shell",
-  "from": [
-   4,
-   13,
-   {
-    "armor": 2,
-    "guardian": true
-   }
-  ],
-  "to": [
-   4,
-   13,
-   {
-    "armor": 2,
-    "tide": true
-   }
-  ],
-  "use": [
-   0.923,
-   0.94
-  ],
-  "band": true,
-  "keepStats": false,
-  "why": "Pebble Beach is Map 2 and Guardian premieres on Map 3 (Clovermead): the old turtle that came up the beach takes Tide (Map 2 row) instead"
- },
- {
-  "id": "hawk-arrowkeeper",
-  "from": [
-   2,
-   4,
-   {
-    "flying": true,
-    "diurnal": true,
-    "arrow": 2,
-    "dogfighter": 1
-   }
-  ],
-  "to": [
-   2,
-   4,
-   {
-    "flying": true,
-    "diurnal": true,
-    "arrow": 2
-   }
-  ],
-  "use": [
-   1.017,
-   1
-  ],
-  "band": false,
-  "keepStats": true,
-  "why": "Dogfighter premieres on Map 38 now (owner 12-24 11:51); his card keeps Flying, Diurnal, Arrow and his numbers"
- },
- {
   "id": "archerfish",
   "from": [
    2,

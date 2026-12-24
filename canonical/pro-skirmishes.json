@@ -10682,7 +10682,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-2",
@@ -10718,7 +10719,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-3",
@@ -10754,7 +10756,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-4",
@@ -10789,7 +10792,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "bpro": [
@@ -10827,7 +10831,8 @@
       "generated": "2026-12-14T17:50:36.171Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-BPRO-2",
@@ -12904,7 +12909,8 @@
       "generated": "2026-12-14T17:51:25.965Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ]
   },
@@ -12955,7 +12961,7 @@
      "deck": {
       "bee-forager": 2,
       "conch-herald": 3,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "tunnel-ant": 3
@@ -12974,7 +12980,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-2",
@@ -12992,7 +12999,7 @@
      "deck": {
       "bee-forager": 2,
       "cormorant": 4,
-      "hawk-arrowkeeper": 2,
+      "eagle-sharpshooter": 2,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "razorbill": 4
@@ -13011,7 +13018,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-3",
@@ -13032,7 +13040,7 @@
       "driftwood-crab": 3,
       "gannet-nestweaver": 4,
       "razorbill": 2,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4
      },
      "source": {
@@ -13049,7 +13057,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-4",
@@ -13070,7 +13079,7 @@
       "conch-herald": 4,
       "eagle-sharpshooter": 4,
       "grey-seal-bull": 2,
-      "hawk-arrowkeeper": 3
+      "shell-drop-gull": 3
      },
      "source": {
       "file": "docs/balance/deck1/bench-deck-map05-mc-2026-10-30.json",
@@ -13086,7 +13095,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "bpro": [
@@ -13105,7 +13115,7 @@
      ],
      "deck": {
       "grey-seal-bull": 4,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "shell-drop-gull": 4
@@ -13124,7 +13134,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-2",
@@ -13144,7 +13155,7 @@
       "conch-herald": 1,
       "cormorant": 4,
       "razorbill": 4,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4
      },
      "source": {
@@ -13161,7 +13172,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-3",
@@ -13197,7 +13209,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-4",
@@ -13233,7 +13246,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "replaced": [
@@ -37004,7 +37018,8 @@
       "generated": "2026-12-14T18:25:51.534Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "12-WPRO-2",
@@ -37037,7 +37052,8 @@
       "generated": "2026-12-14T18:25:51.534Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ]
   },
@@ -39207,7 +39223,8 @@
       "generated": "2026-12-14T18:36:40.688Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "14-PRO-4",
@@ -39356,7 +39373,8 @@
       "generated": "2026-12-14T18:30:42.303Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "replaced": [

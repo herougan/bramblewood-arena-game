@@ -6226,7 +6226,8 @@
     "effects": {
       "flying": true,
       "diurnal": true,
-      "arrow": 2
+      "arrow": 2,
+      "dogfighter": 1
     },
     "flavor": "Two arrows, always. One for the target, one for anyone thinking of helping.",
     "locked": true,
@@ -6241,12 +6242,12 @@
     ],
     "animal": "hawk",
     "source": {
-      "kind": "map",
-      "id": "mc",
-      "node": "3-7"
+      "kind": "pack",
+      "tier": 5,
+      "map": "m21"
     },
     "art": "art/cards/hawk-arrowkeeper.png",
-    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took pounce: a keeper of arrows, not a diver. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/8 -> 1/9. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/9 -> 1/8. 2026-10-31 SKILL2 re-fit: 1/8 -> 2/8, DECK1-5: onto the fair line (-2.2 a copy): 1/8 -> 2/8 (cap-1 use 0.9 of N before SKILL2, 0.9 with the new skill prices, now 1.13). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/8 {\"flying\":true,\"diurnal\":true}; now 1/1 1/5 {\"flying\":true,\"diurnal\":true,\"arrow\":2}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mc 3-7 (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Arrow 2, Dogfighter 1 (was {\"flying\":true,\"diurnal\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/8 -> 2/5); dogfighter 1 -> 1, L7 2; use L1 80% L3 75% L10 89%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 2/4 (Level 10 2/5 -> 2/5); use L1 80% L3 75% L10 89% -> L1 97% L3 91% L10 89%. 2026-12-24 (MAPSK3): Dogfighter premieres on Map 38 now (owner 12-24 11:51); his card keeps Flying, Diurnal, Arrow and his numbers; {\"flying\":true,\"diurnal\":true,\"arrow\":2,\"dogfighter\":1} -> {\"flying\":true,\"diurnal\":true,\"arrow\":2}; 2/4 -> 2/4.",
+    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took pounce: a keeper of arrows, not a diver. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/8 -> 1/9. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/9 -> 1/8. 2026-10-31 SKILL2 re-fit: 1/8 -> 2/8, DECK1-5: onto the fair line (-2.2 a copy): 1/8 -> 2/8 (cap-1 use 0.9 of N before SKILL2, 0.9 with the new skill prices, now 1.13). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/8 {\"flying\":true,\"diurnal\":true}; now 1/1 1/5 {\"flying\":true,\"diurnal\":true,\"arrow\":2}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mc 3-7 (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Arrow 2, Dogfighter 1 (was {\"flying\":true,\"diurnal\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/8 -> 2/5); dogfighter 1 -> 1, L7 2; use L1 80% L3 75% L10 89%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 2/4 (Level 10 2/5 -> 2/5); use L1 80% L3 75% L10 89% -> L1 97% L3 91% L10 89%. 2026-12-24 (MAPSK3 review): his card keeps Dogfighter (owner 12-24 11:51 moved the skill, not the card's skills); it moves with it from Gannet Cliffs (Map 5, 3-7's first-clear card) to The Frozen Crown (Map 38), a pack card there.",
     "levelBonus": {
       "4": {
         "skills": {
@@ -6254,7 +6255,10 @@
         }
       },
       "7": {
-        "health": 1
+        "health": 1,
+        "skills": {
+          "dogfighter": 2
+        }
       },
       "10": {
         "skills": {
@@ -21461,7 +21465,7 @@
     "wait": 3,
     "effects": {
       "armor": 2,
-      "tide": true
+      "guardian": true
     },
     "dmgType": "physical",
     "resist": [],
@@ -21483,8 +21487,8 @@
     "flavor": "It came up the beach before the castle was built.",
     "source": {
       "kind": "map",
-      "id": "mb",
-      "node": "2-5"
+      "id": "mq",
+      "node": "1-A-5"
     },
     "numericId": 414,
     "uuid": "48890792-6f81-4fc3-bee4-ad451f1ffe80",
@@ -21511,7 +21515,7 @@
         "*a long, slow blink*"
       ]
     },
-    "creatorNote": "2026-10-18 (balance pass 2): 2/30 -> 3/30, Lumber 2 -> 1 (below its band (64-89%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/30 to land in its band; 25% -> 80% at 40 games). 2026-10-19 halve (BF5): was 3/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10; took tide: \"The Old Shell\": Armor is the name. 2026-10-21 human pass I (owner's hub skill costs): 2/19 -> 2/23. 2026-10-26 (package ENG10): re-fit 2/23 -> 2/19 (S 4.68 -> 8.08). 2026-11-02 BAL9 rarity: rarity heroic -> uncommon: at most the rarest fight of mb (Map 2), first listed on mb (owner JJ12); keeps leading through the Leader skill; re-fit 2/19 -> 2/18 (BUDGET2 fit, cap-1 use 0.98) 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 20, effects {\"armor\":2,\"leader\":true,\"guardian\":true}). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/19 -> 4/16); wall (Guardian / Taunt): up to 1 : 5; use L1 70% L3 68% L10 85%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 3/9 -> 4/13 (Level 10 4/16 -> 4/19); use L1 70% L3 68% L10 85% -> L1 92% L3 89% L10 92%. 2026-12-17 (LEAD1, owner 12-17 08:22: \"lower the amount of natural leaders from Map0-40 to about 3-4\"; decision LEAD1-1): Natural Leader passive removed; still a map card and a CPU leader (any card may lead a fight). 2026-12-24 (MAPSK3): Pebble Beach is Map 2 and Guardian premieres on Map 3 (Clovermead): the old turtle that came up the beach takes Tide (Map 2 row) instead; {\"armor\":2,\"guardian\":true} -> {\"armor\":2,\"tide\":true}; 4/13 -> 4/13.",
+    "creatorNote": "2026-10-18 (balance pass 2): 2/30 -> 3/30, Lumber 2 -> 1 (below its band (64-89%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/30 to land in its band; 25% -> 80% at 40 games). 2026-10-19 halve (BF5): was 3/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10; took tide: \"The Old Shell\": Armor is the name. 2026-10-21 human pass I (owner's hub skill costs): 2/19 -> 2/23. 2026-10-26 (package ENG10): re-fit 2/23 -> 2/19 (S 4.68 -> 8.08). 2026-11-02 BAL9 rarity: rarity heroic -> uncommon: at most the rarest fight of mb (Map 2), first listed on mb (owner JJ12); keeps leading through the Leader skill; re-fit 2/19 -> 2/18 (BUDGET2 fit, cap-1 use 0.98) 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 20, effects {\"armor\":2,\"leader\":true,\"guardian\":true}). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/19 -> 4/16); wall (Guardian / Taunt): up to 1 : 5; use L1 70% L3 68% L10 85%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 3/9 -> 4/13 (Level 10 4/16 -> 4/19); use L1 70% L3 68% L10 85% -> L1 92% L3 89% L10 92%. 2026-12-17 (LEAD1, owner 12-17 08:22: \"lower the amount of natural leaders from Map0-40 to about 3-4\"; decision LEAD1-1): Natural Leader passive removed; still a map card and a CPU leader (any card may lead a fight). 2026-12-24 (MAPSK3 review): his card keeps Guardian; Pebble Beach is Map 2 and Guardian premieres a map later, so it moves from Pebble Beach (2-5's first-clear card) to Clovermead (Map 3), the boss's second first-clear card there (it came up the beach before the castle was built).",
     "levelBonus": {
       "2": {
         "health": 1
