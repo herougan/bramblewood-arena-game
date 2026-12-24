@@ -18,14 +18,14 @@ const items = C.items();
 const seeded = s=> ()=>{ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
 
 // ---- catalogue
-ok(Object.keys(CAT.categories).length === 23, '23 categories (' + Object.keys(CAT.categories).length + ')');
-ok(items.length === 265, '265 items (259 + the 6 Laurel shelf items, ECON4) (' + items.length + ')');
+ok(Object.keys(CAT.categories).length === 27, '27 categories (' + Object.keys(CAT.categories).length + ')');
+ok(items.length === 424, '424 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2) (' + items.length + ')');
 ok(new Set(items.map(i=> i.id)).size === items.length, 'item ids are unique');
 const KINDS = Object.keys(CAT.sourceKinds);
 ok(items.every(i=> i.source && typeof i.source.kind === 'string' && KINDS.includes(i.source.kind)), 'every item has exactly one source of a known kind');
 ok(items.every(i=> i.id.startsWith(i.category + ':') && i.glyph), 'every item id names its category and has a placeholder glyph');
 const RI = CAT.rarityIntroMap, RO = CAT.rarityOrder;
-ok(items.every(i=> i.source.kind === 'default' || i.map >= RI[i.rarity]), 'no item comes before its rarity\'s map: ' + items.filter(i=> i.source.kind !== 'default' && i.map < RI[i.rarity]).map(i=> i.id).join(', '));
+ok(items.every(i=> i.source.kind === 'default' || i.source.kind === 'expedition' || i.map >= RI[i.rarity]), 'no item comes before its rarity\'s map: ' + items.filter(i=> i.source.kind !== 'default' && i.source.kind !== 'expedition' && i.map < RI[i.rarity]).map(i=> i.id).join(', '));
 ok(items.filter(i=> i.map <= 20).every(i=> RO.indexOf(i.rarity) <= RO.indexOf('superrare')), 'Maps 0-20 top out at Super Rare');
 ok(items.filter(i=> i.map <= 20 && i.rarity === 'superrare').every(i=> i.map === 20), 'Super Rare on Maps 0-20 only on Map 20');
 ok(items.filter(i=> i.map > 20 && i.map <= 40).every(i=> RO.indexOf(i.rarity) <= RO.indexOf('unique')), 'Maps 21-40 top out at Unique');
@@ -131,7 +131,7 @@ async function browser(){
     const c = await b.newContext({viewport: {width: 390, height: 844}}), pg = await c.newPage();
     pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2500);
-    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 265"), 'the page loads the catalogue');
+    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 424"), 'the page loads the catalogue');
     // a first clear of Map 3 (its last fight) opens the pack and queues the reveal
     const pack = await pg.evaluate(`(()=>{ const map = CONQUEST_MAPS.find(m=> m.id === mapIdAt(3)); const fights = map.nodes.filter(n=> n.kind !== 'tutorial' && baseKind(n.kind||'') !== 'raidboss' && !(n.chance > 0) && !n.secret && !n.ambush);
       fights.slice(0, -1).forEach(n=> completeConquestNode({mapId: map.id, nodeId: n.key, kind: n.kind}, 'B'));

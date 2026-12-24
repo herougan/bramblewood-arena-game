@@ -1,0 +1,7285 @@
+{
+ "date": "2026-12-25",
+ "maxMap": 49,
+ "days": [
+  0,
+  1999
+ ],
+ "p": 0.52,
+ "skills": [
+  {
+   "f": "diurnal",
+   "first": 0,
+   "light": true,
+   "after": 13,
+   "last": 46,
+   "hole": 9,
+   "cards": 19,
+   "where": "m1",
+   "by": [
+    "Duckling",
+    "Honey Bee"
+   ]
+  },
+  {
+   "f": "draw",
+   "first": 0,
+   "light": false,
+   "after": 6,
+   "last": 34,
+   "hole": 13,
+   "cards": 9,
+   "where": "m1",
+   "by": [
+    "Wood Ant"
+   ]
+  },
+  {
+   "f": "flying",
+   "first": 0,
+   "light": true,
+   "after": 39,
+   "last": 49,
+   "hole": 4,
+   "cards": 108,
+   "where": "mtut12 (side)",
+   "by": [
+    "Western Honey Bee"
+   ]
+  },
+  {
+   "f": "foraging",
+   "first": 0,
+   "light": false,
+   "after": 27,
+   "last": 48,
+   "hole": 4,
+   "cards": 56,
+   "where": "m1",
+   "by": [
+    "Duck Paddler",
+    "Common Shrew"
+   ]
+  },
+  {
+   "f": "hatchling",
+   "first": 0,
+   "light": true,
+   "after": 5,
+   "last": 43,
+   "hole": 21,
+   "cards": 6,
+   "where": "m1",
+   "by": [
+    "Rabbit Kit"
+   ]
+  },
+  {
+   "f": "regen",
+   "first": 0,
+   "light": false,
+   "after": 3,
+   "last": 46,
+   "hole": 22,
+   "cards": 6,
+   "where": "m1",
+   "by": [
+    "Earthworm"
+   ]
+  },
+  {
+   "f": "swarm",
+   "first": 0,
+   "light": false,
+   "after": 17,
+   "last": 49,
+   "hole": 10,
+   "cards": 25,
+   "where": "m1",
+   "by": [
+    "Ant Scout",
+    "Honey Bee"
+   ]
+  },
+  {
+   "f": "tide",
+   "first": 0,
+   "light": true,
+   "after": 24,
+   "last": 49,
+   "hole": 6,
+   "cards": 120,
+   "where": "m1",
+   "by": [
+    "Duck Paddler",
+    "Minnow"
+   ]
+  },
+  {
+   "f": "inspiring",
+   "first": 1,
+   "light": false,
+   "after": 12,
+   "last": 48,
+   "hole": 15,
+   "cards": 18,
+   "where": "mf",
+   "by": [
+    "Field Cricket",
+    "Mole Cricket Megaphone"
+   ]
+  },
+  {
+   "f": "thorns",
+   "first": 1,
+   "light": false,
+   "after": 20,
+   "last": 49,
+   "hole": 5,
+   "cards": 34,
+   "where": "mf",
+   "by": [
+    "Bramble Sprout",
+    "Spitfire Grub"
+   ]
+  },
+  {
+   "f": "armor",
+   "first": 2,
+   "light": false,
+   "after": 30,
+   "last": 49,
+   "hole": 4,
+   "cards": 68,
+   "where": "mb",
+   "by": [
+    "Conch",
+    "Driftwood Crab",
+    "Limpet"
+   ]
+  },
+  {
+   "f": "crabClaws",
+   "first": 2,
+   "light": false,
+   "after": 6,
+   "last": 45,
+   "hole": 21,
+   "cards": 8,
+   "where": "mb",
+   "by": [
+    "Hermit Crab",
+    "Fiddler Crab Swarm"
+   ]
+  },
+  {
+   "f": "delivery",
+   "first": 2,
+   "light": false,
+   "after": 32,
+   "last": 48,
+   "hole": 5,
+   "cards": 50,
+   "where": "mb",
+   "by": [
+    "Driftwood Crab"
+   ]
+  },
+  {
+   "f": "guardian",
+   "first": 3,
+   "light": false,
+   "after": 35,
+   "last": 48,
+   "hole": 4,
+   "cards": 71,
+   "where": "mq",
+   "by": [
+    "Lucky Hopper",
+    "Rodent King",
+    "Chipmunk Cavalry"
+   ]
+  },
+  {
+   "f": "nursing",
+   "first": 3,
+   "light": false,
+   "after": 7,
+   "last": 40,
+   "hole": 16,
+   "cards": 10,
+   "where": "mq",
+   "by": [
+    "Courier Pigeon",
+    "Red-backed Salamander"
+   ]
+  },
+  {
+   "f": "speed",
+   "first": 3,
+   "light": false,
+   "after": 17,
+   "last": 46,
+   "hole": 12,
+   "cards": 31,
+   "where": "mq",
+   "by": [
+    "Buck Brawler",
+    "Pond Skater",
+    "Skylark"
+   ]
+  },
+  {
+   "f": "arrow",
+   "first": 4,
+   "light": false,
+   "after": 27,
+   "last": 48,
+   "hole": 5,
+   "cards": 55,
+   "where": "mp",
+   "by": [
+    "Beaver",
+    "Lodge Engineer"
+   ]
+  },
+  {
+   "f": "keenSense",
+   "first": 4,
+   "light": true,
+   "after": 12,
+   "last": 47,
+   "hole": 8,
+   "cards": 17,
+   "where": "mp",
+   "by": [
+    "River Dolphin"
+   ]
+  },
+  {
+   "f": "rampart",
+   "first": 4,
+   "light": false,
+   "after": 0,
+   "last": 4,
+   "hole": 0,
+   "cards": 1,
+   "where": "mp",
+   "by": [
+    "Riverworks Bastion"
+   ]
+  },
+  {
+   "f": "wet",
+   "first": 4,
+   "light": false,
+   "after": 2,
+   "last": 21,
+   "hole": 14,
+   "cards": 5,
+   "where": "mp",
+   "by": [
+    "Raft Spider",
+    "Water Vole",
+    "Green Frog"
+   ]
+  },
+  {
+   "f": "ambush",
+   "first": 6,
+   "light": false,
+   "after": 23,
+   "last": 49,
+   "hole": 3,
+   "cards": 31,
+   "where": "mw",
+   "by": [
+    "American Alligator",
+    "Cottonmouth",
+    "Anhinga"
+   ]
+  },
+  {
+   "f": "cure",
+   "first": 6,
+   "light": false,
+   "after": 2,
+   "last": 23,
+   "hole": 9,
+   "cards": 4,
+   "where": "mw",
+   "by": [
+    "Brown Hare",
+    "Mudpuppy"
+   ]
+  },
+  {
+   "f": "poison",
+   "first": 6,
+   "light": false,
+   "after": 21,
+   "last": 49,
+   "hole": 5,
+   "cards": 37,
+   "where": "mw",
+   "by": [
+    "Fire Ant",
+    "Cottonmouth"
+   ]
+  },
+  {
+   "f": "strangle",
+   "first": 6,
+   "light": false,
+   "after": 13,
+   "last": 49,
+   "hole": 13,
+   "cards": 21,
+   "where": "mw",
+   "by": [
+    "Black Caiman",
+    "Burmese Python"
+   ]
+  },
+  {
+   "f": "bleed",
+   "first": 7,
+   "light": false,
+   "after": 16,
+   "last": 48,
+   "hole": 11,
+   "cards": 22,
+   "where": "m8",
+   "by": [
+    "Mosquito",
+    "Alligator Gar",
+    "Nile Crocodile"
+   ]
+  },
+  {
+   "f": "nocturnal",
+   "first": 7,
+   "light": true,
+   "after": 29,
+   "last": 49,
+   "hole": 3,
+   "cards": 52,
+   "where": "m8",
+   "by": [
+    "Trident Caiman",
+    "Common Vampire Bat"
+   ]
+  },
+  {
+   "f": "parasite",
+   "first": 7,
+   "light": false,
+   "after": 4,
+   "last": 40,
+   "hole": 19,
+   "cards": 7,
+   "where": "m8",
+   "by": [
+    "Common Vampire Bat",
+    "Myxozoan"
+   ]
+  },
+  {
+   "f": "sap",
+   "first": 7,
+   "light": false,
+   "after": 5,
+   "last": 40,
+   "hole": 15,
+   "cards": 8,
+   "where": "m8",
+   "by": [
+    "Common Vampire Bat",
+    "Lamprey"
+   ]
+  },
+  {
+   "f": "bloomCopy",
+   "first": 8,
+   "light": false,
+   "after": 2,
+   "last": 49,
+   "hole": 34,
+   "cards": 6,
+   "where": "mu",
+   "by": [
+    "Puffball",
+    "Honey Fungus",
+    "Pond Algae"
+   ]
+  },
+  {
+   "f": "octolash",
+   "first": 8,
+   "light": false,
+   "after": 2,
+   "last": 33,
+   "hole": 18,
+   "cards": 2,
+   "where": "mg (side)",
+   "by": [
+    "Common Octopus"
+   ]
+  },
+  {
+   "f": "poisonBarbs",
+   "first": 8,
+   "light": false,
+   "after": 3,
+   "last": 44,
+   "hole": 20,
+   "cards": 3,
+   "where": "mg (side)",
+   "by": [
+    "Pincushion Urchin"
+   ]
+  },
+  {
+   "f": "poisonPowder",
+   "first": 8,
+   "light": false,
+   "after": 0,
+   "last": 8,
+   "hole": 0,
+   "cards": 2,
+   "where": "mu",
+   "by": [
+    "Fungus Gnat",
+    "Puffball"
+   ]
+  },
+  {
+   "f": "shield",
+   "first": 8,
+   "light": false,
+   "after": 9,
+   "last": 49,
+   "hole": 15,
+   "cards": 12,
+   "where": "mu",
+   "by": [
+    "Cicada"
+   ]
+  },
+  {
+   "f": "sleepPowder",
+   "first": 8,
+   "light": false,
+   "after": 3,
+   "last": 49,
+   "hole": 30,
+   "cards": 5,
+   "where": "mu",
+   "by": [
+    "Cicada",
+    "Honey Fungus"
+   ]
+  },
+  {
+   "f": "brood",
+   "first": 9,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 39,
+   "cards": 2,
+   "where": "m4",
+   "by": [
+    "Wolf Spider"
+   ]
+  },
+  {
+   "f": "broodkeeper",
+   "first": 9,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 39,
+   "cards": 2,
+   "where": "m4",
+   "by": [
+    "Wolf Spider"
+   ]
+  },
+  {
+   "f": "illuminate",
+   "first": 9,
+   "light": false,
+   "after": 4,
+   "last": 49,
+   "hole": 29,
+   "cards": 7,
+   "where": "m4",
+   "by": [
+    "Glow-worm",
+    "Glowworm Cluster"
+   ]
+  },
+  {
+   "f": "sonar",
+   "first": 9,
+   "light": false,
+   "after": 0,
+   "last": 9,
+   "hole": 0,
+   "cards": 2,
+   "where": "m4",
+   "by": [
+    "Cave Flitter",
+    "Echo Screecher"
+   ]
+  },
+  {
+   "f": "paralysisPowder",
+   "first": 10,
+   "light": false,
+   "after": 4,
+   "last": 49,
+   "hole": 17,
+   "cards": 6,
+   "where": "mh",
+   "by": [
+    "Clouded Yellow",
+    "Garden Tiger Moth"
+   ]
+  },
+  {
+   "f": "plunder",
+   "first": 10,
+   "light": false,
+   "after": 5,
+   "last": 48,
+   "hole": 17,
+   "cards": 9,
+   "where": "mh",
+   "by": [
+    "Red Fox",
+    "Hooded Crow"
+   ]
+  },
+  {
+   "f": "stealth",
+   "first": 10,
+   "light": false,
+   "after": 9,
+   "last": 48,
+   "hole": 14,
+   "cards": 15,
+   "where": "mh",
+   "by": [
+    "Red Fox",
+    "White-tailed Deer",
+    "Roe Deer"
+   ]
+  },
+  {
+   "f": "damage",
+   "first": 11,
+   "light": false,
+   "after": 5,
+   "last": 49,
+   "hole": 19,
+   "cards": 6,
+   "where": "mtg",
+   "by": [
+    "Fruit Bat"
+   ]
+  },
+  {
+   "f": "offspring",
+   "first": 11,
+   "light": false,
+   "after": 3,
+   "last": 46,
+   "hole": 21,
+   "cards": 5,
+   "where": "mtg",
+   "by": [
+    "Swamp Rabbit",
+    "Grey Squirrel"
+   ]
+  },
+  {
+   "f": "pounce",
+   "first": 11,
+   "light": false,
+   "after": 31,
+   "last": 49,
+   "hole": 2,
+   "cards": 64,
+   "where": "mtg",
+   "by": [
+    "Jackrabbit Sprinter",
+    "Fox Kit",
+    "Common Wasp"
+   ]
+  },
+  {
+   "f": "spawner",
+   "first": 11,
+   "light": false,
+   "after": 2,
+   "last": 34,
+   "hole": 18,
+   "cards": 4,
+   "where": "mtg",
+   "by": [
+    "Grey Squirrel"
+   ]
+  },
+  {
+   "f": "twinStrike",
+   "first": 11,
+   "light": false,
+   "after": 11,
+   "last": 48,
+   "hole": 7,
+   "cards": 13,
+   "where": "mtg",
+   "by": [
+    "Antler Skirmisher",
+    "Stag Champion"
+   ]
+  },
+  {
+   "f": "taunt",
+   "first": 12,
+   "light": false,
+   "after": 5,
+   "last": 41,
+   "hole": 8,
+   "cards": 7,
+   "where": "mr",
+   "by": [
+    "Roosevelt Elk",
+    "Banana Slug"
+   ]
+  },
+  {
+   "f": "pierce",
+   "first": 13,
+   "light": false,
+   "after": 16,
+   "last": 46,
+   "hole": 7,
+   "cards": 28,
+   "where": "mk",
+   "by": [
+    "Horseshoe Crab",
+    "Kingfisher"
+   ]
+  },
+  {
+   "f": "sweep",
+   "first": 13,
+   "light": false,
+   "after": 12,
+   "last": 49,
+   "hole": 15,
+   "cards": 19,
+   "where": "mk",
+   "by": [
+    "Water Monitor",
+    "Fishing Cat",
+    "Sawfish"
+   ]
+  },
+  {
+   "f": "ink",
+   "first": 14,
+   "light": false,
+   "after": 0,
+   "last": 14,
+   "hole": 0,
+   "cards": 2,
+   "where": "m2",
+   "by": [
+    "Giant Pacific Octopus",
+    "The Drowned Matriarch"
+   ]
+  },
+  {
+   "f": "stunOnHit",
+   "first": 14,
+   "light": false,
+   "after": 1,
+   "last": 39,
+   "hole": 24,
+   "cards": 4,
+   "where": "m2",
+   "by": [
+    "Pistol Shrimp",
+    "Snapgun Shrimp"
+   ]
+  },
+  {
+   "f": "wave",
+   "first": 14,
+   "light": false,
+   "after": 4,
+   "last": 44,
+   "hole": 10,
+   "cards": 7,
+   "where": "m2",
+   "by": [
+    "Conger Eel",
+    "Nurse Shark"
+   ]
+  },
+  {
+   "f": "evasive",
+   "first": 15,
+   "light": false,
+   "after": 19,
+   "last": 49,
+   "hole": 3,
+   "cards": 35,
+   "where": "m7",
+   "by": [
+    "Riptide Eel",
+    "Clownfish",
+    "Royal Flush Sea Slug"
+   ]
+  },
+  {
+   "f": "herbalist",
+   "first": 15,
+   "light": false,
+   "after": 0,
+   "last": 15,
+   "hole": 0,
+   "cards": 0,
+   "where": "ms (side)",
+   "by": [
+    "Eastern Newt"
+   ]
+  },
+  {
+   "f": "buff",
+   "first": 16,
+   "light": false,
+   "after": 14,
+   "last": 49,
+   "hole": 6,
+   "cards": 15,
+   "where": "ml",
+   "by": [
+    "Border Collie"
+   ]
+  },
+  {
+   "f": "dart",
+   "first": 16,
+   "light": false,
+   "after": 7,
+   "last": 47,
+   "hole": 12,
+   "cards": 16,
+   "where": "ml",
+   "by": [
+    "Grass Tick",
+    "Tsetse Fly"
+   ]
+  },
+  {
+   "f": "mighty",
+   "first": 16,
+   "light": false,
+   "after": 5,
+   "last": 42,
+   "hole": 21,
+   "cards": 11,
+   "where": "ml",
+   "by": [
+    "Elderhorn Monarch",
+    "Warhorse Charger"
+   ]
+  },
+  {
+   "f": "recoil",
+   "first": 16,
+   "light": true,
+   "after": 1,
+   "last": 42,
+   "hole": 25,
+   "cards": 3,
+   "where": "ml",
+   "by": [
+    "Elderhorn Monarch",
+    "Warhorse Charger"
+   ]
+  },
+  {
+   "f": "bulldoze",
+   "first": 17,
+   "light": false,
+   "after": 8,
+   "last": 47,
+   "hole": 7,
+   "cards": 11,
+   "where": "m5",
+   "by": [
+    "African Elephant",
+    "Armoured Rhino"
+   ]
+  },
+  {
+   "f": "carnage",
+   "first": 17,
+   "light": false,
+   "after": 4,
+   "last": 45,
+   "hole": 13,
+   "cards": 6,
+   "where": "m5",
+   "by": [
+    "Spotted Hyena",
+    "Skull Vulture"
+   ]
+  },
+  {
+   "f": "overwhelm",
+   "first": 17,
+   "light": false,
+   "after": 4,
+   "last": 44,
+   "hole": 7,
+   "cards": 6,
+   "where": "m5",
+   "by": [
+    "African Elephant",
+    "Plains Zebra"
+   ]
+  },
+  {
+   "f": "siege",
+   "first": 17,
+   "light": false,
+   "after": 7,
+   "last": 47,
+   "hole": 8,
+   "cards": 12,
+   "where": "m5",
+   "by": [
+    "Vervet Monkey"
+   ]
+  },
+  {
+   "f": "intimidate",
+   "first": 18,
+   "light": false,
+   "after": 6,
+   "last": 47,
+   "hole": 8,
+   "cards": 10,
+   "where": "my",
+   "by": [
+    "Dhole",
+    "Mountain Gorilla",
+    "Dhole Matriarch"
+   ]
+  },
+  {
+   "f": "pickpocket",
+   "first": 18,
+   "light": false,
+   "after": 2,
+   "last": 35,
+   "hole": 10,
+   "cards": 5,
+   "where": "my",
+   "by": [
+    "Kinkajou",
+    "Gloom Gibbon"
+   ]
+  },
+  {
+   "f": "desperado",
+   "first": 19,
+   "light": false,
+   "after": 0,
+   "last": 19,
+   "hole": 0,
+   "cards": 2,
+   "where": "md",
+   "by": [
+    "Frilled Lizard",
+    "Sand Cat"
+   ]
+  },
+  {
+   "f": "dry",
+   "first": 19,
+   "light": true,
+   "after": 6,
+   "last": 48,
+   "hole": 8,
+   "cards": 14,
+   "where": "md",
+   "by": [
+    "Golden Jackal",
+    "Chuckwalla Waterbearer"
+   ]
+  },
+  {
+   "f": "exploit",
+   "first": 19,
+   "light": false,
+   "after": 2,
+   "last": 26,
+   "hole": 5,
+   "cards": 4,
+   "where": "md",
+   "by": [
+    "Black Widow",
+    "Antlion"
+   ]
+  },
+  {
+   "f": "rage",
+   "first": 20,
+   "light": false,
+   "after": 4,
+   "last": 48,
+   "hole": 12,
+   "cards": 8,
+   "where": "mpd",
+   "by": [
+    "Dromedary",
+    "Fennec Fox"
+   ]
+  },
+  {
+   "f": "electricity",
+   "first": 21,
+   "light": false,
+   "after": 1,
+   "last": 44,
+   "hole": 22,
+   "cards": 1,
+   "where": "mn (side)",
+   "by": [
+    "Static Bat"
+   ]
+  },
+  {
+   "f": "forestry",
+   "first": 21,
+   "light": false,
+   "after": 1,
+   "last": 47,
+   "hole": 25,
+   "cards": 3,
+   "where": "mt",
+   "by": [
+    "Red Squirrel",
+    "Dam-Keeper Beaver"
+   ]
+  },
+  {
+   "f": "inherentDarkness",
+   "first": 21,
+   "light": false,
+   "after": 1,
+   "last": 35,
+   "hole": 13,
+   "cards": 1,
+   "where": "mjd (side)",
+   "by": [
+    "Fruit-bat Familiar"
+   ]
+  },
+  {
+   "f": "pack",
+   "first": 21,
+   "light": false,
+   "after": 4,
+   "last": 47,
+   "hole": 8,
+   "cards": 6,
+   "where": "mt",
+   "by": [
+    "Grey Wolf",
+    "Wolfsbane Harrier"
+   ]
+  },
+  {
+   "f": "expose",
+   "first": 22,
+   "light": false,
+   "after": 2,
+   "last": 49,
+   "hole": 25,
+   "cards": 3,
+   "where": "mfs",
+   "by": [
+    "Owl Sentinel"
+   ]
+  },
+  {
+   "f": "frostbite",
+   "first": 22,
+   "light": true,
+   "after": 4,
+   "last": 45,
+   "hole": 14,
+   "cards": 5,
+   "where": "mfs",
+   "by": [
+    "Snow Petrel"
+   ]
+  },
+  {
+   "f": "hibernate",
+   "first": 22,
+   "light": false,
+   "after": 3,
+   "last": 46,
+   "hole": 15,
+   "cards": 5,
+   "where": "mfs",
+   "by": [
+    "Polar Bear",
+    "Cave Warlord"
+   ]
+  },
+  {
+   "f": "prepare",
+   "first": 22,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 26,
+   "cards": 2,
+   "where": "mfs",
+   "by": [
+    "Owl Sentinel"
+   ]
+  },
+  {
+   "f": "daunt",
+   "first": 23,
+   "light": false,
+   "after": 5,
+   "last": 48,
+   "hole": 9,
+   "cards": 7,
+   "where": "mtp",
+   "by": [
+    "Moon Jelly",
+    "Sea Hare"
+   ]
+  },
+  {
+   "f": "slow",
+   "first": 23,
+   "light": true,
+   "after": 1,
+   "last": 49,
+   "hole": 25,
+   "cards": 3,
+   "where": "mtp",
+   "by": [
+    "Sea Cucumber",
+    "Sea Hare"
+   ]
+  },
+  {
+   "f": "bounty",
+   "first": 24,
+   "light": false,
+   "after": 3,
+   "last": 48,
+   "hole": 16,
+   "cards": 6,
+   "where": "mv",
+   "by": [
+    "Raccoon Bandit",
+    "Raccoon Warlord"
+   ]
+  },
+  {
+   "f": "smokeBomb",
+   "first": 24,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 24,
+   "cards": 4,
+   "where": "mv",
+   "by": [
+    "Smokescreen Raccoon",
+    "Skunk Gasser"
+   ]
+  },
+  {
+   "f": "twinShot",
+   "first": 24,
+   "light": false,
+   "after": 0,
+   "last": 24,
+   "hole": 0,
+   "cards": 2,
+   "where": "mv",
+   "by": [
+    "Owl Fletcher",
+    "Quill-flinger Porcupine"
+   ]
+  },
+  {
+   "f": "blast",
+   "first": 25,
+   "light": false,
+   "after": 6,
+   "last": 45,
+   "hole": 7,
+   "cards": 13,
+   "where": "msr",
+   "by": [
+    "Electric Eel"
+   ]
+  },
+  {
+   "f": "devour",
+   "first": 25,
+   "light": false,
+   "after": 0,
+   "last": 25,
+   "hole": 0,
+   "cards": 2,
+   "where": "msr",
+   "by": [
+    "Bloodscent Shark",
+    "Sling-jaw Goblin Shark"
+   ]
+  },
+  {
+   "f": "momentum",
+   "first": 25,
+   "light": false,
+   "after": 1,
+   "last": 44,
+   "hole": 18,
+   "cards": 3,
+   "where": "msr",
+   "by": [
+    "Great Barracuda",
+    "Coral Reef Shark"
+   ]
+  },
+  {
+   "f": "barter",
+   "first": 26,
+   "light": false,
+   "after": 1,
+   "last": 48,
+   "hole": 21,
+   "cards": 4,
+   "where": "mcq",
+   "by": [
+    "Tithe Collector",
+    "Magpie Collector"
+   ]
+  },
+  {
+   "f": "mining",
+   "first": 26,
+   "light": false,
+   "after": 1,
+   "last": 41,
+   "hole": 14,
+   "cards": 3,
+   "where": "mcq",
+   "by": [
+    "Honey Badger",
+    "Quarry Troll"
+   ]
+  },
+  {
+   "f": "prospecting",
+   "first": 26,
+   "light": false,
+   "after": 1,
+   "last": 48,
+   "hole": 21,
+   "cards": 4,
+   "where": "mcq",
+   "by": [
+    "Gravel Mole",
+    "Prospector Mole"
+   ]
+  },
+  {
+   "f": "quarrying",
+   "first": 26,
+   "light": false,
+   "after": 1,
+   "last": 45,
+   "hole": 18,
+   "cards": 3,
+   "where": "mcq",
+   "by": [
+    "Badger Stonemason",
+    "Marmot Stonecutter"
+   ]
+  },
+  {
+   "f": "bludgeon",
+   "first": 27,
+   "light": false,
+   "after": 2,
+   "last": 40,
+   "hole": 7,
+   "cards": 4,
+   "where": "mbs",
+   "by": [
+    "Bighorn Sheep",
+    "Armored Mastiff"
+   ]
+  },
+  {
+   "f": "embolden",
+   "first": 27,
+   "light": false,
+   "after": 4,
+   "last": 47,
+   "hole": 12,
+   "cards": 6,
+   "where": "mbs",
+   "by": [
+    "Golden Pheasant",
+    "Ür-Elk"
+   ]
+  },
+  {
+   "f": "grant",
+   "first": 27,
+   "light": false,
+   "after": 3,
+   "last": 42,
+   "hole": 10,
+   "cards": 4,
+   "where": "mbs",
+   "by": [
+    "Cape Buffalo Bulwark"
+   ]
+  },
+  {
+   "f": "haste",
+   "first": 27,
+   "light": false,
+   "after": 1,
+   "last": 32,
+   "hole": 4,
+   "cards": 3,
+   "where": "mbs",
+   "by": [
+    "Squire's Mount",
+    "Goose Sentry"
+   ]
+  },
+  {
+   "f": "puncture",
+   "first": 27,
+   "light": false,
+   "after": 5,
+   "last": 47,
+   "hole": 4,
+   "cards": 9,
+   "where": "mbs",
+   "by": [
+    "Woodpecker Sapper",
+    "Trebuchet Crew",
+    "Beetle Battering-Ram"
+   ]
+  },
+  {
+   "f": "enfeeble",
+   "first": 28,
+   "light": false,
+   "after": 3,
+   "last": 46,
+   "hole": 9,
+   "cards": 6,
+   "where": "mpc",
+   "by": [
+    "Nightshade Moth",
+    "Apollo Butterfly"
+   ]
+  },
+  {
+   "f": "masonry",
+   "first": 28,
+   "light": false,
+   "after": 2,
+   "last": 47,
+   "hole": 17,
+   "cards": 4,
+   "where": "mpc",
+   "by": [
+    "Cliff Swallow",
+    "Mud Dauber"
+   ]
+  },
+  {
+   "f": "mountainClimber",
+   "first": 28,
+   "light": true,
+   "after": 5,
+   "last": 47,
+   "hole": 9,
+   "cards": 19,
+   "where": "mpc",
+   "by": [
+    "Mountain Goat",
+    "Himalayan Jumping Spider",
+    "Fumarole Ibex"
+   ]
+  },
+  {
+   "f": "injured",
+   "first": 29,
+   "light": false,
+   "after": 2,
+   "last": 45,
+   "hole": 13,
+   "cards": 5,
+   "where": "mdv",
+   "by": [
+    "Wolverine",
+    "Ember Jackal"
+   ]
+  },
+  {
+   "f": "wither",
+   "first": 29,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 19,
+   "cards": 4,
+   "where": "mdv",
+   "by": [
+    "Moonlit Assassin Bug",
+    "Tarantula Hawk"
+   ]
+  },
+  {
+   "f": "corrode",
+   "first": 30,
+   "light": false,
+   "after": 2,
+   "last": 40,
+   "hole": 8,
+   "cards": 5,
+   "where": "mtr",
+   "by": [
+    "Wild Boar",
+    "Grindstone Boar"
+   ]
+  },
+  {
+   "f": "scavenge",
+   "first": 30,
+   "light": false,
+   "after": 2,
+   "last": 46,
+   "hole": 14,
+   "cards": 4,
+   "where": "mtr",
+   "by": [
+    "Carrion Crow",
+    "Flagellant Vulture"
+   ]
+  },
+  {
+   "f": "carrion",
+   "first": 31,
+   "light": false,
+   "after": 2,
+   "last": 49,
+   "hole": 14,
+   "cards": 7,
+   "where": "mbc",
+   "by": [
+    "Barn Owl",
+    "Night Watchman",
+    "Lammergeier"
+   ]
+  },
+  {
+   "f": "excavate",
+   "first": 31,
+   "light": false,
+   "after": 2,
+   "last": 42,
+   "hole": 9,
+   "cards": 5,
+   "where": "mbc",
+   "by": [
+    "Pangolin Roller",
+    "Badger Trench Digger"
+   ]
+  },
+  {
+   "f": "bulwark",
+   "first": 32,
+   "light": false,
+   "after": 0,
+   "last": 32,
+   "hole": 0,
+   "cards": 2,
+   "where": "mrf",
+   "by": [
+    "Moat Snapper",
+    "Turtle Bastion"
+   ]
+  },
+  {
+   "f": "counterattack",
+   "first": 32,
+   "light": false,
+   "after": 0,
+   "last": 32,
+   "hole": 0,
+   "cards": 2,
+   "where": "mrf",
+   "by": [
+    "Moat Snapper",
+    "Hedgehog"
+   ]
+  },
+  {
+   "f": "fortify",
+   "first": 32,
+   "light": false,
+   "after": 0,
+   "last": 32,
+   "hole": 0,
+   "cards": 2,
+   "where": "mrf",
+   "by": [
+    "Great Gate",
+    "Shieldbearer Hound"
+   ]
+  },
+  {
+   "f": "sharpen",
+   "first": 32,
+   "light": false,
+   "after": 0,
+   "last": 32,
+   "hole": 0,
+   "cards": 2,
+   "where": "mrf",
+   "by": [
+    "Giant Centipede",
+    "Kamchatka Bear"
+   ]
+  },
+  {
+   "f": "mimic",
+   "first": 33,
+   "light": false,
+   "after": 1,
+   "last": 34,
+   "hole": 0,
+   "cards": 4,
+   "where": "mkf",
+   "by": [
+    "Common Cuttlefish",
+    "Glass Octopus"
+   ]
+  },
+  {
+   "f": "gorge",
+   "first": 34,
+   "light": false,
+   "after": 1,
+   "last": 47,
+   "hole": 12,
+   "cards": 4,
+   "where": "mdd",
+   "by": [
+    "Lowland Tapir",
+    "Boar Rampager"
+   ]
+  },
+  {
+   "f": "web",
+   "first": 34,
+   "light": false,
+   "after": 1,
+   "last": 49,
+   "hole": 14,
+   "cards": 3,
+   "where": "mdd",
+   "by": [
+    "Trapdoor Spider",
+    "Webspire Sentinel"
+   ]
+  },
+  {
+   "f": "blind",
+   "first": 35,
+   "light": false,
+   "after": 1,
+   "last": 38,
+   "hole": 2,
+   "cards": 3,
+   "where": "msf",
+   "by": [
+    "Margay",
+    "Cave Swiftlet"
+   ]
+  },
+  {
+   "f": "chained",
+   "first": 35,
+   "light": false,
+   "after": 0,
+   "last": 35,
+   "hole": 0,
+   "cards": 1,
+   "where": "msf",
+   "by": [
+    "Chained Binturong"
+   ]
+  },
+  {
+   "f": "relict",
+   "first": 35,
+   "light": false,
+   "after": 0,
+   "last": 35,
+   "hole": 0,
+   "cards": 1,
+   "where": "msf",
+   "by": [
+    "Aye-aye Prowler"
+   ]
+  },
+  {
+   "f": "tiny",
+   "first": 35,
+   "light": false,
+   "after": 0,
+   "last": 35,
+   "hole": 0,
+   "cards": 2,
+   "where": "msf",
+   "by": [
+    "Paper Wasp",
+    "Mayfly Dancer"
+   ]
+  },
+  {
+   "f": "dynamite",
+   "first": 36,
+   "light": false,
+   "after": 3,
+   "last": 47,
+   "hole": 5,
+   "cards": 7,
+   "where": "mbk",
+   "by": [
+    "Marsh Gas Toad",
+    "Packrat",
+    "Mouse Sapper"
+   ]
+  },
+  {
+   "f": "forgeWeapon",
+   "first": 36,
+   "light": false,
+   "after": 1,
+   "last": 39,
+   "hole": 2,
+   "cards": 4,
+   "where": "mbk",
+   "by": [
+    "Anvilwhisker Otter",
+    "Woodpecker Finch"
+   ]
+  },
+  {
+   "f": "salvage",
+   "first": 36,
+   "light": false,
+   "after": 1,
+   "last": 39,
+   "hole": 2,
+   "cards": 4,
+   "where": "mbk",
+   "by": [
+    "Anvilwhisker Otter",
+    "Woodpecker Finch"
+   ]
+  },
+  {
+   "f": "brittle",
+   "first": 37,
+   "light": false,
+   "after": 4,
+   "last": 46,
+   "hole": 5,
+   "cards": 9,
+   "where": "mfj",
+   "by": [
+    "Ice Worm",
+    "Glacier Wolf Pack",
+    "Glasswing Moth"
+   ]
+  },
+  {
+   "f": "addWait",
+   "first": 38,
+   "light": false,
+   "after": 1,
+   "last": 44,
+   "hole": 5,
+   "cards": 2,
+   "where": "m21",
+   "by": [
+    "Yak"
+   ]
+  },
+  {
+   "f": "dogfighter",
+   "first": 38,
+   "light": false,
+   "after": 1,
+   "last": 46,
+   "hole": 7,
+   "cards": 4,
+   "where": "m21",
+   "by": [
+    "Alpine Swift",
+    "Great Skua",
+    "Hawk Arrowkeeper"
+   ]
+  },
+  {
+   "f": "endurance",
+   "first": 38,
+   "light": false,
+   "after": 0,
+   "last": 38,
+   "hole": 0,
+   "cards": 2,
+   "where": "m21",
+   "by": [
+    "Bar-headed Goose",
+    "Mountain Goat Climber"
+   ]
+  },
+  {
+   "f": "harden",
+   "first": 39,
+   "light": false,
+   "after": 2,
+   "last": 45,
+   "hole": 4,
+   "cards": 4,
+   "where": "m3",
+   "by": [
+    "Pumice Beetle",
+    "Land Iguana"
+   ]
+  },
+  {
+   "f": "immolation",
+   "first": 39,
+   "light": false,
+   "after": 1,
+   "last": 45,
+   "hole": 5,
+   "cards": 3,
+   "where": "m3",
+   "by": [
+    "Ember Firefly",
+    "Lava Lizard"
+   ]
+  },
+  {
+   "f": "pulverise",
+   "first": 39,
+   "light": false,
+   "after": 1,
+   "last": 40,
+   "hole": 0,
+   "cards": 4,
+   "where": "m3",
+   "by": [
+    "Cave Bear",
+    "Cape Buffalo"
+   ]
+  },
+  {
+   "f": "earthquake",
+   "first": 40,
+   "light": false,
+   "after": 0,
+   "last": 40,
+   "hole": 0,
+   "cards": 0,
+   "where": "mx (side)",
+   "by": [
+    "Thunder Lizard"
+   ]
+  },
+  {
+   "f": "huge",
+   "first": 40,
+   "light": false,
+   "after": 0,
+   "last": 40,
+   "hole": 0,
+   "cards": 2,
+   "where": "m11",
+   "by": [
+    "Glacial Ape-King",
+    "Rimeheart Mammoth"
+   ]
+  },
+  {
+   "f": "refining",
+   "first": 40,
+   "light": false,
+   "after": 0,
+   "last": 40,
+   "hole": 0,
+   "cards": 2,
+   "where": "m11",
+   "by": [
+    "Fire-chaser Beetle",
+    "Carrion Beetle"
+   ]
+  },
+  {
+   "f": "stun",
+   "first": 40,
+   "light": false,
+   "after": 0,
+   "last": 40,
+   "hole": 0,
+   "cards": 2,
+   "where": "m11",
+   "by": [
+    "Andean Condor",
+    "Gaur"
+   ]
+  },
+  {
+   "f": "pitchfork",
+   "first": 41,
+   "light": false,
+   "after": 1,
+   "last": 48,
+   "hole": 6,
+   "cards": 2,
+   "where": "m23",
+   "by": [
+    "Village Miller"
+   ]
+  },
+  {
+   "f": "armourer",
+   "first": 42,
+   "light": false,
+   "after": 0,
+   "last": 42,
+   "hole": 0,
+   "cards": 1,
+   "where": "m24",
+   "by": [
+    "Caddisfly Casemaker"
+   ]
+  },
+  {
+   "f": "hoard",
+   "first": 42,
+   "light": false,
+   "after": 1,
+   "last": 48,
+   "hole": 5,
+   "cards": 3,
+   "where": "m24",
+   "by": [
+    "Iron Badger",
+    "Coin Teal"
+   ]
+  },
+  {
+   "f": "stem",
+   "first": 42,
+   "light": false,
+   "after": 0,
+   "last": 42,
+   "hole": 0,
+   "cards": 1,
+   "where": "m24",
+   "by": [
+    "Duckling Squadron"
+   ]
+  },
+  {
+   "f": "bola",
+   "first": 43,
+   "light": false,
+   "after": 0,
+   "last": 43,
+   "hole": 0,
+   "cards": 1,
+   "where": "m6",
+   "by": [
+    "Yeti Tracker"
+   ]
+  },
+  {
+   "f": "packHowl",
+   "first": 43,
+   "light": false,
+   "after": 0,
+   "last": 43,
+   "hole": 0,
+   "cards": 1,
+   "where": "m6",
+   "by": [
+    "Frostmoon Howler"
+   ]
+  },
+  {
+   "f": "scurry",
+   "first": 43,
+   "light": false,
+   "after": 0,
+   "last": 43,
+   "hole": 0,
+   "cards": 1,
+   "where": "m6",
+   "by": [
+    "Trickster Fox"
+   ]
+  },
+  {
+   "f": "heat",
+   "first": 45,
+   "light": true,
+   "after": 0,
+   "last": 45,
+   "hole": 0,
+   "cards": 1,
+   "where": "m22",
+   "by": [
+    "Cinder Stoker"
+   ]
+  },
+  {
+   "f": "backstab",
+   "first": 46,
+   "light": false,
+   "after": 0,
+   "last": 46,
+   "hole": 0,
+   "cards": 1,
+   "where": "m10",
+   "by": [
+    "Great Horned Owl"
+   ]
+  },
+  {
+   "f": "decay",
+   "first": 46,
+   "light": false,
+   "after": 0,
+   "last": 46,
+   "hole": 0,
+   "cards": 1,
+   "where": "m10",
+   "by": [
+    "Dung Beetle"
+   ]
+  },
+  {
+   "f": "fletcher",
+   "first": 46,
+   "light": false,
+   "after": 0,
+   "last": 46,
+   "hole": 0,
+   "cards": 1,
+   "where": "m10",
+   "by": [
+    "Eagle-Owl"
+   ]
+  },
+  {
+   "f": "rainmaker",
+   "first": 47,
+   "light": false,
+   "after": 0,
+   "last": 47,
+   "hole": 0,
+   "cards": 1,
+   "where": "mbb",
+   "by": [
+    "Rainmaker Frog"
+   ]
+  },
+  {
+   "f": "coffee",
+   "first": 48,
+   "light": false,
+   "after": 0,
+   "last": 48,
+   "hole": 0,
+   "cards": 1,
+   "where": "mcm",
+   "by": [
+    "Buzzed Chipmunk"
+   ]
+  },
+  {
+   "f": "usurper",
+   "first": 48,
+   "light": false,
+   "after": 0,
+   "last": 48,
+   "hole": 0,
+   "cards": 1,
+   "where": "mcm",
+   "by": [
+    "Crown Pretender"
+   ]
+  },
+  {
+   "f": "assault",
+   "first": 49,
+   "light": false,
+   "after": 0,
+   "last": 49,
+   "hole": 0,
+   "cards": 1,
+   "where": "mo",
+   "by": [
+    "Praying Mantis Striker"
+   ]
+  },
+  {
+   "f": "thanatosis",
+   "first": 49,
+   "light": false,
+   "after": 0,
+   "last": 49,
+   "hole": 0,
+   "cards": 1,
+   "where": "mo",
+   "by": [
+    "Grass Snake"
+   ]
+  }
+ ],
+ "planCheck": [
+  {
+   "k": "delivery",
+   "plan": 4,
+   "cards": 2,
+   "light": false,
+   "where": "mb",
+   "by": [
+    "Driftwood Crab"
+   ]
+  },
+  {
+   "k": "arrow",
+   "plan": 5,
+   "cards": 4,
+   "light": false,
+   "where": "mp",
+   "by": [
+    "Beaver",
+    "Lodge Engineer"
+   ]
+  },
+  {
+   "k": "shield",
+   "plan": 12,
+   "cards": 8,
+   "light": false,
+   "where": "mu",
+   "by": [
+    "Cicada"
+   ]
+  },
+  {
+   "k": "poisonBarbs",
+   "plan": 14,
+   "cards": 8,
+   "light": false,
+   "where": "mg (side)",
+   "by": [
+    "Pincushion Urchin"
+   ]
+  },
+  {
+   "k": "spawner",
+   "plan": 15,
+   "cards": 11,
+   "light": false,
+   "where": "mtg",
+   "by": [
+    "Grey Squirrel"
+   ]
+  },
+  {
+   "k": "fireArrow",
+   "plan": 20,
+   "cards": 10,
+   "light": false,
+   "where": "",
+   "by": []
+  },
+  {
+   "k": "regen",
+   "plan": 23,
+   "cards": 0,
+   "light": false,
+   "where": "m1",
+   "by": [
+    "Earthworm"
+   ]
+  },
+  {
+   "k": "inherentDarkness",
+   "plan": 35,
+   "cards": 21,
+   "light": false,
+   "where": "mjd (side)",
+   "by": [
+    "Fruit-bat Familiar"
+   ]
+  },
+  {
+   "k": "blast",
+   "plan": 38,
+   "cards": 25,
+   "light": false,
+   "where": "msr",
+   "by": [
+    "Electric Eel"
+   ]
+  },
+  {
+   "k": "electricity",
+   "plan": 44,
+   "cards": 21,
+   "light": false,
+   "where": "mn (side)",
+   "by": [
+    "Static Bat"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "f": "misty",
+   "first": 0,
+   "after": 0
+  },
+  {
+   "f": "rain",
+   "first": 0,
+   "after": 10
+  },
+  {
+   "f": "timberFair",
+   "first": 0,
+   "after": 2
+  },
+  {
+   "f": "midsummer",
+   "first": 1,
+   "after": 8
+  },
+  {
+   "f": "restless",
+   "first": 1,
+   "after": 0
+  },
+  {
+   "f": "fog",
+   "first": 2,
+   "after": 14
+  },
+  {
+   "f": "tide",
+   "first": 2,
+   "after": 6
+  },
+  {
+   "f": "tideSpout",
+   "first": 2,
+   "after": 0
+  },
+  {
+   "f": "cloudy",
+   "first": 3,
+   "after": 0
+  },
+  {
+   "f": "thunderstorm",
+   "first": 3,
+   "after": 7
+  },
+  {
+   "f": "stillWater",
+   "first": 4,
+   "after": 0
+  },
+  {
+   "f": "landslide15",
+   "first": 5,
+   "after": 0
+  },
+  {
+   "f": "windy",
+   "first": 5,
+   "after": 13
+  },
+  {
+   "f": "cypressKnees",
+   "first": 6,
+   "after": 0
+  },
+  {
+   "f": "gatorChannels",
+   "first": 6,
+   "after": 0
+  },
+  {
+   "f": "eyesInWater",
+   "first": 7,
+   "after": 0
+  },
+  {
+   "f": "swampFever",
+   "first": 7,
+   "after": 0
+  },
+  {
+   "f": "tangledRoots",
+   "first": 7,
+   "after": 4
+  },
+  {
+   "f": "funkySpores",
+   "first": 8,
+   "after": 0
+  },
+  {
+   "f": "longNight",
+   "first": 8,
+   "after": 3
+  },
+  {
+   "f": "sporeCloud",
+   "first": 8,
+   "after": 0
+  },
+  {
+   "f": "dark",
+   "first": 9,
+   "after": 2
+  },
+  {
+   "f": "echoes",
+   "first": 9,
+   "after": 0
+  },
+  {
+   "f": "stalactites",
+   "first": 9,
+   "after": 0
+  },
+  {
+   "f": "bishopPath",
+   "first": 10,
+   "after": 0
+  },
+  {
+   "f": "graspingBriars",
+   "first": 10,
+   "after": 0
+  },
+  {
+   "f": "rookRow",
+   "first": 10,
+   "after": 0
+  },
+  {
+   "f": "seasons",
+   "first": 11,
+   "after": 0
+  },
+  {
+   "f": "timberfall",
+   "first": 12,
+   "after": 0
+  },
+  {
+   "f": "mangroveRoots",
+   "first": 13,
+   "after": 0
+  },
+  {
+   "f": "mudFlats",
+   "first": 13,
+   "after": 0
+  },
+  {
+   "f": "slippery",
+   "first": 14,
+   "after": 5
+  },
+  {
+   "f": "awash",
+   "first": 15,
+   "after": 0
+  },
+  {
+   "f": "tallGrass",
+   "first": 16,
+   "after": 1
+  },
+  {
+   "f": "heatwave",
+   "first": 17,
+   "after": 6
+  },
+  {
+   "f": "wildfire",
+   "first": 17,
+   "after": 0
+  },
+  {
+   "f": "highBranches",
+   "first": 18,
+   "after": 0
+  },
+  {
+   "f": "lianas",
+   "first": 18,
+   "after": 0
+  },
+  {
+   "f": "undergrowth",
+   "first": 18,
+   "after": 0
+  },
+  {
+   "f": "glassStorm",
+   "first": 19,
+   "after": 0
+  },
+  {
+   "f": "quicksand",
+   "first": 19,
+   "after": 2
+  },
+  {
+   "f": "sandstorm",
+   "first": 19,
+   "after": 1
+  },
+  {
+   "f": "desertChill",
+   "first": 20,
+   "after": 0
+  },
+  {
+   "f": "heatwave2",
+   "first": 20,
+   "after": 0
+  },
+  {
+   "f": "mirage",
+   "first": 20,
+   "after": 1
+  },
+  {
+   "f": "consternation",
+   "first": 21,
+   "after": 0
+  },
+  {
+   "f": "frozen",
+   "first": 21,
+   "after": 6
+  },
+  {
+   "f": "hail",
+   "first": 22,
+   "after": 1
+  },
+  {
+   "f": "seaSurge",
+   "first": 23,
+   "after": 0
+  },
+  {
+   "f": "gale",
+   "first": 24,
+   "after": 1
+  },
+  {
+   "f": "prairieGrass",
+   "first": 24,
+   "after": 0
+  },
+  {
+   "f": "oceanSwell",
+   "first": 25,
+   "after": 0
+  },
+  {
+   "f": "landslide",
+   "first": 26,
+   "after": 1
+  },
+  {
+   "f": "wolfHowl",
+   "first": 27,
+   "after": 0
+  },
+  {
+   "f": "tunnelWind",
+   "first": 28,
+   "after": 1
+  },
+  {
+   "f": "monsoon",
+   "first": 29,
+   "after": 0
+  },
+  {
+   "f": "geyser",
+   "first": 30,
+   "after": 1
+  },
+  {
+   "f": "sulphurFumes",
+   "first": 30,
+   "after": 2
+  },
+  {
+   "f": "tremors",
+   "first": 31,
+   "after": 0
+  },
+  {
+   "f": "owlCalls",
+   "first": 32,
+   "after": 1
+  },
+  {
+   "f": "crushingDepths",
+   "first": 33,
+   "after": 0
+  },
+  {
+   "f": "twilight",
+   "first": 33,
+   "after": 0
+  },
+  {
+   "f": "canopy",
+   "first": 34,
+   "after": 0
+  },
+  {
+   "f": "jungleDusk",
+   "first": 35,
+   "after": 0
+  },
+  {
+   "f": "stranglerFig",
+   "first": 35,
+   "after": 0
+  },
+  {
+   "f": "ashy",
+   "first": 36,
+   "after": 1
+  },
+  {
+   "f": "lavaSpout",
+   "first": 36,
+   "after": 0
+  },
+  {
+   "f": "thinIce",
+   "first": 37,
+   "after": 0
+  },
+  {
+   "f": "quietContemplation",
+   "first": 38,
+   "after": 0
+  },
+  {
+   "f": "volcano",
+   "first": 39,
+   "after": 0
+  },
+  {
+   "f": "ashRain",
+   "first": 40,
+   "after": 0
+  },
+  {
+   "f": "freezing",
+   "first": 44,
+   "after": 0
+  }
+ ],
+ "places": [
+  {
+   "n": 0,
+   "kind": "place",
+   "name": "Camp",
+   "note": ""
+  },
+  {
+   "n": 1,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "kind": "shop",
+   "name": "Traveller’s Cart",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "kind": "place",
+   "name": "Notices",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "kind": "place",
+   "name": "A note in your pack",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "kind": "place",
+   "name": "Nest",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "kind": "place",
+   "name": "Codex",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "kind": "shop",
+   "name": "Ember Peddler",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "kind": "place",
+   "name": "Quest Board",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "kind": "side map",
+   "name": "Smugglers' Grotto",
+   "note": "side map of Pebble Beach"
+  },
+  {
+   "n": 8,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "kind": "place",
+   "name": "Skill Codex",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "kind": "side map",
+   "name": "The Mycelium Deep",
+   "note": "side map of The Morel Hollow"
+  },
+  {
+   "n": 10,
+   "kind": "dungeon",
+   "name": "Murgle Mayhem",
+   "note": "endless dungeon"
+  },
+  {
+   "n": 10,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "kind": "place",
+   "name": "Map Codex",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "kind": "place",
+   "name": "The Arena",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "kind": "place",
+   "name": "The Forge",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "kind": "place",
+   "name": "The traveller's kit",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "kind": "shop",
+   "name": "Gilded Caravan",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "kind": "place",
+   "name": "Wanderer’s Camp",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "kind": "place",
+   "name": "The Tavern",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 15,
+   "kind": "side map",
+   "name": "The Sunken Grove",
+   "note": "side map of Gatorback Swamp"
+  },
+  {
+   "n": 15,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "kind": "dungeon",
+   "name": "Group dungeon",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "kind": "place",
+   "name": "Gauntlet Gate",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 17,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 18,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 19,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 20,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 20,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "kind": "raid",
+   "name": "Raid Banner",
+   "note": "on The Deep Dark (opens Map 21; listed 13)"
+  },
+  {
+   "n": 21,
+   "kind": "place",
+   "name": "Stomping Grounds",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "kind": "place",
+   "name": "Test Lab",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "kind": "shop",
+   "name": "Frost Peddler",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "kind": "side map",
+   "name": "The Glimmer Depths",
+   "note": "side map of Caves & Alcoves"
+  },
+  {
+   "n": 21,
+   "kind": "side map",
+   "name": "The Deep Dark",
+   "note": "side map of Caves & Alcoves"
+  },
+  {
+   "n": 21,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": "The Glimmer Depths"
+  },
+  {
+   "n": 22,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 23,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 24,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 25,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 26,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 27,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 28,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 29,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 30,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 31,
+   "kind": "place",
+   "name": "Flea Market",
+   "note": ""
+  },
+  {
+   "n": 31,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 32,
+   "kind": "shop",
+   "name": "Mossback Trader",
+   "note": ""
+  },
+  {
+   "n": 32,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 33,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 34,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 35,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 36,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 37,
+   "kind": "puzzle",
+   "name": "Paths",
+   "note": ""
+  },
+  {
+   "n": 38,
+   "kind": "puzzle",
+   "name": "Next round",
+   "note": ""
+  },
+  {
+   "n": 39,
+   "kind": "puzzle",
+   "name": "Who goes there?",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "kind": "side map",
+   "name": "Volcano Lair",
+   "note": "side map of The Sundered Peak"
+  },
+  {
+   "n": 40,
+   "kind": "raid",
+   "name": "Raid boss on the road",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "kind": "chest",
+   "name": "2 chest fights",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "kind": "puzzle",
+   "name": "Drill",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "kind": "puzzle",
+   "name": "Look closer",
+   "note": ""
+  },
+  {
+   "n": 41,
+   "kind": "shop",
+   "name": "Sutler’s Wagon",
+   "note": ""
+  },
+  {
+   "n": 43,
+   "kind": "side map",
+   "name": "The Ice Floes",
+   "note": "side map of Wolfsbane Tundra"
+  },
+  {
+   "n": 46,
+   "kind": "dungeon",
+   "name": "The Undercroft",
+   "note": "endless dungeon"
+  },
+  {
+   "n": 46,
+   "kind": "raid",
+   "name": "Raid boss on the road",
+   "note": ""
+  },
+  {
+   "n": 46,
+   "kind": "chest",
+   "name": "1 chest fight",
+   "note": ""
+  }
+ ],
+ "puzzles": [
+  {
+   "was": "1",
+   "id": "mf",
+   "map": "Thistlewood",
+   "n": 1,
+   "side": false,
+   "kind": "look",
+   "moment": "three critters in the hedgerow (big, bright, a tip shows the first)",
+   "reward": "Leaves; card idea 1",
+   "rewardId": null,
+   "early": []
+  },
+  {
+   "was": "3",
+   "id": "mb",
+   "map": "Pebble Beach",
+   "n": 2,
+   "side": false,
+   "kind": "paths",
+   "moment": "turn the rock-pool channels until the tide reaches the pools",
+   "reward": "Minnow Skitter",
+   "rewardId": "minnow-skitter",
+   "early": []
+  },
+  {
+   "was": "2",
+   "id": "mq",
+   "map": "Clovermead",
+   "n": 3,
+   "side": false,
+   "kind": "who",
+   "moment": "a beak in the clover, then a hiss: who is it?",
+   "reward": "Abbey Goose",
+   "rewardId": "abbey-goose",
+   "early": []
+  },
+  {
+   "was": "4",
+   "id": "mp",
+   "map": "Lilypad Reach",
+   "n": 4,
+   "side": false,
+   "kind": "next",
+   "moment": "lightning hits one Wet unit: tap every unit it runs on to",
+   "reward": "Puddle Hopper",
+   "rewardId": "puddle-hopper",
+   "early": []
+  },
+  {
+   "was": "5",
+   "id": "mc",
+   "map": "Gannet Cliffs",
+   "n": 5,
+   "side": false,
+   "kind": "look",
+   "moment": "three eggs on the cliff ledges, the day the Nest opens",
+   "reward": "Pigeon Peon",
+   "rewardId": "pigeon-peon",
+   "early": []
+  },
+  {
+   "was": "6",
+   "id": "mw",
+   "map": "Gatorback Swamp",
+   "n": 6,
+   "side": false,
+   "kind": "drill",
+   "moment": "a set swamp deck against an ambush across Gator Channels",
+   "reward": "Adder Ambusher",
+   "rewardId": "adder-ambusher",
+   "early": []
+  },
+  {
+   "was": "7",
+   "id": "m8",
+   "map": "Sable Swampmire",
+   "n": 7,
+   "side": false,
+   "kind": "look",
+   "moment": "three fireflies in the cypress at night; the cold green light is not one of them",
+   "reward": "Firefly",
+   "rewardId": "willow-o-wisp",
+   "early": []
+  },
+  {
+   "was": "8",
+   "id": "mu",
+   "map": "The Morel Hollow",
+   "n": 8,
+   "side": false,
+   "kind": "who",
+   "moment": "four black jaws under the mushrooms: who is it?",
+   "reward": "Bloodworm",
+   "rewardId": "bloodworm",
+   "early": []
+  },
+  {
+   "was": "9",
+   "id": "m4",
+   "map": "Caves & Alcoves",
+   "n": 9,
+   "side": false,
+   "kind": "paths",
+   "moment": "turn the crystals until the lantern beam reaches the alcove",
+   "reward": "Lantern Spark Fly",
+   "rewardId": "lantern-spark-fly",
+   "early": []
+  },
+  {
+   "was": "10",
+   "id": "mh",
+   "map": "Briar Garden",
+   "n": 10,
+   "side": false,
+   "kind": "drill",
+   "moment": "win through Grasping Briars with a deck that hides",
+   "reward": "Smuggler Slingrat",
+   "rewardId": "smuggler-slingrat",
+   "early": []
+  },
+  {
+   "was": "11",
+   "id": "mtg",
+   "map": "Windfall Orchard",
+   "n": 11,
+   "side": false,
+   "kind": "next",
+   "moment": "two swings and an arrow from one hedgehog: how much lands on the bramble?",
+   "reward": "Gatling Hog",
+   "rewardId": "gatling-hog",
+   "early": []
+  },
+  {
+   "was": "12",
+   "id": "mr",
+   "map": "Redwood Giants",
+   "n": 12,
+   "side": false,
+   "kind": "look",
+   "moment": "four small things under ferns as wide as castles",
+   "reward": "Pill Bug",
+   "rewardId": "pill-bug",
+   "early": []
+  },
+  {
+   "was": "13",
+   "id": "mk",
+   "map": "Mangrove Shallows",
+   "n": 13,
+   "side": false,
+   "kind": "who",
+   "moment": "one of the reeds is not a reed",
+   "reward": "Reed-dart Bittern",
+   "rewardId": "reed-dart-bittern",
+   "early": []
+  },
+  {
+   "was": "14",
+   "id": "m2",
+   "map": "The Sea Grotto",
+   "n": 14,
+   "side": false,
+   "kind": "paths",
+   "moment": "open the flooded grotto so the pufferfish can swim out",
+   "reward": "Pufferfish Bulwark",
+   "rewardId": "pufferfish-bulwark",
+   "early": []
+  },
+  {
+   "was": "15",
+   "id": "m7",
+   "map": "Coral Current",
+   "n": 15,
+   "side": false,
+   "kind": "drill",
+   "moment": "the boss map: hold the line while the sea is Awash",
+   "reward": "Colossal Squid",
+   "rewardId": "colossal-squid",
+   "early": []
+  },
+  {
+   "was": "16",
+   "id": "ml",
+   "map": "The Long Grass",
+   "n": 16,
+   "side": false,
+   "kind": "next",
+   "moment": "Thorns meets Thorns: who has more Health after the boar swings?",
+   "reward": "Quill-Thorn Boar",
+   "rewardId": "quill-thorn-boar",
+   "early": []
+  },
+  {
+   "was": "17",
+   "id": "m5",
+   "map": "Savanna Reaches",
+   "n": 17,
+   "side": false,
+   "kind": "who",
+   "moment": "something bounces straight up out of the grass: who is it?",
+   "reward": "Springbok Pronker",
+   "rewardId": "springbok-pronker",
+   "early": []
+  },
+  {
+   "was": "18",
+   "id": "my",
+   "map": "The Canopy",
+   "n": 18,
+   "side": false,
+   "kind": "look",
+   "moment": "four things the Guild stashed in the high branches",
+   "reward": "Raccoon Burglar",
+   "rewardId": "raccoon-burglar",
+   "early": []
+  },
+  {
+   "was": "19",
+   "id": "md",
+   "map": "The Singing Dunes",
+   "n": 19,
+   "side": false,
+   "kind": "paths",
+   "moment": "dig the buried channels so the dune can sing",
+   "reward": "Barking Gecko Elder",
+   "rewardId": "barking-gecko-elder",
+   "early": []
+  },
+  {
+   "was": "20",
+   "id": "mpd",
+   "map": "The Pale Desert",
+   "n": 20,
+   "side": false,
+   "kind": "drill",
+   "moment": "the band finale: win while the Mirage puts an Illusion beside your units",
+   "reward": "Shimmerwing Stag",
+   "rewardId": "shimmerwing-stag",
+   "early": []
+  },
+  {
+   "was": "20",
+   "id": "mpd",
+   "map": "The Pale Desert",
+   "n": 20,
+   "side": false,
+   "kind": "look",
+   "moment": "five bones in the white sand; two of the glints are mirages",
+   "reward": "Rabid Jackal",
+   "rewardId": "rabid-jackal",
+   "early": []
+  },
+  {
+   "was": "21",
+   "id": "mt",
+   "map": "The Pinewood Taiga",
+   "n": 21,
+   "side": false,
+   "kind": "next",
+   "moment": "a lynx waits in Ambush as the wolf pack comes in: which wolf still stands?",
+   "reward": "Lynx",
+   "rewardId": "bramblewood-lynx",
+   "early": []
+  },
+  {
+   "was": "9 side",
+   "id": "mn",
+   "map": "The Glimmer Depths",
+   "n": 21,
+   "side": true,
+   "kind": "look",
+   "moment": "four shiny things; a magpie wants them too",
+   "reward": "Golden Magpie",
+   "rewardId": "golden-magpie",
+   "early": []
+  },
+  {
+   "was": "22",
+   "id": "mfs",
+   "map": "Frostbitten Shore",
+   "n": 22,
+   "side": false,
+   "kind": "look",
+   "moment": "four things frozen in the drifting floes",
+   "reward": "Steppe Saiga",
+   "rewardId": "saiga",
+   "early": []
+  },
+  {
+   "was": "23",
+   "id": "mtp",
+   "map": "The Tide Pools",
+   "n": 23,
+   "side": false,
+   "kind": "paths",
+   "moment": "link the pools before the cove tide turns",
+   "reward": "Polypodium",
+   "rewardId": "polypodium-hydriforme",
+   "early": []
+  },
+  {
+   "was": "24",
+   "id": "mv",
+   "map": "The Scout Camp",
+   "n": 24,
+   "side": false,
+   "kind": "who",
+   "moment": "a wanted poster on every post: it always comes back with something it should not have",
+   "reward": "Pelican Diver",
+   "rewardId": "pelican-diver",
+   "early": []
+  },
+  {
+   "was": "25",
+   "id": "msr",
+   "map": "Storm Reef",
+   "n": 25,
+   "side": false,
+   "kind": "drill",
+   "moment": "a boss drill in the Ocean Swell with a fixed reef deck",
+   "reward": "Sulfur Vent Crab",
+   "rewardId": "sulfur-vent-crab",
+   "early": []
+  },
+  {
+   "was": "26",
+   "id": "mcq",
+   "map": "Copper Quarry",
+   "n": 26,
+   "side": false,
+   "kind": "paths",
+   "moment": "set the ore-cart rails so the cart leaves the quarry",
+   "reward": "Tunnel Wyrm",
+   "rewardId": "tunnel-wyrm",
+   "early": []
+  },
+  {
+   "was": "27",
+   "id": "mbs",
+   "map": "The Border Skirmish",
+   "n": 27,
+   "side": false,
+   "kind": "next",
+   "moment": "a fox swaps two foes: who swings at whom now?",
+   "reward": "Trickster Fox",
+   "rewardId": "trickster-fox",
+   "early": [
+    "scurry (Map 43)"
+   ]
+  },
+  {
+   "was": "28",
+   "id": "mpc",
+   "map": "Painted Canyon",
+   "n": 28,
+   "side": false,
+   "kind": "look",
+   "moment": "four lizards and a lost hat on the painted ledges",
+   "reward": "Monitor Rambler",
+   "rewardId": "monitor-rambler",
+   "early": []
+  },
+  {
+   "was": "29",
+   "id": "mdv",
+   "map": "Death Valley",
+   "n": 29,
+   "side": false,
+   "kind": "drill",
+   "moment": "win with a deck of Injured survivors before the valley wears them down",
+   "reward": "African Wild Dog",
+   "rewardId": "brimstone-hound",
+   "early": []
+  },
+  {
+   "was": "30",
+   "id": "mtr",
+   "map": "The Tar Pits",
+   "n": 30,
+   "side": false,
+   "kind": "who",
+   "moment": "something the bog will not let go of: who waited out kings?",
+   "reward": "Bog Lungfish",
+   "rewardId": "bog-lungfish",
+   "early": []
+  },
+  {
+   "was": "31",
+   "id": "mbc",
+   "map": "Bone Canyon",
+   "n": 31,
+   "side": false,
+   "kind": "look",
+   "moment": "five fossils in the canyon wall; one is still alive",
+   "reward": "Nautilus Drifter",
+   "rewardId": "nautilus-drifter",
+   "early": []
+  },
+  {
+   "was": "32",
+   "id": "mrf",
+   "map": "The Watchtowers",
+   "n": 32,
+   "side": false,
+   "kind": "drill",
+   "moment": "hold the Watchtowers with a set garrison against a siege",
+   "reward": "Feral Tuskboar",
+   "rewardId": "feral-tuskboar",
+   "early": []
+  },
+  {
+   "was": "33",
+   "id": "mkf",
+   "map": "Kelp Forest",
+   "n": 33,
+   "side": false,
+   "kind": "who",
+   "moment": "two close-ups, one of them a mimic: which creature is real?",
+   "reward": "Parrotfish",
+   "rewardId": "parrotfish",
+   "early": []
+  },
+  {
+   "was": "34",
+   "id": "mdd",
+   "map": "The Jungle",
+   "n": 34,
+   "side": false,
+   "kind": "next",
+   "moment": "darts and a web: which unit is still standing after the round?",
+   "reward": "Ant Warrior",
+   "rewardId": "ant-warrior",
+   "early": []
+  },
+  {
+   "was": "35",
+   "id": "msf",
+   "map": "The Cenote",
+   "n": 35,
+   "side": false,
+   "kind": "paths",
+   "moment": "turn the roots so the sunbeam reaches the eggs in the dark water",
+   "reward": "Giant Water Bug",
+   "rewardId": "giant-water-bug",
+   "early": []
+  },
+  {
+   "was": "36",
+   "id": "mbk",
+   "map": "The Broken Siege",
+   "n": 36,
+   "side": false,
+   "kind": "look",
+   "moment": "five useful parts in the scrap piles before the rats find them",
+   "reward": "Mire Rat",
+   "rewardId": "mire-rat",
+   "early": []
+  },
+  {
+   "was": "37",
+   "id": "mfj",
+   "map": "The Frozen Fjord",
+   "n": 37,
+   "side": false,
+   "kind": "paths",
+   "moment": "follow the cracks across the thin ice to the far shore",
+   "reward": "Entoniscid Isopod",
+   "rewardId": "entoniscid-isopod",
+   "early": []
+  },
+  {
+   "was": "38",
+   "id": "m21",
+   "map": "The Frozen Crown",
+   "n": 38,
+   "side": false,
+   "kind": "next",
+   "moment": "a killing blow meets Endurance: who still stands after the round?",
+   "reward": "Stonecracker Vulture",
+   "rewardId": "stonecracker-vulture",
+   "early": []
+  },
+  {
+   "was": "39",
+   "id": "m3",
+   "map": "Ashen Slopes",
+   "n": 39,
+   "side": false,
+   "kind": "who",
+   "moment": "it lies on a warm stone and spits: who is it?",
+   "reward": "Adder",
+   "rewardId": "adder",
+   "early": []
+  },
+  {
+   "was": "40",
+   "id": "m11",
+   "map": "The Sundered Peak",
+   "n": 40,
+   "side": false,
+   "kind": "drill",
+   "moment": "the World 1 finale: Ash Rain, a set war-band, forty sieges in one",
+   "reward": "Marshal Tuskwell",
+   "rewardId": "marshal-tuskwell",
+   "early": []
+  },
+  {
+   "was": "40",
+   "id": "m11",
+   "map": "The Sundered Peak",
+   "n": 40,
+   "side": false,
+   "kind": "look",
+   "moment": "five embers on the broken crown; one is a coal a hawk dropped",
+   "reward": "Firehawk",
+   "rewardId": "firehawk",
+   "early": []
+  }
+ ],
+ "puzzleIssues": [
+  "Pebble Beach (paths) was Map 3, now Map 2",
+  "Clovermead (who) was Map 2, now Map 3",
+  "The Border Skirmish reward Trickster Fox carries scurry (Map 43), after its Map 27"
+ ],
+ "kindGaps": {
+  "look": {
+   "maps": [
+    1,
+    5,
+    7,
+    12,
+    18,
+    20,
+    22,
+    28,
+    31,
+    36,
+    40
+   ],
+   "minGap": 2,
+   "maxGap": 6
+  },
+  "who": {
+   "maps": [
+    3,
+    8,
+    13,
+    17,
+    24,
+    30,
+    33,
+    39
+   ],
+   "minGap": 3,
+   "maxGap": 7
+  },
+  "paths": {
+   "maps": [
+    2,
+    9,
+    14,
+    19,
+    23,
+    26,
+    35,
+    37
+   ],
+   "minGap": 2,
+   "maxGap": 9
+  },
+  "next": {
+   "maps": [
+    4,
+    11,
+    16,
+    21,
+    27,
+    34,
+    38
+   ],
+   "minGap": 4,
+   "maxGap": 7
+  },
+  "drill": {
+   "maps": [
+    6,
+    10,
+    15,
+    20,
+    25,
+    29,
+    32,
+    40
+   ],
+   "minGap": 3,
+   "maxGap": 8
+  }
+ },
+ "newAt": [
+  {
+   "n": 0,
+   "name": "Bramblewood Outskirts",
+   "skills": [
+    "draw",
+    "foraging",
+    "regen",
+    "swarm"
+   ],
+   "light": [
+    "diurnal",
+    "flying",
+    "hatchling",
+    "tide"
+   ],
+   "fields": [
+    "misty",
+    "rain",
+    "timberFair"
+   ],
+   "places": [
+    "Camp"
+   ],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 1,
+    "unshown": [
+     "draw"
+    ]
+   },
+   "other": 4,
+   "total": 8
+  },
+  {
+   "n": 1,
+   "name": "Thistlewood",
+   "skills": [
+    "inspiring",
+    "thorns"
+   ],
+   "light": [],
+   "fields": [
+    "midsummer",
+    "restless"
+   ],
+   "places": [],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [
+    "Look closer"
+   ],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 5
+  },
+  {
+   "n": 2,
+   "name": "Pebble Beach",
+   "skills": [
+    "armor",
+    "crabClaws",
+    "delivery"
+   ],
+   "light": [],
+   "fields": [
+    "fog",
+    "tide",
+    "tideSpout"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [
+    "Paths"
+   ],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 4,
+   "total": 7
+  },
+  {
+   "n": 3,
+   "name": "Clovermead",
+   "skills": [
+    "guardian",
+    "nursing",
+    "speed"
+   ],
+   "light": [],
+   "fields": [
+    "cloudy",
+    "thunderstorm"
+   ],
+   "places": [
+    "Traveller’s Cart"
+   ],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [
+    "Who goes there?"
+   ],
+   "curiosities": 0,
+   "freePack": "bronze",
+   "fights": {
+    "skirmish": 4,
+    "elite": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 4,
+   "total": 7
+  },
+  {
+   "n": 4,
+   "name": "Lilypad Reach",
+   "skills": [
+    "arrow",
+    "rampart",
+    "wet"
+   ],
+   "light": [
+    "keenSense"
+   ],
+   "fields": [
+    "stillWater"
+   ],
+   "places": [
+    "Notices"
+   ],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [
+    "Next round"
+   ],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 3
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 2,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 6
+  },
+  {
+   "n": 5,
+   "name": "Gannet Cliffs",
+   "skills": [],
+   "light": [],
+   "fields": [
+    "landslide15",
+    "windy"
+   ],
+   "places": [
+    "A note in your pack",
+    "Nest"
+   ],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 0,
+    "first": 0,
+    "max": 0,
+    "unshown": []
+   },
+   "other": 4,
+   "total": 4
+  },
+  {
+   "n": 6,
+   "name": "Gatorback Swamp",
+   "skills": [
+    "ambush",
+    "cure",
+    "poison",
+    "strangle"
+   ],
+   "light": [],
+   "fields": [
+    "cypressKnees",
+    "gatorChannels"
+   ],
+   "places": [],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [
+    "Drill"
+   ],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 7
+  },
+  {
+   "n": 7,
+   "name": "Sable Swampmire",
+   "skills": [
+    "bleed",
+    "parasite",
+    "sap"
+   ],
+   "light": [
+    "nocturnal"
+   ],
+   "fields": [
+    "eyesInWater",
+    "swampFever",
+    "tangledRoots"
+   ],
+   "places": [
+    "Codex",
+    "Ember Peddler"
+   ],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": "silver",
+   "fights": {
+    "skirmish": 4,
+    "elite": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 5,
+   "total": 8
+  },
+  {
+   "n": 8,
+   "name": "The Morel Hollow",
+   "skills": [
+    "bloomCopy",
+    "octolash",
+    "poisonBarbs",
+    "poisonPowder",
+    "shield",
+    "sleepPowder"
+   ],
+   "light": [],
+   "fields": [
+    "funkySpores",
+    "longNight",
+    "sporeCloud"
+   ],
+   "places": [
+    "Quest Board",
+    "Smugglers' Grotto"
+   ],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 1,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 5,
+   "total": 11
+  },
+  {
+   "n": 9,
+   "name": "Caves & Alcoves",
+   "skills": [
+    "brood",
+    "broodkeeper",
+    "illuminate",
+    "sonar"
+   ],
+   "light": [],
+   "fields": [
+    "dark",
+    "echoes",
+    "stalactites"
+   ],
+   "places": [
+    "Skill Codex"
+   ],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 6,
+    "elite": 1,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 1,
+    "unshown": [
+     "brood",
+     "broodkeeper"
+    ]
+   },
+   "other": 4,
+   "total": 8
+  },
+  {
+   "n": 10,
+   "name": "Briar Garden",
+   "skills": [
+    "paralysisPowder",
+    "plunder",
+    "stealth"
+   ],
+   "light": [],
+   "fields": [
+    "bishopPath",
+    "graspingBriars",
+    "rookRow"
+   ],
+   "places": [
+    "The Mycelium Deep",
+    "Murgle Mayhem"
+   ],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": "mystery",
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 5,
+   "total": 8
+  },
+  {
+   "n": 11,
+   "name": "Windfall Orchard",
+   "skills": [
+    "damage",
+    "offspring",
+    "pounce",
+    "spawner",
+    "twinStrike"
+   ],
+   "light": [],
+   "fields": [
+    "seasons"
+   ],
+   "places": [
+    "Map Codex",
+    "The Arena",
+    "The Forge"
+   ],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": "gold",
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 5,
+    "first": 1,
+    "max": 1,
+    "unshown": [
+     "damage"
+    ]
+   },
+   "other": 4,
+   "total": 9
+  },
+  {
+   "n": 12,
+   "name": "Redwood Giants",
+   "skills": [
+    "taunt"
+   ],
+   "light": [],
+   "fields": [
+    "timberfall"
+   ],
+   "places": [
+    "The traveller's kit"
+   ],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 3
+  },
+  {
+   "n": 13,
+   "name": "Mangrove Shallows",
+   "skills": [
+    "pierce",
+    "sweep"
+   ],
+   "light": [],
+   "fields": [
+    "mangroveRoots",
+    "mudFlats"
+   ],
+   "places": [
+    "Gilded Caravan",
+    "Wanderer’s Camp"
+   ],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": "bronze",
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 4,
+   "total": 6
+  },
+  {
+   "n": 14,
+   "name": "The Sea Grotto",
+   "skills": [
+    "ink",
+    "stunOnHit",
+    "wave"
+   ],
+   "light": [],
+   "fields": [
+    "slippery"
+   ],
+   "places": [
+    "The Tavern"
+   ],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 3,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": [
+     "wave"
+    ]
+   },
+   "other": 2,
+   "total": 5
+  },
+  {
+   "n": 15,
+   "name": "Coral Current",
+   "skills": [
+    "evasive",
+    "herbalist"
+   ],
+   "light": [],
+   "fields": [
+    "awash"
+   ],
+   "places": [
+    "The Sunken Grove"
+   ],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": "mystery",
+   "fights": {
+    "skirmish": 5,
+    "elite": 3,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 4
+  },
+  {
+   "n": 16,
+   "name": "The Long Grass",
+   "skills": [
+    "buff",
+    "dart",
+    "mighty"
+   ],
+   "light": [
+    "recoil"
+   ],
+   "fields": [
+    "tallGrass"
+   ],
+   "places": [
+    "Group dungeon",
+    "Gauntlet Gate"
+   ],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": "silver",
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 6
+  },
+  {
+   "n": 17,
+   "name": "Savanna Reaches",
+   "skills": [
+    "bulldoze",
+    "carnage",
+    "overwhelm",
+    "siege"
+   ],
+   "light": [],
+   "fields": [
+    "heatwave",
+    "wildfire"
+   ],
+   "places": [],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 6
+  },
+  {
+   "n": 18,
+   "name": "The Canopy",
+   "skills": [
+    "intimidate",
+    "pickpocket"
+   ],
+   "light": [],
+   "fields": [
+    "highBranches",
+    "lianas",
+    "undergrowth"
+   ],
+   "places": [],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": "gold",
+   "fights": {
+    "skirmish": 3,
+    "elite": 1,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 5
+  },
+  {
+   "n": 19,
+   "name": "The Singing Dunes",
+   "skills": [
+    "desperado",
+    "exploit"
+   ],
+   "light": [
+    "dry"
+   ],
+   "fields": [
+    "glassStorm",
+    "quicksand",
+    "sandstorm"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 5
+  },
+  {
+   "n": 20,
+   "name": "The Pale Desert",
+   "skills": [
+    "rage"
+   ],
+   "light": [],
+   "fields": [
+    "desertChill",
+    "heatwave2",
+    "mirage"
+   ],
+   "places": [],
+   "puzzles": [
+    "Drill",
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": "mystery",
+   "fights": {
+    "skirmish": 7,
+    "elite": 1,
+    "worldboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 4
+  },
+  {
+   "n": 21,
+   "name": "The Pinewood Taiga",
+   "skills": [
+    "electricity",
+    "forestry",
+    "inherentDarkness",
+    "pack"
+   ],
+   "light": [],
+   "fields": [
+    "consternation",
+    "frozen"
+   ],
+   "places": [
+    "Raid Banner",
+    "Stomping Grounds",
+    "Test Lab",
+    "Frost Peddler",
+    "The Glimmer Depths",
+    "The Deep Dark"
+   ],
+   "puzzles": [
+    "Next round",
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 8,
+   "total": 12
+  },
+  {
+   "n": 22,
+   "name": "Frostbitten Shore",
+   "skills": [
+    "expose",
+    "hibernate",
+    "prepare"
+   ],
+   "light": [
+    "frostbite"
+   ],
+   "fields": [
+    "hail"
+   ],
+   "places": [],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 0,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 4
+  },
+  {
+   "n": 23,
+   "name": "The Tide Pools",
+   "skills": [
+    "daunt"
+   ],
+   "light": [
+    "slow"
+   ],
+   "fields": [
+    "seaSurge"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 0,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 2
+  },
+  {
+   "n": 24,
+   "name": "The Scout Camp",
+   "skills": [
+    "bounty",
+    "smokeBomb",
+    "twinShot"
+   ],
+   "light": [],
+   "fields": [
+    "gale",
+    "prairieGrass"
+   ],
+   "places": [],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 5
+  },
+  {
+   "n": 25,
+   "name": "Storm Reef",
+   "skills": [
+    "blast",
+    "devour",
+    "momentum"
+   ],
+   "light": [],
+   "fields": [
+    "oceanSwell"
+   ],
+   "places": [],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 0,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 4
+  },
+  {
+   "n": 26,
+   "name": "Copper Quarry",
+   "skills": [
+    "barter",
+    "mining",
+    "prospecting",
+    "quarrying"
+   ],
+   "light": [],
+   "fields": [
+    "landslide"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 5
+  },
+  {
+   "n": 27,
+   "name": "The Border Skirmish",
+   "skills": [
+    "bludgeon",
+    "embolden",
+    "grant",
+    "haste",
+    "puncture"
+   ],
+   "light": [],
+   "fields": [
+    "wolfHowl"
+   ],
+   "places": [],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 5,
+    "first": 2,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 6
+  },
+  {
+   "n": 28,
+   "name": "Painted Canyon",
+   "skills": [
+    "enfeeble",
+    "masonry"
+   ],
+   "light": [
+    "mountainClimber"
+   ],
+   "fields": [
+    "tunnelWind"
+   ],
+   "places": [],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 3
+  },
+  {
+   "n": 29,
+   "name": "Death Valley",
+   "skills": [
+    "injured",
+    "wither"
+   ],
+   "light": [],
+   "fields": [
+    "monsoon"
+   ],
+   "places": [],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 2,
+    "elite": 3,
+    "miniboss": 2
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 3
+  },
+  {
+   "n": 30,
+   "name": "The Tar Pits",
+   "skills": [
+    "corrode",
+    "scavenge"
+   ],
+   "light": [],
+   "fields": [
+    "geyser",
+    "sulphurFumes"
+   ],
+   "places": [],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 4
+  },
+  {
+   "n": 31,
+   "name": "Bone Canyon",
+   "skills": [
+    "carrion",
+    "excavate"
+   ],
+   "light": [],
+   "fields": [
+    "tremors"
+   ],
+   "places": [
+    "Flea Market"
+   ],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 4
+  },
+  {
+   "n": 32,
+   "name": "The Watchtowers",
+   "skills": [
+    "bulwark",
+    "counterattack",
+    "fortify",
+    "sharpen"
+   ],
+   "light": [],
+   "fields": [
+    "owlCalls"
+   ],
+   "places": [
+    "Mossback Trader"
+   ],
+   "puzzles": [
+    "Drill"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 6
+  },
+  {
+   "n": 33,
+   "name": "Kelp Forest",
+   "skills": [
+    "mimic"
+   ],
+   "light": [],
+   "fields": [
+    "crushingDepths",
+    "twilight"
+   ],
+   "places": [],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 0,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 3
+  },
+  {
+   "n": 34,
+   "name": "The Jungle",
+   "skills": [
+    "gorge",
+    "web"
+   ],
+   "light": [],
+   "fields": [
+    "canopy"
+   ],
+   "places": [],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 3
+  },
+  {
+   "n": 35,
+   "name": "The Cenote",
+   "skills": [
+    "blind",
+    "chained",
+    "relict",
+    "tiny"
+   ],
+   "light": [],
+   "fields": [
+    "jungleDusk",
+    "stranglerFig"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 4,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 6
+  },
+  {
+   "n": 36,
+   "name": "The Broken Siege",
+   "skills": [
+    "dynamite",
+    "forgeWeapon",
+    "salvage"
+   ],
+   "light": [],
+   "fields": [
+    "ashy",
+    "lavaSpout"
+   ],
+   "places": [],
+   "puzzles": [
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 5
+  },
+  {
+   "n": 37,
+   "name": "The Frozen Fjord",
+   "skills": [
+    "brittle"
+   ],
+   "light": [],
+   "fields": [
+    "thinIce"
+   ],
+   "places": [],
+   "puzzles": [
+    "Paths"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 5,
+    "elite": 1,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 2
+  },
+  {
+   "n": 38,
+   "name": "The Frozen Crown",
+   "skills": [
+    "addWait",
+    "dogfighter",
+    "endurance"
+   ],
+   "light": [],
+   "fields": [
+    "quietContemplation"
+   ],
+   "places": [],
+   "puzzles": [
+    "Next round"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 3,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 2,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 4
+  },
+  {
+   "n": 39,
+   "name": "Ashen Slopes",
+   "skills": [
+    "harden",
+    "immolation",
+    "pulverise"
+   ],
+   "light": [],
+   "fields": [
+    "volcano"
+   ],
+   "places": [],
+   "puzzles": [
+    "Who goes there?"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 3,
+    "elite": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 4
+  },
+  {
+   "n": 40,
+   "name": "The Sundered Peak",
+   "skills": [
+    "earthquake",
+    "huge",
+    "refining",
+    "stun"
+   ],
+   "light": [],
+   "fields": [
+    "ashRain"
+   ],
+   "places": [
+    "Volcano Lair",
+    "Raid boss on the road"
+   ],
+   "puzzles": [
+    "Drill",
+    "Look closer"
+   ],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 4,
+    "boss": 1,
+    "worldboss": 1,
+    "chest": 2,
+    "raidboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 3,
+   "total": 7
+  },
+  {
+   "n": 41,
+   "name": "The Goldfeather Siege",
+   "skills": [
+    "pitchfork"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [
+    "Sutler’s Wagon"
+   ],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 5,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 2
+  },
+  {
+   "n": 42,
+   "name": "Goldfeather Keep",
+   "skills": [
+    "armourer",
+    "hoard",
+    "stem"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 5,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 0,
+   "total": 3
+  },
+  {
+   "n": 43,
+   "name": "Wolfsbane Tundra",
+   "skills": [
+    "bola",
+    "packHowl",
+    "scurry"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [
+    "The Ice Floes"
+   ],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 2,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 4
+  },
+  {
+   "n": 44,
+   "name": "The Ice Hollow",
+   "skills": [],
+   "light": [],
+   "fields": [
+    "freezing"
+   ],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 5,
+    "elite": 1,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 0,
+    "first": 0,
+    "max": 0,
+    "unshown": []
+   },
+   "other": 1,
+   "total": 1
+  },
+  {
+   "n": 45,
+   "name": "Rimefire Springs",
+   "skills": [],
+   "light": [
+    "heat"
+   ],
+   "fields": [],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 5,
+    "elite": 2,
+    "boss": 1
+   },
+   "inMap": {
+    "premieres": 0,
+    "first": 0,
+    "max": 0,
+    "unshown": []
+   },
+   "other": 0,
+   "total": 0
+  },
+  {
+   "n": 46,
+   "name": "Eyrie Heights",
+   "skills": [
+    "backstab",
+    "decay",
+    "fletcher"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [
+    "The Undercroft",
+    "Raid boss on the road"
+   ],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 1,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 5,
+    "miniboss": 1,
+    "raidboss": 1,
+    "chest": 1
+   },
+   "inMap": {
+    "premieres": 3,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 2,
+   "total": 5
+  },
+  {
+   "n": 47,
+   "name": "Bamboo Forest",
+   "skills": [
+    "rainmaker"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 1,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 0,
+   "total": 1
+  },
+  {
+   "n": 48,
+   "name": "The Caravan Market",
+   "skills": [
+    "coffee",
+    "usurper"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 4,
+    "elite": 2,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 0,
+   "total": 2
+  },
+  {
+   "n": 49,
+   "name": "The Old Bramble",
+   "skills": [
+    "assault",
+    "thanatosis"
+   ],
+   "light": [],
+   "fields": [],
+   "places": [],
+   "puzzles": [],
+   "puzzleFirst": [],
+   "curiosities": 0,
+   "freePack": null,
+   "fights": {
+    "skirmish": 3,
+    "miniboss": 1
+   },
+   "inMap": {
+    "premieres": 2,
+    "first": 1,
+    "max": 1,
+    "unshown": []
+   },
+   "other": 0,
+   "total": 2
+  }
+ ],
+ "clumps": [
+  {
+   "n": 0,
+   "name": "Bramblewood Outskirts",
+   "total": 8,
+   "skills": 4,
+   "fields": [
+    "misty",
+    "rain",
+    "timberFair"
+   ],
+   "places": [
+    "Camp"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 7,
+   "name": "Sable Swampmire",
+   "total": 8,
+   "skills": 3,
+   "fields": [
+    "eyesInWater",
+    "swampFever",
+    "tangledRoots"
+   ],
+   "places": [
+    "Codex",
+    "Ember Peddler"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 8,
+   "name": "The Morel Hollow",
+   "total": 11,
+   "skills": 6,
+   "fields": [
+    "funkySpores",
+    "longNight",
+    "sporeCloud"
+   ],
+   "places": [
+    "Quest Board",
+    "Smugglers' Grotto"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 9,
+   "name": "Caves & Alcoves",
+   "total": 8,
+   "skills": 4,
+   "fields": [
+    "dark",
+    "echoes",
+    "stalactites"
+   ],
+   "places": [
+    "Skill Codex"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 10,
+   "name": "Briar Garden",
+   "total": 8,
+   "skills": 3,
+   "fields": [
+    "bishopPath",
+    "graspingBriars",
+    "rookRow"
+   ],
+   "places": [
+    "The Mycelium Deep",
+    "Murgle Mayhem"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 11,
+   "name": "Windfall Orchard",
+   "total": 9,
+   "skills": 5,
+   "fields": [
+    "seasons"
+   ],
+   "places": [
+    "Map Codex",
+    "The Arena",
+    "The Forge"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 21,
+   "name": "The Pinewood Taiga",
+   "total": 12,
+   "skills": 4,
+   "fields": [
+    "consternation",
+    "frozen"
+   ],
+   "places": [
+    "Raid Banner",
+    "Stomping Grounds",
+    "Test Lab",
+    "Frost Peddler",
+    "The Glimmer Depths",
+    "The Deep Dark"
+   ],
+   "puzzleFirst": []
+  },
+  {
+   "n": 27,
+   "name": "The Border Skirmish",
+   "total": 6,
+   "skills": 5,
+   "fields": [
+    "wolfHowl"
+   ],
+   "places": [],
+   "puzzleFirst": []
+  }
+ ],
+ "gaps": {
+  "places": [
+   [
+    22,
+    30
+   ],
+   [
+    33,
+    39
+   ]
+  ],
+  "fields": [
+   [
+    45,
+    49
+   ]
+  ],
+  "skills": [],
+  "anything": [],
+  "curiosities": [
+   [
+    22,
+    38
+   ]
+  ],
+  "freePacks": [
+   [
+    21,
+    49
+   ]
+  ],
+  "once": [
+   {
+    "f": "rampart",
+    "first": 4,
+    "where": "mp",
+    "by": [
+     "Riverworks Bastion"
+    ]
+   },
+   {
+    "f": "poisonPowder",
+    "first": 8,
+    "where": "mu",
+    "by": [
+     "Fungus Gnat",
+     "Puffball"
+    ]
+   },
+   {
+    "f": "sonar",
+    "first": 9,
+    "where": "m4",
+    "by": [
+     "Cave Flitter",
+     "Echo Screecher"
+    ]
+   },
+   {
+    "f": "ink",
+    "first": 14,
+    "where": "m2",
+    "by": [
+     "Giant Pacific Octopus",
+     "The Drowned Matriarch"
+    ]
+   },
+   {
+    "f": "herbalist",
+    "first": 15,
+    "where": "ms (side)",
+    "by": [
+     "Eastern Newt"
+    ]
+   },
+   {
+    "f": "desperado",
+    "first": 19,
+    "where": "md",
+    "by": [
+     "Frilled Lizard",
+     "Sand Cat"
+    ]
+   },
+   {
+    "f": "twinShot",
+    "first": 24,
+    "where": "mv",
+    "by": [
+     "Owl Fletcher",
+     "Quill-flinger Porcupine"
+    ]
+   },
+   {
+    "f": "devour",
+    "first": 25,
+    "where": "msr",
+    "by": [
+     "Bloodscent Shark",
+     "Sling-jaw Goblin Shark"
+    ]
+   },
+   {
+    "f": "bulwark",
+    "first": 32,
+    "where": "mrf",
+    "by": [
+     "Moat Snapper",
+     "Turtle Bastion"
+    ]
+   },
+   {
+    "f": "counterattack",
+    "first": 32,
+    "where": "mrf",
+    "by": [
+     "Moat Snapper",
+     "Hedgehog"
+    ]
+   },
+   {
+    "f": "fortify",
+    "first": 32,
+    "where": "mrf",
+    "by": [
+     "Great Gate",
+     "Shieldbearer Hound"
+    ]
+   },
+   {
+    "f": "sharpen",
+    "first": 32,
+    "where": "mrf",
+    "by": [
+     "Giant Centipede",
+     "Kamchatka Bear"
+    ]
+   },
+   {
+    "f": "chained",
+    "first": 35,
+    "where": "msf",
+    "by": [
+     "Chained Binturong"
+    ]
+   },
+   {
+    "f": "relict",
+    "first": 35,
+    "where": "msf",
+    "by": [
+     "Aye-aye Prowler"
+    ]
+   },
+   {
+    "f": "tiny",
+    "first": 35,
+    "where": "msf",
+    "by": [
+     "Paper Wasp",
+     "Mayfly Dancer"
+    ]
+   },
+   {
+    "f": "endurance",
+    "first": 38,
+    "where": "m21",
+    "by": [
+     "Bar-headed Goose",
+     "Mountain Goat Climber"
+    ]
+   },
+   {
+    "f": "earthquake",
+    "first": 40,
+    "where": "mx (side)",
+    "by": [
+     "Thunder Lizard"
+    ]
+   },
+   {
+    "f": "huge",
+    "first": 40,
+    "where": "m11",
+    "by": [
+     "Glacial Ape-King",
+     "Rimeheart Mammoth"
+    ]
+   },
+   {
+    "f": "refining",
+    "first": 40,
+    "where": "m11",
+    "by": [
+     "Fire-chaser Beetle",
+     "Carrion Beetle"
+    ]
+   },
+   {
+    "f": "stun",
+    "first": 40,
+    "where": "m11",
+    "by": [
+     "Andean Condor",
+     "Gaur"
+    ]
+   }
+  ],
+  "holes": [
+   {
+    "f": "draw",
+    "first": 0,
+    "hole": 13,
+    "last": 34
+   },
+   {
+    "f": "regen",
+    "first": 0,
+    "hole": 22,
+    "last": 46
+   },
+   {
+    "f": "swarm",
+    "first": 0,
+    "hole": 10,
+    "last": 49
+   },
+   {
+    "f": "inspiring",
+    "first": 1,
+    "hole": 15,
+    "last": 48
+   },
+   {
+    "f": "crabClaws",
+    "first": 2,
+    "hole": 21,
+    "last": 45
+   },
+   {
+    "f": "nursing",
+    "first": 3,
+    "hole": 16,
+    "last": 40
+   },
+   {
+    "f": "speed",
+    "first": 3,
+    "hole": 12,
+    "last": 46
+   },
+   {
+    "f": "wet",
+    "first": 4,
+    "hole": 14,
+    "last": 21
+   },
+   {
+    "f": "strangle",
+    "first": 6,
+    "hole": 13,
+    "last": 49
+   },
+   {
+    "f": "bleed",
+    "first": 7,
+    "hole": 11,
+    "last": 48
+   },
+   {
+    "f": "parasite",
+    "first": 7,
+    "hole": 19,
+    "last": 40
+   },
+   {
+    "f": "sap",
+    "first": 7,
+    "hole": 15,
+    "last": 40
+   },
+   {
+    "f": "bloomCopy",
+    "first": 8,
+    "hole": 34,
+    "last": 49
+   },
+   {
+    "f": "octolash",
+    "first": 8,
+    "hole": 18,
+    "last": 33
+   },
+   {
+    "f": "poisonBarbs",
+    "first": 8,
+    "hole": 20,
+    "last": 44
+   },
+   {
+    "f": "shield",
+    "first": 8,
+    "hole": 15,
+    "last": 49
+   },
+   {
+    "f": "sleepPowder",
+    "first": 8,
+    "hole": 30,
+    "last": 49
+   },
+   {
+    "f": "brood",
+    "first": 9,
+    "hole": 39,
+    "last": 49
+   },
+   {
+    "f": "broodkeeper",
+    "first": 9,
+    "hole": 39,
+    "last": 49
+   },
+   {
+    "f": "illuminate",
+    "first": 9,
+    "hole": 29,
+    "last": 49
+   },
+   {
+    "f": "paralysisPowder",
+    "first": 10,
+    "hole": 17,
+    "last": 49
+   },
+   {
+    "f": "plunder",
+    "first": 10,
+    "hole": 17,
+    "last": 48
+   },
+   {
+    "f": "stealth",
+    "first": 10,
+    "hole": 14,
+    "last": 48
+   },
+   {
+    "f": "damage",
+    "first": 11,
+    "hole": 19,
+    "last": 49
+   },
+   {
+    "f": "offspring",
+    "first": 11,
+    "hole": 21,
+    "last": 46
+   },
+   {
+    "f": "spawner",
+    "first": 11,
+    "hole": 18,
+    "last": 34
+   },
+   {
+    "f": "sweep",
+    "first": 13,
+    "hole": 15,
+    "last": 49
+   },
+   {
+    "f": "stunOnHit",
+    "first": 14,
+    "hole": 24,
+    "last": 39
+   },
+   {
+    "f": "wave",
+    "first": 14,
+    "hole": 10,
+    "last": 44
+   },
+   {
+    "f": "dart",
+    "first": 16,
+    "hole": 12,
+    "last": 47
+   },
+   {
+    "f": "mighty",
+    "first": 16,
+    "hole": 21,
+    "last": 42
+   },
+   {
+    "f": "carnage",
+    "first": 17,
+    "hole": 13,
+    "last": 45
+   },
+   {
+    "f": "pickpocket",
+    "first": 18,
+    "hole": 10,
+    "last": 35
+   },
+   {
+    "f": "rage",
+    "first": 20,
+    "hole": 12,
+    "last": 48
+   },
+   {
+    "f": "electricity",
+    "first": 21,
+    "hole": 22,
+    "last": 44
+   },
+   {
+    "f": "forestry",
+    "first": 21,
+    "hole": 25,
+    "last": 47
+   },
+   {
+    "f": "inherentDarkness",
+    "first": 21,
+    "hole": 13,
+    "last": 35
+   },
+   {
+    "f": "expose",
+    "first": 22,
+    "hole": 25,
+    "last": 49
+   },
+   {
+    "f": "hibernate",
+    "first": 22,
+    "hole": 15,
+    "last": 46
+   },
+   {
+    "f": "prepare",
+    "first": 22,
+    "hole": 26,
+    "last": 49
+   },
+   {
+    "f": "bounty",
+    "first": 24,
+    "hole": 16,
+    "last": 48
+   },
+   {
+    "f": "smokeBomb",
+    "first": 24,
+    "hole": 24,
+    "last": 49
+   },
+   {
+    "f": "momentum",
+    "first": 25,
+    "hole": 18,
+    "last": 44
+   },
+   {
+    "f": "barter",
+    "first": 26,
+    "hole": 21,
+    "last": 48
+   },
+   {
+    "f": "mining",
+    "first": 26,
+    "hole": 14,
+    "last": 41
+   },
+   {
+    "f": "prospecting",
+    "first": 26,
+    "hole": 21,
+    "last": 48
+   },
+   {
+    "f": "quarrying",
+    "first": 26,
+    "hole": 18,
+    "last": 45
+   },
+   {
+    "f": "embolden",
+    "first": 27,
+    "hole": 12,
+    "last": 47
+   },
+   {
+    "f": "grant",
+    "first": 27,
+    "hole": 10,
+    "last": 42
+   },
+   {
+    "f": "masonry",
+    "first": 28,
+    "hole": 17,
+    "last": 47
+   },
+   {
+    "f": "injured",
+    "first": 29,
+    "hole": 13,
+    "last": 45
+   },
+   {
+    "f": "wither",
+    "first": 29,
+    "hole": 19,
+    "last": 49
+   },
+   {
+    "f": "scavenge",
+    "first": 30,
+    "hole": 14,
+    "last": 46
+   },
+   {
+    "f": "carrion",
+    "first": 31,
+    "hole": 14,
+    "last": 49
+   },
+   {
+    "f": "gorge",
+    "first": 34,
+    "hole": 12,
+    "last": 47
+   },
+   {
+    "f": "web",
+    "first": 34,
+    "hole": 14,
+    "last": 49
+   }
+  ]
+ },
+ "premDensity": {
+  "rule": "under 1 a map on average from Map 40",
+  "rows": [
+   {
+    "n": 40,
+    "premier": 3,
+    "families": 4
+   },
+   {
+    "n": 41,
+    "premier": 1,
+    "families": 1
+   },
+   {
+    "n": 42,
+    "premier": 3,
+    "families": 3
+   },
+   {
+    "n": 43,
+    "premier": 2,
+    "families": 3
+   },
+   {
+    "n": 44,
+    "premier": 1,
+    "families": 0
+   },
+   {
+    "n": 45,
+    "premier": 1,
+    "families": 0
+   },
+   {
+    "n": 46,
+    "premier": 2,
+    "families": 3
+   },
+   {
+    "n": 47,
+    "premier": 1,
+    "families": 1
+   },
+   {
+    "n": 48,
+    "premier": 2,
+    "families": 2
+   },
+   {
+    "n": 49,
+    "premier": 2,
+    "families": 2
+   }
+  ],
+  "premier": 1.8,
+  "families": 1.9
+ },
+ "skSpread": [
+  {
+   "n": 4,
+   "first": 2,
+   "max": 2
+  },
+  {
+   "n": 22,
+   "first": 0,
+   "max": 2
+  },
+  {
+   "n": 23,
+   "first": 0,
+   "max": 1
+  },
+  {
+   "n": 25,
+   "first": 0,
+   "max": 1
+  },
+  {
+   "n": 27,
+   "first": 2,
+   "max": 2
+  },
+  {
+   "n": 33,
+   "first": 0,
+   "max": 1
+  }
+ ],
+ "expedition": {
+  "growNew": [
+   19,
+   3,
+   6,
+   4,
+   3,
+   5,
+   1,
+   2,
+   3,
+   2,
+   3,
+   4,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "lengths": {
+   "2": 0.110592,
+   "3": 0.17252351999999999,
+   "4": 0.17942446079999996,
+   "5": 0.015550119935999997,
+   "6": 0.09143470522367998,
+   "7": 0.10673602324070403,
+   "8": 0.09452283464201014,
+   "9": 0.07517336208025852,
+   "10": 0.06028504557218285,
+   "11": 0.055021074218301505,
+   "12": 0.03873685428686315
+  },
+  "modelWins": {
+   "0": 0.110592,
+   "1": 0.17252351999999999,
+   "2": 0.17942446079999996,
+   "3": 0.08272663805951999,
+   "4": 0.10576569575669763,
+   "5": 0.09788663658656566,
+   "6": 0.07853804780148234,
+   "7": 0.057985217920247974,
+   "8": 0.04051051977618849,
+   "9": 0.027201879899219322,
+   "10": 0.046845383400078836
+  },
+  "leagueWins": {
+   "0": 11,
+   "1": 16,
+   "2": 18,
+   "3": 8,
+   "4": 13,
+   "5": 10,
+   "6": 7,
+   "7": 5,
+   "8": 4,
+   "9": 2,
+   "10": 6
+  },
+  "variants": [
+   {
+    "id": "game",
+    "meet": {
+     "shop": 74.7,
+     "forge": 60.2,
+     "lab": 59.4,
+     "altar": 60.8,
+     "camp": 60,
+     "temple": 38.5
+    },
+    "distinct": 3.54,
+    "slots": 5.94,
+    "repeat": 56.4,
+    "shopBy3": 55.8,
+    "byRound": [
+     {
+      "shop": 25.2,
+      "forge": 15.2,
+      "lab": 16.1,
+      "altar": 17.3,
+      "camp": 17.1,
+      "temple": 9.2
+     },
+     {
+      "shop": 24.7,
+      "forge": 18.2,
+      "lab": 16.5,
+      "altar": 16.4,
+      "camp": 15.9,
+      "temple": 8.2
+     },
+     {
+      "shop": 25.9,
+      "forge": 17.6,
+      "lab": 16.3,
+      "altar": 16.9,
+      "camp": 16.8,
+      "temple": 6.7
+     },
+     {
+      "shop": 25.9,
+      "forge": 17.6,
+      "lab": 17.9,
+      "altar": 16.1,
+      "camp": 16.3,
+      "temple": 6.2
+     },
+     {
+      "shop": 26.1,
+      "forge": 16.4,
+      "lab": 16.3,
+      "altar": 18.7,
+      "camp": 17.5,
+      "temple": 5
+     },
+     {
+      "shop": 27.4,
+      "forge": 15,
+      "lab": 15.1,
+      "altar": 16.1,
+      "camp": 17,
+      "temple": 9.3
+     },
+     {
+      "shop": 25.8,
+      "forge": 15.7,
+      "lab": 16.7,
+      "altar": 16.4,
+      "camp": 17.2,
+      "temple": 8.2
+     },
+     {
+      "shop": 26.3,
+      "forge": 17.1,
+      "lab": 16.9,
+      "altar": 16.9,
+      "camp": 16.1,
+      "temple": 6.8
+     },
+     {
+      "shop": 26.1,
+      "forge": 16.4,
+      "lab": 16.6,
+      "altar": 17.4,
+      "camp": 17.3,
+      "temple": 6.2
+     },
+     {
+      "shop": 24.4,
+      "forge": 17.4,
+      "lab": 17.6,
+      "altar": 17.9,
+      "camp": 17,
+      "temple": 5.7
+     },
+     {
+      "shop": 24.5,
+      "forge": 16.7,
+      "lab": 18,
+      "altar": 16.1,
+      "camp": 16.4,
+      "temple": 8.3
+     },
+     {
+      "shop": 26.4,
+      "forge": 17.1,
+      "lab": 15.7,
+      "altar": 16.7,
+      "camp": 17.1,
+      "temple": 6.9
+     },
+     {
+      "shop": 24.9,
+      "forge": 16.5,
+      "lab": 17.3,
+      "altar": 17.3,
+      "camp": 17.2,
+      "temple": 6.8
+     },
+     {
+      "shop": 26,
+      "forge": 17.9,
+      "lab": 16.9,
+      "altar": 17.7,
+      "camp": 16.1,
+      "temple": 5.5
+     },
+     {
+      "shop": 26.1,
+      "forge": 17.9,
+      "lab": 17.3,
+      "altar": 16.6,
+      "camp": 17,
+      "temple": 5
+     },
+     {
+      "shop": 25.8,
+      "forge": 15.3,
+      "lab": 16.1,
+      "altar": 16.7,
+      "camp": 18.3,
+      "temple": 7.8
+     },
+     {
+      "shop": 24.9,
+      "forge": 17.7,
+      "lab": 16.9,
+      "altar": 16.8,
+      "camp": 16.1,
+      "temple": 7.5
+     },
+     {
+      "shop": 25.4,
+      "forge": 16.4,
+      "lab": 17.1,
+      "altar": 17.5,
+      "camp": 16.9,
+      "temple": 6.8
+     },
+     {
+      "shop": 25.3,
+      "forge": 16.9,
+      "lab": 16.9,
+      "altar": 17.6,
+      "camp": 17.3,
+      "temple": 6
+     },
+     {
+      "shop": 23.9,
+      "forge": 16.6,
+      "lab": 18.4,
+      "altar": 17.6,
+      "camp": 17.7,
+      "temple": 5.8
+     }
+    ]
+   },
+   {
+    "id": "flat",
+    "meet": {
+     "shop": 62,
+     "forge": 63.1,
+     "lab": 61.9,
+     "altar": 62.7,
+     "camp": 59.7,
+     "temple": 58.7
+    },
+    "distinct": 3.68,
+    "slots": 5.94,
+    "repeat": 52.7,
+    "shopBy3": 41.6,
+    "byRound": [
+     {
+      "shop": 16.2,
+      "forge": 16.6,
+      "lab": 17.9,
+      "altar": 16.6,
+      "camp": 15.8,
+      "temple": 16.9
+     },
+     {
+      "shop": 17.6,
+      "forge": 17.6,
+      "lab": 17.7,
+      "altar": 18.1,
+      "camp": 16.5,
+      "temple": 12.4
+     },
+     {
+      "shop": 18.5,
+      "forge": 19.6,
+      "lab": 15.3,
+      "altar": 19.3,
+      "camp": 16.4,
+      "temple": 10.9
+     },
+     {
+      "shop": 19.5,
+      "forge": 17.9,
+      "lab": 18.4,
+      "altar": 17.6,
+      "camp": 16.9,
+      "temple": 9.7
+     },
+     {
+      "shop": 20.3,
+      "forge": 17.2,
+      "lab": 17.8,
+      "altar": 19.3,
+      "camp": 17.6,
+      "temple": 7.9
+     },
+     {
+      "shop": 16.8,
+      "forge": 17.6,
+      "lab": 17.6,
+      "altar": 16.3,
+      "camp": 15.3,
+      "temple": 16.4
+     },
+     {
+      "shop": 18.9,
+      "forge": 16.6,
+      "lab": 16.7,
+      "altar": 17.9,
+      "camp": 16.8,
+      "temple": 13.2
+     },
+     {
+      "shop": 16.3,
+      "forge": 19.8,
+      "lab": 17.4,
+      "altar": 18.8,
+      "camp": 17.1,
+      "temple": 10.8
+     },
+     {
+      "shop": 18.7,
+      "forge": 19.4,
+      "lab": 17.3,
+      "altar": 17.6,
+      "camp": 17.3,
+      "temple": 9.7
+     },
+     {
+      "shop": 19.2,
+      "forge": 19.4,
+      "lab": 17.6,
+      "altar": 17.4,
+      "camp": 18.1,
+      "temple": 8.2
+     },
+     {
+      "shop": 16.1,
+      "forge": 17.5,
+      "lab": 16.1,
+      "altar": 18.9,
+      "camp": 15.8,
+      "temple": 15.5
+     },
+     {
+      "shop": 17.1,
+      "forge": 19.6,
+      "lab": 15.6,
+      "altar": 17.5,
+      "camp": 17.4,
+      "temple": 12.8
+     },
+     {
+      "shop": 20.2,
+      "forge": 17.4,
+      "lab": 17.5,
+      "altar": 15.8,
+      "camp": 17.9,
+      "temple": 11.3
+     },
+     {
+      "shop": 18.8,
+      "forge": 17.9,
+      "lab": 18.9,
+      "altar": 18.4,
+      "camp": 16.9,
+      "temple": 9.2
+     },
+     {
+      "shop": 19.6,
+      "forge": 19.1,
+      "lab": 17.6,
+      "altar": 18.6,
+      "camp": 18.1,
+      "temple": 7
+     },
+     {
+      "shop": 15.2,
+      "forge": 18,
+      "lab": 16.6,
+      "altar": 16.4,
+      "camp": 17.1,
+      "temple": 16.7
+     },
+     {
+      "shop": 18.4,
+      "forge": 16.8,
+      "lab": 16.4,
+      "altar": 16.6,
+      "camp": 17.4,
+      "temple": 14.3
+     },
+     {
+      "shop": 17.3,
+      "forge": 18.4,
+      "lab": 16.4,
+      "altar": 18.6,
+      "camp": 18.6,
+      "temple": 10.8
+     },
+     {
+      "shop": 17.5,
+      "forge": 19,
+      "lab": 18.4,
+      "altar": 18.4,
+      "camp": 17.4,
+      "temple": 9.3
+     },
+     {
+      "shop": 17.9,
+      "forge": 19.3,
+      "lab": 18.8,
+      "altar": 17.9,
+      "camp": 19.6,
+      "temple": 6.5
+     }
+    ]
+   },
+   {
+    "id": "norepeat",
+    "meet": {
+     "shop": 78.5,
+     "forge": 65.5,
+     "lab": 65.5,
+     "altar": 68.8,
+     "camp": 65.4,
+     "temple": 42.4
+    },
+    "distinct": 3.86,
+    "slots": 5.94,
+    "repeat": 0,
+    "shopBy3": 60.3,
+    "byRound": [
+     {
+      "shop": 24.6,
+      "forge": 16.2,
+      "lab": 17.1,
+      "altar": 18.8,
+      "camp": 16.1,
+      "temple": 7.3
+     },
+     {
+      "shop": 21.9,
+      "forge": 17.5,
+      "lab": 16.1,
+      "altar": 18.3,
+      "camp": 16.1,
+      "temple": 10.1
+     },
+     {
+      "shop": 22.5,
+      "forge": 17.4,
+      "lab": 17.4,
+      "altar": 17.6,
+      "camp": 15.9,
+      "temple": 9.2
+     },
+     {
+      "shop": 23.9,
+      "forge": 15.4,
+      "lab": 17.3,
+      "altar": 18.3,
+      "camp": 18.4,
+      "temple": 6.8
+     },
+     {
+      "shop": 22.9,
+      "forge": 18.2,
+      "lab": 17.6,
+      "altar": 19.1,
+      "camp": 15.6,
+      "temple": 6.7
+     },
+     {
+      "shop": 22.1,
+      "forge": 17.8,
+      "lab": 17.6,
+      "altar": 17.4,
+      "camp": 16.3,
+      "temple": 8.8
+     },
+     {
+      "shop": 24,
+      "forge": 17.3,
+      "lab": 15.2,
+      "altar": 17,
+      "camp": 17.3,
+      "temple": 9.3
+     },
+     {
+      "shop": 22.4,
+      "forge": 16.4,
+      "lab": 17.4,
+      "altar": 18.3,
+      "camp": 17.6,
+      "temple": 7.9
+     },
+     {
+      "shop": 23.7,
+      "forge": 18.3,
+      "lab": 17.4,
+      "altar": 15.8,
+      "camp": 17.2,
+      "temple": 7.7
+     },
+     {
+      "shop": 22.4,
+      "forge": 16.1,
+      "lab": 20.1,
+      "altar": 16.6,
+      "camp": 17.7,
+      "temple": 7
+     },
+     {
+      "shop": 24.1,
+      "forge": 17.5,
+      "lab": 14.8,
+      "altar": 18.6,
+      "camp": 16.2,
+      "temple": 8.8
+     },
+     {
+      "shop": 21.5,
+      "forge": 17.7,
+      "lab": 17.9,
+      "altar": 17.1,
+      "camp": 16.6,
+      "temple": 9.2
+     },
+     {
+      "shop": 23.6,
+      "forge": 18,
+      "lab": 16.3,
+      "altar": 16.6,
+      "camp": 16.6,
+      "temple": 8.9
+     },
+     {
+      "shop": 23.4,
+      "forge": 15.2,
+      "lab": 17.4,
+      "altar": 18.4,
+      "camp": 17.4,
+      "temple": 8.2
+     },
+     {
+      "shop": 23.4,
+      "forge": 16.9,
+      "lab": 16.8,
+      "altar": 17.4,
+      "camp": 18.7,
+      "temple": 6.8
+     },
+     {
+      "shop": 23.3,
+      "forge": 18.1,
+      "lab": 15.8,
+      "altar": 16.6,
+      "camp": 17.1,
+      "temple": 9.2
+     },
+     {
+      "shop": 23.5,
+      "forge": 16.6,
+      "lab": 17.6,
+      "altar": 17.6,
+      "camp": 15.8,
+      "temple": 8.7
+     },
+     {
+      "shop": 21.8,
+      "forge": 17.9,
+      "lab": 16.9,
+      "altar": 16.6,
+      "camp": 17.5,
+      "temple": 9.2
+     },
+     {
+      "shop": 24.4,
+      "forge": 15.4,
+      "lab": 18.4,
+      "altar": 17.2,
+      "camp": 17.1,
+      "temple": 7.5
+     },
+     {
+      "shop": 23.1,
+      "forge": 18.1,
+      "lab": 17.8,
+      "altar": 18.3,
+      "camp": 17.8,
+      "temple": 5
+     }
+    ]
+   },
+   {
+    "id": "norepeat-t2",
+    "meet": {
+     "shop": 76.4,
+     "forge": 64,
+     "lab": 65.3,
+     "altar": 62.7,
+     "camp": 64.7,
+     "temple": 62.8
+    },
+    "distinct": 3.96,
+    "slots": 5.94,
+    "repeat": 0,
+    "shopBy3": 57.1,
+    "byRound": [
+     {
+      "shop": 22.6,
+      "forge": 15.6,
+      "lab": 16,
+      "altar": 14.9,
+      "camp": 16.4,
+      "temple": 14.6
+     },
+     {
+      "shop": 20.9,
+      "forge": 16.9,
+      "lab": 17.4,
+      "altar": 13.5,
+      "camp": 14.9,
+      "temple": 16.5
+     },
+     {
+      "shop": 21.6,
+      "forge": 16.5,
+      "lab": 16.1,
+      "altar": 17.3,
+      "camp": 16.4,
+      "temple": 12.3
+     },
+     {
+      "shop": 22.6,
+      "forge": 15.6,
+      "lab": 16.4,
+      "altar": 16.9,
+      "camp": 17.4,
+      "temple": 11
+     },
+     {
+      "shop": 23.3,
+      "forge": 15.6,
+      "lab": 17.4,
+      "altar": 19.1,
+      "camp": 16.9,
+      "temple": 7.7
+     },
+     {
+      "shop": 19.5,
+      "forge": 16,
+      "lab": 16,
+      "altar": 15.6,
+      "camp": 16.4,
+      "temple": 16.5
+     },
+     {
+      "shop": 22.4,
+      "forge": 14.7,
+      "lab": 15.3,
+      "altar": 15.2,
+      "camp": 17.1,
+      "temple": 15.4
+     },
+     {
+      "shop": 22.1,
+      "forge": 16.4,
+      "lab": 16.9,
+      "altar": 16.9,
+      "camp": 15.5,
+      "temple": 12.1
+     },
+     {
+      "shop": 23.4,
+      "forge": 18,
+      "lab": 15.4,
+      "altar": 16.4,
+      "camp": 16.6,
+      "temple": 10.2
+     },
+     {
+      "shop": 23.4,
+      "forge": 16.4,
+      "lab": 17.9,
+      "altar": 17.3,
+      "camp": 16.9,
+      "temple": 8.3
+     },
+     {
+      "shop": 21.9,
+      "forge": 15.7,
+      "lab": 14.7,
+      "altar": 14.4,
+      "camp": 15.3,
+      "temple": 17.9
+     },
+     {
+      "shop": 23.1,
+      "forge": 14.9,
+      "lab": 15.4,
+      "altar": 15.9,
+      "camp": 15.3,
+      "temple": 15.3
+     },
+     {
+      "shop": 21,
+      "forge": 17.4,
+      "lab": 16.6,
+      "altar": 17,
+      "camp": 15.9,
+      "temple": 12.2
+     },
+     {
+      "shop": 22.1,
+      "forge": 16.4,
+      "lab": 16.8,
+      "altar": 16.4,
+      "camp": 17.9,
+      "temple": 10.4
+     },
+     {
+      "shop": 23.8,
+      "forge": 16.6,
+      "lab": 16.9,
+      "altar": 18.3,
+      "camp": 15.9,
+      "temple": 8.6
+     },
+     {
+      "shop": 20.1,
+      "forge": 14.8,
+      "lab": 15.6,
+      "altar": 15.9,
+      "camp": 15.8,
+      "temple": 17.9
+     },
+     {
+      "shop": 22.1,
+      "forge": 16.4,
+      "lab": 16.3,
+      "altar": 16.3,
+      "camp": 15.1,
+      "temple": 13.9
+     },
+     {
+      "shop": 23.1,
+      "forge": 15.6,
+      "lab": 16.5,
+      "altar": 15.8,
+      "camp": 16.1,
+      "temple": 13.1
+     },
+     {
+      "shop": 23.1,
+      "forge": 17.4,
+      "lab": 16.3,
+      "altar": 15.8,
+      "camp": 17.8,
+      "temple": 9.6
+     },
+     {
+      "shop": 23.7,
+      "forge": 16.9,
+      "lab": 16.5,
+      "altar": 16.9,
+      "camp": 17,
+      "temple": 8.9
+     }
+    ]
+   },
+   {
+    "id": "bag",
+    "meet": {
+     "shop": 75.6,
+     "forge": 75,
+     "lab": 75.4,
+     "altar": 76.1,
+     "camp": 75.9,
+     "temple": 75.9
+    },
+    "distinct": 4.54,
+    "slots": 5.94,
+    "repeat": 2.4,
+    "shopBy3": 46.5,
+    "byRound": [
+     {
+      "shop": 17.6,
+      "forge": 16.3,
+      "lab": 18,
+      "altar": 15.4,
+      "camp": 17.6,
+      "temple": 15.2
+     },
+     {
+      "shop": 16.1,
+      "forge": 15.9,
+      "lab": 17,
+      "altar": 18.1,
+      "camp": 15.3,
+      "temple": 17.6
+     },
+     {
+      "shop": 16.9,
+      "forge": 16.6,
+      "lab": 14.1,
+      "altar": 17.7,
+      "camp": 17,
+      "temple": 17.8
+     },
+     {
+      "shop": 16.4,
+      "forge": 16.6,
+      "lab": 16.5,
+      "altar": 17.1,
+      "camp": 16.6,
+      "temple": 16.9
+     },
+     {
+      "shop": 16.6,
+      "forge": 17.3,
+      "lab": 16.1,
+      "altar": 16.6,
+      "camp": 17.3,
+      "temple": 16.1
+     },
+     {
+      "shop": 17.4,
+      "forge": 15.7,
+      "lab": 17.4,
+      "altar": 17.3,
+      "camp": 16.1,
+      "temple": 16.2
+     },
+     {
+      "shop": 17.6,
+      "forge": 19,
+      "lab": 16.3,
+      "altar": 15.3,
+      "camp": 16.3,
+      "temple": 15.5
+     },
+     {
+      "shop": 15.6,
+      "forge": 16.6,
+      "lab": 18.1,
+      "altar": 17.1,
+      "camp": 15.3,
+      "temple": 17.3
+     },
+     {
+      "shop": 16.9,
+      "forge": 17.6,
+      "lab": 17.1,
+      "altar": 17.1,
+      "camp": 15.7,
+      "temple": 15.5
+     },
+     {
+      "shop": 16.5,
+      "forge": 16.3,
+      "lab": 15.6,
+      "altar": 16.1,
+      "camp": 18.8,
+      "temple": 16.8
+     },
+     {
+      "shop": 17.6,
+      "forge": 15.2,
+      "lab": 17.1,
+      "altar": 17.4,
+      "camp": 17.8,
+      "temple": 14.9
+     },
+     {
+      "shop": 16.7,
+      "forge": 16.4,
+      "lab": 15.2,
+      "altar": 16.3,
+      "camp": 17.5,
+      "temple": 17.9
+     },
+     {
+      "shop": 17.6,
+      "forge": 17.4,
+      "lab": 16.3,
+      "altar": 16,
+      "camp": 15.9,
+      "temple": 16.9
+     },
+     {
+      "shop": 17.6,
+      "forge": 17.8,
+      "lab": 16,
+      "altar": 17.4,
+      "camp": 15.3,
+      "temple": 15.9
+     },
+     {
+      "shop": 17.9,
+      "forge": 16.1,
+      "lab": 17.3,
+      "altar": 16.7,
+      "camp": 17,
+      "temple": 15.1
+     },
+     {
+      "shop": 17.2,
+      "forge": 16.8,
+      "lab": 16.1,
+      "altar": 15.9,
+      "camp": 17.1,
+      "temple": 17
+     },
+     {
+      "shop": 16.6,
+      "forge": 18.1,
+      "lab": 16.6,
+      "altar": 15.9,
+      "camp": 17.3,
+      "temple": 15.4
+     },
+     {
+      "shop": 16.4,
+      "forge": 18.1,
+      "lab": 15.3,
+      "altar": 17.6,
+      "camp": 15.9,
+      "temple": 16.8
+     },
+     {
+      "shop": 16.7,
+      "forge": 15.7,
+      "lab": 16.1,
+      "altar": 17.2,
+      "camp": 17.8,
+      "temple": 16.4
+     },
+     {
+      "shop": 16.8,
+      "forge": 16.4,
+      "lab": 16.6,
+      "altar": 17.6,
+      "camp": 15.3,
+      "temple": 17.4
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "r": 1,
+    "maps": "1-6",
+    "newFamilies": 19,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 25.2,
+     "forge": 15.2,
+     "lab": 16.1,
+     "altar": 17.3,
+     "camp": 17.1,
+     "temple": 9.2
+    }
+   },
+   {
+    "r": 2,
+    "maps": "1-6",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 24.7,
+     "forge": 18.2,
+     "lab": 16.5,
+     "altar": 16.4,
+     "camp": 15.9,
+     "temple": 8.2
+    }
+   },
+   {
+    "r": 3,
+    "maps": "1-6",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 25.9,
+     "forge": 17.6,
+     "lab": 16.3,
+     "altar": 16.9,
+     "camp": 16.8,
+     "temple": 6.7
+    }
+   },
+   {
+    "r": 4,
+    "maps": "1-6",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 25.9,
+     "forge": 17.6,
+     "lab": 17.9,
+     "altar": 16.1,
+     "camp": 16.3,
+     "temple": 6.2
+    }
+   },
+   {
+    "r": 5,
+    "maps": "1-6",
+    "newFamilies": 0,
+    "boss": true,
+    "mission": false,
+    "act": {
+     "shop": 26.1,
+     "forge": 16.4,
+     "lab": 16.3,
+     "altar": 18.7,
+     "camp": 17.5,
+     "temple": 5
+    }
+   },
+   {
+    "r": 6,
+    "maps": "7-13",
+    "newFamilies": 24,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 27.4,
+     "forge": 15,
+     "lab": 15.1,
+     "altar": 16.1,
+     "camp": 17,
+     "temple": 9.3
+    }
+   },
+   {
+    "r": 7,
+    "maps": "7-13",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 25.8,
+     "forge": 15.7,
+     "lab": 16.7,
+     "altar": 16.4,
+     "camp": 17.2,
+     "temple": 8.2
+    }
+   },
+   {
+    "r": 8,
+    "maps": "7-13",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 26.3,
+     "forge": 17.1,
+     "lab": 16.9,
+     "altar": 16.9,
+     "camp": 16.1,
+     "temple": 6.8
+    }
+   },
+   {
+    "r": 9,
+    "maps": "7-13",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 26.1,
+     "forge": 16.4,
+     "lab": 16.6,
+     "altar": 17.4,
+     "camp": 17.3,
+     "temple": 6.2
+    }
+   },
+   {
+    "r": 10,
+    "maps": "7-13",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 24.4,
+     "forge": 17.4,
+     "lab": 17.6,
+     "altar": 17.9,
+     "camp": 17,
+     "temple": 5.7
+    }
+   },
+   {
+    "r": 11,
+    "maps": "14-20",
+    "newFamilies": 17,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 24.5,
+     "forge": 16.7,
+     "lab": 18,
+     "altar": 16.1,
+     "camp": 16.4,
+     "temple": 8.3
+    }
+   },
+   {
+    "r": 12,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 26.4,
+     "forge": 17.1,
+     "lab": 15.7,
+     "altar": 16.7,
+     "camp": 17.1,
+     "temple": 6.9
+    }
+   },
+   {
+    "r": 13,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 24.9,
+     "forge": 16.5,
+     "lab": 17.3,
+     "altar": 17.3,
+     "camp": 17.2,
+     "temple": 6.8
+    }
+   },
+   {
+    "r": 14,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 26,
+     "forge": 17.9,
+     "lab": 16.9,
+     "altar": 17.7,
+     "camp": 16.1,
+     "temple": 5.5
+    }
+   },
+   {
+    "r": 15,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 26.1,
+     "forge": 17.9,
+     "lab": 17.3,
+     "altar": 16.6,
+     "camp": 17,
+     "temple": 5
+    }
+   },
+   {
+    "r": 16,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 25.8,
+     "forge": 15.3,
+     "lab": 16.1,
+     "altar": 16.7,
+     "camp": 18.3,
+     "temple": 7.8
+    }
+   },
+   {
+    "r": 17,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 24.9,
+     "forge": 17.7,
+     "lab": 16.9,
+     "altar": 16.8,
+     "camp": 16.1,
+     "temple": 7.5
+    }
+   },
+   {
+    "r": 18,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 25.4,
+     "forge": 16.4,
+     "lab": 17.1,
+     "altar": 17.5,
+     "camp": 16.9,
+     "temple": 6.8
+    }
+   },
+   {
+    "r": 19,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": false,
+    "act": {
+     "shop": 25.3,
+     "forge": 16.9,
+     "lab": 16.9,
+     "altar": 17.6,
+     "camp": 17.3,
+     "temple": 6
+    }
+   },
+   {
+    "r": 20,
+    "maps": "14-20",
+    "newFamilies": 0,
+    "boss": false,
+    "mission": true,
+    "act": {
+     "shop": 23.9,
+     "forge": 16.6,
+     "lab": 18.4,
+     "altar": 17.6,
+     "camp": 17.7,
+     "temple": 5.8
+    }
+   }
+  ],
+  "twists": {
+   "bargains": 190,
+   "moonlit": 213,
+   "highWater": 206,
+   "raptorRoost": 200,
+   "sunlit": 196,
+   "nettles": 186,
+   "bounty": 208,
+   "plenty": 181,
+   "vanguard": 213,
+   "mendingGround": 207
+  }
+ },
+ "puzzlePlacement": "docs/design/spread1-puzzles-2026-12-25.json"
+}

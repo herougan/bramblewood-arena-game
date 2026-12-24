@@ -5,8 +5,14 @@
 'use strict';
 let bud = null;
 function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
+// 2026-12-25 (EXPASYNC5L-2): the items and the ex- categories live in canonical/cosmetics.json; the page's copy gets them from assemble_arena.py.
 const D = typeof __EXPROGRESS__ !== 'undefined' ? __EXPROGRESS__ // eslint-disable-line no-undef
-  : (typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'expedition-progress.json')) : null);
+  : (typeof require === 'function' ? nodeData() : null);
+function nodeData(){
+  const at = f=> require(require('path').join(__dirname, 'canonical', f)), C = at('cosmetics.json').categories, ex = Object.keys(C).filter(c=> c.startsWith('ex-'));
+  const items = Object.keys(C).reduce((a, c)=> a.concat(C[c].items.filter(it=> ex.includes(c) || it.source.kind === 'expedition').map(it=> Object.assign({category: c}, it))), []);
+  return Object.assign({}, at('expedition-progress.json'), {categories: ex.reduce((o, c)=> (o[c] = C[c], o), {}), items});
+}
 
 const KEY = 'bramblewood_exprogress_v1', DONE_KEEP = 60;
 const N_KEYS = ['runs', 'finished', 'left', 'wins', 'clears', 'goals', 'missions', 'fresh', 'bestWins'];
@@ -154,7 +160,7 @@ function addXp(p, xp){ const L0 = levelOf(p.xp).level, add = num(xp), items = []
 function itemsEarned(p){ const L = levelOf(p.xp).level, out = [];
   for(let k = 2; k <= L; k++) if(LEVEL_ITEM[k]) out.push(LEVEL_ITEM[k]);
   D.achievements.forEach(a=>{ if(a.item && own(p.ach, a.id)) out.push(a.item); });
-  return uniq(out.concat(p.treeItems)); }
+  return uniq(out.concat(p.treeItems.filter(id=> D.items.some(it=> it.id === id)))); } // 2026-12-25 (EXPASYNC5L-2): a saved id grants only the Expedition's own items
 // Runs finished before this progress existed (the Expedition's meta.n) count for the run tasks once, with no XP.
 function catchUp(p, meta){ const m = isObj(meta) && isObj(meta.n) ? meta.n : {}; p.n.runs = Math.max(p.n.runs, num(m.runs)); p.n.finished = Math.max(p.n.finished, num(m.runs)); p.n.clears = Math.max(p.n.clears, num(m.clears)); return p; }
 // Two devices' saves: counters and XP the larger, sets joined, the history by run id (newest first), the later month (the same month: each part the larger).
