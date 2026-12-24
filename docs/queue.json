@@ -2823,9 +2823,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T06:03:57",
-   "updated": "2026-12-25T06:03:57",
+   "updated": "2026-12-25T06:15:35",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2837,9 +2837,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T06:11:12",
-   "updated": "2026-12-25T06:11:12",
+   "updated": "2026-12-25T06:15:35",
    "last_log_line": "",
    "review": "SHIP"
   }

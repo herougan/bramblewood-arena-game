@@ -3,6 +3,19 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 - [ ] SELF1-1 LANESPLIT (lane A, next after CARDNAME1-FIX; replaces LOAD3; brief /home/claude/briefs/selfcheck-0535.md): Expedition UI -> bramblewood-expedition-ui.js, puzzle screens -> bramblewood-puzzle-ui.js (hooks + ensureGroup), puzzle data lazy via setData; >= 400 K chars headroom; then EXUI1 / EXFEEL1 (lane E) and PUZZLE2-4 (lane P) run beside lane A. Was LOAD3: win back app-script headroom (perf1205d ceiling 9e6, now ~8.98e6): move rarely opened screens into split groups (tools/build/load_groups.json, LOAD2's ensureGroup) and puzzle data out of the app script (fetched or grouped on first open); target >= 400 KB headroom, no ceiling raise
 
+## Critic 04:50 (brief /home/claude/briefs/critic-0450.md), ranked by player impact
+- [ ] CRIT1-2 (lane A, NEXT after CARDNAME1-FIX, small): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
+- [ ] CRIT1-1 (lane A, with E2E-RPG-5): the Expedition tour's dialogue dock covers Start a run and every choice; stale bubbles reappear (boss match, end screen); tests run with the tour off
+- [ ] CRIT1-3 (card names, lane E after LANESPLIT): Expedition small card pictures have no names (leaders, army + Merge, Choose 1, foe army)
+- [ ] CRIT1-4 (card names, lane A): first-deck window says 'These 20 go with you' but shows 10 nameless tiles
+- [ ] CRIT1-5 (lane E): the Expedition match result uses RPG text (deck advice, 'Rework my deck' leaves the run); never says a heart was lost or wins of 10
+- [ ] CRIT1-6 (lane A): map stop names cut off at 390 ('The Thistle Ba…')
+- [ ] CRIT1-7 (lane C, texts): the main mode has five names (Exploration, Map, Road, Conquest, skirmish); home tip 'S is the rarest' is wrong (SS / SSS)
+- [ ] CRIT1-8 (lane A): phone fight: foe's Health / Lumber chip unlabeled beside yours under 'You'
+- [ ] CRIT1-9 (lane C-D): Trail Tree has no December (months start 2027-01): ten plain +XP rows
+- [ ] CRIT1-10 (lane E): Expedition Level reuses the main game's bare 'Level N' text: two 'Level N /200 XP' bars with different numbers
+- [ ] QA lead (unranked): switchTab('deck') during a live match froze the page for minutes (no tap found that does it) -> qa-explorer
+
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
@@ -32,8 +45,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
-- [ ] SELF1-4 SPREAD1-RULES RUNNING 06:00: PREMDENSITY-1 / SKSPREAD2-1 checks, test fails on clumps / 9-map gaps, re-pick the Test Lab map (27 is a clump)
-- [ ] SELF1-8 EXART1 RUNNING 06:00: ~10 art choices each for artefact tiers, twists, the 27 artTodo items, rank tiers (round-4 canvas)
+- [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 
 - [~] ARTFIX1 HELD for the owner (04:10, branch artfix1 1ed9a1556, ARTFIX1-1 YET: 85 card arts changed, rule 11-13 'never replace card art unless rejected'); still to redo: oarfish, opah, obsidian-scorpion, savanna-cheetah, phoenix-fledgling, rockslide-ram, floors m21 / mt. Was (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
@@ -42,6 +54,8 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- SPREAD1-RULES (06:15, merged): checks for PREMDENSITY-1 (broken on Maps 40-49: 1.8 premier skills a map) and SKSPREAD2-1 (6 breaks, queued SPREAD1-SKS); clump / gap test; SPREAD1-1 now Stomping Grounds 23, Test Lab 28
+- EXART1 (06:15, merged decisions; 17 boards on round-4 page 'Expedition items: art'): EXART1-1..4 YET; picked seals / emotes / pets fail qa.py stray pixels -> clean before import
 - PUZZLE-CORE (05:58, merged a096dac7b; perf1205d fresh pass; headroom ~22 K chars -> LANESPLIT next): 43 puzzles + BramblewoodPuzzle (nextAnswer, pinned answers)
 - EXPASYNC5L-2 (04:35, merged): Trail Tree + Unlocks (Level bar opens them; only Start a run on the home), 159 earned looks wearable, Expedition Level + badges on the profile card; light / dark shots
 - [x] DOD1 (03:40): docs/overnight/dod-matrix.md — 387 cells: done 153, partial 96, missing 87, n/a 51
