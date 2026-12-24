@@ -1,3 +1,8 @@
+## 2026-12-25 Package EXART1 (SELF1-8): art choices for the Expedition items
+- **Players:** nothing on screen yet.
+- **Canvas:** page "Expedition items: art": 10 choices each for artefact tier icons, the day's twist, card backs, board frame, emotes, decor, pets and the 11 rank emblems, built from game art and Fluent emoji (no paid generations).
+- **Decisions:** EXART1-1..4 (YET).
+
 ## 2026-12-25 Package SPREAD1-RULES: the spread checks, and a better home for the Test Lab
 - **Players:** nothing on screen yet. SPREAD1-1 re-measured: the Stomping Grounds will open on Map 23 and the Test Lab on Map 28 (were 24 and 27, which made Maps 24 and 27 clumps).
 - **Tool:** `tools/spread1/spread_2026_12_25.js` now checks PREMDENSITY-1 (broken on Maps 40-49: 1.8 premier skills, 1.9 families a map) and SKSPREAD2-1 (6 breaks, item SPREAD1-SKS).
