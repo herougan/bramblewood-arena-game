@@ -19,3 +19,4 @@
 - 04:50 running: CARDNAME1-FIX (lane A), LABDOD1-SIM (R), FACTIONKIT1+GUESTDECK4 (B), PUZZLE-CORE (C), critic.
 - 04:50 DoD matrix refreshed: done 153 -> 160, missing 87 -> 85 (X15, P1).
 - 04:50 batch-1023e: 15 packages waiting for the owner's release yes.
+- 05:05 PUZZLE-CORE finished -> package review; LOAD3 queued (app script near its 9 M ceiling) before PUZZLE2's screens.

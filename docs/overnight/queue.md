@@ -1,6 +1,8 @@
 # Overnight queue (the checker launches from the top of each lane; the critic and self-check append)
 Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. Lanes run one package at a time; C / D items run alongside anything.
 
+- [ ] LOAD3 (lane A, before PUZZLE2): win back app-script headroom (perf1205d ceiling 9e6, now ~8.98e6): move rarely opened screens into split groups (tools/build/load_groups.json, LOAD2's ensureGroup) and puzzle data out of the app script (fetched or grouped on first open); target >= 400 KB headroom, no ceiling raise
+
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
@@ -30,7 +32,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
-- [ ] PUZZLE-CORE RUNNING 04:12: canonical/puzzles.json (43 puzzles with real content), bramblewood-puzzle.js (pure: open / score / save merge / reward once), tests, texts; no arena_app.js -> PUZZLE2-4 then only wire screens
+- [~] PUZZLE-CORE IN REVIEW 05:05 (84a92c64a on puzzlecore; 43 puzzles with real content, BramblewoodPuzzle, 163 texts; risk: app script 8.98 of 9.0 M chars, perf1205d guard): canonical/puzzles.json (43 puzzles with real content), bramblewood-puzzle.js (pure: open / score / save merge / reward once), tests, texts; no arena_app.js -> PUZZLE2-4 then only wire screens
 - [~] ARTFIX1 HELD for the owner (04:10, branch artfix1 1ed9a1556, ARTFIX1-1 YET: 85 card arts changed, rule 11-13 'never replace card art unless rejected'); still to redo: oarfish, opah, obsidian-scorpion, savanna-cheetah, phoenix-fledgling, rockslide-ram, floors m21 / mt. Was (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
 - [x] LABDOD1-ART (03:55): 19 boards on the round-4 canvas, picks in LABDOD1-ART-1 (YET); art flaws seen: grey frames baked into art/scenes/mushroom-bg.png and some battlefields, flat grey background on art/cards/newt-doctor.png -> ARTFIX1 queued
 - [x] SPREAD1 (04:00): chart docs/design/spread1-2026-12-25.png; puzzle placement after MAPSK3 (docs/design/spread1-puzzles-2026-12-25.json: PUZZLE2-4 build from it); SPREAD1-1 DONE, SPREAD1-2 / -3 YET
