@@ -138,9 +138,10 @@ function walk(seed, starter, pr, o){
   ['5', -1, 3, 1.5, '__proto__', 'length', null].forEach(bad=> ok(!R.choose(ctx, back, {pick: bad}), 'bad pick ' + bad + ' refused'));
   ok(!R.choose(ctx, back, {merge: 'nope'}) && !R.choose(ctx, back, {merge: 'mudpuppy'}), 'a merge of a card not held, or at the floor, refused');
   eq(JSON.stringify(back), saved, 'bad answers change nothing, not even the log');
-  ok(R.choose(ctx, run, {skip: true}) && run.pending.k === 'doors', 'the skip, then the doors');
+  ok(R.choose(ctx, run, {skip: true, junk: {big: 'x'.repeat(500)}, card: {id: 1}}) && run.pending.k === 'doors', 'the skip (its extras dropped), then the doors');
   eq(run.pending.o, R.doorsFor('reroll3', 1), 'the doors are doorsFor(seed, 1)');
   ['x', 2, -1, 'rest', 'endless'].forEach(bad=> ok(!R.choose(ctx, run, {pick: bad}), 'bad door ' + bad + ' refused'));
+  const tampered = clone(run); tampered.pending.o = ['fight', 'camp']; ok(!R.choose(ctx, tampered, {pick: 0}) && !R.choose(ctx, tampered, {pick: 1}), 'a tampered saved door (fight, camp) is refused');
   const door = JSON.parse(JSON.stringify(run)), d0 = run.pending.o[0]; ok(R.choose(ctx, run, {pick: 0}) && R.choose(ctx, door, {pick: 0}), 'a door opens');
   ok(d0 === 'shop' ? run.pending.k === 'shop' : run.pending.k === 'act' && run.pending.a === d0, 'the door\'s stop (' + d0 + ') replaces the doors');
   eq(run.pending, door.pending, 'the same door opens the same offers');
@@ -205,8 +206,9 @@ const W20 = walk('twenty', 'riverbank', prng(20), {safe: true, endless: true, re
   ok(R.choose(ctx, run, {merge: 'water-vole'}, 2) && run.army['water-vole'] === 2 && run.levels['water-vole'] === 2 && R.armySize(run) === 16, 'a merge: 3 copies -> 2 at Level 2');
   ok(JSON.stringify(run.pending) === p0, 'the stop stays open');
   eq(run.log.slice(log0), [{merge: 'water-vole'}], 'the merge is logged');
+  run.army['beaver-builder']++; ok(R.armySize(run) > run.floor, 'above the floor again (each refusal below has one cause)');
   ok(!R.choose(ctx, run, {merge: 'river-dolphin'}), 'no merge of a single copy');
-  run.army['beaver-builder']++; run.levels['water-vole'] = D.MERGE_MAX; ok(!R.choose(ctx, run, {merge: 'water-vole'}), 'no merge at Level ' + D.MERGE_MAX);
+  run.levels['water-vole'] = D.MERGE_MAX; ok(!R.choose(ctx, run, {merge: 'water-vole'}), 'no merge at Level ' + D.MERGE_MAX);
   const v2 = R.newRun('merge', 'riverbank', 1), kinds = new Set(); v2.army['beaver-builder']++; v2.shells = 500;
   for(let i = 0; i < 60 && !v2.over; i++){ const p = v2.pending;
     if(!p){ R.enter(ctx, v2, R.reachable(v2)[i % R.reachable(v2).length].lane); continue; }
@@ -231,7 +233,13 @@ const W20 = walk('twenty', 'riverbank', prng(20), {safe: true, endless: true, re
   const forge = (fn)=>{ const l = clone(log); fn(l); return R.replay(ctx, 'twenty', 'riverbank', l); };
   const firstPick = log.findIndex(e=> e && typeof e === 'object' && Number.isInteger(e.pick));
   ok(forge(l=> l[firstPick].pick = 7) === null, 'a pick the model never offered is refused');
-  ok(forge(l=> l.splice(1, 0, {merge: 'river-dolphin'})) === null, 'a merge the run could not make is refused');
+  ok(forge(l=> l.splice(1, 0, {merge: 'water-vole'})) === null, 'a merge at the floor is refused');
+  // a single-copy merge where every other rule would allow one: the army above the floor, a stop open, the card under Level 10
+  let above = null;
+  for(let k = 1; k <= log.length && !above; k++){ const r = R.replay(ctx, 'twenty', 'riverbank', log.slice(0, k));
+    const one = r && r.pending && r.pending.k !== 'fight' && R.armySize(r) > r.floor ? Object.keys(r.army).sort().find(id=> r.army[id] === 1 && r.levels[id] < D.MERGE_MAX) : null;
+    if(one) above = {k, one}; }
+  ok(above && forge(l=> l.splice(above.k, 0, {merge: above.one})) === null, 'a merge of a single copy above the floor is refused (' + JSON.stringify(above) + ')');
   ok(forge(l=> l.splice(1, 0, 'w')) === null, 'a fight result where no fight waits is refused');
   ok(forge(l=> l[0] = 'x') === null && forge(l=> l[0] = 5) === null, 'an unknown entry is refused');
   ok(R.replay(ctx, 'twenty', 'riverbank', 'not a log') === null && R.replay(ctx, 'twenty', 'nobody', []) === null, 'no log or no starter: null');

@@ -24,8 +24,6 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXA-Q1 (owner call open; default a): losses that end a v 3 run. 0: none, only the Heart (a); 1: one loss (b); 3: three losses (c). Round 20 survived is the win.
   LOSS_LIMIT:0};
 const ROUND_V = 3;
-// The working names (EXA-Q2, Q5 open) are player text: one TX key each, so a rename never touches the model (EXPASYNC5 writes the keys).
-const TERMS = {heart:'ui.ex-heart', champion:'ui.ex-champion', merge:'ui.ex-merge'};
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.
 
@@ -465,7 +463,7 @@ function nextRound(run){
   if(run.round >= EX.RD.STOP){ run.over = 'cleared'; return; }
   run.round++; run.act = Math.min(EX.RD.N / EX.RD.ACT, Math.ceil(run.round / EX.RD.ACT)); run.pending = roundFight(run);
 }
-function chooseDoor(ctx, run, p, c){ const d = item(p.o, c.pick); if(!d) return false; run.pending = openStop(ctx, run, d); return true; }
+function chooseDoor(ctx, run, p, c){ const d = item(p.o, c.pick); if(!own(EX.RD.DOORS, d)) return false; run.pending = openStop(ctx, run, d); return true; } // a saved door is data: never a fight or a camp
 // After round N: 'rest' ends a won run; 'endless' takes the champion's stops and walks on.
 function chooseEnd(ctx, run, p, c){
   if(c.pick === 'rest'){ run.pending = null; run.over = 'cleared'; return true; }
@@ -515,9 +513,10 @@ function stopDone(run){
 // and at any stop {merge: id} (the stop stays open).
 function choose(ctx, run, c, now){
   const p = run.pending; if(run.over || !p || !c || typeof c !== 'object') return false;
-  const v3 = run.v === ROUND_V, ok = v3 && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
+  const v3 = run.v === ROUND_V; if(v3) c = logged(c); // a v 3 answer acts as it is logged, so play and replay match by construction
+  const ok = v3 && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
     : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : v3 && p.k === 'doors' ? chooseDoor(ctx, run, p, c) : v3 && p.k === 'end' ? chooseEnd(ctx, run, p, c) : false;
-  if(ok && v3) run.log.push(logged(c));
+  if(ok && v3) run.log.push(c);
   return ok && touch(run, now);
 }
 function chooseStep(ctx, run, p, c){
@@ -631,7 +630,7 @@ function keepRun(x, y){
 
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
-  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, TERMS, roundFight, doorsFor, survived, replay, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, doorsFor, survived, replay, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
