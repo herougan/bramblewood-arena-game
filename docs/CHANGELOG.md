@@ -1,3 +1,9 @@
+## 2026-12-25 Package CRITC1 (CRIT1-7, CRIT1-9): one word for the road, and a December Trail Tree
+- **Players:** 38 texts say "road" or plain "fight" instead of "Conquest" / "skirmish" (12 languages); "skirmish" is left for a map's side fight. The rank tip says "fight" but still "S is the rarest" (rules wording, left for the owner: elites and bosses also have SS and SSS). The Trail Tree has a theme and 4 items in December 2026 (Hearth and Holly, the same set as December 2027), and a month with no set reuses that month of the latest year.
+- **Not changed:** the "Skirmish Leader" label (owner's wording), admin texts, and the text still written directly in `arena_app.js` (e.g. a card's "(Conquest)" source tip, "Conquest maps", the "Fully clear a Conquest map" achievement), which this package could not edit.
+- **Decision:** CRITC1-1 (DONE).
+- **Tests:** new `tests/glossary1-2026-12-25.js`; `expunlock1` no longer expects a month without items (every month resolves now) and checks 2026-12 to +24 months.
+
 ## 2026-12-25 Package FK2FIX: the two failing field-kind checks
 - **Players:** road fight 9-5 (Map 13) no longer shows the Crab Shells Environment card; GUESTDECK2 (45bb7824e) had swapped the last Crab out of its CPU deck, so the kind fitted no card (FIELDKINDS2 takes such kinds off). No deck or card change.
 - **Test:** the Meadow Dash log line is re-pinned to "arrives at Speed 2." (TESTDEBT5, 8dc41b4d7; QUICK-2).

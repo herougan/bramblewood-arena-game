@@ -37,13 +37,13 @@ ok(/^const KIT_USES_PER_FIGHT = 2, KIT_FADE_MS = \d+;/.test(lineOf('const KIT_US
   const h0 = K.itemsHudHTML(fight('a', 0)), h1 = K.itemsHudHTML(fight('a', 1));
   ok(/id="hudPackBtn"/.test(h0) && !/hud-pack-used/.test(h0) && !/is-used/.test(h0), '1. unused: the pill, no badge');
   ok(/has-used/.test(h1) && /<span class="hud-pack-used" aria-hidden="true">1\/2<\/span>/.test(h1) && !/is-spent/.test(h1), '1. one used: "1/2" badge, not greyed');
-  ok(/1 of 2 used this skirmish/.test(h1), '1. the aria label says 1 of 2 used');
+  ok(/1 of 2 used this fight/.test(h1), '1. the aria label says 1 of 2 used');
   const h2 = K.itemsHudHTML(fight('a', 2, {kitSpentAt: Date.now() - 300}));
   ok(/is-used is-spent/.test(h2) && /2\/2<\/span>/.test(h2) && /animation-delay:-\d+ms/.test(h2), '1. two used: greyed "2/2", fading (delay keeps its place)');
   ok(K.itemsHudHTML(fight('a', 2, {kitSpentAt: Date.now() - K.KIT_FADE_MS - 10})) === '', '1. faded out after KIT_FADE_MS');
   ok(K.itemsHudHTML(fight('a', 2)) === '', '1. a resumed fight that was spent shows no pill');
   ok(/2\/3<\/span>/.test(K.itemsHudHTML(fight('boss', 2))) && !/is-spent/.test(K.itemsHudHTML(fight('boss', 2))), '1. against a grantsItem boss, 2 used is "2/3", still open');
-  ok(K.itemBlockReason('draught', fight('a', 2)) === TX('toast.kit-limit', {max: 2}), '1. a third item is refused with "2 items a skirmish."');
+  ok(K.itemBlockReason('draught', fight('a', 2)) === TX('toast.kit-limit', {max: 2}), '1. a third item is refused with "2 items a fight."');
   ok(K.itemBlockReason('draught', fight('boss', 3)) === TX('toast.kit-limit', {max: 3}), '1. a fourth against a grantsItem boss is refused');
 }
 ok(/m\.itemsUsed = kitUsesUsed\(m\) \+ 1;/.test(src) && !/m\.itemUsed\b/.test(src.split('\n').filter(l=> !/^\s*\/\//.test(l)).join('\n')), '1. useItem counts m.itemsUsed (the one-shot m.itemUsed is gone)');
@@ -149,7 +149,7 @@ CODES.forEach(c=>{ const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang
   ok(!('One item a skirmish.' in pack), `4. lang/${c}.json dropped the retired line`); });
 { const fr = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'fr.json'), 'utf8')), tr = createTranslator(fr);
   ok(tr(TX('ui.tower-cost-refund', {n: 7})) === '⚡ 7 · remboursé si vous perdez', `4. the template translates: ${tr(TX('ui.tower-cost-refund', {n: 7}))}`);
-  ok(tr(TX('ui.kit-head-sub', {n: 1, max: 2})) === '1/2 utilisés dans cette escarmouche', `4. the kit heading translates: ${tr(TX('ui.kit-head-sub', {n: 1, max: 2}))}`);
+  ok(tr(TX('ui.kit-head-sub', {n: 1, max: 2})) === '1/2 utilisés dans ce combat', `4. the kit heading translates: ${tr(TX('ui.kit-head-sub', {n: 1, max: 2}))}`);
   ok(tr(TX('ui.dungeon-sweep')) === '🧹 Balayage', '4. the Sweep button translates'); }
 ok(fs.existsSync(path.join(ROOT, 'tools', 'i18n_2026_10_18z.py')), '4. tools/i18n_2026_10_18z.py');
 { const ads = fs.existsSync(path.join(ROOT, 'docs', 'ads-considerations-2026-10-18.md')) ? fs.readFileSync(path.join(ROOT, 'docs', 'ads-considerations-2026-10-18.md'), 'utf8') : '';
