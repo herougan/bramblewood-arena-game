@@ -4276,7 +4276,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-water-blast": "Water Blast",
   "ui.skn-poison-blast": "Poison Blast",
   "ui.skn-shock-blast": "Electric Blast",
-  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.",
+  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it. Its main target gets Permafrost.",
   "ui.sk-blast-fire": "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-water": "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-poison": "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.",
@@ -5259,7 +5259,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sklong-waterBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} water damage and soaks it: the target is Wet and its Burn goes out. Lightning deals 1 more to a Wet unit and runs on to Wet units beside it. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-acidBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} acid damage that ignores Armor and is doubled against Structures. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-poisonBolt": "Every upkeep while it is Ready, it spits poison at the enemy facing it (or the nearest): no damage, but {n} Poison (at a bramble, {n} poison damage). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
-  "ui.sklong-blast": "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each, each with a 1 in 2 chance to Freeze. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
+  "ui.sklong-blast": "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each. Each hit that deals damage Freezes its unit until the round ends (a hit Armor stops: a 1 in 2 chance). The main target also gets Permafrost: it stays Frozen through the next round too, unless fire hits it or a Cleanse removes the Permafrost. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-fireBlast": "Every second round it is Ready, at the bolts' Speed 2, fire hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} fire damage each; fire sets dry units Burning. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-shockBlast": "Every second round it is Ready, at the bolts' Speed 2, lightning hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} lightning damage each, Shocking each for a round. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-waterBlast": "Every second round it is Ready, at the bolts' Speed 2, water hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} water damage each, leaving each Wet. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
@@ -5465,7 +5465,17 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skcombo-dynamite": "Embrittle or Rend first: Fragile neighbours take double.",
   "ui.skweak-changeling": "True Sight sees through its disguise.",
   "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again.",
-  "ui.codex3-weak": "Weaknesses"
+  "ui.codex3-weak": "Weaknesses",
+  "ui.skn-frostbite": "Frost-Bite",
+  "ui.sk-frostbite": "While the field is cold, its swings deal ice damage and Freeze what they hit.",
+  "ui.sk-frostbite-codex": "Cold: Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, and Winter. Elsewhere its swings stay physical.",
+  "ui.sklong-frostbite": "While the field is cold (Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, Winter), its swings deal ice damage instead of physical. Each hit that deals damage Freezes the target until the round ends (a Frozen unit can't act and its Wait doesn't count down), puts out its Burn and leaves it Wet. Armor still counts. Elsewhere its swings stay physical.",
+  "ui.skweak-frostbite": "Cold-resistant units take half and are never Frozen; cold-immune units take nothing. When the field isn't cold, it does nothing.",
+  "ui.skcombo-frostbite": "Lightning: the Wet it leaves takes 1 more shock and passes it on. Quick swings: a Freeze before the target acts costs it its swing.",
+  "ui.fb2-permafrost-tip": "Permafrost: stays Frozen {n} more round{s}. Fire thaws it; Cleanse removes it.",
+  "ui.fb2-permafrost-float": "🧊 Permafrost",
+  "ui.fb2-log-lay": "locked {name} in Permafrost 🧊",
+  "ui.fb2-log-held": "stays Frozen: Permafrost 🧊"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

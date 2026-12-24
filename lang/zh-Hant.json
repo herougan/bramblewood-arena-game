@@ -6687,5 +6687,17 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "它在攻擊時投擲。下回合迴旋鏢以等於其攻擊的速度沿該路飛回，再次擊中同一目標（目標不在就落空）；投擲者接住它，這就是它本回合的攻擊。投向荊棘時去程和回程都會擊中。若投擲者已不在，會擊中你在該路的單位（有迴旋鏢的單位會接住）或你的荊棘。飛行單位無法閃避它。",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登場時支付1木材，最多複製自身{n}次，屬性減半（等待1）。",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "打出時，把墓地中隨機{n}張生物卡帶回它旁邊，作為真正的卡牌。",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "打出時，把墓地中隨機{n}張生物卡作為真正的卡牌帶回它旁邊。"
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "打出時，把墓地中隨機{n}張生物卡作為真正的卡牌帶回它旁邊。",
+ "Frost-Bite": "霜噬",
+ "While the field is cold, its swings deal ice damage and Freeze what they hit.": "當戰場寒冷時，它的攻擊造成冰傷害並冰凍目標。",
+ "Cold: Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, and Winter. Elsewhere its swings stay physical.": "寒冷：嚴寒、冰雹、冰凍、地圖的霜凍、苔原與霜火地圖，以及冬季。其他時候它的攻擊仍是物理傷害。",
+ "While the field is cold (Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, Winter), its swings deal ice damage instead of physical. Each hit that deals damage Freezes the target until the round ends (a Frozen unit can't act and its Wait doesn't count down), puts out its Burn and leaves it Wet. Armor still counts. Elsewhere its swings stay physical.": "當戰場寒冷時（嚴寒、冰雹、冰凍、地圖的霜凍、苔原與霜火地圖、冬季），它的攻擊造成冰傷害而非物理傷害。每次造成傷害的命中都會冰凍目標直到回合結束（被冰凍的單位無法行動，等待也不減少），撲滅其灼燒並使其潮溼。護甲照常生效。其他時候它的攻擊仍是物理傷害。",
+ "Cold-resistant units take half and are never Frozen; cold-immune units take nothing. When the field isn't cold, it does nothing.": "耐寒單位只受一半傷害且不會被冰凍；免疫寒冷的單位不受傷害。戰場不寒冷時它沒有效果。",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Quick swings: a Freeze before the target acts costs it its swing.": "雷電：它留下的潮溼單位多受1點電擊並傳導出去。快速攻擊：在目標行動前冰凍它，使其失去這次攻擊。",
+ "Permafrost: stays Frozen {n} more round{s}. Fire thaws it; Cleanse removes it.": "永凍：再保持冰凍{n}回合。火焰可解凍；淨化可移除。",
+ "Permafrost": "永凍",
+ "locked {name} in Permafrost 🧊": "將{name}封入永凍 🧊",
+ "stays Frozen: Permafrost 🧊": "仍被冰凍：永凍 🧊",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it. Its main target gets Permafrost.": "可進行時每2回合一次，冰（{n}）命中對面（或最近）的敵人及其兩側單位。主目標獲得永凍。",
+ "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each. Each hit that deals damage Freezes its unit until the round ends (a hit Armor stops: a 1 in 2 chance). The main target also gets Permafrost: it stays Frozen through the next round too, unless fire hits it or a Cleanse removes the Permafrost. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.": "可進行期間每隔一回合，以彈的速度2，寒冰擊中正對（或最近）的敵人及其兩側單位，各造成{n}點冰冷傷害。每次造成傷害的命中都會冰凍其單位直到回合結束（被護甲擋下的命中：1/2機率）。主目標還獲得永凍：下一回合仍保持冰凍，除非被火焰擊中或淨化移除永凍。嘲諷和守護者不吸引兩側的傷害。所有彈類技能算作一個技能。"
 }
