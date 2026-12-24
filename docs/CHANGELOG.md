@@ -1,3 +1,8 @@
+## 2026-12-25 Package SPREAD1-RULES: the spread checks, and a better home for the Test Lab
+- **Players:** nothing on screen yet. SPREAD1-1 re-measured: the Stomping Grounds will open on Map 23 and the Test Lab on Map 28 (were 24 and 27, which made Maps 24 and 27 clumps).
+- **Tool:** `tools/spread1/spread_2026_12_25.js` now checks PREMDENSITY-1 (broken on Maps 40-49: 1.8 premier skills, 1.9 families a map) and SKSPREAD2-1 (6 breaks, item SPREAD1-SKS).
+- **Test:** `tests/spread1-2026-12-25.js` fails on a new or larger clump (6+ new things on a map) or a 9-map stretch with no new place; known cases are dated lists.
+
 ## 2026-12-25 Package PUZZLE-CORE: World 1's 43 puzzles as data and rules (no screens yet)
 - **Players:** nothing on screen yet (PUZZLE2-4 wire the screens). Ready for them: all 43 puzzles of Maps 1-40 and The Glimmer Depths with real content. Look closer has 50 finds and 7 decoys on the map art. Who goes there? has 8 riddles with a close-up crop and names from the map's own lists. Paths has 8 layouts (water, light, rails, ice; bridges and one-way tiles from Map 23), each solved at par. Next round has 7 frozen boards. `BramblewoodPuzzle.nextAnswer` plays one engine round for each (Map 4: the storm's own strike), and the test pins the answers. Drill has 8 set decks against a fight of the map.
 - **Rewards:** 41 pool cards, each paid once on the first solve. Map 22 now pays the Frost Hare Sprinter and Map 27 the Meerkat Sentry, because Steppe Saiga and Sulfur Vent Crab are fight rewards now. Map 25 pays none for now, and neither does Map 1 (decision PUZZLECORE-1). The stars rules are decision PUZZLECORE-2.

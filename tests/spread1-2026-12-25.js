@@ -20,4 +20,18 @@ ok(!near.length, 'no kind on neighbouring maps' + (near.length ? ': ' + near.joi
 const firsts = ['look', 'who', 'paths', 'next', 'drill'].map(k => Math.min(...main.filter(p => p.kind === k).map(p => p.map))).sort((a, b) => a - b);
 ok(new Set(firsts).size === 5, 'each kind first met on its own map (' + firsts.join(', ') + ')');
 ok(P.every(p => p.reward || p.note), 'a puzzle without a reward card says why');
+// 2026-12-25 (SPREAD1-RULES): no new clump (6+ new things on a map other than 0) and no 9-map stretch without a new place. Two named, dated lists
+// hold what is known. SPREAD1_APP is cleared by SPREAD1-APP's move (Stomping Grounds 23, Test Lab 28): an entry that no longer reproduces fails, so
+// the package has to empty it. CLUMPS_2026_12_25 is the card and field clumps a place move cannot clear (SPREAD1-2 / -3 YET): a cap per map.
+const SPREAD1_APP = { places: { 21: 6 }, gaps: ['22-30'] };
+const CLUMPS_2026_12_25 = { 2: 7, 3: 7, 4: 6, 6: 7, 7: 8, 8: 11, 9: 8, 10: 8, 11: 9, 13: 6, 16: 6, 17: 6, 21: 12, 27: 6, 32: 6, 35: 6, 40: 7 };
+const log = console.log; console.log = () => {}; let S; try { S = require(path.join(ROOT, 'tools/spread1/spread_2026_12_25.js')); } finally { console.log = log; }
+const over = S.newAt.filter(r => r.n && r.total >= 6 && r.total > (CLUMPS_2026_12_25[r.n] || 0)).map(r => 'Map ' + r.n + ': ' + r.total);
+ok(!over.length, 'no new or larger clump of 6+ new things' + (over.length ? ': ' + over.join(', ') : ''));
+const gone = Object.keys(CLUMPS_2026_12_25).filter(n => S.newAt.find(r => r.n === +n).total < 6);
+ok(!gone.length, 'every listed clump still is one (else delete its entry)' + (gone.length ? ': Maps ' + gone.join(', ') : ''));
+const long = S.gaps.places.filter(([a, b]) => b - a + 1 >= 9).map(g => g.join('-'));
+ok(long.every(g => SPREAD1_APP.gaps.includes(g)), 'no 9-map stretch without a new place (' + (long.join(', ') || 'none') + ')');
+const stale = SPREAD1_APP.gaps.filter(g => !long.includes(g)).concat(Object.entries(SPREAD1_APP.places).filter(([n, k]) => S.newAt.find(r => r.n === +n).places.length < k).map(([n]) => 'Map ' + n + ' places'));
+ok(!stale.length, 'SPREAD1_APP entries still reproduce (SPREAD1-APP deletes them)' + (stale.length ? ': ' + stale.join(', ') : ''));
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);
