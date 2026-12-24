@@ -2324,6 +2324,20 @@
    "updated": "2026-12-24T10:33:48",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "MAPRM2-CARDS",
+   "kind": "package",
+   "branch": "maprm2cards",
+   "worktree": "/home/claude/wt-maprm2cards",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T10:34:25",
+   "updated": "2026-12-24T10:34:25",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
