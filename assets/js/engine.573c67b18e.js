@@ -655,6 +655,8 @@ function buildDeckIdsFrom(cardCounts, rnd){
   return shuffle(ids, rnd);
 }
 const AI_LEVEL_MAX = 2;
+const AI_LEVEL_SIM = 3;
+function aiLevelOf(n){ if(Number(n) === AI_LEVEL_SIM) return AI_LEVEL_SIM; const k = Math.round(Number(n)) || 0; return Math.max(0, Math.min(AI_LEVEL_MAX, k)); }
 const HQ_MAX_HP = 100;
 const SUDDEN_DEATH_ROUND = 20;
 const SUDDEN_DEATH_CASTLE_ROUND = 25;
@@ -727,8 +729,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const battleMode = opts.battleMode || 'gravity';
   const slotMode = battleMode==='open' || battleMode==='gladiator';
   const aiAim = opts.aiAim != null ? !!opts.aiAim : recordEvents;
-  let aiLevel = opts.aiLevel != null ? Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(opts.aiLevel)) || 0)) : 1;
-  const aiSmart = ()=> aiAim && aiLevel >= 1, aiSmartest = ()=> aiAim && aiLevel >= 2;
+  let aiLevel = opts.aiLevel != null ? aiLevelOf(opts.aiLevel) : 1;
+  const aiSmart = ()=> aiAim && aiLevel >= 1, aiSmartest = ()=> aiAim && aiLevel >= 2, aiSim = ()=> aiAim && aiLevel === AI_LEVEL_SIM;
   const isGladiator = battleMode==='gladiator';
   const RESERVE_ROWS = slotMode ? Math.max(0, Math.min(2, Math.round(Number(opts.reserveRows)||0))) : 0;
   const RESERVE_ACTS = RESERVE_ROWS > 0 && !!opts.reserveActs;
@@ -6892,7 +6894,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiReserveOf(pl){ return Math.max(0, aiDeckAvgCost(pl) - 1); }
   const AI_PLAN_NEUTRAL = 0.6, AI_PLAN_WIN = 50;
   function aiPlanPlay(players, aiId, scored){
-    const ai = players[aiId], foe = players[otherId(aiId)], smartest = aiSmartest(); let best = null;
+    const ai = players[aiId], foe = players[otherId(aiId)], smartest = aiSmartest(), sim = aiSim(), opts2 = []; let best = null;
     const better = (s, sl)=> !best || s > best.s + 1e-9 || (Math.abs(s - best.s) <= 1e-9 && sl != null && best.sl != null && (Math.abs(sl) < Math.abs(best.sl) || (Math.abs(sl) === Math.abs(best.sl) && aiLaneTie(foe, sl, best.sl) === sl)));
     const legalAll0 = legalSlots(ai);
     scored.forEach(([hc, worth])=>{ if(!(worth > -50)) return; const d = CARD_DEFS[hc.defId] || {};
@@ -6903,9 +6905,65 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const score = aiSlotScorerSmartest(players, aiId, hc.defId);
       const wins = aiWinEnds(players, aiId, hc.defId, legal);
       legal.forEach(sl=>{ const s = worth + score(sl) + (smartest ? aiLaneBonus(sl) : rnd() * 0.4) + aiBloomSlotTerm(players, aiId, hc.defId, sl) + (wins && wins.includes(sl) ? AI_PLAN_WIN : 0);
+        if(sim) opts2.push({hc, sl, s});
         if(better(s, sl)) best = {hc, sl, s}; }); });
+    if(sim && opts2.length > 1){ const top = aiSimLook(players, aiId, opts2, best); if(top) return top; }
     return best;
   }
+  const AI_SIM = {K: 2, R: 1, PH: 1, gate: 2, W: 0.5, WIN: 40, L2: 1, looks: 0, playouts: 0, fails: 0};
+  let aiSimEng = null, aiSimDefs = null, aiSimR = null;
+  function aiSimSwing(c){ let a = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c)); if(isRaging(c) && !quietOn()) a *= 2; return a * (c.confused > 0 ? 0.5 : 1); }
+  function aiSimProject(players, aiId, H){
+    const foeId = otherId(aiId), us = [], mk = (c, mine)=> ({mine, slot: c.slot, tail: hugeTailOf(c), atk: (c.atk || 0) > 0 ? aiSimSwing(c) : 0, hp: (c.hp || 0) + (c.tempHp || 0), arm: nominalArmorOf(c), wait: Math.max(0, (c.wait || 0) - 1)});
+    allLive(players[aiId]).forEach(c=>{ if(Number.isInteger(c.slot) && !c.cageOf) us.push(mk(c, true)); });
+    aiFoes(allLive(players[foeId])).forEach(c=>{ if(Number.isInteger(c.slot) && !c.cageOf) us.push(mk(c, false)); });
+    const hq = pl=> Math.max(0, pl.hq.hp || 0) + Math.max(0, pl.hq.shield || 0); let me = hq(players[aiId]), them = hq(players[foeId]);
+    for(let r = 0; r < H && me > 0 && them > 0; r++){
+      const front = (mine, sl)=> us.find(u=> u.mine === mine && u.hp > 0 && (u.slot === sl || u.tail === sl)), dmg = new Map(); let toMe = 0, toThem = 0;
+      us.forEach(u=>{ if(!(u.hp > 0) || !(u.atk > 0) || u.wait > r) return; const t = front(!u.mine, u.slot);
+        if(t) dmg.set(t, (dmg.get(t) || 0) + Math.max(0, u.atk - t.arm)); else if(u.mine) toThem += u.atk; else toMe += u.atk; });
+      dmg.forEach((d, u)=>{ u.hp -= d; }); me -= toMe; them -= toThem; }
+    const board = mine=> us.reduce((t, u)=> t + (u.mine === mine && u.hp > 0 ? (u.atk + u.hp) / 2 : 0), 0);
+    return Math.max(0, me) - Math.max(0, them) + AI_SIM.W * (board(true) - board(false)) + (them <= 0 && me > 0 ? AI_SIM.WIN : me <= 0 && them > 0 ? -AI_SIM.WIN : 0); }
+  function aiSimState(){ const fl = {}; Object.keys(floors).forEach(k=>{ fl[k] = Object.assign({}, floors[k]); });
+    return {turnNo, phase, field: field && Object.assign({}, field), baseField: baseField && Object.assign({}, baseField), tideStart, zeitStart, windNow, windFrom, windGusts, windRound, windKind, suddenDeath, suddenDeathStage,
+      curInitiative, lunar, fullMoonWas, ashyUntil, fieldBreakUntil, combatNo, eng33Pass, firstBloodTaken, perishedTotal, uidCounter, derivedSeq, volcanoRiseFrom, cometRounds, volcanoResetAt,
+      en6RainWas, en6DryRun, en6RainSeen, en6SeasonWas, curses: Object.assign({}, curses), floors: fl}; }
+  function aiSimLoad(st){ ({turnNo, phase, field, baseField, tideStart, zeitStart, windNow, windFrom, windGusts, windRound, windKind, suddenDeath, suddenDeathStage, curInitiative, lunar, fullMoonWas, ashyUntil,
+      fieldBreakUntil, combatNo, eng33Pass, firstBloodTaken, perishedTotal, uidCounter, derivedSeq, volcanoRiseFrom, cometRounds, volcanoResetAt, en6RainWas, en6DryRun, en6RainSeen, en6SeasonWas} = st);
+    Object.keys(curses).forEach(k=>{ delete curses[k]; }); Object.assign(curses, st.curses); Object.keys(floors).forEach(k=>{ delete floors[k]; }); Object.assign(floors, st.floors); }
+  function aiSimPos(P, aiId){ const hq = pl=> Math.max(0, pl.hq.hp || 0) + Math.max(0, pl.hq.shield || 0), me = hq(P[aiId]), them = hq(P[otherId(aiId)]);
+    const board = pl=> allLive(pl).reduce((t, c)=> t + (c.cageOf ? 0 : (Math.max(0, c.atk || 0) + (c.hp || 0)) / 2), 0);
+    return me - them + AI_SIM.W * (board(P[aiId]) - board(P[otherId(aiId)])) + (P[otherId(aiId)].hq.hp <= 0 && P[aiId].hq.hp > 0 ? AI_SIM.WIN : P[aiId].hq.hp <= 0 && P[otherId(aiId)].hq.hp > 0 ? -AI_SIM.WIN : 0); }
+  function aiSimPlayOut(players, aiId, o, st0, js){
+    if(!aiSimEng){ aiSimDefs = Object.assign({}, CARD_DEFS); aiSimR = mulberry32(1); aiSimEng = makeSimEngine(aiSimDefs, ()=> aiSimR(), Object.assign({}, opts, {recordEvents: false, aiAim: true, aiLevel: 2})); }
+    Object.assign(aiSimDefs, derivedDefs); aiSimEng.aiSimLoad(st0 || aiSimState()); aiSimR = mulberry32((turnNo * 7919 + aiId * 104729 + 1) >>> 0); AI_SIM.playouts++;
+    const P = JSON.parse(js || JSON.stringify(players)), sideOf = id=> id === 1 ? 'A' : 'B', st = {}, foeId = otherId(aiId);
+    try{ if(o && o.uid != null && !aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null)) return null;
+      if(!P[foeId].playedThisTurn && (P[foeId].hand || []).length){
+        if(!aiSimDefs['ai-sim-wall']) aiSimDefs['ai-sim-wall'] = {id: 'ai-sim-wall', name: 'Wall', attack: 0, health: 30, wait: 0, cost: 0, rarity: 'common', token: true, effects: {}};
+        const f = P[foeId], held = new Set([...f.row.left, ...f.row.center, ...f.row.right].filter(x=> x && !x.gap && x.hp > 0).map(x=> x.slot)); let hit = null;
+        allLive(P[aiId]).forEach(c=>{ if(Number.isInteger(c.slot) && !((c.wait || 0) > 0) && (c.atk || 0) > 0 && !held.has(c.slot) && (!hit || c.atk > hit.atk)) hit = c; });
+        if(hit) aiSimEng.debugSpawnCard(P, sideOf, foeId, 'ai-sim-wall', hit.slot, st, null); }
+      let over = aiSimEng.resolveCombat(P, sideOf, st, null, (turnNo + 1) % 2 === 0 ? 1 : 2);
+      for(let r = 1; r < AI_SIM.R && !over; r++){
+        [1, 2].forEach(pid=>{ P[pid].playedThisTurn = false; P[pid].discardUsedThisTurn = false; });
+        aiSimEng.roundStart(P, turnNo + 1 + r, sideOf, st, null); over = aiSimEng.resolveCombat(P, sideOf, st, null, (turnNo + 1 + r) % 2 === 0 ? 1 : 2); }
+      if(!over && AI_SIM.PH > 0) return aiSimEng.aiSimProjectOn(P, aiId, AI_SIM.PH);
+    }catch(e){ AI_SIM.fails++; return null; }
+    return aiSimPos(P, aiId); }
+  function aiSimLook(players, aiId, opts2, best){
+    if(aiFog && aiFog.size) return null;
+    const foe = players[otherId(aiId)]; if(AI_SIM.gate === 2 && (turnNo < 2 || allLive(foe).length < 2)) return null;
+    opts2.sort((a, b)=> b.s - a.s || Math.abs(a.sl) - Math.abs(b.sl) || a.sl - b.sl);
+    const sig = o=> o.hc.defId + '|' + ((aiFront(foe, o.sl) || {}).uid || 'open'), seen = new Set(), pick = [];
+    for(const o of opts2){ if(pick.length >= AI_SIM.K) break; const k = sig(o); if(seen.has(k)) continue; seen.add(k); pick.push(o); }
+    if(pick.length < 2) return null;
+    AI_SIM.looks++; const st0 = aiSimState(), js = JSON.stringify(players), vals = pick.map(o=> aiSimPlayOut(players, aiId, {uid: o.hc.uid, sl: o.sl}, st0, js)), got = vals.filter(v=> v != null);
+    if(!got.length) return null;
+    const floor = Math.min(...got); let top = null;
+    opts2.forEach(o=>{ const i = pick.indexOf(o), s = o.s + AI_SIM.L2 * ((i >= 0 && vals[i] != null ? vals[i] : floor) - floor); if(!top || s > top.s + 1e-9) top = {hc: o.hc, sl: o.sl, s}; });
+    return best.sl == null && best.s > top.s ? best : top; }
   const AI_HIGH_VALUE = 1.5;
   const AI_SAVE_REACH = 2;
   const AI_PLAN_REACH = 3, AI_PLAN_TURNS = 2, AI_PLAN_VALUE = 1.5;
@@ -9037,7 +9095,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API  , swingTargets  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
       armorNow: (card, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ const u = [1,2].flatMap(p=> rowsUnitsOf(curPlayers[p])).find(x=> x && String(x.uid) === String(card.uid)) || card;
-      return {armor: nominalArmorOf(card, u)  , magic: magicArmorOf(card)}; }finally{ curPlayers = prev; } }, darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, pipProgress  , en6DryRun: ()=> en6DryRun  , fieldActive, fireOnBoard, resourceInFight  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN  , isTinyDef, aiHugeLoss  , isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig   };
+      return {armor: nominalArmorOf(card, u)  , magic: magicArmorOf(card)}; }finally{ curPlayers = prev; } }, darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = aiLevelOf(n); }  , aiSimParams: p=> Object.assign(AI_SIM, p || {})  , aiSimLoad  , aiSimState, aiSimPlayOut  , aiSimProjectOn: (P, aiId, H)=>{ curPlayers = P; return aiSimProject(P, aiId, H); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, pipProgress  , en6DryRun: ()=> en6DryRun  , fieldActive, fireOnBoard, resourceInFight  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN  , isTinyDef, aiHugeLoss  , isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig   };
 }
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){
   opts = opts || {};
@@ -9122,7 +9180,7 @@ function fogPeekRoll(seed, uid, def){
   return kind === 'skill' ? {kind, skill: keys[Math.floor(rnd() * keys.length)]} : {kind};
 }
 if(typeof module !== 'undefined' && module.exports){
-  module.exports = { TRIGGER_LAYER_CAP  , makeSimEngine, simulateOneMatch, mulberry32, AI_LEVEL_MAX, TRIGGER_KEYS, ACTION_KEYS, ALWAYS_ON_HOOKS, SUDDEN_DEATH_ROUND, SUDDEN_DEATH_CASTLE_ROUND, DRAW_ROUND_CAP, STALL_ROUNDS_FOR_DRAW, STALL_DRAW_FROM_ROUND, boardSignature, noActionsLeft };
+  module.exports = { TRIGGER_LAYER_CAP  , makeSimEngine, simulateOneMatch, mulberry32, AI_LEVEL_MAX, AI_LEVEL_SIM  , TRIGGER_KEYS, ACTION_KEYS, ALWAYS_ON_HOOKS, SUDDEN_DEATH_ROUND, SUDDEN_DEATH_CASTLE_ROUND, DRAW_ROUND_CAP, STALL_ROUNDS_FOR_DRAW, STALL_DRAW_FROM_ROUND, boardSignature, noActionsLeft };
 }
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {fogOfWarView, fogPeekRoll, FOG_REVEAL_KEYS});
 if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf;
