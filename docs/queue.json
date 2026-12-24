@@ -2431,11 +2431,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
-   "started": "2026-12-24T15:52:00",
-   "updated": "2026-12-24T15:52:00",
+   "status": "done",
+   "started": "2026-12-24T19:34:27",
+   "updated": "2026-12-24T19:40:24",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "HUBPREM1",
@@ -2616,6 +2616,20 @@
    "status": "done",
    "started": "2026-12-24T18:43:55",
    "updated": "2026-12-24T18:47:50",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ANNOUNCE1",
+   "kind": "package",
+   "branch": "announce1",
+   "worktree": "/home/claude/wt-announce1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T19:50:26",
+   "updated": "2026-12-24T19:56:46",
    "last_log_line": "",
    "review": "SHIP"
   }

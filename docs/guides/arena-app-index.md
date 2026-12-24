@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2107, `escapeAttr` 1464, `getCardDefs` 673, `numOr` 436, `boardCardEl` 392, `showToast` 335, `reducedMotion` 300, `floatText` 220, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 144, `switchTab` 136, `mapNumberOf` 116, `fightSafe` 100, `sk1Patch` 95, `denyShake` 89, `loadConquestProgress` 85, `conquestNodeId` 83, `isSignedIn` 82, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 74, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `mainConquestMaps` 60, `grantCurrency` 59, `fxLevel` 57, `tabOpen` 56, `loadTutorialDone` 55, `renderPlay` 54, `loadDialogueFlags` 52, `updateCardStatusDisplay` 51, `updateCardHpDisplay` 51, `parseGrantText` 50, `saveCurrencies` 49, `unlockCardForPlayer` 48, `mapIdAt` 47, `skillDefOf` 45, `isMapUnlocked` 44, `dnFloat` 44, `deckTotal` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 38, `setDialogueFlag` 37, `loadFactionChoice` 36, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `copyLevel` 35, `copyModelOn` 34, `resolveRound` 33
+`escapeHtml` 2107, `escapeAttr` 1468, `getCardDefs` 674, `numOr` 436, `boardCardEl` 395, `showToast` 335, `reducedMotion` 301, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 144, `switchTab` 136, `mapNumberOf` 117, `fightSafe` 105, `sk1Patch` 95, `denyShake` 89, `loadConquestProgress` 86, `conquestNodeId` 84, `isSignedIn` 82, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 74, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `mainConquestMaps` 60, `grantCurrency` 60, `fxLevel` 60, `tabOpen` 56, `loadTutorialDone` 55, `renderPlay` 54, `loadDialogueFlags` 53, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `unlockCardForPlayer` 49, `saveCurrencies` 49, `mapIdAt` 48, `skillDefOf` 45, `isMapUnlocked` 44, `dnFloat` 44, `deckTotal` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `setDialogueFlag` 38, `loadTutorial2Done` 38, `loadFactionChoice` 36, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `copyLevel` 35, `copyModelOn` 34, `resolveRound` 33
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -71,6 +71,7 @@
 - `PERSONAL2`: no test names it
 - `PERSONAL3`: no test names it
 - `CHEST1`: chest1-2026-12-02.js
+- `LOOT1`: chest4-2026-12-24.js
 - `FX1206`: fx1206-2026-12-05.js, fx1207-2026-12-05.js
 - `VFX1207`: vfx1207-2026-12-07.js
 - `CD1_HIT`: cd1-2026-12-14.js

@@ -2881,7 +2881,7 @@
  "Low: nothing can find or hit it until it strikes": "엎드림: 공격할 때까지 아무것도 찾거나 맞힐 수 없음",
  "Under {n} Health at round's end: sinks": "라운드 종료 시 체력 {n} 미만: 가라앉음",
  "Undo": "실행 취소",
- "Unique": "고유",
+ "Unique": "유니크",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "유니크 이상 카드는 사본마다 보석 소켓이 하나 있어요. 마테리아 보석을 끼우면 오래가는 보너스를 받아요. 끼울 때도 뺄 때도 비용이 들어요(보석은 돌아와요). 보석은 작업대에서 마법 가루로 만들어요.",
  "Unit Health": "유닛 체력",
  "Units defeated": "처치한 유닛",
@@ -6698,5 +6698,6 @@
  "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; a hit that deals damage Freezes until the round ends. If that Froze the main target, it gets Permafrost: Frozen through the next round too, unless fire or a Cleanse ends it; then none for 2 rounds. Taunt and Guardian don't pull the side hits.": "가능한 라운드 두 번에 한 번, 속도 2로 얼음이 맞은편(또는 가장 가까운) 적과 그 양옆 유닛에게 각각 냉기 피해 {n}. 피해를 준 공격은 라운드가 끝날 때까지 빙결시켜요. 이걸로 주 대상이 빙결되면 영구 동토: 불이나 정화로 끝나지 않으면 다음 라운드에도 빙결돼요. 그 뒤 2라운드는 다시 걸리지 않아요. 양옆 피해는 도발이나 수호자에게 끌려가지 않아요.",
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "가능한 동안 매 유지 단계: 맞은편 적에게 냉기 피해 {n}, 피해가 들어가면 빙결.",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "가능한 동안 매 유지 단계에 맞은편(또는 가장 가까운) 적에게 냉기 피해 {n}. 피해가 들어가면 그 라운드가 끝날 때까지 빙결(방어구에 막히면 1/2 확률, 이미 빙결된 유닛 제외). 탄은 속도 2로 다른 공격보다 먼저, 탄 스킬은 모두 합쳐 스킬 하나예요.",
- "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "가능한 동안 매 유지 단계에 맞은편(또는 가장 가까운) 적을 쏴 냉기 피해 {n}. 피해가 들어가면 그 라운드가 끝날 때까지 빙결(방어구에 막히면 1/2 확률, 이미 빙결된 유닛 제외). 화살은 속도 0으로 공격 다음에, 화살 스킬은 모두 합쳐 스킬 하나예요."
+ "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "가능한 동안 매 유지 단계에 맞은편(또는 가장 가까운) 적을 쏴 냉기 피해 {n}. 피해가 들어가면 그 라운드가 끝날 때까지 빙결(방어구에 막히면 1/2 확률, 이미 빙결된 유닛 제외). 화살은 속도 0으로 공격 다음에, 화살 스킬은 모두 합쳐 스킬 하나예요.",
+ "Dropped by enemies you defeated": "쓰러뜨린 적이 떨어뜨린 전리품"
 }
