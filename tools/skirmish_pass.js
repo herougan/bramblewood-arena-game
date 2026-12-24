@@ -129,11 +129,14 @@ const isLumberMaker = id=>{ const e = (CARD_DEFS_BASELINE[id]||{}).effects || {}
 // rewards, packs and faction track"): decks --pool=walk takes the cards at least 6 of the 10 BAL24 players hold arriving at the map
 // (tools/opt/ref5_prog.js walk, seeds bal24-1 .. bal24-10: the game's own economy, packs opened by rollPackCards, the Otters' faction track), each up
 // to the copies the middle player owns (Base and starter cards unlimited). The default (--pool=road) stays Maps 0-24's: Base + earlier maps' rewards.
-const POOL_KIND = opt('pool', 'road'), WALK_K = 10, walkPools = {};
+// 2026-12-24 (GUESTDECK2, decision GUESTDECK1-1): the walk is the PG one (ref5_prog walk {pg: true}: no Base card unless given, the real starting
+// deck and the tutorial's faction cards, reward cards at a mid player's rank), so a copy counts once; --walk=legacy is ROAD50's pre-PG walk
+// (Maps 25-50's records of 2026-12-03 / 12-17); --side=hummingbirds walks the other faction
+const POOL_KIND = opt('pool', 'road'), WALK_K = 10, walkPools = {}, WALK_PG = opt('walk', 'pg') !== 'legacy', WALK_SIDE = opt('side', 'otters');
 function walkPoolAt(mapNo){
   if(walkPools[mapNo]) return walkPools[mapNo];
   const R5 = require('./opt/ref5_prog.js'), copies = {};
-  for(let k = 1; k <= WALK_K; k++){ const st = R5.walk('bal24-' + k, mapNo, ()=> null); Object.keys(st.owned).forEach(id=> (copies[id] = copies[id] || []).push(st.unlimited.has(id) ? 99 : st.owned[id])); }
+  for(let k = 1; k <= WALK_K; k++){ const st = R5.walk('bal24-' + k, mapNo, ()=> null, {pg: WALK_PG, side: WALK_SIDE}); Object.keys(st.owned).forEach(id=> (copies[id] = copies[id] || []).push(st.unlimited.has(id) ? 99 : st.owned[id])); }
   const out = {}; Object.keys(copies).filter(id=> copies[id].length * 2 > WALK_K).forEach(id=>{ const c = copies[id].concat(Array(WALK_K - copies[id].length).fill(0)).sort((a, b)=> a - b); out[id] = c[WALK_K / 2 - 1]; });
   return walkPools[mapNo] = out;
 }
@@ -149,7 +152,8 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
   const ids = ownedAt(mapNo).sort((a, b)=> strength(b) - strength(a) || (a < b ? -1 : 1));
   // ROAD50 (2026-12-03): --pool=walk, the copies held; and the game's copy ladder (maxCopiesForRarity: a Rare 3, a Very Rare 2), which DCAP above
   // predates (Maps 1-24's decks hold 4 of some Rares, e.g. Otter Centurion)
-  const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity), POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4);
+  // GUESTDECK2 (2026-12-24): with the PG walk the copies held and the game's ladder decide (PG-1: 5 Commons), not the old 4-copy cap
+  const cap = id=> Math.min(POOL_KIND === 'walk' && WALK_PG ? 5 : 4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity), POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4);
   const fill = start=>{ const deck = Object.assign({}, start||{}); let n = deckSize(deck); for(const id of ids){ if(deck[id]) continue; const k = Math.min(cap(id), 20 - n); if(k <= 0) break; deck[id] = k; n += k; } return deck; };
   // 2026-12-14 (BALROAD3): --repair keeps the map's current deck and replaces only the cards a player cannot hold there, copy for copy,
   // each by the owned card (of the 12 strongest not in the deck) that scores best on the map's fights at 24 games a fight; a card under its
@@ -556,7 +560,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   const OUT_FILE = opt('out', null) ? path.resolve(ROOT, opt('out')) : null, REP_FILE = OUT_FILE || DECKS_FILE;
   let rep = {}; try{ rep = JSON.parse(fs.readFileSync(REP_FILE, 'utf8')); }catch(e){}
   rep.road = rep.road || {}; rep.note = OUT_FILE ? `Map reference decks, a record (tools/skirmish_pass.js decks --pool=${POOL_KIND} --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.` : 'Road decks (tools/skirmish_pass.js decks); the game reads them from arena_app.js WINRATE_REF_DECKS. Map 0 plays the Otter starter.';
-  if(OUT_FILE) rep.pool = POOL_KIND === 'walk' ? `walk: the cards at least ${WALK_K / 2 + 1} of ${WALK_K} BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..${WALK_K}) hold arriving at the map, up to the middle player's copies` : 'road: Base + every earlier main map\'s reward cards';
+  if(OUT_FILE) rep.pool = POOL_KIND === 'walk' ? `walk${WALK_PG ? ' (PG, ' + WALK_SIDE + ')' : ' (legacy)'}: the cards at least ${WALK_K / 2 + 1} of ${WALK_K} BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..${WALK_K}) hold arriving at the map, up to the middle player's copies` : 'road: Base + every earlier main map\'s reward cards';
   const asCards = d=> ({cards: Object.entries(d).map(([id, n])=> ({id, name: (CARD_DEFS_BASELINE[id]||{}).name || id, n}))});
   for(let no = FROM; no <= TO; no++){ const t = Date.now(), fm = F.filter(f=> f.mapNo === no && !f.side && !f.endless); if(!fm.length){ console.log('Map', no, 'has no fights'); continue; }
     const pk = Math.max(-1, ...Object.keys(rep.road).map(Number).filter(k=> k < no), ...Object.keys(road).map(Number).filter(k=> k < no));

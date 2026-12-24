@@ -71,7 +71,10 @@ function run(opt){
   const TRACK = T.FACTION_REWARD_TRACK, ach = TRACK.achievements || {}, gotAch = new Set();
   const achAt = (id, cond)=>{ if(gotAch.has(id) || !cond || !ach[id]) return; gotAch.add(id); for(let i = 0; i < ach[id]; i++) setReward('achievement ' + id); };
   // the tutorial (before Map 0's fights)
-  (TUT || []).forEach((n, k)=> trackStep('T' + (k + 1), 'tutorial part ' + (k + 1)));
+  // 2026-12-24 (GUESTDECK2): opt.tutTopUp tops each part up to its TUTORIAL_FACTION_REWARDS count with own-side draws, as the game's
+  // tutorialFactionRewards does (FACTION2: the track's step, then faction2OwnDraw); without it the walk got the track's 2 + 2 only
+  (TUT || []).forEach((n, k)=>{ const how = 'tutorial part ' + (k + 1); trackStep('T' + (k + 1), how);
+    if(opt.tutTopUp) for(let i = log.filter(x=> x.how === how).length; i < n; i++) if(!randomReward(how, 'own')) break; });
   const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved), order = SIM.roadOrder(), perMap = []; let clears = 0, mapsCleared = 0;
   for(let i = 0; i < mains.length; i++){
     map.v = i;
