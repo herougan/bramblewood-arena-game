@@ -1,0 +1,63 @@
+{
+ "m22:22-6": {
+  "code": "45-6",
+  "map": "m22",
+  "key": "22-6",
+  "deck": {
+   "caldera-snow-leopard": 2,
+   "bramblewood-macaque": 1,
+   "snowcock": 1,
+   "pumice-beetle": 1,
+   "ice-petrel": 4,
+   "cinder-gecko": 4,
+   "mountain-hare": 1
+  },
+  "shieldOverride": 136,
+  "why": "scree-goat -1 / mountain-hare +1; Shield 68 -> 136 (rule 68)",
+  "a0": 83.5,
+  "a": 71.3,
+  "target": 58.1,
+  "lo": 50.1,
+  "hi": 66.1,
+  "deck0": {
+   "caldera-snow-leopard": 2,
+   "bramblewood-macaque": 1,
+   "snowcock": 1,
+   "pumice-beetle": 1,
+   "ice-petrel": 4,
+   "scree-goat": 1,
+   "cinder-gecko": 4
+  },
+  "start": 77.5,
+  "id": "45-6~c43"
+ },
+ "m22:22-3": {
+  "code": "45-3",
+  "map": "m22",
+  "key": "22-3",
+  "deck": {
+   "glacier-wolf-pack": 3,
+   "ice-petrel": 4,
+   "ur-elk": 2,
+   "cinder-gecko": 4,
+   "glacier-yak": 1,
+   "ashwing-ptarmigan": 2
+  },
+  "why": "snowcock -1 / glacier-yak +1; glacier-wolf-pack -1 / ice-petrel +1; scree-goat -2 / ice-petrel +2; scree-goat -2 / ashwing-ptarmigan +2",
+  "a0": 96.3,
+  "a": 92.3,
+  "target": 70.6,
+  "lo": 62.6,
+  "hi": 78.6,
+  "deck0": {
+   "glacier-wolf-pack": 4,
+   "ice-petrel": 1,
+   "scree-goat": 4,
+   "ur-elk": 2,
+   "cinder-gecko": 4,
+   "snowcock": 1
+  },
+  "start": 96.3,
+  "id": "45-3~m24"
+ }
+}

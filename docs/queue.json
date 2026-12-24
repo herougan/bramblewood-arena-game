@@ -2646,6 +2646,20 @@
    "updated": "2026-12-24T20:26:14",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BAL1224",
+   "kind": "package",
+   "branch": "bal1224",
+   "worktree": "/home/claude/wt-bal1224",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T20:43:09",
+   "updated": "2026-12-24T20:43:09",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
