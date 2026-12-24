@@ -381,7 +381,12 @@
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add humpback-elder to m6 special: humpbacks feed in the leads",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add alpine-avalanche to m22 special: a bear of the snowfields",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add magma-titan to m22 special: a beast of the hot ground",
-  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs"
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs",
+  "2026-12-24 (MAPSK3) mp: grass-snake leaves",
+  "2026-12-24 (MAPSK3) mr: grass-snake leaves",
+  "2026-12-24 (MAPSK3) m2: grass-snake leaves",
+  "2026-12-24 (MAPSK3) mc: great-skua leaves",
+  "2026-12-24 (MAPSK3) m21: + great-skua"
  ],
  "maps": {
   "m1": {
@@ -543,7 +548,6 @@
     "kittiwake-flock",
     "puffin-diver",
     "razorbill",
-    "great-skua",
     "chipmunk-cavalry",
     "limpet-clinger",
     "conch-herald",
@@ -562,7 +566,6 @@
     "muskrat-reedgatherer",
     "raft-spider",
     "riverworks-bastion",
-    "grass-snake",
     "lodge-engineer",
     "duck-paddler",
     "water-vole",
@@ -717,7 +720,6 @@
     "redwood-woodpecker",
     "monarch-wingblade",
     "pine-marten",
-    "grass-snake",
     "amber-cicada",
     "roosevelt-elk",
     "banana-slug",
@@ -794,7 +796,6 @@
     "conger-eel",
     "dolphin-knight",
     "pond-algae",
-    "grass-snake",
     "planarian-splitter",
     "beaver-lumberjack",
     "kittiwake-flock",
@@ -1234,7 +1235,8 @@
     "scree-goat",
     "saiga",
     "permafrost-mammoth",
-    "alpine-avalanche"
+    "alpine-avalanche",
+    "great-skua"
    ],
    "submaps": {},
    "special": []

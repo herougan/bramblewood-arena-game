@@ -1,5 +1,5 @@
 {
- "_about": "Skills featured per map on Maps 0-40, from the owner's table (2026-12-13, package MAPS3, docs/design/skmap2-owner-table-2026-12-13.tsv): featured = the owner's skills; ridesAlong = his special / lord skills (reference only, boss-card ideas for later); placeholders = names with no engine rule yet. A featured skill should have at least 2 carriers in that map's list and appear in a skirmish deck there; before its map a keyword skill is a light (<= 2 cards a map), anything else not before it. Keyed by map id; 'number' is the position in the game's order. Maps 43 and up moved after Map 40 and keep their earlier rows. Tools and the next card package read this file; MAP_FOCUS_SKILLS in arena_app.js is derived from it by tools/mapfocus_from_skills_2026_12_13.js. 2026-12-15 (BALDEC1, SKPREM1-1 a): 'added' on Maps 0-40 = the owner's card skills his table did not list, each on the first map that shows it (Rampart sits on no card).",
+ "_about": "Skills featured per map on Maps 0-40, from the owner's table (2026-12-13, package MAPS3, docs/design/skmap2-owner-table-2026-12-13.tsv): featured = the owner's skills; ridesAlong = his special / lord skills (reference only, boss-card ideas for later); placeholders = names with no engine rule yet. A featured skill should have at least 2 carriers in that map's list and appear in a skirmish deck there; before its map a keyword skill is a light (<= 2 cards a map), anything else not before it. Keyed by map id; 'number' is the position in the game's order. Maps 43 and up moved after Map 40 and keep their earlier rows. Tools and the next card package read this file; MAP_FOCUS_SKILLS in arena_app.js is derived from it by tools/mapfocus_from_skills_2026_12_13.js. 2026-12-15 (BALDEC1, SKPREM1-1 a): 'added' on Maps 0-40 = the owner's card skills his table did not list, each on the first map that shows it (Rampart sits on no card). 2026-12-24 (MAPSK3): Pebble Beach is Map 2 and Clovermead Map 3; Thanatosis 4 -> 49, Dogfighter 5 -> 38, Slow 1 -> 23, Regenerate 1 -> 23 (its row had it), Daunt off Map 28 and every card, Tangle 18 -> 33, Keen Sense 12 -> 9, Leech 9 -> 7.",
  "maps": {
   "m1": {
    "number": 0,
@@ -26,24 +26,19 @@
     "Inspire",
     "Diurnal"
    ],
-   "added": [
-    "Slow",
-    "Regenerate"
-   ],
+   "added": [],
    "featured": [
     "Thorns",
     "Inspire",
-    "Diurnal",
-    "Slow",
-    "Regenerate"
+    "Diurnal"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); + Regenerate (MAPRM2 2026-12-24, owner 02:28: a plant card with Regenerate takes Hedgehog Scout's place)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); + Regenerate (MAPRM2 2026-12-24, owner 02:28: a plant card with Regenerate takes Hedgehog Scout's place); 2026-12-24 (MAPSK3): - Slow (owner 12-24 11:51: \"Move Slow and Regenerate (e.g. 23) out again\"; Map 23); 2026-12-24 (MAPSK3): - Regenerate (owner 12-24 11:51: out again, to Map 23; the Hazel Coppice takes Diurnal)",
    "thematicAdditions": []
   },
   "mq": {
-   "number": 2,
+   "number": 3,
    "name": "Clovermead",
    "ownerPicks": [
     "Guardian",
@@ -58,11 +53,11 @@
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): Map 3 (was 2; owner 12-24 11:51 \"Swap map 2 with 3\")",
    "thematicAdditions": []
   },
   "mb": {
-   "number": 3,
+   "number": 2,
    "name": "Pebble Beach",
    "ownerPicks": [
     "Tide",
@@ -77,7 +72,7 @@
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): Map 2 (was 3; owner 12-24 11:51 \"Swap map 2 with 3\")",
    "thematicAdditions": []
   },
   "mp": {
@@ -88,18 +83,15 @@
     "Water Bolt",
     "Wet"
    ],
-   "added": [
-    "Thanatosis"
-   ],
+   "added": [],
    "featured": [
     "Delivery",
     "Water Bolt",
-    "Wet",
-    "Thanatosis"
+    "Wet"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Thanatosis (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Thanatosis (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); 2026-12-24 (MAPSK3): - Thanatosis (owner 12-24 11:51: \"Reserve thanathosis for map 41+\"; Map 49)",
    "thematicAdditions": []
   },
   "mc": {
@@ -107,18 +99,16 @@
    "name": "Gannet Cliffs",
    "ownerPicks": [
     "Arrow",
-    "Flying",
-    "Dogfighter"
+    "Flying"
    ],
    "added": [],
    "featured": [
     "Arrow",
-    "Flying",
-    "Dogfighter"
+    "Flying"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Dogfighter (owner 12-24 11:51: \"Move Dogfighter to somewhere further along\"; Map 38)",
    "thematicAdditions": []
   },
   "mw": {
@@ -148,17 +138,19 @@
    "ownerPicks": [
     "Parasite",
     "Bleed",
-    "Nocturnal"
+    "Nocturnal",
+    "Leech"
    ],
    "added": [],
    "featured": [
     "Parasite",
     "Bleed",
-    "Nocturnal"
+    "Nocturnal",
+    "Leech"
    ],
    "ridesAlong": "Venom Master",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Leech (owner 12-24 11:51: back to Map 7; Mosquito Cloud, Barrow Leech Bat)",
    "thematicAdditions": []
   },
   "mu": {
@@ -185,18 +177,18 @@
    "name": "Caves & Alcoves",
    "ownerPicks": [
     "Illuminate",
-    "Leech",
-    "Echolocation"
+    "Echolocation",
+    "Keen Sense"
    ],
    "added": [],
    "featured": [
     "Illuminate",
-    "Leech",
-    "Echolocation"
+    "Echolocation",
+    "Keen Sense"
    ],
    "ridesAlong": "Amplifier",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Keen Sense (owner 12-24 11:51: caves and alcoves; Star-nosed Mole, Cave Olm); 2026-12-24 (MAPSK3): - Leech (owner 12-24 11:51: \"leech from there back to 7\"; Map 7)",
    "thematicAdditions": []
   },
   "mh": {
@@ -242,18 +234,16 @@
    "name": "Redwood Giants",
    "ownerPicks": [
     "Taunt",
-    "Shield",
-    "Keen Sense"
+    "Shield"
    ],
    "added": [],
    "featured": [
     "Taunt",
-    "Shield",
-    "Keen Sense"
+    "Shield"
    ],
    "ridesAlong": "Shield Call",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Keen Sense (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"; Map 9)",
    "thematicAdditions": []
   },
   "mk": {
@@ -363,18 +353,16 @@
    "name": "The Canopy",
    "ownerPicks": [
     "Intimidate",
-    "Tangle",
     "Pickpocket"
    ],
    "added": [],
    "featured": [
     "Intimidate",
-    "Tangle",
     "Pickpocket"
    ],
    "ridesAlong": "Bola, Coffee",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Tangle (owner 12-24 11:51: \"Move Tangle to the Kelp forest(s)\"; Map 33)",
    "thematicAdditions": []
   },
   "md": {
@@ -485,14 +473,17 @@
     "Regenerate",
     "Weaken"
    ],
-   "added": [],
+   "added": [
+    "Slow"
+   ],
    "featured": [
     "Regenerate",
-    "Weaken"
+    "Weaken",
+    "Slow"
    ],
    "ridesAlong": "Coconut, Supreme Tide",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Slow (owner 12-24 11:51: a further map with few skills, e.g. 23; Sea Cucumber and Sea Hare, the slow tide-pool animals; heavy animals with heavy weapons carry it from here on (Ancient Sloth Titan, Map 40))",
    "thematicAdditions": []
   },
   "mv": {
@@ -598,18 +589,15 @@
     "Enfeeble",
     "Masonry"
    ],
-   "added": [
-    "Daunt"
-   ],
+   "added": [],
    "featured": [
     "Mountain Climber",
     "Enfeeble",
-    "Masonry",
-    "Daunt"
+    "Masonry"
    ],
    "ridesAlong": "Boomerang",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Daunt (the Golden Eagle already on this list; golden eagles nest on canyon cliffs)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Daunt (the Golden Eagle already on this list; golden eagles nest on canyon cliffs); 2026-12-24 (MAPSK3): - Daunt (owner 12-24 11:51: \"Daunt is not useful ... it can be taken out\"; on no card now)",
    "thematicAdditions": [],
    "premier2": {
     "phase": "21-40, apply now (PREMIER2-1)",
@@ -707,16 +695,18 @@
    "name": "Kelp Forest",
    "ownerPicks": [
     "Mimic",
-    "Water Blast"
+    "Water Blast",
+    "Tangle"
    ],
    "added": [],
    "featured": [
     "Mimic",
-    "Water Blast"
+    "Water Blast",
+    "Tangle"
    ],
    "ridesAlong": "Octolash",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Tangle (owner 12-24 11:51: the Kelp Forest (no kelp map in 41+); Kelpborn Otter, Selkie Wavebinder)",
    "thematicAdditions": []
   },
   "mdd": {
@@ -823,16 +813,18 @@
    "name": "The Frozen Crown",
    "ownerPicks": [
     "Ice Blast",
-    "Endurance"
+    "Endurance",
+    "Dogfighter"
    ],
    "added": [],
    "featured": [
     "Ice Blast",
-    "Endurance"
+    "Endurance",
+    "Dogfighter"
    ],
    "ridesAlong": "Avalanche, Shatter",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Dogfighter (owner 12-24 11:51: further along, a bird map: 7 of its 19 cards are birds; Alpine Swift, Great Skua)",
    "thematicAdditions": []
   },
   "m3": {
@@ -981,14 +973,16 @@
    "name": "The Old Bramble",
    "ownerPicks": [],
    "added": [
-    "Assault"
+    "Assault",
+    "Thanatosis"
    ],
    "featured": [
-    "Assault"
+    "Assault",
+    "Thanatosis"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40; 2026-12-24 (MAPSK3): + Thanatosis (owner 12-24 11:51: reserved for Map 41+; the Grass Snake, already on this list, plays dead here)",
    "thematicAdditions": []
   },
   "mwg": {
@@ -1219,21 +1213,13 @@
    "opensAfter": 15,
    "name": "The Sunken Grove",
    "ownerPicks": [],
-   "added": [
-    "Tangle"
-   ],
-   "featured": [
-    "Tangle"
-   ],
+   "added": [],
+   "featured": [],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "PREMIER2 (12-16): side row. Tangle (the game's Tangleweed) is first met here: a Velvet Worm joins the list (its slime binds; the Grove Warden's Root Grip); The Canopy (18) keeps Tangle on its row",
+   "why": "PREMIER2 (12-16): side row. Tangle (the game's Tangleweed) is first met here: a Velvet Worm joins the list (its slime binds; the Grove Warden's Root Grip); The Canopy (18) keeps Tangle on its row; 2026-12-24 (MAPSK3): Tangle premieres on Map 33 now; the Velvet Worm's glue is Constrict, so this side row features nothing",
    "thematicAdditions": [],
-   "carriers": {
-    "Tangle": [
-     "velvet-worm"
-    ]
-   },
+   "carriers": {},
    "premier2": {
     "phase": "0-20 era, after his look (PREMIER2-1)",
     "lists": {

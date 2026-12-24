@@ -3385,7 +3385,7 @@
    ]
   },
   "mq": {
-   "map": 2,
+   "map": 3,
    "name": "Clovermead",
    "field": {
     "rules": {
@@ -5598,7 +5598,7 @@
    ]
   },
   "mb": {
-   "map": 3,
+   "map": 2,
    "name": "Pebble Beach",
    "field": {
     "rules": {
@@ -8030,7 +8030,7 @@
    ]
   },
   "mg": {
-   "map": 3,
+   "map": 2,
    "side": "mb",
    "name": "Smugglers' Grotto",
    "field": {
@@ -10663,7 +10663,7 @@
      "deck": {
       "beaver-builder": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "meadow-frog": 4,
       "pond-duck": 2,
       "raft-spider": 4
@@ -10701,7 +10701,7 @@
       "bee-forager": 4,
       "duck-paddler": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "pond-duck": 2
      },
      "source": {
@@ -10736,7 +10736,7 @@
       "beaver-builder": 3,
       "bee-forager": 4,
       "conch-crawler": 2,
-      "grass-snake": 3,
+      "lotus-frog": 3,
       "grey-seal-bull": 4,
       "water-vole": 4
      },
@@ -10770,7 +10770,7 @@
      "deck": {
       "bee-forager": 4,
       "conch-crawler": 4,
-      "grass-snake": 3,
+      "lotus-frog": 3,
       "muskrat-reedgatherer": 3,
       "raft-spider": 4,
       "water-vole": 2
@@ -10808,7 +10808,7 @@
      "deck": {
       "beaver-builder": 4,
       "duck-paddler": 1,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "muskrat-reedgatherer": 3,
       "raft-spider": 4,
       "water-vole": 4
@@ -12853,7 +12853,7 @@
      "deck": {
       "beaver-builder": 2,
       "duck-paddler": 2,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "lodge-engineer": 4,
       "river-dolphin": 4,
       "riverworks-bastion": 4
@@ -12886,8 +12886,8 @@
      "leaders": [],
      "deck": {
       "beaver-builder": 4,
-      "grass-snake": 4,
       "lotus-frog": 4,
+      "raft-spider": 4,
       "river-dolphin": 4,
       "riverworks-bastion": 4
      },
@@ -13031,7 +13031,7 @@
       "chipmunk-cavalry": 3,
       "driftwood-crab": 3,
       "gannet-nestweaver": 4,
-      "great-skua": 2,
+      "razorbill": 2,
       "hawk-arrowkeeper": 4,
       "kittiwake-flock": 4
      },
@@ -13143,7 +13143,7 @@
       "beachcomber-sanderling": 3,
       "conch-herald": 1,
       "cormorant": 4,
-      "great-skua": 4,
+      "razorbill": 4,
       "hawk-arrowkeeper": 4,
       "kittiwake-flock": 4
      },
@@ -13179,7 +13179,7 @@
      "deck": {
       "eagle-sharpshooter": 4,
       "gannet-nestweaver": 4,
-      "great-skua": 4,
+      "razorbill": 4,
       "gull-thief": 4,
       "kittiwake-flock": 4
      },
@@ -13214,7 +13214,7 @@
      "deck": {
       "beachcomber-sanderling": 4,
       "eagle-sharpshooter": 2,
-      "great-skua": 4,
+      "razorbill": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "shell-drop-gull": 2
@@ -13338,11 +13338,10 @@
       "fulmar-spitter": 1,
       "gannet-nestweaver": 4,
       "golden-eagle-diver": 1,
-      "great-skua": 2,
+      "razorbill": 4,
       "kittiwake-flock": 4,
       "mountain-goat-climber": 1,
       "peak-condor": 2,
-      "razorbill": 2,
       "cave-swiftlet": 2,
       "sparrow-chick": 1
      },
@@ -13430,7 +13429,7 @@
       "cricket-drummer": 1,
       "fulmar-spitter": 2,
       "golden-eagle-diver": 1,
-      "great-skua": 1,
+      "razorbill": 1,
       "harvest-mouse": 1,
       "hawk-arrowkeeper": 1,
       "meadow-rabbit": 2,
@@ -13509,7 +13508,7 @@
       "fulmar-spitter": 3,
       "gannet-nestweaver": 1,
       "golden-eagle-diver": 2,
-      "great-skua": 1,
+      "razorbill": 1,
       "hawk-arrowkeeper": 1,
       "kittiwake-flock": 4,
       "oyster-bank": 2,
@@ -13577,14 +13576,13 @@
      "deck": {
       "fulmar-spitter": 2,
       "golden-eagle-diver": 3,
-      "great-skua": 4,
+      "razorbill": 5,
       "hawk-arrowkeeper": 1,
       "kittiwake-flock": 2,
       "oyster-bank": 4,
       "peak-condor": 1,
       "peregrine-stooper": 1,
-      "puffin-diver": 1,
-      "razorbill": 1
+      "puffin-diver": 1
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map03-mc-2026-10-25-pro3-bpro.json",
@@ -13615,12 +13613,11 @@
       "fulmar-spitter": 1,
       "gannet-nestweaver": 2,
       "golden-eagle-diver": 4,
-      "great-skua": 1,
+      "razorbill": 2,
       "kittiwake-flock": 2,
       "oyster-bank": 2,
       "peak-condor": 5,
-      "peregrine-stooper": 1,
-      "razorbill": 1
+      "peregrine-stooper": 1
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map03-mc-2026-10-25-pro3-bpro.json",
@@ -15751,7 +15748,7 @@
         "caiman-hatchling": 1,
         "constrictor-coil": 1,
         "fire-ant-raft": 1,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grass-viper": 2,
         "moat-snapper": 1,
         "muskrat-reedgatherer": 2,
@@ -15893,7 +15890,7 @@
         "caiman-hatchling": 3,
         "crocodile-ambusher": 1,
         "fen-mink": 1,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grass-viper": 2,
         "moat-snapper": 2,
         "muskrat-reedgatherer": 1,
@@ -17162,7 +17159,7 @@
         "alley-cat": 4,
         "nutria-reedcutter": 4,
         "fire-ant-raft": 4,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "marsh-mallow-hare": 2,
         "otter-centurion": 2
        },
@@ -17857,7 +17854,7 @@
       "anhinga-spearbird": 2,
       "baby-horned-capybara": 5,
       "buzzed-chipmunk": 3,
-      "grass-snake": 1,
+      "lotus-frog": 1,
       "grass-viper": 4,
       "mosquito-cloud": 2,
       "nutria-reedcutter": 1,
@@ -17894,7 +17891,7 @@
       "buzzed-chipmunk": 2,
       "crocodile-ambusher": 1,
       "echo-keeper": 2,
-      "grass-snake": 1,
+      "lotus-frog": 1,
       "grass-viper": 3,
       "marsh-harrier": 1,
       "moat-snapper": 1,
@@ -25083,7 +25080,7 @@
        "deck": {
         "ant-warrior": 2,
         "dung-beetle": 5,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "meadow-frog": 4,
         "otter-centurion": 3,
         "trapdoor-spider": 2,
@@ -36700,7 +36697,7 @@
         "anhinga-spearbird": 4,
         "feral-tomcat": 4,
         "fox-kit": 3,
-        "grass-snake": 2,
+        "lotus-frog": 2,
         "owl-nightwatch": 3,
         "redwood-woodpecker": 4
        },
@@ -36738,7 +36735,7 @@
        "deck": {
         "anhinga-spearbird": 4,
         "berserker-boar": 4,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grizzly-vanguard": 4,
         "owl-nightwatch": 4,
         "pine-marten": 3
@@ -36988,7 +36985,7 @@
      "leaders": [],
      "deck": {
       "banana-slug": 3,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "green-shield-bug": 4,
       "grizzly-vanguard": 2,
       "monarch-wingblade": 3,
@@ -37022,7 +37019,7 @@
      "deck": {
       "banana-slug": 3,
       "beaver-feller": 2,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "monarch-wingblade": 3,
       "roosevelt-elk": 4,
       "water-shrew": 4
@@ -39193,7 +39190,7 @@
       "dolphin-knight": 3,
       "flashlight-fish": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "mudpuppy": 4
      },
      "source": {
@@ -39342,7 +39339,7 @@
       "dolphin-knight": 3,
       "drowned-matriarch": 2,
       "flashlight-fish": 4,
-      "grass-snake": 3,
+      "lotus-frog": 3,
       "kittiwake-flock": 4
      },
      "source": {
@@ -39416,7 +39413,7 @@
       "diving-bell-spider": 1,
       "ember-tetra": 3,
       "fiddler-crab-swarm": 1,
-      "great-skua": 1,
+      "razorbill": 1,
       "house-cat": 1,
       "otter-guard": 1,
       "oyster-bank": 1,
@@ -41069,7 +41066,7 @@
        "deck": {
         "driftwood-crab": 2,
         "gannet-nestweaver": 4,
-        "grass-snake": 2,
+        "lotus-frog": 2,
         "kittiwake-flock": 4,
         "shoal-shark": 4,
         "slow-worm": 4
@@ -41255,7 +41252,7 @@
        "deck": {
         "conch-crawler": 4,
         "duck-paddler": 2,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 2,
         "water-shrew": 4
@@ -41289,7 +41286,7 @@
        "leaders": [],
        "deck": {
         "beaver-lumberjack": 4,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 4,
         "river-mink": 4
@@ -41345,7 +41342,7 @@
       {
        "id": "4-WPRO-2",
        "deck": {
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 4,
         "river-mink": 4,

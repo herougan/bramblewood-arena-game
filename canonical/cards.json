@@ -6226,8 +6226,7 @@
     "effects": {
       "flying": true,
       "diurnal": true,
-      "arrow": 2,
-      "dogfighter": 1
+      "arrow": 2
     },
     "flavor": "Two arrows, always. One for the target, one for anyone thinking of helping.",
     "locked": true,
@@ -6247,7 +6246,7 @@
       "node": "3-7"
     },
     "art": "art/cards/hawk-arrowkeeper.png",
-    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took pounce: a keeper of arrows, not a diver. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/8 -> 1/9. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/9 -> 1/8. 2026-10-31 SKILL2 re-fit: 1/8 -> 2/8, DECK1-5: onto the fair line (-2.2 a copy): 1/8 -> 2/8 (cap-1 use 0.9 of N before SKILL2, 0.9 with the new skill prices, now 1.13). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/8 {\"flying\":true,\"diurnal\":true}; now 1/1 1/5 {\"flying\":true,\"diurnal\":true,\"arrow\":2}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mc 3-7 (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Arrow 2, Dogfighter 1 (was {\"flying\":true,\"diurnal\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/8 -> 2/5); dogfighter 1 -> 1, L7 2; use L1 80% L3 75% L10 89%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 2/4 (Level 10 2/5 -> 2/5); use L1 80% L3 75% L10 89% -> L1 97% L3 91% L10 89%.",
+    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took pounce: a keeper of arrows, not a diver. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/8 -> 1/9. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/9 -> 1/8. 2026-10-31 SKILL2 re-fit: 1/8 -> 2/8, DECK1-5: onto the fair line (-2.2 a copy): 1/8 -> 2/8 (cap-1 use 0.9 of N before SKILL2, 0.9 with the new skill prices, now 1.13). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/8 {\"flying\":true,\"diurnal\":true}; now 1/1 1/5 {\"flying\":true,\"diurnal\":true,\"arrow\":2}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mc 3-7 (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Arrow 2, Dogfighter 1 (was {\"flying\":true,\"diurnal\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/8 -> 2/5); dogfighter 1 -> 1, L7 2; use L1 80% L3 75% L10 89%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 2/4 (Level 10 2/5 -> 2/5); use L1 80% L3 75% L10 89% -> L1 97% L3 91% L10 89%. 2026-12-24 (MAPSK3): Dogfighter premieres on Map 38 now (owner 12-24 11:51); his card keeps Flying, Diurnal, Arrow and his numbers; {\"flying\":true,\"diurnal\":true,\"arrow\":2,\"dogfighter\":1} -> {\"flying\":true,\"diurnal\":true,\"arrow\":2}; 2/4 -> 2/4.",
     "levelBonus": {
       "4": {
         "skills": {
@@ -6255,10 +6254,7 @@
         }
       },
       "7": {
-        "health": 1,
-        "skills": {
-          "dogfighter": 2
-        }
+        "health": 1
       },
       "10": {
         "skills": {
@@ -7696,7 +7692,7 @@
     "effects": {
       "flying": true,
       "diurnal": 2,
-      "daunt": 2
+      "pounce": 2
     },
     "flavor": "Stoops from a height that makes the math feel unfair.",
     "locked": true,
@@ -7713,19 +7709,16 @@
       "map": "mpc"
     },
     "art": "art/cards/golden-eagle-diver.png",
-    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/4. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (name \"Golden Eagle\", wait 1, attack 3, health 5, effects {\"daunt\":2,\"flying\":true,\"diurnal\":1}). 2026-11-02 BAL9 rewards: reward slot mc:3-7 released (first listed on m10 (Map 11), not mc); now a basic-pack card 2026-11-18 (DATAFIX): source map mc 3-7 -> pack tier 2 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Daunt 1, Pounce 1 (was {\"daunt\":2,\"flying\":true,\"diurnal\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/5 (Level 10 3/9 -> 2/7); daunt 1, L4 3, L7 6, L10 9 -> 2, L4 3, L7 6, L10 9; diurnal 1 -> 2, L7 3; pounce 1 -> 2, L7 3; use L1 82% L3 76% L10 86%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 2/5 -> 2/7 (Level 10 2/7 -> 3/8); daunt 2, L4 3, L7 6, L10 9 -> 2, L7 3, L10 4 (range 1-4); use L1 82% L3 76% L10 86% -> L1 91% L3 89% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.94 before, 1.03 with the new prices, now within the band). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mpc list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 98% L3 97% L10 103%! -> L1 98% L3 92% L10 99%; 2/6 -> 2/6; levelBonus 3:0/1 7:0/0 10:1/0 -> 7:0/0 10:1/0 (skills and their levels kept). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): pounce (his Diurnal stays).",
+    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/4. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (name \"Golden Eagle\", wait 1, attack 3, health 5, effects {\"daunt\":2,\"flying\":true,\"diurnal\":1}). 2026-11-02 BAL9 rewards: reward slot mc:3-7 released (first listed on m10 (Map 11), not mc); now a basic-pack card 2026-11-18 (DATAFIX): source map mc 3-7 -> pack tier 2 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Daunt 1, Pounce 1 (was {\"daunt\":2,\"flying\":true,\"diurnal\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/5 (Level 10 3/9 -> 2/7); daunt 1, L4 3, L7 6, L10 9 -> 2, L4 3, L7 6, L10 9; diurnal 1 -> 2, L7 3; pounce 1 -> 2, L7 3; use L1 82% L3 76% L10 86%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 2/5 -> 2/7 (Level 10 2/7 -> 3/8); daunt 2, L4 3, L7 6, L10 9 -> 2, L7 3, L10 4 (range 1-4); use L1 82% L3 76% L10 86% -> L1 91% L3 89% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.94 before, 1.03 with the new prices, now within the band). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mpc list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 98% L3 97% L10 103%! -> L1 98% L3 92% L10 99%; 2/6 -> 2/6; levelBonus 3:0/1 7:0/0 10:1/0 -> 7:0/0 10:1/0 (skills and their levels kept). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): pounce (his Diurnal stays). 2026-12-24 (MAPSK3): Daunt is out (owner 12-24 11:51: \"we have very similar skills already\"); the eagle stoops: Pounce (Map 11 row), as before CARDFIXB; {\"flying\":true,\"diurnal\":2,\"daunt\":2} -> {\"flying\":true,\"diurnal\":2,\"pounce\":2}; 2/6 -> 2/6.",
     "levelBonus": {
       "7": {
         "skills": {
           "diurnal": 3,
-          "daunt": 3
+          "pounce": 3
         }
       },
       "10": {
-        "attack": 1,
-        "skills": {
-          "daunt": 4
-        }
+        "attack": 1
       }
     }
   },
@@ -9296,7 +9289,7 @@
     "icon": "\ud83e\udd80",
     "cost": 0,
     "wait": 0,
-    "attack": 2,
+    "attack": 1,
     "health": 5,
     "archetypes": [
       "Mangrove"
@@ -9304,7 +9297,7 @@
     "effects": {
       "tide": true,
       "crabClaws": true,
-      "guardian": true
+      "swarm": true
     },
     "flavor": "One waving claw is a threat display. A thousand is a tactic.",
     "locked": true,
@@ -9321,7 +9314,7 @@
     ],
     "animal": "fiddler crab",
     "art": "art/cards/fiddler-crab-swarm.png",
-    "creatorNote": "2026-10-17 (balance pass): 1/3 -> 2/3 (rework: below its band (35-60%); Crab Claws instead of Fork). 2026-10-19 retune (v5 L/10): was 2/3 (well under: 2A+H+S 44.1% -> 71.1% of N 22.22). 2026-10-21 (BF5): the owner's live edit of 2026-10-20 folded in (4/13; the file had 4/5 before the halving). 2026-10-19 halve (BF5): was 4/13. 2026-10-21 human pass I (owner's hub skill costs): 1/5 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/8. 2026-11-02 BAL9 defenders: + Guardian (owner JJ28: more defenders): Gannet Cliffs (Map 3) had no defender on its list; its sturdiest wall (1/8) now guards its neighbours. Guardian is priced 0 (SKILL2 measure -0.41), so its stats stay 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/8 -> 2/5 (Level 10 1/12 -> 2/9); wall (Guardian / Taunt): up to 1 : 5; use L1 90% L3 83% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mb list (a pack card of that map).",
+    "creatorNote": "2026-10-17 (balance pass): 1/3 -> 2/3 (rework: below its band (35-60%); Crab Claws instead of Fork). 2026-10-19 retune (v5 L/10): was 2/3 (well under: 2A+H+S 44.1% -> 71.1% of N 22.22). 2026-10-21 (BF5): the owner's live edit of 2026-10-20 folded in (4/13; the file had 4/5 before the halving). 2026-10-19 halve (BF5): was 4/13. 2026-10-21 human pass I (owner's hub skill costs): 1/5 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/8. 2026-11-02 BAL9 defenders: + Guardian (owner JJ28: more defenders): Gannet Cliffs (Map 3) had no defender on its list; its sturdiest wall (1/8) now guards its neighbours. Guardian is priced 0 (SKILL2 measure -0.41), so its stats stay 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/8 -> 2/5 (Level 10 1/12 -> 2/9); wall (Guardian / Taunt): up to 1 : 5; use L1 90% L3 83% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mb list (a pack card of that map). 2026-12-24 (MAPSK3): Pebble Beach is Map 2 and Guardian premieres on Map 3 (Clovermead): a thousand waving claws are a Swarm (Map 0 row) instead; {\"tide\":true,\"crabClaws\":true,\"guardian\":true} -> {\"tide\":true,\"crabClaws\":true,\"swarm\":true}; 2/5 -> 1/5.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -11975,11 +11968,12 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 7,
+    "health": 5,
     "effects": {
       "flying": true,
       "parasite": true,
-      "nocturnal": 1
+      "nocturnal": 1,
+      "sap": true
     },
     "archetypes": [
       "Bat",
@@ -12000,7 +11994,7 @@
       "Bat"
     ],
     "animal": "leech",
-    "creatorNote": "2026-10-19 retune (server override folded): was 2/7 rare (live server version of 2026-10-16; within budget, kept: 2A+H+S 96% -> 96% of N 29.45). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps flying + darksight. 2026-10-19 halve (BF5): was 2/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took darksight: Darksight goes first (BF5 order). 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/7. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-11-18 (DATAFIX): Sap dropped (Flying + Nocturnal + Parasite + Sap was too many), 1/8 -> 1/9. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m8:6-8 (was adder-ambusher: first listed on ml (Map 15), not m8); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-22 (NOC7, owner 13:22): Nocturnal moved to Map 7 (Map 6 keeps one Parasite carrier besides it, Lamprey, so the bat stays); Flying + Parasite stay, 1/9 -> 2/9. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): a Pack 2 card (was {\"kind\":\"map\",\"id\":\"m8\",\"node\":\"6-8\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/13 -> 3/10); use L1 70% L3 65% L10 75%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/9 (Level 10 3/10 -> 4/11); use L1 70% L3 65% L10 75% -> L1 94% L3 87% L10 92%. 2026-12-06 (NAME1): first sighting of bat; was Barrow Leech. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/9 -> 2/10 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/7 was flagged) (cap-1 use 0.94 before, 1.11 with the new prices, now within the band). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Map 7's second Nocturnal carrier (the Eurasian Bittern moved to Map 30): a vampire bat feeds at night (effects {\"flying\": true, \"parasite\": true} -> {\"flying\": true, \"nocturnal\": 1, \"parasite\": true}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 104%! -> L1 98% L3 91% L10 99%; 2/10 -> 2/9 (skills and their levels kept). 2026-12-14 (SKPREM1, card power): card power 46 (rare band 52-75) with no room inside the budget band: re-ranked uncommon (effects {\"flying\": true, \"nocturnal\": 1, \"parasite\": true} -> {\"flying\": true, \"nocturnal\": 1, \"parasite\": true}; rarity uncommon). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 104%! L3 97% L10 105%! -> L1 97% L3 90% L10 100%; 2/9 -> 2/8 (skills and their levels kept). 2026-12-15 (PRICE6 re-fit, decision PRICE6-1): 2/8 -> 2/7, back inside its band at the measured prices (Parasite -1.61 / Plunder 4.76; the pipeline refit read it outside before under the game budget; bal12 / budget2 read it out now)",
+    "creatorNote": "2026-10-19 retune (server override folded): was 2/7 rare (live server version of 2026-10-16; within budget, kept: 2A+H+S 96% -> 96% of N 29.45). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps flying + darksight. 2026-10-19 halve (BF5): was 2/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took darksight: Darksight goes first (BF5 order). 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/7. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/8. 2026-11-18 (DATAFIX): Sap dropped (Flying + Nocturnal + Parasite + Sap was too many), 1/8 -> 1/9. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m8:6-8 (was adder-ambusher: first listed on ml (Map 15), not m8); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-22 (NOC7, owner 13:22): Nocturnal moved to Map 7 (Map 6 keeps one Parasite carrier besides it, Lamprey, so the bat stays); Flying + Parasite stay, 1/9 -> 2/9. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): a Pack 2 card (was {\"kind\":\"map\",\"id\":\"m8\",\"node\":\"6-8\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/13 -> 3/10); use L1 70% L3 65% L10 75%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/9 (Level 10 3/10 -> 4/11); use L1 70% L3 65% L10 75% -> L1 94% L3 87% L10 92%. 2026-12-06 (NAME1): first sighting of bat; was Barrow Leech. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/9 -> 2/10 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/7 was flagged) (cap-1 use 0.94 before, 1.11 with the new prices, now within the band). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Map 7's second Nocturnal carrier (the Eurasian Bittern moved to Map 30): a vampire bat feeds at night (effects {\"flying\": true, \"parasite\": true} -> {\"flying\": true, \"nocturnal\": 1, \"parasite\": true}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 104%! -> L1 98% L3 91% L10 99%; 2/10 -> 2/9 (skills and their levels kept). 2026-12-14 (SKPREM1, card power): card power 46 (rare band 52-75) with no room inside the budget band: re-ranked uncommon (effects {\"flying\": true, \"nocturnal\": 1, \"parasite\": true} -> {\"flying\": true, \"nocturnal\": 1, \"parasite\": true}; rarity uncommon). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 104%! L3 97% L10 105%! -> L1 97% L3 90% L10 100%; 2/9 -> 2/8 (skills and their levels kept). 2026-12-15 (PRICE6 re-fit, decision PRICE6-1): 2/8 -> 2/7, back inside its band at the measured prices (Parasite -1.61 / Plunder 4.76; the pipeline refit read it outside before under the game budget; bal12 / budget2 read it out now) 2026-12-24 (MAPSK3): Leech premieres on Map 7: \"Drinks first. Asks questions never.\"; {\"flying\":true,\"parasite\":true,\"nocturnal\":1} -> {\"flying\":true,\"parasite\":true,\"nocturnal\":1,\"sap\":true}; 2/7 -> 2/5.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -17208,7 +17202,10 @@
       "cold"
     ],
     "effects": {
-      "daunt": 3,
+      "daunt": {
+        "v": 3,
+        "lasts": "lasting"
+      },
       "flying": true,
       "freeze": {
         "chance": 50,
@@ -17253,7 +17250,7 @@
       ]
     },
     "creatureRank": 1,
-    "creatorNote": "2026-10-18 (package D, owner 20:01: \"White Dragon has true strike - it never misses.\"): + True Strike (its attacks never miss). Over budget v3 as before (Dragons are the owner's open call); stats unchanged. 2026-10-19 retune (server override folded): was 10/44 divine (live server version of 2026-10-16; over budget: 2A+H+S 111% -> 96% of N 100.23). 2026-10-19 halve (BF5): was 8/37. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/18. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 4/19 -> 1/11. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 1/11 -> 2/23. 2026-10-22 BF9 (Supreme 5, Supreme Tide 4; Red Dragon without Stun on Hit, Blue Dragon without Paralyze): 2/23 -> 2/24. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/24 -> 5/15 (Level 10 3/34 -> 7/22); use L1 73% L3 70% L10 80%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 5/15 -> 5/15 (Level 10 7/22 -> 8/23); daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4 (range 1-4); use L1 73% L3 70% L10 80% -> L1 73% L3 70% L10 80%.",
+    "creatorNote": "2026-10-18 (package D, owner 20:01: \"White Dragon has true strike - it never misses.\"): + True Strike (its attacks never miss). Over budget v3 as before (Dragons are the owner's open call); stats unchanged. 2026-10-19 retune (server override folded): was 10/44 divine (live server version of 2026-10-16; over budget: 2A+H+S 111% -> 96% of N 100.23). 2026-10-19 halve (BF5): was 8/37. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/18. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 4/19 -> 1/11. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 1/11 -> 2/23. 2026-10-22 BF9 (Supreme 5, Supreme Tide 4; Red Dragon without Stun on Hit, Blue Dragon without Paralyze): 2/23 -> 2/24. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/24 -> 5/15 (Level 10 3/34 -> 7/22); use L1 73% L3 70% L10 80%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 5/15 -> 5/15 (Level 10 7/22 -> 8/23); daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4 (range 1-4); use L1 73% L3 70% L10 80% -> L1 73% L3 70% L10 80%. 2026-12-24 (MAPSK3): Daunt is out (owner 12-24 11:51); the same number as Weaken (Daunt lasting, Map 23 row); unplaced, no budget change; {\"daunt\":3,\"flying\":true,\"freeze\":{\"chance\":50,\"duration\":1},\"supreme\":true,\"trueStrike\":true} -> {\"daunt\":{\"v\":3,\"lasts\":\"lasting\"},\"flying\":true,\"freeze\":{\"chance\":50,\"duration\":1},\"supreme\":true,\"trueStrike\":true}.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -17272,7 +17269,10 @@
         "attack": 1,
         "health": 1,
         "skills": {
-          "daunt": 4
+          "daunt": {
+            "v": 4,
+            "lasts": "lasting"
+          }
         }
       }
     }
@@ -19363,7 +19363,10 @@
     ],
     "effects": {
       "beware": 4,
-      "daunt": 2
+      "daunt": {
+        "v": 2,
+        "lasts": "lasting"
+      }
     },
     "flavor": "Put it down and it waits in the dark until there's enough dark to climb back out.",
     "locked": true,
@@ -19377,19 +19380,25 @@
     "subtype": "fiend",
     "unattainable": true,
     "art": "art/cards/lurking-dread.png",
-    "creatorNote": "2026-10-19 (card pass, package CB): 4/9 -> 3/8 (above its rare band (52-75%); 96.3% -> 66% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 49.9% -> 65.2% of N 39.06). 2026-10-21 (BF5, two skills at most): cut trigger:onDeath exileSelf; keeps beware + scare. 2026-10-19 halve (BF5): was 4/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/11. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 1/15 -> 3/9); use L1 76% L3 71% L10 78%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/9 -> 3/10); daunt 2, L4 3, L7 4, L10 6 -> 2, L7 3, L10 4 (range 1-4); use L1 76% L3 71% L10 78% -> L1 76% L3 71% L10 78%.",
+    "creatorNote": "2026-10-19 (card pass, package CB): 4/9 -> 3/8 (above its rare band (52-75%); 96.3% -> 66% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 49.9% -> 65.2% of N 39.06). 2026-10-21 (BF5, two skills at most): cut trigger:onDeath exileSelf; keeps beware + scare. 2026-10-19 halve (BF5): was 4/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/11. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 1/15 -> 3/9); use L1 76% L3 71% L10 78%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/9 -> 3/10); daunt 2, L4 3, L7 4, L10 6 -> 2, L7 3, L10 4 (range 1-4); use L1 76% L3 71% L10 78% -> L1 76% L3 71% L10 78%. 2026-12-24 (MAPSK3): Daunt is out (owner 12-24 11:51); the same number as Weaken (Daunt lasting, Map 23 row); unplaced, no budget change; {\"beware\":4,\"daunt\":2} -> {\"beware\":4,\"daunt\":{\"v\":2,\"lasts\":\"lasting\"}}.",
     "awaitingSource": true,
     "levelBonus": {
       "7": {
         "attack": 1,
         "skills": {
-          "daunt": 3
+          "daunt": {
+            "v": 3,
+            "lasts": "lasting"
+          }
         }
       },
       "10": {
         "health": 2,
         "skills": {
-          "daunt": 4
+          "daunt": {
+            "v": 4,
+            "lasts": "lasting"
+          }
         }
       }
     }
@@ -21451,7 +21460,7 @@
     "wait": 3,
     "effects": {
       "armor": 2,
-      "guardian": true
+      "tide": true
     },
     "dmgType": "physical",
     "resist": [],
@@ -21501,7 +21510,7 @@
         "*a long, slow blink*"
       ]
     },
-    "creatorNote": "2026-10-18 (balance pass 2): 2/30 -> 3/30, Lumber 2 -> 1 (below its band (64-89%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/30 to land in its band; 25% -> 80% at 40 games). 2026-10-19 halve (BF5): was 3/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10; took tide: \"The Old Shell\": Armor is the name. 2026-10-21 human pass I (owner's hub skill costs): 2/19 -> 2/23. 2026-10-26 (package ENG10): re-fit 2/23 -> 2/19 (S 4.68 -> 8.08). 2026-11-02 BAL9 rarity: rarity heroic -> uncommon: at most the rarest fight of mb (Map 2), first listed on mb (owner JJ12); keeps leading through the Leader skill; re-fit 2/19 -> 2/18 (BUDGET2 fit, cap-1 use 0.98) 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 20, effects {\"armor\":2,\"leader\":true,\"guardian\":true}). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/19 -> 4/16); wall (Guardian / Taunt): up to 1 : 5; use L1 70% L3 68% L10 85%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 3/9 -> 4/13 (Level 10 4/16 -> 4/19); use L1 70% L3 68% L10 85% -> L1 92% L3 89% L10 92%. 2026-12-17 (LEAD1, owner 12-17 08:22: \"lower the amount of natural leaders from Map0-40 to about 3-4\"; decision LEAD1-1): Natural Leader passive removed; still a map card and a CPU leader (any card may lead a fight).",
+    "creatorNote": "2026-10-18 (balance pass 2): 2/30 -> 3/30, Lumber 2 -> 1 (below its band (64-89%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/30 to land in its band; 25% -> 80% at 40 games). 2026-10-19 halve (BF5): was 3/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10; took tide: \"The Old Shell\": Armor is the name. 2026-10-21 human pass I (owner's hub skill costs): 2/19 -> 2/23. 2026-10-26 (package ENG10): re-fit 2/23 -> 2/19 (S 4.68 -> 8.08). 2026-11-02 BAL9 rarity: rarity heroic -> uncommon: at most the rarest fight of mb (Map 2), first listed on mb (owner JJ12); keeps leading through the Leader skill; re-fit 2/19 -> 2/18 (BUDGET2 fit, cap-1 use 0.98) 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 20, effects {\"armor\":2,\"leader\":true,\"guardian\":true}). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/19 -> 4/16); wall (Guardian / Taunt): up to 1 : 5; use L1 70% L3 68% L10 85%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 3/9 -> 4/13 (Level 10 4/16 -> 4/19); use L1 70% L3 68% L10 85% -> L1 92% L3 89% L10 92%. 2026-12-17 (LEAD1, owner 12-17 08:22: \"lower the amount of natural leaders from Map0-40 to about 3-4\"; decision LEAD1-1): Natural Leader passive removed; still a map card and a CPU leader (any card may lead a fight). 2026-12-24 (MAPSK3): Pebble Beach is Map 2 and Guardian premieres on Map 3 (Clovermead): the old turtle that came up the beach takes Tide (Map 2 row) instead; {\"armor\":2,\"guardian\":true} -> {\"armor\":2,\"tide\":true}; 4/13 -> 4/13.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -29023,7 +29032,8 @@
       "Newt"
     ],
     "effects": {
-      "nocturnal": 1
+      "nocturnal": 1,
+      "keenSense": true
     },
     "flavor": "Has lived in the dark so long it forgot it had eyes. It does not miss them.",
     "dmgType": "physical",
@@ -29038,7 +29048,7 @@
       "tier": 2,
       "map": "m4"
     },
-    "creatorNote": "2026-10-16: placed on 8-A-1 Crystal Stair (The Glimmer Depths), its card reward. 2026-10-17 (balance pass): 1/9 -> 1/11 (win-rate: below its band (35-60%)). 2026-10-19 halve (BF5): was 1/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: the olm's Regeneration stays; Darksight goes first. 2026-10-21 human pass I (owner's hub skill costs): 1/10 -> 1/11. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Keen Sense, Regenerate 1, Sturdy (was {\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 2/15 -> 3/12); regen 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 81% L3 76% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/12 -> 4/12); use L1 81% L3 76% L10 85% -> L1 94% L3 88% L10 95%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 31's Stem premiere: the olm never grows up (it keeps its larval gills for life), so it is the Stem an evolute grows on; Sturdy out (3 skills at most); 3/8 keenSense {\"sees\":\"dark\"}, regen 2, sturdy -> 3/8 keenSense {\"sees\":\"dark\"}, regen 2, stem. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 98% strong (common band 35-60) -> 51% in band; 3/8 c0 w1 -> 2/6 c0 w1; use L1 91% L3 85% L10 93% -> L1 71% L3 66% L10 77%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Regenerate is on no list before Map 24 (effects {\"keenSense\": {\"sees\": \"dark\"}, \"regen\": 2, \"stem\": true} -> {\"keenSense\": {\"sees\": \"dark\"}, \"stem\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/7 (into its rarity band, first guess from the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/7 -> 2/8 (into its rarity band, second step of the 100-game test). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Darksight and Stem are on no row of the owner's table: Nocturnal 1 (Map 7; it lives in the dark) (effects {\"keenSense\": {\"sees\": \"dark\"}, \"stem\": true} -> {\"nocturnal\": 1}).",
+    "creatorNote": "2026-10-16: placed on 8-A-1 Crystal Stair (The Glimmer Depths), its card reward. 2026-10-17 (balance pass): 1/9 -> 1/11 (win-rate: below its band (35-60%)). 2026-10-19 halve (BF5): was 1/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: the olm's Regeneration stays; Darksight goes first. 2026-10-21 human pass I (owner's hub skill costs): 1/10 -> 1/11. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Keen Sense, Regenerate 1, Sturdy (was {\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 2/15 -> 3/12); regen 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 81% L3 76% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/12 -> 4/12); use L1 81% L3 76% L10 85% -> L1 94% L3 88% L10 95%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 31's Stem premiere: the olm never grows up (it keeps its larval gills for life), so it is the Stem an evolute grows on; Sturdy out (3 skills at most); 3/8 keenSense {\"sees\":\"dark\"}, regen 2, sturdy -> 3/8 keenSense {\"sees\":\"dark\"}, regen 2, stem. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 98% strong (common band 35-60) -> 51% in band; 3/8 c0 w1 -> 2/6 c0 w1; use L1 91% L3 85% L10 93% -> L1 71% L3 66% L10 77%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Regenerate is on no list before Map 24 (effects {\"keenSense\": {\"sees\": \"dark\"}, \"regen\": 2, \"stem\": true} -> {\"keenSense\": {\"sees\": \"dark\"}, \"stem\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/7 (into its rarity band, first guess from the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/7 -> 2/8 (into its rarity band, second step of the 100-game test). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Darksight and Stem are on no row of the owner's table: Nocturnal 1 (Map 7; it lives in the dark) (effects {\"keenSense\": {\"sees\": \"dark\"}, \"stem\": true} -> {\"nocturnal\": 1}). 2026-12-24 (MAPSK3): Keen Sense premieres on Map 9: it forgot it had eyes and misses nothing in the dark; {\"nocturnal\":1} -> {\"nocturnal\":1,\"keenSense\":true}; 2/8 -> 2/8.",
     "levelBonus": {
       "4": {
         "health": 2
@@ -31660,16 +31670,14 @@
     "wait": 0,
     "attack": 1,
     "flavor": "Twenty-two fingers on its face, and not one of them can see.",
-    "health": 3,
+    "health": 5,
     "locked": true,
     "rarity": "common",
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "speed": {
-        "kind": "swift"
-      },
-      "foraging": 1
+      "foraging": 1,
+      "keenSense": true
     },
     "species": [
       "Rodent"
@@ -31684,7 +31692,7 @@
       "Mole",
       "River"
     ],
-    "creatorNote": "2026-10-16: one card for Purblind, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 5-A-1 Rotting Roots (The Sunken Grove), its card reward (suggested: Map 5). 2026-10-17 (balance pass): 2/6 -> 3/6 (win-rate: below its band (35-60%)). 2026-10-18 (balance pass 2): 3/6 -> 4/3 (below its band (35-60%); 17.5% -> 27.5% at 40 games). 2026-10-19 (card pass, package CB): 4/3 -> 4/4 (below its common band (35-60%); 25% -> 39.5% at 400 games, band 35-60%). 2026-10-19 retune (v5 L/10): was 4/4 (well under: 2A+H+S 52.5% -> 65.7% of N 22.84). 2026-10-19 halve (BF5): was 5/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/4 -> 5/5. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/5 -> 6/6. 2026-10-28 BAL7 M1 re-balance (contribution 6.8, +8.7 vs its band): 6/6 -> 5/5. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): a Pack 5 card (was {\"kind\":\"map\",\"id\":\"m4\",\"node\":\"8-2\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Purblind, Keen Sense, Ambush 1, Swift (was {\"purblind\":true,\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/3 -> 3/9 (Level 10 6/8 -> 5/13); trimmed ambush; use L1 76% L3 71% L10 88%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/9 -> 4/10 (Level 10 5/13 -> 5/15); use L1 76% L3 71% L10 88% -> L1 92% L3 94% L10 94%. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 4/10 -> 3/7. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Purblind and Darksight are on no row of the owner's table: Foraging 1 (the fastest forager there is); Swift kept (effects {\"keenSense\": {\"sees\": \"dark\"}, \"purblind\": true, \"speed\": {\"kind\": \"swift\"}} -> {\"foraging\": 1, \"speed\": {\"kind\": \"swift\"}}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 147%! L3 152%! L10 159%! -> L1 96% L3 97% L10 96%; 3/7 -> 2/4; levelBonus 3:0/2 7:0/3 10:1/0 -> 3:0/1 10:1/0 (skills and their levels kept). 2026-12-14 (SKPREM1, card power): 2/4 -> 1/3 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-16: one card for Purblind, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 5-A-1 Rotting Roots (The Sunken Grove), its card reward (suggested: Map 5). 2026-10-17 (balance pass): 2/6 -> 3/6 (win-rate: below its band (35-60%)). 2026-10-18 (balance pass 2): 3/6 -> 4/3 (below its band (35-60%); 17.5% -> 27.5% at 40 games). 2026-10-19 (card pass, package CB): 4/3 -> 4/4 (below its common band (35-60%); 25% -> 39.5% at 400 games, band 35-60%). 2026-10-19 retune (v5 L/10): was 4/4 (well under: 2A+H+S 52.5% -> 65.7% of N 22.84). 2026-10-19 halve (BF5): was 5/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/4 -> 5/5. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/5 -> 6/6. 2026-10-28 BAL7 M1 re-balance (contribution 6.8, +8.7 vs its band): 6/6 -> 5/5. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): a Pack 5 card (was {\"kind\":\"map\",\"id\":\"m4\",\"node\":\"8-2\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Purblind, Keen Sense, Ambush 1, Swift (was {\"purblind\":true,\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/3 -> 3/9 (Level 10 6/8 -> 5/13); trimmed ambush; use L1 76% L3 71% L10 88%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/9 -> 4/10 (Level 10 5/13 -> 5/15); use L1 76% L3 71% L10 88% -> L1 92% L3 94% L10 94%. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 4/10 -> 3/7. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Purblind and Darksight are on no row of the owner's table: Foraging 1 (the fastest forager there is); Swift kept (effects {\"keenSense\": {\"sees\": \"dark\"}, \"purblind\": true, \"speed\": {\"kind\": \"swift\"}} -> {\"foraging\": 1, \"speed\": {\"kind\": \"swift\"}}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 147%! L3 152%! L10 159%! -> L1 96% L3 97% L10 96%; 3/7 -> 2/4; levelBonus 3:0/2 7:0/3 10:1/0 -> 3:0/1 10:1/0 (skills and their levels kept). 2026-12-14 (SKPREM1, card power): 2/4 -> 1/3 (into its rarity band (card power) inside the budget band). 2026-12-24 (MAPSK3): Keen Sense premieres on Map 9 (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"): twenty-two fingers on its face find what eyes miss; {\"speed\":{\"kind\":\"swift\"},\"foraging\":1} -> {\"foraging\":1,\"keenSense\":true}; 1/3 -> 1/5.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -32189,16 +32197,13 @@
     "wait": 1,
     "attack": 2,
     "flavor": "It sprays glue when it hunts, and something worse when it is hurt.",
-    "health": 14,
+    "health": 12,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "strangle": {
-        "v": 1,
-        "hold": "bind"
-      }
+      "strangle": 1
     },
     "species": [
       "Annelid"
@@ -32213,7 +32218,7 @@
       "Worm",
       "Rainforest"
     ],
-    "creatorNote": "2026-10-16: one card for Ichor, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-A-1 Dart Frogs (The Canopy), its card reward (suggested: Map 17). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 43.3% -> 67.6% of N 36.99). 2026-10-19 halve (BF5): was 5/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 3/9 -> 3/6, inside its budget with the survivor skill. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Web 2, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 91% L3 85% L10 115%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (it squirts slime nets), placed from no list (effects {\"thorns\": 1, \"web\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the my list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 2/13 -> 2/12 (a line of its own (no twin of another card, tests/content12), inside its band). 2026-12-12 (SKMAP1-CARDS, card power): 2/12 -> 2/14 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-16: one card for Ichor, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-A-1 Dart Frogs (The Canopy), its card reward (suggested: Map 17). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 43.3% -> 67.6% of N 36.99). 2026-10-19 halve (BF5): was 5/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 3/9 -> 3/6, inside its budget with the survivor skill. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Web 2, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 91% L3 85% L10 115%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (it squirts slime nets), placed from no list (effects {\"thorns\": 1, \"web\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the my list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 2/13 -> 2/12 (a line of its own (no twin of another card, tests/content12), inside its band). 2026-12-12 (SKMAP1-CARDS, card power): 2/12 -> 2/14 (into its rarity band (card power) inside the budget band). 2026-12-24 (MAPSK3): Tangle premieres on Map 33 now (owner 12-24 11:51: \"Move Tangle to the Kelp forest\"); its glue holds: Constrict (Map 6 row); {\"strangle\":{\"v\":1,\"hold\":\"bind\"}} -> {\"strangle\":1}; 2/14 -> 2/12.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -33817,7 +33822,7 @@
         "type": "water",
         "form": "bolt"
       },
-      "dogfighter": 2
+      "keenSense": true
     },
     "species": [
       "Fish"
@@ -33832,7 +33837,7 @@
       "Fish",
       "Mangrove"
     ],
-    "creatorNote": "2026-10-16: one card for Acid Bolt, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 9-6 Drifting Shell (The Kelp Mangroves), its card reward (suggested: Map 19). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 44.5% -> 66.7% of N 35.96). 2026-10-19 halve (BF5): was 5/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-28 BAL7 M1 re-balance (contribution 16.9, +17.9 vs its band): 4/9 -> 3/6, acidBolt 2 -> 1. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/6 (cap-1 use 0.98 of N under 2A + H, 1.01 under 3A + H, now 0.96). 2026-11-18 ENG51 (owner 11-17 17:32: \"Archer Fish's Water Bolt is in Map 21+\"): Acid Bolt 1 -> Water Bolt 1 (budget 4.76 S, use 18.76 of N 25.94, ok). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mv 11-A-2's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":4,\"map\":\"m21\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Water Bolt 1, Dogfighter 1 (was {\"arrow\":{\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves mv (Map 26) cards for Owl Fletcher (BIOAUDIT1 biome fit: Archerfish are tropical mangrove fish). 2026-12-02 (BIOAUDIT1): its reward mv 11-A-2 went to the card that took its place (BIOAUDIT1); a Pack 4 card of its first list m21 (Map 27) now (source was {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-2\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/8 (Level 10 4/9 -> 4/10); dogfighter 1, L4 5, L7 9, L10 13 -> 2, L4 5, L7 9, L10 13; use L1 71% L3 67% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/11 (Level 10 4/10 -> 5/13); dogfighter 2, L4 5, L7 9, L10 13 -> 2, L7 3, L10 4 (range 1-4); use L1 71% L3 67% L10 87% -> L1 93% L3 87% L10 94%. 2026-12-05 (BIOME2-B): first-clear reward of m21:21-1 (the Pearl Mussel Anchorer moved to the river maps; each main map keeps a skirmish-exclusive card). 2026-12-06 (BIOME2-C): Quiet Summit -> Mangrove Shallows (12): spits water at insects on mangrove leaves; first-clear reward of 9-2 now (was 21-1, whose spot a pack card of the map takes) 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 107%! L3 100% L10 108%! -> L1 90% L3 84% L10 95%; 3/11 -> 2/10 (skills and their levels kept).",
+    "creatorNote": "2026-10-16: one card for Acid Bolt, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 9-6 Drifting Shell (The Kelp Mangroves), its card reward (suggested: Map 19). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 44.5% -> 66.7% of N 35.96). 2026-10-19 halve (BF5): was 5/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-28 BAL7 M1 re-balance (contribution 16.9, +17.9 vs its band): 4/9 -> 3/6, acidBolt 2 -> 1. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/6 (cap-1 use 0.98 of N under 2A + H, 1.01 under 3A + H, now 0.96). 2026-11-18 ENG51 (owner 11-17 17:32: \"Archer Fish's Water Bolt is in Map 21+\"): Acid Bolt 1 -> Water Bolt 1 (budget 4.76 S, use 18.76 of N 25.94, ok). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mv 11-A-2's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":4,\"map\":\"m21\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Water Bolt 1, Dogfighter 1 (was {\"arrow\":{\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves mv (Map 26) cards for Owl Fletcher (BIOAUDIT1 biome fit: Archerfish are tropical mangrove fish). 2026-12-02 (BIOAUDIT1): its reward mv 11-A-2 went to the card that took its place (BIOAUDIT1); a Pack 4 card of its first list m21 (Map 27) now (source was {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-2\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/8 (Level 10 4/9 -> 4/10); dogfighter 1, L4 5, L7 9, L10 13 -> 2, L4 5, L7 9, L10 13; use L1 71% L3 67% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/11 (Level 10 4/10 -> 5/13); dogfighter 2, L4 5, L7 9, L10 13 -> 2, L7 3, L10 4 (range 1-4); use L1 71% L3 67% L10 87% -> L1 93% L3 87% L10 94%. 2026-12-05 (BIOME2-B): first-clear reward of m21:21-1 (the Pearl Mussel Anchorer moved to the river maps; each main map keeps a skirmish-exclusive card). 2026-12-06 (BIOME2-C): Quiet Summit -> Mangrove Shallows (12): spits water at insects on mangrove leaves; first-clear reward of 9-2 now (was 21-1, whose spot a pack card of the map takes) 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 107%! L3 100% L10 108%! -> L1 90% L3 84% L10 95%; 3/11 -> 2/10 (skills and their levels kept). 2026-12-24 (MAPSK3): Dogfighter premieres on Map 38 now; the spitter that corrects for the water's bend sees true: Keen Sense (Map 9 row); {\"arrow\":{\"v\":1,\"type\":\"water\",\"form\":\"bolt\"},\"dogfighter\":2} -> {\"arrow\":{\"v\":1,\"type\":\"water\",\"form\":\"bolt\"},\"keenSense\":true}; 2/10 -> 2/10.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -33847,16 +33852,10 @@
         "attack": 1
       },
       "7": {
-        "health": 2,
-        "skills": {
-          "dogfighter": 3
-        }
+        "health": 2
       },
       "10": {
-        "attack": 1,
-        "skills": {
-          "dogfighter": 4
-        }
+        "attack": 1
       }
     }
   },
@@ -38034,7 +38033,8 @@
     "dmgType": "physical",
     "effects": {
       "tide": true,
-      "regen": 1
+      "regen": 1,
+      "slow": true
     },
     "species": [
       "Echinoderm"
@@ -38049,7 +38049,7 @@
       "Coral Reef",
       "Ocean"
     ],
-    "creatorNote": "2026-10-17 (user: \"Add a Sea Cucumber card!\"). Real sea cucumbers throw out their guts and sticky Cuvierian threads when attacked, regrow them in weeks, and are full of holothurin toxin: the first hit on it stuns the enemy facing it (tangled in the threads), it regenerates 2 a round, it is a Tide unit, and whatever kills it gets 3 Poison. Stat budget v3 at Level 1: 2\u00d72 + 14 + 4 = 22 < N 34.9, 2\u00d714 + 4 = 32 < (N/3)\u00b2 135.3. Placed on 10-3 Tide Pool Line (Coral Current, Map 10), its card reward. Art to come: art/cards/sea-cucumber.png. 2026-10-21 (BF5, two skills at most): cut tide, trigger:onDeath poison; keeps regen + trigger:onAttacked. 2026-10-19 halve (BF5): was 2/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6; took regen: its quirk is the stun when attacked. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/11 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 4/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/4 -> 5/5. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/5 -> 3/11 (Level 10 5/8 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 104%! L10 92%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Regenerate carrier of The Tide Pools (it regrows its own insides) (effects {\"tide\": true, \"triggers\": [{\"count\": 1, \"do\": \"stun\", \"on\": \"onAttacked\", \"once\": true, \"sub\": \"adjacent\", \"who\": \"enemy\"}]} -> {\"regen\": 1, \"tide\": true}). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtp list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 108%! L3 101%! L10 89% -> L1 99% L3 92% L10 82%; 3/11 -> 3/9 (skills and their levels kept). 2026-12-13 (CONSIST1): the first-clear card of Map 23 The Tide Pools 62-3 Hermit Alley (was a pack card (tier 1)), so it is obtainable on the first Maps 0-40 map that lists it.",
+    "creatorNote": "2026-10-17 (user: \"Add a Sea Cucumber card!\"). Real sea cucumbers throw out their guts and sticky Cuvierian threads when attacked, regrow them in weeks, and are full of holothurin toxin: the first hit on it stuns the enemy facing it (tangled in the threads), it regenerates 2 a round, it is a Tide unit, and whatever kills it gets 3 Poison. Stat budget v3 at Level 1: 2\u00d72 + 14 + 4 = 22 < N 34.9, 2\u00d714 + 4 = 32 < (N/3)\u00b2 135.3. Placed on 10-3 Tide Pool Line (Coral Current, Map 10), its card reward. Art to come: art/cards/sea-cucumber.png. 2026-10-21 (BF5, two skills at most): cut tide, trigger:onDeath poison; keeps regen + trigger:onAttacked. 2026-10-19 halve (BF5): was 2/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6; took regen: its quirk is the stun when attacked. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/11 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 4/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/4 -> 5/5. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/5 -> 3/11 (Level 10 5/8 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 104%! L10 92%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Regenerate carrier of The Tide Pools (it regrows its own insides) (effects {\"tide\": true, \"triggers\": [{\"count\": 1, \"do\": \"stun\", \"on\": \"onAttacked\", \"once\": true, \"sub\": \"adjacent\", \"who\": \"enemy\"}]} -> {\"regen\": 1, \"tide\": true}). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtp list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 108%! L3 101%! L10 89% -> L1 99% L3 92% L10 82%; 3/11 -> 3/9 (skills and their levels kept). 2026-12-13 (CONSIST1): the first-clear card of Map 23 The Tide Pools 62-3 Hermit Alley (was a pack card (tier 1)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-24 (MAPSK3): Slow premieres on Map 23 (owner 12-24 11:51: a further map with few skills, e.g. 23): the slowest thing in the pool; {\"tide\":true,\"regen\":1} -> {\"tide\":true,\"regen\":1,\"slow\":true}; 3/9 -> 3/9.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -38319,7 +38319,10 @@
     "effects": {
       "immolation": 2,
       "shade": true,
-      "daunt": 2
+      "daunt": {
+        "v": 2,
+        "lasts": "lasting"
+      }
     },
     "flavor": "The Ashen Choir sang for something bigger. It came up out of the vent wearing the smoke like a cloak, and the singing stopped.",
     "barks": {
@@ -38344,7 +38347,7 @@
     "test": false,
     "numericId": 1227,
     "uuid": "84de93ed-6989-5d16-90a6-57f913c0f7a2",
-    "creatorNote": "2026-10-18 (user: \"Add a legendary leviathan to the game. These 'leviathan' types are second in rank as Dragons. Add a unique balrog if not yet. third in rank. For the land... we have grand tortoises, but im not sure what name to give them, maybe Dragon-Turtles? also legendary, equal to leviathan's rank.\"). Not a Balrog: that name and creature are Tolkien's, so the volcano's fire demon is our own, the Ashmantle Fiend. Rank 3 of the great beasts (creatureRank 3), under the Dragons, Leviathans and Dragon-Turtles. Unique (one a deck). Fire and shadow: Immolation 2 burns everything beside it and the enemy facing it each round, Shade halves non-magic hits at night and in the dark, and Scare 2 takes 2 off every attack at it. A Devilry-line Devil, so discarding it gives a bonus Dark Point. Stat budget v3 at Level 1: 2x8 + 30 + 5 = 51 < N 68.1, 8x30 + 5 = 245 < (N/3)\u00b2 515.3. Placed in the Heart of the Mountain (20-A-4, Eye of the Volcano): it guards the last door and is the dungeon's second card reward, beside the Contradiction. Art to come: art/cards/ashmantle-fiend.png. 2026-10-19 halve (BF5): was 8/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 5/20. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/22 -> 6/19 (Level 10 7/28 -> 7/28); use L1 88% L3 84% L10 88%.",
+    "creatorNote": "2026-10-18 (user: \"Add a legendary leviathan to the game. These 'leviathan' types are second in rank as Dragons. Add a unique balrog if not yet. third in rank. For the land... we have grand tortoises, but im not sure what name to give them, maybe Dragon-Turtles? also legendary, equal to leviathan's rank.\"). Not a Balrog: that name and creature are Tolkien's, so the volcano's fire demon is our own, the Ashmantle Fiend. Rank 3 of the great beasts (creatureRank 3), under the Dragons, Leviathans and Dragon-Turtles. Unique (one a deck). Fire and shadow: Immolation 2 burns everything beside it and the enemy facing it each round, Shade halves non-magic hits at night and in the dark, and Scare 2 takes 2 off every attack at it. A Devilry-line Devil, so discarding it gives a bonus Dark Point. Stat budget v3 at Level 1: 2x8 + 30 + 5 = 51 < N 68.1, 8x30 + 5 = 245 < (N/3)\u00b2 515.3. Placed in the Heart of the Mountain (20-A-4, Eye of the Volcano): it guards the last door and is the dungeon's second card reward, beside the Contradiction. Art to come: art/cards/ashmantle-fiend.png. 2026-10-19 halve (BF5): was 8/30. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 5/20. 2026-11-24 (DAUNT2, owner 11-24 23:21: \"switch all back to daunt\"): Scare -> Daunt, same N. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/22 -> 6/19 (Level 10 7/28 -> 7/28); use L1 88% L3 84% L10 88%. 2026-12-24 (MAPSK3): Daunt is out (owner 12-24 11:51); the same number as Weaken (Daunt lasting, Map 23 row); unplaced, no budget change; {\"immolation\":2,\"shade\":true,\"daunt\":2} -> {\"immolation\":2,\"shade\":true,\"daunt\":{\"v\":2,\"lasts\":\"lasting\"}}.",
     "exileCost": null,
     "graceCost": 0,
     "metalCost": 0,
@@ -38367,7 +38370,10 @@
         "attack": 1,
         "health": 1,
         "skills": {
-          "daunt": 3
+          "daunt": {
+            "v": 3,
+            "lasts": "lasting"
+          }
         }
       },
       "9": {
@@ -38667,17 +38673,14 @@
     "wait": 2,
     "attack": 4,
     "flavor": "Her pit looks like solid ground. Everything that has walked on it agrees, briefly.",
-    "health": 15,
+    "health": 13,
     "locked": true,
     "rarity": "veryrare",
     "resist": [],
     "dmgType": "physical",
     "effects": {
       "trap": 2,
-      "strangle": {
-        "v": 1,
-        "hold": "bind"
-      }
+      "strangle": 1
     },
     "species": [
       "Insect"
@@ -38692,7 +38695,7 @@
       "Insect",
       "Desert"
     ],
-    "creatorNote": "2026-10-18 (package PD): the Pale Desert's boss, a giant antlion whose pit is quicksand. Dry, Trap 6 (the empty slot facing it swallows the next card played there for 6), Tangle 1 (its hits Bind: the quicksand holds). Budget v3 at Level 1, Very Rare, Wait 2, Lumber 1: N = 20 + 2 + 4 + 12 + 2 + 4 + 0.4 = 44.4; S = 6 (Dry 1, Trap 6 = 4, Tangle 1); 2A+H+S = 40 < 44.4 and A*H+S = 90 < (N/3)^2 = 219. tools/card_balance.js (40 games): 77.5%, band 56-80 (at 2 Lumber 6/30 won 27.5%; at 1 Lumber 4/30 85%, 3/26 77.5%). Very Rare: inside a Map 18 boss's cap (Epic). Card reward of 18-A-9 The Quicksand Queen. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a huge pale antlion queen at the bottom of a sand funnel, white sun overhead). 2026-10-21 (BF5, two skills at most): cut dry; keeps trap + tangle. 2026-10-19 halve (BF5): was 3/28. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/14. 2026-10-21 human pass I (owner's hub skill costs): 2/18 -> 2/17. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/17 -> 2/19. 2026-11-18 LVL10 (owner 21:22): strangle from Level 3; Level 1 re-fit 2/19 -> 2/21. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Trap 2, Strangle 1 (was {\"trap\":6} + {\"3\":{\"strangle\":{\"v\":1,\"hold\":\"bind\"}}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/21 -> 4/15 (Level 10 2/28 -> 5/19); use L1 94% L3 91% L10 94%.",
+    "creatorNote": "2026-10-18 (package PD): the Pale Desert's boss, a giant antlion whose pit is quicksand. Dry, Trap 6 (the empty slot facing it swallows the next card played there for 6), Tangle 1 (its hits Bind: the quicksand holds). Budget v3 at Level 1, Very Rare, Wait 2, Lumber 1: N = 20 + 2 + 4 + 12 + 2 + 4 + 0.4 = 44.4; S = 6 (Dry 1, Trap 6 = 4, Tangle 1); 2A+H+S = 40 < 44.4 and A*H+S = 90 < (N/3)^2 = 219. tools/card_balance.js (40 games): 77.5%, band 56-80 (at 2 Lumber 6/30 won 27.5%; at 1 Lumber 4/30 85%, 3/26 77.5%). Very Rare: inside a Map 18 boss's cap (Epic). Card reward of 18-A-9 The Quicksand Queen. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a huge pale antlion queen at the bottom of a sand funnel, white sun overhead). 2026-10-21 (BF5, two skills at most): cut dry; keeps trap + tangle. 2026-10-19 halve (BF5): was 3/28. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/14. 2026-10-21 human pass I (owner's hub skill costs): 2/18 -> 2/17. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/17 -> 2/19. 2026-11-18 LVL10 (owner 21:22): strangle from Level 3; Level 1 re-fit 2/19 -> 2/21. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Trap 2, Strangle 1 (was {\"trap\":6} + {\"3\":{\"strangle\":{\"v\":1,\"hold\":\"bind\"}}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/21 -> 4/15 (Level 10 2/28 -> 5/19); use L1 94% L3 91% L10 94%. 2026-12-24 (MAPSK3): Tangle premieres on Map 33 now; her pit holds: Constrict (Map 6 row); {\"trap\":2,\"strangle\":{\"v\":1,\"hold\":\"bind\"}} -> {\"trap\":2,\"strangle\":1}; 4/15 -> 4/13.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -39019,12 +39022,12 @@
     "test": false,
     "numericId": 1237,
     "uuid": "882ad8ba-82ec-5339-afe8-a6bb667df74a",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m1 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Britain's swimming snake that plays dead: Tide, and Revive (the first time it dies it comes back with 1 Health). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (tide 1, revive 1); 2A+H+S = 6 + 8 + 2 = 16 < 34.9 and A*H+S = 24 + 2 = 26 < (N/3)^2 = 135.33. Measured 46.7% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9006) as the 0-2 reward: the swimming snake that plays dead, in the ambush. 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took tide: a grass snake plays dead (Revive). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/9. 2026-10-26 (package ENG9): Revive -> Undead (owner #20: Undead brings the unit itself back once, as a token; Revive is the graveyard action now). 2026-10-26 (package ENG9): re-fit 2/9 -> 2/10 (S 4.5 -> 4.3). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 9, effects {\"regen\":1,\"thanatosis\":true}). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #20): Fork is for octopi / iconic carriers only; now {\"pounce\":3} (a snake strikes (Pounce, Map 3 row)). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mp 2-A-1's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mw\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Pounce 1, Thanatosis (was {\"pounce\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/12 -> 3/9); use L1 79% L3 73% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/9 -> 3/11); use L1 79% L3 73% L10 85% -> L1 92% L3 94% L10 91%. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-24 folded in (effects {\"thanatosis\":true,\"slow\":true,\"tide\":true}); kept the file's newer health, levelBonus. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Pounce (Levels 4-10) premieres on Map 11; the owner's Thanatosis, Slow and Tide stay (effects {\"slow\": true, \"thanatosis\": true, \"tide\": true} -> {\"slow\": true, \"thanatosis\": true, \"tide\": true}). 2026-12-14 (SKPREM1, card power): 3/8 -> 3/10 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m1 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Britain's swimming snake that plays dead: Tide, and Revive (the first time it dies it comes back with 1 Health). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (tide 1, revive 1); 2A+H+S = 6 + 8 + 2 = 16 < 34.9 and A*H+S = 24 + 2 = 26 < (N/3)^2 = 135.33. Measured 46.7% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9006) as the 0-2 reward: the swimming snake that plays dead, in the ambush. 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took tide: a grass snake plays dead (Revive). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/9. 2026-10-26 (package ENG9): Revive -> Undead (owner #20: Undead brings the unit itself back once, as a token; Revive is the graveyard action now). 2026-10-26 (package ENG9): re-fit 2/9 -> 2/10 (S 4.5 -> 4.3). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 9, effects {\"regen\":1,\"thanatosis\":true}). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #20): Fork is for octopi / iconic carriers only; now {\"pounce\":3} (a snake strikes (Pounce, Map 3 row)). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mp 2-A-1's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mw\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Pounce 1, Thanatosis (was {\"pounce\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/12 -> 3/9); use L1 79% L3 73% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/9 -> 3/11); use L1 79% L3 73% L10 85% -> L1 92% L3 94% L10 91%. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-24 folded in (effects {\"thanatosis\":true,\"slow\":true,\"tide\":true}); kept the file's newer health, levelBonus. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Pounce (Levels 4-10) premieres on Map 11; the owner's Thanatosis, Slow and Tide stay (effects {\"slow\": true, \"thanatosis\": true, \"tide\": true} -> {\"slow\": true, \"thanatosis\": true, \"tide\": true}). 2026-12-14 (SKPREM1, card power): 3/8 -> 3/10 (into its rarity band (card power) inside the budget band). 2026-12-24 (MAPSK3): Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the snake that plays dead keeps it and leaves Maps 4, 12 and 14 for The Old Bramble (Map 49, already on its list), a pack card there; was 2-A-1's first-clear card (the Green Frog is the first-clear pack card there now); source {\"kind\":\"map\",\"id\":\"mp\",\"node\":\"2-A-1\"} -> {\"kind\":\"pack\",\"tier\":6,\"map\":\"mo\"}.",
     "art": "art/cards/grass-snake.png",
     "source": {
-      "kind": "map",
-      "id": "mp",
-      "node": "2-A-1"
+      "kind": "pack",
+      "tier": 6,
+      "map": "mo"
     },
     "levelBonus": {
       "3": {
@@ -39204,7 +39207,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 8,
     "rarity": "common",
     "species": [
       "Reptile"
@@ -39214,9 +39217,7 @@
       "Field",
       "Reptile"
     ],
-    "effects": {
-      "slow": true
-    },
+    "effects": {},
     "flavor": "Not a worm, not slow, and not finished just because you grabbed its tail.",
     "dmgType": "physical",
     "resist": [],
@@ -39225,7 +39226,7 @@
     "test": false,
     "numericId": 1246,
     "uuid": "5e3787c8-9f66-5b83-ac9d-0c44fe223054",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mf (a pack card), not live until placed from Admin's Pool cards filter. The legless lizard that drops its tail: Revive (comes back once with 1 Health). Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 1 (revive 1); 2A+H+S = 4 + 5 + 1 = 10 < 29.5 and A*H+S = 10 + 1 = 11 < (N/3)^2 = 96.69. Measured 56.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9010) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 48.6% -> 65.5% of N 29.55). 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-21 human pass I (owner's hub skill costs): 1/8 -> 1/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/5 -> 1/7. 2026-10-26 (package ENG9): Revive -> Undead (owner #20: Undead brings the unit itself back once, as a token; Revive is the graveyard action now). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): nocturnal 1 -> 2; budget fill 81.5% -> 90.8% at its level, power -28 (docs/balance/cardpow2-2026-11-18.md). 2026-11-19 (FOLD8, owner 21:22 \"consider my edits\"): the owner's live edit of 2026-11-18 folded in (attack 3, health 8, effects {\"slow\":true}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Slow; by L5 Thanatosis (was {\"slow\":true}); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 3/8 -> 3/7, 101.7% -> 95.7%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/7 -> 3/7 (Level 10 4/8 -> 3/10); use L1 96% L3 89% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Diurnal carrier of Map 1 (a slow-worm basks by day); Thanatosis (no list) not learnt (effects {\"slow\": true} -> {\"diurnal\": true}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): back to the owner's 11-18 edit (Slow); its Diurnal (this package) withdrawn (effects {\"diurnal\": true} -> {\"slow\": true}).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mf (a pack card), not live until placed from Admin's Pool cards filter. The legless lizard that drops its tail: Revive (comes back once with 1 Health). Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 1 (revive 1); 2A+H+S = 4 + 5 + 1 = 10 < 29.5 and A*H+S = 10 + 1 = 11 < (N/3)^2 = 96.69. Measured 56.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9010) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 48.6% -> 65.5% of N 29.55). 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-21 human pass I (owner's hub skill costs): 1/8 -> 1/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/5 -> 1/7. 2026-10-26 (package ENG9): Revive -> Undead (owner #20: Undead brings the unit itself back once, as a token; Revive is the graveyard action now). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): nocturnal 1 -> 2; budget fill 81.5% -> 90.8% at its level, power -28 (docs/balance/cardpow2-2026-11-18.md). 2026-11-19 (FOLD8, owner 21:22 \"consider my edits\"): the owner's live edit of 2026-11-18 folded in (attack 3, health 8, effects {\"slow\":true}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Slow; by L5 Thanatosis (was {\"slow\":true}); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 3/8 -> 3/7, 101.7% -> 95.7%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/7 -> 3/7 (Level 10 4/8 -> 3/10); use L1 96% L3 89% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Diurnal carrier of Map 1 (a slow-worm basks by day); Thanatosis (no list) not learnt (effects {\"slow\": true} -> {\"diurnal\": true}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): back to the owner's 11-18 edit (Slow); its Diurnal (this package) withdrawn (effects {\"diurnal\": true} -> {\"slow\": true}). 2026-12-24 (MAPSK3): Slow leaves Map 1 (owner 12-24 11:51; it premieres on Map 23); \"not slow\", as its line says: vanilla; {\"slow\":true} -> {}; 3/7 -> 3/8.",
     "art": "art/cards/slow-worm.png",
     "source": {
       "kind": "pack",
@@ -40411,7 +40412,7 @@
     ],
     "effects": {
       "flying": true,
-      "bleed": 1
+      "sap": true
     },
     "flavor": "One is a nuisance. The whole cloud is a blood tax.",
     "dmgType": "physical",
@@ -40421,7 +40422,7 @@
     "test": false,
     "numericId": 1272,
     "uuid": "091b7cea-f53d-5caf-92c5-ad1e8082c5b3",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mw (a pack card), not live until placed from Admin's Pool cards filter. A blood tax: Flying, Bleed 1. Budget v3 at Level 1, Common, Wait 0, Lumber 0: N = 20 + 2 + 1 + 0 + 0 + 0 + 0 = 23; S = 1 (flying 0, bleed 1); 2A+H+S = 2 + 4 + 1 (x1.5 half-miss) = 10.5 < 23 and A*H+S = 4 + 1 (x1.5 half-miss) = 7.5 < (N/3)^2 = 58.78. Measured 51.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9033) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 57.1% -> 70.3% of N 22.84). 2026-10-19 halve (BF5): was 1/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/3 -> 1/4. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/4 -> 1/4 (Level 10 1/6 -> 1/4); use L1 77% L3 72% L10 67%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 1/5 (Level 10 1/4 -> 2/5); use L1 77% L3 72% L10 67% -> L1 85% L3 79% L10 91% (as far as its caps allow). 2026-12-06 (NAME1): first sighting of mosquito; was Mosquito Cloud. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-23 folded in (levelSkills {\"3\":{\"sap\":1}}); kept the file's newer name, health, levelBonus. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"): no level over a cap (tests/lvl10 check 2): the Level 8 Attack step moved to Level 10 (Levels 8-9 were 103% / 100%); skills, Level 1 and Level 10 unchanged. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Leech premieres on Map 9: not learnt on a Map 7 card (effects {\"bleed\": 1, \"flying\": true} -> {\"bleed\": 1, \"flying\": true}).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mw (a pack card), not live until placed from Admin's Pool cards filter. A blood tax: Flying, Bleed 1. Budget v3 at Level 1, Common, Wait 0, Lumber 0: N = 20 + 2 + 1 + 0 + 0 + 0 + 0 = 23; S = 1 (flying 0, bleed 1); 2A+H+S = 2 + 4 + 1 (x1.5 half-miss) = 10.5 < 23 and A*H+S = 4 + 1 (x1.5 half-miss) = 7.5 < (N/3)^2 = 58.78. Measured 51.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9033) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 57.1% -> 70.3% of N 22.84). 2026-10-19 halve (BF5): was 1/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/3 -> 1/4. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/4 -> 1/4 (Level 10 1/6 -> 1/4); use L1 77% L3 72% L10 67%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 1/5 (Level 10 1/4 -> 2/5); use L1 77% L3 72% L10 67% -> L1 85% L3 79% L10 91% (as far as its caps allow). 2026-12-06 (NAME1): first sighting of mosquito; was Mosquito Cloud. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-23 folded in (levelSkills {\"3\":{\"sap\":1}}); kept the file's newer name, health, levelBonus. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"): no level over a cap (tests/lvl10 check 2): the Level 8 Attack step moved to Level 10 (Levels 8-9 were 103% / 100%); skills, Level 1 and Level 10 unchanged. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Leech premieres on Map 9: not learnt on a Map 7 card (effects {\"bleed\": 1, \"flying\": true} -> {\"bleed\": 1, \"flying\": true}). 2026-12-24 (MAPSK3): Leech premieres on Map 7 (owner 12-24 11:51: \"leech from there back to 7\"): the cloud drinks (was Bleed; Alligator Gar and Crocodile Ambusher keep Bleed there); {\"flying\":true,\"bleed\":1} -> {\"flying\":true,\"sap\":true}; 1/5 -> 1/5.",
     "art": "art/cards/mosquito-cloud.png",
     "source": {
       "kind": "pack",
@@ -40429,11 +40430,6 @@
       "map": "ms"
     },
     "levelBonus": {
-      "7": {
-        "skills": {
-          "bleed": 2
-        }
-      },
       "10": {
         "attack": 1
       }
@@ -41811,7 +41807,8 @@
       "daunt": {
         "v": 1,
         "lasts": "lasting"
-      }
+      },
+      "slow": true
     },
     "flavor": "A sea slug with rabbit ears that hides behind a cloud of purple ink.",
     "dmgType": "physical",
@@ -41821,7 +41818,7 @@
     "test": false,
     "numericId": 1297,
     "uuid": "cd218f36-543d-5f4a-9d19-24cba3c1ea83",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mk (a pack card), not live until placed from Admin's Pool cards filter. Hides in a cloud of ink: Tide, Smoke Bomb. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 2 (tide 1, smokeBomb 1); 2A+H+S = 4 + 8 + 2 = 14 < 29.5 and A*H+S = 16 + 2 = 18 < (N/3)^2 = 96.69. Measured 60% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9060) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/8 (well under: 2A+H+S 57.5% -> 71% of N 29.55). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3; took tide: a sea hare's ink is its Smoke Bomb. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/9 -> 2/10. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/10 -> 3/7 (Level 10 2/14 -> 3/11); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100%! L3 94% L10 93%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtp list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 94% L10 93% -> L1 95% L3 88% L10 88%; 3/7 -> 3/6 (skills and their levels kept). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Weaken carrier of The Tide Pools (its ink dulls an attacker); Smoke Bomb premieres on Map 24 (effects {\"smokeBomb\": true} -> {\"daunt\": {\"lasts\": \"lasting\", \"v\": 1}}).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mk (a pack card), not live until placed from Admin's Pool cards filter. Hides in a cloud of ink: Tide, Smoke Bomb. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 2 (tide 1, smokeBomb 1); 2A+H+S = 4 + 8 + 2 = 14 < 29.5 and A*H+S = 16 + 2 = 18 < (N/3)^2 = 96.69. Measured 60% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9060) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/8 (well under: 2A+H+S 57.5% -> 71% of N 29.55). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3; took tide: a sea hare's ink is its Smoke Bomb. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/9 -> 2/10. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/10 -> 3/7 (Level 10 2/14 -> 3/11); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100%! L3 94% L10 93%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtp list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 94% L10 93% -> L1 95% L3 88% L10 88%; 3/7 -> 3/6 (skills and their levels kept). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Weaken carrier of The Tide Pools (its ink dulls an attacker); Smoke Bomb premieres on Map 24 (effects {\"smokeBomb\": true} -> {\"daunt\": {\"lasts\": \"lasting\", \"v\": 1}}). 2026-12-24 (MAPSK3): Slow premieres on Map 23: a sea slug, slow as one; {\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}} -> {\"daunt\":{\"v\":1,\"lasts\":\"lasting\"},\"slow\":true}; 3/6 -> 3/6.",
     "art": "art/cards/sea-hare.png",
     "source": {
       "kind": "pack",
@@ -44974,11 +44971,11 @@
     "uuid": "a793b9a9-40c6-5e16-82b1-e68ecf6fad50",
     "art": "art/cards/great-skua.png",
     "source": {
-      "kind": "map",
-      "id": "mc",
-      "node": "3-7"
+      "kind": "pack",
+      "tier": 5,
+      "map": "m21"
     },
-    "creatorNote": "2026-10-23 (package EN4, owner 22:23 #7 / 19:27 #4 B: a card for the new skill): flying + hemorrhage. Priced with the budget (tools/skill_costs.js budget, Level 1, map term Map 3): S 2, N 17.38, 2A+H+S 17: 2/6. Placed (owner 22:23 #10, call EN4-4) in Pack 1, mc: Hemorrhage on a common flyer beside the Razorbill's Bleed: Gannet Cliffs (Map 3). Art: placeholder (the emoji); NightCafe prompt in docs/art/new-cards-2026-10-23-en4.md. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/6 (cap-1 use 1 of N under 2A + H, 1.04 under 3A + H, now 0.96). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (effects {\"bleed\":2,\"flying\":true}). 2026-12-01 (MAPORDER1-D): NEWCARDS3-1 a (owner 12-01 07:48): health, effects, levelSkills, levelBonus, flavor set (was {\"health\":5,\"effects\":{\"bleed\":2,\"flying\":true},\"levelBonus\":{\"4\":{\"skills\":{\"bleed\":3}},\"7\":{\"health\":1},\"10\":{\"health\":1,\"skills\":{\"bleed\":4}}},\"flavor\":\"It never starts a fight. It finishes the ones already bleeding.\"}). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 2/11 -> 2/10, 103.6% -> 97.6%; levelBonus re-fit. 2026-12-02 (BIOAUDIT1): takes Balloon Archer's place on mc (Map 5) and its reward mc 3-7 (biome fit, BIOAUDIT1 owner 12-02 00:27 standing order); source was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}; leaves the Pack 1 extras (a skirmish reward is never a pack card). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/10 -> 3/7 (Level 10 2/12 -> 3/8); bleed 1 -> 1, L7 2; use L1 92% L3 86% L10 93%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/7 -> 3/5 by the refit rule (cap-1 use 0.92 before, 1.07 with the new prices, now within the band). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Bleed (Levels 5-7) premieres on Map 7; Dogfighter grows instead (effects {\"dogfighter\": 1, \"flying\": true} -> {\"dogfighter\": 1, \"flying\": true}).",
+    "creatorNote": "2026-10-23 (package EN4, owner 22:23 #7 / 19:27 #4 B: a card for the new skill): flying + hemorrhage. Priced with the budget (tools/skill_costs.js budget, Level 1, map term Map 3): S 2, N 17.38, 2A+H+S 17: 2/6. Placed (owner 22:23 #10, call EN4-4) in Pack 1, mc: Hemorrhage on a common flyer beside the Razorbill's Bleed: Gannet Cliffs (Map 3). Art: placeholder (the emoji); NightCafe prompt in docs/art/new-cards-2026-10-23-en4.md. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/6 (cap-1 use 1 of N under 2A + H, 1.04 under 3A + H, now 0.96). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (effects {\"bleed\":2,\"flying\":true}). 2026-12-01 (MAPORDER1-D): NEWCARDS3-1 a (owner 12-01 07:48): health, effects, levelSkills, levelBonus, flavor set (was {\"health\":5,\"effects\":{\"bleed\":2,\"flying\":true},\"levelBonus\":{\"4\":{\"skills\":{\"bleed\":3}},\"7\":{\"health\":1},\"10\":{\"health\":1,\"skills\":{\"bleed\":4}}},\"flavor\":\"It never starts a fight. It finishes the ones already bleeding.\"}). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 2/11 -> 2/10, 103.6% -> 97.6%; levelBonus re-fit. 2026-12-02 (BIOAUDIT1): takes Balloon Archer's place on mc (Map 5) and its reward mc 3-7 (biome fit, BIOAUDIT1 owner 12-02 00:27 standing order); source was {\"kind\":\"pack\",\"tier\":1,\"map\":\"mc\"}; leaves the Pack 1 extras (a skirmish reward is never a pack card). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/10 -> 3/7 (Level 10 2/12 -> 3/8); bleed 1 -> 1, L7 2; use L1 92% L3 86% L10 93%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/7 -> 3/5 by the refit rule (cap-1 use 0.92 before, 1.07 with the new prices, now within the band). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Bleed (Levels 5-7) premieres on Map 7; Dogfighter grows instead (effects {\"dogfighter\": 1, \"flying\": true} -> {\"dogfighter\": 1, \"flying\": true}). 2026-12-24 (MAPSK3): Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51: a bird map further along); the skua that chases other birds there keeps it, a pack card of that list; was a 3-7 first-clear card (Hawk Arrowkeeper stays one); source {\"kind\":\"map\",\"id\":\"mc\",\"node\":\"3-7\"} -> {\"kind\":\"pack\",\"tier\":5,\"map\":\"m21\"}.",
     "levelBonus": {
       "4": {
         "skills": {
@@ -46242,7 +46239,7 @@
     "icon": "\ud83c\udf0a",
     "cost": 0,
     "wait": 0,
-    "attack": 3,
+    "attack": 2,
     "health": 7,
     "rarity": "common",
     "archetypes": [
@@ -46258,12 +46255,16 @@
       "blast": {
         "v": 1,
         "type": "water"
+      },
+      "strangle": {
+        "v": 1,
+        "hold": "bind"
       }
     },
     "flavor": "The Tidefolk never came ashore. The Legion calls them a story. They call the Legion \"the dry ones\".",
     "numericId": 9155,
     "uuid": "e3762f6f-f4d5-578b-aea3-fd054154bbaf",
-    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: The Kelp Mangroves (Map 9) Pack 2 pool (owner call CONTENT2-3). Fit: the formula line on its 2:6 shape, 2/5 (92% of N 11.44, S 1.5). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/5 -> 2/5 (Level 10 2/9 -> 2/8); use L1 89% L3 83% L10 85%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Water Blast carrier of Kelp Forest (a sea otter's splash) (effects {\"tide\": true} -> {\"blast\": {\"type\": \"water\", \"v\": 1}, \"tide\": true}). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mkf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 119%! L3 111%! L10 107%! -> L1 96% L3 89% L10 90%; 2/5 -> 2/2 (skills and their levels kept). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 61% L3 57% L10 58% -> L1 61% L3 70% L10 69%; 2/2 -> 2/2; levelBonus 4:0/1 7:0/2 -> 2:1/0 4:0/1 7:0/2 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 2/2 -> 3/7 (Level 10 3/5 -> 3/11); use L1 61% L3 70% L10 69% -> L1 100% L3 93% L10 91%.",
+    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: The Kelp Mangroves (Map 9) Pack 2 pool (owner call CONTENT2-3). Fit: the formula line on its 2:6 shape, 2/5 (92% of N 11.44, S 1.5). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/5 -> 2/5 (Level 10 2/9 -> 2/8); use L1 89% L3 83% L10 85%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): Water Blast carrier of Kelp Forest (a sea otter's splash) (effects {\"tide\": true} -> {\"blast\": {\"type\": \"water\", \"v\": 1}, \"tide\": true}). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mkf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 119%! L3 111%! L10 107%! -> L1 96% L3 89% L10 90%; 2/5 -> 2/2 (skills and their levels kept). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 61% L3 57% L10 58% -> L1 61% L3 70% L10 69%; 2/2 -> 2/2; levelBonus 4:0/1 7:0/2 -> 2:1/0 4:0/1 7:0/2 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 2/2 -> 3/7 (Level 10 3/5 -> 3/11); use L1 61% L3 70% L10 69% -> L1 100% L3 93% L10 91%. 2026-12-24 (MAPSK3): Tangle premieres on Map 33 (Kelp Forest): otters wrap the kelp around what they catch; {\"tide\":true,\"blast\":{\"v\":1,\"type\":\"water\"}} -> {\"tide\":true,\"blast\":{\"v\":1,\"type\":\"water\"},\"strangle\":{\"v\":1,\"hold\":\"bind\"}}; 3/7 -> 2/7.",
     "art": "art/cards/kelpborn-otter.png",
     "levelBonus": {
       "4": {
@@ -46336,7 +46337,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 13,
+    "health": 11,
     "rarity": "rare",
     "archetypes": [
       "Ocean",
@@ -46351,12 +46352,16 @@
       "blast": {
         "v": 1,
         "type": "water"
+      },
+      "strangle": {
+        "v": 1,
+        "hold": "bind"
       }
     },
     "flavor": "Half seal, half song. When the Tidefolk need the sea to move, she asks it, and it does.",
     "numericId": 9157,
     "uuid": "b0f9e789-1fc9-5fe3-a7b4-9409c8a8749d",
-    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: a Coral Current (Map 10) skirmish reward, or the faction pool's shared side (owner call CONTENT2-3). Fit: the formula line on its 2:10 shape, 3/13 (98% of N 23.01, S 3.5). 2026-12-01 (MAPORDER1-D): a magical creature, replaced by Reef Manta Glider on Maps 0-40 (SKILLVAR1-3 a, owner 12-01 00:18 / 07:48); on no list, unattainable like the Puddle Changeling; stats unchanged. 2026-12-02 (REWFIX1): dropped the leftover pack source (unattainable, awaiting a source). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 4/17 -> 5/14); use L1 93% L3 87% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Water Blast carrier of Waterfall Gorge (a waterfall surge), placed from no list (effects {\"tide\": true, \"wave\": true} -> {\"tide\": true, \"waterBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mwg list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 4/10 -> 4/12 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 4/12 -> 4/13 (into its rarity band (card power) inside the budget band). 2026-12-13 (CONSIST1): the first-clear card of Map 33 Kelp Forest 70-5 Current Tangle (was a pack card (tier 5)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-13 (CONSIST1): the first-clear card of Map 33 Kelp Forest 70-7 The Octopus Matron (was the reward of Map 33 Kelp Forest 70-5 Current Tangle), so it is obtainable on the first Maps 0-40 map that lists it.",
+    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: a Coral Current (Map 10) skirmish reward, or the faction pool's shared side (owner call CONTENT2-3). Fit: the formula line on its 2:10 shape, 3/13 (98% of N 23.01, S 3.5). 2026-12-01 (MAPORDER1-D): a magical creature, replaced by Reef Manta Glider on Maps 0-40 (SKILLVAR1-3 a, owner 12-01 00:18 / 07:48); on no list, unattainable like the Puddle Changeling; stats unchanged. 2026-12-02 (REWFIX1): dropped the leftover pack source (unattainable, awaiting a source). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 4/17 -> 5/14); use L1 93% L3 87% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Water Blast carrier of Waterfall Gorge (a waterfall surge), placed from no list (effects {\"tide\": true, \"wave\": true} -> {\"tide\": true, \"waterBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mwg list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 4/10 -> 4/12 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 4/12 -> 4/13 (into its rarity band (card power) inside the budget band). 2026-12-13 (CONSIST1): the first-clear card of Map 33 Kelp Forest 70-5 Current Tangle (was a pack card (tier 5)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-13 (CONSIST1): the first-clear card of Map 33 Kelp Forest 70-7 The Octopus Matron (was the reward of Map 33 Kelp Forest 70-5 Current Tangle), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-24 (MAPSK3): Tangle premieres on Map 33 (Kelp Forest): the wavebinder binds with kelp; {\"tide\":true,\"blast\":{\"v\":1,\"type\":\"water\"}} -> {\"tide\":true,\"blast\":{\"v\":1,\"type\":\"water\"},\"strangle\":{\"v\":1,\"hold\":\"bind\"}}; 4/13 -> 4/11.",
     "art": "art/cards/selkie-wavebinder.png",
     "levelBonus": {
       "4": {
@@ -46656,7 +46661,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 6,
+    "health": 7,
     "rarity": "common",
     "archetypes": [
       "Tree",
@@ -46668,7 +46673,7 @@
     "animal": "dormouse",
     "subtype": "plant",
     "effects": {
-      "regen": 1
+      "diurnal": 1
     },
     "flavor": "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.",
     "numericId": 9163,
@@ -46679,7 +46684,7 @@
       "id": "mf",
       "node": "1-5"
     },
-    "creatorNote": "2026-10-24 (package EN8) placed in Pack 2, mr: The Redwood Deep (Map 13), forest: a Coppice Structure. Fit (EN8): the formula line on its 0:14 shape, 0/14 -> 0/14 (100% of N 15.16, S 1.1). 2026-10-26 (package ENG10): type Structure/Forest -> Tree/Structure/Forest (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-24 (MAPRM2): the plant that takes Hedgehog Scout's place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed); 0/14 -> 1/6.",
+    "creatorNote": "2026-10-24 (package EN8) placed in Pack 2, mr: The Redwood Deep (Map 13), forest: a Coppice Structure. Fit (EN8): the formula line on its 0:14 shape, 0/14 -> 0/14 (100% of N 15.16, S 1.1). 2026-10-26 (package ENG10): type Structure/Forest -> Tree/Structure/Forest (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-24 (MAPRM2): the plant that takes Hedgehog Scout's place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed); 0/14 -> 1/6. 2026-12-24 (MAPSK3): Regenerate leaves Map 1 (owner 12-24 11:51; it premieres on Map 23); the plant in Hedgehog Scout's slot grows by daylight: Diurnal (Map 1 row); {\"regen\":1} -> {\"diurnal\":1}; 1/6 -> 1/7.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -46687,7 +46692,7 @@
       "7": {
         "health": 1,
         "skills": {
-          "regen": 2
+          "diurnal": 2
         }
       },
       "10": {
@@ -47583,7 +47588,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 13,
+    "health": 11,
     "rarity": "uncommon",
     "species": [
       "Arachnid"
@@ -47594,10 +47599,7 @@
       "Arachnid"
     ],
     "effects": {
-      "strangle": {
-        "v": 1,
-        "hold": "bind"
-      }
+      "strangle": 1
     },
     "dmgType": "physical",
     "resist": [],
@@ -47606,7 +47608,7 @@
     "flavor": "It hangs from one thread and swings a sticky bead on another. Moths never see the second thread.",
     "numericId": 9181,
     "uuid": "d88c0fdc-0e49-506f-8db8-790310bf8446",
-    "creatorNote": "2026-10-31 (package ENG15, owner Y3 / decision ENG14-3 option 3: \"Bola Spider OK\"): the Bolas Spider (Mastophora hunts with a sticky bola on a silk line), Bola 1. Fit: 2/8 (3A + H + S 20.02 of N 20.45; S 6.02). Awaiting a source: a cave or forest map (proposed). No art yet. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 5 pack-only extra (was {}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/6 (Level 10 2/12 -> 3/8); bola 1, L7 2 -> 2, L7 3; use L1 71% L3 66% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/9 (Level 10 3/8 -> 4/13); use L1 71% L3 66% L10 71% -> L1 92% L3 93% L10 93%. 2026-12-10 (RD8, Map 18's Web carrier: SKDIST3 row 18 \"Pack, Sturdy, Web\" (the owner's 3); RD2 open item \"Needs an orb-weaver or the Bolas Spider on 18\"): on The Canopy's list (obtain map 32 -> 13, Pack 3); Web 1 learnt at Level 2 (its sticky line holds the prey: no dodge, no flight); Bola kept as its core. Fit to the Map 13 budget (tools/budget3/fit_2026_12_03.js --fill, docs/balance/buff1/fill-rd8-2026-12-03.json): 3/9 -> 2/8 (Level 10 4/13 bola 3 -> 3/10 bola 3, web 1); use L1 109% L3 110% L10 109% (at Map 13) -> L1 93% L3 90% L10 93%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (its sticky bolas); Web is on no list before Map 34 (effects {\"bola\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-31 (package ENG15, owner Y3 / decision ENG14-3 option 3: \"Bola Spider OK\"): the Bolas Spider (Mastophora hunts with a sticky bola on a silk line), Bola 1. Fit: 2/8 (3A + H + S 20.02 of N 20.45; S 6.02). Awaiting a source: a cave or forest map (proposed). No art yet. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 5 pack-only extra (was {}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/6 (Level 10 2/12 -> 3/8); bola 1, L7 2 -> 2, L7 3; use L1 71% L3 66% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/9 (Level 10 3/8 -> 4/13); use L1 71% L3 66% L10 71% -> L1 92% L3 93% L10 93%. 2026-12-10 (RD8, Map 18's Web carrier: SKDIST3 row 18 \"Pack, Sturdy, Web\" (the owner's 3); RD2 open item \"Needs an orb-weaver or the Bolas Spider on 18\"): on The Canopy's list (obtain map 32 -> 13, Pack 3); Web 1 learnt at Level 2 (its sticky line holds the prey: no dodge, no flight); Bola kept as its core. Fit to the Map 13 budget (tools/budget3/fit_2026_12_03.js --fill, docs/balance/buff1/fill-rd8-2026-12-03.json): 3/9 -> 2/8 (Level 10 4/13 bola 3 -> 3/10 bola 3, web 1); use L1 109% L3 110% L10 109% (at Map 13) -> L1 93% L3 90% L10 93%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (its sticky bolas); Web is on no list before Map 34 (effects {\"bola\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band). 2026-12-24 (MAPSK3): Tangle premieres on Map 33 now; its sticky bead holds: Constrict (Map 6 row); {\"strangle\":{\"v\":1,\"hold\":\"bind\"}} -> {\"strangle\":1}; 2/13 -> 2/11.",
     "art": "art/cards/bolas-spider.png",
     "levelBonus": {
       "4": {
@@ -48099,14 +48101,17 @@
         "chance": 50,
         "duration": 2
       },
-      "daunt": 1
+      "daunt": {
+        "v": 1,
+        "lasts": "lasting"
+      }
     },
     "flavor": "It asks one question. Answering is not the dangerous part.",
     "numericId": 9191,
     "uuid": "447ea724-c90a-5504-b295-fcb87ef42a6a",
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-11-02 (package CONTENT7, owner 19:56 \"OK go do, + art\", IDEA-11-02): MARKED FOR MAP 56+ (Mythic, unlisted). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity mythic, map term Map 56): S 3.35, N 64.3, 3A + H + S 63.35: 9/33. Skills from existing keywords only. Art: brief in docs/art/content7-2026-11-02-briefs.md. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 9/33 -> 9/33 (Level 10 9/38 -> 9/36); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 120%! L3 112%! L10 97%.",
+    "creatorNote": "2026-11-02 (package CONTENT7, owner 19:56 \"OK go do, + art\", IDEA-11-02): MARKED FOR MAP 56+ (Mythic, unlisted). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity mythic, map term Map 56): S 3.35, N 64.3, 3A + H + S 63.35: 9/33. Skills from existing keywords only. Art: brief in docs/art/content7-2026-11-02-briefs.md. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 9/33 -> 9/33 (Level 10 9/38 -> 9/36); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 120%! L3 112%! L10 97%. 2026-12-24 (MAPSK3): Daunt is out (owner 12-24 11:51); the same number as Weaken (Daunt lasting, Map 23 row); unplaced, no budget change; {\"confuse\":{\"chance\":50,\"duration\":2},\"daunt\":1} -> {\"confuse\":{\"chance\":50,\"duration\":2},\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}.",
     "art": "art/cards/sphinx.png",
     "levelBonus": {
       "4": {
@@ -48115,7 +48120,10 @@
       "7": {
         "health": 1,
         "skills": {
-          "daunt": 2
+          "daunt": {
+            "v": 2,
+            "lasts": "lasting"
+          }
         }
       }
     }
