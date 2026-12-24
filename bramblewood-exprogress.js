@@ -160,7 +160,7 @@ function addXp(p, xp){ const L0 = levelOf(p.xp).level, add = num(xp), items = []
 function itemsEarned(p){ const L = levelOf(p.xp).level, out = [];
   for(let k = 2; k <= L; k++) if(LEVEL_ITEM[k]) out.push(LEVEL_ITEM[k]);
   D.achievements.forEach(a=>{ if(a.item && own(p.ach, a.id)) out.push(a.item); });
-  return uniq(out.concat(p.treeItems)); }
+  return uniq(out.concat(p.treeItems.filter(id=> D.items.some(it=> it.id === id)))); } // 2026-12-25 (EXPASYNC5L-2): a saved id grants only the Expedition's own items
 // Runs finished before this progress existed (the Expedition's meta.n) count for the run tasks once, with no XP.
 function catchUp(p, meta){ const m = isObj(meta) && isObj(meta.n) ? meta.n : {}; p.n.runs = Math.max(p.n.runs, num(m.runs)); p.n.finished = Math.max(p.n.finished, num(m.runs)); p.n.clears = Math.max(p.n.clears, num(m.clears)); return p; }
 // Two devices' saves: counters and XP the larger, sets joined, the history by run id (newest first), the later month (the same month: each part the larger).

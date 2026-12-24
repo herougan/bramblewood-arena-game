@@ -52,7 +52,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
       return {nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["new"]', w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
@@ -96,8 +96,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
             kind: p.kind, body: document.body.classList.contains('ex4-fight'), badges: [...document.querySelectorAll('.levelbadge')].filter(e=> e.offsetParent).length, reserve: (m.players[2].reserveLeaders || []).length, auto: autoplayAllowed(m),
             perks: Object.keys(R.relicRanks(run)).length + (p.foe && p.kind === 'fight' ? Object.keys(R.relicRanks(expV4Side(p.foe, run.round))).length : 0)}; });
         ok(c.v4 && c.lead === c.want, w + ' px: your leader waits on its button at Level 10 (' + c.lead + ')');
-        const ld = await pg.evaluate(()=>{ const d = getCardDefs()[matchState.leaderDefId], b = referenceBaseDefs()[d.derivedFrom], L = statsBeyondLevel(b, 10); return {id: d.derivedFrom, atk: d.attack, hp: d.health, want: [L.attack, L.health]}; });
-        ok((before.run.round === 1 ? ld.atk === ld.want[0] && ld.hp === ld.want[1] : ld.atk >= ld.want[0] && ld.hp >= ld.want[1] /* later rounds' artefacts and boons raise it */) && (before.run.round > 1 || ld.id !== 'wandering-traveller' || (ld.atk === 3 && ld.hp === 10)), w + ' px: the fight\'s leader is summoned at its Level 10 stats (' + JSON.stringify(ld) + ')');
+        const ld = await pg.evaluate(run=>{ const d = getCardDefs()[matchState.leaderDefId], b = referenceBaseDefs()[d.derivedFrom], L = statsBeyondLevel(b, 10), mod = BramblewoodRogue.cardMods(referenceBaseDefs(), run, d.derivedFrom), pt = (run.patches || {})[d.derivedFrom] || {}; /* artefacts, merges and boons, added to Level 10 */ return {id: d.derivedFrom, atk: d.attack, hp: d.health, want: [Math.max(0, L.attack + (pt.atk || 0) + mod.atk), Math.max(1, L.health + (pt.hp || 0) + mod.hp)]}; }, before.run);
+        ok(ld.atk === ld.want[0] && ld.hp === ld.want[1] && (before.run.round > 1 || ld.id !== 'wandering-traveller' || (ld.atk === 3 && ld.hp === 10)), w + ' px: the fight\'s leader is summoned at its Level 10 stats (' + JSON.stringify(ld) + ')');
         ok(c.mine.length && c.mine.every(x=> /~rg10$/.test(x)), w + ' px: your army fights as its Level 10 copies');
         if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === 1, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
           if(!c.perks) ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
@@ -199,7 +199,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     await pg.evaluate(()=>{ expView = 'front'; homeGo('play', 'expedition'); }); await pg.waitForTimeout(300);
     await click('#playSubBody [data-ex="tree"]');
     ok(await scr() === 'tree' && await pg.locator('#playSubBody .ex5-row').count() >= 16 && /Trail Tree/.test(await pg.locator('#playSubBody').innerText()), w + ' px: the Trail Tree: the trunk, the month\'s tasks and the crown');
-    await look('tree'); await click('#playSubBody [data-ex="front"]'); await click('#playSubBody [data-ex="unlocks"]');
+    await look('tree'); await click('#playSubBody [data-ex="unlocks"]');
     ok(await scr() === 'unlocks' && await pg.locator('#playSubBody .ex5-row.badge').count() === 31 && await pg.locator('#playSubBody .ex5-row.badge.done').count() >= 1, w + ' px: Unlocks: 31 badges, the earned ones ticked');
     await look('unlocks');
     const worn = await pg.evaluate(k=>{ const P = BramblewoodExProgress, p = P.parse(localStorage.getItem(k)); p.xp = 1e6; localStorage.setItem(k, JSON.stringify(p)); renderExpeditionSubTab(document.getElementById('playSubBody'));
@@ -207,6 +207,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(worn.own && worn.now === worn.id && worn.hearts, w + ' px: a Level item is granted, worn, and drawn as the hearts ' + JSON.stringify(worn));
     await click('#playSubBody [data-ex="wardrobe"]'); ok(await pg.locator('#cos2Overlay:not([hidden])').count() === 1, w + ' px: Unlocks opens the Wardrobe');
     await pg.evaluate(()=> cos2CloseWardrobe());
+    ok(await scr() === 'unlocks', w + ' px: closing the Wardrobe stays on Unlocks');
+    ok(await pg.evaluate(()=>{ switchTab('profile'); cos2OpenWardrobe('title'); cos2CloseWardrobe(); switchTab('play'); playSubTab = 'conquest'; renderPlay(); cos2OpenWardrobe('title'); cos2CloseWardrobe(); return !document.querySelector('#playSubBody .ex5-tabs'); }), w + ' px: the Wardrobe never paints Unlocks over another Play tab');
     const card = await pg.evaluate(()=>{ COS.setProfile({badges: ['ex:ex-first-steps']}); switchTab('profile'); const s = document.querySelector('.cos2-strip'); return s && {chip: (s.querySelector('.ex5-lvchip') || {}).title || '', badge: s.querySelectorAll('.cos2-badge').length}; });
     ok(card && card.chip === 'Expedition Level 100' && card.badge === 1, w + ' px: the shared profile card wears the Level chip and the pinned Expedition badge ' + JSON.stringify(card));
     await pg.waitForTimeout(300); if(shot) await pg.locator('.cos2-strip').screenshot({path: path.join(shot, 'profile-' + w + '.png')});

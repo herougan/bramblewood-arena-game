@@ -37638,11 +37638,12 @@ const expS = n=> n === 1 ? '' : 's'; // the English plural ({s}); the packs leav
 function expResultText(over, wins){ return over === 'cleared' ? TX('ui.ex4-res-won', {n: wins}) : over === 'left' ? TX('ui.ex4-res-left', {n: wins, s: expS(wins)}) : TX('ui.ex4-res-fell', {n: wins, s: expS(wins)}); }
 // 2026-12-25 (EXPASYNC5L-2): the worn win tally, ten marks (the wins drawn in full)
 function expTallyHTML(wins){ const g = expLook('ex-tally'), max = BramblewoodRogue.EX.WIN; return `<span class="ex5-tally" aria-hidden="true">${g.repeat(Math.min(max, wins))}<span class="ex5-spent">${g.repeat(Math.max(0, max - wins))}</span></span>`; }
-function expLevelHTML(p){ const L = BramblewoodExProgress.levelOf(p.xp), pct = L.need ? Math.round(100 * L.into / L.need) : 100;
-  return `<div class="ex4-lv"><b><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></div>`; }
+function expLevelHTML(p, tap){ const L = BramblewoodExProgress.levelOf(p.xp), pct = L.need ? Math.round(100 * L.into / L.need) : 100;
+  const tag = tap ? 'button' : 'div'; // 2026-12-25 (EXPASYNC5L-2): on the home the bar itself opens the Trail Tree (owner 12-24 17:09: no button but Start a run)
+  return `<${tag} class="ex4-lv${tap ? ` ex5-tap" type="button" data-ex="tree" aria-label="${escapeAttr(TX('ui.ex5-tree') + ': ' + TX('ui.res3-lt-level', {n: L.level}))}` : ''}"><b><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></${tag}>`; }
 // Your player card as the RPG shows it (border, font, name with its title), with the Expedition Level under the name.
 function expMeHTML(p){ const av = loadAvatar();
-  return `<div class="ex4-me ui14-vs-card" ${ui16LookAttrs(av, ['border', 'font'])}>${avatarHTML(av, 48)}<div class="ex4-me-t"><div class="ui16-name">${ui16NameHTML(av, myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'))}</div>${expLevelHTML(p)}${cos2PinnedBadgesHTML(cos2Ctx(), p) /* 2026-12-25 (EXPASYNC5L-2) */}</div></div>`; }
+  return `<div class="ex4-me ui14-vs-card" ${ui16LookAttrs(av, ['border', 'font'])}>${avatarHTML(av, 48)}<div class="ex4-me-t"><div class="ui16-name">${ui16NameHTML(av, myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'))}</div>${expLevelHTML(p, true)}${cos2PinnedBadgesHTML(cos2Ctx(), p) /* 2026-12-25 (EXPASYNC5L-2) */}</div></div>`; }
 function expRecHTML(r, big){ const defs = referenceBaseDefs(), lead = r.leader && defs[r.leader];
   return `<div class="ex4-rec${big ? ' big' : ''}">${lead ? expThumb(r.leader, defs, {pop: expV4Id(r.leader)}) : ''}<span><b>${escapeHtml(expResultText(r.over, r.wins))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></div>`; }
 function expV4HomeHTML(st){
@@ -37654,8 +37655,7 @@ function expV4HomeHTML(st){
     <p class="ex4-fresh${fresh ? ' on' : ''}">${escapeHtml(fresh ? TX('ui.ex4-fresh-on') : TX('ui.ex4-fresh-off'))}</p>
     ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))}<span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN}) : TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) /* a v 2 run finishes on its map */)}</span></button>`
       : `<button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button>`}</div>
-    ${last ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex4-last'))}</h2>${expRecHTML(last, true)}<button type="button" class="btn ghost small" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div>` : ''}
-    <div class="panel ex5-links"><button type="button" class="btn ghost small" data-ex="tree">🌳 ${escapeHtml(TX('ui.ex5-tree'))}</button><button type="button" class="btn ghost small" data-ex="unlocks">🏅 ${escapeHtml(TX('ui.ex5-unlocks'))}</button></div>`;
+    ${last ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex4-last'))}</h2>${expRecHTML(last, true)}<button type="button" class="btn ghost small" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div>` : ''}`;
 }
 function expHistoryHTML(st){
   const p = expProgressLoad(st.meta), hist = p.hist, top = Math.max(BramblewoodRogue.EX.WIN, ...hist.map(r=> r.wins));
@@ -37741,6 +37741,7 @@ function expWeekPickHTML(meta){ const defs = referenceBaseDefs(), p = meta && me
   return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${p.o.map((id, i)=> defs[id] ? `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>` : '').join('')}</div></div>`; }
 // 2026-12-25 (EXPASYNC5L-2) (owner 12-24 17:09 items 9-10; Expedition 6A boards Tree 4 and Unlocks 1, the two plain lists): the month's Trail Tree and the unlocks.
 function expPageTop(title){ return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(title)}</h2></div>`; }
+function expTabsHTML(on){ return `<div class="ex5-tabs">${['tree', 'unlocks'].map(k=> `<button type="button" class="btn small${k === on ? ' primary' : ''}" data-ex="${k}" aria-pressed="${k === on}">${escapeHtml(TX('ui.ex5-' + k))}</button>`).join('')}</div>`; }
 function expItemName(id){ const it = COS.item(id); return it ? _t(it.name) : ''; }
 function expItemRow(icon, name, sub, done, extra){ return `<div class="ex5-row${done ? ' done' : ''}${extra || ''}"><i aria-hidden="true">${escapeHtml(icon)}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span><em>${done ? '✓' : ''}</em></div>`; }
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;
@@ -37751,7 +37752,7 @@ function expTreeHTML(st){
   const trunk = t.trunk.map(n=>{ const r = pay(n.item, n.xp); return expItemRow(r.icon, r.name, [TX('ui.ex5-marks', {n: n.at}), r.sub].filter(Boolean).join(' · '), n.done); }).join('');
   const tasks = t.tasks.map(k=> `<div class="ex5-row${k.done ? ' done' : ''}${k.open ? '' : ' shut'}"><i aria-hidden="true">${k.done ? '✅' : k.open ? '🎯' : '🔒'}</i><span><b>${escapeHtml(_t(k.name))}</b><small>${escapeHtml(_t(k.desc))}${k.open ? '' : ' · ' + escapeHtml(TX('ui.ex5-opens', {n: P.DATA.tree.trunk[P.DATA.tree.branches[k.branch].opens - 1].at}))}</small>${k.done ? '' : expBarHTML(k.have, k.need)}</span><em>${k.done ? '✓' : k.have + '/' + k.need}</em></div>`).join('');
   const C = P.DATA.tree.crown, crownWhat = t.crown.item ? expItemName(t.crown.item) : TX('ui.rel3-xp', {n: C.xp});
-  return expPageTop(TX('ui.ex5-tree'))
+  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('tree')
     + `<div class="panel">${t.theme ? `<h2>${escapeHtml(_t(t.theme))}</h2>` : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-days', {n: left, s: expS(left)}))}</p>
       <p class="ex5-marksline"><b>${t.marks}</b> ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - t.marks}) : TX('ui.ex5-full'))}</p>${next ? expBarHTML(t.marks, next.at) : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-how'))}</p>${trunk}</div>
     <div class="panel"><h2>${escapeHtml(TX('ui.ex5-tasks'))}</h2>${tasks}${expItemRow('👑', crownWhat, TX('ui.ex5-crown', {n: P.DATA.tree.trunk[C.trunk - 1].at, k: C.tasks}), t.crown.done, ' crown')}</div>`;
@@ -37765,7 +37766,7 @@ function expUnlocksHTML(st){
   const bundles = P.bundlesView(p).map(b=> `<div class="ex5-cell">${b.unlocked ? `<div class="ex-thumbs">${b.cards.map(id=> expThumb(id, defs, {pop: expV4Id(id)})).join('')}</div><b>${escapeHtml(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''))}</b>` : lock(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''), b.task, b.have, b.need)}</div>`).join('');
   const ach = P.achievementsView(p, {}), got = ach.filter(a=> a.done).length;
   const badges = ach.map(a=> `<div class="ex5-row badge${a.done ? ' done' : ''}"><i aria-hidden="true">${escapeHtml(a.icon)}</i><span><b>${escapeHtml(_t(a.name))}</b><small>${escapeHtml(_t(a.desc))}${a.item ? ' · 🎁 ' + escapeHtml(expItemName(a.item)) : ''}</small></span><em>${a.done ? '✓' : a.need > 1 ? a.have + '/' + a.need : ''}</em></div>`).join('');
-  return expPageTop(TX('ui.ex5-unlocks'))
+  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('unlocks')
     + `<div class="panel">${expLevelHTML(p)}${coming.length ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex5-coming'))}</p>${coming.map(it=>{ const c = COS.item(it.id); return c ? expItemRow(c.glyph, _t(c.name), TX('ui.ex5-lv', {n: it.source.level}) + ' · ' + TX(COS2_CAT_TX[c.category]), false) : ''; }).join('')}` : ''}
       <button type="button" class="btn small cos2-wardrobe-btn" data-ex="wardrobe">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>
     <div class="panel"><h2>${escapeHtml(TX('ui.ex5-leaders'))}</h2><div class="ex5-grid">${leaders}</div></div>
@@ -54521,7 +54522,7 @@ function cos2AchvChipsHTML(achvId){
 // 2026-12-25 (EXPASYNC5L-2): the shared profile card's Expedition half. Items earned in the Expedition are granted into the cosmetics save (idempotent; COS.grant
 // ignores what is owned), pinned badges come from both games (Expedition ids carry 'ex:'), and the Level chip wears the picked frame.
 function expProgPeek(){ if(typeof BramblewoodExProgress === 'undefined') return null; let raw = null; try{ raw = localStorage.getItem(BramblewoodExProgress.KEY); }catch(e){} return BramblewoodExProgress.parse(raw); }
-function expCosSync(p){ p = p || expProgPeek(); if(p) BramblewoodExProgress.itemsEarned(p).forEach(id=> COS.grant(id, 'expedition')); }
+function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); } // one read a render, grant only what is missing
 function expLook(cat){ const it = COS.item(COS.worn(cat)); return it ? it.glyph : ''; }
 function expLvChipHTML(p){ const n = BramblewoodExProgress.levelOf(p.xp).level, label = TX('ui.ex5-lv', {n});
   return `<span class="cos2-chip ex5-lvchip" role="img" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> <b>${n}</b></span>`; }
@@ -54549,7 +54550,7 @@ function cos2OpenWardrobe(tab){
   ov.hidden = false; cos2RenderWardrobe();
   setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
 }
-function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); else if(currentTab === 'play' && expView === 'unlocks') renderExpeditionSubTab(document.getElementById('playSubBody')); }
+function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); else if(currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(document.getElementById('playSubBody')); }
 function cos2RenderWardrobe(){
   const ov = document.getElementById('cos2Overlay'); if(!ov || ov.hidden) return;
   const ctx = cos2Ctx(), c = COS.load(), av = loadAvatar(), cats = COS.catalogue.categories, keepX = (ov.querySelector('.cos2-tabs') || {}).scrollLeft || 0;
