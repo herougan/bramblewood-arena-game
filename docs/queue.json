@@ -2436,6 +2436,20 @@
    "updated": "2026-12-24T15:52:00",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "HUBPREM1",
+   "kind": "package",
+   "branch": "hubprem1",
+   "worktree": "/home/claude/wt-hubprem1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T15:56:08",
+   "updated": "2026-12-24T15:56:08",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
