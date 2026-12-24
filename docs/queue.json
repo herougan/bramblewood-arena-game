@@ -2856,6 +2856,20 @@
    "updated": "2026-12-25T06:36:48",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "LABDOD1-SIM",
+   "kind": "package",
+   "branch": "labdod1sim",
+   "worktree": "/home/claude/wt-labdod1sim",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T06:48:01",
+   "updated": "2026-12-25T06:48:01",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

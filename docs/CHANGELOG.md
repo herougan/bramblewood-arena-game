@@ -1,6 +1,15 @@
 ## 2026-12-25 Package FK2FIX: the two failing field-kind checks
 - **Players:** road fight 9-5 (Map 13) no longer shows the Crab Shells Environment card; GUESTDECK2 (45bb7824e) had swapped the last Crab out of its CPU deck, so the kind fitted no card (FIELDKINDS2 takes such kinds off). No deck or card change.
 - **Test:** the Meadow Dash log line is re-pinned to "arrives at Speed 2." (TESTDEBT5, 8dc41b4d7; QUICK-2).
+## 2026-12-25 Package LABDOD1-SIM: the six Expedition activities' bot policy and balance per option (the DoD's Rules, AI and Balance cells)
+- **Players (v 4 runs only):** the activity after each round comes from a bag (the six and the day's featured one), never the same twice in a row (EXA-40, SPREAD1-EX). Whetstone once a run, Temper never rolls Mend, Fletch no longer offered (EXA-43); Devour's half rounds down (EXA-44); the Temple no longer offers Cold Welcome (it stays on two artefacts, EXA-45).
+- **Every run** (saved v 2 runs and the admin run too; nothing breaks, those saves are state, not replays): Reagent costs 4 Health (was 8, EXA-42); Enhance's skills doubled (Shield 3, Armour 1, EXA-43); Cook +3 Max Health (was 5, EXA-44); Deep Moat 20% (was 10, EXA-45).
+- **AI** (`tools/rogue/policy.js`, EXA-46): the sim bots answer one step ahead on a state value read off the Level 10 army. The same 120 seeds played both ways (days 700-704): mean wins 3.85 against 2.13 for the random bot, 10 wins 21% against 1%, 59% of 352 head-to-head matches. Weights picked by head-to-head leagues.
+- **Balance per option** (`tools/rogue/labdod.js probe`): each option against Walk on, the next match against the league's own snapshots. 579 Laboratory, 221 + 138 Forge, 348 Altar and Campfire, 165 + 102 Temple, 173 Shop visits; tables in `docs/design/expedition-async-2026-12-24.md` section 6e, summaries in `docs/balance/rogue/labdod1-results-2026-12-25.txt`.
+- **Runs** (policy world, same seeds, days 740-749, 240 runs): 10 wins 19% -> 13%, mean wins 3.66 -> 3.44 (Cold Welcome back: 23%, 4.23). A heart back every 3rd win (19%, 3.60) was measured, not adopted (EXA-47): reach 10 goes to EXBAL2.
+- **Rules** (`tests/labdod1-2026-12-25.js`): every Laboratory / Forge / Altar / Campfire / Temple option and Shop buy checked against its text on the Level 10 copies, bramble and field. Found: Devour halves the card's Level 1 stats, not its Level 10 ones (EXRULES1); Compress opens only after a Vow.
+- **Snapshots:** rules version RV 3 (the bag changes every replay). `tests/expasync2b` checks the bag; the weights stay behind `EX.RD.BAG`. Cards a map a round measured and left out (EXA-41).
+- **Tools:** `tools/rogue/labdod.js` (ai, probe, sum --rolls), `league(..., {answer})`, `async.js --policy` and the activities a run meets. Decisions EXA-40 to EXA-47 (EXA-47 not adopted). Engine and road CPU untouched.
 
 ## 2026-12-25 Package EXART1 (SELF1-8): art choices for the Expedition items
 - **Players:** nothing on screen yet.
