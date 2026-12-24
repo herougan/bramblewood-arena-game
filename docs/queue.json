@@ -2716,6 +2716,20 @@
    "updated": "2026-12-24T23:29:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "E2E-RPG",
+   "kind": "package",
+   "branch": "e2erpg",
+   "worktree": "/home/claude/wt-e2erpg",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T00:06:45",
+   "updated": "2026-12-25T00:06:45",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
