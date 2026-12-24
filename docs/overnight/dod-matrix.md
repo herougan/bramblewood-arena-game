@@ -4,7 +4,8 @@ Built from evidence on `batch-1023e` at c2044f587 (read only; no test or sim run
 **D** done (evidence named) · **P** partial (what is missing named) · **M** missing (no evidence found) · **–** does not apply.
 Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.git/bw-test-cache/test-cache.json` holds a pass for it (cached, not re-run fresh tonight). **Review D** = a "<PKG> review" commit and a merge on the batch. **Texts D** = TX keys present in all 12 packs (checked for the 356 `ui.ex-*` keys: 0 missing in every `lang/<code>.json`) and a tip line exists.
 
-**Counts (43 rows x 9 = 387 cells), refreshed 04:50:** done 160 · partial 91 · missing 85 · n/a 51 (03:50: 153 / 96 / 87). By part: Expedition (18 rows) D 77 / P 40 / M 34; RPG (22) D 80 / P 41 / M 51; Style (2) D 0 / P 8 / M 0; Spread (1) D 3 / P 2 / M 0.
+**Counts (43 rows x 9 = 387 cells), corrected 06:00 (self-check):** done 153 · partial 98 · missing 85 · n/a 51 (03:50: 153 / 96 / 87; the 04:50 refresh over-claimed 7 cells). By part: Expedition (18 rows) D 73 / P 44 / M 34; RPG (22) D 80 / P 41 / M 51; Style (2) D 0 / P 8 / M 0; Spread (1) D 0 / P 5 / M 0.
+**Added counting rules (06:00):** Tests D needs a pass on batch-head inputs (`node tests/run.js --list` shows cached, or a fresh run), not a pass from an older build. Review D needs a package-reviewer SHIP after any FIX FIRST (re-review the fix diff before merging).
 
 ## Matrix
 
@@ -24,10 +25,10 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | X12 | Exp: missions | D | P | P | P | P | D | M | D | D |
 | X13 | Exp: hearts / heal / 10 wins / Endless | D | D | D | P | – | D | M | D | D |
 | X14 | Exp: the day's twist | D | D | P | M | – | D | – | D | D |
-| X15 | Exp: XP, Levels, unlocks, badges, Trail Tree, history, profile chip | D | D | D | P | – | D | M | D | D |
+| X15 | Exp: XP, Levels, unlocks, badges, Trail Tree, history, profile chip | D | D | P | P | – | P | M | D | P |
 | X16 | Exp: tutorial under 1 minute | D | P | D | – | – | D | – | D | D |
 | X17 | Exp: ranks (RANK1) and the casual pool | P | M | P | P | – | M | P | D | D |
-| X18 | Exp: snapshots (live; needs the server) | P | P | – | P | D | D | – | D | D |
+| X18 | Exp: snapshots (live; needs the server) | P | P | – | P | P | D | – | D | D |
 | R1 | RPG: the road (Maps 0-49) and its fights | D | D | P | P | D | D | D | P | D |
 | R2 | RPG: keyword / skill families | D | D | D | P | D | D | D | D | D |
 | R3 | RPG: fields and weather | D | D | D | D | D | D | P | D | D |
@@ -52,7 +53,7 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | R22 | RPG: announcements (needs the server) | P | M | – | – | – | M | M | P | D |
 | S1 | Style: how a card name is written | P | – | – | – | – | P | – | P | P |
 | S2 | Style: how a card name looks on the card | – | P | P | – | – | – | – | P | P |
-| P1 | Spread: where every mechanic / activity appears, how often | D | D | – | P | – | – | – | D | P |
+| P1 | Spread: where every mechanic / activity appears, how often | P | P | – | P | – | – | – | P | P |
 
 ## Evidence per row
 Shots are under `docs/screens/`; tests under `tests/`; code in `bramblewood-rogue.js` (model), `arena_app.js` blocks ROGUE2_UI / EXPASYNC4 / EXPASYNC5L (L37072-37758).
@@ -142,3 +143,8 @@ Next below the line: ALTART1-CODE (R21), EXPASYNC7 (X18, waits on "apply it"), C
 ## Refresh 04:50
 - X15: UI, Art, Texts, Tests -> D (EXPASYNC5L-2 merged f22c028f2: Trail Tree + Unlocks reached from the Level bar, 159 earned items in canonical/cosmetics.json and wearable, Level + badges on the profile card; expasync5 / expunlock1 / personal2 / personal3 fresh in its worktree). Balance P (curve pace), Feel M (level-up not routed to DOPA2) stay.
 - P1: Rules, UI, Tests -> D (SPREAD1 merged: chart, doc, tests/spread1 fresh); Balance P (activity bag measured in LABDOD1-SIM, not built); Review P (docs / tools package, merged without package-reviewer).
+
+## Correction 06:00 (self-check /home/claude/briefs/selfcheck-0535.md)
+- X15 Art -> P: earned items are emoji only, 27 items marked `artTodo` (EXART1). X15 Texts -> P: no tip line for the Level bar that opens the Trail Tree (TREETIP in EXRULES1). X15 Review -> P: the fix diff merged without a re-review SHIP.
+- X18 AI -> P: Expedition bots still pick at random (LABDOD1-SIM / EXAI2).
+- P1 Rules / UI / Tests -> P: SPREAD1 does not check PREMDENSITY-1 or SKSPREAD2-1, and SPREAD1-1's Test Lab target (Map 27) is a clump on its own list (SPREAD1-RULES).

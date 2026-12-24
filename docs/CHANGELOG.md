@@ -9,6 +9,12 @@
 - **Players:** tapping the Level bar on the Expedition home opens the **Trail Tree** (marks, the month's rewards, tasks, crown), with **Unlocks** as its second tab (Level, the next 3 items, leaders, card bundles, 31 badges, Wardrobe). The home shows no new button. Items earned by Level, badge or tree can be worn: hearts, win tally, run stamp, Level frame, titles, banners, borders, card backs and the rest. The shared profile card shows the Expedition Level and pinned Expedition badges.
 - **Data:** the Expedition's items moved from `canonical/expedition-progress.json` into `canonical/cosmetics.json` (424 items, 27 categories). Names and lines in the 12 packs (`tools/i18n_2026-12-25_expasync5l2.json`; tl / ta / ja / ko are drafts).
 - **Gap:** tree months start in 2027-01, so December 2026's tree pays XP only.
+## 2026-12-25 Package LABDOD1-ART: ~10 art choices for each Expedition activity (design only)
+- **Owner:** 19 boards on the round-4 design canvas (page "Expedition activities: art"): about 10 candidates each for the Lab, Forge, Altar, Campfire, Shop and Temple, shown inside the activity screen at 390, plus an icon sheet. All from the game's own art, no generations. Picks in LABDOD1-ART-1 (YET). No game files changed.
+
+## 2026-12-25 Package CARDNAME1: card-name style survey and ten looks (design only)
+- **Owner:** the survey (308 of 1009 names under 8 px at 390), 3 naming rules, 10 example renames (proposals) and ten name looks on the round-3 canvas (cardname-*); doc docs/design/cardname1-2026-12-25.md. The look waits on CARDNAME1-1 (YET). No game files changed.
+
 ## 2026-12-25 Package SPREAD1: how every mechanic and activity is spread (Maps 0-49, Expedition rounds 1-20)
 - **Chart** (owner 12-25 03:12): `docs/design/spread1-2026-12-25.md`, `.png`, `.json` from `tools/spread1/spread_2026_12_25.js` (+ `chart_png_2026_12_25.py`): each skill family, field, RPG place, side map, dungeon, puzzle, curiosity, free pack and boss by the map it first appears on and how often after; the Expedition's activity a round over 2,000 days with a run-length model that matches the saved league.
 - **Found:** clumps on Map 21 (6 new places), 8, 11 and 27 (5-6 new skills); no new place on Maps 22-30 / 33-39, no curiosity on 22-38, no free pack after 20; 20 skills met on one map only; the Temple met in 38.5% of runs, 56% of runs meet an activity twice in a row.

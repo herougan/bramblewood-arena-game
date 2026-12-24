@@ -6,7 +6,7 @@ Matrix row R14 (all cells): /home/claude/briefs/dod-matrix.md.
 ## Do
 1. Tile engine: straights, corners, tees, crossings, fixed rocks, two sources, one-way tiles (by the ramp); a solver that proves each layout has an answer and counts the minimum turns (stars).
 2. The 8 Paths placements from the doc with layouts that follow the ramp (4x4-5x5 on Maps 1-10 ... 6x6 with crossings on 21-40).
-3. Art: four skins on the battle floors as backdrops; ~10 tile-skin candidates on the canvas if the look is a real choice (/home/claude/d6canvas/p3/), existing art first, free credits only.
+3. Art: four skins on the battle floors as backdrops; ~10 tile-skin candidates on the canvas if the look is a real choice (/home/claude/r4canvas/project (round-4 canvas, slug eaa83cfa-9f8d-4968-bd21-fd825613a55b)), existing art first, free credits only.
 4. Feel: the flow moment (water rushes / beam lights the path), reduced motion / Low / None. Texts in 12 packs, a tip line.
 ## Tests
 tests/puzzle3-2026-12-25.js: every layout solvable (solver), minimum turns stable, a seeded scramble never starts solved, Undo / Reset; a Playwright step solving Map 3's puzzle at 390 (taps only, no drag); smoke.

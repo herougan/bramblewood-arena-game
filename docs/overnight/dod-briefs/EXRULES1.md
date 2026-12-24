@@ -11,3 +11,6 @@ Finding: in v4 every Campfire is Rest + Cook + Kindle: `POOLS.camp` = train / co
 rogue2 (each option works) extended to the new Camp options; expasync2b (v4 offers vary across seeds: at least 3 distinct Camp pairs in 50 seeds); i18n-ui; smoke.
 ## Done looks like
 Decisions EXA-CAMP / EXA-BOSS / EXA-ALTAR6 DONE; CHANGELOG; Rules cells X6, X7, X11 move to D; EXBAL2 measures on these rules.
+
+## Also (SELF1-7 TREETIP)
+Add one Expedition tip line, "Tap your Level to open the Trail Tree", next to the Lab / Forge / Altar / Temple tips (add-texts, 12 packs). Test: i18n-ui, rogue6.

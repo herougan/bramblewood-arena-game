@@ -7,7 +7,7 @@ Matrix rows R12, R13 (all cells), R10 UI (the Codex Puzzles page): /home/claude/
 1. Frame: a puzzle registry (canonical/puzzles.json: id, map, kind, after-fight, reward, stars), one synced save key (SYNC3 pattern, rides the progress blob), map stops that appear after the premiering fight's first clear, a Home note once, the Codex "Puzzles" page (from Map 7; solved, stars, no spoilers), the reward reveal (`playRewardReveal`, once per puzzle).
 2. 🔍 Look closer: glints on the map art (44 px targets, `pos` in %), 1/3 chip on the map bar, the first one with a dock tip; day / night / Fog variants from Map 21.
 3. 🦉 Who goes there?: a round CSS crop of the portrait, three clue chips (close-up, flavour line from lang/cards, skills), four (later six) name buttons; fewer clues more stars.
-4. UI: build the mockup look; if a layout is a real choice, put ~10 options on the design canvas (/home/claude/d6canvas/p2/, design5-common.md rules) and build the best; shots at 390 and 1366, light and dark.
+4. UI: build the mockup look; if a layout is a real choice, put ~10 options on the design canvas (/home/claude/r4canvas/project (round-4 canvas, slug eaa83cfa-9f8d-4968-bd21-fd825613a55b), design5-common.md rules) and build the best; shots at 390 and 1366, light and dark.
 5. Art: Look closer sprites from existing art first (art/areas, card portraits cut small); a reward card per placement as section 3 lists (pool cards only; no card-data changes beyond `source.kind: 'puzzle'`).
 6. Feel: the glint found / the zoom-out reveal, inside reduced motion / Low / None. Texts: ~20 titles + UI strings in 12 packs (add-texts); one tip line each.
 ## Tests

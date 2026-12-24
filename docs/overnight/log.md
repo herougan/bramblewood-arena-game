@@ -27,3 +27,4 @@
 - 05:35 DoD matrix unchanged since 04:50 (no merge since).
 - 05:35 batch-1023e: 15 packages waiting for the owner's release yes; nothing on main.
 - 05:50 CARDNAME1-FIX finished; my look at its shots: names clipped left / right (Irradiated Couatl, Cathedral Eagle) -> sent back with an overflow test.
+- 05:59 PUZZLE-CORE merged (a096dac7b; smoke 1 passed 6 cached; puzzle / perf1205d / sync3 3 passed 2 cached; perf1205d fresh). Self-check in: matrix corrected to 153 / 98 / 85 (04:50 over-claimed 7 cells); LANESPLIT replaces LOAD3 as lane A's next; SPREAD1-RULES + EXART1 launched; log times now from date.
