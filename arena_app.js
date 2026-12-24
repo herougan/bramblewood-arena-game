@@ -66979,7 +66979,7 @@ const NAV3_TABS = [
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
-  {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
+  {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), open: 'deck' /* 2026-12-24 (E2E-RPG-1): shown locked until the Camp opens (was shown open; a tap only said "That opens up later") */, go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
   {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
   {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
@@ -69188,7 +69188,7 @@ function openPackAnimation(pack, opened, opts){
     const poIds = opened.flatMap(x=> (x && x.results) || []).map(r=> r && (r.id || r.defId || r.cardId)).filter(Boolean);
     const poRecruit = poIds.some(id=> { try{ return nestHasLevel0Copy(id); }catch(e){ return false; } });
     const nestBtn = poRecruit && featureUnlockedSafe('nest') ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Nest">🪺 Nest</button>`
-      : `<button type="button" class="po2-glass" id="poNest" title="See them in your Camp">⛺ Camp</button>`;
+      : (()=>{ try{ return tabOpen('deck'); }catch(e){ return true; } })() ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Camp">⛺ Camp</button>` : ''; // 2026-12-24 (E2E-RPG-2): no Camp button before the Camp opens (its tap only said "That opens up later")
     // 2026-10-24 (package PL1, owner P24-19: "the first 3 counted '2 packs left', '1 pack left', then the 3 faction packs restarted at '2 packs
     // left'"): the count is every pack still to come, this set's and the reward packs queued behind it (opts.moreAfter); the last pack of a
     // set moves on to the next set. With several kinds of packs, the last pack's summary leads to one page of every card (showSession).

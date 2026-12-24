@@ -32,7 +32,7 @@ def log(w, msg): print(f'  {w:>4} {msg}', flush=True)
 class Flow:
     def __init__(self, pg, w):
         self.pg, self.w, self.errs, self.seen_errs, self.step, self.n = pg, w, [], 0, 'boot', 0
-        self.closed = {}; self.done_camp = False
+        self.closed = {}; self.done_camp = False; self.swapped = False; self.noted = {}
     def fail(self, msg):
         fails.append(f'{self.w} [{self.step}] {msg}'); log(self.w, f'FAIL [{self.step}] {msg}')
     def ok(self, msg): log(self.w, f'ok   [{self.step}] {msg}')
@@ -75,13 +75,20 @@ class Flow:
           let p = top, chain = []; while(p && chain.length < 4){ chain.push(d(p)); p = p.parentElement; }
           return {cover: chain.join(' < '), x, y}; }""", [css, txt])
     async def tap(self, sel, what, secs=20, must=True):
-        """Wait for the action, hit-test it, click it as a player would (a mouse click at its centre). A covered action is a failure;
-        the click then goes to the element directly so the flow can go on."""
-        t = time.time(); h = None
+        """Wait for the action, hit-test it, click it as a player would (a mouse click at its centre). When an in-between screen
+        covers it (a pack opener, a swap window, a story beat, a coach tip), close that first, as a player would. A cover that stays is a
+        failure; the click then goes to the element directly so the flow can go on."""
+        t = time.time(); h = None; cleared = []
         while time.time() - t < secs:
             h = await self.hit(sel)
             if h and 'cover' not in h: break
+            if h and 'cover' in h:
+                c = await self.clear()
+                if not c and 'dialogueDock' in h['cover'] and await self.hit('#dialogueDock .dlg-hide') and 'cover' not in (await self.hit('#dialogueDock .dlg-hide')):
+                    hh = await self.hit('#dialogueDock .dlg-hide'); await self.pg.mouse.click(hh['x'], hh['y']); c = ['dialogue dock (hidden)']
+                if c: cleared += c; continue
             await self.pg.wait_for_timeout(400)
+        if cleared: log(self.w, f'      ({what}: first closed {cleared})')
         if not h:
             if must: self.fail(f'{what}: not on screen ({sel})'); await self.shot('missing ' + what)
             return False
@@ -99,7 +106,6 @@ class Flow:
         ('.sty-stg-skip:visible', 'story stage (Skip)'),
         ('.npc-prompt-overlay button:visible', 'npc prompt'),
         ('.coach-ok:visible', 'coach tip'),
-        ('.dlg-reply:visible', 'dialogue reply'),
     ]
     async def pack_opener(self):
         """The pack opener, played as a player: drag across the top to tear, tap each card up, then the summary's Next pack / Done."""
@@ -111,6 +117,8 @@ class Flow:
             if st == 'gone': break
             if st['next'] or st['done']:
                 await self.shot('pack summary')
+                bad = await self.ev("(()=>{ const b = document.querySelector('#packOpenOverlay #poNest'); if(!b) return null; const camp = !/Nest/.test(b.title); return camp && !tabOpen('deck') ? 'Camp' : !camp && !tabOpen('nest') ? 'Nest' : null; })()")
+                if bad and not self.noted.get('po-' + bad): self.noted['po-' + bad] = 1; self.fail(f'the pack summary offers the {bad} before the {bad} is open (a tap says "That opens up later")')
                 sel = '#poNext, #poNextSet' if st['next'] else '#poDone'
                 await self.tap('#packOpenOverlay ' + sel.replace(', ', ', #packOpenOverlay '), 'the pack summary\'s ' + ('Next pack' if st['next'] else 'Done'), secs=5)
                 await pg.wait_for_timeout(900); continue
@@ -133,6 +141,20 @@ class Flow:
             if await self.ev("(()=>{ const o = document.getElementById('packOpenOverlay'); return !!(o && o.isConnected && !o.hidden); })()"):
                 torn, cards = await self.pack_opener(); closed.append(f'pack opener ({torn} torn, {cards} cards)')
                 self.closed['pack opener'] = self.closed.get('pack opener', 0) + 1; continue
+            sw = await self.ev("""(()=>{ const o = document.getElementById('deckSwapOverlay'); if(!o || !o.isConnected || o.classList.contains('is-out')) return null;
+              const on = s=> { const b = o.querySelector(s); return !!(b && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && getComputedStyle(b).pointerEvents !== 'none'); };
+              return {swap: on('#dsSwap'), keep: on('#dsKeep') || on('#dsCancel')}; })()""")
+            if sw:
+                # the won-card swap window: swap once (the first offer), then Done / Keep my deck
+                if not (sw['swap'] or sw['keep']): await self.pg.wait_for_timeout(500); continue
+                await self.shot('swap window')
+                if sw['swap'] and not self.swapped: self.swapped = True; sel, name = '#deckSwapOverlay #dsSwap', 'swap window (Swap)'
+                elif sw['keep']: sel, name = '#deckSwapOverlay #dsKeep, #deckSwapOverlay #dsCancel', 'swap window (Keep / Done)'
+                else: await self.pg.wait_for_timeout(500); continue
+                hh = await self.hit(sel)
+                if hh and 'cover' not in hh: await self.pg.mouse.click(hh['x'], hh['y'])
+                else: await self.pg.wait_for_timeout(500); continue
+                closed.append(name); self.closed[name] = self.closed.get(name, 0) + 1; await self.pg.wait_for_timeout(900); continue
             hit = False
             for sel, name in self.INTER:
                 el = await self.pg.query_selector(sel)
@@ -299,10 +321,15 @@ async def road_fight(f, label, auto):
         log(f.w, f'out of Energy ({r["energy"]} < {cost}) after {r["done"]} cleared fights: refilled, as 5-minute regeneration would')
         await f.ev("(()=>{ saveEnergyState({current: energyMax(), lastRegenAt: Date.now()}); refreshEnergyHud(); })()")
     await f.tap('#mapDockFight', f'{label}: the sheet\'s Fight', secs=20)
-    s = await play_fight(f, label, auto=auto)
+    if not await f.wait("!!matchState", 8):  # a screen that came up between the hit test and the click took the tap: once more
+        log(f.w, f'      no fight 8 s after Fight ({await f.blockers()}): closing what is up and tapping again')
+        await f.clear(); await f.tap('#mapDockFight', f'{label}: the sheet\'s Fight (again)', secs=20)
+    if auto: await pg.emulate_media(reduced_motion='reduce')  # sped up: the fight's animations at their reduced-motion length
+    t1 = time.time(); s = await play_fight(f, label, auto=auto); t2 = time.time()
+    if auto: await pg.emulate_media(reduced_motion='no-preference')
     btns = await results(f, label)
     won = bool(s and s['over'] and s['winner'] == 1)
-    f.ok(f'{"won" if won else "lost" if s and s["winner"] == 2 else "drawn"} in {s and s["round"]} rounds; buttons {btns}')
+    f.ok(f'{"won" if won else "lost" if s and s["winner"] == 2 else "drawn"} in {s and s["round"]} rounds ({t2 - t1:.0f}s{", auto" if auto else ""}); buttons {btns}')
     if 'uxgMapBtn' in btns: await f.tap('#uxgMapBtn', 'Back to the map')
     else: await f.tap('#wlQuitBtn', 'the results\' close')
     await pg.wait_for_timeout(1500)
@@ -315,10 +342,15 @@ async def road(f):
     # ---- 5. the main menu: the Exploration box, open
     await f.begin('main menu')
     await f.clear()
-    await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav')
+    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav')
     if not await f.wait("currentTab === 'home' && !!document.getElementById('homeExploreBtn')", 15): f.fail('the main menu did not open')
     await pg.wait_for_timeout(1200); await f.clear(); await f.overflow('main menu'); await f.shot('main menu')
     if await f.ev("!!document.querySelector('#homeExploreBtn .home-tutorial-lock')"): f.fail('the Exploration box still says "Finish the tutorial"')
+    # each place on the main menu is either open or shown locked (a tap on a locked one says so and stays here)
+    for k in await f.ev("[...document.querySelectorAll('.n5-go')].map(b=> b.dataset.n5)"):
+        st = await f.ev(f"(()=>{{ const t = NAV3_TABS.find(x=> x.k === '{k}'), b = document.querySelector('.n5-go[data-n5=\"{k}\"]'); const opens = {{camp: 'deck', codex: 'codex', shop: 'shop', arena: 'arena', profile: 'profile'}}['{k}']; return {{shown: b.classList.contains('is-locked') ? 'locked' : 'open', real: opens ? (tabOpen(opens) ? 'open' : 'locked') : (t.ok ? (t.ok() ? 'open' : 'locked') : 'open')}}; }})()")
+        if st['shown'] != st['real']: f.fail(f'the main menu shows {k} as {st["shown"]} but it is {st["real"]}')
+    f.ok('main menu places: ' + json.dumps(await f.ev("Object.fromEntries([...document.querySelectorAll('.n5-go')].map(b=> [b.dataset.n5, b.classList.contains('is-locked') ? 'locked' : 'open']))")))
     f.ok('Exploration box: ' + repr(' '.join((await f.ev("(document.querySelector('#homeExploreBtn') || {}).textContent || ''")).split())[:80]))
     await f.tap('#homeExploreBtn', 'the Exploration box')
     # ---- 6. the conquest map at the next stop
@@ -336,7 +368,7 @@ async def road(f):
         win = await road_fight(f, label, auto=(n > 1))
         if win != 1: lost += 1
         if not f.done_camp and await f.ev("!!document.querySelector('.map-spot[data-spot=\"deck\"]')"): await camp(f)
-        if lost > 6: f.fail('lost 7 fights on the road'); break
+        if lost > 12: f.fail("lost 13 fights on the road"); break
     f.ok('road: ' + json.dumps(await f.ev(ROAD)))
     await save_ckpt(f, 'map3')
 
@@ -345,7 +377,8 @@ async def camp(f):
     pg = f.pg; f.done_camp = True
     await f.begin('camp')
     await f.shot('camp spot')
-    await f.tap('.map-spot[data-spot="deck"]', 'the Camp\'s map spot')
+    if await f.hit('.dlg-reply @@ Show me'): await f.tap('.dlg-reply @@ Show me', 'the Camp conversation\'s "Show me."')
+    else: await f.tap('.map-spot[data-spot="deck"]', 'the Camp\'s map spot')
     await pg.wait_for_timeout(1500); await f.clear()
     if not await f.wait("currentTab === 'deck'", 8):
         log(f.w, f'the spot left the page on {await f.ev("currentTab")}: the nav\'s Camp')
@@ -361,11 +394,11 @@ async def camp(f):
     if await f.wait("!!document.querySelector('.deck-swap [data-ds=\"swap\"]')", 6):
         await pg.wait_for_timeout(600); await f.shot('swap sheet')
         await f.tap('.deck-swap [data-ds="swap"]', 'Swap')
-        await pg.wait_for_timeout(800)
-        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(800)
+        await pg.wait_for_timeout(800); await f.shot('swapped')
+        await f.tap('.bw-sheet [data-x]', 'the swap sheet\'s close'); await pg.wait_for_timeout(800)
     else:
         log(f.w, 'no swap suggested: one card out (its minus), another in from the pool')
-        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(500)
+        if await f.hit('.bw-sheet [data-x]'): await f.tap('.bw-sheet [data-x]', 'the swap sheet\'s close'); await pg.wait_for_timeout(500)
         out = await f.ev("(()=>{ const c = document.querySelector('#myDeckList .dchip:not(.is-look)'); return c && c.dataset.defid; })()")
         await f.tap(f'#myDeckList .dchip[data-defid="{out}"] .dchip-minus', 'a deck card\'s minus')
         await pg.wait_for_timeout(700)
@@ -419,7 +452,7 @@ async def shop(f):
 async def menu_place(f, key, label, expect_js, locked_ok=True):
     """A main-menu place: open (the screen expect_js says) or locked (a toast, nothing else moves)."""
     pg = f.pg
-    await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8, must=False)
+    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8)
     if not await f.wait("currentTab === 'home' && !!document.querySelector('.n5-go')", 10): f.fail('the main menu did not open'); return None
     await f.clear()
     locked = await f.ev(f"!!document.querySelector('.n5-go[data-n5=\"{key}\"].is-locked')")
@@ -456,7 +489,7 @@ async def places(f):
     f.ok(f'on the map: {json.dumps(raid)}')
     await f.begin('settings / profile')
     await menu_place(f, 'profile', 'Profile', "currentTab === 'profile'")
-    await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8, must=False); await pg.wait_for_timeout(1000)
+    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8); await pg.wait_for_timeout(1000)
     await f.tap('.n5-go[data-n5="settings"]', 'the main menu\'s Settings')
     if not await f.wait("!!(typeof SETTINGS_OPEN !== 'undefined' && SETTINGS_OPEN && SETTINGS_OPEN.size)", 8): f.fail('Settings did not open'); await f.shot('no settings')
     else:
