@@ -6696,6 +6696,6 @@
  "Permafrost": "永久凍土",
  "locked {name} in Permafrost 🧊": "{name}を永久凍土に閉じ込めた 🧊",
  "stays Frozen: Permafrost 🧊": "凍結が続く：永久凍土 🧊",
- "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each. Each hit that deals damage Freezes its unit until the round ends (a hit Armor stops: a 1 in 2 chance). The main target also gets Permafrost: it stays Frozen through the next round too, unless fire hits it or a Cleanse removes the Permafrost. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.": "準備OKの2ラウンドに1回、弾と同じスピード2で、氷が正面（または最寄り）の敵とその両隣に冷気ダメージ{n}ずつ。ダメージを与えた攻撃はラウンド終了までその相手を凍結させる（アーマーに止められた攻撃は2分の1）。主な対象はさらに永久凍土になり、炎が当たるか浄化で永久凍土が消えない限り、次のラウンドも凍結が続く。両隣への攻撃は挑発や守護者に引き寄せられない。弾のスキルはすべてで1スキル扱い。",
- "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.": "準備OKの間、2ターンごとに氷（{n}）が向かいの敵とその両隣に当たる。その敵は永久凍土になる。"
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.": "準備OKの間、2ターンごとに氷（{n}）が向かいの敵とその両隣に当たる。その敵は永久凍土になる。",
+ "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; each hit that deals damage Freezes until the round ends. The main target also gets Permafrost: it stays Frozen through the next round unless fire hits it or a Cleanse removes it. Taunt and Guardian don't pull the side hits. Bolts count as one skill.": "準備OKの2ラウンドに1回、スピード2で、氷が正面（または最寄り）の敵とその両隣に冷気ダメージ{n}ずつ。ダメージを与えた攻撃はラウンド終了まで凍結させる。主な対象はさらに永久凍土になり、炎が当たるか浄化で消えない限り、次のラウンドも凍結が続く。両隣への攻撃は挑発や守護者に引き寄せられない。弾は1スキル扱い。"
 }

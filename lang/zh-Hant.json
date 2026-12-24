@@ -6696,6 +6696,6 @@
  "Permafrost": "永凍",
  "locked {name} in Permafrost 🧊": "將{name}封入永凍 🧊",
  "stays Frozen: Permafrost 🧊": "仍被冰凍：永凍 🧊",
- "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each. Each hit that deals damage Freezes its unit until the round ends (a hit Armor stops: a 1 in 2 chance). The main target also gets Permafrost: it stays Frozen through the next round too, unless fire hits it or a Cleanse removes the Permafrost. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.": "可進行期間每隔一回合，以彈的速度2，寒冰擊中正對（或最近）的敵人及其兩側單位，各造成{n}點冰冷傷害。每次造成傷害的命中都會冰凍其單位直到回合結束（被護甲擋下的命中：1/2機率）。主目標還獲得永凍：下一回合仍保持冰凍，除非被火焰擊中或淨化移除永凍。嘲諷和守護者不吸引兩側的傷害。所有彈類技能算作一個技能。",
- "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.": "可進行時每2回合一次，冰（{n}）命中對面的敵人及其兩側。該敵人獲得永凍。"
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.": "可進行時每2回合一次，冰（{n}）命中對面的敵人及其兩側。該敵人獲得永凍。",
+ "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; each hit that deals damage Freezes until the round ends. The main target also gets Permafrost: it stays Frozen through the next round unless fire hits it or a Cleanse removes it. Taunt and Guardian don't pull the side hits. Bolts count as one skill.": "可進行期間每隔一回合，以速度2，寒冰擊中正對（或最近）的敵人及其兩側單位，各造成{n}點冰冷傷害；每次造成傷害的命中都會冰凍直到回合結束。主目標還獲得永凍：下一回合仍保持冰凍，除非被火焰擊中或被淨化移除。嘲諷和守護者不吸引兩側的傷害。彈類算作一個技能。"
 }
