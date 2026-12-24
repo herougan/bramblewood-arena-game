@@ -1,0 +1,66 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-24T07:03:45.033Z",
+ "finished": "2026-12-24T07:19:58.005Z",
+ "durationSec": 973,
+ "args": [
+  "--skills",
+  "frostbite=1",
+  "--map",
+  "22",
+  "--fights",
+  "400,800",
+  "--carriers",
+  "ringed-seal,greenland-shark,puffin-diver,cave-warlord"
+ ],
+ "head": "4d1dc8308",
+ "inputs": {
+  "context": "map22",
+  "bramble": 15,
+  "fingerprint": "46ca7151e96d",
+  "stages": [
+   400,
+   800
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 800,
+  "items": [
+   "frostbite=1"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "frostbite=1",
+   "field": "worth",
+   "old": "1.6148",
+   "new": "1.2149 [0.8175, 2.3449] at 800 fights, price on carriers 0.19"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "frostbite=1",
+   "why": "interval still wide at 800 fights (se 0.39); measure again with --fights 800,1600"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-24-1503.json"
+}
