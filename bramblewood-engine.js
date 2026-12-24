@@ -450,6 +450,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // at Level 1; measured worth in stat points): Sleep 2 (the owner's; 3.6), Poison 3 (6.4), Ice 2 (Frozen rounds; 4.2, Ice 1 read 2.8), Fire 5 (Burn; 2.6,
   // Fire 3 read 1.7: Burn is 1 a round), Serrated 3 (Bleed; 4.3). Blast: every 2nd Ready upkeep.
   const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 2, fireDart: 5, serratedDart: 3}};
+  const PERMAFROST_ROUNDS = 1; // FROSTBITE2 (2026-12-24): the rounds a Permafrost holds a Freeze (Ice Blast lays it)
   // ENG38 (2026-11-09, owner 21:36 on ENG37-1: "Never have prioritised targeting, alwayes default to randomign"): when a hit, shot or skill
   // has several units to choose from, it picks one at random (the fight's seeded RNG). A skill whose own text names its rule (the most hurt,
   // the most Attack, the nearest ...) keeps that rule, and only its ties are random now (were: left first, first listed, the newest). Each
@@ -1972,7 +1973,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function frostTick(players, sideOf, stats, events, f){
       // 2026-10-12 (user: the Tundra's frost grows fight by fight): rules.frostWait (Wait added, default 1), rules.frostCount
       // (units chilled per side, default 1), rules.frostResist (enemy types the frost can't touch), rules.frostbite (an enemy
-      // unit that gets chilled gains +N/+N). Units that resist cold are never chilled; Frostbite N on a card does the same.
+      // unit that gets chilled gains +N/+N). Units that resist cold are never chilled.
       // D66 (2026-10-13, user: "Chill increases wait in units ... number of targets increases. Wait is always (1). For those
       // vulnerable, they ... take wait + take a little ice damage"): the frost's level (frostWait / frostCount, 1–3) is how many
       // units a side get chilled; each gets +1 Wait. Units weak to cold also take 1 ice damage.
@@ -1984,8 +1985,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!(c.hp > 0)){ k--; continue; } /* DEATH0 (2026-12-19): a death the last chill set off took it; pick again */ if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
           const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
-          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0 && c.hp > 0 /* DEATH0 (2026-12-19): no Frostbite growth for a unit the cold just dropped */){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1; /* PIPS4 (2026-12-11): the chills so far, for its pip; no rule reads it */ if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); }
+          const fb = pid === 2 ? (Number(rules.frostbite)||0) : 0; // the field's Frostbite only (FROSTBITE2, 2026-12-24: the card skill is Frost-Bite now)
+          if(fb > 0 && c.hp > 0 /* DEATH0 (2026-12-19): no Frostbite growth for a unit the cold just dropped */){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); }
           if(weak) settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review): a unit the cold dropped dies now, before the next chill */ } });
       if(iced) removeDeadCards(players, sideOf, {}, stats, events);
   }
@@ -2936,7 +2937,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function prongSpecOf(def){ const e = (def && def.effects) || {}; if(e.stealth) return null;
     for(const p of PRONG_SPECS){ if(e[p.key] || (p.key === 'fork' && e.swipe === true)) return {kind:p.key, n:p.n, range:p.range}; }
     return null; }
-  function attackDmgType(attDef){ const e = (attDef && attDef.effects) || {}; return (e.magic || e.supreme) ? 'magic' : ((attDef && attDef.dmgType) || 'physical'); }
+  // FROSTBITE2 (2026-12-24, owner 12-24 11:51): Frost-Bite (key frostbite) turns a physical swing to cold on cold ground (en6Cold); old Frostbite's +N/+N is retired
+  function attackDmgType(attDef){ const e = (attDef && attDef.effects) || {}, t = (e.magic || e.supreme) ? 'magic' : ((attDef && attDef.dmgType) || 'physical'); return (t === 'physical' && e.frostbite && en6Cold()) ? 'cold' : t; }
   // Night or darkness (2026-10-14, for Shade and Shadow): it is night, or the map is dark (caves, the grotto, the abyss).
   function darkNow(){ const ph = phaseActive() ? getPhase() : null; return ph === 'night' || !!darkRule(); } // + Cast Darkness (2026-10-18)
   // Halving defences, applied after Resist and Weakness, rounding down (so a 1 can come to nothing):
@@ -7103,7 +7105,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Cleanse (the action, Renewal, Cleanse N's budget after a curse): the physical debuffs (SK1_CLEANSE), up to n counters (Infinity =
   // all). Daunt marks (Weakness) count one each; a Perforate's shredded Armor (armorLoss) too; ENG50 (2026-11-17): Vulnerable and Feeble tokens. 'burn' is listed for a future Burn
   // status (none on units today). Freeze, Stun, Sleep, Paralyze, Blind, Tipsy, Confused, Decay and Poison are not physical: they stay.
-  const SK1_CLEANSE = ['bleed', 'scar', 'corrode', 'brittle', 'exposed', 'exploit', 'vulnerable', 'feeble' /* ENG50 (2026-11-17): Rend's and Enfeeble's tokens */, 'shocked', 'staggered', 'armorLoss', 'burn'];
+  const SK1_CLEANSE = ['bleed', 'scar', 'corrode', 'brittle', 'exposed', 'exploit', 'vulnerable', 'feeble' /* ENG50 (2026-11-17): Rend's and Enfeeble's tokens */, 'shocked', 'staggered', 'armorLoss', 'burn', 'permafrost' /* FROSTBITE2 (2026-12-24): the Freeze itself stays and melts as usual */];
   function sk1CleanseUnit(c, n){
     if(!c) return 0; let left = n == null ? Infinity : n, removed = 0;
     for(const k of SK1_CLEANSE){ if(left <= 0) break; if(!(c[k] > 0)) continue; const d = Math.min(left, c[k]); c[k] -= d; left -= d; removed += d; }
@@ -8301,7 +8303,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(!(card.water > 0)){ card.water = 1; en20Ev(card, 'en20Soak', {amount: 1, total: 1}); }
       return; }
     if(dmgType !== 'heat') return;
-    if(card.frozen > 0 && card.hp > 0){ card.frozen = 0; card._frozenJustSet = false; en20Ev(card, 'en20Thaw'); } // RULES2 (2026-12-15, ELEM1-1 a): fire thaws Frozen
+    if(card.frozen > 0 && card.hp > 0){ card.frozen = 0; card._frozenJustSet = false; card.permafrost = 0; en20Ev(card, 'en20Thaw'); } // RULES2 (2026-12-15, ELEM1-1 a): fire thaws Frozen (FROSTBITE2: Permafrost too)
     if(card.water > 0){ card.water = 0; en20Ev(card, 'en20Dry', {amount: 1, total: 0}); return; } // SKILLS3-7: a fire hit on a Wet unit ends Wet and lights nothing
     if(!ignite || !(card.hp > 0) || resistFactor(card.defId, 'heat') < 1) return; // fire Resist / Immune (and Dry): it never burns
     if(effectsOf(card).dropRoll){ card.burn = 0; card.wait = (card.wait || 0) + EN20.rollWait; en20Ev(card, 'en20Roll', {amount: EN20.rollWait}); return; }
@@ -8981,6 +8983,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const bounced = shotBounced; shotBounced = false;
           if(hitCard && shot.status) applyShotStatus(shot.status, (shot.n || 1) + (shot.status === 'poison' ? venomBoost(bounced ? otherId(pid) : pid) : 0), hitCard, c, sideOf(pid), sideOf(otherId(pid)), events, ensureStat(stats, sideOf(pid), c.defId)); // + Venom Master on the Poison Bolt (2026-10-17)
           if(hitCard && shot.tip && !bounced) en7HitStatuses(c, hitCard, sideOf(pid), sideOf(otherId(pid)), events, 'shot', shot.tip); // EN7 (2026-10-24): Arrow 2 – poison / – bleed
+          if(hitCard && shot.boltKey === 'blast' && !shot.noPull && !bounced && hitCard.frozen > 0 && hitCard.hp > 0){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); } // FROSTBITE2 (2026-12-24): Ice Blast's head-on target, Frozen, gets Permafrost
           if(hitCard && shot.spitfire && !bounced && rnd() < 0.5){ const by = adjacentFoesOf(enemy, hitCard); if(by.length) skillAreaHit(players, sideOf, pid, c, by[Math.floor(rnd()*by.length)], 1, 'heat', stats, events, {spitfireSplash:true}); }
           settleFalls(players, sideOf, stats, events, killCredit); // DEATH0 (2026-12-19): a unit this shot dropped dies before the next shot (was: after its last)
         });
@@ -11235,8 +11238,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // wait. If it doesnt have freeze counters anymore, the effect fades out."): c.frozen is the unit's freeze counters (the clock
       // shows Wait + counters). An upkeep that removes a counter doesn't tick the Wait. A counter laid during this round's combat
       // waits one upkeep before it starts melting (that upkeep the Wait ticks as usual), so a Freeze lasts as long as it did.
-      let frostTick = false;
-      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else { c.frozen -= 1; frostTick = true; } }
+      let frostTick = false, permaHold = false;
+      if(c.permafrost > 0 && !(c.frozen > 0)) c.permafrost = 0; // FROSTBITE2 (2026-12-24): Permafrost only holds a Freeze
+      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; } else { c.frozen -= 1; frostTick = true; } }
       if(frostTick && c.frozen === 0 && c._readyAfterThaw){ c._readyAfterThaw = false; if(c.wait === 0) readyNow.push({pl, card:c}); }
       if(c.asleep>0 && !c.hibernating){ if(c._asleepJustSet) c._asleepJustSet=false; else c.asleep -= 1; } // EN6 (2026-10-24): a hibernating unit sleeps on
       if(c.paralyzed>0){ if(c._paralyzedJustSet) c._paralyzedJustSet=false; else c.paralyzed -= 1; }
@@ -11294,6 +11298,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // Stun counters (2026-10-10, user: "the unit removes a stun counter, then skips their turn including what it does
       // during upkeep"): each stunned round removes one counter and skips the Wait countdown.
       if(c.stunned){ if(c._stunnedJustSet) c._stunnedJustSet = false; else c.stunned = Math.max(0, (c.stunned|0) - 1); return; } // Stun: skip this round's wait decrement entirely; clear starting the round AFTER it was set
+      if(permaHold){ if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pl.id), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pl.id), targetUid:c.uid, targetDefId:c.defId, left:c.permafrost, held:true}); return; } // FROSTBITE2: the ice holds (no melt, no Wait tick)
       if(frostTick){
         if(recordEvents && events) events.push({type:'statusFx', kind:'thaw', side:sideOf(pl.id), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pl.id), targetUid:c.uid, targetDefId:c.defId, left:c.frozen});
         return; } // a freeze counter melts instead of the Wait ticking
