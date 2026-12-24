@@ -123,7 +123,8 @@ function placementNext(st){
 function place(st){
   const P = CFG.placement, post = posterior(st.kind, st.placement), pts = clamp(Math.round(post.mean), 0, P.cap);
   st.pts = pts; st.placement = null; st.est = Math.round(post.mean); st.estSd = Math.round(post.sd);
-  st.soft = post.mean < P.softBelow ? {step: stepIndex(pts)} : null; // item 2: the bottom ~45% are shown plain Tier 1
+  const cut = kindOf(st.kind).softBelow != null ? kindOf(st.kind).softBelow : P.softBelow;
+  st.soft = post.mean < cut ? {step: stepIndex(pts)} : null; // item 2: the bottom ~45% of placements (cut = their 45th percentile) show plain Tier 1
   st.held = tierOf(pts); st.floor = reachedFloor(0, pts); st.shield = 0; st.streak = 0;
   return st;
 }

@@ -116,6 +116,7 @@ function track(p, res, d, rec, passive){
   if(before.pts == null){ met.placeGames++; const s = R.placementStatus(res.state); if(s.count === 3) p.est3 = Math.round(s.mean); return; }
   if(res.draw){ met.draws++; return; }
   met.games++; met.eloSum += res.elo; met.deltaSum += res.delta; met.monthGames++; met.monthElo += res.elo;
+  if(d >= DAYS - 60){ met.l60Games = (met.l60Games || 0) + 1; met.l60Elo = (met.l60Elo || 0) + res.elo; }
   if(d >= 150){ met.lateGames = (met.lateGames || 0) + 1; met.lateElo = (met.lateElo || 0) + res.elo; met.lateMove = (met.lateMove || 0) + res.delta; }
   if(p.place){ p.place.games++; if(p.place.trace && p.place.games <= 120 && p.place.games % 5 === 0) p.place.trace.push(res.state.pts); if(res.reveal){ met.reveal.push({games: p.place.games, down: R.stepIndex(res.state.pts) < R.stepIndex(before.pts)}); } }
   const t0 = R.tierOf(before.pts), t1 = R.tierOf(res.state.pts);
@@ -132,7 +133,7 @@ function track(p, res, d, rec, passive){
 // ---- The monthly refit of the kind's lean (edge / p0) so the population's net per game sits at -tau (what the server would do) ----
 const CALIB = !args.includes('--no-calib'); met.monthGames = 0; met.monthElo = 0; met.refits = [];
 function refit(){
-  const k = cfg.kinds[KIND], err = met.monthElo / met.monthGames + k.tau; // > 0: results beat E, so E leans too low
+  const k = cfg.kinds[KIND], err = 0.5 * (met.monthElo / met.monthGames + k.tau); // > 0: results beat E, so E leans too low; half a step (damped)
   if(KIND === 'expedition'){
     const E0 = p=>{ const dist = R.runDist(p); return dist.reduce((a, x, w)=> a + x * R.runScore(w), 0); };
     const lg = Math.log(k.p0 / (1 - k.p0)), h = 0.02, dEdl = (E0(1 / (1 + Math.exp(-(lg + h)))) - E0(1 / (1 + Math.exp(-(lg - h))))) / (2 * h);
@@ -151,7 +152,7 @@ for(let d = 0; d < DAYS; d++){
   if(d % 30 === 0 && d >= 150 && KIND !== 'expedition'){ // follow the reset: pre-reset shown tier of the actives
     P.forEach(p=>{ if(p.pre && weekGames(p, d) >= ACTIVE) met.resetFollow.push({i: p.i, pre: p.pre, d0: d, back: null, games: 0, g0: p.st.games}); });
   }
-  if(d % 30 === 0 && d > 0 && CALIB && met.monthGames > 200) refit();
+  if(d % 7 === 0 && d > 0 && CALIB && met.monthGames > 200) refit(); // weekly, damped, from the week's rated games (the server's job)
   if(d === 149 || d === 179 || d === 119) P.forEach(p=>{ p.pre = p.st.pts != null ? R.shown(p.st).tier : null; p.prePts = p.st.pts; });
   // tier means for bot ghosts
   const sums = new Array(11).fill(0), cnt = new Array(11).fill(0);
@@ -176,7 +177,7 @@ for(let d = 0; d < DAYS; d++){
 const pct = (a, q)=>{ if(!a.length) return null; const s = a.slice().sort((x, y)=> x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
 const out = {kind: KIND, players: N, days: DAYS, seed: SEED, model: M, config: {kinds: cfg.kinds[KIND], climb: cfg.climb, placement: cfg.placement, guards: cfg.guards}};
 out.refits = met.refits; out.lean = KIND === 'expedition' ? cfg.kinds.expedition.p0 : cfg.kinds[KIND].edge;
-out.netPerGame = {lastMonthElo: +(met.lateElo / met.lateGames).toFixed(3), lastMonthShownMove: +(met.lateMove / met.lateGames).toFixed(3), elo: +(met.eloSum / met.games).toFixed(3), shownMove: +(met.deltaSum / met.games).toFixed(3), games: met.games, draws: met.draws, placementGames: met.placeGames};
+out.netPerGame = {last60DaysElo: +(met.l60Elo / met.l60Games).toFixed(3), lastMonthElo: +(met.lateElo / met.lateGames).toFixed(3), lastMonthShownMove: +(met.lateMove / met.lateGames).toFixed(3), elo: +(met.eloSum / met.games).toFixed(3), shownMove: +(met.deltaSum / met.games).toFixed(3), games: met.games, draws: met.draws, placementGames: met.placeGames};
 out.shown = met.shownSnap;
 out.climb = {};
 for(let t = 1; t <= 10; t++){ const u = met.promoted[t], dn = met.demoted[t];
@@ -231,7 +232,7 @@ if(file){ require('fs').mkdirSync(path.dirname(file), {recursive: true}); requir
 if(args.includes('--json')) console.log(txt);
 else {
   const sh = out.shown[179].dist, keys = ['?', '1 (plain)', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'top'];
-  console.log(`${KIND} W ${cfg.kinds[KIND].W} K ${cfg.kinds[KIND].K} unitK ${cfg.climb.unitK} floors ${cfg.guards.floors} lean ${out.lean} | net elo ${out.netPerGame.lastMonthElo} move ${out.netPerGame.lastMonthShownMove}`);
+  console.log(`${KIND} W ${cfg.kinds[KIND].W} K ${cfg.kinds[KIND].K} unitK ${cfg.climb.unitK} floors ${cfg.guards.floors} lean ${out.lean} | net elo ${out.netPerGame.lastMonthElo} (60 d ${out.netPerGame.last60DaysElo}) move ${out.netPerGame.lastMonthShownMove}`);
   console.log('  shown d179: ' + keys.filter(k=> sh[k]).map(k=> `${k}:${(sh[k] * 100).toFixed(1)}`).join(' ') + '  (d165: ' + keys.filter(k=> out.shown[165].dist[k]).map(k=> `${k}:${(out.shown[165].dist[k] * 100).toFixed(1)}`).join(' ') + ')');
   console.log('  true rank by skill: ' + Object.keys(out.trueRankBySkill).sort((a, b)=> a - b).map(k=> `${k}:${Math.round(out.trueRankBySkill[k])}`).join(' '));
   console.log('  climb (theta / climbers elo): ' + Object.keys(out.climb).map(t=> `${t}:${out.climb[t].theta}/${out.climb[t].eloPerGameOfClimbers}`).join(' '));
