@@ -1,3 +1,8 @@
+## 2026-12-25 Package CARDNAME1-FIX: no card name under 9 px (today's parchment scroll; CARDNAME1-1's look still open)
+- **Players:** card names no longer shrink to specks (Irradiated Couatl was 2.7 px on its hover card). When a name cannot fit beside the cost / wait pips in two lines at 9 px, its scroll takes the card's full width, under the pips; at most 3 lines. The phone hand still hides names.
+- **Code:** `nmHTML` puts `--nm-lw` / `--nm-w` on the scroll; CSS block CARDNAME1-FIX; the mini board no longer scales names to 80%.
+- **Test:** `tests/cardname1fix-2026-12-25.js` (every card, en / de / ta, Codex tile, hover card, hand at 1366): 0 under 9 px, 0 over 3 lines. Shots: `docs/screens/cardname1fix/`.
+
 ## 2026-12-25 Package EXPASYNC5L-2: the Expedition's Trail Tree and Unlocks pages, and its rewards on the profile card
 - **Players:** tapping the Level bar on the Expedition home opens the **Trail Tree** (marks, the month's rewards, tasks, crown), with **Unlocks** as its second tab (Level, the next 3 items, leaders, card bundles, 31 badges, Wardrobe). The home shows no new button. Items earned by Level, badge or tree can be worn: hearts, win tally, run stamp, Level frame, titles, banners, borders, card backs and the rest. The shared profile card shows the Expedition Level and pinned Expedition badges.
 - **Data:** the Expedition's items moved from `canonical/expedition-progress.json` into `canonical/cosmetics.json` (424 items, 27 categories). Names and lines in the 12 packs (`tools/i18n_2026-12-25_expasync5l2.json`; tl / ta / ja / ko are drafts).
