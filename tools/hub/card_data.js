@@ -67,7 +67,7 @@ function budget(){
     [].concat(typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : [], typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(s=>{
       if(!s || !s.key || seen.has(s.key)) return; seen.add(s.key);
       let txt = ''; try{ txt = strip(skillText(s, s.kind === 'twoNumber' ? ['N', 'N'] : 'N', {})); }catch(e){ try{ txt = strip(s.desc('N')); }catch(e2){} }
-      skills.push({k: s.key, l: s.label || s.key, i: (typeof SKILL_ICON !== 'undefined' && SKILL_ICON[s.key]) || '', cat: s.category || '', txt});
+      skills.push({k: s.key, l: s.label || s.key, i: (typeof SKILL_ICON !== 'undefined' && SKILL_ICON[s.key]) || '', cat: s.category || '', txt, el: typeof SKILL_ELEMENT !== 'undefined' && SKILL_ELEMENT[s.key] || ''});  // 2026-12-24 (HUBPREM1): the game's own element of the skill
     });
     const maps = CONQUEST_MAPS.map(m=>{
       let num = null, dn = 'cycle'; try{ num = mapNumberOf(m.id); }catch(e){} try{ dn = mapDayNight(m.id); }catch(e){}

@@ -289,45 +289,91 @@ def field_premieres(cd):
             '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>' + ft_rows + '</tbody></table></div></div>')
 
 # ---------- Skill premieres (2026-12-06, HUB7; owner 13:32: "add back the list of premier skills per map list") ----------
-def skill_premieres(root, cd):
-    """One row per map in road order (side maps under their map): the skills that premiere here (skdist2 0-20, the plan 21-40; Lord / Signature held apart),
-    the skills its cards use that premiered on an earlier map (from the built game's card lists), and its Lord / Signature skills. Names are the game's (SKILL_DEFS label), the data key is a tooltip."""
-    SN = skill_names(cd)
-    # 2026-12-13 (CONSIST1): the premieres are the owner's Maps 0-40 table by map id (canonical/map-skills.json featured; was skdist2 by FIELD3-era numbers)
-    ms, keyof = _featured(root, SN)
-    feat = {mid: [(lab, keyof(lab)) for lab in (e.get('featured') or [])] for mid, e in ms.items()}
-    by_map, lnames, lkeys = classes(root, SN); lnames |= {'forgedblade'}
-    norm = lambda x: re.sub(r'[^a-z]', '', x.lower())
-    mains = sorted([m for m in cd['maps'] if not m['side'] and m['num'] is not None and 0 <= m['num'] <= 40], key=lambda m: m['num'])
-    sides = [m for m in cd['maps'] if m['side'] and m['num'] is not None and 0 <= m['num'] <= 40 and m['id'] != 'mtut']
-    order = []
-    for m in mains: order += [(m, False)] + [(sd, True) for sd in sorted([sd for sd in sides if sd['num'] == m['num']], key=lambda sd: sd['name'])]
-    held_k = lambda k, lab='': norm(k) in lkeys or (lab and norm(lab) in lnames)
-    first = {}   # data key -> index in the road order of the map (side maps count with their map's number) it premieres on
-    for mid in sorted(feat, key=lambda x: ms[x].get('number') if ms[x].get('number') is not None else 999):
-        for lab, k in feat[mid]:
-            if k and not held_k(k, lab) and ms[mid].get('number') is not None: first.setdefault(k, ms[mid]['number'])
-    cardks = {}
-    for c in cd['cards']:
-        if c.get('ml') and not c['test'] and not c['tok']: cardks.setdefault(c['ml'][1], set()).update(k for k in c['ks'] if k in SN)
-    chip = lambda nm, key='': f'<span class="bm-chip"{(" title=" + chr(34) + "data key: " + E(key) + chr(34)) if key else ""}>{E(nm)}</span>'
-    rows, search = [], []
-    for m, sub in order:
-        n = m['num']; prem, plan = [], []
-        if not sub:
-            for lab, k in feat.get(m['id'], []):
-                if not held_k(k, lab): prem.append(chip(SN.get(k, lab) if k else lab, k))
-        mine = {k for k in cardks.get(m['id'], set()) if first.get(k, 99) < n or (sub and first.get(k, 99) <= n)}
-        old = [chip(SN[k], k) for k in sorted(mine, key=lambda k: SN[k].lower())]
-        ls = '' if sub else ' '.join(f'<span class="bm-chip" title="data key: {E(ky)}">{E(nm)} <small>{ic}</small></span>' for ic, nm, ky in by_map.get(n, []))
-        none = '<span class="bm-none">none</span>'
-        rows.append(f'<tr{" class=\"fp-side\"" if sub else ""}><td><b>{E(m["icon"])} {E(m["name"])}</b> <small>{n}{"s" if sub else ""}</small></td>'
-                    f'<td>{" ".join(prem + plan) or none}</td><td>{" ".join(old) or none}</td><td>{ls or none}</td></tr>')
-        search.append(['Biome', f'Skill premieres, Map {n}: {m["name"]}', '', ' '.join(SN[k] for k in mine), {'tab': 'skillprem'}])
-    return ('<div class="fps" data-nofold><div class="dec-head"><h2>✨ Skill premieres</h2><p>One row per map in road order (side maps under their map): the skills that appear for the first time there, '
-            'the skills its cards use that came from earlier maps, and its 👑 Lord / ✒️ Signature skills (held out of the premieres). Names are the ones the game shows; hover a name for its data key. '
-            'The premieres are the owner\'s Maps 0-40 table (canonical/map-skills.json, featured skills).</p></div>'
-            '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Map</th><th>Premiere here</th><th>Existing (from earlier maps)</th><th>👑 Lord / ✒️ Signature</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></div>'), search
+# 2026-12-24 (HUBPREM1, owner 15:55: "see the skill list with each element w/ diff fonts"): the Premier skills tab (was the Biomes tab's Skill premieres view).
+# element -> (legend name, the type treatment in words); the CSS is .pr-<element> in hub_app.css. Colours: the game's --el-* tokens where it has one.
+ELEMENTS = [('fire', 'Fire', 'Lilita One'), ('ice', 'Ice', 'Nunito light, small caps, spaced'), ('water', 'Water', 'Nunito italic'),
+            ('shock', 'Lightning', 'Baloo, slanted capitals'), ('poison', 'Poison', 'MedievalSharp'), ('acid', 'Acid', 'monospace'),
+            ('magic', 'Magic', 'Lilita One, slanted'), ('earth', 'Earth / stone', 'Baloo, small caps'), ('plant', 'Plant', 'Caveat handwriting'),
+            ('physical', 'Physical', 'Nunito heavy capitals'), ('light', 'Light', 'serif, spaced'), ('dark', 'Dark', 'serif italic, small caps')]
+# the skill family, read from the data key and the game's name (first hit wins), for skills the game gives no element
+FAMILY = [('acid', r'acid|corro'), ('poison', r'poison|venom|toxi|miasma'), ('fire', r'fire|flame|burn|immol|chilli|cinder|^heat'),
+          ('ice', r'^ice|frost|freez|absolute ?zero|avalanche'), ('shock', r'shock|electric|lightning|spark'), ('water', r'water|^tide|tsunami|wave|^wet|rain ?maker'),
+          ('dark', r'dark|nocturnal|desecrat|shadow'), ('light', r'illuminat|diurnal|consecrat|grace'),
+          ('earth', r'stone|earth|quarr|mason|petrif|harden|mining|fossil|excavat'), ('plant', r'thorn|bloom|herb|forest|foraging|bramble|^regen|^stem'),
+          ('physical', r'arrow|dart|twin ?shot|twin ?strike|pierce|cleave|sweep|bleed|serrated|hemorr')]
+DMG_WORD = {'fire': 'fire', 'cold': 'ice', 'lightning': 'shock', 'water': 'water', 'poison': 'poison', 'acid': 'acid', 'magic': 'magic'}
+
+
+def element(key, name, skill):
+    """The element of a skill: the game's own (SKILL_ELEMENT, through card_data.js), else its family by key / name, else the damage type its text deals."""
+    if skill.get('el'): return skill['el']
+    for el, rx in FAMILY:
+        if any(re.search(rx, s.lower()) for s in (key, name) if s): return el
+    m = re.search(r'(?<!half )\b(' + '|'.join(DMG_WORD) + r') damage', skill.get('txt') or '')
+    return DMG_WORD[m.group(1)] if m else ''
+
+
+def _alias(root):
+    """The table's names the game spells otherwise, from the tool that derives MAP_FOCUS_SKILLS (tools/mapfocus_from_skills_2026_12_13.js)."""
+    f = os.path.join(root, 'tools', 'mapfocus_from_skills_2026_12_13.js')
+    m = re.search(r'const ALIAS = \{(.*?)\};', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
+    body = re.sub(r'/\*.*?\*/', '', m.group(1), flags=re.S) if m else ''
+    return {a or b: k for a, b, k in re.findall(r"(?:'([^']+)'|(\w+)): '(\w+)'", body)}
+
+
+def el_tokens(root):
+    """The game's element colours (--el-*), light and dark, read from arena_template.html."""
+    t = open(os.path.join(root, 'arena_template.html'), encoding='utf-8').read(); out = []
+    for el, _, _ in ELEMENTS:
+        v = re.findall(r'--el-' + el + r':\s*(#[0-9a-fA-F]{3,8})', t)
+        if v: out.append((el, v[0], v[1] if len(v) > 1 else v[0]))  # the first is :root (light), the second the dark block
+    light = ''.join(f'--el-{e}:{a};' for e, a, _ in out); dark = ''.join(f'--el-{e}:{b};' for e, _, b in out)
+    return (f':root{{{light}}}@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{{dark}}}}}:root[data-theme="dark"]{{{dark}}}')
+
+
+def premier_skills(root, cd):
+    """One row per map of canonical/map-skills.json (Maps 0-40, then 41+): its premier skills (featured; 'added' ones marked as ours) and the owner's
+    ride-along (special / lord) skills. Names are the game's; the table's own name follows when it differs."""
+    SN = skill_names(cd); ms, keyof = _featured(root, SN); alias = _alias(root)
+    by = {s['k']: s for s in cd['skills']}; maps = {m['id']: m for m in cd['maps']}
+    same = lambda a, b: re.sub(r'[^a-z]|s$', '', a.lower()) == re.sub(r'[^a-z]|s$', '', b.lower())
+    used = set(); search = []
+
+    def chip(label, ours=False):
+        bare = re.sub(r'\s*\(.*\)\s*$', '', label).strip()
+        k = keyof(bare) or alias.get(bare.lower(), ''); sk = by.get(k, {}); name = SN.get(k, bare)
+        el = element(k, name + ' ' + bare if not sk.get('el') else name, sk)
+        if el: used.add(el)
+        tip = ' '.join(x for x in (sk.get('txt'), f'data key: {k}' if k else '') if x)
+        return (f'<span class="pr-sk{" pr-" + el if el else ""}" data-k="{E(k)}" title="{E(tip)}">'
+                + (f'<i aria-hidden="true">{E(sk["i"])}</i>' if sk.get('i') else '') + f'<b>{E(name)}</b>'
+                + ('' if same(name, bare) else f'<small>{E(bare)}</small>') + ('<sup title="added by us: not in your table">†</sup>' if ours else '') + '</span>'), name
+
+    rows = []
+    for mid, e in ms.items():
+        m = maps.get(mid, {}); num = e.get('number') if e.get('number') is not None else m.get('num')
+        side = e.get('number') is None
+        if num is None or (side and not e.get('featured')): continue
+        rows.append((0 if num <= 40 else 1, num, side, e.get('name') or m.get('name') or mid, mid, m, e))
+    rows.sort(key=lambda r: r[:4])
+    none = '<span class="bm-none">none</span>'
+    groups = {0: [], 1: []}
+    for g, num, side, name, mid, m, e in rows:
+        added = {a.lower() for a in e.get('added') or []}
+        prem = [chip(x, x.lower() in added) for x in e.get('featured') or []]
+        ride, note = [], []
+        for x in filter(None, (s.strip() for s in re.split(r'[,;]', e.get('ridesAlong') or ''))):
+            if x.lower().endswith('rides along'): note.append(x)
+            else: ride.append(chip(x))
+        groups[g].append(f'<tr{" class=\"pr-side\"" if side else ""}><th scope="row"><small>{num}{" side" if side else ""}</small> {E(m.get("icon") or "")} {E(name)}</th>'
+                         f'<td data-l="Premier">{"".join(c[0] for c in prem) or none}</td><td data-l="Rides along">{"".join(c[0] for c in ride) or none}'
+                         + (f' <small class="bm-src">{E("; ".join(note))}</small>' if note else '') + '</td></tr>')
+        search.append(['Skill', f'Premier skills, Map {num}: {name}', '', ' '.join(c[1] for c in prem + ride), {'tab': 'premier'}])
+    legend = ''.join(f'<li><span class="pr-sk pr-{el}" title="{E(how)}"><b>{E(n)}</b></span></li>' for el, n, how in ELEMENTS if el in used)
+    table = lambda title, rs: (f'<h3>{title}</h3><table class="pr-t"><thead><tr><th>Map</th><th>Premier skills</th><th>Rides along</th></tr></thead><tbody>{"".join(rs)}</tbody></table>' if rs else '')
+    return ('<div class="pr" data-nofold><div class="dec-head"><h2>✨ Premier skills</h2><p>One row per map: the skills that premiere there, and your special and lord skills riding along. '
+            '† = added by us (your card skills the table did not list). Each element has its own colour and lettering; skills with no element are plain. Hover a skill for its rules text.</p></div>'
+            f'<ul class="pr-legend" aria-label="Element legend">{legend}</ul>' + table('Maps 0-40', groups[0]) + table('Maps 41 and later', groups[1]) + '</div>'), search
 
 
 # ---------- Art ----------
@@ -506,4 +552,7 @@ def docs(root, md, anchor, txt, sn=None, extra=()):
     head = ('<div class="dec-head"><h2>📖 Docs</h2><p>The current canonical docs and the newest design and balance docs. "Read here" opens a doc below the list; '
             'GitHub shows the file in the repo. Dated history stays in the repo (docs/), not in the hub.</p></div>'
             )
+    # 2026-12-24 (HUBPREM1): Biomes (with its Art views) is a page under Docs, no longer a main tab
+    head += ('<div class="dc-r dc-page"><div><b>🗺️ Biomes</b><span class="dc-d">Maps 0-40 and side maps, field premieres, special monsters, the art queue and the battlefield picks.</span></div>'
+             '<div class="dc-a"><button type="button" class="btn sm" data-view="biomes">Open page</button></div></div>')
     return '<div class="dcs" data-nofold>' + head + '<div id="dcList">' + ''.join(rows) + '</div></div>', bodies, search
