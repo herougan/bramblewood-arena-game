@@ -715,7 +715,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   opts = opts || {};
   const recordEvents = !!opts.recordEvents;
   const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 2, fireDart: 5, serratedDart: 3}};
-  const PERMAFROST_ROUNDS = 1;
+  const PERMAFROST_ROUNDS = 1, PERMAFROST_REST = 2;
   function eng38Pick(list){ return !list || !list.length ? null : list.length === 1 ? list[0] : list[Math.floor(rnd() * list.length)]; }
   function eng38Best(list, cmp){ if(!list || !list.length) return null; let top = [list[0]];
     for(let i = 1; i < list.length; i++){ const c = cmp(list[i], top[0]); if(c < 0) top = [list[i]]; else if(c === 0) top.push(list[i]); }
@@ -6187,6 +6187,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night:true, ranged:true, eng28:true}); return; }
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;
           let hitCard = null; shotBounced = false;
+          const frozenBefore = (shot.boltKey === 'blast' && !shot.noPull) ? new Set(liveFoesOf(enemy).filter(u=> u.frozen > 0).map(u=> u.uid)) : null;
           if(shot.amount > 0 || target.kind !== 'card'){ const a0 = shot.amount > 0 ? shot.amount : shot.n, amt = (shot.structMult && target.kind === 'card' && isStructureCard(target.card)) ? a0 * shot.structMult : a0;
             const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, amt, shot.dmgType, target, stats, events, killCredit, c.uid, true, !shot.pierce  ); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : (shot.blast && shot.noPull) ? noShockArc(fd)   : fd(); }
           else {
@@ -6199,7 +6200,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const bounced = shotBounced; shotBounced = false;
           if(hitCard && shot.status) applyShotStatus(shot.status, (shot.n || 1) + (shot.status === 'poison' ? venomBoost(bounced ? otherId(pid) : pid) : 0), hitCard, c, sideOf(pid), sideOf(otherId(pid)), events, ensureStat(stats, sideOf(pid), c.defId));
           if(hitCard && shot.tip && !bounced) en7HitStatuses(c, hitCard, sideOf(pid), sideOf(otherId(pid)), events, 'shot', shot.tip);
-          if(hitCard && shot.boltKey === 'blast' && !shot.noPull && !bounced && hitCard.frozen > 0 && hitCard.hp > 0){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); }
+          if(hitCard && frozenBefore && !frozenBefore.has(hitCard.uid) && !bounced && hitCard.frozen > 0 && hitCard.hp > 0 && !(hitCard.permafrostAfter > combatNo)){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); }
           if(hitCard && shot.spitfire && !bounced && rnd() < 0.5){ const by = adjacentFoesOf(enemy, hitCard); if(by.length) skillAreaHit(players, sideOf, pid, c, by[Math.floor(rnd()*by.length)], 1, 'heat', stats, events, {spitfireSplash:true}); }
           settleFalls(players, sideOf, stats, events, killCredit);
         });
@@ -7724,7 +7725,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.reloadRemaining>0){ if(c._reloadJustSet){ c._reloadJustSet = false; } else { c.reloadRemaining -= 1; } }
       let frostTick = false, permaHold = false;
       if(c.permafrost > 0 && !(c.frozen > 0)) c.permafrost = 0;
-      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; } else { c.frozen -= 1; frostTick = true; } }
+      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; if(!c.permafrost) c.permafrostAfter = combatNo + 2 + PERMAFROST_REST; } else { c.frozen -= 1; frostTick = true; } }
       if(frostTick && c.frozen === 0 && c._readyAfterThaw){ c._readyAfterThaw = false; if(c.wait === 0) readyNow.push({pl, card:c}); }
       if(c.asleep>0 && !c.hibernating){ if(c._asleepJustSet) c._asleepJustSet=false; else c.asleep -= 1; }
       if(c.paralyzed>0){ if(c._paralyzedJustSet) c._paralyzedJustSet=false; else c.paralyzed -= 1; }
@@ -27684,7 +27685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=676662d58f", "es": "assets/lang/es.js?v=b668bf3012", "fr": "assets/lang/fr.js?v=2ac38a6c5f", "id": "assets/lang/id.js?v=0f543dff54", "it": "assets/lang/it.js?v=5e87b11dae", "ja": "assets/lang/ja.js?v=6c8e6547ec", "ko": "assets/lang/ko.js?v=1aff51d219", "pt": "assets/lang/pt.js?v=8d8ef594a4", "ta": "assets/lang/ta.js?v=32da4febdb", "tl": "assets/lang/tl.js?v=acfb991b7e", "zh-Hans": "assets/lang/zh-Hans.js?v=0fba0ecca9", "zh-Hant": "assets/lang/zh-Hant.js?v=42929d85ad"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0a14e5f23f", "es": "assets/lang/es.js?v=ea6ac2eab7", "fr": "assets/lang/fr.js?v=17b579b255", "id": "assets/lang/id.js?v=9352a3b31b", "it": "assets/lang/it.js?v=4a32d8965b", "ja": "assets/lang/ja.js?v=b953ee950e", "ko": "assets/lang/ko.js?v=52efae52dd", "pt": "assets/lang/pt.js?v=acf30e84d7", "ta": "assets/lang/ta.js?v=fbda118740", "tl": "assets/lang/tl.js?v=ec0a532f0b", "zh-Hans": "assets/lang/zh-Hans.js?v=62da763d00", "zh-Hant": "assets/lang/zh-Hant.js?v=b100914030"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29013,8 +29014,8 @@ const TEXT =  {
   "ui.sk-wave-right": "Hits push the target {n} column{s} right; crashing into a unit deals {n} to both.",
   "ui.skx-wave": "Either way: it leans toward the middle. It stops beside the unit it crashes into.",
   "ui.sk-nullify": "Its hits trigger no reactions. Units it kills skip their death effects and go to the {zone}.",
-  "ui.sk-ice-bolt": "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.",
-  "ui.sk-ice-arrow": "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.",
+  "ui.sk-ice-bolt": "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.",
+  "ui.sk-ice-arrow": "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.",
   "ui.sk-acid-bolt": "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.",
   "ui.sk-pounce": "When played: {n} damage to the foe facing it, else one beside it, else the bramble.",
   "ui.sk-bloodlust": "After killing the foe facing it, it leaps to the nearest enemy. Half damage to Structures and brambles.",
@@ -32065,7 +32066,7 @@ const TEXT =  {
   "ui.skn-water-blast": "Water Blast",
   "ui.skn-poison-blast": "Poison Blast",
   "ui.skn-shock-blast": "Electric Blast",
-  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.",
+  "ui.sk-blast-ice": "Every 2nd turn, ice ({n}) hits the enemy facing it (or the nearest; newly Frozen: Permafrost) and both beside.",
   "ui.sk-blast-fire": "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-water": "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-poison": "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.",
@@ -33034,7 +33035,7 @@ const TEXT =  {
   "ui.skshort-boomerang": "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.",
   "ui.sklong-arrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} damage. Armor stops arrows. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-fireArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} fire damage. A fire hit sets a dry unit Burning, dries a Wet one and thaws a Frozen one. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
-  "ui.sklong-iceArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage, with a 1 in 2 chance to Freeze it until the round ends (not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
+  "ui.sklong-iceArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-poisonArrow": "Every upkeep while it is Ready, it shoots an arrow at the enemy facing it (or the nearest) that gives {n} Poison. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-serratedArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} damage; a hit also leaves 1 Bleed. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-arrowCount": "Its Arrow fires {n} time{s} each round instead of once, and each arrow picks its own target.",
@@ -33043,12 +33044,12 @@ const TEXT =  {
   "ui.sklong-snipe": "Every upkeep while it is Ready and no enemy faces it, it shoots a random enemy unit for {n}. Taunt and Guardian can pull the shot.",
   "ui.sklong-archer": "It never swings. Every round, after the swings, it shoots an arrow for {n} damage at the enemy facing it, or the nearest one. All arrow skills count as one skill.",
   "ui.sklong-fireBolt": "Every upkeep while it is Ready, it spits fire at the enemy facing it (or the nearest) for {n} fire damage. A fire hit sets a dry unit Burning, dries a Wet one and thaws a Frozen one. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
-  "ui.sklong-iceBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage, with a 1 in 2 chance to Freeze it until the round ends (not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
+  "ui.sklong-iceBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-shockBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} lightning damage and Shocks it for a round (it takes 50% more damage). A Wet target takes 1 more, and the lightning runs on to Wet units beside it. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-waterBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} water damage and soaks it: the target is Wet and its Burn goes out. Lightning deals 1 more to a Wet unit and runs on to Wet units beside it. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-acidBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} acid damage that ignores Armor and is doubled against Structures. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-poisonBolt": "Every upkeep while it is Ready, it spits poison at the enemy facing it (or the nearest): no damage, but {n} Poison (at a bramble, {n} poison damage). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
-  "ui.sklong-blast": "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; each hit that deals damage Freezes until the round ends. The main target also gets Permafrost: it stays Frozen through the next round unless fire hits it or a Cleanse removes it. Taunt and Guardian don't pull the side hits. Bolts count as one skill.",
+  "ui.sklong-blast": "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; a hit that deals damage Freezes until the round ends. If that Froze the main target, it gets Permafrost: Frozen through the next round too, unless fire or a Cleanse ends it; then none for 2 rounds. Taunt and Guardian don't pull the side hits.",
   "ui.sklong-fireBlast": "Every second round it is Ready, at the bolts' Speed 2, fire hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} fire damage each; fire sets dry units Burning. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-shockBlast": "Every second round it is Ready, at the bolts' Speed 2, lightning hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} lightning damage each, Shocking each for a round. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-waterBlast": "Every second round it is Ready, at the bolts' Speed 2, water hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} water damage each, leaving each Wet. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
