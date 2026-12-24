@@ -63,6 +63,11 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
       return {want: Object.keys(base).sort(), got: th.map(e=> (e.dataset.defid || '').replace(/~rg10~ex$/, '')), pops: th.every(e=> /~rg10~ex$/.test(e.dataset.defid || '')), oneRow: cols.every(r=> Math.abs(r.top - cols[0].top) < 2)}; });
     ok(lb.want.length && JSON.stringify(lb.got) === JSON.stringify(lb.want) && lb.pops, w + ' px: the leader pick shows the leader\'s own base, each card its Level 10 copy (' + lb.got.join(',') + ')');
     ok(lb.oneRow, w + ' px: the four leader columns sit in one row');
+    const lt = await pg.evaluate(()=>{ const t = document.querySelector('.ex4-lead:not(.locked) .card-tile'), d = t && getCardDefs()[t.dataset.defid], r = document.querySelector('.ex4-lead:not(.locked) .ex-rar').getBoundingClientRect(), c = t.getBoundingClientRect();
+      const chips = [...document.querySelectorAll('.ex4-lead:not(.locked) .card-tile *')].map(e=> e.getBoundingClientRect()).filter(b=> b.width > 0 && b.bottom > c.bottom - 1);
+      return {id: t && t.dataset.defid, atk: d && d.attack, hp: d && d.health, txt: t.innerText.replace(/\s+/g, ' '), clear: chips.every(b=> b.bottom <= r.top + 1)}; });
+    ok(/^wandering-traveller~rg10~ex$/.test(lt.id) && lt.atk === 3 && lt.hp === 10 && /\b3\b/.test(lt.txt) && /\b10\b/.test(lt.txt), w + ' px: the Traveller\'s tile is its Level 10 form, 3/10 (' + JSON.stringify(lt) + ')');
+    ok(lt.clear, w + ' px: the card\'s chip row clears the Mastery line');
     await look('leader');
     await click('[data-ex="lead"]'); ok(await scr() === 'start', w + ' px: the leader taken, the start cards');
     s = await save(); ok(Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 9 && s.run.pending.o.length === 6, w + ' px: the leader brings 9 Commons, 6 offered');
@@ -91,6 +96,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
             kind: p.kind, body: document.body.classList.contains('ex4-fight'), badges: [...document.querySelectorAll('.levelbadge')].filter(e=> e.offsetParent).length, reserve: (m.players[2].reserveLeaders || []).length, auto: autoplayAllowed(m),
             perks: Object.keys(R.relicRanks(run)).length + (p.foe && p.kind === 'fight' ? Object.keys(R.relicRanks(expV4Side(p.foe, run.round))).length : 0)}; });
         ok(c.v4 && c.lead === c.want, w + ' px: your leader waits on its button at Level 10 (' + c.lead + ')');
+        const ld = await pg.evaluate(()=>{ const d = getCardDefs()[matchState.leaderDefId], b = referenceBaseDefs()[d.derivedFrom], L = statsBeyondLevel(b, 10); return {id: d.derivedFrom, atk: d.attack, hp: d.health, want: [L.attack, L.health]}; });
+        ok(ld.atk === ld.want[0] && ld.hp === ld.want[1] && (ld.id !== 'wandering-traveller' || (ld.atk === 3 && ld.hp === 10)), w + ' px: the fight\'s leader is summoned at its Level 10 stats (' + JSON.stringify(ld) + ')');
         ok(c.mine.length && c.mine.every(x=> /~rg10$/.test(x)), w + ' px: your army fights as its Level 10 copies');
         if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === 1, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
           if(!c.perks) ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
