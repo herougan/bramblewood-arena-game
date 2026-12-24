@@ -1,4 +1,4 @@
-# LABDOD1-SIM (2026-12-25) measures, summaries of /tmp runs (tools/rogue/labdod.js sum / async.js sum). Policy world: tools/rogue/policy.js, CPU 2:2.
+# LABDOD1-SIM (2026-12-25) measures: summaries of the runs (tools/rogue/labdod.js sum / async.js sum). Policy world: tools/rogue/policy.js, CPU 2:2. Moved here from tools/rogue/ (review 12-25).
 
 ## AI: policy vs the model's random bot, days 700-704, same seeds both ways (final rules)
 AI base casual: runs 240
@@ -255,3 +255,25 @@ variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss wo
 heal3 2:2     120     18%     71%        3.59   53%/47%/0% (48%/52%/0%)         67%      84%   1.16      3.34    15.5 / 39.7            3.02           8.1       86%
 variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
 heal3 2:2     120     20%     71%        3.60   54%/46%/0% (47%/53%/0%)         62%      79%   1.17      3.01    16.5 / 38.9            3.10           8.6       83%
+
+## Laboratory at Reagent 8 only (days 750-755): the before of EXA-42
+PROBE base lab: 437 visits (mean round 4.5); leave wins its next match 53%; the policy takes leave 2%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   clone            105    +4.9 (1.7) +              48%          71%          +3.0
+   stabilise        113    +4.7 (1.1) +              42%          53%          +1.9
+   stimulant        119    +4.5 (1.2) +              45%          81%          +3.0
+   splice            42    +3.8 (2.8)                46%          67%          +2.5
+   distil            48    +2.3 (3.0)                41%          81%          +3.0
+   reagent/T2        28    +1.8 (2.0)                 0%           7%          -0.6
+   transmute        127    +1.1 (1.4)                35%          40%          +1.7
+   mutate           130    +1.1 (0.9)                30%          44%          +1.9
+   culture          113    +0.3 (1.8)                34%           8%          -2.8
+   compress           1    +0.0 (0.0)                33%           0%          +0.3
+   reagent/T4         1    +0.0 (0.0)                 0%         100%          +6.2
+   reagent/T3        19    -0.5 (2.2)                 0%          26%          +0.0
+   reagent          106    -1.8 (1.0)                23%          11%          -0.8
+   reagent/T1        58    -4.0 (1.4) -               0%           7%          -1.3
+
+## Campfire: Cook against Rest by Cook's number (the worth of a point of Health: -d / (10 - Cook))
+   cook5 67 -2.24 0.63 per HP 0.45
+   cook3 423 -4.56 0.39 per HP 0.65

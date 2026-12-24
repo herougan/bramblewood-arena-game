@@ -13,7 +13,8 @@
 //     won less Walk on's, in points of a match. --horizon h also plays each copy on under
 //     the policy against the bots for up to h rounds (wins less Walk on's; far noisier: a 3.4-win spread a visit at h 8).
 //   node tools/rogue/labdod.js sum FILE... [--rolls]   (both kinds of rows; --rolls: each option also by its roll: Mutate's skill, Tech's module, Temper's stat, an artefact's tier)
-// Shard by days (2 cores shared: nice -n 10, a block under ~10 minutes).
+// Shard by days (2 cores shared: nice -n 10, a block under ~10 minutes; one sim at a time, under bash tools/pipeline/locked.sh --class sim).
+// The 2026-12-25 measures (EXA-40 to EXA-47): docs/balance/rogue/labdod1-results-2026-12-25.txt.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');

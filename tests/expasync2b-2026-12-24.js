@@ -150,7 +150,7 @@ function walk(seed, day, pr, o){
   const b = seq([true, true, true, false]); eq(b.out, [3, 3, 3, 2], 'three wins at full hearts heal nothing (never above 3)');
   const c = seq([false, false, true, true, true, true, true, false, true]); eq(c.out, [2, 1, 1, 1, 2, 2, 2, 1, 1], 'once: the 6th win does not heal');
   const d = seq([false, false, true, true, true, true, true, false, true], 3); eq(d.out, [2, 1, 1, 1, 2, 2, 2, 1, 2], 'HEAL_EVERY 3: every 3rd win heals');
-  ok(EX.HEAL_AT === 3 && EX.HEAL_EVERY === 3 && EX.HEARTS === 3, 'the default: 3 hearts, every 3rd win heals one (2026-12-25, LABDOD1-SIM, EXA-47; was the 3rd win once)');
+  ok(EX.HEAL_AT === 3 && EX.HEAL_EVERY === 0 && EX.HEARTS === 3, 'the default: 3 hearts, the 3rd win heals once');
   ok(c.run.boss && c.run.wins === 6, 'the boss came and went without counting as a match win (' + c.run.wins + ' wins)');
 }
 

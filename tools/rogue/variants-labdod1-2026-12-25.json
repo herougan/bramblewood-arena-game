@@ -1,6 +1,4 @@
 [
-  {"id": "base"},
-  {"id": "bag", "ex": {"RD": {"BAG": true}}},
-  {"id": "grow", "ex": {"RD": {"GROW": 5}}},
-  {"id": "bag+grow", "ex": {"RD": {"BAG": true, "GROW": 5}}}
+  {"id": "weights", "ex": {"RD": {"BAG": false}}},
+  {"id": "bag"}
 ]

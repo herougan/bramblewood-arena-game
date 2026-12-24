@@ -22,25 +22,19 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, devourUp:0},
-  // LABDOD1-SIM (2026-12-25, tools/rogue/labdod.js probe): Reagent 8 -> 4 Health (EXA-42: the one Laboratory option worse than Walk on, -1.8 points of a match,
-  // a Tier 1 artefact -4.0; 437 visits); Cook 5 -> 3 (EXA-44: +5 for every match beat Rest's +10 for one from the 2nd match on; a point of Health is 0.44
-  // points of a match, so +3 for the ~3.5 matches left is Rest's worth, Cook the early pick, Rest the late or last-heart one); whet: the Whetstones a v 4
-  // run may take (EXA-43: +12.6 points of a match, the best of its visit 57%, so stacking one each Forge was the run's one line); devourUp: Devour's half
-  // rounded up (1) or down (0; EXA-44: rounded up it read +17.5 points of a match and the best of its visit 71%, every copy of the fed card gaining).
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1},
+  // 2026-12-25 (LABDOD1-SIM, measured by tools/rogue/labdod.js): reagent 8 -> 4 (EXA-42) and cook 5 -> 3 (EXA-44), for every run; whet: the Whetstones a v 4
+  // run may take (EXA-43).
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
   // Merge: a copy onto its twin, +1/+1, at most MERGE_MAX times a card.
   RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
-    // LABDOD1-SIM (2026-12-25, SPREAD1-EX; EXA-40, EXA-41): BAG deals the activity after each round from a shuffled bag of the six and the day's featured
-    // one (ACTS' weights and FEATURE unused then), never the same twice in a row: 120 policy runs a world (days 740-744) read reach 10 21% / 20% and mean
-    // wins 3.78 / 3.91 (bag / weights), 4.4 / 3.6 activities a run, a repeat 0% / 27% of runs. GROW (off): a round r's cards from Maps 1 to GROW + r.
-    BAG:true, GROW:0},
+    // 2026-12-25 (LABDOD1-SIM, SPREAD1-EX; EXA-40): BAG deals the activity after each round from a bag of the six and the day's featured one, never the
+    // same twice in a row (bagFor); false: ACTS' weights with the featured one FEATURE times.
+    BAG:true},
   // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
-  // LABDOD1-SIM (2026-12-25, EXA-47): HEAL_EVERY 3 (was 0: the 3rd win only). Without Cold Welcome (EXA-45) 10 wins fell 19% -> 13% (policy world, 240 runs);
-  // a heart back every 3rd win lifts every run alike: 19%, mean wins 3.60 (was 3.66 before the activity changes).
-  HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:3,
+  HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
   // no win toward WIN; true: it counts as a match (owner call EXA-BOSS pending; EXA-13). A Campfire's Rest: RD.REST more Health for the next fight (EXA-18).
   // EXPASYNC4-SIM (2026-12-24, EXA-23): MAPS 5-8 -> 8-13: at Level 10 (tools/rogue/fight.js) the Maps 5-8 bosses were won 64% (E3: 35-55%); Maps 8-13 45-52%, a goal met in 83-88%.
@@ -130,9 +124,8 @@ const RELICS = ART_ROWS.map(a=> a[0]); // every artefact id, the Ledger's list (
 // EXPASYNC2B (owner 12-24 16:17: every Expedition card is its Level 10 form): a v 4 run is never offered what only raises levels.
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
-// LABDOD1-SIM (2026-12-25, EXA-45): never offered in a v 4 run either: the Temple's Cold Welcome (every enemy unit +1 Wait in every match) read +25.8 points
-// of a match and the best of its visit 86%; it stays on the Frost Charm (Tier 3) and the Eclipse Stone (Tier 4), and a run that laid it keeps it.
-// The Forge's Fletch (Reach) read -2.8 points of a match (104 visits), worse than Walk on (EXA-43): Reach turns a unit's hits to flyers on these roads.
+// 2026-12-25 (LABDOD1-SIM): never offered in a v 4 run either: Cold Welcome (EXA-45; it stays on the Frost Charm and the Eclipse Stone, and a run that laid
+// it keeps it) and Fletch (EXA-43).
 const V4_OUT = ['coldWelcome', 'fletch'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
@@ -144,13 +137,13 @@ const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night'}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
   hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards'}},
-  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:20}}, // LABDOD1-SIM (EXA-45): the Moat 10 -> 20%
+  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:20}}, // 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
   vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
 const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
-const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // LABDOD1-SIM (2026-12-25, EXA-43): was thorns, poison, bleed, regen 1, shield 2 (Enhance read +0.1 points of a match, the best of its visit 19%)
+const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // 2026-12-25 (LABDOD1-SIM, EXA-43): was thorns, poison, bleed, regen 1, shield 2 (every run)
 const BR_UP = {hp:6, sh:4, arm:1, mend:2}; // Temper: one Bramble stat at random
 const WHET = '{"army":{"f":"cheap","atk":1}}'; // the Whetstone's gift in run.fx (LABDOD1-SIM: counted for EX.ACT.whet)
 // Boons (BOON1): run-only patches on a card id (all its copies). Hardened adds on top of what the card has. Awakening comes in stage 6.
@@ -184,8 +177,7 @@ function foeFor(ctx, run, kind, row, lane){
 // Card offers come from the act's map lists: never tokens, test, Easter-egg, hero, raid or Leader cards, nor one over its copy or rank cap.
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act, run){
-  const grow = EX.RD.GROW && run && run.v === ROUND_V && Number.isFinite(run.round) ? [1, Math.min(EX.ACT_MAPS[EX.ACT_MAPS.length - 1][1], EX.RD.GROW + run.round)] : null; // LABDOD1-SIM: RD.GROW
-  const [lo, hi] = grow || EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
+  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
   for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
   return [...out].sort();
 }
@@ -326,7 +318,7 @@ const OPT = {
     go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
   stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
   // Forge: 3 of these
-  // LABDOD1-SIM (2026-12-25, EXA-43): a v 4 run's Health is full but after a cost, so Temper never rolls Mend there (it read 0 points of a match)
+  // 2026-12-25 (LABDOD1-SIM, EXA-43): a v 4 run's Health is full but after a cost, so Temper never rolls Mend there
   temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> (k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1) && (k !== 'mend' || run.v !== ROUND_V)), r)}),
     go:(ctx, run, o)=>{ if(!BR_UP[o.s]) return false; if(o.s === 'hp'){ run.maxHp += BR_UP.hp; run.hp += BR_UP.hp; } else { const br = run.br = brOf(run); br[o.s] += BR_UP[o.s]; } return true; }},
   hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:statUp(0, 3)}, sharpen:{need:1, go:statUp(2, 0)},
@@ -354,7 +346,7 @@ const OPT = {
   vow:{c:'sacrifice', need:0, ok:(ctx, run)=> armySize(run) > run.floor, go:(ctx, run)=>{ run.floor++; run.fx = (run.fx || []).concat([{picks:1}]); return true; }},
   devour:{c:'consume', need:2, ok:(ctx, run)=> above(run) && cardsOf(run).length >= 2,
     go:(ctx, run, o, [a, b])=>{ const d = ctx.defs[a] || {}; if(a === b || !removeCard(run, a) || !own(run.army, b)) return false;
-      const half = v=> (EX.ACT.devourUp || run.v !== ROUND_V ? Math.ceil : Math.floor)((Number(v) || 0) / 2); /* a v 2 map run keeps rounding up */ return statUp(half(d.attack), half(d.health))(ctx, run, o, [b]); }},
+      const half = v=> (run.v === ROUND_V ? Math.floor : Math.ceil)((Number(v) || 0) / 2); /* 2026-12-25 (LABDOD1-SIM, EXA-44): a v 4 run rounds down */ return statUp(half(d.attack), half(d.health))(ctx, run, o, [b]); }},
   drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain, go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
   essence:{c:'consume', need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.maxHp += EX.ACT.essence; run.hp += EX.ACT.essence; return true; }},
   meltdown:{c:'consume', need:0, roll:(ctx, run, r)=>{ const held = run.relics.filter(id=> ARTS[id] && ARTS[id].t < 5).sort(); if(!held.length) return {lose: null, art: null};
@@ -520,7 +512,7 @@ function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(T
 function bossFor(ctx, day){ const out = [];
   for(let n = EX.BOSS.MAPS[0]; n <= EX.BOSS.MAPS[1]; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
-// The activity after round r: a function of (day, r) alone, by weight, the Temple at most once in a block of ACT rounds.
+// The activity after round r: a function of (day, r) alone. The bag (EX.RD.BAG, EXA-40), else by weight with the Temple at most once in a block of ACT rounds.
 function activityFor(day, r){
   if(EX.RD.BAG) return bagFor(day, r);
   const W = Object.assign({}, EX.RD.ACTS); W[dayOf(day).feature] *= EX.RD.FEATURE; let temple = false, out = null;
