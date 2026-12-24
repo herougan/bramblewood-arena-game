@@ -4,7 +4,8 @@
 //   2. every artefact applies (it changes the run, a fight's setup, the cards or the perks) and survives a save; gained once;
 //   3. drops by tier and act (Act 1 mostly T1, Act 3 higher, a boss one act up), never one held;
 //   4. activities: each pool's size, each visit's number (Laboratory 2, Forge 3, Altar 2 from different ways, Temple 3 from different groups,
-//      Campfire Rest + 2 of 3, more with `options`), every option does what it says, a bad answer changes nothing;
+//      Campfire Rest + 2 of 3, more with `options`), every option does what it says, a bad answer changes nothing; 2026-12-25 (EXRULES1, EXA-CAMP): a v 2
+//      Campfire keeps Train, Cook, Kindle; a v 4 one draws 2 of Cook, Kindle, Drill, Tales (4b: Drill and Tales do what they say);
 //   5. the Shop's services (3 cards and Trim always, 3 more and Lean Army at random, an artefact), discounts;
 //   6. seeded runs reproduce (the same seed and choices, the same run), 500 walks clear, every save under 4 KB; an old save keeps its map and camp;
 //   7. the fields on the engine's own hook (FIELDKINDS1): your side and the foe's, Day / no mist / no wind / Tide in the rules.
@@ -108,8 +109,9 @@ arts.forEach(a=>{
 }
 
 // ---- 4. the activities
-const P = R.POOLS;
+const P = Object.assign({}, R.POOLS, {camp: R.POOLS.camp.filter(id=> !R.V4_ONLY.includes(id))}); // EXRULES1 (2026-12-25): these v 2 runs' Campfire; Drill and Tales are v 4's (4b)
 ok(P.lab.length >= 10 && P.forge.length >= 10 && P.altar.length >= 10 && P.camp.length === 3 && P.temple.length >= 10, 'pools: Laboratory, Forge, Altar 10+, Campfire 3, Temple 10+');
+ok(R.POOLS.camp.length === 5 && ['drill', 'tales'].every(id=> R.POOLS.camp.includes(id) && R.V4_ONLY.includes(id)), 'the Campfire pool: Train, Cook, Kindle, and the v 4 Drill and Tales');
 ['temper', 'hone', 'tech', 'refit', 'strip', 'enhance'].forEach(id=> ok(P.forge.includes(id), 'the Forge has ' + id));
 ['bestow', 'sacrifice', 'consume'].forEach(c=> ok(P.altar.filter(id=> R.OPT[id].c === c).length >= 3, 'the Altar has 3+ ' + c));
 ['terrain', 'env', 'buff', 'hazard', 'deploy'].forEach(c=> ok(P.temple.filter(id=> R.TEMPLE[id].c === c).length >= 2, 'the Temple has 2+ ' + c));
@@ -171,6 +173,36 @@ const kinds = R.makeMap('acts').flat(2); ['lab', 'forge', 'altar', 'temple'].for
   ok(R.choose(ctx, t, {pick: 0}, 1) && t.field.includes('coldWelcome') && R.fieldRules({}, t).fieldKinds.some(e=> e.id === 'exChill'), 'the Temple lays a field');
   t.pending = {k: 'act', a: 'temple', o: [{id: 'coldWelcome'}]}; ok(!R.choose(ctx, t, {pick: 0}, 2), 'a field is laid once');
   ok(R.choose(ctx, t, {leave: true}, 3) && !t.pending, 'an activity can be left');
+}
+
+// ---- 4b. EXRULES1 (2026-12-25, EXA-CAMP): the v 4 Campfire. Rest and 2 of Cook, Kindle, Drill, Tales; Drill: its unit(s) +ACT.drill/+ACT.drill for the next
+// match only; Tales: every secondary mission for a new one (never the one it was), the primary kept; neither is offered or done in a v 2 run
+{
+  const v4 = seed=>{ const run = R.newRun(seed, null, 1, R.ROUND_V, 700); R.choose(ctx, run, {pick: 0}, 1); R.choose(ctx, run, {cards: run.pending.o.slice(0, 3)}, 1); return run; };
+  const seen = new Set(); for(let i = 0; i < 60; i++) R.actOffers(ctx, v4('camp4-' + i), 'camp').forEach(o=> seen.add(o.id));
+  ok(J([...seen].sort()) === J(['cook', 'drill', 'kindle', 'tales']), 'v 4 Campfire: Cook, Kindle, Drill and Tales all turn up, never Train (' + [...seen].sort() + ')');
+  const v2 = R.newRun('camp2', 'riverbank', 1); at(v2, 1, 3, 0); ok(!R.optOk(ctx, v2, {id: 'drill'}) && !R.optOk(ctx, v2, {id: 'tales'}), 'v 2: Drill and Tales are closed');
+  // Drill
+  let run = v4('drill'); const units = Object.keys(run.army).sort().filter(id=> defs[id].attack != null), [a, b] = units, spell = Object.keys(defs).find(id=> defs[id].attack == null && defs[id].health == null);
+  run.pending = {k: 'camp', o: [{id: 'drill'}, {id: 'cook'}]}; const need = R.OPT.drill.need, ids = [a, b].slice(0, need), ans = need === 1 ? {pick: 'drill', card: a} : {pick: 'drill', cards: ids};
+  ok(!R.choose(ctx, clone(run), {pick: 'drill', card: 'no-such-card'}, 1) && !R.choose(ctx, clone(run), {pick: 'drill', cards: [a, a]}, 1), 'Drill: a bad pick is refused');
+  if(spell){ const s2 = clone(run); s2.army[spell] = 1; ok(!R.optTargets(ctx, s2, {id: 'drill'}, 0).includes(spell), 'Drill: a spell is no target'); }
+  const m0 = [a, b].map(id=> R.cardMods(defs, run, id));
+  ok(R.choose(ctx, run, ans, 2) && run.pending.k === 'fight', 'Drill is taken (' + need + ' card' + (need > 1 ? 's' : '') + '), the next match waits');
+  ok([a, b].every((id, i)=>{ const m = R.cardMods(defs, run, id), up = i < need ? R.EX.ACT.drill : 0; return m.atk === m0[i].atk + up && m.hp === m0[i].hp + up; }), 'Drill: its card' + (need > 1 ? 's' : '') + ' +' + R.EX.ACT.drill + '/+' + R.EX.ACT.drill + ' in the match, no other');
+  const snap = R.snapshotOf(run); ok(snap && snap.patches[a].drill === R.EX.ACT.drill, 'Drill: the match\'s snapshot carries it');
+  R.fightDone(ctx, run, true, 0, 3, null); ok([a, b].every((id, i)=> R.cardMods(defs, run, id).atk === m0[i].atk && R.cardMods(defs, run, id).hp === m0[i].hp), 'Drill: one match only');
+  // Tales
+  run = v4('tales'); const prim = run.missions.filter(m=> R.MISSIONS[m.id].p), sec = run.missions.filter(m=> !R.MISSIONS[m.id].p).map(m=> m.id);
+  run.pending = {k: 'camp', o: [{id: 'tales'}]};
+  ok(sec.length >= 1 && R.choose(ctx, run, {pick: 'tales'}, 2) && run.pending.k === 'fight', 'Tales is taken (' + sec + ')');
+  const after = run.missions.filter(m=> !R.MISSIONS[m.id].p).map(m=> m.id);
+  ok(after.length === sec.length && after.every(id=> !sec.includes(id)), 'Tales: each secondary mission is a new one (' + sec + ' -> ' + after + ')');
+  ok(J(run.missions.filter(m=> R.MISSIONS[m.id].p)) === J(prim), 'Tales: the primary stays');
+  const none = v4('tales0'); none.missions = none.missions.filter(m=> R.MISSIONS[m.id].p); ok(!R.optOk(ctx, none, {id: 'tales'}), 'Tales: closed with no secondary mission');
+  // the bot answers a Drill camp (two cards), and a replay gives the same run
+  let n = 0, drilled = 0; for(let k = 0; k < 8; k++){ const c = v4('drill-bot' + k); c.pending = {k: 'camp', o: [{id: 'drill'}, {id: 'tales'}]}; if(R.botAnswer(ctx, c) && c.pending.k === 'fight') n++; if(Object.keys(c.patches).some(id=> c.patches[id].drill)) drilled++; }
+  ok(n === 8, 'the model\'s bot answers every Drill / Tales camp (' + n + '/8; ' + drilled + ' drilled)');
 }
 
 // ---- 5. the Shop

@@ -45,7 +45,7 @@ const v4pool = k=> R.POOLS[k].filter(id=> !R.NO_LEVEL.includes(id) && !R.V4_OUT.
     if(i % 2){ const id = units(run)[0]; run.patches[id] = {atk: 0, hp: 0, add: {}, tech: 'barkPlate'}; }
     Object.keys(seen).forEach(k=> R.actOffers(ctx, run, k).forEach(o=>{ seen[k].add(o.id); ok(!R.NO_LEVEL.includes(o.id), k + ': a level-only option is never offered in a v 4 run (' + o.id + ')'); })); }
   Object.keys(seen).forEach(k=> eq([...seen[k]].sort(), v4pool(k).sort(), k + ': every v 4 option turns up'));
-  eq(v4pool('camp'), ['cook', 'kindle'], 'the v 4 Campfire: Rest, Cook and Kindle (Train is level-only)'); }
+  eq(v4pool('camp'), ['cook', 'kindle', 'drill', 'tales'], 'the v 4 Campfire: Rest, and 2 of Cook, Kindle, Drill, Tales (Train is level-only; 2026-12-25 EXRULES1, EXA-CAMP: + Drill, Tales)'); }
 
 // ---- 1b. every option does what its text says, on the Level 10 copies
 const before = (run, id)=> clone(l10(run, id) || {});
@@ -104,9 +104,12 @@ const before = (run, id)=> clone(l10(run, id) || {});
   run = at('altar-offering', 2, 1); { const o = roll(run, 'offering'), id = units(run)[0], n = R.armySize(run); ok(doOpt(run, 'altar', o, {card: id}) && R.armySize(run) === n - 1 && run.relics.includes(o.art), 'Offering: a card for the artefact'); }
   run = at('altar-vow', 0, 1); { const f = run.floor; ok(doOpt(run, 'altar', {id: 'vow'}) && run.floor === f + 1 && R.fxSum(run, 'picks') === 1, 'Vow: floor +1, picks +1'); R.fightDone(ctx, run, true, 0, 1, null);
     ok(run.pending.k === 'steps' && run.pending.steps[0].o.length === EX.PICKS + 1, 'Vow: the next card pick shows ' + (EX.PICKS + 1)); }
-  run = at('altar-devour', 1, 1); { const [a, b] = units(run).slice(0, 2), da = ctx.defs[a], s = before(run, b), n = R.armySize(run);
+  // 2026-12-25 (EXRULES1): Devour halves the given-up card as its tile shows it (its Level 10 copy); it read the Level 1 stats before (the pin's old reading)
+  run = at('altar-devour', 1, 1); { const a = units(run).find(t=> { const x = l10(run, t); return x.attack !== ctx.defs[t].attack || x.health !== ctx.defs[t].health; }), b = units(run).find(t=> t !== a);
+    const da = before(run, a), s = before(run, b), n = R.armySize(run), L1 = ctx.defs[a];
+    ok(!!a && (Math.floor(da.attack / 2) !== Math.floor(L1.attack / 2) || Math.floor(da.health / 2) !== Math.floor(L1.health / 2)), 'Devour: a card whose Level 10 half differs from its Level 1 half (' + a + ' ' + L1.attack + '/' + L1.health + ' -> ' + da.attack + '/' + da.health + ')');
     ok(doOpt(run, 'altar', {id: 'devour'}, {cards: [a, b]}), 'Devour is taken'); const z = l10(run, b);
-    ok(R.armySize(run) === n - 1 && z.attack === s.attack + Math.floor(da.attack / 2) && z.health === s.health + Math.floor(da.health / 2), 'Devour: one card leaves, another gains half its card\'s Attack and Health, rounded down (EXA-44; the card\'s Level 1 stats today: EXRULES1)'); }
+    ok(R.armySize(run) === n - 1 && z.attack === s.attack + Math.floor(da.attack / 2) && z.health === s.health + Math.floor(da.health / 2), 'Devour: one card leaves, another gains half the Attack and Health its Level 10 tile shows, rounded down (EXA-44; EXRULES1)'); }
   run = at('altar-drain', 2, 0, 9); { const id = units(run)[0], b = before(run, id), h = run.hp; ok(doOpt(run, 'altar', {id: 'drain'}, {card: id}) && run.hp === h - EX.ACT.drain && l10(run, id).attack === b.attack + 3, 'Drain: -' + EX.ACT.drain + ' Health, +3 Attack'); }
   run = at('altar-essence', 0, 1); { const n = R.armySize(run), m = run.maxHp; ok(doOpt(run, 'altar', {id: 'essence'}, {card: units(run)[0]}) && R.armySize(run) === n - 1 && run.maxHp === m + EX.ACT.essence, 'Essence: a card for +' + EX.ACT.essence + ' max Health'); }
   run = at('altar-melt', 1, 0); R.gainArt(ctx, run, 'oldMap'); { const o = roll(run, 'meltdown'); ok(doOpt(run, 'altar', o) && !run.relics.includes(o.lose) && run.relics.includes(o.art) && R.ARTS[o.art].t === R.ARTS[o.lose].t + 1, 'Meltdown: ' + o.lose + ' into a tier higher'); }
@@ -116,6 +119,14 @@ const before = (run, id)=> clone(l10(run, id) || {});
     const f = fightHp(run), low = EX.RD.HP[0] - Math.min(EX.RD.HP[1], EX.RD.HP[0] + run.round); ok(run.rest === EX.RD.REST && f === Math.max(low, run.hp - EX.HP + EX.RD.REST), 'Rest: +' + EX.RD.REST + ' Health for the next match (' + f0 + ' -> ' + f + ')');
     R.fightDone(ctx, run, true, 0, 1, null); ok(run.rest === 0, 'Rest: one match only'); }
   run = at('camp-cook', 2, 0, 9); { const m = run.maxHp, f = fightHp(run); ok(doOpt(run, 'camp', {id: 'cook'}) && run.maxHp === m + EX.ACT.cook && fightHp(run) >= f, 'Cook: +' + EX.ACT.cook + ' max Health'); }
+  // 2026-12-25 (EXRULES1, EXA-CAMP): Drill, +ACT.drill/+ACT.drill on its card(s) for the next match only; Tales, the secondary missions swapped
+  run = at('camp-drill', 1, 0, 6); { const need = R.OPT.drill.need, ids = units(run).slice(0, need), b = ids.map(id=> before(run, id));
+    ok(doOpt(run, 'camp', {id: 'drill'}, need === 1 ? {card: ids[0]} : {cards: ids}), 'Drill is taken (' + need + ' card' + (need > 1 ? 's' : '') + ')');
+    ok(ids.every((id, i)=>{ const x = l10(run, id); return x.attack === b[i].attack + EX.ACT.drill && x.health === b[i].health + EX.ACT.drill; }), 'Drill: +' + EX.ACT.drill + '/+' + EX.ACT.drill + ' on the Level 10 copy for the match');
+    R.fightDone(ctx, run, true, 0, 1, null); ok(ids.every((id, i)=> l10(run, id).attack === b[i].attack && l10(run, id).health === b[i].health), 'Drill: one match only'); eq(run.levels, {}, 'Drill moves no level'); }
+  run = at('camp-tales', 2, 0, 4); { const sec = run.missions.filter(m=> !R.MISSIONS[m.id].p).map(m=> m.id), prim = run.missions.filter(m=> R.MISSIONS[m.id].p).map(m=> m.id);
+    ok(doOpt(run, 'camp', {id: 'tales'}), 'Tales is taken'); const now = run.missions.filter(m=> !R.MISSIONS[m.id].p).map(m=> m.id);
+    ok(now.length === sec.length && now.every(id=> !sec.includes(id)) && JSON.stringify(run.missions.filter(m=> R.MISSIONS[m.id].p).map(m=> m.id)) === JSON.stringify(prim), 'Tales: new secondary missions, the primary kept (' + sec + ' -> ' + now + ')'); }
   run = at('camp-kindle', 0, 1); { const n = R.armySize(run); ok(doOpt(run, 'camp', {id: 'kindle'}, {card: units(run)[0]}) && R.armySize(run) === n - 1, 'Kindle: a card leaves'); ok(!doOpt(run, 'camp', {id: 'kindle'}, {card: units(run)[0]}), 'Kindle: never below the floor'); }
 }
 { // Temple: each field once, for every fight, on the right side
@@ -160,7 +171,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
   ok(ai.filter(r=> r.pol).every(r=> Object.keys(r.picks).length > 0), 'the policy\'s answers are counted'); }
 
 // ---- 3. the measured numbers (EXA-40 to EXA-45; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
-eq([EX.RD.BAG, R.RV], [true, 3], 'the activity bag on, snapshot rules 3 (EXA-40)');
+eq([EX.RD.BAG, R.RV], [true, 4], 'the activity bag on, snapshot rules 4 (EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST, EX.HEAL_EVERY], [4, 3, 10, 0], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18), the 3rd-win heal once (EXA-47 not adopted)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
 eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 20], 'no Cold Welcome or Fletch in a v 4 run, the Moat 20% (EXA-45, EXA-43)');

@@ -234,7 +234,10 @@ function walk(seed, day, pr, o){
   for(let s = 0; s < 40; s++) walk('nolevel' + s, 410 + s, prng('nl' + s), {safe: true, endless: true, stopAt: r=> r.round === 12}); // the walker checks no level is kept, step by step
   for(let s = 0; s < 200; s++){ const run = startRun('lv' + s, 420 + (s % 30)); ['lab', 'forge', 'altar', 'camp'].forEach(k=> R.actOffers(ctx, run, k).forEach(o=>{ if(R.NO_LEVEL.includes(o.id)) lv++; }));
     R.artOffers(run, 5, 'boss', 'lv').forEach(id=>{ if(R.LEVEL_ONLY.has(id)) la++; }); }
-  ok(lv === 0, 'no Train, Catalyst, Anneal or Tithe offered in a v 4 run (' + lv + ')'); ok(la === 0 && R.LEVEL_ONLY.size >= 4, 'no level-only artefact offered (' + la + '; ' + [...R.LEVEL_ONLY] + ')');
+  ok(lv === 0, 'no Train, Catalyst, Anneal or Tithe offered in a v 4 run (' + lv + ')');
+  // 2026-12-25 (EXRULES1, EXA-CAMP): the v 4 Campfire varies (Rest and 2 of Cook, Kindle, Drill, Tales; it was always Cook + Kindle)
+  { const pairs = new Set(); for(let s = 0; s < 50; s++) pairs.add(R.actOffers(ctx, startRun('camp' + s, 430 + (s % 20)), 'camp').map(o=> o.id).sort().join('+'));
+    ok(pairs.size >= 3, 'v 4 Campfires vary across seeds: ' + pairs.size + ' different pairs in 50 (' + [...pairs].sort().join(', ') + ')'); } ok(la === 0 && R.LEVEL_ONLY.size >= 4, 'no level-only artefact offered (' + la + '; ' + [...R.LEVEL_ONLY] + ')');
   const v2 = R.newRun('lv', 'riverbank', 1); let v2lv = 0; for(let s = 0; s < 50; s++){ v2.seed = 'lv' + s; ['lab', 'forge', 'altar'].forEach(k=> R.actOffers(ctx, v2, k).forEach(o=>{ if(R.NO_LEVEL.includes(o.id)) v2lv++; })); }
   ok(v2lv > 0, 'a v 2 run still meets them (' + v2lv + ')');
 }

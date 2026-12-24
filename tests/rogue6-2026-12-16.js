@@ -2,6 +2,7 @@
 // 2026-12-16 (package ROGUE6, Expedition stage 5): the tutorial and tips on the built page. The seven lines read in <= 60 s (SMART C4, summed from dialogueReadMs, also at the slowest speed),
 // each is one tap, "Skip tips" works from any step, a returning player never sees them again, a guest and an account (progress blob + merge) alike, "How it works" replays them.
 // 2026-12-24 (EXPASYNC5L): on the v 4 run's screens (home, leader, start cards, the match, the first pick, an activity, the boss, the end); the v 2 tips are gone with its screens.
+// 2026-12-25 (EXRULES1, SELF1-7 TREETIP): after the Merge line each activity speaks its own tip on its first visit; after a finished run the home speaks the Trail Tree tip once.
 'use strict';
 const homeExp = async p=>{ await p.evaluate(()=> nav3MoreSheet()); await p.waitForTimeout(400); await p.locator('.bw-sheet [data-n3p="exp"]').click(); }; // 2026-12-18 (UIUX1-C): the Expedition note moved into the More sheet
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -56,6 +57,9 @@ const TK = 'bramblewood_ex_tut_v1';
     for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: []}"], ['event', "{k: 'act', a: 'lab', o: []}"] /* a v 4 activity speaks the 'event' line */]){
       await pg.evaluate(p=>{ expeditionUpdate(s=>{ s.run.pending = JSON.parse(p); s.run.over = null; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }, pend.replace(/'/g, '"').replace(/([{,]\s*)(\w+):/g, '$1"$2":'));
       ok(await ask(pg, await T(pg, 'ui.ex-tut-' + k)), w + ' px: the first ' + k + ' speaks its own line'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-' + k + '-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0); }
+    for(const a of ['forge', 'temple']){ // EXRULES1: an activity after the Merge line speaks its own tip
+      await pg.evaluate(a=>{ expeditionUpdate(s=>{ s.run.pending = {k: 'act', a, o: []}; s.run.over = null; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }, a);
+      ok(await ask(pg, await T(pg, 'ui.ex-tut-' + a)), w + ' px: the first ' + a + ' speaks its own tip'); await tap(pg, 0); }
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; return true; }); });
 
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; s.run.over = 'fell'; return true; }); renderExpeditionSubTab(document.getElementById('playSubBody')); });
@@ -66,6 +70,9 @@ const TK = 'bramblewood_ex_tut_v1';
     const seed = await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.over = null; s.run.counted = false; s.run.pending = {k: 'fight', r: 5, kind: 'boss', hp: 19, map: 8, foe: null, goals: BramblewoodRogue.dayOf(s.run.day).goals}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); return (document.querySelector('#playSubBody .ex') || {dataset: {}}).dataset.screen; });
     ok(seed === 'fight' && await ask(pg, await T(pg, 'ui.ex-tut-4')), w + ' px: line 4 on the boss\'s hand-off'); if(shot) await pg.screenshot({path: path.join(shot, 'tut4-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
     // a returning player: reload keeps the flag, nothing speaks again on the Front
+    await pg.close(); pg = await open(); await homeExp(pg); await pg.waitForTimeout(600);
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-tree')), w + ' px: after a finished run the home speaks the Trail Tree tip (TREETIP)'); await tap(pg, 0);
+    ok(await pg.locator('#playSubBody [data-ex="tree"]').count() >= 1, w + ' px: the Level it names opens the Trail Tree');
     await pg.close(); pg = await open(); await homeExp(pg); await pg.waitForTimeout(600);
     ok(!(await ask(pg)) , w + ' px: a returning player hears no line again (Front)');
     await pg.locator('[data-ex="front"]').count(); f = await flag(pg); ok(f && f.seen['1'] === 1, w + ' px: the flag survived the reload');
