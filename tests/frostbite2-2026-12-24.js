@@ -65,6 +65,16 @@ function blastBoard(){ const {e, P} = mk({}, 11); const b = put(e, P, 1, 'fb-bla
   ok(!ev.some(x=> x.type === 'statusFx' && x.kind === 'permafrost' && x.targetUid === s.uid) && !(s.frozen > 0), `a unit beside it melts as usual (frozen ${s.frozen})`);
   const ev3 = []; fight(e, P, ev3);
   ok(!hitOn(ev3, t, b) && ev3.some(x=> x.type === 'statusFx' && x.kind === 'thaw' && x.targetUid === t.uid && !x.left) && t.frozen === 0, `next round it can't swing, then it thaws (expiry; frozen ${t.frozen})`); }
+// review (12-24): only when this blast's hit Froze it; a unit Frozen before the blast (Ice Bolt, Frost-Bite, the frost) gets none
+{ const {e, P, t} = blastBoard(); fight(e, P, []); t.frozen = 1; t._frozenJustSet = true; const ev = []; fight(e, P, ev);
+  ok(ev.some(x=> x.type === 'bolt' && x.blast) && !ev.some(x=> x.type === 'statusFx' && x.kind === 'permafrost' && x.targetUid === t.uid), 'no Permafrost on a target that was Frozen before the blast'); }
+// review (12-24): the chain breaks. Against a lone blaster (a blast every 2nd round) a hold is followed by 2 rounds with no new Permafrost, so the
+// unit thaws and swings between holds: rounds 1, 5, 9 of 12 (no Permafrost: every odd round; unbroken, only round 1)
+{ const {e, P, b, t} = blastBoard(); const acts = [], lays = [];
+  for(let r = 1; r <= 12; r++){ const ev = []; fight(e, P, ev); if(hitOn(ev, t, b)) acts.push(r); if(ev.some(x=> x.type === 'statusFx' && x.kind === 'permafrost' && x.targetUid === t.uid && !x.held)) lays.push(r); }
+  const gaps = acts.slice(1).map((r, i)=> r - acts[i]).concat(13 - acts[acts.length - 1]);
+  ok(acts.length >= 3 && Math.max(...gaps) <= 4, `a lone blaster's target swings at least once in every 4 rounds (swings ${acts.join(',')}; Permafrost ${lays.join(',')})`);
+  ok(lays.length >= 2 && lays.slice(1).every((r, i)=> r - lays[i] >= 4), `Permafrost comes back only after the 2-round rest (${lays.join(',')})`); }
 // fire thaws it at once and ends Permafrost (RULES2)
 { const {e, P} = mk({}, 5); put(e, P, 1, 'fb-fire', 0); const t = put(e, P, 2, 'fb-wall', 0); t.frozen = 1; t.permafrost = 1; const ev = []; fight(e, P, ev);
   ok(ev.some(x=> x.kind === 'en20Thaw' && x.targetUid === t.uid) && t.frozen === 0 && !(t.permafrost > 0), `a fire hit thaws a Permafrost unit (frozen ${t.frozen}, permafrost ${t.permafrost})`); }

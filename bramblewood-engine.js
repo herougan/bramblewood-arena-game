@@ -450,7 +450,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // at Level 1; measured worth in stat points): Sleep 2 (the owner's; 3.6), Poison 3 (6.4), Ice 2 (Frozen rounds; 4.2, Ice 1 read 2.8), Fire 5 (Burn; 2.6,
   // Fire 3 read 1.7: Burn is 1 a round), Serrated 3 (Bleed; 4.3). Blast: every 2nd Ready upkeep.
   const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 2, fireDart: 5, serratedDart: 3}};
-  const PERMAFROST_ROUNDS = 1; // FROSTBITE2 (2026-12-24): the rounds a Permafrost holds a Freeze (Ice Blast lays it)
+  const PERMAFROST_ROUNDS = 1, PERMAFROST_REST = 2; // FROSTBITE2 (2026-12-24): the rounds a Permafrost holds a Freeze (Ice Blast lays it); after a hold ends, 2 rounds with no new one (review: a lone blaster locked its target for good)
   // ENG38 (2026-11-09, owner 21:36 on ENG37-1: "Never have prioritised targeting, alwayes default to randomign"): when a hit, shot or skill
   // has several units to choose from, it picks one at random (the fight's seeded RNG). A skill whose own text names its rule (the most hurt,
   // the most Attack, the nearest ...) keeps that rule, and only its ties are random now (were: left first, first listed, the newest). Each
@@ -8971,6 +8971,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night:true, ranged:true, eng28:true}); return; } // ENG28: the dark
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;
           let hitCard = null; shotBounced = false;
+          const frozenBefore = (shot.boltKey === 'blast' && !shot.noPull) ? new Set(liveFoesOf(enemy).filter(u=> u.frozen > 0).map(u=> u.uid)) : null; // FROSTBITE2: who was Frozen before the blast's main hit
           if(shot.amount > 0 || target.kind !== 'card'){ const a0 = shot.amount > 0 ? shot.amount : shot.n, amt = (shot.structMult && target.kind === 'card' && isStructureCard(target.card)) ? a0 * shot.structMult : a0; /* SKNEW1: Acid x2 to Structures */
             const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, amt, shot.dmgType, target, stats, events, killCredit, c.uid, true, !shot.pierce /* SKNEW1: Acid ignores Armor */); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : (shot.blast && shot.noPull) ? noShockArc(fd) /* RULES2: a Blast's side bolts arc no more */ : fd(); } // true: a shot, Reflect bounces it (2026-10-17); ENG40: Fletcher on the arrows only
           else { // a no-damage spit (Poison Bolt): it can still be dodged (no Guardian since GD2)
@@ -8983,7 +8984,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const bounced = shotBounced; shotBounced = false;
           if(hitCard && shot.status) applyShotStatus(shot.status, (shot.n || 1) + (shot.status === 'poison' ? venomBoost(bounced ? otherId(pid) : pid) : 0), hitCard, c, sideOf(pid), sideOf(otherId(pid)), events, ensureStat(stats, sideOf(pid), c.defId)); // + Venom Master on the Poison Bolt (2026-10-17)
           if(hitCard && shot.tip && !bounced) en7HitStatuses(c, hitCard, sideOf(pid), sideOf(otherId(pid)), events, 'shot', shot.tip); // EN7 (2026-10-24): Arrow 2 – poison / – bleed
-          if(hitCard && shot.boltKey === 'blast' && !shot.noPull && !bounced && hitCard.frozen > 0 && hitCard.hp > 0){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); } // FROSTBITE2 (2026-12-24): Ice Blast's head-on target, Frozen, gets Permafrost
+          if(hitCard && frozenBefore && !frozenBefore.has(hitCard.uid) && !bounced && hitCard.frozen > 0 && hitCard.hp > 0 && !(hitCard.permafrostAfter > combatNo)){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); } // FROSTBITE2 (2026-12-24): Ice Blast's head-on target, Frozen by this hit, gets Permafrost (not in its rest after a hold)
           if(hitCard && shot.spitfire && !bounced && rnd() < 0.5){ const by = adjacentFoesOf(enemy, hitCard); if(by.length) skillAreaHit(players, sideOf, pid, c, by[Math.floor(rnd()*by.length)], 1, 'heat', stats, events, {spitfireSplash:true}); }
           settleFalls(players, sideOf, stats, events, killCredit); // DEATH0 (2026-12-19): a unit this shot dropped dies before the next shot (was: after its last)
         });
@@ -11240,7 +11241,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // waits one upkeep before it starts melting (that upkeep the Wait ticks as usual), so a Freeze lasts as long as it did.
       let frostTick = false, permaHold = false;
       if(c.permafrost > 0 && !(c.frozen > 0)) c.permafrost = 0; // FROSTBITE2 (2026-12-24): Permafrost only holds a Freeze
-      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; } else { c.frozen -= 1; frostTick = true; } }
+      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; if(!c.permafrost) c.permafrostAfter = combatNo + 2 + PERMAFROST_REST; } else { c.frozen -= 1; frostTick = true; } }
       if(frostTick && c.frozen === 0 && c._readyAfterThaw){ c._readyAfterThaw = false; if(c.wait === 0) readyNow.push({pl, card:c}); }
       if(c.asleep>0 && !c.hibernating){ if(c._asleepJustSet) c._asleepJustSet=false; else c.asleep -= 1; } // EN6 (2026-10-24): a hibernating unit sleeps on
       if(c.paralyzed>0){ if(c._paralyzedJustSet) c._paralyzedJustSet=false; else c.paralyzed -= 1; }
