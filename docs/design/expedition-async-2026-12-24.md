@@ -203,12 +203,12 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | Start | Pick 1 of the day's 4 leaders (Natural Leaders, Rare to Super Rare: Legate of Rivergate, Wandering Traveller, Gold-throat Elder, Yeti Chieftain, Wolfsbane Alpha, Wandering Mage). The leader brings its starter's 9 Commons (the fixed base). Then take 3 of 6 Commons. 12 cards, floor 12 | EXA-16 |
 | Hearts | 3. A lost match costs 1, a draw nothing (and is no win), 0 ends the run | EXA-10 |
 | Win | 10 match wins: Rest here (cleared) or Endless (same hearts; round 100 stops it). A fall after the 10th win keeps the clear | EXA-11 |
-| Heal | 1 heart back on the 3rd match win, once, never above 3 (`EX.HEAL_EVERY = 3`: every 3rd win) | EXA-12 |
+| Heal | 1 heart back on the 3rd match win, once, never above 3 (`EX.HEAL_EVERY = 3`: every 3rd win; measured 12-25, not adopted: EXA-47) | EXA-12, EXA-47 |
 | Campfire | Rest: +10 Health for your bramble in the next fight (no heart; owner call EXA-CAMP); its other choices as v0.2 | EXA-18 |
 | A round | The fight (both brambles at 14 + round, cap 40, plus each side's Health effects), Shells 12 + round won or lost, a card pick (1 of 3 or pass for 10 Shells; a win one band up), the missions, then one activity | EXA-4, EXA-15, EXA-18 |
 | The boss | After round 5's pick: the day's road boss (Maps 8-13 since EXA-23, played at Level 10) with 3 of 7 goals. Each goal met: an artefact pick a band up, won or lost; a win: a boon. Default goals only: a loss costs no heart, a win does not count toward the 10 (`EX.BOSS.COUNTS = true` makes it a match; owner call EXA-BOSS) | EXA-13 |
 | Missions | 2 at the start (1 primary, 1 secondary); a met one leaves at once, pays (primary: an artefact pick; secondary: 30 Shells) and is replaced as the next fight starts; every 2 fights (the boss counts) a top-up fills a slot neither held nor owed, so at most 3; a new one is a primary when none is held | EXA-14 |
-| Activities | One after every round: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1 by weight, the day's featured one double, the Temple at most once in 5 rounds | EXA-15 |
+| Activities | One after every round: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1 by weight, the day's featured one double, the Temple at most once in 5 rounds (since 12-25 a bag of the six and the featured one, never twice in a row: EXA-40) | EXA-15, EXA-40 |
 | Cards | Every card plays at its Level 10 form: no levels in a run; Train, Catalyst, Anneal, Tithe and the level-only artefacts are not offered; Merge gives +1/+1 (3 a card) | EXA-19 |
 | The day | Fixes the structure for every run that day: the twist (one of 10: 6 fields, 4 rule tweaks), the 4 leaders, the activity after each round, the boss and its goals. The run's seed draws what each pick shows | EXA-17 |
 | Leader rarity | Shown from your mastery (runs + 3 x medals; Common 0 ... Unique 40), kept in the save's meta per leader; the card plays the same | EXA-20 |
@@ -265,3 +265,34 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 - **E2:** a fight lasts about 8.6 rounds. At 18 s a round, a round takes 3.1 min with its stops (target 2.5), a won run 37 min (target 40). At 14 s a fight round (the midpoint of qa2's measure) a round takes about 2.5 min. EXPASYNC5L's timed e2e settles it.
 - **Bots at high records** have unearned wins: winners beat them 70-88% at rounds 10-12. The more real snapshots a round has, the harder a deep run gets.
 
+
+### 6e. LABDOD1-SIM: the activities' AI and balance per option (2026-12-25)
+Owner 12-25 03:12: "what is DoD for lab? ... Balance testing. AI". The Rules, AI and Balance cells of the six activities (`docs/overnight/plan-2026-12-25.md`); art and screens are LABDOD1-ART's.
+
+**The bots' policy** (`tools/rogue/policy.js`, EXA-46): every answer a run may give now (a card or pass, an artefact, a boon, each option on each card it may take, Walk on, Rest, a Shop buy, a Merge) is tried on a copy, and the best state value wins. The value reads the run as a match will: the army's Level 10 copies with every add-on (the page's `expeditionArmyDeck`), the bramble's Health above or below 50 (never under 14 + round), the per-match effects, the run-long ones and Shells. Its weights won head-to-head leagues (`labdod.js ai --a / --b`): a thin army of the best cards (D 11) over counting every card (55% of 149 matches), Attack + 0.45 Health over a product body (55% of 229), Health at 0.35 over 1.0 (57% of 218).
+
+| Days 700-704, casual, the same 120 seeds played by both | Mean wins | Reach 10 | Under 3 | Boss won | Army | Head to head |
+|---|---|---|---|---|---|---|
+| **Policy** | **3.85** | **21%** | 53% | 71% | 12.1 | **59%** of 352 |
+| The model's bot (`R.botAnswer`: random options, best-ranked card, cheapest buys) | 2.13 | 1% | 66% | 54% | 17.0 | 41% |
+
+**The measure** (`tools/rogue/labdod.js probe`): a policy league is played twice on the same seeds; the second time, at each round's activity, that state is copied, an activity is opened there, and each option it offers (on the policy's card) and Walk on (the Campfire: Rest) is fought against the next round's snapshots of the same league (10 foes, same seeds). An option's worth is its share won less Walk on's, in points of a match; "best" is how often it was the best of its visit. Shells and picks are not in a match (Distil's 40, Strip's 25, Vow).
+
+| Activity (visits) | Worth, points of a match (se) | Always / never right | Change |
+|---|---|---|---|
+| Laboratory (579) | Stabilise +5.5 (1.0), Splice +4.8 (2.4), Stimulant +4.5 (1.0), Clone +4.4 (1.5), Distil +1.8, Mutate +1.1, Transmute 0.0, Culture -0.4, Reagent -1.4 (0.9; Tier 1 -3.2) | none above 48% best; Reagent at 8 below Walk on (437 visits: -1.8, Tier 1 -4.0) | **Reagent 8 -> 4 Health** (EXA-42): 0.0 (31 visits) |
+| Forge (221 + 138 after) | Whetstone +12.6 (best 57%, taken 98%), Sharpen +6.9, Hone +6.1, Tech +5.1, Temper +4.1 (Mend 0.0), Plating +3.4, Reinforce +3.3, Enhance +0.1 (best 19%), Fletch -2.5 | Whetstone always; Enhance, Fletch, Mend never | **v 4: Whetstone once a run, Temper never Mend, no Fletch; every run: Enhance x2 (Shield 3, Armour 1)** (EXA-43). After: Enhance +7.3, Whetstone +10.0 (best 43%) |
+| Altar (348) | Devour +16.5 (best 65%), Grace +6.7, Offering +5.0, Drain +4.1, Anoint +2.6, Blessing +2.0, Essence +1.5, Vigil +0.5, Meltdown +0.5, Vow 0.0, Blood Price -0.9 | Devour near always | **Devour's half rounds down** in v 4 (EXA-44): +16.2 -> +14.0, best 62% -> 53% on the same 45 visits |
+| Campfire (348) | Cook against Rest (+10 one match): -2.2 at Cook 5 (67), -4.6 at Cook 3 (423); Kindle -7.0 | Rest never right from the 2nd match on | **Cook 5 -> 3** (EXA-44): a point of Health is worth about 0.6 points of a match (0.45 at Cook 5, 0.65 at Cook 3), so +3 for the 3-4 matches left is about Rest |
+| Temple (165 + 102 after) | Cold Welcome +25.8 (best 86%), Raptor Roost +12.8, Nettles +12.1, Mending +9.7, War Chest +8.3, Hardy +8.2, Supply +7.7, Bulwarks +5.9, Vanguard +5.0, Ambush +3.4, Sunlit +2.4, Moonlit +0.3, Sea Spray / Clear Skies / Still Air 0.0, High Water -0.5, Moat -0.8 | Cold Welcome always; the terrain fields and the Moat never | **No Cold Welcome in v 4 Temples** (Frost Charm and Eclipse Stone keep it); **Moat 10 -> 20%**, every run (EXA-45). After: Moat +5.3, no field the best more than 56% |
+| Shop (173) | a boon +2.4, an artefact +1.5, Trim -0.4, a card -0.5 | none | none |
+
+**The activity bag** (SPREAD1-EX, EXA-40): the activity after each round is the first one left in a shuffled bag of the six and the day's featured one that is not the one just met; an empty bag refills. Same seeds (days 740-744, 120 policy runs a world): reach 10 21% / 20%, mean wins 3.78 / 3.91, boss won 72% / 71% (bag / weights); 4.4 / 3.6 activities a run, a repeat in 0% / 27% of runs. Cards a map a round (EXA-41) read 18% and 3.81 alone, 17% and 3.57 with the bag: left out (the switch was removed after the measure).
+
+**Rules** (`tests/labdod1-2026-12-25.js`): every option and Shop buy does what its text says on the Level 10 copies, the bramble and the field; no level moves; Train, Catalyst, Anneal and Tithe never come. Found: **Devour halves the card's Level 1 stats**, not the Level 10 ones the player sees (EXRULES1: the Level 10 stats in the model, one line in the page's `expeditionCtx`, RV 4 and a retune; the test pins Level 1 today). **Compress** opens only after a Vow (a v 4 floor starts at 12). The terrain fields read 0 on the round maps (6, 13, 20), which have no mist or wind.
+
+**Runs after these changes** (policy world, same seeds, days 740-749, 240 runs each): 10 wins 19% -> 13%, mean wins 3.66 -> 3.44, boss won 63% -> 65%. Most of the drop is Cold Welcome: with it back (days 740-744) 23% and 4.23; Whetstone twice changed nothing (13%, 3.44). Summaries of every run: `docs/balance/rogue/labdod1-results-2026-12-25.txt`.
+
+**A lift measured, not adopted** (EXA-47): a heart back on every 3rd win gave 19% reach 10 and mean wins 3.60 (days 740-749), but it is a silent rule and touches the owner's open call EXA-CAMP.
+
+**Still open (EXBAL2):** E3 in the policy world (13%, band 20-30%) at CPU 2:2; with sensible picks the boss is won 67-72% (E3: 35-55%; EXPASYNC4's 45-52% was with random picks); the game's bot ghosts still pick at random (`R.botAnswer`): moving them to the policy needs a DOM-free Level 10 reader and makes the bot fill harder.

@@ -217,6 +217,11 @@ function walk(seed, day, pr, o){
   ok(rounds.length >= 12, 'both walks met activities (' + rounds.length + ' rounds)');
   rounds.forEach(r=>{ eq(a.seen.acts[r], b.seen.acts[r], 'round ' + r + ': the same activity for both runs'); eq(a.seen.acts[r], R.activityFor(406, +r), 'round ' + r + ': activityFor(day, r)'); });
   ok(a.seen.stops.length === 13 && a.seen.stops.map(s=> s[0]).join() === '1,2,3,4,5,6,7,8,9,10,11,12,13', 'one activity after every round (' + a.seen.stops.map(s=> s[0]) + ')');
+  // 2026-12-25 (LABDOD1-SIM, EXA-40): the bag (EX.RD.BAG): never the same twice in a row, all six by round 7; the weights below are checked with it off
+  for(let day = 0; day < 300; day++){ const s = Array.from({length: 20}, (_, k)=> R.activityFor(day, k + 1));
+    ok(s.every((k, i)=> !i || k !== s[i - 1]), 'day ' + day + ': never the same activity twice in a row (' + s.join(' ') + ')');
+    ok(Object.keys(EX.RD.ACTS).every(k=> s.slice(0, 7).includes(k)), 'day ' + day + ': all six by round 7'); }
+  const BAG = EX.RD.BAG; EX.RD.BAG = false;
   const count = {}, feat = {}; let differ = 0;
   for(let day = 0; day < 300; day++){ const f = R.dayOf(day).feature; feat[f] = (feat[f] || 0) + 1;
     for(let blk = 0; blk < 4; blk++){ let t = 0; for(let r = blk * 5 + 1; r <= blk * 5 + 5; r++){ const k = R.activityFor(day, r); count[k] = (count[k] || 0) + 1; if(k === 'temple') t++;
@@ -224,6 +229,7 @@ function walk(seed, day, pr, o){
     if([1, 2, 3, 4, 5, 6].map(r=> R.activityFor(day, r)).join() !== [1, 2, 3, 4, 5, 6].map(r=> R.activityFor(day + 300, r)).join()) differ++; }
   ok(differ >= 280, 'other days, other activities (' + differ + '/300)');
   ok(Object.keys(EX.RD.ACTS).every(k=> count[k] > 0 && feat[k] > 0) && count.shop > count.temple && count.camp > count.temple, 'all six kinds come, by weight (' + JSON.stringify(count) + ')');
+  EX.RD.BAG = BAG;
   let lv = 0, la = 0;
   for(let s = 0; s < 40; s++) walk('nolevel' + s, 410 + s, prng('nl' + s), {safe: true, endless: true, stopAt: r=> r.round === 12}); // the walker checks no level is kept, step by step
   for(let s = 0; s < 200; s++){ const run = startRun('lv' + s, 420 + (s % 30)); ['lab', 'forge', 'altar', 'camp'].forEach(k=> R.actOffers(ctx, run, k).forEach(o=>{ if(R.NO_LEVEL.includes(o.id)) lv++; }));

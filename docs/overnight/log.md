@@ -1,2 +1,41 @@
 # Overnight log (5 lines a wake-up)
 - 03:20 start: plan, queue; wave 1 launched (DOD1, EXPASYNC5L-2, CARDNAME1, FACTIONKIT1+GUESTDECK4); wake-ups every ~45 min to 09:00.
+- 03:35 CARDNAME1 done: 24 boards on the round-3 canvas (10 looks, today), guide docs/design/cardname1-2026-12-25.md, CARDNAME1-1 YET (default foot scroll); found the name-scroll squeeze bug -> CARDNAME1-FIX queued; LABDOD1-SIM launched.
+- 03:45 DOD1 done: matrix 153 done / 96 partial / 87 missing; 20 briefs; queue rebuilt in lanes; LABDOD1-ART and SPREAD1 launched (5 agents).
+- 03:55 LABDOD1-ART done: round 3 canvas full (512 files) -> new round-4 canvas (VydqpzucfEL3xrA58P6R9c) with the activity art page; LABDOD1-ART-1 YET; ARTFIX1 queued.
+- 04:00 SPREAD1 merged: chart + puzzle placement after MAPSK3; activity bag proposal sent to LABDOD1-SIM; SPREAD1-APP / -CUR / -PACK queued; ARTFIX1 launched.
+- 04:05 EXPASYNC5L-2 finished -> package review; ARTFIX1 launched; SPREAD1's activity-bag proposal handed to LABDOD1-SIM to measure. Running: LABDOD1-SIM, FACTIONKIT1+GUESTDECK4, ARTFIX1, review.
+- 04:10 ARTFIX1 finished; held on its branch (card art not rejected -> owner's 11-13 rule), ARTFIX1-1 YET.
+- 04:12 PUZZLE-CORE launched (puzzles' data + logic outside arena_app.js, so the puzzles move while lane A is busy).
+- 04:15 EXPASYNC5L-2 review: FIX FIRST (4 fixes + owner's 'only Start a run'); sent back to its agent.
+- 04:05 wake-up 1: 0 to merge (EXPASYNC5L-2 back with its agent for 4 fixes; ARTFIX1 held for the owner).
+- 04:05 running 4: EXPASYNC5L-2 fixes (lane A), LABDOD1-SIM + activity-bag measure (lane R), FACTIONKIT1+GUESTDECK4 (lane B), PUZZLE-CORE (C).
+- 04:05 DOD1 matrix already in docs/overnight/dod-matrix.md; queue ranked by it.
+- 04:05 next in lane A after EXPASYNC5L-2: CARDNAME1-FIX, then PUZZLE2 wiring on PUZZLE-CORE.
+- 04:05 batch-1023e: 14 packages waiting for the owner's release yes; nothing pushed to main.
+- 04:35 EXPASYNC5L-2 merged after review fixes (smoke 1 passed 6 cached; package tests 3 passed 4 cached); CARDNAME1-FIX launched in lane A.
+- 04:50 wake-up 2: nothing finished since 04:35 (EXPASYNC5L-2 merged then).
+- 04:50 critic launched: plays RPG + Expedition at 390 / 1366 light / dark, writes 10 ranked briefs to /home/claude/briefs/critic-0450.md.
+- 04:50 running: CARDNAME1-FIX (lane A), LABDOD1-SIM (R), FACTIONKIT1+GUESTDECK4 (B), PUZZLE-CORE (C), critic.
+- 04:50 DoD matrix refreshed: done 153 -> 160, missing 87 -> 85 (X15, P1).
+- 04:50 batch-1023e: 15 packages waiting for the owner's release yes.
+- 05:05 PUZZLE-CORE finished -> package review; LOAD3 queued (app script near its 9 M ceiling) before PUZZLE2's screens.
+- 05:15 PUZZLE-CORE review: FIX FIRST (Next round answers unpinned, Map 4 hand-computed); sent back. Save merge, content, rewards, texts OK; security: no findings.
+- 05:35 wake-up 3: nothing new to merge (PUZZLE-CORE fixing its review; CARDNAME1-FIX building; ARTFIX1 held).
+- 05:35 self-check launched: audits the night (log, merges, review fixes landed, DoD claims vs evidence, the owner's 03:12 points not covered) -> /home/claude/briefs/selfcheck-0535.md.
+- 05:35 running: CARDNAME1-FIX (A), LABDOD1-SIM (R; EXA-43 / EXA-44 so far), FACTIONKIT1+GUESTDECK4 (B; Maps 41-60 reference re-picked), PUZZLE-CORE fixes (C), critic, self-check. Load ~7 on 2 cores.
+- 05:35 DoD matrix unchanged since 04:50 (no merge since).
+- 05:35 batch-1023e: 15 packages waiting for the owner's release yes; nothing on main.
+- 05:50 CARDNAME1-FIX finished; my look at its shots: names clipped left / right (Irradiated Couatl, Cathedral Eagle) -> sent back with an overflow test.
+- 05:59 PUZZLE-CORE merged (a096dac7b; smoke 1 passed 6 cached; puzzle / perf1205d / sync3 3 passed 2 cached; perf1205d fresh). Self-check in: matrix corrected to 153 / 98 / 85 (04:50 over-claimed 7 cells); LANESPLIT replaces LOAD3 as lane A's next; SPREAD1-RULES + EXART1 launched; log times now from date.
+- 06:15 SPREAD1-RULES merged (spread1 / skspread1 / skspread2 / decisions 4 passed fresh); EXART1 boards updated on the round-4 canvas (95 images) + decisions merged; critic's 10 items queued (CRIT1-2 currency leak next in lane A); PUZZLE-CORE re-review SHIP (follow-ups queued as PZFOLLOW).
+- 06:17 QA: the tab-switch freeze has no player path; guard folded into CRIT1-2.
+- 06:19 LABDOD1-SIM finished -> package review. fieldkinds2 fails 2 checks on the batch head (not from tonight's unmerged work) -> FK2FIX launched to bisect.
+- 06:20 wake-up 4: nothing new merged since 06:15 (LABDOD1-SIM in review, CARDNAME1-FIX fixing, FK2FIX bisecting, CRITC1 + FACTIONKIT1 running).
+- 06:20 DoD matrix refreshed: done 153 -> 175 (puzzle rows R12-R16 rules / texts / tests / review; P1 rules / tests).
+- 06:20 SPREAD1 done + SPREAD1-RULES merged; LABDOD1: art done (LABDOD1-ART-1 YET), sim / AI / balance in review; feel waits on EXFEEL1 (lane E after LANESPLIT).
+- 06:20 critic 2 launched with a different focus (RPG depth, feel, card-name style), skipping critic-0450's items.
+- 06:20 batch-1023e: waiting for the owner's release yes; main untouched.
+- 06:25 LABDOD1-SIM review: FIX FIRST (silent heart rule dropped -> EXBAL2; wrong 'v2 unchanged' claim; numbers not in the results file); sent back.
+- 06:37 FK2FIX merged (fieldkinds / perf1205d / decisions 3 passed 1 cached; smoke 1 passed 6 cached). CRITC1 and FACTIONKIT1+GUESTDECK4 finished -> both in package review. New yardstick (honest decks): Maps 0-40 228/243/9 (7300), 222/236/10 (9100) of 304.
+- 06:54 LABDOD1-SIM merged (9 passed fresh). gd4kit review FIX FIRST (2 test pins + 2 texts) and CRITC1 review FIX FIRST (2 tests + wording) sent back.

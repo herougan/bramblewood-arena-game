@@ -22,12 +22,17 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1},
+  // 2026-12-25 (LABDOD1-SIM, measured by tools/rogue/labdod.js): reagent 8 -> 4 (EXA-42) and cook 5 -> 3 (EXA-44), for every run; whet: the Whetstones a v 4
+  // run may take (EXA-43).
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
   // Merge: a copy onto its twin, +1/+1, at most MERGE_MAX times a card.
-  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10},
+  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
+    // 2026-12-25 (LABDOD1-SIM, SPREAD1-EX; EXA-40): BAG deals the activity after each round from a bag of the six and the day's featured one, never the
+    // same twice in a row (bagFor); false: ACTS' weights with the featured one FEATURE times.
+    BAG:true},
   // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
@@ -119,6 +124,9 @@ const RELICS = ART_ROWS.map(a=> a[0]); // every artefact id, the Ledger's list (
 // EXPASYNC2B (owner 12-24 16:17: every Expedition card is its Level 10 form): a v 4 run is never offered what only raises levels.
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
+// 2026-12-25 (LABDOD1-SIM): never offered in a v 4 run either: Cold Welcome (EXA-45; it stays on the Frost Charm and the Eclipse Stone, and a run that laid
+// it keeps it) and Fletch (EXA-43).
+const V4_OUT = ['coldWelcome', 'fletch'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -129,14 +137,15 @@ const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night'}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
   hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards'}},
-  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:10}},
+  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:20}}, // 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
   vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
 const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
-const ENHANCE = {armor:1, thorns:1, poison:1, bleed:1, regen:1, shield:2};
+const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // 2026-12-25 (LABDOD1-SIM, EXA-43): was thorns, poison, bleed, regen 1, shield 2 (every run)
 const BR_UP = {hp:6, sh:4, arm:1, mend:2}; // Temper: one Bramble stat at random
+const WHET = '{"army":{"f":"cheap","atk":1}}'; // the Whetstone's gift in run.fx (LABDOD1-SIM: counted for EX.ACT.whet)
 // Boons (BOON1): run-only patches on a card id (all its copies). Hardened adds on top of what the card has. Awakening comes in stage 6.
 const BOONS = {hearty:{atk:2, hp:2}, armor:{key:'armor', v:2}, thorns:{key:'thorns', v:2}, flying:{key:'flying', v:true}, poison:{key:'poison', v:1}};
 // Events, two choices each: placeholders for every outcome kind the model runs; stage 6 writes the 8-10 with their speakers.
@@ -309,7 +318,8 @@ const OPT = {
     go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
   stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
   // Forge: 3 of these
-  temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1), r)}),
+  // 2026-12-25 (LABDOD1-SIM, EXA-43): a v 4 run's Health is full but after a cost, so Temper never rolls Mend there
+  temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> (k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1) && (k !== 'mend' || run.v !== ROUND_V)), r)}),
     go:(ctx, run, o)=>{ if(!BR_UP[o.s]) return false; if(o.s === 'hp'){ run.maxHp += BR_UP.hp; run.hp += BR_UP.hp; } else { const br = run.br = brOf(run); br[o.s] += BR_UP[o.s]; } return true; }},
   hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:statUp(0, 3)}, sharpen:{need:1, go:statUp(2, 0)},
   tech:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), can:(ctx, run, o, id)=> !(run.patches[id] || {}).tech, go:(ctx, run, o, [id])=>{ patchOf(run, id).tech = o.t; return true; }},
@@ -321,7 +331,7 @@ const OPT = {
   anneal:{need:1, go:(ctx, run, o, [id])=>{ run.levels[id]++; return true; }},
   plating:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.plating; run.hp += EX.ACT.plating; return true; }},
   fletch:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'reach'), go:(ctx, run, o, [id])=> gives('reach', true)(run, id)},
-  whet:{need:0, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([{army:{f:'cheap', atk:1}}]); return true; }},
+  whet:{need:0, ok:(ctx, run)=> run.v !== ROUND_V || (run.fx || []).filter(f=> JSON.stringify(f) === WHET).length < EX.ACT.whet, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([JSON.parse(WHET)]); return true; }},
   // Altar: 2 of these, from different ways (Bestow, Sacrifice, Consume)
   blessing:{c:'bestow', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art), go:(ctx, run, o)=> gainArt(ctx, run, o.art)},
   anoint:{c:'bestow', need:1, go:(ctx, run, o, [id])=> gives('shield', 3)(run, id)},
@@ -336,7 +346,7 @@ const OPT = {
   vow:{c:'sacrifice', need:0, ok:(ctx, run)=> armySize(run) > run.floor, go:(ctx, run)=>{ run.floor++; run.fx = (run.fx || []).concat([{picks:1}]); return true; }},
   devour:{c:'consume', need:2, ok:(ctx, run)=> above(run) && cardsOf(run).length >= 2,
     go:(ctx, run, o, [a, b])=>{ const d = ctx.defs[a] || {}; if(a === b || !removeCard(run, a) || !own(run.army, b)) return false;
-      return statUp(Math.ceil((Number(d.attack) || 0) / 2), Math.ceil((Number(d.health) || 0) / 2))(ctx, run, o, [b]); }},
+      const half = v=> (run.v === ROUND_V ? Math.floor : Math.ceil)((Number(v) || 0) / 2); /* 2026-12-25 (LABDOD1-SIM, EXA-44): a v 4 run rounds down */ return statUp(half(d.attack), half(d.health))(ctx, run, o, [b]); }},
   drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain, go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
   essence:{c:'consume', need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.maxHp += EX.ACT.essence; run.hp += EX.ACT.essence; return true; }},
   meltdown:{c:'consume', need:0, roll:(ctx, run, r)=>{ const held = run.relics.filter(id=> ARTS[id] && ARTS[id].t < 5).sort(); if(!held.length) return {lose: null, art: null};
@@ -356,7 +366,7 @@ const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OP
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
-  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V || !NO_LEVEL.includes(id));
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V || (!NO_LEVEL.includes(id) && !V4_OUT.includes(id)));
   if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
   const cand = shuffle(pool, r).map(make).filter(o=> optOk(ctx, run, o));
@@ -502,13 +512,22 @@ function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(T
 function bossFor(ctx, day){ const out = [];
   for(let n = EX.BOSS.MAPS[0]; n <= EX.BOSS.MAPS[1]; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
-// The activity after round r: a function of (day, r) alone, by weight, the Temple at most once in a block of ACT rounds.
+// The activity after round r: a function of (day, r) alone. The bag (EX.RD.BAG, EXA-40), else by weight with the Temple at most once in a block of ACT rounds.
 function activityFor(day, r){
+  if(EX.RD.BAG) return bagFor(day, r);
   const W = Object.assign({}, EX.RD.ACTS); W[dayOf(day).feature] *= EX.RD.FEATURE; let temple = false, out = null;
   for(let k = (Math.ceil(r / EX.RD.ACT) - 1) * EX.RD.ACT + 1; k <= r; k++){ const w = Object.assign({}, W); if(temple) delete w.temple;
     out = pickW(w, rngFor('expedition-day', day, 'act', k)); temple = temple || out === 'temple'; }
   return out;
 }
+// LABDOD1-SIM (2026-12-25, SPREAD1-EX): the bag. Each round takes the first activity left in the bag that is not the last one dealt; an empty bag (or one
+// holding only that) takes a fresh shuffle of the six and the featured one. A function of (day, r) alone, as the weights were.
+function bagFor(day, r){
+  const kinds = Object.keys(EX.RD.ACTS).concat([dayOf(day).feature]); let left = [], prev = null, refills = 0;
+  for(let k = 1; k <= r; k++){ let i = left.findIndex(x=> x !== prev);
+    if(i < 0){ left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'bag', refills++))); i = left.findIndex(x=> x !== prev); }
+    prev = left.splice(i, 1)[0]; }
+  return prev; }
 // A starter's base: its Commons, one copy each, then second copies in its list's order, up to BASE.
 function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Object.keys(deck).filter(id=> ctx.defs[id] && (ctx.defs[id].rarity || 'common') === 'common'), out = {};
   for(let c = 1, n = 0; n < EX.START.BASE && ids.some(id=> deck[id] >= c); c++) ids.forEach(id=>{ if(n < EX.START.BASE && deck[id] >= c){ out[id] = c; n++; } });
@@ -607,7 +626,7 @@ function replay(ctx, seed, day, log, unlocked){
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 2, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health
+const RV = 3, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
   const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
@@ -856,4 +875,5 @@ const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGET
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
+Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

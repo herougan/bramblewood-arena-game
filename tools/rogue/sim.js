@@ -163,15 +163,17 @@ function cmdSum(files){ const rows = files.flatMap(f=> fs.readFileSync(f, 'utf8'
 // 10th win). Returns the runs and who met whom.
 function league(cx, day, n, fight, opts){
   const runs = [], rows = [], meets = [], ranked = !(opts && opts.ranked === false);
+  // 2026-12-25 (LABDOD1-SIM): opts.answer(cx, run, i) answers run i's picks (tools/rogue/policy.js), else the model's bot (R.botAnswer)
+  const ans = (run, i)=> opts && opts.answer ? opts.answer(cx, run, i) : R.botAnswer(cx, run);
   // 2026-12-24 (EXPLEAD1): opts.lead(i) gives run i that leader (as if only it were unlocked), for even leader counts
-  for(let i = 0; i < n; i++){ const run = R.newRun('league|' + day + '|' + i, null, 0, R.ROUND_V, day, {ranked, unlocked: opts && opts.lead ? {leaders: [opts.lead(i)]} : undefined}); while(run.pending && run.pending.k !== 'fight' && R.botAnswer(cx, run)); runs.push(run); }
-  const walk = run=>{ for(let g = 0; g < 500 && !run.over && run.pending && run.pending.k !== 'fight'; g++) if(run.pending.k === 'end' ? !R.choose(cx, run, {pick: 'rest'}, 0) : !R.botAnswer(cx, run)) break; };
+  for(let i = 0; i < n; i++){ const run = R.newRun('league|' + day + '|' + i, null, 0, R.ROUND_V, day, {ranked, unlocked: opts && opts.lead ? {leaders: [opts.lead(i)]} : undefined}); while(run.pending && run.pending.k !== 'fight' && ans(run, i)); runs.push(run); }
+  const walk = (run, i)=>{ for(let g = 0; g < 500 && !run.over && run.pending && run.pending.k !== 'fight'; g++) if(run.pending.k === 'end' ? !R.choose(cx, run, {pick: 'rest'}, 0) : !ans(run, i)) break; };
   for(let round = 1; round <= R.EX.RD.STOP && runs.some(r=> !r.over); round++){
     runs.forEach((run, i)=>{ if(!run.over && run.round === round){ const s = R.snapshotOf(run); if(s) rows.push({owner: 'p' + i, at: round, snap: s}); } });
     runs.forEach((run, i)=>{ if(run.over || run.round !== round || !run.pending || run.pending.kind !== 'fight') return;
       const x = R.pickFoe(run, R.poolFor(cx, run, rows, 'p' + i)); R.setFoe(run, x); meets.push({round, me: 'p' + i, foe: x ? x.owner : null, bot: !!(x && x.bot)});
-      let out = fight(run, x); if(!R.fightDone(cx, run, out.res, 0, 0, out.facts)) return; walk(run);
-      if(run.pending && run.pending.kind === 'boss'){ out = fight(run, {boss: run.pending.foe}); R.fightDone(cx, run, out.res, 0, 0, out.facts); walk(run); } });
+      let out = fight(run, x); if(!R.fightDone(cx, run, out.res, 0, 0, out.facts)) return; walk(run, i);
+      if(run.pending && run.pending.kind === 'boss'){ out = fight(run, {boss: run.pending.foe}); R.fightDone(cx, run, out.res, 0, 0, out.facts); walk(run, i); } });
   }
   return {runs, meets};
 }
