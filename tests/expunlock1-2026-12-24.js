@@ -29,7 +29,7 @@ const rank = r=> B.rankOf(r);
 // a finished-run record with defaults (the fields recordOf writes)
 let nid = 0;
 const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: nid, leader: 'wandering-traveller', twist: 'sunlit', over: 'fell', finished: 1, cleared: 0,
-  wins: 0, losses: 3, draws: 0, hearts: 0, bossWon: 0, goals: 0, missions: 0, artefacts: 0, merges: 0, mergeMax: 0, army: 12, commons: 0, streak: 0, opening: 0, score: 0}, o);
+  wins: 0, losses: 3, draws: 0, hearts: 0, bossWon: 0, goals: 0, missions: 0, artefacts: 0, merges: 0, mergeMax: 0, army: 12, commons: 0, streak: 0, opening: 0}, o);
 
 // ---- the data
 {
@@ -132,15 +132,23 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
   eq(r.commons, ['water-vole', 'muskrat-reedgatherer', 'beaver-builder'].every(id=> rank(defs[id].rarity) <= 1) ? 1 : 0, 'commons-only read from the cards');
   ok(P.recordOf(Object.assign(clone(run), {over: null}), defs) === null, 'a run still going has no record');
   ok(P.recordOf({id: 'v2', over: 'fell', hp: 0}, defs) === null, 'a map run (no hearts) has no record');
-  // Fresh Tracks: the day's first run, however it ended (the model's firstPlayOfDay wins when given)
+  // Fresh Tracks: the day's first finished run; a left run never spends it (EXU-1 b)
   const p = P.newProgress(), d1 = dayOf(2027, 1, 10);
-  const a1 = P.apply(p, rec({finished: 0, over: 'left', wins: 1}), {day: d1}); ok(a1.fresh && a1.run.total === 100, 'a left first run: its wins doubled, no finish');
-  const a2 = P.apply(p, rec({wins: 2}), {day: d1}); ok(!a2.fresh && a2.run.total === 200, 'the second run of the day is not doubled');
-  const a3 = P.apply(p, rec({wins: 2}), {day: d1 + 1}); ok(a3.fresh && a3.run.total === 400, 'the next day doubles again');
-  const a4 = P.apply(p, rec({wins: 2}), {day: d1 + 1, first: true}); ok(a4.fresh, 'the model\'s firstPlayOfDay decides when given');
-  const a5 = P.apply(p, rec({wins: 2}), {day: d1 + 2, first: false}); ok(!a5.fresh, 'a false firstPlayOfDay is not doubled');
-  ok(P.apply(p, rec({wins: 2}), {day: d1 + 2}).fresh === false, 'a day passed by a false flag is still that day\'s');
-  eq(p.n.fresh, 3, 'three Fresh Tracks counted');
+  const a1 = P.apply(p, rec({finished: 0, over: 'left', wins: 1}), {day: d1}); ok(!a1.fresh && a1.run.total === 50, 'a left run: no Fresh Tracks, its wins only');
+  const a2 = P.apply(p, rec({wins: 2}), {day: d1}); ok(a2.fresh && a2.run.total === 400, 'the first finished run of the day doubles');
+  const a3 = P.apply(p, rec({wins: 2}), {day: d1}); ok(!a3.fresh && a3.run.total === 200, 'the second does not');
+  const a4 = P.apply(p, rec({wins: 2}), {day: d1 + 1}); ok(a4.fresh, 'the next day doubles again');
+  eq(p.n.fresh, 2, 'two Fresh Tracks days counted');
+  // a leader id is a key: prototype names never reach Object.prototype or the Object constructor
+  const pp = P.newProgress();
+  ['__proto__', 'constructor', 'prototype', 'hasOwnProperty', 'toString'].forEach((L, i)=> P.apply(pp, rec({leader: L, wins: 3, over: 'cleared', cleared: 1, day: d1 + i}), {day: d1 + i}));
+  ok(({}).runs === undefined && ({}).clears === undefined && Object.runs === undefined && Object.prototype.best === undefined, 'no prototype touched by a leader id');
+  ok(!Object.prototype.hasOwnProperty.call(pp.leaders, '__proto__') && Object.getPrototypeOf(pp.leaders) === Object.prototype, '__proto__ is refused as a leader');
+  eq(pp.leaders.constructor, {runs: 1, clears: 1, best: 3}, '"constructor" is an own plain entry');
+  eq(P.parse(JSON.stringify(pp)).leaders, pp.leaders, 'the leaders survive a save round-trip');
+  const zz = P.normProgress(JSON.parse('{"leaders": {"__proto__": {"runs": 5}, "constructor": {"runs": 2}}}'));
+  ok(({}).runs === undefined && zz.leaders.constructor.runs === 2 && Object.getPrototypeOf(zz.leaders) === Object.prototype, 'a cloud save with prototype names is cleaned');
+  const mm = P.parse(P.mergeProgress(JSON.stringify(pp), JSON.stringify(P.newProgress()))); eq(mm.leaders.constructor.runs, 1, 'the merge keeps a "constructor" entry and touches no prototype');
   // counted once
   const q = P.newProgress(), once = rec({wins: 4}), s1 = P.apply(q, once, {day: d1}), snap = clone(q);
   ok(s1 && P.apply(q, once, {day: d1}) === null, 'a run is counted once'); eq(q, snap, 'counting it again changes nothing');

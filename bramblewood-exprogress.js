@@ -10,7 +10,7 @@ const D = typeof __EXPROGRESS__ !== 'undefined' ? __EXPROGRESS__ // eslint-disab
 
 const KEY = 'bramblewood_exprogress_v1', DONE_KEEP = 60;
 const N_KEYS = ['runs', 'finished', 'left', 'wins', 'clears', 'goals', 'missions', 'fresh', 'bestWins'];
-const REC_NUM = ['day', 'at', 'finished', 'cleared', 'wins', 'losses', 'draws', 'hearts', 'bossWon', 'goals', 'missions', 'artefacts', 'merges', 'mergeMax', 'army', 'commons', 'streak', 'opening', 'score', 'fresh', 'xp'];
+const REC_NUM = ['day', 'at', 'finished', 'cleared', 'wins', 'losses', 'draws', 'hearts', 'bossWon', 'goals', 'missions', 'artefacts', 'merges', 'mergeMax', 'army', 'commons', 'streak', 'opening', 'fresh', 'xp'];
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 const own = (o, k)=> isObj(o) && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const num = x=> Math.max(0, Math.floor(Number(x) || 0));
@@ -26,7 +26,7 @@ function levelOf(xp){ xp = num(xp); let L = 1, at = 0;
 const LEVEL_ITEM = {}; D.items.forEach(it=>{ if(it.source.from === 'level') LEVEL_ITEM[it.source.level] = it.id; });
 
 // ---- a run record: what a finished round-track run (EXPASYNC2B, v 4: hearts) keeps for XP, achievements, the tree and the history.
-// opts: {score, bossAfter, bossCounts}; by default the boss's place and rule come from BramblewoodRogue.EX.BOSS (the boss is the fight after round
+// opts: {bossAfter, bossCounts}; by default the boss's place and rule come from BramblewoodRogue.EX.BOSS (the boss is the fight after round
 // bossAfter; when it is no match its log entry is left out of the streaks).
 function recordOf(run, defs, opts){
   if(!isObj(run) || !run.over || !Number.isFinite(run.hearts)) return null;
@@ -43,9 +43,9 @@ function recordOf(run, defs, opts){
     bossWon: isObj(run.boss) && run.boss.won ? 1 : 0, goals: isObj(run.boss) && Array.isArray(run.boss.met) ? run.boss.met.length : 0, missions: num(run.mdone),
     artefacts: Array.isArray(run.relics) ? run.relics.length : 0, merges: merged.reduce((a, b)=> a + b, 0), mergeMax: Math.max(0, ...merged),
     army: ids.reduce((a, id)=> a + num(army[id]), 0), commons: defs && ids.length && ids.every(id=> defs[id] && Bud().rankOf(defs[id].rarity) <= 1) ? 1 : 0, // Commons (and Starters) only
-    streak: best, opening, score: num(opts.score)};
+    streak: best, opening};
 }
-// A run's XP: finishing, each match win, each boss goal, each mission, the clear; Fresh Tracks (the day's first run) multiplies it.
+// A run's XP: finishing, each match win, each boss goal, each mission, the clear; Fresh Tracks (the day's first finished run) multiplies it.
 function runXp(rec){ const X = D.xp, parts = {finish: rec.finished ? X.finish : 0, wins: num(rec.wins) * X.win, goals: num(rec.goals) * X.goal, missions: num(rec.missions) * X.mission, clear: rec.cleared ? X.clear : 0};
   const base = Object.keys(parts).reduce((a, k)=> a + parts[k], 0), mult = rec.fresh ? X.freshMult : 1; return {parts, base, mult, total: base * mult}; }
 
@@ -109,33 +109,34 @@ function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && 
 
 // ---- the save (KEY): counters, XP, the day Fresh Tracks was last used, per-leader record, twists finished, achievements, history, the month
 function newProgress(){ const n = {}; N_KEYS.forEach(k=> n[k] = 0); return {v: 1, xp: 0, n, freshDay: -1, leaders: {}, twists: [], ach: {}, hist: [], done: [], month: null, treeItems: []}; }
-function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, leader: str(r.leader), twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
+const ID = /^[a-z0-9-]{1,60}$/; // a leader id: the key of p.leaders, so never a prototype name with underscores
+function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, leader: ID.test(r.leader) ? r.leader : null, twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
 function normProgress(o){
   const z = newProgress(); if(!isObj(o)) return z;
   z.xp = num(o.xp); N_KEYS.forEach(k=> z.n[k] = num(o.n && o.n[k])); z.freshDay = Number.isFinite(o.freshDay) ? Math.max(-1, Math.floor(o.freshDay)) : -1;
-  Object.keys(isObj(o.leaders) ? o.leaders : {}).forEach(id=>{ const e = o.leaders[id]; if(/^[a-z0-9-]{1,60}$/.test(id) && isObj(e)) z.leaders[id] = {runs: num(e.runs), clears: num(e.clears), best: num(e.best)}; });
+  Object.keys(isObj(o.leaders) ? o.leaders : {}).forEach(id=>{ const e = o.leaders[id]; if(ID.test(id) && isObj(e)) z.leaders[id] = {runs: num(e.runs), clears: num(e.clears), best: num(e.best)}; });
   z.twists = uniq(strs(o.twists, 50)); z.treeItems = uniq(strs(o.treeItems, 400)); z.done = strs(o.done, DONE_KEEP);
   Object.keys(isObj(o.ach) ? o.ach : {}).forEach(id=>{ if(D.achievements.some(a=> a.id === id)) z.ach[id] = num(o.ach[id]) || 1; });
   z.hist = (Array.isArray(o.hist) ? o.hist : []).map(cleanRec).filter(Boolean).slice(0, D.history.keep);
   const m = o.month; if(isObj(m) && /^\d{4}-\d{2}$/.test(m.key)){ const t = {}, d = {};
-    Object.keys(isObj(m.t) ? m.t : {}).forEach(k=>{ if(str(k, 40)) t[k] = num(m.t[k]); });
+    const known = tasksOf(m.key).map(x=> x.id); Object.keys(isObj(m.t) ? m.t : {}).forEach(k=>{ if(known.includes(k)) t[k] = num(m.t[k]); });
     ['leader', 'twist'].forEach(k=>{ if(isObj(m.d) && Array.isArray(m.d[k])) d[k] = uniq(strs(m.d[k], 50)); });
     z.month = {key: m.key, marks: num(m.marks), t, d, nodes: uniq(strs(m.nodes, 40)).filter(id=> nodeIds(m.key).includes(id))}; }
   return z;
 }
 function parse(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} return normProgress(o); }
 // A finished run, counted once (its id): counters, Fresh Tracks, XP, the tree, achievements, the Level, unlocks, the history.
-// ctx: {day: the finishing day (dungeonDayIndex; default the record's), first: the model's firstPlayOfDay (finishRun's record; else the day decides),
-// mastery: {leader: rarity} (BramblewoodRogue.mastery), ledger: {relics, boons}}. Fresh Tracks: the day's first run ended, however it ended.
+// ctx: {day: the finishing day (dungeonDayIndex; default the record's), mastery: {leader: rarity} (BramblewoodRogue.mastery), ledger: {relics, boons}}.
+// Fresh Tracks: the day's first finished run (EXU-1 b: a left run never spends it, so the model's firstPlayOfDay, which counts any end, is not used).
 // Returns what the end screen shows: {xp, run (its parts), fresh, levelFrom, levelTo, items, ach, leaders, bundles, nodes}, or null when already counted.
 function apply(p, rec, ctx){
   ctx = ctx || {}; rec = cleanRec(rec); if(!rec || p.done.includes(rec.id)) return null;
   const day = Number.isFinite(ctx.day) ? Math.floor(ctx.day) : rec.day, L0 = levelOf(p.xp).level, before = {leaders: leadersOpen(p), bundles: bundlesOpen(p)};
-  rec.fresh = (typeof ctx.first === 'boolean' ? ctx.first : day > p.freshDay) ? 1 : 0; p.freshDay = Math.max(p.freshDay, day);
+  rec.fresh = rec.finished && day > p.freshDay ? 1 : 0; if(rec.fresh) p.freshDay = day;
   const n = p.n, run = runXp(rec), out = {xp: run.total, run, fresh: !!rec.fresh, levelFrom: L0, items: [], ach: [], leaders: [], bundles: [], nodes: []};
   n.runs++; n.finished += rec.finished; n.left += rec.finished ? 0 : 1; n.wins += rec.wins; n.clears += rec.cleared; n.goals += rec.goals; n.missions += rec.missions; n.fresh += rec.fresh;
   n.bestWins = Math.max(n.bestWins, rec.wins);
-  if(rec.leader){ const L = p.leaders[rec.leader] = p.leaders[rec.leader] || {runs: 0, clears: 0, best: 0}; L.runs += rec.finished; L.clears += rec.cleared; L.best = Math.max(L.best, rec.wins); }
+  if(rec.leader){ const L = own(p.leaders, rec.leader) ? p.leaders[rec.leader] : (p.leaders[rec.leader] = {runs: 0, clears: 0, best: 0}); L.runs += rec.finished; L.clears += rec.cleared; L.best = Math.max(L.best, rec.wins); }
   if(rec.finished && rec.twist && !p.twists.includes(rec.twist)) p.twists.push(rec.twist);
   const t = treeAfter(p, rec, day); out.xp += t.xp; out.nodes = t.nodes; out.items.push(...t.items);
   D.achievements.forEach(a=>{ if(own(p.ach, a.id) || !meets(a.rule, p, rec, ctx)) return; p.ach[a.id] = rec.at || 1; out.ach.push(a.id); out.xp += D.xp.medal[a.tier]; if(a.item) out.items.push(a.item); });
@@ -160,7 +161,7 @@ function catchUp(p, meta){ const m = isObj(meta) && isObj(meta.n) ? meta.n : {};
 function mergeProgress(a, b){
   const A = parse(a), B = parse(b), z = newProgress(), u = (x, y)=> uniq(x.concat(y));
   z.xp = Math.max(A.xp, B.xp); N_KEYS.forEach(k=> z.n[k] = Math.max(A.n[k], B.n[k])); z.freshDay = Math.max(A.freshDay, B.freshDay);
-  u(Object.keys(A.leaders), Object.keys(B.leaders)).forEach(id=>{ const x = A.leaders[id] || {}, y = B.leaders[id] || {}; z.leaders[id] = {runs: Math.max(num(x.runs), num(y.runs)), clears: Math.max(num(x.clears), num(y.clears)), best: Math.max(num(x.best), num(y.best))}; });
+  u(Object.keys(A.leaders), Object.keys(B.leaders)).forEach(id=>{ const x = own(A.leaders, id) ? A.leaders[id] : {}, y = own(B.leaders, id) ? B.leaders[id] : {}; z.leaders[id] = {runs: Math.max(num(x.runs), num(y.runs)), clears: Math.max(num(x.clears), num(y.clears)), best: Math.max(num(x.best), num(y.best))}; });
   z.twists = u(A.twists, B.twists); z.treeItems = u(A.treeItems, B.treeItems); z.done = u(A.done, B.done).slice(0, DONE_KEEP);
   u(Object.keys(A.ach), Object.keys(B.ach)).forEach(id=> z.ach[id] = Math.min(A.ach[id] || Infinity, B.ach[id] || Infinity));
   const seen = new Set(); z.hist = A.hist.concat(B.hist).sort((x, y)=> y.at - x.at).filter(r=> !seen.has(r.id) && seen.add(r.id)).slice(0, D.history.keep);

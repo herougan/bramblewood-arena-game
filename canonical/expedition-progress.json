@@ -16,7 +16,7 @@
  },
  "fresh": {
   "name": "Fresh Tracks",
-  "line": "Your first run of the day earns double XP."
+  "line": "Your first finished run of the day earns double XP."
  },
  "curve": {
   "max": 100,
