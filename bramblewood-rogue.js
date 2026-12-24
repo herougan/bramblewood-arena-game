@@ -130,7 +130,8 @@ const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 // LABDOD1-SIM (2026-12-25, EXA-45): never offered in a v 4 run either: the Temple's Cold Welcome (every enemy unit +1 Wait in every match) read +25.8 points
 // of a match and the best of its visit 86%; it stays on the Frost Charm (Tier 3) and the Eclipse Stone (Tier 4), and a run that laid it keeps it.
-const V4_OUT = ['coldWelcome'];
+// The Forge's Fletch (Reach) read -2.8 points of a match (104 visits), worse than Walk on (EXA-43): Reach turns a unit's hits to flyers on these roads.
+const V4_OUT = ['coldWelcome', 'fletch'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
