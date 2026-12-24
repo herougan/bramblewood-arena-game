@@ -6725,5 +6725,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "매복이 다른 줄을 지켜요: 빈칸 두 곳이 다음 카드를 응징해요.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "도화선이 다 타기 전에 처치하거나, 유닛을 떨어뜨리거나, 보호막과 튼튼으로 버텨요.",
  "Embrittle or Rend first: Fragile neighbours take double.": "먼저 취약화나 찢기: 깨지기 쉬운 이웃은 2배로 받아요.",
- "True Sight sees through its disguise.": "진실의 눈은 변장을 꿰뚫어 봐요."
+ "True Sight sees through its disguise.": "진실의 눈은 변장을 꿰뚫어 봐요.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2라운드부터 매 라운드 중독된 무작위 적 {n}명에게서 독이 퍼져요: 각각 옆의 유닛에게 독 1을 옮겨요. 옮긴 쪽의 독은 그대로이고, 독 면역 유닛에게는 옮지 않아요."
 }

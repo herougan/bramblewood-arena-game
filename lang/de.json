@@ -6723,5 +6723,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "Hinterhalt bewacht eine andere Bahn: Zwei leere Felder bestrafen die nächste Karte.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Töte sie, bevor die Lunte abbrennt, halte Einheiten fern oder schütze mit Schild und Robust.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Zuerst Spröde machen oder Zerreißen: Zerbrechliche Nachbarn nehmen doppelt.",
- "True Sight sees through its disguise.": "Wahre Sicht durchschaut ihre Verkleidung."
+ "True Sight sees through its disguise.": "Wahre Sicht durchschaut ihre Verkleidung.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Ab Runde 2 breitet sich jede Runde Gift von {n} zufälligen vergifteten Gegner(n) aus: Jeder gibt 1 Gift an eine Einheit daneben weiter. Der Träger behält sein Gift; giftfeste Einheiten fangen es nie."
 }

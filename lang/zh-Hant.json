@@ -6724,5 +6724,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "伏擊守住另一路：兩個空位都能懲罰下一張卡。",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "在引信燒完前擊殺它，讓單位遠離它，或用護盾和堅固硬扛。",
  "Embrittle or Rend first: Fragile neighbours take double.": "先用致脆或撕裂：脆弱的鄰近單位受到雙倍傷害。",
- "True Sight sees through its disguise.": "真視能看穿它的偽裝。"
+ "True Sight sees through its disguise.": "真視能看穿它的偽裝。",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "從第2回合起，每回合中毒會從隨機{n}名中毒的敵人身上擴散：每名各將1層中毒傳給相鄰單位。傳播者保留自己的中毒；免疫中毒的單位不會被傳染。"
 }

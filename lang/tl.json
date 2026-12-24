@@ -6723,5 +6723,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "Binabantayan ng Ambush ang ibang linya: pinaparusahan ng dalawang bakanteng puwesto ang susunod na card.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Patayin ito bago maubos ang mitsa, ilayo ang mga yunit, o magtanggol gamit ang Kalasag at Matibay.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Unahin ang Embrittle o Rend: doble ang tatanggapin ng Marupok na katabi.",
- "True Sight sees through its disguise.": "Nakikita ng True Sight ang kabila ng balatkayo nito."
+ "True Sight sees through its disguise.": "Nakikita ng True Sight ang kabila ng balatkayo nito.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Mula round 2, bawat round, kumakalat ang Lason mula sa {n} random na nalasong kaaway: nagpapasa ang bawat isa ng 1 Lason sa katabing yunit. Nananatili sa tagapasa ang sariling Lason; hindi nahahawa ang yunit na hindi nalalason."
 }

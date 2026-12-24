@@ -6725,5 +6725,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "பதுங்கித் தாக்குதல் வேறொரு பாதையைக் கவனிக்கும்: இரண்டு காலி இடங்கள் அடுத்த அட்டையைத் தண்டிக்கும்.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "திரி தீரும் முன் கொல், அலகுகளை அருகில் வைக்காதே, அல்லது கேடயம், உறுதியுடன் தாங்கு.",
  "Embrittle or Rend first: Fragile neighbours take double.": "முதலில் உடையவைத்தல் அல்லது கிழித்தல்: உடையக்கூடிய அண்டை அலகுகள் இரட்டிப்பு பெறும்.",
- "True Sight sees through its disguise.": "உண்மைப் பார்வை இதன் மாறுவேடத்தை ஊடுருவிப் பார்க்கும்."
+ "True Sight sees through its disguise.": "உண்மைப் பார்வை இதன் மாறுவேடத்தை ஊடுருவிப் பார்க்கும்.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "சுற்று 2 முதல், ஒவ்வொரு சுற்றும், நஞ்சுள்ள {n} சீரற்ற எதிரி அலகுகளிலிருந்து நஞ்சு பரவும்: ஒவ்வொன்றும் அருகிலுள்ள அலகுக்கு 1 நஞ்சைக் கடத்தும். கடத்துபவர் தன் நஞ்சை வைத்திருக்கும்; நஞ்சு எதிர்ப்பு அலகுகளுக்குத் தொற்றாது."
 }

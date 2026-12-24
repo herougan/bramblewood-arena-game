@@ -5210,7 +5210,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sklong-greaterPoison": "Each hit that gets through turns all the target's Poison into Deadly Poison and adds {n} Deadly Poison. Deadly Poison deals 1 per stack each round and never wears off. Cure removes Poison first, then Deadly Poison. Structures and poison-proof units take none.",
   "ui.sklong-hemorrhage": "Each swing it lands on a Bleeding unit first doubles the Bleed it already has, then adds {n} Bleed. A target with no Bleed only gets the {n}. Ghosts don't bleed.",
   "ui.sklong-detonate": "Each hit or shot it lands makes the target's Poison tick {n} time{s} right away, before the hit: each tick deals what a round's Poison tick would and takes one stack off.",
-  "ui.sklong-proliferate": "From round 2, each round, {n} random Poisoned enemy unit{s} each pass 1 Poison to a unit beside them. A carrier keeps its own Poison; poison-proof units never catch it.",
+  "ui.sklong-proliferate": "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.",
   "ui.sklong-gash": "When you play it, the enemy facing it gets {n} Bleed. Bleed hurts a unit each time it attacks or uses a skill, and one wears off at each round's end.",
   "ui.sklong-frenzy": "While it has any status on it (Poison, Bleed, Stun, Frozen, Blind and the like), it attacks twice, and each of its hits adds 1 Bleed to the target.",
   "ui.sklong-rupture": "Its swings deal extra damage equal to the Bleed on itself.",

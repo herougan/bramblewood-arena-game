@@ -6724,5 +6724,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "待ち伏せが別の列を見張る：2つの空きマスが次のカードを罰する。",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "導火線が尽きる前に倒すか、ユニットを離すか、シールドと頑丈で耐える。",
  "Embrittle or Rend first: Fragile neighbours take double.": "先にもろくするか引き裂く：もろい隣接ユニットは2倍のダメージ。",
- "True Sight sees through its disguise.": "真実の目は変装を見破る。"
+ "True Sight sees through its disguise.": "真実の目は変装を見破る。",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2ラウンド目から毎ラウンド、毒を受けたランダムな敵{n}体から毒が広がる：それぞれ隣のユニットに毒を1移す。移した側の毒は減らず、毒無効のユニットには移らない。"
 }

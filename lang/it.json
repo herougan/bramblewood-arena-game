@@ -6724,5 +6724,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "Imboscata sorveglia un’altra corsia: due spazi vuoti puniscono la prossima carta.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Uccidila prima che finisca la miccia, tieni lontane le unità o proteggiti con Scudo e Robusto.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Prima Fragilizzare o Squarciare: i vicini Fragili subiscono il doppio.",
- "True Sight sees through its disguise.": "Vista Vera vede oltre il suo travestimento."
+ "True Sight sees through its disguise.": "Vista Vera vede oltre il suo travestimento.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Dal round 2, a ogni round, il Veleno si diffonde da {n} nemici Avvelenati a caso: ognuno passa 1 Veleno a un’unità accanto. Il portatore tiene il suo Veleno; gli immuni non lo prendono mai."
 }

@@ -6724,5 +6724,6 @@
  "Ambush watches another lane: two empty slots punish the next card.": "Penyergapan menjaga jalur lain: dua petak kosong menghukum kartu berikutnya.",
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Bunuh sebelum sumbunya habis, jauhkan unit darinya, atau bertahan dengan Perisai dan Kokoh.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Rapuhkan atau Robek dulu: tetangga yang Rapuh menerima ganda.",
- "True Sight sees through its disguise.": "Penglihatan Sejati menembus penyamarannya."
+ "True Sight sees through its disguise.": "Penglihatan Sejati menembus penyamarannya.",
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Mulai ronde 2, tiap ronde, Racun menyebar dari {n} unit musuh Teracuni acak: masing-masing menularkan 1 Racun ke unit di sampingnya. Pembawa tetap memegang Racunnya; unit kebal racun tak pernah tertular."
 }
