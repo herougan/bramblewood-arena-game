@@ -6682,11 +6682,11 @@
  "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.": "도착하면 목재 1을 한 번만 내고, 공격과 체력이 절반이고 대기 1인 복제를 옆에 최대 {n}번 만들어요. 목재가 없으면 없고, 빈칸이 모자라면 적어져요.",
  "A Daunt counter falls off each time the unit swings, shoots or deals damage with a skill, not at the round's end. Cleanse takes them off.": "위축 카운터는 유닛이 공격, 사격, 스킬 피해를 줄 때마다 하나씩 떨어지고, 라운드가 끝날 때는 떨어지지 않아요. 정화로 없앨 수 있어요.",
  "Daunted {n}: −{n} Attack and skill damage; one falls off each time it swings, shoots or deals skill damage": "위축 {n}: 공격과 스킬 피해 −{n}. 공격, 사격, 스킬 피해마다 하나씩 떨어져요",
- "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.": "낼 때 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.": "내면 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요.",
  "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.": "내면 무덤의 생물 {n}을(를) 화석으로 되살려요: 공격과 체력 절반, 스킬 없음, 대기 1. 화석은 카드를 남기지 않아요.",
  "When it arrives, your strongest Ready allies act again right away: up to {n}.": "도착하면 가장 강한 가능 상태의 아군이 바로 한 번 더 행동해요: 최대 {n}명.",
  "When it arrives, your Ready allies with the most Attack act again right away, up to {n} of them.": "도착하면 공격이 가장 높은 가능 상태의 아군이 바로 한 번 더 행동해요(최대 {n}명).",
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "공격할 때 던져요. 다음 라운드에 부메랑이 공격과 같은 속도로 줄을 따라 돌아와 같은 대상을 다시 쳐요(대상이 없으면 빗나가요). 던진 유닛이 받고, 그것이 그 라운드의 공격이에요. 가시덤불에 던지면 갈 때와 올 때 모두 맞혀요. 던진 유닛이 없으면 그 줄의 내 유닛(부메랑이 있으면 받아요)이나 내 가시덤불을 쳐요. 비행 유닛은 피하지 못해요.",
- "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "도착하면 목재 1을 내고 능력치 절반(대기 1)의 복제를 최대 {n}번 만들어요."
+ "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "도착하면 목재 1을 내고 능력치 절반(대기 1)의 복제를 최대 {n}번 만들어요.",
+ "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "낼 때 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요.",
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "내면 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요."
 }

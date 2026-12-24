@@ -121,7 +121,7 @@
 "위축 {n}: 공격과 스킬 피해 −{n}. 공격, 사격, 스킬 피해마다 하나씩 떨어져요"
 ],
 "ui.eng9-revive": [
-"When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.",
+"When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.",
 "Quand elle est jouée, elle ramène à côté d’elle {n} carte{s} de créature au hasard de votre cimetière, en vraies cartes.",
 "Beim Ausspielen holt sie {n} zufällige Kreaturenkarte(n) von deinem Friedhof als echte Karten neben sich zurück.",
 "Al jugarla, trae a su lado {n} carta(s) de criatura al azar de tu cementerio, como cartas reales.",
@@ -136,7 +136,7 @@
 "낼 때 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요."
 ],
 "ui.sklong-revive": [
-"When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.",
+"When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.",
 "Quand vous la jouez, elle ramène à côté d’elle {n} carte{s} de créature au hasard de votre cimetière, en vraies cartes.",
 "Wenn du sie ausspielst, holt sie {n} zufällige Kreaturenkarte(n) von deinem Friedhof als echte Karten neben sich zurück.",
 "Al jugarla, trae a su lado {n} carta(s) de criatura al azar de tu cementerio como cartas reales.",

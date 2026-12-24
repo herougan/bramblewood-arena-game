@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7a24f5bddd", "es": "assets/lang/es.js?v=b06d0f2bb9", "fr": "assets/lang/fr.js?v=415f1f1926", "id": "assets/lang/id.js?v=a9f5d5d3bd", "it": "assets/lang/it.js?v=da44d9c601", "ja": "assets/lang/ja.js?v=f952da6273", "ko": "assets/lang/ko.js?v=d2a35f1e27", "pt": "assets/lang/pt.js?v=ae5c70fb8e", "ta": "assets/lang/ta.js?v=ea490ed7ec", "tl": "assets/lang/tl.js?v=da1d61114a", "zh-Hans": "assets/lang/zh-Hans.js?v=95d79cc214", "zh-Hant": "assets/lang/zh-Hant.js?v=b6404a5217"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c1575096f7", "es": "assets/lang/es.js?v=701d952c41", "fr": "assets/lang/fr.js?v=a1749ba1ec", "id": "assets/lang/id.js?v=7b3ab3fd14", "it": "assets/lang/it.js?v=8b4526d649", "ja": "assets/lang/ja.js?v=4db5daff07", "ko": "assets/lang/ko.js?v=617824e314", "pt": "assets/lang/pt.js?v=0f085955a1", "ta": "assets/lang/ta.js?v=25c7dc3c1f", "tl": "assets/lang/tl.js?v=9f9d97874a", "zh-Hans": "assets/lang/zh-Hans.js?v=768d377c7e", "zh-Hant": "assets/lang/zh-Hant.js?v=55ea2d826d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30596,7 +30596,7 @@ const TEXT =  {
   "ui.eng9-undead-chip": "Undead: comes back once, as a token",
   "ui.eng9-undead-used": "Undead: used, it already came back once",
   "ui.eng9-revive-name": "Revive",
-  "ui.eng9-revive": "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.",
+  "ui.eng9-revive": "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.",
   "ui.eng9-act-revive-desc": "Bring back that many random creature cards from the owner's graveyard as real cards (full Health, their own Wait), beside this unit.",
   "ui.eng9-log-revive-grave": "🪦 {name} comes back from the graveyard.",
   "ui.eng9-poison-barbs-name": "Poison Barbs",
@@ -33212,7 +33212,7 @@ const TEXT =  {
   "ui.sklong-prayer": "It gains {n} Prayer token{s} at the start of each of your turns, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.",
   "ui.sklong-relic": "When it dies, it leaves a 1/1 Relic in its slot with its plain keywords (Flying, Guardian, Swimmer, Pierce, Reach, Evasive, Stealth, Nocturnal and the like), but none of its other skills, Prayer, tokens or buffs. A Relic never leaves a Relic.",
   "ui.sklong-ritual": "It can't act or be attacked until all three counts are met, counted from when it arrives: deaths on either side ({p}), cards you draw ({d}) and damage to the enemy bramble ({c}).",
-  "ui.sklong-revive": "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.",
+  "ui.sklong-revive": "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.",
   "ui.skcombo-inspiring": "Twin Strike, Cleave and archers: every hit of their move gets the bonus.",
   "ui.skweak-inspiring": "Kill the inspirer first; Armor and Thorns still count per hit.",
   "ui.skcombo-swarm": "Growth sprouts count for every Swarm; fill the board with one Type.",

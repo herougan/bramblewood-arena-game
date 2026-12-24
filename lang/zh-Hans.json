@@ -6681,11 +6681,11 @@
  "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.": "登场时只支付一次1木材，在旁边最多复制自身{n}次，复制体攻击和生命减半、等待1。没有木材就不复制；没有空位则复制得更少。",
  "A Daunt counter falls off each time the unit swings, shoots or deals damage with a skill, not at the round's end. Cleanse takes them off.": "单位每次挥击、射击或以技能造成伤害时掉落1个震慑标记，回合结束时不会掉落。净化可移除。",
  "Daunted {n}: −{n} Attack and skill damage; one falls off each time it swings, shoots or deals skill damage": "震慑{n}：攻击和技能伤害−{n}；每次挥击、射击或技能伤害掉落1个",
- "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.": "打出时，把墓地中随机{n}张生物卡带回它旁边，作为真正的卡牌。",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.": "打出时，把墓地中随机{n}张生物卡作为真正的卡牌带回它旁边。",
  "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.": "打出时，把墓地中{n}个生物作为化石带回：攻击和生命减半，没有技能，等待1。化石不会留下卡牌。",
  "When it arrives, your strongest Ready allies act again right away: up to {n}.": "登场时，你最强的可进行友军立刻再行动一次：最多{n}名。",
  "When it arrives, your Ready allies with the most Attack act again right away, up to {n} of them.": "登场时，你攻击最高的可进行友军立刻再行动一次，最多{n}名。",
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "它在攻击时投掷。下回合回旋镖以等于其攻击的速度沿该路飞回，再次击中同一目标（目标不在就落空）；投掷者接住它，这就是它本回合的攻击。投向荆棘时去程和回程都会击中。若投掷者已不在，会击中你在该路的单位（有回旋镖的单位会接住）或你的荆棘。飞行单位无法闪避它。",
- "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登场时支付1木材，最多复制自身{n}次，属性减半（等待1）。"
+ "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登场时支付1木材，最多复制自身{n}次，属性减半（等待1）。",
+ "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "打出时，把墓地中随机{n}张生物卡带回它旁边，作为真正的卡牌。",
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "打出时，把墓地中随机{n}张生物卡作为真正的卡牌带回它旁边。"
 }

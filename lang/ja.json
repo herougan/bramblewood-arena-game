@@ -6681,11 +6681,11 @@
  "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.": "登場すると木材1を1回だけ払い、攻撃と体力が半分で待機1の分身を隣に最大{n}体作る。木材がなければ作らず、空きマスが足りなければ少なくなる。",
  "A Daunt counter falls off each time the unit swings, shoots or deals damage with a skill, not at the round's end. Cleanse takes them off.": "威圧カウンターは、ユニットが攻撃・射撃・スキルでダメージを与えるたびに1個外れる。ラウンド終了では外れない。浄化で消える。",
  "Daunted {n}: −{n} Attack and skill damage; one falls off each time it swings, shoots or deals skill damage": "威圧{n}：攻撃とスキルダメージ−{n}。攻撃・射撃・スキルダメージのたびに1個外れる",
- "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.": "プレイ時、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.": "プレイすると、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。",
  "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.": "プレイすると、墓地のクリーチャー{n}体を化石として戻す：攻撃と体力が半分、スキルなし、待機1。化石はカードを残さない。",
  "When it arrives, your strongest Ready allies act again right away: up to {n}.": "登場すると、最も強い準備OKの味方がすぐにもう一度行動する：最大{n}体。",
  "When it arrives, your Ready allies with the most Attack act again right away, up to {n} of them.": "登場すると、攻撃が最も高い準備OKの味方がすぐにもう一度行動する（最大{n}体）。",
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "攻撃時に投げる。次のラウンド、ブーメランは攻撃力と同じスピードで列を戻り、同じ対象にもう一度当たる（いなければ外れる）。投げ手が受け止め、それがそのラウンドの攻撃になる。イバラへ投げると行きと帰りの両方で当たる。投げ手がいなければ、その列の味方ユニット（ブーメラン持ちは受け止める）かイバラに当たる。飛行ユニットは避けられない。",
- "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登場時に木材1を払い、能力値半分（待機1）の分身を最大{n}体作る。"
+ "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登場時に木材1を払い、能力値半分（待機1）の分身を最大{n}体作る。",
+ "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "プレイ時、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。",
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "プレイすると、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。"
 }
