@@ -215,7 +215,7 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 ### 6c. What the next packages need
 | Package | Change from section 4's plan |
 |---|---|
-| EXPASYNC3 | Built 12-24 (EXA-21): `snapshotOf`, `checkSnap` (log replay, key order free), `botSnap` seeded by (day, round, wins, slot), `poolFor` / `pickFoe` / `setFoe`, and `league()` for the async sim |
+| EXPASYNC3 | Built 12-24 (EXA-21): `snapshotOf`, `checkSnap` (log replay, key order free), `botSnap` seeded by (day, round, wins, slot), `poolFor` / `pickFoe` / `setFoe` (ranked: tier band and record; casual: the stage, newest likeliest), `league()` for the async sim; `newRun` takes `{unlocked, ranked}`; `finishRun` returns the run record for the rank and progress modules |
 | EXPASYNC4 | The fight: your 12 cards at Level 10, the leader beside them (summoned as a Leader), both brambles at `pending.hp` (+ `fightMods(run).hp` on your side), the boss from `pending.foe`; pass `'draw'` and `fightFacts` |
 | EXPASYNC5 | Screens: the leader pick (4 columns), the 3-of-6 pick, hearts, the missions panel, the boss with its goals, the activity of the round; no level or XP on Expedition cards; the leader's mastery rarity on its frame |
 | EXPASYNC8 | Endless on hearts (no stakes) |
