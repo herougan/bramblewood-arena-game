@@ -54,7 +54,8 @@ ok(/TX\('ui\.ref5-dealt'/.test(app) && /refPlay\.multi \? refPlay\.label/.test(a
 
 // ---- 3. the economy and the tools
 { const R5 = require(path.join(ROOT, 'tools/opt/ref5_prog.js'));
-  const a = R5.walk(2, 6, ()=> null), b = R5.walk(2, 6, ()=> null), sa = R5.stateSummary(R5.game(), a, 6), sb = R5.stateSummary(R5.game(), b, 6);
+  // 2026-12-25 (GUESTDECK4, decision GUESTDECK4-1): the prog set walks PG now (tools/guestdeck4/gh_prog_2026_12_25.js rebuilt its pools and decks), so the check walks PG too
+  const a = R5.walk(2, 6, ()=> null, {pg: true}), b = R5.walk(2, 6, ()=> null, {pg: true}), sa = R5.stateSummary(R5.game(), a, 6), sb = R5.stateSummary(R5.game(), b, 6);
   ok(JSON.stringify(sa) === JSON.stringify(sb), '3. the same seed walks the same road (Map 6, seed 2)');
   const p6 = pools[6] && pools[6].seeds[2]; // 2026-11-22 (TESTFIX9): the saved collections are the walk of the day the 105 decks were optimised (ref6r, 11-?); LIST1 / NOC7 and the list changes since moved the walk (Map 6 seed 2:
   // 8 cards in, 13 out, among them Moonlit Hare and Fen Mink). Regenerating means the 105 optimiser runs (tools/opt/ref5_prog.js run --maps 0-20, hours): not done for a test. Until then the check
