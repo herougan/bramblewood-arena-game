@@ -453,10 +453,18 @@ function openStop(ctx, run, kind){
 // The leaders and the starter whose Commons are their base (a list, not a scan of the cards, so a card change never re-deals an old day).
 const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riverbank', 'gold-throat-elder': 'skyward', 'yeti-chieftain': 'skyward',
   'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
-// 2026-12-24 (EXPLEAD1): a leader's own 9 Commons where its starter's (baseOf) let the leader decide the run; leader cards stay as they are (shared with the RPG).
-const LEADER_BASE = {};
-// EXPLEAD1: a leader's extra bramble Health in every fight (its run starts at EX.HP + this: fightMods), where a base alone could not even it out.
-const LEADER_HP = {};
+// 2026-12-24 (EXPLEAD1, EXA-35): a leader's own 9 Commons where its starter's (baseOf) let the leader decide the run; the leader cards stay as they are
+// (shared with the RPG). Mean wins by leader on the starters' bases, 720 runs: Elder 6.3, Wolfsbane 5.2, Yeti 4.2, Legate 2.9, Mage 2.2, Traveller 0.8 (days 600-605);
+// the bird-kin Elder (Esprit) keeps one bird; the vanilla Wandering two get cheap Commons from farther roads; Yeti takes the Riverbank's; Wolfsbane the bog's smallest.
+const LEADER_BASE = {
+  'gold-throat-elder': {'kittiwake-flock': 1, 'limpet-clinger': 2, 'conch-crawler': 2, 'raft-spider': 2, 'water-vole': 2},
+  'yeti-chieftain': {'water-vole': 2, 'muskrat-reedgatherer': 2, 'beaver-builder': 1, 'limpet-clinger': 1, 'conch-crawler': 1, 'raft-spider': 1, 'lodge-engineer': 1},
+  'wolfsbane-alpha': {'springtail-hopper': 2, 'cricket-drummer': 2, 'red-backed-salamander': 2, 'bramble-sprout': 2, 'mole-cricket-megaphone': 1},
+  'wandering-traveller': {'cave-pseudoscorpion': 2, 'feral-tomcat': 2, 'gale-swift': 2, 'kittiwake-flock': 2, 'krill-swarm': 1},
+  'wandering-mage': {'kittiwake-flock': 2, 'cormorant': 2, 'gannet-nestweaver': 1, 'skylark': 1, 'shell-drop-gull': 1, 'gale-swift': 1, 'cave-pseudoscorpion': 1}};
+// EXPLEAD1 (EXA-36): a leader's extra bramble Health in every fight (its run starts at EX.HP + this: fightMods; never under 14), where no base evened it out:
+// Wolfsbane stayed ahead on any base (59-67% of duels), the Traveller behind (17-50%).
+const LEADER_HP = {'wandering-traveller': 6, 'wolfsbane-alpha': -10};
 // EXPASYNC2B (owner 17:09, for EXPUNLOCK1): what a player has unlocked, as given ({leaders?, cards?}: sorted id lists), or null for everything.
 function unlockedOf(u){ if(!isObj(u)) return null; const out = {}, ids = a=> Array.isArray(a) ? [...new Set(a.filter(x=> typeof x === 'string'))].sort() : null;
   ['leaders', 'cards'].forEach(k=>{ const v = ids(u[k]); if(v) out[k] = v; }); return Object.keys(out).length ? out : null; }
