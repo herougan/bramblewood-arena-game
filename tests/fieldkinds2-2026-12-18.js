@@ -92,12 +92,13 @@ ok(used.every(id=> ctx.FIELD_KIND_LOOK[id]), '6. the look table names every plac
   ok(tun && /rodents/.test(tun.text) && !/rodents/.test(tun.short), '6. Soft Earth\'s detail names the burrowers; its card face stays short'); }
 { const rk = ev=> ctx.fieldTickRowKey(ev, {});
   ok(rk({type: 'fieldTick', field: 'fieldKind', fk: 'homeMend'}) === 'fk-homeMend' && rk({type: 'lumber', fieldKind: 'homeTithe', side: 'B', amount: 1}) === 'fk-homeTithe' && rk({type: 'lumber', cause: 'windfall'}) === 'windfall', '6. the card that lights: a fieldTick of a kind, Lumber tagged with one');
+  // 2026-12-25 (FK2FIX): a re-pin of the Quick line: TESTDEBT5 (8dc41b4d7) words the key `quick` as "Speed 2" (QUICK-2, Quick is benched).
   const nm = id=> '🦫 ' + id, L = ev=> (ctx.fkLogText(ev, nm) || {}).text;
   ok(L({type: 'lumber', fieldKind: 'beaverLumber', uid: 4, defId: 'beaver-builder', side: 'A', amount: 1}) === '🦫 Beaver Dams: 🦫 beaver-builder brings 1 Lumber.', '6. log: a Beaver brings Lumber');
   ok(L({type: 'lumber', fieldKind: 'homeTithe', side: 'B', amount: 1}) === '🪵 War Chest: the enemy gets 1 Lumber.', '6. log: the enemy\'s tithe');
   ok(L({type: 'fieldTick', field: 'fieldKind', fk: 'homeMend', hook: 'round', uid: 3, defId: 'x', heal: 1}) === '💚 Mending Ground: 🦫 x heals 1.', '6. log: a heal');
   ok(L({type: 'fieldTick', field: 'fieldKind', fk: 'tunnelers', hook: 'spawn', uid: 3, defId: 'x', atk: 1, hp: 1}) === '🕳️ Soft Earth: 🦫 x arrives +1/+1.' && L({type: 'fieldTick', field: 'fieldKind', fk: 'awayWet', hook: 'spawn', uid: 3, defId: 'x', status: {wet: 1}}) === '💧 Sea Spray: 🦫 x arrives Wet.'
-    && L({type: 'fieldTick', field: 'fieldKind', fk: 'meadowDash', hook: 'spawn', uid: 3, defId: 'x', grant: ['quick']}) === '🐇 Meadow Dash: 🦫 x arrives Quick.' && L({type: 'fieldTick', field: 'fieldKind', fk: 'stormFlyers', hook: 'round', uid: 3, defId: 'x', dmg: 1}) === '🌩️ Charged Skies: 🦫 x takes 1 damage.', '6. log: +1/+1, Wet, Quick, lightning');
+    && L({type: 'fieldTick', field: 'fieldKind', fk: 'meadowDash', hook: 'spawn', uid: 3, defId: 'x', grant: ['quick']}) === '🐇 Meadow Dash: 🦫 x arrives at Speed 2.' && L({type: 'fieldTick', field: 'fieldKind', fk: 'stormFlyers', hook: 'round', uid: 3, defId: 'x', dmg: 1}) === '🌩️ Charged Skies: 🦫 x takes 1 damage.', '6. log: +1/+1, Wet, Speed 2, lightning');
   ok(L({type: 'lumber', cause: 'windfall', amount: 1}) === undefined && L({type: 'fieldTick', field: 'rain', heal: 1}) === undefined, '6. log: other lines stay theirs'); }
 ok(/'wildfireSweep', 'fieldKind' \/\* FIELDKINDS2: fkVfx \*\/\]\.includes\(ev\.field\)/.test(app) && /try\{ fkVfx\(ev\); \}catch\(e\)\{\}/.test(app), '6. the look: fkVfx plays it, the generic field tick does not');
 ok(/\{ const fk = fkLogText\(ev, nm\); if\(fk\) return fk; \}/.test(app) && /fieldKindRows\(r, defs\)\.forEach\(row=> rows\.push\(row\)\)/.test(app), '6. wired: the log chain and fieldConditionRows');
