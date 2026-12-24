@@ -137,6 +137,7 @@ const PRO_SWAP = { 'grass-snake': { to: 'lotus-frog', before: 49 }, 'great-skua'
     const a = pro.indexOf(`\n  "${id}": {`), re = /\n  "\w+": \{/g; re.lastIndex = a + 5; const e = re.exec(pro), b = e ? e.index : pro.length;
     const block = pro.slice(a, b).replace(/"deck": (\{[^}]*\})/g, (all, d) => { const deck = JSON.parse(d), out = {}; let hit = false;
       for (const [k, n] of Object.entries(deck)) { const sw = PRO_SWAP[k], to = sw && no < sw.before ? sw.to : null; if (to) hit = true; const key = to || k; out[key] = (out[key] || 0) + n; }
+      // a BPRO / WPRO deck plays the map's own list only: there the snake's place goes to a card of that list (12-WPRO-1 Water Shrew, 12-WPRO-2 Green Shield Bug, 14-BPRO-3 Lionfish; fixed by hand after this ran, tests/skill2 and tests/pro)
       if (out['lotus-frog'] > 4) { out['raft-spider'] = (out['raft-spider'] || 0) + out['lotus-frog'] - 4; out['lotus-frog'] = 4; } // 4-WPRO-2 held 4 of each: the rest to the Raft Spider (3/10, Tide, as the snake)
       if (!hit) return all; const ind = /\{\n(\s+)"/.exec(d), end = /\n(\s*)\}$/.exec(d), rows = Object.entries(out).map(([k, n]) => `${JSON.stringify(k)}: ${n}`);
       return '"deck": ' + (ind ? `{\n${ind[1]}${rows.join(',\n' + ind[1])}\n${end[1]}}` : `{${rows.join(', ')}}`); });
