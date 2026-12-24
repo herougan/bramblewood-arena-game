@@ -4,26 +4,36 @@
  "world": 1,
  "kinds": {
   "look": {
+   "name": "ui.pz-kind-look",
+   "how": "ui.pz-how-look",
    "icon": "🔍",
    "stars": "every find solves; 3 stars, one less a decoy tapped (1 at least)",
-   "content": "art (the map picture), glints [{x, y} in % of the map canvas, card (portrait sprite) or thing + icon, decoy}]"
+   "content": "art (the map picture), glints [{x, y} in % of the map canvas, card (portrait sprite) or label (TX key) + icon, decoy}]"
   },
   "who": {
+   "name": "ui.pz-kind-who",
+   "how": "ui.pz-how-who",
    "icon": "🦉",
    "stars": "the right name solves; 4 - clues shown - wrong names (1 at least)",
    "content": "answer, clues (in order), crop {x, y, zoom} of the answer's portrait, names (shown order), mimic (a second lens)"
   },
   "paths": {
+   "name": "ui.pz-kind-paths",
+   "how": "ui.pz-how-paths",
    "icon": "🧩",
    "stars": "the flow reaching every goal solves; 3 at par taps or fewer, 2 within twice par, else 1",
    "content": "skin, w, h, tiles (start; letter + quarter turns: I L T X B O # S G), solution [row, col, turns], par (taps to the solution)"
   },
   "next": {
+   "name": "ui.pz-kind-next",
+   "how": "ui.pz-how-next",
    "icon": "🔮",
    "stars": "the engine's answer solves (re-derived, never stored); 3 on the first try, 2 on the second, else 1",
    "content": "board {A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}"
   },
   "drill": {
+   "name": "ui.pz-kind-drill",
+   "how": "ui.pz-how-drill",
    "icon": "🎖️",
    "stars": "a win solves; +1 a win by byRound, +1 with keep alive",
    "content": "foe (a fight of the map: its deck, leader, bramble), fields (that fight's), deck (the set deck), level (ref: the road's reference level), cpu, seed, byRound, keep"
@@ -271,19 +281,19 @@
      {
       "x": 22,
       "y": 38,
-      "thing": "egg",
+      "label": "ui.pz-thing-egg",
       "icon": "🥚"
      },
      {
       "x": 55,
       "y": 90,
-      "thing": "egg",
+      "label": "ui.pz-thing-egg",
       "icon": "🥚"
      },
      {
       "x": 92,
       "y": 32,
-      "thing": "egg",
+      "label": "ui.pz-thing-egg",
       "icon": "🥚"
      }
     ]
@@ -349,25 +359,25 @@
      {
       "x": 10,
       "y": 14,
-      "thing": "firefly",
+      "label": "ui.pz-thing-firefly",
       "icon": "✨"
      },
      {
       "x": 90,
       "y": 50,
-      "thing": "firefly",
+      "label": "ui.pz-thing-firefly",
       "icon": "✨"
      },
      {
       "x": 20,
       "y": 56,
-      "thing": "firefly",
+      "label": "ui.pz-thing-firefly",
       "icon": "✨"
      },
      {
       "x": 64,
       "y": 52,
-      "thing": "coldlight",
+      "label": "ui.pz-thing-coldlight",
       "icon": "🟢",
       "decoy": true
      }
@@ -877,25 +887,25 @@
      {
       "x": 8,
       "y": 10,
-      "thing": "key",
+      "label": "ui.pz-thing-key",
       "icon": "🔑"
      },
      {
       "x": 76,
       "y": 10,
-      "thing": "ring",
+      "label": "ui.pz-thing-ring",
       "icon": "💍"
      },
      {
       "x": 90,
       "y": 48,
-      "thing": "coin",
+      "label": "ui.pz-thing-coin",
       "icon": "🪙"
      },
      {
       "x": 40,
       "y": 56,
-      "thing": "watch",
+      "label": "ui.pz-thing-watch",
       "icon": "⌚"
      }
     ]
@@ -1041,44 +1051,44 @@
      {
       "x": 18,
       "y": 40,
-      "thing": "bone",
+      "label": "ui.pz-thing-bone",
       "icon": "🦴"
      },
      {
       "x": 70,
       "y": 30,
-      "thing": "bone",
+      "label": "ui.pz-thing-bone",
       "icon": "🦴"
      },
      {
       "x": 92,
       "y": 88,
-      "thing": "bone",
+      "label": "ui.pz-thing-bone",
       "icon": "🦴"
      },
      {
       "x": 24,
       "y": 80,
-      "thing": "bone",
+      "label": "ui.pz-thing-bone",
       "icon": "🦴"
      },
      {
       "x": 68,
       "y": 72,
-      "thing": "bone",
+      "label": "ui.pz-thing-bone",
       "icon": "🦴"
      },
      {
       "x": 38,
       "y": 76,
-      "thing": "mirage",
+      "label": "ui.pz-thing-mirage",
       "icon": "🦴",
       "decoy": true
      },
      {
       "x": 72,
       "y": 8,
-      "thing": "mirage",
+      "label": "ui.pz-thing-mirage",
       "icon": "🦴",
       "decoy": true
      }
@@ -1162,31 +1172,31 @@
      {
       "x": 8,
       "y": 86,
-      "thing": "coin",
+      "label": "ui.pz-thing-coin",
       "icon": "🪙"
      },
      {
       "x": 36,
       "y": 90,
-      "thing": "ring",
+      "label": "ui.pz-thing-ring",
       "icon": "💍"
      },
      {
       "x": 56,
       "y": 10,
-      "thing": "gem",
+      "label": "ui.pz-thing-gem",
       "icon": "💎"
      },
      {
       "x": 90,
       "y": 18,
-      "thing": "key",
+      "label": "ui.pz-thing-key",
       "icon": "🔑"
      },
      {
       "x": 60,
       "y": 74,
-      "thing": "puddle",
+      "label": "ui.pz-thing-puddle",
       "icon": "💧",
       "decoy": true
      }
@@ -1216,31 +1226,31 @@
      {
       "x": 90,
       "y": 92,
-      "thing": "fish",
+      "label": "ui.pz-thing-fish",
       "icon": "🐟"
      },
      {
       "x": 8,
       "y": 90,
-      "thing": "feather",
+      "label": "ui.pz-thing-feather",
       "icon": "🪶"
      },
      {
       "x": 88,
       "y": 12,
-      "thing": "shell",
+      "label": "ui.pz-thing-shell",
       "icon": "🐚"
      },
      {
       "x": 12,
       "y": 12,
-      "thing": "mitten",
+      "label": "ui.pz-thing-mitten",
       "icon": "🧤"
      },
      {
       "x": 52,
       "y": 68,
-      "thing": "icesun",
+      "label": "ui.pz-thing-icesun",
       "icon": "✨",
       "decoy": true
      }
@@ -1661,7 +1671,7 @@
      {
       "x": 30,
       "y": 12,
-      "thing": "hat",
+      "label": "ui.pz-thing-hat",
       "icon": "👒"
      }
     ]
@@ -2074,37 +2084,37 @@
      {
       "x": 8,
       "y": 88,
-      "thing": "gear",
+      "label": "ui.pz-thing-gear",
       "icon": "⚙️"
      },
      {
       "x": 90,
       "y": 86,
-      "thing": "bolt",
+      "label": "ui.pz-thing-bolt",
       "icon": "🔩"
      },
      {
       "x": 92,
       "y": 16,
-      "thing": "rope",
+      "label": "ui.pz-thing-rope",
       "icon": "🪢"
      },
      {
       "x": 44,
       "y": 10,
-      "thing": "wheel",
+      "label": "ui.pz-thing-wheel",
       "icon": "🛞"
      },
      {
       "x": 74,
       "y": 62,
-      "thing": "gear",
+      "label": "ui.pz-thing-gear",
       "icon": "⚙️"
      },
      {
       "x": 40,
       "y": 68,
-      "thing": "puddle",
+      "label": "ui.pz-thing-puddle",
       "icon": "💧",
       "decoy": true
      }
@@ -2378,37 +2388,37 @@
      {
       "x": 25,
       "y": 10,
-      "thing": "ember",
+      "label": "ui.pz-thing-ember",
       "icon": "🔥"
      },
      {
       "x": 85,
       "y": 8,
-      "thing": "ember",
+      "label": "ui.pz-thing-ember",
       "icon": "🔥"
      },
      {
       "x": 25,
       "y": 62,
-      "thing": "ember",
+      "label": "ui.pz-thing-ember",
       "icon": "🔥"
      },
      {
       "x": 72,
       "y": 48,
-      "thing": "ember",
+      "label": "ui.pz-thing-ember",
       "icon": "🔥"
      },
      {
       "x": 60,
       "y": 92,
-      "thing": "coal",
+      "label": "ui.pz-thing-coal",
       "icon": "⚫"
      },
      {
       "x": 88,
       "y": 30,
-      "thing": "crystal",
+      "label": "ui.pz-thing-crystal",
       "icon": "🔺",
       "decoy": true
      }

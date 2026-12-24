@@ -26,9 +26,9 @@ const keyOf = p=> p.id + '-' + p.kind;
 
 // ---- authored content (one entry a placement, by map id and kind)
 // look glints: x, y in % of the map canvas (the space of the fights' positions, canonical/map-layouts.json); card: a creature's portrait as the
-// sprite (a card of that map's list or World 1's), thing: an object (label ui.pz-thing-<thing>, icon: its fallback sprite); decoy: a glint that is
+// sprite (a card of that map's list or World 1's), label: an object's name (ui.pz-thing-<thing>; icon: its fallback sprite); decoy: a glint that is
 // not one of the finds (a tap on it costs a star).
-const T = (thing, icon)=> ({thing, icon});
+const T = (thing, icon)=> ({label: 'ui.pz-thing-' + thing, icon}); // the label key sits whole in the JSON (tests/game-texts.js counts a quoted key as used)
 const A = {
   'mf-look': {after: '1-1', teaches: ['thorns', 'inspiring'], tipFirst: true, glints: [[8, 14, {card: 'hedgerow-shrew'}], [56, 12, {card: 'cricket-drummer'}], [24, 92, {card: 'slow-worm'}]]},
   'mc-look': {teaches: ['flying'], glints: [[22, 38, T('egg', '🥚')], [55, 90, T('egg', '🥚')], [92, 32, T('egg', '🥚')]]},
@@ -224,11 +224,11 @@ PLACE.forEach(pl=>{
 const doc = {_about: 'World 1 puzzles (package PUZZLE-CORE 2026-12-25; design docs/design/puzzle1-2026-12-16.md, placements docs/design/spread1-puzzles-2026-12-25.json, API docs/design/puzzle-core-2026-12-25.md). The canonical source: edit here. First written by tools/puzzle/build_2026_12_25.js. Read by bramblewood-puzzle.js (the page: __PUZZLES__). Texts are TX keys (bramblewood-texts.js); a riddle\'s words are the card\'s own flavour line.',
   v: 1, world: 1,
   kinds: {
-    look: {icon: '🔍', stars: 'every find solves; 3 stars, one less a decoy tapped (1 at least)', content: 'art (the map picture), glints [{x, y} in % of the map canvas, card (portrait sprite) or thing + icon, decoy}]'},
-    who: {icon: '🦉', stars: 'the right name solves; 4 - clues shown - wrong names (1 at least)', content: 'answer, clues (in order), crop {x, y, zoom} of the answer\'s portrait, names (shown order), mimic (a second lens)'},
-    paths: {icon: '🧩', stars: 'the flow reaching every goal solves; 3 at par taps or fewer, 2 within twice par, else 1', content: 'skin, w, h, tiles (start; letter + quarter turns: I L T X B O # S G), solution [row, col, turns], par (taps to the solution)'},
-    next: {icon: '🔮', stars: 'the engine\'s answer solves (re-derived, never stored); 3 on the first try, 2 on the second, else 1', content: 'board {A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}'},
-    drill: {icon: '🎖️', stars: 'a win solves; +1 a win by byRound, +1 with keep alive', content: 'foe (a fight of the map: its deck, leader, bramble), fields (that fight\'s), deck (the set deck), level (ref: the road\'s reference level), cpu, seed, byRound, keep'}},
+    look: {name: 'ui.pz-kind-look', how: 'ui.pz-how-look', icon: '🔍', stars: 'every find solves; 3 stars, one less a decoy tapped (1 at least)', content: 'art (the map picture), glints [{x, y} in % of the map canvas, card (portrait sprite) or label (TX key) + icon, decoy}]'},
+    who: {name: 'ui.pz-kind-who', how: 'ui.pz-how-who', icon: '🦉', stars: 'the right name solves; 4 - clues shown - wrong names (1 at least)', content: 'answer, clues (in order), crop {x, y, zoom} of the answer\'s portrait, names (shown order), mimic (a second lens)'},
+    paths: {name: 'ui.pz-kind-paths', how: 'ui.pz-how-paths', icon: '🧩', stars: 'the flow reaching every goal solves; 3 at par taps or fewer, 2 within twice par, else 1', content: 'skin, w, h, tiles (start; letter + quarter turns: I L T X B O # S G), solution [row, col, turns], par (taps to the solution)'},
+    next: {name: 'ui.pz-kind-next', how: 'ui.pz-how-next', icon: '🔮', stars: 'the engine\'s answer solves (re-derived, never stored); 3 on the first try, 2 on the second, else 1', content: 'board {A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}'},
+    drill: {name: 'ui.pz-kind-drill', how: 'ui.pz-how-drill', icon: '🎖️', stars: 'a win solves; +1 a win by byRound, +1 with keep alive', content: 'foe (a fight of the map: its deck, leader, bramble), fields (that fight\'s), deck (the set deck), level (ref: the road\'s reference level), cpu, seed, byRound, keep'}},
   puzzles: out};
 console.log('puzzles', out.length, '| look issues', issues.length); issues.forEach(s=> console.log('  ' + s));
 out.filter(p=> p.kind === 'paths').forEach(p=> console.log('  paths', p.id, p.content.w + 'x' + p.content.h, 'par', p.content.par, p.content.tiles.join(' / ')));
