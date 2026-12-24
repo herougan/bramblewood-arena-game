@@ -54,6 +54,8 @@ const BIO = new Set(J('canonical/map-pools.json')._changes.map(x=> x.match(/^202
 const LBG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, PROMOTED = new Set(Object.keys(J('docs/balance/list1/fold-2026-11-13.json').side).filter(id=> LBG.CONQUEST_MAPS.some(m=> m.id === id && !m.sub))); // the 11-13 side maps that are main maps now
 const fielded = (k, id)=> (LBG.CONQUEST_MAPS.find(m=> m.id === k).nodes || []).some(n=> (n.deck || {})[id]);
 const HOLD = new Set(); Object.entries(J('docs/balance/list1/fold-2026-11-13.json').special).forEach(([t, l])=> l.forEach(x=> HOLD.add(t + '|' + x.id))); const holds = [];
+// 2026-12-24 (TESTDEBT5): MAPRM2-CARDS-2 (12-24) put themed CPU-only cards on Special columns with a dated note ("add <id> to <map> special"): a hold, not a kept cut
+J('canonical/map-pools.json')._changes.forEach(x=>{ const m = /^\d{4}-\d\d-\d\d \(MAPRM2-CARDS, decision [A-Z0-9-]+\) add ([a-z0-9-]+) to ([a-z0-9]+) special:/.exec(x); if(m) HOLD.add(m[2] + '|' + m[1]); });
 const cutArc = (J('canonical/map-review.json').cutArchive || {}).maps || {}; // 2026-11-05 22:49 (owner: reset the Map cards cut lists): the cut entries moved to map-review.json cutArchive
 Object.entries(review).forEach(([k, r])=>{ if(!topOf[k]) return; ((r.cut || []).concat(cutArc[k] || [])).forEach(e=>{
   if(ownList(k).includes(e.id) && REPICKED.has(k + '|' + e.id)) repicked.add(k + '|' + e.id);
