@@ -1,0 +1,251 @@
+# LABDOD1-SIM (2026-12-25) measures, summaries of /tmp runs (tools/rogue/labdod.js sum / async.js sum). Policy world: tools/rogue/policy.js, CPU 2:2.
+
+## AI: policy vs the model's random bot, days 700-704, same seeds both ways (final rules)
+AI base casual: runs 240
+  policy n 120 mean wins 3.85 (se 0.32) reach 10 21% under 3 53% | army 12.1 arts 1.8 shells left 156 boss won 71%
+  random n 120 mean wins 2.13 (se 0.16) reach 10 1% under 3 66% | army 17.0 arts 1.2 shells left 85 boss won 54%
+  same seed, A less B: 1.72 wins (se 0.33, 120 seeds; policy ahead 56%, behind 28%)
+  head to head, A vs B: 352 matches, A won 59%, lost 41% | vs bots: A won 95%, B 50%
+
+## Policy weights, head to head (days 720-732)
+AI base policy vs policy:{"D":11,"FORM":"linear"} casual: runs 96
+  policy n 48 mean wins 2.81 (se 0.42) reach 10 10% under 3 69% | army 14.1 arts 1.3 shells left 119 boss won 60%
+  policy:{"D":11,"FORM":"linear"} n 48 mean wins 3.81 (se 0.51) reach 10 19% under 3 44% | army 12.2 arts 1.7 shells left 164 boss won 41%
+  same seed, A less B: -1.00 wins (se 0.59, 48 seeds; policy ahead 35%, behind 46%)
+AI base policy:{"D":11,"FORM":"linear","HW":1.0} vs policy:{"D":11,"FORM":"linear"} casual: runs 144
+  policy:{"D":11,"FORM":"linear","HW":1.0} n 72 mean wins 2.83 (se 0.37) reach 10 13% under 3 65% | army 12.1 arts 1.6 shells left 128 boss won 80%
+  policy:{"D":11,"FORM":"linear"} n 72 mean wins 2.92 (se 0.33) reach 10 8% under 3 56% | army 12.1 arts 1.6 shells left 141 boss won 69%
+  same seed, A less B: -0.08 wins (se 0.35, 72 seeds; policy ahead 22%, behind 35%)
+AI base policy:{"D":11} vs policy:{"D":11,"FORM":"linear"} casual: runs 144
+  policy:{"D":11} n 72 mean wins 2.63 (se 0.32) reach 10 7% under 3 61% | army 12.2 arts 1.5 shells left 121 boss won 61%
+  policy:{"D":11,"FORM":"linear"} n 72 mean wins 3.32 (se 0.38) reach 10 14% under 3 54% | army 12.2 arts 1.7 shells left 148 boss won 64%
+  same seed, A less B: -0.69 wins (se 0.41, 72 seeds; policy ahead 33%, behind 42%)
+  head to head, A vs B: 596 matches, A won 44%, lost 56% | vs bots: A won 97%, B 92%
+
+## Laboratory (days 750-755 at Reagent 8; 782-783 at 4)
+PROBE base camp: 142 visits (mean round 4.6); rest wins its next match 62%; the policy takes rest 18%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   cook             142    -4.8 (0.6) -              28%          32%          -0.0
+   kindle            74    -6.5 (1.8) -              34%          97%          +1.6
+PROBE base lab: 579 visits (mean round 4.6); leave wins its next match 54%; the policy takes leave 2%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   mutate/reach      22    +6.8 (2.8) +               0%          23%          +1.1
+   stabilise        148    +5.5 (1.0) +              45%          57%          +1.9
+   mutate/poison     28    +5.0 (1.1) +               0%          50%          +2.0
+   splice            60    +4.8 (2.4) +              48%          73%          +2.9
+   stimulant        146    +4.5 (1.0) +              45%          81%          +3.1
+   clone            140    +4.4 (1.5) +              46%          68%          +2.8
+   mutate/thorns     17    +2.4 (3.2)                 0%          24%          +1.7
+   distil            65    +1.8 (2.6)                39%          82%          +3.0
+   mutate/evasive    22    +1.8 (2.3)                 0%          77%          +2.7
+   reagent/T2        39    +1.3 (1.5)                 0%          13%          -0.1
+   mutate           175    +1.1 (0.8)                31%          45%          +1.9
+   mutate/bleed      23    +0.9 (1.8)                 0%          43%          +1.6
+   transmute        156    +0.0 (1.2)                32%          42%          +1.8
+   compress           1    +0.0 (0.0)                33%           0%          +0.3
+   reagent/T4         3    +0.0 (0.0)                 0%          33%          +2.2
+   culture          160    -0.4 (1.4)                33%           6%          -2.8
+   reagent/T3        24    -0.4 (2.2)                 0%          25%          +0.1
+   mutate/regen      19    -0.5 (1.8)                 0%          26%          +1.5
+   mutate/armor      29    -0.7 (1.8)                 0%          55%          +2.7
+   reagent          137    -1.4 (0.9)                25%          13%          -0.5
+   reagent/T1        71    -3.2 (1.3) -               0%           8%          -1.0
+   mutate/guardian    15    -10.7 (3.3) -              0%          47%          +1.4
+
+## Reagent at 4 (days 782-783)
+PROBE base lab: 142 visits (mean round 4.6); leave wins its next match 56%; the policy takes leave 2%
+   reagent/T2        11    +0.0 (1.3)                 0%          27%          +1.3
+   reagent/T1        13    +0.0 (3.4)                 0%          15%          +0.1
+   reagent/T4         2    +0.0 (0.0)                 0%           0%          +0.3
+   reagent           31    -0.0 (1.8)                28%          19%          +0.6
+   reagent/T3         5    -0.0 (7.1)                 0%          20%          +0.4
+
+## Forge before (days 760-762)
+PROBE base forge: 221 visits (mean round 4.7); leave wins its next match 53%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   refit/briarCoil     1    +20.0 (0.0) +              0%           0%          -0.9
+   tech/mirrorCloak     6    +15.0 (6.7) +              0%           0%          +3.4
+   whet              82    +12.6 (1.6) +             57%          98%          +8.2
+   tech/sawEdge      13    +10.0 (3.9) +              0%          31%          +3.0
+   temper/arm        17    +10.0 (3.0) +              0%          65%          +4.0
+   tech/barkPlate     9    +8.9 (3.9) +               0%          67%          +4.8
+   sharpen           70    +6.9 (1.5) +              36%          63%          +4.0
+   hone              85    +6.1 (1.3) +              29%          21%          +2.9
+   tech/twinGears    10    +6.0 (3.1)                 0%          60%          +6.7
+   tech/venomNeedle    12    +5.8 (2.6) +               0%          67%          +3.7
+   temper/hp         16    +5.6 (1.8) +               0%           0%          +1.9
+   tech              81    +5.1 (1.4) +              30%          37%          +3.5
+   enhance/shield     8    +5.0 (3.8)                 0%          13%          +2.0
+   tech/gliderWings     7    +4.3 (2.0) +               0%          14%          +2.8
+   temper            59    +4.1 (1.2) +              25%          19%          +2.0
+   plating           76    +3.4 (0.8) +              22%          36%          +2.6
+   reinforce         70    +3.3 (1.4) +              24%          11%          +2.6
+   enhance/thorns    16    +0.6 (1.1)                 0%           0%          +0.9
+   enhance/poison    24    +0.4 (1.4)                 0%           8%          +1.9
+   enhance           82    +0.1 (0.9)                19%           4%          +1.7
+   tech/briarCoil     8    +0.0 (2.7)                 0%          63%          +2.8
+   enhance/armor     13    +0.0 (3.0)                 0%           0%          +2.7
+   temper/mend       12    +0.0 (0.0)                 0%           0%          +0.1
+   refit/gliderWings     2    +0.0 (0.0)                 0%           0%          -1.5
+   refit/venomNeedle     1    +0.0 (0.0)                 0%           0%          -1.0
+   tech/clockHeart     6    -0.0 (6.8)                 0%           0%          +1.8
+   refit/mirrorCloak     2    -0.0 (10.0)                0%           0%          -2.3
+   temper/sh         14    -1.4 (1.4)                 0%           0%          +1.4
+   enhance/bleed     12    -1.7 (2.1)                 0%           0%          +1.7
+   refit             11    -1.8 (3.8)                10%           0%          -3.7
+   fletch            55    -2.5 (1.5)                15%           0%          +1.1
+   enhance/regen      9    -3.3 (2.9)                 0%           0%          +1.4
+   refit/sawEdge      3    -3.3 (8.8)                 0%           0%          -8.8
+   tech/spyglass     10    -5.0 (3.7)                 0%           0%          +1.1
+   refit/spyglass     1    -10.0 (0.0) -              0%           0%          -1.8
+   strip              8    -15.0 (6.3) -              3%           0%          -4.2
+   refit/clockHeart     1    -20.0 (0.0) -              0%           0%          -2.9
+
+## Forge after EXA-43 (days 780-781)
+PROBE base forge: 138 visits (mean round 4.3); leave wins its next match 54%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   enhance/regen      3    +16.7 (3.3) +              0%          67%          +2.3
+   enhance/shield     7    +12.9 (6.1) +              0%          43%          +2.8
+   tech/briarCoil     6    +11.7 (6.0)                0%          50%          +2.7
+   whet              32    +10.0 (2.9) +             43%         100%          +7.1
+   enhance/thorns    10    +10.0 (4.2) +              0%           0%          +1.7
+   tech/gliderWings     5    +8.0 (3.7) +               0%          40%          +2.8
+   enhance           41    +7.3 (2.0) +              31%          34%          +2.7
+   enhance/poison    11    +7.3 (3.3) +               0%          73%          +3.6
+   plating           55    +6.9 (1.3) +              33%          35%          +2.6
+   sharpen           46    +6.7 (1.6) +              47%          65%          +3.7
+   tech/mirrorCloak     2    +5.0 (5.0)                 0%         100%          +2.6
+   tech/sawEdge       4    +5.0 (5.0)                 0%          25%          +2.3
+   temper/arm        19    +4.7 (1.4) +               0%          58%          +4.0
+   temper/sh         17    +4.1 (1.2) +               0%           0%          +1.4
+   temper            55    +3.8 (0.8) +              18%          22%          +2.4
+   tech/venomNeedle     3    +3.3 (3.3)                 0%          33%          +3.0
+   tech              43    +3.3 (2.2)                32%          56%          +3.4
+   temper/hp         19    +2.6 (1.5)                 0%           5%          +1.8
+   tech/clockHeart     4    +2.5 (9.5)                 0%           0%          +1.7
+   hone              50    +2.0 (1.7)                26%          12%          +2.7
+   tech/barkPlate    10    +2.0 (3.6)                 0%          90%          +4.4
+   reinforce         42    +1.0 (1.7)                21%           2%          +2.3
+   refit/sawEdge      1    +0.0 (0.0)                 0%           0%          -1.8
+   enhance/armor      7    -1.4 (2.6)                 0%           0%          +2.4
+   fletch            49    -3.1 (1.9)                18%           0%          +1.1
+   tech/spyglass      3    -3.3 (8.8)                 0%           0%          +1.3
+   enhance/bleed      3    -3.3 (8.8)                 0%          33%          +2.8
+   tech/twinGears     6    -5.0 (10.6)                0%         100%          +6.3
+   refit              2    -15.0 (15.0)               0%           0%          -4.2
+   refit/gliderWings     1    -30.0 (0.0) -              0%           0%          -6.6
+   strip              1    -40.0 (0.0) -              0%           0%          -5.9
+
+## Altar, Campfire, Shop (days 765-766 n 12, 790-794 n 6)
+PROBE base altar: 348 visits (mean round 4.9); leave wins its next match 59%; the policy takes leave 1%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   devour            26    +16.5 (4.1) +             65%          96%          +7.4
+   grace             12    +6.7 (2.8) +              67%          67%          +3.0
+   offering          28    +5.0 (3.4)                42%          54%          +3.5
+   drain            115    +4.1 (1.6) +              47%          59%          +2.6
+   anoint            99    +2.6 (1.2) +              46%          63%          +2.8
+   blessing          91    +2.0 (1.1)                29%          38%          +1.8
+   essence           26    +1.5 (2.9)                42%          88%          +4.1
+   vigil             77    +0.5 (1.0)                27%          57%          +2.6
+   meltdown          63    +0.5 (2.2)                41%          37%          +1.3
+   vow               28    +0.0 (0.0)                16%          14%          +1.2
+   bloodPrice       144    -0.9 (1.3)                28%          25%          +1.0
+PROBE base camp: 348 visits (mean round 4.9); rest wins its next match 66%; the policy takes rest 3%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   cook             348    -4.0 (0.4) -              29%          59%          +0.4
+   kindle           152    -7.0 (1.4) -              31%          86%          +1.3
+PROBE base shop: 173 visits (mean round 5.8); leave wins its next match 65%; the policy takes leave 23%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   boon             143    +2.4 (0.9) +              19%          37%          +0.5
+   relic            114    +1.5 (0.7) +              17%          24%          +0.5
+   trim              49    -0.4 (2.5)                17%          76%          +1.3
+   card             696    -0.5 (0.6)                13%           8%          -2.5
+
+## Devour rounded up / down, forced Altar visits (days 810-811)
+PROBE ceil altar:devour+anoint: 92 visits (mean round 4.5); leave wins its next match 56%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   devour            45    +16.2 (3.4) +             62%          98%          +7.5
+   anoint            92    +6.8 (1.6) +              45%          52%          +2.5
+PROBE floor altar:devour+anoint: 92 visits (mean round 4.5); leave wins its next match 56%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   devour            45    +14.0 (3.2) +             53%          98%          +6.3
+   anoint            92    +6.8 (1.6) +              47%          52%          +2.5
+
+## Temple before (days 770-773)
+PROBE base temple: 165 visits (mean round 4.5); leave wins its next match 59%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   coldWelcome       31    +25.8 (2.9) +             86%          71%          +4.0
+   raptorRoost       25    +12.8 (2.4) +             44%          56%          +2.8
+   nettles           38    +12.1 (2.1) +             58%          68%          +3.0
+   mendingGround     30    +9.7 (2.2) +              39%          10%          +2.5
+   warChest          24    +8.3 (2.5) +              33%          29%          +2.0
+   hardyGround       33    +8.2 (2.0) +              33%         100%          +4.9
+   supplyCache       26    +7.7 (3.7) +              28%          50%          +3.0
+   bulwarks          29    +5.9 (1.7) +              26%          62%          +3.2
+   vanguard          26    +5.0 (4.0)                43%          50%          +2.5
+   ambushGround      29    +3.4 (3.4)                26%          38%          +2.5
+   sunlit            34    +2.4 (1.2)                17%           0%          +0.2
+   moonlit           38    +0.3 (1.1)                13%           0%          +0.2
+   seaSpray          33    +0.0 (0.0)                12%           3%          +0.5
+   clearSky          16    +0.0 (0.0)                 8%           0%          +0.3
+   stillAir          25    +0.0 (0.0)                 8%           0%          +0.3
+   highWater         37    -0.5 (2.4)                12%           3%          +0.3
+   moat              25    -0.8 (0.8)                12%          12%          +0.8
+
+## Temple after EXA-45 (days 800-802)
+PROBE base temple: 102 visits (mean round 4.2); leave wins its next match 56%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   mendingGround     19    +14.7 (3.2) +             56%          32%          +2.2
+   nettles           21    +12.9 (2.5) +             52%          81%          +3.0
+   ambushGround      21    +8.6 (3.5) +              42%          52%          +2.5
+   warChest          16    +7.5 (4.3)                30%          44%          +2.0
+   raptorRoost       22    +6.8 (2.2) +              35%          45%          +1.9
+   vanguard          17    +5.9 (3.4)                39%          53%          +2.5
+   moat              19    +5.3 (2.1) +              30%          16%          +1.4
+   highWater         22    +5.0 (2.3) +              37%           5%          +0.3
+   hardyGround       20    +4.5 (2.2) +              36%         100%          +5.0
+   moonlit           17    +4.1 (1.5) +              25%           0%          +0.2
+   bulwarks          21    +3.8 (1.6) +              29%          52%          +2.7
+   sunlit            16    +0.6 (1.9)                 8%           0%          +0.2
+   stillAir          25    +0.0 (0.0)                 8%           0%          +0.3
+   seaSpray          27    +0.0 (0.0)                14%           4%          +0.5
+   clearSky          16    +0.0 (0.0)                16%           0%          +0.3
+   supplyCache        7    -1.4 (7.7)                25%          86%          +3.0
+
+## SPREAD1: weights / bag / grow / bag+grow, days 740-744 (before the retunes)
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+bag 2:2       120     21%     73%        3.78   56%/44%/0% (47%/53%/0%)         72%      91%   1.11      3.06    16.0 / 36.8            3.07           8.2       83%
+   wins: 0:13% 1:18% 2:21% 3:8% 4:12% 5:4% 6:2% 7:0% 8:0% 9:1% 10:21% | by round: r1 55% r2 43% r3 46% r4 44% r5 54% r6 54% r8 64% r10 93% r12 100%
+   activities: 4.36 of 6 a run, met shop 68% forge 76% lab 60% altar 91% camp 63% temple 78% | same twice in a row 0% of runs, the Shop by round 3 40%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 24 4.8 38%, legate-of-rivergate 14 2.9 14%, wandering-mage 26 3.2 12%, wandering-traveller 14 3.8 21%, wolfsbane-alpha 17 2.9 12%, yeti-chieftain 25 4.5 24% | bramble hp r1 16, r5 20, r10 28
+bag+grow 2:2   120     17%     73%        3.57   54%/46%/0% (48%/52%/0%)         81%      81%   1.03      2.92    17.4 / 36.2            3.10           8.2       88%
+   wins: 0:13% 1:18% 2:20% 3:10% 4:11% 5:8% 6:1% 7:2% 8:0% 9:0% 10:17% | by round: r1 55% r2 43% r3 43% r4 51% r5 57% r6 48% r8 61% r10 96% r12 100%
+   activities: 4.38 of 6 a run, met shop 68% forge 74% lab 60% altar 93% camp 65% temple 78% | same twice in a row 0% of runs, the Shop by round 3 40%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 24 3.9 17%, legate-of-rivergate 14 3.3 14%, wandering-mage 26 3.8 19%, wandering-traveller 14 2.9 7%, wolfsbane-alpha 17 2.3 6%, yeti-chieftain 25 4.4 28% | bramble hp r1 16, r5 20, r10 31
+base 2:2      120     20%     69%        3.91   57%/43%/0% (51%/49%/0%)         71%      84%   1.09      2.94    16.4 / 37.7            3.06           8.3       84%
+   wins: 0:13% 1:16% 2:24% 3:4% 4:12% 5:4% 6:4% 7:0% 8:1% 9:2% 10:20% | by round: r1 55% r2 46% r3 55% r4 47% r5 49% r6 52% r8 62% r10 93% r12 74%
+   activities: 3.55 of 6 a run, met shop 37% forge 72% lab 75% altar 53% camp 84% temple 34% | same twice in a row 27% of runs, the Shop by round 3 17%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 24 4.5 29%, legate-of-rivergate 14 2.9 7%, wandering-mage 26 4.4 27%, wandering-traveller 14 4.1 21%, wolfsbane-alpha 17 2.4 0%, yeti-chieftain 25 4.3 24% | bramble hp r1 16, r5 24, r10 38
+grow 2:2      120     18%     68%        3.81   55%/45%/0% (50%/50%/0%)         76%      86%   1.14      3.20    17.2 / 37.2            3.04           8.2       87%
+   wins: 0:14% 1:17% 2:21% 3:8% 4:9% 5:5% 6:5% 7:2% 8:1% 9:2% 10:18% | by round: r1 55% r2 46% r3 53% r4 43% r5 46% r6 60% r8 62% r10 84% r12 89%
+   activities: 3.53 of 6 a run, met shop 37% forge 69% lab 77% altar 53% camp 83% temple 34% | same twice in a row 31% of runs, the Shop by round 3 15%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 24 3.7 13%, legate-of-rivergate 14 3.8 21%, wandering-mage 26 3.7 15%, wandering-traveller 14 3.7 29%, wolfsbane-alpha 17 2.8 0%, yeti-chieftain 25 4.8 28% | bramble hp r1 16, r5 23, r10 36
+
+## Runs after every change: days 740-744
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 2:2      120     13%     71%        3.48   53%/47%/0% (48%/52%/0%)         67%      84%   1.16      3.26    15.5 / 39.3            3.04           8.1       87%
+   wins: 0:14% 1:15% 2:25% 3:10% 4:7% 5:10% 6:2% 7:3% 8:0% 9:2% 10:13% | by round: r1 55% r2 43% r3 52% r4 49% r5 45% r6 51% r8 59% r10 83% r12 69%
+   activities: 4.33 of 6 a run, met shop 68% forge 72% lab 62% altar 92% camp 63% temple 78% | same twice in a row 0% of runs, the Shop by round 3 40%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 24 4.2 17%, legate-of-rivergate 14 2.8 14%, wandering-mage 26 3.7 19%, wandering-traveller 14 2.7 7%, wolfsbane-alpha 17 2.6 6%, yeti-chieftain 25 3.9 12% | bramble hp r1 16, r5 19, r10 26
+
+## Days 745-749 before (commit 6c8707e41) / after
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 2:2      120     17%     71%        3.54   53%/47%/0% (47%/53%/0%)         54%      79%   1.18      3.00    17.2 / 41.2            3.15           8.8       87%
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 2:2      120     13%     71%        3.40   52%/48%/0% (47%/53%/0%)         62%      79%   1.17      2.80    16.5 / 38.9            3.12           8.6       86%
+
+## Checks: Whetstone twice; Cold Welcome back (days 740-744)
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+whet2 2:2     120     13%     71%        3.44   53%/47%/0% (48%/52%/0%)         67%      84%   1.16      3.18    15.5 / 37.3            3.04           8.0       88%
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+cwback 2:2    120     23%     62%        4.23   59%/41%/0% (52%/48%/0%)         72%      87%   1.15      3.70    22.4 / 36.7            3.12           8.2       83%

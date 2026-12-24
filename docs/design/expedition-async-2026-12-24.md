@@ -265,3 +265,32 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 - **E2:** a fight lasts about 8.6 rounds. At 18 s a round, a round takes 3.1 min with its stops (target 2.5), a won run 37 min (target 40). At 14 s a fight round (the midpoint of qa2's measure) a round takes about 2.5 min. EXPASYNC5L's timed e2e settles it.
 - **Bots at high records** have unearned wins: winners beat them 70-88% at rounds 10-12. The more real snapshots a round has, the harder a deep run gets.
 
+
+### 6e. LABDOD1-SIM: the activities' AI and balance per option (2026-12-25)
+Owner 12-25 03:12: "what is DoD for lab? ... Balance testing. AI". The Rules, AI and Balance cells of the six activities (`docs/overnight/plan-2026-12-25.md`); art and screens are LABDOD1-ART's.
+
+**The bots' policy** (`tools/rogue/policy.js`, EXA-46): every answer a run may give now (a card or pass, an artefact, a boon, each option on each card it may take, Walk on, Rest, a Shop buy, a Merge) is tried on a copy, and the best state value wins. The value reads the run as a match will: the army's Level 10 copies with every add-on (the page's `expeditionArmyDeck`), the bramble's Health above or below 50 (never under 14 + round), the per-match effects, the run-long ones and Shells. Its weights won head-to-head leagues (`labdod.js ai --a / --b`): a thin army of the best cards (D 11) over counting every card (55% of 149 matches), Attack + 0.45 Health over a product body (55% of 229), Health at 0.35 over 1.0 (57% of 218).
+
+| Days 700-704, casual, the same 120 seeds played by both | Mean wins | Reach 10 | Under 3 | Boss won | Army | Head to head |
+|---|---|---|---|---|---|---|
+| **Policy** | **3.85** | **21%** | 53% | 71% | 12.1 | **59%** of 352 |
+| The model's bot (`R.botAnswer`: random options, best-ranked card, cheapest buys) | 2.13 | 1% | 66% | 54% | 17.0 | 41% |
+
+**The measure** (`tools/rogue/labdod.js probe`): a policy league is played twice on the same seeds; the second time, at each round's activity, that state is copied, an activity is opened there, and each option it offers (on the policy's card) and Walk on (the Campfire: Rest) is fought against the next round's snapshots of the same league (10 foes, same seeds). An option's worth is its share won less Walk on's, in points of a match; "best" is how often it was the best of its visit. Shells and picks are not in a match (Distil's 40, Strip's 25, Vow).
+
+| Activity (visits) | Worth, points of a match (se) | Always / never right | Change |
+|---|---|---|---|
+| Laboratory (579) | Stabilise +5.5 (1.0), Splice +4.8 (2.4), Stimulant +4.5 (1.0), Clone +4.4 (1.5), Distil +1.8, Mutate +1.1 (Guardian -6, Reach +6), Transmute 0.0, Culture -0.4, Reagent -1.8 (Tier 1 -4.0) | none above 48% best; Reagent below Walk on | **Reagent 8 -> 4 Health** (EXA-42): 0.0 (31 visits) |
+| Forge (221 + 138 after) | Whetstone +12.6 (best 57%, taken 98%), Sharpen +6.9, Hone +6.1, Tech +5.1, Temper +4.1 (Mend 0.0), Plating +3.4, Reinforce +3.3, Enhance +0.1 (best 19%), Fletch -2.5 | Whetstone always; Enhance, Fletch, Mend never | **Whetstone once a run; Enhance x2 (Shield 3, Armour 1); Temper never Mend; no Fletch** (EXA-43). After: Enhance +7.3, Whetstone +10.0 (best 43%) |
+| Altar (314) | Devour +17.5 (best 71%), Offering +5.8, Drain +4.3, Anoint +2.7, Blessing +2.1, Essence +1.2, Vigil +1.1, Meltdown +0.2, Vow 0.0, Blood Price -1.1 | Devour near always | **Devour's half rounds down** (EXA-44): +16.2 -> +14.0, best 62% -> 53% on the same 45 visits |
+| Campfire (314) | Cook (+5 every match) -4.0 against Rest (+10 one match); Kindle -7.3 | Rest never right from the 2nd match on | **Cook 5 -> 3** (EXA-44): a point of Health is about 0.6 of a match, so +3 for the 3-4 matches left is Rest's worth |
+| Temple (165 + 102 after) | Cold Welcome +25.8 (best 86%), Raptor Roost +12.8, Nettles +12.1, Mending +9.7, War Chest +8.3, Hardy +8.2, Supply +7.7, Bulwarks +5.9, Vanguard +5.0, Ambush +3.4, Sunlit +2.4, Moonlit +0.3, Sea Spray / Clear Skies / Still Air 0.0, High Water -0.5, Moat -0.8 | Cold Welcome always; the terrain fields and the Moat never | **No Cold Welcome in v 4 Temples** (Frost Charm and Eclipse Stone keep it); **Moat 10 -> 20%** (EXA-45). After: Moat +5.3, no field the best more than 56% |
+| Shop (147) | a boon +2.0, an artefact +1.6, Trim -0.6, a card -0.8 | none | none |
+
+**The activity bag** (SPREAD1-EX, EXA-40): the activity after each round is the first one left in a shuffled bag of the six and the day's featured one that is not the one just met; an empty bag refills. Same seeds (days 740-744, 120 policy runs a world): reach 10 21% / 20%, mean wins 3.78 / 3.91, boss won 72% / 71% (bag / weights); 4.4 / 3.6 activities a run, a repeat in 0% / 27% of runs. Cards a map a round (`EX.RD.GROW`, EXA-41) read 18% and 3.81 alone, 17% and 3.57 with the bag: kept off.
+
+**Rules** (`tests/labdod1-2026-12-25.js`): every option and Shop buy does what its text says on the Level 10 copies, the bramble and the field; no level moves; Train, Catalyst, Anneal and Tithe never come. Found: **Devour halves the card's Level 1 stats**, not the Level 10 ones the player sees (the fix needs the Level 10 stats in the model: one line in the page's `expeditionCtx` and RV 4). **Compress** opens only after a Vow (a v 4 floor starts at 12). The terrain fields read 0 on the round maps (6, 13, 20), which have no mist or wind.
+
+**Runs after these changes** (policy world, same seeds, days 740-749, 240 runs each): 10 wins 19% -> 13%, mean wins 3.66 -> 3.44, boss won 63% -> 65%. Most of the drop is Cold Welcome: with it back (days 740-744) 23% and 4.23; Whetstone twice changed nothing (13%, 3.44). Summaries of every run: `tools/rogue/labdod1-results-2026-12-25.txt`.
+
+**Still open:** E3 in the policy world (13%, band 20-30%) wants a lift that no single pick dominates (a heart back every 3rd win, `EX.HEAL_EVERY = 3`, is the first to measure); with sensible picks the boss is won 67-72% (E3: 35-55%; EXPASYNC4's 45-52% was with random picks); the game's bot ghosts still pick at random (`R.botAnswer`): moving them to the policy needs a DOM-free Level 10 reader and makes the bot fill harder.
