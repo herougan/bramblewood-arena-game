@@ -4,3 +4,4 @@
 - 03:45 DOD1 done: matrix 153 done / 96 partial / 87 missing; 20 briefs; queue rebuilt in lanes; LABDOD1-ART and SPREAD1 launched (5 agents).
 - 03:55 LABDOD1-ART done: round 3 canvas full (512 files) -> new round-4 canvas (VydqpzucfEL3xrA58P6R9c) with the activity art page; LABDOD1-ART-1 YET; ARTFIX1 queued.
 - 04:00 SPREAD1 merged: chart + puzzle placement after MAPSK3; activity bag proposal sent to LABDOD1-SIM; SPREAD1-APP / -CUR / -PACK queued; ARTFIX1 launched.
+- 04:05 EXPASYNC5L-2 finished -> package review; ARTFIX1 launched; SPREAD1's activity-bag proposal handed to LABDOD1-SIM to measure. Running: LABDOD1-SIM, FACTIONKIT1+GUESTDECK4, ARTFIX1, review.
