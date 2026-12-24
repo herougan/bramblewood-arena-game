@@ -83,15 +83,15 @@ class Flow:
         """Wait for the action, hit-test it, click it as a player would (a mouse click at its centre). When an in-between screen
         covers it (a pack opener, a swap window, a story beat, a coach tip), close that first, as a player would. A cover that stays is a
         failure; the click then goes to the element directly so the flow can go on."""
-        t = time.time(); h = None; cleared = []
-        while time.time() - t < secs:
+        t = t00 = time.time(); h = None; cleared = []
+        while time.time() - t < secs and time.time() - t00 < 180:
             h = await self.hit(sel)
             if h and 'cover' not in h: break
             if h and 'cover' in h:
                 c = await self.clear()
                 if not c and 'dialogueDock' in h['cover'] and await self.hit('#dialogueDock .dlg-hide') and 'cover' not in (await self.hit('#dialogueDock .dlg-hide')):
                     hh = await self.hit('#dialogueDock .dlg-hide'); await self.pg.mouse.click(hh['x'], hh['y']); c = ['dialogue dock (hidden)']
-                if c: cleared += c; continue
+                if c: cleared += c; t = time.time(); continue  # time spent closing screens does not count against the wait
             await self.pg.wait_for_timeout(400)
         if cleared: log(self.w, f'      ({what}: first closed {cleared})')
         if not h:
