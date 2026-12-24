@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 120,
+  "proposed": 121,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -1895,7 +1895,7 @@
     "home": [],
     "fights": {
      "md": 9,
-     "mpd": 3,
+     "mpd": 4,
      "mdv": 9,
      "m3": 3,
      "mcm": 1,
@@ -2631,7 +2631,7 @@
     ],
     "fights": {
      "mbs": 7,
-     "mrf": 7
+     "mrf": 4
     }
    },
    "source": "map",
@@ -2681,7 +2681,7 @@
     "home": [],
     "fights": {
      "mbs": 10,
-     "mrf": 4
+     "mrf": 6
     }
    },
    "source": "pack",
@@ -3625,7 +3625,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 9
+     "m3": 8
     }
    },
    "source": "pack",
@@ -6247,7 +6247,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 2,
-   "firstMap": 6,
+   "firstMap": 7,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -6269,7 +6269,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 3,
      "m8": 15,
      "m11": 4,
      "ms": 10
@@ -9060,7 +9059,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mif": 3,
+     "mif": 4,
      "mrf": 3,
      "m21": 1,
      "m11": 3,
@@ -9694,8 +9693,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 8,
-     "m10": 16,
+     "mpc": 10,
+     "m10": 19,
      "mtut": 2,
      "muc": 10
     }
@@ -9967,7 +9966,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 17,
+     "mw": 18,
      "m8": 4,
      "m10": 4,
      "ms": 3,
@@ -10128,7 +10127,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 12,
+     "mw": 13,
      "m8": 7,
      "mu": 3,
      "ms": 4
@@ -12419,7 +12418,7 @@
     "home": [],
     "fights": {
      "mfj": 11,
-     "m22": 9,
+     "m22": 8,
      "mlb": 250
     }
    },
@@ -12630,7 +12629,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mg": 18
+     "mg": 20
     }
    },
    "source": "pack",
@@ -14034,7 +14033,7 @@
     "home": [],
     "fights": {
      "m7": 8,
-     "msr": 5,
+     "msr": 8,
      "mjd": 1,
      "mj": 1
     }
@@ -14258,6 +14257,7 @@
      "m3": 4,
      "m6": 3,
      "mi": 9,
+     "m22": 1,
      "muc": 15
     }
    },
@@ -14317,8 +14317,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 4,
-     "m10": 2
+     "mpc": 5,
+     "m10": 3
     }
    },
    "source": "pack",
@@ -15046,7 +15046,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 14
+     "m6": 15
     }
    },
    "source": "pack",
@@ -22964,7 +22964,7 @@
      "mcq"
     ],
     "fights": {
-     "mcq": 11,
+     "mcq": 9,
      "mlb": 200
     }
    },
@@ -23122,7 +23122,7 @@
     ],
     "fights": {
      "mtr": 16,
-     "m3": 1
+     "m3": 2
     }
    },
    "source": "map",
@@ -23436,9 +23436,9 @@
     "home": [],
     "fights": {
      "m5": 7,
-     "mpc": 8,
+     "mpc": 9,
      "mtr": 10,
-     "mbc": 10
+     "mbc": 11
     }
    },
    "source": "pack",
@@ -25203,7 +25203,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mkf": 8
+     "mkf": 10
     }
    },
    "source": "raid",
@@ -25534,7 +25534,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "desert-glass"
+    "desert-glass",
+    "pale-desert"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -25571,13 +25572,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 15,
+     "mpd": 19,
      "mdv": 17
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Desert",
+    "biome": "type Desert; fights mostly on pale-desert",
     "family": "species Canid",
     "faction": "hunter type / name"
    }
@@ -25745,8 +25746,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "mountain-sky",
-    "volcanic-ash"
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Bovine",
@@ -25782,17 +25782,17 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 11,
+     "mpc": 9,
      "m21": 4,
      "m11": 4,
-     "m22": 17,
+     "m22": 12,
      "m10": 2,
      "mtut": 2
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mountain; fights mostly on volcanic-ash",
+    "biome": "type Mountain",
     "family": "species Bovine",
     "faction": "default"
    }
@@ -27030,7 +27030,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 8,
+     "mrf": 9,
      "m9": 21
     }
    },
@@ -29403,7 +29403,7 @@
     "home": [],
     "fights": {
      "m2": 7,
-     "mcq": 7,
+     "mcq": 9,
      "m10": 3
     }
    },
@@ -30173,7 +30173,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 10,
+     "mw": 14,
      "mu": 10,
      "m2": 2,
      "mz": 4,
@@ -30656,7 +30656,7 @@
      "mbc"
     ],
     "fights": {
-     "mbc": 12,
+     "mbc": 10,
      "m23": 1
     }
    },
@@ -30725,7 +30725,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "desert-glass"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -30734,8 +30735,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 31,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -30761,11 +30762,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mbc": 2
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest",
+    "biome": "type Forest; fights mostly on desert-glass",
     "family": "species Mammal",
     "faction": "default"
    }
@@ -31023,7 +31026,7 @@
     "home": [],
     "fights": {
      "mt": 18,
-     "m6": 20,
+     "m6": 21,
      "muc": 6
     }
    },
@@ -31338,7 +31341,7 @@
     "fights": {
      "mfs": 17,
      "mif": 12,
-     "m22": 20
+     "m22": 23
     }
    },
    "source": "pack",
@@ -32769,7 +32772,7 @@
     ],
     "fights": {
      "mtr": 4,
-     "mbc": 11
+     "mbc": 8
     }
    },
    "source": "map",
@@ -33068,7 +33071,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 4,
+     "m3": 6,
      "me": 3,
      "muc": 6
     }
@@ -33280,7 +33283,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 24,
+     "mpd": 20,
      "mpc": 7
     }
    },
@@ -33680,7 +33683,7 @@
     "fights": {
      "mdv": 5,
      "m6": 1,
-     "m22": 6
+     "m22": 8
     }
    },
    "source": "pack",
@@ -33740,7 +33743,7 @@
      "m3"
     ],
     "fights": {
-     "m3": 2,
+     "m3": 4,
      "m22": 4,
      "m10": 2,
      "muc": 1
@@ -34550,7 +34553,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 7
+     "mw": 8
     }
    },
    "source": "pack",
@@ -34668,7 +34671,7 @@
      "m10"
     ],
     "fights": {
-     "m10": 6
+     "m10": 7
     }
    },
    "source": "map",
@@ -35418,7 +35421,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mkf": 5,
+     "mkf": 6,
      "mwg": 16,
      "mjr": 24
     }
@@ -35745,7 +35748,7 @@
      "mb": 1,
      "mh": 2,
      "mtg": 1,
-     "m6": 1,
+     "m6": 2,
      "muc": 3
     }
    },
@@ -36017,7 +36020,7 @@
      "mtp": 11,
      "mjd": 1,
      "mi": 1,
-     "mg": 21
+     "mg": 19
     }
    },
    "source": "pack",
@@ -39325,8 +39328,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 4,
-   "firstMap": 46,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -39352,9 +39355,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "m10": 2
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -39468,7 +39469,7 @@
     "home": [],
     "fights": {
      "m11": 21,
-     "m22": 2
+     "m22": 3
     }
    },
    "source": "pack",
@@ -40023,9 +40024,9 @@
     "home": [],
     "fights": {
      "mfs": 8,
-     "mif": 11,
+     "mif": 13,
      "m11": 8,
-     "m6": 16,
+     "m6": 17,
      "muc": 9
     }
    },
@@ -40248,7 +40249,7 @@
     "fights": {
      "mfs": 15,
      "mif": 8,
-     "m6": 11,
+     "m6": 8,
      "mi": 6,
      "muc": 6
     }
@@ -41553,7 +41554,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msr": 8
+     "msr": 5
     }
    },
    "source": "pack",
@@ -42085,7 +42086,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 14,
+     "mw": 12,
      "mk": 1,
      "mwg": 5,
      "ms": 7
@@ -42353,7 +42354,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 15,
+     "mpd": 14,
      "mn": 3,
      "mcm": 1
     }
@@ -43491,7 +43492,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15
+     "mw": 13
     }
    },
    "source": "pack",
@@ -46496,7 +46497,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mkf": 10
+     "mkf": 8
     }
    },
    "source": "pack",
@@ -52167,7 +52168,7 @@
     "home": [],
     "fights": {
      "m21": 19,
-     "m22": 4,
+     "m22": 3,
      "m10": 5,
      "muc": 1
     }
@@ -52849,7 +52850,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 18
+     "mpc": 16
     }
    },
    "source": "pack",
@@ -53078,7 +53079,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 8
+     "mbc": 10
     }
    },
    "source": "pack",
@@ -53124,7 +53125,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mkf": 19
+     "mkf": 18
     }
    },
    "source": "pack",
@@ -57491,13 +57492,98 @@
    }
   },
   {
-   "id": "dire-fawn-scout",
+   "id": "dire-hedgerow-shrew",
+   "name": "Old Common Shrew",
+   "internalName": "Dire Common Shrew",
+   "nameProposal": true,
+   "icon": "🐁",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "mammal",
+   "sub": "Mammal",
+   "animal": "shrew",
+   "animalGroup": "shrew",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 49,
+   "body": {
+    "cost": 1,
+    "wait": 0,
+    "attack": 2,
+    "health": 8,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Field",
+    "Mammal"
+   ],
+   "maps": {
+    "home": [
+     "mo"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "hedgerow-shrew",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.6
+    },
+    "N": 18.1,
+    "N2": 57.15,
+    "x1": 14,
+    "x2": 16,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 1,
+     "wait": 0,
+     "attack": 3,
+     "health": 8
+    },
+    "baseSkills": [
+     [
+      "foraging",
+      1
+     ]
+    ],
+    "map": "mo",
+    "mapName": "The Old Bramble",
+    "mapNo": 49
+   },
+   "why": {
+    "biome": "Common Shrew's ground, later on The Old Bramble (Map 49)",
+    "family": "from Common Shrew",
+    "faction": "from Common Shrew"
+   }
+  },
+  {
+   "id": "elder-fawn-scout",
    "name": "Old White-tailed Deer",
-   "internalName": "Dire White-tailed Deer",
+   "internalName": "Elder White-tailed Deer",
    "nameProposal": true,
    "icon": "🦌",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "superrare",
    "biomes": [
     "meadow-forest"
    ],
@@ -57507,14 +57593,14 @@
    "animalGroup": "deer",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "medium",
    "stage": 4,
    "firstMap": 49,
    "body": {
     "cost": 1,
-    "wait": 0,
+    "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -57531,33 +57617,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "dire",
+    "tier": "elder",
     "of": "fawn-scout",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
+    "wait": 1,
+    "rarityStep": 2,
     "eff": {
      "attack": 2,
-     "health": 2
+     "health": 2.8
     },
-    "N": 20.56,
-    "N2": 73.74,
-    "x1": 16,
-    "x2": 20,
+    "N": 25.77,
+    "N2": 115.85,
+    "x1": 20,
+    "x2": 28,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.4,
-      "health": 1.5
+      "attack": 1.8,
+      "health": 2
      },
      "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 8
+     "wait": 1,
+     "attack": 2,
+     "health": 10
     },
     "baseSkills": [
      [
@@ -57573,92 +57659,6 @@
     "biome": "White-tailed Deer's ground, later on The Old Bramble (Map 49)",
     "family": "from White-tailed Deer",
     "faction": "from White-tailed Deer"
-   }
-  },
-  {
-   "id": "elder-roe-deer",
-   "name": "Old Roe Deer",
-   "internalName": "Elder Roe Deer",
-   "nameProposal": true,
-   "icon": "🦌",
-   "status": "proposed",
-   "rarity": "veryrare",
-   "biomes": [
-    "meadow-forest"
-   ],
-   "family": "mammal",
-   "sub": "Cervid",
-   "animal": "deer",
-   "animalGroup": "deer",
-   "subtype": null,
-   "faction": "wild",
-   "size": "large",
-   "stage": 4,
-   "firstMap": 49,
-   "body": {
-    "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 14,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Deer",
-    "Forest",
-    "Cervid"
-   ],
-   "maps": {
-    "home": [
-     "mo"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "elder",
-    "of": "roe-deer",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
-    "eff": {
-     "attack": 2,
-     "health": 2
-    },
-    "N": 32.94,
-    "N2": 189.28,
-    "x1": 26,
-    "x2": 56,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.8,
-      "health": 2
-     },
-     "cost": 2,
-     "wait": 2,
-     "attack": 4,
-     "health": 14
-    },
-    "baseSkills": [
-     [
-      "stealth",
-      null
-     ]
-    ],
-    "map": "mo",
-    "mapName": "The Old Bramble",
-    "mapNo": 49
-   },
-   "why": {
-    "biome": "Roe Deer's ground, later on The Old Bramble (Map 49)",
-    "family": "from Roe Deer",
-    "faction": "from Roe Deer"
    }
   },
   {
@@ -58429,6 +58429,96 @@
     "biome": "Tunnel Wyrm's ground, later on The Old Bramble (Map 49)",
     "family": "from Tunnel Wyrm",
     "faction": "from Tunnel Wyrm"
+   }
+  },
+  {
+   "id": "dire-alpine-salamander",
+   "name": "Summit Salamander",
+   "internalName": "Dire Alpine Salamander",
+   "nameProposal": true,
+   "icon": "🦎",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "mountain-sky"
+   ],
+   "family": "amphibian",
+   "sub": "Amphibian",
+   "animal": "salamander",
+   "animalGroup": "salamander",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 38,
+   "body": {
+    "cost": 3,
+    "wait": 1,
+    "attack": 3,
+    "health": 15,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Mountain",
+    "Newt",
+    "Amphibian"
+   ],
+   "maps": {
+    "home": [
+     "m21"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "alpine-salamander",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 2,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.25
+    },
+    "N": 30.18,
+    "N2": 158.89,
+    "x1": 24,
+    "x2": 45,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 14
+    },
+    "baseSkills": [
+     [
+      "regen",
+      2
+     ],
+     [
+      "offspring",
+      1
+     ]
+    ],
+    "map": "m21",
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
+   },
+   "why": {
+    "biome": "Alpine Salamander's ground, later on The Frozen Crown (Map 38)",
+    "family": "from Alpine Salamander",
+    "faction": "from Alpine Salamander"
    }
   },
   {
