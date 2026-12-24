@@ -382,11 +382,12 @@
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add alpine-avalanche to m22 special: a bear of the snowfields",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add magma-titan to m22 special: a beast of the hot ground",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs",
-  "2026-12-24 (MAPSK3) mp: grass-snake leaves",
-  "2026-12-24 (MAPSK3) mr: grass-snake leaves",
-  "2026-12-24 (MAPSK3) m2: grass-snake leaves",
-  "2026-12-24 (MAPSK3) mc: great-skua leaves",
-  "2026-12-24 (MAPSK3) m21: + great-skua"
+  "2026-12-24 (MAPSK3) drop grass-snake off mp: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop grass-snake off mr: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop grass-snake off m2: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop great-skua off mc: Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51); the Great Skua keeps it there",
+  "2026-12-24 (MAPSK3) add great-skua on m21: Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51); the Great Skua keeps it there",
+  "2026-12-24 (MAPSK3) add lamprey on m8: Leech premieres on Map 7 (owner 12-24 11:51: \"leech from there back to 7\"); a bloodsucker of the bayou, Leech already (it stays on Map 14)"
  ],
  "maps": {
   "m1": {
@@ -624,7 +625,8 @@
     "constrictor-coil",
     "crocodile-ambusher",
     "swamp-alligator",
-    "myxozoan"
+    "myxozoan",
+    "lamprey"
    ],
    "submaps": {
     "mm": [

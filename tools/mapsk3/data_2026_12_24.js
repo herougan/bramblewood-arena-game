@@ -34,16 +34,19 @@ const R = {
   // 7. Keen Sense premieres on Map 9 (Caves & Alcoves), Leech on Map 7 (Sable Swampmire)
   'star-nosed-mole': { drop: ['speed'], add: { keenSense: true }, why: 'Keen Sense premieres on Map 9 (owner 12-24 11:51: "Move Keen Sense into caves and alcoves"): twenty-two fingers on its face find what eyes miss' },
   'cave-olm': { add: { keenSense: true }, why: 'Keen Sense premieres on Map 9: it forgot it had eyes and misses nothing in the dark' },
-  'mosquito-cloud': { drop: ['bleed'], add: { sap: true }, why: 'Leech premieres on Map 7 (owner 12-24 11:51: "leech from there back to 7"): the cloud drinks (was Bleed; Alligator Gar and Crocodile Ambusher keep Bleed there)' },
   'barrow-leech-bat': { add: { sap: true }, why: 'Leech premieres on Map 7: "Drinks first. Asks questions never."' },
 };
 // Daunt on the unplaced cards becomes Weaken (Daunt lasting, the Map 23 row), the same number; nothing else changes (out of play, no budget)
 const WEAKEN = ['white-dragon', 'lurking-dread', 'ashmantle-fiend', 'sphinx'];
 // ---- cards that change map (stats kept): Grass Snake keeps Thanatosis and goes to Map 49 (its list already), Great Skua keeps Dogfighter and goes to Map 38
 const MOVE = {
-  'grass-snake': { out: ['mp', 'mr', 'm2'], into: null, source: { kind: 'pack', tier: 6, map: 'mo' }, why: 'Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the snake that plays dead keeps it and leaves Maps 4, 12 and 14 for The Old Bramble (Map 49, already on its list), a pack card there; was 2-A-1\'s first-clear card (the Green Frog is the first-clear pack card there now)' },
-  'great-skua': { out: ['mc'], into: 'm21', source: { kind: 'pack', tier: 5, map: 'm21' }, why: 'Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51: a bird map further along); the skua that chases other birds there keeps it, a pack card of that list; was a 3-7 first-clear card (Hawk Arrowkeeper stays one)' } };
-const ADD_LIST = {}; // (the Eastern Newt was tried in the Grass Snake's place at Lilypad Reach: an uncommon there is budgeted at Map 1, where it is 2-10% over; Lilypad Reach keeps its 9 other cards)
+  'grass-snake': { out: ['mp', 'mr', 'm2'], into: null, source: { kind: 'pack', tier: 6, map: 'mo' }, note: 'Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)', why: 'Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the snake that plays dead keeps it and leaves Maps 4, 12 and 14 for The Old Bramble (Map 49, already on its list), a pack card there; was 2-A-1\'s first-clear card (the Green Frog is the first-clear pack card there now)' },
+  'great-skua': { out: ['mc'], into: 'm21', source: { kind: 'pack', tier: 5, map: 'm21' }, note: 'Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51); the Great Skua keeps it there', why: 'Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51: a bird map further along); the skua that chases other birds there keeps it, a pack card of that list; was a 3-7 first-clear card (Hawk Arrowkeeper stays one)' } };
+// Leech's second carrier on Map 7: the Lamprey (already Leech, on Map 14's list; once in the owner's Map 7 Yes picks) joins Sable Swampmire, in band there as it is
+// (the Mosquito Cloud was tried with Leech: 1/5 -> 1/2 by the refit, and Bleed off it left the Canopy's decks one status card short, tests/skir1).
+// (The Eastern Newt was tried in the Grass Snake's place at Lilypad Reach: an uncommon there is budgeted at Map 1, where it is 2-10% over; Lilypad Reach keeps its 9 other cards.)
+const ADD_LIST = { m8: ['lamprey'] }, ADD_WHY = { lamprey: 'Leech premieres on Map 7 (owner 12-24 11:51: "leech from there back to 7"); a bloodsucker of the bayou, Leech already (it stays on Map 14)' };
+const ADD_SOURCE = { lamprey: { kind: 'pack', tier: 2, map: 'm8' } };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];
 const useAt = (c, Lv) => L.at(ctx, c, Lv, ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[c.id] || c));
@@ -79,9 +82,11 @@ for (const [id, m] of Object.entries(MOVE)) { const c = by[id]; if (JSON.stringi
 
 // ---- map lists
 const P = J('canonical/map-pools.json'), pools = P.maps, ch = [];
-for (const [id, m] of Object.entries(MOVE)) { for (const mid of m.out) { const l = pools[mid].cards, i = l.indexOf(id); if (i >= 0) { l.splice(i, 1); ch.push(`${S} ${mid}: ${id} leaves`); } ['special'].forEach(k => { const s = pools[mid][k] || [], j = s.indexOf(id); if (j >= 0) { s.splice(j, 1); ch.push(`${S} ${mid} ${k}: ${id} leaves`); } }); }
-  if (m.into && !pools[m.into].cards.includes(id)) { pools[m.into].cards.push(id); ch.push(`${S} ${m.into}: + ${id}`); } }
-for (const [mid, ids] of Object.entries(ADD_LIST)) for (const id of ids) if (!pools[mid].cards.includes(id)) { pools[mid].cards.push(id); ch.push(`${S} ${mid}: + ${id}`); }
+// the notes in the form tests/skir1 and tests/list1 read ("<date> (<PKG>) add|drop <id> on|off <map>: why")
+for (const [id, m] of Object.entries(MOVE)) { for (const mid of m.out) { const l = pools[mid].cards, i = l.indexOf(id); if (i >= 0) { l.splice(i, 1); ch.push(`${S} drop ${id} off ${mid}: ${m.note}`); } ['special'].forEach(k => { const s = pools[mid][k] || [], j = s.indexOf(id); if (j >= 0) { s.splice(j, 1); ch.push(`${S} drop ${id} off ${mid} special: ${m.note}`); } }); }
+  if (m.into && !pools[m.into].cards.includes(id)) { pools[m.into].cards.push(id); ch.push(`${S} add ${id} on ${m.into}: ${m.note}`); } }
+for (const [mid, ids] of Object.entries(ADD_LIST)) for (const id of ids) if (!pools[mid].cards.includes(id)) { pools[mid].cards.push(id); ch.push(`${S} add ${id} on ${mid}: ${ADD_WHY[id]}`); }
+for (const [id, src] of Object.entries(ADD_SOURCE)) if (JSON.stringify(by[id].source) !== JSON.stringify(src)) { note(by[id], `${S}: ${ADD_WHY[id]}; source ${JSON.stringify(by[id].source)} -> ${JSON.stringify(src)} (its first list is Map 7 now).`); by[id].source = src; }
 P._changes = (P._changes || []).concat(ch);
 // ---- picks: Yes = the list again on a touched map (the Admin view's tiles count Yes)
 const picksTxt = read('canonical/map-picks.json'), K = JSON.parse(picksTxt), touched = new Set([...Object.values(MOVE).flatMap(m => m.out.concat(m.into ? [m.into] : [])), ...Object.keys(ADD_LIST)]);
@@ -112,7 +117,7 @@ if (M.mb.number === 3) {
   moveRow('mr', 'Keen Sense', true, 'owner 12-24 11:51: "Move Keen Sense into caves and alcoves"; Map 9');
   addRow('m4', 'Keen Sense', true, 'owner 12-24 11:51: caves and alcoves; Star-nosed Mole, Cave Olm');
   moveRow('m4', 'Leech', true, 'owner 12-24 11:51: "leech from there back to 7"; Map 7');
-  addRow('m8', 'Leech', true, 'owner 12-24 11:51: back to Map 7; Mosquito Cloud, Barrow Leech Bat');
+  addRow('m8', 'Leech', true, 'owner 12-24 11:51: back to Map 7; Barrow Leech Bat, Lamprey');
   if (M.ms && M.ms.featured.includes('Tangle')) { M.ms.featured = []; M.ms.added = []; M.ms.carriers = {}; M.ms.why += `; ${S}: Tangle premieres on Map 33 now; the Velvet Worm's glue is Constrict, so this side row features nothing`; }
   SK._about += ` ${S}: Pebble Beach is Map 2 and Clovermead Map 3; Thanatosis 4 -> 49, Dogfighter 5 -> 38, Slow 1 -> 23, Regenerate 1 -> 23 (its row had it), Daunt off Map 28 and every card, Tangle 18 -> 33, Keen Sense 12 -> 9, Leech 9 -> 7.`;
 }
@@ -144,7 +149,8 @@ if (!DRY) {
   const mfTxt = read('canonical/map-fields.json'); fs.writeFileSync(at('canonical/map-fields.json'), JSON.stringify(MF, null, /^ "/m.test(mfTxt) ? 1 : 2) + (mfTxt.endsWith('\n') ? '\n' : ''));
   if (pro !== proBefore) fs.writeFileSync(at('canonical/pro-skirmishes.json'), pro);
   const pbTxt = read('canonical/pack-bonus-suggestions.json'); fs.writeFileSync(at('canonical/pack-bonus-suggestions.json'), JSON.stringify(PB, null, /^ "/m.test(pbTxt) ? 1 : 2) + (pbTxt.endsWith('\n') ? '\n' : ''));
-  fs.mkdirSync(at('docs/balance/mapsk3'), { recursive: true }); fs.writeFileSync(at('docs/balance/mapsk3/redesigns.json'), JSON.stringify(log, null, 1) + '\n');
+  fs.mkdirSync(at('docs/balance/mapsk3'), { recursive: true }); const RF = at('docs/balance/mapsk3/redesigns.json'), prev = fs.existsSync(RF) ? JSON.parse(fs.readFileSync(RF, 'utf8')) : []; // a re-run keeps the earlier rows, a re-done card replaces its row
+  fs.writeFileSync(RF, JSON.stringify(prev.filter(x => !log.some(y => y.id === x.id)).concat(log), null, 1) + '\n');
 }
 log.forEach(x => console.log(x.id, Array.isArray(x.from) ? `${x.from[0]}/${x.from[1]} -> ${x.to[0]}/${x.to[1]} use ${x.use.join(' -> ')}${x.band ? '' : ' OUT OF BAND'}${x.keepStats ? ' (owner card: his numbers)' : ''} ${JSON.stringify(x.to[2])}` : `${x.from} -> ${x.to}`));
 console.log(ch.join('\n')); console.log('picks', synced.join('; '), '| pro decks changed:', pro !== proBefore);

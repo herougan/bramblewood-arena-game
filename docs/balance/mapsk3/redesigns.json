@@ -457,32 +457,6 @@
   "why": "Keen Sense premieres on Map 9: it forgot it had eyes and misses nothing in the dark"
  },
  {
-  "id": "mosquito-cloud",
-  "from": [
-   1,
-   5,
-   {
-    "flying": true,
-    "bleed": 1
-   }
-  ],
-  "to": [
-   1,
-   5,
-   {
-    "flying": true,
-    "sap": true
-   }
-  ],
-  "use": [
-   0.957,
-   0.948
-  ],
-  "band": true,
-  "keepStats": false,
-  "why": "Leech premieres on Map 7 (owner 12-24 11:51: \"leech from there back to 7\"): the cloud drinks (was Bleed; Alligator Gar and Crocodile Ambusher keep Bleed there)"
- },
- {
   "id": "barrow-leech-bat",
   "from": [
    2,

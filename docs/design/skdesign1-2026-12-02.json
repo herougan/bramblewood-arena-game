@@ -603,8 +603,9 @@
     "2-A-4": {
      "theme": "the old sturgeon's shallows",
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
+     "mapsk3": "2026-12-24 (MAPSK3, owner 12-24 11:51: Thanatosis is reserved for Map 41+): leader lotus-frog (was grass-snake; the Grass Snake went to Map 49 with Thanatosis)",
      "show": "raft-spider",
      "deck": {
       "raft-spider": 3,
