@@ -1,3 +1,4 @@
 # Overnight log (5 lines a wake-up)
 - 03:20 start: plan, queue; wave 1 launched (DOD1, EXPASYNC5L-2, CARDNAME1, FACTIONKIT1+GUESTDECK4); wake-ups every ~45 min to 09:00.
 - 03:35 CARDNAME1 done: 24 boards on the round-3 canvas (10 looks, today), guide docs/design/cardname1-2026-12-25.md, CARDNAME1-1 YET (default foot scroll); found the name-scroll squeeze bug -> CARDNAME1-FIX queued; LABDOD1-SIM launched.
+- 03:45 DOD1 done: matrix 153 done / 96 partial / 87 missing; 20 briefs; queue rebuilt in lanes; LABDOD1-ART and SPREAD1 launched (5 agents).
