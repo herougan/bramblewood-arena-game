@@ -2499,6 +2499,30 @@ function pounceMode(v){ v = Array.isArray(v) ? (v[0] === 'n' ? v[1] : v[0]) : v;
 function pounceWords(v){ const m = pounceMode(v); return m === 'attack' ? '&lt;Att&gt;' : m === 'health' ? '&lt;Hp&gt;' : String(numOr(Array.isArray(v) ? v[1] : v, 1)); }
 function stunRounds(v){ const n = v === true ? 1 : Number(v) || 0; return n > 5 ? 1 : Math.max(1, Math.round(n)); }
 function skillText(p, v, e){ const f = SKILL_TEXT[p.key], n = p.numberKey ? (e||{})[p.numberKey] : undefined; try{ return f ? f(v, n, e) : p.desc(v, n, e); }catch(_){ return p.desc(v, n, e); } }
+const SKTEXT1_SHORT = {
+  tangle: v=> ({n: numOr(v, 1)}), web: v=> ({n: numOr(v, 1)}), wither: v=> ({n: numOr(v, 1)}), weaken: v=> ({n: numOr(v, 1)}), wilting: v=> ({n: numOr(v, 1)}),
+  render: v=> ({n: numOr(v, 1)}), bludgeon: ()=> ({}),
+};
+Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
+function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
+function skillTextVars(p, v, e){
+  const vars = {}, T0 = TX, root = typeof window !== 'undefined' ? window : globalThis;
+  root.TX = (k, o)=>{ if(o) Object.keys(o).forEach(x=>{ if(!(x in vars)) vars[x] = o[x]; }); return T0(k, o); };
+  try{ skillText(p, v, e || {}); }catch(_){} finally{ root.TX = T0; }
+  if(vars.n == null) vars.n = numOr(v, p.defaultValue != null ? p.defaultValue : 1);
+  return vars;
+}
+function skillLongText(p, v, e){
+  if(!p) return '';
+  if(v === undefined || (v === true && p.kind === 'number')) v = p.kind === 'number' ? (p.defaultValue != null ? p.defaultValue : 1) : true;
+  if(skTextHas('ui.sklong-' + p.key)) return TX('ui.sklong-' + p.key, skillTextVars(p, v, e));
+  let t = ''; try{ t = skillText(p, v, e || {}); }catch(_){}
+  if(p.codexNote) t += ' ' + p.codexNote;
+  const cx = typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[p.key]; if(cx) t += ' ' + cx();
+  return t;
+}
+function skillWeakText(key){ return skTextHas('ui.skweak-' + key) ? TX('ui.skweak-' + key) : ''; }
+function skillComboText(key){ return skTextHas('ui.skcombo-' + key) ? TX('ui.skcombo-' + key) : ''; }
 const SKILL_REVEAL_MAP = {
   diurnal:     {from:1, tutorials:true, parts:['diurnalHp', 'diurnalGrant']},
   nocturnal:   {from:1, parts:['nocturnalHp', 'nocturnalGrant']},
@@ -2961,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '74e5f22eb1ff', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = 'fd2cc5291cd5', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;

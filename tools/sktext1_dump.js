@@ -24,7 +24,9 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
       let cx = ''; try{ cx = (typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[key]) ? SKILL_CODEX_NOTE[key]() : ''; }catch(e){}
       const cxUsed = log; log = null;
       return {key, label: p.label, cat: p.category, kind: p.kind, def: p.defaultValue, short, shortKeys: used, note: p.codexNote || '', noteKeys: p.codexNote ? (rev[p.codexNote] || []) : [], cx, cxKeys: cxUsed,
-        counters: SKILL_COUNTERS[key] || [], textFn: !!SKILL_TEXT[key]}; });
+        counters: SKILL_COUNTERS[key] || [], textFn: !!SKILL_TEXT[key],
+        long: typeof skillLongText === 'function' ? skillLongText(p, p.kind === 'number' && !p.blankOk ? 1 : true, {}) : '', hasLong: !!BW_TEXT['ui.sklong-' + key],
+        weak: typeof skillWeakText === 'function' ? skillWeakText(key) : '', combo: typeof skillComboText === 'function' ? skillComboText(key) : ''}; });
     window.TX = T0; return out;
   });
   fs.writeFileSync(OUT, JSON.stringify(r, null, 1)); console.log('skills:', r.length, '->', OUT);
