@@ -2,9 +2,9 @@
 Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. Lanes run one package at a time; C / D items run alongside anything.
 
 ## Lane A: arena_app.js (one at a time)
-- [~] EXPASYNC5L-2 FIXING 04:15 (review FIX FIRST: Wardrobe redraw guard, grant cost per render, treeItems filter, no buttons beside Start a run per owner 17:09, dark shots)
+
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [ ] CARDNAME1-FIX: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
+- [ ] CARDNAME1-FIX RUNNING 04:35: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
@@ -37,5 +37,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- EXPASYNC5L-2 (04:35, merged): Trail Tree + Unlocks (Level bar opens them; only Start a run on the home), 159 earned looks wearable, Expedition Level + badges on the profile card; light / dark shots
 - [x] DOD1 (03:40): docs/overnight/dod-matrix.md — 387 cells: done 153, partial 96, missing 87, n/a 51
 - [x] CARDNAME1 (03:35): 10 looks on the canvas, CARDNAME1-1 YET

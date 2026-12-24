@@ -13,3 +13,4 @@
 - 04:05 DOD1 matrix already in docs/overnight/dod-matrix.md; queue ranked by it.
 - 04:05 next in lane A after EXPASYNC5L-2: CARDNAME1-FIX, then PUZZLE2 wiring on PUZZLE-CORE.
 - 04:05 batch-1023e: 14 packages waiting for the owner's release yes; nothing pushed to main.
+- 04:35 EXPASYNC5L-2 merged after review fixes (smoke 1 passed 6 cached; package tests 3 passed 4 cached); CARDNAME1-FIX launched in lane A.
