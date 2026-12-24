@@ -28,7 +28,7 @@ function withVariant(v, fn){ try{ deep(R.EX, v.ex); deep(R.GOALS, v.goals); deep
 
 // One day's league: n runs; returns a row a run (and the edge rows).
 function day(d, n, ai, edge, v, bench, flip, even, policy){
-  const cx = {defs: S.ctx.defs, road: S.ctx.road}, fights = new Map(), edges = [], benches = []; // a fresh ctx: the model's bot memo is per ctx (a variant changes the bots)
+  const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, fights = new Map(), edges = [], benches = []; // a fresh ctx: the model's bot memo is per ctx (a variant changes the bots)
   const fight = (run, x)=>{ const boss = !!(x && x.boss), o = F.fight(cx, run, {aiA: ai[0], aiB: ai[1], boss: v.boss});
     if(flip && !boss && o.res !== true && Gh.mulberry32(Gh.hashStr(run.seed + '|flip|' + run.fights))() < flip) o.res = true; // an assumed pilot edge: a lost or drawn match won with odds flip
     const rec = {r: run.round, kind: boss ? 'boss' : 'fight', res: o.res === true ? 'w' : o.res === false ? 'l' : 'd', rounds: o.rounds, bot: !boss && !!(x && x.bot), hp: o.hpA, foeHp: o.hpB, facts: o.facts};
