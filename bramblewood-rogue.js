@@ -32,7 +32,8 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
   // no win toward WIN; true: it counts as a match (owner call EXA-BOSS pending; EXA-13). A Campfire's Rest: RD.REST more Health for the next fight (EXA-18).
-  BOSS:{AFTER:5, MAPS:[5, 8], GOALS:3, COUNTS:false},
+  // EXPASYNC4-SIM (2026-12-24, EXA-23): MAPS 5-8 -> 8-13: at Level 10 (tools/rogue/fight.js) the Maps 5-8 bosses were won 64% (E3: 35-55%); Maps 8-13 45-52%, a goal met in 83-88%.
+  BOSS:{AFTER:5, MAPS:[8, 13], GOALS:3, COUNTS:false},
   // Missions: one primary and one secondary at the start, one more every EVERY fights up to MAX; a secondary pays SHELLS, a primary an artefact pick.
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   // The start: CHARS leaders offered, the starter's BASE Commons, then PICK of OFFER Commons (up to OWN of them the starter's own).

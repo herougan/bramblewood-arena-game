@@ -2632,6 +2632,20 @@
    "updated": "2026-12-24T19:56:46",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXPASYNC4-SIM",
+   "kind": "package",
+   "branch": "expasync4sim",
+   "worktree": "/home/claude/wt-expasync4sim",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T20:18:15",
+   "updated": "2026-12-24T20:18:15",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

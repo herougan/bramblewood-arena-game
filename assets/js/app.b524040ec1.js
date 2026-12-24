@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '89d4bf90a37d', BUILD_CARD_HASH = '1343e9a4026ffbc4ec881b1d334dd517f79a395479f97d4cbfda19adcae66742';
+const BUILD_ID = '977df8580214', BUILD_CARD_HASH = '1343e9a4026ffbc4ec881b1d334dd517f79a395479f97d4cbfda19adcae66742';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -52273,7 +52273,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
   RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10},
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
-  BOSS:{AFTER:5, MAPS:[5, 8], GOALS:3, COUNTS:false},
+  BOSS:{AFTER:5, MAPS:[8, 13], GOALS:3, COUNTS:false},
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3}};
 const ROUND_V = 4;
