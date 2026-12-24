@@ -42,7 +42,7 @@ const roadMap = n=> B.MAPS.filter(x=> !x.sub)[n]; // ctx.road's numbering (tools
 // One fight of run's waiting match. opts: {aiA, aiB (2), seed (0), boss: {level: LEVEL | 'road'}}.
 function setup(ctx, run, opts){
   opts = opts || {}; const p = run.pending; if(!p || p.k !== 'fight' || !p.foe) throw new Error('no foe waits');
-  G.resetOverlay(); const ov = G.overlay(), base = G.referenceBaseDefs(), me = sideOf(run, run.round), fmA = R.fightMods(me);
+  G.resetOverlay(); const ov = G.overlay(), me = sideOf(run, run.round), fmA = R.fightMods(me);
   const A = deckOf(me, '', ov), boss = p.kind === 'boss';
   let foe = null, Bd, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = MODE, hqB = {}, node = null, cpuB = opts.aiB == null ? 2 : opts.aiB;
   if(boss){ const m = G.CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && m.nodes.find(n=> n.key === p.foe.node); if(!node) throw new Error('no boss node ' + JSON.stringify(p.foe));
