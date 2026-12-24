@@ -9,9 +9,10 @@
 'use strict';
 
 // 2026-12-24 (EXPASYNC3): kept once found (a require on every rng draw made Node runs spend most of their time resolving the module)
-let gh = null, bud = null;
+let gh = null, bud = null, integ = null;
 function Gh(){ return gh || (gh = root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null)); }
 function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
+function Integ(){ return integ || (integ = root && root.BramblewoodIntegrity || (typeof require === 'function' ? require('./bramblewood-integrity.js') : null)); }
 
 const KEY = 'bramblewood_expedition_v1';
 const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2,
@@ -217,8 +218,8 @@ function artRoll(run, r, src, skip, tier){
   for(let d = 0; d < 5; d++) for(const tt of [t + d, t - d]){ const ids = RELICS.filter(id=> ARTS[id].t === tt && free(id)); if(ids.length) return pickOf(ids, r); }
   return null;
 }
-function artOffers(run, n, src, tag){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
-  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, out); if(!id) break; out.push(id); } return out; }
+function artOffers(run, n, src, tag, skip){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
+  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, (skip || []).concat(out)); if(!id) break; out.push(id); } return out; }
 const relicOffers = (run, n, tag)=> artOffers(run, n, 'boss', tag); // the boss's pick (ROGUE3's name)
 function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id].t : 1) - 1]); }
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
@@ -261,7 +262,9 @@ function mergeEffects(eff, m){
 function fightMods(run){ const br = brOf(run);
   return {arm: Math.min(EX.ARM_CAP, fxSum(run, 'arm') + br.arm), sh: fxSum(run, 'sh') + br.sh, lumber: fxSum(run, 'lumber'), draw: fxSum(run, 'draw'),
     foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand')),
-    ...(run.v === ROUND_V ? {hp: run.hp - EX.HP + (run.rest | 0)} : {})}; } // EXPASYNC2B (EXA-18): a v 4 bramble starts at the fight's hp + this (the run's Health gains, costs, heals and a Rest)
+    ...(run.v === ROUND_V ? {hp: Math.max(EX.RD.HP[0] - fightHp(run.round), run.hp - EX.HP + (run.rest | 0))} : {})}; } // EXPASYNC2B (EXA-18): a v 4 bramble starts at fightHp + this
+// (the run's Health gains, costs, heals and a Rest), never under EX.RD.HP[0] (review 12-24: Drain, Reagent and Blood Price were sized for the 50 Heart)
+const fightHp = r=> Math.min(EX.RD.HP[1], EX.RD.HP[0] + r);
 // A fight's rules with the run's fields: day or night (the last taken wins), no mist or dark, no wind, the Tide in, and the field kinds on the right sides.
 function fieldRules(rules, run){
   const r = Object.assign({}, rules || {}), L = fxList(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop();
@@ -509,17 +512,16 @@ function chooseStart(ctx, run, p, c){
   ids.forEach(id=> addCard(run, id)); run.pending = roundFight(run); return true;
 }
 function roundFight(run){ const r = run.round;
-  return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: Math.min(EX.RD.HP[1], EX.RD.HP[0] + r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
+  return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: fightHp(r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
 function bossFight(ctx, run){ const foe = bossFor(ctx, run.day);
-  return {k:'fight', r: run.round, kind:'boss', seed: Gh().hashStr([run.seed, 'boss', run.day].join('|')), hp: Math.min(EX.RD.HP[1], EX.RD.HP[0] + run.round), map: foe ? foe.map : EX.RD.ROAD[0], foe, goals: dayOf(run.day).goals}; }
+  return {k:'fight', r: run.round, kind:'boss', seed: Gh().hashStr([run.seed, 'boss', run.day].join('|')), hp: fightHp(run.round), map: foe ? foe.map : EX.RD.ROAD[0], foe, goals: dayOf(run.day).goals}; }
 function giveMission(run, primary){
   const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !!MISSIONS[id].p === primary && !held.includes(id));
   if(ids.length) run.missions.push({id: pickOf(ids, rngFor(run.seed, 'mission', run.given++)), got: 0});
 }
 const stateOf = (run, k)=> k === 'arts' ? run.relics.length : k === 'army' ? armySize(run) : k === 'shells' ? run.shells : 0;
 // An artefact pick of 3 into steps, never one already offered there.
-function relicStep(run, steps, src, tag){ const r = rngFor(run.seed, ...here(run), tag), skip = [].concat(...steps.filter(s=> s.t === 'relic').map(s=> s.o)), o = [];
-  for(let i = 0; i < 3; i++){ const id = artRoll(run, r, src, skip.concat(o)); if(id) o.push(id); } if(o.length) steps.push({t:'relic', o}); }
+function relicStep(run, steps, src, tag){ const o = artOffers(run, 3, src, tag, [].concat(...steps.filter(s=> s.t === 'relic').map(s=> s.o))); if(o.length) steps.push({t:'relic', o}); }
 // Each fight's end: tallies grow; a mission met leaves and pays (a primary: an artefact pick; a secondary: Shells) and is replaced as the next fight starts
 // (run.owed, owedIn); every EVERY fights a top-up fills a slot neither held nor owed, up to MAX. A new one is a primary when none is held.
 // One fight's checks need the fight's facts; without them only the result counts.
@@ -587,12 +589,11 @@ function replay(ctx, seed, day, log, unlocked){
   return run;
 }
 // ---- EXPASYNC3 (2026-12-24, plan section 3; owner 12-24 16:17 "AI decks going through the whole loop (fighting each other - async battles like super auto pets,
-// collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick, and a league of bots.
+// collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
 const RV = 1, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
-const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'twist'];
-const canon = x=> Array.isArray(x) ? '[' + x.map(canon).join(',') + ']' : isObj(x) ? '{' + Object.keys(x).sort().map(k=> JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}' : JSON.stringify(x);
+const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
   const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
 // A snapshot from anyone, checked: its size, rules version and cards, then its log replayed from (seed, day) to this very state (key order free, as a
@@ -603,7 +604,7 @@ function checkSnap(ctx, s){
   let run = null;
   try{ if(s.rv === RV && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
     && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked), back = r && snapshotOf(r);
-      if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
+      const canon = Integ().stableStringify; if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
   CHECKED.set(s, run); return run;
 }
 // A bot's answer to whatever its run waits on (one step), from its seed and log length: the best-ranked card, a random option it can take, the Shop's
@@ -644,10 +645,10 @@ function botSnap(ctx, day, r, w, i){
   memo.set(key, out); return out;
 }
 // The stage's pool for run: rows [{owner, at, snap, id?, tier?, step?}] (tier / step: the rank module's, at upload; the newest per owner, the last SNAP.DAYS days
-// when now is given), at run's round, not me, not met this run, each checked; then bots at (day, round, wins) up to POOL. how = {mode, tier, band}:
-// 'ranked' (default) keeps rows within NEAR wins and, when both tiers are known, within band (1) tiers of how.tier; 'casual' keeps the whole stage.
+// when now is given), at run's round, not me, not met this run, each checked; then bots at (day, round, wins) up to POOL. how = {tier, band}: a ranked run
+// (run.ranked) keeps rows within NEAR wins and, when both tiers are known, within band (1) tiers of how.tier; a casual run keeps the whole stage.
 function poolFor(ctx, run, rows, me, now, how){
-  how = how || {}; const met = new Set((run.opps || []).map(o=> o.owner)), newest = {}, out = [], casual = how.mode === 'casual', band = how.band == null ? 1 : how.band;
+  how = how || {}; const met = new Set((run.opps || []).map(o=> o.owner)), newest = {}, out = [], casual = !run.ranked, band = how.band == null ? 1 : how.band;
   const near = x=> casual || (Math.abs((Number(x.snap.wins) || 0) - run.wins) <= SNAP.NEAR && (!Number.isFinite(how.tier) || !Number.isFinite(x.tier) || Math.abs(x.tier - how.tier) <= band));
   (Array.isArray(rows) ? rows : []).forEach(x=>{ if(!isObj(x) || typeof x.owner !== 'string' || x.owner === me || met.has(x.owner) || !isObj(x.snap)) return;
     if(Number.isFinite(now) && !(x.at >= now - SNAP.DAYS * 864e5)) return;
@@ -657,11 +658,11 @@ function poolFor(ctx, run, rows, me, now, how){
   for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
   return out;
 }
-// The pick, seeded by (seed, round), so a reload picks the same. Ranked: the closest record, a player before a bot in that group. Casual (owner 17:09: "pick a
+// The pick, seeded by (seed, round), so a reload picks the same. Ranked (run.ranked): the closest record, a player before a bot in that group. Casual (owner 17:09: "pick a
 // random deck of this stage w/ bias for recency"): a player, the newest likeliest (weights RECENCY^k by age order), else a bot.
-function pickFoe(run, pool, mode){
+function pickFoe(run, pool){
   const d = x=> Math.abs(x.snap.wins - run.wins), list = (pool || []).filter(x=> isObj(x) && isObj(x.snap)), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
-  if(mode === 'casual'){ const real = list.filter(x=> !x.bot).sort((a, b)=> (b.at || 0) - (a.at || 0) || (a.owner < b.owner ? -1 : 1)), from = real.length ? real : list;
+  if(!run.ranked){ const real = list.filter(x=> !x.bot).sort((a, b)=> (b.at || 0) - (a.at || 0) || (a.owner < b.owner ? -1 : 1)), from = real.length ? real : list;
     const w = from.map((x, k)=> Math.pow(SNAP.RECENCY, k)); let t = r() * w.reduce((a, b)=> a + b, 0); return from.find((x, k)=> (t -= w[k]) < 0) || from[from.length - 1]; }
   const best = Math.min(...list.map(d)), group = list.filter(x=> d(x) === best), real = group.filter(x=> !x.bot), from = real.length ? real : group;
   return from[Math.floor(r() * from.length)];
@@ -671,21 +672,6 @@ function pickFoe(run, pool, mode){
 function setFoe(run, x){ const p = run && run.pending; if(!p || p.k !== 'fight' || p.kind !== 'fight' || p.foe || !isObj(x) || !isObj(x.snap)) return false;
   const o = {owner: x.owner, snapshotId: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null};
   const f = Object.assign({bot: !!x.bot}, o); SNAP_KEYS.forEach(k=> f[k] = x.snap[k]); p.foe = JSON.parse(JSON.stringify(f)); run.opps = (run.opps || []).concat([o]); return true; }
-// The whole loop without a server: n bot runs start on the day; each round every run at its match uploads, then meets one from the stage's pool and fights it
-// with fight(run, foe) -> {res, facts} (foe: a pool entry, or {boss: node} for the boss), then walks its stops. Returns the runs and who met whom.
-function league(ctx, day, n, fight){
-  const runs = [], rows = [], meets = [];
-  for(let i = 0; i < n; i++){ const run = newRun('league|' + day + '|' + i, null, 0, ROUND_V, day); while(run.pending && run.pending.k !== 'fight' && botAnswer(ctx, run)); runs.push(run); }
-  const walk = run=>{ for(let g = 0; g < 500 && !run.over && run.pending && run.pending.k !== 'fight'; g++) if(run.pending.k === 'end' ? !choose(ctx, run, {pick: 'rest'}, 0) : !botAnswer(ctx, run)) break; }; // a league run rests at the 10th win
-  for(let round = 1; round <= EX.RD.STOP && runs.some(r=> !r.over); round++){
-    runs.forEach((run, i)=>{ if(!run.over && run.round === round){ const s = snapshotOf(run); if(s) rows.push({owner: 'p' + i, at: round, snap: s}); } });
-    runs.forEach((run, i)=>{ if(run.over || run.round !== round || !run.pending || run.pending.kind !== 'fight') return;
-      const x = pickFoe(run, poolFor(ctx, run, rows, 'p' + i)); setFoe(run, x); meets.push({round, me: 'p' + i, foe: x ? x.owner : null, bot: !!(x && x.bot)});
-      let out = fight(run, x); if(!fightDone(ctx, run, out.res, 0, 0, out.facts)) return; walk(run);
-      if(run.pending && run.pending.kind === 'boss'){ out = fight(run, {boss: run.pending.foe}); fightDone(ctx, run, out.res, 0, 0, out.facts); walk(run); } });
-  }
-  return {runs, meets};
-}
 // A fight's end: Health as the fight left it; a win pays Shells and lines up the stop's picks (made now, all at once); a boss lifts the army.
 // facts (v 4): fightFacts of the fight, for the boss's goals and the missions; hp is a v 4 fight's own Health, which never reaches the run (EXA-2).
 function fightDone(ctx, run, won, hp, now, facts){
@@ -849,7 +835,7 @@ function keepRun(x, y){
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
   offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, replay, LEADERS, TWISTS, GOALS, MISSIONS, FACTS, LEVEL_ONLY, NO_LEVEL, MASTERY, mastery,
-  fightFacts, dayOf, bossFor, activityFor, baseOf, unlockedOf, runRecord, RV, SNAP, SNAP_KEYS, snapshotOf, checkSnap, botAnswer, botFacts, botSnap, poolFor, pickFoe, setFoe, league, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  fightFacts, dayOf, bossFor, activityFor, baseOf, unlockedOf, runRecord, RV, SNAP, SNAP_KEYS, snapshotOf, checkSnap, botAnswer, botFacts, botSnap, poolFor, pickFoe, setFoe, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;

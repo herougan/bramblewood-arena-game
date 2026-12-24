@@ -120,6 +120,11 @@ That makes 16 door stops, 3 Campfires and 4 champion prizes a run. "Activities s
 | Server, now | One row per owner per round (the unique key), payload < 20,000 bytes (existing check), writes only as yourself (RLS) | live |
 | Server, later | An Edge Function runs the same log replay on insert, needed for the board (Deno imports the DOM-free model). Fight replay waits for S5 | EXPASYNC9 (blocked) |
 
+**2026-12-24 (EXPASYNC3 review): what the replay check cannot catch.**
+- Fight results and fight facts are self-reported, and boss goals and missions now pay artefact picks. A log rewritten consistently from the start (a seed of the writer's choosing, chosen results and facts, a narrower `unlocked` list) replays cleanly, so `checkSnap` accepts it.
+- So EXPASYNC4 / EXPASYNC9 must bind the run's seed server-side (issued like `start_fight`'s single-use seeds) and check the `unlocked` list against the player's record; fight facts stay claims until the fight replay (S5).
+- A change to card data or map pools changes the offers, so honest old snapshots stop replaying. Pin each snapshot to a data version (`cardDataHash`, bramblewood-integrity.js) beside `RV`, or re-check old rows leniently. No code for either yet.
+
 ### 3d. Schema (proposal only; waits for the owner's "apply it")
 Phase 1 reuses the live `ghost_decks` table (least code: `liveRefreshGhosts` / `livePushGhost` already read and write it). Read-only SQL confirms the constraint's name first.
 ```sql

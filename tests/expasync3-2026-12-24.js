@@ -2,13 +2,15 @@
 // on the real cards, road and map lists: a snapshot at a match's start; the log-replay check (forged armies, records, logs, versions, sizes and cards refused:
 // SMART E7, 0 accepted; key order free); bots at (day, round, wins, i), deterministic and valid; the stage's pool (newest per owner, not mine, not met,
 // within 2 wins, topped up with bots to 12); the pick (closest record, a player before a bot, seeded, once); and a league of bot runs fighting each other
-// on the real engine (bramblewood-engine.js simulateOneMatch) through the whole loop. Also reads bramblewood-ghosts.js, bramblewood-budget.js.
+// on the real engine (bramblewood-engine.js simulateOneMatch) through the whole loop (league() in tools/rogue/sim.js, which loads tools/lib_bramble.js).
+// Also reads bramblewood-ghosts.js, bramblewood-budget.js, bramblewood-integrity.js.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const H = require('./lib/harness.js');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js'));
 const G = require(path.join(ROOT, 'bramblewood-ghosts.js'));
+const S = require(path.join(ROOT, 'tools/rogue/sim.js')); // league()
 
 let fails = 0, checks = 0;
 function ok(cond, msg){ checks++; if(!cond){ fails++; console.log('FAIL ' + msg); } }
@@ -43,6 +45,8 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
   ok(!('pending' in s) && !('levels' in s) && !('shells' in s), 'no pending stop, levels or Shells');
   const at5 = walkTo('snap', 500, 5, ()=> true); R.fightDone(ctx, at5, true, 0, 2, R.botFacts(at5, true)); while(at5.pending.k !== 'fight') R.botAnswer(ctx, at5);
   ok(at5.pending.kind === 'boss' && R.snapshotOf(at5) === null, 'no snapshot at the boss (not a match)');
+  const rested = clone(at6); rested.rest = 10; const rs = R.snapshotOf(rested); ok(rs.rest === 10, 'a rested run\'s snapshot carries its +10');
+  const foeRun = Object.assign(clone(at6), {ranked: true, opps: []}); foeRun.pending.foe = null; ok(R.setFoe(foeRun, {owner: 'g', snap: rs}) && foeRun.pending.foe.rest === 10, 'so its ghost fights with it');
   const late = walkTo('snap-late', 501, 16, r=> r !== 4 && r !== 9), size = JSON.stringify(R.snapshotOf(late)).length;
   ok(late.round === 16 && size < R.SNAP.MAX, 'a round 16 snapshot is under 12 KB (' + size + ' B)');
 }
@@ -85,7 +89,7 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
 
 // ---- 4. the pool: rows at the stage, newest per owner, not mine, not met, within 2 wins, checked; bots fill to 12
 {
-  const me = walkTo('pool-me', 540, 7, r=> r !== 2 && r !== 5), w = me.wins;
+  const me = Object.assign(walkTo('pool-me', 540, 7, r=> r !== 2 && r !== 5), {ranked: true}), w = me.wins;
   const row = (owner, seed, wins, at)=>{ const s = R.snapshotOf(walkTo(seed, 540, 7, r=> r <= wins ? true : 'draw')); return {owner, at, snap: s}; };
   const rows = [row('ann', 'a1', w, 5), row('ann', 'a2', w, 9), row('bob', 'b1', w - 1, 3), row('cat', 'c1', Math.max(0, w - 3), 4), row('me', 'm1', w, 6), row('dan', 'd1', w, 2)];
   rows.push({owner: 'eve', at: 7, snap: Object.assign(clone(rows[5].snap), {wins: w + 1})}); // forged
@@ -104,7 +108,7 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
 
 // ---- 5. the pick: the closest record, a player before a bot, seeded; kept once in the fight
 {
-  const me = walkTo('pick-me', 541, 6, r=> r % 2 === 1), w = me.wins;
+  const me = Object.assign(walkTo('pick-me', 541, 6, r=> r % 2 === 1), {ranked: true}), w = me.wins;
   const bot = i=> ({owner: 'bot:6:' + w + ':' + i, bot: true, snap: {wins: w}}), pl = (o, d)=> ({owner: o, snap: {wins: w + d}});
   eq(R.pickFoe(me, [bot(0), pl('far', 2), pl('near', 1), bot(1)]).bot, true, 'a bot at my record beats a player 1 win away');
   eq(R.pickFoe(me, [bot(0), pl('same', 0), bot(1)]).owner, 'same', 'a player at my record beats the bots');
@@ -127,8 +131,8 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
   const fight = (run, x)=>{ fights++; if(x && x.boss) bossFights++;
     const theirs = x && x.boss ? nodeDeck(x.boss) : x.snap.army, res = H.Engine.simulateOneMatch(defs, run.army, theirs, {rnd: H.seededRng(run.pending.seed ^ G.hashStr(x && x.owner || 'boss')), recordEvents: true});
     const hq = res.players[1].hq; return {res: res.winner === 1 ? true : res.winner === 2 ? false : 'draw', facts: R.fightFacts(res.events, 'A', {alive: H.boardCards(res.players[1]).length, hqLost: hq.maxHp - Math.max(0, hq.hp)})}; };
-  const t0 = Date.now(), L = R.league(ctx, 550, 12, fight), ms = Date.now() - t0;
-  ok(L.runs.length === 12 && L.runs.every(r=> r.over === 'fell' || r.over === 'cleared'), 'every league run ends, fallen or won (' + L.runs.map(r=> r.over) + ')');
+  const t0 = Date.now(), L = S.league(ctx, 550, 12, fight), ms = Date.now() - t0;
+  ok(L.runs.length === 12 && L.runs.every(r=> r.ranked) && L.runs.every(r=> r.over === 'fell' || r.over === 'cleared'), 'every league run ends, fallen or won (' + L.runs.map(r=> r.over) + ')');
   ok(L.runs.every(r=> r.wins >= 10 ? r.over === 'cleared' : r.over === 'fell' && r.hearts === 0), 'won at 10 wins, else out of hearts');
   ok(L.runs.every(r=>{ const back = R.replay(ctx, r.seed, r.day, r.log); return back && back.over === r.over && R.SNAP_KEYS.every(k=> JSON.stringify(back[k]) === JSON.stringify(r[k])); }), 'every league run\'s log replays to its end state');
   const real = L.meets.filter(m=> !m.bot).length, byRound = {};
@@ -138,7 +142,7 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
   ok(bossFights >= 1 && bossFights === L.runs.filter(r=> r.boss).length && L.runs.filter(r=> r.boss).every(r=> Array.isArray(r.boss.met)), 'boss fights fought (' + bossFights + '), goals read from the engine\'s facts (' + L.runs.filter(r=> r.boss).map(r=> r.boss.met.length) + ')');
   const wins = L.runs.reduce((a, r)=> a + r.wins, 0), losses = L.runs.reduce((a, r)=> a + r.losses, 0);
   ok(wins > 0 && losses > 0, 'wins and losses both happen (' + wins + '-' + losses + ')');
-  const again = R.league(ctx, 550, 12, fight); eq(again.runs.map(r=> [r.wins, r.losses, r.draws, r.round]), L.runs.map(r=> [r.wins, r.losses, r.draws, r.round]), 'the same day and fights: the same league');
+  const again = S.league(ctx, 550, 12, fight); eq(again.runs.map(r=> [r.wins, r.losses, r.draws, r.round]), L.runs.map(r=> [r.wins, r.losses, r.draws, r.round]), 'the same day and fights: the same league');
   console.log('league (day 550, 12 runs, ' + fights + ' fights, ' + (ms / 1000).toFixed(1) + ' s): records ' + L.runs.map(r=> r.wins + '-' + r.losses + (r.draws ? '-' + r.draws : '')).join(' ') + '; meetings ' + real + ' players / ' + (L.meets.length - real) + ' bots; won ' + L.runs.filter(r=> r.over === 'cleared').length);
 }
 
@@ -167,17 +171,18 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
   eq(R.unlockedOf({leaders: ['b', 'a', 'a', 3]}), {leaders: ['a', 'b']}, 'unlocked lists: strings, once, sorted'); ok(R.unlockedOf({}) === null && R.unlockedOf('x') === null, 'nothing given: null (all)');
   ok(R.newRun('rk', null, 1, V, 560, {ranked: true}).ranked === true, 'a ranked run');
   // ranked: rows within the tier band (when tiers are known); casual: the whole stage, the newest likeliest
-  const me = walkTo('band-me', 563, 6, r=> r !== 2), wins = me.wins;
+  const me = Object.assign(walkTo('band-me', 563, 6, r=> r !== 2), {ranked: true}), wins = me.wins, cas = Object.assign(clone(me), {ranked: false});
   const row = (o, seed, tier, at, wn)=> ({owner: o, at, id: 'snap-' + o, tier, step: 2, snap: R.snapshotOf(walkTo(seed, 563, 6, r=> r <= (wn == null ? wins : wn) ? true : 'draw'))});
   const rows = [row('t3', 'b1', 3, 5), row('t4', 'b2', 4, 6), row('t5', 'b3', 5, 7), row('t7', 'b4', 7, 8), row('tn', 'b5', null, 9), row('far', 'b6', 4, 10, 0)];
-  const ranked = R.poolFor(ctx, me, rows, 'me', undefined, {mode: 'ranked', tier: 4}).filter(x=> !x.bot).map(x=> x.owner).sort();
+  const ranked = R.poolFor(ctx, me, rows, 'me', undefined, {tier: 4}).filter(x=> !x.bot).map(x=> x.owner).sort();
   eq(ranked, Math.abs(rows[5].snap.wins - wins) <= 2 ? ['far', 't3', 't4', 't5', 'tn'] : ['t3', 't4', 't5', 'tn'], 'ranked, tier 4: tiers 3-5 and rows without a tier, within 2 wins');
-  const casualPool = R.poolFor(ctx, me, rows, 'me', undefined, {mode: 'casual'}).filter(x=> !x.bot);
+  const casualPool = R.poolFor(ctx, cas, rows, 'me', undefined, {tier: 4}).filter(x=> !x.bot);
   eq(casualPool.map(x=> x.owner).sort(), ['far', 't3', 't4', 't5', 't7', 'tn'], 'casual: the whole stage, any tier or record');
-  const cnt = {}; for(let k = 0; k < 400; k++){ const r2 = Object.assign(clone(me), {seed: 'casual' + k}), x = R.pickFoe(r2, casualPool, 'casual'); cnt[x.owner] = (cnt[x.owner] || 0) + 1; }
+  const cnt = {}; for(let k = 0; k < 400; k++){ const r2 = Object.assign(clone(cas), {seed: 'casual' + k}), x = R.pickFoe(r2, casualPool); cnt[x.owner] = (cnt[x.owner] || 0) + 1; }
   ok(cnt.far > cnt.t7 && cnt.t7 > cnt.t3 && Object.keys(cnt).length === 6, 'casual picks lean to the newest (' + JSON.stringify(cnt) + ')');
-  ok(R.pickFoe(me, R.poolFor(ctx, me, [], 'me', undefined, {mode: 'casual'}), 'casual').bot, 'casual with no players: a bot');
-  const x = R.pickFoe(me, R.poolFor(ctx, me, rows, 'me', undefined, {mode: 'ranked', tier: 4})); ok(R.setFoe(me, x) && me.opps[me.opps.length - 1].snapshotId === x.id && me.opps[me.opps.length - 1].tier === x.tier, 'the foe\'s snapshot id and tier kept for the record');
+  ok(R.pickFoe(cas, R.poolFor(ctx, cas, [], 'me')).bot, 'casual with no players: a bot');
+  ok(R.newRun('m', null, 1, V, 563).ranked === false && R.newRun('m', null, 1, V, 563, {ranked: true}).ranked === true, 'the mode comes from the run (casual unless started ranked)');
+  const x = R.pickFoe(me, R.poolFor(ctx, me, rows, 'me', undefined, {tier: 4})); ok(R.setFoe(me, x) && me.opps[me.opps.length - 1].snapshotId === x.id && me.opps[me.opps.length - 1].tier === x.tier, 'the foe\'s snapshot id and tier kept for the record');
   // the run record
   const rec = R.newRun('rec', null, 1, V, 564, {ranked: true}); R.choose(ctx, rec, {pick: 0}); R.choose(ctx, rec, {cards: rec.pending.o.slice(0, 3)});
   for(let k = 0; k < 4 && !rec.over; k++){ R.setFoe(rec, k === 1 ? {owner: 'bot:x', bot: true, snap: R.botSnap(ctx, 564, rec.round, rec.wins, 0)} : {owner: 'p' + k, id: 'id' + k, tier: 2 + k, step: k, snap: {wins: 0}}); R.fightDone(ctx, rec, k === 0, 0, 2, R.botFacts(rec, k === 0)); while(rec.pending && rec.pending.k !== 'fight') R.botAnswer(ctx, rec); }

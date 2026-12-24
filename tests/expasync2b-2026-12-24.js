@@ -49,6 +49,7 @@ function walk(seed, day, pr, o){
     if(p.k === 'leader') ok(R.choose(ctx, run, {pick: Math.floor(pr() * p.o.length)}, now), 'a leader is picked');
     else if(p.k === 'start'){ const c = []; while(c.length < EX.START.PICK){ const x = pick(p.o); if(!c.includes(x)) c.push(x); } ok(R.choose(ctx, run, {cards: c}, now), 'the starting cards are picked'); }
     else if(p.k === 'fight'){
+      ok(p.hp + R.fightMods(run).hp >= EX.RD.HP[0], 'no fight starts with the bramble at or under 0 (at least ' + EX.RD.HP[0] + ')');
       seen.fights.push({r: p.r, kind: p.kind, hp: p.hp, map: p.map, act: run.act, goals: p.goals});
       const x = pr(), res = o.res ? o.res(p.r, run, p.kind) : x < 0.65 ? true : x < 0.71 ? 'draw' : false;
       const facts = pr() < 0.85 ? FACT({alive: Math.floor(pr() * 6), lost: Math.floor(pr() * 4), kills: Math.floor(pr() * 7), firstKill: Math.floor(pr() * 4), hqLost: Math.floor(pr() * 20), turns: 3 + Math.floor(pr() * 9)}) : null;
@@ -238,7 +239,9 @@ function walk(seed, day, pr, o){
   const rest = clone(run); rest.pending = {k: 'camp', o: R.actOffers(ctx, rest, 'camp')}; ok(R.choose(ctx, rest, {pick: 'rest'}) && rest.rest === EX.RD.REST && R.fightMods(rest).hp === EX.RD.REST + rest.hp - EX.HP, 'a Campfire Rest: the next fight\'s bramble +10 Health');
   ok(rest.hearts === run.hearts, 'Rest returns no heart'); settle(rest, true, FACT()); ok(rest.rest === 0, 'the Rest lasts one fight');
   ok(R.fightMods(run).hp === 0, 'a fresh run adds no bramble Health'); run.maxHp += 6; run.hp += 6; ok(R.fightMods(run).hp === 6, 'Health gains add to the fight bramble (EXA-18)');
-  run.hp -= 10; ok(R.fightMods(run).hp === -4, 'costs lower it until healed'); ok(!('hp' in R.fightMods(R.newRun('m', 'riverbank', 1))), 'a v 2 run: no such add-on');
+  run.hp -= 10; ok(R.fightMods(run).hp === -1 && run.round === 1, 'costs lower it until healed, never under 14 at the start (round 1: 15 - 1)');
+  const drained = startRun('drain', 409); drained.hp -= 2 * EX.ACT.drain; for(let r = 1; r < 3; r++){ settle(drained, true, FACT()); toFight(drained); }
+  ok(drained.round === 3 && drained.pending.hp + R.fightMods(drained).hp === EX.RD.HP[0], 'two Drains: round 3\'s bramble starts at 14, not -7 (' + (drained.pending.hp + R.fightMods(drained).hp) + ')'); ok(!('hp' in R.fightMods(R.newRun('m', 'riverbank', 1))), 'a v 2 run: no such add-on');
 }
 
 // ---- 9. the day's twist by date: one a day, the same for every run that day, in the run's effects
