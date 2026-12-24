@@ -5356,7 +5356,31 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skcombo-guardian": "Armor and healers (Nursing, Regenerate, Herbalist) keep it standing.",
   "ui.skweak-thorns": "Arrows, skills and ticks: it only answers melee.",
   "ui.skweak-shield": "Crack strips it; otherwise, more damage.",
-  "ui.skweak-undead": "Exile: it can't come back."
+  "ui.skweak-undead": "Exile: it can't come back.",
+  "ui.skshort-rainmaker": "When played, Spring Rain falls for {n} round{s}: every unit heals 2 a round.",
+  "ui.sklong-diurnal": "By day it gets the bonus on its card. Dark places (Darkness, Pitch Black) are always night, so it gets nothing there.",
+  "ui.sklong-nocturnal": "At night it gets the bonus on its card, and it sees in the dark. Dark places (Darkness, Pitch Black) count as night.",
+  "ui.sklong-crepuscular": "By day it gets its day bonus, at night its night bonus, and in Twilight both.",
+  "ui.sklong-crepuscularGrant": "A braced Crepuscular: by day it has the first set of skills on its card, at night the second, and in Twilight both.",
+  "ui.sklong-transform": "The first time its condition holds (Night unless the card names another), it gains the skills on its card for the rest of the fight. Presets: Lycanthropy, Gilded, Championed, Veteran, Matured.",
+  "ui.sklong-tide": "On a Tide fight it has +{n} Attack while the Tide is in (Flood) and +{n} Armor while it is out (Ebb). A Moonpull's High Tide doubles it. Fights without a Tide give nothing.",
+  "ui.sklong-moonpull": "When it arrives, the Tide comes in: this round is a Flood (an Ebb turns to Flood). Two Moonpulls still only double once; a Tide 2 unit under it counts 4.",
+  "ui.sklong-anadromous": "Like a salmon, it grows at sea and spawns upriver. On a salty Tide map (the sea) it has +1/+1 and Tide. On a Tide map that isn't salty (a river, a lake) it leaves a Tide Fry when it dies. Without a Tide it only gets +1 Health. The map decides, for the whole fight.",
+  "ui.sklong-storm": "In a storm it gets its bonus (plain Storm: +2 Attack). A storm is a Thunderstorm, or a round of strong wind (Windy, Gale, a Sandstorm's wind).",
+  "ui.sklong-heat": "While the field is hot it gets its bonus (plain Heat: +1 Attack). Hot: Scorching, the volcano, forge, frostfire and desert maps, Scorched Ground, Wildfire, Lava Spout, Ash Rain and Summer.",
+  "ui.sklong-fog": "In fog it gets its bonus (plain Mistwalker: Evasive, dodging half of all single-target attacks). Fog: Thick Fog or the Mist.",
+  "ui.sklong-avalanche": "When it arrives, every enemy unit that doesn't fly takes {n} cold damage and +1 Wait. Mountain Climbers pass it by.",
+  "ui.sklong-absoluteZero": "When you play it, every enemy unit that isn't cold-proof is Frozen until the round ends: it can't attack, and its Wait doesn't count down.",
+  "ui.sklong-castDarkness": "When it arrives, Darkness falls on the field while it lives: units that can't see in the dark miss 1 swing in 4. When it dies the dark lifts, unless the map was dark already.",
+  "ui.sklong-fieldBreaker": "When you play it, the field's round effects stop for {n} round{s}, for both sides: hazards, Swamp Fever, the Tide-spout and the volcano pause. Day and night, the Tide, Darkness, wind and field cards carry on.",
+  "ui.sklong-driftwood": "At the start of each Ebb round on a beach map, you gain {n} Lumber. Lumberjack adds to it.",
+  "ui.sklong-smokeBomb": "Each round, last of all, it has a 1 in 2 chance to smoke-bomb a random unit: an ally hides in Smoke (attacks at it miss 1 in 2 until the end of next round), an enemy is Blinded.",
+  "ui.sklong-lightning": "When you play it, it deals {n} lightning damage to a random enemy unit, +1 for every 4 Prayer you have. Never at a bramble. A Wet target takes 1 more and passes it on to Wet units beside it.",
+  "ui.sklong-irradiated": "Every upkeep it gives {n} Irradiation to the units beside it and the enemy facing it, and {n} to itself. Each round, each Irradiation token takes 1 Health, Attack or skill point, then one token wears off.",
+  "ui.skweak-tide": "Fights without a Tide; Expose, Pierce, and lightning on its Wet units.",
+  "ui.skcombo-tide": "Moonpull's High Tide doubles it; a whole Tide deck rises and falls together.",
+  "ui.skweak-diurnal": "Night and dark places; Wait that holds it back until the sun goes down.",
+  "ui.skweak-nocturnal": "Daylight; Wait that holds it back until morning."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
