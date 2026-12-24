@@ -37,3 +37,4 @@
 - 06:20 critic 2 launched with a different focus (RPG depth, feel, card-name style), skipping critic-0450's items.
 - 06:20 batch-1023e: waiting for the owner's release yes; main untouched.
 - 06:25 LABDOD1-SIM review: FIX FIRST (silent heart rule dropped -> EXBAL2; wrong 'v2 unchanged' claim; numbers not in the results file); sent back.
+- 06:37 FK2FIX merged (fieldkinds / perf1205d / decisions 3 passed 1 cached; smoke 1 passed 6 cached). CRITC1 and FACTIONKIT1+GUESTDECK4 finished -> both in package review. New yardstick (honest decks): Maps 0-40 228/243/9 (7300), 222/236/10 (9100) of 304.
