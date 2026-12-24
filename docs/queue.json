@@ -2534,6 +2534,34 @@
    "updated": "2026-12-24T16:10:44",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "AI2",
+   "kind": "package",
+   "branch": "ai2",
+   "worktree": "/home/claude/wt-ai2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:19:12",
+   "updated": "2026-12-24T16:19:12",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "E2ERPG",
+   "kind": "package",
+   "branch": "e2erpg",
+   "worktree": "/home/claude/wt-e2erpg",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:19:14",
+   "updated": "2026-12-24T16:19:14",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
