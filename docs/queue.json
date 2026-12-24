@@ -2585,9 +2585,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T18:36:33",
-   "updated": "2026-12-24T18:36:34",
+   "updated": "2026-12-24T18:47:44",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2599,9 +2599,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T18:40:02",
-   "updated": "2026-12-24T18:40:02",
+   "updated": "2026-12-24T18:47:47",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2613,9 +2613,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T18:43:55",
-   "updated": "2026-12-24T18:43:55",
+   "updated": "2026-12-24T18:47:50",
    "last_log_line": "",
    "review": "SHIP"
   }
