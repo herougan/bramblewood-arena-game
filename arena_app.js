@@ -51477,6 +51477,7 @@ async function resolveRoundCore(opts){
       if(matchState !== m) return;
     }
     if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m || m._rrGen !== gen) return; } } // 2026-12-17 (package AV1-CINE): the event lands at its cinematic's climax
+    if(ev.type==='death' && m.loot1) fightSafe(()=> loot1Spawn(m, ev.uid, boardCardEl(ev.uid), true), 'loot1Spawn'); // 2026-12-24 (package LOOT1): its drop's spot, before the death moves the card
     pushLog(ev); renderVfxForEvent(ev);
     // 2026-10-12 (11:39 list: "Sweep should use a different effect, where a sudden quick rapid hit of 3 units happens, separated
     // by 0.3s"): a Sweep's hits come 0.3 s apart instead of a full beat each.
@@ -51513,7 +51514,7 @@ async function resolveRoundCore(opts){
       // skipped tail of the round used to vanish at the final sync render. Those deaths now play together, quickly.
       const lateDeaths = rest.filter(e=> e.type==='death' && !e.revives && e.uid!=null && boardCardEl(e.uid)); // not one a revive follows (2026-10-19)
       if(lateDeaths.length){
-        lateDeaths.forEach(e=>{ try{ renderVfxForEvent(e); }catch(_){} });
+        lateDeaths.forEach(e=>{ fightSafe(()=> loot1Spawn(m, e.uid, boardCardEl(e.uid), true), 'loot1Spawn'); try{ renderVfxForEvent(e); }catch(_){} }); // + LOOT1: their drops' spots
         await sleep(Math.round(650 / Math.max(1, m.speedMult||1)));
         lateDeaths.forEach(e=>{ fightSafe(()=> loot1Spawn(m, e.uid, boardCardEl(e.uid)), 'loot1Spawn'); removeUidFromReplayRow(e.side, e.uid); }); // + LOOT1: their drops
       }
@@ -55715,17 +55716,21 @@ function loot1Roll(m, events, rnd){
   events.forEach(ev=>{ if(L.paid || L.drops.length >= LOOT1.max || !ev || ev.type !== 'death' || ev.side !== 'B' || ev.revives || ev.uid == null || rnd() >= LOOT1.chance) return;
     const d = {uid: String(ev.uid), gold: rnd() < .5 ? 1 : 2, shard: rnd() < LOOT1.shard}; L.drops.push(d); L.gold += d.gold; if(d.shard) L.shards++; });
 }
-// the drop pops out where its unit fell (the replay calls this as the unit leaves the board, while its card is still there)
-function loot1Spawn(m, uid, cardEl){
-  const L = m && m.loot1, d = L && !L.paid && L.drops.find(x=> x.uid === String(uid) && !LOOT1_EL.has(x)); if(!d || !cardEl || fxLevel() === 'none') return;
-  const cam = cardEl.closest && cardEl.closest('#battlefieldInner'), r = cardEl.getBoundingClientRect(); if(!cam || !r.width) return;
-  const k = L.drops.indexOf(d), sz = 30, h = document.createElement('div'); h.className = 'loot1-drop'; h.setAttribute('aria-hidden', 'true');
-  h.innerHTML = `<i class="loot1-ico">${CURRENCY_META.gold.glyph}</i>${d.shard ? `<i class="loot1-ico loot1-shard">${chest4Face('materia', LOOT1.shardId)}</i>` : ''}`;
-  if(!fx9CamHost(cam, h, {left: r.left + r.width/2 + (k % 3 - 1)*10 - sz/2, top: r.top + r.height*.55 + (k % 2)*6 - sz/2, width: sz, height: sz})) return;
-  LOOT1_EL.set(d, h); // fx9CamHost: it rides the camera and survives the screen's redraws (renderMatchUI keeps #battlefieldInner > .fx9-cam)
+// the drop pops out where its unit fell: the replay marks the spot before the death plays (mark: the card still in its slot, the pickup placed but hidden), then
+// shows it as the card leaves the board
+function loot1Spawn(m, uid, cardEl, mark){
+  const L = m && m.loot1, d = L && !L.paid && L.drops.find(x=> x.uid === String(uid) && !x.shown); if(!d || fxLevel() === 'none') return;
+  let h = LOOT1_EL.get(d);
+  if(!h){ if(!cardEl) return; const cam = cardEl.closest && cardEl.closest('#battlefieldInner'), r = cardEl.getBoundingClientRect(); if(!cam || !r.width) return;
+    const k = L.drops.indexOf(d), sz = 30; h = document.createElement('div'); h.className = 'loot1-drop'; h.setAttribute('aria-hidden', 'true');
+    h.innerHTML = `<i class="loot1-ico">${CURRENCY_META.gold.glyph}</i>${d.shard ? `<i class="loot1-ico loot1-shard">${chest4Face('materia', LOOT1.shardId)}</i>` : ''}`;
+    if(!fx9CamHost(cam, h, {left: r.left + r.width/2 + (k % 3 - 1)*10 - sz/2, top: r.top + r.height*.55 + (k % 2)*6 - sz/2, width: sz, height: sz})) return;
+    LOOT1_EL.set(d, h); } // fx9CamHost: it rides the camera and survives the screen's redraws (renderMatchUI keeps #battlefieldInner > .fx9-cam)
+  if(mark){ h.style.visibility = 'hidden'; return; }
+  d.shown = true; h.style.visibility = '';
   if(!reducedMotion()) try{ h.firstElementChild.animate([{translate: '0px 0px', scale: '.3', opacity: 0}, {translate: '0px -26px', scale: '1.15', opacity: 1, offset: .45}, {translate: '0px 0px', scale: '1', opacity: 1, offset: .75},
     {translate: '0px -6px', scale: '1', opacity: 1, offset: .87}, {translate: '0px 0px', scale: '1', opacity: 1}], {duration: 560, easing: 'ease-out', fill: 'backwards'}); }catch(e){}
-  try{ SoundKit.at(cardEl, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
+  try{ SoundKit.at(cardEl && cardEl.isConnected ? cardEl : h, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
 }
 // the fight's end, won or lost: the drops are paid, then the magnet pulls them into the wallet; the results list them (rewardsPanelHTML). True when anything was paid
 function loot1Gather(m){
