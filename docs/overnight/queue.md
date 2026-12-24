@@ -2,9 +2,9 @@
 Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. Lanes run one package at a time; C / D items run alongside anything.
 
 ## Lane A: arena_app.js (one at a time)
-- [~] EXPASYNC5L-2 IN REVIEW 04:05 (356e8cc0e on exp5l2: Trail Tree + Unlocks pages, earned items wearable, profile card shows Expedition Level and badges)
+
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [ ] CARDNAME1-FIX: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
+- [ ] CARDNAME1-FIX RUNNING 04:35: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
@@ -30,11 +30,13 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
+- [ ] PUZZLE-CORE RUNNING 04:12: canonical/puzzles.json (43 puzzles with real content), bramblewood-puzzle.js (pure: open / score / save merge / reward once), tests, texts; no arena_app.js -> PUZZLE2-4 then only wire screens
 - [~] ARTFIX1 HELD for the owner (04:10, branch artfix1 1ed9a1556, ARTFIX1-1 YET: 85 card arts changed, rule 11-13 'never replace card art unless rejected'); still to redo: oarfish, opah, obsidian-scorpion, savanna-cheetah, phoenix-fledgling, rockslide-ram, floors m21 / mt. Was (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
 - [x] LABDOD1-ART (03:55): 19 boards on the round-4 canvas, picks in LABDOD1-ART-1 (YET); art flaws seen: grey frames baked into art/scenes/mushroom-bg.png and some battlefields, flat grey background on art/cards/newt-doctor.png -> ARTFIX1 queued
 - [x] SPREAD1 (04:00): chart docs/design/spread1-2026-12-25.png; puzzle placement after MAPSK3 (docs/design/spread1-puzzles-2026-12-25.json: PUZZLE2-4 build from it); SPREAD1-1 DONE, SPREAD1-2 / -3 YET
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- EXPASYNC5L-2 (04:35, merged): Trail Tree + Unlocks (Level bar opens them; only Start a run on the home), 159 earned looks wearable, Expedition Level + badges on the profile card; light / dark shots
 - [x] DOD1 (03:40): docs/overnight/dod-matrix.md — 387 cells: done 153, partial 96, missing 87, n/a 51
 - [x] CARDNAME1 (03:35): 10 looks on the canvas, CARDNAME1-1 YET

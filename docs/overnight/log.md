@@ -6,3 +6,11 @@
 - 04:00 SPREAD1 merged: chart + puzzle placement after MAPSK3; activity bag proposal sent to LABDOD1-SIM; SPREAD1-APP / -CUR / -PACK queued; ARTFIX1 launched.
 - 04:05 EXPASYNC5L-2 finished -> package review; ARTFIX1 launched; SPREAD1's activity-bag proposal handed to LABDOD1-SIM to measure. Running: LABDOD1-SIM, FACTIONKIT1+GUESTDECK4, ARTFIX1, review.
 - 04:10 ARTFIX1 finished; held on its branch (card art not rejected -> owner's 11-13 rule), ARTFIX1-1 YET.
+- 04:12 PUZZLE-CORE launched (puzzles' data + logic outside arena_app.js, so the puzzles move while lane A is busy).
+- 04:15 EXPASYNC5L-2 review: FIX FIRST (4 fixes + owner's 'only Start a run'); sent back to its agent.
+- 04:05 wake-up 1: 0 to merge (EXPASYNC5L-2 back with its agent for 4 fixes; ARTFIX1 held for the owner).
+- 04:05 running 4: EXPASYNC5L-2 fixes (lane A), LABDOD1-SIM + activity-bag measure (lane R), FACTIONKIT1+GUESTDECK4 (lane B), PUZZLE-CORE (C).
+- 04:05 DOD1 matrix already in docs/overnight/dod-matrix.md; queue ranked by it.
+- 04:05 next in lane A after EXPASYNC5L-2: CARDNAME1-FIX, then PUZZLE2 wiring on PUZZLE-CORE.
+- 04:05 batch-1023e: 14 packages waiting for the owner's release yes; nothing pushed to main.
+- 04:35 EXPASYNC5L-2 merged after review fixes (smoke 1 passed 6 cached; package tests 3 passed 4 cached); CARDNAME1-FIX launched in lane A.

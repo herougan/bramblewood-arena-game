@@ -5684,7 +5684,28 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-m11-drill-tip": "Win fast: Ash Rain wears down both sides.",
   "ui.pz-m11-look": "Embers on the crown",
   "ui.pz-m11-look-q": "Five embers glow on the broken crown. One is a coal a hawk dropped.",
-  "ui.pz-m11-look-tip": "Red crystals glint too. They are not embers."
+  "ui.pz-m11-look-tip": "Red crystals glint too. They are not embers.",
+  "ui.ex5-tree": "Trail Tree",
+  "ui.ex5-unlocks": "Unlocks",
+  "ui.ex5-days": "{n} day{s} left this month",
+  "ui.ex5-next": "marks · {n} to the next reward",
+  "ui.ex5-full": "marks · all rewards reached",
+  "ui.ex5-how": "Marks: 1 for each match won, 2 for each run finished.",
+  "ui.ex5-marks": "{n} marks",
+  "ui.ex5-tasks": "This month's tasks",
+  "ui.ex5-opens": "Opens at {n} marks",
+  "ui.ex5-crown": "Crown: {n} marks and {k} tasks",
+  "ui.ex5-lv": "Expedition Level {n}",
+  "ui.ex5-coming": "Coming next",
+  "ui.ex5-leaders": "Leaders",
+  "ui.ex5-cards": "Card bundles",
+  "ui.ex5-badges": "Badges {n}/{max}",
+  "ui.ex5-hint-ach": "Expedition badge: {name}",
+  "ui.ex5-hint-tree": "Trail Tree: {name}",
+  "ui.cos2-cat-ex-heart": "Heart tokens",
+  "ui.cos2-cat-ex-tally": "Win tallies",
+  "ui.cos2-cat-ex-stamp": "Run stamps",
+  "ui.cos2-cat-ex-badge-frame": "Level frames"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

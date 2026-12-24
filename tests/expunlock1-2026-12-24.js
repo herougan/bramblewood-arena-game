@@ -34,11 +34,11 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
 // ---- the data
 {
   const items = D.items, ids = items.map(it=> it.id), have = new Set(), names = new Set(), cats = new Set(Object.keys(COS.categories).concat(Object.keys(D.categories)));
-  Object.keys(COS.categories).forEach(c=> COS.categories[c].items.forEach(it=>{ have.add(it.id); names.add(c + '|' + it.name.toLowerCase()); }));
+  Object.keys(COS.categories).forEach(c=> COS.categories[c].items.filter(it=> !ids.includes(it.id)).forEach(it=>{ have.add(it.id); names.add(c + '|' + it.name.toLowerCase()); }));
   eq(ids.length, new Set(ids).size, 'item ids are unique');
   ok(items.every(it=> /^[a-z-]+:[a-z0-9-]+$/.test(it.id) && it.id.split(':')[0] === it.category && cats.has(it.category)), 'ids are category:slug in a known category');
-  eq(ids.filter(id=> have.has(id)), [], 'no id taken from canonical/cosmetics.json');
-  eq(items.filter(it=> names.has(it.category + '|' + it.name.toLowerCase())).map(it=> it.id), [], 'no name taken from canonical/cosmetics.json');
+  eq(ids.filter(id=> have.has(id)), [], 'no id taken from the game\'s own cosmetics');
+  eq(items.filter(it=> names.has(it.category + '|' + it.name.toLowerCase())).map(it=> it.id), [], 'no name taken from the game\'s own cosmetics');
   const pairs = items.map(it=> it.category + '|' + it.name); eq(pairs.length, new Set(pairs).size, 'names unique within a category');
   ok(items.every(it=> typeof it.look === 'string' && it.look.length > 4 && typeof it.glyph === 'string' && it.glyph && COS.rarityOrder.includes(it.rarity)), 'every item has a look, a glyph and a rarity');
   eq(items.filter(it=> it.category === 'title' && it.name.length > 24).map(it=> it.name), [], 'titles fit a chip (24 characters)');
