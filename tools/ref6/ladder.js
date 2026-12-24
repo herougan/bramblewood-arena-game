@@ -10,7 +10,7 @@
 // rollPackCards with the player's generator). One walk to the last arrival gives every map's collection (walk's arrive hook); the collections
 // are cached per player in ~/bench-cache-ref6/pools (keyed by canonical/cards.json), so a rebuild does not walk again. A main map's players
 // stand at its arrival, a side map's at the main map it opens on (mapUnlockNumberOf).
-// LEGAL: cards the player holds at that map (BAL24's pool rule), no faction card (deck or leader; PRO3's rule, which BAL24 did not apply), each
+// LEGAL: cards the player holds at that map (BAL24's pool rule), faction cards too (2026-12-25, GUESTDECK4-1: the PG walk; was no faction card, PRO3's rule), each
 // card within its rarity's copy cap and the copies the player owns (Base / starter unlimited); 20 cards. The PRO rarity cap (the map's rarest
 // fight) is not applied: it would take away cards every player holds from Map 0 (2 Otter Centurions, rare, at Map 3 whose cap is Uncommon).
 // THE LEADER (as BAL24): the strongest card that may lead among the legal cards the player holds (ref5_prog chooseLeader), else the Wandering
@@ -45,10 +45,10 @@ function refLevelOf(gm, map) { const f0 = (map.nodes || []).find(n => n.deck); t
 // ---------------------------------------------------------------- the collections (one walk a player, cached)
 const cardsKey = () => sha(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json')));
 function collections(p, arrivals) {
-  const f = path.join(CACHE, 'pools', `ref6-${p}.json`), key = sha(VERSION + '|' + cardsKey() + '|' + arrivals.join(','));
+  const f = path.join(CACHE, 'pools', `ref6-${p}.json`), key = sha(VERSION + '|pg|' + cardsKey() + '|' + arrivals.join(',')); // GUESTDECK4: |pg, the PG walk's collections
   if (fs.existsSync(f)) { const c = JSON.parse(fs.readFileSync(f, 'utf8')); if (c.key === key) return c; }
   const want = new Set(arrivals), out = { key, seed: 'ref6-' + p, unlimited: null, at: {} }, last = Math.max(...arrivals);
-  const st = R5().walk('ref6-' + p, last, () => null, { arrive: (i, s) => { if (want.has(i)) out.at[i] = Object.assign({}, s.owned); } });
+  const st = R5().walk('ref6-' + p, last, () => null, { /* 2026-12-25 (GUESTDECK4): the PG walk (GUESTDECK1-1: the cards a player really holds); was the pre-PG walk */ pg: true, arrive: (i, s) => { if (want.has(i)) out.at[i] = Object.assign({}, s.owned); } });
   out.unlimited = [...st.unlimited].sort();
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(out));
   return out;
@@ -69,7 +69,7 @@ function library(gm, map, e) {
 }
 
 // ---------------------------------------------------------------- one player's deck at one map
-function legalFilter(gm) { return { ok: id => O().deckable(gm, id) && !O().isFactionCard(gm, id) }; }
+function legalFilter(gm) { return { ok: id => O().deckable(gm, id) }; } // GUESTDECK4-1: faction cards are the player's own (was && !isFactionCard)
 function buildDeck(gm, g5, lib, legal, coll, unlimited, arrival) {
   const owned = Object.keys(coll).filter(id => g5.D[id] && legal.ok(id)).sort();
   const leader = R5().chooseLeader(g5, owned, arrival, {});
@@ -110,7 +110,7 @@ function cmdBuild() {
     }
     const out = { about: 'Package REF6: 100 simulated players per map (seeds ref6-1 .. ref6-' + players + '), each with its own collection from the game\'s rewards and pack draws and a legal deck built from what the map\'s optimised decks pick (tools/ref6/ladder.js header). counts: card -> copies; leader kept out of the deck; level: every card at the Map reference\'s level; strength: the deck\'s mean win rate over the map\'s road fights from the measure named in strengthTag (tools/ref6/measure.js --strength).',
       tool: 'tools/ref6/ladder.js ' + VERSION, built: new Date().toISOString().slice(0, 10), players, seeds: 'ref6-1 .. ref6-' + players,
-      rule: { legal: 'cards the player holds at the map; no faction card; copies within the rarity\'s copy cap and the copies owned; 20 cards (no map rarity cap)', leader: 'strongest legal card that may lead (ref5_prog chooseLeader), else wandering-traveller', deck: 'the player\'s legal cards by library value (mean copies over the map\'s optimised decks), see the tool header' },
+      rule: { legal: 'cards the player holds at the map (the PG walk), faction cards too; copies within the rarity\'s copy cap and the copies owned; 20 cards (no map rarity cap)', leader: 'strongest legal card that may lead (ref5_prog chooseLeader), else wandering-traveller', deck: 'the player\'s legal cards by library value (mean copies over the map\'s optimised decks), see the tool header' },
       maps: Object.assign({}, prev && prev.maps, maps) };
     // keep a measured strength when the deck is unchanged
     if (prev && prev.maps) Object.keys(maps).forEach(id => { const pm = prev.maps[id]; if (!pm) return; maps[id].strengthTag = pm.strengthTag;
