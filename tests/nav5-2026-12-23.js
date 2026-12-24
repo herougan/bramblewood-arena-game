@@ -92,7 +92,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
     { const pg = await b.newPage({viewport: {width: 1366, height: 768}}); pg.on('pageerror', e=> errs.push(String(e)));
       await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
       await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
-      await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; const open = tabOpen; window.tabOpen = k=> k !== 'codex' && open(k); window.expeditionOpen = ()=> false; switchTab('home'); renderHome(); });
+      await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; unlockFeature('deck') /* 2026-12-24 (E2E-RPG-1): the Camp is locked until its spot opens it; this save opens it, the open example */; const open = tabOpen; window.tabOpen = k=> k !== 'codex' && open(k); window.expeditionOpen = ()=> false; switchTab('home'); renderHome(); });
       const lk = await pg.evaluate(()=>{ const a = document.getElementById('homeAscendBtn'), c = document.querySelector('#view-home [data-n5="codex"]');
         return {cls: a.classList.contains('is-locked'), aria: a.getAttribute('aria-disabled'), cta: a.textContent + [...a.querySelectorAll('img')].map(i=> i.alt).join(''), codex: c.getAttribute('aria-disabled'), camp: document.querySelector('#view-home [data-n5="camp"]').hasAttribute('aria-disabled')}; });
       ok(lk.cls && lk.aria === 'true' && /🔒/.test(lk.cta), 'a closed Ascend shows a lock ' + JSON.stringify(lk));
