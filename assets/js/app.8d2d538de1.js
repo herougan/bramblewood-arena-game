@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6c167e2c6359', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
+const BUILD_ID = '5d06b708ab11', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -52185,9 +52185,9 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
   ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
-  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100},
+  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10},
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
-  BOSS:{AFTER:5, MAPS:[5, 8], GOALS:3, HEART:0},
+  BOSS:{AFTER:5, MAPS:[5, 8], GOALS:3, COUNTS:false},
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3}};
 const ROUND_V = 4;
@@ -52376,7 +52376,7 @@ function mergeEffects(eff, m){
 function fightMods(run){ const br = brOf(run);
   return {arm: Math.min(EX.ARM_CAP, fxSum(run, 'arm') + br.arm), sh: fxSum(run, 'sh') + br.sh, lumber: fxSum(run, 'lumber'), draw: fxSum(run, 'draw'),
     foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand')),
-    ...(run.v === ROUND_V ? {hp: run.hp - EX.HP} : {})}; }
+    ...(run.v === ROUND_V ? {hp: run.hp - EX.HP + (run.rest | 0)} : {})}; }
 function fieldRules(rules, run){
   const r = Object.assign({}, rules || {}), L = fxList(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop();
   if(ph && !r.crushingDepths) r.phase = ph;
@@ -52502,7 +52502,7 @@ function newRun(seed, starter, now, v, day){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0);
-    Object.assign(run, {day, twist: d.twist, round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, boss: null, log: []});
+    Object.assign(run, {day, twist: d.twist, round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: d.leaders}; }
   return run;
 }
@@ -52595,28 +52595,30 @@ function giveMission(run, primary){
 const stateOf = (run, k)=> k === 'arts' ? run.relics.length : k === 'army' ? armySize(run) : k === 'shells' ? run.shells : 0;
 function relicStep(run, steps, src, tag){ const r = rngFor(run.seed, ...here(run), tag), skip = [].concat(...steps.filter(s=> s.t === 'relic').map(s=> s.o)), o = [];
   for(let i = 0; i < 3; i++){ const id = artRoll(run, r, src, skip.concat(o)); if(id) o.push(id); } if(o.length) steps.push({t:'relic', o}); }
+const newMission = run=> giveMission(run, !run.missions.some(m=> MISSIONS[m.id].p));
+function owedIn(run){ for(; run.owed > 0; run.owed--) if(run.missions.length < EX.MISSION.MAX) newMission(run); }
 function missionsAfter(run, F, facts, steps){
   run.missions = run.missions.filter(m=>{ const M = isObj(m) && own(MISSIONS, m.id) ? MISSIONS[m.id] : null; if(!M) return false;
     if(M.sum) m.got = (Number(m.got) || 0) + (F[M.sum] || 0);
     if(!(M.sum ? m.got >= M.n : M.state ? stateOf(run, M.state) >= M.n : !!facts && meets(M.fight, F))) return true;
-    run.mdone++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += EX.MISSION.SHELLS; return false; });
-  if(run.fights % EX.MISSION.EVERY === 0 && run.missions.length < EX.MISSION.MAX) giveMission(run, !run.missions.some(m=> MISSIONS[m.id].p));
+    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += EX.MISSION.SHELLS; return false; });
+  if(run.fights % EX.MISSION.EVERY === 0 && run.missions.length + run.owed < EX.MISSION.MAX) newMission(run);
 }
 const RES = {w: true, l: false, d: 'draw'};
 function roundDone(ctx, run, res, now, facts){
   const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
-  facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0});
-  run.log.push(facts ? {fight: c, facts} : c); run.fights++;
+  facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
+  run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0;
   run.shells += EX.RD.SHELLS + p.r + (won ? fxSum(run, 'winShells') : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
-  else { if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
-    if(won && (EX.HEAL_EVERY ? run.wins % EX.HEAL_EVERY === 0 : run.wins === EX.HEAL_AT)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1);
-    const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
+  if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
+    if(won && (EX.HEAL_EVERY ? run.wins % EX.HEAL_EVERY === 0 : run.wins === EX.HEAL_AT)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1); }
+  if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
   missionsAfter(run, F, facts, steps);
   if(run.hearts <= 0){ run.hearts = 0; run.pending = null; run.over = run.wins >= EX.WIN ? 'cleared' : 'fell'; return touch(run, now); }
   const after = {k:'steps', steps, next: !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
-  if(!boss && won && run.wins === EX.WIN){ run.pending = {k:'end', after}; return touch(run, now); }
+  if(counts && won && run.wins === EX.WIN){ run.pending = {k:'end', after}; return touch(run, now); }
   run.pending = after; if(!steps.length) stopDone(run, ctx);
   return touch(run, now);
 }
@@ -52624,7 +52626,7 @@ function bossDone(ctx, run, won, F, facts, steps){
   const met = facts ? dayOf(run.day).goals.filter(g=> meets(GOALS[g], F)) : [];
   run.boss = {won, met}; run.bosses++;
   met.forEach(g=> relicStep(run, steps, 'boss', 'goal:' + g));
-  if(won){ const b = boonOffers(ctx, run, 3, 'boss:boon'); if(b.length) steps.push({t:'boon', o: b}); } else run.hearts -= EX.BOSS.HEART;
+  if(won){ const b = boonOffers(ctx, run, 3, 'boss:boon'); if(b.length) steps.push({t:'boon', o: b}); }
 }
 function nextRound(run){
   if(run.round >= EX.RD.STOP){ run.over = run.wins >= EX.WIN ? 'cleared' : 'left'; return; }
@@ -52672,7 +52674,7 @@ function botAnswer(ctx, run){
   if(p.k === 'end') return ch({pick: 'endless'});
   if(p.k === 'steps'){ const s = p.steps[0], order = s.t === 'card' ? idx(s.o).sort((a, b)=> rk(ctx, s.o[b]) - rk(ctx, s.o[a])) : idx(s.o);
     return order.some(i=> ch({pick: i})) || ch({skip: true}); }
-  if(p.k === 'camp') return (run.hp < run.maxHp && ch({pick: 'rest'})) || idx(p.o).some(i=>{ const o = p.o[i]; return ch({pick: o.id, card: pick(optTargets(ctx, run, o, 0).concat(['']))}); }) || ch({pick: 'rest'});
+  if(p.k === 'camp') return (r() < 0.5 && ch({pick: 'rest'})) || idx(p.o).some(i=>{ const o = p.o[i]; return ch({pick: o.id, card: pick(optTargets(ctx, run, o, 0).concat(['']))}); }) || ch({pick: 'rest'});
   if(p.k === 'act'){ for(const i of idx(p.o)){ const o = p.o[i], need = own(OPT, o.id) ? OPT[o.id].need : 0, cards = [];
       for(let k = 0; k < need; k++){ const t = optTargets(ctx, run, o, k).filter(x=> !cards.includes(x)); if(t.length) cards.push(pick(t)); }
       if(ch(need === 1 ? {pick: i, card: cards[0]} : {pick: i, cards})) return true; }
@@ -52745,7 +52747,8 @@ function fightDone(ctx, run, won, hp, now, facts){
 }
 function stopDone(run, ctx){
   const next = run.pending && run.pending.next; run.pending = null; run.done++;
-  if(run.v === ROUND_V){ run.pending = isObj(next) && next.k === 'open' ? (own(EX.RD.ACTS, next.a) ? openStop(ctx, run, next.a) : null) : next || null; if(!run.pending) nextRound(run); return; }
+  if(run.v === ROUND_V){ run.pending = isObj(next) && next.k === 'open' ? (own(EX.RD.ACTS, next.a) ? openStop(ctx, run, next.a) : null) : next || null; if(!run.pending) nextRound(run);
+    if(run.pending && run.pending.k === 'fight') owedIn(run); return; }
   if(run.row < EX.ROWS) return;
   run.row = 0; run.lane = -1;
   if(run.act >= EX.ACTS) run.over = 'cleared'; else run.act++;
@@ -52770,7 +52773,7 @@ function chooseStep(ctx, run, p, c){
   return true;
 }
 function chooseCamp(ctx, run, p, c){
-  if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest'));
+  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = EX.RD.REST + fxSum(run, 'rest'); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); }
   else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id));
@@ -52844,7 +52847,7 @@ function normMeta(m){
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
   && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
-  && r.v !== 3 && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
+  && r.v !== 3 && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? o.run : null}; }
