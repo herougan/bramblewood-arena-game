@@ -52,8 +52,8 @@ function makeMap(seed, v){ return [1, 2, 3].map(act=>{ const rows = ROW_STOPS.ma
 
 // ROGUE2-2 (Claude's pick): 16 cards each from the Maps 1-6 lists, Level 1, no Leader; stage 6 tunes them and adds three with `unlock`.
 const STARTERS = [
-  {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'grass-snake':1, 'lodge-engineer':1, 'river-dolphin':1}},
-  {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'great-skua':2, 'hawk-arrowkeeper':1, 'razorbill':1, 'eagle-sharpshooter':1}},
+  {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'lotus-frog':1 /* 2026-12-24 (TESTFIX1224): the next three swaps: MAPSK3 moved Grass Snake, Great Skua and Hawk Arrowkeeper off the Maps 1-6 lists */, 'lodge-engineer':1, 'river-dolphin':1}},
+  {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'razorbill':3, 'eagle-sharpshooter':2}},
   {id:'bogland', icon:'🐸', deck:{'springtail-hopper':3, 'cricket-drummer':2, 'muskrat-reedgatherer':2 /* 2026-12-19 (FIXB-DATA follow-up): was the Caiman Hatchling, back off Map 5's list (the owner's 11-01 cut); the Muskrat is the same common 0-cost bog card on Maps 5-6 */, 'mudpuppy':2, 'bog-leech':2, 'fire-ant-raft':2, 'soldier-ant':1, 'cottonmouth-matriarch':1, 'lotus-frog':1}},
 ];
 function starters(meta){ const u = (meta && meta.unlocks) || []; return STARTERS.filter(s=> !s.unlock || u.includes(s.unlock)); }
@@ -789,7 +789,8 @@ function finishRun(meta, run, day){
   ['act1', 'act2', 'clear'].slice(0, reached).forEach(u=>{ if(!meta.unlocks.includes(u)) meta.unlocks.push(u); });
   run.boons.forEach(b=>{ if(!meta.ledger.boons.includes(b)) meta.ledger.boons.push(b); });
   run.relics.forEach(r=>{ if(!meta.ledger.relics.includes(r)) meta.ledger.relics.push(r); });
-  if(run.v === ROUND_V && typeof run.leader === 'string'){ const L = meta.leaders[run.leader] = meta.leaders[run.leader] || {runs: 0, medals: 0}; L.runs++; if(run.over === 'cleared') L.medals++; }
+  // 2026-12-24 (TESTFIX1224): the leader id is saved data: the id shape keeps out "__proto__", own() keeps "constructor" off the shared Object
+  if(run.v === ROUND_V && typeof run.leader === 'string' && /^[a-z0-9-]{1,60}$/.test(run.leader)){ const L = own(meta.leaders, run.leader) ? meta.leaders[run.leader] : (meta.leaders[run.leader] = {runs: 0, medals: 0}); L.runs++; if(run.over === 'cleared') L.medals++; }
   if(run.daily != null && !meta.daily[run.daily]){
     meta.daily[run.daily] = {s, at: run.updatedAt};
     n.streak = n.lastDay === run.daily - 1 ? n.streak + 1 : 1; n.lastDay = Math.max(n.lastDay, run.daily);

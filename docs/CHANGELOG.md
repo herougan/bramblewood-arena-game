@@ -10,6 +10,11 @@
 - **Pace (measured runs on EXPASYNC2B's model, 50% win rate):** Level 100 in about 5 months at 10 runs a week, 14 months at 3 a week; a level a week at 3 runs a week even at Level 99. At the owner's 30%-clear target (68% match wins) about 3 and 9 months; the curve is retuned from the measure once RANK1 / E3 land.
 - **Code:** `canonical/expedition-progress.json` (159 items, ids `category:slug`, source kind `expedition`), `bramblewood-exprogress.js` (pure: recordOf, apply, levelOf, unlockedFor for `newRun {unlocked}`, leaderRoster, lockedCards, achievementsView, treeView, addXp, mergeProgress); not loaded by the page. Cosmetic only: no currency, card or pack (ECON2B-1). Decisions EXU-1..9.
 - **Tests:** `tests/expunlock1-2026-12-24.js` (204 checks; 3 of them read the v 4 model).
+## 2026-12-24 Package TESTFIX1224: batch test fixes
+- **Players:** Expedition starters: Lotus Frog replaces Grass Snake; Skyward takes two more Razorbills and a second Eagle Sharpshooter for Great Skua and Hawk Arrowkeeper (TESTFIX1224-1). Emoji missing from the sets (15 or so, e.g. the Expedition's artefacts) now draw in the chosen style.
+- **Data:** MAPSK3 had swapped Maps 2 / 3 only in `canonical/map-fields.json`; its sources (`docs/design/field3-2026-12-01.json`, `docs/balance/fieldkinds2m/placement.json`) are renumbered to match. The live file is unchanged.
+- **Model:** `finishRun` records a leader only for a well-formed id, as an own key.
+- **Tests:** emoji-atlas reads the page through `tests/lib/built-page.js`.
 
 ## 2026-12-24 Package EXPASYNC3: Expedition snapshots, the replay check, bots, the pool and a bot league (model only)
 - **Players:** nothing changes yet (the screens and live rows are EXPASYNC4-7).

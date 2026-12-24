@@ -16,12 +16,13 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// 2026-12-24 (TESTFIX1224): the app script is an external bundle (assets/js/app.<hash>.js); readBuilt() puts it back in the page, with or without run.js's preload
+const html = require('./lib/built-page.js').readBuilt();
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
 const grab = name=>{ const m = new RegExp('var ' + name + ' = (\\{.*?\\});\\n').exec(html); return m ? JSON.parse(m[1]) : null; };
 const ATLAS = grab('EMOJI_ATLAS'), SETURLS = grab('EMOJI_SET_URLS');
-ok(ATLAS && SETURLS, 'index.html carries EMOJI_ATLAS and EMOJI_SET_URLS (rebuild with assemble_arena.py)');
+ok(ATLAS && SETURLS, 'the built app carries EMOJI_ATLAS and EMOJI_SET_URLS (rebuild with assemble_arena.py)');
 
 // ---- 1. the built sheets
 const webpSize = buf=>{ // RIFF....WEBPVP8L / VP8X / VP8

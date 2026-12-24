@@ -279,6 +279,13 @@ function walk(seed, day, pr, o){
   ok(endless.over === 'cleared' && endless.hearts === 0, 'a fall in Endless keeps the clear');
 }
 
+// ---- 10b. 2026-12-24 (TESTFIX1224): a leader id from a save never writes onto a shared object
+for(const bad of ['__proto__', 'constructor', 'Bad Id']){
+  const run = R.newRun('bad', null, 1, R.ROUND_V, 430), meta = R.newMeta(); run.leader = bad; run.over = 'cleared'; R.finishRun(meta, run, 700);
+  ok(!('runs' in Object.prototype) && !('runs' in Object) && !('medals' in Object), bad + ': no shared object written');
+  eq(Object.keys(meta.leaders), bad === 'constructor' ? [bad] : [], bad + ': only a well-formed id gets a record, its own');
+}
+
 // ---- 11. the replay: (seed, day, log) rebuilds the run, part-way or whole; a forged entry is refused
 {
   let n = 0; const runs = [];
