@@ -4276,7 +4276,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-water-blast": "Water Blast",
   "ui.skn-poison-blast": "Poison Blast",
   "ui.skn-shock-blast": "Electric Blast",
-  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it. Its main target gets Permafrost.",
+  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.",
   "ui.sk-blast-fire": "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-water": "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-poison": "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.",
