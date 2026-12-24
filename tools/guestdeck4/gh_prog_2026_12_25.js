@@ -19,18 +19,21 @@ if (a[0] === 'run') {
   for (let n = lo; n <= hi; n++) {
     const t = Date.now(), st = R5.walk(s, n, m => chosen[m] || null, { pg: true }), sum = R5.stateSummary(gm, st, n);
     const entry = Object.assign(sum, { prev: chosen[n - 1] || null, size: sum.pool.length, bought: st.arrival.bought, packBank: { gold: Math.round(st.packBank.gold), gems: Math.round(st.packBank.gems) } });
+    // 20 copies or fewer (Map 0: the starting deck + the tutorial's 6) is its own deck: nothing to optimise (deckopt ran out of memory there)
+    const whole = {}; entry.pool.forEach(id => { whole[id] = Math.min(entry.copies[id] == null ? 99 : entry.copies[id], gm.G.maxCopiesForRarity((gm.D[id] || {}).rarity)); });
     const pf = path.join(tmp, 'pools.json'); fs.writeFileSync(pf, JSON.stringify({ maps: { [n]: { mapId: mains[n].id, name: mains[n].name, seeds: { [s]: entry } } } }));
-    cp.execFileSync('node', [path.join(ROOT, 'tools/opt/deckopt.js'), '--map', String(n), '--mode', 'prog', '--prog-seed', String(s), '--pool-file', pf, '--level', 'ref', '--budget', opt('budget', '3000'), '--final-games', '4',
+    const small = Object.values(whole).reduce((t, k) => t + k, 0) <= 20;
+    if (!small) cp.execFileSync('node', [path.join(ROOT, 'tools/opt/deckopt.js'), '--map', String(n), '--mode', 'prog', '--prog-seed', String(s), '--pool-file', pf, '--level', 'ref', '--budget', opt('budget', '3000'), '--final-games', '4',
       '--ladder', 'none', '--distinct-max', '1', '--seed-ref', '--pop', '8', '--children', '16', '--g0', '1', '--gmax', '8', '--restarts', '1', '--workers', String(opt('workers', 1)), '--tag', TAG + '-s' + s, '--seed', 'ref5-s' + s,
       '--quiet', '--no-summary', '--out', tmp, '--ckpt-dir', path.join(tmp, 'ckpt')], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: Object.assign({}, process.env, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() }) });
-    const f = fs.readdirSync(tmp).find(x => x.startsWith(`deckopt-map${String(n).padStart(2, '0')}-`) && x.endsWith(`-${TAG}-s${s}.json`)), d = JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')), best = (d.optima || [])[0] || d[d.optimum].best, counts = best.deck;
+    const f = small ? null : fs.readdirSync(tmp).find(x => x.startsWith(`deckopt-map${String(n).padStart(2, '0')}-`) && x.endsWith(`-${TAG}-s${s}.json`)), d = small ? null : JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')), best = small ? { deck: whole, score: null, ci: null } : (d.optima || [])[0] || d[d.optimum].best, counts = best.deck;
     const bad = Object.keys(counts).filter(id => !entry.pool.includes(id) || (entry.copies[id] != null && counts[id] > entry.copies[id])); if (bad.length) throw new Error(`Map ${n} seed ${s}: the optimum breaks the collection: ${bad.join(', ')}`);
     chosen[n] = counts;
     const st2 = R5.walk(s, n, m => m === n ? counts : chosen[m] || null, { finish: true, pg: true });
     const parts = Object.keys(counts).sort().map(id => [id, counts[id], st2.level[id] != null ? st2.level[id] : gm.G.cardBaseLevel(gm.D[id])]);
     fs.appendFileSync(out, JSON.stringify({ seed: s, map: n, entry, deck: { seed: s, counts, parts, leader: R5.chooseLeader(gm, entry.pool, n, counts), bramble: R5.chooseBramble(gm, n) },
-      run: { seed: s, file: 'docs/balance/opt/' + f, score: best.score, ci: best.ci, pool: entry.size, forgeTier: st2.tier, forgeBank: { gold: Math.round(st2.forgeBank.gold), dust: Math.round(st2.forgeBank.dust) } }, s: Math.round((Date.now() - t) / 1000) }) + '\n');
-    console.log(`Map ${n} seed ${s}: pool ${entry.size}, score ${best.score} (${Math.round((Date.now() - t) / 1000)} s)`);
+      run: { seed: s, file: f ? 'docs/balance/opt/' + f : 'the whole collection (20 copies)', score: best.score, ci: best.ci, pool: entry.size, forgeTier: st2.tier, forgeBank: { gold: Math.round(st2.forgeBank.gold), dust: Math.round(st2.forgeBank.dust) } }, s: Math.round((Date.now() - t) / 1000) }) + '\n');
+    console.log(`Map ${n} seed ${s}: pool ${entry.size}, score ${best.score} (${Math.round((Date.now() - t) / 1000)} s)`); console.log('ROW ' + fs.readFileSync(out, 'utf8').trim().split('\n').pop()); // the row in the job log too (a timed-out job uploads nothing)
   }
 } else if (a[0] === 'unpack') {
   const rows = rowsOf(a[1]), gm = R5.game(), mains = R5.mainMaps(gm.G), PF = path.join(ROOT, 'docs/balance/ref/ref5-prog-pools.json'), SF = path.join(ROOT, 'docs/balance/ref/ref5-prog.json');

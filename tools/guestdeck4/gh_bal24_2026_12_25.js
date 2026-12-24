@@ -12,6 +12,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : d; };
+require(path.join(ROOT, 'tools', 'lib', 'gzfs.js')); // the pools are .json.gz in the repo
 const SIM = path.join(ROOT, 'tools', 'bal24', 'ladder_sim_2026_11_07.js'), OPT_ROWS = path.join(ROOT, 'docs', 'balance', 'guestdeck4', 'bal24-opt.jsonl');
 const rowsOf = f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const ls = d => fs.existsSync(d) ? fs.readdirSync(d).filter(x => x.endsWith('.json')).sort() : [];
@@ -21,9 +22,16 @@ if (a[0] === 'run') {
   const sh = `${opt('shard', 0)}/${opt('of', 1)}`, out = opt('out', 'part.jsonl'), env = Object.assign({}, process.env, dirs, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() /* deckopt, a child, reads the .gz pools too */ }), mode = opt('only', 'opt');
   const node = args => cp.execFileSync('node', ['-r', './tools/lib/gzfs.js', SIM].concat(args), { cwd: ROOT, env, stdio: 'inherit' });
   if (mode === 'opt') {
+    // a collection of 20 copies or fewer (the PG walk's Map 0: the 14-card starting deck + the tutorial's 6) is its own deck: the optimiser
+    // has nothing to choose there (it ran out of memory on m1); its opt file is written first, so ladder_sim opt skips the job
+    const D = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, defs = D.getCardDefs(), pdir = path.join(ROOT, 'docs', 'balance', 'bal24', 'pools');
+    ls(pdir).forEach(f => { const pf = JSON.parse(fs.readFileSync(path.join(pdir, f), 'utf8')), ent = Object.values(pf.maps)[0], no = Object.keys(pf.maps)[0];
+      Object.entries(ent.seeds).forEach(([p, e]) => { const deck = {}; e.pool.forEach(id => { deck[id] = Math.min(e.copies[id] == null ? 99 : e.copies[id], D.maxCopiesForRarity((defs[id] || {}).rarity)); });
+        if (Object.values(deck).reduce((t, k) => t + k, 0) > 20) return;
+        fs.writeFileSync(path.join(dirs.BAL24_OPT_DIR, `deckopt-map${String(no).padStart(2, '0')}-${pf.mapId}-bal24-p${p}.json`), JSON.stringify({ optima: [{ deck, score: null, ci: null }], settings: { budget: 0 } })); }); });
     node(['opt', '--shard', sh, '--workers', String(opt('workers', 1))]);
     ls(dirs.BAL24_OPT_DIR).forEach(f => { const d = JSON.parse(fs.readFileSync(path.join(dirs.BAL24_OPT_DIR, f), 'utf8')), best = (d.optima || [])[0] || d[d.optimum].best;
-      fs.appendFileSync(out, JSON.stringify({ kind: 'opt', file: f, deck: best.deck, score: best.score, ci: best.ci, budget: (d.settings || {}).budget }) + '\n'); });
+      const row = JSON.stringify({ kind: 'opt', file: f, deck: best.deck, score: best.score, ci: best.ci, budget: (d.settings || {}).budget }); fs.appendFileSync(out, row + '\n'); });
   } else if (mode === 'measure') {
     rowsOf(OPT_ROWS).forEach(r => fs.writeFileSync(path.join(dirs.BAL24_OPT_DIR, r.file), JSON.stringify({ optima: [{ deck: r.deck, score: r.score, ci: r.ci }], settings: { budget: r.budget } })));
     node(['measure', '--shard', sh, '--games', String(opt('games', 8))]);
