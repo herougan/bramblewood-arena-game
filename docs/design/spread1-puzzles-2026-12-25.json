@@ -1,0 +1,911 @@
+{
+ "_about": "SPREAD1 (2026-12-25): the 43 World 1 puzzles of docs/design/puzzle1-2026-12-16.md section 3 (PUZZLE1-2 a) at their maps as numbered today (MAPSK3 12-24: Pebble Beach Map 2, Clovermead Map 3), with today's premieres of each map (MAP_FOCUS_SKILLS) and its new fields. A reward whose skills premiere after its map waits (reward null). Written by tools/spread1/spread_2026_12_25.js --write; PUZZLE2-4 build from this file.",
+ "rules": [
+  "at most 2 a map, only the finales (20, 40) hold 2",
+  "no kind on neighbouring maps",
+  "Map 0 none",
+  "firsts one at a time: Look closer 1, Paths 2, Who goes there? 3, Next round 4, Drill 6",
+  "a reward's skills premiere on or before its map"
+ ],
+ "juniorEarliest": {
+  "Water finds a way (first Paths)": 2,
+  "Good guess (first Who goes there?)": 3
+ },
+ "puzzles": [
+  {
+   "map": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "side": false,
+   "kind": "look",
+   "wasMap": 1,
+   "moment": "three critters in the hedgerow (big, bright, a tip shows the first)",
+   "reward": "Leaves; card idea 1",
+   "rewardId": null,
+   "note": "",
+   "premieres": [
+    "thorns",
+    "inspiring",
+    "diurnal"
+   ],
+   "newFields": [
+    "midsummer",
+    "restless"
+   ]
+  },
+  {
+   "map": 2,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 3,
+   "moment": "turn the rock-pool channels until the tide reaches the pools",
+   "reward": "Minnow Skitter",
+   "rewardId": "minnow-skitter",
+   "note": "",
+   "premieres": [
+    "tide",
+    "armor",
+    "crabClaws"
+   ],
+   "newFields": [
+    "fog",
+    "tide",
+    "tideSpout"
+   ]
+  },
+  {
+   "map": 3,
+   "id": "mq",
+   "name": "Clovermead",
+   "side": false,
+   "kind": "who",
+   "wasMap": 2,
+   "moment": "a beak in the clover, then a hiss: who is it?",
+   "reward": "Abbey Goose",
+   "rewardId": "abbey-goose",
+   "note": "",
+   "premieres": [
+    "guardian",
+    "swift",
+    "nursing"
+   ],
+   "newFields": [
+    "cloudy",
+    "thunderstorm"
+   ]
+  },
+  {
+   "map": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "side": false,
+   "kind": "next",
+   "wasMap": 4,
+   "moment": "lightning hits one Wet unit: tap every unit it runs on to",
+   "reward": "Puddle Hopper",
+   "rewardId": "puddle-hopper",
+   "note": "",
+   "premieres": [
+    "delivery",
+    "waterBolt",
+    "wet"
+   ],
+   "newFields": [
+    "stillWater"
+   ]
+  },
+  {
+   "map": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "side": false,
+   "kind": "look",
+   "wasMap": 5,
+   "moment": "three eggs on the cliff ledges, the day the Nest opens",
+   "reward": "Pigeon Peon",
+   "rewardId": "pigeon-peon",
+   "note": "",
+   "premieres": [
+    "arrow",
+    "flying"
+   ],
+   "newFields": [
+    "landslide15",
+    "windy"
+   ]
+  },
+  {
+   "map": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 6,
+   "moment": "a set swamp deck against an ambush across Gator Channels",
+   "reward": "Adder Ambusher",
+   "rewardId": "adder-ambusher",
+   "note": "",
+   "premieres": [
+    "poison",
+    "ambush",
+    "strangle",
+    "cure"
+   ],
+   "newFields": [
+    "cypressKnees",
+    "gatorChannels"
+   ]
+  },
+  {
+   "map": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "side": false,
+   "kind": "look",
+   "wasMap": 7,
+   "moment": "three fireflies in the cypress at night; the cold green light is not one of them",
+   "reward": "Firefly",
+   "rewardId": "willow-o-wisp",
+   "note": "",
+   "premieres": [
+    "parasite",
+    "bleed",
+    "sap",
+    "nocturnal"
+   ],
+   "newFields": [
+    "eyesInWater",
+    "swampFever",
+    "tangledRoots"
+   ]
+  },
+  {
+   "map": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "side": false,
+   "kind": "who",
+   "wasMap": 8,
+   "moment": "four black jaws under the mushrooms: who is it?",
+   "reward": "Bloodworm",
+   "rewardId": "bloodworm",
+   "note": "",
+   "premieres": [
+    "poisonPowder",
+    "sleepPowder",
+    "bloomCopy"
+   ],
+   "newFields": [
+    "funkySpores",
+    "longNight",
+    "sporeCloud"
+   ]
+  },
+  {
+   "map": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 9,
+   "moment": "turn the crystals until the lantern beam reaches the alcove",
+   "reward": "Lantern Spark Fly",
+   "rewardId": "lantern-spark-fly",
+   "note": "",
+   "premieres": [
+    "illuminate",
+    "sonar",
+    "keenSense"
+   ],
+   "newFields": [
+    "dark",
+    "echoes",
+    "stalactites"
+   ]
+  },
+  {
+   "map": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 10,
+   "moment": "win through Grasping Briars with a deck that hides",
+   "reward": "Smuggler Slingrat",
+   "rewardId": "smuggler-slingrat",
+   "note": "",
+   "premieres": [
+    "plunder",
+    "paralysisPowder",
+    "stealth"
+   ],
+   "newFields": [
+    "bishopPath",
+    "graspingBriars",
+    "rookRow"
+   ]
+  },
+  {
+   "map": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "side": false,
+   "kind": "next",
+   "wasMap": 11,
+   "moment": "two swings and an arrow from one hedgehog: how much lands on the bramble?",
+   "reward": "Gatling Hog",
+   "rewardId": "gatling-hog",
+   "note": "",
+   "premieres": [
+    "twinStrike",
+    "pounce",
+    "offspring"
+   ],
+   "newFields": [
+    "seasons"
+   ]
+  },
+  {
+   "map": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "side": false,
+   "kind": "look",
+   "wasMap": 12,
+   "moment": "four small things under ferns as wide as castles",
+   "reward": "Pill Bug",
+   "rewardId": "pill-bug",
+   "note": "",
+   "premieres": [
+    "taunt",
+    "shield"
+   ],
+   "newFields": [
+    "timberfall"
+   ]
+  },
+  {
+   "map": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "side": false,
+   "kind": "who",
+   "wasMap": 13,
+   "moment": "one of the reeds is not a reed",
+   "reward": "Reed-dart Bittern",
+   "rewardId": "reed-dart-bittern",
+   "note": "",
+   "premieres": [
+    "shockBolt",
+    "pierce",
+    "sweep",
+    "sweepWide"
+   ],
+   "newFields": [
+    "mangroveRoots",
+    "mudFlats"
+   ]
+  },
+  {
+   "map": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 14,
+   "moment": "open the flooded grotto so the pufferfish can swim out",
+   "reward": "Pufferfish Bulwark",
+   "rewardId": "pufferfish-bulwark",
+   "note": "",
+   "premieres": [
+    "wave",
+    "ink",
+    "stunOnHit",
+    "poisonBarbs"
+   ],
+   "newFields": [
+    "slippery"
+   ]
+  },
+  {
+   "map": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 15,
+   "moment": "the boss map: hold the line while the sea is Awash",
+   "reward": "Colossal Squid",
+   "rewardId": "colossal-squid",
+   "note": "",
+   "premieres": [
+    "evasive",
+    "poisonArrow",
+    "spawner"
+   ],
+   "newFields": [
+    "awash"
+   ]
+  },
+  {
+   "map": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "side": false,
+   "kind": "next",
+   "wasMap": 16,
+   "moment": "Thorns meets Thorns: who has more Health after the boar swings?",
+   "reward": "Quill-Thorn Boar",
+   "rewardId": "quill-thorn-boar",
+   "note": "",
+   "premieres": [
+    "mighty",
+    "dart",
+    "fork",
+    "recoil"
+   ],
+   "newFields": [
+    "tallGrass"
+   ]
+  },
+  {
+   "map": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "side": false,
+   "kind": "who",
+   "wasMap": 17,
+   "moment": "something bounces straight up out of the grass: who is it?",
+   "reward": "Springbok Pronker",
+   "rewardId": "springbok-pronker",
+   "note": "",
+   "premieres": [
+    "bulldoze",
+    "carnage",
+    "overwhelm"
+   ],
+   "newFields": [
+    "heatwave",
+    "wildfire"
+   ]
+  },
+  {
+   "map": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "side": false,
+   "kind": "look",
+   "wasMap": 18,
+   "moment": "four things the Guild stashed in the high branches",
+   "reward": "Raccoon Burglar",
+   "rewardId": "raccoon-burglar",
+   "note": "",
+   "premieres": [
+    "intimidate",
+    "pickpocket"
+   ],
+   "newFields": [
+    "highBranches",
+    "lianas",
+    "undergrowth"
+   ]
+  },
+  {
+   "map": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 19,
+   "moment": "dig the buried channels so the dune can sing",
+   "reward": "Barking Gecko Elder",
+   "rewardId": "barking-gecko-elder",
+   "note": "",
+   "premieres": [
+    "fireBolt",
+    "desperado",
+    "exploit",
+    "dry"
+   ],
+   "newFields": [
+    "glassStorm",
+    "quicksand",
+    "sandstorm"
+   ]
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 20,
+   "moment": "the band finale: win while the Mirage puts an Illusion beside your units",
+   "reward": "Shimmerwing Stag",
+   "rewardId": "shimmerwing-stag",
+   "note": "",
+   "premieres": [
+    "rage",
+    "fireArrow",
+    "poisonBolt"
+   ],
+   "newFields": [
+    "desertChill",
+    "heatwave2",
+    "mirage"
+   ]
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "side": false,
+   "kind": "look",
+   "wasMap": 20,
+   "moment": "five bones in the white sand; two of the glints are mirages",
+   "reward": "Rabid Jackal",
+   "rewardId": "rabid-jackal",
+   "note": "",
+   "premieres": [
+    "rage",
+    "fireArrow",
+    "poisonBolt"
+   ],
+   "newFields": [
+    "desertChill",
+    "heatwave2",
+    "mirage"
+   ]
+  },
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "side": false,
+   "kind": "next",
+   "wasMap": 21,
+   "moment": "a lynx waits in Ambush as the wolf pack comes in: which wolf still stands?",
+   "reward": "Lynx",
+   "rewardId": "bramblewood-lynx",
+   "note": "",
+   "premieres": [
+    "forestry",
+    "pack",
+    "iceArrow"
+   ],
+   "newFields": [
+    "consternation",
+    "frozen"
+   ]
+  },
+  {
+   "map": 21,
+   "id": "mn",
+   "name": "The Glimmer Depths",
+   "side": true,
+   "kind": "look",
+   "wasMap": null,
+   "moment": "four shiny things; a magpie wants them too",
+   "reward": "Golden Magpie",
+   "rewardId": "golden-magpie",
+   "note": "",
+   "premieres": [],
+   "newFields": []
+  },
+  {
+   "map": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "side": false,
+   "kind": "look",
+   "wasMap": 22,
+   "moment": "four things frozen in the drifting floes",
+   "reward": "Steppe Saiga",
+   "rewardId": "saiga",
+   "note": "",
+   "premieres": [
+    "iceBolt",
+    "hibernate",
+    "expose",
+    "prepare"
+   ],
+   "newFields": [
+    "hail"
+   ]
+  },
+  {
+   "map": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 23,
+   "moment": "link the pools before the cove tide turns",
+   "reward": "Polypodium",
+   "rewardId": "polypodium-hydriforme",
+   "note": "",
+   "premieres": [
+    "regen",
+    "weaken",
+    "slow"
+   ],
+   "newFields": [
+    "seaSurge"
+   ]
+  },
+  {
+   "map": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "side": false,
+   "kind": "who",
+   "wasMap": 24,
+   "moment": "a wanted poster on every post: it always comes back with something it should not have",
+   "reward": "Pelican Diver",
+   "rewardId": "pelican-diver",
+   "note": "",
+   "premieres": [
+    "twinShot",
+    "serratedArrow",
+    "smokeBomb",
+    "bounty"
+   ],
+   "newFields": [
+    "gale",
+    "prairieGrass"
+   ]
+  },
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 25,
+   "moment": "a boss drill in the Ocean Swell with a fixed reef deck",
+   "reward": "Sulfur Vent Crab",
+   "rewardId": "sulfur-vent-crab",
+   "note": "",
+   "premieres": [
+    "shockBlast",
+    "momentum",
+    "devour"
+   ],
+   "newFields": [
+    "oceanSwell"
+   ]
+  },
+  {
+   "map": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 26,
+   "moment": "set the ore-cart rails so the cart leaves the quarry",
+   "reward": "Tunnel Wyrm",
+   "rewardId": "tunnel-wyrm",
+   "note": "",
+   "premieres": [
+    "mining",
+    "quarrying",
+    "prospecting",
+    "barter"
+   ],
+   "newFields": [
+    "landslide"
+   ]
+  },
+  {
+   "map": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "side": false,
+   "kind": "next",
+   "wasMap": 27,
+   "moment": "a Puncture hit and an Embolden cry in the same round: how much reaches the bramble?",
+   "reward": null,
+   "rewardId": null,
+   "note": "Trickster Fox waits: its swap (Scurry family) premieres on Map 43, after World 1; JUNIOR1 picks a World-1-ready card here",
+   "premieres": [
+    "haste",
+    "puncture",
+    "embolden",
+    "bludgeon"
+   ],
+   "newFields": [
+    "wolfHowl"
+   ]
+  },
+  {
+   "map": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "side": false,
+   "kind": "look",
+   "wasMap": 28,
+   "moment": "four lizards and a lost hat on the painted ledges",
+   "reward": "Monitor Rambler",
+   "rewardId": "monitor-rambler",
+   "note": "",
+   "premieres": [
+    "mountainClimber",
+    "enfeeble",
+    "masonry"
+   ],
+   "newFields": [
+    "tunnelWind"
+   ]
+  },
+  {
+   "map": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 29,
+   "moment": "win with a deck of Injured survivors before the valley wears them down",
+   "reward": "African Wild Dog",
+   "rewardId": "brimstone-hound",
+   "note": "",
+   "premieres": [
+    "fireDart",
+    "serratedDart",
+    "injured",
+    "wither"
+   ],
+   "newFields": [
+    "monsoon"
+   ]
+  },
+  {
+   "map": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "side": false,
+   "kind": "who",
+   "wasMap": 30,
+   "moment": "something the bog will not let go of: who waited out kings?",
+   "reward": "Bog Lungfish",
+   "rewardId": "bog-lungfish",
+   "note": "",
+   "premieres": [
+    "scavenge",
+    "corrode"
+   ],
+   "newFields": [
+    "geyser",
+    "sulphurFumes"
+   ]
+  },
+  {
+   "map": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "side": false,
+   "kind": "look",
+   "wasMap": 31,
+   "moment": "five fossils in the canyon wall; one is still alive",
+   "reward": "Nautilus Drifter",
+   "rewardId": "nautilus-drifter",
+   "note": "",
+   "premieres": [
+    "excavate",
+    "harbinger",
+    "carrion"
+   ],
+   "newFields": [
+    "tremors"
+   ]
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 32,
+   "moment": "hold the Watchtowers with a set garrison against a siege",
+   "reward": "Feral Tuskboar",
+   "rewardId": "feral-tuskboar",
+   "note": "",
+   "premieres": [
+    "bulwark",
+    "fortify",
+    "sharpen",
+    "counterattack"
+   ],
+   "newFields": [
+    "owlCalls"
+   ]
+  },
+  {
+   "map": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "side": false,
+   "kind": "who",
+   "wasMap": 33,
+   "moment": "two close-ups, one of them a mimic: which creature is real?",
+   "reward": "Parrotfish",
+   "rewardId": "parrotfish",
+   "note": "",
+   "premieres": [
+    "mimic",
+    "waterBlast",
+    "tangle"
+   ],
+   "newFields": [
+    "crushingDepths",
+    "twilight"
+   ]
+  },
+  {
+   "map": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "side": false,
+   "kind": "next",
+   "wasMap": 34,
+   "moment": "darts and a web: which unit is still standing after the round?",
+   "reward": "Ant Warrior",
+   "rewardId": "ant-warrior",
+   "note": "",
+   "premieres": [
+    "poisonDart",
+    "web",
+    "gorge"
+   ],
+   "newFields": [
+    "canopy"
+   ]
+  },
+  {
+   "map": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 35,
+   "moment": "turn the roots so the sunbeam reaches the eggs in the dark water",
+   "reward": "Giant Water Bug",
+   "rewardId": "giant-water-bug",
+   "note": "",
+   "premieres": [
+    "tiny",
+    "blind",
+    "chained",
+    "inherentDarkness"
+   ],
+   "newFields": [
+    "jungleDusk",
+    "stranglerFig"
+   ]
+  },
+  {
+   "map": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "side": false,
+   "kind": "look",
+   "wasMap": 36,
+   "moment": "five useful parts in the scrap piles before the rats find them",
+   "reward": "Mire Rat",
+   "rewardId": "mire-rat",
+   "note": "",
+   "premieres": [
+    "salvage",
+    "dynamite",
+    "poisonBlast",
+    "acidBolt"
+   ],
+   "newFields": [
+    "ashy",
+    "lavaSpout"
+   ]
+  },
+  {
+   "map": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "side": false,
+   "kind": "paths",
+   "wasMap": 37,
+   "moment": "follow the cracks across the thin ice to the far shore",
+   "reward": "Entoniscid Isopod",
+   "rewardId": "entoniscid-isopod",
+   "note": "",
+   "premieres": [
+    "iceDart",
+    "brittle",
+    "brittleHit"
+   ],
+   "newFields": [
+    "thinIce"
+   ]
+  },
+  {
+   "map": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "side": false,
+   "kind": "next",
+   "wasMap": 38,
+   "moment": "a killing blow meets Endurance: who still stands after the round?",
+   "reward": "Stonecracker Vulture",
+   "rewardId": "stonecracker-vulture",
+   "note": "",
+   "premieres": [
+    "blast",
+    "endurance",
+    "dogfighter"
+   ],
+   "newFields": [
+    "quietContemplation"
+   ]
+  },
+  {
+   "map": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "side": false,
+   "kind": "who",
+   "wasMap": 39,
+   "moment": "it lies on a warm stone and spits: who is it?",
+   "reward": "Adder",
+   "rewardId": "adder",
+   "note": "",
+   "premieres": [
+    "pulverise",
+    "petrify",
+    "harden",
+    "immolation"
+   ],
+   "newFields": [
+    "volcano"
+   ]
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "side": false,
+   "kind": "drill",
+   "wasMap": 40,
+   "moment": "the World 1 finale: Ash Rain, a set war-band, forty sieges in one",
+   "reward": "Marshal Tuskwell",
+   "rewardId": "marshal-tuskwell",
+   "note": "",
+   "premieres": [
+    "huge",
+    "fireBlast",
+    "refining"
+   ],
+   "newFields": [
+    "ashRain"
+   ]
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "side": false,
+   "kind": "look",
+   "wasMap": 40,
+   "moment": "five embers on the broken crown; one is a coal a hawk dropped",
+   "reward": "Firehawk",
+   "rewardId": "firehawk",
+   "note": "",
+   "premieres": [
+    "huge",
+    "fireBlast",
+    "refining"
+   ],
+   "newFields": [
+    "ashRain"
+   ]
+  }
+ ]
+}
