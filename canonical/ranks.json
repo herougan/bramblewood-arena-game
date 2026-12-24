@@ -8,7 +8,7 @@
   "kinds": {
     "collection": {"K": 25, "W": 1200, "edge": 0.043, "tau": 0.5, "softBelow": 415, "resets": true, "streak": true},
     "live": {"K": 25, "W": 1200, "edge": 0, "tau": 0.5, "softBelow": 422, "resets": true, "streak": true},
-    "expedition": {"K": 60, "W": 1200, "p0": 0.717, "tau": 0.5, "softBelow": 366, "thetaScale": 1.5, "resets": false, "streak": false,
+    "expedition": {"K": 60, "W": 1200, "p0": 0.696, "tau": 0.5, "softBelow": 366, "thetaScale": 1.5, "resets": false, "streak": false,
       "run": {"hearts": 3, "winTo": 10, "healAtWin": 3, "heal": 1}, "scoreGamma": 1, "lossCap": 20}
   },
   "placement": {"games": 3, "finalGames": 4, "finalSpread": 5, "prior": {"mu": 400, "sd": 250}, "returnSd": 150,

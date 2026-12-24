@@ -1,0 +1,9 @@
+expedition W 1200 K 60 unitK 20 floors 100,200,300 lean 0.6377 | net elo -0.446 (60 d -0.403) move 1.771
+  shown d179: 2:0.0 3:0.4 4:6.2 5:21.3 6:31.1 7:22.2 8:11.5 9:5.3 10:1.7 top:0.3  (d165: 2:0.0 3:0.5 4:6.9 5:24.1 6:31.4 7:20.5 8:10.8 9:4.3 10:1.1 top:0.3)
+  true rank by skill: -2:331 -1.5:390 -1:419 -0.5:496 0:535 0.5:612 1:700 1.5:773 2:855
+  climb (theta / climbers elo): 1:-15/4.78 2:-12/-5.09 3:-7.5/-2.49 4:-3/-0.07 5:0/5.54 6:1.5/6.89 7:1.5/6.97 8:1.5/7.05 9:3/7.72 10:3/null
+  placement: 4th 0.697 soft 0.512 est q25/45/50/75 247,340,361,481 err@3 1.95 (0.203) final 1.96 (0.203) placed 2.13 | 4th-only @3 1.88 @4 1.89 | corr 0.702 | tiers {"1":0,"2":0.147,"3":0.215,"4":0.221,"5":0.418}
+  reveal: median 1 games, p90 2, was a step down 0.316 | demotions/wk: tier 0.045 (weeks with one 0.045) step 1.64
+  settle after placement: {"n":9968,"withinOneTierAtPlacement":0.112,"medianGames":20,"p75Games":40,"by60Games":0.887}
+  fights by tier (snapshot - yours, days 150+): {"-3":0,"-2":0,"-1":0.125,"own":0.752,"+1":0.123,"+2":0,"+3":0}
+  expedition settled: {"runs":120685,"reach10":0.17,"under5":0.423,"meanWins":5.31,"botShare":0} all: {"runs":192993,"reach10":0.197,"under5":0.393,"meanWins":5.57,"botShare":0} dist 0.053,0.099,0.126,0.057,0.088,0.099,0.097,0.085,0.069,0.057,0.17 byTier 3:0.087/0.545 4:0.179/0.414 5:0.176/0.42 6:0.168/0.425 7:0.166/0.429 8:0.164/0.429 9:0.162/0.416 10:0.172/0.406

@@ -1,0 +1,530 @@
+{
+ "kind": "expedition",
+ "players": 12000,
+ "days": 180,
+ "seed": 2,
+ "model": {
+  "BETA": 0.7,
+  "EDGE_C": 0.2,
+  "EDGE_X": 0.6,
+  "RUN_SD": 0.4,
+  "BOT_GAP": 0.3,
+  "DRAW": 0.03,
+  "DRAW_X": 0.04,
+  "POOL": 40
+ },
+ "config": {
+  "kinds": {
+   "K": 60,
+   "W": 1200,
+   "p0": 0.6377,
+   "tau": 0.5,
+   "softBelow": 366,
+   "thetaScale": 1.5,
+   "resets": false,
+   "streak": false,
+   "run": {
+    "hearts": 3,
+    "winTo": 10,
+    "healAtWin": 3,
+    "heal": 1
+   },
+   "scoreGamma": 1,
+   "lossCap": 20
+  },
+  "climb": {
+   "unitK": 20,
+   "theta": [
+    -10,
+    -8,
+    -5,
+    -2,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  "placement": {
+   "games": 3,
+   "finalGames": 4,
+   "finalSpread": 5,
+   "prior": {
+    "mu": 400,
+    "sd": 250
+   },
+   "returnSd": 150,
+   "grid": {
+    "lo": 0,
+    "hi": 1200,
+    "step": 10
+   },
+   "cap": 499,
+   "softBelow": 415,
+   "oppLo": 50,
+   "oppHi": 600
+  },
+  "guards": {
+   "floors": [
+    100,
+    200,
+    300
+   ],
+   "shieldGames": 3,
+   "holdMargin": 50,
+   "streak": {
+    "from": 3,
+    "bonusK": 0.5,
+    "belowTier": 8
+   },
+   "resetBonus": {
+    "mult": 2,
+    "behindTiers": 1
+   }
+  }
+ },
+ "refits": [
+  {
+   "month": 1,
+   "meanElo": -8.412,
+   "lean": 0.6817
+  },
+  {
+   "month": 2,
+   "meanElo": -4.951,
+   "lean": 0.6624
+  },
+  {
+   "month": 3,
+   "meanElo": -3.242,
+   "lean": 0.6505
+  },
+  {
+   "month": 4,
+   "meanElo": -2.179,
+   "lean": 0.6431
+  },
+  {
+   "month": 5,
+   "meanElo": -1.713,
+   "lean": 0.6378
+  },
+  {
+   "month": 6,
+   "meanElo": -1.051,
+   "lean": 0.6353
+  },
+  {
+   "month": 7,
+   "meanElo": -0.952,
+   "lean": 0.6333
+  },
+  {
+   "month": 8,
+   "meanElo": -0.584,
+   "lean": 0.6329
+  },
+  {
+   "month": 9,
+   "meanElo": -0.363,
+   "lean": 0.6335
+  },
+  {
+   "month": 10,
+   "meanElo": -0.6,
+   "lean": 0.6331
+  },
+  {
+   "month": 11,
+   "meanElo": -0.565,
+   "lean": 0.6328
+  },
+  {
+   "month": 12,
+   "meanElo": -0.44,
+   "lean": 0.6331
+  },
+  {
+   "month": 13,
+   "meanElo": -0.475,
+   "lean": 0.6332
+  },
+  {
+   "month": 14,
+   "meanElo": -0.536,
+   "lean": 0.633
+  },
+  {
+   "month": 15,
+   "meanElo": -0.473,
+   "lean": 0.6331
+  },
+  {
+   "month": 16,
+   "meanElo": -0.45,
+   "lean": 0.6333
+  },
+  {
+   "month": 17,
+   "meanElo": -0.46,
+   "lean": 0.6335
+  },
+  {
+   "month": 18,
+   "meanElo": -0.41,
+   "lean": 0.6339
+  },
+  {
+   "month": 19,
+   "meanElo": -0.313,
+   "lean": 0.6347
+  },
+  {
+   "month": 20,
+   "meanElo": -0.421,
+   "lean": 0.6351
+  },
+  {
+   "month": 21,
+   "meanElo": -0.201,
+   "lean": 0.6364
+  },
+  {
+   "month": 22,
+   "meanElo": -0.41,
+   "lean": 0.6368
+  },
+  {
+   "month": 23,
+   "meanElo": -0.401,
+   "lean": 0.6372
+  },
+  {
+   "month": 24,
+   "meanElo": -0.473,
+   "lean": 0.6373
+  },
+  {
+   "month": 25,
+   "meanElo": -0.413,
+   "lean": 0.6377
+  }
+ ],
+ "lean": 0.6377,
+ "netPerGame": {
+  "last60DaysElo": -0.403,
+  "lastMonthElo": -0.446,
+  "lastMonthShownMove": 1.771,
+  "elo": -0.755,
+  "shownMove": 2.627,
+  "games": 879864,
+  "draws": 0,
+  "placementGames": 32355
+ },
+ "shown": {
+  "89": {
+   "active": 5402,
+   "dist": {
+    "2": 0.0019,
+    "3": 0.0265,
+    "4": 0.1788,
+    "5": 0.353,
+    "6": 0.2745,
+    "7": 0.1146,
+    "8": 0.0296,
+    "9": 0.008,
+    "10": 0.0007,
+    "1 (plain)": 0.0026,
+    "?": 0.0098
+   }
+  },
+  "149": {
+   "active": 6576,
+   "dist": {
+    "2": 0.0003,
+    "3": 0.0071,
+    "4": 0.0856,
+    "5": 0.2622,
+    "6": 0.3166,
+    "7": 0.1911,
+    "8": 0.0917,
+    "9": 0.0353,
+    "10": 0.0085,
+    "1 (plain)": 0.0002,
+    "top": 0.0012,
+    "?": 0.0002
+   }
+  },
+  "165": {
+   "active": 6598,
+   "dist": {
+    "2": 0.0003,
+    "3": 0.0047,
+    "4": 0.0685,
+    "5": 0.2414,
+    "6": 0.3143,
+    "7": 0.2055,
+    "8": 0.1078,
+    "9": 0.0432,
+    "10": 0.0115,
+    "top": 0.0027
+   }
+  },
+  "179": {
+   "active": 6537,
+   "dist": {
+    "2": 0.0003,
+    "3": 0.0037,
+    "4": 0.0616,
+    "5": 0.2132,
+    "6": 0.311,
+    "7": 0.2223,
+    "8": 0.1149,
+    "9": 0.0534,
+    "10": 0.0168,
+    "top": 0.0028
+   }
+  }
+ },
+ "climb": {
+  "1": {
+   "theta": -15,
+   "climbedOut": 2,
+   "eloPerGameOfClimbers": 4.78,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "2": {
+   "theta": -12,
+   "climbedOut": 1753,
+   "eloPerGameOfClimbers": -5.09,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "3": {
+   "theta": -7.5,
+   "climbedOut": 4236,
+   "eloPerGameOfClimbers": -2.49,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "4": {
+   "theta": -3,
+   "climbedOut": 22095,
+   "eloPerGameOfClimbers": -0.07,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "5": {
+   "theta": 0,
+   "climbedOut": 22871,
+   "eloPerGameOfClimbers": 5.54,
+   "droppedOut": 16464,
+   "eloPerGameOfDroppers": -7.75
+  },
+  "6": {
+   "theta": 1.5,
+   "climbedOut": 11079,
+   "eloPerGameOfClimbers": 6.89,
+   "droppedOut": 15266,
+   "eloPerGameOfDroppers": -6.51
+  },
+  "7": {
+   "theta": 1.5,
+   "climbedOut": 4495,
+   "eloPerGameOfClimbers": 6.97,
+   "droppedOut": 7107,
+   "eloPerGameOfDroppers": -6.13
+  },
+  "8": {
+   "theta": 1.5,
+   "climbedOut": 1821,
+   "eloPerGameOfClimbers": 7.05,
+   "droppedOut": 2783,
+   "eloPerGameOfDroppers": -6.21
+  },
+  "9": {
+   "theta": 3,
+   "climbedOut": 417,
+   "eloPerGameOfClimbers": 7.72,
+   "droppedOut": 1213,
+   "eloPerGameOfDroppers": -5.43
+  },
+  "10": {
+   "theta": 3,
+   "climbedOut": 0,
+   "eloPerGameOfClimbers": null,
+   "droppedOut": 274,
+   "eloPerGameOfDroppers": -4.31
+  }
+ },
+ "trueRankBySkill": {
+  "0": 535.3278800243987,
+  "1": 700,
+  "2": 854.5224521644755,
+  "-2": 330.87893686859337,
+  "-1.5": 390.0796019600557,
+  "-1": 418.67361451413365,
+  "-0.5": 495.5368955905426,
+  "0.5": 612.3502983643315,
+  "1.5": 772.5001802027576
+ },
+ "placement": {
+  "count": 11977,
+  "tookFinal": 0.697,
+  "soft": 0.512,
+  "placedTierShare": {
+   "1": 0,
+   "2": 0.147,
+   "3": 0.215,
+   "4": 0.221,
+   "5": 0.418
+  },
+  "estQuantiles": [
+   247,
+   340,
+   361,
+   481
+  ],
+  "errorAt3": {
+   "n": 11238,
+   "maeTiers": 1.95,
+   "within1Tier": 0.203
+  },
+  "errorFinal": {
+   "n": 11238,
+   "maeTiers": 1.96,
+   "within1Tier": 0.203
+  },
+  "errorPlaced": {
+   "n": 11238,
+   "maeTiers": 2.13,
+   "within1Tier": 0.14
+  },
+  "fourOnly": {
+   "n": 7772,
+   "maeAt3": 1.88,
+   "maeAt4": 1.89
+  },
+  "corrEstSkill": 0.702
+ },
+ "settleAfterPlacement": {
+  "n": 9968,
+  "withinOneTierAtPlacement": 0.112,
+  "medianGames": 20,
+  "p75Games": 40,
+  "by60Games": 0.887
+ },
+ "reveal": {
+  "n": 6126,
+  "medianGames": 1,
+  "p90Games": 2,
+  "wasStepDown": 0.316
+ },
+ "demotionsPerWeek": {
+  "activePlayerWeeks": 27905,
+  "tierDrops": 0.045,
+  "stepDrops": 1.64,
+  "weeksWithATierDrop": 0.045
+ },
+ "expedition": {
+  "allRuns": {
+   "runs": 192993,
+   "reach10": 0.197,
+   "under5": 0.393,
+   "meanWins": 5.57,
+   "botShare": 0
+  },
+  "settledRuns": {
+   "runs": 120685,
+   "reach10": 0.17,
+   "under5": 0.423,
+   "meanWins": 5.31,
+   "botShare": 0
+  },
+  "settledByTier": {
+   "3": {
+    "runs": 600,
+    "reach10": 0.087,
+    "under5": 0.545,
+    "meanWins": 4.28,
+    "botShare": 0
+   },
+   "4": {
+    "runs": 15299,
+    "reach10": 0.179,
+    "under5": 0.414,
+    "meanWins": 5.39,
+    "botShare": 0
+   },
+   "5": {
+    "runs": 33814,
+    "reach10": 0.176,
+    "under5": 0.42,
+    "meanWins": 5.35,
+    "botShare": 0
+   },
+   "6": {
+    "runs": 35918,
+    "reach10": 0.168,
+    "under5": 0.425,
+    "meanWins": 5.29,
+    "botShare": 0
+   },
+   "7": {
+    "runs": 20565,
+    "reach10": 0.166,
+    "under5": 0.429,
+    "meanWins": 5.27,
+    "botShare": 0
+   },
+   "8": {
+    "runs": 9482,
+    "reach10": 0.164,
+    "under5": 0.429,
+    "meanWins": 5.26,
+    "botShare": 0
+   },
+   "9": {
+    "runs": 3817,
+    "reach10": 0.162,
+    "under5": 0.416,
+    "meanWins": 5.32,
+    "botShare": 0
+   },
+   "10": {
+    "runs": 1156,
+    "reach10": 0.172,
+    "under5": 0.406,
+    "meanWins": 5.37,
+    "botShare": 0
+   }
+  },
+  "winsDist": [
+   0.053,
+   0.099,
+   0.126,
+   0.057,
+   0.088,
+   0.099,
+   0.097,
+   0.085,
+   0.069,
+   0.057,
+   0.17
+  ],
+  "meanSatEqual": 0.5567,
+  "parE": 0.5586,
+  "fightTier": {
+   "-3": 0,
+   "-2": 0,
+   "-1": 0.125,
+   "own": 0.752,
+   "+1": 0.123,
+   "+2": 0,
+   "+3": 0
+  }
+ }
+}

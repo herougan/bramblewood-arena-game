@@ -1,8 +1,9 @@
-expedition W 1200 K 60 unitK 20 floors 100,200,300 lean 0.6976 | net elo -0.41 (60 d -0.355) move 0.833
-  shown d179: 2:0.4 3:2.6 4:11.3 5:35.6 6:33.6 7:12.8 8:3.4 9:0.5  (d165: 1 (plain):0.1 2:0.2 3:2.6 4:11.9 5:37.4 6:32.1 7:12.4 8:2.7 9:0.6)
-  true rank by skill: -2:300 -1.5:318 -1:392 -0.5:421 0:483 0.5:516 1:580 1.5:609 2:700
-  climb (theta / climbers elo): 1:-15/null 2:-12/-4.9 3:-7.5/-1.2 4:-3/0.45 5:0/4.11 6:1.5/5.63 7:1.5/5.29 8:1.5/4.69 9:3/null 10:3/null
-  placement: 4th 0.5 soft 0.581 est q25/45/50/75 266,335,357,452 err@3 1.18 (0.435) final 1.2 (0.421) placed 1.27 | 4th-only @3 1.19 @4 1.23 | corr 0.787 | tiers {"2":0.106,"3":0.241,"4":0.244,"5":0.409}
-  reveal: median 1 games, p90 2, was a step down 0.273 | demotions/wk: tier 0.027 (weeks with one 0.027) step 1.44
-  settle after placement: {"n":2492,"withinOneTierAtPlacement":0.337,"medianGames":5,"p75Games":15,"by60Games":0.992}
-  expedition settled: {"runs":38484,"reach10":0.27,"under5":0.133,"meanWins":7.14,"botShare":0.02} all: {"runs":48272,"reach10":0.285,"under5":0.128,"meanWins":7.22,"botShare":0.02} dist 0.008,0.019,0.029,0.027,0.05,0.124,0.14,0.13,0.112,0.091,0.27 byTier 2:0.009/0.819 3:0.118/0.474 4:0.266/0.146 5:0.28/0.114 6:0.277/0.114 7:0.27/0.119 8:0.254/0.123 9:0.378/0.178
+expedition W 1200 K 60 unitK 20 floors 100,200,300 lean 0.674 | net elo -0.543 (60 d -0.389) move 1.404
+  shown d179: 2:0.4 3:2.0 4:7.2 5:23.9 6:31.4 7:22.9 8:9.3 9:2.5 10:0.5  (d165: 2:0.5 3:2.0 4:7.4 5:24.0 6:34.7 7:20.4 8:8.2 9:2.5 10:0.4)
+  true rank by skill: -2:300 -1.5:364 -1:407 -0.5:479 0:525 0.5:600 1:654 1.5:722 2:785
+  climb (theta / climbers elo): 1:-15/null 2:-12/-8.44 3:-7.5/-2.41 4:-3/-0.45 5:0/4.11 6:1.5/5.66 7:1.5/5.55 8:1.5/5.27 9:3/5.75 10:3/null
+  placement: 4th 0.496 soft 0.494 est q25/45/50/75 269,348,371,476 err@3 1.65 (0.264) final 1.66 (0.253) placed 1.8 | 4th-only @3 1.7 @4 1.72 | corr 0.752 | tiers {"2":0.1,"3":0.227,"4":0.241,"5":0.432}
+  reveal: median 1 games, p90 2, was a step down 0.279 | demotions/wk: tier 0.03 (weeks with one 0.03) step 1.5
+  settle after placement: {"n":2494,"withinOneTierAtPlacement":0.15,"medianGames":20,"p75Games":30,"by60Games":0.94}
+  fights by tier (snapshot - yours, days 150+): {"-3":0.044,"-2":0.301,"-1":0.279,"own":0.327,"+1":0.049,"+2":0,"+3":0}
+  expedition settled: {"runs":34288,"reach10":0.248,"under5":0.164,"meanWins":6.9,"botShare":0.016} all: {"runs":48519,"reach10":0.273,"under5":0.152,"meanWins":7.07,"botShare":0.015} dist 0.011,0.025,0.037,0.031,0.06,0.131,0.138,0.126,0.107,0.086,0.248 byTier 2:0.042/0.67 3:0.124/0.545 4:0.233/0.203 5:0.262/0.143 6:0.258/0.141 7:0.24/0.152 8:0.236/0.167 9:0.246/0.16 10:0.205/0.219
