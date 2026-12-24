@@ -245,7 +245,7 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | An assumed 65% edge (2:2, a lost match won 33% of the time) | 29% | 33% | 6.1 | 68% | 49% | 93% | 4.3 | 3.3 / 38 |
 
 - **The edge:** level 3 beats level 2 **54%** on the same decks, both seats (440 fights; AI2's bench: 54.1%). The rank design assumes 65% (RANK1-6). Side A, which plays first, wins 48% of mirror fights.
-- **E3:** the clear share follows the edge, not the economy. Every run has the same offers, and matched pools pull each fight toward even. At the sim AI's edge, 12-15% reach 10. At 65-68%, 29% do. Snapshots played at CPU level 1 were no easier (53% won). So RANK1-6 a applies: the ramp takes its step down, and the real edge is read from live play (EXPASYNC7).
+- **E3:** the clear share follows the edge, not the economy. Every run has the same offers, and matched pools pull each fight toward even. At the sim AI's edge, 12-15% reach 10. At 65-68%, 29% do. Snapshots played at CPU level 1 were no easier (53% won). A richer economy (4 card picks, Shells 16 + round, secondary missions 45) gave 12% and 65% under 5, against 15% and 65% (not adopted). So RANK1-6 a applies: the ramp takes its step down, and the real edge is read from live play (EXPASYNC7).
 - **Bramble Health** (EXA-24, kept at 14 + round): at 10 / 12 / 18 fights lasted 7.9 / 8.2 / 9.1 rounds (8.6 at 14), but 12% / 10% / 13% of runs reached 10 (15% at 14).
 - **The boss** (EXA-23): at Level 10, Maps 5-8 were won 64%, so the range is Maps 8-13 (51% in the boss bench, 45-52% in leagues). Per boss: Map 8 19%, 9 89%, 10 18%, 11 90%, 12 58%, 13 67%. Goals over Maps 8-13 (228 fights):
 

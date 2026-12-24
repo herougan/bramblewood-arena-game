@@ -1,8 +1,9 @@
 [
-  {"id":"base"},
-  {"id":"hp10","ex":{"RD":{"HP":[10,30]}}},
-  {"id":"hp12","ex":{"RD":{"HP":[12,34]}}},
-  {"id":"hp18","ex":{"RD":{"HP":[18,44]}}},
-  {"id":"boss813","ex":{"BOSS":{"MAPS":[8,13]}}},
-  {"id":"boss1013","ex":{"BOSS":{"MAPS":[10,13]}}}
+  {"id": "base"},
+  {"id": "hp10", "ex": {"RD": {"HP": [10, 30]}}},
+  {"id": "hp12", "ex": {"RD": {"HP": [12, 34]}}},
+  {"id": "hp18", "ex": {"RD": {"HP": [18, 44]}}},
+  {"id": "boss813", "ex": {"BOSS": {"MAPS": [8, 13]}}},
+  {"id": "boss1013", "ex": {"BOSS": {"MAPS": [10, 13]}}},
+  {"id": "rich", "ex": {"PICKS": 4, "MISSION": {"SHELLS": 45}, "RD": {"SHELLS": 16}}}
 ]
