@@ -6,7 +6,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [ ] CARDNAME1-FIX RUNNING 04:35: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
+- [~] CARDNAME1-FIX FIXING 05:50 (beec47832: 9 px floor met 96/96; names clipped at the sides in the 79px Codex and 200px hover -> overflow check + wrap; 59px tile head rule): 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)

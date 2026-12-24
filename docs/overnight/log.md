@@ -26,3 +26,4 @@
 - 05:35 running: CARDNAME1-FIX (A), LABDOD1-SIM (R; EXA-43 / EXA-44 so far), FACTIONKIT1+GUESTDECK4 (B; Maps 41-60 reference re-picked), PUZZLE-CORE fixes (C), critic, self-check. Load ~7 on 2 cores.
 - 05:35 DoD matrix unchanged since 04:50 (no merge since).
 - 05:35 batch-1023e: 15 packages waiting for the owner's release yes; nothing on main.
+- 05:50 CARDNAME1-FIX finished; my look at its shots: names clipped left / right (Irradiated Couatl, Cathedral Eagle) -> sent back with an overflow test.
