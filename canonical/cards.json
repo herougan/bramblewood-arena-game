@@ -24889,7 +24889,11 @@
     "rarity": "uncommon",
     "flavor": "Every cold night makes it meaner.",
     "effects": {
-      "twinStrike": true
+      "twinStrike": true,
+      "brittle": {
+        "v": 1,
+        "when": "hit"
+      }
     },
     "wait": 1,
     "cost": 1,
@@ -24902,7 +24906,7 @@
     "name": "Frostbitten Wolverine",
     "icon": "\ud83e\udda1",
     "attack": 2,
-    "health": 12,
+    "health": 10,
     "archetypes": [
       "Tundra"
     ],
