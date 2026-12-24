@@ -26264,7 +26264,7 @@ const CHEST_KINDS = [
       chestBody:[[1, 4, 't'], [3, 7, 't'], [6, 4, 't'], [8, 7, 't'], [1, 19, 't'], [3, 16, 't'], [6, 19, 't'], [8, 16, 't'], [2, 2, 'r'], [2, 3, 'r'], [4, 21, 'r'], [7, 20, 'r']]}},
 ];
 CHEST_KINDS.forEach(k=> ['chestLid', 'chestOpen', 'chestBody'].forEach(s=>{ SPRITES[s + '.' + k.id] = {pal:k.pal, rows: k.marks && k.marks[s] ? chestPaint(SPRITES[s].rows, k.marks[s]) : SPRITES[s].rows}; }));
-const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f]) return f;
+const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f] && CHEST_KINDS[f].rows*CHEST_KINDS[f].cols >= n) return f;
   const fit = CHEST_KINDS.findIndex(k=> k.rows*k.cols >= n); return Math.min(CHEST_KINDS.length - 1, (fit < 0 ? CHEST_KINDS.length - 1 : fit) + (o.moment || top >= 3 ? 1 : 0)); };
 const C4_EPIC = 5, C4_LEG = 8, C4_FX = 2, C4_STOP = 220, C4_GAP = [10, 14];
 const C4_LADDER = [['Common', '#8a8f98'], ['Uncommon', '#3fb950'], ['Rare', '#2f6fe0'], ['Very Rare', '#60b4ff'], ['Super Rare', '#14b8a6'], ['Epic', '#9333ea'], ['Heroic', '#f97316'],

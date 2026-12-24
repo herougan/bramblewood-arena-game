@@ -1205,7 +1205,7 @@ const CHEST_KINDS = [
       chestBody:[[1, 4, 't'], [3, 7, 't'], [6, 4, 't'], [8, 7, 't'], [1, 19, 't'], [3, 16, 't'], [6, 19, 't'], [8, 16, 't'], [2, 2, 'r'], [2, 3, 'r'], [4, 21, 'r'], [7, 20, 'r']]}},
 ];
 CHEST_KINDS.forEach(k=> ['chestLid', 'chestOpen', 'chestBody'].forEach(s=>{ SPRITES[s + '.' + k.id] = {pal:k.pal, rows: k.marks && k.marks[s] ? chestPaint(SPRITES[s].rows, k.marks[s]) : SPRITES[s].rows}; }));
-const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f]) return f;
+const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f] && CHEST_KINDS[f].rows*CHEST_KINDS[f].cols >= n) return f; // 2026-12-24 (CHEST4): a forced kind too small for the loot gives way to one that holds it
   const fit = CHEST_KINDS.findIndex(k=> k.rows*k.cols >= n); return Math.min(CHEST_KINDS.length - 1, (fit < 0 ? CHEST_KINDS.length - 1 : fit) + (o.moment || top >= 3 ? 1 : 0)); };
 // CHEST4 (2026-12-24, owner 15:49 "my favourite type of box opening is gilded chest ... put the slots inside the chest itself ... show an area that fits
 // 3x4, then show the number of slots that appear, one by one (quickly) ... the slots quickly ping up to their rarities ... they slow down when theyre about
