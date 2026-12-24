@@ -2,6 +2,8 @@
 
 Package EXPASYNC1, plan only: no code, data or SQL changed.
 
+> **2026-12-24, owner rules 12-24 16:08 and 16:17:** section 6 replaces the Heart of 50, the stakes, the 20 rounds, the champions and the doors below (sections 1a-1e, 4). Sections 2 (combos) and 3 (opponents) still hold, with section 6's changes.
+
 **Owner, 12-24 02:25, item 7 (verbatim):** "My mistake on the extra mode (expedition): It's not roguelite. It's async battle. But it plays like a roguelite I guess, it's not just super auto pets/auto-chess upgrades but it's combining and doing super combos like slay the spire. Btw use the "codex" context we pasted previously to understand what im expecting between 'rounds'. If you 'win', beat 20 rounds, you can go endless mode."
 
 **Inputs:**
@@ -183,3 +185,37 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | Q3 | The mode's name: "Expedition" inside the Ascend box, or call the mode itself Ascend? (Default: Expedition, unchanged.) |
 | Q4 | The USD 9.99 unlock (MENUFRAME-1): what stays free? Default: 20-round runs free for everyone (E1). The paid unlock adds Endless and the three extra starters. |
 | Q5 | Names and one-line wording for Merge, Graft, Bonds and the four catalyst artefacts (Plague Bell, Hunter's Quiver, Gilded Wing, Frost Ember). Keep the working names? |
+
+## 6. Owner rules 12-24 16:08 and 16:17 (EXPASYNC2B, built; supersedes 1a-1e and the Heart / stake / 20-round parts of 4)
+
+**Owner 12-24 16:08 (verbatim):** "Rules: 3 hearts, win at least 10 matches. Draws don't count. You heal 1 heart on the 3rd match win. between round 5 and 6, there's a cpu boss to fight, with more rewards if you accomplish certain goals inside - winning it is not easy, but very possible - but the main point is to accomplish this certain goals. There will be overarching goals throughout also, refreshing everytime you complete it. It refreshes one mission per 2 fights, and starts with 2 (1 primary, 1 secondary). If you already have 3, it will not top up to 4. Max 3. Prepare all the activities. I think they come randomly between rounds, every round. What do they start with? they select a starting leader "character", between 4 slots ... Then you can select some starting cards - but majority of the base (9 of 12 cards thick) is base. Everyday is different."
+
+**Owner 12-24 16:17 (verbatim):** "Random seed per day, choices are fixed, options and cards you see are random. Ah yes, you should also see choice of 3 cards after every round - pick or pass. You start with all commons btw (except your leader which is a Natural Leader - Rare to Super Rare). Im wondering if rarity of your starting character should be based on your experience and medals rather than the card itself. Like a unique wandering traveller would mean you mastered this character. DO NOT show RPG related mechanics in the expedition card details such as card level etc. All cards are their lvl 10 forms btw."
+
+### 6a. A run (v 4 in `bramblewood-rogue.js`; constants in `EX`)
+| Step | Rule | Decision |
+|---|---|---|
+| Start | Pick 1 of the day's 4 leaders (Natural Leaders, Rare to Super Rare: Legate of Rivergate, Wandering Traveller, Gold-throat Elder, Yeti Chieftain, Wolfsbane Alpha, Wandering Mage). The leader brings its starter's 9 Commons (the fixed base). Then take 3 of 6 Commons. 12 cards, floor 12 | EXA-16 |
+| Hearts | 3. A lost match costs 1, a draw nothing (and is no win), 0 ends the run | EXA-10 |
+| Win | 10 match wins: Rest here (cleared) or Endless (same hearts; round 100 stops it). A fall after the 10th win keeps the clear | EXA-11 |
+| Heal | 1 heart back on the 3rd match win, once, never above 3 (`EX.HEAL_EVERY = 3`: every 3rd win) | EXA-12 |
+| A round | The fight (both brambles at 14 + round, cap 40, plus each side's Health effects), Shells 12 + round won or lost, a card pick (1 of 3 or pass for 10 Shells; a win one band up), the missions, then one activity | EXA-4, EXA-15, EXA-18 |
+| The boss | After round 5's pick: the day's road boss (Maps 5-8) with 3 of 7 goals. Each goal met: an artefact pick a band up; a win: a boon; a loss costs no heart (`EX.BOSS.HEART`). Not a match: no win, no heal | EXA-13 |
+| Missions | 2 at the start (1 primary, 1 secondary); +1 after every 2nd fight (the boss counts), up to 3; a met one leaves at once and pays (primary: an artefact pick; secondary: 30 Shells); a refresh brings a primary when none is held | EXA-14 |
+| Activities | One after every round: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1 by weight, the day's featured one double, the Temple at most once in 5 rounds | EXA-15 |
+| Cards | Every card plays at its Level 10 form: no levels in a run; Train, Catalyst, Anneal, Tithe and the level-only artefacts are not offered; Merge gives +1/+1 (3 a card) | EXA-19 |
+| The day | Fixes the structure for every run that day: the twist (one of 10: 6 fields, 4 rule tweaks), the 4 leaders, the activity after each round, the boss and its goals. The run's seed draws what each pick shows | EXA-17 |
+| Leader rarity | Shown from your mastery (runs + 3 x medals; Common 0 ... Unique 40), kept in the save's meta per leader; the card plays the same | EXA-20 |
+| Score | 1,000 a win, 300 a boss goal, 200 a mission, 100 a heart left | EXA-11 |
+
+### 6b. Fight facts (what EXPASYNC4 passes)
+`fightDone(ctx, run, res, hp, now, facts)`: `res` is `true`, `false` or `'draw'` (a draw must be passed as `'draw'`, not `false`); `facts = fightFacts(events, 'A', {alive, hqLost})` from the fight's engine events (`roundStart`, `death`, `play`) and the board at the end. Without facts only the result counts (no goal, no one-fight mission). Facts are logged with the result, so the replay meets the same goals.
+
+### 6c. What the next packages need
+| Package | Change from section 4's plan |
+|---|---|
+| EXPASYNC3 | Snapshots carry (seed, day, log) for the replay; bots walk v 4 runs; the pool is keyed by round and wins |
+| EXPASYNC4 | The fight: your 12 cards at Level 10, the leader beside them (summoned as a Leader), both brambles at `pending.hp` (+ `fightMods(run).hp` on your side), the boss from `pending.foe`; pass `'draw'` and `fightFacts` |
+| EXPASYNC5 | Screens: the leader pick (4 columns), the 3-of-6 pick, hearts, the missions panel, the boss with its goals, the activity of the round; no level or XP on Expedition cards; the leader's mastery rarity on its frame |
+| EXPASYNC8 | Endless on hearts (no stakes) |
+
