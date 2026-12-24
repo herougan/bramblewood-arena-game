@@ -1,8 +1,11 @@
--- PROPOSED, NOT RUN (package ANNOUNCE1, 2026-12-24). Apply only after the owner's "apply it" for this file. Design: docs/design/announce1-2026-12-24.md.
+-- PROPOSED, NOT RUN (package ANNOUNCE1, 2026-12-24; security review fixes ANNOUNCE1B, 2026-12-24). Apply only after the owner's "apply it" for
+-- this file. Design: docs/design/announce1-2026-12-24.md. Local proof: supabase/proposed/announce1-check/ (throwaway Postgres, never the live project).
+-- BEFORE APPLYING: the default word in section 1 (`w text := 'all'`) must match the owner's ANNOUNCE1-6 answer: a) 'all', b) 'friends', c) 'off'.
 -- Purpose: "if someone unlocks something rare or upgrades the level of a rare card to the higher levels like 10 and above, it is 'announced'"
 -- (owner 12-24 17:09, item 8a). Boards: "Announcements 6C" (round-3 canvas).
 -- What it does:
---   1. profiles.announce: the player's "Announce me" switch ('all' | 'friends' | 'off'). Default 'all' is decision ANNOUNCE1-6 (YET): change the one word if he picks b or c.
+--   1. profiles.announce: the player's "Announce me" switch ('all' | 'friends' | 'off'), updatable by its player (a column grant: anti-cheat tier 1
+--      left players UPDATE on display_name, last_seen_at and updated_at only). Default: ANNOUNCE1-6 (YET), one word in section 1.
 --   2. announcements: the news rows. Signed-in players (not guest sessions) read what the poster's switch allows; nobody inserts or updates directly.
 --   3. announce_catalog: which cards (Rare or better, from canonical/cards.json, Easter eggs left out) and which Expedition leaders count. A copy of
 --      canonical data for the server to check against; regenerated from cards.json when rarities change (the client package adds the tool).
@@ -10,20 +13,30 @@
 --   5. announce_event(kind, ref, level): the only way in. SECURITY DEFINER. It checks the event against the player's SAVED data (the card row the
 --      server stamped, the best copy's level, the progress blob), the switch, the ledger and the rate limit, then writes the row. The client names
 --      an event; the server decides whether it is true.
--- Writes no existing row. Adds one column to profiles (4 rows, default filled in). No realtime publication (clients poll, see the design).
--- Live schema read 2026-12-24 (read-only): profiles(id, display_name <= 40, ..., "leaderboard read" for all), player_card_unlocks(profile_id, card_id,
+--      Refused: guest sessions, a switch set to off, and players with a cheat_flags row in the last 7 days.
+-- Writes no existing row. Adds one column to profiles (4 rows, filled with the default word). No realtime publication (clients poll, see the design).
+-- Live schema read 2026-12-24 (read-only): profiles(id, display_name <= 40, ..., "leaderboard read" for all; authenticated: table SELECT, UPDATE only
+-- on display_name / last_seen_at / updated_at, INSERT only on id / display_name / last_seen_at / updated_at), player_card_unlocks(profile_id, card_id,
 -- level, unlocked_at set by guard_card_unlock_write on first insert, copies [{u, l, ...}]), player_progress(data: localStorage values as strings),
--- friendships(status pending | accepted | blocked, one row per pair), bump_gain_budget / cheat2_count (SECREV2 / CHEAT2 counters in gain_budgets).
--- Safe to re-run. Rollback at the end (commented).
+-- friendships(status pending | accepted | blocked, one row per pair), bump_gain_budget / cheat2_count (SECREV2 / CHEAT2 counters in gain_budgets),
+-- cheat_flags(user_id, created_at; index user_id, created_at desc).
+-- Safe to re-run (a re-run also picks up a changed default word). Rollback at the end (commented).
 
 -- 1. The switch ------------------------------------------------------------------------------------------------------------------------------------
-alter table public.profiles add column if not exists announce text not null default 'all';
-do $$ begin
+do $$
+declare
+  w text := 'all';   -- ANNOUNCE1-6: 'all' (a) | 'friends' (b) | 'off' (c). The only place the default is written; it also fills the existing rows.
+begin
+  if w not in ('all', 'friends', 'off') then raise exception 'ANNOUNCE1: the default must be all, friends or off'; end if;
+  execute format('alter table public.profiles add column if not exists announce text not null default %L', w);
+  execute format('alter table public.profiles alter column announce set default %L', w);
   if not exists (select 1 from pg_constraint where conname = 'profiles_announce_ok' and conrelid = 'public.profiles'::regclass) then
     alter table public.profiles add constraint profiles_announce_ok check (announce in ('all', 'friends', 'off'));
   end if;
 end $$;
--- The player sets it with the existing "own profile write" policy: update profiles set announce = ... where id = auth.uid().
+-- The player sets it through the existing "own profile write" policy (update profiles set announce = ... where id = auth.uid()); anti-cheat tier 1
+-- (supabase/migrations/20261008_anticheat_tier1.sql) took table UPDATE away from players, so this column needs its own grant. Table SELECT stands.
+grant update (announce) on public.profiles to authenticated;
 
 -- 2. The news rows ---------------------------------------------------------------------------------------------------------------------------------
 create table if not exists public.announcements (
@@ -44,9 +57,22 @@ alter table public.announcements enable row level security;
 revoke all on public.announcements from anon, authenticated;
 grant select, delete on public.announcements to authenticated;
 
+-- A block either way between the reader and a poster (friendships keeps one row per pair; the row the other player made is hidden from you by
+-- RLS, so this reads it as the definer and returns only true / false).
+create or replace function public.announce_blocked(p_other uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.friendships f
+    where least(f.requester_id, f.addressee_id) = least(p_other, (select auth.uid()))
+      and greatest(f.requester_id, f.addressee_id) = greatest(p_other, (select auth.uid()))
+      and f.status = 'blocked')
+$$;
+revoke all on function public.announce_blocked(uuid) from public, anon;
+grant execute on function public.announce_blocked(uuid) to authenticated;
+
 drop policy if exists "announcements read" on public.announcements;
 create policy "announcements read" on public.announcements for select to authenticated using (
   coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
+  and created_at > now() - interval '7 days'   -- the 7 days hold even between cleanups (ANNOUNCE1-4)
   and (
     profile_id = (select auth.uid())
     or (
@@ -56,8 +82,7 @@ create policy "announcements read" on public.announcements for select to authent
               where least(f.requester_id, f.addressee_id) = least(announcements.profile_id, (select auth.uid()))
                 and greatest(f.requester_id, f.addressee_id) = greatest(announcements.profile_id, (select auth.uid()))
                 and f.status = 'accepted'))))
-      -- a player you blocked never shows (the friendships row you made is visible to you)
-      and not exists (select 1 from public.friendships b where b.requester_id = (select auth.uid()) and b.addressee_id = announcements.profile_id and b.status = 'blocked')
+      and not public.announce_blocked(announcements.profile_id)   -- blocked either way: never shown
     )
   )
 );
@@ -86,8 +111,10 @@ insert into public.announce_catalog (kind, ref, tier, need) values
   ('leader', 'yeti-chieftain', 'leader', '{"n": "clears", "at": 1}')
 on conflict (kind, ref) do update set tier = excluded.tier, need = excluded.need;
 
--- Cards: Rare or better in canonical/cards.json at batch-1023e (2026-12-24), Easter eggs and test cards left out: 295 rows
--- (rare 194, veryrare 39, epic 21, superrare 12, legendary 10, heroic 6, unique 6, mythic 5, ancient 1, divine 1).
+-- Cards: Rare or better in canonical/cards.json at batch-1023e (2026-12-24); Easter eggs, test cards and the two cards no player can own
+-- (straw-training-dummy, missingno: hidden, no source) left out: 293 rows (rare 194, veryrare 39, epic 21, superrare 12, legendary 10, heroic 6, mythic 5, unique 4, ancient 1, divine 1).
+-- Replaced whole on every run, so a re-run from a newer cards.json drops cards that left the list.
+delete from public.announce_catalog where kind = 'card';
 insert into public.announce_catalog (kind, ref, tier) values
   ('card','adder-ambusher','rare'), ('card','alligator-gar','rare'), ('card','anaconda-coil','rare'), ('card','andean-hillstar','rare'), ('card','antler-skirmisher','rare'), ('card','arc-bat','rare'),
   ('card','arctic-fox-raider','rare'), ('card','armory','rare'), ('card','ash-cloud-condor','rare'), ('card','ashwing-ptarmigan','rare'), ('card','badger-berserker','rare'), ('card','barnacle-bulwark','rare'),
@@ -134,11 +161,10 @@ insert into public.announce_catalog (kind, ref, tier) values
   ('card','iron-warden','epic'), ('card','ironmaw-warwolf','epic'), ('card','irradiated-couatl','epic'), ('card','magnate-duck','epic'), ('card','marshal-of-rivergate','epic'), ('card','marshal-tuskwell','epic'),
   ('card','rimeheart-colossus','epic'), ('card','rivergate-admiral','epic'), ('card','salamander-pyromancer','epic'), ('card','sperm-whale-elder','epic'), ('card','sunspire-high-cantor','epic'), ('card','the-sixfold','epic'),
   ('card','thunder-lizard','epic'), ('card','triumvirate','epic'), ('card','caldera-wyrm','heroic'), ('card','mother-carrier','heroic'), ('card','rivergate-consul','heroic'), ('card','rivergate-tribune','heroic'),
-  ('card','sunspire-sky-sovereign','heroic'), ('card','thistle-baron','heroic'), ('card','ashmantle-fiend','unique'), ('card','imperator-of-rivergate','unique'), ('card','missingno','unique'), ('card','straw-training-dummy','unique'),
-  ('card','sunfeather-matriarch','unique'), ('card','the-bushmaster','unique'), ('card','blue-dragon','legendary'), ('card','cathedral-eagle','legendary'), ('card','dragon-scale','legendary'), ('card','dragonscale-mail','legendary'),
-  ('card','egg-red-dragon','legendary'), ('card','fathom-leviathan','legendary'), ('card','goliath-broodmother','legendary'), ('card','grovebearer-dragon-turtle','legendary'), ('card','old-willow-of-the-ford','legendary'), ('card','starfall-owl','legendary'),
-  ('card','green-dragon','mythic'), ('card','griffin','mythic'), ('card','red-dragon','mythic'), ('card','sphinx','mythic'), ('card','unicorn','mythic'), ('card','black-dragon','ancient'),
-  ('card','white-dragon','divine')
+  ('card','sunspire-sky-sovereign','heroic'), ('card','thistle-baron','heroic'), ('card','ashmantle-fiend','unique'), ('card','imperator-of-rivergate','unique'), ('card','sunfeather-matriarch','unique'), ('card','the-bushmaster','unique'),
+  ('card','blue-dragon','legendary'), ('card','cathedral-eagle','legendary'), ('card','dragon-scale','legendary'), ('card','dragonscale-mail','legendary'), ('card','egg-red-dragon','legendary'), ('card','fathom-leviathan','legendary'),
+  ('card','goliath-broodmother','legendary'), ('card','grovebearer-dragon-turtle','legendary'), ('card','old-willow-of-the-ford','legendary'), ('card','starfall-owl','legendary'), ('card','green-dragon','mythic'), ('card','griffin','mythic'),
+  ('card','red-dragon','mythic'), ('card','sphinx','mythic'), ('card','unicorn','mythic'), ('card','black-dragon','ancient'), ('card','white-dragon','divine')
 on conflict (kind, ref) do update set tier = excluded.tier;
 
 -- 4. Once per event, for good ----------------------------------------------------------------------------------------------------------------------
@@ -154,7 +180,8 @@ revoke all on public.announce_ledger from anon, authenticated;
 
 -- 5. The only way in -------------------------------------------------------------------------------------------------------------------------------
 -- Returns {ok: true, id, scope} or {ok: false, reason}: sign_in | off | unknown | not_yet (the save does not show it yet: try after the next save)
--- | old (found more than 2 days ago, or brought by the first sync) | dup (announced before) | rate (3 a day used). Never raises for these.
+-- | old (found more than 2 days ago, or brought by the first sync) | dup (announced before) | rate (3 a day used) | held (a cheat flag in the
+-- last 7 days). Never raises for these.
 create or replace function public.announce_event(p_kind text, p_ref text, p_level integer default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -175,6 +202,10 @@ begin
   select p.announce, p.display_name into v_pref, v_name from public.profiles p where p.id = v_me;
   if not found then return jsonb_build_object('ok', false, 'reason', 'sign_in'); end if;
   if v_pref = 'off' then return jsonb_build_object('ok', false, 'reason', 'off'); end if;
+  -- A player with a cheat flag (client or server) in the last 7 days posts nothing (ANNOUNCE1B, security review).
+  if exists (select 1 from public.cheat_flags f where f.user_id = v_me and f.created_at > now() - interval '7 days') then
+    return jsonb_build_object('ok', false, 'reason', 'held');
+  end if;
   select pp.data into v_prog from public.player_progress pp where pp.profile_id = v_me;
 
   if p_kind in ('card_found', 'card_level') then
@@ -191,8 +222,9 @@ begin
       end if;
       v_key := 'found:' || p_ref;
     else
-      -- Level 10 (the top level) and 11 (Limit Break); 15 and 20 kept for a higher cap later. The best copy's saved level must reach it.
-      if p_level is null or p_level not in (10, 11, 15, 20) then return jsonb_build_object('ok', false, 'reason', 'unknown'); end if;
+      -- Level 10 (the top level) and 11 (Limit Break) only: the game has no higher card level today (add a value here when it does).
+      -- The best copy's saved level must reach it.
+      if p_level is null or p_level not in (10, 11) then return jsonb_build_object('ok', false, 'reason', 'unknown'); end if;
       select greatest(coalesce(v_row.level, 0), coalesce(max(case when coalesce(e ->> 'l', '') ~ '^[0-9]{1,2}$' then (e ->> 'l')::integer end), 0))
         into v_best
         from jsonb_array_elements(case when jsonb_typeof(v_row.copies) = 'array' then v_row.copies else '[]'::jsonb end) e;
@@ -246,11 +278,17 @@ begin
       'title', case when v_av ->> 'title' ~ '^[a-z0-9-]{1,24}$' then v_av ->> 'title' end));
   end if;
 
+  -- The name as posted: control, bidi-override and zero-width characters taken out (a name can't flip or hide the line around it), trimmed,
+  -- 40 characters at most. The client still escapes it and isolates it (<bdi>); a word filter is NAME1.
+  v_name := btrim(regexp_replace(coalesce(v_name, ''), '[\x01-\x1F\x7F-\x9F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]', '', 'g'));
+  v_name := left(coalesce(nullif(v_name, ''), 'Woodland Warrior'), 40);
   insert into public.announcements (profile_id, kind, ref, tier, level, scope, name, avatar)
-    values (v_me, p_kind, p_ref, v_tier, v_level, v_scope, left(coalesce(nullif(btrim(v_name), ''), 'Woodland Warrior'), 40), v_avatar)
+    values (v_me, p_kind, p_ref, v_tier, v_level, v_scope, v_name, v_avatar)
     returning id into v_id;
-  -- Keep 7 days (ANNOUNCE1-4). No pg_cron on this project: each new row clears the old ones (the created_at index makes it cheap).
+  -- Keep 7 days (ANNOUNCE1-4). No pg_cron on this project: each new row clears the old ones (the created_at index makes it cheap; the read
+  -- policy hides them in between), and this feature's rate counters over 2 days old.
   delete from public.announcements a where a.created_at < now() - interval '7 days';
+  delete from public.gain_budgets g where g.bucket in ('announce_day', 'announce_all') and g.window_start < now() - interval '2 days';
   return jsonb_build_object('ok', true, 'id', v_id, 'scope', v_scope);
 end $$;
 revoke all on function public.announce_event(text, text, integer) from public, anon;
@@ -258,18 +296,26 @@ grant execute on function public.announce_event(text, text, integer) to authenti
 
 -- Read-back after apply (read-only):
 --   select relrowsecurity from pg_class where oid in ('public.announcements'::regclass, 'public.announce_catalog'::regclass, 'public.announce_ledger'::regclass);
---   select count(*) from public.announce_catalog;                      -- 299 (295 cards, 4 leaders)
+--   select count(*) from public.announce_catalog;                      -- 297 (293 cards, 4 leaders)
+--   select has_column_privilege('authenticated', 'public.profiles', 'announce', 'update'),
+--          has_table_privilege('authenticated', 'public.profiles', 'update');                   -- true, false
+--   select has_function_privilege('anon', 'public.announce_blocked(uuid)', 'execute');          -- false
 --   select policyname, cmd from pg_policies where tablename = 'announcements';                       -- read, delete own or admin
--- Proved on a throwaway local Postgres 16 with the live definitions mocked (2026-12-24, not the live project): applied twice, 40 checks as
--- designed (found / dup / old / first sync / level not_yet then ok / alt art / leader / rate on the 4th / guest / direct insert and update refused /
--- friend, stranger, blocked, guest reads / switch friends and off / global cap to friends / 8-day-old row cleared), rollback leaves nothing.
 --   select has_table_privilege('anon', 'public.announcements', 'select'), has_table_privilege('authenticated', 'public.announcements', 'insert'),
 --          has_function_privilege('anon', 'public.announce_event(text, text, integer)', 'execute');   -- false, false, false
---   select column_default from information_schema.columns where table_name = 'profiles' and column_name = 'announce';
+--   select column_default from information_schema.columns where table_name = 'profiles' and column_name = 'announce';   -- the ANNOUNCE1-6 word
+-- Proved on a throwaway local Postgres 16 with the live definitions mocked, anti-cheat tier 1 grants included (2026-12-24, not the live
+-- project): supabase/proposed/announce1-check/check_local.sh: applied twice, 53 checks as expected (found / dup / old / first sync / Level 10
+-- not_yet then ok / Level 12 and 15 refused / alt art / leader / rate on the 4th / unownable card / guest / direct insert and update refused /
+-- the player's own switch update allowed, rating still refused / friend, stranger, blocked either way, guest reads / switch friends and off /
+-- cheat flag 1 day old holds, 8 days old does not / name stripped of control, bidi and zero-width characters, empty name falls back / global
+-- cap to friends / 8-day-old row hidden then cleared / old counters cleared, others kept), a re-run with another default word changes the
+-- default and keeps players' choices, a bad word stops the run, rollback leaves nothing.
 -- Then the advisors (security, performance).
 
 -- Rollback:
 --   drop function if exists public.announce_event(text, text, integer);
---   drop table if exists public.announcements; drop table if exists public.announce_ledger; drop table if exists public.announce_catalog;
---   alter table public.profiles drop constraint if exists profiles_announce_ok; alter table public.profiles drop column if exists announce;
+--   drop table if exists public.announcements; drop function if exists public.announce_blocked(uuid);
+--   drop table if exists public.announce_ledger; drop table if exists public.announce_catalog;
+--   alter table public.profiles drop constraint if exists profiles_announce_ok; alter table public.profiles drop column if exists announce;   -- its grant goes with it
 --   delete from public.gain_budgets where bucket in ('announce_day', 'announce_all');

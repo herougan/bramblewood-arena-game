@@ -156,7 +156,7 @@ function walk(seed, day, pr, o){
   toFight(five); const p = five.pending, foe = R.bossFor(ctx, day);
   ok(p.kind === 'boss' && p.r === 5 && five.round === 5, 'the boss waits between rounds 5 and 6');
   eq(p.goals, d.goals, 'the boss\'s goals are the day\'s'); ok(p.goals.length === EX.BOSS.GOALS && p.goals.every(g=> R.GOALS[g]), 'three goals from the list');
-  ok(foe && p.foe && p.foe.node === foe.node && p.foe.map >= 5 && p.foe.map <= 8 && ctx.road[p.foe.map].nodes.boss.includes(p.foe.node), 'the day\'s road boss on Maps 5-8 (' + JSON.stringify(p.foe) + ')');
+  ok(foe && p.foe && p.foe.node === foe.node && p.foe.map >= EX.BOSS.MAPS[0] && p.foe.map <= EX.BOSS.MAPS[1] && ctx.road[p.foe.map].nodes.boss.includes(p.foe.node), 'the day\'s road boss on Maps ' + EX.BOSS.MAPS.join('-') + ' (' + JSON.stringify(p.foe) + ')'); // EXPASYNC4-SIM (EXA-23): the range is EX's
   const bosses = new Set(); for(let x = 0; x < 80; x++) bosses.add(R.bossFor(ctx, x).node); ok(bosses.size >= 3, 'the boss changes with the day (' + [...bosses] + ')');
   eq(R.newRun('other', null, 1, V, day) && R.bossFor(ctx, day), foe, 'every run that day meets the same boss');
   const all = Object.assign({won: 1}, FACT({alive: 5, lost: 0, kills: 6, firstKill: 1, hqLost: 3, turns: 8})), none = FACT({alive: 0, lost: 6, kills: 0, firstKill: 0, hqLost: 30, turns: 2});

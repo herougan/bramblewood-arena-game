@@ -1,0 +1,7 @@
+Map 3 Clovermead: collection 75 copies / 51 cards; deck 1x fleetfootd, 1x glintsnatch-magpie, 5x rivergate-recruit, 4x otter-ferryman, 1x conch-crawler, 1x salvager-hermit-crab, 1x driftwood-crab, 3x otter-angler, 1x stable-colt, 1x fiddler-crab-swarm, 1x farm-dog
+  1-A-1 Clover Patch (skirmish): best 57%  ref 88%  guest 26%  target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":4}
+  1-A-2 Wing Lines (skirmish): best 72%  ref 86%  guest 86%  target {"curve":true,"t":0.8,"lo":0.7200000000000001,"hi":0.88,"role":"skirmish","pos":2,"of":4}
+  1-A-3 Puddle Hop (skirmish): best 9%  ref 82%  guest 3%  target {"curve":true,"t":0.7,"lo":0.62,"hi":0.7799999999999999,"role":"skirmish","pos":3,"of":4}
+  1-A-4 Harvest Mice (skirmish): best 60%  ref 54%  guest 49%  target {"curve":true,"t":0.6,"lo":0.52,"hi":0.6799999999999999,"role":"skirmish","pos":4,"of":4}
+  1-A-5 The Old Hare (elite): best 6%  ref 45%  guest 6%  target {"curve":true,"t":0.4,"lo":0.3,"hi":0.49,"role":"boss"}
+  search 196s, total 244s
