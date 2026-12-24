@@ -28,15 +28,15 @@
    "name": "ui.pz-kind-next",
    "how": "ui.pz-how-next",
    "icon": "🔮",
-   "stars": "the engine's answer solves (re-derived, never stored); 3 on the first try, 2 on the second, else 1",
-   "content": "board {A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}"
+   "stars": "the engine's answer solves (BramblewoodPuzzle.nextAnswer, never stored); 3 on the first try, 2 on the second, else 1",
+   "content": "board {round, A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}"
   },
   "drill": {
    "name": "ui.pz-kind-drill",
    "how": "ui.pz-how-drill",
    "icon": "🎖️",
    "stars": "a win solves; +1 a win by byRound, +1 with keep alive",
-   "content": "foe (a fight of the map: its deck, leader, bramble), fields (that fight's), deck (the set deck), level (ref: the road's reference level), cpu, seed, byRound, keep"
+   "content": "foe (a fight of the map: its name, deck, leader, bramble, read from the map data), fields (that fight's), deck (the set deck), level (ref: the road's reference level), cpu, seed, byRound, keep"
   }
  },
  "puzzles": [
@@ -201,14 +201,17 @@
    "tip": "ui.pz-mp-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "duck-paddler",
-       "slot": 0
+       "slot": 0,
+       "wait": 2
       },
       {
        "id": "river-dolphin",
-       "slot": 1
+       "slot": 1,
+       "wait": 2
       }
      ],
      "B": [
@@ -318,7 +321,6 @@
    "tip": "ui.pz-mw-drill-tip",
    "content": {
     "foe": "5-5",
-    "foeName": "Gator Slide",
     "fields": [
      "gatorChannels",
      "tide"
@@ -508,7 +510,6 @@
    "tip": "ui.pz-mh-drill-tip",
    "content": {
     "foe": "12-6",
-    "foeName": "Rodent Court",
     "fields": [
      "graspingBriars"
     ],
@@ -545,6 +546,7 @@
    "tip": "ui.pz-mtg-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "gatling-hog",
@@ -761,7 +763,6 @@
    "tip": "ui.pz-m7-drill-tip",
    "content": {
     "foe": "10-9",
-    "foeName": "The Giant Octopus",
     "fields": [
      "awash",
      "tide"
@@ -801,6 +802,7 @@
    "tip": "ui.pz-ml-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "quill-thorn-boar",
@@ -1008,7 +1010,6 @@
    "tip": "ui.pz-mpd-drill-tip",
    "content": {
     "foe": "18-A-6",
-    "foeName": "The Salt Pan",
     "fields": [
      "heatwave2",
      "mirage"
@@ -1114,6 +1115,7 @@
    "tip": "ui.pz-mt-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "woodland-caribou",
@@ -1216,7 +1218,7 @@
    ],
    "reward": "frost-hare-sprinter",
    "rewardRarity": "common",
-   "rewardNote": "Steppe Saiga is now the reward of 21-6 (The Frozen Crown); the Frost Hare Sprinter (Evasive, Frostbite: Map 22) left the lists on 12-24 (MAPRM2) and fits the floes",
+   "rewardNote": "Steppe Saiga is now the reward of Map 38's fight 6 (The Frozen Crown); the Frost Hare Sprinter (Evasive, Frostbite: Map 22) left the lists on 12-24 (MAPRM2) and fits the floes",
    "title": "ui.pz-mfs-look",
    "line": "ui.pz-mfs-look-q",
    "tip": "ui.pz-mfs-look-tip",
@@ -1428,13 +1430,12 @@
    ],
    "reward": null,
    "rewardRarity": null,
-   "rewardNote": "Sulfur Vent Crab is now the reward of 22-5 (Frostbitten Shore); no World-1-ready reef card is left in the pool (JUNIOR1 or a new card fills it)",
+   "rewardNote": "Sulfur Vent Crab is now the reward of Map 45's fight 5; no World-1-ready reef card is left in the pool (JUNIOR1 or a new card fills it)",
    "title": "ui.pz-msr-drill",
    "line": "ui.pz-msr-drill-q",
    "tip": "ui.pz-msr-drill-tip",
    "content": {
     "foe": "63-7",
-    "foeName": "The Reef Tyrant",
     "fields": [
      "thunderstorm",
      "oceanSwell",
@@ -1590,6 +1591,7 @@
    "tip": "ui.pz-mbs-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "woodpecker-sapper",
@@ -1696,7 +1698,6 @@
    "tip": "ui.pz-mdv-drill-tip",
    "content": {
     "foe": "67-6",
-    "foeName": "Furnace Creek",
     "fields": [
      "sandstorm",
      "mirage"
@@ -1823,7 +1824,6 @@
    "tip": "ui.pz-mrf-drill-tip",
    "content": {
     "foe": "27-7",
-    "foeName": "The Tower Warden",
     "fields": [
      "fog",
      "windy",
@@ -1911,6 +1911,7 @@
    "tip": "ui.pz-mdd-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "trapdoor-spider",
@@ -2253,6 +2254,7 @@
    "tip": "ui.pz-m21-next-tip",
    "content": {
     "board": {
+     "round": 2,
      "A": [
       {
        "id": "great-skua",
@@ -2344,7 +2346,6 @@
    "tip": "ui.pz-m11-drill-tip",
    "content": {
     "foe": "20-9",
-    "foeName": "The Ancient Sloth Titan",
     "fields": [
      "windy",
      "ashRain"

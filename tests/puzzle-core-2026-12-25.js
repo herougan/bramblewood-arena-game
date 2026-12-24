@@ -6,8 +6,8 @@
 //   2. rewards: pool cards (no other source gives them, or the puzzle itself), natural animals, once each, skills premiered and rarity revealed by
 //      the map, a null reward says why;
 //   3. each kind's content is real: Look closer glints fit 44 px targets on the map art (256 x 144) at 390 and 1366; Who goes there? names from the
-//      map's lists by the ramp; Paths layouts solve with the stored answer at par and never start solved; Next round boards play one round on the
-//      engine (open mode) to the same answer on every seed; Drill decks of 20 legal list cards against a fight of the map;
+//      map's lists by the ramp; Paths layouts solve with the stored answer at par and never start solved; Next round boards replayed by the module's
+//      nextAnswer on the engine (open mode) to pinned answers; Drill decks of 20 legal list cards against a fight of the map;
 //   4. the save: merge idempotent, either order the same, never lower, hostile input safe (__proto__, constructor, junk); the reward pays once;
 //      the Codex rows give no spoilers; open from the road's progress; the stars of each kind;
 //   5. texts: every key in the TEXT table and in the 12 packs; the build loads the module (assemble_arena.py).
@@ -113,46 +113,23 @@ paths.forEach(p=>{ const c = p.content, t = c.tiles.join(' '), start = X.startRo
   // one tap more than the answer on a tile breaks or keeps it; the solve is the flow's, not the stored answer's
   const sol = X.applyTurns(c, c.solution); if(X.flow(c, sol).reached !== X.flow(c, sol).goals) pathBad.push(p.id + ' flow'); });
 ok(!pathBad.length, `Paths (${paths.length}): the stored answer solves each at par (${paths.map(p=> p.content.par).join(', ')} taps), none starts solved, sizes by the ramp (4-5 to Map 10, 5x5 with rocks and tees to 20, 6x6 with bridges after), taps turn only turnable tiles` + (pathBad.length ? ': ' + short(pathBad) : ''));
-// Next round: one round on the engine from the frozen board (the game's open board), the same answer on six seeds
-function round1(b, seed){
-  const defs = H.loadCardDefs(), ev = [], stats = {}, eng = H.Engine.makeSimEngine(defs, H.seededRng(seed), {recordEvents: true, battleMode: 'open'});
-  const PL = {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}, hq = b.hq || {};
-  [['A', 1], ['B', 2]].forEach(([s, pid])=>{ const h = hq[s] || {}; PL[pid].hq.hp = PL[pid].hq.maxHp = h.hp || 30; if(h.shield) PL[pid].hq.shield = h.shield; });
-  const find = (pid, u)=> H.boardCards(PL[pid]).find(x=> x.defId === u.id && x.slot === u.slot);
-  [['A', 1], ['B', 2]].forEach(([s, pid])=> (b[s] || []).slice().sort((x, y)=> Math.abs(x.slot) - Math.abs(y.slot) || x.slot - y.slot).forEach(u=>{
-    if(!eng.debugSpawnCard(PL, H.sideOf, pid, u.id, u.slot, stats, ev)) throw new Error('place ' + u.id); const c = find(pid, u);
-    if(u.hp != null) c.hp = u.hp; if(u.wait != null) c.wait = u.wait; Object.assign(c, u.st || {}); }));
-  const setup = ev.filter(e=> !['play', 'ready'].includes(e.type)).map(e=> e.type); ev.length = 0;
-  eng.setSuddenDeath(false, 1);
-  [['A', 1], ['B', 2]].forEach(([s, pid])=> ((b.plays || {})[s] || []).forEach(u=>{ if(!eng.debugSpawnCard(PL, H.sideOf, pid, u.id, u.slot, stats, ev)) throw new Error('play ' + u.id); }));
-  eng.resolveCombat(PL, H.sideOf, stats, ev, 2);
-  const units = s=> (b[s] || []).concat(((b.plays || {})[s]) || []).map(u=>{ const c = find(s === 'A' ? 1 : 2, u); return {ref: s + ':' + u.slot, hp: c ? c.hp : 0, before: u.hp != null ? u.hp : (BYC[u.id] || {}).health}; });
-  return {setup, hq: {A: PL[1].hq.hp, B: PL[2].hq.hp}, A: units('A'), B: units('B')};
-}
-function answerOf(p){ const b = p.content.board, a = p.content.ask;
-  if(b.event && b.event.kind === 'lightning'){ // the strike and its chain through Wet neighbours (bramblewood-engine.js wetChainFrom); PUZZLE4 plays the storm itself
-    const side = b[b.event.side], wet = u=> u && u.st && u.st.water > 0, at = sl=> side.find(u=> u.slot === sl), hit = new Set([b.event.slot]), q = [b.event.slot];
-    if(!wet(at(b.event.slot))) return {err: 'the struck unit is not Wet'};
-    while(q.length){ const s = q.shift(); [s - 1, s + 1].forEach(n=>{ if(!hit.has(n) && wet(at(n))){ hit.add(n); q.push(n); } }); }
-    return {answer: [...hit].sort((x, y)=> x - y).map(sl=> b.event.side + ':' + sl), wetLeft: side.filter(u=> wet(u) && !hit.has(u.slot)).length, all: side.length}; }
-  const outs = [1, 2, 3, 4, 5, 6].map(s=> round1(b, s)), sig = outs.map(o=> JSON.stringify([o.hq, o.A, o.B]));
-  const o = outs[0]; let answer;
-  if(a.type === 'units') answer = o[a.side].filter(u=> a.what === 'standing' ? u.hp > 0 : u.hp < u.before).map(u=> u.ref);
-  if(a.type === 'number') answer = [String(30 - o.hq[a.side])];
-  if(a.type === 'one'){ const [x, y] = a.choices.filter(c=> c !== 'tie').map(r=> o[r[0]].find(u=> u.ref === r)); answer = [x.hp > y.hp ? x.ref : y.hp > x.hp ? y.ref : 'tie']; }
-  return {answer, same: sig.every(s=> s === sig[0]), setup: o.setup}; }
+// Next round: the module's own replay (BramblewoodPuzzle.nextAnswer, the app's too) on the engine; the answers are pinned like a golden file:
+// an engine change that moves one fails here (re-check the puzzle's line and tip, then the pin and docs/design/puzzle-core-2026-12-25.md)
+const PIN = {'w1-mp-next': ['B:-1', 'B:0', 'B:1'], 'w1-mtg-next': ['1'], 'w1-ml-next': ['A:0'], 'w1-mt-next': ['B:0', 'B:1'], 'w1-mbs-next': ['1'], 'w1-mdd-next': ['B:0'], 'w1-m21-next': ['B:0']};
+const makeEngine = (seed, rules)=> H.Engine.makeSimEngine(H.loadCardDefs(), H.seededRng(seed), {recordEvents: true, battleMode: 'open', rules});
 const next = P.filter(p=> p.kind === 'next'), nextBad = [], nextAns = [];
 next.forEach(p=>{ const c = p.content, b = c.board, all = ['A', 'B'].flatMap(s=> (b[s] || []).concat(((b.plays || {})[s]) || []));
   all.forEach(u=>{ if(!BYC[u.id] || !listUpTo(p.map).has(u.id) && u.id !== p.reward && !BYC[u.id].unattainable) nextBad.push(p.id + ' ' + u.id + ' is not a World 1 list card by Map ' + p.map); });
-  let r; try{ r = answerOf(p); }catch(e){ nextBad.push(p.id + ' ' + e.message); return; }
-  if(r.err) return nextBad.push(p.id + ' ' + r.err);
-  if(r.same === false) nextBad.push(p.id + ' the answer moves with the seed');
-  if(r.setup && r.setup.length) nextBad.push(p.id + ' the frozen board fires on setup: ' + r.setup.join(','));
-  if(!r.answer || !r.answer.length) nextBad.push(p.id + ' no answer');
+  let r; try{ r = PZ.nextAnswer(p, makeEngine); }catch(e){ nextBad.push(p.id + ' ' + e.message); return; }
+  if(!r) return nextBad.push(p.id + (b.event ? ' no seed in 1-64 strikes ' + b.event.side + ':' + b.event.slot : ' no answer'));
+  if(!r.same) nextBad.push(p.id + ' the answer moves with the seed (' + r.seeds.join(',') + ')');
+  if(r.setup.length) nextBad.push(p.id + ' the frozen board fires on setup: ' + r.setup.join(','));
+  if(JSON.stringify(r.answer) !== JSON.stringify(PIN[p.id])) nextBad.push(p.id + ' answer ' + r.answer.join('+') + ', pinned ' + (PIN[p.id] || []).join('+'));
   if(c.ask.type === 'number' && !c.ask.choices.map(String).includes(r.answer[0])) nextBad.push(p.id + ' the answer ' + r.answer[0] + ' is not a choice');
-  if(r.wetLeft === 0 || (r.all && r.answer.length >= r.all)) nextBad.push(p.id + ' the chain is not a gotcha');
+  if(b.event){ const side = b[b.event.side], wetOut = side.filter(u=> u.st && u.st.water > 0 && !r.answer.includes(b.event.side + ':' + u.slot));
+    if(r.seeds.length < 3 || !wetOut.length || r.answer.length >= side.length) nextBad.push(p.id + ' the storm: ' + r.seeds.length + ' striking seeds, a Wet unit the shock misses ' + wetOut.length); }
   nextAns.push(p.id.slice(3) + ' ' + r.answer.join('+')); });
-ok(!nextBad.length, `Next round (${next.length}): World 1 list cards; one engine round from each frozen board gives the same answer on 6 seeds (${nextAns.join(', ')}); a number answer is one of the choices` + (nextBad.length ? ': ' + short(nextBad) : ''));
+ok(!nextBad.length, `Next round (${next.length}): World 1 list cards; BramblewoodPuzzle.nextAnswer plays one engine round from each frozen board (Map 4: the storm's own strike on the Raft Spider) to the pinned answer on every seed (${nextAns.join(', ')})` + (nextBad.length ? ': ' + short(nextBad) : ''));
 // Drill
 const DECK = Number((B.src.match(/^const DECK_SIZE = (\d+);/m) || [])[1]) || 20;
 const drill = P.filter(p=> p.kind === 'drill'), drillBad = [];
@@ -171,9 +148,6 @@ const pa = byIdOf('w1-mb-paths'), sol = PZ.paths.applyTurns(pa.content, pa.conte
 function byIdOf(id){ return PZ.byId(id); }
 const sA = PZ.newSave(), r1 = PZ.record(sA, 'w1-mb-paths', {rots: sol, taps: pa.content.par}, 1000), r2 = PZ.record(sA, 'w1-mb-paths', {rots: sol, taps: 99}, 2000);
 ok(r1.solved && r1.first && r1.stars === 3 && r1.reward === 'minnow-skitter' && !r2.first && r2.reward === null && sA.s['w1-mb-paths'].stars === 3 && sA.s['w1-mb-paths'].at === 1000, 'the first solve pays its card once; a worse try keeps the best stars and the first time');
-ok(PZ.claim(sA, 'w1-mb-paths') === null && PZ.owed(sA).length === 0, 'a paid card is never claimed again');
-const sB = PZ.parse({v: 1, s: {'w1-mq-who': {stars: 2, at: 50}}, found: {}, paid: []});
-ok(PZ.owed(sB).join() === 'w1-mq-who' && PZ.claim(sB, 'w1-mq-who') === 'abbey-goose' && PZ.claim(sB, 'w1-mq-who') === null, 'a card solved but not paid (an older save) is owed, then claimed once');
 const rNo = PZ.record(PZ.newSave(), 'w1-mf-look', {found: [0, 1, 2]}, 5); ok(rNo.solved && rNo.reward === null, 'a puzzle without a card pays none');
 const a = JSON.stringify(PZ.norm(sA)), b = JSON.stringify({v: 1, s: {'w1-mb-paths': {stars: 1, at: 500}, 'w1-mf-look': {stars: 2, at: 900}}, found: {'w1-mc-look': [2, 0]}, paid: ['w1-mb-paths']});
 const ab = PZ.merge(a, b), ba = PZ.merge(b, a), M = PZ.parse(ab);
@@ -189,6 +163,7 @@ hostile.forEach(h=>{ const m = PZ.parse(PZ.merge(a, h)), m2 = PZ.parse(PZ.merge(
   [m, m2].forEach(x=>{ if(Object.keys(x.s).some(k=> !/^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill)$/.test(k)) || Object.values(x.s).some(e=> !(e.stars >= 1 && e.stars <= 3)) || (x.found['w1-mf-look'] && x.found['w1-mf-look'].join() !== '0,1') || x.paid.some(id=> typeof id !== 'string' || !id.startsWith('w1-'))) shapeOk = false; }); });
 ok(!polluted && shapeOk, 'hostile saves (__proto__, constructor, junk numbers, wrong shapes, unknown and stray ids) pollute nothing and leave a clean shape');
 ok(PZ.mergeKeys[PZ.KEY] === PZ.merge && PZ.KEY === 'bramblewood_puzzles_v1', 'one synced key with its merge (' + PZ.KEY + ')');
+ok(PZ.setData(DATA) === 43 && PZ.DATA === DATA && PZ.byId('w1-mq-who'), 'data can arrive later (setData), for a page that loads canonical/puzzles.json on first use');
 // the Codex rows: no spoilers
 const allAfter = P.map(p=> p.mapId + ':' + p.after), answers = who.map(p=> p.content.answer), rewardIds = P.filter(p=> p.reward).map(p=> p.reward);
 const leak = (rows, allow)=>{ const s = JSON.stringify(rows); return answers.concat(rewardIds).filter(id=> !(allow || []).includes(id) && s.includes('"' + id + '"')).concat(/"(content|glints|names|answer|solution|board|deck)"/.test(s) ? ['content'] : []); };

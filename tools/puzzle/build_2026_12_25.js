@@ -63,7 +63,7 @@ const A = {
   'mfj-paths': {after: '72-1', teaches: ['brittle'], skin: 'ice', w: 6, h: 6, src: [[2, 0]], goals: [[0, 5], [5, 5]], rocks: 4, tees: true, cross: 1, oneway: 2, par: [12, 18]},
   // next: the frozen board (slots: 0 the middle, one a step; hp now; st: the unit's statuses; plays: cards played this round, in order),
   // event: what the round brings (Map 4: the storm's strike), ask: what to tap (units on a side that stand or take damage, a number, one of)
-  'mp-next': {after: '2-A-3', teaches: ['wet', 'thunderstorm'], board: {A: [{id: 'duck-paddler', slot: 0}, {id: 'river-dolphin', slot: 1}],
+  'mp-next': {after: '2-A-3', teaches: ['wet', 'thunderstorm'], board: {A: [{id: 'duck-paddler', slot: 0, wait: 2}, {id: 'river-dolphin', slot: 1, wait: 2}],
     B: [{id: 'raft-spider', slot: 0, st: {water: 1}}, {id: 'lotus-frog', slot: 1, st: {water: 1}}, {id: 'water-vole', slot: -1, st: {water: 1}}, {id: 'beaver-builder', slot: 2}, {id: 'muskrat-reedgatherer', slot: 3, st: {water: 1}}],
     event: {kind: 'lightning', side: 'B', slot: 0, field: 'thunderstorm'}}, ask: {type: 'units', side: 'B', what: 'damaged'}},
   'mtg-next': {after: '25-3', teaches: ['twinStrike', 'arrow'], board: {A: [{id: 'gatling-hog', slot: 0, wait: 0}], B: [{id: 'cottontail', slot: 0, wait: 1}]}, ask: {type: 'number', side: 'B', what: 'brambleLoss', choices: [0, 1, 2, 3, 5]}},
@@ -86,8 +86,8 @@ const A = {
 // rewards the placement file holds that are no longer pool cards (a fight pays them since SPREAD1's table), and the waiting Map 27, filled from
 // the cards MAPRM2 (12-24) took off the lists: World-1-ready natural animals whose skills premiere by that map (decision PUZZLECORE-1)
 const REWARD_FIX = {
-  'mfs-look': {reward: 'frost-hare-sprinter', why: 'Steppe Saiga is now the reward of 21-6 (The Frozen Crown); the Frost Hare Sprinter (Evasive, Frostbite: Map 22) left the lists on 12-24 (MAPRM2) and fits the floes'},
-  'msr-drill': {reward: null, why: 'Sulfur Vent Crab is now the reward of 22-5 (Frostbitten Shore); no World-1-ready reef card is left in the pool (JUNIOR1 or a new card fills it)'},
+  'mfs-look': {reward: 'frost-hare-sprinter', why: 'Steppe Saiga is now the reward of Map 38\'s fight 6 (The Frozen Crown); the Frost Hare Sprinter (Evasive, Frostbite: Map 22) left the lists on 12-24 (MAPRM2) and fits the floes'},
+  'msr-drill': {reward: null, why: 'Sulfur Vent Crab is now the reward of Map 45\'s fight 5; no World-1-ready reef card is left in the pool (JUNIOR1 or a new card fills it)'},
   'mbs-next': {reward: 'meerkat-sentry', why: 'Trickster Fox waits (its swap premieres on Map 43); the Meerkat Sentry (Embolden: Map 27, Pack) left the lists on 12-24 (MAPRM2) and is this puzzle\'s own skill'},
   'mf-look': {reward: null, why: 'no pool card is legal on Map 1 (only Swarm, Foraging, Thorns, Inspiring, Diurnal and Slow have premiered); card idea 1, the Hedge Snail, waits on his design; Leaves until then'},
 };
@@ -216,9 +216,9 @@ PLACE.forEach(pl=>{
     p.content = {answer: ans, clues: ['closeup', 'words', 'skills'], crop: {x: a.crop[0], y: a.crop[1], zoom: a.crop[2]}, names: shown};
     if(a.mimic) p.content.mimic = {card: a.mimic.card, crop: {x: a.mimic.crop[0], y: a.mimic.crop[1], zoom: a.mimic.crop[2]}}; }
   if(pl.kind === 'paths') p.content = makePaths(id, a);
-  if(pl.kind === 'next') p.content = {board: a.board, ask: a.ask};
+  if(pl.kind === 'next') p.content = {board: Object.assign({round: 2}, a.board), ask: a.ask}; // round 2: the storm and every round-start effect play (the engine skips them on round 1)
   if(pl.kind === 'drill'){ const m = G.CONQUEST_MAPS.find(x=> x.id === pl.id), f = m.nodes.find(n=> n.key === a.foe), MF = J('canonical/map-fields.json').maps[pl.id].fights[a.foe] || {};
-    p.content = {foe: a.foe, foeName: f.name, fields: MF.fields || [], deck: a.deck, level: 'ref', cpu: a.cpu, seed: hash(id) % 100000, byRound: a.byRound, keep: a.keep}; }
+    p.content = {foe: a.foe, fields: MF.fields || [], deck: a.deck, level: 'ref', cpu: a.cpu, seed: hash(id) % 100000, byRound: a.byRound, keep: a.keep}; }
   out.push(p);
 });
 const doc = {_about: 'World 1 puzzles (package PUZZLE-CORE 2026-12-25; design docs/design/puzzle1-2026-12-16.md, placements docs/design/spread1-puzzles-2026-12-25.json, API docs/design/puzzle-core-2026-12-25.md). The canonical source: edit here. First written by tools/puzzle/build_2026_12_25.js. Read by bramblewood-puzzle.js (the page: __PUZZLES__). Texts are TX keys (bramblewood-texts.js); a riddle\'s words are the card\'s own flavour line.',
@@ -227,8 +227,8 @@ const doc = {_about: 'World 1 puzzles (package PUZZLE-CORE 2026-12-25; design do
     look: {name: 'ui.pz-kind-look', how: 'ui.pz-how-look', icon: '🔍', stars: 'every find solves; 3 stars, one less a decoy tapped (1 at least)', content: 'art (the map picture), glints [{x, y} in % of the map canvas, card (portrait sprite) or label (TX key) + icon, decoy}]'},
     who: {name: 'ui.pz-kind-who', how: 'ui.pz-how-who', icon: '🦉', stars: 'the right name solves; 4 - clues shown - wrong names (1 at least)', content: 'answer, clues (in order), crop {x, y, zoom} of the answer\'s portrait, names (shown order), mimic (a second lens)'},
     paths: {name: 'ui.pz-kind-paths', how: 'ui.pz-how-paths', icon: '🧩', stars: 'the flow reaching every goal solves; 3 at par taps or fewer, 2 within twice par, else 1', content: 'skin, w, h, tiles (start; letter + quarter turns: I L T X B O # S G), solution [row, col, turns], par (taps to the solution)'},
-    next: {name: 'ui.pz-kind-next', how: 'ui.pz-how-next', icon: '🔮', stars: 'the engine\'s answer solves (re-derived, never stored); 3 on the first try, 2 on the second, else 1', content: 'board {A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}'},
-    drill: {name: 'ui.pz-kind-drill', how: 'ui.pz-how-drill', icon: '🎖️', stars: 'a win solves; +1 a win by byRound, +1 with keep alive', content: 'foe (a fight of the map: its deck, leader, bramble), fields (that fight\'s), deck (the set deck), level (ref: the road\'s reference level), cpu, seed, byRound, keep'}},
+    next: {name: 'ui.pz-kind-next', how: 'ui.pz-how-next', icon: '🔮', stars: 'the engine\'s answer solves (BramblewoodPuzzle.nextAnswer, never stored); 3 on the first try, 2 on the second, else 1', content: 'board {round, A, B: [{id, slot, hp, wait, st}], plays, hq, event}, ask {type units / number / one, side, what, choices}'},
+    drill: {name: 'ui.pz-kind-drill', how: 'ui.pz-how-drill', icon: '🎖️', stars: 'a win solves; +1 a win by byRound, +1 with keep alive', content: 'foe (a fight of the map: its name, deck, leader, bramble, read from the map data), fields (that fight\'s), deck (the set deck), level (ref: the road\'s reference level), cpu, seed, byRound, keep'}},
   puzzles: out};
 console.log('puzzles', out.length, '| look issues', issues.length); issues.forEach(s=> console.log('  ' + s));
 out.filter(p=> p.kind === 'paths').forEach(p=> console.log('  paths', p.id, p.content.w + 'x' + p.content.h, 'par', p.content.par, p.content.tiles.join(' / ')));

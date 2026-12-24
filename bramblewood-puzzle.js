@@ -4,7 +4,7 @@
 // The page loads it at the end of the app script with __PUZZLES__ (assemble_arena.py); nothing here reads a clock, Math.random or the DOM.
 (function(root){
 'use strict';
-const D = typeof __PUZZLES__ !== 'undefined' ? __PUZZLES__ // eslint-disable-line no-undef
+let D = typeof __PUZZLES__ !== 'undefined' ? __PUZZLES__ // eslint-disable-line no-undef
   : (()=>{ try{ return typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'puzzles.json')) : null; }catch(e){ return null; } })(); // no file yet: an empty registry (its first writer, tools/puzzle/build_2026_12_25.js, loads this for the Paths flow)
 
 const KEY = 'bramblewood_puzzles_v1', KINDS = ['look', 'who', 'paths', 'next', 'drill'];
@@ -14,9 +14,12 @@ const own = (o, k)=> isObj(o) && Object.prototype.hasOwnProperty.call(o, k);
 const num = x=> Math.max(0, Math.floor(Number(x) || 0));
 const uniqSorted = a=> [...new Set(a)].sort((x, y)=> x < y ? -1 : x > y ? 1 : 0);
 
-// ---- the registry: the road's order (map number, then the side map), then the kind's order
-const LIST = (D && Array.isArray(D.puzzles) ? D.puzzles : []).slice().sort((a, b)=> a.map - b.map || (a.side ? 1 : 0) - (b.side ? 1 : 0) || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
-const BY = new Map(LIST.map(p=> [p.id, p]));
+// ---- the registry: the road's order (map number, then the side map), then the kind's order. setData(d) takes the data later (a page that loads
+// canonical/puzzles.json on first use instead of inline __PUZZLES__)
+let LIST = [], BY = new Map();
+function setData(d){ D = d; LIST = (d && Array.isArray(d.puzzles) ? d.puzzles : []).slice().sort((a, b)=> a.map - b.map || (a.side ? 1 : 0) - (b.side ? 1 : 0) || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
+  BY = new Map(LIST.map(p=> [p.id, p])); return LIST.length; }
+setData(D);
 const byId = id=> BY.get(id) || null;
 const list = ()=> LIST.slice();
 const forMap = mapId=> LIST.filter(p=> p.mapId === mapId);
@@ -82,6 +85,45 @@ function lookFit(glints, obstacles, views){ const out = [];
       glints.forEach((h, j)=>{ if(j <= i) return; const [hx, hy] = px(h); if(Math.hypot(x - hx, y - hy) < 48) out.push(`${V.w}: glints ${i} and ${j} overlap`); }); }); });
   return out; }
 
+// ---- Next round: the answer is the engine's, never stored. makeEngine(seed, rules) returns a fresh engine: bramblewood-engine.js
+// makeSimEngine(card defs, seeded rnd(seed), {recordEvents: true, battleMode: 'open', rules}). The board is set as a saved state, then one round
+// plays as the match loop plays it: roundStart (round 2 unless the board says), the round's plays, resolveCombat. A storm board (event: the field and
+// the slot it strikes) plays seeds 1-64 and keeps those whose strike lands on that slot. Returns {answer: [refs "A:0" or a number as a string],
+// same: every kept seed agrees, setup: events the board fired while it was set (a saved state fires none), seeds} or null.
+const SIDE = {A: 1, B: 2}, sideOf = id=> id === 1 ? 'A' : 'B', unitsOf = pl=> ['left', 'center', 'right'].flatMap(k=> (pl.row && pl.row[k]) || []);
+function nextRound(b, makeEngine, seed, rules){
+  const eng = makeEngine(seed, rules), ev = [], stats = {}, PL = {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}, round = b.round || 2, ref = {}, hp0 = {};
+  ['A', 'B'].forEach(s=>{ const h = (b.hq || {})[s] || {}, q = PL[SIDE[s]].hq; q.hp = q.maxHp = h.hp || 30; if(h.shield) q.shield = h.shield; });
+  const put = (s, u, board)=>{ if(!eng.debugSpawnCard(PL, sideOf, SIDE[s], u.id, u.slot, stats, ev)) throw new Error('no room for ' + u.id + ' at ' + s + ':' + u.slot);
+    const c = unitsOf(PL[SIDE[s]]).find(x=> x.defId === u.id && x.slot === u.slot);
+    if(board){ if(u.hp != null) c.hp = u.hp; if(u.wait != null) c.wait = u.wait; Object.assign(c, u.st || {}); }
+    ref[c.uid] = s + ':' + u.slot; hp0[s + ':' + u.slot] = c.hp; };
+  ['A', 'B'].forEach(s=> (b[s] || []).slice().sort((x, y)=> Math.abs(x.slot) - Math.abs(y.slot) || x.slot - y.slot).forEach(u=> put(s, u, true)));
+  const setup = ev.filter(e=> e.type !== 'play' && e.type !== 'ready').map(e=> e.type); ev.length = 0;
+  const hq0 = {A: PL[1].hq.hp, B: PL[2].hq.hp};
+  eng.setSuddenDeath(false, 1); eng.roundStart(PL, round, sideOf, stats, ev);
+  ['A', 'B'].forEach(s=> ((b.plays || {})[s] || []).forEach(u=> put(s, u, false)));
+  eng.resolveCombat(PL, sideOf, stats, ev, round % 2 === 0 ? 1 : 2);
+  const now = {}; [1, 2].forEach(pid=> unitsOf(PL[pid]).forEach(c=>{ if(ref[c.uid] && c.hp > 0) now[ref[c.uid]] = c.hp; }));
+  const strike = ev.filter(e=> e.type === 'fieldTick' && e.field === 'thunderHit').map(e=> ({side: e.side, ref: ref[e.uid]}));
+  const shocked = strike.map(x=> x.ref).concat(ev.filter(e=> e.kind === 'wetChain').flatMap(e=> (e.uids || []).map(u=> ref[u])));
+  return {setup, strike, shocked, hq: {A: hq0.A - PL[1].hq.hp, B: hq0.B - PL[2].hq.hp}, hp0, now};
+}
+function nextAnswer(p, makeEngine){
+  p = pz(p); if(!p || p.kind !== 'next') return null; const b = p.content.board, a = p.content.ask, e = b.event, outs = [], seeds = [];
+  for(let seed = 1; seed <= (e ? 64 : 6) && outs.length < 6; seed++){ const o = nextRound(b, makeEngine, seed, e ? Object.assign({}, b.rules, {[e.field]: 1}) : (b.rules || {}));
+    if(e && !o.strike.some(x=> x.side === e.side && x.ref === e.side + ':' + e.slot)) continue; outs.push(o); seeds.push(seed); }
+  if(!outs.length) return null;
+  const read = o=>{ const refs = Object.keys(o.hp0).filter(r=> r[0] === a.side).sort();
+    if(a.type === 'number') return [String(o.hq[a.side])];
+    if(a.type === 'one'){ const [x, y] = a.choices.filter(c=> c !== 'tie'), hx = o.now[x] || 0, hy = o.now[y] || 0; return [hx > hy ? x : hy > hx ? y : 'tie']; }
+    if(a.what === 'standing') return refs.filter(r=> o.now[r] > 0);
+    if(a.what === 'shocked') return refs.filter(r=> o.shocked.includes(r));
+    return refs.filter(r=> (o.now[r] || 0) < o.hp0[r]); };
+  const ans = outs.map(read), key = ans.map(x=> JSON.stringify(x));
+  return {answer: ans[0], same: key.every(k=> k === key[0]), setup: outs[0].setup, seeds};
+}
+
 // ---- the solve and the stars of each kind (1-3 when solved, 0 when not). Stars are pride only: the card pays on the first solve.
 //   look  {found: [glint index], decoys: taps on a decoy}: every find; 3 stars, one less a decoy tapped (1 at least)
 //   who   {answer: card id, clues: clues shown 1-3, wrong: wrong names}: the right name; 4 - clues - wrong (1 at least)
@@ -140,9 +182,6 @@ function record(save, id, res, at){
   let reward = null; if(p.reward && !save.paid.includes(id)){ reward = p.reward; save.paid = uniqSorted(save.paid.concat([id])); }
   return Object.assign({first, better: !first && sc.stars > was.stars, reward}, sc);
 }
-// A card owed: solved, with a card, not marked paid (a save from a device that solved it before paying existed). Returns ids.
-const owed = save=> LIST.filter(p=> p.reward && save.s[p.id] && !save.paid.includes(p.id)).map(p=> p.id);
-function claim(save, id){ const p = byId(id); if(!p || !p.reward || !save.s[id] || save.paid.includes(id)) return null; save.paid = uniqSorted(save.paid.concat([id])); return p.reward; }
 
 // ---- counts for the junior achievements (JUNIOR1): solved and three-star by kind, finds, the World 1 total
 function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kinds: {}};
@@ -161,7 +200,7 @@ function codex(save, completed, visited){
     return row; });
 }
 
-const api = {KEY, KINDS, DATA: D, list, byId, forMap, isOpen, openIds, lookFit, score, newSave, parse, norm, merge, find, record, owed, claim, counts, codex,
+const api = {KEY, KINDS, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, counts, codex,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
