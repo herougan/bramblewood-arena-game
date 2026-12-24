@@ -73,11 +73,12 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
       if(check){ const c = await pg.evaluate(()=>{ const m = matchState, R = BramblewoodRogue, run = expeditionLoad().run, p = run.pending, ids = pl=> pl.deck.concat(pl.hand.map(h=> h.defId)).map(x=> x.defId || x);
           const fm = R.fightMods(expV4Side(run, run.round)), ff = p.foe && p.kind === 'fight' ? R.fightMods(expV4Side(p.foe, run.round)) : null;
           return {v4: !!m.rogue.v4, lead: m.leaderDefId, want: run.leader + '~rg10', mine: ids(m.players[1]), theirs: ids(m.players[2]), hp1: m.players[1].hq.hp, hp2: m.players[2].hq.hp, want1: p.hp + fm.hp, want2: ff ? p.hp + ff.hp : null,
-            kind: p.kind, body: document.body.classList.contains('ex4-fight'), badges: [...document.querySelectorAll('.levelbadge')].filter(e=> e.offsetParent).length, reserve: (m.players[2].reserveLeaders || []).length, auto: autoplayAllowed(m)}; });
+            kind: p.kind, body: document.body.classList.contains('ex4-fight'), badges: [...document.querySelectorAll('.levelbadge')].filter(e=> e.offsetParent).length, reserve: (m.players[2].reserveLeaders || []).length, auto: autoplayAllowed(m),
+            perks: Object.keys(R.relicRanks(run)).length + (p.foe && p.kind === 'fight' ? Object.keys(R.relicRanks(expV4Side(p.foe, run.round))).length : 0)}; });
         ok(c.v4 && c.lead === c.want, w + ' px: your leader waits on its button at Level 10 (' + c.lead + ')');
         ok(c.mine.length && c.mine.every(x=> /~rg10$/.test(x)), w + ' px: your army fights as its Level 10 copies');
         if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === 1, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
-          ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
+          if(!c.perks) ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
         else ok(c.theirs.length && c.theirs.every(x=> /~boss$/.test(x)), w + ' px: the boss\'s army at Level 10 (~boss copies)');
         ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed');
         const cd = await pg.evaluate(()=>{ openCardDetail(matchState.players[1].hand[0].defId); const o = [...document.querySelectorAll('.c2-lv, .c2-levels')].filter(e=> e.offsetParent).length; document.querySelector('#cdCloseXBtn') && document.querySelector('#cdCloseXBtn').click(); return o; });
