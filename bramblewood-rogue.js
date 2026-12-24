@@ -22,11 +22,12 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, devourUp:0},
   // LABDOD1-SIM (2026-12-25, tools/rogue/labdod.js probe): Reagent 8 -> 4 Health (EXA-42: the one Laboratory option worse than Walk on, -1.8 points of a match,
   // a Tier 1 artefact -4.0; 437 visits); Cook 5 -> 3 (EXA-44: +5 for every match beat Rest's +10 for one from the 2nd match on; a point of Health is 0.44
   // points of a match, so +3 for the ~3.5 matches left is Rest's worth, Cook the early pick, Rest the late or last-heart one); whet: the Whetstones a v 4
-  // run may take (EXA-43: +12.6 points of a match, the best of its visit 57%, so stacking one each Forge was the run's one line).
+  // run may take (EXA-43: +12.6 points of a match, the best of its visit 57%, so stacking one each Forge was the run's one line); devourUp: Devour's half
+  // rounded up (1) or down (0; EXA-44: rounded up it read +17.5 points of a match and the best of its visit 71%, every copy of the fed card gaining).
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
@@ -350,7 +351,7 @@ const OPT = {
   vow:{c:'sacrifice', need:0, ok:(ctx, run)=> armySize(run) > run.floor, go:(ctx, run)=>{ run.floor++; run.fx = (run.fx || []).concat([{picks:1}]); return true; }},
   devour:{c:'consume', need:2, ok:(ctx, run)=> above(run) && cardsOf(run).length >= 2,
     go:(ctx, run, o, [a, b])=>{ const d = ctx.defs[a] || {}; if(a === b || !removeCard(run, a) || !own(run.army, b)) return false;
-      return statUp(Math.ceil((Number(d.attack) || 0) / 2), Math.ceil((Number(d.health) || 0) / 2))(ctx, run, o, [b]); }},
+      const half = v=> (EX.ACT.devourUp || run.v !== ROUND_V ? Math.ceil : Math.floor)((Number(v) || 0) / 2); /* a v 2 map run keeps rounding up */ return statUp(half(d.attack), half(d.health))(ctx, run, o, [b]); }},
   drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain, go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
   essence:{c:'consume', need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.maxHp += EX.ACT.essence; run.hp += EX.ACT.essence; return true; }},
   meltdown:{c:'consume', need:0, roll:(ctx, run, r)=>{ const held = run.relics.filter(id=> ARTS[id] && ARTS[id].t < 5).sort(); if(!held.length) return {lose: null, art: null};

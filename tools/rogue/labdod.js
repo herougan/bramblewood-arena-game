@@ -7,7 +7,7 @@
 //     --a / --b: the two answerers (default policy / random; 'policy:{"D":11}' is the policy with other weights).
 //   node tools/rogue/labdod.js probe --acts lab,forge,altar,camp,temple,shop --days 710-711 [--n 12] [--every 2] [--panel 10] [--horizon 0] --out probe.jsonl
 //     The balance measure: a policy league; at every --every-th round's activity of each run, that state is copied and each named activity is
-//     opened there (the Shop too: its stock as the model makes it there); each option it offers is taken (on the card the policy would pick), and Walk on (the
+//     opened there (the Shop too: its stock as the model makes it there; 'altar:devour+anoint' opens those options); each option it offers is taken (on the card the policy would pick), and Walk on (the
 //     Campfire: Rest). Each copy's next match is fought against a panel of --panel foes: the same league's snapshots at that round (a first pass
 //     of the day keeps them; nearest in wins first), else the day's bots; the same foes and seeds for every option. An option's worth is its share
 //     won less Walk on's, in points of a match. --horizon h also plays each copy on under
@@ -18,7 +18,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js'));
-const F = require('./fight.js'), S = require('./sim.js'), P = require('./policy.js'), A = require('./async.js');
+const F = require('./fight.js'), S = require('./sim.js'), P = require('./policy.js'), A = require('./async.js'), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
 const arg = (a, k, d)=>{ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const clone = x=> JSON.parse(JSON.stringify(x));
 const days = a=>{ const [d0, d1] = String(arg(a, '--days', '700')).split('-').map(Number); const out = []; for(let d = d0; d <= (d1 || d0); d++) out.push(d); return out; };
@@ -91,6 +91,8 @@ function probeAt(cx, run, kinds, h, k, d, i, foes){
   kinds.forEach(K=>{
     const base = clone(run);
     if(K === 'shop'){ if(p0.k !== 'shop' || p0.sold.length) base.pending = R.openStop(cx, base, 'shop'); } // the day's own Shop, else one opened here
+    else if(K.includes(':')){ const [a, ids] = K.split(':'), rr = Gh.mulberry32(Gh.hashStr(base.seed + '|' + base.round + '|' + K)); // 'altar:devour+anoint': these options there
+      base.pending = {k: 'act', a, o: ids.split('+').map(id=> Object.assign({id}, R.OPT[id] && R.OPT[id].roll ? R.OPT[id].roll(cx, base, rr) : {})).filter(o=> R.optOk(cx, base, o))}; }
     else base.pending = K === 'camp' ? {k: 'camp', o: R.actOffers(cx, base, 'camp')} : {k: 'act', a: K, o: R.actOffers(cx, base, K)};
     const {out, pol} = candidates(cx, base); if(out.length < 2) return;
     const cand = out.map(x=>{ const c = clone(base); if(!R.choose(cx, c, x.c, 0)) return null; const rate = k ? panel(cx, c, k, d, foes) : null, res = h ? rollout(cx, c, run.round, h) : [];

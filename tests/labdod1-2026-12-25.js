@@ -106,7 +106,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
     ok(run.pending.k === 'steps' && run.pending.steps[0].o.length === EX.PICKS + 1, 'Vow: the next card pick shows ' + (EX.PICKS + 1)); }
   run = at('altar-devour', 1, 1); { const [a, b] = units(run).filter(x=> run.army[x] === 1 || true).slice(0, 2), da = ctx.defs[a], s = before(run, b), n = R.armySize(run);
     ok(doOpt(run, 'altar', {id: 'devour'}, {cards: [a, b]}), 'Devour is taken'); const z = l10(run, b);
-    ok(R.armySize(run) === n - 1 && z.attack === s.attack + Math.ceil(da.attack / 2) && z.health === s.health + Math.ceil(da.health / 2), 'Devour: one card leaves, another gains half its card Attack and Health'); }
+    ok(R.armySize(run) === n - 1 && z.attack === s.attack + Math.floor(da.attack / 2) && z.health === s.health + Math.floor(da.health / 2), 'Devour: one card leaves, another gains half its card\'s Attack and Health, rounded down (EXA-44)'); }
   run = at('altar-drain', 2, 0, 9); { const id = units(run)[0], b = before(run, id), h = run.hp; ok(doOpt(run, 'altar', {id: 'drain'}, {card: id}) && run.hp === h - EX.ACT.drain && l10(run, id).attack === b.attack + 3, 'Drain: -' + EX.ACT.drain + ' Health, +3 Attack'); }
   run = at('altar-essence', 0, 1); { const n = R.armySize(run), m = run.maxHp; ok(doOpt(run, 'altar', {id: 'essence'}, {card: units(run)[0]}) && R.armySize(run) === n - 1 && run.maxHp === m + EX.ACT.essence, 'Essence: a card for +' + EX.ACT.essence + ' max Health'); }
   run = at('altar-melt', 1, 0); R.gainArt(ctx, run, 'oldMap'); { const o = roll(run, 'meltdown'); ok(doOpt(run, 'altar', o) && !run.relics.includes(o.lose) && run.relics.includes(o.art) && R.ARTS[o.art].t === R.ARTS[o.lose].t + 1, 'Meltdown: ' + o.lose + ' into a tier higher'); }
