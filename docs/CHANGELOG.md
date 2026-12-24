@@ -1,3 +1,9 @@
+## 2026-12-24 Package UIGLOSS1: a glossary of the screens' parts, design practices and UI principles
+- **Players:** nothing changes.
+- **Owner (12-24 11:51, item 7):** 16 screens at 1366 and 390 with every part numbered and named (say `FIGHT-12`), 23 design practices (D1-D23) and 18 UI principles (P1-P18): `docs/design/ui-glossary-2026-12-24.md`; pictures made into `/home/claude/out/uigloss1/` (not committed).
+- **Found:** on a phone the map's World and Full screen buttons are hidden under the Leaves pill and avatar (action item MAPBTN1; not fixed here).
+- **Tools:** `tools/uigloss1_shots.py`, `uigloss1_parts.py`, `uigloss1_draw.py`.
+
 ## 2026-12-24 Package EXPASYNC2: the Expedition's round track (model only)
 - **Players:** nothing changes yet: the app still starts map runs (v 2) until EXPASYNC4-5 build the fight and the screens.
 - **Model (`bramblewood-rogue.js`, v 3 runs via `newRun(seed, starter, now, ROUND_V)`):** 20 rounds in 4 acts of 5; champions at 5 / 10 / 15 / 20 (army +1 level win or lose, artefact 1 of 3 + a boon, then the Campfire); after other rounds 1 of 2 doors (Shop 3, Forge 2, Laboratory 2, Altar 2, Temple 1; never twice the same, the Temple once an act; a function of the seed alone). A loss costs the Heart (run Health, 50) 5 / 8 / 11 / 14 by act, a draw half; Shells 12 + r won or lost; a card pick after every fight, a win one band up. Round 20 survived: Rest here (a clear) or Endless (stake +2 every 5 rounds, stop at 100). Merge (`{merge: id}`) at any stop, up to Level 10. Every fight result and answer goes into `run.log`; `replay(ctx, seed, starter, log)` rebuilds the run or refuses it. EXA-Q1's reading is one constant, `EX.LOSS_LIMIT` (0 = losses allowed).
