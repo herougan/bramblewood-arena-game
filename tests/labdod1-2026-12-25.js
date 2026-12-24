@@ -5,7 +5,7 @@
 //      (Train, Catalyst, Anneal, Tithe) are never offered; a bad answer changes nothing; the Shop's buys do what they say;
 //   2. the bots' pick policy (tools/rogue/policy.js): it always answers, the same state gives the same answer, it never gives up its best card, takes a
 //      strong card over a weak one, keeps Health when it costs a match; a small league through the loop with it;
-//   3. the numbers the measures set (EXA-40 to EXA-46; tools/rogue/labdod.js) are the ones in EX.
+//   3. the numbers the measures set (EXA-40 to EXA-47; tools/rogue/labdod.js) are the ones in EX.
 // Also reads bramblewood-engine.js, bramblewood-ghosts.js, bramblewood-budget.js, bramblewood-integrity.js, tools/lib_bramble.js, tools/rogue/fight.js,
 // tools/rogue/sim.js, tools/rogue/policy.js, tools/rogue/labdod.js, tools/rogue/async.js, arena_app.js, canonical/cards.json, canonical/map-pools.json.
 'use strict';
@@ -159,9 +159,9 @@ const before = (run, id)=> clone(l10(run, id) || {});
   ok(ai.length === 8 && ai.filter(r=> r.pol).length === 4 && ai.every(r=> r.over || r.round >= 1), 'a 4-run league twice (policy on even, then odd runs): ' + ai.map(r=> (r.pol ? 'p' : 'r') + r.wins).join(' '));
   ok(ai.filter(r=> r.pol).every(r=> Object.keys(r.picks).length > 0), 'the policy\'s answers are counted'); }
 
-// ---- 3. the measured numbers (EXA-40 to EXA-46; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
+// ---- 3. the measured numbers (EXA-40 to EXA-47; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
 eq([EX.RD.BAG, EX.RD.GROW, R.RV], [true, 0, 3], 'the activity bag on, cards by act, snapshot rules 3 (EXA-40, EXA-41)');
-eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST], [4, 3, 10], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18)');
+eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST, EX.HEAL_EVERY], [4, 3, 10, 3], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18), a heart back every 3rd win (EXA-47)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
 eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 20], 'no Cold Welcome or Fletch in a v 4 run, the Moat 20% (EXA-45, EXA-43)');
 { const run = at('cw-old', 0, 0, 4); run.field = ['coldWelcome']; ok(R.fieldRules({}, run).fieldKinds.some(e=> e.id === R.fkId('chill')), 'a run that laid Cold Welcome keeps it'); }

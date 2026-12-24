@@ -38,7 +38,9 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     // wins 3.78 / 3.91 (bag / weights), 4.4 / 3.6 activities a run, a repeat 0% / 27% of runs. GROW (off): a round r's cards from Maps 1 to GROW + r.
     BAG:true, GROW:0},
   // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
-  HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
+  // LABDOD1-SIM (2026-12-25, EXA-47): HEAL_EVERY 3 (was 0: the 3rd win only). Without Cold Welcome (EXA-45) 10 wins fell 19% -> 13% (policy world, 240 runs);
+  // a heart back every 3rd win lifts every run alike: 19%, mean wins 3.60 (was 3.66 before the activity changes).
+  HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:3,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
   // no win toward WIN; true: it counts as a match (owner call EXA-BOSS pending; EXA-13). A Campfire's Rest: RD.REST more Health for the next fight (EXA-18).
   // EXPASYNC4-SIM (2026-12-24, EXA-23): MAPS 5-8 -> 8-13: at Level 10 (tools/rogue/fight.js) the Maps 5-8 bosses were won 64% (E3: 35-55%); Maps 8-13 45-52%, a goal met in 83-88%.

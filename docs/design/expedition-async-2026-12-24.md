@@ -293,4 +293,6 @@ Owner 12-25 03:12: "what is DoD for lab? ... Balance testing. AI". The Rules, AI
 
 **Runs after these changes** (policy world, same seeds, days 740-749, 240 runs each): 10 wins 19% -> 13%, mean wins 3.66 -> 3.44, boss won 63% -> 65%. Most of the drop is Cold Welcome: with it back (days 740-744) 23% and 4.23; Whetstone twice changed nothing (13%, 3.44). Summaries of every run: `tools/rogue/labdod1-results-2026-12-25.txt`.
 
-**Still open:** E3 in the policy world (13%, band 20-30%) wants a lift that no single pick dominates (a heart back every 3rd win, `EX.HEAL_EVERY = 3`, is the first to measure); with sensible picks the boss is won 67-72% (E3: 35-55%; EXPASYNC4's 45-52% was with random picks); the game's bot ghosts still pick at random (`R.botAnswer`): moving them to the policy needs a DOM-free Level 10 reader and makes the bot fill harder.
+**The lift** (EXA-47): a heart back on every 3rd win (`EX.HEAL_EVERY = 3`) lifts every run alike: days 740-749, 19% reach 10, mean wins 3.60, boss won 65%.
+
+**Still open:** E3 in the policy world (19%, band 20-30%) at CPU 2:2; with sensible picks the boss is won 67-72% (E3: 35-55%; EXPASYNC4's 45-52% was with random picks); the game's bot ghosts still pick at random (`R.botAnswer`): moving them to the policy needs a DOM-free Level 10 reader and makes the bot fill harder.
