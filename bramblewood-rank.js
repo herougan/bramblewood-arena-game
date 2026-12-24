@@ -31,8 +31,9 @@ const tierOf = pts=> rankOf(pts).tier;
 const stepIndex = pts=> Math.floor(clamp(Number(pts) || 0, 0, topPts() - 1) / stepPts()); // 0..99
 const tierFloor = tier=> (tier - 1) * tierPts();
 // An opponent given as {tier, step} sits mid-step; {pts} (a leaderboard player) is used as is.
-function ptsOf(r){ if(r && Number.isFinite(r.pts)) return r.pts; return tierFloor(r.tier) + (r.step - 1) * stepPts() + stepPts() / 2; }
-function oppMean(opps, fallback){ const xs = (opps || []).filter(Boolean).map(ptsOf); return xs.length ? xs.reduce((a, b)=> a + b, 0) / xs.length : fallback; }
+function ptsOf(r){ if(r && Number.isFinite(r.pts)) return r.pts; if(!r || !Number.isFinite(r.tier) || !Number.isFinite(r.step)) return NaN;
+  return tierFloor(r.tier) + (r.step - 1) * stepPts() + stepPts() / 2; }
+function oppMean(opps, fallback){ const xs = (opps || []).filter(Boolean).map(ptsOf).filter(Number.isFinite); return xs.length ? xs.reduce((a, b)=> a + b, 0) / xs.length : fallback; }
 
 // ---- The result formula ----
 // The climb drift (item 3): theta[tier] is the average result per game (in the owner's units, K = unitK) a player needs to climb out of
@@ -42,8 +43,9 @@ function theta(kind, tier){ const k = kindOf(kind); return CFG.climb.theta[clamp
 // 1v1: the chance to win against that rank; `edge` is the kind's measured lean (a human against a CPU-played stranger deck wins more).
 function expect1v1(kind, me, opp){ const k = kindOf(kind); return sig(LN10 * (me - opp) / k.W + (k.edge || 0)); }
 // The Expedition: a run's wins with a fixed chance p a fight (3 hearts, a heart back on the 3rd win, done at 10; draws count for nothing).
-function runDist(p){
-  const key = Math.round(p * 1e4); if(cache.dist.has(key)) return cache.dist.get(key);
+function runDist(p0){
+  const key = Math.round(clamp(p0, 0, 1) * 1e4); if(cache.dist.has(key)) return cache.dist.get(key);
+  const p = key / 1e4; // RANK1 review (12-24): computed from the key, so a result never depends on which call warmed the cache
   const R = CFG.kinds.expedition.run, H = R.hearts, N = R.winTo, out = new Array(N + 1).fill(0);
   let cur = [{w: 0, h: H, pr: 1}];
   while(cur.length){
@@ -72,8 +74,7 @@ function resultDelta(kind, myPts, rec){
   const k = kindOf(kind), opp = oppMean(rec.opponents, myPts);
   if(kind === 'expedition'){
     const wins = Number.isFinite(rec.wentOutAt) ? rec.wentOutAt : rec.wins, S = runScore(wins), E = expectRun(myPts, opp);
-    let elo = k.K * (S - E) - k.tau; if(k.lossCap > 0) elo = Math.max(elo, -k.lossCap);
-    return {elo, S, E};
+    return {elo: k.K * (S - E) - k.tau, S, E}; // the loss cap acts on the whole move (applyResult)
   }
   if(!(rec.wins > 0) && !(rec.losses > 0)) return null;
   const S = rec.wins > 0 ? 1 : 0, E = expect1v1(kind, myPts, opp);
@@ -166,6 +167,7 @@ function applyResult(st0, rec){
     if(k.streak && st.streak >= G.streak.from && t0 < G.streak.belowTier) bonus += G.streak.bonusK * k.K; // item 2: Hearthstone's streak
   } else if(kind !== 'expedition') st.streak = 0;
   if(st.bonusUntil && st.pts < st.bonusUntil && gain > 0 && won) { bonus += gain * (G.resetBonus.mult - 1); }
+  if(k.lossCap > 0) gain = Math.max(gain, -k.lossCap); // a run never moves you down more than lossCap, drift included
   let pts = st.pts + gain + bonus;
   if(st.shield > 0){ pts = Math.max(pts, tierFloor(t0)); st.shield--; }
   pts = Math.max(0, st.floor, pts);
@@ -202,7 +204,9 @@ function softReset(st0){ const st = copy(st0); return kindOf(st.kind).resets ? r
 function ensureSeason(st0, season){
   const st = copy(st0), a = monthIndex(st.season), b = monthIndex(season);
   if(a == null || b == null || b <= a){ if(a == null) st.season = season; return st; }
+  st.lastPeak = {season: st.season, peak: st.peak}; // the month-end payout reads this (the reset below starts a new peak)
   if(kindOf(st.kind).resets) for(let i = 0; i < Math.min(b - a, CFG.reset.maxMonths); i++) resetOnce(st);
+  else st.peak = st.pts == null ? 0 : shownLevel(shown(st));
   st.season = season; return st;
 }
 

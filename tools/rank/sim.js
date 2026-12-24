@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // 2026-12-24 (package RANK1): a population of players with a true skill and an activity plays months of one PvP kind through the real
-// rank module (bramblewood-rank.js + canonical/ranks.json), and measures the RANK1 targets (docs/design/rank1-2026-12-24.md, section 7).
+// rank module (bramblewood-rank.js + canonical/ranks.json), and measures the RANK1 targets (docs/design/rank1-2026-12-24.md, section 8).
 //   node tools/rank/sim.js --kind collection|live|expedition [--players 12000] [--days 180] [--seed 1] [--set path=value ...] [--out file]
 // One kind a process (2 cores: run two kinds side by side, nice -n 10). --set edits the loaded config, e.g. --set kinds.expedition.p0=0.72.
+// The targets and the reported numbers: docs/design/rank1-2026-12-24.md, section 8.
 // The model (assumptions, not rules): skill s ~ N(0,1); a fight is won with sigma(beta (s_me - s_opp) + edge); a stranger / snapshot is
-// played by the CPU, so the human leans by edge (Collection 0.2; the Expedition's EDGE_X is the snapshot pilot's level, its own lever).
+// played by the CPU, so the human leans by edge (Collection 0.2; the Expedition's EDGE_X 0.6 is the snapshot pilot's level, its own lever).
 // Expedition snapshots: a run's strength is s + N(0, RUN_SD); the pool is per tier, per round and record (EXA-6: same wins, then +-1, +-2);
 // bot ghosts (tier mean - BOT_GAP) fill an empty slot. Months are 30 days; a soft reset opens each.
 'use strict';
@@ -17,7 +18,7 @@ const cfg = JSON.parse(JSON.stringify(R.config()));
 args.forEach((a, i)=>{ if(a !== '--set') return; const [p, v] = args[i + 1].split('='); const ks = p.split('.'); let o = cfg;
   ks.slice(0, -1).forEach(k=> o = o[k]); o[ks[ks.length - 1]] = JSON.parse(v); });
 R.configure(cfg);
-const M = {BETA: +arg('beta', 0.7), EDGE_C: +arg('edge-c', 0.2), EDGE_X: +arg('edge-x', 0.9), RUN_SD: +arg('run-sd', 0.4), BOT_GAP: +arg('bot-gap', 0.3),
+const M = {BETA: +arg('beta', 0.7), EDGE_C: +arg('edge-c', 0.2), EDGE_X: +arg('edge-x', 0.6), RUN_SD: +arg('run-sd', 0.4), BOT_GAP: +arg('bot-gap', 0.3),
   DRAW: 0.03, DRAW_X: 0.04, POOL: 40};
 
 function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -71,12 +72,14 @@ function snapFor(t0, r, w){
   }
   return {str: tierMean[t] - M.BOT_GAP, pts: (t - 1) * 100 + 50, bot: true};
 }
+met.fightTier = new Array(7).fill(0); // fights by (snapshot tier - your tier), -3..+3, settled-period runs
 function playRun(p, refPts){
   const str = p.s + M.RUN_SD * gauss(), t = R.tierOf(refPts), H = cfg.kinds.expedition.run;
   let wins = 0, hearts = H.hearts, r = 0; const opps = [], path = [];
   while(wins < H.winTo && hearts > 0 && r < 40){
     r++; path.push([r, wins]);
     const o = snapFor(t, r, wins); if(!o.bot) opps.push({pts: o.pts});
+    if(p.logFights){ const off = Math.max(-3, Math.min(3, R.tierOf(o.pts) - t)); met.fightTier[off + 3]++; }
     if(rnd() < M.DRAW_X) continue;
     if(rnd() < sig(M.BETA * (str - o.str) + M.EDGE_X)){ wins++; if(wins === H.healAtWin) hearts = Math.min(H.hearts, hearts + H.heal); }
     else hearts--;
@@ -89,7 +92,7 @@ function playRun(p, refPts){
 function play(p, d){
   const st = p.st, inPlacement = st.pts == null, target = inPlacement ? R.placementNext(st).pts : st.pts;
   let rec;
-  if(KIND === 'expedition') rec = playRun(p, target);
+  if(KIND === 'expedition'){ p.logFights = d >= 150 && !inPlacement; rec = playRun(p, target); }
   else {
     const o = pickOpp(p, target); if(!o) return;
     const draw = rnd() < M.DRAW, won = !draw && rnd() < sig(M.BETA * (p.s - o.s) + (KIND === 'live' ? 0 : M.EDGE_C));
@@ -104,7 +107,7 @@ function play(p, d){
   track(p, res, d, rec, false);
 }
 function track(p, res, d, rec, passive){
-  const before = p.st; p.st = res.state; if(!passive || true) p.recent.push(d);
+  const before = p.st; p.st = res.state; p.recent.push(d);
   if(res.placed){
     if(p.place && p.place.trace && !p.firstTrace) p.firstTrace = p.place.trace;
     const pl = before.placement, n = pl.games.length + 1;
@@ -130,7 +133,7 @@ function track(p, res, d, rec, passive){
   if(KIND === 'expedition' && rec && d >= 150) met.runs.push([p.i, d, rec.wentOutAt, before.pts, rec.bots, rec.rounds]);
 }
 
-// ---- The monthly refit of the kind's lean (edge / p0) so the population's net per game sits at -tau (what the server would do) ----
+// ---- The weekly refit of the kind's lean (edge / p0) so the population's net per game sits at -tau (what the server would do) ----
 const CALIB = !args.includes('--no-calib'); met.monthGames = 0; met.monthElo = 0; met.refits = [];
 function refit(){
   const k = cfg.kinds[KIND], err = 0.5 * (met.monthElo / met.monthGames + k.tau); // > 0: results beat E, so E leans too low; half a step (damped)
@@ -225,6 +228,8 @@ if(KIND === 'expedition'){
   out.expedition.winsDist = (()=>{ const c = new Array(11).fill(0); settled.forEach(x=> c[x[2]]++); return c.map(x=> +(x / Math.max(1, settled.length)).toFixed(3)); })();
   out.expedition.meanSatEqual = (()=>{ const rs = met.runs; let s = 0; rs.forEach(x=> s += R.runScore(x[2])); return +(s / Math.max(1, rs.length)).toFixed(4); })();
   out.expedition.parE = +R.expectRun(0, 0).toFixed(4);
+  const ft = met.fightTier, ftn = ft.reduce((a, b)=> a + b, 0) || 1;
+  out.expedition.fightTier = {'-3': +(ft[0] / ftn).toFixed(3), '-2': +(ft[1] / ftn).toFixed(3), '-1': +(ft[2] / ftn).toFixed(3), own: +(ft[3] / ftn).toFixed(3), '+1': +(ft[4] / ftn).toFixed(3), '+2': +(ft[5] / ftn).toFixed(3), '+3': +(ft[6] / ftn).toFixed(3)};
 }
 const file = arg('out', null);
 const txt = JSON.stringify(out, null, 1);
@@ -240,5 +245,6 @@ else {
   console.log(`  reveal: median ${out.reveal.medianGames} games, p90 ${out.reveal.p90Games}, was a step down ${out.reveal.wasStepDown} | demotions/wk: tier ${out.demotionsPerWeek.tierDrops} (weeks with one ${out.demotionsPerWeek.weeksWithATierDrop}) step ${out.demotionsPerWeek.stepDrops}`);
   console.log(`  settle after placement: ${JSON.stringify(out.settleAfterPlacement)}`);
   if(out.resetSettle) console.log(`  reset: back within 1 tier ${out.resetSettle.backWithin1Tier}, median ${out.resetSettle.medianDays} d / ${out.resetSettle.medianGames} games, p75 ${out.resetSettle.p75Days} d, within 14 d ${out.resetSettle.within14Days} ${JSON.stringify(out.resetSettle.byPreTier)}`);
+  if(out.expedition) console.log(`  fights by tier (snapshot - yours, days 150+): ${JSON.stringify(out.expedition.fightTier)}`);
   if(out.expedition) console.log(`  expedition settled: ${JSON.stringify(out.expedition.settledRuns)} all: ${JSON.stringify(out.expedition.allRuns)} dist ${out.expedition.winsDist} byTier ${Object.keys(out.expedition.settledByTier).map(t=> t + ':' + out.expedition.settledByTier[t].reach10 + '/' + out.expedition.settledByTier[t].under5).join(' ')}`);
 }

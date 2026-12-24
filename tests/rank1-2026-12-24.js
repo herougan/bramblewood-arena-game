@@ -166,5 +166,34 @@ function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t
   check(!/Math\.random|Date\.now|new Date|document\.|window\.|setTimeout|setInterval/.test(code), 'the module reads no clock, no Math.random and no DOM');
 }
 
+// 9. RANK1 review (12-24): the run cache never depends on call order; bad opponent records can't make points NaN; the loss cap
+//    acts after the drift; last month's peak survives the reset for the payout; per-kind soft cuts
+{
+  const fresh = (p)=>{ delete require.cache[require.resolve(path.join(ROOT, 'bramblewood-rank.js'))]; return require(path.join(ROOT, 'bramblewood-rank.js')); };
+  const A = fresh(); const a1 = JSON.stringify(A.runDist(0.71226)); A.runDist(0.71234);
+  const B = fresh(); B.runDist(0.71234); const b1 = JSON.stringify(B.runDist(0.71226));
+  check(a1 === b1 && a1 === JSON.stringify(A.runDist(0.71226)), 'runDist gives the same answer in either call order');
+  const C = fresh(); let s1 = C.newState('expedition', '2027-01'); [6, 5, 7].forEach(w=> s1 = C.applyResult(s1, {wentOutAt: w, opponents: [{pts: 333.3}]}).state);
+  const D = fresh(); for(let x = 0; x <= 1200; x += 7) D.runDist(D.fightChance(x + 3.7, 333.3));
+  let s2 = D.newState('expedition', '2027-01'); [6, 5, 7].forEach(w=> s2 = D.applyResult(s2, {wentOutAt: w, opponents: [{pts: 333.3}]}).state);
+  check(s1.pts === s2.pts && s1.est === s2.est, `placement does not depend on the cache's history (${s1.est} / ${s2.est})`);
+  const Rr = fresh();
+  const bad = [{tier: 'x', step: 2}, null, {pts: 'abc'}, {}, {tier: 6, step: 1}];
+  const r = Rr.resultDelta('collection', 450, {wins: 1, losses: 0, opponents: bad});
+  check(Number.isFinite(r.elo) && near(r.elo, Rr.resultDelta('collection', 450, win({tier: 6, step: 1})).elo), 'bad opponent ranks are dropped, the good one counts');
+  const allBad = Rr.applyResult(placed('collection', 450), {wins: 1, losses: 0, opponents: [{tier: NaN, step: 1}, {}]});
+  check(Number.isFinite(allBad.state.pts), 'only bad opponent ranks: your own points stand in (no NaN)');
+  const xr = Rr.applyResult(placed('expedition', 850), {wentOutAt: 0, opponents: [{pts: 850}]});
+  check(near(xr.delta, -CFG.kinds.expedition.lossCap) && xr.elo < -CFG.kinds.expedition.lossCap, `a 0-win run at Tier 9 moves exactly -lossCap, drift included (${xr.delta.toFixed(1)}; result ${xr.elo.toFixed(1)})`);
+  const pk = Object.assign(placed('collection', 750), {season: '2027-01', peak: 9}), nx = Rr.ensureSeason(pk, '2027-02');
+  check(nx.lastPeak && nx.lastPeak.season === '2027-01' && nx.lastPeak.peak === 9 && nx.peak === 5, 'the reset keeps last month\'s peak for the payout');
+  const xp = Rr.ensureSeason(Object.assign(placed('expedition', 650), {season: '2027-01', peak: 8}), '2027-02');
+  check(xp.lastPeak.peak === 8 && xp.peak === 7 && xp.pts === 650, 'the Expedition: a new month starts a new peak, points unchanged');
+  const placeAt = (kind, mu)=>{ let st = R.newState(kind, '2027-01'); st.placement.prior = {mu, sd: 1}; // a tight prior: the estimate stays at mu
+    for(let i = 0; i < 3; i++) st = R.applyResult(st, win({pts: R.placementNext(st).pts})).state; return st; };
+  const lv = placeAt('live', 419), cl = placeAt('collection', 419);
+  check(lv.pts != null && cl.pts != null && lv.est >= CFG.kinds.collection.softBelow && lv.est < CFG.kinds.live.softBelow && !!lv.soft && !cl.soft, `soft-display cuts are per kind (Live ${CFG.kinds.live.softBelow}: soft; Collection ${CFG.kinds.collection.softBelow}: not)`);
+}
+
 if(failures.length){ console.log(`rank1: ${failures.length} failure(s)`); failures.forEach(f=> console.log('  - ' + f)); process.exit(1); }
 console.log('rank1: all checks passed');
