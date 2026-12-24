@@ -2478,6 +2478,62 @@
    "updated": "2026-12-24T16:05:04",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "EXPASYNC2B",
+   "kind": "package",
+   "branch": "expasync2b",
+   "worktree": "/home/claude/wt-expasync2b",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:10:43",
+   "updated": "2026-12-24T16:10:43",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DESIGN5A",
+   "kind": "package",
+   "branch": "none",
+   "worktree": "/home/claude/d5canvas",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:10:44",
+   "updated": "2026-12-24T16:10:44",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DESIGN5B",
+   "kind": "package",
+   "branch": "none",
+   "worktree": "/home/claude/d5canvas",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:10:44",
+   "updated": "2026-12-24T16:10:44",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DESIGN5C",
+   "kind": "package",
+   "branch": "none",
+   "worktree": "/home/claude/d5canvas",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:10:44",
+   "updated": "2026-12-24T16:10:44",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
