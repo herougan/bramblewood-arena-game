@@ -1,14 +1,41 @@
-# Overnight queue (the checker launches from the top; the critic and self-check append)
-Format: `- [ ] ID (track A=arena_app UI | B=balance | C=design/art | D=tools/tests): one line; brief path` — running items get "RUNNING <time>", finished "[x] ... merged <sha>".
+# Overnight queue (the checker launches from the top of each lane; the critic and self-check append)
+Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. Lanes run one package at a time; C / D items run alongside anything.
 
-- [ ] DOD1 (D): the DoD matrix from evidence, 20 weakest cells ranked with briefs; /home/claude/briefs/dod1.md
-- [ ] EXPASYNC5L-2 (A): Trail Tree + unlocks pages, badge / item names, items granted, profile chip; /home/claude/briefs/exp5l2.md
-- [ ] CARDNAME1 (C): card name style, 10 looks + naming guide; /home/claude/briefs/cardname1.md
-- [ ] LABDOD1 (C+B): the six Expedition activities to DoD (art choices, bot policy, balance per option, feel); /home/claude/briefs/labdod1.md
-- [ ] FACTIONKIT1 + GUESTDECK4 (B): even faction start, other tools on the honest player, Maps 25-49; /home/claude/briefs/gd4kit.md
-- [ ] PUZZLE2 (A, after EXPASYNC5L-2): puzzle frame + Look closer + Who goes there?
-- [ ] PUZZLE3 (A): Paths
-- [ ] PUZZLE4 (A): Next round + Drill
-- [ ] JUNIOR1 + FACTION3 (A/B)
-- [ ] SPREAD1 (B/D): mechanic / activity spread chart and fixes
-- [ ] ALTART1-CODE (A), E2E-RPG-5 (A), CHEST4-FLAKE (D), NAME1 (A), SKMEASURE4 (B, AI level 3)
+## Lane A: arena_app.js (one at a time)
+- [~] EXPASYNC5L-2 IN REVIEW 04:05 (356e8cc0e on exp5l2: Trail Tree + Unlocks pages, earned items wearable, profile card shows Expedition Level and badges)
+- [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
+- [ ] CARDNAME1-FIX: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
+- [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
+- [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
+- [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
+- [ ] EXUI1
+- [ ] CARDNAME2
+- [ ] PUZZLE3: Paths
+- [ ] PUZZLE4: Next round + Drill
+- [ ] JUNIOR1-FACTION3
+- [ ] GUARDZ1-FIX
+- [ ] RANK2
+
+## Lane R: bramblewood-rogue.js
+- [ ] LABDOD1-SIM RUNNING 03:35 (/home/claude/briefs/labdod1.md)
+- [ ] EXRULES1: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
+- [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
+- [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
+
+## Lane B: cards.json / decks
+- [ ] SPREAD1-CUR: curiosities for Maps 22-38
+- [ ] SPREAD1-PACK: free packs on boss maps after Map 20 (with the economy measures)
+- [ ] FACTIONKIT1 + GUESTDECK4 RUNNING 03:15 (/home/claude/briefs/gd4kit.md)
+- [ ] NAME2
+- [ ] SKMEASURE4 (AI level 3)
+
+## C / D (alongside)
+- [ ] PUZZLE-CORE RUNNING 04:12: canonical/puzzles.json (43 puzzles with real content), bramblewood-puzzle.js (pure: open / score / save merge / reward once), tests, texts; no arena_app.js -> PUZZLE2-4 then only wire screens
+- [~] ARTFIX1 HELD for the owner (04:10, branch artfix1 1ed9a1556, ARTFIX1-1 YET: 85 card arts changed, rule 11-13 'never replace card art unless rejected'); still to redo: oarfish, opah, obsidian-scorpion, savanna-cheetah, phoenix-fledgling, rockslide-ram, floors m21 / mt. Was (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
+- [x] LABDOD1-ART (03:55): 19 boards on the round-4 canvas, picks in LABDOD1-ART-1 (YET); art flaws seen: grey frames baked into art/scenes/mushroom-bg.png and some battlefields, flat grey background on art/cards/newt-doctor.png -> ARTFIX1 queued
+- [x] SPREAD1 (04:00): chart docs/design/spread1-2026-12-25.png; puzzle placement after MAPSK3 (docs/design/spread1-puzzles-2026-12-25.json: PUZZLE2-4 build from it); SPREAD1-1 DONE, SPREAD1-2 / -3 YET
+- [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
+
+## Done tonight
+- [x] DOD1 (03:40): docs/overnight/dod-matrix.md — 387 cells: done 153, partial 96, missing 87, n/a 51
+- [x] CARDNAME1 (03:35): 10 looks on the canvas, CARDNAME1-1 YET
