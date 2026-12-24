@@ -3892,7 +3892,10 @@ function skillText(p, v, e){ const f = SKILL_TEXT[p.key], n = p.numberKey ? (e||
 //   ui.sklong-<key>   the full rule in plain sentences, with the short line's {placeholders} filled the same way
 //   ui.skweak-<key>   what beats it, one line; ui.skcombo-<key>   what it pairs with, one line (both only where the docs know)
 // No long text: the short line and its Codex notes, as the Codex list reads them.
-const SKTEXT1_SHORT = {};
+const SKTEXT1_SHORT = { // key -> the vars its ui.skshort-<key> line takes
+  tangle: v=> ({n: numOr(v, 1)}), web: v=> ({n: numOr(v, 1)}), wither: v=> ({n: numOr(v, 1)}), weaken: v=> ({n: numOr(v, 1)}), wilting: v=> ({n: numOr(v, 1)}),
+  render: v=> ({n: numOr(v, 1)}), bludgeon: ()=> ({}),
+};
 Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
 function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
 function skillTextVars(p, v, e){ // the {placeholders} the short line filled (every TX call it made), plus n
