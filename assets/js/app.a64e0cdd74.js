@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '94fb6632e6f2', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = '74e5f22eb1ff', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -52089,11 +52089,14 @@ function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'fu
 const KEY = 'bramblewood_expedition_v1';
 const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2,
   SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, trim:50},
-  SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
+  SCORE:{act:1000, stop:100, round:1000, win:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
   FOE:{fight:[0.8, 0.8, 0.84], elite:[0.72, 0.77, 0.8], boss:[0.78, 0.74, 0.78], rival:0.75},
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5}};
+  ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
+  RD:{N:20, ACT:5, STAKE:[5, 8, 11, 14], STAKE_UP:2, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], DOORS:{shop:3, forge:2, lab:2, altar:2, temple:1}, MERGE_MAX:10, STOP:100},
+  LOSS_LIMIT:0};
+const ROUND_V = 3;
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
 const SLOTS = ['event', 'lab', 'forge', 'altar', 'temple'];
 function makeMap(seed, v){ return [1, 2, 3].map(act=>{ const rows = ROW_STOPS.map((stops, i)=> shuffle(stops, rngFor(seed, act, i + 1, 'map')));
@@ -52173,7 +52176,7 @@ function rngFor(...parts){ return Gh().mulberry32(Gh().hashStr(parts.join('|')))
 function shuffle(a, r){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const own = (o, k)=> !!o && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const item = (list, i)=> Number.isInteger(i) && i >= 0 && i < list.length ? list[i] : undefined;
-const here = run=> [run.act, run.row, run.lane];
+const here = run=> run.v === ROUND_V ? ['r', run.round] : [run.act, run.row, run.lane];
 const has = (run, relic)=> run.relics.includes(relic);
 const rk = (ctx, id)=> Bud().rankOf((ctx.defs[id] && ctx.defs[id].rarity) || 'common');
 const KIND_OF = {skirmish:'fight', elite:'elite', boss:'boss', miniboss:'boss', subboss:'boss', finalboss:'boss', worldboss:'boss'};
@@ -52191,12 +52194,12 @@ function foeFor(ctx, run, kind, row, lane){
 }
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act){
-  const [lo, hi] = EX.ACT_MAPS[act - 1], out = new Set();
+  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set();
   for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); });
   return [...out].sort();
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
-const BAND = {fight:[0,2], rival:[0,2], shop:[0,2], elite:[3,99], boss:[3,6]};
+const BAND = {fight:[0,2], rival:[0,2], shop:[0,2], elite:[3,99], boss:[3,6], lose:[0,2], win:[2,3]};
 function cardOffers(ctx, run, kind, n){
   const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act).filter(id=> canAdd(ctx, run, id)), out = [];
   for(let i = 0; i < n; i++){
@@ -52393,16 +52396,19 @@ function removeCard(run, id){ if(!own(run.army, id) || armySize(run) <= run.floo
 function armySize(run){ return Object.values(run.army).reduce((a, b)=> a + b, 0); }
 function armyLevel(run){ return 1 + run.bosses; }
 function relicRanks(run){ const out = {}; run.relics.forEach(id=>{ if(PERK_TOP[id]) out[id] = PERK_TOP[id]; }); return out; }
-function score(run){ return EX.SCORE.act * run.bosses + EX.SCORE.stop * run.done + Math.max(0, run.hp); }
-function newRun(seed, starter, now){
+function score(run){ return run.v === ROUND_V ? EX.SCORE.round * survived(run) + EX.SCORE.win * run.wins + Math.max(0, run.hp)
+  : EX.SCORE.act * run.bosses + EX.SCORE.stop * run.done + Math.max(0, run.hp); }
+function newRun(seed, starter, now, v){
   const army = starterArmy(starter); if(!army) return null;
   const levels = {}; Object.keys(army).forEach(id=> levels[id] = 1);
-  return {v:2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter, army, floor: EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
+  const run = {v: v === ROUND_V ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter, army, floor: EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
+  if(run.v === ROUND_V){ Object.assign(run, {round: 1, wins: 0, losses: 0, draws: 0, log: []}); run.pending = roundFight(run); }
+  return run;
 }
 function touch(run, now){ run.updatedAt = Math.max(Number(now) || 0, (run.updatedAt || 0) + 1); return true; }
 function reachable(run){
-  if(run.over || run.pending) return [];
+  if(run.over || run.pending || run.v === ROUND_V) return [];
   const row = run.row + 1, map = makeMap(run.seed, run.v)[run.act - 1];
   if(row === EX.ROWS) return [{row, lane: 1, kind: 'boss'}];
   const lanes = row === 1 ? [0, 1, 2] : [run.lane - 1, run.lane, run.lane + 1].filter(l=> l >= 0 && l < EX.LANES);
@@ -52414,21 +52420,79 @@ function fightPending(ctx, run, kind){
 function enter(ctx, run, lane, now){
   const s = reachable(run).find(x=> x.lane === lane); if(!s) return false;
   run.row = s.row; run.lane = lane; run.path += lane;
-  if(s.kind === 'camp') run.pending = run.v === 1 ? {k:'camp'} : {k:'camp', o: actOffers(ctx, run, 'camp')};
-  else if(s.kind === 'event') run.pending = {k:'event', id: EVENTS[Math.floor(rngFor(run.seed, ...here(run), 'event')() * EVENTS.length)].id};
-  else if(POOLS[s.kind]) run.pending = {k:'act', a: s.kind, o: actOffers(ctx, run, s.kind)};
-  else if(s.kind === 'peddler'){
-    const svc = rngFor(run.seed, ...here(run), 'shop:svc'), more = svc() < EX.SHOP.more, lean = svc() < EX.SHOP.lean && run.floor > EX.MIN_FLOOR;
-    const stock = cardOffers(ctx, run, 'shop', more ? 6 : 3).map(id=> ({t:'card', id, price: priceOf(run, EX.PRICE.card[Math.min(3, Math.max(0, rk(ctx, id) - 1))])}));
-    boonOffers(ctx, run, 1, 'shopboon').forEach(o=> stock.push({t:'boon', o, price: priceOf(run, EX.PRICE.boon)}));
-    artOffers(run, 1, 'act', 'relic').forEach(id=> stock.push({t:'relic', id, price: artPrice(run, id)}));
-    if(lean) stock.push({t:'lean', price: priceOf(run, EX.SHOP.leanPrice)});
-    run.pending = {k:'shop', stock: stock.concat([{t:'trim', price: priceOf(run, EX.PRICE.trim)}]), sold:[]};
-  } else run.pending = fightPending(ctx, run, s.kind);
+  run.pending = openStop(ctx, run, s.kind);
   return touch(run, now);
+}
+function openStop(ctx, run, kind){
+  if(kind === 'camp') return run.v === 1 ? {k:'camp'} : {k:'camp', o: actOffers(ctx, run, 'camp')};
+  if(kind === 'event') return {k:'event', id: EVENTS[Math.floor(rngFor(run.seed, ...here(run), 'event')() * EVENTS.length)].id};
+  if(POOLS[kind]) return {k:'act', a: kind, o: actOffers(ctx, run, kind)};
+  if(kind !== 'peddler' && kind !== 'shop') return fightPending(ctx, run, kind);
+  const svc = rngFor(run.seed, ...here(run), 'shop:svc'), more = svc() < EX.SHOP.more, lean = svc() < EX.SHOP.lean && run.floor > EX.MIN_FLOOR;
+  const stock = cardOffers(ctx, run, 'shop', more ? 6 : 3).map(id=> ({t:'card', id, price: priceOf(run, EX.PRICE.card[Math.min(3, Math.max(0, rk(ctx, id) - 1))])}));
+  boonOffers(ctx, run, 1, 'shopboon').forEach(o=> stock.push({t:'boon', o, price: priceOf(run, EX.PRICE.boon)}));
+  artOffers(run, 1, 'act', 'relic').forEach(id=> stock.push({t:'relic', id, price: artPrice(run, id)}));
+  if(lean) stock.push({t:'lean', price: priceOf(run, EX.SHOP.leanPrice)});
+  return {k:'shop', stock: stock.concat([{t:'trim', price: priceOf(run, EX.PRICE.trim)}]), sold:[]};
+}
+function roundFight(run){
+  const D = EX.RD, r = run.round, a = Math.ceil(r / D.ACT), at = list=> list[Math.min(a, list.length) - 1];
+  return {k:'fight', r, kind: r % D.ACT ? 'fight' : 'champion', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')),
+    stake: at(D.STAKE) + D.STAKE_UP * Math.max(0, a - D.STAKE.length), hp: Math.min(D.HP[1], D.HP[0] + r), map: at(D.ROAD), foe: null};
+}
+function doorsFor(seed, r){
+  const W = EX.RD.DOORS, a = Math.ceil(r / EX.RD.ACT); let temple = false, out = [];
+  for(let k = (a - 1) * EX.RD.ACT + 1; k <= r; k++){
+    const rng = rngFor(seed, 'doors', k); out = [];
+    while(out.length < 2){ const ks = Object.keys(W).filter(d=> !out.includes(d) && !(temple && d === 'temple'));
+      let x = rng() * ks.reduce((t, d)=> t + W[d], 0); out.push(ks.find(d=> (x -= W[d]) < 0) || ks[ks.length - 1]); }
+    temple = temple || out.includes('temple');
+  }
+  return out;
+}
+const fought = run=> (run.wins | 0) + (run.losses | 0) + (run.draws | 0);
+const survived = run=> fought(run) - (run.over === 'fell' ? 1 : 0);
+function roundDone(ctx, run, res, now){
+  const p = run.pending, won = res === true, draw = res === 'draw';
+  run.log.push(won ? 'w' : draw ? 'd' : 'l');
+  if(won) run.wins++; else if(draw) run.draws++; else run.losses++;
+  run.shells += EX.RD.SHELLS + p.r + (won ? fxSum(run, 'winShells') : 0);
+  run.hp = won ? Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend) : Math.max(0, run.hp - (draw ? Math.round(p.stake / 2) : p.stake));
+  if(!run.hp || (EX.LOSS_LIMIT && run.losses >= EX.LOSS_LIMIT)){ run.pending = null; run.over = 'fell'; return touch(run, now); }
+  run.pending = p.r === EX.RD.N ? {k:'end', won} : afterRound(ctx, run, won);
+  if(run.pending.k === 'steps' && !run.pending.steps.length) stopDone(run);
+  return touch(run, now);
+}
+function afterRound(ctx, run, won){
+  const champ = run.round % EX.RD.ACT === 0, steps = [], push = (t, o)=>{ if(o.length) steps.push({t, o}); };
+  if(champ){ run.bosses++; Object.keys(run.levels).forEach(id=> run.levels[id]++); }
+  push('card', cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')));
+  if(champ){ push('relic', artOffers(run, 3, won ? 'boss' : 'act', 'prize')); push('boon', boonOffers(ctx, run, 3, 'boon')); }
+  return {k:'steps', steps, next: champ ? {k:'camp', o: actOffers(ctx, run, 'camp')} : {k:'doors', o: doorsFor(run.seed, run.round)}};
+}
+function nextRound(run){
+  if(run.round >= EX.RD.STOP){ run.over = 'cleared'; return; }
+  run.round++; run.act = Math.min(EX.RD.N / EX.RD.ACT, Math.ceil(run.round / EX.RD.ACT)); run.pending = roundFight(run);
+}
+function chooseDoor(ctx, run, p, c){ const d = item(p.o, c.pick); if(!own(EX.RD.DOORS, d)) return false; run.pending = openStop(ctx, run, d); return true; }
+function chooseEnd(ctx, run, p, c){
+  if(c.pick === 'rest'){ run.pending = null; run.over = 'cleared'; return true; }
+  if(c.pick !== 'endless') return false;
+  run.pending = afterRound(ctx, run, p.won); if(!run.pending.steps.length) stopDone(run);
+  return true;
+}
+function mergeCard(run, p, id){ return p.k !== 'fight' && own(run.army, id) && run.levels[id] < EX.RD.MERGE_MAX && applyShape(null, run, 'prime', id); }
+const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge'];
+function logged(c){ const out = {}; LOG_KEYS.forEach(k=>{ const v = c[k];
+  if(['string', 'number', 'boolean'].includes(typeof v) || (Array.isArray(v) && v.every(x=> typeof x === 'string'))) out[k] = Array.isArray(v) ? v.slice() : v; }); return out; }
+function replay(ctx, seed, starter, log){
+  const run = newRun(seed, starter, 0, ROUND_V), RES = {w: true, l: false, d: 'draw'}; if(!run || !Array.isArray(log)) return null;
+  for(const e of log){ const ok = typeof e === 'string' ? own(RES, e) && fightDone(ctx, run, RES[e], 0, 0) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
+  return run;
 }
 function fightDone(ctx, run, won, hp, now){
   const p = run.pending; if(run.over || !p || p.k !== 'fight') return false;
+  if(run.v === ROUND_V) return roundDone(ctx, run, won, now);
   run.hp = Math.max(0, Math.min(run.maxHp, Math.round(Number(hp) || 0)));
   if(!won || !run.hp){ run.hp = 0; run.pending = null; run.over = 'fell'; return touch(run, now); }
   const [lo, hi] = EX.SHELLS[p.kind];
@@ -52444,14 +52508,18 @@ function fightDone(ctx, run, won, hp, now){
   return touch(run, now);
 }
 function stopDone(run){
-  run.pending = null; run.done++;
+  const next = run.pending && run.pending.next; run.pending = null; run.done++;
+  if(run.v === ROUND_V){ if(next) run.pending = next; else nextRound(run); return; }
   if(run.row < EX.ROWS) return;
   run.row = 0; run.lane = -1;
   if(run.act >= EX.ACTS) run.over = 'cleared'; else run.act++;
 }
 function choose(ctx, run, c, now){
   const p = run.pending; if(run.over || !p || !c || typeof c !== 'object') return false;
-  const ok = p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c) : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : false;
+  const v3 = run.v === ROUND_V; if(v3) c = logged(c);
+  const ok = v3 && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
+    : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : v3 && p.k === 'doors' ? chooseDoor(ctx, run, p, c) : v3 && p.k === 'end' ? chooseEnd(ctx, run, p, c) : false;
+  if(ok && v3) run.log.push(c);
   return ok && touch(run, now);
 }
 function chooseStep(ctx, run, p, c){
@@ -52497,9 +52565,9 @@ function chooseShop(ctx, run, p, c){
   else if(it.t === 'lean'){ if(run.floor <= EX.MIN_FLOOR) return false; run.floor--; }
   run.shells -= it.price; p.sold.push(c.buy); return true;
 }
-function abandon(run, now){ if(run.over) return false; run.over = 'left'; run.pending = null; return touch(run, now); }
+function abandon(run, now){ if(run.over) return false; run.over = run.v === ROUND_V && survived(run) >= EX.RD.N ? 'cleared' : 'left'; run.pending = null; return touch(run, now); }
 function dailySeed(day){ return String(Gh().hashStr('expedition-daily:' + day)); }
-function newDailyRun(day, now){ const seed = dailySeed(day), base = STARTERS.filter(s=> !s.unlock), run = newRun(seed, base[Number(seed) % base.length].id, now); run.daily = day; return run; }
+function newDailyRun(day, now, v){ const seed = dailySeed(day), base = STARTERS.filter(s=> !s.unlock), run = newRun(seed, base[Number(seed) % base.length].id, now, v); run.daily = day; return run; }
 const MILESTONES = [{id:'clear1', kind:'title', n:'clears', at:1}, {id:'clear5', kind:'card-back', n:'clears', at:5},
   {id:'relics12', kind:'board-frame', ledger:'relics', at:12}, {id:'boons5', kind:'title', ledger:'boons', at:5}];
 function milestones(meta){ return MILESTONES.filter(m=> (m.n ? meta.n[m.n] : meta.ledger[m.ledger].length) >= m.at).map(m=> m.id); }
@@ -52512,7 +52580,8 @@ function finishRun(meta, run, day){
   run.counted = true; const n = meta.n, s = score(run), week = weekOf(Number(day) || 0);
   n.runs++; n.best = Math.max(n.best, s); if(run.over === 'cleared') n.clears++;
   if(run.over === 'cleared' && day != null && week > n.clearWeek && !meta.pick){ n.clearWeek = week; meta.pick = {week, o: shuffle(Object.keys(run.army).sort(), rngFor(run.seed, 'keep', week)).slice(0, 3)}; }
-  ['act1', 'act2', 'clear'].slice(0, run.bosses).forEach(u=>{ if(!meta.unlocks.includes(u)) meta.unlocks.push(u); });
+  const reached = run.v === ROUND_V ? [EX.RD.ACT, 2 * EX.RD.ACT, EX.RD.N].filter(r=> survived(run) >= r).length : run.bosses;
+  ['act1', 'act2', 'clear'].slice(0, reached).forEach(u=>{ if(!meta.unlocks.includes(u)) meta.unlocks.push(u); });
   run.boons.forEach(b=>{ if(!meta.ledger.boons.includes(b)) meta.ledger.boons.push(b); });
   run.relics.forEach(r=>{ if(!meta.ledger.relics.includes(r)) meta.ledger.relics.push(r); });
   if(run.daily != null && !meta.daily[run.daily]){
@@ -52533,7 +52602,8 @@ function normMeta(m){
 }
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
-  && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending)); }
+  && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
+  && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws'].every(k=> Number.isFinite(r[k])) && Array.isArray(r.log))); }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? o.run : null}; }
 function mergeSave(a, b){
@@ -52551,7 +52621,7 @@ function keepRun(x, y){
 }
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
-  offerable, newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, doorsFor, survived, replay, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
