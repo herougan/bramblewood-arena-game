@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // 2026-12-09 (package CHEST2, owner 23:45: "chest only for skirmishes that have chests as explicit rewards ... each slot rolls, revealing quickly, then slowly for 'rare' slots"):
 //   1. files: FX.V.chestSlots, the CHEST2 block of the template (after A11Y1208), the flag on five nodes, the hook, CHANGELOG, run-all.sh
-//   2. the built page at 390 px: slots face-down and tinted by tier, plain flips about 140 ms apart, the rarest last and slowest (1.2-1.6 s), tap skips,
-//      keys, reduced motion / hidden tab / Effects None, readable result list, node.chest decides which fights open a chest
+//   2. the built page at 390 px: slots face-down (CHEST4, 2026-12-24: all start Common; the climb shows their rarity), shown lowest first, plain ones 60 ms
+//      apart, the rarest last after a held breath; tap skips, keys, reduced motion / hidden tab / Effects None, readable result list, node.chest decides which fights open a chest
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
 const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const V = rd('bramblewood-fx-v.js'), app = rd('arena_app.js'), tpl = rd('arena_template.html');
-ok(/\nM\.chestSlots = function\(items, o\)/.test(V) && /K\.packReveal\(CHEST2_BAND/.test(V) && !/filter\s*:/.test(V.slice(V.indexOf('M.chestSlots'), V.indexOf('M.chestStop'))), 'FX.V.chestSlots plays SFX3 packReveal per slot, no filter');
+ok(/\nM\.chestSlots = function\(items, o\)/.test(V) && /kit\(C4\.land\[i\], 'packReveal'/.test(V) && !/filter\s*:/.test(V.slice(V.indexOf('M.chestSlots'), V.indexOf('M.chestStop'))), 'FX.V.chestSlots plays SFX3 packReveal as a Rare+ slot lands, no filter');
 ok(tpl.indexOf('/* CHEST2:BEGIN') > tpl.indexOf('/* A11Y1208:END */') && tpl.indexOf('/* CHEST2:BEGIN') - tpl.indexOf('/* A11Y1208:END */') < 40 && tpl.includes('/* CHEST2:END */'), 'the template block sits right after A11Y1208:END');
 ['11-R', '20-10', '20-R', '20-A-4', '20-B-4'].forEach(k=> ok(new RegExp('\\{ key:"' + k + '", chest:true').test(app), 'node ' + k + ' lists a chest'));
 ok(/if\(!\(chest1ForMatch\(m\) && await chest1Play\(chest1ItemsOfMatch\(m\)\)\)\) await playRewardReveal\(m\);/.test(app) && /n\.chest && !m\.dungeonOutcome/.test(app), 'the end-of-fight hook: a chest only for a dungeon floor or a node with chest:true');
@@ -33,17 +33,18 @@ const STATE = `(()=>{ const r = document.querySelector('.fxv-chest2'); return {o
   try{
     const pg = await open(false), shotDir = process.env.CHEST2_SHOTS;
     const a = await pg.evaluate(async()=>{ window.__d = null; chest1Play(__loot()).then(v=> window.__d = v); await new Promise(r=> setTimeout(r, 40));
-      const r = document.querySelector('.fxv-chest2'), s = [...r.querySelectorAll('.c2-slot')], st = FX.V.chestState();
+      const r = document.querySelector('.fxv-chest2'), s = [...r.querySelectorAll('.c4-slot')], st = FX.V.chestState();
       const back = s.map(e=> +getComputedStyle(e.querySelector('.c2-back')).opacity), front = s.map(e=> +getComputedStyle(e.querySelector('.c2-front')).opacity);
-      return {n: s.length, tiers: s.map(e=> e.dataset.tier).join(''), colors: new Set(s.map(e=> e.style.getPropertyValue('--c'))).size, back: back.join(','), front: Math.max(...front), plan: st.plan, role: r.getAttribute('role'), labels: s.map(e=> e.getAttribute('aria-label')).join('|'), list: r.querySelector('ul').getAttribute('role'), inert: [...document.body.children].filter(e=> e.inert && e !== r).length}; });
-    ok(a.n === 8 && a.tiers === '00000113' && a.colors === 3 && a.back.split(',').every(x=> x === '1') && a.front === 0, `eight face-down slots, tinted by tier (5 plain, 2 blue, 1 top) ${JSON.stringify([a.n, a.tiers, a.colors, a.back])}`);
-    const f = a.plan.flips; const gaps = f.slice(1, 5).map((x, i)=> x - f[i]);
-    ok(gaps.every(g=> g >= 120 && g <= 180), `plain slots flip 120-180 ms apart (${gaps})`);
-    ok(f[5] - f[4] > 500 && f[7] - f[6] >= 1200 && f[7] - f[6] <= 1700 && f[7] - f[6] > f[6] - f[5], `rare slots slower; the rarest last and slowest ${f[7] - f[6]} ms`);
+      return {n: s.length, tiers: r.dataset.tiers, colors: new Set(s.map(e=> getComputedStyle(e).color)).size, back: back.join(','), front: Math.max(...front), plan: st.plan, role: r.getAttribute('role'), labels: s.map(e=> e.getAttribute('aria-label')).join('|'), list: r.querySelector('ul').getAttribute('role'), inert: [...document.body.children].filter(e=> e.inert && e !== r).length}; });
+    ok(a.n === 8 && a.tiers === '31100000' && a.colors === 1 && a.back.split(',').every(x=> x === '1') && a.front === 0, `eight face-down slots, the rarest first, all Common grey before the climb (CHEST4) ${JSON.stringify([a.n, a.tiers, a.colors, a.back])}`);
+    const f = a.plan.flips; const gaps = [7, 6, 5, 4].map(i=> f[i - 1] - f[i]);
+    ok(gaps.every(g=> g >= 55 && g <= 65), `plain slots show 60 ms apart, lowest first (${gaps})`);
+    ok(f[2] - f[3] >= 55 && f[1] - f[2] >= 105 && f[1] - f[2] <= 115 && f[0] - f[1] >= 600 && f[0] - f[1] <= 800, `rare slots a beat apart; the rarest last after a held breath ${f[0] - f[1]} ms`);
     ok(a.role === 'dialog' && a.list === 'list' && a.labels.includes('Egg') && a.inert > 0, 'a dialog with a readable list; the page behind is inert');
-    if(shotDir) await pg.screenshot({path: path.join(shotDir, 'c2-facedown-390.png')}); await pg.waitForTimeout(f[4] + 700); if(shotDir) await pg.screenshot({path: path.join(shotDir, 'c2-roll-390.png')});
-    const mid = await pg.evaluate(()=>{ const s = [...document.querySelectorAll('.c2-slot')]; return {flicker: s.some(e=> e.querySelector('.c2-reel').textContent), front: s.map(e=> +getComputedStyle(e.querySelector('.c2-front')).opacity > .5 ? 1 : 0).join('')}; });
-    ok(/^1{5}/.test(mid.front) && mid.front.endsWith('0'), `mid-sequence: the plain slots are revealed, the rarest not yet (${mid.front})`);
+    if(shotDir) await pg.screenshot({path: path.join(shotDir, 'c2-facedown-390.png')});
+    const mid = await pg.evaluate(t=>{ const st = FX.V.chestState(); st.anims.forEach(a=>{ a.pause(); a.currentTime = t; }); const s = [...document.querySelectorAll('.c4-slot')]; const o = {front: s.map(e=> +getComputedStyle(e.querySelector('.c2-front')).opacity > .9 ? 1 : 0).join('')}; st.anims.forEach(a=> a.play()); return o; }, f[3] + 100);
+    if(shotDir) await pg.screenshot({path: path.join(shotDir, 'c2-roll-390.png')});
+    ok(/^0{3}1{5}$/.test(mid.front), `mid-sequence: the plain slots are shown, the rare and the rarest not yet (${mid.front})`);
     await pg.evaluate(()=> document.querySelector('.fxv-chest2').dispatchEvent(new PointerEvent('pointerdown', {bubbles:true}))); await pg.waitForTimeout(150);
     const sk = await pg.evaluate(()=>{ const r = document.querySelector('.fxv-chest2'); return {front: [...r.querySelectorAll('.c2-front')].every(e=> +getComputedStyle(e).opacity === 1), sr: r.querySelector('.c2-sr').textContent, settled: r.classList.contains('is-settled'), timers: FX.V.chestState().timers}; });
     ok(sk.front && sk.settled && sk.sr.includes('Egg') && sk.sr.includes('Leaves +10'), `a tap skips to all revealed; the result is in a status line (${sk.sr})`);
@@ -65,9 +66,9 @@ const STATE = `(()=>{ const r = document.querySelector('.fxv-chest2'); return {o
     await pg.close();
     // reduced motion: a quick fade per slot, no flicker
     const rg = await open(true);
-    const red = await rg.evaluate(async()=>{ chest1Play(__loot()); await new Promise(r=> setTimeout(r, 60)); const r = document.querySelector('.fxv-chest2'); const p = FX.V.chestState().plan; await new Promise(x=> setTimeout(x, 1000));
-      return {level: r.dataset.level, flicker: !!r.querySelector('.c2-reel').textContent, done: [...r.querySelectorAll('.c2-front')].every(e=> +getComputedStyle(e).opacity === 1), flips: p.flips, scaleAnims: FX.V.chestState().anims.filter(a=> a.effect && a.effect.getKeyframes().some(k=> 'scale' in k)).length}; });
-    ok(red.level === 'reduced' && !red.flicker && red.done && red.scaleAnims === 0 && red.flips[7] < 700, `reduced motion: a quick fade per slot, no flicker, no scale (${JSON.stringify(red)})`); await rg.close();
+    const red = await rg.evaluate(async()=>{ chest1Play(__loot()); await new Promise(r=> setTimeout(r, 60)); const r = document.querySelector('.fxv-chest2'); const p = FX.V.chestState().plan; await new Promise(x=> setTimeout(x, p.settle + 150));
+      return {level: r.dataset.level, done: [...r.querySelectorAll('.c2-front')].every(e=> +getComputedStyle(e).opacity === 1), flips: p.flips, scaleAnims: FX.V.chestState().anims.filter(a=> a.effect && a.effect.getKeyframes().some(k=> 'scale' in k || 'translate' in k)).length}; });
+    ok(red.level === 'reduced' && red.done && red.scaleAnims === 0 && Math.max(...red.flips) < 1200, `reduced motion: a quick fade per slot, no motion, all shown within 1.2 s (${JSON.stringify(red)})`); await rg.close();
     // which fights open a chest
     const pg2 = await open(false);
     const r2 = await pg2.evaluate(()=>{ const won = {mode:'conquest', winner:1, conquestRewardEarned:{gold:200, dust:100}, rewardCardIds:[]};

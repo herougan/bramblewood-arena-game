@@ -26066,14 +26066,18 @@ function rewardRushStars(cx, cy, n){
   const ring = document.createElement('span'); ring.className = 'rr-ring'; ring.style.left = cx + 'px'; ring.style.top = cy + 'px'; document.body.appendChild(ring);
   setTimeout(()=> ring.remove(), 900);
 }
+// LOOT1 (2026-12-24, owner 12-24 15:49: "Loot magnet can be in general - when quests explode in loot, or when missions explode in loot"): the loot magnet (CHESTVID1
+// clip D5). The icons burst out of the claim and litter the ground round it (or lie where opts.litter puts them: a fight's drops, loot1Gather); the tally's
+// rows pulse, then each icon lifts and is pulled into its row along a curve, the farthest first and faster and faster, each one ticking its number up.
+// Resolves once the last one has landed (at once under reduced motion: the numbers just change).
 function rewardRush(fromRect, reward, opts){
   opts = opts || {};
   const cx = fromRect.left + fromRect.width/2, cy = fromRect.top + fromRect.height/2;
   const entries = Object.entries(reward || {}).filter(([k, v])=> v > 0 && CURRENCY_META[k]);
   if(opts.xp) entries.push(['xp', opts.xp]);
-  if(!entries.length) return;
-  const total = entries.reduce((a, [, v])=> a + v, 0);
-  try{ SoundKit.rewardClaim(); }catch(e){}
+  if(!entries.length) return Promise.resolve();
+  const total = entries.reduce((a, [, v])=> a + v, 0), litter = Array.isArray(opts.litter) && opts.litter.length ? opts.litter : null;
+  if(!litter) try{ SoundKit.rewardClaim(); }catch(e){}
   clearTimeout(_rrFade);
   const rows = entries.map(([k, v])=>{
     const glyph = k === 'xp' ? '⭐' : CURRENCY_META[k].glyph;
@@ -26085,40 +26089,59 @@ function rewardRush(fromRect, reward, opts){
     return {k, v, glyph, row};
   });
   const scheduleFade = (ms)=>{ clearTimeout(_rrFade); _rrFade = setTimeout(()=>{ const t = _rrTally; if(!t) return; t.classList.remove('is-in'); t.classList.add('is-out'); setTimeout(()=>{ if(t === _rrTally){ t.remove(); _rrTally = null; } }, 600); }, ms); };
-  if(reducedMotion()){
-    rows.forEach(({k, row})=>{ if(k !== 'xp'){ row._val = row._target; row.querySelector('b').textContent = fmtRushNum(row._val); } });
-    scheduleFade(2600); return;
-  }
-  rewardRushStars(cx, cy, opts.big ? 30 : 20);
-  // how many icons: more for bigger hauls, so a Claim all feels like a flood
-  const swarm = Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6))));
-  let launched = 0, lastLand = 0;
+  const settleRow = (k, row)=>{ if(k !== 'xp'){ row._val = row._target; row.querySelector('b').textContent = fmtRushNum(row._val); } };
+  const fxl = fxLevel(), low = fxl === 'low'; // Effects None as reduced motion: the numbers change, nothing flies; Low: 16 icons at most, no pulse rings
+  if(reducedMotion() || fxl === 'none'){ rows.forEach(({k, row})=> settleRow(k, row)); scheduleFade(2600); return Promise.resolve(); }
+  if(!litter) rewardRushStars(cx, cy, opts.big ? 30 : 20);
+  // how many icons: more for bigger hauls, so a Claim all feels like a flood (a fight's drops: one each)
+  const swarm = litter ? litter.length : Math.min(low ? 16 : 48, Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6)))));
+  const ics = [];
   rows.forEach(({k, v, glyph, row}, ri)=>{
-    const n = Math.max(3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
-    const per = v / n;
-    for(let i = 0; i < n; i++){
-      const delay = 220 + launched * 45; launched++;
-      const ic = document.createElement('span'); ic.className = 'rr-ico'; ic.innerHTML = glyph; ic.style.left = cx + 'px'; ic.style.top = cy + 'px';
-      document.body.appendChild(ic);
-      setTimeout(()=>{
-        const tr = row.getBoundingClientRect(), tx = tr.left + 18 - cx, ty = tr.top + tr.height/2 - cy;
-        const ang = Math.random() * Math.PI * 2, spread = 40 + Math.random()*70;
-        const sx = Math.cos(ang)*spread, sy = Math.sin(ang)*spread - 30;
-        const dur = 700 + Math.random()*250;
-        const a = ic.animate([{transform:'translate(-50%,-50%) scale(.3)', opacity:0},
-          {transform:`translate(calc(-50% + ${sx}px), calc(-50% + ${sy}px)) scale(1.25)`, opacity:1, offset:.3},
-          {transform:`translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(.55)`, opacity:.95}], {duration:dur, easing:'cubic-bezier(.45,.05,.55,1)', fill:'forwards'});
-        a.onfinish = ()=>{
-          ic.remove();
-          if(k !== 'xp'){ row._val = Math.min(row._target, row._val + per); if(i === n - 1) row._val = row._target; row.querySelector('b').textContent = fmtRushNum(row._val); }
-          row.classList.remove('is-bump'); void row.offsetWidth; row.classList.add('is-bump');
-          if(i % 3 === 0) try{ SoundKit.draw && SoundKit.draw(); }catch(e){}
-        };
-        lastLand = Math.max(lastLand, delay + dur);
-      }, delay);
-    }
+    const n = litter ? (ri ? 0 : litter.length) : Math.max(low ? 2 : 3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
+    if(!n){ settleRow(k, row); return; }
+    row._pending = (row._pending || 0) + n;
+    for(let i = 0; i < n; i++) ics.push({k, glyph, row, per: v / n});
   });
-  scheduleFade(220 + launched * 45 + 1100 + 2400);
+  // the burst: each icon arcs out of the claim and lands round it with a little bounce (a fight's drops already lie where they fell)
+  let sprayEnd = 0;
+  ics.forEach((ic, j)=>{
+    if(litter){ ic.x = litter[j].x; ic.y = litter[j].y; }
+    else { const a = Math.random() * Math.PI * 2, d = 46 + Math.random() * Math.min(150, 60 + swarm * 3); ic.x = cx + Math.cos(a) * d; ic.y = cy + Math.sin(a) * d * .6 + 18; }
+    const el = document.createElement('span'); el.className = 'rr-ico'; el.innerHTML = ic.glyph; el.style.left = ic.x + 'px'; el.style.top = ic.y + 'px'; document.body.appendChild(el); ic.el = el;
+    if(litter) return;
+    const dx = cx - ic.x, dy = cy - ic.y, delay = 40 + j * 14, dur = 420 + Math.random() * 160; sprayEnd = Math.max(sprayEnd, delay + dur);
+    el.animate([{transform:`translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(.3)`, opacity:0},
+      {transform:`translate(calc(-50% + ${(dx * .5).toFixed(1)}px), calc(-50% + ${(dy * .5 - 60).toFixed(1)}px)) scale(1.15)`, opacity:1, offset:.45},
+      {transform:'translate(-50%, -50%) scale(1)', opacity:1, offset:.78}, {transform:'translate(-50%, calc(-50% - 8px)) scale(1)', opacity:1, offset:.88},
+      {transform:'translate(-50%, -50%) scale(1)', opacity:1}], {duration:dur, delay, easing:'cubic-bezier(.3,.7,.4,1)', fill:'both'});
+  });
+  // the magnet: the rows pulse, then the farthest icon goes first, each a little sooner than the last
+  const pull0 = litter ? 80 : sprayEnd + 140;
+  if(!low) setTimeout(()=>{ rows.forEach(({row})=>{ if(!row.isConnected) return; const rr = row.getBoundingClientRect();
+    for(let q = 0; q < 2; q++){ const ring = document.createElement('span'); ring.className = 'rr-pull'; ring.style.left = (rr.left + 18) + 'px'; ring.style.top = (rr.top + rr.height / 2) + 'px'; document.body.appendChild(ring);
+      const a = ring.animate([{transform:'translate(-50%, -50%) scale(.15)', opacity:.9}, {transform:'translate(-50%, -50%) scale(1)', opacity:0}], {duration:700, delay:q * 160, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'});
+      a.onfinish = ()=> ring.remove(); setTimeout(()=> ring.remove(), 1400); } });
+    try{ SoundKit.swiftZip && SoundKit.swiftZip(); }catch(e){} }, pull0);
+  const rowAt = new Map(); rows.forEach(({row})=>{ const r = row.getBoundingClientRect(); rowAt.set(row, {x: r.left + 18, y: r.top + r.height / 2}); });
+  const far = ic=>{ const p = rowAt.get(ic.row); return Math.hypot(p.x - ic.x, p.y - ic.y); };
+  let t = pull0 + 160, g = litter ? 90 : 110, lastLand = 0, lastTick = 0, landed = 0, allIn = null;
+  const land = ic=>{ if(ic.done) return; ic.done = true; ic.el.remove(); const row = ic.row; row._pending = Math.max(0, (row._pending || 1) - 1); landed++;
+    if(ic.k !== 'xp'){ row._val = row._pending ? Math.min(row._target, row._val + ic.per) : row._target; row.querySelector('b').textContent = fmtRushNum(row._val); }
+    row.classList.remove('is-bump'); void row.offsetWidth; row.classList.add('is-bump');
+    const now = performance.now(); if(now - lastTick > 40){ lastTick = now; try{ SoundKit.chestPing && SoundKit.chestPing(Math.min(13, Math.round(landed * 13 / ics.length))); }catch(e){} }
+    if(landed === ics.length){ if(litter) try{ SoundKit.rewardClaim(); }catch(e){} if(allIn) allIn(); } };
+  ics.slice().sort((a, b)=> far(b) - far(a)).forEach(ic=>{
+    const dep = t; t += g; g = Math.max(26, g * .86); lastLand = dep + 480;
+    setTimeout(()=>{ const el = ic.el; if(!el.isConnected) return land(ic); const tr = ic.row.getBoundingClientRect(), tx = tr.left + 18 - ic.x, ty = tr.top + tr.height / 2 - ic.y;
+      const len = Math.hypot(tx, ty) || 1, bend = (Math.random() - .5) * Math.min(260, len * .6), mx = tx / 2 - ty / len * bend, my = ty / 2 + tx / len * bend - 60;
+      const kf = [{transform:'translate(-50%, -50%) scale(1)', offset:0}, {transform:'translate(-50%, calc(-50% - 12px)) scale(1.12)', offset:.14}];
+      for(let i = 1; i <= 7; i++){ const s = (i / 7) * (i / 7), x = 2 * (1 - s) * s * mx + s * s * tx, y = 2 * (1 - s) * s * my + s * s * ty - 12 * (1 - s);
+        kf.push({transform:`translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${(1.12 - .55 * s).toFixed(2)})`, offset:.14 + .86 * i / 7}); }
+      const a = el.animate(kf, {duration:480, easing:'linear', fill:'forwards'}); a.onfinish = ()=> land(ic); setTimeout(()=> land(ic), 1200); // a background tab may never finish it
+    }, dep);
+  });
+  scheduleFade(lastLand + 2400);
+  return new Promise(res=>{ allIn = res; setTimeout(()=> ics.forEach(land), lastLand + 2500); }); // the last landing (or, at the latest, everything lands at once)
 }
 function questRewardFlight(fromRect, res){
   if(!res) return;
@@ -51407,6 +51430,7 @@ async function resolveRoundCore(opts){
   // they can be replayed as their own distinct "next turn starting" beat afterward, instead of
   // wherever they happened to land in the middle of this round's attack sequence.
   if(QUEST_COUNTING_MODES.has(m.mode)) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
+  fightSafe(()=> loot1Roll(m, events), 'loot1Roll'); // 2026-12-24 (package LOOT1): the enemy units that fell roll their drops
   if(QUEST_COUNTING_MODES.has(m.mode) && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED'); // 2026-10-18 (package C)
   if(m.mode !== 'sandbox') (m._csEv || (m._csEv = [])).push(events); // 2026-10-17 (card stats): kept for the tally at match end (recordCardStatsForMatch), nothing read now
   const mainEvents = settleDeathsEarly(groupForkLines(events.filter(ev=> ev.type!=='waitTick' && ev.type!=='ready' && ev.type!=='hatch' && !emptyHealEvent(ev)))); // 2026-10-19 (package HN): 0 heals out // + one Fork swing's lines together (2026-10-17) // 2026-10-17: each death right after its killing blow
@@ -51482,6 +51506,7 @@ async function resolveRoundCore(opts){
       if(matchState !== m) return;
     }
     if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m || m._rrGen !== gen) return; } } // 2026-12-17 (package AV1-CINE): the event lands at its cinematic's climax
+    if(ev.type==='death' && m.loot1) fightSafe(()=> loot1Spawn(m, ev.uid, boardCardEl(ev.uid), true), 'loot1Spawn'); // 2026-12-24 (package LOOT1): its drop's spot, before the death moves the card
     pushLog(ev); renderVfxForEvent(ev);
     // 2026-10-12 (11:39 list: "Sweep should use a different effect, where a sudden quick rapid hit of 3 units happens, separated
     // by 0.3s"): a Sweep's hits come 0.3 s apart instead of a full beat each.
@@ -51518,9 +51543,9 @@ async function resolveRoundCore(opts){
       // skipped tail of the round used to vanish at the final sync render. Those deaths now play together, quickly.
       const lateDeaths = rest.filter(e=> e.type==='death' && !e.revives && e.uid!=null && boardCardEl(e.uid)); // not one a revive follows (2026-10-19)
       if(lateDeaths.length){
-        lateDeaths.forEach(e=>{ try{ renderVfxForEvent(e); }catch(_){} });
+        lateDeaths.forEach(e=>{ fightSafe(()=> loot1Spawn(m, e.uid, boardCardEl(e.uid), true), 'loot1Spawn'); try{ renderVfxForEvent(e); }catch(_){} }); // + LOOT1: their drops' spots
         await sleep(Math.round(650 / Math.max(1, m.speedMult||1)));
-        lateDeaths.forEach(e=> removeUidFromReplayRow(e.side, e.uid));
+        lateDeaths.forEach(e=>{ fightSafe(()=> loot1Spawn(m, e.uid, boardCardEl(e.uid)), 'loot1Spawn'); removeUidFromReplayRow(e.side, e.uid); }); // + LOOT1: their drops
       }
       break;
     }
@@ -51533,6 +51558,7 @@ async function resolveRoundCore(opts){
       if(dyingEl){
         const r = dyingEl.getBoundingClientRect();
         lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2};
+        fightSafe(()=> loot1Spawn(m, ev.uid, dyingEl), 'loot1Spawn'); // 2026-12-24 (package LOOT1): its drop pops out where it fell
       }
       removeUidFromReplayRow(ev.side, ev.uid);
       if(m.replayReserve) raidReplayReserveDrop(m, ev.side, ev.uid); // a middle- or back-row unit leaves its slot alone (2026-10-19, RV2)
@@ -52226,6 +52252,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
+  if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost; a Quit during it ends here
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1
   renderMatchUI();
@@ -55287,6 +55314,7 @@ function rewardsPanelHTML(m){
   for(let i = cur.length - 1; i >= 0; i--) if(!(+cur[i][1] > 0) && !(cur[i][0] === 'dust' && bgDust)) cur.splice(i, 1); // 2026-11-16 (package UX4): no pill for a reward of 0 (the Base-growth dust pill starts at +0 on purpose)
   // 2026-10-17: everything else that was its own block (Kibble, Spare castle, Dungeon key, Found) is a chip in the Rewards block.
   const acts = [];
+  if(m.loot1 && m.loot1.paid && m.loot1.gold > 0) acts.push(`<span class="rw-act rw-loot1" role="img" aria-label="${escapeAttr(TX('results.loot1-tip') + ': ' + _t(CURRENCY_META.gold.label) + ' +' + m.loot1.gold)}" data-tip="${escapeAttr(TX('results.loot1-tip'))}"><span aria-hidden="true">🧲 ${CURRENCY_META.gold.glyph} +${m.loot1.gold}</span></span>`); // 2026-12-24 (package LOOT1): the drops the magnet gathered
   if(m.conquestKibbleEarned) acts.push(`<span class="rw-act rw-kibble" data-tip="${escapeAttr(TX('results.res3-kibble-tip')) /* 2026-10-26 (package RES3, owner #8: "Kibble: 'For nuturing cards in the nest'") */}">${TX('results.kibble-2', {conquestKibbleEarned: m.conquestKibbleEarned})}</span>`);
   // 2026-10-17: a field-kit item found on the road. 2026-10-23 (package UI4, owner 01:57 #8: "Don't explain so much in SS#2. Just say what
   // the healing draught is."): its tip is the item's own line (ITEM_DEFS desc), no rule about where items come from (that rule changed, EB).
@@ -55657,15 +55685,26 @@ function lockShards(lock){
 // 2026-12-02 (package CHEST1): dungeon rewards (a daily dungeon floor won, the group dungeon's run) and the cosmetic pack open from a chest first
 // (FX.V.chestOpen). Effects None: no chest; reduced motion: a quick fade.
 function chest1Tier(rarity){ const t = RARITY_TIER_BANDS.indexOf(rarity || 'common'); return t >= 11 ? 3 : t >= 7 ? 2 : t >= 4 ? 1 : 0; }
-function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), label: label || ''}; }
+// 2026-12-24 (package CHEST4): rank = the rarity's step on the road's ladder (ROAD_RARITY_STEPS, Common 0 .. Daemonic 13), which the slot show climbs
+function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: roadRarityStep(rarity), label: label || ''}; }
+// 2026-12-24 (package CHEST4, owner 16:03: "we havent stabilised on how we want to show materia like iron shards, dragon scale, phoenix feathers"): the one place a
+// chest item's face is drawn (the reward screens' looks: a currency's glyph, a card's or a Materia's art, an egg's icon; the count is the slot's badge).
+// DESIGN4's pick for Materia replaces this function only.
+function chest4Face(kind, id){
+  if(kind === 'currency') return (CURRENCY_META[id] || {}).glyph || '';
+  if(kind === 'egg') return escapeHtml((EGG_KINDS[id] || {}).icon || '🥚');
+  const d = getCardDefs()[id]; if(!d) return '';
+  return d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || (kind === 'materia' ? '💠' : '🃏'))}" onerror="this.replaceWith(this.dataset.ico)">` : escapeHtml(d.icon || (kind === 'materia' ? '💠' : '🃏'));
+}
 const CHEST1_CUR_RARITY = {gold: 'common', dust: 'uncommon', gems: 'rare', blossoms: 'uncommon', metal: 'uncommon', food: 'common'};
-// r: {gold, dust, gems, blossoms, metal, food, cards: [ids], egg: kind}
+// r: {gold, dust, gems, blossoms, metal, food, cards: [ids], materia: {id: n}, egg: kind}
 function chest1Items(r){
   r = r || {}; const out = [], defs = getCardDefs();
   Object.keys(CHEST1_CUR_RARITY).forEach(k=>{ const n = Math.round(+r[k] || 0); if(n <= 0) return; const meta = CURRENCY_META[k] || {};
-    out.push(chest1Item(meta.glyph || '', CHEST1_CUR_RARITY[k], n, (k === 'blossoms' ? TX('ui.econ1-blossoms') : _t(meta.label || k)) + ' +' + n)); });
-  (r.cards || []).forEach(id=>{ const d = defs[id]; if(d) out.push(chest1Item(d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || '🃏')}" onerror="this.replaceWith(this.dataset.ico)">` : escapeHtml(d.icon || '🃏'), d.rarity, 0, d.name)); });
-  if(r.egg){ const ek = EGG_KINDS[r.egg] || {}; out.push(chest1Item(escapeHtml(ek.icon || '🥚'), 'epic', 0, TX('ui.rw4-got-egg'))); }
+    out.push(chest1Item(chest4Face('currency', k), CHEST1_CUR_RARITY[k], n, (k === 'blossoms' ? TX('ui.econ1-blossoms') : _t(meta.label || k)) + ' +' + n)); });
+  (r.cards || []).forEach(id=>{ const d = defs[id]; if(d) out.push(chest1Item(chest4Face('card', id), d.rarity, 0, d.name)); });
+  Object.entries(r.materia || {}).forEach(([id, n])=>{ const d = defs[id]; n = Math.round(+n || 0); if(d && n > 0) out.push(chest1Item(chest4Face('materia', id), d.rarity, n, d.name + ' +' + n)); }); // 2026-12-24 (CHEST4): a Materia won shows in the chest too, with its count
+  if(r.egg) out.push(chest1Item(chest4Face('egg', r.egg), 'epic', 0, TX('ui.rw4-got-egg')));
   return out;
 }
 function chest1Play(items){
@@ -55675,7 +55714,8 @@ function chest1Play(items){
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen; // 2026-12-19 (package CHEST3): dungeon loot opens a chest of its kind, then its grid of slots that roll and flip by rarity (CHEST2)
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
-  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; }); // 2026-12-24 (package CHEST4): the rarity names the slots climb through
+  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
@@ -55684,9 +55724,54 @@ function chest1ForMatch(m){ if(!(m && m.mode === 'conquest')) return false; if(m
   const n = chest1NodeOf(m); // 2026-12-09 (package CHEST2): a node that lists a chest (node.chest) opens one on a win; else the normal end screen
   return !!(n && n.chest && !m.dungeonOutcome && !m.adminTest && chest1ItemsOfMatch(m).length >= 2); }
 function chest1ItemsOfMatch(m){ const r = m.conquestRewardEarned || {}, n = chest1NodeOf(m);
-  const out = chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); out.slots = true;
+  const out = chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], materia: m.conquestMateriaEarned, egg: m.conquestEggDrop}); out.slots = true;
   out.moment = !!(n && (/boss$/.test(n.kind || '') || n.kind === 'dungeon')); return out; } // 2026-12-19 (package CHEST3): a boss (a dungeon's 10th-floor mini-boss too) or a dungeon's last door: one chest size up
 // CHEST1:END
+// LOOT1:BEGIN (tests/chest4-2026-12-24.js evaluates this block)
+// 2026-12-24 (package LOOT1, owner 12-24 15:49: "killing enemies have a 30% chance of dropping a tiny pittance of loot too - some currency e.g. and very low chance
+// of materia (much lower than the normal way of retrieving them)"; decision LOOT1-1): in a map fight (Conquest: the road, side maps, dungeons, a new Spire floor;
+// not the tutorial, an Admin test, a cleared Spire floor, co-op, raids, PvP or the Expedition) each enemy unit that falls for good drops loot 30% of the time: 1 or
+// 2 Maple Leaves, and 1 drop in 200 also an Iron Shard; 6 drops a fight at most. It pops out where the unit fell and lies there (riding the camera); at the fight's
+// end, won or lost, the loot magnet pulls it into the wallet (rewardRush) and the results list it. Paid in the browser (well inside the currency guard's per-write
+// cap), never through the server-paid fight reward. Effects None: no pickups, still paid. A fight left early (forfeit, quit) leaves its drops behind.
+const LOOT1 = {chance: 0.3, max: 6, shard: 0.005, shardId: 'iron-shard'};
+const LOOT1_EL = new WeakMap(); // a drop -> its pickup on the board (kept off the match object)
+function loot1Eligible(m){ if(!m || m.mode !== 'conquest' || !m.conquestNode || m.adminTest || m.towerReplay || m.rewardDuplicate || m.coop || m.raidFull) return false; const n = chest1NodeOf(m); return !(n && n.kind === 'tutorial'); }
+// a round's deaths (resolveRound): each enemy unit that fell for good rolls its drop
+function loot1Roll(m, events, rnd){
+  if(!loot1Eligible(m) || !Array.isArray(events)) return; rnd = rnd || Math.random; const L = m.loot1 || (m.loot1 = {drops: [], gold: 0, shards: 0, paid: false});
+  events.forEach(ev=>{ if(L.paid || L.drops.length >= LOOT1.max || !ev || ev.type !== 'death' || ev.side !== 'B' || ev.revives || ev.uid == null || rnd() >= LOOT1.chance) return;
+    const d = {uid: String(ev.uid), gold: rnd() < .5 ? 1 : 2, shard: rnd() < LOOT1.shard}; L.drops.push(d); L.gold += d.gold; if(d.shard) L.shards++; });
+}
+// the drop pops out where its unit fell: the replay marks the spot before the death plays (mark: the card still in its slot, the pickup placed but hidden), then
+// shows it as the card leaves the board
+function loot1Spawn(m, uid, cardEl, mark){
+  const L = m && m.loot1, d = L && !L.paid && L.drops.find(x=> x.uid === String(uid) && !x.shown); if(!d || fxLevel() === 'none') return;
+  let h = LOOT1_EL.get(d);
+  if(!h){ if(!cardEl) return; const cam = cardEl.closest && cardEl.closest('#battlefieldInner'), r = cardEl.getBoundingClientRect(); if(!cam || !r.width) return;
+    const k = L.drops.indexOf(d), sz = 30; h = document.createElement('div'); h.className = 'loot1-drop'; h.setAttribute('aria-hidden', 'true');
+    h.innerHTML = `<i class="loot1-ico">${CURRENCY_META.gold.glyph}</i>${d.shard ? `<i class="loot1-ico loot1-shard">${chest4Face('materia', LOOT1.shardId)}</i>` : ''}`;
+    if(!fx9CamHost(cam, h, {left: r.left + r.width/2 + (k % 3 - 1)*10 - sz/2, top: r.top + r.height*.55 + (k % 2)*6 - sz/2, width: sz, height: sz})) return;
+    LOOT1_EL.set(d, h); } // fx9CamHost: it rides the camera and survives the screen's redraws (renderMatchUI keeps #battlefieldInner > .fx9-cam)
+  if(mark){ h.style.visibility = 'hidden'; return; }
+  d.shown = true; h.style.visibility = '';
+  if(!reducedMotion()) try{ h.firstElementChild.animate([{translate: '0px 0px', scale: '.3', opacity: 0}, {translate: '0px -26px', scale: '1.15', opacity: 1, offset: .45}, {translate: '0px 0px', scale: '1', opacity: 1, offset: .75},
+    {translate: '0px -6px', scale: '1', opacity: 1, offset: .87}, {translate: '0px 0px', scale: '1', opacity: 1}], {duration: 560, easing: 'ease-out', fill: 'backwards'}); }catch(e){}
+  try{ SoundKit.at(cardEl && cardEl.isConnected ? cardEl : h, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
+}
+// the fight's end, won or lost: the drops are paid, then the magnet pulls them into the wallet; the results list them (rewardsPanelHTML). True when anything was paid
+function loot1Gather(m){
+  const L = m && m.loot1; if(!L || L.paid || !L.drops.length || m.rewardDuplicate) return Promise.resolve(false);
+  L.paid = true;
+  if(L.gold > 0) grantCurrency('gold', L.gold);
+  if(L.shards > 0){ for(let i = 0; i < L.shards; i++) unlockCardForPlayer(LOOT1.shardId, 'materia');
+    m.conquestMateriaEarned = Object.assign({}, m.conquestMateriaEarned || {}, {[LOOT1.shardId]: ((m.conquestMateriaEarned || {})[LOOT1.shardId] || 0) + L.shards}); } // a card tile in Cards won, as a Materia the fight dropped
+  const pts = [];
+  L.drops.forEach(d=>{ const h = LOOT1_EL.get(d); if(!h) return; if(h.isConnected){ const r = h.getBoundingClientRect(); if(r.width) pts.push({x: r.left + r.width/2, y: r.top + r.height/2}); } h.remove(); LOOT1_EL.delete(d); });
+  if(fxLevel() === 'none' || !pts.length || !(L.gold > 0)) return Promise.resolve(true);
+  return Promise.resolve(rewardRush({left: pts[0].x, top: pts[0].y, width: 0, height: 0}, {gold: L.gold}, {litter: pts})).then(()=> true, ()=> true);
+}
+// LOOT1:END
 // 2026-10-15: names for the statusEnd log line (the engine logs a status running out).
 // Exposed (2026-10-15) (2026-10-15, user: "I like expose. It should give a debuff 'exposed'. This unit takes +1 damage and attacks on this unit don't miss.")
 function creativityTip(n){ return TX('ui.creativity-tip', {n}); }

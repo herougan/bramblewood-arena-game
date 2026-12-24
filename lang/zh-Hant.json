@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "伏低：在它出擊之前，什麼都找不到也打不中它",
  "Under {n} Health at round's end: sinks": "回合結束時生命低於 {n}：下沉",
  "Undo": "復原",
- "Unique": "專屬",
+ "Unique": "獨特",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "獨特及更稀有的卡牌每張副本都有一個寶石鑲孔。鑲入一顆魔晶寶石可獲得持久加成。鑲入要花費，取出也要花費（寶石會退回）。在工作台用魔塵製作寶石。",
  "Unit Health": "單位生命",
  "Units defeated": "擊敗單位",
@@ -6697,5 +6697,6 @@
  "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; a hit that deals damage Freezes until the round ends. If that Froze the main target, it gets Permafrost: Frozen through the next round too, unless fire or a Cleanse ends it; then none for 2 rounds. Taunt and Guardian don't pull the side hits.": "可進行期間每隔一回合，以速度2，寒冰擊中正對（或最近）的敵人及其兩側單位，各造成{n}點冰冷傷害；造成傷害的命中會冰凍直到回合結束。若因此冰凍了主目標，它獲得永凍：下一回合也保持冰凍，除非被火焰或淨化終止；之後2回合內不會再獲得。嘲諷和守護者不吸引兩側的傷害。",
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "可進行期間，每個維持階段：對正對的敵人造成{n}點冰冷傷害；造成傷害則冰凍。",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "可進行期間每個維持階段，對正對（或最近）的敵人造成{n}點冰冷傷害。造成傷害則使其冰凍到本回合結束（被護甲擋下：1/2機率；已冰凍的單位除外）。彈以速度2在其他揮擊前發出；所有彈類技能算作一個技能。",
- "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "可進行期間每個維持階段，向正對（或最近）的敵人射箭，造成{n}點冰冷傷害。造成傷害則使其冰凍到本回合結束（被護甲擋下：1/2機率；已冰凍的單位除外）。箭以速度0在揮擊之後發出；所有箭類技能算作一個技能。"
+ "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "可進行期間每個維持階段，向正對（或最近）的敵人射箭，造成{n}點冰冷傷害。造成傷害則使其冰凍到本回合結束（被護甲擋下：1/2機率；已冰凍的單位除外）。箭以速度0在揮擊之後發出；所有箭類技能算作一個技能。",
+ "Dropped by enemies you defeated": "被你擊敗的敵人掉落的"
 }

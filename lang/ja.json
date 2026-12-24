@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "伏せ：攻撃するまで、何もそれを見つけることも当てることもできない",
  "Under {n} Health at round's end: sinks": "ラウンド終了時に体力が{n}未満：沈む",
  "Undo": "元に戻す",
- "Unique": "固有",
+ "Unique": "ユニーク",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "ユニーク以上のカードは、1枚ごとに宝石ソケットを1つ持ちます。マテリアの宝石をはめると、ずっと続くボーナスが付きます。はめるのにも外すのにもコストがかかります（宝石は戻ります）。宝石は作業台で魔法の粉から作れます。",
  "Unit Health": "ユニットの体力",
  "Units defeated": "撃破ユニット数",
@@ -6697,5 +6697,6 @@
  "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; a hit that deals damage Freezes until the round ends. If that Froze the main target, it gets Permafrost: Frozen through the next round too, unless fire or a Cleanse ends it; then none for 2 rounds. Taunt and Guardian don't pull the side hits.": "準備OKの2ラウンドに1回、スピード2で、氷が正面（または最寄り）の敵とその両隣に冷気ダメージ{n}ずつ。ダメージを与えた攻撃はラウンド終了まで凍結させる。これで主な対象が凍結したら永久凍土になり、炎か浄化で終わらない限り次のラウンドも凍結。その後2ラウンドは新たにならない。両隣への攻撃は挑発や守護者に引き寄せられない。",
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "準備OKの間、毎アップキープ：正面の敵に冷気ダメージ{n}。ダメージが通れば凍結。",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "準備OKの間、毎アップキープに正面（または最寄り）の敵へ冷気ダメージ{n}。ダメージが通ればそのラウンドの終わりまで凍結（アーマーに止められたら2分の1、凍結中の相手は除く）。弾はスピード2でほかの攻撃より先。弾のスキルはすべてで1スキル扱い。",
- "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "準備OKの間、毎アップキープに正面（または最寄り）の敵を射って冷気ダメージ{n}。ダメージが通ればそのラウンドの終わりまで凍結（アーマーに止められたら2分の1、凍結中の相手は除く）。矢はスピード0で攻撃の後。矢のスキルはすべてで1スキル扱い。"
+ "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "準備OKの間、毎アップキープに正面（または最寄り）の敵を射って冷気ダメージ{n}。ダメージが通ればそのラウンドの終わりまで凍結（アーマーに止められたら2分の1、凍結中の相手は除く）。矢はスピード0で攻撃の後。矢のスキルはすべてで1スキル扱い。",
+ "Dropped by enemies you defeated": "倒した敵が落としたもの"
 }

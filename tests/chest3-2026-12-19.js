@@ -4,7 +4,7 @@
 //   1. files: CHEST_KINDS (four grids), chestSlots as chestOpen's slot mode, the template block, the four names in TX and 12 packs, the Lab entry,
 //      inventory row, catalogue, CHANGELOG, run-all.sh
 //   2. the built page at 390 px: each kind's grid size and look; the pick (smallest grid that holds the loot, one size up for a moment); the chest
-//      opens before any slot shows, the slots fly out of its mouth face-down, then flip; every dungeon reward path opens a chest (a real daily
+//      opens before any slot shows (CHEST4, 2026-12-24: into its own grid; the slots pop in there face-down, then show); every dungeon reward path opens a chest (a real daily
 //      dungeon floor, a mini-boss floor, a chest node, the group dungeon); reduced motion fades; Effects None skips; Esc / tap skip then close;
 //      Collect closes and nothing sticks after a reload; bounded DOM; at 390 x 844, 1366 x 768 and 844 x 390 the grid, chest and Collect fit
 'use strict';
@@ -58,13 +58,13 @@ const GONE = `(()=> ({open: !!document.querySelector('.fxv-chest'), inert: [...d
         FX.V.chestSlots(__loot(nn), {kind: k, level: 'high', dwell: 0, labels: __lab}); const r = document.querySelector('.fxv-chest'), st = FX.V.chestState();
         const cells = [...r.querySelectorAll('.c3-cell')], g = r.querySelector('.c3-grid');
         out[k] = {kind: r.dataset.kind, rows: st.plan.rows, cols: st.plan.cols, cells: cells.length, cols2: getComputedStyle(g).gridTemplateColumns.split(' ').length,
-          full: cells.filter(c=> c.querySelector('.c2-slot')).length, empty: cells.filter(c=> c.classList.contains('is-empty') && !c.children.length).length,
+          full: cells.filter(c=> c.querySelector('.c4-slot')).length, empty: cells.filter(c=> c.classList.contains('is-empty') && !c.children.length).length,
           firstFull: cells.findIndex(c=> c.classList.contains('is-empty')), body: r.querySelector('.fxv-chest-body').style.boxShadow, label: r.getAttribute('aria-label'),
           name: (r.querySelector('.c3-name') || {}).textContent, px: parseFloat(r.style.getPropertyValue('--px')), nodes: r.querySelectorAll('*').length, anims: st.anims.length}; });
       FX.V.chestStop(); return out; });
     const want = {wood: [1, 3, 2], iron: [2, 3, 5], gilded: [3, 4, 8], bramble: [4, 4, 11]};
     Object.entries(want).forEach(([k, [rw, cl, nn]])=>{ const x = kinds[k];
-      ok(x.kind === k && x.rows === rw && x.cols === cl && x.cells === rw*cl && x.cols2 === cl && x.full === nn && x.empty === rw*cl - nn && x.firstFull === nn, `${k}: a ${rw}x${cl} grid, ${nn} loot slots first, ${rw*cl - nn} dim sockets after (${JSON.stringify(x).slice(0, 220)})`);
+      ok(x.kind === k && x.rows === rw && x.cols === cl && x.cells === rw*cl && x.cols2 === cl && x.full === nn && x.empty === rw*cl - nn && x.firstFull === nn, `${k}: a ${rw}x${cl} grid, ${nn} loot slots first, ${rw*cl - nn} bare cells after (${JSON.stringify(x).slice(0, 220)})`);
       ok(x.label === x.name && x.label && x.label.length > 4, `${k}: the dialog is named for its chest (${x.label})`); });
     ok(new Set(Object.values(kinds).map(x=> x.body)).size === 4, 'each kind its own look (four different body sprites)');
     ok(kinds.wood.px < kinds.iron.px && kinds.iron.px <= kinds.gilded.px && kinds.gilded.px < kinds.bramble.px, `a bigger kind is a bigger chest (px ${['wood', 'iron', 'gilded', 'bramble'].map(k=> kinds[k].px)})`);
@@ -76,18 +76,18 @@ const GONE = `(()=> ({open: !!document.querySelector('.fxv-chest'), inert: [...d
     // c. the sequence (the timeline paused and stepped): the chest lands and bursts before any slot shows; the slots fly out of its mouth face-down into their cells; then they flip
     const seq = await pg.evaluate(()=>{ FX.V.chestSlots(__loot(5, 'epic'), {level: 'high', dwell: 0, labels: __lab}); const st = FX.V.chestState(), p = st.plan, r = document.querySelector('.fxv-chest');
       st.anims.forEach(a=> a.pause()); const go = t=> st.anims.forEach(a=>{ try{ a.currentTime = t; }catch(e){} });
-      const toks = [...r.querySelectorAll('.c2-slot')], grid = r.querySelector('.c3-grid'), box = r.querySelector('.fxv-chest-box').getBoundingClientRect(), px = parseFloat(r.style.getPropertyValue('--px'));
+      const toks = [...r.querySelectorAll('.c4-slot')], frame = r.querySelector('.c4-box'), grid = r.querySelector('.c3-grid');
       const op = e=> +getComputedStyle(e).opacity, mid = e=>{ const q = e.getBoundingClientRect(); return {x: q.left + q.width/2, y: q.top + q.height/2}; };
-      go(p.burst - 60); const before = {grid: op(grid), toks: Math.max(...toks.map(op)), lid: op(r.querySelector('.fxv-chest-lid')), name: op(r.querySelector('.c3-name'))};
-      go(p.burst + 230); const m0 = mid(toks[0]), mouth = {x: box.left + 12*px, y: box.top + 7*px};
-      const inCell = t=>{ const a = mid(t), c = mid(t.parentElement); return Math.abs(a.x - c.x) < 1.5 && Math.abs(a.y - c.y) < 1.5; }; // centres: a flip's pop scales about the centre
-      go(p.flips[0] - 1); const down = toks.every(t=> op(t.querySelector('.c2-back')) === 1 && op(t.querySelector('.c2-front')) === 0) && inCell(toks[0]) && op(toks[0]) === 1, gridIn = op(grid);
-      const after = p.flips.every((f, i)=> f >= p.ins[i] + 110); go(Math.max(...p.ins) + 170); const cellOk = toks.every(t=> inCell(t) && op(t) === 1);
-      go(p.total); const up = toks.every(t=> op(t.querySelector('.c2-front')) === 1 && inCell(t)); const out = {p: {wobbles: p.wobbles, burst: p.burst, first: p.flips[0], settle: p.settle, kind: p.kind}, before, near: Math.hypot(m0.x - mouth.x, m0.y - mouth.y) / px, down, after, cellOk, gridIn, up};
+      go(p.burst - 60); const before = {grid: op(frame), toks: Math.max(...toks.map(op)), lid: op(r.querySelector('.fxv-chest-lid')), name: op(r.querySelector('.c3-name'))};
+      const inCell = t=>{ const a = mid(t), c = mid(t.parentElement); return Math.abs(a.x - c.x) < 1.5 && Math.abs(a.y - c.y) < 1.5; }; // centres: a pop scales about the centre
+      go(p.ins[0] + 60); const popIn = op(toks[0]) === 1 && toks.slice(1).every(t=> op(t) === 0), inside = (()=>{ const f = frame.getBoundingClientRect(), a = mid(toks[0]); return a.x > f.left && a.x < f.right && a.y > f.top && a.y < f.bottom; })();
+      const first = Math.min(...p.flips); go(first - 1); const down = toks.every(t=> op(t.querySelector('.c2-back')) === 1 && op(t.querySelector('.c2-front')) === 0) && inCell(toks[0]) && op(toks[0]) === 1, gridIn = op(frame) * op(grid);
+      const after = p.flips.every((f, i)=> f >= p.ins[i] + 110); go(Math.max(...p.ins) + 250); const cellOk = toks.every(t=> inCell(t) && op(t) === 1);
+      go(p.total); const up = toks.every(t=> op(t.querySelector('.c2-front')) === 1 && inCell(t)); const out = {p: {wobbles: p.wobbles, burst: p.burst, first, settle: p.settle, kind: p.kind}, before, popIn, inside, down, after, cellOk, gridIn, up};
       FX.V.chestStop(); return out; });
-    ok(seq.p.kind === 'iron' && seq.p.wobbles === 1 && seq.before.grid === 0 && seq.before.toks === 0 && seq.before.lid === 1 && seq.before.name === 1, `before the burst: the Iron-Bound chest wobbled, lid shut, its name up, no grid or slot yet (${JSON.stringify(seq.before)})`);
-    ok(seq.near < 6, `the first slot comes out of the chest's mouth (${seq.near.toFixed(1)} px units away just after it starts)`);
-    ok(seq.down && seq.after && seq.cellOk && seq.gridIn === 1 && seq.up && seq.p.first > seq.p.burst, `then the slots land in their cells face-down, each flips only after it is in, then all are up (${JSON.stringify(seq)})`);
+    ok(seq.p.kind === 'iron' && seq.p.wobbles === 1 && seq.before.grid === 0 && seq.before.toks === 0 && seq.before.lid === 1, `before the burst: the Iron-Bound chest wobbled, lid shut, no open chest (its name is on its lid) or slot yet (${JSON.stringify(seq.before)})`);
+    ok(seq.popIn && seq.inside, 'then the slots pop in one by one inside the open chest (CHEST4)');
+    ok(seq.down && seq.after && seq.cellOk && seq.gridIn === 1 && seq.up && seq.p.first > seq.p.burst, `the slots sit in their cells face-down, each shows only after it is in, then all are up (${JSON.stringify(seq)})`);
     // d. Esc / tap: skip to all revealed, then close; Collect closes; nothing left
     for(const how of ['Escape', 'tap', 'collect']){
       await pg.evaluate(()=>{ window.__res = null; chest1Play(__loot(4)).then(v=> window.__res = v); }); await pg.waitForTimeout(300);
@@ -130,20 +130,20 @@ const GONE = `(()=> ({open: !!document.querySelector('.fxv-chest'), inert: [...d
     const rg = await open(null, true);
     const red = await rg.evaluate(async()=>{ chest1Play(__loot(8, 'legendary')); await new Promise(r=> setTimeout(r, 60)); const st = FX.V.chestState(), r = document.querySelector('.fxv-chest'), props = new Set();
       st.anims.forEach(a=> a.effect.getKeyframes().forEach(k=> Object.keys(k).forEach(p=>{ if(!['offset', 'easing', 'composite', 'computedOffset'].includes(p)) props.add(p); })));
-      const o = {level: st.plan.level, kind: st.plan.kind, props: [...props].join(','), lid: +getComputedStyle(r.querySelector('.fxv-chest-lidopen')).opacity, grid: +getComputedStyle(r.querySelector('.c3-grid')).opacity, bits: r.querySelectorAll('.fxv-chest-bit').length, settle: st.plan.settle};
+      const o = {level: st.plan.level, kind: st.plan.kind, props: [...props].sort().join(','), lid: +getComputedStyle(r.querySelector('.c4-box')).opacity, grid: +getComputedStyle(r.querySelector('.c3-grid')).opacity, bits: r.querySelectorAll('.fxv-chest-bit').length, settle: st.plan.settle};
       await new Promise(x=> setTimeout(x, o.settle + 200)); o.up = [...r.querySelectorAll('.c2-front')].every(e=> +getComputedStyle(e).opacity === 1); o.flicker = [...r.querySelectorAll('.c2-reel')].some(e=> e.textContent); FX.V.chestStop(); return o; });
-    ok(red.level === 'reduced' && red.kind === 'bramble' && red.props === 'opacity' && red.lid === 1 && red.grid === 1 && red.bits === 0 && red.settle <= 1400 && red.up && !red.flicker, `reduced motion: open from the start, the grid there, only opacity fades, no sparks or flicker (${JSON.stringify(red)})`);
+    ok(red.level === 'reduced' && red.kind === 'bramble' && red.props === 'color,opacity' && red.lid === 1 && red.grid === 1 && red.bits === 0 && red.settle <= 1400 && red.up && !red.flicker, `reduced motion: open from the start, the grid there, only opacity fades and colour steps (CHEST4), no sparks or flicker (${JSON.stringify(red)})`);
     await rg.close();
     // i. the layout: every kind's grid, chest and Collect inside the screen, at 390 x 844, 1366 x 768 and a landscape phone (844 x 390: side by side)
     for(const vp of [{width: 390, height: 844}, {width: 1366, height: 768}, {width: 844, height: 390}]){
       const lp = await open(vp);
       const fit = await lp.evaluate(()=> ['wood', 'iron', 'gilded', 'bramble'].map(k=>{ FX.V.chestSlots(__loot({wood: 3, iron: 6, gilded: 12, bramble: 16}[k]), {kind: k, level: 'high', dwell: 0, labels: __lab});
         const st = FX.V.chestState(); st.anims.forEach(a=> a.finish()); const r = document.querySelector('.fxv-chest'), q = s=> r.querySelector(s).getBoundingClientRect();
-        const g = q('.c3-grid'), bx = q('.fxv-chest-box'), go = q('.fxv-chest-go'), nm = q('.c3-name'); const ts = parseFloat(r.style.getPropertyValue('--ts'));
-        const side = r.classList.contains('c3-side'), o = {k, ts, side, top: Math.round(Math.min(g.top, bx.top)), bottom: Math.round(Math.max(go.bottom, g.bottom)), right: Math.round(g.right), left: Math.round(Math.min(g.left, bx.left)),
-          apart: (side ? g.left >= bx.right - 1 : g.bottom <= bx.top + 1) && bx.bottom <= nm.top + 1 && nm.bottom <= go.top + 1};
+        const g = q('.c3-grid'), bx = q('.c4-box'), lid = q('.c4-lid'), go = q('.fxv-chest-go'), nm = q('.c3-name'); const ts = parseFloat(r.style.getPropertyValue('--ts'));
+        const o = {k, ts, top: Math.round(Math.min(lid.top, bx.top)), bottom: Math.round(Math.max(go.bottom, bx.bottom)), right: Math.round(bx.right), left: Math.round(bx.left), // CHEST4: the grid inside the open chest, its name on the lid, Collect below
+          apart: g.left >= bx.left && g.right <= bx.right && g.top >= bx.top && g.bottom <= bx.bottom && nm.top >= lid.top - 1 && nm.bottom <= lid.bottom + 1 && bx.bottom <= go.top + 1};
         FX.V.chestStop(); return o; }));
-      ok(fit.every(f=> f.top >= 0 && f.bottom <= vp.height && f.left >= 0 && f.right <= vp.width && f.apart && f.ts >= (f.side ? 24 : 36) && f.side === (vp.height < 560)), `${vp.width} x ${vp.height}: grid, chest, name and Collect fit and do not overlap (${JSON.stringify(fit)})`);
+      ok(fit.every(f=> f.top >= 0 && f.bottom <= vp.height && f.left >= 0 && f.right <= vp.width && f.apart && f.ts >= (vp.height < 560 ? 26 : 36)), `${vp.width} x ${vp.height}: the open chest (its grid inside, its name on the lid) and Collect fit and do not overlap (${JSON.stringify(fit)})`);
       await lp.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   }catch(e){ ok(false, 'threw ' + (e.stack || e)); }

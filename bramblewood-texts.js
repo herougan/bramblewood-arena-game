@@ -5466,6 +5466,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skweak-changeling": "True Sight sees through its disguise.",
   "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again.",
   "ui.codex3-weak": "Weaknesses",
+  "results.loot1-tip": "Dropped by enemies you defeated",
   "ui.skn-frostbite": "Frost-Bite",
   "ui.sk-frostbite": "While the field is cold, its swings deal ice damage and Freeze what they hit.",
   "ui.sk-frostbite-codex": "Cold: Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, and Winter. Elsewhere its swings stay physical.",
