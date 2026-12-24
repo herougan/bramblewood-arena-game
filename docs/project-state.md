@@ -290,6 +290,8 @@ Canonical: `canonical/map-pools.json` (card pools), the maps in `arena_app.js`, 
 
 - **Heavy and cross winds:** a Heavy Headwind does nothing (BIOME3, 2026-12-06; was -2 Attack with the Flyers' active skills twice); a Heavy Tailwind is Quick + one Fast Forward; a Crosswind gives every Flyer on both sides +0/2 for the round (Heavy +0/5), no back or face. Only from Map 30 (a strong gust 1 in 4 heavy, 15% across); no windy map is that far yet. The calm wind pill shows still air. **Built (ENG20, 2026-11-02).** [owner 2026-11-02 22:44; owner 22:49; ENG20-4]
 
+- **New skills thin out after Map 40 (owner 2026-12-24 16:03: "From 40+ skills start dropping to <1 on avg per map. And after >60, it would be like 3-5 skills per 20."):** Maps 41-60 premiere under 1 new skill a map on average; after Map 60, about 3-5 new skills per 20 maps. [PREMDENSITY-1]
+
 ## 6. CPU
 
 Source: `bramblewood-engine.js` (the AI) and `bramblewood-autobattle.js`.
