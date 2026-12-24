@@ -16,7 +16,7 @@ Read on branch `skspace1` (batch head 19b40cee8). MAPSK3 may move some premieres
 ## 0. In one look
 
 - **189 named skills sit on obtainable cards.**
-  - 142 are road families: 127 by Map 40 and 15 on Maps 41-49.
+  - 142 are road families: 127 by Map 40 and 15 on Maps 41-49 (14 counted; Heat rides free as a light flag).
   - 47 are off the road lists (Specials, side maps, riders).
   - About 180 more keys are built but sit on no card (some are kinds or old aliases).
 - **Dense regions:**
