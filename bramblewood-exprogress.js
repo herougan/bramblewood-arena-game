@@ -45,7 +45,7 @@ function recordOf(run, defs, opts){
     army: ids.reduce((a, id)=> a + num(army[id]), 0), commons: defs && ids.length && ids.every(id=> defs[id] && Bud().rankOf(defs[id].rarity) <= 1) ? 1 : 0, // Commons (and Starters) only
     streak: best, opening, score: num(opts.score)};
 }
-// A run's XP: finishing, each match win, each boss goal, each mission, the clear; Fresh Tracks (the day's first finished run) multiplies it.
+// A run's XP: finishing, each match win, each boss goal, each mission, the clear; Fresh Tracks (the day's first run) multiplies it.
 function runXp(rec){ const X = D.xp, parts = {finish: rec.finished ? X.finish : 0, wins: num(rec.wins) * X.win, goals: num(rec.goals) * X.goal, missions: num(rec.missions) * X.mission, clear: rec.cleared ? X.clear : 0};
   const base = Object.keys(parts).reduce((a, k)=> a + parts[k], 0), mult = rec.fresh ? X.freshMult : 1; return {parts, base, mult, total: base * mult}; }
 
@@ -68,6 +68,12 @@ function leaderRoster(p){ return D.leaders.map(l=> ({id: l.id, unlocked: meets(l
 // The cards still locked (a run keeps this list so its offers and its replay match); a pool without them.
 function lockedCards(p){ const open = bundlesOpen(p); return D.bundles.filter(b=> !open.includes(b.id)).reduce((a, b)=> a.concat(b.cards), []).sort(); }
 function filterPool(ids, locked){ const L = new Set(Array.isArray(locked) ? locked : []); return (ids || []).filter(id=> !L.has(id)); }
+// The model's input (EXPASYNC3: newRun(..., {unlocked: {leaders, cards}}), allow-lists; a kind left out = all of it): the open leaders, and the Expedition's
+// pool (pool: every card its acts deal, BramblewoodRogue.cardPool without a run) less the locked cards. Nothing locked leaves the kind out.
+function unlockedFor(p, pool){ const out = {}, open = leadersOpen(p), locked = lockedCards(p);
+  if(open.length < D.leaders.length) out.leaders = open.slice().sort();
+  if(locked.length) out.cards = uniq(filterPool(pool, locked)).sort();
+  return out; }
 function bundlesView(p){ return D.bundles.map(b=> ({id: b.id, unlocked: meets(b.task, p), cards: b.cards.slice(), task: b.task, have: have(b.task, p), need: b.task.at})); }
 function achievementsView(p, ctx){ return D.achievements.map(a=>{ const r = a.rule, counted = !!(r.n || r.ledger);
   return {id: a.id, icon: a.icon, name: a.name, desc: a.desc, tier: a.tier, item: a.item || null, done: own(p.ach, a.id), have: counted ? Math.min(r.at, have(r, p, ctx)) : own(p.ach, a.id) ? 1 : 0, need: counted ? r.at : 1}; }); }
@@ -119,12 +125,13 @@ function normProgress(o){
 }
 function parse(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} return normProgress(o); }
 // A finished run, counted once (its id): counters, Fresh Tracks, XP, the tree, achievements, the Level, unlocks, the history.
-// ctx: {day: the finishing day (dungeonDayIndex; default the record's), mastery: {leader: rarity} (BramblewoodRogue.mastery), ledger: {relics, boons}}.
+// ctx: {day: the finishing day (dungeonDayIndex; default the record's), first: the model's firstPlayOfDay (finishRun's record; else the day decides),
+// mastery: {leader: rarity} (BramblewoodRogue.mastery), ledger: {relics, boons}}. Fresh Tracks: the day's first run ended, however it ended.
 // Returns what the end screen shows: {xp, run (its parts), fresh, levelFrom, levelTo, items, ach, leaders, bundles, nodes}, or null when already counted.
 function apply(p, rec, ctx){
   ctx = ctx || {}; rec = cleanRec(rec); if(!rec || p.done.includes(rec.id)) return null;
   const day = Number.isFinite(ctx.day) ? Math.floor(ctx.day) : rec.day, L0 = levelOf(p.xp).level, before = {leaders: leadersOpen(p), bundles: bundlesOpen(p)};
-  rec.fresh = rec.finished && day > p.freshDay ? 1 : 0; if(rec.fresh) p.freshDay = day;
+  rec.fresh = (typeof ctx.first === 'boolean' ? ctx.first : day > p.freshDay) ? 1 : 0; p.freshDay = Math.max(p.freshDay, day);
   const n = p.n, run = runXp(rec), out = {xp: run.total, run, fresh: !!rec.fresh, levelFrom: L0, items: [], ach: [], leaders: [], bundles: [], nodes: []};
   n.runs++; n.finished += rec.finished; n.left += rec.finished ? 0 : 1; n.wins += rec.wins; n.clears += rec.cleared; n.goals += rec.goals; n.missions += rec.missions; n.fresh += rec.fresh;
   n.bestWins = Math.max(n.bestWins, rec.wins);
@@ -138,6 +145,10 @@ function apply(p, rec, ctx){
   p.hist = [Object.assign({}, rec, {xp: out.xp})].concat(p.hist).slice(0, D.history.keep); p.done = [rec.id].concat(p.done).slice(0, DONE_KEEP);
   return out;
 }
+// XP from outside a run (the Expedition rank's once-only rewards, RANK1): the Level and its items.
+function addXp(p, xp){ const L0 = levelOf(p.xp).level, add = num(xp), items = []; p.xp += add; const L1 = levelOf(p.xp).level;
+  for(let L = L0 + 1; L <= L1; L++) if(LEVEL_ITEM[L]) items.push(LEVEL_ITEM[L]);
+  return {xp: add, levelFrom: L0, levelTo: L1, items}; }
 // Every item earned so far (for granting into the cosmetics save on any device): the Level's, the achievements', the trees'.
 function itemsEarned(p){ const L = levelOf(p.xp).level, out = [];
   for(let k = 2; k <= L; k++) if(LEVEL_ITEM[k]) out.push(LEVEL_ITEM[k]);
@@ -161,8 +172,8 @@ function mergeProgress(a, b){
   return JSON.stringify(z);
 }
 
-const api = {KEY, DATA: D, needOf, levelOf, recordOf, runXp, meets, leaderRoster, lockedCards, filterPool, bundlesView, achievementsView,
-  monthOf, tasksOf, treeView, newProgress, normProgress, parse, apply, itemsEarned, catchUp, mergeProgress, merge: {[KEY]: mergeProgress}};
+const api = {KEY, DATA: D, needOf, levelOf, recordOf, runXp, meets, leaderRoster, lockedCards, filterPool, unlockedFor, bundlesView, achievementsView,
+  monthOf, tasksOf, treeView, newProgress, normProgress, parse, apply, addXp, itemsEarned, catchUp, mergeProgress, merge: {[KEY]: mergeProgress}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodExProgress = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

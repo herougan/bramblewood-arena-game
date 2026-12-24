@@ -95,13 +95,14 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
   eq([P.levelOf(0).level, P.levelOf(199).level, P.levelOf(200).level, P.levelOf(449).level, P.levelOf(450).level], [1, 1, 2, 2, 3], 'levels from XP');
   eq(P.levelOf(total - 1).level, 99, 'one XP short of 100'); eq(P.levelOf(total).level, 100, 'Level 100'); eq(P.levelOf(total * 3).level, 100, 'Level 100 is the cap');
   eq(P.levelOf(total * 3).need, 0, 'nothing to need at the cap');
-  // a run's wins under the 16:08 rules (3 hearts, a heart back on the 3rd win, won at 10) at a 50% match win rate; 1 boss goal and 1.5 missions a run assumed
+  // a run's wins under the 16:08 rules (3 hearts, a heart back on the 3rd win, won at 10) at a 50% match win rate; 0.6 boss goals and 3.4 missions a run
+  // (60 bot-walked runs on EXPASYNC2B's model at 50%, 2026-12-24; docs/design/expunlock1-2026-12-24.md section 2)
   const wins = p=>{ const memo = new Map(), go = (w, h, hd)=>{ const k = [w, h, hd].join(); if(memo.has(k)) return memo.get(k); let o;
       if(h === 0 || w === 10) o = [[w, 1]]; else { o = []; go(w + 1, (w + 1 === 3 && !hd) ? Math.min(3, h + 1) : h, hd || w + 1 === 3).forEach(([x, q])=> o.push([x, p * q])); go(w, h - 1, hd).forEach(([x, q])=> o.push([x, (1 - p) * q])); }
       memo.set(k, o); return o; };
     return go(0, 3, false); };
   const W = wins(0.5), mean = f=> W.reduce((a, [w, q])=> a + q * f(w), 0);
-  const E = mean(w=> P.runXp({finished: 1, cleared: w === 10 ? 1 : 0, wins: w, goals: 1, missions: 1.5}).total), marks = mean(w=> w * D.tree.marks.win + D.tree.marks.finish);
+  const E = mean(w=> P.runXp({finished: 1, cleared: w === 10 ? 1 : 0, wins: w}).total) + 0.6 * D.xp.goal + 3.4 * D.xp.mission, marks = mean(w=> w * D.tree.marks.win + D.tree.marks.finish);
   // a week: the runs plus the Trail Tree trunk nodes a month's marks reach (no task nodes, no achievements: they come on top)
   const trunkXp = runsWeek=> D.tree.trunk.filter(t=> t.at <= runsWeek * 52 / 12 * marks).reduce((a, t)=> a + t.xp, 0) * 12 / 52;
   const casual = 3 * 2 * E + trunkXp(3), regular = 7 * 2 * E + 3 * E + trunkXp(10);
@@ -131,13 +132,15 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
   eq(r.commons, ['water-vole', 'muskrat-reedgatherer', 'beaver-builder'].every(id=> rank(defs[id].rarity) <= 1) ? 1 : 0, 'commons-only read from the cards');
   ok(P.recordOf(Object.assign(clone(run), {over: null}), defs) === null, 'a run still going has no record');
   ok(P.recordOf({id: 'v2', over: 'fell', hp: 0}, defs) === null, 'a map run (no hearts) has no record');
-  // Fresh Tracks: the day's first finished run; a left run never takes it
+  // Fresh Tracks: the day's first run, however it ended (the model's firstPlayOfDay wins when given)
   const p = P.newProgress(), d1 = dayOf(2027, 1, 10);
-  const a1 = P.apply(p, rec({finished: 0, over: 'left', wins: 1}), {day: d1}); ok(!a1.fresh && a1.run.total === 50, 'a left run: no Fresh Tracks');
-  const a2 = P.apply(p, rec({wins: 2}), {day: d1}); ok(a2.fresh && a2.run.total === 400, 'the first finished run of the day doubles');
-  const a3 = P.apply(p, rec({wins: 2}), {day: d1}); ok(!a3.fresh && a3.run.total === 200, 'the second does not');
-  const a4 = P.apply(p, rec({wins: 2}), {day: d1 + 1}); ok(a4.fresh, 'the next day doubles again');
-  eq(p.n.fresh, 2, 'two Fresh Tracks days counted');
+  const a1 = P.apply(p, rec({finished: 0, over: 'left', wins: 1}), {day: d1}); ok(a1.fresh && a1.run.total === 100, 'a left first run: its wins doubled, no finish');
+  const a2 = P.apply(p, rec({wins: 2}), {day: d1}); ok(!a2.fresh && a2.run.total === 200, 'the second run of the day is not doubled');
+  const a3 = P.apply(p, rec({wins: 2}), {day: d1 + 1}); ok(a3.fresh && a3.run.total === 400, 'the next day doubles again');
+  const a4 = P.apply(p, rec({wins: 2}), {day: d1 + 1, first: true}); ok(a4.fresh, 'the model\'s firstPlayOfDay decides when given');
+  const a5 = P.apply(p, rec({wins: 2}), {day: d1 + 2, first: false}); ok(!a5.fresh, 'a false firstPlayOfDay is not doubled');
+  ok(P.apply(p, rec({wins: 2}), {day: d1 + 2}).fresh === false, 'a day passed by a false flag is still that day\'s');
+  eq(p.n.fresh, 3, 'three Fresh Tracks counted');
   // counted once
   const q = P.newProgress(), once = rec({wins: 4}), s1 = P.apply(q, once, {day: d1}), snap = clone(q);
   ok(s1 && P.apply(q, once, {day: d1}) === null, 'a run is counted once'); eq(q, snap, 'counting it again changes nothing');
@@ -161,6 +164,24 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
   for(let i = 0; i < 12; i++){ day++; P.apply(p, rec({wins: 10, cleared: 1, over: 'cleared', hearts: 1, goals: 3, missions: 2, day}), {day}); }
   eq(open().length, 6, 'every leader opens'); eq(P.lockedCards(p), [], 'every card opens');
   eq(P.bundlesView(p).filter(b=> b.unlocked).length, 10, 'the bundles view agrees');
+  eq(P.unlockedFor(p, ['a', 'b']), {}, 'everything open: the model gets no lists (all of each kind)');
+}
+
+// ---- the model's input (EXPASYNC3 newRun {unlocked: {leaders, cards}}), the 4 columns, XP from outside a run
+{
+  const pool = [...new Set([].concat(...[1, 2, 3, 4].map(a=> R.cardPool(ctx, a))))], fresh = P.newProgress(), u = P.unlockedFor(fresh, pool);
+  eq(u.leaders, ['wandering-traveller'], 'a new player offers the Wandering Traveller only');
+  eq(u.cards.length, pool.length - 30, 'the pool less the 30 locked cards'); ok(u.cards.every(id=> !P.lockedCards(fresh).includes(id)), 'no locked card in the allow-list');
+  ok(JSON.stringify(u.cards) === JSON.stringify(u.cards.slice().sort()), 'sorted, as the model keeps it');
+  const bytes = JSON.stringify(u).length; ok(bytes < 6000, `the allow-list a snapshot carries stays under 6,000 bytes (${bytes}; SNAP.MAX is 12,000)`);
+  if(R.unlockedOf) eq(R.unlockedOf(u), u, 'the model keeps the input as given');
+  if(R.newRun && R.ROUND_V >= 4 && R.unlockedOf){ const run = R.newRun('s', null, 0, R.ROUND_V, dayOf(2027, 1, 10), {unlocked: u}); eq(run.pending.o, ['wandering-traveller'], 'the model offers only the open leader'); }
+  // the pick's 4 columns: the offer (unlocked, the day's order), then black locked leaders in unlock order
+  const cols = (prog, offer)=> offer.concat(P.leaderRoster(prog).filter(l=> !l.unlocked).map(l=> l.id)).slice(0, 4);
+  eq(cols(fresh, u.leaders), ['wandering-traveller', 'gold-throat-elder', 'wolfsbane-alpha', 'wandering-mage'], 'a new player: 1 open column and 3 black');
+  // XP from outside a run (the Expedition rank's rewards)
+  const q = P.newProgress(), g = P.addXp(q, 450); eq([g.levelFrom, g.levelTo, g.items], [1, 3, ['ex-heart:acorn-hearts', 'title:day-tripper']], 'addXp: Level 3 and its items');
+  eq(P.addXp(q, -50).xp, 0, 'no negative XP');
 }
 
 // ---- achievements

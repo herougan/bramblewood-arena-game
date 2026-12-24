@@ -16,7 +16,7 @@
  },
  "fresh": {
   "name": "Fresh Tracks",
-  "line": "Your first finished run of the day earns double XP."
+  "line": "Your first run of the day earns double XP."
  },
  "curve": {
   "max": 100,
@@ -2780,7 +2780,7 @@
    "icon": "🎯",
    "name": "Hat Trick",
    "desc": "Meet all 3 boss goals in one fight.",
-   "tier": 2,
+   "tier": 3,
    "rule": {
     "run": {
      "goals": [
@@ -2829,12 +2829,12 @@
    "id": "ex-busy-day",
    "icon": "📋",
    "name": "Busy Day",
-   "desc": "Complete 4 missions in one run.",
+   "desc": "Complete 6 missions in one run.",
    "tier": 2,
    "rule": {
     "run": {
      "missions": [
-      4
+      6
      ]
     }
    }
@@ -3062,16 +3062,16 @@
     }
    },
    {
-    "id": "five-and-five",
-    "name": "Five and Five",
-    "desc": "Reach 5 wins in 2 runs.",
+    "id": "high-five",
+    "name": "High Five",
+    "desc": "Reach 5 wins in a run.",
     "rule": {
      "runs": {
       "wins": [
        5
       ]
      },
-     "n": 2
+     "n": 1
     }
    },
    {
@@ -3093,10 +3093,10 @@
    {
     "id": "boss-botherer",
     "name": "Boss Botherer",
-    "desc": "Meet 5 boss goals.",
+    "desc": "Meet 3 boss goals.",
     "rule": {
      "sum": "goals",
-     "n": 5
+     "n": 3
     }
    },
    {
@@ -3197,11 +3197,11 @@
    {
     "id": "pack-rat",
     "name": "Pack Rat",
-    "desc": "End a run holding 5 or more artefacts.",
+    "desc": "End a run holding 4 or more artefacts.",
     "rule": {
      "runs": {
       "artefacts": [
-       5
+       4
       ]
      },
      "n": 1
