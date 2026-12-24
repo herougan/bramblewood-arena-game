@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "Tief geduckt: nichts kann es finden oder treffen, bis es zuschlägt",
  "Under {n} Health at round's end: sinks": "Unter {n} Leben am Rundenende: versinkt",
  "Undo": "Rückgängig",
- "Unique": "Eigen",
+ "Unique": "Einzigartig",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "Einzigartige und seltenere Karten haben auf jedem Exemplar eine Edelsteinfassung. Setze einen Materia-Edelstein ein für einen dauerhaften Bonus. Einsetzen kostet, Herausnehmen auch (der Edelstein kommt zurück). Stelle Edelsteine an der Werkbank aus Magiestaub her.",
  "Unit Health": "Einheiten-Leben",
  "Units defeated": "Besiegte Einheiten",
@@ -6686,5 +6686,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "Sie wirft, wenn sie angreift. Nächste Runde fliegt der Bumerang mit einem Tempo gleich ihrem Angriff die Bahn zurück und trifft dasselbe Ziel erneut (ist es weg, verfehlt er); die Werferin fängt ihn, das ist ihr Angriff der Runde. Ein Wurf auf den Dornbusch trifft ihn hin und zurück. Ist die Werferin weg, trifft er deine Einheit in dieser Bahn (eine mit Bumerang fängt ihn) oder deinen Dornbusch. Fliegende weichen nie aus.",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "Beim Erscheinen zahlt sie 1 Holz und kopiert sich bis zu {n}-mal mit halben Werten (Warten 1).",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "Beim Ausspielen holt sie {n} zufällige Kreaturenkarte(n) von deinem Friedhof als echte Karten neben sich zurück.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Wenn du sie ausspielst, holt sie {n} zufällige Kreaturenkarte(n) von deinem Friedhof als echte Karten neben sich zurück."
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Wenn du sie ausspielst, holt sie {n} zufällige Kreaturenkarte(n) von deinem Friedhof als echte Karten neben sich zurück.",
+ "Dropped by enemies you defeated": "Von besiegten Gegnern fallen gelassen"
 }

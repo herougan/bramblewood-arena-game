@@ -2881,7 +2881,7 @@
  "Low: nothing can find or hit it until it strikes": "Merunduk: tak ada yang bisa menemukan atau mengenainya sampai ia menyerang",
  "Under {n} Health at round's end: sinks": "Nyawa di bawah {n} di akhir ronde: tenggelam",
  "Undo": "Urungkan",
- "Unique": "Khas",
+ "Unique": "Unik",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "Kartu Unik dan yang lebih langka punya satu soket permata di setiap salinan. Pasang permata Materia untuk bonus permanen. Memasang permata ada biayanya, melepasnya juga (permatanya kembali). Buat permata dari Debu Ajaib di meja kerja.",
  "Unit Health": "Nyawa unit",
  "Units defeated": "Unit dikalahkan",
@@ -6687,5 +6687,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "Ia melempar saat menyerang. Ronde berikutnya bumerang kembali menyusuri jalur dengan kecepatan sama dengan Serangannya dan mengenai target yang sama lagi (meleset bila target sudah tiada); pelempar menangkapnya, dan itulah serangannya ronde itu. Lemparan ke semak mengenai semak saat pergi dan kembali. Bila pelemparnya tiada, ia mengenai unitmu di jalur itu (unit dengan Bumerang menangkapnya) atau semakmu. Unit Terbang tak pernah menghindarinya.",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "Saat tiba, membayar 1 Kayu untuk menyalin dirinya hingga {n} kali dengan separuh stat (Tunggu 1).",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "Saat dimainkan, ia mengembalikan {n} kartu makhluk acak dari kuburanmu ke sampingnya, sebagai kartu sungguhan.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Saat kamu memainkannya, ia mengembalikan {n} kartu makhluk acak dari kuburanmu ke sampingnya sebagai kartu sungguhan."
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Saat kamu memainkannya, ia mengembalikan {n} kartu makhluk acak dari kuburanmu ke sampingnya sebagai kartu sungguhan.",
+ "Dropped by enemies you defeated": "Dijatuhkan oleh musuh yang kamu kalahkan"
 }

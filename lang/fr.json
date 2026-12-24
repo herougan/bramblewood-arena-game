@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "Plaqué au sol : rien ne peut le trouver ni le toucher avant qu'il frappe",
  "Under {n} Health at round's end: sinks": "Moins de {n} de Santé en fin de manche : s’enlise",
  "Undo": "Annuler",
- "Unique": "Propre",
+ "Unique": "Unique",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "Les cartes Uniques et plus rares ont une châsse à gemme sur chaque exemplaire. Sertissez-y une gemme de Materia pour un bonus durable. Sertir une gemme coûte, la retirer aussi (la gemme vous revient). Fabriquez des gemmes avec de la Poussière magique à l’établi.",
  "Unit Health": "PV des unités",
  "Units defeated": "Unités vaincues",
@@ -6687,5 +6687,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "Elle lance quand elle attaque. Au tour suivant, le boomerang revient dans le couloir à une vitesse égale à son Attaque et frappe encore la même cible (il rate si elle n’est plus là) ; la lanceuse le rattrape, et c’est son attaque du tour. Un lancer sur la ronce la frappe à l’aller et au retour. Si la lanceuse n’est plus là, il frappe votre unité de ce couloir (une avec Boomerang l’attrape) ou votre ronce. Les volantes ne l’esquivent jamais.",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "À son arrivée, paie 1 Bois pour se copier jusqu’à {n} fois à moitié de ses stats (Attente 1).",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "Quand elle est jouée, elle ramène à côté d’elle {n} carte{s} de créature au hasard de votre cimetière, en vraies cartes.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Quand vous la jouez, elle ramène à côté d’elle {n} carte{s} de créature au hasard de votre cimetière, en vraies cartes."
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Quand vous la jouez, elle ramène à côté d’elle {n} carte{s} de créature au hasard de votre cimetière, en vraies cartes.",
+ "Dropped by enemies you defeated": "Lâché par les ennemis vaincus"
 }

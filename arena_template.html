@@ -12980,6 +12980,13 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
 @keyframes rrBump{50%{transform:scale(1.12); box-shadow:0 0 0 2px #ffd24a, 0 0 22px rgba(255,210,74,.9);}}
 @media (max-width:560px){ .rr-tally{right:10px; top:calc(env(safe-area-inset-top, 0px) + 56px);} .rr-row b{font-size:17px;} .rr-row i{font-size:19px;} }
 @media (prefers-reduced-motion: reduce){ .rr-tally{transition:opacity .2s;} .rr-row.is-bump{animation:none;} }
+/* LOOT1 (2026-12-24): the loot magnet's pulse from a tally row; a fight's drop lying where its unit fell (no loop: it lands and stays) */
+.rr-pull{position:fixed; z-index:10067; pointer-events:none; width:150px; height:150px; border-radius:50%; transform:translate(-50%,-50%) scale(.15); opacity:0; border:3px solid rgba(255,214,90,.9); box-shadow:0 0 14px rgba(255,200,60,.7), inset 0 0 14px rgba(255,200,60,.5);}
+.loot1-drop{pointer-events:none; z-index:6; display:flex; align-items:flex-end; justify-content:center;}
+.loot1-ico{display:inline-flex; font-style:normal; font-size:22px; line-height:1; text-shadow:0 2px 0 rgba(0,0,0,.45);} .loot1-ico img, .loot1-ico svg{width:24px; height:24px; display:block;}
+.loot1-drop::before{content:''; position:absolute; left:50%; bottom:-2px; width:22px; height:6px; translate:-50% 0; border-radius:50%; background:rgba(0,0,0,.35); box-shadow:0 0 10px 3px rgba(255,214,90,.55);}
+.loot1-shard{margin-left:-6px;} .loot1-shard img{width:20px; height:20px; border-radius:4px; box-shadow:0 0 0 1px #2b1709;}
+.rw-loot1 img, .rw-loot1 svg{width:1.1em; height:1.1em; vertical-align:-.18em;}
 .qf-ribbon{position:fixed; z-index:10060; transform:translate(-50%,-50%); pointer-events:none; font-family:'Baloo 2'; font-weight:800; font-size:20px; color:#4a2a05; padding:6px 18px; border-radius:999px;
   background:linear-gradient(180deg,#ffe9a0,#f0b93a); box-shadow:0 8px 24px rgba(160,100,0,.45); animation:qfRibbon 1.9s ease-out forwards; white-space:nowrap;}
 @keyframes qfRibbon{0%{transform:translate(-50%,-30%) scale(.4); opacity:0;} 15%{transform:translate(-50%,-50%) scale(1.15); opacity:1;} 25%{transform:translate(-50%,-50%) scale(1);} 80%{opacity:1;} 100%{transform:translate(-50%,-90%) scale(1); opacity:0;}}
@@ -16974,20 +16981,40 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (prefers-reduced-motion: reduce){ #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} } html[data-fx="none"] #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} /* 2026-12-08 (A11Y1208): the flyers' endless 3.4 s soar and shadow ran under reduced motion and at Effects None (the creature idles' neighbour) */
 summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} /* 2026-12-08 (A11Y1208): the Shop info toggle and the Story toggle are <summary>: the browser's 1 px dark ring vanished on the dark theme */
 /* A11Y1208:END */
-/* CHEST2:BEGIN 2026-12-09 (package CHEST2): the loot slots of a chest (FX.V.chestSlots): face-down, tinted by tier, roll, flip */
-.c2-slot{--bg:color-mix(in srgb, var(--c) 42%, #1b1410);} .c2-slot[data-tier="0"]{--bg:color-mix(in srgb, var(--c) 22%, #1b1410);}
-.c2-back,.c2-front{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center;} .c2-back{background:radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--bg) 70%, #fff), var(--bg) 78%); font-size:calc(var(--ts)*.46); line-height:1;} .c2-front{opacity:0;}
-.c2-reel{display:block;} .c2-glow{position:absolute; inset:-8px; border-radius:12px; opacity:0; pointer-events:none; box-shadow:0 0 14px 4px var(--c);}
-.c2-slot[data-tier="1"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 8px 2px var(--c);} .c2-slot[data-tier="2"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 14px 4px var(--c);} .c2-slot[data-tier="3"]{box-shadow:0 0 0 3px var(--c), 0 0 0 5px #2b1709, 0 0 20px 6px var(--c);}
+/* CHEST2:BEGIN 2026-12-09 (package CHEST2): a chest slot's two faces; CHEST4 (2026-12-24): the slot wears its climbing rarity as `color` (FX.V's colour track) */
+.c2-back,.c2-front{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center;} .c2-front{opacity:0;}
+.c2-back{background:radial-gradient(circle at 50% 30%, color-mix(in srgb, currentColor 34%, #3a2a1c), color-mix(in srgb, currentColor 14%, #140d08) 78%);}
+.c2-glow{position:absolute; inset:-8px; border-radius:12px; opacity:0; pointer-events:none; box-shadow:0 0 14px 5px currentColor;}
 .c2-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0;}
 /* CHEST2:END */
-/* CHEST3:BEGIN 2026-12-19 (package CHEST3): a dungeon chest's slot grid in its kind's colours (FX.V.chestSlots): every cell a socket, the loot fills the first ones */
-.fxv-chest2 .c3-grid{list-style:none; margin:0; padding:12px 12px 16px; display:grid; grid-template-columns:repeat(var(--cols), var(--ts)); gap:18px 12px; justify-content:center; max-width:none; border-radius:12px;
-  background:color-mix(in srgb, var(--c3-tray) 72%, transparent); box-shadow:0 0 0 3px var(--c3-rim), 0 0 0 5px var(--c3-n), 0 12px 28px rgba(0,0,0,.45);}
-.c3-cell{width:var(--ts); height:var(--ts); border-radius:6px; background:rgba(0,0,0,.34); box-shadow:inset 0 0 0 2px rgba(255,255,255,.07), inset 0 4px 8px rgba(0,0,0,.5);}
-.fxv-chest2 .fxv-chest-box{margin-bottom:20px;} .c3-name{position:absolute; left:50%; top:100%; translate:-50% 0; margin-top:6px; white-space:nowrap; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c3-ink); text-shadow:0 2px 0 var(--c3-n);}
-.c3-side .fxv-chest-col{display:grid; grid-template-areas:"box loot" "foot loot"; align-items:center; justify-content:center; column-gap:calc(var(--px)*6); row-gap:calc(var(--px)*2);}
-.c3-side .c3-grid{grid-area:loot;} .c3-side .fxv-chest-box{grid-area:box; align-self:end;} .c3-side .fxv-chest-foot{grid-area:foot; align-self:start;}
+/* CHEST3:BEGIN 2026-12-19 (package CHEST3) / 2026-12-24 (CHEST4): the open chest, in its kind's colours, is the frame of its NxM grid (lid up behind with the name, walls, two straps, the hasp); only the slots won show */
+.c4-stage{position:relative; display:grid; place-items:center;} .c4-stage > *{grid-area:1/1;}
+.c4-box{position:relative; z-index:3; margin-top:var(--c4-lid); padding:var(--c4-rim); border-radius:calc(var(--px)*.6);
+  background:linear-gradient(90deg, transparent calc(22% - var(--px)), var(--c3-rim) 0 22%, var(--c4-I) 0 calc(22% + var(--px)), transparent 0 calc(78% - var(--px)), var(--c3-rim) 0 78%, var(--c4-I) 0 calc(78% + var(--px)), transparent 0),
+    repeating-linear-gradient(180deg, var(--c4-W) 0 var(--px), var(--c4-w) 0 calc(var(--px)*3), var(--c3-tray) 0 calc(var(--px)*3.5));
+  box-shadow:0 0 0 var(--px) var(--c4-k), 0 calc(var(--px)*2) 0 var(--px) rgba(0,0,0,.45);}
+.c4-lid{position:absolute; left:calc(var(--px)*1.5); right:calc(var(--px)*1.5); bottom:calc(100% + var(--px)); height:var(--c4-lid); display:grid; place-items:center; border-radius:calc(var(--px)*1.2) calc(var(--px)*1.2) 0 0;
+  background:linear-gradient(90deg, transparent calc(22% - var(--px)), var(--c3-rim) 0 22%, var(--c4-I) 0 calc(22% + var(--px)), transparent 0 calc(78% - var(--px)), var(--c3-rim) 0 78%, var(--c4-I) 0 calc(78% + var(--px)), transparent 0),
+    linear-gradient(180deg, var(--c4-h) 0 var(--px), var(--c4-W) 0 55%, var(--c3-tray) 0);
+  box-shadow:0 0 0 var(--px) var(--c4-k);}
+.c4-hasp{position:absolute; z-index:1; left:50%; bottom:calc(var(--px)*-1.5); width:calc(var(--px)*4); height:calc(var(--px)*4); translate:-50% 0; border-radius:calc(var(--px)*.5);
+  background:radial-gradient(circle at 50% 42%, var(--c4-k) 0 calc(var(--px)*.55), transparent calc(var(--px)*.6)), linear-gradient(180deg, var(--c4-g) 0 70%, var(--c4-G) 0); box-shadow:0 0 0 calc(var(--px)*.5) var(--c4-k);}
+.fxv-chest2 .c3-grid{list-style:none; margin:0; padding:10px 10px 14px; display:grid; grid-template-columns:repeat(var(--cols), var(--ts)); gap:14px 10px; justify-content:center; max-width:none; min-height:0; border-radius:calc(var(--px)*.4);
+  background:radial-gradient(ellipse 120% 90% at 50% 0%, var(--c4-m), var(--c3-n) 78%); box-shadow:inset 0 0 0 var(--px) var(--c4-k), inset 0 calc(var(--px)*2.5) calc(var(--px)*1.5) rgba(0,0,0,.45);}
+.c3-cell{position:relative; width:var(--ts); height:var(--ts);}
+.c3-name{max-width:calc(100% - var(--px)*12); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(10px, calc(var(--px)*1.6), 14px); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c3-ink); text-shadow:0 2px 0 var(--c3-n);}
+.c4-slot{z-index:1; color:#8a8f98; box-shadow:0 0 0 2px currentColor, 0 0 0 4px #2b1709, 0 6px 0 3px rgba(0,0,0,.35);} .c4-slot.is-moving{z-index:2;} .c4-slot .fxv-chest-n{border-color:currentColor;}
+.c4-gem{position:absolute; background:transparent;}
+.c4-ring{position:absolute; inset:-3px; border-radius:9px; opacity:0; pointer-events:none; box-shadow:0 0 0 3px currentColor, 0 0 12px 3px currentColor;}
+.c4-tags{position:absolute; z-index:2; left:50%; top:-9px; translate:-50% 0; display:grid; pointer-events:none;}
+.c4-tags > b{grid-area:1/1; justify-self:center; opacity:0; max-width:calc(var(--ts) + 6px); overflow:hidden; padding:1px 4px; border-radius:4px; background:#1a0d05; box-shadow:0 0 0 1px currentColor; color:#fff6d0; font-size:clamp(8px, calc(var(--ts)*.16), 11px); font-weight:800; line-height:1.25; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap;}
+.c4-rays{position:absolute; z-index:-1; left:50%; top:50%; width:calc(var(--ts)*3.2); aspect-ratio:1; translate:-50% -50%; border-radius:50%; opacity:0; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, currentColor 0deg 8deg, transparent 8deg 22deg); -webkit-mask:radial-gradient(circle, #000 18%, transparent 68%); mask:radial-gradient(circle, #000 18%, transparent 68%);}
+.c4-bit{z-index:3;}
+.c4-impact{position:fixed; inset:0; z-index:6; opacity:0; pointer-events:none; background:repeating-conic-gradient(from 0deg at var(--ix, 50%) var(--iy, 50%), rgba(255,255,255,.92) 0deg 1.4deg, transparent 1.4deg 10deg), #000;}
+.c4-sil{position:absolute; border-radius:10px; background:#fff; box-shadow:0 0 22px 8px #fff;}
+.c4-flash{position:fixed; inset:0; z-index:6; opacity:0; pointer-events:none; background:#fff;}
+.c4-wave{position:fixed; z-index:5; translate:-50% -50%; border-radius:50%; opacity:0; pointer-events:none; box-shadow:0 0 0 5px rgba(255,255,255,.92), 0 0 26px 8px currentColor, inset 0 0 18px 4px currentColor;}
 /* CHEST3:END */
 /* CODEXSK1:BEGIN */
 .bk-fav{color:var(--accent-strong); font-size:15px;}

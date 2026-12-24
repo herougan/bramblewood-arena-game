@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "伏せ：攻撃するまで、何もそれを見つけることも当てることもできない",
  "Under {n} Health at round's end: sinks": "ラウンド終了時に体力が{n}未満：沈む",
  "Undo": "元に戻す",
- "Unique": "固有",
+ "Unique": "ユニーク",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "ユニーク以上のカードは、1枚ごとに宝石ソケットを1つ持ちます。マテリアの宝石をはめると、ずっと続くボーナスが付きます。はめるのにも外すのにもコストがかかります（宝石は戻ります）。宝石は作業台で魔法の粉から作れます。",
  "Unit Health": "ユニットの体力",
  "Units defeated": "撃破ユニット数",
@@ -6687,5 +6687,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "攻撃時に投げる。次のラウンド、ブーメランは攻撃力と同じスピードで列を戻り、同じ対象にもう一度当たる（いなければ外れる）。投げ手が受け止め、それがそのラウンドの攻撃になる。イバラへ投げると行きと帰りの両方で当たる。投げ手がいなければ、その列の味方ユニット（ブーメラン持ちは受け止める）かイバラに当たる。飛行ユニットは避けられない。",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登場時に木材1を払い、能力値半分（待機1）の分身を最大{n}体作る。",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "プレイ時、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "プレイすると、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。"
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "プレイすると、墓地のランダムなクリーチャーカード{n}枚を本物のカードとして隣に戻す。",
+ "Dropped by enemies you defeated": "倒した敵が落としたもの"
 }

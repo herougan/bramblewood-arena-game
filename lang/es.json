@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "Agachada: nada puede encontrarla ni golpearla hasta que ataque",
  "Under {n} Health at round's end: sinks": "Menos de {n} de Salud al final de la ronda: se hunde",
  "Undo": "Deshacer",
- "Unique": "Propia",
+ "Unique": "Única",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "Las cartas Únicas y más raras tienen un engaste para gema en cada copia. Engasta una gema de Materia para un bono duradero. Engastar una gema cuesta, y sacarla también (la gema vuelve). Crea gemas con Polvo mágico en el banco.",
  "Unit Health": "Salud de las unidades",
  "Units defeated": "Unidades derrotadas",
@@ -6686,5 +6686,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "Lanza cuando ataca. A la ronda siguiente, el bumerán vuelve por el carril a una velocidad igual a su Ataque y golpea otra vez al mismo objetivo (falla si ya no está); la lanzadora lo atrapa, y ese es su ataque de la ronda. Un lanzamiento a la zarza la golpea a la ida y a la vuelta. Si la lanzadora ya no está, golpea a tu unidad de ese carril (una con Bumerán lo atrapa) o a tu zarza. Las voladoras nunca lo esquivan.",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "Al llegar, paga 1 de Madera para copiarse hasta {n} vez/veces con la mitad de stats (Espera 1).",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "Al jugarla, trae a su lado {n} carta(s) de criatura al azar de tu cementerio, como cartas reales.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Al jugarla, trae a su lado {n} carta(s) de criatura al azar de tu cementerio como cartas reales."
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "Al jugarla, trae a su lado {n} carta(s) de criatura al azar de tu cementerio como cartas reales.",
+ "Dropped by enemies you defeated": "Soltado por los enemigos derrotados"
 }

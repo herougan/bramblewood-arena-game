@@ -2878,7 +2878,7 @@
  "Low: nothing can find or hit it until it strikes": "伏低：在它出击之前，什么都找不到也打不中它",
  "Under {n} Health at round's end: sinks": "回合结束时生命低于 {n}：下沉",
  "Undo": "撤销",
- "Unique": "专属",
+ "Unique": "独特",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "独特及更稀有的卡牌每张副本都有一个宝石镶孔。镶入一颗魔晶宝石可获得持久加成。镶入要花费，取出也要花费（宝石会退回）。在工作台用魔尘制作宝石。",
  "Unit Health": "单位生命",
  "Units defeated": "击败单位",
@@ -6687,5 +6687,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "它在攻击时投掷。下回合回旋镖以等于其攻击的速度沿该路飞回，再次击中同一目标（目标不在就落空）；投掷者接住它，这就是它本回合的攻击。投向荆棘时去程和回程都会击中。若投掷者已不在，会击中你在该路的单位（有回旋镖的单位会接住）或你的荆棘。飞行单位无法闪避它。",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "登场时支付1木材，最多复制自身{n}次，属性减半（等待1）。",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "打出时，把墓地中随机{n}张生物卡带回它旁边，作为真正的卡牌。",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "打出时，把墓地中随机{n}张生物卡作为真正的卡牌带回它旁边。"
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "打出时，把墓地中随机{n}张生物卡作为真正的卡牌带回它旁边。",
+ "Dropped by enemies you defeated": "被你击败的敌人掉落的"
 }

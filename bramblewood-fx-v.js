@@ -62,6 +62,8 @@
    2026-12-02 (package CHEST1): section 10, the loot chest before a reward screen: chestOpen(items, o) / chestStop() / chestState()
    [chestThud, chestRattle, chestBurst, lootPop; SoundKit's rareRise and unlockChime]. Lab: manifest/chest1.js, GIF docs/screens/chest1/.
    2026-12-19 (package CHEST3): chestSlots is chestOpen in slot mode, the dungeon chest kinds (wood, iron, gilded, bramble) and their slot grids.
+   2026-12-24 (package CHEST4): the slot show (the open chest round its grid, the rarity climb, the live sort, the reveal by pitch, the big win); chestPitch, chestClimb
+   [chestPing, chestReveal]. Lab: manifest/chest4.js.
    2026-12-03 (package VFX6): section 12, the skills on Maps 0-40 that had no look: slow / prepare clocks, drawFlick, immunityShimmer, detonateBlast, parasiteBurrow, crackSplit,
    hardenGlow / emboldenGlow, packHowlWave, damageSpark, anchorClank, exilePuff, rememberEcho, bloomSeed, proliferateHop, heatFlare, undeadMend, dogfighterClip (Spawner joins brood). Lab: manifest/vfx6.js.
    2026-12-02 (package PERSONAL3): section 11, the Wardrobe's card looks: cardArrival(el, kind, o) as a unit lands, cardFarewell(el | {x, y, w, h},
@@ -1126,8 +1128,8 @@ function field3Event(ev, env, o){
 //    no blend mode. Levels: high; med (no shake or leak beams, fewer sparks); low (1-2 wobbles, still rays, 6 sparks, quicker); reduced (open
 //    from the start, the loot fades in); none (nothing). items: [{html, n, color, tier 0-3, label}] (arena_app.js chest1Items builds them).
 //    Resolves {skipped, shown} once the overlay has gone. Lab: manifest/chest1.js; GIF docs/screens/chest1/.
-//    CHEST3 (2026-12-19): o.slots (M.chestSlots) is a dungeon chest: one of four kinds (CHEST_KINDS: wood 1x3, iron 2x3, gilded 3x4, bramble 4x4),
-//    its grid of sockets springing up with the light, the loot flying face-down into the first ones, then CHEST2's roll and flip. Lab: manifest/chest3.js.
+//    CHEST3 (2026-12-19): o.slots (M.chestSlots) is a dungeon chest: one of four kinds (CHEST_KINDS: wood 1x3, iron 2x3, gilded 3x4, bramble 4x4).
+//    CHEST4 (2026-12-24): its slot show (see the CHEST4 block below); items may carry rank (0 Common .. 13 Daemonic), o.labels.ladder the names. Lab: manifest/chest3.js, chest4.js.
 // =====================================================================================================================
 const CHEST_PAL = {k:'#2b1709', d:'#6b3d1c', w:'#9c6230', W:'#c98d4e', h:'#ecc07e', I:'#9aa4b3', L:'#d7dee8', i:'#4a505c', g:'#ffd04a', G:'#b8801a', n:'#1a0d05', m:'#3a1f0c'};
 Object.assign(SPRITES, {
@@ -1205,87 +1207,160 @@ const CHEST_KINDS = [
 CHEST_KINDS.forEach(k=> ['chestLid', 'chestOpen', 'chestBody'].forEach(s=>{ SPRITES[s + '.' + k.id] = {pal:k.pal, rows: k.marks && k.marks[s] ? chestPaint(SPRITES[s].rows, k.marks[s]) : SPRITES[s].rows}; }));
 const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f]) return f;
   const fit = CHEST_KINDS.findIndex(k=> k.rows*k.cols >= n); return Math.min(CHEST_KINDS.length - 1, (fit < 0 ? CHEST_KINDS.length - 1 : fit) + (o.moment || top >= 3 ? 1 : 0)); };
-// the chest's pixel and a slot's size so the grid, the chest, its name and Collect fit the screen: side by side on a short landscape screen (the
-// chest and Collect left, the grid right), else stacked; stacked, the chest shrinks before a cell goes under 36 px
-const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, side = W > H*1.2 && H < 560, tsMax = W >= 600 ? 76 : 56; let px = Math.max(4, Math.round(px0*k.scale));
-  if(side){ px = Math.min(px, Math.max(3, Math.floor((H - 150)/23)));
-    return {side, px, ts: Math.max(24, Math.floor(Math.min(tsMax, (H - 92 - (k.rows - 1)*18)/k.rows, (W*.94 - 24*px - 60 - (k.cols - 1)*12)/k.cols)))}; }
-  px = Math.min(px, Math.max(3, Math.floor((H - 170 - k.rows*36 - (k.rows - 1)*18)/26)));
-  return {side, px, ts: Math.max(36, Math.floor(Math.min(tsMax, (Math.min(W*.94, 620) - 28 - (k.cols - 1)*12)/k.cols, (H - 26*px - 170 - (k.rows - 1)*18)/k.rows)))}; };
-// CHEST2 (2026-12-09, owner 23:45: "each slot rolls, revealing quickly, then slowly for 'rare' slots"): in slot mode each slot, face-down and tinted
-// by its tier, rolls (an icon flicker) and flips in tier order: plain ones about 140 ms apart, a rare one with a longer roll, a pause and a glow in
-// its colour, the rarest last (about 1.4 s). Reduced motion: a quick fade per slot, no flicker.
-const CHEST2_BAND = [0, 4, 7, 11], CHEST2_ROLL = [110, 450, 750, 1000], CHEST2_HOLD = [0, 120, 180, 250], CHEST2_GAP = [30, 250, 300, 400], CHEST2_ICONS = ['🍃', '💎', '🃏', '🥚', '🍂', '✨', '🍄', '🪙'];
+// CHEST4 (2026-12-24, owner 15:49 "my favourite type of box opening is gilded chest ... put the slots inside the chest itself ... show an area that fits
+// 3x4, then show the number of slots that appear, one by one (quickly) ... the slots quickly ping up to their rarities ... they slow down when theyre about
+// to reach their desired rarity"; 15:53 "no need to roll within them. Just show them what they earned, from low rarity to high rarity, really quickly"): the
+// slot show of every dungeon chest. The lid bursts and the chest opens up into its own NxM inside (lid, walls, straps, hasp; no slot count anywhere); only
+// the slots won pop in, one by one, a touch slower towards the last; all climb the rarity ladder from Common at once (M.chestClimb: a ping a rank, slowing
+// near their own; below Epic 0.5-1 s, Epic-Unique about 2 s, Legendary+ about 4 s; teases: a pause before the 2nd or the last ping, or a long hold, then a
+// rush of pings); the Epic+ slots start mixed in the first cells and slide into order once all have landed (the rest come sorted, highest first); then the
+// items show, lowest first, a Rare+ one with a ring, sparks and its chord (M.chestPitch: higher for a higher rarity, a little higher again for each Rare+ in
+// a row); a Legendary+ shows last of all after a held breath: hit-stop, an impact frame, a shockwave and rays. Levels: med (no shake), low (no impact
+// frame, half the sparks), reduced (opened from the start, sorted, short, no teases; only opacity and the colour steps change). The faces are the game's
+// (items[].html: arena_app.js chest4Face). Lab: manifest/chest4.js.
+const C4_EPIC = 5, C4_LEG = 8, C4_FX = 2, C4_STOP = 220, C4_GAP = [10, 14]; // ranks from Common: Epic+ mixed then sorted live, Legendary+ the big win, Rare+ an effect and the streak; the hit-stop (ms); the grid's gaps
+const C4_LADDER = [['Common', '#8a8f98'], ['Uncommon', '#3fb950'], ['Rare', '#2f6fe0'], ['Very Rare', '#60b4ff'], ['Super Rare', '#14b8a6'], ['Epic', '#9333ea'], ['Heroic', '#f97316'],
+  ['Unique', '#f59e0b'], ['Legendary', '#facc15'], ['Mythic', '#dc2626'], ['Ancient', '#1e3a8a'], ['Divine', '#f8fafc'], ['Void', '#7c6f8f'], ['Daemonic', '#111111']]; // RARITY_DEFS (the game passes its own, translated: labels.ladder)
+const C4_TIER_RANK = [0, 2, 5, 8]; // an item without a rank: its CHEST1 tier's first rank
+const c4Rank = it=> typeof it.rank === 'number' && isFinite(it.rank) ? Math.max(0, Math.min(13, Math.round(it.rank))) : C4_TIER_RANK[Math.max(0, Math.min(3, it.tier | 0))];
+const c4Hex = c=> /^#[0-9a-f]{6}$/i.test(c || '');
+const c4Lum = c=>{ const v = parseInt(c.slice(1), 16); return (.2126*(v >> 16) + .7152*((v >> 8) & 255) + .0722*(v & 255))/255; };
+const c4Mix = (a, b, t)=> '#' + [1, 3, 5].map(i=>{ const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16); return Math.round(x + (y - x)*t).toString(16).padStart(2, '0'); }).join('');
+// the colour a slot wears for a rarity: on the dark chest a near-black one (Daemonic) glows red, a deep one (Ancient) lighter
+const c4Wear = c=> !c4Hex(c) ? (c || '#ffd04a') : c4Lum(c) < .08 ? '#e0163c' : c4Lum(c) < .3 ? c4Mix(c, '#ffffff', .45) : c;
+const c4Rng = seed=>{ if(typeof seed !== 'number' || !isFinite(seed)) return Math.random; let a = (seed >>> 0) || 0x9e3779b9;
+  return ()=>{ a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0)/4294967296; }; };
+// the pitch rule (owner 15:53: "Higher pitch for higher rarity. The base pitch gets higher very very slightly each time they keep getting high rarity loot"): a
+// semitone a rank, plus a quarter semitone for each Rare+ item in a row before this one (at most +3): ten Uniques end higher than nine Commons and one Unique
+M.chestPitch = (rank, streak)=> Math.pow(2, (Math.max(0, rank | 0) + .25*Math.min(12, Math.max(0, streak | 0)))/12);
+// one slot's climb from Common to rank k: {pings: [ms from its start, one a rank], len, tease, hold}; eased so it slows near the end; the tease (rnd): 'second' (a
+// pause before the 2nd ping), 'last' (before the last), 'burst' (a long hold, then the last 2-4 ranks rushed through). A high slot keeps its length, a low one runs a little long
+M.chestClimb = function(rank, rnd, red){
+  const k = Math.max(0, Math.min(13, rank | 0)); rnd = rnd || Math.random;
+  if(red){ const len = 200 + 40*k; return {pings: Array.from({length: k}, (_, j)=> Math.round(len*(j + 1)/k)), len, tease: 'none', hold: 0}; }
+  const D = k < C4_EPIC ? 500 + 125*k : k < C4_LEG ? 1850 + 150*(k - C4_EPIC) : Math.min(4300, 3800 + 125*(k - C4_LEG)), hi = k >= C4_EPIC, p = rnd();
+  const tease = k < 2 ? 'none' : hi ? (p < .3 ? 'burst' : p < .55 ? 'last' : p < .75 ? 'second' : 'none') : (p < .12 ? 'last' : p < .22 ? 'second' : 'none');
+  const hold = tease === 'none' ? 0 : hi ? Math.round(D*(tease === 'burst' ? .32 : tease === 'last' ? .28 : .22)) : 300, len = hi ? D : D + hold;
+  const m = tease === 'burst' ? Math.min(4, k - 1) : 0, n = k - m, span = len - hold - 50*m, r = k <= 3 ? 1.3 : 1.22;
+  const w = Array.from({length: n}, (_, j)=> Math.pow(r, j)), sw = w.reduce((a, b)=> a + b, 0) || 1, iv = w.map(x=> span*x/sw);
+  if(tease === 'second') iv[1] += hold; else if(tease === 'last') iv[n - 1] += hold;
+  const pings = []; let t = 0; iv.forEach(x=>{ t += x; pings.push(Math.round(t)); });
+  if(m){ t += hold; for(let j = 0; j < m; j++){ t += 50; pings.push(Math.round(t)); } }
+  return {pings, len: k ? pings[k - 1] : len, tease, hold};
+};
+// the show's plan (ms from the start): each slot's first cell (the Epic+ ones mixed), when it pops in, climbs and lands, the live sort, the reveal (lowest first), the pitches
+function c4Plan(ranks, o){
+  const n = ranks.length, red = o.red, rnd = o.rnd, hiN = ranks.filter(r=> r >= C4_EPIC).length, start = ranks.map((r, i)=> i);
+  if(!red && hiN > 1){ const p = start.slice(0, hiN); for(let i = hiN - 1; i > 0; i--){ const j = Math.floor(rnd()*(i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; } p.forEach((c, i)=> start[i] = c); }
+  const byCell = []; start.forEach((c, i)=> byCell[c] = i);
+  let gaps = byCell.map((_, c)=> red ? 40 : Math.min(140, 70 + 10*c)); const gs = gaps.slice(1).reduce((a, b)=> a + b, 0); if(!red && gs > 1000) gaps = gaps.map(g=> g*1000/gs);
+  const app = []; let t = red ? 150 : o.burst + (o.lo ? 260 : 300); byCell.forEach((i, c)=>{ if(c) t += gaps[c]; app[i] = Math.round(t); });
+  const P0 = t + (red ? 60 : 280), climbs = ranks.map(r=> M.chestClimb(r, rnd, red)), s = start.map(c=> Math.round(P0 + (red ? 0 : 30*c))), land = climbs.map((c, i)=> s[i] + c.len);
+  const moved = start.some((c, i)=> c !== i), allLand = Math.max(...land), sortAt = allLand + (moved ? 250 : 0), sortMs = moved ? 380 : 0;
+  const great = !red && ranks[0] >= C4_LEG, rev = [], streak = [], pitch = []; let r0 = sortAt + sortMs + (moved ? 150 : red ? 80 : 260), run = 0, hit = 0;
+  for(let i = n - 1; i >= 0; i--){ const r = ranks[i]; if(!i && great){ hit = Math.round(r0 + 380); r0 = hit + C4_STOP; }
+    rev[i] = Math.round(r0); streak[i] = run; pitch[i] = M.chestPitch(r, run); run = r >= C4_FX ? run + 1 : 0; r0 += red ? 40 : r >= C4_EPIC ? 150 : r >= C4_FX ? 110 : 60; }
+  return {start, app, climbs, s, land, moved, sortAt, sortMs, rev, streak, pitch, great, hit, settle: Math.round(rev[0] + (red ? 200 : great ? 720 : ranks[0] >= C4_FX ? 380 : 240))};
+}
+// the closed chest's pixel and a slot's size so the open chest (lid, walls, the grid inside) and Collect fit the screen, stacked
+const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, short = H < 560, tsMax = W >= 600 ? 76 : 60;
+  const px = Math.max(3, Math.min(Math.round(px0*k.scale), Math.floor((H - 150)/24))), rim = Math.ceil(2.5*px), lid = (short ? 4 : 6)*px;
+  const ts = Math.floor(Math.min(tsMax, (Math.min(W*.94, 640) - 2*rim - 20 - (k.cols - 1)*C4_GAP[0])/k.cols, (H - lid - 2*rim - 24 - (k.rows - 1)*C4_GAP[1] - 3*px - 56 - 36)/k.rows));
+  return {px, rim, lid, ts: Math.max(short ? 26 : 36, ts)}; };
+SPRITES.c4gem = {pal:{k:'#1a0d05', h:'currentColor', H:'rgba(255,255,255,.75)', d:'rgba(0,0,0,.4)'}, rows:['...kkk...', '..kHHhk..', '.kHhhhhk.', 'kHhhhhhhk', 'khhhhhhdk', '.khhhhdk.', '..khhdk..', '...kdk...', '....k....']};
+Object.assign(CUES, {
+  // CHEST4: a slot's rarity climbing a rung: a short tick, a semitone higher each rank
+  chestPing(P, r){ const f = Math.round(660*Math.pow(2, Math.max(0, Math.min(13, r | 0))/12)); P.tone(f, 0.03, 'square', 0.012); P.tone(f*2, 0.05, 'sine', 0.012, 0.004); },
+  // CHEST4: an item shown (mult: M.chestPitch): a pluck; Rare+ a fifth over it; Epic+ the octave and a shimmer; Legendary+ a sparkle on top
+  chestReveal(P, r, mult){ r = r | 0; const f = x=> Math.round(x*(mult > 0 ? mult : 1)); P.tone(f(392), 0.16, 'triangle', 0.045);
+    if(r >= C4_FX) P.tone(f(587), 0.22, 'sine', 0.03, 0.05);
+    if(r >= C4_EPIC){ P.tone(f(784), 0.28, 'sine', 0.025, 0.1); P.fnoise(0.3, 0.02, {type:'highpass', freq:4200, freqEnd:7600, q:0.7, attack:0.08}); }
+    if(r >= C4_LEG) P.tone(f(1175), 0.45, 'sine', 0.02, 0.16); },
+});
 let chestCur = null;
 M.chestOpen = function(items, o){
   o = o || {}; const level = CHEST_LEVELS.includes(o.level) ? o.level : (o.level === 'none' ? 'none' : (RM() ? 'reduced' : 'high')), slots = !!o.slots;
   items = (items || []).filter(it=> it && it.html != null).slice(0, slots ? 16 : 8);
   if(level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
   if(chestCur) chestCur.close(true);
-  // the rarest rises last; the leak, rays and sparks take the top item's colour
-  items = items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
-  const top = items[items.length - 1], tier = Math.max(0, Math.min(3, top.tier | 0)), col = top.color || '#ffd04a', L = o.labels || {};
-  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
-  // slot mode (CHEST3): the kind's look, size and grid; a bigger kind wobbles more and burns hotter
-  const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? Math.max(tier, ki) : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
+  // the row (CHEST1): the rarest rises last. Slot mode (CHEST4): the highest rank in the first cell
+  items = slots ? items.map((it, i)=> ({it, i, r: c4Rank(it)})).sort((a, b)=> (b.r - a.r) || a.i - b.i).map(x=> Object.assign({}, x.it, {rank: x.r}))
+    : items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
+  const L = o.labels || {}, red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
+  const tier = Math.max(...tiers), top = slots ? items[0] : items[n - 1], rnd = c4Rng(o.seed);
+  // slot mode: the kind's look, size and grid; a bigger kind wobbles more and burns hotter; its light is the kind's own (no rarity leaks before the climb)
+  const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? ki : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
+  const col = kind ? kind.ink : top.color || '#ffd04a';
   const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), fit = kind ? chestFit(kind, px0) : null;
   const px = fit ? fit.px : px0, ts = fit ? fit.ts : innerWidth >= 600 ? 64 : 52;
+  const ladder = Array.isArray(L.ladder) && L.ladder.length >= 14 ? C4_LADDER.map((d, i)=> [(L.ladder[i] && L.ladder[i].name) || d[0], (L.ladder[i] && L.ladder[i].color) || d[1]]) : C4_LADDER;
+  const ranks = items.map(c4Rank), wear = q=> c4Wear(ladder[Math.max(0, Math.min(13, q))][1]);
   // the plan (ms from the start)
   const wob = red ? 0 : kind ? (lo ? [1, 1, 1, 2] : [1, 1, 2, 3])[ki] : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
-  const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = kind ? (n > 6 ? 60 : 90) : lo ? 210 : 300, rise = kind ? (lo ? 380 : 460) : lo ? 380 : 520, first = burst + (lo ? 160 : kind ? 220 : 260);
+  const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = lo ? 210 : 300, rise = lo ? 380 : 520, first = burst + (lo ? 160 : 260);
   const itemAt = i=> red ? 150 : first + i*gap;
-  // slot mode: a slot rolls once it is in (the rolls queue behind each other); a rare tier's repeat goes quicker (x .6), the rarest stays last and slowest
-  let cur = 0; const seen = new Set();
-  const flips = kind ? tiers.map((t, i)=>{ if(red) return {t, roll:0, flip:150 + i*60}; const q = t && seen.has(t) ? .6 : 1; seen.add(t);
-    const roll = Math.max(cur, itemAt(i) + rise + 60), p = {t, roll, flip: roll + (CHEST2_ROLL[t] + CHEST2_HOLD[t])*q}; cur = p.flip + CHEST2_GAP[t]*q; return p; }) : [];
-  const settle = kind ? (red ? Math.max(450, 150 + n*60 + 200) : cur + 200) : red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : kind ? 300 : 650);
+  const C4 = kind ? c4Plan(ranks, {red, lo, burst, rnd}) : null;
+  const settle = kind ? C4.settle : red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : kind ? 300 : 650);
   const sparks = red ? 0 : lo ? 6 : hi ? Math.min(40, 22 + 6*heat) : 16;
   const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n};
-  if(kind) Object.assign(plan, {kind: kind.id, rows: kind.rows, cols: kind.cols, cells: kind.rows*kind.cols, tiers, flips: flips.map(p=> p.flip), ins: items.map((it, i)=> red ? 0 : itemAt(i) + rise)});
+  if(kind) Object.assign(plan, {kind: kind.id, rows: kind.rows, cols: kind.cols, cells: kind.rows*kind.cols, tiers, ranks, start: C4.start, ins: C4.app, s: C4.s, lands: C4.land,
+    climbs: C4.climbs.map(c=> ({pings: c.pings, len: c.len, tease: c.tease, hold: c.hold})), moved: C4.moved, sortAt: C4.sortAt, sortMs: C4.sortMs, flips: C4.rev, streak: C4.streak, pitch: C4.pitch, great: C4.great, hit: C4.hit});
   // the overlay
-  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id + (fit.side ? ' c3-side' : '') : '') + ' is-' + level; root.tabIndex = -1;
+  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id : '') + ' is-' + level; root.tabIndex = -1;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(kname || L.aria) root.setAttribute('aria-label', kname || L.aria);
-  root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); }
+  root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); root.dataset.ranks = ranks.join(','); }
   root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--c', col);
-  if(kind){ root.style.setProperty('--c3-tray', kind.pal.d); root.style.setProperty('--c3-rim', kind.pal.L); root.style.setProperty('--c3-ink', kind.ink); root.style.setProperty('--c3-n', kind.pal.n); }
+  if(kind){ const p = kind.pal; [['--c3-tray', p.d], ['--c3-rim', p.L], ['--c3-ink', kind.ink], ['--c3-n', p.n], ['--c4-w', p.w], ['--c4-W', p.W], ['--c4-h', p.h], ['--c4-k', p.k], ['--c4-g', p.g], ['--c4-G', p.G], ['--c4-m', p.m], ['--c4-I', p.I],
+    ['--c4-rim', fit.rim + 'px'], ['--c4-lid', fit.lid + 'px']].forEach(([k, v])=> root.style.setProperty(k, v)); }
   const sfx = kind ? '.' + kind.id : '';
   const spr = (name, cls, row)=>{ const s = sprite(name + sfx, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
     e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };
   const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
   const badge = it=> it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : '';
-  // slot mode: one socket a cell; the loot face-down in the first ones, the rest stay empty so the grid keeps the chest's shape
-  const loot = kind ? `<ul class="fxv-chest-loot c3-grid" role="list" style="--cols:${kind.cols}">${items.map((it, i)=> `<li class="c3-cell"><div class="fxv-chest-tok c2-slot" role="img" data-tier="${tiers[i]}" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><i class="c2-glow" aria-hidden="true"></i><span class="c2-back" aria-hidden="true"><span class="c2-reel"></span></span><span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${badge(it)}</span></div></li>`).join('')}${'<li class="c3-cell is-empty" aria-hidden="true"></li>'.repeat(kind.rows*kind.cols - n)}</ul><p class="c2-sr" role="status"></p>`
-    : `<div class="fxv-chest-loot">${items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${badge(it)}</div>`).join('')}</div>`;
-  root.innerHTML = `<div class="fxv-chest-col">${loot}<div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i>${kname ? `<b class="c3-name" aria-hidden="true">${esc(kname)}</b>` : ''}</div>
-    <div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div></div>`;
+  const boxHTML = `<div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i></div>`;
+  const foot = `<div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div>`;
+  let body;
+  if(kind){ // slot mode: the open chest (lid with its name, walls, hasp) round its grid; a cell a slot won, the rest stay empty, so the inside keeps the chest's shape
+    const g = Math.max(2, Math.round(ts/18)), gem = sprite('c4gem', g);
+    const cell = (it, i)=>{ const r = ranks[i], tags = r >= C4_EPIC ? ladder.slice(C4_EPIC, r + 1).map(d=> `<b>${esc(d[0])}</b>`).join('') : '';
+      return `<li class="c3-cell"><div class="fxv-chest-tok c4-slot${C4.start[i] !== i ? ' is-moving' : ''}" role="img" data-rank="${r}" aria-label="${esc(it.label)}" style="color:${wear(r)}"><i class="c2-glow" aria-hidden="true"></i><i class="c4-ring" aria-hidden="true"></i>`
+        + `<span class="c2-back" aria-hidden="true"><i class="c4-gem" style="width:${g}px; height:${g}px; box-shadow:${gem.sh}; left:calc(50% - ${gem.w/2 + g}px); top:calc(50% - ${gem.h/2 + g}px)"></i></span>`
+        + `<span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${badge(it)}</span>${tags ? `<span class="c4-tags" aria-hidden="true">${tags}</span>` : ''}</div></li>`; };
+    body = `<div class="c4-stage">${boxHTML}<div class="c4-box"><i class="c4-lid" aria-hidden="true">${kname ? `<b class="c3-name">${esc(kname)}</b>` : ''}</i><ul class="fxv-chest-loot c3-grid" role="list" style="--cols:${kind.cols}">`
+      + items.map(cell).join('') + '<li class="c3-cell is-empty" aria-hidden="true"></li>'.repeat(kind.rows*kind.cols - n) + `</ul><i class="c4-hasp" aria-hidden="true"></i></div></div><p class="c2-sr" role="status"></p>`;
+  } else body = `<div class="fxv-chest-loot">${items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${badge(it)}</div>`).join('')}</div>${boxHTML}`;
+  root.innerHTML = `<div class="fxv-chest-col">${body}${foot}</div>` + (kind && C4.great ? `<i class="c4-wave" aria-hidden="true" style="color:${wear(ranks[0])}"></i><i class="c4-impact" aria-hidden="true"><i class="c4-sil"></i></i><i class="c4-flash" aria-hidden="true"></i>` : '');
   const col0 = root.firstElementChild, box = root.querySelector('.fxv-chest-box'), rig = root.querySelector('.fxv-chest-rig'), rays = root.querySelector('.fxv-chest-rays'), flash = root.querySelector('.fxv-chest-flash');
-  const grid = root.querySelector('.c3-grid'), sr = root.querySelector('.c2-sr'), nameEl = root.querySelector('.c3-name');
-  const lidOpen = spr('chestOpen', 'fxv-chest-lidopen', 0), glow = document.createElement('i'), body = spr('chestBody', 'fxv-chest-body', 8), lid = spr('chestLid', 'fxv-chest-lid', 0), seam = document.createElement('i');
+  const grid = root.querySelector('.c3-grid'), sr = root.querySelector('.c2-sr'), frame = root.querySelector('.c4-box');
+  const lidOpen = spr('chestOpen', 'fxv-chest-lidopen', 0), glow = document.createElement('i'), body0 = spr('chestBody', 'fxv-chest-body', 8), lid = spr('chestLid', 'fxv-chest-lid', 0), seam = document.createElement('i');
   glow.className = 'fxv-chest-glow'; seam.className = 'fxv-chest-seam'; [glow, seam].forEach(e=> e.setAttribute('aria-hidden', 'true'));
   const beams = hi ? [3, 11.5, 20].map(x=>{ const b = document.createElement('i'); b.className = 'fxv-chest-beam'; b.setAttribute('aria-hidden', 'true'); b.style.left = (x*px) + 'px'; return b; }) : [];
-  [lidOpen, glow, body, lid, seam, ...beams].forEach(e=> rig.appendChild(e));
+  [lidOpen, glow, body0, lid, seam, ...beams].forEach(e=> rig.appendChild(e));
   const hint = root.querySelector('.fxv-chest-hint'), go = root.querySelector('.fxv-chest-go'), tokEls = [...root.querySelectorAll('.fxv-chest-tok')];
   document.body.appendChild(root);
   try{ o.onMount && o.onMount(root); }catch(e){}
-  // the one read: where the slots are against the chest's mouth
+  // the one read: the row's slots against the chest's mouth (CHEST1); the cells and the open chest (slot mode)
   const br = box.getBoundingClientRect(), mx = br.left + 12*px, my = br.top + 7*px;
-  const slot = tokEls.map(t=>{ const r = t.getBoundingClientRect(); return {dx: mx - (r.left + r.width/2), dy: my - (r.top + r.height/2)}; });
+  const slot = kind ? [] : tokEls.map(t=>{ const r = t.getBoundingClientRect(); return {dx: mx - (r.left + r.width/2), dy: my - (r.top + r.height/2)}; });
+  const cellR = kind ? [...grid.children].map(c=> c.getBoundingClientRect()) : null, frR = frame ? frame.getBoundingClientRect() : null;
   const A = [], T = (el, prop, pts)=>{ const a = chestTrack(el, prop, pts, total); if(a) A.push(a); return a; };
   const KF = (el, kf)=>{ try{ const a = el.animate(kf, {duration:total, fill:'both'}); A.push(a); }catch(e){} };
   const at = t=> Math.max(0, Math.min(1, t/total));
   T(root, 'opacity', [[0, 0], [red ? 200 : 220, 1]]);
   if(red){
     T(lid, 'opacity', [[0, 0]]); T(lidOpen, 'opacity', [[0, 1]]); T(glow, 'opacity', [[0, .8]]); T(rays, 'opacity', [[0, .3]]);
-    if(!kind) tokEls.forEach(t=> T(t, 'opacity', [[0, 0], [150, 0], [450, 1]]));
+    if(kind){ T(rig, 'opacity', [[0, 0]]); T(frame, 'opacity', [[0, 1]]); }
+    else tokEls.forEach(t=> T(t, 'opacity', [[0, 0], [150, 0], [450, 1]]));
   } else {
-    // the drop, the land's squash, the crouch before the burst and the pop, the settle's bob
+    // the drop, the land's squash, the crouch before the burst and the pop; then the settle's bob (CHEST1), or the dive into the opening chest (slot mode)
     T(rig, 'translate', [[0, `0px ${-Math.round(innerHeight*.75)}px`], [120, `0px ${-Math.round(innerHeight*.75)}px`, 'cubic-bezier(.55,0,1,.45)'], [land, '0px 0px', 'cubic-bezier(.2,.8,.4,1)'], [land + 110, `0px ${-px*2}px`, 'cubic-bezier(.6,0,1,.6)'], [land + 220, '0px 0px']]);
     rig.style.transformOrigin = '50% 100%';
     const sq = lo ? [[land, '1 1']] : [[land, '1 1'], [land + 70, '1.14 .86'], [land + 160, '.96 1.05'], [land + 240, '1 1']];
-    T(rig, 'scale', sq.concat([[burst - 180, '1 1', 'ease-out'], [burst - 20, '1.07 .9', 'ease-in'], [burst + 90, '.95 1.08', 'ease-out'], [burst + 260, '1 1'], [settle - 220, '1 1'], [settle - 120, '1.03 .97'], [settle, '1 1']]));
+    T(rig, 'scale', sq.concat([[burst - 180, '1 1', 'ease-out'], [burst - 20, '1.07 .9', 'ease-in'], [burst + 90, '.95 1.08', kind ? 'ease-in' : 'ease-out']],
+      kind ? [[burst + 280, '1.9 1.9']] : [[burst + 260, '1 1'], [settle - 220, '1 1'], [settle - 120, '1.03 .97'], [settle, '1 1']]));
     // the wobbles (rotate on the rig's foot), growing; the seam glows brighter each time; the beams leak (High)
     const rot = [[wob0, '0deg']], sea = [[wob0 - 120, 0]];
-    for(let j = 0; j < wob; j++){ const t0 = wob0 + j*(wobMs + wobGap), amp = 4 + 2*j + tier, peak = .3 + .6*(j + 1)/wob;
+    for(let j = 0; j < wob; j++){ const t0 = wob0 + j*(wobMs + wobGap), amp = 4 + 2*j + (kind ? ki : tier), peak = .3 + .6*(j + 1)/wob;
       rot.push([t0, '0deg', 'ease-out'], [t0 + wobMs*.25, -amp + 'deg', 'ease-in-out'], [t0 + wobMs*.6, amp*.8 + 'deg', 'ease-in-out'], [t0 + wobMs*.85, -amp*.35 + 'deg', 'ease-out'], [t0 + wobMs, '0deg']);
       sea.push([t0, .18 + .1*j], [t0 + wobMs*.5, peak], [t0 + wobMs + wobGap*.6, .2 + .12*j]);
       beams.forEach((b, k)=>{ if(!b._pts) b._pts = {o:[[0, 0]], s:[[0, '1 .3']]}; const s0 = t0 + k*40; b._pts.o.push([s0, 0], [s0 + 110, .5 + .4*(j + 1)/wob], [s0 + 260, 0]); b._pts.s.push([s0, '1 .3'], [s0 + 140, '1 1'], [s0 + 260, '1 .6']); }); }
@@ -1303,11 +1378,14 @@ M.chestOpen = function(items, o){
     T(flash, 'scale', [[burst, '.3'], [burst + 420, lo ? '1.2' : '1.8']]);
     T(rays, 'opacity', [[burst + 60, 0], [burst + 360, lo ? .45 : .9], [settle, lo ? .45 : .9], [total, lo ? .4 : .55]]);
     if(!lo){ T(rays, 'scale', [[burst + 60, '.4', 'cubic-bezier(.2,.9,.4,1)'], [burst + 500, '1']]); T(rays, 'rotate', [[burst, '0deg'], [total, ((total - burst)*.015).toFixed(1) + 'deg']]); }
-    // slot mode: the chest's name lands with it; its grid springs up with the light, before the first slot flies out
-    if(nameEl){ T(nameEl, 'opacity', [[land, 0], [land + 160, 1]]); T(nameEl, 'translate', [[land, '-50% 8px', 'cubic-bezier(.2,.9,.4,1.4)'], [land + 220, '-50% 0px']]); }
-    if(grid){ T(grid, 'opacity', [[burst + 20, 0], [burst + 200, 1]]); T(grid, 'scale', [[burst + 20, '.82', 'cubic-bezier(.2,.9,.4,1.3)'], [burst + 220, '1']]); }
-    // the shake on landing (High), the dust off the feet (not Low)
-    if(hi) T(col0, 'translate', [[land, '0px 0px'], [land + 40, `0px ${px}px`], [land + 90, `0px ${-px*.5}px`], [land + 150, '0px 0px']]);
+    // slot mode: the closed chest dives in as the open one grows out of it, its inside empty
+    if(kind){ const s0 = Math.max(.25, Math.min(.9, 24*px/Math.max(1, frR.width)));
+      T(rig, 'opacity', [[burst + 60, 1], [burst + 280, 0]]);
+      T(frame, 'opacity', [[burst + 40, 0], [burst + 160, 1]]); T(frame, 'scale', [[burst + 40, s0.toFixed(3), 'cubic-bezier(.2,.9,.3,1.25)'], [burst + 340, '1']]); }
+    // the shake on landing (High), and on a great pull's hit (High); the dust off the feet (not Low)
+    if(hi){ const sh = [[land, '0px 0px'], [land + 40, `0px ${px}px`], [land + 90, `0px ${-px*.5}px`], [land + 150, '0px 0px']];
+      if(C4 && C4.great){ const t0 = C4.rev[0]; [[0, 9, 5], [35, -8, -4], [70, 6, 4], [105, -5, -2], [140, 3, 2], [175, -2, -1]].forEach(([d, x, y])=> sh.push([t0 + d, `${x}px ${y}px`])); sh.push([t0 + 215, '0px 0px']); }
+      T(col0, 'translate', sh); }
     const bit = (x, y, sz, c, kf)=>{ const e = document.createElement('i'); e.className = 'fxv-chest-bit'; e.setAttribute('aria-hidden', 'true');
       e.style.cssText = `left:${(x - sz/2).toFixed(1)}px; top:${(y - sz/2).toFixed(1)}px; width:${sz}px; height:${sz}px; background:${c};`; box.appendChild(e); KF(e, kf); };
     if(!lo) [-1, 1].forEach(sd=>{ for(let k = 0; k < 5; k++){ const dx = sd*px*(3 + k*1.6 + Math.random()*2), dy = -px*(.6 + Math.random()*2.2), d = 380 + k*40;
@@ -1319,46 +1397,90 @@ M.chestOpen = function(items, o){
       bit(px*12 + (Math.random()*2 - 1)*px*4, px*7, Math.max(3, Math.round(px*(k % 3 ? 1 : 1.6))), palette[k % 4],
         [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(t0), opacity:0, translate:'0px 0px'}, {offset:at(t0 + 30), opacity:1, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(t0 + d*.45), opacity:1, translate:`${(dx*.6).toFixed(1)}px ${dy.toFixed(1)}px`, easing:'cubic-bezier(.5,0,.8,.5)'},
           {offset:at(t0 + d), opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}]); }
-    // the loot: out of the mouth, up past its slot, down into it with a squash (the top tier's pop is bigger); a slot's flip pop shares its scale track
-    tokEls.forEach((t, i)=>{ const t0 = itemAt(i), s = slot[i], big = t.classList.contains('is-top'), f = flips[i];
+    // the row (CHEST1): out of the mouth, up past its place, down into it with a squash (the top tier's pop is bigger), a glint across
+    if(!kind) tokEls.forEach((t, i)=>{ const t0 = itemAt(i), s = slot[i], big = t.classList.contains('is-top');
       T(t, 'opacity', [[t0, 0], [t0 + 60, 1]]);
       T(t, 'translate', [[t0, `${s.dx.toFixed(1)}px ${s.dy.toFixed(1)}px`, 'cubic-bezier(.2,.75,.45,1)'], [t0 + rise*.55, `${(s.dx*.12).toFixed(1)}px ${(-ts*.55).toFixed(1)}px`, 'cubic-bezier(.5,0,.75,.4)'], [t0 + rise, '0px 0px']]);
-      T(t, 'scale', [[t0, '.25'], [t0 + rise*.55, big ? '1.3' : '1.12'], [t0 + rise, '1 1'], [t0 + rise + 70, '1.14 .86'], [t0 + rise + 170, '1 1']].concat(f ? [[f.flip, '1', 'ease-out'], [f.flip + 110, f.t ? '1.24' : '1.1'], [f.flip + 280, '1']] : []));
+      T(t, 'scale', [[t0, '.25'], [t0 + rise*.55, big ? '1.3' : '1.12'], [t0 + rise, '1 1'], [t0 + rise + 70, '1.14 .86'], [t0 + rise + 170, '1 1']]);
       const sh = t.querySelector('.fxv-chest-shine'); if(sh && !lo) T(sh, 'translate', [[settle - 120 + i*60, '-120% 0'], [settle + 300 + i*60, '320% 0']]); });
   }
-  // slot mode: each face turns over at its flip (a fade under reduced motion); the roll's flicker and a rare slot's glow around it
-  flips.forEach((p, i)=>{ const t = tokEls[i], q = t.querySelector.bind(t), f = p.flip, fade = red ? 120 : 90;
-    T(q('.c2-back'), 'opacity', [[f, 1], [f + fade, 0]]); T(q('.c2-front'), 'opacity', [[f, 0], [f + fade, 1]]);
-    if(red) return;
-    T(q('.c2-reel'), 'opacity', [[p.roll, 0], [p.roll + 20, 1], [f, 1], [f + 40, 0]]);
-    if(p.t) T(q('.c2-glow'), 'opacity', [[f - CHEST2_HOLD[p.t] - 150, 0], [f, 1], [f + 150 + p.t*100, p.t > 1 ? .8 : .55], [total, p.t > 1 ? .8 : .55]]); }); // a rare slot's glow builds in the pause and stays
+  // slot mode: each slot pops in (at its first cell), wears its climbing rarity, lands with a pop (Rare+ a ring and a glow), slides into order, then shows its item
+  let greatRays = null;
+  if(kind){ let sparkN = 0; const sil = root.querySelector('.c4-sil'), impact = root.querySelector('.c4-impact'), flashW = root.querySelector('.c4-flash'), wave = root.querySelector('.c4-wave');
+    tokEls.forEach((t, i)=>{ const r = ranks[i], c = C4.climbs[i], a = C4.app[i], s = C4.s[i], ld = C4.land[i], rv = C4.rev[i], q = t.querySelector.bind(t), fade = red ? 120 : 90, top0 = C4.great && !i;
+      T(t, 'color', [[0, wear(0), 'step-end']].concat(c.pings.map((pt, j)=> [s + pt, wear(j + 1), 'step-end'])));
+      const op = [[a, 0], [a + (red ? 120 : 60), 1]]; if(C4.great && i) op.push([C4.hit - 380, 1], [C4.hit - 260, .4], [C4.rev[0] + 200, .4], [C4.rev[0] + 420, 1]); // the others dim while the great one holds its breath
+      T(t, 'opacity', op);
+      T(q('.c2-back'), 'opacity', [[rv, 1], [rv + fade, 0]]); T(q('.c2-front'), 'opacity', [[rv, 0], [rv + fade, 1]]);
+      const tg = q('.c4-tags'); if(tg) [...tg.children].forEach((b, j)=>{ const qr = C4_EPIC + j, on = s + c.pings[qr - 1], pts = [[on - 1, 0, 'step-end'], [on, 1, 'step-end']]; if(qr < r) pts.push([s + c.pings[qr], 0]); T(b, 'opacity', pts); }); // the Epic+ names as it climbs; its own stays
+      if(r >= C4_FX) T(q('.c2-glow'), 'opacity', [[ld, 0], [ld + 160, r >= C4_LEG ? .95 : r >= C4_EPIC ? .7 : .45]]);
+      if(red) return;
+      const sc = [[a, '.3', 'cubic-bezier(.2,.9,.4,1.4)'], [a + 150, '1.15'], [a + 240, '1']];
+      c.pings.forEach((pt, j)=>{ const nx = j + 1 < c.pings.length ? c.pings[j + 1] - pt : 0; if(nx >= 110) sc.push([s + pt, '1', 'ease-out'], [s + pt + 45, (1.06 + .01*j).toFixed(2)], [s + pt + 110, '1']); });
+      sc.push([ld, '1', 'ease-out'], [ld + 80, r >= C4_EPIC ? '1.24' : r >= C4_FX ? '1.14' : '1.06'], [ld + 220, '1']);
+      if(C4.start[i] !== i) sc.push([C4.sortAt, '1', 'ease-in-out'], [C4.sortAt + C4.sortMs/2, '1.12'], [C4.sortAt + C4.sortMs, '1']);
+      if(top0) sc.push([C4.hit - 380, '1'], [C4.hit, '1.12'], [rv, '1.12', 'cubic-bezier(.2,.9,.4,1.3)'], [rv + 120, '1.5'], [rv + 380, '1']);
+      else sc.push([rv, '1', 'ease-out'], [rv + 90, r >= C4_FX ? '1.22' : '1.1'], [rv + 240, '1']);
+      T(t, 'scale', sc);
+      const ox = cellR[C4.start[i]].left - cellR[i].left, oy = cellR[C4.start[i]].top - cellR[i].top, off = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+      const tr = [[a, `${ox.toFixed(1)}px ${(oy - ts*.3).toFixed(1)}px`, 'cubic-bezier(.3,1.4,.5,1)'], [a + 200, off]];
+      if(C4.start[i] !== i) tr.push([C4.sortAt, off, 'cubic-bezier(.5,0,.3,1)'], [C4.sortAt + C4.sortMs, '0px 0px']);
+      if(top0){ for(let k = 0; k < 8; k++) tr.push([C4.hit - 360 + k*45, `${k % 2 ? 2 : -2}px ${k % 3 - 1}px`]); tr.push([C4.hit, '0px 0px']); } // it trembles
+      T(t, 'translate', tr);
+      if(r >= C4_FX){ const ring = q('.c4-ring'); T(ring, 'opacity', [[ld, 0, 'step-end'], [ld + 1, .9], [ld + 380, 0], [rv, 0, 'step-end'], [rv + 1, .9], [rv + 440, 0]]);
+        T(ring, 'scale', [[ld, '.85'], [ld + 380, '1.8', 'step-end'], [rv, '.85'], [rv + 440, r >= C4_EPIC ? '2.4' : '1.9']]); }
+      const nsp = Math.floor((r < C4_FX ? 0 : top0 ? (hi ? 22 : 12) : r >= C4_LEG ? 12 : r >= C4_EPIC ? 8 : 4)*(lo ? .5 : 1));
+      for(let k = 0; k < nsp && sparkN < 90; k++, sparkN++){ const e = document.createElement('i'), sz = Math.max(3, Math.round(ts*(k % 3 ? .07 : .11))); e.className = 'fxv-chest-bit c4-bit'; e.setAttribute('aria-hidden', 'true');
+        e.style.cssText = `left:calc(50% - ${sz/2}px); top:calc(50% - ${sz/2}px); width:${sz}px; height:${sz}px; background:${k % 3 === 1 ? '#ffffff' : k % 3 === 2 ? '#ffd04a' : 'currentColor'};`; t.appendChild(e);
+        const ang = k/nsp*Math.PI*2 + rnd()*.6, d = ts*(.55 + rnd()*.75)*(top0 ? 1.8 : 1), dx = Math.cos(ang)*d, dy = Math.sin(ang)*d - ts*.2, t0 = rv + rnd()*40, du = 420 + rnd()*260;
+        KF(e, [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(t0), opacity:0, translate:'0px 0px'}, {offset:at(t0 + 20), opacity:1, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(t0 + du*.6), opacity:1, translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`, easing:'ease-in'},
+          {offset:at(t0 + du), opacity:0, translate:`${dx.toFixed(1)}px ${(dy + ts*.35).toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${(dy + ts*.35).toFixed(1)}px`}]); }
+      if(top0){ greatRays = document.createElement('i'); greatRays.className = 'c4-rays'; greatRays.setAttribute('aria-hidden', 'true'); t.insertBefore(greatRays, t.firstChild);
+        T(greatRays, 'opacity', [[rv, 0], [rv + 220, .9]]); T(greatRays, 'scale', [[rv, '.4', 'cubic-bezier(.2,.9,.4,1)'], [rv + 500, '1']]); T(greatRays, 'rotate', [[rv, '0deg'], [total, ((total - rv)*.03).toFixed(1) + 'deg']]); } });
+    // a great pull: time stops on an impact frame (black, the slot's white silhouette, speed lines), a white flash, then the shockwave
+    if(C4.great){ const r0 = cellR[0], cx0 = r0.left + r0.width/2, cy0 = r0.top + r0.height/2, t0 = C4.rev[0];
+      if(!lo){ impact.style.setProperty('--ix', cx0.toFixed(0) + 'px'); impact.style.setProperty('--iy', cy0.toFixed(0) + 'px');
+        sil.style.cssText = `left:${(r0.left - 4).toFixed(0)}px; top:${(r0.top - 4).toFixed(0)}px; width:${(r0.width + 8).toFixed(0)}px; height:${(r0.height + 8).toFixed(0)}px;`;
+        T(impact, 'opacity', [[C4.hit, 0, 'step-end'], [C4.hit + 1, 1, 'step-end'], [C4.hit + 80, 0]]); }
+      T(flashW, 'opacity', [[C4.hit + (lo ? 0 : 80), 0, 'step-end'], [C4.hit + (lo ? 1 : 81), lo ? .6 : .85, 'ease-out'], [t0 + 180, 0]]);
+      wave.style.cssText += `left:${cx0.toFixed(0)}px; top:${cy0.toFixed(0)}px; width:${(r0.width*1.2).toFixed(0)}px; height:${(r0.width*1.2).toFixed(0)}px;`;
+      T(wave, 'opacity', [[t0, 0, 'step-end'], [t0 + 1, 1], [t0 + 650, 0]]); T(wave, 'scale', [[t0, '.4', 'cubic-bezier(.1,.7,.3,1)'], [t0 + 650, '7']]); }
+  }
   T(hint, 'opacity', [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
   T(go, 'opacity', [[settle, 0], [settle + 220, 1]]); if(!red) T(go, 'translate', [[settle, '0px 8px', 'ease-out'], [settle + 220, '0px 0px']]);
-  // sounds, the roll's flicker and the settle, on timers (a skip clears them)
+  // sounds and the settle, on timers (a skip clears them)
   const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
   const S = (ms, name, ...a)=> timer(ms, ()=> snd(name, ...a));
   const kit = (ms, name, ...a)=> timer(ms, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K[name] === 'function') K[name](...a); }catch(e){} });
   if(red) S(80, 'chestBurst', heat);
   else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(heat >= 2 && !lo) kit(wob0, 'rareRise', heat >= 3);
-    S(burst, 'chestBurst', heat); items.forEach((it, i)=>{ if(!kind && (it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i % 8); }); }
-  flips.forEach(p=> timer(p.flip, ()=>{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K.packReveal === 'function') K.packReveal(CHEST2_BAND[p.t]); }));
-  // the roll: from the first roll on, every 70 ms the rolling slots show another icon
-  const t00 = performance.now(); let tick = null;
-  if(kind && !red) timer(flips[0].roll, ()=>{ tick = setInterval(()=>{ const now = performance.now() - t00;
-    tokEls.forEach((t, i)=>{ if(now >= flips[i].roll && now < flips[i].flip) t.querySelector('.c2-reel').textContent = CHEST2_ICONS[(Math.random()*CHEST2_ICONS.length) | 0]; }); }, 70); });
-  let settled = false, closing = false, skipped = false, idle = null, settledAt = 0, resolve = null;
+    S(burst, 'chestBurst', heat); if(!kind) items.forEach((it, i)=>{ if((it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i % 8); }); }
+  if(kind){ // slot mode: a pop a slot (higher each cell), a tick a ping (one every 38 ms at most), a heartbeat in a long hold, a chord as Rare+ lands, the reveal at its pitch
+    let lastPing = -1e9, rise6 = Infinity; const leg = ranks[0] >= C4_LEG;
+    tokEls.forEach((t, i)=>{ const c = C4.climbs[i], s = C4.s[i], r = ranks[i];
+      if(!red){ S(C4.app[i] + 20, 'lootPop', Math.min(7, C4.start[i]));
+        c.pings.forEach((pt, j)=> timer(s + pt, ()=>{ const now = performance.now(); if(now - lastPing < 38 && j < r - 1) return; lastPing = now; snd('chestPing', j + 1); }));
+        if(c.hold >= 400){ const after = c.tease === 'second' ? c.pings[0] : c.tease === 'last' ? c.pings[r - 2] : c.pings[r - Math.min(4, r - 1) - 1]; kit(s + after + 150, 'heartbeat', false); if(c.hold > 1000) kit(s + after + 650, 'heartbeat', true); }
+        if(r >= 6) rise6 = Math.min(rise6, s + c.pings[5]); }
+      if(r >= C4_FX) kit(C4.land[i], 'packReveal', r >= C4_LEG ? 11 : r >= C4_EPIC ? 7 : 4);
+      S(C4.rev[i] + 10, 'chestReveal', r, C4.pitch[i]); });
+    if(isFinite(rise6) && !lo) kit(rise6, 'rareRise', leg);
+    if(C4.moved && !red) S(C4.sortAt, 'swiftZip');
+    if(C4.great){ kit(C4.hit - 380, 'heartbeat', true); kit(C4.rev[0], 'leaderSlam'); kit(C4.rev[0] + 30, 'packReveal', 12); } }
+  let settled = false, closing = false, skipped = false, idle = null, idle2 = null, settledAt = 0, resolve = null;
   const done = new Promise(r=> resolve = r);
-  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled'); clearInterval(tick);
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled');
     if(sr) sr.textContent = items.map(it=> it.label).filter(Boolean).join(', ');
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
+    if(greatRays) try{ const a0 = (total - C4.rev[0])*.03; idle2 = greatRays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:12000, iterations:Infinity}); }catch(e){}
     const dwell = o.dwell != null ? o.dwell : kind ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0) timer(dwell, ()=> close()); };
   const skip = ()=>{ if(settled || closing) return; const late = A.length && A[0].currentTime != null && A[0].currentTime >= settle; skipped = !late;
-    timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); A.forEach(a=>{ try{ a.finish(); }catch(e){} }); root.querySelectorAll('.c2-reel').forEach(r=> r.textContent = '');
+    timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.finish(); }catch(e){} });
     if(skipped) snd('lootPop', 3); onSettle(); };
-  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); document.removeEventListener('keydown', onKey, true);
-    A.concat(idle ? [idle] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
-  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); root.style.pointerEvents = 'none';
+  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
+    A.concat(idle ? [idle] : [], idle2 ? [idle2] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
+  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
     if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
     let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); };
     if(f) f.onfinish = fin; setTimeout(fin, 420); };
@@ -1375,12 +1497,12 @@ M.chestOpen = function(items, o){
   if(document.hidden) skip(); // a hidden tab: everything revealed at once
   return done;
 };
-// CHEST2 (2026-12-09) / CHEST3 (2026-12-19): the loot of a dungeon chest: chestOpen in slot mode (the kind's chest, then its grid of slots that roll
-// and flip by rarity). Same items, overlay, keys, chestStop and chestState; the slot look is the CHEST2 / CHEST3 blocks of arena_template.html.
+// CHEST2 (2026-12-09) / CHEST3 (2026-12-19) / CHEST4 (2026-12-24): a dungeon chest's loot: chestOpen in slot mode (the kind's chest, then the slot show).
+// Same items, overlay, keys, chestStop and chestState; the look is the CHEST2 / CHEST3 blocks of arena_template.html.
 M.chestSlots = function(items, o){ return M.chestOpen(items, Object.assign({}, o, {slots:true})); };
 // close an open chest at once (its promise resolves); the game calls it when the screen under it goes away
 M.chestStop = function(){ if(chestCur) chestCur.close(true); };
-// for tests and the GIF tool: the open chest's plan, its timers and its timeline animations
+// for tests and the frame tools: the open chest's plan, its timers and its timeline animations
 M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
 
 // =====================================================================================================================

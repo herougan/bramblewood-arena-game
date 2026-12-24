@@ -2881,7 +2881,7 @@
  "Low: nothing can find or hit it until it strikes": "엎드림: 공격할 때까지 아무것도 찾거나 맞힐 수 없음",
  "Under {n} Health at round's end: sinks": "라운드 종료 시 체력 {n} 미만: 가라앉음",
  "Undo": "실행 취소",
- "Unique": "고유",
+ "Unique": "유니크",
  "Unique and rarer cards have one gem socket on each copy. Set a Materia gem in it for a lasting bonus. Setting a gem costs, and so does taking it out (the gem comes back). Craft gems from Magic Dust on the bench.": "유니크 이상 카드는 사본마다 보석 소켓이 하나 있어요. 마테리아 보석을 끼우면 오래가는 보너스를 받아요. 끼울 때도 뺄 때도 비용이 들어요(보석은 돌아와요). 보석은 작업대에서 마법 가루로 만들어요.",
  "Unit Health": "유닛 체력",
  "Units defeated": "처치한 유닛",
@@ -6688,5 +6688,6 @@
  "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.": "공격할 때 던져요. 다음 라운드에 부메랑이 공격과 같은 속도로 줄을 따라 돌아와 같은 대상을 다시 쳐요(대상이 없으면 빗나가요). 던진 유닛이 받고, 그것이 그 라운드의 공격이에요. 가시덤불에 던지면 갈 때와 올 때 모두 맞혀요. 던진 유닛이 없으면 그 줄의 내 유닛(부메랑이 있으면 받아요)이나 내 가시덤불을 쳐요. 비행 유닛은 피하지 못해요.",
  "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).": "도착하면 목재 1을 내고 능력치 절반(대기 1)의 복제를 최대 {n}번 만들어요.",
  "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real card{s}.": "낼 때 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요.",
- "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "내면 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요."
+ "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.": "내면 무덤의 무작위 생물 카드 {n}장을 진짜 카드로 옆에 되살려요.",
+ "Dropped by enemies you defeated": "쓰러뜨린 적이 떨어뜨린 전리품"
 }
