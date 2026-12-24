@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd14cea39715b', BUILD_CARD_HASH = 'cd15903e6de677700c8e20b356c1f59dc6d46122d09c7787fff1ad2341cdf839';
+const BUILD_ID = '5f84118cd91e', BUILD_CARD_HASH = 'cd15903e6de677700c8e20b356c1f59dc6d46122d09c7787fff1ad2341cdf839';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18494,9 +18494,9 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mo", unlockAfter:"mcm", mapField:{tangledRoots:true}  , name:"The Old Bramble", icon:"🌿", blurb:"The old wood by moonlight — glow-worms in the thorns, owls on the arches, and a path older than the village.", sequential:true,
     nodes: [
-      { key:"0-B-1", kind:"skirmish", name:"Thorn Path", icon:"🌿", leaders:["hedgehog-herbalist"], showcase:"strangler-vine", deck:{"strangler-vine":2,"hedgehog-herbalist":3,"praying-mantis-striker":2,"firetail-trickster":1,"beetle-grunt":4}                                              , rewards:{first:{gold:80, dust:10}}, requires:[] },
+      { key:"0-B-1", kind:"skirmish", name:"Thorn Path", icon:"🌿", leaders:["hedgehog-herbalist"], showcase:"strangler-vine", deck:{"strangler-vine":2,"hedgehog-herbalist":3,"praying-mantis-striker":2,"firetail-trickster":1,"beetle-grunt":3,"grass-snake":1}                                                , rewards:{first:{gold:80, dust:10}}, requires:[] },
       { key:"0-B-2", kind:"skirmish", name:"The Briar Ring", icon:"🌿", leaders:["carrion-fly-swarm"], showcase:"hedgehog-herbalist"  , deck:{"smoke-raccoon":3,"beetle-grunt":3,"carrion-fly-swarm":3,"glow-worm":2,"moonlit-assassin-bug":3}                                      , hqHp:53, rewards:{first:{gold:100, dust:13}}, requires:["0-B-1"] },
-      { key:"0-B-3", kind:"skirmish", name:"Root Gate", icon:"🌿", leaders:["strangler-vine"], showcase:"carrion-fly-swarm", hqHp:30, deck:{"strangler-vine":3,"carrion-fly-swarm":3,"glow-worm":4,"beetle-grunt":4,"tusked-vanguard":3,"grass-snake":3}                                                    , rewards:{"first":{"gold":120,"dust":16}}, requires:["0-B-2"] },
+      { key:"0-B-3", kind:"skirmish", name:"Root Gate", icon:"🌿", leaders:["strangler-vine"], showcase:"carrion-fly-swarm", hqHp:30, deck:{"strangler-vine":3,"carrion-fly-swarm":3,"glow-worm":4,"beetle-grunt":4,"tusked-vanguard":3,"night-watchman":3}                                                  , rewards:{"first":{"gold":120,"dust":16}}, requires:["0-B-2"] },
       { key:"0-B-4", kind:"boss", name:"The Old Bramble", icon:"👑", showcase:"ent"  , leaders:["ent"], deck:{"ent":3,"carrion-fly-swarm":3,"tusked-vanguard":3,"night-watchman":4,"moonlit-assassin-bug":2}                                                      , rewards:{"first":{"gold":200,"dust":30}}, rules:{"bossGimmick":"crackingBark"}  , requires:["0-B-3"] },
     ]},
   { id:"tw", unlockAfter:"m24", name:"The Babel Spire", icon:"🗼", sequential:true, nodes: [] },

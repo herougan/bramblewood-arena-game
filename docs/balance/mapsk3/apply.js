@@ -10,9 +10,11 @@ const NODES = {
   '2-A-1': { 'grass-snake': 'beaver-builder' }, // Lilypad Reach: a Beaver Builder pair for the Grass Snake pair (Thanatosis is Map 49's now; the first fight was under its 90 target)
   '2-A-4': { 'grass-snake': 'lotus-frog' },   // Lilypad Reach: its leader too (the Green Frog, 3/9, the snake's size)
   '3-7': { 'great-skua': 'razorbill' },       // Gannet Cliffs' boss: the Razorbill for the Great Skua (Dogfighter is Map 38's now)
-  '0-B-3': { 'night-watchman': 'grass-snake' } // The Old Bramble (Map 49): Thanatosis premieres here, so the Grass Snake fights here (uncommon for uncommon)
 };
-const WHY = { '2-A-1': 'Thanatosis is reserved for Map 41+', '2-A-4': 'Thanatosis is reserved for Map 41+', '3-7': 'Dogfighter premieres on Map 38', '0-B-3': 'Thanatosis premieres here (the Grass Snake)' };
+// a share of a card's copies: node -> {out: [in, copies]} (The Old Bramble, Map 49: Thanatosis premieres here, so one Grass Snake fights here; 3 of them for
+// 49-3's Night Watchmen read 57.3 -> 81.5 against target 52.9 on 7300, run 51513485062, so one copy in 49-1 for a Beetle Grunt, 2/7 common, instead)
+const PART = { '0-B-1': { 'beetle-grunt': ['grass-snake', 1] } };
+const WHY = { '2-A-1': 'Thanatosis is reserved for Map 41+', '2-A-4': 'Thanatosis is reserved for Map 41+', '3-7': 'Dogfighter premieres on Map 38', '0-B-1': 'Thanatosis premieres here (the Grass Snake)' };
 for (const [key, swaps] of Object.entries(NODES)) {
   const i = one(`      { key:"${key}",`, 'fight ' + key), parts = lines[i].split(/(\/\*.*?\*\/)/), was = []; // the line's live code only: its /* history */ keeps the old decks
   let did = false, deckAt = -1;
@@ -27,6 +29,12 @@ for (const [key, swaps] of Object.entries(NODES)) {
   if (did) { const why = ` /* 2026-12-24 (MAPSK3, owner 12-24 11:51: ${WHY[key]}): ${Object.entries(swaps).map(x => x.join(' -> ')).join(', ')}${was.length ? '; deck (was ' + was[0] + ')' : ''} */`;
     const p = deckAt >= 0 ? deckAt : 0; parts[p] = deckAt >= 0 ? parts[p].replace(/\bdeck:\{[^}]*\}/, m => m + why) : parts[p] + why; lines[i] = parts.join(''); done.push(key); }
 }
+for (const [key, part] of Object.entries(PART)) {
+  const i = one(`      { key:"${key}",`, 'fight ' + key), parts = lines[i].split(/(\/\*.*?\*\/)/); let did = false;
+  for (let p = 0; p < parts.length; p += 2) parts[p] = parts[p].replace(/\bdeck:(\{[^}]*\})/, (all, d) => { const deck = JSON.parse(d); let hit = false;
+    for (const [o, [n, k]] of Object.entries(part)) { if (deck[n] >= k || !(deck[o] > k)) continue; deck[o] -= k; deck[n] = (deck[n] || 0) + k; hit = true; }
+    if (!hit) return all; did = true; return 'deck:' + JSON.stringify(deck) + ` /* 2026-12-24 (MAPSK3, owner 12-24 11:51: ${WHY[key]}): ${Object.entries(part).map(([o, [n, k]]) => o + ' -' + k + ', ' + n + ' +' + k).join('; ')}; deck (was ${d}) */`; });
+  if (did) { lines[i] = parts.join(''); done.push(key); } }
 // 2-A-1's first clear: the Grass Snake was its skirmish-exclusive card; the Green Frog, a pack card new on the list and in its deck, is its first-clear pack card (GD-5)
 if (!lines.some(l => l.startsWith("  'mp:2-A-1': "))) { const i = one("  'mp:2-A-3': ", "the 'mp:2-A-3' first-clear row");
   lines.splice(i, 0, "  'mp:2-A-1': 'lotus-frog', // 2026-12-24 (MAPSK3): Map 4 Lilypad Reach 2-A-1 Lily Hop: the Grass Snake (its skirmish-exclusive card) went to Map 49 with Thanatosis; the Green Frog, a pack card new on the list and in the deck, in its place (GD-5)"); done.push('first clear mp:2-A-1'); }
