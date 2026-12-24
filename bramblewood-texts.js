@@ -5705,7 +5705,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-cat-ex-heart": "Heart tokens",
   "ui.cos2-cat-ex-tally": "Win tallies",
   "ui.cos2-cat-ex-stamp": "Run stamps",
-  "ui.cos2-cat-ex-badge-frame": "Level frames"
+  "ui.cos2-cat-ex-badge-frame": "Level frames",
+  "ui.ex-op-drill": "Drill",
+  "ui.ex-op-drill-d": "Two cards get +{n}/+{n} next match.",
+  "ui.ex-op-tales": "Tales",
+  "ui.ex-op-tales-d": "Swap your 🐚 missions for new ones.",
+  "ui.ex-tut-lab": "The Laboratory bends a card: a new skill, a copy, or a rarer card.",
+  "ui.ex-tut-forge": "The Forge toughens your cards and your bramble for the whole run.",
+  "ui.ex-tut-altar": "The Altar trades: give something up for something better.",
+  "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
+  "ui.ex-tut-tree": "Tap your Level to open the Trail Tree."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
