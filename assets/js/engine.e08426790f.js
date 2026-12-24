@@ -715,6 +715,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   opts = opts || {};
   const recordEvents = !!opts.recordEvents;
   const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 2, fireDart: 5, serratedDart: 3}};
+  const PERMAFROST_ROUNDS = 1;
   function eng38Pick(list){ return !list || !list.length ? null : list.length === 1 ? list[0] : list[Math.floor(rnd() * list.length)]; }
   function eng38Best(list, cmp){ if(!list || !list.length) return null; let top = [list[0]];
     for(let i = 1; i < list.length; i++){ const c = cmp(list[i], top[0]); if(c < 0) top = [list[i]]; else if(c === 0) top.push(list[i]); }
@@ -1663,8 +1664,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!(c.hp > 0)){ k--; continue; }   if(!eng36Lands(c, 'freeze')) continue;   c.frozen = (c.frozen||0) + 1;
           const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
-          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0 && c.hp > 0  ){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1;   if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); }
+          const fb = pid === 2 ? (Number(rules.frostbite)||0) : 0;
+          if(fb > 0 && c.hp > 0  ){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); }
           if(weak) settleFalls(players, sideOf, stats, events);   } });
       if(iced) removeDeadCards(players, sideOf, {}, stats, events);
   }
@@ -2268,7 +2269,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function prongSpecOf(def){ const e = (def && def.effects) || {}; if(e.stealth) return null;
     for(const p of PRONG_SPECS){ if(e[p.key] || (p.key === 'fork' && e.swipe === true)) return {kind:p.key, n:p.n, range:p.range}; }
     return null; }
-  function attackDmgType(attDef){ const e = (attDef && attDef.effects) || {}; return (e.magic || e.supreme) ? 'magic' : ((attDef && attDef.dmgType) || 'physical'); }
+  function attackDmgType(attDef){ const e = (attDef && attDef.effects) || {}, t = (e.magic || e.supreme) ? 'magic' : ((attDef && attDef.dmgType) || 'physical'); return (t === 'physical' && e.frostbite && en6Cold()) ? 'cold' : t; }
   function darkNow(){ const ph = phaseActive() ? getPhase() : null; return ph === 'night' || !!darkRule(); }
   function spiritHalves(card, dmgType, fromAttack){
     const e = effectsOf(card); let n = 0; const magic = dmgType === 'magic'; if(dmgType === 'true') return 0;
@@ -4902,7 +4903,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         sk1Ev(events, {type:'statusFx', kind:'punish', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:x.defId, targetUid:x.uid, amount:n, dmg}); }); }));
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
   }
-  const SK1_CLEANSE = ['bleed', 'scar', 'corrode', 'brittle', 'exposed', 'exploit', 'vulnerable', 'feeble'  , 'shocked', 'staggered', 'armorLoss', 'burn'];
+  const SK1_CLEANSE = ['bleed', 'scar', 'corrode', 'brittle', 'exposed', 'exploit', 'vulnerable', 'feeble'  , 'shocked', 'staggered', 'armorLoss', 'burn', 'permafrost'  ];
   function sk1CleanseUnit(c, n){
     if(!c) return 0; let left = n == null ? Infinity : n, removed = 0;
     for(const k of SK1_CLEANSE){ if(left <= 0) break; if(!(c[k] > 0)) continue; const d = Math.min(left, c[k]); c[k] -= d; left -= d; removed += d; }
@@ -5750,7 +5751,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(!(card.water > 0)){ card.water = 1; en20Ev(card, 'en20Soak', {amount: 1, total: 1}); }
       return; }
     if(dmgType !== 'heat') return;
-    if(card.frozen > 0 && card.hp > 0){ card.frozen = 0; card._frozenJustSet = false; en20Ev(card, 'en20Thaw'); }
+    if(card.frozen > 0 && card.hp > 0){ card.frozen = 0; card._frozenJustSet = false; card.permafrost = 0; en20Ev(card, 'en20Thaw'); }
     if(card.water > 0){ card.water = 0; en20Ev(card, 'en20Dry', {amount: 1, total: 0}); return; }
     if(!ignite || !(card.hp > 0) || resistFactor(card.defId, 'heat') < 1) return;
     if(effectsOf(card).dropRoll){ card.burn = 0; card.wait = (card.wait || 0) + EN20.rollWait; en20Ev(card, 'en20Roll', {amount: EN20.rollWait}); return; }
@@ -6198,6 +6199,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const bounced = shotBounced; shotBounced = false;
           if(hitCard && shot.status) applyShotStatus(shot.status, (shot.n || 1) + (shot.status === 'poison' ? venomBoost(bounced ? otherId(pid) : pid) : 0), hitCard, c, sideOf(pid), sideOf(otherId(pid)), events, ensureStat(stats, sideOf(pid), c.defId));
           if(hitCard && shot.tip && !bounced) en7HitStatuses(c, hitCard, sideOf(pid), sideOf(otherId(pid)), events, 'shot', shot.tip);
+          if(hitCard && shot.boltKey === 'blast' && !shot.noPull && !bounced && hitCard.frozen > 0 && hitCard.hp > 0){ hitCard.permafrost = PERMAFROST_ROUNDS; if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(otherId(pid)), targetDefId:hitCard.defId, targetUid:hitCard.uid, amount:PERMAFROST_ROUNDS, left:PERMAFROST_ROUNDS}); }
           if(hitCard && shot.spitfire && !bounced && rnd() < 0.5){ const by = adjacentFoesOf(enemy, hitCard); if(by.length) skillAreaHit(players, sideOf, pid, c, by[Math.floor(rnd()*by.length)], 1, 'heat', stats, events, {spitfireSplash:true}); }
           settleFalls(players, sideOf, stats, events, killCredit);
         });
@@ -7720,8 +7722,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const readyNow = [];
     [p1,p2].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{
       if(c.reloadRemaining>0){ if(c._reloadJustSet){ c._reloadJustSet = false; } else { c.reloadRemaining -= 1; } }
-      let frostTick = false;
-      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else { c.frozen -= 1; frostTick = true; } }
+      let frostTick = false, permaHold = false;
+      if(c.permafrost > 0 && !(c.frozen > 0)) c.permafrost = 0;
+      if(c.frozen>0){ if(c._frozenJustSet) c._frozenJustSet=false; else if(c.permafrost > 0){ c.permafrost -= 1; permaHold = true; } else { c.frozen -= 1; frostTick = true; } }
       if(frostTick && c.frozen === 0 && c._readyAfterThaw){ c._readyAfterThaw = false; if(c.wait === 0) readyNow.push({pl, card:c}); }
       if(c.asleep>0 && !c.hibernating){ if(c._asleepJustSet) c._asleepJustSet=false; else c.asleep -= 1; }
       if(c.paralyzed>0){ if(c._paralyzedJustSet) c._paralyzedJustSet=false; else c.paralyzed -= 1; }
@@ -7759,6 +7762,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.scared > 0 && !(c.scaredUntil > combatNo)) c.scared = 0;
       if(c.staggered>0){ if(c._staggeredJustSet) c._staggeredJustSet=false; else c.staggered -= 1; }
       if(c.stunned){ if(c._stunnedJustSet) c._stunnedJustSet = false; else c.stunned = Math.max(0, (c.stunned|0) - 1); return; }
+      if(permaHold){ if(recordEvents && events) events.push({type:'statusFx', kind:'permafrost', side:sideOf(pl.id), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pl.id), targetUid:c.uid, targetDefId:c.defId, left:c.permafrost, held:true}); return; }
       if(frostTick){
         if(recordEvents && events) events.push({type:'statusFx', kind:'thaw', side:sideOf(pl.id), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pl.id), targetUid:c.uid, targetDefId:c.defId, left:c.frozen});
         return; }
@@ -27680,7 +27684,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c1575096f7", "es": "assets/lang/es.js?v=701d952c41", "fr": "assets/lang/fr.js?v=a1749ba1ec", "id": "assets/lang/id.js?v=7b3ab3fd14", "it": "assets/lang/it.js?v=8b4526d649", "ja": "assets/lang/ja.js?v=4db5daff07", "ko": "assets/lang/ko.js?v=617824e314", "pt": "assets/lang/pt.js?v=0f085955a1", "ta": "assets/lang/ta.js?v=25c7dc3c1f", "tl": "assets/lang/tl.js?v=9f9d97874a", "zh-Hans": "assets/lang/zh-Hans.js?v=768d377c7e", "zh-Hant": "assets/lang/zh-Hant.js?v=55ea2d826d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=676662d58f", "es": "assets/lang/es.js?v=b668bf3012", "fr": "assets/lang/fr.js?v=2ac38a6c5f", "id": "assets/lang/id.js?v=0f543dff54", "it": "assets/lang/it.js?v=5e87b11dae", "ja": "assets/lang/ja.js?v=6c8e6547ec", "ko": "assets/lang/ko.js?v=1aff51d219", "pt": "assets/lang/pt.js?v=8d8ef594a4", "ta": "assets/lang/ta.js?v=32da4febdb", "tl": "assets/lang/tl.js?v=acfb991b7e", "zh-Hans": "assets/lang/zh-Hans.js?v=0fba0ecca9", "zh-Hant": "assets/lang/zh-Hant.js?v=42929d85ad"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32061,7 +32065,7 @@ const TEXT =  {
   "ui.skn-water-blast": "Water Blast",
   "ui.skn-poison-blast": "Poison Blast",
   "ui.skn-shock-blast": "Electric Blast",
-  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.",
+  "ui.sk-blast-ice": "Every 2nd Ready turn, ice ({n}) hits the enemy facing it and both beside it. That enemy gets Permafrost.",
   "ui.sk-blast-fire": "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-water": "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.",
   "ui.sk-blast-poison": "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.",
@@ -33044,7 +33048,7 @@ const TEXT =  {
   "ui.sklong-waterBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} water damage and soaks it: the target is Wet and its Burn goes out. Lightning deals 1 more to a Wet unit and runs on to Wet units beside it. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-acidBolt": "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} acid damage that ignores Armor and is doubled against Structures. Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
   "ui.sklong-poisonBolt": "Every upkeep while it is Ready, it spits poison at the enemy facing it (or the nearest): no damage, but {n} Poison (at a bramble, {n} poison damage). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.",
-  "ui.sklong-blast": "Every second round it is Ready, at the bolts' Speed 2, ice hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} cold damage each, each with a 1 in 2 chance to Freeze. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
+  "ui.sklong-blast": "Every second round it is Ready, at Speed 2, ice hits the enemy facing it (or the nearest) and both units beside it for {n} cold damage each; each hit that deals damage Freezes until the round ends. The main target also gets Permafrost: it stays Frozen through the next round unless fire hits it or a Cleanse removes it. Taunt and Guardian don't pull the side hits. Bolts count as one skill.",
   "ui.sklong-fireBlast": "Every second round it is Ready, at the bolts' Speed 2, fire hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} fire damage each; fire sets dry units Burning. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-shockBlast": "Every second round it is Ready, at the bolts' Speed 2, lightning hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} lightning damage each, Shocking each for a round. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
   "ui.sklong-waterBlast": "Every second round it is Ready, at the bolts' Speed 2, water hits the enemy facing it (or the nearest) and the units on both sides of that one for {n} water damage each, leaving each Wet. Taunt and Guardian don't pull the side hits. All bolt skills count as one skill.",
@@ -33250,7 +33254,17 @@ const TEXT =  {
   "ui.skcombo-dynamite": "Embrittle or Rend first: Fragile neighbours take double.",
   "ui.skweak-changeling": "True Sight sees through its disguise.",
   "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again.",
-  "ui.codex3-weak": "Weaknesses"
+  "ui.codex3-weak": "Weaknesses",
+  "ui.skn-frostbite": "Frost-Bite",
+  "ui.sk-frostbite": "While the field is cold, its swings deal ice damage and Freeze what they hit.",
+  "ui.sk-frostbite-codex": "Cold: Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, and Winter. Elsewhere its swings stay physical.",
+  "ui.sklong-frostbite": "While the field is cold (Frigid, Hail, Freezing, the map's frost, the tundra and frostfire maps, Winter), its swings deal ice damage instead of physical. Each hit that deals damage Freezes the target until the round ends (a Frozen unit can't act and its Wait doesn't count down), puts out its Burn and leaves it Wet. Armor still counts. Elsewhere its swings stay physical.",
+  "ui.skweak-frostbite": "Cold-resistant units take half and are never Frozen; cold-immune units take nothing. When the field isn't cold, it does nothing.",
+  "ui.skcombo-frostbite": "Lightning: the Wet it leaves takes 1 more shock and passes it on. Quick swings: a Freeze before the target acts costs it its swing.",
+  "ui.fb2-permafrost-tip": "Permafrost: stays Frozen {n} more round{s}. Fire thaws it; Cleanse removes it.",
+  "ui.fb2-permafrost-float": "🧊 Permafrost",
+  "ui.fb2-log-lay": "locked {name} in Permafrost 🧊",
+  "ui.fb2-log-held": "stays Frozen: Permafrost 🧊"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
