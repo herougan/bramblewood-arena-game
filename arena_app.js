@@ -37541,7 +37541,6 @@ function expeditionAct(a, b){
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed).catch(()=>{}); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
   draw();
 }
 // ROGUE5 (2026-12-16): another fight may not quietly replace a paused Expedition fight (it would count as lost): ask first; true = asked, the caller stops and go() runs on OK.
