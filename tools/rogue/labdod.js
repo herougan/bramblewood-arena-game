@@ -12,7 +12,7 @@
 //     of the day keeps them; nearest in wins first), else the day's bots; the same foes and seeds for every option. An option's worth is its share
 //     won less Walk on's, in points of a match. --horizon h also plays each copy on under
 //     the policy against the bots for up to h rounds (wins less Walk on's; far noisier: a 3.4-win spread a visit at h 8).
-//   node tools/rogue/labdod.js sum FILE...   (both kinds of rows)
+//   node tools/rogue/labdod.js sum FILE... [--rolls]   (both kinds of rows; --rolls: each option also by its roll: Mutate's skill, Tech's module, Temper's stat, an artefact's tier)
 // Shard by days (2 cores shared: nice -n 10, a block under ~10 minutes).
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -94,7 +94,8 @@ function probeAt(cx, run, kinds, h, k, d, i, foes){
     else base.pending = K === 'camp' ? {k: 'camp', o: R.actOffers(cx, base, 'camp')} : {k: 'act', a: K, o: R.actOffers(cx, base, K)};
     const {out, pol} = candidates(cx, base); if(out.length < 2) return;
     const cand = out.map(x=>{ const c = clone(base); if(!R.choose(cx, c, x.c, 0)) return null; const rate = k ? panel(cx, c, k, d, foes) : null, res = h ? rollout(cx, c, run.round, h) : [];
-      return {id: x.id, c: x.c, v: +x.v.toFixed(2), rate: rate == null ? null : +rate.toFixed(3), gain: wins(res), res: res.join(''), over: c.over || null}; }).filter(Boolean);
+      const o = base.pending.k === 'act' && Number.isInteger(x.c.pick) ? base.pending.o[x.c.pick] : null, roll = o ? (o.k || o.t || o.s || (o.art && R.ARTS[o.art] ? 'T' + R.ARTS[o.art].t : '')) : '';
+      return {id: x.id, roll, c: x.c, v: +x.v.toFixed(2), rate: rate == null ? null : +rate.toFixed(3), gain: wins(res), res: res.join(''), over: c.over || null}; }).filter(Boolean);
     rows.push({kind: 'probe', act: K, day: d, i, r: run.round, w: run.wins, hearts: run.hearts, leader: run.leader, offered: K === 'shop' ? null : base.pending.o.map(o=> o.id), pol, k, h, cand}); });
   return rows; }
 function probeDay(d, n, kinds, every, h, k, v){
@@ -120,7 +121,7 @@ function cmdProbe(a){
 const mean = a=> a.length ? a.reduce((x, y)=> x + y, 0) / a.length : 0;
 const se = a=>{ if(a.length < 2) return 0; const m = mean(a); return Math.sqrt(a.reduce((t, x)=> t + (x - m) * (x - m), 0) / (a.length - 1) / a.length); };
 const pct = (k, n)=> n ? (100 * k / n).toFixed(0) + '%' : '-';
-function summary(rows){
+function summary(rows, a_rolls){
   const out = [];
   const ai = rows.filter(r=> r.kind === 'ai'), meets = rows.filter(r=> r.kind === 'meets').flatMap(r=> r.meets);
   [...new Set(ai.map(r=> r.v + (r.ranked ? ' ranked' : ' casual')))].sort().forEach(k=>{ const rs = ai.filter(r=> r.v + (r.ranked ? ' ranked' : ' casual') === k);
@@ -147,11 +148,13 @@ function summary(rows){
       + (rs[0].h ? ', ' + mean(lb.map(c=> c.gain)).toFixed(2) + ' wins in ' + rs[0].h + ' rounds' : '') + '; the policy takes ' + baseId + ' ' + pct(polBase, L.length));
     out.push('   option        offered   d match pts (se)   best of visit  policy picks  policy value d' + (rs[0].h ? '   d wins (se)' : ''));
     const sig = x=> mean(x.dr) - 2 * se(x.dr) > 0 ? ' +' : mean(x.dr) + 2 * se(x.dr) < 0 ? ' -' : '  ';
+    if(a_rolls) rs.forEach(r=>{ const b = r.cand.find(c=> c.id === baseId); if(!b) return; r.cand.forEach(c=>{ if(!c.roll || c.rate == null || b.rate == null) return; const x = ids[c.id + '/' + c.roll] = ids[c.id + '/' + c.roll] || {d: [], dr: [], best: 0, pol: 0, n: 0, val: [], sub: true};
+      x.n++; x.dr.push(100 * (c.rate - b.rate)); x.pol += r.pol === c.id; x.val.push(c.v - b.v); }); });
     Object.keys(ids).sort((a, b)=> mean(ids[b].dr) - mean(ids[a].dr)).forEach(id=>{ const x = ids[id], f = v=> (v >= 0 ? '+' : '') + v.toFixed(1);
       out.push('   ' + id.padEnd(14) + String(x.n).padStart(6) + ('    ' + f(mean(x.dr)) + ' (' + se(x.dr).toFixed(1) + ')' + sig(x)).padEnd(20) + pct(x.best, x.n).padStart(13) + pct(x.pol, x.n).padStart(13) + f(mean(x.val)).padStart(14)
         + (x.d.length ? ('   ' + f(mean(x.d)) + ' (' + se(x.d).toFixed(2) + ')') : '')); }); });
   return out.join('\n'); }
-function cmdSum(files){ console.log(summary(files.flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))))); }
+function cmdSum(files, rolls){ console.log(summary(files.flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))), rolls)); }
 if(require.main === module){ const a = process.argv.slice(2);
-  if(a[0] === 'ai') cmdAi(a); else if(a[0] === 'probe') cmdProbe(a); else if(a[0] === 'sum') cmdSum(a.slice(1).filter(x=> !x.startsWith('--'))); else console.log('usage: labdod.js ai|probe|sum (see the header)'); }
+  if(a[0] === 'ai') cmdAi(a); else if(a[0] === 'probe') cmdProbe(a); else if(a[0] === 'sum') cmdSum(a.slice(1).filter(x=> !x.startsWith('--')), a.includes('--rolls')); else console.log('usage: labdod.js ai|probe|sum (see the header)'); }
 module.exports = {aiDay, probeDay, probeAt, rollout, candidates, summary, tag};

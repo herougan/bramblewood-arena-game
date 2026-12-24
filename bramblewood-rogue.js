@@ -28,9 +28,10 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
   // Merge: a copy onto its twin, +1/+1, at most MERGE_MAX times a card.
   RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
-    // LABDOD1-SIM (2026-12-25, SPREAD1-EX): BAG deals the activity after each round from a shuffled bag of the six and the day's featured one (ACTS' weights
-    // and FEATURE then unused), never the same twice in a row; GROW: a round r's cards come from Maps 1 to GROW + r (up to 20), not a block an act.
-    BAG:false, GROW:0},
+    // LABDOD1-SIM (2026-12-25, SPREAD1-EX; EXA-40, EXA-41): BAG deals the activity after each round from a shuffled bag of the six and the day's featured
+    // one (ACTS' weights and FEATURE unused then), never the same twice in a row: 120 policy runs a world (days 740-744) read reach 10 21% / 20% and mean
+    // wins 3.78 / 3.91 (bag / weights), 4.4 / 3.6 activities a run, a repeat 0% / 27% of runs. GROW (off): a round r's cards from Maps 1 to GROW + r.
+    BAG:true, GROW:0},
   // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
@@ -620,7 +621,7 @@ function replay(ctx, seed, day, log, unlocked){
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 2, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health
+const RV = 3, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
   const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
