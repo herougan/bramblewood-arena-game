@@ -21,3 +21,8 @@
 - 04:50 batch-1023e: 15 packages waiting for the owner's release yes.
 - 05:05 PUZZLE-CORE finished -> package review; LOAD3 queued (app script near its 9 M ceiling) before PUZZLE2's screens.
 - 05:15 PUZZLE-CORE review: FIX FIRST (Next round answers unpinned, Map 4 hand-computed); sent back. Save merge, content, rewards, texts OK; security: no findings.
+- 05:35 wake-up 3: nothing new to merge (PUZZLE-CORE fixing its review; CARDNAME1-FIX building; ARTFIX1 held).
+- 05:35 self-check launched: audits the night (log, merges, review fixes landed, DoD claims vs evidence, the owner's 03:12 points not covered) -> /home/claude/briefs/selfcheck-0535.md.
+- 05:35 running: CARDNAME1-FIX (A), LABDOD1-SIM (R; EXA-43 / EXA-44 so far), FACTIONKIT1+GUESTDECK4 (B; Maps 41-60 reference re-picked), PUZZLE-CORE fixes (C), critic, self-check. Load ~7 on 2 cores.
+- 05:35 DoD matrix unchanged since 04:50 (no merge since).
+- 05:35 batch-1023e: 15 packages waiting for the owner's release yes; nothing on main.
