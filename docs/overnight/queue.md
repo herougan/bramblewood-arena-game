@@ -27,7 +27,8 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
-- [ ] LABDOD1-ART RUNNING 03:45: ~10 art choices per activity on the canvas (/home/claude/briefs/labdod1.md, Art part)
+- [ ] ARTFIX1 (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
+- [x] LABDOD1-ART (03:55): 19 boards on the round-4 canvas, picks in LABDOD1-ART-1 (YET); art flaws seen: grey frames baked into art/scenes/mushroom-bg.png and some battlefields, flat grey background on art/cards/newt-doctor.png -> ARTFIX1 queued
 - [ ] SPREAD1 RUNNING 03:45 (/home/claude/briefs/spread1.md)
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
