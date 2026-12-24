@@ -2604,6 +2604,20 @@
    "updated": "2026-12-24T18:40:02",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTFIX1224",
+   "kind": "package",
+   "branch": "testfix1224",
+   "worktree": "/home/claude/wt-testfix1224",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T18:43:55",
+   "updated": "2026-12-24T18:43:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
