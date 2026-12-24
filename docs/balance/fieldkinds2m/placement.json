@@ -86,11 +86,11 @@
     "1-A-5": [],
     "1-A-4": [
      "stormFlyers",
-     "homeHardy"
+     "homeNightRaid"
     ]
    },
    "palette": [
-    "homeHardy",
+    "homeNightRaid",
     "stormFlyers"
    ],
    "from": {
@@ -101,7 +101,7 @@
     "1-A-1": "v1"
    },
    "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal).",
-   "guestdeck3": "2026-12-25 (GUESTDECK3): homeHardy on 3-4 Harvest Mice beside Cloudy (it read 96%, target 60; Cloudy alone 80, with homeHardy 45.5 at 200 games; its deck holds its strongest pool cards)."
+   "guestdeck3": "2026-12-25 (GUESTDECK3): homeNightRaid on 3-4 Harvest Mice (the mice raid at night) beside the Storm: it read 96%, target 60; the Storm alone 82.5, with homeNightRaid 64.5 at 200 games on its new deck (homeHardy read the same but has no texts yet)."
   },
   {
    "map": 4,

@@ -442,12 +442,10 @@
     },
     "1-A-4": {
      "fields": [
-      "thunderstorm",
-      "cloudy"
+      "thunderstorm"
      ],
      "rules": {
       "thunderstorm": 1,
-      "cloudy": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -457,7 +455,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "stormFlyers",
-       "homeHardy"
+       "homeNightRaid"
       ]
      }
     },

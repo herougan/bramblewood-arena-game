@@ -949,8 +949,7 @@
     "cloudy"
    ],
    "1-A-4": [
-    "thunderstorm",
-    "cloudy"
+    "thunderstorm"
    ]
   },
   "boss": {
@@ -966,7 +965,7 @@
    }
   },
   "guestdeck3": {
-   "1-A-4": "2026-12-25 (GUESTDECK3): thunderstorm+rain -> thunderstorm+cloudy: Spring Rain healed the bigger reference units (96%, target 60); Cloudy instead (with homeHardy, placement.json)"
+   "1-A-4": "2026-12-25 (GUESTDECK3): thunderstorm+rain -> thunderstorm: Spring Rain healed the bigger reference units (96%, target 60); Cloudy was inert there and would repeat the boss's set (FIELD3: not the fight before's), so the Storm alone, with homeNightRaid (placement.json)"
   }
  },
  "4": {
