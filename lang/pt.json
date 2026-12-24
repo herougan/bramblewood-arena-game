@@ -6698,5 +6698,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "Enquanto Pronta, em cada manutenção: {n} de dano de frio ao inimigo à frente, que Congela se o dano passar.",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "Em cada manutenção em que está Pronta, atinge o inimigo à frente (ou o mais próximo) por {n} de dano de frio. Se o dano passar, a unidade fica Congelada até ao fim da ronda (travado pela Armadura: 1 em 2; não um já Congelado). Os projéteis vão à Velocidade 2, antes dos outros golpes; todos contam como uma habilidade.",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "Em cada manutenção em que está Pronta, dispara ao inimigo à frente (ou o mais próximo) por {n} de dano de frio. Se o dano passar, a unidade fica Congelada até ao fim da ronda (travado pela Armadura: 1 em 2; não uma já Congelada). As flechas vão à Velocidade 0, depois dos golpes; todas contam como uma habilidade.",
- "Dropped by enemies you defeated": "Deixado pelos inimigos derrotados"
+ "Dropped by enemies you defeated": "Deixado pelos inimigos derrotados",
+ "Rabbits arrive at Speed 2.": "Os coelhos chegam com Velocidade 2.",
+ "{kind}: {name} arrives at Speed 2.": "{kind}: {name} chega com Velocidade 2.",
+ "Speed 2!": "Velocidade 2!",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "Raio: o Molhado que deixa sofre mais 1 de choque e passa-o. Golpes rápidos: um Congelamento antes de o alvo agir custa-lhe o golpe."
 }

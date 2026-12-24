@@ -6699,5 +6699,9 @@
  "While Ready, every upkeep: {n} cold damage to the enemy facing it, Freezing it if damage gets through.": "தயாராக இருக்கும்வரை, ஒவ்வொரு பராமரிப்பிலும்: எதிரே உள்ள எதிரிக்கு {n} குளிர் சேதம்; சேதம் பட்டால் உறையும்.",
  "Every upkeep while it is Ready, it hits the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Bolts fly at Speed 2, before the other swings; all bolt skills count as one skill.": "தயாராக இருக்கும் ஒவ்வொரு பராமரிப்பிலும், எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரிக்கு {n} குளிர் சேதம். சேதம் பட்டால் சுற்று முடியும் வரை அலகு உறையும் (கவசம் தடுத்தால்: 2இல் 1 வாய்ப்பு; ஏற்கெனவே உறைந்ததுக்கு இல்லை). கணைகள் மற்ற வீச்சுகளுக்கு முன் வேகம் 2இல்; எல்லாக் கணைத் திறன்களும் ஒரே திறன்.",
  "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage. If damage gets through, the unit is Frozen until the round ends (stopped by Armor: a 1 in 2 chance; not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.": "தயாராக இருக்கும் ஒவ்வொரு பராமரிப்பிலும், எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரிமேல் {n} குளிர் சேதத்துக்கு எய்யும். சேதம் பட்டால் சுற்று முடியும் வரை அலகு உறையும் (கவசம் தடுத்தால்: 2இல் 1 வாய்ப்பு; ஏற்கெனவே உறைந்ததுக்கு இல்லை). அம்புகள் வீச்சுகளுக்குப் பின் வேகம் 0இல்; எல்லா அம்புத் திறன்களும் ஒரே திறன்.",
- "Dropped by enemies you defeated": "நீ வென்ற எதிரிகள் விட்டுச் சென்றவை"
+ "Dropped by enemies you defeated": "நீ வென்ற எதிரிகள் விட்டுச் சென்றவை",
+ "Rabbits arrive at Speed 2.": "முயல்கள் வேகம் 2 உடன் வருகின்றன.",
+ "{kind}: {name} arrives at Speed 2.": "{kind}: {name} வேகம் 2 உடன் வருகிறது.",
+ "Speed 2!": "வேகம் 2!",
+ "Lightning: the Wet it leaves takes 1 more shock and passes it on. Fast swings: a Freeze before the target acts costs it its swing.": "மின்னல்: இது விடும் நனைந்த அலகு 1 கூடுதல் மின்சேதம் பெற்று அதைக் கடத்தும். விரைவு அடிகள்: இலக்கு செயல்படும் முன் உறைவு அதன் அடியைப் பறிக்கும்."
 }
