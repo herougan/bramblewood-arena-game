@@ -4083,6 +4083,7 @@ function cardRevealAfter(d){ if(!d) return null; if(d.revealAfter) return d.reve
   try{ const b = typeof CARD_DEFS_BASELINE !== 'undefined' && CARD_DEFS_BASELINE[d.derivedFrom || d.id]; return (b && b.revealAfter) || null; }catch(e){ return null; } } // a cloud edit saved without the field keeps the shipped gate
 // A display copy of a card with its hidden skills taken off (the engine keeps the real card).
 function maskHiddenSkills(d){
+  try{ if((matchState && matchState.mode === 'rogue') || document.body.classList.contains('play-ex')) return d; }catch(e){} // 2026-12-24 (EXPASYNC5L): an Expedition card shows every skill of its Level 10 form
   if(d && d.effects && revealTut12()){ const e = d.effects, kept = {}; let n = 0; // SKL0 (2026-10-29): T-1 / T-2, all but Flying
     Object.keys(e).forEach(k=>{ if(!skillValOn(e[k])) return; if(TUT12_SHOWN.has(k)) kept[k] = e[k]; else n++; });
     return n ? Object.assign({}, d, {effects: kept, _hiddenSkills: n, _revealGated: true}) : d; }

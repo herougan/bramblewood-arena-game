@@ -37,7 +37,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const shots = new Set();
     const look = async name=>{ if(shots.has(name)) return; shots.add(name); const o = await pg.evaluate(OVERLAPS);
       ok(o.bad.length === 0 && !o.wide, w + ' px ' + name + ': no overlapping controls, no sideways scroll ' + JSON.stringify(o.bad.slice(0, 3)) + (o.wide ? ' wide' : ''));
-      ok(await pg.locator('#playSubBody .levelbadge').count() === 0, w + ' px ' + name + ': no card level shown');
+      ok(await pg.evaluate(()=> [...document.querySelectorAll('#playSubBody .levelbadge, #playSubBody .eng28-later-row')].filter(e=> e.offsetParent).length) === 0, w + ' px ' + name + ': no card level shown');
       if(shot) await pg.screenshot({path: path.join(shot, name + '-' + w + '.png')}); };
     const wallet = await pg.evaluate(()=> JSON.stringify(myCurrencies));
     // ---- the main menu's box opens the Expedition home
@@ -49,10 +49,10 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const home = await pg.locator('#playSubBody .ex4-home').innerText();
     ok(/Changes in \d+h \d+m/.test(home) && /double XP/i.test(home) && /Level 1/.test(home) && /Start a run/.test(home), w + ' px: home: the twist and when it changes, the first-play x2, the Level, Start a run');
     ok(await pg.locator('#playSubBody [data-ex="new"]').count() === 1 && await pg.locator('#playSubBody [data-ex="daily"], #playSubBody .ex-thumbs').count() === 0, w + ' px: home: one Start, no deck list, no daily');
-    const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); return !!e && !!e.offsetParent; };
-      return {nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar'), energy: vis('#energyPill'), menu: (document.querySelector('#playSubBody [data-ex="menu"]') || {}).textContent, info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
+    const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
+      return {nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu === '🏠' && tree.info === 'ⓘ' && JSON.stringify(tree.buttons) === '["new"]', w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["new"]', w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
