@@ -489,7 +489,7 @@ function replay(ctx, seed, starter, log){
 function fightDone(ctx, run, won, hp, now){
   const p = run.pending; if(run.over || !p || p.k !== 'fight') return false;
   if(run.v === ROUND_V) return roundDone(ctx, run, won, now); // a fight's own Health never reaches the Heart (EXA-2)
-  run.hp =Math.max(0, Math.min(run.maxHp, Math.round(Number(hp) || 0)));
+  run.hp = Math.max(0, Math.min(run.maxHp, Math.round(Number(hp) || 0)));
   if(!won || !run.hp){ run.hp = 0; run.pending = null; run.over = 'fell'; return touch(run, now); }
   const [lo, hi] = EX.SHELLS[p.kind];
   run.shells += lo + Math.floor(rngFor(run.seed, ...here(run), 'shells')() * (hi - lo + 1)) + fxSum(run, 'winShells'); // ROGUE7: the Purse is winShells 5, the Mossy Stone winHeal 3
