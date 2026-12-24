@@ -1,0 +1,9 @@
+Map 5 Gannet Cliffs: collection 110 copies / 74 cards; deck 1x fleetfootd, 4x rivergate-recruit, 3x otter-ferryman, 3x hedgerow-shrew, 1x burrow-rabbit, 1x duck-paddler, 1x river-carp, 3x great-crested-grebe, 2x farm-dog, 1x driftwood-crab
+  3-1 Goat Ledge (skirmish): best 71.7%  ref 95%    target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":6}
+  3-2 Hawk Watch (skirmish): best 71.7%  ref 88.3%    target {"curve":true,"t":0.84,"lo":0.76,"hi":0.9199999999999999,"role":"skirmish","pos":2,"of":6}
+  3-3 Rockfall (skirmish): best 33.3%  ref 78.3%    target {"curve":true,"t":0.78,"lo":0.7000000000000001,"hi":0.86,"role":"skirmish","pos":3,"of":6}
+  3-4 Condor Thermals (skirmish): best 28.3%  ref 75%    target {"curve":true,"t":0.72,"lo":0.64,"hi":0.7999999999999999,"role":"skirmish","pos":4,"of":6}
+  3-5 Eagle Stoop (elite): best 13.3%  ref 60%    target {"curve":true,"t":0.66,"lo":0.5800000000000001,"hi":0.74,"role":"elite","pos":5,"of":6}
+  3-6 Avalanche Pass (elite): best 10%  ref 65%    target {"curve":true,"t":0.6,"lo":0.52,"hi":0.6799999999999999,"role":"elite","pos":6,"of":6}
+  3-7 The Gannet Queen (boss): best 1.7%  ref 35%    target {"curve":true,"t":0.4,"lo":0.3,"hi":0.49,"role":"boss"}
+  search 349s, total 401s
