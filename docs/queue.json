@@ -2828,6 +2828,20 @@
    "updated": "2026-12-25T06:03:57",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXART1",
+   "kind": "package",
+   "branch": "exart1",
+   "worktree": "/home/claude/wt-exart1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T06:11:12",
+   "updated": "2026-12-25T06:11:12",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
