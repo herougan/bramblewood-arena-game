@@ -2809,9 +2809,23 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T05:46:28",
-   "updated": "2026-12-25T05:46:28",
+   "updated": "2026-12-25T05:58:13",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "SPREAD1-RULES",
+   "kind": "package",
+   "branch": "spread1rules",
+   "worktree": "/home/claude/wt-spread1rules",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T06:03:57",
+   "updated": "2026-12-25T06:03:57",
    "last_log_line": "",
    "review": "SHIP"
   }
