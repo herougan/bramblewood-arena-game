@@ -13186,7 +13186,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'md:18-2': 'caustic-scorpion', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm22:22-2': 'ashwing-ptarmigan', // 2026-12-02 (BIOAUDIT1): was cinder-hornet, off the list (biome swap) 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm3:19-2': 'quillback-elder', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'm11:20-1': 'pack-mule', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'm11:20-1': 'mountain-hare', // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-3): MAPRM2-11 parked the Pack Mule (off every list), so the first clear paid an out-of-play card; now the Mountain Hare (uncommon as it was, in the fight, new on the map); 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm11:20-2': 'ash-cloud-condor', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm11:20-4': 'rockslide-ram', // 2026-12-02 (BIOAUDIT1): was the-gannet-queen, off the list (biome swap) 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm4:8-2': 'star-nosed-mole', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
@@ -13206,7 +13206,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mcq:64-1': 'gravel-mole', // 2026-12-13 (CONSIST1): Map 26 Copper Quarry 64-1 Slag Heap: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mcq:64-3': 'tithe-collector', // 2026-12-13 (CONSIST1): Map 26 Copper Quarry 64-3 The Assay Office: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mcq:64-5': 'prospector-mole', // 2026-12-13 (CONSIST1): Map 26 Copper Quarry 64-5 Flooded Shaft: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mbs:65-1': 'meerkat-sentry', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-1 The Picket Line: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
+  'mbs:65-1': 'dhole-runner', // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-3): MAPRM2-11 parked the Meerkat Sentry (off every list), so the first clear paid an out-of-play card; now the Dhole Runner (common as it was, in the fight, MAPRM2's own stand-in on the list); 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-1 The Picket Line: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbs:65-3': 'goose-sentry', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-3 Burnt Farmstead: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbs:65-5': 'squires-mount', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-5 Supply Wagons: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mpc:66-2': 'mud-dauber-wasp', // 2026-12-13 (CONSIST1): Map 28 Painted Canyon 66-2 Ochre Wall: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -13218,7 +13218,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mtr:68-3': 'sabretooth-fossil', // 2026-12-13 (CONSIST1): Map 30 The Tar Pits 68-3 Mammoth Rib: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mtr:68-4': 'dire-wolf-fossil', // 2026-12-13 (CONSIST1): Map 30 The Tar Pits 68-4 Scavenger Ring: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbc:69-1': 'ammonite-fossil', // 2026-12-13 (CONSIST1): Map 31 Bone Canyon 69-1 Fossil Wall: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mbc:69-2': 'pangolin-roller', // 2026-12-13 (CONSIST1): Map 31 Bone Canyon 69-2 Dig Site: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
+  'mbc:69-2': 'raptor-fossil', // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-3): MAPRM2-12 made the Pangolin Roller 69-3's skirmish reward, so 69-2 paid it twice and as a pack card it no longer is; now the Raptor Fossil (in the Dig Site's deck, new on the map; no rare pack card is left on the list); 2026-12-13 (CONSIST1): Map 31 Bone Canyon 69-2 Dig Site: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mrf:27-2': 'turtle-bastion', // 2026-12-13 (CONSIST1): Map 32 The Watchtowers 27-2 Gate Tower: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mrf:27-3': 'great-gate', // 2026-12-13 (CONSIST1): Map 32 The Watchtowers 27-3 Drum Tower: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mrf:27-5': 'shieldbearer-hound', // 2026-12-13 (CONSIST1): Map 32 The Watchtowers 27-5 The Lookout Stair: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -13237,7 +13237,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mfj:72-1': 'ice-crawler', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-1 Ice Floe: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mfj:72-2': 'glasswing-moth', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-2 Cliff Ledge: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mfj:72-3': 'ice-worm', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-3 The Narrows: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mfj:72-5': 'frost-hare-sprinter', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-5 Whale Song: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
+  'mfj:72-5': 'mammoth-fossil', // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-3): MAPRM2-11 parked the Frost Hare (off every list), so the first clear paid an out-of-play card; now the Frozen Mammoth Calf (common as it was, new on the map); 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-5 Whale Song: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mk:9-5': 'ironclaw-fiddler', // 2026-12-13 (CONSIST1): moved from 9-2, which pays its exclusive Archerfish (GD-5: no pack card on top of an exclusive); the Fiddler is in this fight's deck
   'ml:15-3': 'grass-tick', // 2026-12-13 (CONSIST1): Map 16 The Long Grass 15-3 Stoat Ambush: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mb:2-1': 'fiddler-crab-swarm', // 2026-12-14 (SKPREM1): Map 3 Pebble Beach 2-1 Rock Pool Raiders: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -13245,7 +13245,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mcm:26-1': 'crown-pretender', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'mcm:26-2': 'elephant', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'mcm:26-3': 'alley-cat', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
-  'msn:30-1': 'spectral-tarsier', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
+  'msn:30-1': 'night-monkey-lookout', // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-3): the Spectral Tarsier was mdd:28-5's first clear already (CONSIST1), so two fights paid it; now the Night Monkey Lookout (common as the tarsier, in the fight's deck); 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'msn:30-2': 'okapi', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'msn:30-3': 'voltwing-bat', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'mi:17-A-1': 'arctic-cod', // 2026-12-19 (REWARDS4160): re-point: badger-berserker is 17-A-3's exclusive now
