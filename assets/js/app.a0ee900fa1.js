@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '061360feb770', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
+const BUILD_ID = '5e3fa48388d0', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -48073,6 +48073,7 @@ function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay')
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
+  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; }
   if(typeof matchState !== 'undefined' && matchState) return false;
   if(document.querySelector('.winloss-overlay')) return false;
   if(packHoldForReplay && Date.now() - packHoldForReplay < 6000) return false;

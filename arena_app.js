@@ -68258,6 +68258,7 @@ function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay')
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
+  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
   // 2026-10-15: a won pack waits until you LEAVE the results (the match is closed), so it can rise out of them into the opener;
   // before, it could open during the castle-crumble pause before the results appeared, on top of them.
   if(typeof matchState !== 'undefined' && matchState) return false;
