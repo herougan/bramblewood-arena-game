@@ -244,6 +244,7 @@ function walk(seed, day, pr, o){
   ok(!R.choose(ctx, run, {merge: Object.keys(run.army).sort().find(id=> run.army[id] === 1)}), 'no merge of a single copy');
   const rest = clone(run); rest.pending = {k: 'camp', o: R.actOffers(ctx, rest, 'camp')}; ok(R.choose(ctx, rest, {pick: 'rest'}) && rest.rest === EX.RD.REST && R.fightMods(rest).hp === EX.RD.REST + rest.hp - EX.HP, 'a Campfire Rest: the next fight\'s bramble +10 Health');
   ok(rest.hearts === run.hearts, 'Rest returns no heart'); settle(rest, true, FACT()); ok(rest.rest === 0, 'the Rest lasts one fight');
+  run.hp = run.maxHp = EX.HP; // EXPLEAD1: the leader's own Health (LEADER_HP) aside
   ok(R.fightMods(run).hp === 0, 'a fresh run adds no bramble Health'); run.maxHp += 6; run.hp += 6; ok(R.fightMods(run).hp === 6, 'Health gains add to the fight bramble (EXA-18)');
   run.hp -= 10; ok(R.fightMods(run).hp === -1 && run.round === 1, 'costs lower it until healed, never under 14 at the start (round 1: 15 - 1)');
   const drained = startRun('drain', 409); drained.hp -= 2 * EX.ACT.drain; for(let r = 1; r < 3; r++){ settle(drained, true, FACT()); toFight(drained); }
