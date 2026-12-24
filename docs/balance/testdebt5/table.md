@@ -2,6 +2,7 @@
 
 Classes: **a** stale pin (a later decision changed the rule on purpose: re-pointed, the decision named in a dated comment) · **b** real bug (fixed at the cause) ·
 **c** two decisions disagree (a TESTDEBT5-x decision) · **d** budget test · **R** left to the road package BAL1224 (it edits decks now; cause only).
+**Result:** 53 files ours, 18 the road package's (R). Passing now: 35 of the 53 (24 stale pins, 6 real faults, the 5 budget tests); rw3 (R) is down to B30. Left: 18 (3 decisions, 8 items below, 4 for BAL1224, uifix3 flaky, perflab1 / fxlayer1 not run).
 Each touched test was run alone on branch testdebt5 with run.js's preloads; browser tests under `tools/pipeline/locked.sh --class ui`.
 Most of today's failures come from six packages of 12-24 the tests had not followed: MAPRM2 / MAPRM2-CARDS (cards parked, lists swapped), MAPSK3 (skill moves),
 SKTEXT1 (short lines through TX), SKMEASURE2 / 3 (prices), DOPA2 and FIELDKINDS2; and from the size of the page and repo.
@@ -45,9 +46,9 @@ SKTEXT1 (short lines through TX), SKMEASURE2 / 3 (prices), DOPA2 and FIELDKINDS2
 | nv-2026-10-19 | a | the same NAV6 move ("the map list is there") | the pill counts; fixed (118 passed) |
 | packset1-2026-11-22 | b + a | canonical/pack-bonus-suggestions.json not re-run since MAPSK3 / MAPRM2 (8 bonus cards now listed or fielded, TESTDEBT4-B34); the hummingbird tutorial pool shrank to 21 | regenerated (tools/packset1_suggest.js, baked); asks the panel's n / 16, not 24; fixed (494 passed) |
 | content16-2026-11-07 | b | the pack-plan proposal (adds, achievement cards) is stale against today's lists (TESTDEBT4-B14) | current contents regenerated (tool, proposal kept); left: re-seed the proposal (economy, ours) |
-| ui29-2026-11-07 | b | the Pack editor's counts vs pack-plan.json (B14) | the regenerated plan; see the run note below |
-| guardz1-2026-12-16 | ? | 390 reserve row: the deck widget paints over a guard plate (CI only) | see the run note below |
-| uifix3-2026-12-03 | flaky | CI: the previous crown still on screen when the aged-stamp step starts (crowns 1 -> 1 -> 1) | see the run note below |
+| ui29-2026-11-07 | b | the Pack editor's counts and the proposal's numbers vs pack-plan.json (B14) | 20 -> 12 failing with the regenerated contents; left with content16: re-seed the proposal, then re-pin (TESTDEBT5-B12) |
+| guardz1-2026-12-16 | b | 390 (light and dark): in the scaled reserve row the deck widget (.deck-widget.bw-back) paints over the neighbour card's bottom (145, 541); reproduced here | left: a layout fault outside the plates (TESTDEBT5-B11) |
+| uifix3-2026-12-03 | flaky | CI only: the previous crown still on screen when the aged-stamp step starts (crowns 1 -> 1 -> 1) | 34 / 34 here; PERFLABFLAKE1 |
 | perflab1-2026-12-16 | not run | CI: every lab step failed (311 s); the road button the lab taps exists | not run here (the UI lock was busy all evening); PERFLABFLAKE1 |
 | fxlayer1-2026-12-17 | not run | CI killed it at 1800 s (TESTDEBT4-B36) | not run here; B36 |
 | uifin-2026-11-18 | a | MAPS3 / PRICE1 re-derive MAP_FOCUS_SKILLS from the owner's table (tools/mapfocus_from_skills_2026_12_13.js), not BIOAUDIT1's Level 1 carrier rule | left: re-point check 6 to that derivation (a browser step); item TESTDEBT5-B6 |
