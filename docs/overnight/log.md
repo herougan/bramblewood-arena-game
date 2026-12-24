@@ -26,3 +26,18 @@
 - 05:35 running: CARDNAME1-FIX (A), LABDOD1-SIM (R; EXA-43 / EXA-44 so far), FACTIONKIT1+GUESTDECK4 (B; Maps 41-60 reference re-picked), PUZZLE-CORE fixes (C), critic, self-check. Load ~7 on 2 cores.
 - 05:35 DoD matrix unchanged since 04:50 (no merge since).
 - 05:35 batch-1023e: 15 packages waiting for the owner's release yes; nothing on main.
+- 05:50 CARDNAME1-FIX finished; my look at its shots: names clipped left / right (Irradiated Couatl, Cathedral Eagle) -> sent back with an overflow test.
+- 05:59 PUZZLE-CORE merged (a096dac7b; smoke 1 passed 6 cached; puzzle / perf1205d / sync3 3 passed 2 cached; perf1205d fresh). Self-check in: matrix corrected to 153 / 98 / 85 (04:50 over-claimed 7 cells); LANESPLIT replaces LOAD3 as lane A's next; SPREAD1-RULES + EXART1 launched; log times now from date.
+- 06:15 SPREAD1-RULES merged (spread1 / skspread1 / skspread2 / decisions 4 passed fresh); EXART1 boards updated on the round-4 canvas (95 images) + decisions merged; critic's 10 items queued (CRIT1-2 currency leak next in lane A); PUZZLE-CORE re-review SHIP (follow-ups queued as PZFOLLOW).
+- 06:17 QA: the tab-switch freeze has no player path; guard folded into CRIT1-2.
+- 06:19 LABDOD1-SIM finished -> package review. fieldkinds2 fails 2 checks on the batch head (not from tonight's unmerged work) -> FK2FIX launched to bisect.
+- 06:20 wake-up 4: nothing new merged since 06:15 (LABDOD1-SIM in review, CARDNAME1-FIX fixing, FK2FIX bisecting, CRITC1 + FACTIONKIT1 running).
+- 06:20 DoD matrix refreshed: done 153 -> 175 (puzzle rows R12-R16 rules / texts / tests / review; P1 rules / tests).
+- 06:20 SPREAD1 done + SPREAD1-RULES merged; LABDOD1: art done (LABDOD1-ART-1 YET), sim / AI / balance in review; feel waits on EXFEEL1 (lane E after LANESPLIT).
+- 06:20 critic 2 launched with a different focus (RPG depth, feel, card-name style), skipping critic-0450's items.
+- 06:20 batch-1023e: waiting for the owner's release yes; main untouched.
+- 06:25 LABDOD1-SIM review: FIX FIRST (silent heart rule dropped -> EXBAL2; wrong 'v2 unchanged' claim; numbers not in the results file); sent back.
+- 06:37 FK2FIX merged (fieldkinds / perf1205d / decisions 3 passed 1 cached; smoke 1 passed 6 cached). CRITC1 and FACTIONKIT1+GUESTDECK4 finished -> both in package review. New yardstick (honest decks): Maps 0-40 228/243/9 (7300), 222/236/10 (9100) of 304.
+- 06:54 LABDOD1-SIM merged (9 passed fresh). gd4kit review FIX FIRST (2 test pins + 2 texts) and CRITC1 review FIX FIRST (2 tests + wording) sent back.
+- 06:54 EXRULES1 launched in lane R (Campfire choices, the three open Expedition rules from measures, Devour at Level 10, Trail Tree tip).
+- 06:58 server restart: resumed CARDNAME1-FIX, gd4kit (fixes committed, not pushed), EXRULES1, CRITC1 re-review; critic 2 auto-resumed. CRITC1-2 (rank tip, rules wording) YET for the owner.

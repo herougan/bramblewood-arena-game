@@ -3567,6 +3567,7 @@
     "skirmish": 4
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 1,
     "unshown": [
@@ -3602,6 +3603,7 @@
     "elite": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -3637,6 +3639,7 @@
     "elite": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -3673,6 +3676,7 @@
     "elite": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -3710,6 +3714,7 @@
     "elite": 3
    },
    "inMap": {
+    "premieres": 3,
     "first": 2,
     "max": 2,
     "unshown": []
@@ -3742,6 +3747,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 0,
     "first": 0,
     "max": 0,
     "unshown": []
@@ -3778,6 +3784,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -3817,6 +3824,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -3857,6 +3865,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -3894,6 +3903,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 1,
     "unshown": [
@@ -3934,6 +3944,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -3972,6 +3983,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 5,
     "first": 1,
     "max": 1,
     "unshown": [
@@ -4006,6 +4018,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4041,6 +4054,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4075,6 +4089,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": [
@@ -4110,6 +4125,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4147,6 +4163,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4181,6 +4198,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -4214,6 +4232,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4249,6 +4268,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4282,6 +4302,7 @@
     "worldboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4324,6 +4345,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4358,6 +4380,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 0,
     "max": 2,
     "unshown": []
@@ -4390,6 +4413,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 0,
     "max": 1,
     "unshown": []
@@ -4422,6 +4446,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4454,6 +4479,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 0,
     "max": 1,
     "unshown": []
@@ -4487,6 +4513,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4521,6 +4548,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 5,
     "first": 2,
     "max": 2,
     "unshown": []
@@ -4554,6 +4582,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4585,6 +4614,7 @@
     "miniboss": 2
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4617,6 +4647,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4650,6 +4681,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4685,6 +4717,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4716,6 +4749,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 0,
     "max": 1,
     "unshown": []
@@ -4747,6 +4781,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4781,6 +4816,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 4,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4814,6 +4850,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -4844,6 +4881,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4876,6 +4914,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 2,
     "unshown": []
@@ -4908,6 +4947,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4948,6 +4988,7 @@
     "raidboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -4976,6 +5017,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5004,6 +5046,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5034,6 +5077,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5060,6 +5104,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 0,
     "first": 0,
     "max": 0,
     "unshown": []
@@ -5086,6 +5131,7 @@
     "boss": 1
    },
    "inMap": {
+    "premieres": 0,
     "first": 0,
     "max": 0,
     "unshown": []
@@ -5119,6 +5165,7 @@
     "chest": 1
    },
    "inMap": {
+    "premieres": 3,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5145,6 +5192,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 1,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5172,6 +5220,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5198,6 +5247,7 @@
     "miniboss": 1
    },
    "inMap": {
+    "premieres": 2,
     "first": 1,
     "max": 1,
     "unshown": []
@@ -5878,6 +5928,95 @@
    }
   ]
  },
+ "premDensity": {
+  "rule": "under 1 a map on average from Map 40",
+  "rows": [
+   {
+    "n": 40,
+    "premier": 3,
+    "families": 4
+   },
+   {
+    "n": 41,
+    "premier": 1,
+    "families": 1
+   },
+   {
+    "n": 42,
+    "premier": 3,
+    "families": 3
+   },
+   {
+    "n": 43,
+    "premier": 2,
+    "families": 3
+   },
+   {
+    "n": 44,
+    "premier": 1,
+    "families": 0
+   },
+   {
+    "n": 45,
+    "premier": 1,
+    "families": 0
+   },
+   {
+    "n": 46,
+    "premier": 2,
+    "families": 3
+   },
+   {
+    "n": 47,
+    "premier": 1,
+    "families": 1
+   },
+   {
+    "n": 48,
+    "premier": 2,
+    "families": 2
+   },
+   {
+    "n": 49,
+    "premier": 2,
+    "families": 2
+   }
+  ],
+  "premier": 1.8,
+  "families": 1.9
+ },
+ "skSpread": [
+  {
+   "n": 4,
+   "first": 2,
+   "max": 2
+  },
+  {
+   "n": 22,
+   "first": 0,
+   "max": 2
+  },
+  {
+   "n": 23,
+   "first": 0,
+   "max": 1
+  },
+  {
+   "n": 25,
+   "first": 0,
+   "max": 1
+  },
+  {
+   "n": 27,
+   "first": 2,
+   "max": 2
+  },
+  {
+   "n": 33,
+   "first": 0,
+   "max": 1
+  }
+ ],
  "expedition": {
   "growNew": [
    19,

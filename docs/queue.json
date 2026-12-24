@@ -2800,6 +2800,76 @@
    "updated": "2026-12-25T04:19:02",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PUZZLE-CORE",
+   "kind": "package",
+   "branch": "puzzlecore",
+   "worktree": "/home/claude/wt-puzzlecore",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T05:46:28",
+   "updated": "2026-12-25T05:58:13",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "SPREAD1-RULES",
+   "kind": "package",
+   "branch": "spread1rules",
+   "worktree": "/home/claude/wt-spread1rules",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T06:03:57",
+   "updated": "2026-12-25T06:15:35",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXART1",
+   "kind": "package",
+   "branch": "exart1",
+   "worktree": "/home/claude/wt-exart1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T06:11:12",
+   "updated": "2026-12-25T06:15:35",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "FK2FIX",
+   "kind": "package",
+   "branch": "fk2fix",
+   "worktree": "/home/claude/wt-fk2fix",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T06:30:03",
+   "updated": "2026-12-25T06:36:48",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "LABDOD1-SIM",
+   "kind": "package",
+   "branch": "labdod1sim",
+   "worktree": "/home/claude/wt-labdod1sim",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T06:48:01",
+   "updated": "2026-12-25T06:54:12",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

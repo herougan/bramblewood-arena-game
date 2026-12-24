@@ -101,7 +101,7 @@ puzzles.forEach(p => { if (String(p.was) !== String(p.n) && !p.side) puzzleIssue
 const kindGaps = {}; ['look', 'who', 'paths', 'next', 'drill'].forEach(k => { const at = puzzles.filter(p => p.kind === k && !p.side).map(p => p.n); kindGaps[k] = { maps: at, minGap: Math.min(...at.slice(1).map((x, i) => x - at[i])), maxGap: Math.max(...at.slice(1).map((x, i) => x - at[i])) }; });
 
 // ---- inside a map: new skills a fight (SKSPREAD2-1: the first fight 1, no fight more than 2), tools/skspread1_2026_12_06.js analyse()
-const A = SK.analyse(MAXMAP), inMap = {}; A.maps.forEach(o => { const c = o.fights.map(f => Object.values(o.debut).filter(k => k === f[0]).length); inMap[o.map] = { first: c[0] || 0, max: Math.max(0, ...c), unshown: o.premieres.filter(f => !o.debut[f]) }; });
+const A = SK.analyse(MAXMAP), inMap = {}; A.maps.forEach(o => { const c = o.fights.map(f => Object.values(o.debut).filter(k => k === f[0]).length); inMap[o.map] = { premieres: o.premieres.length, first: c[0] || 0, max: Math.max(0, ...c), unshown: o.premieres.filter(f => !o.debut[f]) }; });
 // ---- what is new on each map, clumps and gaps
 const newAt = nums.map(n => {
   const sk = skills.filter(s => s.first === n), place = places.filter(p => p.n === n && !['puzzle', 'chest'].includes(p.kind));
@@ -119,6 +119,16 @@ const gaps = { places: stretches(n => row(n).places.length > 0), fields: stretch
   // a counted skill of Maps 0-40 that no later main list (to 49) carries, or that is gone 10+ maps before it comes back
   once: skills.filter(s => !s.light && s.first <= 40 && s.after === 0).map(s => ({ f: s.f, first: s.first, where: s.where, by: s.by })),
   holes: skills.filter(s => !s.light && s.first <= 40 && s.hole >= 10).map(s => ({ f: s.f, first: s.first, hole: s.hole, last: s.last })) };
+
+// ---- the owner's two spread rules (2026-12-25, SPREAD1-RULES: SPREAD1 named PREMDENSITY-1 but never checked it)
+// PREMDENSITY-1 (owner 12-24 16:03): from Map 40 on, under 1 new skill a map on average. Two counts: the premier table's featured skills
+// (canonical/map-skills.json, main maps) and the counted families the road lists' cards first show
+const TABLE = Object.values(J('canonical/map-skills.json').maps).filter(e => e.number != null);
+const pdRows = nums.filter(n => n >= 40).map(n => ({ n, premier: TABLE.filter(e => e.number === n).reduce((t, e) => t + (e.featured || []).length, 0), families: row(n).skills.length }));
+const avg = k => +(pdRows.reduce((t, r) => t + r[k], 0) / pdRows.length).toFixed(2);
+const premDensity = { rule: 'under 1 a map on average from Map 40', rows: pdRows, premier: avg('premier'), families: avg('families') };
+// SKSPREAD2-1: a map's first fight shows exactly 1 new skill, no fight more than 2 (maps whose own list carries no premiere are not judged)
+const skSpread = newAt.filter(r => r.inMap && r.inMap.premieres && (r.inMap.first !== 1 || r.inMap.max > 2)).map(r => ({ n: r.n, first: r.inMap.first, max: r.inMap.max }));
 
 // ---- Expedition rounds 1-20
 const D = (arg('--days', '0-1999')).split('-').map(Number), P = Number(arg('--p', '0.52')), ACTS = Object.keys(R.EX.RD.ACTS);
@@ -171,7 +181,7 @@ const exRounds = []; for (let r = 1; r <= 20; r++) { const [lo, hi] = actMaps(r)
 const growNew = []; for (let r = 1; r <= 20; r++) { const hi = Math.min(20, 5 + r), prev = r > 1 ? Math.min(20, 4 + r) : -1; growNew.push(hi === prev ? 0 : [...famsUpTo(hi)].filter(f => !famsUpTo(prev).has(f) && !LIGHT.has(f)).length); }
 const twists = {}; for (let d = D[0]; d <= D[1]; d++) { const t = R.dayOf(d).twist; twists[t] = (twists[t] || 0) + 1; }
 
-const out = { date: '2026-12-25', maxMap: MAXMAP, days: D, p: P, skills, planCheck, fields, places: places.sort((a, b) => a.n - b.n), puzzles, puzzleIssues, kindGaps, newAt, clumps, gaps,
+const out = { date: '2026-12-25', maxMap: MAXMAP, days: D, p: P, skills, planCheck, fields, places: places.sort((a, b) => a.n - b.n), puzzles, puzzleIssues, kindGaps, newAt, clumps, gaps, premDensity, skSpread,
   expedition: { growNew, lengths: LEN.dist, modelWins: LEN.wins, leagueWins: league, variants: ex, rounds: exRounds, twists } };
 
 // ---- print
@@ -183,6 +193,9 @@ console.log(`counted skills of Maps 0-40 on no later main list to ${MAXMAP}: ${g
 console.log(`gone 10+ maps, then back: ${gaps.holes.length}: ${gaps.holes.map(s => `${s.f} ${s.first} (hole ${s.hole}, last ${s.last})`).join(', ')}`);
 console.log(`plan vs cards (MAP_FOCUS_SKILLS key, plan map / first card map, where, carriers): ${planCheck.map(x => `${x.k} ${x.plan}/${x.cards} ${x.where} [${x.by.join(', ')}]`).join('; ')}`);
 console.log(`inside the map (SKSPREAD2-1): first fight 0 new: ${newAt.filter(r => r.inMap && r.inMap.first === 0 && r.skills.length).map(r => r.n).join(' ') || 'none'}; first fight 2+: ${newAt.filter(r => r.inMap && r.inMap.first >= 2).map(r => r.n + ':' + r.inMap.first).join(' ') || 'none'}; a fight 3+: ${newAt.filter(r => r.inMap && r.inMap.max >= 3).map(r => r.n).join(' ') || 'none'}; premieres no fight shows: ${newAt.filter(r => r.inMap && r.inMap.unshown.length).map(r => r.n + ':' + r.inMap.unshown.join('+')).join(' ') || 'none'}`);
+console.log(`PREMDENSITY-1, Maps 40-${MAXMAP} (${premDensity.rule}): premier table ${premDensity.premier} a map ${premDensity.premier < 1 ? 'ok' : 'BREAK'}, card families ${premDensity.families} a map ${premDensity.families < 1 ? 'ok' : 'BREAK'} (premier/families: ${pdRows.map(r => r.n + ':' + r.premier + '/' + r.families).join(' ')})`);
+console.log(`SKSPREAD2-1: ${skSpread.length} breaks: ${skSpread.map(r => `Map ${r.n} (first fight ${r.first}, most ${r.max})`).join(', ') || 'none'}`);
+console.log(`6+ new things (Maps 1-${MAXMAP}): ${newAt.filter(r => r.n && r.total >= 6).map(r => r.n + ':' + r.total).join(' ')}`);
 console.log('puzzles:', puzzles.length, '| issues:', puzzleIssues.length); puzzleIssues.forEach(s => console.log('  ' + s));
 console.log('puzzle kinds (maps, min / max gap):', Object.entries(kindGaps).map(([k, v]) => `${k} ${v.maps.length} ${v.minGap}/${v.maxGap}`).join(', '));
 console.log(`Expedition: activity slots a run (P ${P}): mean ${ex[0].slots}; model wins ${Object.entries(LEN.wins).map(([w, q]) => w + ':' + pct(q)).join(' ')}`);
