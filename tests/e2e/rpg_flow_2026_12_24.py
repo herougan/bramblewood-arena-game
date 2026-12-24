@@ -322,7 +322,9 @@ async def to_map(f):
         await f.clear()
         st = await f.ev("({tab: currentTab, sub: playSubTab, match: !!matchState})")
         if st['tab'] == 'play' and st['sub'] == 'conquest' and not st['match']: return True
-        await f.tap('#nav3Tabs [data-n3="road"]', 'Map in the nav', secs=8, must=False); await f.pg.wait_for_timeout(1200)
+        if st['tab'] == 'home': await f.tap('.n5-go[data-n5="road"]', 'the main menu\'s Map', secs=8, must=False)
+        else: await f.tap('#nav3Tabs [data-n3="road"]', 'Map in the nav', secs=8, must=False)
+        await f.pg.wait_for_timeout(1200)
     return False
 
 async def road_fight(f, label, auto, bypass=False):
@@ -446,8 +448,9 @@ async def shop(f):
     if not await f.ev("tabOpen('shop')"):
         await to_map(f)
         if not await f.wait("!!document.querySelector('.map-spot[data-spot=\"shop\"]')", 6):
-            mid = await f.ev("mapIdAt(3)"); log(f.w, f'the Cart is not on this map: the map list to Map 3 ({mid})')
-            await f.ev(f"(()=>{{ conquestSelectedMap = '{mid}'; conquestSelectedNodeKey = null; renderPlay(); }})()"); await pg.wait_for_timeout(1500); await f.clear()
+            log(f.w, f'the Cart is not on this map ({await f.ev("conquestSelectedMap")}): the main menu\'s Exploration box, to the next stop\'s map')
+            await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8)
+            await f.tap('#homeExploreBtn', 'the Exploration box'); await pg.wait_for_timeout(1800); await f.clear()
         await f.shot('cart spot')
         await f.tap('.map-spot[data-spot="shop"]', 'the Traveller\'s Cart')
         await pg.wait_for_timeout(1500); await f.clear()
