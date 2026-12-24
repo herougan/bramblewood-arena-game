@@ -6742,7 +6742,6 @@
  "{n} of {max} wins": "{n} de {max} victorias",
  "wins of {max}": "victorias de {max}",
  "{w} won · {l} lost · {d} drawn": "{w} ganados · {l} perdidos · {d} empates",
- "{a} / {b} XP": "{a} / {b} XP",
  "Bargain Day": "Día de ofertas",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "¿Un paseo? Gana 10 duelos antes de perder tus 3 corazones.",
  "Pick a leader. Their cards come along, and you choose 3 more.": "Elige un líder. Sus cartas vienen con él y tú eliges 3 más.",
@@ -6754,11 +6753,11 @@
  "A fire. Rest for a stronger bramble next match.": "Una hoguera. Descansa para tener un zarzal más fuerte en el próximo duelo.",
  "One stop between matches. Merge twins in your army for +1/+1.": "Una parada entre duelos. Fusiona gemelas de tu ejército para +1/+1.",
  "Best: {n} win{s}": "Récord: {n} victorias",
- "{n} mission{s}": "{n} misiones",
  "{n} new card set{s}": "{n} lotes de cartas nuevos",
  "{n} new look{s}": "{n} estilos nuevos",
  "Fell at {n} win{s}": "Caído con {n} victorias",
  "Left at {n} win{s}": "Abandonado con {n} victorias",
  "{n} run{s}": "{n} partidas",
- "Finish {n} run{s}": "Termina {n} partidas"
+ "Finish {n} run{s}": "Termina {n} partidas",
+ "Missions done: {n}": "Misiones hechas: {n}"
 }

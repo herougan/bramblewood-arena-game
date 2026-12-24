@@ -6743,7 +6743,6 @@
  "{n} of {max} wins": "{n}/{max}勝",
  "wins of {max}": "勝/{max}",
  "{w} won · {l} lost · {d} drawn": "{w}勝 · {l}敗 · {d}分",
- "{a} / {b} XP": "{a} / {b} 経験値",
  "Bargain Day": "特売日",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "散歩はどう?3つのハートが尽きる前に10勝しよう。",
  "Pick a leader. Their cards come along, and you choose 3 more.": "リーダーを選ぼう。そのカードが付いてきて、さらに3枚選べる。",
@@ -6755,11 +6754,11 @@
  "A fire. Rest for a stronger bramble next match.": "焚き火だ。休めば次の対戦でいばらが強くなる。",
  "One stop between matches. Merge twins in your army for +1/+1.": "対戦の合間のひと休み。軍の同じカードを合体すると+1/+1。",
  "Best: {n} win{s}": "最高:{n}勝",
- "{n} mission{s}": "ミッション{n}個",
  "{n} new card set{s}": "新しいカードセット{n}個",
  "{n} new look{s}": "新しい見た目{n}個",
  "Fell at {n} win{s}": "{n}勝で力尽きた",
  "Left at {n} win{s}": "{n}勝で離脱",
  "{n} run{s}": "{n}回",
- "Finish {n} run{s}": "{n}回挑戦を終える"
+ "Finish {n} run{s}": "{n}回挑戦を終える",
+ "Missions done: {n}": "達成ミッション:{n}"
 }

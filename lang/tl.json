@@ -6742,7 +6742,6 @@
  "{n} of {max} wins": "{n} sa {max} panalo",
  "wins of {max}": "panalo sa {max}",
  "{w} won · {l} lost · {d} drawn": "{w} panalo · {l} talo · {d} tabla",
- "{a} / {b} XP": "{a} / {b} XP",
  "Bargain Day": "Araw ng Bargain",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "Gusto mo bang maglakad? Manalo sa 10 laban bago maubos ang 3 puso mo.",
  "Pick a leader. Their cards come along, and you choose 3 more.": "Pumili ng pinuno. Kasama ang mga baraha niya, at pipili ka ng 3 pa.",
@@ -6754,11 +6753,11 @@
  "A fire. Rest for a stronger bramble next match.": "Isang apoy. Magpahinga para sa mas matibay na dawag sa susunod na laban.",
  "One stop between matches. Merge twins in your army for +1/+1.": "Isang hinto sa pagitan ng laban. Pagsamahin ang kambal sa hukbo para sa +1/+1.",
  "Best: {n} win{s}": "Pinakamataas: {n} panalo",
- "{n} mission{s}": "{n} misyon",
  "{n} new card set{s}": "{n} bagong set ng baraha",
  "{n} new look{s}": "{n} bagong itsura",
  "Fell at {n} win{s}": "Bumagsak sa {n} panalo",
  "Left at {n} win{s}": "Iniwan sa {n} panalo",
  "{n} run{s}": "{n} takbo",
- "Finish {n} run{s}": "Tapusin ang {n} takbo"
+ "Finish {n} run{s}": "Tapusin ang {n} takbo",
+ "Missions done: {n}": "Tapos na misyon: {n}"
 }

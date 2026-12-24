@@ -6743,7 +6743,6 @@
  "{n} of {max} wins": "{n} dari {max} menang",
  "wins of {max}": "menang dari {max}",
  "{w} won · {l} lost · {d} drawn": "{w} menang · {l} kalah · {d} seri",
- "{a} / {b} XP": "{a} / {b} XP",
  "Bargain Day": "Hari Diskon",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "Mau berjalan? Menangkan 10 laga sebelum 3 hatimu habis.",
  "Pick a leader. Their cards come along, and you choose 3 more.": "Pilih pemimpin. Kartunya ikut, dan kamu pilih 3 lagi.",
@@ -6755,11 +6754,11 @@
  "A fire. Rest for a stronger bramble next match.": "Api unggun. Istirahat agar semakmu lebih kuat di laga berikutnya.",
  "One stop between matches. Merge twins in your army for +1/+1.": "Satu persinggahan antarlaga. Gabungkan kartu kembar di pasukanmu untuk +1/+1.",
  "Best: {n} win{s}": "Terbaik: {n} menang",
- "{n} mission{s}": "{n} misi",
  "{n} new card set{s}": "{n} set kartu baru",
  "{n} new look{s}": "{n} tampilan baru",
  "Fell at {n} win{s}": "Gugur di {n} menang",
  "Left at {n} win{s}": "Ditinggal di {n} menang",
  "{n} run{s}": "{n} perjalanan",
- "Finish {n} run{s}": "Selesaikan {n} perjalanan"
+ "Finish {n} run{s}": "Selesaikan {n} perjalanan",
+ "Missions done: {n}": "Misi selesai: {n}"
 }

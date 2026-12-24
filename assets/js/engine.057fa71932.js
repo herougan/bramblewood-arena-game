@@ -27850,7 +27850,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1937612440", "es": "assets/lang/es.js?v=4b7db86392", "fr": "assets/lang/fr.js?v=ddfe3e9ec5", "id": "assets/lang/id.js?v=f763b8682d", "it": "assets/lang/it.js?v=618f57a1fa", "ja": "assets/lang/ja.js?v=9738375946", "ko": "assets/lang/ko.js?v=98556e4914", "pt": "assets/lang/pt.js?v=3e7c1108dd", "ta": "assets/lang/ta.js?v=afc7959602", "tl": "assets/lang/tl.js?v=060cb26ade", "zh-Hans": "assets/lang/zh-Hans.js?v=5fc1fdbaef", "zh-Hant": "assets/lang/zh-Hant.js?v=a70253c508"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6086dc0dbd", "es": "assets/lang/es.js?v=f2218e4569", "fr": "assets/lang/fr.js?v=0a35f9521a", "id": "assets/lang/id.js?v=a2abdecaa2", "it": "assets/lang/it.js?v=107be53ea2", "ja": "assets/lang/ja.js?v=4ede342c1b", "ko": "assets/lang/ko.js?v=2979e6241f", "pt": "assets/lang/pt.js?v=46c3172d86", "ta": "assets/lang/ta.js?v=a3a3f9177c", "tl": "assets/lang/tl.js?v=650e373d7d", "zh-Hans": "assets/lang/zh-Hans.js?v=872bfb66f5", "zh-Hant": "assets/lang/zh-Hant.js?v=abc8fdbd65"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -33451,7 +33451,7 @@ const TEXT =  {
   "ui.ex4-merge-aria": "Merge a copy of {name} into its twin: +1/+1",
   "ui.ex4-merged": "{name} merged: +1/+1",
   "ui.ex4-missions": "Missions",
-  "ui.ex4-missions-n": "{n} mission{s}",
+  "ui.ex4-missions-n": "Missions done: {n}",
   "ui.ex4-more": "Pick {n} more",
   "ui.ex4-new-cards": "{n} new card set{s}",
   "ui.ex4-new-looks": "{n} new look{s}",
@@ -33480,7 +33480,6 @@ const TEXT =  {
   "ui.ex4-wins-aria": "{n} of {max} wins",
   "ui.ex4-wins-of": "wins of {max}",
   "ui.ex4-wld": "{w} won · {l} lost · {d} drawn",
-  "ui.ex4-xp": "{a} / {b} XP",
   "ui.ex-op-bounty": "Bounty",
   "ui.ex-op-plenty": "Plenty",
   "ui.ex-op-bargains": "Bargain Day"

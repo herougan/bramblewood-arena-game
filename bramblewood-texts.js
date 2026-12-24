@@ -5496,7 +5496,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex4-merge-aria": "Merge a copy of {name} into its twin: +1/+1",
   "ui.ex4-merged": "{name} merged: +1/+1",
   "ui.ex4-missions": "Missions",
-  "ui.ex4-missions-n": "{n} mission{s}",
+  "ui.ex4-missions-n": "Missions done: {n}",
   "ui.ex4-more": "Pick {n} more",
   "ui.ex4-new-cards": "{n} new card set{s}",
   "ui.ex4-new-looks": "{n} new look{s}",
@@ -5525,7 +5525,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex4-wins-aria": "{n} of {max} wins",
   "ui.ex4-wins-of": "wins of {max}",
   "ui.ex4-wld": "{w} won · {l} lost · {d} drawn",
-  "ui.ex4-xp": "{a} / {b} XP",
   "ui.ex-op-bounty": "Bounty",
   "ui.ex-op-plenty": "Plenty",
   "ui.ex-op-bargains": "Bargain Day"

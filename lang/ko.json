@@ -6744,7 +6744,6 @@
  "{n} of {max} wins": "{n}/{max}승",
  "wins of {max}": "승 / {max}",
  "{w} won · {l} lost · {d} drawn": "{w}승 · {l}패 · {d}무",
- "{a} / {b} XP": "{a} / {b} XP",
  "Bargain Day": "할인의 날",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "산책할래요? 하트 3개를 잃기 전에 10번 이기세요.",
  "Pick a leader. Their cards come along, and you choose 3 more.": "리더를 고르세요. 리더의 카드가 함께 오고, 3장을 더 고릅니다.",
@@ -6756,11 +6755,11 @@
  "A fire. Rest for a stronger bramble next match.": "모닥불입니다. 쉬면 다음 대전에서 덤불이 더 튼튼해집니다.",
  "One stop between matches. Merge twins in your army for +1/+1.": "대전 사이의 쉼터입니다. 군대의 같은 카드를 합치면 +1/+1.",
  "Best: {n} win{s}": "최고: {n}승",
- "{n} mission{s}": "임무 {n}개",
  "{n} new card set{s}": "새 카드 묶음 {n}개",
  "{n} new look{s}": "새 외형 {n}개",
  "Fell at {n} win{s}": "{n}승에서 쓰러짐",
  "Left at {n} win{s}": "{n}승에서 포기",
  "{n} run{s}": "{n}회",
- "Finish {n} run{s}": "도전 {n}회 완료"
+ "Finish {n} run{s}": "도전 {n}회 완료",
+ "Missions done: {n}": "완료한 임무: {n}"
 }

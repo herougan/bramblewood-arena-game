@@ -6744,7 +6744,6 @@
  "{n} of {max} wins": "{max} வெற்றிகளில் {n}",
  "wins of {max}": "{max}-இல் வெற்றிகள்",
  "{w} won · {l} lost · {d} drawn": "{w} வெற்றி · {l} தோல்வி · {d} சமநிலை",
- "{a} / {b} XP": "{a} / {b} XP",
  "Bargain Day": "தள்ளுபடி நாள்",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "நடைப்பயணம் போகலாமா? உன் 3 இதயங்கள் தீரும் முன் 10 போட்டிகளை வெல்.",
  "Pick a leader. Their cards come along, and you choose 3 more.": "ஒரு தலைவரைத் தேர்ந்தெடு. அவர் அட்டைகள் உடன் வரும், நீ இன்னும் 3 தேர்ந்தெடு.",
@@ -6756,11 +6755,11 @@
  "A fire. Rest for a stronger bramble next match.": "ஒரு நெருப்பு. அடுத்த போட்டியில் வலுவான முட்புதருக்கு ஓய்வெடு.",
  "One stop between matches. Merge twins in your army for +1/+1.": "போட்டிகளுக்கு இடையே ஒரு நிறுத்தம். +1/+1 க்கு உன் படையின் இரட்டைகளை இணை.",
  "Best: {n} win{s}": "சிறந்தது: {n} வெற்றிகள்",
- "{n} mission{s}": "{n} பணிகள்",
  "{n} new card set{s}": "{n} புதிய அட்டைத் தொகுப்புகள்",
  "{n} new look{s}": "{n} புதிய தோற்றங்கள்",
  "Fell at {n} win{s}": "{n} வெற்றிகளில் வீழ்ந்தது",
  "Left at {n} win{s}": "{n} வெற்றிகளில் விட்டது",
  "{n} run{s}": "{n} பயணங்கள்",
- "Finish {n} run{s}": "{n} பயணங்களை முடி"
+ "Finish {n} run{s}": "{n} பயணங்களை முடி",
+ "Missions done: {n}": "முடிந்த பணிகள்: {n}"
 }

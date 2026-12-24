@@ -6743,7 +6743,6 @@
  "{n} of {max} wins": "{max}勝中已有{n}勝",
  "wins of {max}": "勝(共{max})",
  "{w} won · {l} lost · {d} drawn": "{w}勝 · {l}負 · {d}平",
- "{a} / {b} XP": "{a} / {b} 經驗",
  "Bargain Day": "特價日",
  "Fancy a walk? Win 10 matches before your 3 hearts run out.": "去走走嗎?在3顆心用完前贏下10場。",
  "Pick a leader. Their cards come along, and you choose 3 more.": "選一位領袖。其卡牌隨行,你再選3張。",
@@ -6755,11 +6754,11 @@
  "A fire. Rest for a stronger bramble next match.": "一堆篝火。休息一下,下一場對局荊棘叢更強。",
  "One stop between matches. Merge twins in your army for +1/+1.": "對局之間的一站。合併軍中同名卡可得+1/+1。",
  "Best: {n} win{s}": "最佳:{n} 勝",
- "{n} mission{s}": "{n}個任務",
  "{n} new card set{s}": "{n}組新卡",
  "{n} new look{s}": "{n}個新外觀",
  "Fell at {n} win{s}": "止步於{n}勝",
  "Left at {n} win{s}": "在{n}勝時離開",
  "{n} run{s}": "{n}局",
- "Finish {n} run{s}": "完成{n}局"
+ "Finish {n} run{s}": "完成{n}局",
+ "Missions done: {n}": "完成任務:{n}"
 }
