@@ -11459,7 +11459,7 @@ function skillsByMapHTML(){
       // 2026-10-15 (SKILL_REVEAL): a skill not revealed yet is a bare "?" here (no icon, no name), even if its tip once showed
       const hid = skillHiddenNow(sd.key), met = coachSeen.has('skill-'+sd.key) && !hid, icon = SKILL_ICON[sd.key] || '✨';
       if(hid) return open ? `<span class="sbm-chip" title="${escapeAttr(SKILL_Q_TIP)}">?</span>` : '';
-      if(met){ const desc = (()=>{ try{ return sd.desc(1); }catch(e){ return ''; } })(); return `<span class="sbm-chip is-met" title="${escapeAttr(desc)}">${icon} ${escapeHtml(sd.label)}</span>`; }
+      if(met){ const desc = (()=>{ try{ return skillText(sd, 1, {}); /* SKTEXT1 (2026-12-24): the same short line as the card */ }catch(e){ return ''; } })(); return `<span class="sbm-chip is-met" title="${escapeAttr(desc)}">${icon} ${escapeHtml(sd.label)}</span>`; }
       return open ? `<span class="sbm-chip" title="You haven't met this one yet">${icon} ?</span>` : '';
     }).join('');
     const label = open ? escapeHtml(m.name || m.id) : 'Further along the road';
@@ -29231,7 +29231,7 @@ function newSkillRibbonHTML(node){
   let skills = []; try{ skills = Registry.skills().filter(sd=> !sd.retired && !skillHiddenNow(sd.key)); }catch(e){ return ''; } // 2026-10-15: no hidden (SKILL_REVEAL) or retired skills
   Object.keys(node.deck).forEach(id=>{ const e = (defs[id] && defs[id].effects) || {}; skills.forEach(sd=>{ try{ if(sd.get(e) !== undefined && !seenSet.has('skill-' + sd.key)) keys.add(sd.key); }catch(err){} }); });
   if(!keys.size) return '';
-  const list = [...keys].slice(0, 4).map(k=>{ const sd = skills.find(x=> x.key===k); const d = (()=>{ try{ return sd.desc(1); }catch(e){ return ''; } })();
+  const list = [...keys].slice(0, 4).map(k=>{ const sd = skills.find(x=> x.key===k); const d = (()=>{ try{ return skillText(sd, 1, {}); /* SKTEXT1 */ }catch(e){ return ''; } })();
     return `<span class="nsr-skill" title="${escapeAttr(d)}">${SKILL_ICON[k] ? SKILL_ICON[k] + ' ' : ''}${escapeHtml(sd.label)}</span>`; });
   return `<div class="new-skill-ribbon" aria-label="${escapeAttr(_t('New skills in this fight'))}"><b>✨ ${escapeHtml(_t('New skill'))}${keys.size > 1 ? 's' : ''}</b>${list.join('')}${keys.size > 4 ? `<small>+${keys.size - 4}</small>` : ''}</div>`;
 }
