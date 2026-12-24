@@ -258,7 +258,7 @@ function openPackAnimation(pack, opened, opts){
     const poIds = opened.flatMap(x=> (x && x.results) || []).map(r=> r && (r.id || r.defId || r.cardId)).filter(Boolean);
     const poRecruit = poIds.some(id=> { try{ return nestHasLevel0Copy(id); }catch(e){ return false; } });
     const nestBtn = poRecruit && featureUnlockedSafe('nest') ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Nest">🪺 Nest</button>`
-      : `<button type="button" class="po2-glass" id="poNest" title="See them in your Camp">⛺ Camp</button>`;
+      : (()=>{ try{ return tabOpen('deck'); }catch(e){ return true; } })() ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Camp">⛺ Camp</button>` : '';
     const more = Math.max(0, opts.moreAfter|0), prior = (opts.priorOpened || []).length && phase !== 'session';
     if(left > 0 || more > 0) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}">${escapeHtml(TX('ui.pl1-next-pack', {n: left + more}))}</button></div>`;
     if(prior) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="poSession">${escapeHtml(TX('ui.pl1-all-packs', {n: sessionPacks().length}))}</button></div>`;

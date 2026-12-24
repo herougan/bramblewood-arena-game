@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '488e76281e39', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
+const BUILD_ID = '061360feb770', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16225,7 +16225,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "pack": "assets/js/grp-pack.1f01e2a839.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "pack": "assets/js/grp-pack.8e3654fdad.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -47161,7 +47161,7 @@ const NAV3_TABS = [
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
-  {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
+  {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), open: 'deck'  , go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
   {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
   {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},

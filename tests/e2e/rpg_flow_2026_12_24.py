@@ -358,17 +358,18 @@ async def road(f):
     if not await f.wait("currentTab === 'play' && playSubTab === 'conquest' && !!document.getElementById('mapDockFight')", 20): f.fail(f'the Exploration box did not open the map at a fight: {await f.ev(ROAD)}')
     await pg.wait_for_timeout(1500); await f.clear(); await f.overflow('conquest map'); await f.shot('conquest map')
     # ---- 7. the road: Map 0's first fight by hand, then on (Auto-play at 5x) until Map TARGET_MAP opens
-    n, lost = 0, 0
-    while n < 70:
+    n, streak, last = 0, 0, None
+    while n < 90:
         r = await f.ev(ROAD)
         if r['passed'] >= TARGET_MAP - 1: break
         if not r['next']: f.fail(f'no next fight on the road: {r}'); break
         n += 1; label = f'fight {n} {r["next"]["mapNo"]}:{r["next"]["node"]} {r["next"]["name"]}'
         await f.begin(label)
         win = await road_fight(f, label, auto=(n > 1))
-        if win != 1: lost += 1
+        key = r['next']['map'] + ':' + r['next']['node']
+        streak = 0 if win == 1 else (streak + 1 if key == last else 1); last = key
+        if streak >= 10: f.fail(f'{key} lost 10 times in a row (Auto-play at 5x): the road is blocked here'); break
         if not f.done_camp and await f.ev("!!document.querySelector('.map-spot[data-spot=\"deck\"]')"): await camp(f)
-        if lost > 12: f.fail("lost 13 fights on the road"); break
     f.ok('road: ' + json.dumps(await f.ev(ROAD)))
     await save_ckpt(f, 'map3')
 
