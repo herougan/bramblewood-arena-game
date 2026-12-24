@@ -39,7 +39,7 @@ for(const m of uses){
   if(!m[2] && /^,\s*[A-Za-z_]\w*\s*\)/.test(src.slice(m.index + m[0].length))) continue; // 2026-11-14 (TESTFIX2): values passed in a variable (ceBudgetHTML's vals) can't be read statically
   const need = [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(x=> x[1]))];
   const have = m[2] ? varsAt(m.index + m[0].length - 1) : [];
-  const lack = need.filter(n=> !have.includes(n));
+  const lack = need.filter(n=> !have.includes(n) && !(n === 's' && have.includes('n'))); // 2026-12-24 (SKTEXT1): TX fills a missing {s} from {n} (an English plural ending)
   if(lack.length) bad.push(`${m[1]} (no ${lack.join(', ')})`);
 }
 ok(!bad.length, `every {placeholder} is filled at every call: ${bad.slice(0, 8).join('; ')}`);

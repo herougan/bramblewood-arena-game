@@ -3328,7 +3328,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng27-double-time": "It performs its actions twice: two swings, and its shots twice.",
   "ui.eng27-encore-name": "Encore",
   "ui.eng27-encore-head": "Encore ({x})",
-  "ui.eng27-encore": "Once a round, if its swing kills a unit, it swings again.",
+  "ui.eng27-encore": "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.",
   "ui.eng27-grant-name": "Grant",
   "ui.eng27-grant-head": "Grant ({x}) {n}",
   "ui.eng27-grant": "On Emerge, the {n} nearest allies gain {x} for the fight.",
