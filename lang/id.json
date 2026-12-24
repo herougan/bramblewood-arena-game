@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "{max} barang tiap pertarungan.",
  "{max} items a fight · up to {cap} of each": "{max} barang tiap pertarungan · maks. {cap} per jenis",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Dalam pertarungan, tekan 🎒 di samping Kayu-mu untuk memakai satu. {max} barang tiap pertarungan (satu lagi melawan bos yang memberi barang), dan tidak memakai giliran mainmu.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "Kemenangan terbaikmu di tiap pertarungan memberi Peringkat. S yang tertinggi di pertarungan biasa; elit dan bos bisa sampai SS dan SSS.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Mainkan kartu, serang, dan kikis Semak musuh. Hal baru dijelaskan saat kamu menemuinya dalam pertarungan.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Pertarungan yang lebih sulit membayar lebih. Elit dan bos memberi hadiah lebih besar daripada pertarungan biasa.",
  "New region on the road: {blurb}": "Wilayah baru di Jalan: {blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "Ada di dek atau hadiah pertarungan Jalan",
  "In {n} road-fight decks": "Di {n} dek pertarungan Jalan",
  "Win a Map {n} fight": "Menangkan pertarungan Peta {n}",
- "Ore, from defeating road leaders": "Bijih, dari mengalahkan pemimpin di Jalan"
+ "Ore, from defeating road leaders": "Bijih, dari mengalahkan pemimpin di Jalan",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "Kemenangan terbaikmu di tiap pertarungan memberi Peringkat. S yang paling langka."
 }

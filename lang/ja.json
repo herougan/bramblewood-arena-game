@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "アイテムはバトル1回につき{max}個まで。",
  "{max} items a fight · up to {cap} of each": "バトル1回につき{max}個 · 各{cap}個まで",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "バトル中は、木材の横の 🎒 を押すと1つ使えます。バトル1回につき{max}個まで（アイテムをくれるボス戦では+1個）。手番は消費しません。",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "各バトルの最高クリアでランクが付きます。通常のバトルはSが最高、エリートとボスはSSとSSSまであります。",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "カードを出して攻撃し、敵のいばらを削りましょう。新しい要素はバトルで出会ったときに説明します。",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "手強い戦いほど報酬が多め。エリートやボスは普通のバトルより大きな報酬をくれます。",
  "New region on the road: {blurb}": "ロードの新しい地域：{blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "ロードの戦いのデッキか報酬にあり",
  "In {n} road-fight decks": "ロードの戦いの{n}個のデッキで使用",
  "Win a Map {n} fight": "マップ {n} のバトルに勝つ",
- "Ore, from defeating road leaders": "鉱石：ロードのリーダーを倒して入手"
+ "Ore, from defeating road leaders": "鉱石：ロードのリーダーを倒して入手",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "各バトルの最高クリアでランクが付きます。Sが最も希少。"
 }

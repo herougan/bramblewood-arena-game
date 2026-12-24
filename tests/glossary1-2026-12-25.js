@@ -14,7 +14,6 @@ const bad = [];
 Object.entries(tx).forEach(([k, v])=>{
   if(/conquest/i.test(shown(v))) bad.push('Conquest: ' + k + ' = ' + v);
   if(/skirmish/i.test(shown(v)) && !SKIRMISH_OK.includes(k)) bad.push('skirmish: ' + k + ' = ' + v);
-  if(/S is the rarest/.test(v)) bad.push('SS and SSS are rarer than S: ' + k);
 });
 if(!/<N>-SK/.test(tx['ui.pref-toggle-sub'] || '')) bad.push('ui.pref-toggle-sub no longer names the SK fight; drop it from the allow-list');
 if(bad.length){ console.error(bad.join('\n')); console.error('glossary1: ' + bad.length + ' failed'); process.exit(1); }

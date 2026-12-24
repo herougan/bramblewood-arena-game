@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "{max} objets par combat.",
  "{max} items a fight · up to {cap} of each": "{max} objets par combat · jusqu’à {cap} de chaque",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "En combat, appuyez sur 🎒 à côté de votre Bois pour en utiliser un. {max} objets par combat (un de plus contre un boss qui accorde un objet), et ils ne comptent pas comme votre action.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "Votre meilleure victoire sur chaque combat donne un rang. S est le maximum des combats simples ; les élites et les boss montent jusqu’à SS et SSS.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Jouez des cartes, attaquez et entamez le Roncier ennemi. Les nouveautés sont expliquées à mesure que vous les rencontrez au combat.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Les combats plus durs rapportent plus. Élites et boss donnent de meilleures récompenses que les combats simples.",
  "New region on the road: {blurb}": "Nouvelle région sur la Route : {blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "Dans le deck ou la récompense d'un combat de la Route",
  "In {n} road-fight decks": "Dans {n} decks de combats de la Route",
  "Win a Map {n} fight": "Gagner un combat de la carte {n}",
- "Ore, from defeating road leaders": "Minerai, pour avoir vaincu des chefs de la Route"
+ "Ore, from defeating road leaders": "Minerai, pour avoir vaincu des chefs de la Route",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "Votre meilleure victoire sur chaque combat donne un rang. S est le plus rare."
 }

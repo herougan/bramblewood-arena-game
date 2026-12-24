@@ -7209,7 +7209,6 @@
  "{max} items a fight.": "{max} Gegenstände pro Kampf.",
  "{max} items a fight · up to {cap} of each": "{max} Gegenstände pro Kampf · bis zu {cap} von jedem",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Drücke im Kampf 🎒 neben deinem Holz, um einen zu benutzen. {max} Gegenstände pro Kampf (einer mehr gegen einen Boss, der einen Gegenstand gewährt), und sie verbrauchen deinen Zug nicht.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "Dein bester Sieg in jedem Kampf bringt einen Rang. S ist das Höchste bei normalen Kämpfen; Elite und Bosse gehen bis SS und SSS.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Spiel Karten, greif an und zermürbe die gegnerische Dornenhecke. Neues wird erklärt, sobald du ihm in deinen Kämpfen begegnest.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Härtere Kämpfe zahlen mehr. Elite und Bosse geben größere Belohnungen als normale Kämpfe.",
  "New region on the road: {blurb}": "Neue Region am Weg: {blurb}",
@@ -7229,7 +7228,8 @@
  "Road map": "Karte des Wegs",
  "Win your first road fight": "Gewinne deinen ersten Kampf auf dem Weg",
  "In a road fight's deck or reward": "Im Deck oder in der Belohnung eines Kampfs auf dem Weg",
- "In {n} road-fight decks": "In {n} Decks auf dem Weg",
+ "In {n} road-fight decks": "In {n} Kampf-Decks am Weg",
  "Win a Map {n} fight": "Gewinne einen Kampf auf Karte {n}",
- "Ore, from defeating road leaders": "Erz, für das Besiegen von Anführern am Weg"
+ "Ore, from defeating road leaders": "Erz, für das Besiegen von Anführern am Weg",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "Dein bester Sieg in jedem Kampf bringt einen Rang. S ist der seltenste."
 }

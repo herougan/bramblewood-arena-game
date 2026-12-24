@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=afed4d9fcd", "es": "assets/lang/es.js?v=8c04d8cbad", "fr": "assets/lang/fr.js?v=588afdf83d", "id": "assets/lang/id.js?v=d54276ec55", "it": "assets/lang/it.js?v=d218af0aba", "ja": "assets/lang/ja.js?v=8a1262b473", "ko": "assets/lang/ko.js?v=ae27becd05", "pt": "assets/lang/pt.js?v=4514fb5eda", "ta": "assets/lang/ta.js?v=905f6453d3", "tl": "assets/lang/tl.js?v=e64a4a037e", "zh-Hans": "assets/lang/zh-Hans.js?v=7fc3ee8292", "zh-Hant": "assets/lang/zh-Hant.js?v=fa29233eb0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0284748cdc", "es": "assets/lang/es.js?v=ead1cd48ce", "fr": "assets/lang/fr.js?v=372652ce01", "id": "assets/lang/id.js?v=2f7761d7cb", "it": "assets/lang/it.js?v=98b24dbaf4", "ja": "assets/lang/ja.js?v=740a0688fd", "ko": "assets/lang/ko.js?v=ad87b0cb08", "pt": "assets/lang/pt.js?v=747132ab64", "ta": "assets/lang/ta.js?v=ce129a2161", "tl": "assets/lang/tl.js?v=49f27ef99b", "zh-Hans": "assets/lang/zh-Hans.js?v=001739c49f", "zh-Hant": "assets/lang/zh-Hant.js?v=fc32722dda"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26504,7 +26504,7 @@ const TEXT =  {
   "tutorial.flyers-dodge-half-the-blows-from": "🪽 Flyers dodge half the blows from cards that can’t fly.",
   "tutorial.your-leader-can-be-summoned-once": "👑 Your Leader can be summoned once a match. It uses your play for the turn.",
   "tutorial.from-turn-20-it-s-sudden": "☠️ From turn 20 it’s sudden death: any hit kills, and any bramble hit ends it.",
-  "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.",
+  "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each fight earns a Rank. S is the rarest.",
   "tutorial.pvp-tickets-come-back-one-an": "🎟️ PvP tickets come back one an hour, up to 10.",
   "tutorial.fire-creatures-burn-away-when-they": "🔥 Fire creatures burn away when they fall.",
   "tutorial.it-only-rains-about-one-hour": "🌧️ Rain can roll in during a battle, and stop again.",

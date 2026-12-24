@@ -7211,7 +7211,6 @@
  "{max} items a fight.": "ஒரு சண்டைக்கு {max} பொருட்கள்.",
  "{max} items a fight · up to {cap} of each": "ஒரு சண்டைக்கு {max} பொருட்கள் · ஒவ்வொன்றிலும் {cap} வரை",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "சண்டையில், ஒன்றைப் பயன்படுத்த உங்கள் மரக்கட்டைக்கு அருகிலுள்ள 🎒 ஐ அழுத்துங்கள். ஒரு சண்டைக்கு {max} பொருட்கள் (பொருள் வழங்கும் தலைவனுக்கு எதிராக இன்னொன்று), அவை உங்கள் நகர்வைச் செலவழிக்காது.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "ஒவ்வொரு சண்டையிலும் உங்கள் சிறந்த வெற்றிக்குத் தரம் கிடைக்கும். சாதாரண சண்டைகளில் S உச்சம்; சிறப்புப் படை, தலைவர் சண்டைகள் SS, SSS வரை செல்லும்.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "அட்டைகளை ஆடுங்கள், தாக்குங்கள், எதிரி முட்புதரைச் சிறிது சிறிதாக உடையுங்கள். புதிய கருத்துகள் சண்டைகளில் சந்திக்கும்போது விளக்கப்படும்.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "கடினமான சண்டைகள் அதிகம் தரும். சிறப்புப் படைகளும் தலைவர்களும் சாதாரண சண்டைகளைவிடப் பெரிய பரிசுகள் தரும்.",
  "New region on the road: {blurb}": "பாதையில் புதிய பகுதி: {blurb}",
@@ -7233,5 +7232,6 @@
  "In a road fight's deck or reward": "பாதைப் போர் ஒன்றின் தொகுப்பிலோ பரிசிலோ உள்ளது",
  "In {n} road-fight decks": "{n} பாதைப் போர் தொகுப்புகளில்",
  "Win a Map {n} fight": "வரைபடம் {n} சண்டை ஒன்றை வெல்",
- "Ore, from defeating road leaders": "தாது, பாதைத் தலைவர்களைத் தோற்கடிப்பதால்"
+ "Ore, from defeating road leaders": "தாது, பாதைத் தலைவர்களைத் தோற்கடிப்பதால்",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "ஒவ்வொரு சண்டையிலும் உங்கள் சிறந்த வெற்றிக்குத் தரம் கிடைக்கும். S மிக அரிது."
 }

@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "每場戰鬥限用 {max} 件道具。",
  "{max} items a fight · up to {cap} of each": "每場戰鬥 {max} 件道具 · 每種最多 {cap} 件",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "在戰鬥中，按木材旁的 🎒 使用一件。每場戰鬥 {max} 件（對上會給予道具的首領時多 1 件），且不佔用你的出牌。",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "每場戰鬥的最佳通關會獲得評級。普通戰鬥最高為 S；精英和首領戰可達 SS 和 SSS。",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "出牌、進攻，一點點削弱敵方荊棘叢。新玩法會在戰鬥中遇到時再講解。",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "越難的戰鬥回報越多。精英和首領的獎勵比普通戰鬥更豐厚。",
  "New region on the road: {blurb}": "征途上的新區域：{blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "在征途戰鬥的牌組或獎勵中",
  "In {n} road-fight decks": "用於 {n} 個征途戰鬥牌組",
  "Win a Map {n} fight": "贏下地圖 {n} 的一場戰鬥",
- "Ore, from defeating road leaders": "礦石，來自擊敗征途首領"
+ "Ore, from defeating road leaders": "礦石，來自擊敗征途首領",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "每場戰鬥的最佳通關會獲得評級，S 最難得。"
 }

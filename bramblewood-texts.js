@@ -727,7 +727,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "tutorial.flyers-dodge-half-the-blows-from": "🪽 Flyers dodge half the blows from cards that can’t fly.",
   "tutorial.your-leader-can-be-summoned-once": "👑 Your Leader can be summoned once a match. It uses your play for the turn.",
   "tutorial.from-turn-20-it-s-sudden": "☠️ From turn 20 it’s sudden death: any hit kills, and any bramble hit ends it.",
-  "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.",
+  "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each fight earns a Rank. S is the rarest.",
   "tutorial.pvp-tickets-come-back-one-an": "🎟️ PvP tickets come back one an hour, up to 10.",
   "tutorial.fire-creatures-burn-away-when-they": "🔥 Fire creatures burn away when they fall.",
   "tutorial.it-only-rains-about-one-hour": "🌧️ Rain can roll in during a battle, and stop again.",

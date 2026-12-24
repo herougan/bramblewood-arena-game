@@ -344,6 +344,7 @@
    "fights": "all",
    "byFight": {
     "9-3": [],
+    "9-5": [],
     "9-7": []
    },
    "palette": [
@@ -359,7 +360,8 @@
     "9-6": "v1"
    },
    "reason": "crabShell on all 7: no measurable bite.",
-   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 9-3, 9-7: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
+   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 9-3, 9-7: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after).",
+   "fk2fix": "2026-12-25 (FK2FIX): crabShell off 9-5: GUESTDECK2 swapped its Ironclaw Fiddler for Electric Catfish, so it fits no card there (FIELDKINDS2's rule)."
   },
   {
    "map": 14,

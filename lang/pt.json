@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "{max} objetos por combate.",
  "{max} items a fight · up to {cap} of each": "{max} objetos por combate · até {cap} de cada",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Num combate, toca em 🎒 junto à tua Madeira para usar um. {max} objetos por combate (mais um contra um chefe que concede um objeto), e não gastam a tua jogada.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "A tua melhor vitória em cada combate dá um rank. S é o máximo nos combates normais; elites e chefes vão até SS e SSS.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Joga cartas, ataca e vai desgastando o Silvado inimigo. As novidades são explicadas à medida que as encontras nos teus combates.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Os combates mais duros pagam mais. Elites e chefes dão recompensas maiores do que os combates normais.",
  "New region on the road: {blurb}": "Nova região na Estrada: {blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "No baralho ou na recompensa de um combate da Estrada",
  "In {n} road-fight decks": "Em {n} baralhos de combates da Estrada",
  "Win a Map {n} fight": "Vença um combate do mapa {n}",
- "Ore, from defeating road leaders": "Minério, por derrotar líderes da Estrada"
+ "Ore, from defeating road leaders": "Minério, por derrotar líderes da Estrada",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "A sua melhor vitória em cada combate dá um rank. S é o mais raro."
 }

@@ -7209,7 +7209,6 @@
  "{max} items a fight.": "{max} item bawat laban.",
  "{max} items a fight · up to {cap} of each": "{max} item bawat laban · hanggang {cap} sa bawat isa",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Sa laban, pindutin ang 🎒 sa tabi ng iyong Kahoy para gumamit ng isa. {max} item bawat laban (isa pa laban sa boss na nagbibigay ng item), at hindi nito nagagamit ang iyong tira.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "Ang pinakamagaling mong panalo sa bawat laban ay may Ranggo. S ang pinakamataas sa karaniwang laban; umaabot sa SS at SSS ang elite at boss.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Maglaro ng card, umatake, at unti-untiin ang Dawag ng kalaban. Ipapaliwanag ang mga bagong ideya pagdating mo sa mga ito sa laban.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Mas malaki ang bayad sa mas mahihirap na laban. Mas malaki ang gantimpala ng Elite at boss kaysa sa karaniwang laban.",
  "New region on the road: {blurb}": "Bagong rehiyon sa Daan: {blurb}",
@@ -7231,5 +7230,6 @@
  "In a road fight's deck or reward": "Nasa deck o gantimpala ng isang laban sa Daan",
  "In {n} road-fight decks": "Nasa {n} deck ng mga laban sa Daan",
  "Win a Map {n} fight": "Manalo sa isang laban sa Mapa {n}",
- "Ore, from defeating road leaders": "Mineral, mula sa pagtalo sa mga pinuno sa Daan"
+ "Ore, from defeating road leaders": "Mineral, mula sa pagtalo sa mga pinuno sa Daan",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "Ang pinakamagaling mong panalo sa bawat laban ay may Ranggo. S ang pinakabihira."
 }

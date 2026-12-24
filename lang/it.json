@@ -7210,7 +7210,6 @@
  "{max} items a fight.": "{max} oggetti per battaglia.",
  "{max} items a fight · up to {cap} of each": "{max} oggetti per battaglia · fino a {cap} di ciascuno",
  "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "In battaglia, premi 🎒 accanto al tuo Legname per usarne uno. {max} oggetti per battaglia (uno in più contro un boss che concede un oggetto), e non consumano la tua giocata.",
- "Your best clear on each fight earns a Rank. S is the top for plain fights; elites and bosses go on to SS and SSS.": "La tua miglior vittoria in ogni battaglia dà un grado. S è il massimo nelle battaglie normali; élite e boss arrivano a SS e SSS.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Gioca carte, attacca e logora il Rovo nemico. Le novità ti vengono spiegate man mano che le incontri in battaglia.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "I combattimenti più duri rendono di più. Élite e boss danno ricompense maggiori delle battaglie normali.",
  "New region on the road: {blurb}": "Nuova regione sulla Strada: {blurb}",
@@ -7232,5 +7231,6 @@
  "In a road fight's deck or reward": "Nel mazzo o nella ricompensa di una battaglia della Strada",
  "In {n} road-fight decks": "In {n} mazzi di battaglie della Strada",
  "Win a Map {n} fight": "Vinci una battaglia della mappa {n}",
- "Ore, from defeating road leaders": "Minerale, per aver sconfitto i capi della Strada"
+ "Ore, from defeating road leaders": "Minerale, per aver sconfitto i capi della Strada",
+ "Your best clear on each fight earns a Rank. S is the rarest.": "La tua miglior vittoria in ogni battaglia dà un grado. S è il più raro."
 }
