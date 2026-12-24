@@ -508,5 +508,28 @@
   "from": "{\"confuse\":{\"chance\":50,\"duration\":2},\"daunt\":1}",
   "to": "{\"confuse\":{\"chance\":50,\"duration\":2},\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}",
   "why": "Daunt -> Weaken (unplaced)"
+ },
+ {
+  "id": "lamprey",
+  "from": [
+   2,
+   7,
+   {
+    "sap": true
+   }
+  ],
+  "to": [
+   2,
+   6,
+   {
+    "sap": true
+   }
+  ],
+  "use": [
+   1.036,
+   0.979
+  ],
+  "band": true,
+  "why": "budgeted at Map 7 now (its first list; was Map 14), 2/7 is 1.036 of N at Level 1: 2/6, use 0.98 / 0.96 / 0.98 at Levels 1 / 3 / 10 (tools/skill_costs.js)"
  }
 ]

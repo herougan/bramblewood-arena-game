@@ -47,6 +47,8 @@ const MOVE = {
 // (The Eastern Newt was tried in the Grass Snake's place at Lilypad Reach: an uncommon there is budgeted at Map 1, where it is 2-10% over; Lilypad Reach keeps its 9 other cards.)
 const ADD_LIST = { m8: ['lamprey'] }, ADD_WHY = { lamprey: 'Leech premieres on Map 7 (owner 12-24 11:51: "leech from there back to 7"); a bloodsucker of the bayou, Leech already (it stays on Map 14)' };
 const ADD_SOURCE = { lamprey: { kind: 'pack', tier: 2, map: 'm8' } };
+// budgeted at its new first map (canonical/card-obtain-maps.json after tools/forge_curve_2026_10_19.js maps): the Lamprey at Map 7 (was 14) is 3.6% over N at 2/7
+const REFIT = { lamprey: { from: [2, 7], to: [2, 6], why: 'budgeted at Map 7 now (its first list; was Map 14), 2/7 is 1.036 of N at Level 1: 2/6, use 0.98 / 0.96 / 0.98 at Levels 1 / 3 / 10 (tools/skill_costs.js)' } };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];
 const useAt = (c, Lv) => L.at(ctx, c, Lv, ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[c.id] || c));
@@ -86,6 +88,7 @@ const P = J('canonical/map-pools.json'), pools = P.maps, ch = [];
 for (const [id, m] of Object.entries(MOVE)) { for (const mid of m.out) { const l = pools[mid].cards, i = l.indexOf(id); if (i >= 0) { l.splice(i, 1); ch.push(`${S} drop ${id} off ${mid}: ${m.note}`); } ['special'].forEach(k => { const s = pools[mid][k] || [], j = s.indexOf(id); if (j >= 0) { s.splice(j, 1); ch.push(`${S} drop ${id} off ${mid} special: ${m.note}`); } }); }
   if (m.into && !pools[m.into].cards.includes(id)) { pools[m.into].cards.push(id); ch.push(`${S} add ${id} on ${m.into}: ${m.note}`); } }
 for (const [mid, ids] of Object.entries(ADD_LIST)) for (const id of ids) if (!pools[mid].cards.includes(id)) { pools[mid].cards.push(id); ch.push(`${S} add ${id} on ${mid}: ${ADD_WHY[id]}`); }
+for (const [id, r] of Object.entries(REFIT)) { const c = by[id]; if (c.attack === r.from[0] && c.health === r.from[1]) { c.attack = r.to[0]; c.health = r.to[1]; note(c, `${S}: refit, ${r.why}; ${r.from.join('/')} -> ${r.to.join('/')}.`); log.push({ id, from: [r.from[0], r.from[1], c.effects], to: [r.to[0], r.to[1], c.effects], use: [1.036, 0.979], band: true, why: r.why }); } }
 for (const [id, src] of Object.entries(ADD_SOURCE)) if (JSON.stringify(by[id].source) !== JSON.stringify(src)) { note(by[id], `${S}: ${ADD_WHY[id]}; source ${JSON.stringify(by[id].source)} -> ${JSON.stringify(src)} (its first list is Map 7 now).`); by[id].source = src; }
 P._changes = (P._changes || []).concat(ch);
 // ---- picks: Yes = the list again on a touched map (the Admin view's tiles count Yes)
