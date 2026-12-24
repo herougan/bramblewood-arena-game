@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-12-16 (package ROGUE5, Expedition stage 4): the screens on the built page. A guest (tutorial done, signed out) goes Home note -> Front -> Starter -> Map -> a fight -> Reward -> Map,
+// 2026-12-16 (package ROGUE5, Expedition stage 4): the screens on the built page. A guest (tutorial done, signed out) goes Home note -> Front -> Leader -> Start cards -> a fight -> Reward -> the round's activity (EXPASYNC5L: the v 4 run; a v 2 run keeps its map),
 // the save is written after each stop, a sign-up merge keeps the run, the tab and note stay hidden before Tutorial Part 1, a paused Expedition fight is not replaced unasked,
 // and no screen has overlapping controls at 390 and 1366 px (tools/ui/overlaps.js does not exist, so the check is here).
 'use strict';
@@ -41,32 +41,34 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     await homeExp(pg); await pg.waitForTimeout(500);
     ok(await screen() === 'front', w + ' px: the note opens the Front'); ok(await pg.locator('[data-playtab="expedition"]').count() === 1, w + ' px: the third Play tab is there');
     await look('front');
-    await pg.locator('[data-ex="new"]').click(); ok(await screen() === 'starter', w + ' px: New expedition opens the starter pick'); await look('starter');
-    await pg.locator('[data-ex="pickst"][data-v="skyward"]').click(); await pg.locator('[data-ex="go"]').click(); await pg.waitForTimeout(300);
-    ok(await screen() === 'map', w + ' px: Set out opens the map'); let s = await save();
-    ok(s && s.run && s.run.starter === 'skyward' && s.run.act === 1 && s.run.row === 0, w + ' px: the run is saved the moment it starts');
-    ok(await pg.locator('.ex-n.next').count() === 3, w + ' px: three reachable stops on row 1'); await look('map');
-    const lane = await pg.evaluate(()=> BramblewoodRogue.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane);
-    await pg.locator('.ex-n.next[data-v="' + lane + '"]').click(); await pg.waitForTimeout(300);
-    ok(await screen() === 'fight', w + ' px: a fight stop opens the hand-off'); s = await save(); ok(s.run.row === 1 && s.run.pending && s.run.pending.k === 'fight', w + ' px: the stop is saved'); await look('handoff');
+    // 2026-12-24 (EXPASYNC5L): a new run is the v 4 round track: the leader, 3 starting cards, round 1's match, the pick, the round's activity
+    await pg.locator('[data-ex="new"]').click(); ok(await screen() === 'leader', w + ' px: Start a run opens the leader pick'); await look('leader');
+    await pg.locator('[data-ex="lead"]').click(); ok(await screen() === 'start', w + ' px: the leader taken, the start cards'); await look('start');
+    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await pg.waitForTimeout(300);
+    ok(await screen() === 'fight', w + ' px: Set out opens round 1\'s match'); let s = await save();
+    ok(s && s.run && s.run.v === 4 && s.run.round === 1 && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 12, w + ' px: the run is saved the moment it starts (12 cards, round 1)'); await look('handoff');
     const before = await pg.evaluate(()=> JSON.stringify(myCurrencies));
     await pg.locator('[data-ex="fight"]').click(); await pg.waitForTimeout(800);
     ok(await pg.evaluate(()=> !!matchState && matchState.mode === 'rogue'), w + ' px: the hand-off starts the Expedition fight');
     await pg.evaluate(async()=>{ const m = matchState; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; await resolveRound({manual: true, run: ()=> true}); });
     await pg.waitForSelector('#wlPrimaryBtn', {timeout: 40000}); await pg.waitForTimeout(400);
-    s = await save(); ok(s.run.pending && s.run.pending.k === 'steps' && s.run.shells > 0, w + ' px: the win is in the save before Continue (Shells, picks waiting)');
+    s = await save(); ok(s.run.pending && s.run.pending.k === 'steps' && s.run.shells > 0 && s.run.wins === 1, w + ' px: the win is in the save before Continue (a win, Shells, the pick waiting)');
     await pg.locator('#wlPrimaryBtn').click(); await pg.waitForTimeout(800);
-    ok(await screen() === 'steps', w + ' px: Continue opens the Expedition on the Reward'); await look('reward');
+    ok(await screen() === 'steps', w + ' px: Continue opens the Expedition on the pick'); await look('reward');
     await pg.locator('.ex-offer').first().click(); await pg.waitForTimeout(300);
-    ok(await screen() === 'map', w + ' px: taking a card returns to the map'); s = await save();
-    ok(s.run.done === 1 && s.run.pending === null && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 17, w + ' px: the pick joined the army (17), one stop done');
-    ok(await pg.evaluate(()=> JSON.stringify(myCurrencies)) === before, w + ' px: no main-game currency moved'); await look('map2');
+    s = await save(); ok(['camp', 'shop', 'act'].includes(await screen()) && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 13, w + ' px: taking a card joins the army (13) and opens the round\'s activity (' + await screen() + ')');
+    ok(await pg.evaluate(()=> JSON.stringify(myCurrencies)) === before, w + ' px: no main-game currency moved'); await look('activity');
     // sign-up: the key rides the progress blob and a merge with an account blob without a run keeps it
     const su = await pg.evaluate(k=>{ const snap = progressSnapshot(), mine = snap[k], acct = JSON.stringify({meta: BramblewoodRogue.newMeta(), run: null}), merged = JSON.parse(PROGRESS_MERGE_KEYS[k](mine, acct));
-      return {inKeys: PROGRESS_KEYS.includes(k), has: !!mine, kept: !!merged.run && merged.run.id === JSON.parse(mine).run.id && merged.run.done === 1}; }, KEY);
+      return {inKeys: PROGRESS_KEYS.includes(k), has: !!mine, kept: !!merged.run && merged.run.id === JSON.parse(mine).run.id && merged.run.wins === 1}; }, KEY);
     ok(su.inKeys && su.has && su.kept, w + ' px: a guest who signs up keeps the run (key in PROGRESS_KEYS, merge keeps it)');
-    await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)); o.run.hp = 31; localStorage.setItem(k, JSON.stringify(o)); expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(200);
+    await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)); o.run.shells = 31; localStorage.setItem(k, JSON.stringify(o)); expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(200);
     ok(/31/.test(await pg.locator('.ex-hud').innerText()), w + ' px: a pulled save redraws the open screen');
+    const v4 = await save();
+    // a v 2 run saved before (its map) finishes on its own screens: Continue from the home opens its map
+    await pg.evaluate(k=>{ const R = BramblewoodRogue, o = JSON.parse(localStorage.getItem(k)); o.run = R.newRun('v2keep', 'skyward', Date.now()); localStorage.setItem(k, JSON.stringify(o)); expView = 'front'; expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(250);
+    await pg.locator('[data-ex="continue"]').click(); await pg.waitForTimeout(250);
+    ok(await screen() === 'map' && await pg.locator('.ex-n.next').count() === 3, w + ' px: a v 2 run in progress continues on its map'); await look('map');
     // 2026-12-23 (OWNER1223-ROGUE2 review): the hand-off with the Old Map (an artefact now, fx scout) shows the foe's deck and throws nothing (a save holding it got stuck)
     const errs0 = errs.length;
     await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)), R = BramblewoodRogue, ctx = expeditionCtx(), run = o.run; run.relics = ['oldMap'];
@@ -83,8 +85,8 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     // the shape picker: Trim asks for a card, Confirm only when chosen
     await pg.locator('[data-ex="shape"][data-k="trim"]').click(); ok(await pg.locator('[data-ex="selok"]').isDisabled(), w + ' px: Trim waits for a card'); await look('select');
     await pg.locator('[data-ex="selcard"]').first().click(); ok(!(await pg.locator('[data-ex="selok"]').isDisabled()), w + ' px: a chosen card enables Confirm');
-    // the end screen
-    await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)); o.run.pending = null; o.run.over = 'fell'; o.run.hp = 0; localStorage.setItem(k, JSON.stringify(o)); expSelect = null; expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(250);
+    // the end screen (the v 4 run, fallen)
+    await pg.evaluate(([k, v4])=>{ const o = v4; o.run.pending = null; o.run.over = 'fell'; o.run.hearts = 0; localStorage.setItem(k, JSON.stringify(o)); expSelect = null; expView = 'play'; expeditionSaveChanged(k); }, [KEY, v4]); await pg.waitForTimeout(250);
     ok(await screen() === 'end', w + ' px: a fallen run shows the end screen'); await look('end');
     s = await pg.evaluate(k=> JSON.parse(localStorage.getItem(k)), KEY);
     // a paused Expedition fight is not replaced unasked

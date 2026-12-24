@@ -2730,6 +2730,20 @@
    "updated": "2026-12-25T00:10:48",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXPASYNC45L",
+   "kind": "package",
+   "branch": "expasync45l",
+   "worktree": "/home/claude/wt-expasync45l",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T00:28:43",
+   "updated": "2026-12-25T00:28:43",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

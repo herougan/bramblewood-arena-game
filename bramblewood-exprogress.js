@@ -1,6 +1,6 @@
 // 2026-12-24 (package EXPUNLOCK1; docs/design/expunlock1-2026-12-24.md): Expedition progress, DOM-free: XP from a run record, the Level from XP,
 // leaders and card bundles unlocked by tasks, achievements, the run history and the monthly Trail Tree. Data: canonical/expedition-progress.json.
-// Not loaded by the page yet (EXPASYNC5L). Cosmetic only: nothing here pays a currency, a card or a pack (ECON2B-1).
+// The page loads it at the end of the app script with __EXPROGRESS__ (assemble_arena.py, EXPASYNC5L; items as id and Level only). Cosmetic only: nothing here pays a currency, a card or a pack (ECON2B-1).
 (function(root){
 'use strict';
 let bud = null;
