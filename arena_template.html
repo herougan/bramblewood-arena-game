@@ -10487,7 +10487,7 @@
   .ex4-leads{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; width:100%;}
   .ex4-lead{display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:6px 4px; border-radius:12px; background:var(--surface-2); border:3px solid var(--ex-rar, var(--surface-border)); color:var(--ink); cursor:pointer; font:inherit;}
   .ex4-lead .card-tile{max-width:100%;} .ex4-lead.sel{box-shadow:0 0 0 3px var(--accent);} .ex4-lead .ex-s{font-size:11px; line-height:1.2; color:var(--ink-muted);} .ex4-lead .ex-rar{font-weight:700; color:var(--ink);}
-  .ex4-lead.locked{cursor:default; background:#111; border-color:#222; color:#bbb; justify-content:center;} .ex4-lead.locked .ex-s{color:#bbb;} .ex4-sil{font-size:34px; filter:grayscale(1);}
+  .ex4-lead.locked{cursor:default; background:var(--card-edge); border-color:var(--banner-2); color:var(--banner-ink); justify-content:center;} .ex4-lead.locked .ex-s{color:var(--banner-ink);} .ex4-sil{font-size:34px; filter:grayscale(1);}
   .ex-offer.sel{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent);} .ex4-base{justify-content:center;} .ex4-foe{justify-content:center;}
   .ex4-hearts{letter-spacing:1px; font-size:15px;} .ex4-mss{display:flex; flex-wrap:wrap; gap:6px;}
   .ex4-ms{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:4px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--surface-border); font:600 12px 'Baloo 2'; color:var(--ink);}
@@ -10497,8 +10497,14 @@
   .ex4-last{margin:0; padding:6px 12px; border-radius:10px; font:700 14px 'Baloo 2'; text-align:center; background:var(--surface); border:1px solid var(--surface-border);} .ex4-last.w{border-color:var(--accent);} .ex4-last.l{border-color:var(--attack);}
   .ex4-big{margin:0; font:800 72px/1 'Baloo 2'; color:var(--ink);} .ex4-big-l{margin:0; font:800 15px 'Baloo 2'; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted);} .ex4-xpline{margin:0; font:700 18px 'Baloo 2';}
   .ex4-end .ex-row .btn{width:auto; flex:1; max-width:186px;}
-  body.ex4-fight .levelbadge, body.ex4-fight .c2-lv, body.ex4-fight .c2-levels{display:none;} /* owner 12-24 16:17: no card level in the Expedition (every card is its Level 10 form) */
-  @media (max-width:560px){ .ex4-leads{grid-template-columns:repeat(2, minmax(0, 1fr));} .ex4-big{font-size:60px;} }
+  /* owner 12-24 16:17: no card level and no "learns at a higher level" in the Expedition (every card is its Level 10 form), on its screens, its card pop and its fights */
+  body.ex4-fight .levelbadge, body.ex4-fight .c2-lv, body.ex4-fight .c2-levels, body.ex4-fight .eng28-later-row,
+  body.play-ex .levelbadge, body.play-ex .c2-lv, body.play-ex .c2-levels, body.play-ex .eng28-later-row{display:none;}
+  /* owner 12-24 17:09: the Expedition is its own tree: no Play tabs, bar or rail, Energy or gems on its screens (🏠 on its home leads back) */
+  body.play-ex #pageBackBar, body.play-ex #nav3Tabs, body.play-ex #energyPill, body.play-ex #nav3Coins{display:none !important;} body.play-ex{--n3-rail:0px;}
+  .ex4-top{justify-content:space-between;}
+  /* owner 12-24 16:08: the four leaders side by side on a phone, dragged left to right */
+  @media (max-width:560px){ .ex4-leads{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px;} .ex4-lead{flex:0 0 42%; scroll-snap-align:start;} .ex4-big{font-size:60px;} }
 </style>
 </head>
 <body>
