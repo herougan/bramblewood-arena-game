@@ -32,7 +32,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [ ] LABDOD1-SIM RUNNING 03:35 (/home/claude/briefs/labdod1.md)
+- [~] LABDOD1-SIM IN REVIEW 06:19 (labdod1sim, 11 commits: sim bot policy 3.85 vs 2.13 wins; activity numbers per option; the bag adopted; a heart back every 3rd win; RV 3; EXA-40..47 DONE)
 - [ ] EXRULES1: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
@@ -45,6 +45,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
+- [ ] FK2FIX RUNNING 06:19: fieldkinds2 fails 2 of 404 on the batch (9-5 crabShell fits no deck; a log line) -> bisect + smallest fix
 - [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 
