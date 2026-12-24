@@ -2870,6 +2870,20 @@
    "updated": "2026-12-25T06:54:12",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CRITC1",
+   "kind": "package",
+   "branch": "critc1",
+   "worktree": "/home/claude/wt-critc1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T06:59:21",
+   "updated": "2026-12-25T06:59:21",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
