@@ -1,0 +1,27 @@
+# EXPLEAD1 leagues, 2026-12-24: node tools/rogue/async.js run --days 600-609 --n 72 --ai 3:2 --even (4 day blocks), then sum
+# before: the starters' bases (LEADER_BASE, LEADER_HP empty; variant 'before'); after: bramblewood-rogue.js LEADER_BASE / LEADER_HP as committed
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+before 3:2    720      7%     66%        3.57   52%/48%/0% (52%/48%/0%)         59%      85%   1.22      2.96    18.9 / 38.0            3.13           8.6       99%
+   wins: 0:10% 1:18% 2:22% 3:9% 4:8% 5:10% 6:8% 7:3% 8:4% 9:2% 10:7% | by round: r1 50% r2 50% r3 52% r4 52% r5 51% r6 53% r8 56% r10 58% r12 58%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 120 6.4 23%, legate-of-rivergate 120 2.8 2%, wandering-mage 120 2.2 1%, wandering-traveller 120 0.8 0%, wolfsbane-alpha 120 5.0 8%, yeti-chieftain 120 4.3 7% | bramble hp r1 15, r5 21, r10 30
+
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 3:2      720      6%     68%        3.41   51%/49%/0% (51%/49%/0%)         43%      80%   1.10      2.78    20.6 / 41.3            3.21           8.9       99%
+   wins: 0:14% 1:17% 2:18% 3:9% 4:11% 5:10% 6:7% 7:5% 8:3% 9:2% 10:6% | by round: r1 49% r2 50% r3 54% r4 53% r5 51% r6 50% r8 48% r10 58% r12 54%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 120 3.3 7%, legate-of-rivergate 120 3.1 5%, wandering-mage 120 3.8 8%, wandering-traveller 120 3.5 6%, wolfsbane-alpha 120 4.0 7%, yeti-chieftain 120 2.8 3% | bramble hp r1 16, r5 21, r10 30
+
+# boss won by leader (before, after)
+gold-throat-elder boss 68/104 65%
+legate-of-rivergate boss 25/49 51%
+wandering-mage boss 15/34 44%
+wandering-traveller boss 3/4 75%
+wolfsbane-alpha boss 52/90 58%
+yeti-chieftain boss 50/83 60%
+600:40%(40) 601:52%(29) 602:31%(39) 603:60%(40) 604:78%(37) 605:47%(34) 606:29%(31) 607:97%(35) 608:50%(38) 609:95%(41)
+gold-throat-elder boss 30/58 52%
+legate-of-rivergate boss 23/49 47%
+wandering-mage boss 34/70 49%
+wandering-traveller boss 28/64 44%
+wolfsbane-alpha boss 22/77 29%
+yeti-chieftain boss 21/50 42%
+600:5%(38) 601:27%(45) 602:29%(35) 603:34%(35) 604:59%(32) 605:28%(32) 606:30%(43) 607:91%(35) 608:39%(38) 609:97%(35)
