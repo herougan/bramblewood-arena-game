@@ -1911,10 +1911,7 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "crabShell"
-      ]
+      "tideSpout": false
      }
     },
     "9-6": {

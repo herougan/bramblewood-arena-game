@@ -1,3 +1,7 @@
+## 2026-12-25 Package FK2FIX: the two failing field-kind checks
+- **Players:** road fight 9-5 (Map 13) no longer shows the Crab Shells Environment card; GUESTDECK2 (45bb7824e) had swapped the last Crab out of its CPU deck, so the kind fitted no card (FIELDKINDS2 takes such kinds off). No deck or card change.
+- **Test:** the Meadow Dash log line is re-pinned to "arrives at Speed 2." (TESTDEBT5, 8dc41b4d7; QUICK-2).
+
 ## 2026-12-25 Package EXART1 (SELF1-8): art choices for the Expedition items
 - **Players:** nothing on screen yet.
 - **Canvas:** page "Expedition items: art": 10 choices each for artefact tier icons, the day's twist, card backs, board frame, emotes, decor, pets and the 11 rank emblems, built from game art and Fluent emoji (no paid generations).
