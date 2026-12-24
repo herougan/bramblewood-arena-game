@@ -63,7 +63,7 @@ const LIST = flag('--list');
 const TEST_TIMEOUT = +process.env.BW_TEST_TIMEOUT || 600;
 // 2026-11-28 (TESTFIX14): tests known to take longer than the cap get their own (seconds); flows.py walks every page, about 10-11 min
 // 2026-12-11 (TESTDEBT1): lookahead plays 200 mirror fights with the look-ahead pilot (about 3 s a fight): 404-512 s alone, killed at 600 s in the 05:34 full run beside another test (-j 2)
-const TEST_CAPS = { 'tests/e2e/flows.py': 1500, 'tests/lookahead-2026-11-22.js': 1200, 'tests/fxlayer1-2026-12-17.js': 1800, 'tests/uiux1e-2026-12-19.js': 1800 }; // 2026-12-23 (BATTLE2): four page sizes of fx checks, six widths of fight checks
+const TEST_CAPS = { 'tests/e2e/flows.py': 1500, 'tests/e2e/rpg_flow_2026_12_24.py': 2700 /* 2026-12-24 (E2E-RPG): a new guest's tutorial and road to Map 3, one width a run, about 20-30 min */, 'tests/lookahead-2026-11-22.js': 1200, 'tests/fxlayer1-2026-12-17.js': 1800, 'tests/uiux1e-2026-12-19.js': 1800 }; // 2026-12-23 (BATTLE2): four page sizes of fx checks, six widths of fight checks
 
 // ---- the list, read from run-all.sh ----
 const runAll = fs.readFileSync(path.join(ROOT, 'tests', 'run-all.sh'), 'utf8');

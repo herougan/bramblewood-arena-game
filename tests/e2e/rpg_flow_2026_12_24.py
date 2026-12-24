@@ -207,7 +207,12 @@ async def play_fight(f, label, auto=False, secs=420):
             f.fail(f'{label}: stuck on round {s["round"]} for 90 s (blockers: {await f.blockers()})'); await f.shot(label + ' stuck'); last_change = time.time()
         if await f.clear(4): continue
         if auto:
-            await f.ev("(()=>{ const m = matchState; if(m && !m.over){ m.speedMult = 5; if(!m.autoplay){ m.autoplay = true; try{ autoplayStep(); }catch(e){} } } })()")
+            # Auto-play plays your side with the CPU's own level (Basic on the first maps); the road measure's reference player is the smart
+            # CPU (setAiLevel(1) for side 1, the map's level for side 2, as simulateSkirmishVsDeckSeeded does), so the sped-up fights use that pilot
+            await f.ev("""(()=>{ const m = matchState; if(!m || m.over) return; m.speedMult = 5;
+              if(!m._rpgPilot){ m._rpgPilot = true; const e = m.engine, orig = e.aiTakeTurn, cpu = cpuAiLevelOfMatch(m);
+                if(e.setAiLevel) e.aiTakeTurn = function(P, so, id){ if(id !== 1) return orig.apply(this, arguments); e.setAiLevel(1); try{ return orig.apply(this, arguments); } finally { e.setAiLevel(cpu); } }; }
+              if(!m.autoplay){ m.autoplay = true; try{ autoplayStep(); }catch(e){} } })()""")
             await pg.wait_for_timeout(700); continue
         if s['resolving']: await pg.wait_for_timeout(400); continue
         if not leader_done and s['round'] >= 3:
@@ -364,6 +369,7 @@ async def road(f):
         if r['passed'] >= TARGET_MAP - 1: break
         if not r['next']: f.fail(f'no next fight on the road: {r}'); break
         n += 1; label = f'fight {n} {r["next"]["mapNo"]}:{r["next"]["node"]} {r["next"]["name"]}'
+        if r['next']['map'] != getattr(f, 'ck_map', None): f.ck_map = r['next']['map']; await save_ckpt(f, f'map{r["next"]["mapNo"]}')
         await f.begin(label)
         win = await road_fight(f, label, auto=(n > 1))
         key = r['next']['map'] + ':' + r['next']['node']
@@ -371,7 +377,7 @@ async def road(f):
         if streak >= 10: f.fail(f'{key} lost 10 times in a row (Auto-play at 5x): the road is blocked here'); break
         if not f.done_camp and await f.ev("!!document.querySelector('.map-spot[data-spot=\"deck\"]')"): await camp(f)
     f.ok('road: ' + json.dumps(await f.ev(ROAD)))
-    await save_ckpt(f, 'map3')
+    await save_ckpt(f, 'road-end')
 
 async def camp(f):
     """The Camp: its map spot (new after 0-1 and 0-2), then the deck editor: Suggest swap -> Swap, then Save; the saved deck changed."""
@@ -516,7 +522,7 @@ async def run_width(b, w, h):
             await pg.add_init_script("(()=>{ if(sessionStorage.getItem('rpgflow_loaded')) return; sessionStorage.setItem('rpgflow_loaded', '1'); localStorage.clear(); const d = " + data + "; Object.keys(d).forEach(k=> localStorage.setItem(k, d[k])); })()")
             await pg.goto(URL); await f.wait("typeof mapsPassed === 'function' && typeof currentTab !== 'undefined'", 40); await pg.wait_for_timeout(3000)
         elif not await tutorial(f, t0): return
-        if start in (None, 'tutorial'): await road(f)
+        if start != 'road-end': await road(f)
         await shop(f)
         await places(f)
     except Exception as e:
