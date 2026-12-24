@@ -2576,6 +2576,20 @@
    "updated": "2026-12-24T17:31:31",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RANK1",
+   "kind": "package",
+   "branch": "rank1",
+   "worktree": "/home/claude/wt-rank1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T18:36:33",
+   "updated": "2026-12-24T18:36:34",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
