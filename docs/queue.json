@@ -2674,6 +2674,48 @@
    "updated": "2026-12-24T21:05:47",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "GUESTDECK2",
+   "kind": "package",
+   "branch": "guestdeck2",
+   "worktree": "/home/claude/wt-guestdeck2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T23:08:18",
+   "updated": "2026-12-24T23:15:07",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT5",
+   "kind": "package",
+   "branch": "testdebt5",
+   "worktree": "/home/claude/wt-testdebt5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T23:19:45",
+   "updated": "2026-12-24T23:24:44",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXPLEAD1",
+   "kind": "package",
+   "branch": "explead1",
+   "worktree": "/home/claude/wt-explead1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T23:24:53",
+   "updated": "2026-12-24T23:29:01",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -48,7 +48,7 @@ ok(/m\.refDeck/.test(fnSrc('ui23MyBR')) && (app.match(/ui23MyBR\(\)/g) || []).le
   const both = tags(true, true, 'x'), got = tags(false, true, 'x'), none = tags(false, false, 'x');
   ok(/NEW!.*GET!/.test(both) && /ui23-late/.test(both) && !/NEW!/.test(got) && /GET!/.test(got) && !/ui23-late/.test(got) && none === '', '13/34/38: NEW! then GET! on top; GET! alone; nothing for a seen, owned card'); }
 ok(/m\._ui23Seen \? new Set\(wonIds\.filter\(id=> !m\._ui23Seen\.has\(id\)\)\)/.test(app) && /seenNew = !seenCardIds\(\)\.has\(id\)/.test(app), '13: NEW! is "never seen before" (match snapshot; packs read it before the grant)');
-ok(/if\(k === 'card'\)\{ ui23LevelCardShown\(o\.results \|\| \[\], L\); return; \}/.test(app), '15: a level\'s single card goes to the results, never a pack');
+ok(/if\(k === 'card'\)\{ ui23LevelCardShown\(o\.results \|\| \[\], L\); return; \}/.test(app) || /if\(k === 'card'\)\{ if\(!quiet \|\| document\.querySelector\('\.winloss-overlay'\)\) ui23LevelCardShown\(o\.results \|\| \[\], L\); return [^}]*\}[^\n]*\n  queuePackReveal\(pack, o\);/.test(app) /* 2026-12-24 (TESTDEBT5): DOPA2 (12-24): quiet when the level moment names the card; still returns before queuePackReveal */, '15: a level\'s single card goes to the results, never a pack');
 ok(/function ui23DarkBlindPip\(c\)/.test(app) && (app.match(/ui23DarkBlindPip\(c\)/g) || []).length >= 3, '16: the Dark-blind pip in both status paths');
 ok(/id="fxSelectHud"/.test(app) && /const k = lv === 'med' \? 0\.6 : 1;/.test(fnSrc('battlefieldShake')), '17: Effects in the fight\'s settings; Medium shakes at 60%');
 

@@ -82,7 +82,7 @@ const en = k=>{ const m = new RegExp('"' + k.replace(/\./g, '\\.') + '": "((?:[^
 CODES.forEach(c=>{ const pk = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'lang', c + '.json'), 'utf8')); const miss = keys.filter(k=> !pk[en(k)]); ok(!miss.length, `3. ${c}: the ${keys.length} FX3 texts are translated (${miss})`); });
 // ---- 4. the line of fire on screen: the Effects Lab's Wildfire front, each number as the band reaches the card
 ok(/function scorchSweepVfx\(ev\)/.test(app) && /B\.wildfire\(bf, \{host: bf, duration: ms \/ 1000\}\)/.test(app), '4. the sweep plays FX.B.wildfire over the battlefield');
-ok(/'scorched', 'scorchedSweep', 'wildfire', 'wildfireSweep'\]\.includes\(ev\.field\)/.test(app), '4. the generic field float leaves the line of fire to the sweep (one number a hit; FX4: Wildfire Front, and Scorched Ground to its boil)');
+ok(/'scorched', 'scorchedSweep', 'wildfire', 'wildfireSweep'(, '\w+'(?: \/\*[^*]*\*\/)?)*\]\.includes\(ev\.field\)/.test(app) /* 2026-12-24 (TESTDEBT5): FIELDKINDS2 (12-18) adds 'fieldKind' after them (fkVfx draws its own) */, '4. the generic field float leaves the line of fire to the sweep (one number a hit; FX4: Wildfire Front, and Scorched Ground to its boil)');
 ok(/dnFloat\(host, ev\.dmg, \{type:'heat', mods: ev\.mods, fit:true\}\)/.test(app), '4. the number is DN\'s fire number');
 ok(/const D = Number\(opts\.duration\) > 0/.test(fs.readFileSync(path.join(__dirname, '..', 'bramblewood-fx-b.js'), 'utf8')), '4. FX.B.wildfire takes the fight\'s duration');
 console.log(fail ? `fx3-2026-10-23: ${fail} of ${checks} failed` : `fx3-2026-10-23: all ${checks} passed`);

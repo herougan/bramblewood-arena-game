@@ -59,6 +59,7 @@ const withFoe = run=>{ R.setFoe(run, R.pickFoe(run, R.poolFor(ctx, run, [], 'me'
 // ---- 3. the brambles: pending.hp + each side's Health effects, less the other's "foe bramble weaker"
 {
   const run = withFoe(walk('ea4-hp', 572, 3, ()=> true)), p = run.pending;
+  run.hp = run.maxHp = R.EX.HP; // EXPLEAD1: the leader's own Health (LEADER_HP) aside
   let f = F.setup(ctx, run, {});
   eq([f.hpA, f.hpB], [p.hp + R.fightMods(run).hp, p.hp + R.fightMods(F.sideOf(p.foe, run.round)).hp], 'both brambles: the round\'s Health + their own Health effects');
   run.rest = 10; f = F.setup(ctx, run, {}); ok(f.hpA === p.hp + R.fightMods(run).hp && R.fightMods(run).hp >= 10, 'a Campfire Rest: +10 for your next fight (' + f.hpA + ')');

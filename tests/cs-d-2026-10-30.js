@@ -59,7 +59,7 @@ ok(/\.card-tile\[data-size="compact"\]\{width:var\(--card-compact-w\);\}/.test(c
 const noCom = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const hDecl = noCom.match(/--match-card-h:[^;}]*/g) || [];
 const formula = hDecl.filter(d=> /100dvh/.test(d));
-ok(formula.length === 1, `3. one viewport formula for --match-card-h (found ${formula.length}: ${formula.join(' | ')})`);
+ok(new Set(formula).size === 1, `3. one viewport formula for --match-card-h (found ${new Set(formula).size}: ${[...new Set(formula)].join(' | ')})`); // 2026-12-24 (TESTDEBT5): a row that needs its own top or scale (UIUX1-E2's layout A top row) re-declares the same formula with --mc-top / --mc-k
 // 2026-12-19 (TESTFIX1219): UIUX1-E (12-19) made the 4.55 divisor a per-layout variable, --mc-div (default 4.55, the same value); the formula and its default are re-pointed to it.
 ok(/#appWrap\.in-match, #appWrap\.in-match \.battlefield\{--match-card-h:calc\(clamp\(var\(--mc-min\), min\(\(100dvh - var\(--mc-top\)\) \/ var\(--mc-div\) \* var\(--mc-fit\), \(100vw - 110px\) \/ 6\.72\), var\(--mc-max\) \* var\(--mc-fit\)\) \* var\(--mc-k, 1\)\); --match-card-w:calc\(var\(--match-card-h\) \* \.8\);\}/.test(noCom),
   '3. the formula: clamp(min, min((100dvh - top) / 4.55 x fit, a row of 8.4 cards), max x fit) x k, w = h x .8');

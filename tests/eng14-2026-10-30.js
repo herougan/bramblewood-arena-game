@@ -57,7 +57,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
 ok(/function stuckFast\(c(?:, [\w, ]+)?\)\{ return !!\(c && \(c\.pinned \|\| c\.webbed > 0 \|\| c\.pinDown > 0/.test(eng),'a Pinned unit can\'t move or be moved (stuckFast)');
 { const costs = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')); const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(costs);
   const row = costs.skills.find(r=> r.id === 'bola');
-  ok(row && row.plus === 'arrow' && SC.skillCost('bola', 1) === SC.skillCost('arrow', 1) + 2 && SC.skillCost('bola', 2) === SC.skillCost('arrow', 2) + 2, `Bola N = Arrow N + 2 (Bola 1 ${SC.skillCost('bola', 1)}, Bola 2 ${SC.skillCost('bola', 2)})`);
+  ok(row && row.plus === 'arrow' && Math.abs(SC.skillCost('bola', 1) - SC.skillCost('arrow', 1) - row.value) < 1e-9 && Math.abs(SC.skillCost('bola', 2) - SC.skillCost('arrow', 2) - row.value) < 1e-9 /* 2026-12-24 (TESTDEBT5): SKMEASURE2-1 c measured the Pin 2 -> 3.26 (row.value); the shape (Arrow N + a fixed Pin) stands */, `Bola N = Arrow N + the Pin ${row.value} (Bola 1 ${SC.skillCost('bola', 1)}, Bola 2 ${SC.skillCost('bola', 2)})`);
   const ar = costs.skills.find(r=> r.id === 'anadromous'); // 2026-10-31 (package BUDGET2, item 4): at 3A + H the sea half (+1 Attack) is 3 points, the river half (+2 Health) 2; x the salt-water share
 // of the road's fights (0.062): 2.06 -> 2.1
 // 2026-10-31 (package ENG15): the rework (Tide and +1/+1 at sea, a Fry in fresh water, +0/+1 without a Tide) is priced 1.4; tests/eng15-2026-10-31.js

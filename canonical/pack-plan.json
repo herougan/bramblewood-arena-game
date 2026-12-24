@@ -23,8 +23,8 @@
    "mapNames": [
     "0 Bramblewood Outskirts",
     "1 Thistlewood",
-    "2 Clovermead",
-    "3 Pebble Beach",
+    "2 Pebble Beach",
+    "3 Clovermead",
     "4 Lilypad Reach",
     "5 Gannet Cliffs",
     "6 Gatorback Swamp",
@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 64,
+    "count": 62,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -99,7 +99,6 @@
      "beaver-builder",
      "bramble-sprout",
      "buck-brawler",
-     "caiman-hatchling",
      "chipmunk-cavalry",
      "collector-urchin",
      "compost-grub",
@@ -107,7 +106,6 @@
      "constrictor-coil",
      "cormorant",
      "cottonmouth-matriarch",
-     "cottontail",
      "courier-pigeon",
      "cypress-root-lurker",
      "diving-bell-spider",
@@ -160,7 +158,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 61,
+    "count": 60,
     "cards": [
      "alligator-gar",
      "anhinga-spearbird",
@@ -170,7 +168,6 @@
      "beaver-builder",
      "bramble-sprout",
      "buck-brawler",
-     "caiman-hatchling",
      "chipmunk-cavalry",
      "collector-urchin",
      "compost-grub",
@@ -178,7 +175,6 @@
      "constrictor-coil",
      "cormorant",
      "cottonmouth-matriarch",
-     "cottontail",
      "courier-pigeon",
      "crocodile-ambusher",
      "cypress-root-lurker",
@@ -191,6 +187,7 @@
      "honey-bee",
      "jay-pilferer",
      "kittiwake-flock",
+     "lamprey",
      "land-tiller",
      "limpet-clinger",
      "lotus-frog",
@@ -241,7 +238,7 @@
       "why": "The hedgerow's own hedgehog (Bramble Armor): a sturdy early wall",
       "budget": {
        "map": 0,
-       "use": 99,
+       "use": 100,
        "verdict": "ok"
       }
      },
@@ -250,7 +247,7 @@
       "why": "A coppiced hazel (Coppice): a hedgerow structure that keeps paying later",
       "budget": {
        "map": 0,
-       "use": 94,
+       "use": 88,
        "verdict": "ok"
       }
      },
@@ -259,7 +256,7 @@
       "why": "Field insect with Guardian: a cheap first protector",
       "budget": {
        "map": 0,
-       "use": 98,
+       "use": 99,
        "verdict": "ok"
       }
      },
@@ -268,8 +265,8 @@
       "why": "Meadow butterfly, Flying only: the simplest flyer",
       "budget": {
        "map": 0,
-       "use": 100,
-       "verdict": "ok"
+       "use": 122,
+       "verdict": "OVER"
       }
      },
      {
@@ -403,7 +400,7 @@
       "why": "Morel Hollow gnats (Flying, Swarm): a fungus-wood swarm",
       "budget": {
        "map": 1,
-       "use": 69,
+       "use": 77,
        "verdict": "ok"
       }
      }
@@ -436,7 +433,7 @@
       "why": "A swamp hatchling from the Sunken Grove, as above: swamp zone (fits at Map 0)",
       "budget": {
        "map": 0,
-       "use": 90,
+       "use": 87,
        "verdict": "ok"
       }
      }
@@ -453,7 +450,7 @@
    "todayRule": "Pack 2: first map list on Maps 7-13, plus pack-extras \"2\" (empty)",
    "zone": "B",
    "current": {
-    "count": 68,
+    "count": 70,
     "cards": [
      "alligator-gar",
      "baby-horned-capybara",
@@ -495,7 +492,9 @@
      "grizzly-vanguard",
      "guano-beetle",
      "hawthorn-shieldbug",
+     "hedgehog-scout",
      "ladybird-guard",
+     "lamprey",
      "leopard-slug",
      "matamata",
      "moonlit-hare",
@@ -526,7 +525,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 64,
+    "count": 65,
     "cards": [
      "baby-horned-capybara",
      "badger-lumberjack",
@@ -565,6 +564,7 @@
      "grizzly-vanguard",
      "guano-beetle",
      "hawthorn-shieldbug",
+     "hedgehog-scout",
      "horseshoe-crab",
      "ironclaw-fiddler",
      "ladybird-guard",
@@ -646,7 +646,7 @@
       "why": "Cave centipede (Poison): a cave-floor attacker",
       "budget": {
        "map": 8,
-       "use": 125,
+       "use": 114,
        "verdict": "OVER"
       }
      },
@@ -655,7 +655,7 @@
       "why": "Tidefolk (Tide): CONTENT2 proposed the Kelp Mangroves as its home; awaiting a source",
       "budget": {
        "map": 8,
-       "use": 138,
+       "use": 134,
        "verdict": "OVER"
       }
      },
@@ -673,7 +673,7 @@
       "why": "Mangrove archerfish (Acid Bolt): a Kelp Mangroves shooter",
       "budget": {
        "map": 8,
-       "use": 88,
+       "use": 89,
        "verdict": "ok"
       }
      },
@@ -682,7 +682,7 @@
       "why": "Mangrove sea hare (Smoke Bomb): a soft mangrove body",
       "budget": {
        "map": 8,
-       "use": 95,
+       "use": 94,
        "verdict": "ok"
       }
      },
@@ -811,7 +811,7 @@
      }
     ]
    },
-   "proposedCount": 81
+   "proposedCount": 82
   },
   "gold": {
    "kind": "shop",
@@ -822,7 +822,7 @@
    "todayRule": "Pack 3: first map list on Maps 14-20, plus pack-extras \"3\" (empty)",
    "zone": "C",
    "current": {
-    "count": 87,
+    "count": 86,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -872,7 +872,6 @@
      "ironback-gorilla",
      "ironclaw-fiddler",
      "kraken-spawnling",
-     "lamprey",
      "leafy-sea-dragon",
      "lions-mane-jelly",
      "mallard-marauder",
@@ -914,7 +913,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 70,
+    "count": 69,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -957,7 +956,6 @@
      "howler-monkey",
      "ironback-gorilla",
      "kraken-spawnling",
-     "lamprey",
      "lions-mane-jelly",
      "mallard-marauder",
      "marula-elephant",
@@ -995,8 +993,8 @@
       "why": "Savanna meerkat (Sociable): a savanna lookout",
       "budget": {
        "map": 14,
-       "use": 100,
-       "verdict": "OVER"
+       "use": 97,
+       "verdict": "ok"
       }
      },
      {
@@ -1058,7 +1056,7 @@
       "why": "Taiga wolves, plain 3/11: a Pinewood Taiga pack to level",
       "budget": {
        "map": 14,
-       "use": 95,
+       "use": 92,
        "verdict": "ok"
       }
      },
@@ -1094,7 +1092,7 @@
       "why": "Tundra musk ox (Thorns), 2/20: a cold-land wall",
       "budget": {
        "map": 14,
-       "use": 99,
+       "use": 90,
        "verdict": "ok"
       }
      },
@@ -1103,7 +1101,7 @@
       "why": "Taiga and tundra calf (Armor, Frostbite)",
       "budget": {
        "map": 14,
-       "use": 89,
+       "use": 88,
        "verdict": "ok"
       }
      },
@@ -1121,7 +1119,7 @@
       "why": "Tundra lynx (Bleed): a big cat of the cold lands (a beast)",
       "budget": {
        "map": 14,
-       "use": 111,
+       "use": 112,
        "verdict": "OVER"
       }
      },
@@ -1130,7 +1128,7 @@
       "why": "Desert oryx (Dry, Pierce): the Glass Dunes' grazer",
       "budget": {
        "map": 14,
-       "use": 95,
+       "use": 92,
        "verdict": "ok"
       }
      },
@@ -1179,7 +1177,7 @@
      }
     ]
    },
-   "proposedCount": 87
+   "proposedCount": 86
   },
   "mystery": {
    "kind": "shop",
@@ -1218,7 +1216,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 418,
+    "count": 413,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1264,7 +1262,6 @@
      "bogfire-newt",
      "bolas-spider",
      "bombardier-beetle",
-     "booming-bittern",
      "boreal-elk",
      "bramble-sprout",
      "bramblewood-macaque",
@@ -1272,7 +1269,6 @@
      "buck-brawler",
      "bullet-ant-sentry",
      "burrowing-owl",
-     "caiman-hatchling",
      "camouflage-frog",
      "cape-buffalo-bulwark",
      "carrion-crow",
@@ -1308,7 +1304,6 @@
      "cormorant",
      "corpse-flower-beetle",
      "cottonmouth-matriarch",
-     "cottontail",
      "courier-pigeon",
      "crocodile-ambusher",
      "crown-of-thorns-star",
@@ -1348,11 +1343,11 @@
      "field-vole",
      "fire-hawk",
      "fire-salamander",
+     "firetail-trickster",
      "fishing-cat",
      "flashlight-fish",
      "fox-kit",
      "fox-warchief",
-     "frost-hare-sprinter",
      "frost-thistle-lynx",
      "fruit-bat-familiar",
      "fungal-colossus",
@@ -1384,6 +1379,7 @@
      "gravel-mole",
      "great-crested-grebe",
      "great-gate",
+     "great-skua",
      "greater-siren",
      "green-shield-bug",
      "grey-seal-bull",
@@ -1394,8 +1390,10 @@
      "hagfish-silencer",
      "hammerhead-shark",
      "harbor-seal",
+     "hawk-arrowkeeper",
      "hawthorn-shieldbug",
      "hedgehog-herbalist",
+     "hedgehog-scout",
      "hedgerow-shrew",
      "himalayan-jumping-spider",
      "honey-badger-fury",
@@ -1455,7 +1453,6 @@
      "marula-elephant",
      "marula-monkey",
      "matamata",
-     "meerkat-sentry",
      "megalodon-fossil",
      "migration-leader",
      "moat-snapper",
@@ -1492,10 +1489,8 @@
      "osprey-plunger",
      "owl-sentinel",
      "oystercatcher",
-     "pack-mule",
      "pack-rat-looter",
      "pale-oryx",
-     "pangolin-roller",
      "paper-wasp",
      "peak-condor",
      "peat-cutter-vole",
@@ -1547,7 +1542,6 @@
      "rot-swollen-carcass",
      "royal-flush-sea-slug",
      "sabretooth-fossil",
-     "saiga",
      "salamander-pyromancer",
      "sand-cat",
      "sand-widow",
@@ -1590,7 +1584,6 @@
      "star-nosed-mole",
      "static-bat",
      "stoat-cutthroat",
-     "stonedrop-vulture",
      "subterraneaner",
      "sulfur-cinder-moth",
      "swamp-alligator",
@@ -1608,6 +1601,7 @@
      "thornvine-lasher",
      "thornwood-palisade",
      "thorny-devil",
+     "thunder-lizard",
      "tide-pool-crab",
      "tidefolk-harpooner",
      "tidepool-trapper-crab",
@@ -1636,7 +1630,6 @@
      "woodpecker-finch",
      "woodpecker-sapper",
      "yellow-bellied-sea-snake",
-     "yeti-chieftain",
      "yeti-snarer"
     ]
    },
@@ -1644,7 +1637,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 418
+   "proposedCount": 413
   },
   "pack4": {
    "kind": "unsold",
@@ -1653,7 +1646,7 @@
    "todayRule": "first map list on Maps 21-27; no shop pack sells pool 4, its cards come only from the card drop, the base reward track and raid claims (pool \"basic\"), from Map 21",
    "zone": "D",
    "current": {
-    "count": 95,
+    "count": 93,
     "cards": [
      "acorn-pelter-squirrel",
      "ammonite-fossil",
@@ -1669,7 +1662,6 @@
      "beetle-battering-ram",
      "beluga",
      "bloodscent-shark",
-     "booming-bittern",
      "boreal-elk",
      "bramblewood-macaque",
      "cape-buffalo-bulwark",
@@ -1682,6 +1674,7 @@
      "dam-keeper-beaver",
      "dire-wolf-fossil",
      "field-mouse",
+     "firetail-trickster",
      "fruit-bat-familiar",
      "gangrenous-leech",
      "goblin-shark",
@@ -1702,7 +1695,6 @@
      "mallard-halberdier",
      "mantis-shrimp",
      "marmot-stonecutter",
-     "meerkat-sentry",
      "moon-jelly",
      "moonlit-assassin-bug",
      "mud-dauber-wasp",
@@ -1711,7 +1703,6 @@
      "nightshade-moth",
      "orca-vanguard",
      "owl-sentinel",
-     "pangolin-roller",
      "pinecone-crossbill",
      "porcupine-roller",
      "prospector-mole",
@@ -1753,7 +1744,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 243,
+    "count": 229,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1771,7 +1762,6 @@
      "ash-cloud-condor",
      "ashwing-ptarmigan",
      "aye-aye-prowler",
-     "badger-berserker",
      "badger-sapper",
      "badger-stonemason",
      "badger-trench-digger",
@@ -1788,12 +1778,9 @@
      "bloodscent-shark",
      "boar-rampager",
      "bogfire-newt",
-     "booming-bittern",
      "boreal-elk",
-     "box-turtle",
      "bramblewood-macaque",
      "bullet-ant-sentry",
-     "buzzed-chipmunk",
      "caddisfly-casemaker",
      "cape-buffalo-bulwark",
      "carrion-crow",
@@ -1807,7 +1794,6 @@
      "cleaner-wrasse",
      "cliff-swallow",
      "clinging-leech",
-     "common-eider",
      "cone-cutter-squirrel",
      "coral-reef-shark",
      "crown-pretender",
@@ -1827,7 +1813,6 @@
      "firefly-swarm",
      "firetail-trickster",
      "fossa-ambusher",
-     "frost-hare-sprinter",
      "frost-thistle-lynx",
      "frostmoon-howler",
      "fruit-bat-familiar",
@@ -1845,11 +1830,14 @@
      "goliath-birdeater",
      "goose-sentry",
      "granite-ox-golem",
+     "grass-snake",
      "gravel-mole",
      "great-gate",
+     "great-skua",
      "hammerhead-shark",
      "harbor-seal",
      "harp-seal-pup",
+     "hawk-arrowkeeper",
      "himalayan-jumping-spider",
      "honey-badger-fury",
      "hooded-pitohui",
@@ -1867,7 +1855,6 @@
      "leaf-chameleon",
      "lemming-swarm",
      "leopard-seal",
-     "mad-hatterpillar",
      "magma-titan",
      "magnate-duck",
      "magpie-collector",
@@ -1880,7 +1867,6 @@
      "marmot-stonecutter",
      "marsh-gas-toad",
      "meerkat-burrower",
-     "meerkat-sentry",
      "megalodon-fossil",
      "moat-snapper",
      "moon-jelly",
@@ -1904,15 +1890,12 @@
      "old-sturgeon",
      "orca-vanguard",
      "owl-sentinel",
-     "pack-mule",
-     "pangolin-roller",
      "paper-wasp",
      "peak-condor",
      "peregrine-stooper",
      "permafrost-mammoth",
      "pinecone-crossbill",
      "pinecone-sapper",
-     "piranha-shoal",
      "platypus-spur",
      "poison-dart-frog",
      "porcupine-roller",
@@ -1934,9 +1917,7 @@
      "rock-pool-starfish",
      "rockslide-ram",
      "sabretooth-fossil",
-     "saiga",
      "salamander-pyromancer",
-     "salp",
      "scree-goat",
      "sea-bass",
      "sea-hare",
@@ -1959,12 +1940,8 @@
      "squires-mount",
      "stag-beetle",
      "static-bat",
-     "static-fennec",
-     "stonedrop-vulture",
      "subterraneaner",
      "sulfur-cinder-moth",
-     "sulfur-vent-crab",
-     "sworn-shieldbearer",
      "takin",
      "talus-pika",
      "tapir",
@@ -1974,6 +1951,7 @@
      "termite-mound",
      "thornwood-palisade",
      "thorny-devil",
+     "thunder-lizard",
      "tide-pool-crab",
      "tidepool-trapper-crab",
      "tithe-collector",
@@ -1995,7 +1973,6 @@
      "woodpecker-finch",
      "woodpecker-sapper",
      "yeti",
-     "yeti-chieftain",
      "yeti-snarer",
      "yeti-tracker"
     ]
@@ -2005,7 +1982,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 243
+   "proposedCount": 229
   },
   "otters": {
    "kind": "faction",
@@ -2124,7 +2101,7 @@
       "why": "ENG27-9 (owner 11-07 09:10, \"put in a for now\"): the Hype card goes in the Sunfeather faction pack",
       "budget": {
        "map": 5,
-       "use": 113,
+       "use": 114,
        "verdict": "OVER"
       }
      }
@@ -2254,7 +2231,7 @@
    "todayRule": "cardSourceOf kind \"base\" (no source, or unlocked); one copy of each (bar the tutorial base) is in the faction pool",
    "zone": null,
    "current": {
-    "count": 43,
+    "count": 44,
     "cards": [
      "acorn-chipmunk",
      "ant-scout",
@@ -2267,6 +2244,7 @@
      "chipmunk-forager",
      "cobalt-talon-fledgling",
      "cobalt-talon-skirmisher",
+     "cottontail",
      "crimson-wing-duelist-cadet",
      "crimson-wing-recruit",
      "crossed-eyes",
@@ -2305,7 +2283,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 43
+   "proposedCount": 44
   }
  },
  "achievements": {
@@ -2396,7 +2374,7 @@
    "why": "An eagle (Flying, Pounce) that has seen a whole map",
    "budget": {
     "map": 5,
-    "use": 98,
+    "use": 91,
     "verdict": "ok"
    }
   },
@@ -2435,7 +2413,7 @@
    "why": "A geode scorpion (Crystallise) for the Forge Regular",
    "budget": {
     "map": 12,
-    "use": 121,
+    "use": 136,
     "verdict": "OVER"
    }
   },
@@ -2500,7 +2478,7 @@
    "why": "A ptarmigan of ash and snow, for reaching the Caldera",
    "budget": {
     "map": 20,
-    "use": 91,
+    "use": 97,
     "verdict": "ok"
    }
   },
@@ -2513,7 +2491,7 @@
    "why": "The Volcano Lair's pyromancer (Fireball), for the crater's heart",
    "budget": {
     "map": 22,
-    "use": 93,
+    "use": 94,
     "verdict": "ok"
    }
   },
@@ -2526,7 +2504,7 @@
    "why": "A dragon-kin thunder lizard for the Wyrmslayer",
    "budget": {
     "map": 22,
-    "use": 107,
+    "use": 103,
     "verdict": "OVER"
    }
   }
@@ -2535,51 +2513,51 @@
   "liveCards": 966,
   "sourcesToday": {
    "faction": 85,
-   "skirmish-unique": 152,
-   "pack": 396,
-   "base": 26,
-   "none": 223,
-   "reward": 12,
+   "skirmish-unique": 153,
+   "pack": 391,
+   "base": 27,
+   "none": 222,
+   "reward": 16,
    "pack-unique": 27,
    "starter": 16,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
-   "skirmish-unique": 152,
-   "pack": 434,
-   "base": 26,
-   "none": 196,
-   "pack-unique": 21,
-   "achievement": 3,
+   "skirmish-unique": 153,
+   "pack": 419,
+   "base": 27,
+   "none": 207,
+   "pack-unique": 22,
+   "achievement": 4,
    "starter": 16,
    "reward": 3,
    "special": 29
   },
   "packCounts": {
    "bronze": {
-    "now": 64,
-    "inProposedZone": 61,
+    "now": 62,
+    "inProposedZone": 60,
     "add": 20,
     "remove": 0,
     "movedIn": 3,
     "proposed": 77
    },
    "silver": {
-    "now": 68,
-    "inProposedZone": 64,
+    "now": 70,
+    "inProposedZone": 65,
     "add": 20,
     "remove": 4,
     "movedIn": 1,
-    "proposed": 81
+    "proposed": 82
    },
    "gold": {
-    "now": 87,
-    "inProposedZone": 70,
+    "now": 86,
+    "inProposedZone": 69,
     "add": 20,
     "remove": 1,
     "movedIn": 0,
-    "proposed": 87
+    "proposed": 86
    },
    "mystery": {
     "now": 10,
@@ -2589,19 +2567,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 418,
+    "now": 413,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 418
+    "proposed": 413
    },
    "pack4": {
-    "now": 95,
-    "inProposedZone": 243,
+    "now": 93,
+    "inProposedZone": 229,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 243
+    "proposed": 229
    },
    "otters": {
     "now": 35,
@@ -2632,11 +2610,11 @@
     "proposed": 16
    },
    "base": {
-    "now": 43,
+    "now": 44,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 43
+    "proposed": 44
    }
   }
  },
@@ -2646,7 +2624,6 @@
    "onAList": [
     "yeti",
     "ant-warrior",
-    "alley-cat",
     "bramblewood-lynx",
     "tusked-vanguard",
     "snapstick-turtle",
@@ -2655,9 +2632,9 @@
     "stone-turtle-warden",
     "hollow-oath-keeper",
     "ice-crevasse-wolf",
-    "sulfur-vent-crab",
     "trickster-fox",
     "shimmerwing-stag",
+    "frost-hare-sprinter",
     "chipmunk-hoarder",
     "frostmoon-howler",
     "beetle-grunt",
@@ -2665,41 +2642,34 @@
     "willow-o-wisp",
     "cinder-stoker",
     "shoal-shark",
-    "sworn-shieldbearer",
-    "crown-pretender",
     "rainmaker-frog",
     "dung-beetle",
-    "buzzed-chipmunk",
     "balloon-archer",
-    "voltwing-bat",
     "arc-bat",
     "colossal-squid",
-    "box-turtle",
     "vampire-bat-nurse",
     "swift-fox",
-    "piranha-shoal",
     "platypus-spur",
     "anaconda-coil",
     "oilbird",
     "marshal-tuskwell",
     "signal-crayfish",
+    "grass-snake",
     "peregrine-stooper",
     "fulmar-spitter",
+    "red-billed-chough",
     "pyrenean-desman",
     "alpine-salamander",
     "hedge-weasel",
     "harp-seal-pup",
     "musk-ox-calf",
     "clinging-leech",
-    "static-fennec",
     "yeti-tracker",
-    "elephant",
     "fossa-ambusher",
     "drongo-mocker",
     "praying-mantis-striker",
     "secretary-bird-stomper",
     "rinkhals-spitter",
-    "okapi",
     "glass-frog",
     "red-panda",
     "gloomcanopy-harpy",
@@ -2707,14 +2677,10 @@
     "bamboo-rat",
     "bamboo-pit-viper",
     "takin",
-    "giant-otter",
-    "common-eider",
-    "arctic-cod",
-    "salp",
-    "mad-hatterpillar"
+    "giant-otter"
    ],
-   "onNoList": "155 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 196
+   "onNoList": "166 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "afterProposal": 207
   },
   "skirmishUniqueInPack": {
    "today": [
@@ -2733,7 +2699,8 @@
     "archerfish",
     "lionfish",
     "muntjac-barker",
-    "conger-eel"
+    "conger-eel",
+    "hazel-coppice"
    ]
   },
   "offTheme": [
@@ -2774,6 +2741,7 @@
     "crocodile-ambusher",
     "barrow-leech-bat",
     "rot-swollen-carcass",
+    "lamprey",
     "alligator-gar",
     "mosquito-cloud",
     "peat-cutter-vole",
@@ -2811,22 +2779,10 @@
     "pack": "gold"
    },
    {
-    "fight": "mi:17-A-3",
-    "id": "lemming-swarm",
-    "fightZone": "D",
-    "pack": "gold"
-   },
-   {
     "fight": "mu:7-4",
     "id": "fungus-gnat-cloud",
     "fightZone": "B",
     "pack": "bronze"
-   },
-   {
-    "fight": "m6:17-2",
-    "id": "ringed-seal",
-    "fightZone": "D",
-    "pack": "gold"
    },
    {
     "fight": "mtp:62-2",
@@ -2848,7 +2804,7 @@
    },
    {
     "fight": "mbs:65-1",
-    "id": "meerkat-sentry",
+    "id": "dhole-runner",
     "fightZone": "D",
     "pack": "gold"
    },
@@ -2876,12 +2832,13 @@
    "note": "starting-deck cards with no other source: the one starting copy is all a player can ever hold",
    "ids": []
   },
-  "unsoldPack4": 95,
+  "unsoldPack4": 93,
   "awaitingSourceInProposal": [
    "bog-shrew"
   ],
   "budgetOverInProposal": [
    "village-miller (bronze, Map 0, 164%)",
+   "clover-butterfly (bronze, Map 0, 122%)",
    "pigeon-peon (bronze, Map 0, 115%)",
    "signal-crayfish (bronze, Map 1, 108%)",
    "peat-cutter-vole (bronze, Map 0, 102%)",
@@ -2889,30 +2846,30 @@
    "bog-shrew (bronze, Map 0, 107%)",
    "gangrenous-leech (bronze, Map 1, 118%)",
    "cave-pseudoscorpion (silver, Map 8, 143%)",
-   "cave-centipede (silver, Map 8, 125%)",
-   "kelpborn-otter (silver, Map 8, 138%)",
+   "cave-centipede (silver, Map 8, 114%)",
+   "kelpborn-otter (silver, Map 8, 134%)",
    "hammerhead-shark (silver, Map 8, 107%)",
    "marmot-stonecutter (silver, Map 8, 105%)",
    "woodpecker-sapper (silver, Map 8, 111%)",
    "muntjac-barker (silver, Map 8, 117%)",
-   "meerkat-sentry (gold, Map 14, 100%)",
    "termite-mound (gold, Map 14, 116%)",
    "ringed-seal (gold, Map 14, 102%)",
-   "frost-thistle-lynx (gold, Map 14, 111%)",
+   "frost-thistle-lynx (gold, Map 14, 112%)",
    "glasswing-moth (gold, Map 14, 124%)",
    "basalt-boar (gold, Map 14, 104%)",
-   "crimson-wing-drumcaller (hummingbirds, Map 5, 113%)",
+   "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)",
    "sworn-shieldbearer (achievement, Map 3, 130%)",
    "ember-wisp (achievement, Map 5, 101%)",
    "magpie-collector (achievement, Map 3, 116%)",
    "grindstone-boar (achievement, Map 11, 115%)",
    "owl-fletcher (achievement, Map 8, 114%)",
-   "geode-scorpion (achievement, Map 12, 121%)",
+   "geode-scorpion (achievement, Map 12, 136%)",
    "trebuchet-crew (achievement, Map 13, 106%)",
-   "thunder-lizard (achievement, Map 22, 107%)"
+   "thunder-lizard (achievement, Map 22, 103%)"
   ],
   "proposalNotOrphan": [
    "briarback-hedgehog (bronze: today pack)",
+   "hazel-coppice (bronze: today skirmish-unique)",
    "ladybird-guard (bronze: today pack)",
    "clover-butterfly (bronze: today pack)",
    "leopard-slug (bronze: today pack)",
@@ -2945,7 +2902,6 @@
    "beaver-feller (silver: today pack)",
    "bear-cub (silver: today skirmish-unique)",
    "muntjac-barker (silver: today skirmish-unique)",
-   "meerkat-sentry (gold: today pack)",
    "termite-mound (gold: today pack)",
    "plains-zebra (gold: today pack)",
    "marula-monkey (gold: today pack)",
@@ -2975,7 +2931,7 @@
    "boar-rampager (achievement: today skirmish-unique)",
    "ashwing-ptarmigan (achievement: today pack)",
    "salamander-pyromancer (achievement: today pack)",
-   "thunder-lizard (achievement: today skirmish-unique)"
+   "thunder-lizard (achievement: today pack)"
   ]
  },
  "sources": {
@@ -3164,14 +3120,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2",
+    "list:mq@3",
     "list:mh@10"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mq@2",
+     "list:mq@3",
      "list:mh@10"
     ]
    }
@@ -3189,6 +3145,7 @@
    "where": [
     "pack:pack4",
     "pack:world1",
+    "list:m23@41",
     "list:mrf@32",
     "list:mbs@27"
    ],
@@ -3196,24 +3153,26 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "list:m23@41",
      "list:mrf@32",
      "list:mbs@27"
     ]
    }
   },
   "alley-cat": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:mcm:26-3",
     "list:mcm@48"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mcm:26-3",
      "list:mcm@48"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "bramblewood-lynx": {
    "source": "none",
@@ -3567,21 +3526,12 @@
    }
   },
   "badger-berserker": {
-   "source": "reward",
+   "source": "skirmish-unique",
    "where": [
-    "first-clear:mi:17-A-1",
+    "skirmish:mi 17-A-3",
     "list:mtut@0",
     "list:mi@44"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "first-clear:mi:17-A-1",
-     "list:mtut@0",
-     "list:mi@44"
-    ]
-   }
+   ]
   },
   "beetle-battering-ram": {
    "source": "pack",
@@ -3760,13 +3710,15 @@
   "snapstick-turtle": {
    "source": "none",
    "where": [
-    "list:mwg@51"
+    "list:mwg@51",
+    "list:mjr@52"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
-     "list:mwg@51"
+     "list:mwg@51",
+     "list:mjr@52"
     ]
    },
    "flag": "unobtainable: on a map list (an enemy card only)"
@@ -3785,13 +3737,15 @@
    "source": "pack",
    "where": [
     "pack:world1",
-    "list:m21@38"
+    "list:m21@38",
+    "list:m22@45"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
-     "list:m21@38"
+     "list:m21@38",
+     "list:m22@45"
     ]
    }
   },
@@ -3801,6 +3755,7 @@
     "pack:pack4",
     "pack:world1",
     "list:mbb@47",
+    "list:m23@41",
     "list:mcq@26",
     "list:mbk@36"
    ],
@@ -3809,6 +3764,7 @@
     "where": [
      "pack:pack4",
      "list:mbb@47",
+     "list:m23@41",
      "list:mcq@26",
      "list:mbk@36"
     ]
@@ -3966,17 +3922,21 @@
    }
   },
   "firetail-trickster": {
-   "source": "reward",
+   "source": "pack",
    "where": [
+    "pack:pack4",
+    "pack:world1",
     "first-clear:mo:0-B-2",
-    "list:mo@49"
+    "list:mo@49",
+    "list:mv@24"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
      "first-clear:mo:0-B-2",
-     "list:mo@49"
+     "list:mo@49",
+     "list:mv@24"
     ]
    }
   },
@@ -4151,7 +4111,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mq 1-A-2",
-    "list:mq@2"
+    "list:mq@3"
    ]
   },
   "stable-colt": {
@@ -4212,7 +4172,8 @@
     "first-clear:ml:15-4",
     "list:ml@16",
     "list:m11@40",
-    "list:mx@40"
+    "list:mx@40",
+    "list:m23@41"
    ],
    "proposed": {
     "source": "pack",
@@ -4221,7 +4182,8 @@
      "first-clear:ml:15-4",
      "list:ml@16",
      "list:m11@40",
-     "list:mx@40"
+     "list:mx@40",
+     "list:m23@41"
     ]
    }
   },
@@ -4269,7 +4231,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mq 1-A-5",
-    "list:mq@2",
+    "list:mq@3",
     "list:mtg@11"
    ]
   },
@@ -4278,14 +4240,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2",
+    "list:mq@3",
     "list:mtg@11"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mq@2",
+     "list:mq@3",
      "list:mtg@11"
     ]
    }
@@ -4367,13 +4329,17 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "list:mjd@21"
+    "list:m6@43",
+    "list:mjd@21",
+    "list:mfj@37"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
-     "list:mjd@21"
+     "list:m6@43",
+     "list:mjd@21",
+     "list:mfj@37"
     ]
    }
   },
@@ -4434,12 +4400,18 @@
    ]
   },
   "hawk-arrowkeeper": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mc 3-7",
-    "list:mc@5",
-    "list:mc@5"
-   ]
+    "pack:world1",
+    "list:m21@38"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:m21@38"
+    ]
+   }
   },
   "shrine-acolyte": {
    "source": "none",
@@ -4715,7 +4687,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:mj:10-A-2",
     "list:mj@56",
     "list:msr@25"
    ],
@@ -4723,7 +4694,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "first-clear:mj:10-A-2",
      "list:mj@56",
      "list:msr@25"
     ]
@@ -4751,7 +4721,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3",
+    "list:mb@2",
     "list:m7@15",
     "list:mj@56",
     "list:mjd@21",
@@ -4761,7 +4731,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3",
+     "list:mb@2",
      "list:m7@15",
      "list:mj@56",
      "list:mjd@21",
@@ -4802,6 +4772,7 @@
     "list:mtut@0",
     "list:m10@46",
     "list:muc@46",
+    "list:m9@54",
     "list:mpc@28"
    ],
    "proposed": {
@@ -4812,6 +4783,7 @@
      "list:mtut@0",
      "list:m10@46",
      "list:muc@46",
+     "list:m9@54",
      "list:mpc@28"
     ]
    }
@@ -4820,13 +4792,15 @@
    "source": "pack",
    "where": [
     "pack:world1",
-    "list:m21@38"
+    "list:m21@38",
+    "list:m22@45"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
-     "list:m21@38"
+     "list:m21@38",
+     "list:m22@45"
     ]
    }
   },
@@ -5080,18 +5054,11 @@
    }
   },
   "sulfur-vent-crab": {
-   "source": "none",
+   "source": "skirmish-unique",
    "where": [
+    "skirmish:m22 22-5",
     "list:m22@45"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m22@45"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "fire-drake-hatchling": {
    "source": "skirmish-unique",
@@ -5279,14 +5246,14 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mb:2-1",
-    "list:mb@3"
+    "list:mb@2"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "first-clear:mb:2-1",
-     "list:mb@3"
+     "list:mb@2"
     ]
    }
   },
@@ -5296,14 +5263,16 @@
     "pack:gold",
     "pack:world1",
     "list:mk@13",
-    "list:muc@46"
+    "list:muc@46",
+    "list:m23@41"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:silver",
      "list:mk@13",
-     "list:muc@46"
+     "list:muc@46",
+     "list:m23@41"
     ]
    }
   },
@@ -5397,7 +5366,7 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mb:2-3",
-    "list:mb@3",
+    "list:mb@2",
     "list:mg@8"
    ],
    "proposed": {
@@ -5405,7 +5374,7 @@
     "where": [
      "pack:bronze",
      "first-clear:mb:2-3",
-     "list:mb@3",
+     "list:mb@2",
      "list:mg@8"
     ]
    }
@@ -5453,7 +5422,9 @@
     "pack:world1",
     "first-clear:mj:10-A-3",
     "list:mj@56",
-    "list:msr@25"
+    "list:m6@43",
+    "list:msr@25",
+    "list:mfj@37"
    ],
    "proposed": {
     "source": "pack",
@@ -5461,7 +5432,9 @@
      "pack:pack4",
      "first-clear:mj:10-A-3",
      "list:mj@56",
-     "list:msr@25"
+     "list:m6@43",
+     "list:msr@25",
+     "list:mfj@37"
     ]
    }
   },
@@ -5500,24 +5473,11 @@
    }
   },
   "frost-hare-sprinter": {
-   "source": "pack",
+   "source": "none",
    "where": [
-    "pack:world1",
-    "first-clear:mfj:72-5",
-    "list:m6@43",
-    "list:muc@46",
-    "list:mfj@37"
+    "list:muc@46"
    ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "first-clear:mfj:72-5",
-     "list:m6@43",
-     "list:muc@46",
-     "list:mfj@37"
-    ]
-   }
+   "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "glacier-wolf-pack": {
    "source": "pack",
@@ -5667,15 +5627,17 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2",
-    "list:mc@5"
+    "list:mq@3",
+    "list:mc@5",
+    "list:m23@41"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mq@2",
-     "list:mc@5"
+     "list:mq@3",
+     "list:mc@5",
+     "list:m23@41"
     ]
    }
   },
@@ -5847,7 +5809,8 @@
    "where": [
     "skirmish:mdv 67-1",
     "list:m22@45",
-    "list:mdv@29"
+    "list:mdv@29",
+    "list:mbc@31"
    ]
   },
   "magma-titan": {
@@ -5855,6 +5818,7 @@
    "where": [
     "pack:world1",
     "list:muc@46",
+    "list:m22@45",
     "list:m3@39",
     "list:me@55",
     "list:m11@40",
@@ -5866,6 +5830,7 @@
     "where": [
      "pack:pack4",
      "list:muc@46",
+     "list:m22@45",
      "list:m3@39",
      "list:me@55",
      "list:m11@40",
@@ -5931,7 +5896,8 @@
     "list:mh@10",
     "list:m11@40",
     "list:mx@40",
-    "list:mn@21"
+    "list:mn@21",
+    "list:mtr@30"
    ],
    "proposed": {
     "source": "pack",
@@ -5941,7 +5907,8 @@
      "list:mh@10",
      "list:m11@40",
      "list:mx@40",
-     "list:mn@21"
+     "list:mn@21",
+     "list:mtr@30"
     ]
    }
   },
@@ -6386,7 +6353,7 @@
     "starter:both",
     "base",
     "list:m1@0",
-    "list:mb@3",
+    "list:mb@2",
     "list:mp@4",
     "list:m2@14"
    ]
@@ -6396,31 +6363,19 @@
    "where": [
     "base",
     "list:mf@1",
-    "list:mq@2"
+    "list:mq@3"
    ]
   },
   "cottontail": {
-   "source": "pack",
+   "source": "base",
    "where": [
-    "pack:bronze",
-    "pack:world1",
+    "base",
     "list:m1@0",
     "list:mtut12@0",
     "list:mf@1",
-    "list:mq@2",
+    "list:mq@3",
     "list:mtg@11"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:bronze",
-     "list:m1@0",
-     "list:mtut12@0",
-     "list:mf@1",
-     "list:mq@2",
-     "list:mtg@11"
-    ]
-   }
+   ]
   },
   "burrow-rabbit": {
    "source": "starter",
@@ -6593,12 +6548,21 @@
    ]
   },
   "hedgehog-scout": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mf 1-5",
-    "list:mf@1",
-    "list:muc@46"
-   ]
+    "pack:silver",
+    "pack:world1",
+    "list:muc@46",
+    "list:mtg@11"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:silver",
+     "list:muc@46",
+     "list:mtg@11"
+    ]
+   }
   },
   "meadow-frog": {
    "source": "starter",
@@ -6696,14 +6660,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2"
+    "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "achievement:first_win",
-     "list:mq@2"
+     "list:mq@3"
     ]
    }
   },
@@ -6893,7 +6857,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2",
+    "list:mq@3",
     "list:mh@10",
     "list:m24@42",
     "list:mcm@48"
@@ -6902,7 +6866,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mq@2",
+     "list:mq@3",
      "list:mh@10",
      "list:m24@42",
      "list:mcm@48"
@@ -7092,8 +7056,8 @@
   "old-shell": {
    "source": "skirmish-unique",
    "where": [
-    "skirmish:mb 2-5",
-    "list:mb@3"
+    "skirmish:mq 1-A-5",
+    "list:mq@3"
    ]
   },
   "drowned-matriarch": {
@@ -7105,18 +7069,9 @@
    ]
   },
   "yeti-chieftain": {
-   "source": "pack",
-   "where": [
-    "pack:world1",
-    "list:m11@40"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m11@40"
-    ]
-   }
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "echo-matriarch": {
    "source": "skirmish-unique",
@@ -7340,26 +7295,9 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "pack-mule": {
-   "source": "pack",
-   "where": [
-    "pack:world1",
-    "first-clear:m11:20-1",
-    "list:m11@40",
-    "list:mbb@47",
-    "list:m23@41",
-    "list:mcm@48"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "first-clear:m11:20-1",
-     "list:m11@40",
-     "list:mbb@47",
-     "list:m23@41",
-     "list:mcm@48"
-    ]
-   }
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "bramble-gauntlet": {
    "source": "none",
@@ -7387,7 +7325,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3",
+    "list:mb@2",
     "list:m2@14",
     "list:m7@15"
    ],
@@ -7395,7 +7333,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3",
+     "list:mb@2",
      "list:m2@14",
      "list:m7@15"
     ]
@@ -7405,7 +7343,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mb 2-4",
-    "list:mb@3",
+    "list:mb@2",
     "list:mc@5"
    ]
   },
@@ -7474,6 +7412,7 @@
    "where": [
     "skirmish:mcq 64-7",
     "list:m9@54",
+    "list:m23@41",
     "list:mcq@26"
    ]
   },
@@ -7514,32 +7453,29 @@
   },
   "sworn-shieldbearer": {
    "source": "none",
-   "where": [
-    "list:m23@41"
-   ],
+   "where": [],
    "proposed": {
-    "source": "pack",
+    "source": "achievement",
     "where": [
-     "pack:pack4",
-     "achievement:wins_10",
-     "list:m23@41"
+     "achievement:wins_10"
     ]
    },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "flag": "unobtainable: on no map list"
   },
   "crown-pretender": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:mcm:26-1",
     "list:mcm@48"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mcm:26-1",
      "list:mcm@48"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "grindstone-boar": {
    "source": "skirmish-unique",
@@ -7580,7 +7516,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mq 1-A-1",
-    "list:mq@2"
+    "list:mq@3"
    ]
   },
   "moonlit-hare": {
@@ -7705,12 +7641,14 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "list:m23@41",
     "list:mrf@32"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "list:m23@41",
      "list:mrf@32"
     ]
    }
@@ -7735,18 +7673,9 @@
    }
   },
   "stonedrop-vulture": {
-   "source": "pack",
-   "where": [
-    "pack:world1",
-    "list:m21@38"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m21@38"
-    ]
-   }
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "newt-doctor": {
    "source": "pack",
@@ -7987,24 +7916,15 @@
    }
   },
   "meerkat-sentry": {
-   "source": "pack",
-   "where": [
-    "pack:pack4",
-    "pack:world1",
-    "first-clear:mbs:65-1",
-    "list:m23@41",
-    "list:mbs@27"
-   ],
+   "source": "none",
+   "where": [],
    "proposed": {
-    "source": "pack",
+    "source": "pack-unique",
     "where": [
-     "pack:gold",
-     "pack:pack4",
-     "first-clear:mbs:65-1",
-     "list:m23@41",
-     "list:mbs@27"
+     "pack:gold"
     ]
-   }
+   },
+   "flag": "unobtainable: on no map list"
   },
   "lone-grey-wolf": {
    "source": "skirmish-unique",
@@ -8014,18 +7934,11 @@
    ]
   },
   "buzzed-chipmunk": {
-   "source": "none",
+   "source": "skirmish-unique",
    "where": [
+    "skirmish:mcm 26-5",
     "list:mcm@48"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:mcm@48"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "scree-goat": {
    "source": "pack",
@@ -8263,19 +8176,15 @@
    }
   },
   "caiman-hatchling": {
-   "source": "pack",
-   "where": [
-    "pack:bronze",
-    "pack:world1",
-    "list:mw@6"
-   ],
+   "source": "none",
+   "where": [],
    "proposed": {
-    "source": "pack",
+    "source": "pack-unique",
     "where": [
-     "pack:bronze",
-     "list:mw@6"
+     "pack:bronze"
     ]
-   }
+   },
+   "flag": "unobtainable: on no map list"
   },
   "mudpuppy": {
    "source": "skirmish-unique",
@@ -8539,18 +8448,19 @@
    ]
   },
   "voltwing-bat": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:msn:30-3",
     "list:msn@53"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:msn:30-3",
      "list:msn@53"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "static-bat": {
    "source": "pack",
@@ -8700,14 +8610,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2"
+    "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "pack:silver",
-     "list:mq@2"
+     "list:mq@3"
     ]
    }
   },
@@ -8732,15 +8642,19 @@
    "where": [
     "pack:gold",
     "pack:world1",
+    "first-clear:mbs:65-1",
     "list:my@18",
-    "list:muc@46"
+    "list:muc@46",
+    "list:mbs@27"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:gold",
+     "first-clear:mbs:65-1",
      "list:my@18",
-     "list:muc@46"
+     "list:muc@46",
+     "list:mbs@27"
     ]
    }
   },
@@ -8750,14 +8664,16 @@
     "pack:gold",
     "pack:world1",
     "list:my@18",
-    "list:muc@46"
+    "list:muc@46",
+    "list:m11@40"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:gold",
      "list:my@18",
-     "list:muc@46"
+     "list:muc@46",
+     "list:m11@40"
     ]
    }
   },
@@ -8929,9 +8845,9 @@
   "blue-ringed-octopus": {
    "source": "skirmish-unique",
    "where": [
-    "skirmish:mtp 62-7",
-    "list:mj@56",
-    "list:mtp@23"
+    "skirmish:m2 4-4",
+    "list:m2@14",
+    "list:mj@56"
    ]
   },
   "pronghorn-racer": {
@@ -8972,17 +8888,8 @@
   },
   "box-turtle": {
    "source": "none",
-   "where": [
-    "list:mwg@51"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:mwg@51"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "glasswing-butterfly": {
    "source": "pack",
@@ -9087,12 +8994,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
+    "first-clear:mp:2-A-1",
     "list:mp@4"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
+     "first-clear:mp:2-A-1",
      "list:mp@4"
     ]
    }
@@ -9206,25 +9115,13 @@
    ]
   },
   "pangolin-roller": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:pack4",
-    "pack:world1",
-    "first-clear:mbc:69-2",
+    "skirmish:mbc 69-3",
     "list:muc@46",
     "list:m23@41",
     "list:mbc@31"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "first-clear:mbc:69-2",
-     "list:muc@46",
-     "list:m23@41",
-     "list:mbc@31"
-    ]
-   }
+   ]
   },
   "sawfish": {
    "source": "pack",
@@ -9471,21 +9368,17 @@
    }
   },
   "thunder-lizard": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:me 20-A-1",
-    "list:me@55",
-    "list:mx@40",
-    "list:msn@53"
+    "pack:world1",
+    "list:mx@40"
    ],
    "proposed": {
-    "source": "skirmish-unique",
+    "source": "pack",
     "where": [
-     "skirmish:me 20-A-1",
+     "pack:pack4",
      "achievement:world_boss",
-     "list:me@55",
-     "list:mx@40",
-     "list:msn@53"
+     "list:mx@40"
     ]
    }
   },
@@ -9512,18 +9405,18 @@
    "source": "pack",
    "where": [
     "pack:world1",
-    "list:m3@39",
     "list:me@55",
-    "list:m11@40"
+    "list:m11@40",
+    "list:msn@53"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
      "achievement:eye_volcano",
-     "list:m3@39",
      "list:me@55",
-     "list:m11@40"
+     "list:m11@40",
+     "list:msn@53"
     ]
    }
   },
@@ -9556,17 +9449,8 @@
   },
   "piranha-shoal": {
    "source": "none",
-   "where": [
-    "list:mjr@52"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:mjr@52"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "chilli-parrot": {
    "source": "pack",
@@ -9620,14 +9504,16 @@
   "lamprey": {
    "source": "pack",
    "where": [
-    "pack:gold",
+    "pack:silver",
     "pack:world1",
+    "list:m8@7",
     "list:m2@14"
    ],
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
+     "pack:bronze",
+     "list:m8@7",
      "list:m2@14"
     ]
    }
@@ -10091,6 +9977,7 @@
    "where": [
     "pack:pack4",
     "pack:world1",
+    "list:m23@41",
     "list:mrf@32",
     "list:mbs@27"
    ],
@@ -10099,6 +9986,7 @@
     "where": [
      "pack:pack4",
      "achievement:raid_unlock_1",
+     "list:m23@41",
      "list:mrf@32",
      "list:mbs@27"
     ]
@@ -10165,14 +10053,16 @@
    "source": "reward",
    "where": [
     "first-clear:m24:24-2",
-    "list:m24@42"
+    "list:m24@42",
+    "list:mcm@48"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
      "first-clear:m24:24-2",
-     "list:m24@42"
+     "list:m24@42",
+     "list:mcm@48"
     ]
    }
   },
@@ -10265,10 +10155,8 @@
   "eagle-owl-quartermaster": {
    "source": "skirmish-unique",
    "where": [
-    "skirmish:mv 11-A-2",
-    "list:m10@46",
-    "list:mv@24",
-    "list:m23@41"
+    "skirmish:m10 11-2",
+    "list:m10@46"
    ]
   },
   "ossuary-lammergeier": {
@@ -10351,6 +10239,7 @@
     "pack:world1",
     "first-clear:mpd:18-A-3",
     "list:mpd@20",
+    "list:msn@53",
     "list:mdv@29"
    ],
    "proposed": {
@@ -10359,6 +10248,7 @@
      "pack:gold",
      "first-clear:mpd:18-A-3",
      "list:mpd@20",
+     "list:msn@53",
      "list:mdv@29"
     ]
    }
@@ -10391,6 +10281,7 @@
     "pack:world1",
     "first-clear:mkf:70-4",
     "list:mwg@51",
+    "list:mjr@52",
     "list:mkf@33"
    ],
    "proposed": {
@@ -10399,6 +10290,7 @@
      "pack:pack4",
      "first-clear:mkf:70-4",
      "list:mwg@51",
+     "list:mjr@52",
      "list:mkf@33"
     ]
    }
@@ -10441,14 +10333,18 @@
    "flag": "unobtainable: on no map list"
   },
   "grass-snake": {
-   "source": "skirmish-unique",
+   "source": "none",
    "where": [
-    "skirmish:mp 2-A-1",
-    "list:mp@4",
-    "list:mr@12",
-    "list:mo@49",
-    "list:m2@14"
-   ]
+    "list:mo@49"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:mo@49"
+    ]
+   },
+   "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "ladybird-guard": {
    "source": "pack",
@@ -10473,8 +10369,9 @@
     "pack:world1",
     "list:m1@0",
     "list:mf@1",
-    "list:mb@3",
+    "list:mb@2",
     "list:mh@10",
+    "list:m6@43",
     "list:mtg@11"
    ],
    "proposed": {
@@ -10483,8 +10380,9 @@
      "pack:bronze",
      "list:m1@0",
      "list:mf@1",
-     "list:mb@3",
+     "list:mb@2",
      "list:mh@10",
+     "list:m6@43",
      "list:mtg@11"
     ]
    }
@@ -10595,7 +10493,7 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mb:2-2",
-    "list:mb@3",
+    "list:mb@2",
     "list:mg@8"
    ],
    "proposed": {
@@ -10603,7 +10501,7 @@
     "where": [
      "pack:bronze",
      "first-clear:mb:2-2",
-     "list:mb@3",
+     "list:mb@2",
      "list:mg@8"
     ]
    }
@@ -10630,7 +10528,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3",
+    "list:mb@2",
     "list:mg@8",
     "list:mc@5",
     "list:mtp@23"
@@ -10639,7 +10537,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3",
+     "list:mb@2",
      "list:mg@8",
      "list:mc@5",
      "list:mtp@23"
@@ -10674,6 +10572,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
+    "first-clear:mc:3-7",
     "list:mc@5",
     "list:muc@46"
    ],
@@ -10681,6 +10580,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
+     "first-clear:mc:3-7",
      "list:mc@5",
      "list:muc@46"
     ]
@@ -10727,13 +10627,11 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "red-billed-chough": {
-   "source": "skirmish-unique",
+   "source": "none",
    "where": [
-    "skirmish:m21 21-6",
-    "list:m10@46",
-    "list:muc@46",
-    "list:m21@38"
-   ]
+    "list:muc@46"
+   ],
+   "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "muskrat-lodgekeeper": {
    "source": "skirmish-unique",
@@ -10884,21 +10782,9 @@
    }
   },
   "booming-bittern": {
-   "source": "pack",
-   "where": [
-    "pack:pack4",
-    "pack:world1",
-    "list:m9@54",
-    "list:mtr@30"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m9@54",
-     "list:mtr@30"
-    ]
-   }
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "giant-water-bug": {
    "source": "none",
@@ -11010,14 +10896,14 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mq:1-A-4",
-    "list:mq@2"
+    "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "first-clear:mq:1-A-4",
-     "list:mq@2"
+     "list:mq@3"
     ]
    }
   },
@@ -11027,14 +10913,14 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mq:1-A-3",
-    "list:mq@2"
+    "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "first-clear:mq:1-A-3",
-     "list:mq@2"
+     "list:mq@3"
     ]
    }
   },
@@ -11078,6 +10964,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "list:m21@38",
     "list:mjr@52",
     "list:msf@35"
    ],
@@ -11085,6 +10972,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "list:m21@38",
      "list:mjr@52",
      "list:msf@35"
     ]
@@ -11394,6 +11282,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:m11:20-1",
     "list:m22@45",
     "list:m11@40"
    ],
@@ -11401,6 +11290,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:m11:20-1",
      "list:m22@45",
      "list:m11@40"
     ]
@@ -11464,7 +11354,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3",
+    "list:mb@2",
     "list:mh@10",
     "list:m10@46",
     "list:mv@24"
@@ -11473,7 +11363,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3",
+     "list:mb@2",
      "list:mh@10",
      "list:m10@46",
      "list:mv@24"
@@ -11530,6 +11420,7 @@
     "list:mif@43",
     "list:mi@44",
     "list:mfs@22",
+    "list:mtp@23",
     "list:mfj@37"
    ],
    "proposed": {
@@ -11539,6 +11430,7 @@
      "list:mif@43",
      "list:mi@44",
      "list:mfs@22",
+     "list:mtp@23",
      "list:mfj@37"
     ]
    }
@@ -11551,6 +11443,7 @@
     "first-clear:m6:17-4",
     "list:m6@43",
     "list:mif@43",
+    "list:m11@40",
     "list:mfs@22"
    ],
    "proposed": {
@@ -11561,6 +11454,7 @@
      "first-clear:m6:17-4",
      "list:m6@43",
      "list:mif@43",
+     "list:m11@40",
      "list:mfs@22"
     ]
    }
@@ -11570,7 +11464,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:mi:17-A-3",
     "list:mi@44",
     "list:mfs@22"
    ],
@@ -11579,7 +11472,6 @@
     "where": [
      "pack:gold",
      "pack:pack4",
-     "first-clear:mi:17-A-3",
      "list:mi@44",
      "list:mfs@22"
     ]
@@ -11607,7 +11499,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:m6:17-2",
     "list:m6@43",
     "list:mif@43",
     "list:mi@44",
@@ -11619,7 +11510,6 @@
     "where": [
      "pack:gold",
      "pack:pack4",
-     "first-clear:m6:17-2",
      "list:m6@43",
      "list:mif@43",
      "list:mi@44",
@@ -11822,11 +11712,18 @@
    }
   },
   "great-skua": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mc 3-7",
-    "list:mc@5"
-   ]
+    "pack:world1",
+    "list:m21@38"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:m21@38"
+    ]
+   }
   },
   "bloodscent-shark": {
    "source": "pack",
@@ -11912,7 +11809,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mb 2-5",
-    "list:mb@3",
+    "list:mb@2",
     "list:mg@8",
     "list:mk@13",
     "list:m4@9"
@@ -11924,14 +11821,16 @@
     "pack:bronze",
     "pack:world1",
     "first-clear:mc:3-2",
-    "list:mc@5"
+    "list:mc@5",
+    "list:mfj@37"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
      "first-clear:mc:3-2",
-     "list:mc@5"
+     "list:mc@5",
+     "list:mfj@37"
     ]
    }
   },
@@ -11942,7 +11841,8 @@
     "pack:world1",
     "list:mw@6",
     "list:ms@15",
-    "list:mk@13"
+    "list:mk@13",
+    "list:mwg@51"
    ],
    "proposed": {
     "source": "pack",
@@ -11950,7 +11850,8 @@
      "pack:bronze",
      "list:mw@6",
      "list:ms@15",
-     "list:mk@13"
+     "list:mk@13",
+     "list:mwg@51"
     ]
    }
   },
@@ -12213,7 +12114,7 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mb 2-5",
-    "list:mb@3"
+    "list:mb@2"
    ]
   },
   "carrion-crow": {
@@ -12232,15 +12133,19 @@
    }
   },
   "hazel-coppice": {
-   "source": "none",
-   "where": [],
+   "source": "skirmish-unique",
+   "where": [
+    "skirmish:mf 1-5",
+    "list:mf@1"
+   ],
    "proposed": {
-    "source": "pack-unique",
+    "source": "skirmish-unique",
     "where": [
-     "pack:bronze"
+     "skirmish:mf 1-5",
+     "pack:bronze",
+     "list:mf@1"
     ]
-   },
-   "flag": "unobtainable: on no map list"
+   }
   },
   "beachcomber-sanderling": {
    "source": "pack",
@@ -12329,17 +12234,8 @@
   },
   "static-fennec": {
    "source": "none",
-   "where": [
-    "list:msn@53"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:msn@53"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "muskrat-reedgatherer": {
    "source": "pack",
@@ -12811,18 +12707,19 @@
    "awaitingSource": true
   },
   "elephant": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:mcm:26-2",
     "list:mcm@48"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mcm:26-2",
      "list:mcm@48"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "fruit-bat": {
    "source": "skirmish-unique",
@@ -13131,18 +13028,19 @@
    }
   },
   "okapi": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:msn:30-2",
     "list:msn@53"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:msn:30-2",
      "list:msn@53"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "blobfish": {
    "source": "pack-unique",
@@ -13176,18 +13074,11 @@
    "awaitingSource": true
   },
   "saiga": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:world1",
+    "skirmish:m21 21-6",
     "list:m21@38"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m21@38"
-    ]
-   }
+   ]
   },
   "kakapo": {
    "source": "pack",
@@ -13260,12 +13151,14 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "list:mbb@47",
     "list:msf@35"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "list:mbb@47",
      "list:msf@35"
     ]
    }
@@ -13316,6 +13209,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:msn:30-1",
     "list:mbb@47",
     "list:msf@35",
     "list:msn@53"
@@ -13324,6 +13218,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:msn:30-1",
      "list:mbb@47",
      "list:msf@35",
      "list:msn@53"
@@ -13361,12 +13256,14 @@
   "gloomcanopy-harpy": {
    "source": "none",
    "where": [
+    "list:me@55",
     "list:msn@53"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "list:me@55",
      "list:msn@53"
     ]
    },
@@ -13411,11 +13308,9 @@
    ]
   },
   "naked-mole-rat-digger": {
-   "source": "skirmish-unique",
-   "where": [
-    "skirmish:mbc 69-3",
-    "list:mbc@31"
-   ]
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "rivergate-bulwark": {
    "source": "faction",
@@ -13676,13 +13571,13 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3"
+    "list:mb@2"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3"
+     "list:mb@2"
     ]
    }
   },
@@ -13883,18 +13778,11 @@
    }
   },
   "common-eider": {
-   "source": "none",
+   "source": "skirmish-unique",
    "where": [
+    "skirmish:m6 17-2",
     "list:m6@43"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m6@43"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "bowhead-whale": {
    "source": "skirmish-unique",
@@ -13905,18 +13793,19 @@
    ]
   },
   "arctic-cod": {
-   "source": "none",
+   "source": "reward",
    "where": [
+    "first-clear:mi:17-A-1",
     "list:mi@44"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mi:17-A-1",
      "list:mi@44"
     ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   }
   },
   "entoniscid-isopod": {
    "source": "none",
@@ -13925,18 +13814,11 @@
    "awaitingSource": true
   },
   "salp": {
-   "source": "none",
+   "source": "skirmish-unique",
    "where": [
+    "skirmish:mj 10-A-2",
     "list:mj@56"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:mj@56"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "myxozoan": {
    "source": "pack",
@@ -13964,14 +13846,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mb@3",
+    "list:mb@2",
     "list:mkf@33"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mb@3",
+     "list:mb@2",
      "list:mkf@33"
     ]
    }
@@ -14105,13 +13987,13 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mq@2"
+    "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mq@2"
+     "list:mq@3"
     ]
    }
   },
@@ -14134,17 +14016,8 @@
   },
   "mad-hatterpillar": {
    "source": "none",
-   "where": [
-    "list:mjr@52"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:mjr@52"
-    ]
-   },
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "where": [],
+   "flag": "unobtainable: on no map list"
   },
   "green-shield-bug": {
    "source": "pack",
@@ -14214,6 +14087,7 @@
     "pack:pack4",
     "pack:world1",
     "first-clear:mpc:66-4",
+    "list:m10@46",
     "list:mpc@28"
    ],
    "proposed": {
@@ -14221,6 +14095,7 @@
     "where": [
      "pack:pack4",
      "first-clear:mpc:66-4",
+     "list:m10@46",
      "list:mpc@28"
     ]
    }
@@ -14319,12 +14194,14 @@
    "where": [
     "pack:pack4",
     "pack:world1",
+    "first-clear:mbc:69-2",
     "list:mbc@31"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mbc:69-2",
      "list:mbc@31"
     ]
    }
@@ -14347,12 +14224,14 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:mfj:72-5",
     "list:mfj@37"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mfj:72-5",
      "list:mfj@37"
     ]
    }

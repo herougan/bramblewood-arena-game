@@ -50,6 +50,8 @@ J('canonical/map-pools.json')._changes.forEach(x => {
 // the two SKMAP1-CARDS moves (12-12) its notes don't spell out: Anvil Thrush back on mb (a free-text note: the owner's MAPEXEC1 pick); the Man o' War left m7 unplaced
 // (docs/design/skmap1/plan-11-20c.json: a CONTENT7 proposal awaiting the owner's placement; its note reads "m7 + -")
 MOVES.push(['add', 'anvil-thrush', 'mb'], ['drop', 'man-o-war', 'm7']);
+// 2026-12-24 (TESTDEBT5): + MAPRM2's (12-24, MAPRM2-9 / -10 / -11 / -14) and FIXB-DATA's (12-18, TESTDEBT4-B22) own note forms (tests/lib/maprm2.js moves)
+MOVES.push(...require('./lib/maprm2.js').moves(J('canonical/map-pools.json')._changes));
 const SETS = {}, SET_AT = {}; J('canonical/map-pools.json')._changes.forEach(x => { const f = x.match(/^\d{4}-\d\d-\d\d \(MAPS4060-DATA1\): (docs\/design\/\S+\.json):/); if (!f) return;
   const r = J(f[1]); Object.entries(r.mapPools || {}).forEach(([k, e]) => { SETS[k] = (e.cards || []).slice(); SET_AT[k] = x.slice(0, 10); Object.entries(e.submaps || {}).forEach(([sk, l]) => { if (Array.isArray(l)) { SETS[sk] = l.slice(); SET_AT[sk] = x.slice(0, 10); } }); }); });
 Object.entries(picks).forEach(([k, e]) => {

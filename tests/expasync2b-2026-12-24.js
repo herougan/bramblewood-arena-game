@@ -104,7 +104,13 @@ function walk(seed, day, pr, o){
     ok(n === EX.START.BASE && Object.keys(b).every(id=> defs[id].rarity === 'common' && b[id] <= s.deck[id]), s.id + ': a base of 9 Commons from its own list (' + JSON.stringify(b) + ')'); });
   const run = R.newRun('base', null, 1, V, 401), lead = run.pending.o[1];
   ok(R.choose(ctx, run, {pick: 1}, 2) && run.leader === lead && run.starter === R.LEADERS[lead], 'the leader taken, its starter with it');
-  eq(run.army, R.baseOf(ctx, R.LEADERS[lead]), 'the army is the starter\'s base'); ok(!Object.keys(run.army).includes(lead), 'the leader sits beside the 12');
+  eq(run.army, R.LEADER_BASE[lead] || R.baseOf(ctx, R.LEADERS[lead]), 'the army is the leader\'s base (EXPLEAD1: its own, else its starter\'s)'); ok(!Object.keys(run.army).includes(lead), 'the leader sits beside the 12');
+  eq([run.hp, run.maxHp], [EX.HP + (R.LEADER_HP[lead] || 0), EX.HP + (R.LEADER_HP[lead] || 0)], 'the run\'s Health is EX.HP plus the leader\'s (EXPLEAD1)');
+  // EXPLEAD1 (2026-12-24): a leader's own base is 9 Commons the Expedition offers (never a locked bundle card, never over a cap); its Health a whole number
+  const locked = new Set(require(path.join(ROOT, 'bramblewood-exprogress.js')).lockedCards(require(path.join(ROOT, 'bramblewood-exprogress.js')).newProgress()));
+  Object.keys(R.LEADER_BASE).forEach(id=>{ const b = R.LEADER_BASE[id], n = Object.values(b).reduce((a, x)=> a + x, 0);
+    ok(R.LEADERS[id] && n === EX.START.BASE && Object.keys(b).every(c=> defs[c] && defs[c].rarity === 'common' && R.offerable(defs[c]) && !locked.has(c) && b[c] >= 1 && b[c] <= G.capOf(defs[c])), id + ': its own base is 9 open Commons (' + JSON.stringify(b) + ')'); });
+  ok(Object.keys(R.LEADER_HP).every(id=> R.LEADERS[id] && Number.isInteger(R.LEADER_HP[id]) && Math.abs(R.LEADER_HP[id]) <= 20), 'leader Health offsets are whole numbers within 20');
   const o = run.pending.o; ok(run.pending.k === 'start' && o.length === EX.START.OFFER && new Set(o).size === o.length, 'six different starting cards offered');
   ok(o.every(id=> defs[id].rarity === 'common' && R.offerable(defs[id])), 'every starting offer is a Common (' + o + ')');
   const deck = R.starterArmy(run.starter); ok(o.filter(id=> deck[id]).length >= 1, 'some offers are the starter\'s own copies');
@@ -238,6 +244,7 @@ function walk(seed, day, pr, o){
   ok(!R.choose(ctx, run, {merge: Object.keys(run.army).sort().find(id=> run.army[id] === 1)}), 'no merge of a single copy');
   const rest = clone(run); rest.pending = {k: 'camp', o: R.actOffers(ctx, rest, 'camp')}; ok(R.choose(ctx, rest, {pick: 'rest'}) && rest.rest === EX.RD.REST && R.fightMods(rest).hp === EX.RD.REST + rest.hp - EX.HP, 'a Campfire Rest: the next fight\'s bramble +10 Health');
   ok(rest.hearts === run.hearts, 'Rest returns no heart'); settle(rest, true, FACT()); ok(rest.rest === 0, 'the Rest lasts one fight');
+  run.hp = run.maxHp = EX.HP; // EXPLEAD1: the leader's own Health (LEADER_HP) aside
   ok(R.fightMods(run).hp === 0, 'a fresh run adds no bramble Health'); run.maxHp += 6; run.hp += 6; ok(R.fightMods(run).hp === 6, 'Health gains add to the fight bramble (EXA-18)');
   run.hp -= 10; ok(R.fightMods(run).hp === -1 && run.round === 1, 'costs lower it until healed, never under 14 at the start (round 1: 15 - 1)');
   const drained = startRun('drain', 409); drained.hp -= 2 * EX.ACT.drain; for(let r = 1; r < 3; r++){ settle(drained, true, FACT()); toFight(drained); }

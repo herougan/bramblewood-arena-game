@@ -33,9 +33,16 @@ const t2Has = (map, id)=> (T2[map] || []).includes(id), t2Any = id=> Object.valu
 // tests/list1's, a skill a SKILLVAR1-1 a line (owner 12-01) brings is the owner's call, and a card MAPORDER1-D / BIOAUDIT1 placed is placed
 const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((by[id] || {}).creatorNote || ''), laterPlaced = id=> !!(by[id] && by[id].source && !by[id].awaitingSource && (/2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(by[id].creatorNote || '') || /2026-12-1[23] \((SKMAP1-CARDS, owner 12-12 01:56|SKMAP2-CARDS, owner table 12-13)\): [^.]*placed (on the \w+ list|from no list)/.test(by[id].creatorNote || '') /* 2026-12-18 (TESTDEBT4): or placed by the owner's skill map (SKMAP1-CARDS / SKMAP2-CARDS) */));
+const MSK = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-skills.json'), 'utf8')).maps;
 const n221Probs = ((chk.stdout || '') + (chk.stderr || '')).trim().split('\n').map(l=> l.trim()).filter(l=> l && !/FAILED:?$|^ok\b/.test(l)).filter(l=>{
   { const q = /^(m\w+): pool \d+$/.exec(l); if(q && CM1IDS.has(q[1])) return false; }
   { const q = /^Map \d+: (\S+) brings \w+, not taught/.exec(l); if(q && sv1(q[1])) return false; }
+  // 2026-12-24 (TESTDEBT5): since MAPS3 / MAPSK3 the owner's table (canonical/map-skills.json, featured) premieres skills on Maps 21-40 too (Slow on Map 23, MAPSK3-4);
+  // MAPS3's letter ids (mfs, msr, mbc ...) are main maps like m21; a card on a map the order moved past 40 is outside the tool's 21-40 scope
+  { const q = /^Map (\d+): \S+ brings (\w+), not taught/.exec(l); if(q && Object.values(MSK).some(r=> r.number != null && r.number <= +q[1] && (r.featured || []).some(f=> f.replace(/\s*\(.*\)\s*$/, '').trim().toLowerCase() === q[2].toLowerCase()))) return false; }
+  { const q = /^(m\w+): pool (\d+)$/.exec(l); if(q && +q[2] >= 12 && +q[2] <= 18) return false; }
+  { const q = /^apply \S+: Map (\d+) is outside 21-40$/.exec(l); if(q && +q[1] > 40) return false; }
+  { const q = /^\S+: source pack tier \d+ map (m\w+) /.exec(l); const no = q && Object.values(MSK).find(r=> r === MSK[q[1]]); if(q && no && no.number > 40) return false; } // FIXB-DATA (12-18) re-derived the tier from the game's pack schedule; the tool's 21-40 table does not reach Map 41+
   let m = /^(m\d+): pool (\d+)$/.exec(l); if(m && +m[2] >= 12 && +m[2] <= 16) return false;
   if(m && +m[2] >= 12 && +m[2] <= 18) return false;
   if(m && /^m2[1-4]$/.test(m[1]) && +m[2] >= 19 && +m[2] <= 23) return false; // 2026-11-06 TESTFIX2: THEME6-1 (own 7 + carried 14 on Maps 21-24) // 2026-11-04 (TESTFIX1): THEME3 / THEME4's owner-approved lists (THEME1-1, applied by APPLY1 / CONTENT4) set the sizes now: m22 holds 17

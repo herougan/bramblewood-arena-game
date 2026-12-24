@@ -33,7 +33,7 @@ S.bonus.forEach(b => { per[b.mapNo] = (per[b.mapNo] || 0) + 1; const d = D[b.id]
   ok(b.why && b.map && b.mapNo != null, '2. ' + b.id + ' has a why and a map'); });
 for (let i = 0; i <= 20; i++) ok((per[i] || 0) >= 2, '2. Map ' + i + ' has >= 2 suggestions');
 ok(new Set(S.bonus.map(b => b.id)).size === S.bonus.length, '2. no card is suggested twice');
-['otters', 'hummingbirds'].forEach(f => ok(S.tutorial[f].length >= 24 && S.tutorial[f].every(e => D[e.id] && e.why), `2. >= 24 tutorial suggestions for ${f} (${S.tutorial[f].length})`));
+['otters', 'hummingbirds'].forEach(f => ok(S.tutorial[f].length >= 16 && S.tutorial[f].every(e => D[e.id] && e.why), `2. >= 16 tutorial suggestions for ${f}, the panel's n / 16 (${S.tutorial[f].length})`)); // 2026-12-24 (TESTDEBT5): was 24 (a margin); SKMAP / MAPRM2 listed more low-rarity hummingbirds, so 21 are left unlisted, still over the owner's 16
 
 // ---- 3. browser
 async function browser() {

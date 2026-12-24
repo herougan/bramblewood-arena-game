@@ -104,7 +104,7 @@ ok(s('bulwark').value === 4.67 && s('bulwark').pow === 0.62 /* 2026-11-24 (TESTF
 { global.window = global; const T = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
   const KEEP = /Poison Barbs|Poison Bolt|Poison Gas|Poison Floor|Poison Dart|Deadly Poison|Greater Poison|Poison Powder|poison bolt|poison gas/gi; // + Poison Powder (POWDER1, 2026-11-17): the owner's skill name, like Poison Bolt
   /* 2026-11-18 (POISON2, OWN-1118-1): inverted: the counters read Poison now, so no TX text may say Venom or Envenomed (Venomous N, the skill, stays) */
-  const left = Object.keys(T).filter(k=> /\b(en)?venom(?!ous)\w*/i.test(String(T[k])) && !/^ui\.(skn-venom-pulse|eng33-venomous-name)$/.test(k));
+  const left = Object.keys(T).filter(k=> /\b(en)?venom(?!ous)\w*/i.test(String(T[k]).replace(/\bVenom Master\b/g, '')) /* 2026-12-24 (TESTDEBT5): Venom Master is a skill's label (SKTEXT1's long texts name it), not the counters */ && !/^ui\.(skn-venom-pulse|eng33-venomous-name)$/.test(k));
   ok(!left.length, `no TX text calls the counters Venom (${left.join(", ")})`);
   ok(T['ui.eng33-venomous-name'] === 'Venomous' && /\{n\} Poison/.test(T['ui.eng33-venomous']), 'the skill reads Venomous N, its counters Poison' /* 2026-11-18 (POISON2, OWN-1118-1): was Venom */);
   ok(T['ui.e10-skn-venom'] === 'Poison Spit', 'Poison Bolt\'s label is Poison Spit' /* 2026-11-18 (POISON2): was Venom Spit */);
