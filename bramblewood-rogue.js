@@ -458,10 +458,9 @@ const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riv
 // the bird-kin Elder (Esprit) keeps one bird; the vanilla Wandering two get cheap Commons from farther roads; Yeti takes the Riverbank's; Wolfsbane the bog's smallest.
 const LEADER_BASE = {
   'gold-throat-elder': {'kittiwake-flock': 1, 'limpet-clinger': 2, 'conch-crawler': 2, 'raft-spider': 2, 'water-vole': 2},
-  'yeti-chieftain': {'water-vole': 2, 'muskrat-reedgatherer': 2, 'beaver-builder': 1, 'limpet-clinger': 1, 'conch-crawler': 1, 'raft-spider': 1, 'lodge-engineer': 1},
   'wolfsbane-alpha': {'springtail-hopper': 2, 'cricket-drummer': 2, 'red-backed-salamander': 2, 'bramble-sprout': 2, 'mole-cricket-megaphone': 1},
   'wandering-traveller': {'cave-pseudoscorpion': 2, 'feral-tomcat': 2, 'gale-swift': 2, 'kittiwake-flock': 2, 'krill-swarm': 1},
-  'wandering-mage': {'kittiwake-flock': 2, 'cormorant': 2, 'gannet-nestweaver': 1, 'skylark': 1, 'shell-drop-gull': 1, 'gale-swift': 1, 'cave-pseudoscorpion': 1}};
+  'wandering-mage': {'kittiwake-flock': 2, 'shell-drop-gull': 2, 'cormorant': 2, 'gannet-nestweaver': 1, 'skylark': 1, 'eagle-sharpshooter': 1}};
 // EXPLEAD1 (EXA-36): a leader's extra bramble Health in every fight (its run starts at EX.HP + this: fightMods; never under 14), where no base evened it out:
 // Wolfsbane stayed ahead on any base (59-67% of duels), the Traveller behind (17-50%).
 const LEADER_HP = {'wandering-traveller': 6, 'wolfsbane-alpha': -10};
