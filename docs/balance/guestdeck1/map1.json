@@ -1,0 +1,172 @@
+{
+ "map": 1,
+ "mapId": "mf",
+ "name": "Thistlewood",
+ "collection": {
+  "otter-kit": 1,
+  "fleetfootd": 1,
+  "river-carp": 1,
+  "pond-trout": 1,
+  "meadow-frog": 1,
+  "crossed-eyes": 1,
+  "duck-paddler": 1,
+  "burrow-rabbit": 1,
+  "farm-dog": 2,
+  "chipmunk-forager": 1,
+  "harvest-mouse": 1,
+  "sheep": 1,
+  "honey-bee": 2,
+  "silver-minnow": 1,
+  "rivergate-recruit": 4,
+  "shell-cracker": 6,
+  "otter-ferryman": 3,
+  "bee-knight": 1,
+  "elder-willow": 1,
+  "house-cat": 1,
+  "thorn-shrike": 1,
+  "hedgerow-shrew": 3,
+  "great-crested-grebe": 3
+ },
+ "copies": 39,
+ "distinct": 23,
+ "deck": {
+  "fleetfootd": 1,
+  "rivergate-recruit": 4,
+  "otter-ferryman": 3,
+  "hedgerow-shrew": 3,
+  "burrow-rabbit": 1,
+  "duck-paddler": 1,
+  "river-carp": 1,
+  "great-crested-grebe": 3,
+  "crossed-eyes": 1,
+  "farm-dog": 2
+ },
+ "searchScore": 35,
+ "searchGames": 12,
+ "iters": 40,
+ "trail": [
+  {
+   "it": 0,
+   "score": 23
+  },
+  {
+   "it": 1,
+   "score": 29,
+   "out": "great-crested-grebe",
+   "inn": "crossed-eyes"
+  },
+  {
+   "it": 2,
+   "score": 34,
+   "out": "farm-dog",
+   "inn": "great-crested-grebe"
+  },
+  {
+   "it": 39,
+   "score": 35,
+   "out": "elder-willow",
+   "inn": "farm-dog"
+  }
+ ],
+ "measureGames": 100,
+ "seed0": 9100,
+ "rows": [
+  {
+   "key": "1-1",
+   "name": "Hedgerow Scouts",
+   "kind": "skirmish",
+   "best": 98,
+   "ref": 100,
+   "refStage": "road 1",
+   "guest": 94,
+   "target": {
+    "curve": true,
+    "t": 0.9,
+    "lo": 0.8200000000000001,
+    "hi": 0.98,
+    "role": "skirmish",
+    "pos": 1,
+    "of": 4
+   }
+  },
+  {
+   "key": "1-2",
+   "name": "Cricket Chorus",
+   "kind": "skirmish",
+   "best": 79,
+   "ref": 95,
+   "refStage": "road 1",
+   "guest": 60,
+   "target": {
+    "curve": true,
+    "t": 0.8,
+    "lo": 0.7200000000000001,
+    "hi": 0.88,
+    "role": "skirmish",
+    "pos": 2,
+    "of": 4
+   }
+  },
+  {
+   "key": "1-3",
+   "name": "Burrow Line",
+   "kind": "skirmish",
+   "best": 47,
+   "ref": 81,
+   "refStage": "road 1",
+   "guest": 10,
+   "target": {
+    "curve": true,
+    "t": 0.85,
+    "lo": 0.77,
+    "hi": 0.9299999999999999,
+    "role": "skirmish",
+    "pos": 3,
+    "of": 4
+   }
+  },
+  {
+   "key": "1-4",
+   "name": "Sapper Hedge",
+   "kind": "skirmish",
+   "best": 36,
+   "ref": 84,
+   "refStage": "road 1",
+   "guest": 12,
+   "target": {
+    "curve": true,
+    "t": 0.8,
+    "lo": 0.7200000000000001,
+    "hi": 0.88,
+    "role": "skirmish",
+    "pos": 4,
+    "of": 4
+   }
+  },
+  {
+   "key": "1-5",
+   "name": "The Thistle Baron",
+   "kind": "elite",
+   "best": 9,
+   "ref": 38,
+   "refStage": "road 1",
+   "guest": 3,
+   "target": {
+    "curve": true,
+    "t": 0.4,
+    "lo": 0.3,
+    "hi": 0.49,
+    "role": "boss"
+   }
+  }
+ ],
+ "searchS": 309.038,
+ "totalS": 405.915,
+ "refDeck": {
+  "crimson-wing-recruit": 4,
+  "tunnel-ant": 4,
+  "bee-drone": 4,
+  "fleetfootd": 4,
+  "burrow-rabbit": 4
+ }
+}

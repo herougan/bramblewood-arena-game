@@ -1,0 +1,208 @@
+{
+ "map": 2,
+ "mapId": "mb",
+ "name": "Pebble Beach",
+ "collection": {
+  "otter-kit": 1,
+  "fleetfootd": 1,
+  "river-carp": 1,
+  "pond-trout": 1,
+  "meadow-frog": 1,
+  "crossed-eyes": 1,
+  "duck-paddler": 1,
+  "burrow-rabbit": 1,
+  "farm-dog": 2,
+  "chipmunk-forager": 1,
+  "harvest-mouse": 1,
+  "sheep": 1,
+  "honey-bee": 2,
+  "silver-minnow": 1,
+  "rivergate-recruit": 5,
+  "shell-cracker": 6,
+  "otter-ferryman": 3,
+  "bee-knight": 1,
+  "elder-willow": 1,
+  "house-cat": 1,
+  "thorn-shrike": 1,
+  "hedgerow-shrew": 3,
+  "great-crested-grebe": 3,
+  "otter-shieldback": 4,
+  "cricket-drummer": 1,
+  "slow-worm": 1,
+  "compost-grub": 1,
+  "bramble-sprout": 1,
+  "jackrabbit-sprinter": 1,
+  "hazel-coppice": 1,
+  "opossum-faker": 1,
+  "soldier-ant": 1,
+  "mole-cricket-megaphone": 1,
+  "spitfire-sawfly-grubs": 1,
+  "stable-colt": 1,
+  "truffle-piglet": 2,
+  "diving-bell-spider": 1,
+  "glintsnatch-magpie": 1
+ },
+ "copies": 59,
+ "distinct": 38,
+ "deck": {
+  "fleetfootd": 1,
+  "glintsnatch-magpie": 1,
+  "rivergate-recruit": 5,
+  "soldier-ant": 1,
+  "stable-colt": 1,
+  "hedgerow-shrew": 3,
+  "mole-cricket-megaphone": 1,
+  "slow-worm": 1,
+  "opossum-faker": 1,
+  "farm-dog": 2,
+  "cricket-drummer": 1,
+  "otter-ferryman": 1,
+  "truffle-piglet": 1
+ },
+ "searchScore": 21,
+ "searchGames": 12,
+ "iters": 40,
+ "trail": [
+  {
+   "it": 0,
+   "score": 14,
+   "starts": [
+    {
+     "name": "card-pass fill",
+     "score": 14
+    },
+    {
+     "name": "stat fill",
+     "score": 11
+    },
+    {
+     "name": "guest deck",
+     "score": 9
+    },
+    {
+     "name": "map1 best",
+     "score": 13
+    }
+   ]
+  },
+  {
+   "it": 5,
+   "score": 19,
+   "out": "otter-ferryman",
+   "inn": "cricket-drummer"
+  },
+  {
+   "it": 30,
+   "score": 20,
+   "out": "otter-ferryman",
+   "inn": "hazel-coppice"
+  },
+  {
+   "it": 34,
+   "score": 21,
+   "out": "hazel-coppice",
+   "inn": "truffle-piglet"
+  }
+ ],
+ "measureGames": 100,
+ "seed0": 9100,
+ "rows": [
+  {
+   "key": "2-1",
+   "name": "Rock Pool Raiders",
+   "kind": "skirmish",
+   "best": 26,
+   "ref": 90,
+   "refStage": "road 2",
+   "guest": 39,
+   "target": {
+    "curve": true,
+    "t": 0.9,
+    "lo": 0.8200000000000001,
+    "hi": 0.98,
+    "role": "skirmish",
+    "pos": 1,
+    "of": 4
+   }
+  },
+  {
+   "key": "2-2",
+   "name": "Gull Gang",
+   "kind": "skirmish",
+   "best": 45,
+   "ref": 79,
+   "refStage": "road 2",
+   "guest": 9,
+   "target": {
+    "curve": true,
+    "t": 0.8,
+    "lo": 0.7200000000000001,
+    "hi": 0.88,
+    "role": "skirmish",
+    "pos": 2,
+    "of": 4
+   }
+  },
+  {
+   "key": "2-3",
+   "name": "Hermit Row",
+   "kind": "skirmish",
+   "best": 10,
+   "ref": 73,
+   "refStage": "road 2",
+   "guest": 3,
+   "target": {
+    "curve": true,
+    "t": 0.7,
+    "lo": 0.62,
+    "hi": 0.7799999999999999,
+    "role": "skirmish",
+    "pos": 3,
+    "of": 4
+   }
+  },
+  {
+   "key": "2-4",
+   "name": "Pelican Point",
+   "kind": "skirmish",
+   "best": 22,
+   "ref": 58,
+   "refStage": "road 2",
+   "guest": 4,
+   "target": {
+    "curve": true,
+    "t": 0.6,
+    "lo": 0.52,
+    "hi": 0.6799999999999999,
+    "role": "skirmish",
+    "pos": 4,
+    "of": 4
+   }
+  },
+  {
+   "key": "2-5",
+   "name": "The Old Shell",
+   "kind": "elite",
+   "best": 6,
+   "ref": 45,
+   "refStage": "road 2",
+   "guest": 0,
+   "target": {
+    "curve": true,
+    "t": 0.4,
+    "lo": 0.3,
+    "hi": 0.49,
+    "role": "boss"
+   }
+  }
+ ],
+ "searchS": 837.353,
+ "totalS": 1012.062,
+ "refDeck": {
+  "crimson-wing-recruit": 4,
+  "tunnel-ant": 4,
+  "bee-drone": 4,
+  "fleetfootd": 4,
+  "pond-trout": 4
+ }
+}

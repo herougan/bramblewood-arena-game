@@ -1,0 +1,271 @@
+{
+ "map": 5,
+ "mapId": "mc",
+ "name": "Gannet Cliffs",
+ "collection": {
+  "otter-kit": 1,
+  "fleetfootd": 1,
+  "river-carp": 1,
+  "pond-trout": 1,
+  "meadow-frog": 1,
+  "crossed-eyes": 1,
+  "duck-paddler": 1,
+  "burrow-rabbit": 1,
+  "farm-dog": 2,
+  "chipmunk-forager": 1,
+  "harvest-mouse": 1,
+  "sheep": 1,
+  "honey-bee": 2,
+  "silver-minnow": 1,
+  "rivergate-recruit": 5,
+  "shell-cracker": 6,
+  "otter-ferryman": 6,
+  "bee-knight": 1,
+  "elder-willow": 1,
+  "house-cat": 1,
+  "thorn-shrike": 1,
+  "hedgerow-shrew": 3,
+  "great-crested-grebe": 3,
+  "otter-shieldback": 4,
+  "cricket-drummer": 1,
+  "slow-worm": 1,
+  "compost-grub": 2,
+  "bramble-sprout": 1,
+  "jackrabbit-sprinter": 1,
+  "hazel-coppice": 1,
+  "opossum-faker": 1,
+  "soldier-ant": 1,
+  "mole-cricket-megaphone": 1,
+  "spitfire-sawfly-grubs": 1,
+  "stable-colt": 2,
+  "truffle-piglet": 2,
+  "diving-bell-spider": 2,
+  "sea-turtle-elder": 1,
+  "water-vole": 1,
+  "anvil-thrush": 1,
+  "glintsnatch-magpie": 2,
+  "otter-angler": 4,
+  "fiddler-crab-swarm": 1,
+  "oystercatcher": 1,
+  "open-ocean-hermit-crab": 1,
+  "conch-herald": 1,
+  "driftwood-crab": 1,
+  "salvager-hermit-crab": 1,
+  "conch-crawler": 1,
+  "purple-sea-urchin": 1,
+  "limpet-clinger": 1,
+  "collector-urchin": 2,
+  "puddle-skimmer": 1,
+  "rodent-king": 1,
+  "red-backed-salamander": 1,
+  "springtail-hopper": 1,
+  "lucky-hopper": 1,
+  "old-shell": 1,
+  "buck-brawler": 1,
+  "land-tiller": 1,
+  "chipmunk-cavalry": 1,
+  "jay-pilferer": 1,
+  "terrier-pup": 1,
+  "courier-pigeon": 2,
+  "skylark": 1,
+  "otter-netmender": 4,
+  "lotus-frog": 1,
+  "lodge-engineer": 1,
+  "muskrat-reedgatherer": 1,
+  "raft-spider": 1,
+  "beaver-builder": 1,
+  "river-dolphin": 1,
+  "riverworks-bastion": 1,
+  "nectar-vintner": 1
+ },
+ "copies": 110,
+ "distinct": 74,
+ "deck": {
+  "fleetfootd": 1,
+  "rivergate-recruit": 4,
+  "otter-ferryman": 3,
+  "hedgerow-shrew": 3,
+  "burrow-rabbit": 1,
+  "duck-paddler": 1,
+  "river-carp": 1,
+  "great-crested-grebe": 3,
+  "farm-dog": 2,
+  "driftwood-crab": 1
+ },
+ "searchScore": 32,
+ "searchGames": 10,
+ "iters": 24,
+ "trail": [
+  {
+   "it": 0,
+   "score": 27,
+   "starts": [
+    {
+     "name": "card-pass fill",
+     "score": 22
+    },
+    {
+     "name": "stat fill",
+     "score": 11
+    },
+    {
+     "name": "guest deck",
+     "score": 16
+    },
+    {
+     "name": "map1 best",
+     "score": 27
+    }
+   ]
+  },
+  {
+   "it": 8,
+   "score": 29,
+   "out": "crossed-eyes",
+   "inn": "salvager-hermit-crab"
+  },
+  {
+   "it": 18,
+   "score": 32,
+   "out": "salvager-hermit-crab",
+   "inn": "driftwood-crab"
+  }
+ ],
+ "measureGames": 60,
+ "seed0": 9100,
+ "rows": [
+  {
+   "key": "3-1",
+   "name": "Goat Ledge",
+   "kind": "skirmish",
+   "best": 71.7,
+   "ref": 95,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.9,
+    "lo": 0.8200000000000001,
+    "hi": 0.98,
+    "role": "skirmish",
+    "pos": 1,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-2",
+   "name": "Hawk Watch",
+   "kind": "skirmish",
+   "best": 71.7,
+   "ref": 88.3,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.84,
+    "lo": 0.76,
+    "hi": 0.9199999999999999,
+    "role": "skirmish",
+    "pos": 2,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-3",
+   "name": "Rockfall",
+   "kind": "skirmish",
+   "best": 33.3,
+   "ref": 78.3,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.78,
+    "lo": 0.7000000000000001,
+    "hi": 0.86,
+    "role": "skirmish",
+    "pos": 3,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-4",
+   "name": "Condor Thermals",
+   "kind": "skirmish",
+   "best": 28.3,
+   "ref": 75,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.72,
+    "lo": 0.64,
+    "hi": 0.7999999999999999,
+    "role": "skirmish",
+    "pos": 4,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-5",
+   "name": "Eagle Stoop",
+   "kind": "elite",
+   "best": 13.3,
+   "ref": 60,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.66,
+    "lo": 0.5800000000000001,
+    "hi": 0.74,
+    "role": "elite",
+    "pos": 5,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-6",
+   "name": "Avalanche Pass",
+   "kind": "elite",
+   "best": 10,
+   "ref": 65,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.6,
+    "lo": 0.52,
+    "hi": 0.6799999999999999,
+    "role": "elite",
+    "pos": 6,
+    "of": 6
+   }
+  },
+  {
+   "key": "3-7",
+   "name": "The Gannet Queen",
+   "kind": "boss",
+   "best": 1.7,
+   "ref": 35,
+   "refStage": "road 5",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.4,
+    "lo": 0.3,
+    "hi": 0.49,
+    "role": "boss"
+   }
+  }
+ ],
+ "searchS": 348.542,
+ "totalS": 400.527,
+ "refDeck": {
+  "tunnel-ant": 4,
+  "bee-drone": 4,
+  "driftwood-crab": 4,
+  "lodge-engineer": 4,
+  "salvager-hermit-crab": 4
+ }
+}

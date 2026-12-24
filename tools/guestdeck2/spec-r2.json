@@ -1,0 +1,2 @@
+{"gens": [["--base", "docs/balance/guestdeck2/ref-7300.jsonl", "--maps", "0-24", "--margin", "2", "--picks", "docs/balance/guestdeck2/picks-r1.json", "--compose", "docs/balance/guestdeck2/trials-r1-7300.jsonl", "--top", "10", "--tag", "c2"],
+          ["--base", "docs/balance/guestdeck2/ref-7300.jsonl", "--maps", "0-24", "--margin", "2", "--picks", "docs/balance/guestdeck2/picks-r1.json", "--model", "docs/balance/guestdeck2/trials-r1-7300.jsonl", "--depth", "4", "--beam", "5", "--tag", "m2"]]}

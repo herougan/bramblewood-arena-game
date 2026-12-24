@@ -65,8 +65,8 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
   { const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && fightsOf(m).length);
     let lastDeck = -1, lastLv = 0, mono = true;
     mains.forEach(m=>{ const r = G.referenceDeckFor(m.id, fightsOf(m)[0]); if(r.deckMap < lastDeck || r.level < lastLv) mono = false; lastDeck = r.deckMap; lastLv = r.level;
-      const size = Object.values(r.deck).reduce((a, b)=> a + b, 0); // a road deck is a full 20; Map 0's Otter starter is the 18 a new player starts with
-      ok(r.stage === 'starter' ? size === 18 : size === 20, `${m.id}: the reference deck has ${size} cards`); });
+      const size = Object.values(r.deck).reduce((a, b)=> a + b, 0); // a road deck is a full 20; 2026-12-24 (GUESTDECK2): so is Map 0's, the Map 0 collection (the 14-card starting deck + the tutorial's 6 faction cards; was the old 18-card Otter starter)
+      ok(size === 20, `${m.id}: the reference deck has ${size} cards`); });
     ok(mono, 'the reference deck and card level never step back along the main maps');
     const r0 = G.referenceDeckFor('m1', fightsOf(G.CONQUEST_MAPS.find(m=> m.id === 'm1'))[0]), last = mains[mains.length - 1], rL = G.referenceDeckFor(last.id, fightsOf(last)[0]);
     ok(r0.stage === 'starter' && r0.level === 0, 'Map 0 plays the starter deck at its own level (2026-10-19, LV: the Forge opens on Map 11, so Lv 0)');

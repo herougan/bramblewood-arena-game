@@ -1,0 +1,142 @@
+{
+ "map": 0,
+ "mapId": "m1",
+ "name": "Bramblewood Outskirts",
+ "collection": {
+  "otter-kit": 1,
+  "fleetfootd": 1,
+  "river-carp": 1,
+  "pond-trout": 1,
+  "meadow-frog": 1,
+  "crossed-eyes": 1,
+  "duck-paddler": 1,
+  "burrow-rabbit": 1,
+  "farm-dog": 1,
+  "chipmunk-forager": 1,
+  "harvest-mouse": 1,
+  "sheep": 1,
+  "honey-bee": 1,
+  "silver-minnow": 1,
+  "rivergate-recruit": 2,
+  "shell-cracker": 3,
+  "otter-ferryman": 1
+ },
+ "copies": 20,
+ "distinct": 17,
+ "deck": {
+  "fleetfootd": 1,
+  "rivergate-recruit": 2,
+  "otter-ferryman": 1,
+  "farm-dog": 1,
+  "burrow-rabbit": 1,
+  "duck-paddler": 1,
+  "river-carp": 1,
+  "shell-cracker": 3,
+  "meadow-frog": 1,
+  "chipmunk-forager": 1,
+  "crossed-eyes": 1,
+  "harvest-mouse": 1,
+  "otter-kit": 1,
+  "pond-trout": 1,
+  "silver-minnow": 1,
+  "honey-bee": 1,
+  "sheep": 1
+ },
+ "searchScore": 33,
+ "searchGames": 12,
+ "iters": 40,
+ "trail": [
+  {
+   "it": 0,
+   "score": 33
+  }
+ ],
+ "measureGames": 100,
+ "seed0": 9100,
+ "rows": [
+  {
+   "key": "0-1",
+   "name": "Pond Patrol",
+   "kind": "skirmish",
+   "best": 100,
+   "ref": 93,
+   "refStage": "starter 0",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.9,
+    "lo": 0.8200000000000001,
+    "hi": 0.98,
+    "role": "skirmish",
+    "pos": 1,
+    "of": 3
+   }
+  },
+  {
+   "key": "0-2",
+   "name": "Thicket Swarm",
+   "kind": "skirmish",
+   "best": 82,
+   "ref": 63,
+   "refStage": "starter 0",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.75,
+    "lo": 0.67,
+    "hi": 0.83,
+    "role": "skirmish",
+    "pos": 2,
+    "of": 3
+   }
+  },
+  {
+   "key": "0-3",
+   "name": "Farm Raid",
+   "kind": "skirmish",
+   "best": 65,
+   "ref": 56,
+   "refStage": "starter 0",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.6,
+    "lo": 0.52,
+    "hi": 0.6799999999999999,
+    "role": "skirmish",
+    "pos": 3,
+    "of": 3
+   }
+  },
+  {
+   "key": "0-4",
+   "name": "Shrike's Vanguard",
+   "kind": "skirmish",
+   "best": 22,
+   "ref": 31,
+   "refStage": "starter 0",
+   "guest": null,
+   "target": {
+    "curve": true,
+    "t": 0.45,
+    "lo": 0.3,
+    "hi": 0.49,
+    "role": "boss"
+   }
+  }
+ ],
+ "searchS": 4.744,
+ "totalS": 91.536,
+ "refDeck": {
+  "duck-paddler": 2,
+  "pond-trout": 2,
+  "meadow-frog": 1,
+  "otter-kit": 1,
+  "otter-centurion": 1,
+  "fleetfootd": 1,
+  "honey-bee": 3,
+  "silver-minnow": 3,
+  "sparrow-chick": 3,
+  "rabbit-kit": 1
+ }
+}
