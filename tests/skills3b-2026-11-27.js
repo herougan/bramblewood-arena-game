@@ -170,7 +170,8 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   ok(/\{key:'dogfighter', category:'passive'/.test(app) && /\{key:'attunement', category:'passive', label:TX\('ui\.skn-attunement'\), kind:'selectNumber'/.test(app) && /p\.key==='attunement' \? s3bAttuneHead/.test(app), '4. the app: entries (Attunement picks its element), the "Fire Attunement 1" line');
   // 2026-12-01 (MAPORDER1-D): NEWCARDS3-1 a (owner 12-01 07:48) gave the Great Skua Dogfighter 1; no other carrier, no Attunement carrier
   // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25; SKCAP2-1 a, 3 skills) trimmed the Owl Fletcher's Dogfighter; a carrier leaves the list only by such a trim
-  const trimmedDf = id=> /2026-12-03 \(SHAPE1 reshape[^.]*trimmed[^.;]*\bdogfighter\b/.test((J('canonical/cards.json').find(c=> c.id === id) || {}).creatorNote || '');
+  // 2026-12-24 (MAPSK3-3, owner 12-24 11:51: Dogfighter to Map 38): Hawk Arrowkeeper and Archerfish left it through a dated MAPSK3 line ("Dogfighter premieres on Map 38 now"; the Great Skua moved there with it)
+  const trimmedDf = id=> /2026-12-03 \(SHAPE1 reshape[^.]*trimmed[^.;]*\bdogfighter\b|2026-12-24 \(MAPSK3\): Dogfighter premieres on Map 38 now/.test((J('canonical/cards.json').find(c=> c.id === id) || {}).creatorNote || '');
   ok(J('canonical/cards.json').filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o.dogfighter || o.attunement)).map(c=> c.id).join() === ['owl-fletcher', 'hawk-arrowkeeper', 'archerfish', 'alpine-swift', 'great-skua'].filter(id=> !trimmedDf(id)).join(), '4. the Dogfighter carriers: the Great Skua (NEWCARDS3) and four SKILLVAR1-1 a lines (2026-12-01, MAPORDER1-E); no Attunement card yet'); }
 
 // ================= 5. Warning Colours N (NEWCARDS2, owner 11-27 10:03) =================

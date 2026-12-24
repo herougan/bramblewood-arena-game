@@ -890,42 +890,6 @@
   }
  },
  "2": {
-  "mapId": "mq",
-  "name": "Clovermead",
-  "pool": [
-   "thunderstorm",
-   "cloudy",
-   "rain"
-  ],
-  "fights": {
-   "1-A-1": [
-    "cloudy"
-   ],
-   "1-A-2": [
-    "thunderstorm"
-   ],
-   "1-A-3": [
-    "cloudy"
-   ],
-   "1-A-4": [
-    "thunderstorm",
-    "rain"
-   ]
-  },
-  "boss": {
-   "node": "1-A-5",
-   "picks": [
-    "thunderstorm",
-    "cloudy"
-   ],
-   "tuned": {
-    "thunderstorm": {
-     "count": 2
-    }
-   }
-  }
- },
- "3": {
   "mapId": "mb",
   "name": "Pebble Beach",
   "pool": [
@@ -959,6 +923,42 @@
    "tuned": {
     "tide": {
      "highTide": true
+    }
+   }
+  }
+ },
+ "3": {
+  "mapId": "mq",
+  "name": "Clovermead",
+  "pool": [
+   "thunderstorm",
+   "cloudy",
+   "rain"
+  ],
+  "fights": {
+   "1-A-1": [
+    "cloudy"
+   ],
+   "1-A-2": [
+    "thunderstorm"
+   ],
+   "1-A-3": [
+    "cloudy"
+   ],
+   "1-A-4": [
+    "thunderstorm",
+    "rain"
+   ]
+  },
+  "boss": {
+   "node": "1-A-5",
+   "picks": [
+    "thunderstorm",
+    "cloudy"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "count": 2
     }
    }
   }

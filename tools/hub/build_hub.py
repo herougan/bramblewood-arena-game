@@ -8,6 +8,7 @@ then one page for art related and one for vfx related"): six tabs, no More menu.
                and an Edit mode (HUB5Xb: Attack, Health, Wait, skill numbers per level, a creatorNote note -> db cardEdits)
                view 2: Skills and costs (every skill, its text, cost, range, carriers, first map; triggers and actions; HUB5Xb: the cost editor with the
                measured column and Apply -> skillCosts, and the budget constants -> budgetEdits)
+  ✨ Premier skills  its own tab (2026-12-24, HUBPREM1): one row per map, premier and ride-along skills, a colour and lettering per element; Biomes is a page under Docs
   🗺️ Biomes    Maps 0-40 and side maps: zone, light, day and night, fields, first-time skills, signature animals, road balance per map, card wants
                view 2 (HUB5Xb): Special monsters (raid, boss and Tower monsters' Attack and Health -> monsterEdits)
   🎨 Art       Art queue (flags, redo list, prompts, open art work, map art, cards without art) · Battlefields (picks in the db, unchanged) · Visual Library
@@ -297,15 +298,16 @@ actions_html = (
   '<div class="act" data-nofold><div class="dec-head"><h2>🎯 Actions</h2>'
   f'<p>Hub built {_built} · action items changed {E(_ai_date)} · <a href="https://bramblewood-arena.vercel.app" target="_blank" rel="noopener">🎮 Play the live game ↗</a></p>'
   '<p class="act-road"><small>Roadmap:</small> Prototype → <b>Balance (now)</b> → Content and polish → Closed playtest → Open beta → Launch</p></div>'
-  f'<p class="act-bal" id="act-bal">⚖️ {E(BAL_LINE)} <a href="#biomes" data-tab="biomes">Per map in 🗺️ Biomes →</a></p>'
+  f'<p class="act-bal" id="act-bal">⚖️ {E(BAL_LINE)} <a href="#biomes" data-tab="biomes">Per map in 📖 Docs → 🗺️ Biomes</a></p>'
   f'<section class="act-s" id="act-all" data-kinds="{E(json.dumps(_ar_kc))}" data-areas="{E(json.dumps(_ar_ac))}"><h3 class="act-h">📋 All actions <small>{_ar_n}</small></h3>'
   '<p class="note">Review items, open decisions and the backlog in one list. Tap a label to filter (several labels of one kind add up; different kinds narrow). Decisions: reply in chat with the id and your choice, e.g. "E1 yes".</p>'
   '<div id="arBar" class="ar-bar"></div>' + _ar_html + '</section></div>')
 
-# 9) 🗺️ Biomes
+# 9) 🗺️ Biomes (2026-12-24, HUBPREM1: a page under Docs) and ✨ Premier skills
 BIOMES_HTML, _bm_search = HX.biomes(ROOT, CD, RD, WANTS, md_html); SEARCH.extend(_bm_search)
 
-SKP_HTML, _skp_search = HX.skill_premieres(ROOT, CD); SEARCH.extend(_skp_search)  # 2026-12-06 (HUB7): the Biomes tab's Skill premieres view
+PREM_HTML, _prem_search = HX.premier_skills(ROOT, CD); SEARCH.extend(_prem_search)  # 2026-12-24 (HUBPREM1): the Premier skills tab (was Biomes -> Skill premieres)
+SYMM_HTML = HX.symmetries(ROOT, CD)  # 2026-12-24 (HUBPREM1): Premier skills -> Symmetries
 FIELDS_HTML = HX.field_premieres(CD)  # 2026-12-06 (HUB6): the Biomes tab's Field premieres view
 
 # 10) 🎨 Art: the queue, the Battlefields gallery (BF_DATA, picks in the db collection battlefieldPicks: unchanged since HUBBF1) and the Visual Library.
@@ -341,14 +343,14 @@ actions_html = re.sub(r'<a class="rv-doc" href="#docs" data-docref="([^"]+)">', 
 DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hidden>' + lazy(f'<article class="doc"><p class="note">{E(f)} · <a href="{HX.GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#docs" data-doc-top>↑ back to the list</a></p>{h}</article>') + '</div>' for slug, f, h in _doc_bodies)
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
-HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
+HUB_CSS = _hubdir('hub_app.css') + HX.el_tokens(ROOT); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
 AG_CSS = _hubdir('artgal_tab.css'); LV_CSS = _hubdir('live_tab.css'); HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
 SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Costs and budget')]))
 HUB_JS = _hubdir('hub_app.js'); AG_JS = _hubdir('artgal_tab.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
-TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('gallery', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
-_tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l}</span></button>' for g, i, l in TABS6)
+TABS6 = [('actions', '🎯', 'Actions'), ('premier', '✨', 'Premier skills'), ('cards', '🎴', 'Cards'), ('gallery', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
+_tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}" aria-label="{l}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l.replace(" skills", "<span class=tb-x> skills</span>")}</span></button>' for g, i, l in TABS6)
 index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
@@ -361,6 +363,8 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <nav role="tablist" aria-label="Pages" class="tabs6">{_tabbar}</nav>
 <main>
 <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="g-actions">{actions_html}</section>
+<section class="panel" id="p-premier" role="tabpanel" aria-labelledby="g-premier" hidden>{lazy(PREM_HTML)}</section>
+<section class="panel" id="p-symm" role="tabpanel" aria-labelledby="g-premier" hidden>{lazy(SYMM_HTML)}</section>
 <section class="panel" id="p-cards" role="tabpanel" aria-labelledby="g-cards" hidden><div class="cds" data-nofold>
 <div class="dec-head"><h2>🎴 Cards</h2><p id="cdLead"></p></div>
 <div class="cd-bar"><input type="search" id="cdQ" placeholder="Name, skill, species, animal…" aria-label="Search cards">
@@ -371,12 +375,11 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <div class="subpane" data-group="skv" id="skv-list">{lazy(SKILLS_HTML)}</div>
 <div class="subpane" data-group="skv" id="skv-costs" hidden><div class="bal sc" id="scHost" data-nofold><p class="dec-empty">Loading the cost table…</p></div>
 <div class="bal hb" id="hbHost" data-nofold><p class="dec-empty">Loading the budget…</p></div></div></section>
-<section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(BIOMES_HTML)}</section>
-<section class="panel" id="p-skillprem" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(SKP_HTML)}</section>
-<section class="panel" id="p-fields" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(FIELDS_HTML)}</section>
-<section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
-<section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(ART_HTML)}</section>
-<section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-biomes" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
+<section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-docs" hidden>{lazy(BIOMES_HTML)}</section>
+<section class="panel" id="p-fields" role="tabpanel" aria-labelledby="g-docs" hidden>{lazy(FIELDS_HTML)}</section>
+<section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-docs" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
+<section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-docs" hidden>{lazy(ART_HTML)}</section>
+<section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-docs" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
 <section class="panel" id="p-gallery" role="tabpanel" aria-labelledby="g-gallery" hidden><div class="ag" id="agHost" data-nofold><p class="dec-empty">Loading the art…</p></div></section>
 <section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
 <section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>

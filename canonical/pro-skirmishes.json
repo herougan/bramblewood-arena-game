@@ -3384,2221 +3384,8 @@
     }
    ]
   },
-  "mq": {
-   "map": 2,
-   "name": "Clovermead",
-   "field": {
-    "rules": {
-     "aiGuardLethal": true,
-     "cloudy": true,
-     "phase": "cycle",
-     "thunderstorm": 1
-    },
-    "terrain": {
-     "biome": "meadow",
-     "tier": 1
-    },
-    "fights": [
-     "1-A-1",
-     "1-A-2",
-     "1-A-3",
-     "1-A-4",
-     "1-A-5"
-    ],
-    "boss": "1-A-5",
-    "ties": [],
-    "summary": "aiGuardLethal, cloudy, phase cycle, thunderstorm 1, terrain Open Meadow T1"
-   },
-   "pro": [
-    {
-     "id": "2-PRO-1",
-     "name": "2-PRO-1",
-     "focus": "swarm",
-     "labels": [
-      "swarm (17 copies at 0 Lumber)",
-      "strike-first x8"
-     ],
-     "level": 1,
-     "leaders": [
-      "puddle-skimmer"
-     ],
-     "deck": {
-      "bee-forager": 1,
-      "jay-pilferer": 3,
-      "puddle-skimmer": 4,
-      "river-carp": 4,
-      "skylark": 4,
-      "springtail-hopper": 4
-     },
-     "source": {
-      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
-      "mode": "deck1",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
-      "score": 0.7083,
-      "ci": [
-       0.6603,
-       0.7564
-      ],
-      "avgLumber": 0.15,
-      "generated": "2026-12-14T18:20:49.620Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-PRO-2",
-     "name": "2-PRO-2",
-     "focus": "open",
-     "labels": [
-      "swarm (14 copies at 0 Lumber)",
-      "strike-first x8"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "harvest-mouse": 3,
-      "jay-pilferer": 3,
-      "land-tiller": 3,
-      "lucky-hopper": 3,
-      "puddle-skimmer": 4,
-      "skylark": 4
-     },
-     "source": {
-      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
-      "mode": "deck1",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
-      "score": 0.6719,
-      "ci": [
-       0.6162,
-       0.7276
-      ],
-      "avgLumber": 0.3,
-      "generated": "2026-12-14T18:20:49.620Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-PRO-3",
-     "name": "2-PRO-3",
-     "focus": "big",
-     "labels": [
-      "big (8 copies at 1+ Lumber, average 0.4)"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "chipmunk-forager": 3,
-      "duck-paddler": 2,
-      "jay-pilferer": 4,
-      "lucky-hopper": 4,
-      "red-backed-salamander": 3,
-      "skylark": 4
-     },
-     "source": {
-      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
-      "mode": "deck1",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
-      "score": 0.6354,
-      "ci": [
-       0.5757,
-       0.6951
-      ],
-      "avgLumber": 0.4,
-      "generated": "2026-12-14T18:20:49.620Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-PRO-4",
-     "name": "2-PRO-4",
-     "focus": "family:guard",
-     "labels": [
-      "swarm (16 copies at 0 Lumber)",
-      "guard x8"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "chipmunk-forager": 3,
-      "cricket-drummer": 2,
-      "lucky-hopper": 4,
-      "red-backed-salamander": 4,
-      "skylark": 3,
-      "terrier-pup": 4
-     },
-     "source": {
-      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
-      "mode": "deck1",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
-      "score": 0.6146,
-      "ci": [
-       0.5534,
-       0.6758
-      ],
-      "avgLumber": 0.2,
-      "generated": "2026-12-14T18:20:49.620Z"
-     },
-     "h2h": null,
-     "later": []
-    }
-   ],
-   "bpro": [
-    {
-     "id": "2-BPRO-1",
-     "name": "2-BPRO-1",
-     "focus": "big",
-     "labels": [
-      "big (8 copies at 1+ Lumber, average 0.4)"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "cottontail": 2,
-      "courier-pigeon": 2,
-      "jay-pilferer": 4,
-      "land-tiller": 4,
-      "lucky-hopper": 4,
-      "puddle-skimmer": 4
-     },
-     "source": {
-      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
-      "mode": "bpro2",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
-      "score": 0.7292,
-      "ci": [
-       0.6844,
-       0.7739
-      ],
-      "avgLumber": 0.4,
-      "generated": "2026-12-14T18:25:08.585Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-BPRO-2",
-     "name": "2-BPRO-2",
-     "focus": "open",
-     "labels": [
-      "big (8 copies at 1+ Lumber, average 0.4)",
-      "guard x7"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "cottontail": 2,
-      "jay-pilferer": 4,
-      "lucky-hopper": 4,
-      "puddle-skimmer": 3,
-      "red-backed-salamander": 4,
-      "terrier-pup": 3
-     },
-     "source": {
-      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
-      "mode": "bpro2",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
-      "score": 0.7031,
-      "ci": [
-       0.652,
-       0.7543
-      ],
-      "avgLumber": 0.4,
-      "generated": "2026-12-14T18:25:08.585Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-BPRO-3",
-     "name": "2-BPRO-3",
-     "focus": "swarm",
-     "labels": [
-      "swarm (14 copies at 0 Lumber)",
-      "strike-first x7",
-      "guard x6"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "buck-brawler": 3,
-      "cottontail": 4,
-      "lucky-hopper": 3,
-      "puddle-skimmer": 4,
-      "red-backed-salamander": 3,
-      "terrier-pup": 3
-     },
-     "source": {
-      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
-      "mode": "bpro2",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
-      "score": 0.6563,
-      "ci": [
-       0.5996,
-       0.7129
-      ],
-      "avgLumber": 0.45,
-      "generated": "2026-12-14T18:25:08.585Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-BPRO-4",
-     "name": "2-BPRO-4",
-     "focus": "family:guard",
-     "labels": [
-      "big (8 copies at 1+ Lumber, average 0.4)",
-      "guard x8"
-     ],
-     "level": 1,
-     "leaders": [
-      "lucky-hopper"
-     ],
-     "deck": {
-      "courier-pigeon": 4,
-      "jay-pilferer": 4,
-      "lucky-hopper": 4,
-      "puddle-skimmer": 4,
-      "terrier-pup": 4
-     },
-     "source": {
-      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
-      "mode": "bpro2",
-      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
-      "score": 0.6406,
-      "ci": [
-       0.5872,
-       0.6941
-      ],
-      "avgLumber": 0.4,
-      "generated": "2026-12-14T18:25:08.585Z"
-     },
-     "h2h": null,
-     "later": []
-    }
-   ],
-   "replaced": [
-    {
-     "kind": "pro",
-     "id": "1-A-PRO-2",
-     "deck": {
-      "ant-warrior": 3,
-      "cane-toad": 1,
-      "cricket-drummer": 1,
-      "house-cat": 2,
-      "marsh-harrier": 1,
-      "mayfly-dancer": 1,
-      "mountain-hare": 1,
-      "otter-guard": 1,
-      "prospector-mole": 1,
-      "skunk-gasser": 3,
-      "star-nosed-mole": 5
-     },
-     "source": {
-      "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json",
-      "mode": "map-true",
-      "optimum": 3,
-      "generated": "2026-10-25T01:14:53.394Z",
-      "version": "2.2.0 (2026-10-25, PRO3)",
-      "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
-      "score": 0.792,
-      "ci": [
-       0.766,
-       0.818
-      ],
-      "runElo": -26,
-      "renamed": []
-     },
-     "dropped": [
-      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
-     ],
-     "on": "2026-10-29"
-    },
-    {
-     "kind": "pro",
-     "deck": {
-      "ant-warrior": 3,
-      "archerfish": 1,
-      "badger-lumberjack": 1,
-      "bogfire-newt": 1,
-      "dung-beetle": 1,
-      "fungal-colossus": 1,
-      "guppy": 1,
-      "marsh-harrier": 1,
-      "mountain-hare": 1,
-      "newt-doctor": 1,
-      "otter-guard": 4,
-      "peregrine-stooper": 1,
-      "skunk-gasser": 2,
-      "vampire-bat": 1
-     },
-     "source": {
-      "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json",
-      "mode": "map-true",
-      "optimum": 0,
-      "generated": "2026-10-25T01:14:53.394Z",
-      "version": "2.2.0 (2026-10-25, PRO3)",
-      "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
-      "score": 0.851,
-      "ci": [
-       0.828,
-       0.873
-      ],
-      "runElo": 0,
-      "renamed": []
-     },
-     "lostTo": "cane-toad:1,field-mouse:3,field-vole:5,honey-bee:1,otter-kit:1,skunk-gasser:4,village-miller:5",
-     "h2h": {
-      "p": 0.858,
-      "n": 400,
-      "ci": [
-       0.82,
-       0.888
-      ],
-      "elo": 312,
-      "eloCI": [
-       263,
-       360
-      ]
-     },
-     "on": "2026-10-29"
-    }
-   ],
-   "skipped": [
-    {
-     "kind": "pro",
-     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json #1",
-     "problems": [
-      "marmot-stonecutter: not obtainable (not in the progression plan or an earlier map's cards)",
-      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
-     ]
-    },
-    {
-     "kind": "pro",
-     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json #3",
-     "problems": [
-      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
-     ]
-    },
-    {
-     "kind": "bpro",
-     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-bpro.json #1",
-     "problems": [
-      "briarback-hedgehog: not in the map's own pool (BPRO)"
-     ]
-    }
-   ],
-   "notes": [
-    "PRO: 1-A-PRO-2 dropped: prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)",
-    "PRO: PRO-1 replaced: the challenger scores 0.858 over 400 games [0.82, 0.888]",
-    "PRO: left out (-323 Elo below the band): ant-warrior:4,garden-snail:1,house-cat:1,mayfly-dancer:5,sku...",
-    "PRO: left out (-330 Elo below the band): ant-warrior:3,archerfish:1,badger-lumberjack:1,bogfire-newt:...",
-    "BPRO: PRO-1 kept: no candidate beats it by the rule (p >= 0.55 over >= 400 games, interval above 50%)",
-    "BAL16: 4 PRO, 4 BPRO (distinct plans, at most 10 shared copies), 2 WPRO (weak plans low, top-heavy); the previous decks are under history",
-    "SKIR1: (re-run on the owner's 11-12 lists, SKIR3) 4 PRO, 3 BPRO (distinct plans, at most 10 shared copies), 1 WPRO (weak plans low); the previous decks are under history",
-    "DECK1: 4 focused decks (2-PRO-1 swarm, 2-PRO-2 open, 2-PRO-3 big, 2-PRO-4 family:guard); the previous PRO decks are under history",
-    "SKILL2 BPRO: 4 focused decks from the map's list (2-BPRO-1 big, 2-BPRO-2 open, 2-BPRO-3 swarm, 2-BPRO-4 family:guard); the previous BPRO decks are under history"
-   ],
-   "history": [
-    {
-     "package": "DECK1",
-     "on": "2026-10-30",
-     "why": "replaced by the DECK1 decks (owner step 4: 6 different cards, 4 copies, a focus each)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "cane-toad": 1,
-        "field-mouse": 3,
-        "field-vole": 5,
-        "honey-bee": 1,
-        "otter-kit": 1,
-        "skunk-gasser": 4,
-        "village-miller": 5
-       },
-       "source": {
-        "file": "docs/balance/opt/deckopt-map01-mq-2026-10-29-relfix3-maptrue.json",
-        "mode": "map-true",
-        "optimum": 0,
-        "generated": "2026-10-29T05:05:18.846Z",
-        "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
-        "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 8000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
-        "score": 0.701,
-        "ci": [
-         0.672,
-         0.73
-        ],
-        "runElo": 0,
-        "renamed": []
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SKILL2",
-     "on": "2026-10-31",
-     "why": "BPRO rebuilt under the 6/4 rule from the map's list only (decision DECK1-2)",
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bee-forager": 5,
-        "cottontail": 1,
-        "cricket-drummer": 4,
-        "house-cat": 5,
-        "ladybird-guard": 5
-       },
-       "source": {
-        "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-bpro.json",
-        "mode": "bpro",
-        "optimum": 0,
-        "generated": "2026-10-25T02:08:07.697Z",
-        "version": "2.2.0 (2026-10-25, PRO3)",
-        "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0 --road-weight 0.25 --ladder none --mode bpro",
-        "score": 0.543,
-        "ci": [
-         0.512,
-         0.574
-        ],
-        "runElo": 0,
-        "renamed": []
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "BAL16",
-     "on": "2026-11-05",
-     "why": "replaced by BAL16's decks (REFDECK-1: the bigger CONTENT10 lists, distinct plans, EFFECTS-1)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "focus": "open",
-       "labels": [
-        "swarm (14 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bramble-sprout": 4,
-        "cricket-drummer": 4,
-        "hawthorn-shieldbug": 2,
-        "planarian-splitter": 4,
-        "slow-worm": 4,
-        "compost-grub": 2
-       },
-       "source": {
-        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
-        "mode": "deck1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.7656,
-        "ci": [
-         0.709,
-         0.8223
-        ],
-        "avgLumber": 0.3,
-        "generated": "2026-10-30T10:03:29.154Z"
-       },
-       "h2h": null,
-       "later": [],
-       "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list under DECK1's 6/4 rule (mudpuppy x4); not re-searched"
-      },
-      {
-       "id": "1-A-PRO-2",
-       "name": "1-A-PRO-2",
-       "focus": "swarm",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "cricket-drummer": 4,
-        "field-mouse": 3,
-        "field-vole": 4,
-        "hawthorn-shieldbug": 4,
-        "slow-worm": 3,
-        "robin-redbreast": 2
-       },
-       "source": {
-        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
-        "mode": "deck1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.6771,
-        "ci": [
-         0.6217,
-         0.7325
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-10-30T10:03:29.154Z"
-       },
-       "h2h": null,
-       "later": [],
-       "bal13cap": "2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat x2 -> robin-redbreast x2 (over the deck's uncommon cap); not re-searched"
-      },
-      {
-       "id": "1-A-PRO-3",
-       "name": "1-A-PRO-3",
-       "focus": "economy",
-       "labels": [
-        "economy (6 resource makers)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "badger-lumberjack": 3,
-        "bramble-sprout": 3,
-        "field-mouse": 4,
-        "leafcutter-gardener": 3,
-        "meadow-rabbit": 3,
-        "planarian-splitter": 4
-       },
-       "source": {
-        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
-        "mode": "deck1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.6719,
-        "ci": [
-         0.6124,
-         0.7314
-        ],
-        "avgLumber": 0.35,
-        "generated": "2026-10-30T10:03:29.154Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "focus": "swarm",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)",
-        "swarm x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 3,
-        "ant-scout": 4,
-        "bee-forager": 4,
-        "cricket-drummer": 4,
-        "field-mouse": 2,
-        "slow-worm": 3
-       },
-       "source": {
-        "file": "docs/balance/bpro2/bench-deck-map01-mq-2026-10-31.json",
-        "mode": "bpro2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
-        "score": 0.6719,
-        "ci": [
-         0.6091,
-         0.7346
-        ],
-        "avgLumber": 0.3,
-        "generated": "2026-11-02T02:36:16.743Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-2",
-       "name": "1-A-BPRO-2",
-       "focus": "open",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 1,
-        "badger-lumberjack": 3,
-        "bee-forager": 4,
-        "bramble-sprout": 4,
-        "cricket-drummer": 4,
-        "meadow-rabbit": 4
-       },
-       "source": {
-        "file": "docs/balance/bpro2/bench-deck-map01-mq-2026-10-31.json",
-        "mode": "bpro2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
-        "score": 0.625,
-        "ci": [
-         0.5621,
-         0.6879
-        ],
-        "avgLumber": 0.15,
-        "generated": "2026-11-02T02:36:16.743Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "wpro": [
-      {
-       "id": "1-A-WPRO-1",
-       "name": "1-A-WPRO-1",
-       "focus": "weak",
-       "labels": [
-        "big (12 copies at 1+ Lumber, average 0.8)",
-        "economy (4 resource makers)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "badger-lumberjack": 4,
-        "cottontail": 4,
-        "lucky-hopper": 4,
-        "slow-worm": 4
-       },
-       "source": {
-        "file": "docs/balance/wpro/wpro-map01-mq-2026-11-02.json",
-        "mode": "wpro",
-        "tool": "tools/opt/wpro_2026_11_02.js",
-        "score": 0.0885,
-        "ci": [
-         0.0519,
-         0.1252
-        ],
-        "refWins": 0.8056,
-        "generated": "2026-11-02T07:32:10.591Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SKIR1",
-     "on": "2026-11-11",
-     "why": "replaced by SKIR1's decks (the 2026-11-11 lists: owner Yes + admin adds, THEME8 suggestions; BAL16's rules)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "focus": "family:guard",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)",
-        "guard x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alpine-marmot": 4,
-        "bramble-sprout": 3,
-        "cottontail": 3,
-        "hawthorn-shieldbug": 4,
-        "meadow-rabbit": 4,
-        "newt-doctor": 2
-       },
-       "source": {
-        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "deck1",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.901,
-        "ci": [
-         0.8662,
-         0.9358
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-05T03:01:41.801Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-2",
-       "name": "1-A-PRO-2",
-       "focus": "family:flying",
-       "labels": [
-        "flying x8",
-        "swarm x7"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bee-forager": 4,
-        "cricket-drummer": 2,
-        "fire-ant-raft": 3,
-        "hawthorn-shieldbug": 4,
-        "nutria-reedcutter": 3,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "deck1",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.8177,
-        "ci": [
-         0.769,
-         0.8664
-        ],
-        "avgLumber": 0.35,
-        "generated": "2026-11-05T03:01:41.801Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-3",
-       "name": "1-A-PRO-3",
-       "focus": "big",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.4)",
-        "economy (4 resource makers)",
-        "guard x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "badger-lumberjack": 4,
-        "bramble-sprout": 3,
-        "hawthorn-shieldbug": 4,
-        "newt-doctor": 3,
-        "nutria-reedcutter": 2,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "deck1",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.7656,
-        "ci": [
-         0.7139,
-         0.8173
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-05T03:01:41.801Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-4",
-       "name": "1-A-PRO-4",
-       "focus": "open",
-       "labels": [
-        "swarm (14 copies at 0 Lumber)",
-        "guard x6"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alpine-marmot": 2,
-        "ant-hill": 2,
-        "ant-scout": 4,
-        "cottontail": 4,
-        "hawthorn-shieldbug": 4,
-        "nutria-reedcutter": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "deck1",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.7656,
-        "ci": [
-         0.713,
-         0.8183
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-05T03:01:41.801Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "focus": "swarm",
-       "labels": [
-        "swarm (20 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bramble-sprout": 3,
-        "cottontail": 2,
-        "cricket-drummer": 4,
-        "field-mouse": 3,
-        "meadow-rabbit": 4,
-        "slow-worm": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "bpro2",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8542,
-        "ci": [
-         0.8074,
-         0.9009
-        ],
-        "avgLumber": 0,
-        "generated": "2026-11-05T01:36:16.389Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-2",
-       "name": "1-A-BPRO-2",
-       "focus": "open",
-       "labels": [
-        "swarm (20 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 1,
-        "bramble-sprout": 4,
-        "cricket-drummer": 4,
-        "field-mouse": 4,
-        "hedgerow-shrew": 3,
-        "woodcock-lookout": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "bpro2",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8542,
-        "ci": [
-         0.809,
-         0.8993
-        ],
-        "avgLumber": 0,
-        "generated": "2026-11-05T01:36:16.389Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-3",
-       "name": "1-A-BPRO-3",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)",
-        "flying x8",
-        "swarm x7"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 3,
-        "ant-scout": 3,
-        "bee-forager": 4,
-        "bramble-sprout": 2,
-        "cricket-drummer": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "bpro2",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8021,
-        "ci": [
-         0.7481,
-         0.8561
-        ],
-        "avgLumber": 0.3,
-        "generated": "2026-11-05T01:36:16.389Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-4",
-       "name": "1-A-BPRO-4",
-       "focus": "big",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.6)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "cricket-drummer": 4,
-        "field-mouse": 4,
-        "field-vole": 4,
-        "lucky-hopper": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
-        "mode": "bpro2",
-        "package": "BAL16",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.7396,
-        "ci": [
-         0.68,
-         0.7992
-        ],
-        "avgLumber": 0.6,
-        "generated": "2026-11-05T01:36:16.389Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "wpro": [
-      {
-       "id": "1-A-WPRO-1",
-       "name": "1-A-WPRO-1",
-       "focus": "weak low",
-       "labels": [
-        "big (12 copies at 1+ Lumber, average 0.8)",
-        "economy (4 resource makers)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "badger-lumberjack": 4,
-        "cottontail": 4,
-        "lucky-hopper": 4,
-        "slow-worm": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/wpro/wpro-map01-mq-2026-11-05.json",
-        "mode": "wpro",
-        "package": "BAL16",
-        "plan": "low",
-        "tool": "tools/bal16/refdecks_2026_11_05.js",
-        "score": 0.1719,
-        "ci": [
-         0.1241,
-         0.2197
-        ],
-        "refWins": 0.7639,
-        "generated": "2026-11-05T04:31:04.358Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-WPRO-2",
-       "name": "1-A-WPRO-2",
-       "focus": "weak top-heavy",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.6)",
-        "swarm x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "ant-scout": 4,
-        "bramble-sprout": 2,
-        "cottontail": 2,
-        "field-vole": 4,
-        "lucky-hopper": 4
-       },
-       "source": {
-        "file": "docs/balance/bal16/wpro/wpro-map01-mq-2026-11-05.json",
-        "mode": "wpro",
-        "package": "BAL16",
-        "plan": "top-heavy",
-        "tool": "tools/bal16/refdecks_2026_11_05.js",
-        "score": 0.2865,
-        "ci": [
-         0.2301,
-         0.3428
-        ],
-        "refWins": 0.7222,
-        "generated": "2026-11-05T04:31:04.358Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SKIR3",
-     "on": "2026-11-12",
-     "why": "replaced by the re-run of SKIR1's search on the owner's 11-12 lists (SKIR3)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "focus": "open",
-       "labels": [
-        "swarm (14 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 4,
-        "compost-grub": 2,
-        "cricket-drummer": 4,
-        "harvest-mouse": 4,
-        "hawthorn-shieldbug": 4,
-        "jackrabbit-sprinter": 2
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9219,
-        "ci": [
-         0.8861,
-         0.9577
-        ],
-        "avgLumber": 0.3,
-        "generated": "2026-11-10T21:01:26.890Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): field-vole x2, leafcutter-gardener x4, nightjar-drifter x2 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-PRO-2",
-       "name": "1-A-PRO-2",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (20 copies at 0 Lumber)",
-        "flying x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 4,
-        "cricket-drummer": 4,
-        "earthworm": 4,
-        "meadow-rabbit": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9167,
-        "ci": [
-         0.8785,
-         0.9548
-        ],
-        "avgLumber": 0,
-        "generated": "2026-11-10T21:01:26.890Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): bee-drone x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-PRO-3",
-       "name": "1-A-PRO-3",
-       "focus": "family:guard",
-       "labels": [
-        "swarm (14 copies at 0 Lumber)",
-        "guard x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 2,
-        "alpine-marmot": 4,
-        "ant-hill": 2,
-        "bee-sentry": 4,
-        "cricket-drummer": 4,
-        "hawthorn-shieldbug": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9167,
-        "ci": [
-         0.882,
-         0.9513
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-10T21:01:26.890Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-4",
-       "name": "1-A-PRO-4",
-       "focus": "big",
-       "labels": [
-        "big (11 copies at 1+ Lumber, average 0.6)",
-        "flying x6"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 3,
-        "earthworm": 2,
-        "hawthorn-shieldbug": 4,
-        "jackrabbit-sprinter": 4,
-        "planarian-splitter": 3,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.8698,
-        "ci": [
-         0.8252,
-         0.9144
-        ],
-        "avgLumber": 0.55,
-        "generated": "2026-11-10T21:01:26.890Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): bee-drone x2, seed-cache-squirrel x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      }
-     ],
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (15 copies at 0 Lumber)",
-        "flying x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "compost-grub": 4,
-        "cricket-drummer": 3,
-        "harvest-mouse": 4,
-        "jackrabbit-sprinter": 4,
-        "meadow-rabbit": 1,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.9219,
-        "ci": [
-         0.8856,
-         0.9582
-        ],
-        "avgLumber": 0.25,
-        "generated": "2026-11-10T18:56:46.912Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): clover-butterfly x4, ladybird-guard x4, lucky-hopper x1 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-BPRO-2",
-       "name": "1-A-BPRO-2",
-       "focus": "big",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.4)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "compost-grub": 4,
-        "cricket-drummer": 4,
-        "harvest-mouse": 4,
-        "jackrabbit-sprinter": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8906,
-        "ci": [
-         0.8492,
-         0.9321
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-10T18:56:46.912Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): field-mouse x4, lucky-hopper x4, seed-cache-squirrel x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-BPRO-3",
-       "name": "1-A-BPRO-3",
-       "focus": "swarm",
-       "labels": [
-        "swarm (20 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 4,
-        "bee-sentry": 4,
-        "compost-grub": 4,
-        "cricket-drummer": 4,
-        "earthworm": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8333,
-        "ci": [
-         0.7903,
-         0.8764
-        ],
-        "avgLumber": 0,
-        "generated": "2026-11-10T18:56:46.912Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): field-vole x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-BPRO-4",
-       "name": "1-A-BPRO-4",
-       "focus": "open",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 4,
-        "cricket-drummer": 4,
-        "harvest-mouse": 4,
-        "jackrabbit-sprinter": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.7969,
-        "ci": [
-         0.7454,
-         0.8484
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-10T18:56:46.912Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): bee-drone x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      }
-     ],
-     "wpro": [
-      {
-       "id": "1-A-WPRO-1",
-       "name": "1-A-WPRO-1",
-       "focus": "weak top-heavy",
-       "labels": [
-        "big (12 copies at 1+ Lumber, average 0.8)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "jackrabbit-sprinter": 4,
-        "meadow-rabbit": 4,
-        "robin-redbreast": 4,
-        "slow-worm": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
-        "mode": "wpro",
-        "package": "SKIR1",
-        "plan": "top-heavy",
-        "tool": "tools/skir1/refdecks_2026_11_11.js",
-        "score": 0.2083,
-        "ci": [
-         0.1537,
-         0.263
-        ],
-        "refWins": 0.9028,
-        "generated": "2026-11-10T22:49:25.960Z"
-       },
-       "h2h": null,
-       "later": [],
-       "skir3": "2026-11-12 (SKIR3): lucky-hopper x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
-      },
-      {
-       "id": "1-A-WPRO-2",
-       "name": "1-A-WPRO-2",
-       "focus": "weak low",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "cottontail": 4,
-        "earthworm": 4,
-        "harvest-mouse": 4,
-        "jackrabbit-sprinter": 4,
-        "meadow-rabbit": 4
-       },
-       "source": {
-        "file": "docs/balance/skir1/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
-        "mode": "wpro",
-        "package": "SKIR1",
-        "plan": "low",
-        "tool": "tools/skir1/refdecks_2026_11_11.js",
-        "score": 0.2552,
-        "ci": [
-         0.1985,
-         0.3119
-        ],
-        "refWins": 0.8611,
-        "generated": "2026-11-10T22:49:25.960Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SIDE2",
-     "on": "2026-11-13",
-     "why": "replaced by the re-run of SKIR1's search on the SIDE1 side lists (SIDE2)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "focus": "open",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 4,
-        "ant-scout": 4,
-        "cricket-drummer": 4,
-        "mountain-hare": 3,
-        "planarian-splitter": 3,
-        "robin-redbreast": 2
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9635,
-        "ci": [
-         0.9371,
-         0.99
-        ],
-        "avgLumber": 0.15,
-        "generated": "2026-11-12T12:00:43.244Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-2",
-       "name": "1-A-PRO-2",
-       "focus": "big",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.4)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "compost-grub": 3,
-        "cottontail": 2,
-        "hawthorn-shieldbug": 4,
-        "jackrabbit-sprinter": 4,
-        "mountain-hare": 3,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9427,
-        "ci": [
-         0.9114,
-         0.974
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-12T12:00:43.244Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-3",
-       "name": "1-A-PRO-3",
-       "focus": "swarm",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "burrow-rabbit": 4,
-        "cricket-drummer": 2,
-        "harvest-mouse": 3,
-        "jackrabbit-sprinter": 3,
-        "mountain-hare": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9427,
-        "ci": [
-         0.9114,
-         0.974
-        ],
-        "avgLumber": 0.15,
-        "generated": "2026-11-12T12:00:43.244Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-4",
-       "name": "1-A-PRO-4",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)",
-        "flying x10"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 3,
-        "alpine-marmot": 3,
-        "balloon-archer": 4,
-        "bee-sentry": 2,
-        "compost-grub": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9115,
-        "ci": [
-         0.8719,
-         0.951
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-12T12:00:43.244Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)",
-        "flying x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-scout": 1,
-        "bee-sentry": 4,
-        "cricket-drummer": 4,
-        "jackrabbit-sprinter": 4,
-        "robin-redbreast": 4,
-        "slow-worm": 3
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-sentry,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.9583,
-        "ci": [
-         0.9319,
-         0.9848
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-12T10:45:44.704Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-2",
-       "name": "1-A-BPRO-2",
-       "focus": "open",
-       "labels": [
-        "swarm (18 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 2,
-        "cricket-drummer": 4,
-        "earthworm": 4,
-        "meadow-rabbit": 4,
-        "robin-redbreast": 2,
-        "slow-worm": 4
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-sentry,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
-        "score": 0.8125,
-        "ci": [
-         0.7615,
-         0.8635
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-12T10:45:44.704Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "wpro": [
-      {
-       "id": "1-A-WPRO-1",
-       "name": "1-A-WPRO-1",
-       "focus": "weak low",
-       "labels": [
-        "big (8 copies at 1+ Lumber, average 0.6)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "ant-hill": 4,
-        "cottontail": 4,
-        "earthworm": 4,
-        "jackrabbit-sprinter": 4,
-        "meadow-rabbit": 4
-       },
-       "source": {
-        "file": "docs/balance/skir3/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
-        "mode": "wpro",
-        "package": "SKIR1",
-        "run": "SKIR3",
-        "plan": "low",
-        "tool": "tools/skir1/refdecks_2026_11_11.js",
-        "score": 0.1875,
-        "ci": [
-         0.1341,
-         0.2409
-        ],
-        "refWins": 0.9167,
-        "generated": "2026-11-12T13:29:10.381Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SIDE2",
-     "on": "2026-11-13",
-     "why": "replaced by the re-run of SKIR1's search on the SIDE1 side lists (SIDE2)",
-     "pro": [
-      {
-       "id": "1-A-PRO-1",
-       "name": "1-A-PRO-1",
-       "focus": "open",
-       "labels": [
-        "swarm (17 copies at 0 Lumber)",
-        "flying x7"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 4,
-        "burrow-rabbit": 2,
-        "chipmunk-cavalry": 3,
-        "clover-butterfly": 3,
-        "mountain-hare": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9219,
-        "ci": [
-         0.8889,
-         0.9549
-        ],
-        "avgLumber": 0.15,
-        "generated": "2026-11-13T00:48:52.464Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-2",
-       "name": "1-A-PRO-2",
-       "focus": "swarm",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alley-cat": 4,
-        "alpine-marmot": 3,
-        "ant-scout": 2,
-        "bee-sentry": 3,
-        "chipmunk-cavalry": 4,
-        "meadow-rabbit": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.9063,
-        "ci": [
-         0.8672,
-         0.9453
-        ],
-        "avgLumber": 0.2,
-        "generated": "2026-11-13T00:48:52.464Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-3",
-       "name": "1-A-PRO-3",
-       "focus": "family:flying",
-       "labels": [
-        "swarm (18 copies at 0 Lumber)",
-        "flying x16"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "balloon-archer": 2,
-        "bee-forager": 3,
-        "bee-sentry": 4,
-        "burrow-rabbit": 4,
-        "clover-butterfly": 3,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.8906,
-        "ci": [
-         0.8519,
-         0.9293
-        ],
-        "avgLumber": 0.1,
-        "generated": "2026-11-13T00:48:52.464Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-PRO-4",
-       "name": "1-A-PRO-4",
-       "focus": "big",
-       "labels": [
-        "big (10 copies at 1+ Lumber, average 0.7)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "alpine-marmot": 2,
-        "barkplate-beetle": 3,
-        "chipmunk-cavalry": 4,
-        "dormouse": 4,
-        "lucky-hopper": 3,
-        "mountain-hare": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "deck1",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
-        "score": 0.8385,
-        "ci": [
-         0.7959,
-         0.8812
-        ],
-        "avgLumber": 0.65,
-        "generated": "2026-11-13T00:48:52.464Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "bpro": [
-      {
-       "id": "1-A-BPRO-1",
-       "name": "1-A-BPRO-1",
-       "focus": "family:flying",
-       "labels": [
-        "big (8 copies at 1 Lumber, average 0.4)",
-        "strike-first x8",
-        "flying x8"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "chipmunk-cavalry": 4,
-        "clover-butterfly": 4,
-        "dormouse": 4,
-        "jackrabbit-sprinter": 4,
-        "robin-redbreast": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,family:strike-first,big,open --level 1 --mode map-true",
-        "score": 0.9323,
-        "ci": [
-         0.9006,
-         0.964
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-12T20:02:31.627Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-BPRO-2",
-       "name": "1-A-BPRO-2",
-       "focus": "big",
-       "labels": [
-        "big (8 copies at 1 Lumber, average 0.4)",
-        "strike-first x8",
-        "flying x6"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "chipmunk-cavalry": 4,
-        "honey-bee": 4,
-        "jackrabbit-sprinter": 4,
-        "meadow-rabbit": 3,
-        "puddle-skimmer": 3,
-        "robin-redbreast": 2
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
-        "mode": "bpro2",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
-        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,family:strike-first,big,open --level 1 --mode map-true",
-        "score": 0.6979,
-        "ci": [
-         0.6374,
-         0.7585
-        ],
-        "avgLumber": 0.4,
-        "generated": "2026-11-12T20:02:31.627Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ],
-     "wpro": [
-      {
-       "id": "1-A-WPRO-1",
-       "name": "1-A-WPRO-1",
-       "focus": "weak low",
-       "labels": [
-        "big (8 copies at 1 Lumber, average 0.4)"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bee-forager": 4,
-        "chipmunk-cavalry": 4,
-        "cottontail": 4,
-        "lucky-hopper": 4,
-        "puddle-skimmer": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
-        "mode": "wpro",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "plan": "low",
-        "tool": "tools/skir1/refdecks_2026_11_11.js",
-        "score": 0.349,
-        "ci": [
-         0.2881,
-         0.4098
-        ],
-        "refWins": 0.8056,
-        "generated": "2026-11-13T01:30:48.585Z"
-       },
-       "h2h": null,
-       "later": []
-      },
-      {
-       "id": "1-A-WPRO-2",
-       "name": "1-A-WPRO-2",
-       "focus": "weak top-heavy",
-       "labels": [
-        "swarm (16 copies at 0 Lumber)",
-        "flying x12"
-       ],
-       "level": 1,
-       "leaders": [],
-       "deck": {
-        "bee-forager": 4,
-        "clover-butterfly": 4,
-        "honey-bee": 4,
-        "lucky-hopper": 4,
-        "meadow-rabbit": 4
-       },
-       "source": {
-        "file": "docs/balance/side2/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
-        "mode": "wpro",
-        "package": "SKIR1",
-        "run": "SIDE2",
-        "plan": "top-heavy",
-        "tool": "tools/skir1/refdecks_2026_11_11.js",
-        "score": 0.4479,
-        "ci": [
-         0.3812,
-         0.5146
-        ],
-        "refWins": 0.6806,
-        "generated": "2026-11-13T01:30:48.585Z"
-       },
-       "h2h": null,
-       "later": []
-      }
-     ]
-    },
-    {
-     "package": "SKWK2",
-     "on": "2026-11-18",
-     "why": "N-SK / N-WK decks brought to the protocol marks against the REFIT5 / REFIT6 Map references (docs/balance/skwk2/)",
-     "decks": {
-      "1-A-BPRO-1": {
-       "chipmunk-cavalry": 4,
-       "clover-butterfly": 4,
-       "honey-bee": 2,
-       "ladybird-guard": 2,
-       "meadow-rabbit": 4,
-       "robin-redbreast": 4
-      },
-      "1-A-BPRO-2": {
-       "ant-scout": 4,
-       "clover-butterfly": 4,
-       "dormouse": 4,
-       "ladybird-guard": 4,
-       "robin-redbreast": 4
-      },
-      "1-A-BPRO-3": {
-       "chipmunk-cavalry": 4,
-       "clover-butterfly": 2,
-       "cottontail": 3,
-       "dormouse": 4,
-       "lucky-hopper": 4,
-       "robin-redbreast": 3
-      }
-     }
-    },
-    {
-     "package": "SKWK4",
-     "on": "2026-11-19",
-     "why": "N-SK / N-WK decks brought to the protocol marks against the rebuilt reference ladder (docs/balance/skwk4/)",
-     "decks": {
-      "1-A-BPRO-1": {
-       "chipmunk-cavalry": 4,
-       "clover-butterfly": 4,
-       "ladybird-guard": 2,
-       "meadow-rabbit": 4,
-       "lucky-hopper": 4,
-       "ant-scout": 2
-      }
-     }
-    },
-    {
-     "package": "PROLIST",
-     "on": "2026-11-22",
-     "why": "owner 2026-11-22 09:56 \"Do not use cards not in the map list.\": a SPECIAL-tier card off, the deck repaired and tuned to its mark (docs/balance/prolist/)",
-     "decks": {
-      "1-A-BPRO-1": {
-       "chipmunk-cavalry": 4,
-       "clover-butterfly": 4,
-       "ladybird-guard": 2,
-       "lucky-hopper": 4,
-       "ant-scout": 2,
-       "puddle-skimmer": 4
-      },
-      "1-A-BPRO-2": {
-       "ant-scout": 4,
-       "clover-butterfly": 4,
-       "dormouse": 4,
-       "ladybird-guard": 4,
-       "bee-forager": 4
-      },
-      "1-A-BPRO-3": {
-       "chipmunk-cavalry": 4,
-       "clover-butterfly": 2,
-       "cottontail": 3,
-       "lucky-hopper": 4,
-       "jackrabbit-sprinter": 4,
-       "honey-bee": 3
-      },
-      "1-A-PRO-2": {
-       "alley-cat": 3,
-       "alpine-marmot": 3,
-       "clover-butterfly": 4,
-       "compost-grub": 2,
-       "hawthorn-shieldbug": 4,
-       "robin-redbreast": 4
-      },
-      "1-A-PRO-4": {
-       "burrow-rabbit": 3,
-       "chipmunk-cavalry": 4,
-       "compost-grub": 4,
-       "dormouse": 3,
-       "hawthorn-shieldbug": 4,
-       "robin-redbreast": 2
-      },
-      "1-A-WPRO-1": {
-       "ant-scout": 3,
-       "bee-forager": 4,
-       "cottontail": 4,
-       "honey-bee": 4,
-       "ladybird-guard": 1,
-       "puddle-skimmer": 4
-      }
-     }
-    },
-    {
-     "package": "SKILL2",
-     "on": "2026-10-31",
-     "field": {
-      "rules": {
-       "aiGuardLethal": true,
-       "phase": "cycle",
-       "thunderstorm": true
-      },
-      "terrain": {
-       "biome": "meadow",
-       "tier": 1
-      },
-      "fights": [
-       "1-A-1",
-       "1-A-2",
-       "1-A-3",
-       "1-A-4",
-       "1-A-5"
-      ],
-      "boss": "1-A-5",
-      "ties": [],
-      "summary": "aiGuardLethal, phase cycle, thunderstorm, terrain Open Meadow T1"
-     },
-     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
-    },
-    {
-     "package": "SKILL2",
-     "on": "2026-10-31",
-     "field": {
-      "rules": {
-       "aiGuardLethal": true,
-       "cloudy": true,
-       "phase": "cycle"
-      },
-      "terrain": {
-       "biome": "meadow",
-       "tier": 1
-      },
-      "fights": [
-       "1-A-1",
-       "1-A-2",
-       "1-A-3",
-       "1-A-4",
-       "1-A-5"
-      ],
-      "boss": "1-A-5",
-      "ties": [],
-      "summary": "aiGuardLethal, cloudy, phase cycle, terrain Open Meadow T1"
-     },
-     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
-    }
-   ],
-   "wpro": [
-    {
-     "id": "2-WPRO-1",
-     "name": "2-WPRO-1",
-     "focus": "weak",
-     "labels": [
-      "big (14 copies at 1+ Lumber, average 1.1)",
-      "guard x8"
-     ],
-     "level": 1,
-     "leaders": [],
-     "deck": {
-      "buck-brawler": 4,
-      "chipmunk-cavalry": 4,
-      "cottontail": 2,
-      "courier-pigeon": 4,
-      "jay-pilferer": 2,
-      "rodent-king": 4
-     },
-     "source": {
-      "file": "docs/balance/wpro/wpro-map02-mq-2026-11-02.json",
-      "mode": "wpro",
-      "tool": "tools/opt/wpro_2026_11_02.js",
-      "score": 0.0885,
-      "ci": [
-       0.058,
-       0.1191
-      ],
-      "refWins": 0.9861,
-      "generated": "2026-12-14T17:57:57.419Z"
-     },
-     "h2h": null,
-     "later": []
-    },
-    {
-     "id": "2-WPRO-2",
-     "name": "2-WPRO-2",
-     "focus": "weak",
-     "labels": [
-      "big (12 copies at 1+ Lumber, average 1.0)",
-      "guard x8",
-      "strike-first x8"
-     ],
-     "level": 1,
-     "leaders": [],
-     "deck": {
-      "buck-brawler": 4,
-      "chipmunk-cavalry": 4,
-      "cottontail": 4,
-      "rodent-king": 4,
-      "skylark": 4
-     },
-     "source": {
-      "file": "docs/balance/wpro/wpro-map02-mq-2026-11-02.json",
-      "mode": "wpro",
-      "tool": "tools/opt/wpro_2026_11_02.js",
-      "score": 0.0937,
-      "ci": [
-       0.0636,
-       0.1239
-      ],
-      "refWins": 0.9861,
-      "generated": "2026-12-14T17:57:57.419Z"
-     },
-     "h2h": null,
-     "later": []
-    }
-   ]
-  },
   "mb": {
-   "map": 3,
+   "map": 2,
    "name": "Pebble Beach",
    "field": {
     "rules": {
@@ -5626,8 +3413,8 @@
    },
    "pro": [
     {
-     "id": "3-PRO-1",
-     "name": "3-PRO-1",
+     "id": "2-PRO-1",
+     "name": "2-PRO-1",
      "focus": "swarm",
      "labels": [
       "swarm (17 copies at 0 Lumber)",
@@ -5662,8 +3449,8 @@
      "later": []
     },
     {
-     "id": "3-PRO-2",
-     "name": "3-PRO-2",
+     "id": "2-PRO-2",
+     "name": "2-PRO-2",
      "focus": "family:tide",
      "labels": [
       "swarm (14 copies at 0 Lumber)",
@@ -5698,8 +3485,8 @@
      "later": []
     },
     {
-     "id": "3-PRO-3",
-     "name": "3-PRO-3",
+     "id": "2-PRO-3",
+     "name": "2-PRO-3",
      "focus": "big",
      "labels": [
       "big (8 copies at 1+ Lumber, average 0.4)",
@@ -5735,8 +3522,8 @@
      "later": []
     },
     {
-     "id": "3-PRO-4",
-     "name": "3-PRO-4",
+     "id": "2-PRO-4",
+     "name": "2-PRO-4",
      "focus": "open",
      "labels": [
       "big (8 copies at 1+ Lumber, average 0.4)",
@@ -5773,8 +3560,8 @@
    ],
    "bpro": [
     {
-     "id": "3-BPRO-1",
-     "name": "3-BPRO-1",
+     "id": "2-BPRO-1",
+     "name": "2-BPRO-1",
      "focus": "swarm",
      "labels": [
       "swarm (16 copies at 0 Lumber)",
@@ -5810,8 +3597,8 @@
      "later": []
     },
     {
-     "id": "3-BPRO-2",
-     "name": "3-BPRO-2",
+     "id": "2-BPRO-2",
+     "name": "2-BPRO-2",
      "focus": "big",
      "labels": [
       "big (8 copies at 1+ Lumber, average 0.4)",
@@ -5847,8 +3634,8 @@
      "later": []
     },
     {
-     "id": "3-BPRO-3",
-     "name": "3-BPRO-3",
+     "id": "2-BPRO-3",
+     "name": "2-BPRO-3",
      "focus": "open",
      "labels": [
       "swarm (16 copies at 0 Lumber)",
@@ -5883,8 +3670,8 @@
      "later": []
     },
     {
-     "id": "3-BPRO-4",
-     "name": "3-BPRO-4",
+     "id": "2-BPRO-4",
+     "name": "2-BPRO-4",
      "focus": "family:tide",
      "labels": [
       "big (8 copies at 1+ Lumber, average 0.4)",
@@ -7961,8 +5748,8 @@
    ],
    "wpro": [
     {
-     "id": "3-WPRO-1",
-     "name": "3-WPRO-1",
+     "id": "2-WPRO-1",
+     "name": "2-WPRO-1",
      "focus": "weak",
      "labels": [
       "swarm (20 copies at 0 Lumber)",
@@ -7995,8 +5782,8 @@
      "later": []
     },
     {
-     "id": "3-WPRO-2",
-     "name": "3-WPRO-2",
+     "id": "2-WPRO-2",
+     "name": "2-WPRO-2",
      "focus": "weak",
      "labels": [
       "swarm (16 copies at 0 Lumber)",
@@ -8030,7 +5817,7 @@
    ]
   },
   "mg": {
-   "map": 3,
+   "map": 2,
    "side": "mb",
    "name": "Smugglers' Grotto",
    "field": {
@@ -10618,6 +8405,2219 @@
     }
    ]
   },
+  "mq": {
+   "map": 3,
+   "name": "Clovermead",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "cloudy": true,
+     "phase": "cycle",
+     "thunderstorm": 1
+    },
+    "terrain": {
+     "biome": "meadow",
+     "tier": 1
+    },
+    "fights": [
+     "1-A-1",
+     "1-A-2",
+     "1-A-3",
+     "1-A-4",
+     "1-A-5"
+    ],
+    "boss": "1-A-5",
+    "ties": [],
+    "summary": "aiGuardLethal, cloudy, phase cycle, thunderstorm 1, terrain Open Meadow T1"
+   },
+   "pro": [
+    {
+     "id": "3-PRO-1",
+     "name": "3-PRO-1",
+     "focus": "swarm",
+     "labels": [
+      "swarm (17 copies at 0 Lumber)",
+      "strike-first x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "puddle-skimmer"
+     ],
+     "deck": {
+      "bee-forager": 1,
+      "jay-pilferer": 3,
+      "puddle-skimmer": 4,
+      "river-carp": 4,
+      "skylark": 4,
+      "springtail-hopper": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7083,
+      "ci": [
+       0.6603,
+       0.7564
+      ],
+      "avgLumber": 0.15,
+      "generated": "2026-12-14T18:20:49.620Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-PRO-2",
+     "name": "3-PRO-2",
+     "focus": "open",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "strike-first x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "harvest-mouse": 3,
+      "jay-pilferer": 3,
+      "land-tiller": 3,
+      "lucky-hopper": 3,
+      "puddle-skimmer": 4,
+      "skylark": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6719,
+      "ci": [
+       0.6162,
+       0.7276
+      ],
+      "avgLumber": 0.3,
+      "generated": "2026-12-14T18:20:49.620Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-PRO-3",
+     "name": "3-PRO-3",
+     "focus": "big",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "chipmunk-forager": 3,
+      "duck-paddler": 2,
+      "jay-pilferer": 4,
+      "lucky-hopper": 4,
+      "red-backed-salamander": 3,
+      "skylark": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6354,
+      "ci": [
+       0.5757,
+       0.6951
+      ],
+      "avgLumber": 0.4,
+      "generated": "2026-12-14T18:20:49.620Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-PRO-4",
+     "name": "3-PRO-4",
+     "focus": "family:guard",
+     "labels": [
+      "swarm (16 copies at 0 Lumber)",
+      "guard x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "chipmunk-forager": 3,
+      "cricket-drummer": 2,
+      "lucky-hopper": 4,
+      "red-backed-salamander": 4,
+      "skylark": 3,
+      "terrier-pup": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6146,
+      "ci": [
+       0.5534,
+       0.6758
+      ],
+      "avgLumber": 0.2,
+      "generated": "2026-12-14T18:20:49.620Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "3-BPRO-1",
+     "name": "3-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "cottontail": 2,
+      "courier-pigeon": 2,
+      "jay-pilferer": 4,
+      "land-tiller": 4,
+      "lucky-hopper": 4,
+      "puddle-skimmer": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
+      "score": 0.7292,
+      "ci": [
+       0.6844,
+       0.7739
+      ],
+      "avgLumber": 0.4,
+      "generated": "2026-12-14T18:25:08.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-BPRO-2",
+     "name": "3-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)",
+      "guard x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "cottontail": 2,
+      "jay-pilferer": 4,
+      "lucky-hopper": 4,
+      "puddle-skimmer": 3,
+      "red-backed-salamander": 4,
+      "terrier-pup": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
+      "score": 0.7031,
+      "ci": [
+       0.652,
+       0.7543
+      ],
+      "avgLumber": 0.4,
+      "generated": "2026-12-14T18:25:08.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-BPRO-3",
+     "name": "3-BPRO-3",
+     "focus": "swarm",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "strike-first x7",
+      "guard x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "buck-brawler": 3,
+      "cottontail": 4,
+      "lucky-hopper": 3,
+      "puddle-skimmer": 4,
+      "red-backed-salamander": 3,
+      "terrier-pup": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
+      "score": 0.6563,
+      "ci": [
+       0.5996,
+       0.7129
+      ],
+      "avgLumber": 0.45,
+      "generated": "2026-12-14T18:25:08.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-BPRO-4",
+     "name": "3-BPRO-4",
+     "focus": "family:guard",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)",
+      "guard x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "deck": {
+      "courier-pigeon": 4,
+      "jay-pilferer": 4,
+      "lucky-hopper": 4,
+      "puddle-skimmer": 4,
+      "terrier-pup": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mq --pool buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:guard,open --level 1 --mode map-true",
+      "score": 0.6406,
+      "ci": [
+       0.5872,
+       0.6941
+      ],
+      "avgLumber": 0.4,
+      "generated": "2026-12-14T18:25:08.585Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [
+    {
+     "kind": "pro",
+     "id": "1-A-PRO-2",
+     "deck": {
+      "ant-warrior": 3,
+      "cane-toad": 1,
+      "cricket-drummer": 1,
+      "house-cat": 2,
+      "marsh-harrier": 1,
+      "mayfly-dancer": 1,
+      "mountain-hare": 1,
+      "otter-guard": 1,
+      "prospector-mole": 1,
+      "skunk-gasser": 3,
+      "star-nosed-mole": 5
+     },
+     "source": {
+      "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json",
+      "mode": "map-true",
+      "optimum": 3,
+      "generated": "2026-10-25T01:14:53.394Z",
+      "version": "2.2.0 (2026-10-25, PRO3)",
+      "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+      "score": 0.792,
+      "ci": [
+       0.766,
+       0.818
+      ],
+      "runElo": -26,
+      "renamed": []
+     },
+     "dropped": [
+      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
+     ],
+     "on": "2026-10-29"
+    },
+    {
+     "kind": "pro",
+     "deck": {
+      "ant-warrior": 3,
+      "archerfish": 1,
+      "badger-lumberjack": 1,
+      "bogfire-newt": 1,
+      "dung-beetle": 1,
+      "fungal-colossus": 1,
+      "guppy": 1,
+      "marsh-harrier": 1,
+      "mountain-hare": 1,
+      "newt-doctor": 1,
+      "otter-guard": 4,
+      "peregrine-stooper": 1,
+      "skunk-gasser": 2,
+      "vampire-bat": 1
+     },
+     "source": {
+      "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json",
+      "mode": "map-true",
+      "optimum": 0,
+      "generated": "2026-10-25T01:14:53.394Z",
+      "version": "2.2.0 (2026-10-25, PRO3)",
+      "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+      "score": 0.851,
+      "ci": [
+       0.828,
+       0.873
+      ],
+      "runElo": 0,
+      "renamed": []
+     },
+     "lostTo": "cane-toad:1,field-mouse:3,field-vole:5,honey-bee:1,otter-kit:1,skunk-gasser:4,village-miller:5",
+     "h2h": {
+      "p": 0.858,
+      "n": 400,
+      "ci": [
+       0.82,
+       0.888
+      ],
+      "elo": 312,
+      "eloCI": [
+       263,
+       360
+      ]
+     },
+     "on": "2026-10-29"
+    }
+   ],
+   "skipped": [
+    {
+     "kind": "pro",
+     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json #1",
+     "problems": [
+      "marmot-stonecutter: not obtainable (not in the progression plan or an earlier map's cards)",
+      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
+     ]
+    },
+    {
+     "kind": "pro",
+     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-maptrue.json #3",
+     "problems": [
+      "prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)"
+     ]
+    },
+    {
+     "kind": "bpro",
+     "source": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-bpro.json #1",
+     "problems": [
+      "briarback-hedgehog: not in the map's own pool (BPRO)"
+     ]
+    }
+   ],
+   "notes": [
+    "PRO: 1-A-PRO-2 dropped: prospector-mole: not obtainable (not in the progression plan or an earlier map's cards)",
+    "PRO: PRO-1 replaced: the challenger scores 0.858 over 400 games [0.82, 0.888]",
+    "PRO: left out (-323 Elo below the band): ant-warrior:4,garden-snail:1,house-cat:1,mayfly-dancer:5,sku...",
+    "PRO: left out (-330 Elo below the band): ant-warrior:3,archerfish:1,badger-lumberjack:1,bogfire-newt:...",
+    "BPRO: PRO-1 kept: no candidate beats it by the rule (p >= 0.55 over >= 400 games, interval above 50%)",
+    "BAL16: 4 PRO, 4 BPRO (distinct plans, at most 10 shared copies), 2 WPRO (weak plans low, top-heavy); the previous decks are under history",
+    "SKIR1: (re-run on the owner's 11-12 lists, SKIR3) 4 PRO, 3 BPRO (distinct plans, at most 10 shared copies), 1 WPRO (weak plans low); the previous decks are under history",
+    "DECK1: 4 focused decks (2-PRO-1 swarm, 2-PRO-2 open, 2-PRO-3 big, 2-PRO-4 family:guard); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (2-BPRO-1 big, 2-BPRO-2 open, 2-BPRO-3 swarm, 2-BPRO-4 family:guard); the previous BPRO decks are under history"
+   ],
+   "history": [
+    {
+     "package": "DECK1",
+     "on": "2026-10-30",
+     "why": "replaced by the DECK1 decks (owner step 4: 6 different cards, 4 copies, a focus each)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "cane-toad": 1,
+        "field-mouse": 3,
+        "field-vole": 5,
+        "honey-bee": 1,
+        "otter-kit": 1,
+        "skunk-gasser": 4,
+        "village-miller": 5
+       },
+       "source": {
+        "file": "docs/balance/opt/deckopt-map01-mq-2026-10-29-relfix3-maptrue.json",
+        "mode": "map-true",
+        "optimum": 0,
+        "generated": "2026-10-29T05:05:18.846Z",
+        "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+        "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 8000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+        "score": 0.701,
+        "ci": [
+         0.672,
+         0.73
+        ],
+        "runElo": 0,
+        "renamed": []
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "why": "BPRO rebuilt under the 6/4 rule from the map's list only (decision DECK1-2)",
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bee-forager": 5,
+        "cottontail": 1,
+        "cricket-drummer": 4,
+        "house-cat": 5,
+        "ladybird-guard": 5
+       },
+       "source": {
+        "file": "docs/balance/opt/deckopt-map01-mq-2026-10-25-pro3-bpro.json",
+        "mode": "bpro",
+        "optimum": 0,
+        "generated": "2026-10-25T02:08:07.697Z",
+        "version": "2.2.0 (2026-10-25, PRO3)",
+        "reproduce": "node tools/opt/deckopt.js --map mq --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0 --road-weight 0.25 --ladder none --mode bpro",
+        "score": 0.543,
+        "ci": [
+         0.512,
+         0.574
+        ],
+        "runElo": 0,
+        "renamed": []
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "BAL16",
+     "on": "2026-11-05",
+     "why": "replaced by BAL16's decks (REFDECK-1: the bigger CONTENT10 lists, distinct plans, EFFECTS-1)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "focus": "open",
+       "labels": [
+        "swarm (14 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bramble-sprout": 4,
+        "cricket-drummer": 4,
+        "hawthorn-shieldbug": 2,
+        "planarian-splitter": 4,
+        "slow-worm": 4,
+        "compost-grub": 2
+       },
+       "source": {
+        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
+        "mode": "deck1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.7656,
+        "ci": [
+         0.709,
+         0.8223
+        ],
+        "avgLumber": 0.3,
+        "generated": "2026-10-30T10:03:29.154Z"
+       },
+       "h2h": null,
+       "later": [],
+       "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list under DECK1's 6/4 rule (mudpuppy x4); not re-searched"
+      },
+      {
+       "id": "1-A-PRO-2",
+       "name": "1-A-PRO-2",
+       "focus": "swarm",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "cricket-drummer": 4,
+        "field-mouse": 3,
+        "field-vole": 4,
+        "hawthorn-shieldbug": 4,
+        "slow-worm": 3,
+        "robin-redbreast": 2
+       },
+       "source": {
+        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
+        "mode": "deck1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.6771,
+        "ci": [
+         0.6217,
+         0.7325
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-10-30T10:03:29.154Z"
+       },
+       "h2h": null,
+       "later": [],
+       "bal13cap": "2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat x2 -> robin-redbreast x2 (over the deck's uncommon cap); not re-searched"
+      },
+      {
+       "id": "1-A-PRO-3",
+       "name": "1-A-PRO-3",
+       "focus": "economy",
+       "labels": [
+        "economy (6 resource makers)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "badger-lumberjack": 3,
+        "bramble-sprout": 3,
+        "field-mouse": 4,
+        "leafcutter-gardener": 3,
+        "meadow-rabbit": 3,
+        "planarian-splitter": 4
+       },
+       "source": {
+        "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
+        "mode": "deck1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,slow-worm,vampire-bat,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.6719,
+        "ci": [
+         0.6124,
+         0.7314
+        ],
+        "avgLumber": 0.35,
+        "generated": "2026-10-30T10:03:29.154Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "focus": "swarm",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)",
+        "swarm x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 3,
+        "ant-scout": 4,
+        "bee-forager": 4,
+        "cricket-drummer": 4,
+        "field-mouse": 2,
+        "slow-worm": 3
+       },
+       "source": {
+        "file": "docs/balance/bpro2/bench-deck-map01-mq-2026-10-31.json",
+        "mode": "bpro2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+        "score": 0.6719,
+        "ci": [
+         0.6091,
+         0.7346
+        ],
+        "avgLumber": 0.3,
+        "generated": "2026-11-02T02:36:16.743Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-2",
+       "name": "1-A-BPRO-2",
+       "focus": "open",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 1,
+        "badger-lumberjack": 3,
+        "bee-forager": 4,
+        "bramble-sprout": 4,
+        "cricket-drummer": 4,
+        "meadow-rabbit": 4
+       },
+       "source": {
+        "file": "docs/balance/bpro2/bench-deck-map01-mq-2026-10-31.json",
+        "mode": "bpro2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+        "score": 0.625,
+        "ci": [
+         0.5621,
+         0.6879
+        ],
+        "avgLumber": 0.15,
+        "generated": "2026-11-02T02:36:16.743Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "wpro": [
+      {
+       "id": "1-A-WPRO-1",
+       "name": "1-A-WPRO-1",
+       "focus": "weak",
+       "labels": [
+        "big (12 copies at 1+ Lumber, average 0.8)",
+        "economy (4 resource makers)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "badger-lumberjack": 4,
+        "cottontail": 4,
+        "lucky-hopper": 4,
+        "slow-worm": 4
+       },
+       "source": {
+        "file": "docs/balance/wpro/wpro-map01-mq-2026-11-02.json",
+        "mode": "wpro",
+        "tool": "tools/opt/wpro_2026_11_02.js",
+        "score": 0.0885,
+        "ci": [
+         0.0519,
+         0.1252
+        ],
+        "refWins": 0.8056,
+        "generated": "2026-11-02T07:32:10.591Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SKIR1",
+     "on": "2026-11-11",
+     "why": "replaced by SKIR1's decks (the 2026-11-11 lists: owner Yes + admin adds, THEME8 suggestions; BAL16's rules)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "focus": "family:guard",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)",
+        "guard x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alpine-marmot": 4,
+        "bramble-sprout": 3,
+        "cottontail": 3,
+        "hawthorn-shieldbug": 4,
+        "meadow-rabbit": 4,
+        "newt-doctor": 2
+       },
+       "source": {
+        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "deck1",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.901,
+        "ci": [
+         0.8662,
+         0.9358
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-05T03:01:41.801Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-2",
+       "name": "1-A-PRO-2",
+       "focus": "family:flying",
+       "labels": [
+        "flying x8",
+        "swarm x7"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bee-forager": 4,
+        "cricket-drummer": 2,
+        "fire-ant-raft": 3,
+        "hawthorn-shieldbug": 4,
+        "nutria-reedcutter": 3,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "deck1",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.8177,
+        "ci": [
+         0.769,
+         0.8664
+        ],
+        "avgLumber": 0.35,
+        "generated": "2026-11-05T03:01:41.801Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-3",
+       "name": "1-A-PRO-3",
+       "focus": "big",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.4)",
+        "economy (4 resource makers)",
+        "guard x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "badger-lumberjack": 4,
+        "bramble-sprout": 3,
+        "hawthorn-shieldbug": 4,
+        "newt-doctor": 3,
+        "nutria-reedcutter": 2,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "deck1",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.7656,
+        "ci": [
+         0.7139,
+         0.8173
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-05T03:01:41.801Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-4",
+       "name": "1-A-PRO-4",
+       "focus": "open",
+       "labels": [
+        "swarm (14 copies at 0 Lumber)",
+        "guard x6"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alpine-marmot": 2,
+        "ant-hill": 2,
+        "ant-scout": 4,
+        "cottontail": 4,
+        "hawthorn-shieldbug": 4,
+        "nutria-reedcutter": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/pro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "deck1",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,badger-lumberjack,bee-forager,bee-knight,bramble-sprout,compost-grub,cottontail,cricket-drummer,dung-beetle,field-mouse,field-vole,fire-ant-raft,hawthorn-shieldbug,hedgerow-shrew,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,newt-doctor,nutria-reedcutter,planarian-splitter,robin-redbreast,slow-worm,water-vole,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,compost-grub,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.7656,
+        "ci": [
+         0.713,
+         0.8183
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-05T03:01:41.801Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "focus": "swarm",
+       "labels": [
+        "swarm (20 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bramble-sprout": 3,
+        "cottontail": 2,
+        "cricket-drummer": 4,
+        "field-mouse": 3,
+        "meadow-rabbit": 4,
+        "slow-worm": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "bpro2",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8542,
+        "ci": [
+         0.8074,
+         0.9009
+        ],
+        "avgLumber": 0,
+        "generated": "2026-11-05T01:36:16.389Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-2",
+       "name": "1-A-BPRO-2",
+       "focus": "open",
+       "labels": [
+        "swarm (20 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 1,
+        "bramble-sprout": 4,
+        "cricket-drummer": 4,
+        "field-mouse": 4,
+        "hedgerow-shrew": 3,
+        "woodcock-lookout": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "bpro2",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8542,
+        "ci": [
+         0.809,
+         0.8993
+        ],
+        "avgLumber": 0,
+        "generated": "2026-11-05T01:36:16.389Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-3",
+       "name": "1-A-BPRO-3",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)",
+        "flying x8",
+        "swarm x7"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 3,
+        "ant-scout": 3,
+        "bee-forager": 4,
+        "bramble-sprout": 2,
+        "cricket-drummer": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "bpro2",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8021,
+        "ci": [
+         0.7481,
+         0.8561
+        ],
+        "avgLumber": 0.3,
+        "generated": "2026-11-05T01:36:16.389Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-4",
+       "name": "1-A-BPRO-4",
+       "focus": "big",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.6)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "cricket-drummer": 4,
+        "field-mouse": 4,
+        "field-vole": 4,
+        "lucky-hopper": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/bpro/bench-deck-map01-mq-2026-11-05.json",
+        "mode": "bpro2",
+        "package": "BAL16",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,badger-lumberjack,bee-forager,bramble-sprout,cottontail,cricket-drummer,field-mouse,field-vole,hedgerow-shrew,lucky-hopper,meadow-rabbit,robin-redbreast,slow-worm,woodcock-lookout --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bal16-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.7396,
+        "ci": [
+         0.68,
+         0.7992
+        ],
+        "avgLumber": 0.6,
+        "generated": "2026-11-05T01:36:16.389Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "wpro": [
+      {
+       "id": "1-A-WPRO-1",
+       "name": "1-A-WPRO-1",
+       "focus": "weak low",
+       "labels": [
+        "big (12 copies at 1+ Lumber, average 0.8)",
+        "economy (4 resource makers)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "badger-lumberjack": 4,
+        "cottontail": 4,
+        "lucky-hopper": 4,
+        "slow-worm": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/wpro/wpro-map01-mq-2026-11-05.json",
+        "mode": "wpro",
+        "package": "BAL16",
+        "plan": "low",
+        "tool": "tools/bal16/refdecks_2026_11_05.js",
+        "score": 0.1719,
+        "ci": [
+         0.1241,
+         0.2197
+        ],
+        "refWins": 0.7639,
+        "generated": "2026-11-05T04:31:04.358Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-WPRO-2",
+       "name": "1-A-WPRO-2",
+       "focus": "weak top-heavy",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.6)",
+        "swarm x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "ant-scout": 4,
+        "bramble-sprout": 2,
+        "cottontail": 2,
+        "field-vole": 4,
+        "lucky-hopper": 4
+       },
+       "source": {
+        "file": "docs/balance/bal16/wpro/wpro-map01-mq-2026-11-05.json",
+        "mode": "wpro",
+        "package": "BAL16",
+        "plan": "top-heavy",
+        "tool": "tools/bal16/refdecks_2026_11_05.js",
+        "score": 0.2865,
+        "ci": [
+         0.2301,
+         0.3428
+        ],
+        "refWins": 0.7222,
+        "generated": "2026-11-05T04:31:04.358Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SKIR3",
+     "on": "2026-11-12",
+     "why": "replaced by the re-run of SKIR1's search on the owner's 11-12 lists (SKIR3)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "focus": "open",
+       "labels": [
+        "swarm (14 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 4,
+        "compost-grub": 2,
+        "cricket-drummer": 4,
+        "harvest-mouse": 4,
+        "hawthorn-shieldbug": 4,
+        "jackrabbit-sprinter": 2
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9219,
+        "ci": [
+         0.8861,
+         0.9577
+        ],
+        "avgLumber": 0.3,
+        "generated": "2026-11-10T21:01:26.890Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): field-vole x2, leafcutter-gardener x4, nightjar-drifter x2 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-PRO-2",
+       "name": "1-A-PRO-2",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (20 copies at 0 Lumber)",
+        "flying x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 4,
+        "cricket-drummer": 4,
+        "earthworm": 4,
+        "meadow-rabbit": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9167,
+        "ci": [
+         0.8785,
+         0.9548
+        ],
+        "avgLumber": 0,
+        "generated": "2026-11-10T21:01:26.890Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): bee-drone x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-PRO-3",
+       "name": "1-A-PRO-3",
+       "focus": "family:guard",
+       "labels": [
+        "swarm (14 copies at 0 Lumber)",
+        "guard x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 2,
+        "alpine-marmot": 4,
+        "ant-hill": 2,
+        "bee-sentry": 4,
+        "cricket-drummer": 4,
+        "hawthorn-shieldbug": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9167,
+        "ci": [
+         0.882,
+         0.9513
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-10T21:01:26.890Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-4",
+       "name": "1-A-PRO-4",
+       "focus": "big",
+       "labels": [
+        "big (11 copies at 1+ Lumber, average 0.6)",
+        "flying x6"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 3,
+        "earthworm": 2,
+        "hawthorn-shieldbug": 4,
+        "jackrabbit-sprinter": 4,
+        "planarian-splitter": 3,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,dung-beetle,earthworm,field-mouse,field-vole,fire-ant-raft,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,ladybird-guard,leafcutter-gardener,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nightjar-drifter,planarian-splitter,robin-redbreast,seed-cache-squirrel,slow-worm,water-vole --max-unique 6 --max-copies 4 --budget 1200 --final-games 24 --seed skir1-pro --focus family:flying,family:guard,big,open --anchor ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,compost-grub,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.8698,
+        "ci": [
+         0.8252,
+         0.9144
+        ],
+        "avgLumber": 0.55,
+        "generated": "2026-11-10T21:01:26.890Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): bee-drone x2, seed-cache-squirrel x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      }
+     ],
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (15 copies at 0 Lumber)",
+        "flying x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "compost-grub": 4,
+        "cricket-drummer": 3,
+        "harvest-mouse": 4,
+        "jackrabbit-sprinter": 4,
+        "meadow-rabbit": 1,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.9219,
+        "ci": [
+         0.8856,
+         0.9582
+        ],
+        "avgLumber": 0.25,
+        "generated": "2026-11-10T18:56:46.912Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): clover-butterfly x4, ladybird-guard x4, lucky-hopper x1 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-BPRO-2",
+       "name": "1-A-BPRO-2",
+       "focus": "big",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.4)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "compost-grub": 4,
+        "cricket-drummer": 4,
+        "harvest-mouse": 4,
+        "jackrabbit-sprinter": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8906,
+        "ci": [
+         0.8492,
+         0.9321
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-10T18:56:46.912Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): field-mouse x4, lucky-hopper x4, seed-cache-squirrel x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-BPRO-3",
+       "name": "1-A-BPRO-3",
+       "focus": "swarm",
+       "labels": [
+        "swarm (20 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 4,
+        "bee-sentry": 4,
+        "compost-grub": 4,
+        "cricket-drummer": 4,
+        "earthworm": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8333,
+        "ci": [
+         0.7903,
+         0.8764
+        ],
+        "avgLumber": 0,
+        "generated": "2026-11-10T18:56:46.912Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): field-vole x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-BPRO-4",
+       "name": "1-A-BPRO-4",
+       "focus": "open",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 4,
+        "cricket-drummer": 4,
+        "harvest-mouse": 4,
+        "jackrabbit-sprinter": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-drone,bee-sentry,clover-butterfly,cottontail,cricket-drummer,earthworm,field-mouse,field-vole,harvest-mouse,jackrabbit-sprinter,ladybird-guard,lucky-hopper,meadow-rabbit,robin-redbreast,seed-cache-squirrel,slow-worm --max-unique 6 --max-copies 4 --budget 1500 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.7969,
+        "ci": [
+         0.7454,
+         0.8484
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-10T18:56:46.912Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): bee-drone x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      }
+     ],
+     "wpro": [
+      {
+       "id": "1-A-WPRO-1",
+       "name": "1-A-WPRO-1",
+       "focus": "weak top-heavy",
+       "labels": [
+        "big (12 copies at 1+ Lumber, average 0.8)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "jackrabbit-sprinter": 4,
+        "meadow-rabbit": 4,
+        "robin-redbreast": 4,
+        "slow-worm": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
+        "mode": "wpro",
+        "package": "SKIR1",
+        "plan": "top-heavy",
+        "tool": "tools/skir1/refdecks_2026_11_11.js",
+        "score": 0.2083,
+        "ci": [
+         0.1537,
+         0.263
+        ],
+        "refWins": 0.9028,
+        "generated": "2026-11-10T22:49:25.960Z"
+       },
+       "h2h": null,
+       "later": [],
+       "skir3": "2026-11-12 (SKIR3): lucky-hopper x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+      },
+      {
+       "id": "1-A-WPRO-2",
+       "name": "1-A-WPRO-2",
+       "focus": "weak low",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "cottontail": 4,
+        "earthworm": 4,
+        "harvest-mouse": 4,
+        "jackrabbit-sprinter": 4,
+        "meadow-rabbit": 4
+       },
+       "source": {
+        "file": "docs/balance/skir1/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
+        "mode": "wpro",
+        "package": "SKIR1",
+        "plan": "low",
+        "tool": "tools/skir1/refdecks_2026_11_11.js",
+        "score": 0.2552,
+        "ci": [
+         0.1985,
+         0.3119
+        ],
+        "refWins": 0.8611,
+        "generated": "2026-11-10T22:49:25.960Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SIDE2",
+     "on": "2026-11-13",
+     "why": "replaced by the re-run of SKIR1's search on the SIDE1 side lists (SIDE2)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "focus": "open",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 4,
+        "ant-scout": 4,
+        "cricket-drummer": 4,
+        "mountain-hare": 3,
+        "planarian-splitter": 3,
+        "robin-redbreast": 2
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9635,
+        "ci": [
+         0.9371,
+         0.99
+        ],
+        "avgLumber": 0.15,
+        "generated": "2026-11-12T12:00:43.244Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-2",
+       "name": "1-A-PRO-2",
+       "focus": "big",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.4)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "compost-grub": 3,
+        "cottontail": 2,
+        "hawthorn-shieldbug": 4,
+        "jackrabbit-sprinter": 4,
+        "mountain-hare": 3,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9427,
+        "ci": [
+         0.9114,
+         0.974
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-12T12:00:43.244Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-3",
+       "name": "1-A-PRO-3",
+       "focus": "swarm",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "burrow-rabbit": 4,
+        "cricket-drummer": 2,
+        "harvest-mouse": 3,
+        "jackrabbit-sprinter": 3,
+        "mountain-hare": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9427,
+        "ci": [
+         0.9114,
+         0.974
+        ],
+        "avgLumber": 0.15,
+        "generated": "2026-11-12T12:00:43.244Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-4",
+       "name": "1-A-PRO-4",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)",
+        "flying x10"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 3,
+        "alpine-marmot": 3,
+        "balloon-archer": 4,
+        "bee-sentry": 2,
+        "compost-grub": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-hill,ant-scout,balloon-archer,bee-sentry,burrow-rabbit,compost-grub,cottontail,cricket-drummer,earthworm,fire-ant-raft,forager-ant,harvest-mouse,hawthorn-shieldbug,jackrabbit-sprinter,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,planarian-splitter,robin-redbreast,slow-worm,worker-ant --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-hill,ant-scout,bee-sentry,compost-grub,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9115,
+        "ci": [
+         0.8719,
+         0.951
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-12T12:00:43.244Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)",
+        "flying x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-scout": 1,
+        "bee-sentry": 4,
+        "cricket-drummer": 4,
+        "jackrabbit-sprinter": 4,
+        "robin-redbreast": 4,
+        "slow-worm": 3
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-sentry,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.9583,
+        "ci": [
+         0.9319,
+         0.9848
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-12T10:45:44.704Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-2",
+       "name": "1-A-BPRO-2",
+       "focus": "open",
+       "labels": [
+        "swarm (18 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 2,
+        "cricket-drummer": 4,
+        "earthworm": 4,
+        "meadow-rabbit": 4,
+        "robin-redbreast": 2,
+        "slow-worm": 4
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-hill,ant-scout,bee-sentry,cottontail,cricket-drummer,earthworm,harvest-mouse,jackrabbit-sprinter,meadow-rabbit,robin-redbreast,slow-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,big,swarm,open --level 1 --mode map-true",
+        "score": 0.8125,
+        "ci": [
+         0.7615,
+         0.8635
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-12T10:45:44.704Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "wpro": [
+      {
+       "id": "1-A-WPRO-1",
+       "name": "1-A-WPRO-1",
+       "focus": "weak low",
+       "labels": [
+        "big (8 copies at 1+ Lumber, average 0.6)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "ant-hill": 4,
+        "cottontail": 4,
+        "earthworm": 4,
+        "jackrabbit-sprinter": 4,
+        "meadow-rabbit": 4
+       },
+       "source": {
+        "file": "docs/balance/skir3/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
+        "mode": "wpro",
+        "package": "SKIR1",
+        "run": "SKIR3",
+        "plan": "low",
+        "tool": "tools/skir1/refdecks_2026_11_11.js",
+        "score": 0.1875,
+        "ci": [
+         0.1341,
+         0.2409
+        ],
+        "refWins": 0.9167,
+        "generated": "2026-11-12T13:29:10.381Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SIDE2",
+     "on": "2026-11-13",
+     "why": "replaced by the re-run of SKIR1's search on the SIDE1 side lists (SIDE2)",
+     "pro": [
+      {
+       "id": "1-A-PRO-1",
+       "name": "1-A-PRO-1",
+       "focus": "open",
+       "labels": [
+        "swarm (17 copies at 0 Lumber)",
+        "flying x7"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 4,
+        "burrow-rabbit": 2,
+        "chipmunk-cavalry": 3,
+        "clover-butterfly": 3,
+        "mountain-hare": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9219,
+        "ci": [
+         0.8889,
+         0.9549
+        ],
+        "avgLumber": 0.15,
+        "generated": "2026-11-13T00:48:52.464Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-2",
+       "name": "1-A-PRO-2",
+       "focus": "swarm",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alley-cat": 4,
+        "alpine-marmot": 3,
+        "ant-scout": 2,
+        "bee-sentry": 3,
+        "chipmunk-cavalry": 4,
+        "meadow-rabbit": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.9063,
+        "ci": [
+         0.8672,
+         0.9453
+        ],
+        "avgLumber": 0.2,
+        "generated": "2026-11-13T00:48:52.464Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-3",
+       "name": "1-A-PRO-3",
+       "focus": "family:flying",
+       "labels": [
+        "swarm (18 copies at 0 Lumber)",
+        "flying x16"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "balloon-archer": 2,
+        "bee-forager": 3,
+        "bee-sentry": 4,
+        "burrow-rabbit": 4,
+        "clover-butterfly": 3,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.8906,
+        "ci": [
+         0.8519,
+         0.9293
+        ],
+        "avgLumber": 0.1,
+        "generated": "2026-11-13T00:48:52.464Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-PRO-4",
+       "name": "1-A-PRO-4",
+       "focus": "big",
+       "labels": [
+        "big (10 copies at 1+ Lumber, average 0.7)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "alpine-marmot": 2,
+        "barkplate-beetle": 3,
+        "chipmunk-cavalry": 4,
+        "dormouse": 4,
+        "lucky-hopper": 3,
+        "mountain-hare": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/pro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "deck1",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool alley-cat,alpine-marmot,ant-scout,balloon-archer,barkplate-beetle,bee-forager,bee-knight,bee-sentry,burrow-rabbit,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,mountain-hare,mudpuppy,newt-doctor,nutria-reedcutter,planarian-splitter,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 8000 --final-games 24 --seed skir1-pro --focus family:flying,big,swarm,open --anchor ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,compost-grub,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --anchor-min 10 --level 1 --mode map-true",
+        "score": 0.8385,
+        "ci": [
+         0.7959,
+         0.8812
+        ],
+        "avgLumber": 0.65,
+        "generated": "2026-11-13T00:48:52.464Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "bpro": [
+      {
+       "id": "1-A-BPRO-1",
+       "name": "1-A-BPRO-1",
+       "focus": "family:flying",
+       "labels": [
+        "big (8 copies at 1 Lumber, average 0.4)",
+        "strike-first x8",
+        "flying x8"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "chipmunk-cavalry": 4,
+        "clover-butterfly": 4,
+        "dormouse": 4,
+        "jackrabbit-sprinter": 4,
+        "robin-redbreast": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,family:strike-first,big,open --level 1 --mode map-true",
+        "score": 0.9323,
+        "ci": [
+         0.9006,
+         0.964
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-12T20:02:31.627Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-BPRO-2",
+       "name": "1-A-BPRO-2",
+       "focus": "big",
+       "labels": [
+        "big (8 copies at 1 Lumber, average 0.4)",
+        "strike-first x8",
+        "flying x6"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "chipmunk-cavalry": 4,
+        "honey-bee": 4,
+        "jackrabbit-sprinter": 4,
+        "meadow-rabbit": 3,
+        "puddle-skimmer": 3,
+        "robin-redbreast": 2
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/bpro/bench-deck-map01-mq-2026-11-11.json",
+        "mode": "bpro2",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+        "reproduce": "node tools/bench/bench.js deck --map mq --pool ant-scout,bee-forager,chipmunk-cavalry,clover-butterfly,cottontail,dormouse,honey-bee,jackrabbit-sprinter,lucky-hopper,meadow-rabbit,puddle-skimmer,robin-redbreast --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed skir1-bpro --focus family:flying,family:strike-first,big,open --level 1 --mode map-true",
+        "score": 0.6979,
+        "ci": [
+         0.6374,
+         0.7585
+        ],
+        "avgLumber": 0.4,
+        "generated": "2026-11-12T20:02:31.627Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ],
+     "wpro": [
+      {
+       "id": "1-A-WPRO-1",
+       "name": "1-A-WPRO-1",
+       "focus": "weak low",
+       "labels": [
+        "big (8 copies at 1 Lumber, average 0.4)"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bee-forager": 4,
+        "chipmunk-cavalry": 4,
+        "cottontail": 4,
+        "lucky-hopper": 4,
+        "puddle-skimmer": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
+        "mode": "wpro",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "plan": "low",
+        "tool": "tools/skir1/refdecks_2026_11_11.js",
+        "score": 0.349,
+        "ci": [
+         0.2881,
+         0.4098
+        ],
+        "refWins": 0.8056,
+        "generated": "2026-11-13T01:30:48.585Z"
+       },
+       "h2h": null,
+       "later": []
+      },
+      {
+       "id": "1-A-WPRO-2",
+       "name": "1-A-WPRO-2",
+       "focus": "weak top-heavy",
+       "labels": [
+        "swarm (16 copies at 0 Lumber)",
+        "flying x12"
+       ],
+       "level": 1,
+       "leaders": [],
+       "deck": {
+        "bee-forager": 4,
+        "clover-butterfly": 4,
+        "honey-bee": 4,
+        "lucky-hopper": 4,
+        "meadow-rabbit": 4
+       },
+       "source": {
+        "file": "docs/balance/side2/refdecks/wpro/wpro-map01-mq-2026-11-11.json",
+        "mode": "wpro",
+        "package": "SKIR1",
+        "run": "SIDE2",
+        "plan": "top-heavy",
+        "tool": "tools/skir1/refdecks_2026_11_11.js",
+        "score": 0.4479,
+        "ci": [
+         0.3812,
+         0.5146
+        ],
+        "refWins": 0.6806,
+        "generated": "2026-11-13T01:30:48.585Z"
+       },
+       "h2h": null,
+       "later": []
+      }
+     ]
+    },
+    {
+     "package": "SKWK2",
+     "on": "2026-11-18",
+     "why": "N-SK / N-WK decks brought to the protocol marks against the REFIT5 / REFIT6 Map references (docs/balance/skwk2/)",
+     "decks": {
+      "1-A-BPRO-1": {
+       "chipmunk-cavalry": 4,
+       "clover-butterfly": 4,
+       "honey-bee": 2,
+       "ladybird-guard": 2,
+       "meadow-rabbit": 4,
+       "robin-redbreast": 4
+      },
+      "1-A-BPRO-2": {
+       "ant-scout": 4,
+       "clover-butterfly": 4,
+       "dormouse": 4,
+       "ladybird-guard": 4,
+       "robin-redbreast": 4
+      },
+      "1-A-BPRO-3": {
+       "chipmunk-cavalry": 4,
+       "clover-butterfly": 2,
+       "cottontail": 3,
+       "dormouse": 4,
+       "lucky-hopper": 4,
+       "robin-redbreast": 3
+      }
+     }
+    },
+    {
+     "package": "SKWK4",
+     "on": "2026-11-19",
+     "why": "N-SK / N-WK decks brought to the protocol marks against the rebuilt reference ladder (docs/balance/skwk4/)",
+     "decks": {
+      "1-A-BPRO-1": {
+       "chipmunk-cavalry": 4,
+       "clover-butterfly": 4,
+       "ladybird-guard": 2,
+       "meadow-rabbit": 4,
+       "lucky-hopper": 4,
+       "ant-scout": 2
+      }
+     }
+    },
+    {
+     "package": "PROLIST",
+     "on": "2026-11-22",
+     "why": "owner 2026-11-22 09:56 \"Do not use cards not in the map list.\": a SPECIAL-tier card off, the deck repaired and tuned to its mark (docs/balance/prolist/)",
+     "decks": {
+      "1-A-BPRO-1": {
+       "chipmunk-cavalry": 4,
+       "clover-butterfly": 4,
+       "ladybird-guard": 2,
+       "lucky-hopper": 4,
+       "ant-scout": 2,
+       "puddle-skimmer": 4
+      },
+      "1-A-BPRO-2": {
+       "ant-scout": 4,
+       "clover-butterfly": 4,
+       "dormouse": 4,
+       "ladybird-guard": 4,
+       "bee-forager": 4
+      },
+      "1-A-BPRO-3": {
+       "chipmunk-cavalry": 4,
+       "clover-butterfly": 2,
+       "cottontail": 3,
+       "lucky-hopper": 4,
+       "jackrabbit-sprinter": 4,
+       "honey-bee": 3
+      },
+      "1-A-PRO-2": {
+       "alley-cat": 3,
+       "alpine-marmot": 3,
+       "clover-butterfly": 4,
+       "compost-grub": 2,
+       "hawthorn-shieldbug": 4,
+       "robin-redbreast": 4
+      },
+      "1-A-PRO-4": {
+       "burrow-rabbit": 3,
+       "chipmunk-cavalry": 4,
+       "compost-grub": 4,
+       "dormouse": 3,
+       "hawthorn-shieldbug": 4,
+       "robin-redbreast": 2
+      },
+      "1-A-WPRO-1": {
+       "ant-scout": 3,
+       "bee-forager": 4,
+       "cottontail": 4,
+       "honey-bee": 4,
+       "ladybird-guard": 1,
+       "puddle-skimmer": 4
+      }
+     }
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "cycle",
+       "thunderstorm": true
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 1
+      },
+      "fights": [
+       "1-A-1",
+       "1-A-2",
+       "1-A-3",
+       "1-A-4",
+       "1-A-5"
+      ],
+      "boss": "1-A-5",
+      "ties": [],
+      "summary": "aiGuardLethal, phase cycle, thunderstorm, terrain Open Meadow T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "cloudy": true,
+       "phase": "cycle"
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 1
+      },
+      "fights": [
+       "1-A-1",
+       "1-A-2",
+       "1-A-3",
+       "1-A-4",
+       "1-A-5"
+      ],
+      "boss": "1-A-5",
+      "ties": [],
+      "summary": "aiGuardLethal, cloudy, phase cycle, terrain Open Meadow T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    }
+   ],
+   "wpro": [
+    {
+     "id": "3-WPRO-1",
+     "name": "3-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 1.1)",
+      "guard x8"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "buck-brawler": 4,
+      "chipmunk-cavalry": 4,
+      "cottontail": 2,
+      "courier-pigeon": 4,
+      "jay-pilferer": 2,
+      "rodent-king": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map02-mq-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0885,
+      "ci": [
+       0.058,
+       0.1191
+      ],
+      "refWins": 0.9861,
+      "generated": "2026-12-14T17:57:57.419Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "3-WPRO-2",
+     "name": "3-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 1.0)",
+      "guard x8",
+      "strike-first x8"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "buck-brawler": 4,
+      "chipmunk-cavalry": 4,
+      "cottontail": 4,
+      "rodent-king": 4,
+      "skylark": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map02-mq-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0937,
+      "ci": [
+       0.0636,
+       0.1239
+      ],
+      "refWins": 0.9861,
+      "generated": "2026-12-14T17:57:57.419Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
+  },
   "mp": {
    "map": 4,
    "name": "Lilypad Reach",
@@ -10658,12 +10658,12 @@
      ],
      "level": 1,
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
      "deck": {
       "beaver-builder": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "meadow-frog": 4,
       "pond-duck": 2,
       "raft-spider": 4
@@ -10682,7 +10682,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-2",
@@ -10694,14 +10695,14 @@
      ],
      "level": 1,
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
      "deck": {
       "beaver-builder": 4,
       "bee-forager": 4,
       "duck-paddler": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "pond-duck": 2
      },
      "source": {
@@ -10718,7 +10719,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-3",
@@ -10730,13 +10732,13 @@
      ],
      "level": 1,
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
      "deck": {
       "beaver-builder": 3,
       "bee-forager": 4,
       "conch-crawler": 2,
-      "grass-snake": 3,
+      "lotus-frog": 3,
       "grey-seal-bull": 4,
       "water-vole": 4
      },
@@ -10754,7 +10756,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-PRO-4",
@@ -10765,12 +10768,12 @@
      ],
      "level": 1,
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
      "deck": {
       "bee-forager": 4,
       "conch-crawler": 4,
-      "grass-snake": 3,
+      "lotus-frog": 3,
       "muskrat-reedgatherer": 3,
       "raft-spider": 4,
       "water-vole": 2
@@ -10789,7 +10792,8 @@
       "generated": "2026-12-14T17:44:21.297Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "bpro": [
@@ -10803,12 +10807,12 @@
      ],
      "level": 1,
      "leaders": [
-      "grass-snake"
+      "lotus-frog"
      ],
      "deck": {
       "beaver-builder": 4,
       "duck-paddler": 1,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "muskrat-reedgatherer": 3,
       "raft-spider": 4,
       "water-vole": 4
@@ -10827,7 +10831,8 @@
       "generated": "2026-12-14T17:50:36.171Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "4-BPRO-2",
@@ -12853,7 +12858,7 @@
      "deck": {
       "beaver-builder": 2,
       "duck-paddler": 2,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "lodge-engineer": 4,
       "river-dolphin": 4,
       "riverworks-bastion": 4
@@ -12886,8 +12891,8 @@
      "leaders": [],
      "deck": {
       "beaver-builder": 4,
-      "grass-snake": 4,
       "lotus-frog": 4,
+      "raft-spider": 4,
       "river-dolphin": 4,
       "riverworks-bastion": 4
      },
@@ -12904,7 +12909,8 @@
       "generated": "2026-12-14T17:51:25.965Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ]
   },
@@ -12955,7 +12961,7 @@
      "deck": {
       "bee-forager": 2,
       "conch-herald": 3,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "tunnel-ant": 3
@@ -12974,7 +12980,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-2",
@@ -12992,7 +12999,7 @@
      "deck": {
       "bee-forager": 2,
       "cormorant": 4,
-      "hawk-arrowkeeper": 2,
+      "eagle-sharpshooter": 2,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "razorbill": 4
@@ -13011,7 +13018,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-3",
@@ -13025,14 +13033,14 @@
      ],
      "level": 1,
      "leaders": [
-      "driftwood-crab"
+      "razorbill"
      ],
      "deck": {
       "chipmunk-cavalry": 3,
       "driftwood-crab": 3,
       "gannet-nestweaver": 4,
-      "great-skua": 2,
-      "hawk-arrowkeeper": 4,
+      "razorbill": 2,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4
      },
      "source": {
@@ -13049,7 +13057,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-PRO-4",
@@ -13070,7 +13079,7 @@
       "conch-herald": 4,
       "eagle-sharpshooter": 4,
       "grey-seal-bull": 2,
-      "hawk-arrowkeeper": 3
+      "shell-drop-gull": 3
      },
      "source": {
       "file": "docs/balance/deck1/bench-deck-map05-mc-2026-10-30.json",
@@ -13086,7 +13095,8 @@
       "generated": "2026-12-14T17:55:16.961Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "bpro": [
@@ -13105,7 +13115,7 @@
      ],
      "deck": {
       "grey-seal-bull": 4,
-      "hawk-arrowkeeper": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "shell-drop-gull": 4
@@ -13124,7 +13134,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-2",
@@ -13143,8 +13154,8 @@
       "beachcomber-sanderling": 3,
       "conch-herald": 1,
       "cormorant": 4,
-      "great-skua": 4,
-      "hawk-arrowkeeper": 4,
+      "razorbill": 4,
+      "eagle-sharpshooter": 4,
       "kittiwake-flock": 4
      },
      "source": {
@@ -13161,7 +13172,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-3",
@@ -13174,12 +13186,12 @@
      ],
      "level": 1,
      "leaders": [
-      "great-skua"
+      "razorbill"
      ],
      "deck": {
       "eagle-sharpshooter": 4,
       "gannet-nestweaver": 4,
-      "great-skua": 4,
+      "razorbill": 4,
       "gull-thief": 4,
       "kittiwake-flock": 4
      },
@@ -13197,7 +13209,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "5-BPRO-4",
@@ -13209,12 +13222,12 @@
      ],
      "level": 1,
      "leaders": [
-      "great-skua"
+      "razorbill"
      ],
      "deck": {
       "beachcomber-sanderling": 4,
       "eagle-sharpshooter": 2,
-      "great-skua": 4,
+      "razorbill": 4,
       "kittiwake-flock": 4,
       "limpet-clinger": 4,
       "shell-drop-gull": 2
@@ -13233,7 +13246,8 @@
       "generated": "2026-12-14T17:57:17.197Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "replaced": [
@@ -13338,11 +13352,10 @@
       "fulmar-spitter": 1,
       "gannet-nestweaver": 4,
       "golden-eagle-diver": 1,
-      "great-skua": 2,
+      "razorbill": 4,
       "kittiwake-flock": 4,
       "mountain-goat-climber": 1,
       "peak-condor": 2,
-      "razorbill": 2,
       "cave-swiftlet": 2,
       "sparrow-chick": 1
      },
@@ -13430,7 +13443,7 @@
       "cricket-drummer": 1,
       "fulmar-spitter": 2,
       "golden-eagle-diver": 1,
-      "great-skua": 1,
+      "razorbill": 1,
       "harvest-mouse": 1,
       "hawk-arrowkeeper": 1,
       "meadow-rabbit": 2,
@@ -13509,7 +13522,7 @@
       "fulmar-spitter": 3,
       "gannet-nestweaver": 1,
       "golden-eagle-diver": 2,
-      "great-skua": 1,
+      "razorbill": 1,
       "hawk-arrowkeeper": 1,
       "kittiwake-flock": 4,
       "oyster-bank": 2,
@@ -13577,14 +13590,13 @@
      "deck": {
       "fulmar-spitter": 2,
       "golden-eagle-diver": 3,
-      "great-skua": 4,
+      "razorbill": 5,
       "hawk-arrowkeeper": 1,
       "kittiwake-flock": 2,
       "oyster-bank": 4,
       "peak-condor": 1,
       "peregrine-stooper": 1,
-      "puffin-diver": 1,
-      "razorbill": 1
+      "puffin-diver": 1
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map03-mc-2026-10-25-pro3-bpro.json",
@@ -13615,12 +13627,11 @@
       "fulmar-spitter": 1,
       "gannet-nestweaver": 2,
       "golden-eagle-diver": 4,
-      "great-skua": 1,
+      "razorbill": 2,
       "kittiwake-flock": 2,
       "oyster-bank": 2,
       "peak-condor": 5,
-      "peregrine-stooper": 1,
-      "razorbill": 1
+      "peregrine-stooper": 1
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map03-mc-2026-10-25-pro3-bpro.json",
@@ -15751,7 +15762,7 @@
         "caiman-hatchling": 1,
         "constrictor-coil": 1,
         "fire-ant-raft": 1,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grass-viper": 2,
         "moat-snapper": 1,
         "muskrat-reedgatherer": 2,
@@ -15893,7 +15904,7 @@
         "caiman-hatchling": 3,
         "crocodile-ambusher": 1,
         "fen-mink": 1,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grass-viper": 2,
         "moat-snapper": 2,
         "muskrat-reedgatherer": 1,
@@ -17162,7 +17173,7 @@
         "alley-cat": 4,
         "nutria-reedcutter": 4,
         "fire-ant-raft": 4,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "marsh-mallow-hare": 2,
         "otter-centurion": 2
        },
@@ -17857,7 +17868,7 @@
       "anhinga-spearbird": 2,
       "baby-horned-capybara": 5,
       "buzzed-chipmunk": 3,
-      "grass-snake": 1,
+      "lotus-frog": 1,
       "grass-viper": 4,
       "mosquito-cloud": 2,
       "nutria-reedcutter": 1,
@@ -17894,7 +17905,7 @@
       "buzzed-chipmunk": 2,
       "crocodile-ambusher": 1,
       "echo-keeper": 2,
-      "grass-snake": 1,
+      "lotus-frog": 1,
       "grass-viper": 3,
       "marsh-harrier": 1,
       "moat-snapper": 1,
@@ -25083,7 +25094,7 @@
        "deck": {
         "ant-warrior": 2,
         "dung-beetle": 5,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "meadow-frog": 4,
         "otter-centurion": 3,
         "trapdoor-spider": 2,
@@ -36700,7 +36711,7 @@
         "anhinga-spearbird": 4,
         "feral-tomcat": 4,
         "fox-kit": 3,
-        "grass-snake": 2,
+        "lotus-frog": 2,
         "owl-nightwatch": 3,
         "redwood-woodpecker": 4
        },
@@ -36738,7 +36749,7 @@
        "deck": {
         "anhinga-spearbird": 4,
         "berserker-boar": 4,
-        "grass-snake": 1,
+        "lotus-frog": 1,
         "grizzly-vanguard": 4,
         "owl-nightwatch": 4,
         "pine-marten": 3
@@ -36988,7 +36999,7 @@
      "leaders": [],
      "deck": {
       "banana-slug": 3,
-      "grass-snake": 4,
+      "water-shrew": 4,
       "green-shield-bug": 4,
       "grizzly-vanguard": 2,
       "monarch-wingblade": 3,
@@ -37007,7 +37018,8 @@
       "generated": "2026-12-14T18:25:51.534Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "12-WPRO-2",
@@ -37022,7 +37034,7 @@
      "deck": {
       "banana-slug": 3,
       "beaver-feller": 2,
-      "grass-snake": 4,
+      "green-shield-bug": 4,
       "monarch-wingblade": 3,
       "roosevelt-elk": 4,
       "water-shrew": 4
@@ -37040,7 +37052,8 @@
       "generated": "2026-12-14T18:25:51.534Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ]
   },
@@ -39193,7 +39206,7 @@
       "dolphin-knight": 3,
       "flashlight-fish": 2,
       "fleetfootd": 4,
-      "grass-snake": 4,
+      "lotus-frog": 4,
       "mudpuppy": 4
      },
      "source": {
@@ -39210,7 +39223,8 @@
       "generated": "2026-12-14T18:36:40.688Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     },
     {
      "id": "14-PRO-4",
@@ -39342,7 +39356,7 @@
       "dolphin-knight": 3,
       "drowned-matriarch": 2,
       "flashlight-fish": 4,
-      "grass-snake": 3,
+      "lionfish": 3,
       "kittiwake-flock": 4
      },
      "source": {
@@ -39359,7 +39373,8 @@
       "generated": "2026-12-14T18:30:42.303Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "mapsk3": true
     }
    ],
    "replaced": [
@@ -39416,7 +39431,7 @@
       "diving-bell-spider": 1,
       "ember-tetra": 3,
       "fiddler-crab-swarm": 1,
-      "great-skua": 1,
+      "razorbill": 1,
       "house-cat": 1,
       "otter-guard": 1,
       "oyster-bank": 1,
@@ -41069,7 +41084,7 @@
        "deck": {
         "driftwood-crab": 2,
         "gannet-nestweaver": 4,
-        "grass-snake": 2,
+        "lotus-frog": 2,
         "kittiwake-flock": 4,
         "shoal-shark": 4,
         "slow-worm": 4
@@ -41255,7 +41270,7 @@
        "deck": {
         "conch-crawler": 4,
         "duck-paddler": 2,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 2,
         "water-shrew": 4
@@ -41289,7 +41304,7 @@
        "leaders": [],
        "deck": {
         "beaver-lumberjack": 4,
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 4,
         "river-mink": 4
@@ -41345,7 +41360,7 @@
       {
        "id": "4-WPRO-2",
        "deck": {
-        "grass-snake": 4,
+        "lotus-frog": 4,
         "muskrat-lodgekeeper": 4,
         "platypus-spur": 4,
         "river-mink": 4,

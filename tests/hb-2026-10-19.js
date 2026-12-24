@@ -9,7 +9,7 @@
 //      monsterEdits, no horizontal page scroll at 390 and 1366.
 // 2026-12-06 (HUB5Xb): the six-tab hub (HUB5X) dropped the 🎚️ Budget & stats tab; its editors came back inside the tabs, and part 2 follows them with every
 // assertion kept: the budget constants are 🎴 Cards -> 🧮 Skills and costs -> 📐 Budget constants, a card's Attack is its detail's ✏️ Edit mode (the old Cards
-// table), the monsters are 🗺️ Biomes -> 👹 Special monsters. The page is served over http (the card detail and the monster rows are lazy files beside it).
+// table), the monsters are 📖 Docs -> 🗺️ Biomes -> 👹 Special monsters. The page is served over http (the card detail and the monster rows are lazy files beside it).
 // New: the Edit mode's Wait and a skill number per level save (wait, skills, prev.skills) and a number carries to the next level; part 1 also applies
 // wait, skill numbers (in place, then a new step) and a note-only edit.
 'use strict';
@@ -125,7 +125,7 @@ async function browser(){
       else console.log(`  (2l skipped: ${CARD} has no skill number carried to a next level)`);
       await pg.keyboard.press('Escape');
       // 2h-2i: 🗺️ Biomes -> 👹 Special monsters (was the Budget & stats tab's Monsters view)
-      await pg.click('[data-grp="biomes"]'); await pg.click('#p-biomes .grpbar button[data-view=monsters]'); await pg.waitForSelector('#hbMbody tr[data-row]');
+      await pg.click('[data-grp="docs"]'); await pg.click('#p-docs .dc-page button[data-view=biomes]'); await pg.click('#p-biomes .grpbar button[data-view=monsters]');  // 2026-12-24 (HUBPREM1): Biomes is a page under Docs await pg.waitForSelector('#hbMbody tr[data-row]');
       const key = await pg.evaluate("document.querySelector('#hbMbody input[data-mon][data-stat=health]').dataset.mon");
       await pg.fill(`#hbMbody input[data-mon="${key}"][data-stat=health]`, '7'); await pg.waitForTimeout(900);
       ok(await pg.evaluate(`(window.__store.monsterEdits[${JSON.stringify(key)}] || {}).health === 7`), `2h. ${w}: a monster's Health saves to monsterEdits`);

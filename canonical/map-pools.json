@@ -381,7 +381,18 @@
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add humpback-elder to m6 special: humpbacks feed in the leads",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add alpine-avalanche to m22 special: a bear of the snowfields",
   "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add magma-titan to m22 special: a beast of the hot ground",
-  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs"
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs",
+  "2026-12-24 (MAPSK3) drop grass-snake off mp: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop grass-snake off mr: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop grass-snake off m2: Thanatosis is reserved for Map 41+ (owner 12-24 11:51); the Grass Snake keeps it on The Old Bramble (Map 49)",
+  "2026-12-24 (MAPSK3) drop great-skua off mc: Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51); the Great Skua keeps it there",
+  "2026-12-24 (MAPSK3) add great-skua on m21: Dogfighter premieres on Map 38, The Frozen Crown (owner 12-24 11:51); the Great Skua keeps it there",
+  "2026-12-24 (MAPSK3) add lamprey on m8: Leech premieres on Map 7 (owner 12-24 11:51: \"leech from there back to 7\"); a bloodsucker of the bayou, Leech already (it stays on Map 14)",
+  "2026-12-24 (MAPSK3) drop hawk-arrowkeeper off mc: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
+  "2026-12-24 (MAPSK3) drop hawk-arrowkeeper off mc special: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
+  "2026-12-24 (MAPSK3) add hawk-arrowkeeper on m21: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
+  "2026-12-24 (MAPSK3) drop old-shell off mb special: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)",
+  "2026-12-24 (MAPSK3) add old-shell on mq: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)"
  ],
  "maps": {
   "m1": {
@@ -473,7 +484,8 @@
     "cottontail",
     "jay-pilferer",
     "skylark",
-    "terrier-pup"
+    "terrier-pup",
+    "old-shell"
    ],
    "submaps": {},
    "special": [
@@ -529,8 +541,7 @@
     ]
    },
    "special": [
-    "salvager-hermit-crab",
-    "old-shell"
+    "salvager-hermit-crab"
    ]
   },
   "mc": {
@@ -543,18 +554,14 @@
     "kittiwake-flock",
     "puffin-diver",
     "razorbill",
-    "great-skua",
     "chipmunk-cavalry",
     "limpet-clinger",
     "conch-herald",
     "gull-thief",
-    "grey-seal-bull",
-    "hawk-arrowkeeper"
+    "grey-seal-bull"
    ],
    "submaps": {},
-   "special": [
-    "hawk-arrowkeeper"
-   ]
+   "special": []
   },
   "mp": {
    "cards": [
@@ -562,7 +569,6 @@
     "muskrat-reedgatherer",
     "raft-spider",
     "riverworks-bastion",
-    "grass-snake",
     "lodge-engineer",
     "duck-paddler",
     "water-vole",
@@ -621,7 +627,8 @@
     "constrictor-coil",
     "crocodile-ambusher",
     "swamp-alligator",
-    "myxozoan"
+    "myxozoan",
+    "lamprey"
    ],
    "submaps": {
     "mm": [
@@ -717,7 +724,6 @@
     "redwood-woodpecker",
     "monarch-wingblade",
     "pine-marten",
-    "grass-snake",
     "amber-cicada",
     "roosevelt-elk",
     "banana-slug",
@@ -794,7 +800,6 @@
     "conger-eel",
     "dolphin-knight",
     "pond-algae",
-    "grass-snake",
     "planarian-splitter",
     "beaver-lumberjack",
     "kittiwake-flock",
@@ -1234,7 +1239,9 @@
     "scree-goat",
     "saiga",
     "permafrost-mammoth",
-    "alpine-avalanche"
+    "alpine-avalanche",
+    "great-skua",
+    "hawk-arrowkeeper"
    ],
    "submaps": {},
    "special": []

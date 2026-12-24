@@ -329,7 +329,9 @@ User: "on our effects lab, add more effects, more skill effects, more foil vfx."
 | 🧨 Dynamite (`dynamite`) | `SkillFX.dynamite(thrower, target, {host})` | A lit stick is lobbed and fizzes, then blows: flash, fireball, smoke, debris, a rumble |
 | 🪖 Helmet (`helmet`) | `SkillFX.helmetDeflect(target, {from})` | A helmet flashes up; a bright ping, sparks, a chip skips away |
 | 👁️ Darksight (`darksight`) | `SkillFX.darksight(target, {targets})` | The card darkens, two glowing eyes open and glance about, and foes are marked |
-| 🥶 Frostbite (`frostbite`) | `SkillFX.frostChill(target)` | An icy breath rolls across, flakes settle, rime creeps in from the edges |
+| 🥶 Frostbite field (`rules.frostbite`) | `SkillFX.frostChill(target)` | An icy breath rolls across, flakes settle, rime creeps in from the edges (2026-12-24: the field's chill growth only; the card skill is Frost-Bite) |
+| 🦷❄️ Frost-Bite (`frostbite`) | the cold hit and Freeze looks (no new effect) | 2026-12-24 (FROSTBITE2): on cold ground its swings are cold hits; the ❄ hit number, the ice block of a Freeze, the Wet drip |
+| 🧊 Permafrost (`statusFx permafrost`) | `.board-card.is-frozen.is-permafrost` rim, `fb2PermafrostChip` | 2026-12-24 (FROSTBITE2): a deep-blue rim inside the frost and a 🧊N chip while the Freeze can't melt; "🧊 Permafrost" floats when Ice Blast lays it; the freeze chime |
 | 🔥 Immolation (`immolation`) | `SkillFX.scorch(target)` | Flames lick up from the lower edge in a heat shimmer; embers rise, the edge chars |
 | 🏮 Lantern (`lantern`) | `SkillFX.lanternGlow(target, {cards})` | A lantern swings above the card and casts a warm, flickering pool; moths circle |
 
@@ -480,7 +482,8 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Crit (`crit`) | 2 | gold starburst number | hit with ev.crit |  |
 | Fester (`fester`) | 2 | floating text / sound only |  | — |
 | Frenzy (`frenzy`) | 2 | `SkillFX.rageFlare` | frenzy | 🆕 |
-| Frostbite (`frostbite`) | 2 | `SkillFX.frostChill` | statusFx frostbite |  |
+| Frostbite field (`rules.frostbite`) | 2 | `SkillFX.frostChill` | statusFx frostbite |  |
+| Permafrost (Ice Blast) | 2 | `.is-permafrost` rim, 🧊N chip, float | statusFx permafrost | 🆕 |
 | Healing (`healing`) | 2 | floating text / sound only |  | — |
 | Immolation (`immolation`) | 2 | `SkillFX.scorch`, `.immolate-pulse` | fieldTick immolation |  |
 | King Slayer (`kingSlayer`) | 2 | `SkillFX.crownCrack` | kingSlayer | 🆕 |

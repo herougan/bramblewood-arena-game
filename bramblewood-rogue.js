@@ -2,28 +2,42 @@
 // Offers are seeded by (seed, act, row, lane, what) and kept in run.pending; callers pass ctx = {defs, road: roadFrom(...)}.
 // 2026-12-24 (package EXPASYNC2): a v 3 run is the async round track (docs/design/expedition-async-2026-12-24.md): rounds, not a map;
 // newRun(..., ROUND_V) starts one, a v 1 / v 2 save keeps its map. Every v 3 answer and fight result goes into run.log (replay rebuilds the run).
+// 2026-12-24 (package EXPASYNC2B, owner 12-24 16:08 and 16:17): the round track is v 4 (3 hearts, 10 match wins, a leader of 4 and 3 of 6 Commons,
+// an activity a round, the CPU boss after round 5, missions, the day's twist; every card at its Level 10 form, so a v 4 run keeps no levels).
+// A v 3 save (EXPASYNC2's, never shipped) loads as no run.
 (function(root){
 'use strict';
 
-function Gh(){ return root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null); }
-function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null); }
+// 2026-12-24 (EXPASYNC3): kept once found (a require on every rng draw made Node runs spend most of their time resolving the module)
+let gh = null, bud = null, integ = null;
+function Gh(){ return gh || (gh = root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null)); }
+function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
+function Integ(){ return integ || (integ = root && root.BramblewoodIntegrity || (typeof require === 'function' ? require('./bramblewood-integrity.js') : null)); }
 
 const KEY = 'bramblewood_expedition_v1';
 const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2,
   SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, trim:50}, // ROGUE7: the Moss, the Purse and the relic price are artefact data (ART_ROWS, ART_PRICE)
-  SCORE:{act:1000, stop:100, round:1000, win:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
+  SCORE:{act:1000, stop:100, win:1000, goal:300, mission:200, heart:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
   FOE:{fight:[0.8, 0.8, 0.84], elite:[0.72, 0.77, 0.8], boss:[0.78, 0.74, 0.78], rival:0.75}, // ROGUE7-2 (2026-12-23): was fight .8, elite [.72 .75 .75], boss [.75 .7 .68]
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
   ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
-  // EXPASYNC2 (2026-12-24, plan 1a-1e): N rounds in acts of ACT, a champion ends each act; a loss costs the Heart (run.hp) the act's STAKE (+STAKE_UP an act
-  // in Endless), a draw half; SHELLS + r a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); the CPU at the act's road map; door weights;
-  // Merge up to MERGE_MAX; Endless stops after round STOP. First numbers: EXPASYNC4's sim tunes them.
-  RD:{N:20, ACT:5, STAKE:[5, 8, 11, 14], STAKE_UP:2, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], DOORS:{shop:3, forge:2, lab:2, altar:2, temple:1}, MERGE_MAX:10, STOP:100},
-  // EXA-Q1 (owner call open; default a): losses that end a v 3 run. 0: none, only the Heart (a); 1: one loss (b); 3: three losses (c). Round 20 survived is the win.
-  LOSS_LIMIT:0};
-const ROUND_V = 3;
+  // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
+  // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
+  // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
+  // Merge: a copy onto its twin, +1/+1, at most MERGE_MAX times a card.
+  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10},
+  // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
+  HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
+  // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
+  // no win toward WIN; true: it counts as a match (owner call EXA-BOSS pending; EXA-13). A Campfire's Rest: RD.REST more Health for the next fight (EXA-18).
+  BOSS:{AFTER:5, MAPS:[5, 8], GOALS:3, COUNTS:false},
+  // Missions: one primary and one secondary at the start, one more every EVERY fights up to MAX; a secondary pays SHELLS, a primary an artefact pick.
+  MISSION:{EVERY:2, MAX:3, SHELLS:30},
+  // The start: CHARS leaders offered, the starter's BASE Commons, then PICK of OFFER Commons (up to OWN of them the starter's own).
+  START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3}};
+const ROUND_V = 4;
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.
 
@@ -38,8 +52,8 @@ function makeMap(seed, v){ return [1, 2, 3].map(act=>{ const rows = ROW_STOPS.ma
 
 // ROGUE2-2 (Claude's pick): 16 cards each from the Maps 1-6 lists, Level 1, no Leader; stage 6 tunes them and adds three with `unlock`.
 const STARTERS = [
-  {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'grass-snake':1, 'lodge-engineer':1, 'river-dolphin':1}},
-  {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'great-skua':2, 'hawk-arrowkeeper':1, 'razorbill':1, 'eagle-sharpshooter':1}},
+  {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'lotus-frog':1 /* 2026-12-24 (TESTFIX1224): the next three swaps: MAPSK3 moved Grass Snake, Great Skua and Hawk Arrowkeeper off the Maps 1-6 lists */, 'lodge-engineer':1, 'river-dolphin':1}},
+  {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'razorbill':3, 'eagle-sharpshooter':2}},
   {id:'bogland', icon:'🐸', deck:{'springtail-hopper':3, 'cricket-drummer':2, 'muskrat-reedgatherer':2 /* 2026-12-19 (FIXB-DATA follow-up): was the Caiman Hatchling, back off Map 5's list (the owner's 11-01 cut); the Muskrat is the same common 0-cost bog card on Maps 5-6 */, 'mudpuppy':2, 'bog-leech':2, 'fire-ant-raft':2, 'soldier-ant':1, 'cottonmouth-matriarch':1, 'lotus-frog':1}},
 ];
 function starters(meta){ const u = (meta && meta.unlocks) || []; return STARTERS.filter(s=> !s.unlock || u.includes(s.unlock)); }
@@ -101,6 +115,9 @@ const ART_ROWS = [
 ];
 const ARTS = {}; ART_ROWS.forEach(([id, t, r, g, i, fx])=>{ ARTS[id] = {id, t, r, g, i, fx: Object.freeze(fx)}; });
 const RELICS = ART_ROWS.map(a=> a[0]); // every artefact id, the Ledger's list (the name kept for saves and callers)
+// EXPASYNC2B (owner 12-24 16:17: every Expedition card is its Level 10 form): a v 4 run is never offered what only raises levels.
+const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
+const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -149,9 +166,9 @@ function foeFor(ctx, run, kind, row, lane){
 }
 // Card offers come from the act's map lists: never tokens, test, Easter-egg, hero, raid or Leader cards, nor one over its copy or rank cap.
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
-function cardPool(ctx, act){
-  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(); // a v 3 act 4 deals from Maps 14-20 (plan 1a)
-  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); });
+function cardPool(ctx, act, run){
+  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
+  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
   return [...out].sort();
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
@@ -159,7 +176,7 @@ function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (
 // EXPASYNC2 (EXA-4): a v 3 round picks after every fight, a win one band up (Uncommon / Rare).
 const BAND = {fight:[0,2], rival:[0,2], shop:[0,2], elite:[3,99], boss:[3,6], lose:[0,2], win:[2,3]};
 function cardOffers(ctx, run, kind, n){
-  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act).filter(id=> canAdd(ctx, run, id)), out = [];
+  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act, run).filter(id=> canAdd(ctx, run, id)), out = [];
   for(let i = 0; i < n; i++){
     let [lo, hi] = BAND[kind]; if(hi === 2 && r() < 0.1) lo = hi = 3;
     const left = ids.filter(id=> !out.includes(id)); if(!left.length) break;
@@ -190,18 +207,19 @@ function fxList(run){ const out = [];
   (run.relics || []).forEach(id=>{ if(own(ARTS, id)) out.push(ARTS[id].fx); }); // own(): a saved id is data, never a prototype key
   (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
+  if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]); // EXPASYNC2B: the day's twist
   return out; }
 function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
 const brOf = run=> Object.assign({arm:0, sh:0, mend:0}, isObj(run.br) ? run.br : {});
 // One artefact of a tier drawn by the act's odds (src 'boss': the next act's), never one held or already in `skip`; the nearest tier when one runs dry.
 function artRoll(run, r, src, skip, tier){
-  const odds = EX.TIER_ODDS[Math.min(EX.TIER_ODDS.length - 1, run.act - 1 + (src === 'boss' ? 1 : 0))], free = id=> !has(run, id) && !(skip || []).includes(id);
+  const odds = EX.TIER_ODDS[Math.min(EX.TIER_ODDS.length - 1, run.act - 1 + (src === 'boss' ? 1 : 0))], free = id=> !has(run, id) && !(skip || []).includes(id) && !(run.v === ROUND_V && LEVEL_ONLY.has(id));
   let t = tier; if(!t){ let x = r() * odds.reduce((a, b)=> a + b, 0); t = 1; for(let i = 0; i < odds.length; i++){ x -= odds[i]; if(x < 0){ t = i + 1; break; } } }
   for(let d = 0; d < 5; d++) for(const tt of [t + d, t - d]){ const ids = RELICS.filter(id=> ARTS[id].t === tt && free(id)); if(ids.length) return pickOf(ids, r); }
   return null;
 }
-function artOffers(run, n, src, tag){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
-  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, out); if(!id) break; out.push(id); } return out; }
+function artOffers(run, n, src, tag, skip){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
+  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, (skip || []).concat(out)); if(!id) break; out.push(id); } return out; }
 const relicOffers = (run, n, tag)=> artOffers(run, n, 'boss', tag); // the boss's pick (ROGUE3's name)
 function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id].t : 1) - 1]); }
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
@@ -216,9 +234,9 @@ function applyOnce(ctx, run, f, r){
   if(f.shells) run.shells += f.shells;
   if(f.floor) run.floor = Math.max(EX.MIN_FLOOR, run.floor + f.floor);
   if(f.lvAll) Object.keys(run.levels).forEach(k=> run.levels[k] += f.lvAll);
-  if(f.lvRand) shuffle(cardsOf(run), r).slice(0, f.lvRand).forEach(k=> run.levels[k]++);
+  if(f.lvRand && run.v !== ROUND_V) shuffle(cardsOf(run), r).slice(0, f.lvRand).forEach(k=> run.levels[k]++);
   for(let i = 0; i < (f.twin | 0); i++){ const ok = cardsOf(run).filter(k=> canAdd(ctx, run, k)); if(ok.length) run.army[pickOf(ok, r)]++; }
-  for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
+  for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act, run).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
 }
 // A card's run add-ons beyond its boons (which stay in patches.atk / hp / add): army-wide fx, the Forge's enhancements (enh), its Tech, gained triggers.
 function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
@@ -243,7 +261,10 @@ function mergeEffects(eff, m){
 // Each fight: your bramble's Armour and Shield, Lumber and opening cards, the foe's bramble and hand (capped), from the fx and the Forge's Bramble stats.
 function fightMods(run){ const br = brOf(run);
   return {arm: Math.min(EX.ARM_CAP, fxSum(run, 'arm') + br.arm), sh: fxSum(run, 'sh') + br.sh, lumber: fxSum(run, 'lumber'), draw: fxSum(run, 'draw'),
-    foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand'))}; }
+    foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand')),
+    ...(run.v === ROUND_V ? {hp: Math.max(EX.RD.HP[0] - fightHp(run.round), run.hp - EX.HP + (run.rest | 0))} : {})}; } // EXPASYNC2B (EXA-18): a v 4 bramble starts at fightHp + this
+// (the run's Health gains, costs, heals and a Rest), never under EX.RD.HP[0] (review 12-24: Drain, Reagent and Blood Price were sized for the 50 Heart)
+const fightHp = r=> Math.min(EX.RD.HP[1], EX.RD.HP[0] + r);
 // A fight's rules with the run's fields: day or night (the last taken wins), no mist or dark, no wind, the Tide in, and the field kinds on the right sides.
 function fieldRules(rules, run){
   const r = Object.assign({}, rules || {}), L = fxList(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop();
@@ -265,7 +286,7 @@ const statUp = (a, h)=> (ctx, run, o, [id])=>{ const p = patchOf(run, id); p.atk
 const gives = (k, v)=> (run, id)=>{ const p = patchOf(run, id), e = p.enh = p.enh || {}; e[k] = v === true ? true : (Number(e[k]) || 0) + v; return true; };
 const lacks = (ctx, run, id, k)=> !effOf(ctx.defs, run, id)[k];
 function transmuteTo(ctx, run, id, s){
-  const want = rk(ctx, id) + 1, pool = cardPool(ctx, run.act).filter(k=> k !== id && canAdd(ctx, run, k)); if(!pool.length) return null;
+  const want = rk(ctx, id) + 1, pool = cardPool(ctx, run.act, run).filter(k=> k !== id && canAdd(ctx, run, k)); if(!pool.length) return null;
   const gap = k=> Math.abs(rk(ctx, k) - want) + (rk(ctx, k) < want ? 0.5 : 0), best = Math.min(...pool.map(gap)), band = pool.filter(k=> gap(k) === best);
   return band[Math.floor(rngFor(run.seed, s, id)() * band.length)];
 }
@@ -274,14 +295,14 @@ const OPT = {
   // Laboratory: 2 of these
   mutate:{need:1, roll:(ctx, run, r)=>{ const k = pickOf(Object.keys(MUTATE), r); return {k, v: MUTATE[k]}; }, can:(ctx, run, o, id)=> o.v !== true || lacks(ctx, run, id, o.k), go:(ctx, run, o, [id])=> gives(o.k, o.v)(run, id)},
   transmute:{need:1, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), can:(ctx, run, o, id)=> !!transmuteTo(ctx, run, id, o.s),
-    go:(ctx, run, o, [id])=>{ const to = transmuteTo(ctx, run, id, o.s); if(!to) return false; const L = run.levels[id] || 1; dropOne(run, id); addCard(run, to); run.levels[to] = Math.max(run.levels[to], L); return true; }},
+    go:(ctx, run, o, [id])=>{ const to = transmuteTo(ctx, run, id, o.s); if(!to) return false; const L = run.levels[id]; dropOne(run, id); addCard(run, to); if(L) run.levels[to] = Math.max(run.levels[to], L); return true; }},
   clone:{need:1, can:(ctx, run, o, id)=> canAdd(ctx, run, id), go:(ctx, run, o, [id])=>{ run.army[id]++; return true; }},
   splice:{need:1, ok:(ctx, run)=> above(run), can:(ctx, run, o, id)=> run.army[id] >= 2, go:(ctx, run, o, [id])=>{ run.army[id]--; return statUp(2, 2)(ctx, run, o, [id]); }},
   distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += EX.ACT.distil; return true; }},
   catalyst:{need:0, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), go:(ctx, run, o)=>{ shuffle(cardsOf(run), rngFor(run.seed, o.s, 'catalyst')).slice(0, EX.ACT.catalyst).forEach(k=> run.levels[k]++); return true; }},
   stimulant:{need:1, go:statUp(2, -1)},
   compress:{need:0, ok:(ctx, run)=> run.floor > EX.MIN_FLOOR, go:(ctx, run)=>{ run.floor--; return true; }},
-  culture:{need:0, roll:(ctx, run, r)=>{ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); return {card: ok.length ? pickOf(ok, r) : null}; },
+  culture:{need:0, roll:(ctx, run, r)=>{ const ok = cardPool(ctx, run.act, run).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); return {card: ok.length ? pickOf(ok, r) : null}; },
     ok:(ctx, run, o)=> !!o.card && canAdd(ctx, run, o.card), go:(ctx, run, o)=>{ for(let i = 0; i < 2 && canAdd(ctx, run, o.card); i++) addCard(run, o.card); return true; }},
   reagent:{need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.hp > EX.ACT.reagent,
     go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
@@ -334,10 +355,10 @@ const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OP
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
-  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {});
-  if(kind === 'camp') return shuffle(POOLS.camp, r).slice(0, n).map(make);
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V || !NO_LEVEL.includes(id));
+  if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
-  const cand = shuffle(POOLS[kind], r).map(make).filter(o=> optOk(ctx, run, o));
+  const cand = shuffle(pool, r).map(make).filter(o=> optOk(ctx, run, o));
   if(kind === 'altar' || kind === 'temple') cand.forEach(o=>{ if(out.length < n && !out.some(x=> group(x.id) === group(o.id))) out.push(o); });
   cand.forEach(o=>{ if(out.length < n && !out.includes(o)) out.push(o); });
   return out;
@@ -369,21 +390,24 @@ function applyShape(ctx, run, kind, id){
   if(kind === 'prime' && run.army[id] >= 2 && armySize(run) > run.floor){ run.army[id]--; run.levels[id]++; return true; }
   return false;
 }
-function addCard(run, id){ run.army[id] = (run.army[id] || 0) + 1; run.levels[id] = Math.max(run.levels[id] || 0, armyLevel(run)); }
+function addCard(run, id){ run.army[id] = (run.army[id] || 0) + 1; if(run.v !== ROUND_V) run.levels[id] = Math.max(run.levels[id] || 0, armyLevel(run)); } // a v 4 card has no level (Level 10)
 function removeCard(run, id){ if(!own(run.army, id) || armySize(run) <= run.floor) return false; if(!--run.army[id]){ delete run.army[id]; delete run.levels[id]; delete run.patches[id]; } return true; }
 function armySize(run){ return Object.values(run.army).reduce((a, b)=> a + b, 0); }
 function armyLevel(run){ return 1 + run.bosses; }
 function relicRanks(run){ const out = {}; run.relics.forEach(id=>{ if(PERK_TOP[id]) out[id] = PERK_TOP[id]; }); return out; }
-function score(run){ return run.v === ROUND_V ? EX.SCORE.round * survived(run) + EX.SCORE.win * run.wins + Math.max(0, run.hp) // EXPASYNC2: rounds, wins, the Heart
-  : EX.SCORE.act * run.bosses + EX.SCORE.stop * run.done + Math.max(0, run.hp); }
+function score(run){ const S = EX.SCORE; return run.v === ROUND_V ? S.win * run.wins + S.goal * (run.boss ? run.boss.met.length : 0) + S.mission * run.mdone + S.heart * run.hearts // EXPASYNC2B
+  : S.act * run.bosses + S.stop * run.done + Math.max(0, run.hp); }
 
-// v: ROUND_V for the round track (round 1's fight waits at once); else a v 2 map run, as the app starts today.
-function newRun(seed, starter, now, v){
-  const army = starterArmy(starter); if(!army) return null;
+// v: ROUND_V for the round track (day: the app's dungeonDayIndex; the leader pick waits at once, the starter comes with the leader); else a v 2 map run, as the app starts today.
+// opts (v 4, owner 17:09 for EXPUNLOCK1 / ranks): {unlocked: {leaders?, cards?} (lists of ids; a list left out: all of that kind), ranked: true | false}.
+function newRun(seed, starter, now, v, day, opts){
+  const round = v === ROUND_V, army = round ? {} : starterArmy(starter); if(!army) return null;
   const levels = {}; Object.keys(army).forEach(id=> levels[id] = 1);
-  const run = {v: v === ROUND_V ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter, army, floor: EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
+  const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
-  if(run.v === ROUND_V){ Object.assign(run, {round: 1, wins: 0, losses: 0, draws: 0, log: []}); run.pending = roundFight(run); }
+  if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []});
+    giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; } // the day's order among the unlocked leaders
   return run;
 }
 function touch(run, now){ run.updatedAt = Math.max(Number(now) || 0, (run.updatedAt || 0) + 1); return true; }
@@ -419,74 +443,240 @@ function openStop(ctx, run, kind){
   return {k:'shop', stock: stock.concat([{t:'trim', price: priceOf(run, EX.PRICE.trim)}]), sold:[]};
 }
 
-// ---- EXPASYNC2 (2026-12-24): the round track. A round: its fight (the stake, the fresh brambles' Health, the act's road map; EXPASYNC3 puts the
-// opponent in foe), the payout, a card pick, then 2 doors, or after a champion its prize and the Campfire; round N survived offers Endless.
-function roundFight(run){
-  const D = EX.RD, r = run.round, a = Math.ceil(r / D.ACT), at = list=> list[Math.min(a, list.length) - 1];
-  return {k:'fight', r, kind: r % D.ACT ? 'fight' : 'champion', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')),
-    stake: at(D.STAKE) + D.STAKE_UP * Math.max(0, a - D.STAKE.length), hp: Math.min(D.HP[1], D.HP[0] + r), map: at(D.ROAD), foe: null};
+// ---- EXPASYNC2B (2026-12-24, owner 12-24 16:08 and 16:17; docs/design/expedition-async-2026-12-24.md section 6; EXA-10..19): the v 4 round track.
+// Start: a leader of 4 (a Natural Leader, Rare to Super Rare; its starter's 9 Commons are the fixed base), then PICK of OFFER Commons. A round: its fight
+// (3 hearts: a loss costs one, a draw nothing), Shells, a card pick (take one or pass), the missions, then one activity; the CPU boss after round 5;
+// the run is won at WIN match wins (then Endless or Rest here) and lost at 0 hearts.
+// The day (the app's dungeonDayIndex) fixes the structure for every run that day: the twist, the 4 leaders, the activity after each round, the boss and
+// its goals. The run's seed draws what each pick shows: the starting cards, card picks, activity options, Shop stock, missions (owner 16:17, EXA-17).
+// The leaders and the starter whose Commons are their base (a list, not a scan of the cards, so a card change never re-deals an old day).
+const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riverbank', 'gold-throat-elder': 'skyward', 'yeti-chieftain': 'skyward',
+  'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
+// EXPASYNC2B (owner 17:09, for EXPUNLOCK1): what a player has unlocked, as given ({leaders?, cards?}: sorted id lists), or null for everything.
+function unlockedOf(u){ if(!isObj(u)) return null; const out = {}, ids = a=> Array.isArray(a) ? [...new Set(a.filter(x=> typeof x === 'string'))].sort() : null;
+  ['leaders', 'cards'].forEach(k=>{ const v = ids(u[k]); if(v) out[k] = v; }); return Object.keys(out).length ? out : null; }
+// The day's twist: a field or a rule tweak in the run's effect language (fx).
+const TWISTS = {sunlit:{phase:'day'}, moonlit:{phase:'night'}, highWater:{tide:1}, mendingGround:{fk:'mend'}, raptorRoost:{fk:'raptors'}, nettles:{fk:'sting'},
+  bounty:{winShells:8}, plenty:{picks:1}, bargains:{price:20}, vanguard:{draw:1}};
+// A fight check: the fight's fact k (fightFacts) within [min, max], and won when win. The boss's goals (EX.BOSS.GOALS of these a day):
+const GOALS = {keep3:{k:'alive', min:3}, noLoss:{k:'lost', max:0}, firstBlood:{k:'firstKill', min:1, max:2}, slayer:{k:'kills', min:5}, wall:{k:'hqLost', max:10},
+  hold:{k:'turns', min:8}, swift:{k:'turns', max:8, win:true}};
+// Missions. p: primary (an artefact pick), over fights (sum: a fact added up) or the run's state; else secondary (EX.MISSION.SHELLS): one fight's check or a state.
+const MISSIONS = {wins3:{p:1, sum:'won', n:3}, kills12:{p:1, sum:'kills', n:12}, played20:{p:1, sum:'played', n:20}, arts4:{p:1, state:'arts', n:4}, army16:{p:1, state:'army', n:16},
+  flawless:{fight:{k:'lost', max:0, win:true}}, crowd:{fight:{k:'alive', min:4}}, quick:{fight:{k:'turns', max:6, win:true}}, firstStrike:{fight:{k:'firstKill', min:1, max:1}},
+  bulwark:{fight:{k:'hqLost', max:5, win:true}}, hoard:{state:'shells', n:100}};
+const FACTS = ['turns', 'alive', 'lost', 'kills', 'firstKill', 'hqLost', 'played'];
+function factsOf(x){ if(!isObj(x)) return null; const f = {}; FACTS.forEach(k=> f[k] = Math.max(0, Math.min(999, Math.floor(Number(x[k]) || 0)))); return f; }
+// A fight's facts from the engine's events (roundStart, death, play; side 'A' or 'B') and end = {alive, hqLost}, the board as the fight ended.
+function fightFacts(events, side, end){
+  const f = {turns: 0, lost: 0, kills: 0, firstKill: 0, played: 0};
+  (Array.isArray(events) ? events : []).forEach(e=>{ if(!isObj(e)) return;
+    if(e.type === 'roundStart') f.turns = Math.max(f.turns, e.round | 0);
+    else if(e.type === 'death' && !e.revives){ if(e.side === side) f.lost++; else { f.kills++; f.firstKill = f.firstKill || Math.max(1, f.turns); } }
+    else if(e.type === 'play' && e.side === side) f.played++; });
+  return factsOf(Object.assign(f, isObj(end) ? {alive: end.alive, hqLost: end.hqLost} : {}));
 }
-// The 2 doors after round r: a function of (seed, r) alone, drawn by weight, never twice the same, the Temple offered at most once in r's act.
-function doorsFor(seed, r){
-  const W = EX.RD.DOORS, a = Math.ceil(r / EX.RD.ACT); let temple = false, out = [];
-  for(let k = (a - 1) * EX.RD.ACT + 1; k <= r; k++){
-    const rng = rngFor(seed, 'doors', k); out = [];
-    while(out.length < 2){ const ks = Object.keys(W).filter(d=> !out.includes(d) && !(temple && d === 'temple'));
-      let x = rng() * ks.reduce((t, d)=> t + W[d], 0); out.push(ks.find(d=> (x -= W[d]) < 0) || ks[ks.length - 1]); }
-    temple = temple || out.includes('temple');
-  }
+const meets = (g, F)=> isObj(g) && (!g.win || F.won === 1) && F[g.k] >= (g.min == null ? -Infinity : g.min) && F[g.k] <= (g.max == null ? Infinity : g.max);
+const actOf = r=> Math.min(EX.TIER_ODDS.length, Math.ceil(r / EX.RD.ACT));
+const pickW = (W, r)=>{ const ks = Object.keys(W); let x = r() * ks.reduce((t, k)=> t + W[k], 0); return ks.find(k=> (x -= W[k]) < 0) || ks[ks.length - 1]; };
+// The day's structure: the twist, the leaders offered, the featured activity, the boss's goals.
+function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(TWISTS);
+  const twist = tw[Math.floor(r() * tw.length)], order = shuffle(Object.keys(LEADERS), r);
+  return {twist, order, leaders: order.slice(0, EX.START.CHARS), feature: pickOf(Object.keys(EX.RD.ACTS), r),
+    goals: shuffle(Object.keys(GOALS), r).slice(0, EX.BOSS.GOALS)}; }
+// The day's boss: a road boss node on Maps BOSS.MAPS.
+function bossFor(ctx, day){ const out = [];
+  for(let n = EX.BOSS.MAPS[0]; n <= EX.BOSS.MAPS[1]; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
+  return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
+// The activity after round r: a function of (day, r) alone, by weight, the Temple at most once in a block of ACT rounds.
+function activityFor(day, r){
+  const W = Object.assign({}, EX.RD.ACTS); W[dayOf(day).feature] *= EX.RD.FEATURE; let temple = false, out = null;
+  for(let k = (Math.ceil(r / EX.RD.ACT) - 1) * EX.RD.ACT + 1; k <= r; k++){ const w = Object.assign({}, W); if(temple) delete w.temple;
+    out = pickW(w, rngFor('expedition-day', day, 'act', k)); temple = temple || out === 'temple'; }
   return out;
 }
-const fought = run=> (run.wins | 0) + (run.losses | 0) + (run.draws | 0);
-const survived = run=> fought(run) - (run.over === 'fell' ? 1 : 0);
-// A fight's end (res: true won, 'draw', else lost): the Heart pays the stake (half on a draw), Shells the same either way, then the round's stops.
-function roundDone(ctx, run, res, now){
-  const p = run.pending, won = res === true, draw = res === 'draw';
-  run.log.push(won ? 'w' : draw ? 'd' : 'l');
-  if(won) run.wins++; else if(draw) run.draws++; else run.losses++;
+// A starter's base: its Commons, one copy each, then second copies in its list's order, up to BASE.
+function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Object.keys(deck).filter(id=> ctx.defs[id] && (ctx.defs[id].rarity || 'common') === 'common'), out = {};
+  for(let c = 1, n = 0; n < EX.START.BASE && ids.some(id=> deck[id] >= c); c++) ids.forEach(id=>{ if(n < EX.START.BASE && deck[id] >= c){ out[id] = c; n++; } });
+  return out; }
+function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader), deck = starterArmy(run.starter), common = id=> rk(ctx, id) === 1 && canAdd(ctx, run, id);
+  const mine = shuffle(Object.keys(deck).filter(id=> deck[id] > (run.army[id] || 0) && common(id)).sort(), r).slice(0, EX.START.OWN);
+  return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
+function chooseLeader(ctx, run, p, c){
+  const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
+  Object.assign(run, {leader: id, starter: LEADERS[id], army: baseOf(ctx, LEADERS[id])}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
+}
+function chooseStart(ctx, run, p, c){
+  const ids = Array.isArray(c.cards) ? c.cards : [];
+  if(ids.length !== EX.START.PICK || new Set(ids).size !== ids.length || !ids.every(id=> p.o.includes(id) && canAdd(ctx, run, id))) return false;
+  ids.forEach(id=> addCard(run, id)); run.pending = roundFight(run); return true;
+}
+function roundFight(run){ const r = run.round;
+  return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: fightHp(r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
+function bossFight(ctx, run){ const foe = bossFor(ctx, run.day);
+  return {k:'fight', r: run.round, kind:'boss', seed: Gh().hashStr([run.seed, 'boss', run.day].join('|')), hp: fightHp(run.round), map: foe ? foe.map : EX.RD.ROAD[0], foe, goals: dayOf(run.day).goals}; }
+function giveMission(run, primary){
+  const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !!MISSIONS[id].p === primary && !held.includes(id));
+  if(ids.length) run.missions.push({id: pickOf(ids, rngFor(run.seed, 'mission', run.given++)), got: 0});
+}
+const stateOf = (run, k)=> k === 'arts' ? run.relics.length : k === 'army' ? armySize(run) : k === 'shells' ? run.shells : 0;
+// An artefact pick of 3 into steps, never one already offered there.
+function relicStep(run, steps, src, tag){ const o = artOffers(run, 3, src, tag, [].concat(...steps.filter(s=> s.t === 'relic').map(s=> s.o))); if(o.length) steps.push({t:'relic', o}); }
+// Each fight's end: tallies grow; a mission met leaves and pays (a primary: an artefact pick; a secondary: Shells) and is replaced as the next fight starts
+// (run.owed, owedIn); every EVERY fights a top-up fills a slot neither held nor owed, up to MAX. A new one is a primary when none is held.
+// One fight's checks need the fight's facts; without them only the result counts.
+const newMission = run=> giveMission(run, !run.missions.some(m=> MISSIONS[m.id].p));
+function owedIn(run){ for(; run.owed > 0; run.owed--) if(run.missions.length < EX.MISSION.MAX) newMission(run); }
+function missionsAfter(run, F, facts, steps){
+  run.missions = run.missions.filter(m=>{ const M = isObj(m) && own(MISSIONS, m.id) ? MISSIONS[m.id] : null; if(!M) return false;
+    if(M.sum) m.got = (Number(m.got) || 0) + (F[M.sum] || 0);
+    if(!(M.sum ? m.got >= M.n : M.state ? stateOf(run, M.state) >= M.n : !!facts && meets(M.fight, F))) return true;
+    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += EX.MISSION.SHELLS; return false; });
+  if(run.fights % EX.MISSION.EVERY === 0 && run.missions.length + run.owed < EX.MISSION.MAX) newMission(run);
+}
+// A fight's end (res: true won, 'draw', else lost; facts: fightFacts). Logged with its facts, so the replay meets the same goals.
+const RES = {w: true, l: false, d: 'draw'};
+function roundDone(ctx, run, res, now, facts){
+  const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
+  facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
+  run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0; // a Rest lasts one fight
   run.shells += EX.RD.SHELLS + p.r + (won ? fxSum(run, 'winShells') : 0);
-  run.hp = won ? Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend) : Math.max(0, run.hp - (draw ? Math.round(p.stake / 2) : p.stake));
-  if(!run.hp || (EX.LOSS_LIMIT && run.losses >= EX.LOSS_LIMIT)){ run.pending = null; run.over = 'fell'; return touch(run, now); }
-  run.pending = p.r === EX.RD.N ? {k:'end', won} : afterRound(ctx, run, won);
-  if(run.pending.k === 'steps' && !run.pending.steps.length) stopDone(run);
+  if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
+  if(boss) bossDone(ctx, run, won, F, facts, steps);
+  if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
+    if(won && (EX.HEAL_EVERY ? run.wins % EX.HEAL_EVERY === 0 : run.wins === EX.HEAL_AT)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1); }
+  if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
+  missionsAfter(run, F, facts, steps);
+  if(run.hearts <= 0){ run.hearts = 0; run.pending = null; run.over = run.wins >= EX.WIN ? 'cleared' : 'fell'; return touch(run, now); } // a fall after the win keeps the clear
+  const after = {k:'steps', steps, next: !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
+  if(counts && won && run.wins === EX.WIN){ run.pending = {k:'end', after}; return touch(run, now); }
+  run.pending = after; if(!steps.length) stopDone(run, ctx);
   return touch(run, now);
 }
-// The card pick (a win one band up); a champion round also lifts the army a level, won or lost, and gives its prize, then the Campfire.
-function afterRound(ctx, run, won){
-  const champ = run.round % EX.RD.ACT === 0, steps = [], push = (t, o)=>{ if(o.length) steps.push({t, o}); };
-  if(champ){ run.bosses++; Object.keys(run.levels).forEach(id=> run.levels[id]++); }
-  push('card', cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')));
-  if(champ){ push('relic', artOffers(run, 3, won ? 'boss' : 'act', 'prize')); push('boon', boonOffers(ctx, run, 3, 'boon')); }
-  return {k:'steps', steps, next: champ ? {k:'camp', o: actOffers(ctx, run, 'camp')} : {k:'doors', o: doorsFor(run.seed, run.round)}};
+// The boss: each goal met an artefact pick (the next act's odds), a win a boon. Not a match unless BOSS.COUNTS (roundDone).
+function bossDone(ctx, run, won, F, facts, steps){
+  const met = facts ? dayOf(run.day).goals.filter(g=> meets(GOALS[g], F)) : [];
+  run.boss = {won, met}; run.bosses++;
+  met.forEach(g=> relicStep(run, steps, 'boss', 'goal:' + g));
+  if(won){ const b = boonOffers(ctx, run, 3, 'boss:boon'); if(b.length) steps.push({t:'boon', o: b}); }
 }
 function nextRound(run){
-  if(run.round >= EX.RD.STOP){ run.over = 'cleared'; return; }
-  run.round++; run.act = Math.min(EX.RD.N / EX.RD.ACT, Math.ceil(run.round / EX.RD.ACT)); run.pending = roundFight(run);
+  if(run.round >= EX.RD.STOP){ run.over = run.wins >= EX.WIN ? 'cleared' : 'left'; return; }
+  run.round++; run.act = actOf(run.round); run.pending = roundFight(run);
 }
-function chooseDoor(ctx, run, p, c){ const d = item(p.o, c.pick); if(!own(EX.RD.DOORS, d)) return false; run.pending = openStop(ctx, run, d); return true; } // a saved door is data: never a fight or a camp
-// After round N: 'rest' ends a won run; 'endless' takes the champion's stops and walks on.
+// After the WINth win: 'rest' ends a won run; 'endless' takes the round's stops and walks on.
 function chooseEnd(ctx, run, p, c){
   if(c.pick === 'rest'){ run.pending = null; run.over = 'cleared'; return true; }
-  if(c.pick !== 'endless') return false;
-  run.pending = afterRound(ctx, run, p.won); if(!run.pending.steps.length) stopDone(run);
+  if(c.pick !== 'endless' || !isObj(p.after) || !Array.isArray(p.after.steps)) return false;
+  run.pending = p.after; if(!run.pending.steps.length) stopDone(run, ctx);
   return true;
 }
-// Merge (Prime at any stop): a copy leaves onto its twin, every copy +1 level, above the floor, up to MERGE_MAX.
-function mergeCard(run, p, id){ return p.k !== 'fight' && own(run.army, id) && run.levels[id] < EX.RD.MERGE_MAX && applyShape(null, run, 'prime', id); }
+// Merge (at any stop): a copy leaves onto its twin, which gains +1/+1 (every copy), above the floor, up to MERGE_MAX times a card.
+function mergeCard(run, p, id){
+  if(p.k === 'fight' || !own(run.army, id) || run.army[id] < 2 || armySize(run) <= run.floor) return false;
+  const pt = patchOf(run, id); if((pt.merged | 0) >= EX.RD.MERGE_MAX) return false;
+  run.army[id]--; pt.atk++; pt.hp++; pt.merged = (pt.merged | 0) + 1; return true;
+}
 // A logged answer keeps only the answer's own keys and plain values, so a save never carries a caller's extras.
 const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge'];
 function logged(c){ const out = {}; LOG_KEYS.forEach(k=>{ const v = c[k];
   if(['string', 'number', 'boolean'].includes(typeof v) || (Array.isArray(v) && v.every(x=> typeof x === 'string'))) out[k] = Array.isArray(v) ? v.slice() : v; }); return out; }
-// The log played again from (seed, starter): the same run, or null at the first entry the model refuses (every offer is seeded).
-function replay(ctx, seed, starter, log){
-  const run = newRun(seed, starter, 0, ROUND_V), RES = {w: true, l: false, d: 'draw'}; if(!run || !Array.isArray(log)) return null;
-  for(const e of log){ const ok = typeof e === 'string' ? own(RES, e) && fightDone(ctx, run, RES[e], 0, 0) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
+// The log played again from (seed, day, unlocked): the same run, or null at the first entry the model refuses (every offer is seeded).
+function replay(ctx, seed, day, log, unlocked){
+  const run = newRun(seed, null, 0, ROUND_V, day, {unlocked}); if(!Array.isArray(log)) return null;
+  for(const e of log){ const f = typeof e === 'string' ? e : isObj(e) && typeof e.fight === 'string' ? e.fight : null;
+    const ok = f != null ? own(RES, f) && fightDone(ctx, run, RES[f], 0, 0, isObj(e) ? e.facts : null) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
   return run;
 }
+// ---- EXPASYNC3 (2026-12-24, plan section 3; owner 12-24 16:17 "AI decks going through the whole loop (fighting each other - async battles like super auto pets,
+// collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
+// A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
+// RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
+const RV = 1, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
+const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
+function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
+  const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
+// A snapshot from anyone, checked: its size, rules version and cards, then its log replayed from (seed, day) to this very state (key order free, as a
+// database may sort keys). Returns the rebuilt run, or null; an object checked once is remembered.
+const CHECKED = new WeakMap();
+function checkSnap(ctx, s){
+  if(!isObj(s)) return null; if(CHECKED.has(s)) return CHECKED.get(s);
+  let run = null;
+  try{ if(s.rv === RV && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
+    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked), back = r && snapshotOf(r);
+      const canon = Integ().stableStringify; if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
+  CHECKED.set(s, run); return run;
+}
+// A bot's answer to whatever its run waits on (one step), from its seed and log length: the best-ranked card, a random option it can take, the Shop's
+// cheapest card or artefact it can pay for, Rest when hurt, Endless after the 10th win. Always answers (skip, leave or rest at worst).
+function botAnswer(ctx, run){
+  const p = run.pending; if(run.over || !p || p.k === 'fight') return false;
+  const r = rngFor(run.seed, 'bot', run.log.length), pick = a=> a[Math.floor(r() * a.length)], ch = c=> choose(ctx, run, c, 0), idx = a=> shuffle(a.map((x, i)=> i), r);
+  if(p.k === 'leader') return ch({pick: Math.floor(r() * p.o.length)});
+  if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
+  if(p.k === 'end') return ch({pick: 'endless'});
+  if(p.k === 'steps'){ const s = p.steps[0], order = s.t === 'card' ? idx(s.o).sort((a, b)=> rk(ctx, s.o[b]) - rk(ctx, s.o[a])) : idx(s.o);
+    return order.some(i=> ch({pick: i})) || ch({skip: true}); }
+  if(p.k === 'camp') return (r() < 0.5 && ch({pick: 'rest'})) || idx(p.o).some(i=>{ const o = p.o[i]; return ch({pick: o.id, card: pick(optTargets(ctx, run, o, 0).concat(['']))}); }) || ch({pick: 'rest'});
+  if(p.k === 'act'){ for(const i of idx(p.o)){ const o = p.o[i], need = own(OPT, o.id) ? OPT[o.id].need : 0, cards = [];
+      for(let k = 0; k < need; k++){ const t = optTargets(ctx, run, o, k).filter(x=> !cards.includes(x)); if(t.length) cards.push(pick(t)); }
+      if(ch(need === 1 ? {pick: i, card: cards[0]} : {pick: i, cards})) return true; }
+    return ch({leave: true}); }
+  if(p.k === 'shop'){ const buy = p.stock.map((x, i)=> i).filter(i=> ['card', 'relic'].includes(p.stock[i].t) && !p.sold.includes(i) && p.stock[i].price <= run.shells).sort((a, b)=> p.stock[a].price - p.stock[b].price || a - b);
+    return buy.some(i=> ch({buy: i})) || ch({leave: true}); }
+  return false;
+}
+// A bot's fight facts, seeded by its run and fight count (a bot meets some goals and missions as a player would).
+function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
+  return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
+// A bot's run up to round r's match with exactly w wins (the others draws past 2 losses, so it never falls), on the day's structure; null if no such record.
+// Bots are seeded by (day, r, w, i): every player that day meets the same fill. Remembered per ctx.
+const BOTS = new WeakMap();
+function botSnap(ctx, day, r, w, i){
+  if(!(r >= 1) || !(w >= 0) || w > r - 1) return null;
+  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|'); BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
+  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w));
+  let lost = 0, out = null;
+  for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
+    if(p.k !== 'fight'){ if(!botAnswer(ctx, run)) break; continue; }
+    if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
+    const res = p.kind === 'boss' ? rngFor('bot|' + key, 'boss')() < 0.45 : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
+    if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
+  memo.set(key, out); return out;
+}
+// The stage's pool for run: rows [{owner, at, snap, id?, tier?, step?}] (tier / step: the rank module's, at upload; the newest per owner, the last SNAP.DAYS days
+// when now is given), at run's round, not me, not met this run, each checked; then bots at (day, round, wins) up to POOL. how = {tier, band}: a ranked run
+// (run.ranked) keeps rows within NEAR wins and, when both tiers are known, within band (1) tiers of how.tier; a casual run keeps the whole stage.
+function poolFor(ctx, run, rows, me, now, how){
+  how = how || {}; const met = new Set((run.opps || []).map(o=> o.owner)), newest = {}, out = [], casual = !run.ranked, band = how.band == null ? 1 : how.band;
+  const near = x=> casual || (Math.abs((Number(x.snap.wins) || 0) - run.wins) <= SNAP.NEAR && (!Number.isFinite(how.tier) || !Number.isFinite(x.tier) || Math.abs(x.tier - how.tier) <= band));
+  (Array.isArray(rows) ? rows : []).forEach(x=>{ if(!isObj(x) || typeof x.owner !== 'string' || x.owner === me || met.has(x.owner) || !isObj(x.snap)) return;
+    if(Number.isFinite(now) && !(x.at >= now - SNAP.DAYS * 864e5)) return;
+    if(!newest[x.owner] || (x.at || 0) > (newest[x.owner].at || 0)) newest[x.owner] = x; });
+  Object.keys(newest).sort().forEach(o=>{ const x = newest[o];
+    if(x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
+  for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
+  return out;
+}
+// The pick, seeded by (seed, round), so a reload picks the same. Ranked (run.ranked): the closest record, a player before a bot in that group. Casual (owner 17:09: "pick a
+// random deck of this stage w/ bias for recency"): a player, the newest likeliest (weights RECENCY^k by age order), else a bot.
+function pickFoe(run, pool){
+  const d = x=> Math.abs(x.snap.wins - run.wins), list = (pool || []).filter(x=> isObj(x) && isObj(x.snap)), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
+  if(!run.ranked){ const real = list.filter(x=> !x.bot).sort((a, b)=> (b.at || 0) - (a.at || 0) || (a.owner < b.owner ? -1 : 1)), from = real.length ? real : list;
+    const w = from.map((x, k)=> Math.pow(SNAP.RECENCY, k)); let t = r() * w.reduce((a, b)=> a + b, 0); return from.find((x, k)=> (t -= w[k]) < 0) || from[from.length - 1]; }
+  const best = Math.min(...list.map(d)), group = list.filter(x=> d(x) === best), real = group.filter(x=> !x.bot), from = real.length ? real : group;
+  return from[Math.floor(r() * from.length)];
+}
+// The foe kept in the waiting match (its fighting state, no log), once; it joins run.opps (owner, snapshot id, tier, step: the run record's opponents).
+// Neither is game state the replay rebuilds.
+function setFoe(run, x){ const p = run && run.pending; if(!p || p.k !== 'fight' || p.kind !== 'fight' || p.foe || !isObj(x) || !isObj(x.snap)) return false;
+  const o = {owner: x.owner, snapshotId: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null};
+  const f = Object.assign({bot: !!x.bot}, o); SNAP_KEYS.forEach(k=> f[k] = x.snap[k]); p.foe = JSON.parse(JSON.stringify(f)); run.opps = (run.opps || []).concat([o]); return true; }
 // A fight's end: Health as the fight left it; a win pays Shells and lines up the stop's picks (made now, all at once); a boss lifts the army.
-function fightDone(ctx, run, won, hp, now){
+// facts (v 4): fightFacts of the fight, for the boss's goals and the missions; hp is a v 4 fight's own Health, which never reaches the run (EXA-2).
+function fightDone(ctx, run, won, hp, now, facts){
   const p = run.pending; if(run.over || !p || p.k !== 'fight') return false;
-  if(run.v === ROUND_V) return roundDone(ctx, run, won, now); // a fight's own Health never reaches the Heart (EXA-2)
+  if(run.v === ROUND_V) return roundDone(ctx, run, won, now, facts);
   run.hp = Math.max(0, Math.min(run.maxHp, Math.round(Number(hp) || 0)));
   if(!won || !run.hp){ run.hp = 0; run.pending = null; run.over = 'fell'; return touch(run, now); }
   const [lo, hi] = EX.SHELLS[p.kind];
@@ -498,25 +688,26 @@ function fightDone(ctx, run, won, hp, now){
   if(p.kind === 'elite' || p.kind === 'rival') push('boon', boonOffers(ctx, run, 3, 'boon'));
   if(p.kind === 'boss'){ push('relic', relicOffers(run, 3, 'relic')); push('shape', shapeOffers(ctx, run)); }
   run.pending = {k:'steps', steps};
-  if(!steps.length) stopDone(run);
+  if(!steps.length) stopDone(run, ctx);
   return touch(run, now);
 }
-function stopDone(run){
+function stopDone(run, ctx){
   const next = run.pending && run.pending.next; run.pending = null; run.done++;
-  if(run.v === ROUND_V){ if(next) run.pending = next; else nextRound(run); return; }
+  if(run.v === ROUND_V){ run.pending = isObj(next) && next.k === 'open' ? (own(EX.RD.ACTS, next.a) ? openStop(ctx, run, next.a) : null) : next || null; if(!run.pending) nextRound(run); // an activity opens once the picks are made
+    if(run.pending && run.pending.k === 'fight') owedIn(run); return; } // a met mission is replaced as the next fight starts
   if(run.row < EX.ROWS) return;
   run.row = 0; run.lane = -1;
   if(run.act >= EX.ACTS) run.over = 'cleared'; else run.act++;
 }
 // Answers: {pick: i, card?}, {skip: true}, camp {pick: 'rest' | 'train' | 'cook' | 'kindle', card?, cards?}, event {pick: 0 | 1}, Peddler {buy: i, card?} or {leave: true},
-// an activity (ROGUE7) {pick: i, card?, cards?} or {leave: true}; v 3 (EXPASYNC2): doors {pick: i}, after round N {pick: 'rest' | 'endless'},
-// and at any stop {merge: id} (the stop stays open).
+// an activity (ROGUE7) {pick: i, card?, cards?} or {leave: true}; v 4 (EXPASYNC2B): the leader {pick: i}, the starting cards {cards: [3 ids]},
+// after the WINth win {pick: 'rest' | 'endless'}, and at any stop {merge: id} (the stop stays open).
 function choose(ctx, run, c, now){
   const p = run.pending; if(run.over || !p || !c || typeof c !== 'object') return false;
-  const v3 = run.v === ROUND_V; if(v3) c = logged(c); // a v 3 answer acts as it is logged, so play and replay match by construction
-  const ok = v3 && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
-    : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : v3 && p.k === 'doors' ? chooseDoor(ctx, run, p, c) : v3 && p.k === 'end' ? chooseEnd(ctx, run, p, c) : false;
-  if(ok && v3) run.log.push(c);
+  const rr = run.v === ROUND_V; if(rr) c = logged(c); // a round run's answer acts as it is logged, so play and replay match by construction
+  const ok = rr && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
+    : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : !rr ? false : p.k === 'leader' ? chooseLeader(ctx, run, p, c) : p.k === 'start' ? chooseStart(ctx, run, p, c) : p.k === 'end' ? chooseEnd(ctx, run, p, c) : false;
+  if(ok && rr) run.log.push(c);
   return ok && touch(run, now);
 }
 function chooseStep(ctx, run, p, c){
@@ -527,24 +718,24 @@ function chooseStep(ctx, run, p, c){
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
   else if(s.t === 'relic'){ if(!gainArt(ctx, run, o)) return false; }
   else if(s.t === 'shape'){ if(!applyShape(ctx, run, o, c.card)) return false; }
-  p.steps.shift(); if(!p.steps.length) stopDone(run);
+  p.steps.shift(); if(!p.steps.length) stopDone(run, ctx);
   return true;
 }
 // ROGUE7 (owner v0.2 Campfire): Rest is always there (heals 30%, more with the run's `rest`); the other two come from Train, Cook and Kindle
 // (a camp saved before offers Train, as it did).
 function chooseCamp(ctx, run, p, c){
-  if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest'));
+  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = EX.RD.REST + fxSum(run, 'rest'); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); } // v 4: the next fight's bramble
   else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id)); // a one-card army trains its one card
       if(ids.length !== Math.min(EX.TRAIN, Object.keys(run.army).length) || ids.length !== (c.cards || []).length) return false; ids.forEach(id=> run.levels[id]++); }
     else if(!runOpt(ctx, run, o, c)) return false; }
-  stopDone(run); return true;
+  stopDone(run, ctx); return true;
 }
 function chooseAct(ctx, run, p, c){
-  if(c.leave){ stopDone(run); return true; }
+  if(c.leave){ stopDone(run, ctx); return true; }
   const o = item(p.o, c.pick); if(!o || !runOpt(ctx, run, o, c)) return false;
-  stopDone(run); return true;
+  stopDone(run, ctx); return true;
 }
 function chooseEvent(ctx, run, c){
   const e = EVENTS.find(x=> x.id === run.pending.id), o = e && (c.pick === 0 ? e.a : c.pick === 1 ? e.b : null);
@@ -552,10 +743,10 @@ function chooseEvent(ctx, run, c){
   if(o.fight){ run.pending = fightPending(ctx, run, o.fight); return true; }
   run.shells += o.shells || 0;
   run.hp = Math.max(1, Math.min(run.maxHp, run.hp + (o.hp || 0))); // an event never ends the run
-  stopDone(run); return true;
+  stopDone(run, ctx); return true;
 }
 function chooseShop(ctx, run, p, c){
-  if(c.leave){ stopDone(run); return true; }
+  if(c.leave){ stopDone(run, ctx); return true; }
   const it = item(p.stock, c.buy); if(!it || p.sold.includes(c.buy) || run.shells < it.price) return false;
   if(it.t === 'card'){ if(!canAdd(ctx, run, it.id)) return false; addCard(run, it.id); }
   else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; }
@@ -564,11 +755,11 @@ function chooseShop(ctx, run, p, c){
   else if(it.t === 'lean'){ if(run.floor <= EX.MIN_FLOOR) return false; run.floor--; }
   run.shells -= it.price; p.sold.push(c.buy); return true;
 }
-function abandon(run, now){ if(run.over) return false; run.over = run.v === ROUND_V && survived(run) >= EX.RD.N ? 'cleared' : 'left'; run.pending = null; return touch(run, now); } // leaving Endless keeps the clear
+function abandon(run, now){ if(run.over) return false; run.over = run.v === ROUND_V && run.wins >= EX.WIN ? 'cleared' : 'left'; run.pending = null; return touch(run, now); } // leaving Endless keeps the clear
 
 // The daily (spec 6): one seed a day for everyone from the app's dungeonDayIndex, the starter from that seed too.
 function dailySeed(day){ return String(Gh().hashStr('expedition-daily:' + day)); }
-function newDailyRun(day, now, v){ const seed = dailySeed(day), base = STARTERS.filter(s=> !s.unlock), run = newRun(seed, base[Number(seed) % base.length].id, now, v); run.daily = day; return run; }
+function newDailyRun(day, now, v){ const seed = dailySeed(day), base = STARTERS.filter(s=> !s.unlock), run = newRun(seed, base[Number(seed) % base.length].id, now, v, day); run.daily = day; return run; }
 
 // ECON2B-1 (owner 12-16 09:26): only a week's first full clear (1 of 3 army cards) and Ledger milestones (cosmetics) leave a run.
 const MILESTONES = [{id:'clear1', kind:'title', n:'clears', at:1}, {id:'clear5', kind:'card-back', n:'clears', at:5},
@@ -576,26 +767,36 @@ const MILESTONES = [{id:'clear1', kind:'title', n:'clears', at:1}, {id:'clear5',
 function milestones(meta){ return MILESTONES.filter(m=> (m.n ? meta.n[m.n] : meta.ledger[m.ledger].length) >= m.at).map(m=> m.id); }
 function weekOf(day){ return Math.floor((day + 3) / 7); } // weeks from Monday (day 0 of dungeonDayIndex is a Thursday)
 function takePick(meta, i){ const p = meta.pick, id = p && item(p.o, i); if(!id) return null; meta.n.pickWeek = Math.max(meta.n.pickWeek, p.week); meta.pick = null; return id; }
+// EXPASYNC2B (owner 12-24 16:17, EXA-19): a leader's shown rarity is the player's mastery of it, not the card's: points = runs + MEDAL x medals (a medal:
+// a run won with it), the rarity of the last step reached. The card plays as it is either way.
+const MASTERY = {MEDAL:3, LADDER:[[0, 'common'], [2, 'uncommon'], [5, 'rare'], [9, 'veryrare'], [14, 'superrare'], [20, 'epic'], [28, 'heroic'], [40, 'unique']]};
+function mastery(meta, leader){ const L = (meta && meta.leaders && own(meta.leaders, leader) && meta.leaders[leader]) || {runs: 0, medals: 0}, pts = L.runs + MASTERY.MEDAL * L.medals;
+  return {rarity: MASTERY.LADDER.filter(([at])=> pts >= at).pop()[1], pts, runs: L.runs, medals: L.medals}; }
 
 // The save (spec 7): {meta, run} under KEY, a guest's as well. meta.n are counters (the larger wins on a merge, lastDay and the weeks too).
-function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0}, daily:{}, pick:null}; }
-// A run's end, counted once; day: dungeonDayIndex. One unclaimed pick at a time, the earliest (as mergeSave keeps).
+function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0, lastPlay:0}, daily:{}, pick:null, leaders:{}}; }
+// EXPASYNC2B (owner 17:09, for the rank and progress modules): a finished v 4 run's record. wentOutAt: the fight it ended on; opponents as met (bots: tier null).
+function runRecord(run, first){ return {kind:'expedition', ranked: !!run.ranked, wins: run.wins, losses: run.losses, opponents: (run.opps || []).map(o=> ({snapshotId: o.snapshotId, tier: o.tier, step: o.step})),
+  wentOutAt: run.fights, leader: run.leader, firstPlayOfDay: !!first}; }
+// A run's end, counted once; day: dungeonDayIndex. One unclaimed pick at a time, the earliest (as mergeSave keeps). A v 4 run returns its record (runRecord).
 function finishRun(meta, run, day){
   if(!run || !run.over || run.counted) return false;
   if(day == null) day = run.daily;
-  run.counted = true; const n = meta.n, s = score(run), week = weekOf(Number(day) || 0);
+  run.counted = true; const n = meta.n, s = score(run), week = weekOf(Number(day) || 0), first = (Number(day) || 0) > n.lastPlay; n.lastPlay = Math.max(n.lastPlay, Number(day) || 0);
   n.runs++; n.best = Math.max(n.best, s); if(run.over === 'cleared') n.clears++;
   if(run.over === 'cleared' && day != null && week > n.clearWeek && !meta.pick){ n.clearWeek = week; meta.pick = {week, o: shuffle(Object.keys(run.army).sort(), rngFor(run.seed, 'keep', week)).slice(0, 3)}; }
-  const reached = run.v === ROUND_V ? [EX.RD.ACT, 2 * EX.RD.ACT, EX.RD.N].filter(r=> survived(run) >= r).length : run.bosses; // v 3: rounds 5, 10, 20 survived
+  const reached = run.v === ROUND_V ? [!!run.boss, run.wins >= EX.WIN / 2, run.wins >= EX.WIN].filter(Boolean).length : run.bosses; // v 4: the boss fought, 5 wins, 10 wins
   ['act1', 'act2', 'clear'].slice(0, reached).forEach(u=>{ if(!meta.unlocks.includes(u)) meta.unlocks.push(u); });
   run.boons.forEach(b=>{ if(!meta.ledger.boons.includes(b)) meta.ledger.boons.push(b); });
   run.relics.forEach(r=>{ if(!meta.ledger.relics.includes(r)) meta.ledger.relics.push(r); });
+  // 2026-12-24 (TESTFIX1224): the leader id is saved data: the id shape keeps out "__proto__", own() keeps "constructor" off the shared Object
+  if(run.v === ROUND_V && typeof run.leader === 'string' && /^[a-z0-9-]{1,60}$/.test(run.leader)){ const L = own(meta.leaders, run.leader) ? meta.leaders[run.leader] : (meta.leaders[run.leader] = {runs: 0, medals: 0}); L.runs++; if(run.over === 'cleared') L.medals++; }
   if(run.daily != null && !meta.daily[run.daily]){
     meta.daily[run.daily] = {s, at: run.updatedAt};
     n.streak = n.lastDay === run.daily - 1 ? n.streak + 1 : 1; n.lastDay = Math.max(n.lastDay, run.daily);
     Object.keys(meta.daily).map(Number).sort((a, b)=> b - a).slice(EX.DAILY_KEEP).forEach(d=> delete meta.daily[d]);
   }
-  return touch(run);
+  touch(run); return run.v === ROUND_V ? runRecord(run, first) : true;
 }
 function normMeta(m){
   const z = newMeta(), strs = a=> Array.isArray(a) ? a.filter(x=> typeof x === 'string') : [];
@@ -604,12 +805,14 @@ function normMeta(m){
   Object.keys(z.n).forEach(k=> z.n[k] = Math.max(0, Number(m.n && m.n[k]) || 0));
   Object.keys((m.daily && typeof m.daily === 'object') ? m.daily : {}).forEach(d=>{ const e = m.daily[d]; if(/^\d+$/.test(d) && e && typeof e === 'object') z.daily[d] = {s: Number(e.s) || 0, at: Number(e.at) || 0}; });
   const p = m.pick; if(isObj(p) && Number.isFinite(p.week) && p.week > z.n.pickWeek && strs(p.o).length) z.pick = {week: p.week, o: strs(p.o).slice(0, 3)};
+  Object.keys(isObj(m.leaders) ? m.leaders : {}).forEach(id=>{ const e = m.leaders[id]; if(/^[a-z0-9-]+$/.test(id) && isObj(e)) z.leaders[id] = {runs: Math.max(0, Number(e.runs) || 0), medals: Math.max(0, Number(e.medals) || 0)}; });
   return z;
 }
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
   && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
-  && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws'].every(k=> Number.isFinite(r[k])) && Array.isArray(r.log))); }
+  && r.v !== 3 && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
+    && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); } // EXPASYNC2B: a v 3 save (never shipped) loads as no run
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? o.run : null}; }
 // PROGRESS_MERGE_KEYS: unions, counters the larger, a day's first daily, the earliest unclaimed pick, one run (see keepRun).
@@ -618,6 +821,8 @@ function mergeSave(a, b){
   m.unlocks = u(A.meta.unlocks, B.meta.unlocks); m.ledger.boons = u(A.meta.ledger.boons, B.meta.ledger.boons); m.ledger.relics = u(A.meta.ledger.relics, B.meta.ledger.relics);
   Object.keys(m.n).forEach(k=> m.n[k] = Math.max(A.meta.n[k], B.meta.n[k]));
   m.daily = Object.assign({}, B.meta.daily); Object.keys(A.meta.daily).forEach(d=>{ if(!m.daily[d] || A.meta.daily[d].at <= m.daily[d].at) m.daily[d] = A.meta.daily[d]; });
+  u(Object.keys(A.meta.leaders), Object.keys(B.meta.leaders)).forEach(id=>{ const x = A.meta.leaders[id] || {runs: 0, medals: 0}, y = B.meta.leaders[id] || x;
+    m.leaders[id] = {runs: Math.max(x.runs, y.runs), medals: Math.max(x.medals, y.medals)}; }); // EXPASYNC2B: each leader's counters, the larger
   m.pick = [A.meta.pick, B.meta.pick].filter(p=> p && p.week > m.n.pickWeek).sort((x, y)=> x.week - y.week)[0] || null; // a week claimed on either device is gone
   return JSON.stringify({meta: m, run: keepRun(A.run, B.run)});
 }
@@ -630,7 +835,8 @@ function keepRun(x, y){
 
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
-  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, doorsFor, survived, replay, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, replay, LEADERS, TWISTS, GOALS, MISSIONS, FACTS, LEVEL_ONLY, NO_LEVEL, MASTERY, mastery,
+  fightFacts, dayOf, bossFor, activityFor, baseOf, unlockedOf, runRecord, RV, SNAP, SNAP_KEYS, snapshotOf, checkSnap, botAnswer, botFacts, botSnap, poolFor, pickFoe, setFoe, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;

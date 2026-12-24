@@ -1,0 +1,437 @@
+{
+ "kind": "live",
+ "players": 12000,
+ "days": 180,
+ "seed": 2,
+ "model": {
+  "BETA": 0.7,
+  "EDGE_C": 0.2,
+  "EDGE_X": 0.9,
+  "RUN_SD": 0.4,
+  "BOT_GAP": 0.3,
+  "DRAW": 0.03,
+  "DRAW_X": 0.04,
+  "POOL": 40
+ },
+ "config": {
+  "kinds": {
+   "K": 25,
+   "W": 1200,
+   "edge": 0,
+   "tau": 0.5,
+   "resets": true,
+   "streak": true
+  },
+  "climb": {
+   "unitK": 20,
+   "theta": [
+    -10,
+    -8,
+    -5,
+    -2,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  "placement": {
+   "games": 3,
+   "finalGames": 4,
+   "finalSpread": 5,
+   "prior": {
+    "mu": 400,
+    "sd": 250
+   },
+   "returnSd": 150,
+   "grid": {
+    "lo": 0,
+    "hi": 1200,
+    "step": 10
+   },
+   "cap": 499,
+   "softBelow": 415,
+   "oppLo": 50,
+   "oppHi": 600
+  },
+  "guards": {
+   "floors": [
+    100,
+    200,
+    300
+   ],
+   "shieldGames": 3,
+   "holdMargin": 50,
+   "streak": {
+    "from": 3,
+    "bonusK": 0.5,
+    "belowTier": 8
+   },
+   "resetBonus": {
+    "mult": 2,
+    "behindTiers": 1
+   }
+  }
+ },
+ "refits": [
+  {
+   "month": 1,
+   "meanElo": -0.518,
+   "lean": 0
+  },
+  {
+   "month": 2,
+   "meanElo": -0.523,
+   "lean": 0
+  },
+  {
+   "month": 3,
+   "meanElo": -0.523,
+   "lean": 0
+  },
+  {
+   "month": 4,
+   "meanElo": -0.528,
+   "lean": 0
+  },
+  {
+   "month": 5,
+   "meanElo": -0.492,
+   "lean": 0
+  },
+  {
+   "month": 6,
+   "meanElo": -0.498,
+   "lean": 0
+  },
+  {
+   "month": 7,
+   "meanElo": -0.514,
+   "lean": 0
+  },
+  {
+   "month": 8,
+   "meanElo": -0.525,
+   "lean": 0
+  },
+  {
+   "month": 9,
+   "meanElo": -0.504,
+   "lean": 0
+  },
+  {
+   "month": 10,
+   "meanElo": -0.496,
+   "lean": 0
+  },
+  {
+   "month": 11,
+   "meanElo": -0.513,
+   "lean": 0
+  },
+  {
+   "month": 12,
+   "meanElo": -0.518,
+   "lean": 0
+  },
+  {
+   "month": 13,
+   "meanElo": -0.511,
+   "lean": 0
+  },
+  {
+   "month": 14,
+   "meanElo": -0.497,
+   "lean": 0
+  },
+  {
+   "month": 15,
+   "meanElo": -0.503,
+   "lean": 0
+  },
+  {
+   "month": 16,
+   "meanElo": -0.515,
+   "lean": 0
+  },
+  {
+   "month": 17,
+   "meanElo": -0.518,
+   "lean": 0
+  },
+  {
+   "month": 18,
+   "meanElo": -0.499,
+   "lean": 0
+  },
+  {
+   "month": 19,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 20,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 21,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 22,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 23,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 24,
+   "meanElo": -0.5,
+   "lean": 0
+  },
+  {
+   "month": 25,
+   "meanElo": -0.5,
+   "lean": 0
+  }
+ ],
+ "lean": 0,
+ "netPerGame": {
+  "last60DaysElo": -0.5,
+  "lastMonthElo": -0.5,
+  "lastMonthShownMove": 2.835,
+  "elo": -0.506,
+  "shownMove": 2.661,
+  "games": 4775532,
+  "draws": 74355,
+  "placementGames": 30422
+ },
+ "shown": {
+  "89": {
+   "active": 7852,
+   "dist": {
+    "4": 0.0707,
+    "5": 0.2611,
+    "6": 0.3001,
+    "7": 0.2053,
+    "8": 0.1414,
+    "9": 0.0191,
+    "10": 0.0019,
+    "top": 0.0005
+   }
+  },
+  "149": {
+   "active": 9441,
+   "dist": {
+    "4": 0.0591,
+    "5": 0.2468,
+    "6": 0.2947,
+    "7": 0.2166,
+    "8": 0.1573,
+    "9": 0.0222,
+    "10": 0.0031,
+    "top": 0.0002
+   }
+  },
+  "165": {
+   "active": 9520,
+   "dist": {
+    "3": 0.0059,
+    "4": 0.1188,
+    "5": 0.3074,
+    "6": 0.2806,
+    "7": 0.1756,
+    "8": 0.0996,
+    "9": 0.0109,
+    "10": 0.0012,
+    "top": 0.0001
+   }
+  },
+  "179": {
+   "active": 9471,
+   "dist": {
+    "3": 0.0003,
+    "4": 0.0574,
+    "5": 0.2407,
+    "6": 0.2948,
+    "7": 0.216,
+    "8": 0.1641,
+    "9": 0.0242,
+    "10": 0.0022,
+    "top": 0.0002
+   }
+  }
+ },
+ "climb": {
+  "1": {
+   "theta": -12.5,
+   "climbedOut": 14,
+   "eloPerGameOfClimbers": -0.82,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "2": {
+   "theta": -10,
+   "climbedOut": 5842,
+   "eloPerGameOfClimbers": -0.78,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "3": {
+   "theta": -6.25,
+   "climbedOut": 20513,
+   "eloPerGameOfClimbers": -1.28,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "4": {
+   "theta": -2.5,
+   "climbedOut": 111172,
+   "eloPerGameOfClimbers": -0.12,
+   "droppedOut": 0,
+   "eloPerGameOfDroppers": null
+  },
+  "5": {
+   "theta": 0,
+   "climbedOut": 102443,
+   "eloPerGameOfClimbers": 2.89,
+   "droppedOut": 71384,
+   "eloPerGameOfDroppers": -4.6
+  },
+  "6": {
+   "theta": 1.25,
+   "climbedOut": 58425,
+   "eloPerGameOfClimbers": 3.73,
+   "droppedOut": 67106,
+   "eloPerGameOfDroppers": -3.82
+  },
+  "7": {
+   "theta": 1.25,
+   "climbedOut": 34721,
+   "eloPerGameOfClimbers": 3.85,
+   "droppedOut": 40002,
+   "eloPerGameOfDroppers": -3.74
+  },
+  "8": {
+   "theta": 1.25,
+   "climbedOut": 5305,
+   "eloPerGameOfClimbers": 4.59,
+   "droppedOut": 27427,
+   "eloPerGameOfDroppers": -2.25
+  },
+  "9": {
+   "theta": 2.5,
+   "climbedOut": 541,
+   "eloPerGameOfClimbers": 5.45,
+   "droppedOut": 4461,
+   "eloPerGameOfDroppers": -0.91
+  },
+  "10": {
+   "theta": 2.5,
+   "climbedOut": 0,
+   "eloPerGameOfClimbers": null,
+   "droppedOut": 447,
+   "eloPerGameOfDroppers": -0.19
+  }
+ },
+ "trueRankBySkill": {
+  "0": 536.0802886519458,
+  "1": 682.8288571606845,
+  "2": 778.5673458175631,
+  "-2": 357.98085404698134,
+  "-1.5": 400,
+  "-1": 433.26990098206215,
+  "-0.5": 482.74787972881035,
+  "0.5": 609.8128213548396,
+  "1.5": 718.9538468188043
+ },
+ "placement": {
+  "count": 12004,
+  "tookFinal": 0.482,
+  "soft": 0.355,
+  "placedTierShare": {
+   "2": 0,
+   "3": 0.001,
+   "4": 0.34,
+   "5": 0.659
+  },
+  "estQuantiles": [
+   380,
+   423,
+   426,
+   511
+  ],
+  "errorAt3": {
+   "n": 11838,
+   "maeTiers": 1.25,
+   "within1Tier": 0.433
+  },
+  "errorFinal": {
+   "n": 11838,
+   "maeTiers": 1.24,
+   "within1Tier": 0.45
+  },
+  "errorPlaced": {
+   "n": 11838,
+   "maeTiers": 1.31,
+   "within1Tier": 0.413
+  },
+  "fourOnly": {
+   "n": 5708,
+   "maeAt3": 1.25,
+   "maeAt4": 1.23
+  },
+  "corrEstSkill": 0.492
+ },
+ "settleAfterPlacement": {
+  "n": 10630,
+  "withinOneTierAtPlacement": 0.408,
+  "medianGames": 5,
+  "p75Games": 25,
+  "by60Games": 0.963
+ },
+ "reveal": {
+  "n": 4228,
+  "medianGames": 1,
+  "p90Games": 2,
+  "wasStepDown": 0.377
+ },
+ "demotionsPerWeek": {
+  "activePlayerWeeks": 39839,
+  "tierDrops": 0.169,
+  "stepDrops": 7.58,
+  "weeksWithATierDrop": 0.16
+ },
+ "resetSettle": {
+  "followed": 8729,
+  "backWithin1Tier": 0.995,
+  "medianDays": 3,
+  "p75Days": 6,
+  "medianGames": 12,
+  "within14Days": 0.96,
+  "byPreTier": {
+   "6-7": {
+    "n": 4436,
+    "within14Days": 0.956,
+    "medianDays": 3
+   },
+   "8-10": {
+    "n": 1593,
+    "within14Days": 0.916,
+    "medianDays": 5
+   },
+   "3-5": {
+    "n": 2700,
+    "within14Days": 0.993,
+    "medianDays": 1
+   }
+  }
+ }
+}

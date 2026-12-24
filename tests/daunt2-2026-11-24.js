@@ -68,13 +68,15 @@ const RD = require('./lib/redesign.js');
 // 2026-12-16 (TESTDEBT3): SKPREM1 (owner 12-14 15:32, premier skills) took Daunt off the Whale Shark ("a whale shark is a gentle filter feeder"): a card leaves
 // this list only through such a dated SKPREM1 line that names Daunt and the effects it left
 const skpremOff = id=> by(id).effects.daunt == null && /2026-12-14 \(SKPREM1, owner 12-14 15:32[^)]*\): Daunt is on no row[^\n]*?\(effects \{[^}]*"daunt": \d/.test(by(id).creatorNote || '');
-Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')) || skpremOff(id), `1. ${id}: Daunt ${v} (was Scare ${v}; or SKPREM1 took it off)`));
+// 2026-12-24 (MAPSK3-5, owner 12-24 11:51: "Daunt is not useful ... it can be taken out"): plain Daunt is on no card; the unplaced ones carry Weaken (Daunt lasting) at the same number, through a dated MAPSK3 line
+const mapsk3Weaken = (id, v)=> { const d = by(id).effects.daunt; return !!(d && typeof d === 'object' && d.lasts === 'lasting' && (v == null || d.v === v) && /2026-12-24 \(MAPSK3\): Daunt is out/.test(by(id).creatorNote || '')); };
+Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')) || skpremOff(id) || mapsk3Weaken(id, v), `1. ${id}: Daunt ${v} (was Scare ${v}; or SKPREM1 took it off; or Weaken ${v}, MAPSK3-5)`));
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set many lines: the Frillneck Duelist's, and Intimidate's carriers (13 cards now)
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote || '');
 ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
 // 2026-12-04 (TESTFIX26): BUFF1b (12-03) put the White Dragon's Daunt in its range 1-4 ("daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4"): its Level 10 step is the line's
 const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by('white-dragon').creatorNote || '')) || [])[1];
-ok((by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
+{ const s = by('white-dragon').levelBonus['10'].skills.daunt, n = s && typeof s === 'object' ? s.v : s; ok((n === 15 || n === +wdL10) && (typeof s !== 'object' || mapsk3Weaken('white-dragon')), '1. the level steps carry Daunt at the same N (Weaken since MAPSK3-5)'); }
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 // 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns gameplay-first) puts back his Enfeeble 1 (Intimidate 2, Enfeeble 1, Nocturnal 2), as focus2 reads it (TESTFIX33)
 // 2026-12-12 (SKNEW1, TOKSK1): its Enfeeble keeps its On Hit rule through the explicit kind {v: 1, when: 'hit'} (the plain number is every turn now)
@@ -103,7 +105,8 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   // 2026-12-15 (BALDEC1, decision SKPREM1-1 a): Daunt, on the owner's Golden Eagle, joins the table on the first map that shows it: The Scout Camp (Map 24)
   // 2026-12-17 (SKALIGN2, PREMIER2-1 a): Daunt now premieres on Painted Canyon (mpc, Map 28), where the Golden Eagle is listed; the Scout Camp's fights use other species (gale-swift, skunk-gasser)
   { const MS = J('canonical/map-skills.json').maps, rows = Object.keys(T).filter(n=> T[n].includes('daunt'));
-    ok(JSON.stringify(rows) === JSON.stringify([String(MS.mpc.number)]) && MS.mpc.featured.includes('Daunt') && Object.keys(MS).filter(k=> (MS[k].featured || []).includes('Daunt')).join() === 'mpc', `9. Daunt is on one row of the map skill table, Painted Canyon's (SKPREM1-1 a): ${rows.join()}`); }
+    // 2026-12-24 (MAPSK3-5, owner 12-24 11:51): Daunt is out: on no row of the table and no row of canonical/map-skills.json
+    ok(!rows.length && !Object.keys(MS).some(k=> (MS[k].featured || []).includes('Daunt')), `9. Daunt is on no row of the map skill table (MAPSK3-5; was Painted Canyon's, SKPREM1-1 a): ${rows.join()}`); }
   // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
   // 2026-12-16 (TESTDEBT3): SKPREM1-1 a (BALDEC1, 12-15) put Daunt's row on the first map that shows it, The Scout Camp (mv, Map 24), where the Golden Eagle
   // is a list card (SKMAP2-CARDS): no main map before that row shows plain Daunt (was: before Eyrie Heights, Map 46 now)
@@ -111,7 +114,8 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < DAUNT_ROW).map(m=> m.id);
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));
   const first = early.filter(m=> ((pools[m] || {}).cards || []).some(id=> by(id) && plainDaunt(by(id))));
-  ok(!first.length && ((pools.mpc || {}).cards || []).includes('golden-eagle-diver') && plainDaunt(by('golden-eagle-diver')), `9. no earlier main map shows Daunt first (${first.map(m=> m + ': ' + pools[m].cards.filter(id=> by(id) && plainDaunt(by(id))).join(' + '))}); Golden Eagle carries it on Painted Canyon (Map ${DAUNT_ROW}; Eyrie Heights is Map ${M10})`); }
+  // 2026-12-24 (MAPSK3-5): no card in canonical/cards.json carries plain Daunt; the Golden Eagle (Painted Canyon) stoops with Pounce instead
+  ok(!first.length && !cards.some(c=> plainDaunt(c)) && ((pools.mpc || {}).cards || []).includes('golden-eagle-diver') && !plainDaunt(by('golden-eagle-diver')) && by('golden-eagle-diver').effects.pounce > 0, `9. no card carries plain Daunt (MAPSK3-5: ${cards.filter(c=> plainDaunt(c)).map(c=> c.id).join(' + ')}); the Golden Eagle on Painted Canyon (Map ${DAUNT_ROW}; Eyrie Heights is Map ${M10}) has Pounce`); }
 
 // ================= 3. price, delivery, registry, icon =================
 { const sk = J('canonical/skill-costs.json').skills.find(s=> s.id === 'intimidate'); ok(sk && sk.scale === 'n' && sk.value > 0 && sk.pow > 0 && /Majesty/.test(sk.note || ''), '3. Intimidate has a price (scale n, from Majesty)');

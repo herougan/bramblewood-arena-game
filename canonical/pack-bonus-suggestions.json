@@ -41,37 +41,37 @@
   {
    "id": "blister-beetle",
    "map": "mq",
-   "mapNo": 2,
+   "mapNo": 3,
    "why": "a meadow forest creature, budget fits Map 1 · common"
   },
   {
    "id": "fox-sharpshot",
    "map": "mq",
-   "mapNo": 2,
+   "mapNo": 3,
    "why": "a meadow forest creature, budget fits Map 2 · common"
   },
   {
    "id": "hazel-coppice",
    "map": "mq",
-   "mapNo": 2,
+   "mapNo": 3,
    "why": "a meadow forest creature, the mouse family of the map's lists, budget fits Map 2 · common"
   },
   {
    "id": "barnacle-fortress",
    "map": "mb",
-   "mapNo": 3,
+   "mapNo": 2,
    "why": "a coast creature, budget fits Map 2 · common"
   },
   {
    "id": "dendrogaster",
    "map": "mb",
-   "mapNo": 3,
+   "mapNo": 2,
    "why": "a coast creature, the snail family of the map's lists · uncommon"
   },
   {
    "id": "soft-shell-crab-newmoult",
    "map": "mb",
-   "mapNo": 3,
+   "mapNo": 2,
    "why": "a coast creature, the crab family of the map's lists, budget fits Map 4 · common"
   },
   {
