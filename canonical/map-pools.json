@@ -369,7 +369,19 @@
   "2026-12-24 MAPRM2 m23 special: pack-mule leaves",
   "2026-12-24 MAPRM2 m10: + eagle-owl-quartermaster",
   "2026-12-24 MAPRM2 m2: + blue-ringed-octopus",
-  "2026-12-24 MAPRM2 mf: hedgehog-scout -> mtg, hazel-coppice takes its place"
+  "2026-12-24 MAPRM2 mf: hedgehog-scout -> mtg, hazel-coppice takes its place",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add orca-vanguard to mfj special: orcas hunt the fjords",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add humpback-elder to mfj special: humpbacks feed in the fjords (a third whale)",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add marching-elephant to m23 special: the hired army \"has elephants\" (a Goldfeather card by source; 41-5 already fields it)",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add trebuchet-crew to m23 special: a siege engine",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add badger-sapper to m23 special: a sapper under the walls (Siege)",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add armored-mastiff to m23 special: a war dog of the camp",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add cataphract-destrier to m23 special: the army's heavy horse",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add orca-vanguard to m6 special: orcas hunt seals off the floes, in formation",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add humpback-elder to m6 special: humpbacks feed in the leads",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add alpine-avalanche to m22 special: a bear of the snowfields",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add magma-titan to m22 special: a beast of the hot ground",
+  "2026-12-24 (MAPRM2-CARDS, decision MAPRM2-CARDS-1) add eyrie-warden to m22 special: the eagle over the springs"
  ],
  "maps": {
   "m1": {
@@ -1026,7 +1038,9 @@
     ]
    },
    "special": [
-    "wolfsbane-alpha"
+    "wolfsbane-alpha",
+    "orca-vanguard",
+    "humpback-elder"
    ]
   },
   "mi": {
@@ -1254,7 +1268,10 @@
     "bramblewood-macaque",
     "ravenous-wolverine",
     "glacier-yak",
-    "fumarole-ibex"
+    "fumarole-ibex",
+    "alpine-avalanche",
+    "magma-titan",
+    "eyrie-warden"
    ]
   },
   "m3": {
@@ -1560,7 +1577,12 @@
    "special": [
     "marshal-tuskwell",
     "triumvirate",
-    "lodge-engineer"
+    "lodge-engineer",
+    "marching-elephant",
+    "trebuchet-crew",
+    "badger-sapper",
+    "armored-mastiff",
+    "cataphract-destrier"
    ]
   },
   "m24": {
@@ -1955,7 +1977,10 @@
     "old-sturgeon"
    ],
    "submaps": {},
-   "special": []
+   "special": [
+    "orca-vanguard",
+    "humpback-elder"
+   ]
   }
  }
 }

@@ -5464,7 +5464,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skweak-dynamite": "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.",
   "ui.skcombo-dynamite": "Embrittle or Rend first: Fragile neighbours take double.",
   "ui.skweak-changeling": "True Sight sees through its disguise.",
-  "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again."
+  "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again.",
+  "ui.codex3-weak": "Weaknesses"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

@@ -76,6 +76,16 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
           m.nodes.filter(n=> n !== boss && !n.secret && !(n.chance > 0) && !n.ambush).slice(0, clear).forEach(n=> p.completed.push(conquestNodeId(id, n.key))); saveConquestProgress(p);
           switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = id; conquestSelectedNodeKey = null; conquestWorldView = false; renderPlay(); await new Promise(r=> setTimeout(r, 1300)); }; });
       await pg.evaluate(()=> showMap('mtg', 1));
+      // MAPBTN1 (2026-12-24): once the world is open, World and Full screen can be tapped (they sat under the Leaves pill and the avatar), in and out of full screen
+      await pg.evaluate(()=>{ window._wr = worldRevealed; worldRevealed = ()=> true; setDialogueFlag('world_revealed_toast', true); });
+      await pg.evaluate(()=> showMap('mtg', 1)); await pg.evaluate(()=> document.querySelectorAll('.ds2-overlay, .toast, .ach-toast, .fxv-dp').forEach(e=> e.remove()));
+      const covered = ()=> pg.evaluate(()=> ['conquestWorldBtn', 'conquestFsBtn', 'cqMapPill'].map(id=>{ document.querySelectorAll('.toast-host, .ach-toast, .fxv-dp').forEach(x=> x.remove()); const e = document.getElementById(id), r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && e.contains(h) ? '' : id + ' under ' + (h && (h.id || h.className)); }).filter(Boolean));
+      let c = await covered(); ok(!c.length, tag + 'World and Full screen can be tapped ' + c.join(', '));
+      await pg.click('#conquestFsBtn'); await pg.waitForTimeout(1500);
+      c = await covered(); ok(!c.length, tag + 'and in full screen ' + c.join(', '));
+      await pg.click('#conquestFsBtn'); await pg.waitForTimeout(900);
+      await pg.evaluate(()=>{ worldRevealed = window._wr; });
+      await pg.evaluate(()=> showMap('mtg', 1));
       // 4: the pill under the profile icon, the list over it with the current map first
       const at = ()=> pg.evaluate(()=>{ const R = q=>{ const r = document.querySelector(q).getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height}; }; return {av: R('#nav3Avatar'), pill: R('#cqMapPill'), note: R('#cqMapNote')}; });
       const A = await at();

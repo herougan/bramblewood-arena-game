@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1d4c0d6e32", "es": "assets/lang/es.js?v=13ddac3dc5", "fr": "assets/lang/fr.js?v=99b8927f6e", "id": "assets/lang/id.js?v=e019b58942", "it": "assets/lang/it.js?v=872c739871", "ja": "assets/lang/ja.js?v=d2bdb0ac97", "ko": "assets/lang/ko.js?v=b281943eb3", "pt": "assets/lang/pt.js?v=0eb7ade1d1", "ta": "assets/lang/ta.js?v=ac6f11fbab", "tl": "assets/lang/tl.js?v=21d66aa8bf", "zh-Hans": "assets/lang/zh-Hans.js?v=5115393f6b", "zh-Hant": "assets/lang/zh-Hant.js?v=e2084d5908"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7a24f5bddd", "es": "assets/lang/es.js?v=b06d0f2bb9", "fr": "assets/lang/fr.js?v=415f1f1926", "id": "assets/lang/id.js?v=a9f5d5d3bd", "it": "assets/lang/it.js?v=da44d9c601", "ja": "assets/lang/ja.js?v=f952da6273", "ko": "assets/lang/ko.js?v=d2a35f1e27", "pt": "assets/lang/pt.js?v=ae5c70fb8e", "ta": "assets/lang/ta.js?v=ea490ed7ec", "tl": "assets/lang/tl.js?v=da1d61114a", "zh-Hans": "assets/lang/zh-Hans.js?v=95d79cc214", "zh-Hant": "assets/lang/zh-Hant.js?v=b6404a5217"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30458,11 +30458,11 @@ const TEXT =  {
   "ui.en7-ed-bleed-tip": "The hit also gives this unit's Bleed (at least 1)",
   "ui.en7-trig-poison": "{text} – poison: it also gives this unit's Poison (at least 1) where it lands",
   "ui.en7-trig-bleed": "{text} – bleed: it also gives this unit's Bleed (at least 1) where it lands",
-  "ui.en8-render": "When played, the enemy facing it gets {n} Daunt: each is −1 Attack and −1 skill damage.",
-  "ui.en8-render-codex": "A Daunt counter falls off at each round’s end and each time the unit swings or uses a skill. Cleanse takes them off.",
+  "ui.en8-render": "When played, the enemy facing it gets {n} Daunt counter{s}: −1 Attack and −1 skill damage each.",
+  "ui.en8-render-codex": "A Daunt counter falls off each time the unit swings, shoots or deals damage with a skill, not at the round's end. Cleanse takes them off.",
   "ui.en8-log-render": "{name} daunts {target}: {n} Daunt (−1 Attack and skill damage each).",
   "ui.ui31-daunt": "Its hits reduce the target's Attack by {n} until the end of next round. Stacks.",
-  "ui.en8-daunt-badge": "Daunted {n}: −{n} Attack and skill damage; one falls off each round and each time it acts",
+  "ui.en8-daunt-badge": "Daunted {n}: −{n} Attack and skill damage; one falls off each time it swings, shoots or deals skill damage",
   "ui.skn-stonecutter": "Stonecutter",
   "ui.skn-prospector": "Prospector",
   "ui.skn-felling": "Felling",
@@ -30596,7 +30596,7 @@ const TEXT =  {
   "ui.eng9-undead-chip": "Undead: comes back once, as a token",
   "ui.eng9-undead-used": "Undead: used, it already came back once",
   "ui.eng9-revive-name": "Revive",
-  "ui.eng9-revive": "When played, {n} random creature card{s} from your graveyard return beside it, as real cards.",
+  "ui.eng9-revive": "When played, it brings back {n} random creature card{s} from your graveyard beside it, as real cards.",
   "ui.eng9-act-revive-desc": "Bring back that many random creature cards from the owner's graveyard as real cards (full Health, their own Wait), beside this unit.",
   "ui.eng9-log-revive-grave": "🪦 {name} comes back from the graveyard.",
   "ui.eng9-poison-barbs-name": "Poison Barbs",
@@ -30604,7 +30604,7 @@ const TEXT =  {
   "ui.eng9-log-barbs": "☠️ {t} is poisoned by {a}'s barbs (+{n}).",
   "ui.eng9-stockpile-name": "Stockpile",
   "ui.eng9-stockpile": "When it becomes Ready: gain {n} Lumber, once.",
-  "ui.eng9-tangle": "Its hits Tangle the target ({n} rounds): half the time, its attacks, shots, skills and triggers fail.",
+  "ui.eng9-tangle": "Its hits Tangle the target for {n} round{s}: half its attacks, skills and triggers fail.",
   "ui.eng9-tangled-name": "Tangled",
   "ui.eng9-tangled-text": "half the time, each of its attacks, shots, skills and triggers fails.",
   "ui.eng9-log-tangled": "🌿 {a} tangles {t} (Tangled {n}).",
@@ -31113,12 +31113,12 @@ const TEXT =  {
   "ui.eng27-double-time": "It performs its actions twice: two swings, and its shots twice.",
   "ui.eng27-encore-name": "Encore",
   "ui.eng27-encore-head": "Encore ({x})",
-  "ui.eng27-encore": "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.",
+  "ui.eng27-encore": "Once a round, if {x} holds after its swing, it swings again.",
   "ui.eng27-grant-name": "Grant",
   "ui.eng27-grant-head": "Grant ({x}) {n}",
   "ui.eng27-grant": "On Emerge, the {n} nearest allies gain {x} for the fight.",
   "ui.eng27-hype-name": "Hype",
-  "ui.eng27-hype": "When it arrives, up to {n} of your Ready allies with the most Attack act again right away.",
+  "ui.eng27-hype": "When it arrives, your strongest Ready allies act again right away: up to {n}.",
   "ui.eng27-rage-at-name": "Rage (N%)",
   "ui.eng27-rage-at": "Rages below {n}% Health instead of below half.",
   "ui.eng27-unit-atk-desc": "Every unit played: +{n} ⚔",
@@ -31143,7 +31143,7 @@ const TEXT =  {
   "ui.eng28-mulligan": "In your opening hand, it shuffles back into your deck and you draw a card.",
   "ui.eng28-mulligan-log": "{name} shuffles back into the deck; a new card is drawn.",
   "ui.eng28-offspring-name": "Offspring",
-  "ui.eng28-offspring": "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.",
+  "ui.eng28-offspring": "On arrival, pays 1 Lumber to copy itself up to {n} time{s} at half stats (Wait 1).",
   "ui.eng28-devour-name": "Devour",
   "ui.eng28-swarm-species": "+{n} Attack for every ally of its own species.",
   "ui.eng28-later": "Learnt at a higher level",
@@ -32953,12 +32953,10 @@ const TEXT =  {
   "ui.sklong-temper": "When its Wait runs out and it becomes Ready, a random ally beside it gets +{n} Armor for the rest of the fight. A second Temper keeps the higher value; they never add up.",
   "ui.sklong-sharpen": "When its Wait runs out and it becomes Ready, a random ally beside it gets +{n} Attack for the rest of the fight. A second Sharpen keeps the higher value; they never add up.",
   "ui.sklong-prepare": "When you play it, a random ally that is still Waiting loses {n} Wait, so it gets Ready sooner. It never picks itself, and Wait never drops below 0.",
-  "ui.skshort-tangle": "Its hits Tangle the target for {n} round{s}: half its attacks, skills and triggers fail.",
   "ui.skshort-web": "Its hits Web the target for {n} round{s}: it can't dodge, move or be moved.",
   "ui.skshort-wither": "Its hits make the target lose {n} max Health each round for 3 rounds. It can't heal meanwhile.",
   "ui.skshort-weaken": "Its hits reduce the target's Attack by {n}.",
   "ui.skshort-wilting": "Each time it is hit, it loses {n} Attack.",
-  "ui.skshort-render": "When played, the enemy facing it gets {n} Daunt counter{s}: −1 Attack and −1 skill damage each.",
   "ui.skshort-bludgeon": "Its hits reduce the target's Attack by 1 and break one of its skills.",
   "ui.sklong-freeze": "Its hits can Freeze the target; the card shows the chance and how many rounds. A Frozen unit can't attack, and its Wait doesn't count down. A fire hit thaws it.",
   "ui.sklong-stunOnHit": "Each hit it lands has a 1 in 3 chance to Stun the target for {n} round{s}. A Stunned unit skips its attacks, and its Wait doesn't count down.",
@@ -33059,7 +33057,7 @@ const TEXT =  {
   "ui.sklong-sleepPowder": "Every round while it is Ready, after the arrows (Speed -1), it puffs at each of the 3 enemies in front: {n} Sleep on each one that is awake. No damage. Each puff is a shot (Evasive, the dark, a Helmet and Reflect apply) but Flying doesn't dodge it, and Taunt and Guardian don't pull it. All powders count as one skill.",
   "ui.sklong-poisonPowder": "Every round while it is Ready, after the arrows (Speed -1), it puffs at each of the 3 enemies in front: {n} Poison on each (Venom Master adds). No damage. Each puff is a shot (Evasive, the dark, a Helmet and Reflect apply) but Flying doesn't dodge it, and Taunt and Guardian don't pull it. All powders count as one skill.",
   "ui.sklong-paralysisPowder": "Every round while it is Ready, after the arrows (Speed -1), it puffs at each of the 3 enemies in front: {n} Stun on each one not already Stunned. A Stunned unit skips its turns and its Wait doesn't count down; a hit doesn't end it. No damage. Flying doesn't dodge the puffs; Evasive does, half the time. All powders count as one skill.",
-  "ui.sklong-boomerang": "It throws when it attacks. Next round, before anyone acts, the boomerang flies back down the lane and hits the same target again; that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.",
+  "ui.sklong-boomerang": "It throws when it attacks. Next round the boomerang flies back down the lane at a speed equal to its Attack and hits the same target again (it whiffs if that target is gone); the thrower catches it, and that is its attack for the round. A throw at the bramble hits it going out and coming back. If the thrower is gone, it hits your own unit in that lane (one with Boomerang catches it) or your bramble. Flying units never dodge it.",
   "ui.sklong-bola": "Every round while it is Ready, it throws a bola for {n} damage. The unit hit is Pinned for its next turn: it loses its swing, can't move or be moved, and loses its Flying and Evasive dodges; its skills, shots and triggers still work. A unit that just shook off a bola can't be Pinned again the round after.",
   "ui.sklong-fletcher": "While it is on the field, every arrow your units shoot deals {n} more. Bolts and Snipe are not arrows.",
   "ui.sklong-attunement": "While it is on the field, Waiting or not, your units' swings, shots and skills of its element (fire, ice, acid, water or lightning, as the card says) deal {n} more to the units they hit. Ticks don't count. Several Attunements add up.",
@@ -33179,9 +33177,9 @@ const TEXT =  {
   "ui.sklong-foraging": "Each round it gathers {n} Berry, up to a full basket. With 3 Berries it heals your most hurt other ally for 3; with nobody hurt it waits. The heal stanches Bleed first. A Pickpocket can steal Berries.",
   "ui.sklong-repair": "Each round, it repairs the most damaged Structure within 1 column for {n} (never itself); with none, your bramble, which takes half (rounded down, at least 1). Not while Waiting, Stunned, Frozen or Asleep.",
   "ui.sklong-fortify": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up.",
-  "ui.sklong-offspring": "When it arrives, it copies itself up to {n} time{s} at half Attack and Health, each copy with Wait 1, paying 1 Lumber for each. No Lumber, no copies.",
+  "ui.sklong-offspring": "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.",
   "ui.sklong-excavate": "When you play it, you draw {n} Fossil card{s} from your deck (with none, random cards from your discard). A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.",
-  "ui.sklong-unearth": "When you play it, {n} creature{s} from your graveyard come back as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.",
+  "ui.sklong-unearth": "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.",
   "ui.sklong-spawner": "Each round while it is Ready, it spawns the card named on it into the free slot nearest it. Not while Waiting, Stunned, Frozen or Asleep; no free slot, no spawn.",
   "ui.sklong-bulwark": "As it arrives, it builds {n} Log Wall{s} (0/{hp} each) in the free front-row slots nearest it. Each wall is a Structure with Guardian and no Attack. With no free slot, no wall.",
   "ui.sklong-gorge": "Playing it costs no Lumber and no play, but your next turn has no play. Tiny cards and field cards still play on that turn.",
@@ -33200,7 +33198,7 @@ const TEXT =  {
   "ui.sklong-swarm": "It has +{n} Attack for every ally that shares a Type with it. Types count, not species; Growth sprouts count for every Swarm.",
   "ui.sklong-king": "The first King in play takes the Crown. While it holds it: {skills}. There is one Crown in play; when its holder falls, it passes to another King, or fades into +1 Gold.",
   "ui.sklong-inspiring": "When it attacks, each ally beside it gets {n} Inspiration token{s} (they stack). Each token is +1 Attack on every hit of that ally's next move: its swings, shots and Cleave side hits. The tokens are spent once that move lands a hit.",
-  "ui.sklong-hype": "When it arrives, up to {n} of your Ready allies with the most Attack act again right away.",
+  "ui.sklong-hype": "When it arrives, your Ready allies with the most Attack act again right away, up to {n} of them.",
   "ui.sklong-amplifier": "The allies beside it have +{n} on each of their skill numbers: Poisonous 2 becomes 3, Thorns 1 becomes 2. Not itself and not triggers; several Amplifiers together add at most +{cap}.",
   "ui.sklong-broodkeeper": "Every unit your abilities make (Meiosis halves, Bloom copies, Offspring copies, Progeny tokens, Log Walls and the like) arrives with +{n}/+{n}.",
   "ui.sklong-weaponsmith": "Every round while it is Ready, a random ally gains +{n} Attack for the rest of the fight.",
@@ -33214,7 +33212,7 @@ const TEXT =  {
   "ui.sklong-prayer": "It gains {n} Prayer token{s} at the start of each of your turns, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.",
   "ui.sklong-relic": "When it dies, it leaves a 1/1 Relic in its slot with its plain keywords (Flying, Guardian, Swimmer, Pierce, Reach, Evasive, Stealth, Nocturnal and the like), but none of its other skills, Prayer, tokens or buffs. A Relic never leaves a Relic.",
   "ui.sklong-ritual": "It can't act or be attacked until all three counts are met, counted from when it arrives: deaths on either side ({p}), cards you draw ({d}) and damage to the enemy bramble ({c}).",
-  "ui.sklong-revive": "When you play it, {n} random creature card{s} from your graveyard return beside it as real cards.",
+  "ui.sklong-revive": "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real cards.",
   "ui.skcombo-inspiring": "Twin Strike, Cleave and archers: every hit of their move gets the bonus.",
   "ui.skweak-inspiring": "Kill the inspirer first; Armor and Thorns still count per hit.",
   "ui.skcombo-swarm": "Growth sprouts count for every Swarm; fill the board with one Type.",
@@ -33250,7 +33248,9 @@ const TEXT =  {
   "ui.skcombo-trap": "Ambush watches another lane: two empty slots punish the next card.",
   "ui.skweak-dynamite": "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.",
   "ui.skcombo-dynamite": "Embrittle or Rend first: Fragile neighbours take double.",
-  "ui.skweak-changeling": "True Sight sees through its disguise."
+  "ui.skweak-changeling": "True Sight sees through its disguise.",
+  "ui.eng27-encore-kill": "Once a round, if its swing kills a unit, it swings again.",
+  "ui.codex3-weak": "Weaknesses"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

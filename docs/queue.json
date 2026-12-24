@@ -2333,11 +2333,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T10:34:25",
-   "updated": "2026-12-24T10:34:25",
+   "updated": "2026-12-24T12:23:28",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "EXPASYNC2",
@@ -2352,6 +2352,62 @@
    "updated": "2026-12-24T12:06:13",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CODEX3",
+   "kind": "package",
+   "branch": "codex3",
+   "worktree": "/home/claude/wt-codex3",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T12:07:24",
+   "updated": "2026-12-24T12:07:24",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "UIGLOSS1",
+   "kind": "package",
+   "branch": "uigloss1",
+   "worktree": "/home/claude/wt-uigloss1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T12:07:26",
+   "updated": "2026-12-24T12:51:37",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "SKTEXT1",
+   "kind": "package",
+   "branch": "sktext1",
+   "worktree": "/home/claude/wt-sktext1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T12:07:28",
+   "updated": "2026-12-24T12:07:28",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "MAPSK3",
+   "kind": "package",
+   "branch": "mapsk3",
+   "worktree": "/home/claude/wt-mapsk3",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T12:23:49",
+   "updated": "2026-12-24T12:23:49",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
