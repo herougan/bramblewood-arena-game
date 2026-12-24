@@ -3,6 +3,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 ## Lane A: arena_app.js (one at a time)
 - [ ] EXPASYNC5L-2 RUNNING 03:15 (/home/claude/briefs/exp5l2.md)
+- [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
 - [ ] CARDNAME1-FIX: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
@@ -22,6 +23,8 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
 
 ## Lane B: cards.json / decks
+- [ ] SPREAD1-CUR: curiosities for Maps 22-38
+- [ ] SPREAD1-PACK: free packs on boss maps after Map 20 (with the economy measures)
 - [ ] FACTIONKIT1 + GUESTDECK4 RUNNING 03:15 (/home/claude/briefs/gd4kit.md)
 - [ ] NAME2
 - [ ] SKMEASURE4 (AI level 3)
@@ -29,7 +32,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 ## C / D (alongside)
 - [ ] ARTFIX1 (C): trim baked-in grey frames from scenes / battlefields and repaint flat grey card backgrounds (newt-doctor, river-carp) with the art workflow's tools; QA gate
 - [x] LABDOD1-ART (03:55): 19 boards on the round-4 canvas, picks in LABDOD1-ART-1 (YET); art flaws seen: grey frames baked into art/scenes/mushroom-bg.png and some battlefields, flat grey background on art/cards/newt-doctor.png -> ARTFIX1 queued
-- [ ] SPREAD1 RUNNING 03:45 (/home/claude/briefs/spread1.md)
+- [x] SPREAD1 (04:00): chart docs/design/spread1-2026-12-25.png; puzzle placement after MAPSK3 (docs/design/spread1-puzzles-2026-12-25.json: PUZZLE2-4 build from it); SPREAD1-1 DONE, SPREAD1-2 / -3 YET
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
