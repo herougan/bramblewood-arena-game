@@ -412,9 +412,9 @@
     "2-5": {
      "theme": "the Old Shell and the hermit crabs of the bay",
      "leaders": [
-      "old-shell"
+      "sea-turtle-elder"
      ],
-     "show": "old-shell",
+     "show": "sea-turtle-elder",
      "deck": {
       "old-shell": 2,
       "driftwood-crab": 4,
@@ -423,7 +423,8 @@
       "limpet-clinger": 3,
       "conch-herald": 2
      },
-     "mech": "Armor everywhere, Guardian (the Old Shell), Inspiring (the herald); the High Tide carries Tide units"
+     "mech": "Armor everywhere, Guardian (the Old Shell), Inspiring (the herald); the High Tide carries Tide units",
+     "mapsk3": "2026-12-24 (MAPSK3 review, owner 12-24 11:51 \"Swap map 2 with 3\"): leader and show sea-turtle-elder (was old-shell): Pebble Beach is Map 2, before Guardian's premiere, so the owner's Old Shell keeps Guardian and moved to Clovermead (3-5's reward)"
     }
    }
   },
@@ -450,7 +451,7 @@
     "3-2": {
      "theme": "hawks keep watch over the fog",
      "leaders": [
-      "hawk-arrowkeeper"
+      "eagle-sharpshooter"
      ],
      "show": "eagle-sharpshooter",
      "deck": {
@@ -461,7 +462,8 @@
       "puffin-diver": 2
      },
      "mech": "Arrow (gulls and condors shoot over the fog)",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was hawk-arrowkeeper / peak-condor): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was hawk-arrowkeeper / peak-condor): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)",
+     "mapsk3": "2026-12-24 (MAPSK3 review, owner 12-24 11:51 \"Move Dogfighter to somewhere further along\"): leader eagle-sharpshooter (was hawk-arrowkeeper): the owner's Hawk Arrowkeeper keeps Dogfighter and moved to Map 38 with it"
     },
     "3-3": {
      "theme": "flyers ride out the rockfall",
@@ -482,7 +484,7 @@
     "3-4": {
      "theme": "raptors circle the thermals",
      "leaders": [
-      "hawk-arrowkeeper"
+      "eagle-sharpshooter"
      ],
      "show": "eagle-sharpshooter",
      "deck": {
@@ -493,7 +495,8 @@
       "beachcomber-sanderling": 2
      },
      "mech": "Arrow (the sharpshooter, its reward), Swift and Pounce (peregrines); Windy tailwinds",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was peak-condor / eagle-sharpshooter): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was peak-condor / eagle-sharpshooter): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)",
+     "mapsk3": "2026-12-24 (MAPSK3 review, owner 12-24 11:51 \"Move Dogfighter to somewhere further along\"): leader eagle-sharpshooter (was hawk-arrowkeeper): the owner's Hawk Arrowkeeper keeps Dogfighter and moved to Map 38 with it"
     },
     "3-5": {
      "theme": "falcons stoop on the fog",
