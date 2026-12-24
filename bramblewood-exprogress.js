@@ -5,8 +5,14 @@
 'use strict';
 let bud = null;
 function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
+// 2026-12-25 (EXPASYNC5L-2): the items and the ex- categories live in canonical/cosmetics.json; the page's copy gets them from assemble_arena.py.
 const D = typeof __EXPROGRESS__ !== 'undefined' ? __EXPROGRESS__ // eslint-disable-line no-undef
-  : (typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'expedition-progress.json')) : null);
+  : (typeof require === 'function' ? nodeData() : null);
+function nodeData(){
+  const at = f=> require(require('path').join(__dirname, 'canonical', f)), C = at('cosmetics.json').categories, ex = Object.keys(C).filter(c=> c.startsWith('ex-'));
+  const items = Object.keys(C).reduce((a, c)=> a.concat(C[c].items.filter(it=> ex.includes(c) || it.source.kind === 'expedition').map(it=> Object.assign({category: c}, it))), []);
+  return Object.assign({}, at('expedition-progress.json'), {categories: ex.reduce((o, c)=> (o[c] = C[c], o), {}), items});
+}
 
 const KEY = 'bramblewood_exprogress_v1', DONE_KEEP = 60;
 const N_KEYS = ['runs', 'finished', 'left', 'wins', 'clears', 'goals', 'missions', 'fresh', 'bestWins'];
