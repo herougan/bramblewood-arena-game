@@ -339,13 +339,11 @@ function buildDeckIdsFrom(cardCounts, rnd){
   return shuffle(ids, rnd);
 }
 // The highest CPU level this engine has (2026-10-18, owner 15:05: "Smartest. - if we progressively make a smarter CPU, use that one in
-// the future."): opts.aiLevel 0 basic, 1 smart, 2 smartest. Raise it when a smarter level is added; the Babel Spire plays at it.
+// the future."): opts.aiLevel 0 basic, 1 smart, 2 smartest; the Babel Spire plays at it. 2026-12-24 (AI2): the game's CPU stays at 2; the sim AI is AI_LEVEL_SIM.
 const AI_LEVEL_MAX = 2;
-// AI2 (2026-12-24, owner 12-24 16:17: "generate better AI that is lean, so we can use it for our skill balancing and deck balancing scoring"):
-// the sim AI, aiLevel 3. Off by default and not AI_LEVEL_MAX: the game's CPU levels (0-2, the Spire at the max) stay as they are; only a caller
-// that asks for exactly 3 (opts.aiLevel or setAiLevel) gets it. Any other number clamps to 0..AI_LEVEL_MAX as before. See aiSim in makeSimEngine.
+// AI2 (2026-12-24, owner 12-24 16:17): the sim AI for balance tools, only for a caller that asks for exactly 3 (docs/design/ai2-2026-12-24.md).
 const AI_LEVEL_SIM = 3;
-function aiLevelOf(n){ const k = Math.round(Number(n)) || 0; return k === AI_LEVEL_SIM ? k : Math.max(0, Math.min(AI_LEVEL_MAX, k)); }
+function aiLevelOf(n){ if(Number(n) === AI_LEVEL_SIM) return AI_LEVEL_SIM; const k = Math.round(Number(n)) || 0; return Math.max(0, Math.min(AI_LEVEL_MAX, k)); } // 2026-12-24 (AI2 review): exactly 3, so 2.5 or "3" don't reach the sim AI
 const HQ_MAX_HP = 100;
 // Sudden death & draws (2026-10-03, explicit: "On turn 20+, go to sudden death - 1 hit = die. If
 // no one has actions they can take, and nothing on the board state is changing - auto draw.").
@@ -10059,7 +10057,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiSimSwing(c){ let a = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c)); if(isRaging(c) && !quietOn()) a *= 2; return a * (c.confused > 0 ? 0.5 : 1); }
   // The cheap projection: H rounds of combat on the board as it stands after a round (Waits count down first): each column's front units swing
   // at each other (live Attack less Armor; Wait w swings from round w), an open column's swing hits the bramble (Health + Shield). Returns aiSimPos's
-  // number. A fogged enemy unit is not counted (FOG1).
+  // number.
   function aiSimProject(players, aiId, H){
     const foeId = otherId(aiId), us = [], mk = (c, mine)=> ({mine, slot: c.slot, tail: hugeTailOf(c), atk: (c.atk || 0) > 0 ? aiSimSwing(c) : 0, hp: (c.hp || 0) + (c.tempHp || 0), arm: nominalArmorOf(c), wait: Math.max(0, (c.wait || 0) - 1)});
     allLive(players[aiId]).forEach(c=>{ if(Number.isInteger(c.slot) && !c.cageOf) us.push(mk(c, true)); });
@@ -10103,6 +10101,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return aiSimPos(P, aiId); }
   // The look over the planner's options (opts2: {hc, sl, s}, every unit card x slot): the new pick, or null to keep level 2's (best).
   function aiSimLook(players, aiId, opts2, best){
+    if(aiFog && aiFog.size) return null; // 2026-12-24 (AI2 review): the play-out copies the whole board, so under fog it would see hidden units (FOG1): no look-ahead then
     const foe = players[otherId(aiId)]; if(AI_SIM.gate === 2 && (turnNo < 2 || allLive(foe).length < 2)) return null;
     opts2.sort((a, b)=> b.s - a.s || Math.abs(a.sl) - Math.abs(b.sl) || a.sl - b.sl);
     const sig = o=> o.hc.defId + '|' + ((aiFront(foe, o.sl) || {}).uid || 'open'), seen = new Set(), pick = [];
