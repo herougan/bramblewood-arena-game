@@ -32,7 +32,7 @@ const R = {
   'kelpborn-otter': { add: { strangle: TANGLE }, why: 'Tangle premieres on Map 33 (Kelp Forest): otters wrap the kelp around what they catch' },
   'selkie-wavebinder': { add: { strangle: TANGLE }, why: 'Tangle premieres on Map 33 (Kelp Forest): the wavebinder binds with kelp' },
   // 7. Keen Sense premieres on Map 9 (Caves & Alcoves), Leech on Map 7 (Sable Swampmire)
-  'star-nosed-mole': { drop: ['speed'], add: { keenSense: true }, why: 'Keen Sense premieres on Map 9 (owner 12-24 11:51: "Move Keen Sense into caves and alcoves"): twenty-two fingers on its face find what eyes miss' },
+  'quarry-mole': { add: { keenSense: true }, why: 'Keen Sense premieres on Map 9 (owner 12-24 11:51: "Move Keen Sense into caves and alcoves"): a mole digs blind and feels its way (the Star-nosed Mole was tried first: without Swift the Map 29 and Maps 41-49 player decks that hold it lost 5-7 points in Death Valley, runs 51513485062 / 51513495698)' },
   'cave-olm': { add: { keenSense: true }, why: 'Keen Sense premieres on Map 9: it forgot it had eyes and misses nothing in the dark' },
   'barrow-leech-bat': { add: { sap: true }, why: 'Leech premieres on Map 7: "Drinks first. Asks questions never."' },
 };
@@ -118,7 +118,7 @@ if (M.mb.number === 3) {
   moveRow('my', 'Tangle', true, 'owner 12-24 11:51: "Move Tangle to the Kelp forest(s)"; Map 33');
   addRow('mkf', 'Tangle', true, 'owner 12-24 11:51: the Kelp Forest (no kelp map in 41+); Kelpborn Otter, Selkie Wavebinder');
   moveRow('mr', 'Keen Sense', true, 'owner 12-24 11:51: "Move Keen Sense into caves and alcoves"; Map 9');
-  addRow('m4', 'Keen Sense', true, 'owner 12-24 11:51: caves and alcoves; Star-nosed Mole, Cave Olm');
+  addRow('m4', 'Keen Sense', true, 'owner 12-24 11:51: caves and alcoves; Cave Olm, Quarry Mole');
   moveRow('m4', 'Leech', true, 'owner 12-24 11:51: "leech from there back to 7"; Map 7');
   addRow('m8', 'Leech', true, 'owner 12-24 11:51: back to Map 7; Barrow Leech Bat, Lamprey');
   if (M.ms && M.ms.featured.includes('Tangle')) { M.ms.featured = []; M.ms.added = []; M.ms.carriers = {}; M.ms.why += `; ${S}: Tangle premieres on Map 33 now; the Velvet Worm's glue is Constrict, so this side row features nothing`; }
