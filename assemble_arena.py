@@ -60,6 +60,8 @@ app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
 app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()
+# 2026-12-24 (package EXPASYNC5L): Expedition progress (BramblewoodExProgress: XP, Level, unlocks, history; canonical/expedition-progress.json without its look notes)
+app_src += "\nvar __EXPROGRESS__ = " + _page_json("canonical/expedition-progress.json", ("_about", "look")) + ";\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()

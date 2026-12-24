@@ -10472,6 +10472,33 @@
   @keyframes exPulse{50%{transform:scale(1.08);}} @media (prefers-reduced-motion: reduce){ .ex-n.next{animation:none;} }
   .ex-how summary{cursor:pointer; font:700 15px 'Baloo 2';} .ex-how ol{margin:8px 0 0; padding-left:20px; font-size:14px; color:var(--ink-muted);} .ex-how li{margin:4px 0;}
   @media (max-width:560px){ .ex-title{font-size:26px;} .ex-offer{width:calc(50% - 8px); max-width:140px;} .ex-board{height:clamp(360px,58vh,520px);} }
+  /* 2026-12-24 (EXPASYNC5L): the v 4 Expedition: home (your card, the day, Start), the leader pick, the start cards, the HUD's hearts and missions, the end's big number */
+  .ex4-home{position:relative;} .ex4-help{position:absolute; top:10px; right:10px;}
+  .ex4-me{display:flex; align-items:center; gap:12px; width:100%; max-width:380px; padding:10px 12px; border-radius:14px; background:var(--surface-2); border:2px solid var(--surface-border); text-align:left;}
+  .ex4-me-t{display:flex; flex-direction:column; gap:4px; flex:1; min-width:0;} .ex4-me .ui16-name{font:700 16px 'Baloo 2'; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ex4-lv{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 8px; font-size:12px; color:var(--ink-muted);} .ex4-lv b{color:var(--ink); font:700 13px 'Baloo 2';} .ex4-lv small{grid-column:2; font-size:11px;}
+  .ex4-bar{display:block; height:8px; border-radius:99px; background:var(--surface); border:1px solid var(--surface-border); overflow:hidden;} .ex4-bar i{display:block; height:100%; background:var(--accent);}
+  .ex4-day{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:center; width:100%; max-width:380px; text-align:left;} .ex4-day > i{grid-row:span 2; font-size:34px; font-style:normal;}
+  .ex4-day b{font:700 17px 'Baloo 2'; color:var(--ink);} .ex4-day small{display:block; font-size:13px; color:var(--ink-muted);} .ex4-day em{grid-column:2; font:600 12px 'Baloo 2'; font-style:normal; color:var(--ink-muted);}
+  .ex4-fresh{margin:0; font:700 13px 'Baloo 2'; color:var(--ink-muted);} .ex4-fresh.on{color:var(--clear-ink);}
+  .ex4-rec{display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--surface-border); text-align:left;} .ex4-rec:last-child{border-bottom:0;}
+  .ex4-rec > span{display:flex; flex-direction:column; flex:1; min-width:0;} .ex4-rec b{font:700 14px 'Baloo 2';} .ex4-rec small{font-size:12px; color:var(--ink-muted);} .ex4-rec em{font:700 13px 'Baloo 2'; font-style:normal; color:var(--clear-ink); white-space:nowrap;}
+  .ex4-rec.big b{font-size:16px;} .ex4-hist{max-height:60vh; overflow:auto;}
+  .ex4-sky{display:flex; align-items:flex-end; gap:3px; height:64px; margin-top:8px; padding:4px; border-radius:10px; background:var(--surface-2);} .ex4-sky i{flex:1; max-width:14px; border-radius:3px 3px 0 0; background:var(--ink-soft);} .ex4-sky i.won{background:var(--accent);}
+  .ex4-leads{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; width:100%;}
+  .ex4-lead{display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:6px 4px; border-radius:12px; background:var(--surface-2); border:3px solid var(--ex-rar, var(--surface-border)); color:var(--ink); cursor:pointer; font:inherit;}
+  .ex4-lead .card-tile{max-width:100%;} .ex4-lead.sel{box-shadow:0 0 0 3px var(--accent);} .ex4-lead .ex-s{font-size:11px; line-height:1.2; color:var(--ink-muted);} .ex4-lead .ex-rar{font-weight:700; color:var(--ink);}
+  .ex4-lead.locked{cursor:default; background:#111; border-color:#222; color:#bbb; justify-content:center;} .ex4-lead.locked .ex-s{color:#bbb;} .ex4-sil{font-size:34px; filter:grayscale(1);}
+  .ex-offer.sel{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent);} .ex4-base{justify-content:center;} .ex4-foe{justify-content:center;}
+  .ex4-hearts{letter-spacing:1px; font-size:15px;} .ex4-mss{display:flex; flex-wrap:wrap; gap:6px;}
+  .ex4-ms{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:4px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--surface-border); font:600 12px 'Baloo 2'; color:var(--ink);}
+  .ex4-ms.p{border-color:var(--accent);} .ex4-ms b{font-weight:800;} .ex4-ms i{font-style:normal;}
+  .ex4-mg{display:inline-flex; flex-direction:column; align-items:center; gap:2px;} .ex4-mg .btn{padding:2px 6px; font-size:11px; min-height:0;}
+  .ex4-vs{display:flex; align-items:center; gap:8px; font:700 14px 'Baloo 2';} .ex4-goals .ex-line{cursor:default;}
+  .ex4-last{margin:0; padding:6px 12px; border-radius:10px; font:700 14px 'Baloo 2'; text-align:center; background:var(--surface); border:1px solid var(--surface-border);} .ex4-last.w{border-color:var(--accent);} .ex4-last.l{border-color:var(--attack);}
+  .ex4-big{margin:0; font:800 72px/1 'Baloo 2'; color:var(--ink);} .ex4-big-l{margin:0; font:800 15px 'Baloo 2'; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted);} .ex4-xpline{margin:0; font:700 18px 'Baloo 2';}
+  body.ex4-fight .levelbadge{display:none;} /* owner 12-24 16:17: no card level in the Expedition (every card is its Level 10 form) */
+  @media (max-width:560px){ .ex4-leads{grid-template-columns:repeat(2, minmax(0, 1fr));} .ex4-big{font-size:60px;} }
 </style>
 </head>
 <body>
