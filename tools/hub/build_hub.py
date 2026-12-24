@@ -307,6 +307,7 @@ actions_html = (
 BIOMES_HTML, _bm_search = HX.biomes(ROOT, CD, RD, WANTS, md_html); SEARCH.extend(_bm_search)
 
 PREM_HTML, _prem_search = HX.premier_skills(ROOT, CD); SEARCH.extend(_prem_search)  # 2026-12-24 (HUBPREM1): the Premier skills tab (was Biomes -> Skill premieres)
+SYMM_HTML = HX.symmetries(ROOT, CD)  # 2026-12-24 (HUBPREM1): Premier skills -> Symmetries
 FIELDS_HTML = HX.field_premieres(CD)  # 2026-12-06 (HUB6): the Biomes tab's Field premieres view
 
 # 10) 🎨 Art: the queue, the Battlefields gallery (BF_DATA, picks in the db collection battlefieldPicks: unchanged since HUBBF1) and the Visual Library.
@@ -363,6 +364,7 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <main>
 <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="g-actions">{actions_html}</section>
 <section class="panel" id="p-premier" role="tabpanel" aria-labelledby="g-premier" hidden>{lazy(PREM_HTML)}</section>
+<section class="panel" id="p-symm" role="tabpanel" aria-labelledby="g-premier" hidden>{lazy(SYMM_HTML)}</section>
 <section class="panel" id="p-cards" role="tabpanel" aria-labelledby="g-cards" hidden><div class="cds" data-nofold>
 <div class="dec-head"><h2>🎴 Cards</h2><p id="cdLead"></p></div>
 <div class="cd-bar"><input type="search" id="cdQ" placeholder="Name, skill, species, animal…" aria-label="Search cards">

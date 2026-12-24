@@ -25,7 +25,7 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'premier', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs', 'live']   # views whose panel text is counted (monsters: HUB5Xb)
+TABS = ['actions', 'cards', 'skills', 'premier', 'symm', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs', 'live']   # views whose panel text is counted (monsters: HUB5Xb)
 SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b, .pr-sk[data-k] b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
 FRAMES = ['lab', 'playground']                                                         # views that are a framed page
 SIX = ['actions', 'premier', 'cards', 'gallery', 'vfx', 'docs']   # 2026-12-24 (HUBPREM1): the main tabs; Biomes (with the Art views) is a page under Docs

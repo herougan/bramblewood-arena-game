@@ -331,6 +331,11 @@ def el_tokens(root):
     return (f':root{{{light}}}@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{{dark}}}}}:root[data-theme="dark"]{{{dark}}}')
 
 
+DESIGNS = [('Bramblewood designs: round 3 (12-23)', 'https://claude.ai/artifact/8aoMJFiqMBTrGz5PsecyjL'),
+           ('Bramblewood designs: the fused canvas', 'https://claude.ai/code/artifact/fdede180-1c2b-40e9-a932-72911b83ae84')]  # 2026-12-24 (HUBPREM1, owner 16:03)
+design_links = lambda: ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)} ↗</a>' for n, u in DESIGNS)
+
+
 def premier_skills(root, cd):
     """One row per map of canonical/map-skills.json (Maps 0-40, then 41+): its premier skills (featured; 'added' ones marked as ours) and the owner's
     ride-along (special / lord) skills. Names are the game's; the table's own name follows when it differs."""
@@ -372,8 +377,151 @@ def premier_skills(root, cd):
     legend = ''.join(f'<li><span class="pr-sk pr-{el}" title="{E(how)}"><b>{E(n)}</b></span></li>' for el, n, how in ELEMENTS if el in used)
     table = lambda title, rs: (f'<h3>{title}</h3><table class="pr-t"><thead><tr><th>Map</th><th>Premier skills</th><th>Rides along</th></tr></thead><tbody>{"".join(rs)}</tbody></table>' if rs else '')
     return ('<div class="pr" data-nofold><div class="dec-head"><h2>✨ Premier skills</h2><p>One row per map: the skills that premiere there, and your special and lord skills riding along. '
-            '† = added by us (your card skills the table did not list). Each element has its own colour and lettering; skills with no element are plain. Hover a skill for its rules text.</p></div>'
+            '† = added by us (your card skills the table did not list). Each element has its own colour and lettering; skills with no element are plain. Hover a skill for its rules text.</p>'
+            f'<p class="pr-links">🎨 {design_links()}</p></div>'
             f'<ul class="pr-legend" aria-label="Element legend">{legend}</ul>' + table('Maps 0-40', groups[0]) + table('Maps 41 and later', groups[1]) + '</div>'), search
+
+
+# ---------- Symmetries (2026-12-24, HUBPREM1, owner 16:03: "maybe we can have a subtab to show symmetries and which havent been shown") ----------
+# shape -> (column name, the owner's scarcity rank: 1 = most common); Powder is the engine's sixth shape, he gave it no rank
+SHAPES = [('arrow', 'Arrow', '1'), ('bolt', 'Bolt', '2'), ('dart', 'Dart', '3'), ('blast', 'Blast', '4'), ('beam', 'Beam', '5'), ('powder', 'Powder', '')]
+
+
+def _engine_elements(root):
+    """skill key -> element of the Darts, Blasts and Powders, read from the engine's own tables; and the damage types (arena_app.js DMG_TYPES)."""
+    eng = open(os.path.join(root, 'bramblewood-engine.js'), encoding='utf-8').read()
+    norm = {'heat': 'fire', 'cold': 'ice', 'ice': 'ice', 'serrated': 'bleed', 'paralysis': 'stun'}
+    def table(name):
+        m = re.search(r'const ' + name + r'\s*=\s*\{(.*?)\n?\s*\}[,;]', eng, re.S)
+        return m.group(1) if m else ''
+    out = {k: norm.get(v, v) for k, v in re.findall(r"(\w+):'(\w+)'", table('SKNEW1_DART'))}
+    out.update({k: norm.get(v, v) for k, v in re.findall(r"(\w+)\s*:\s*\{element:'(\w+)'", eng[eng.find('const BOLT_ELEMENTS'):eng.find('const POWDER_KEYS')])})
+    blast = re.search(r'const SKNEW1_BLAST = \{(.*?)\}', eng)
+    for k, b in re.findall(r"(\w+):'(\w+)'", blast.group(1) if blast else ''):
+        if b in out: out[k] = out[b]
+    app = open(os.path.join(root, 'arena_app.js'), encoding='utf-8').read()
+    m = re.search(r'const DMG_TYPES = \[(.*?)\]', app)
+    types = [norm.get(t, t) for t in re.findall(r"'(\w+)'", m.group(1))] if m else []
+    return out, types
+
+
+def _first_premier(root, cd):
+    """(data key -> first map number featuring it, [(number, key or name)] of every listing) from canonical/map-skills.json."""
+    SN = skill_names(cd); ms, keyof = _featured(root, SN); alias = _alias(root); first, listed = {}, []
+    for mid, e in sorted(ms.items(), key=lambda kv: kv[1].get('number') if kv[1].get('number') is not None else 999):
+        n = e.get('number')
+        if n is None: continue
+        for label in e.get('featured') or []:
+            bare = re.sub(r'\s*\(.*\)\s*$', '', label).strip(); k = keyof(bare) or alias.get(bare.lower(), '') or bare.lower()
+            first.setdefault(k, n); listed.append((n, k))
+    return first, listed
+
+
+def symmetries(root, cd):
+    SN = skill_names(cd); by = {s['k']: s for s in cd['skills']}; live = [c for c in cd['cards'] if not (c['tok'] or c['test'] or c.get('un'))]
+    carriers = {}
+    for c in live:
+        for k in c['ks']: carriers.setdefault(k, []).append(c)
+    first, listed = _first_premier(root, cd)
+    built = lambda k: k in by and not by[k].get('ret')
+    mapno = lambda cs: min([c['ml'][0] for c in cs if c.get('ml') and c['ml'][0] is not None], default=None)
+
+    def state(keys, cs):
+        """(css class, words) of a built thing: its premier map, else on cards only, else on no card."""
+        p = min([first[k] for k in keys if k in first], default=None); n = len(cs); cards = f'{n} card{"" if n == 1 else "s"}'
+        if p is not None: return ('ok' if n else 'warn'), f'premier Map {p} · {cards}'
+        if n: m = mapno(cs); return 'warn', f'{cards}{f" (from Map {m})" if m is not None else ""}, no premier map'
+        return 'gap', 'built, on no card'
+
+    def item(keys, el=''):
+        keys = [k for k in keys if built(k)]
+        if not keys: return ''
+        k = keys[0]; cs = list({c['id']: c for x in keys for c in carriers.get(x, [])}.values()); cls, words = state(keys, cs)
+        el = el or element(k, SN[k], by[k]); sk = by[k]
+        if len(keys) > 1: words += ' (incl. braced forms)' if any(x.endswith('Grant') for x in keys) else ''
+        return (f'<div class="sy-i sy-{cls}"><span class="pr-sk{" pr-" + el if el else ""}" data-k="{E(k)}" title="{E((sk.get("txt") or "") + " data key: " + k)}">'
+                + (f'<i aria-hidden="true">{E(sk["i"])}</i>' if sk.get('i') else '') + f'<b>{E(SN[k])}</b></span><small>{words}</small></div>')
+
+    nb = '<span class="sy-no">not built</span>'
+    # 1. element x shape, from the engine's tables and the skill registry
+    eng_el, types = _engine_elements(root); grid = {}
+    for k in by:
+        if not built(k): continue
+        m = re.match(r'^(?:\w*?)(Arrow|Bolt|Dart|Blast|Powder)$', k) or re.match(r'^(arrow|dart|blast)$', k)
+        if not m and k != 'spitfire': continue
+        shape = 'bolt' if k == 'spitfire' else m.group(1).lower()
+        el = by[k].get('el') or eng_el.get(k) or ('fire' if k == 'spitfire' else element(k, SN[k], by[k]))
+        if k == 'arrow': el = 'physical'
+        if k.startswith('serrated'): el = 'bleed'
+        grid.setdefault((el or 'physical', shape), []).append(k)
+    beams = {}
+    for c in live:
+        for dt in c.get('beam') or []: beams.setdefault({'heat': 'fire', 'cold': 'ice'}.get(dt, dt), []).append(c)
+    names = {el: n for el, n, _ in ELEMENTS}; names.update({'physical': 'Plain (physical)', 'decay': 'Decay', 'stone': 'Stone', 'metal': 'Metal', 'bleed': 'Bleed (serrated)', 'sleep': 'Sleep', 'stun': 'Stun (paralysis)'})
+    order = list(dict.fromkeys(['physical', 'fire', 'ice', 'water', 'shock', 'poison', 'acid', 'magic'] + types + [el for el, _ in grid]))
+    rows, empty, filled, total = [], [], 0, 0
+    for el in order:
+        if not any((el, s) in grid for s, _, _ in SHAPES) and el not in beams: empty.append(names.get(el, el.title())); continue
+        tds = []
+        for s, label, rank in SHAPES:
+            if s == 'beam':
+                cs = beams.get(el)
+                if cs:
+                    m = mapno(cs); h = f'<div class="sy-i sy-ok"><b>Position Beam</b><small>{E(", ".join(c["n"] for c in cs))}{f" · Map {m}" if m is not None else ""}</small></div>'
+                else: h = '<span class="sy-no">no card</span>'
+            else:
+                h = ''.join(item([k], el if el in names else '') for k in sorted(grid.get((el, s), []))) or nb
+            if s != 'powder': total += 1; filled += 'sy-ok' in h or 'sy-warn' in h
+            tds.append(f'<td>{h}</td>')
+        rows.append(f'<tr><th scope="row"><span class="pr-sk{" pr-" + el if el in dict((a, 1) for a, _, _ in ELEMENTS) else ""}"><b>{E(names.get(el, el.title()))}</b></span></th>{"".join(tds)}</tr>')
+    heads = ''.join(f'<th>{n}{f" · {r}" if r else ""}</th>' for _, n, r in SHAPES)
+    g1 = ('<h3>Element × shape</h3><p class="note">The number is your scarcity rank (1 = most common; Darts lean physical, Beams magical). Powder is the engine\'s sixth shape, with no rank from you. A beam is a card action that takes any damage type. '
+          f'{filled} of {total} ranked cells are on a card.</p><div class="bm-tw"><table class="sy-t sy-grid"><thead><tr><th>Element</th>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+          + (f'<p class="note">No skill or beam of any shape: {E(", ".join(empty))}.</p>' if empty else ''))
+
+    # 2. pairs
+    cell = lambda groups: ''.join(item(g) or nb for g in groups) or '<span class="sy-no">–</span>'
+    def table(title, note, head, rows):
+        return (f'<h3>{title}</h3><p class="note">{note}</p><div class="bm-tw"><table class="sy-t"><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>'
+                + ''.join(f'<tr><th scope="row">{r}</th>{"".join(f"<td>{cell(g)}</td>" for g in cols)}</tr>' for r, cols in rows) + '</tbody></table></div>')
+    pairs = table('Pairs', 'Each side of a pair; its braced forms (the skill that grants other skills in that state) count with it.', ['Pair', 'One side', 'The other side'], [
+        ('Flying ↔ Tide', [[['flying']], [['tideGrant', 'tide']]]),
+        ('Diurnal ↔ Nocturnal', [[['diurnal', 'diurnalGrant']], [['nocturnal', 'nocturnalGrant']]]),
+        ('Twilight (between)', [[['crepuscular', 'crepuscularGrant']], []])])
+    # 3. the four x2 / half statuses, by how they arrive
+    quad = table('The four quadrants: deals / takes × double / half', 'Permanent = the unit\'s own passive. The other three columns are the timed forms, by trigger.',
+        ['Status', 'Permanent (passive)', 'Short: On Hit', 'Short: ⬆️ On Play', 'Short: 💀 On Death'], [
+        (f'{s}<small>{d}</small>', [[[p]], [hit], [[a + 'Play']], [[a + 'Death']]]) for s, d, p, a, hit in [
+            ('Mighty', 'deals double', 'mighty', 'embolden', ['embolden', 'emboldenHit']), ('Feeble', 'deals half', 'feeble', 'enfeeble', ['enfeeble', 'enfeebleHit']),
+            ('Fragile', 'takes double', 'fragile', 'brittle', ['brittle', 'brittleHit']), ('Sturdy', 'takes half', 'sturdy', 'harden', ['harden', 'hardenHit'])]])
+    weak = table('Weaken and its mirrors: attack down / up, take more / less × short / long',
+        'Short = wears off; long = for good, for the fight, or the unit\'s own. Placed by hand from the rules text (hover a skill). Expose is not here: it now strips hiding.',
+        ['Effect', 'Short', 'Long'], [
+        ('Attack down', [[['daunt'], ['enfeeble'], ['intimidate']], [['weaken'], ['bludgeon'], ['feeble']]]),
+        ('Attack up', [[['inspiring'], ['embolden']], [['sharpen'], ['mighty']]]),
+        ('Takes more', [[['brittle'], ['exploit']], [['corrode'], ['fragile']]]),
+        ('Takes less', [[['harden']], [['temper'], ['sturdy']]])])
+
+    # 4. new skills per band against his rule
+    seen, new = set(), []
+    for n, k in listed:
+        if k not in seen: seen.add(k); new.append(n)
+    mains = [m['num'] for m in cd['maps'] if not m['side'] and m['num'] is not None and m['fights']]  # reserved slots have no fights
+    band_rows, flags = [], []
+    for name, lo, hi, rule in [('Maps 0-20', 0, 20, ''), ('Maps 21-40', 21, 40, ''), ('Maps 41-60', 41, 60, 'under 1 a map'), ('Maps 61+', 61, 10**6, '3-5 per 20 maps')]:
+        nm = sum(1 for x in mains if lo <= x <= hi); nn = sum(1 for x in new if lo <= x <= hi); nl = sum(1 for x, _ in listed if lo <= x <= hi)
+        if not nm: band_rows.append(f'<tr><th scope="row">{name}</th><td>0</td><td>0</td><td>0</td><td>–</td><td>–</td><td>{rule or "–"}</td><td>no maps yet</td></tr>'); continue
+        avg = nn / nm; per20 = 20 * avg
+        over = (lo == 41 and avg >= 1) or (lo == 61 and per20 > 5)
+        verdict = '<b class="sy-over">⚠ over</b>' if over else (('within' if not (lo == 61 and per20 < 3) else 'under') if rule else '–')
+        span = f' <small>({nm} maps so far)</small>' if hi > max(mains) and lo <= max(mains) else ''
+        band_rows.append(f'<tr><th scope="row">{name}{span}</th><td>{nm}</td><td>{nl}</td><td>{nn}</td><td>{avg:.2f}</td><td>{per20:.1f}</td><td>{rule or "–"}</td><td>{verdict}</td></tr>')
+    bands = ('<h3>New skills per band</h3><p class="note">From canonical/map-skills.json featured skills on the numbered maps (side maps without a number are left out). '
+             '"New" counts a skill only on its first map.</p><div class="bm-tw"><table class="sy-t"><thead><tr><th>Band</th><th>Maps</th><th>Skills listed</th><th>New</th>'
+             '<th>New per map</th><th>New per 20</th><th>Your rule</th><th></th></tr></thead><tbody>' + ''.join(band_rows) + '</tbody></table></div>')
+    key = ('<p class="sy-key"><span class="sy-i sy-ok">premier map and cards</span><span class="sy-i sy-warn">on cards, no premier map (or the reverse)</span>'
+           '<span class="sy-i sy-gap">built, on no card</span><span class="sy-no">not built</span></p>')
+    return '<div class="pr sy" data-nofold><div class="dec-head"><h2>🔀 Symmetries</h2><p>What each family has and what is missing, read from the skill registry, the engine and the cards.</p></div>' + bands + key + g1 + pairs + quad + weak + '</div>'
 
 
 # ---------- Art ----------
@@ -553,6 +701,7 @@ def docs(root, md, anchor, txt, sn=None, extra=()):
             'GitHub shows the file in the repo. Dated history stays in the repo (docs/), not in the hub.</p></div>'
             )
     # 2026-12-24 (HUBPREM1): Biomes (with its Art views) is a page under Docs, no longer a main tab
-    head += ('<div class="dc-r dc-page"><div><b>🗺️ Biomes</b><span class="dc-d">Maps 0-40 and side maps, field premieres, special monsters, the art queue and the battlefield picks.</span></div>'
+    head += ('<div class="dc-r dc-page"><div><b>🎨 Design canvases</b><span class="dc-d">' + design_links() + '</span></div></div>'
+             '<div class="dc-r dc-page"><div><b>🗺️ Biomes</b><span class="dc-d">Maps 0-40 and side maps, field premieres, special monsters, the art queue and the battlefield picks.</span></div>'
              '<div class="dc-a"><button type="button" class="btn sm" data-view="biomes">Open page</button></div></div>')
     return '<div class="dcs" data-nofold>' + head + '<div id="dcList">' + ''.join(rows) + '</div></div>', bodies, search

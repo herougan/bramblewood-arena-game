@@ -12,7 +12,7 @@
   // 2026-12-06 (HUB5Xb): + Biomes -> 👹 Special monsters (the monster editor, balance_edit_tab.js); the Skills and costs view holds the cost and budget editors
   // 2026-12-24 (HUBPREM1, owner 15:55): + the Premier skills tab; Biomes (with the Art views) is a page under Docs (PARENT: no tab of its own)
   const PARENT = {biomes: 'docs'};
-  const GRP = {actions: [['actions', '🎯 Actions']], premier: [['premier', '✨ Premier skills']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['docs', '← 📖 Docs'], ['biomes', '🗺️ Biomes'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
+  const GRP = {actions: [['actions', '🎯 Actions']], premier: [['premier', '✨ Premier skills'], ['symm', '🔀 Symmetries']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['docs', '← 📖 Docs'], ['biomes', '🗺️ Biomes'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
     gallery: [['gallery', '🎨 Art']],  // 2026-12-12 (HUBART1): every kind of art in art/, sub-tabs inside (artgal_tab.js)
     live: [['live', '📡 Live']],  // 2026-12-16 (LIVEHUB1): the second top-level mode; its code is lazy/live.js
     vfx: [['vfx', '✨ Effects'], ['lab', '🔬 Effects Lab', 1], ['playground', '🧪 VFX Playground', 1]], docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed page opened from the Effects page, not in the view bar
