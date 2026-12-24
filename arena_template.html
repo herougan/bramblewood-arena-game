@@ -15953,17 +15953,21 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 /* 2026-11-05 23:39 (owner: long names broke mid-word on board cards): no break inside a word; the text shrinks until its longest word (--nm-lw em, from nmHTML) fits the
    narrowed scroll's text room (94cqw less the badge edges and the rolled caps), and wraps only between words */
 /* 2026-12-25 (package CARDNAME1-FIX, owner 03:12; measured: Irradiated Couatl at 2.7px): no name under 9px. --nm-over is 0px, or 999px when the name cannot fit the narrowed
-   scroll in two lines at 9px: then the scroll takes the card's full width (--cw) and drops under the cost / wait pips (--nm-under), its rolled ends tighter. */
+   scroll in two lines at 9px: then the scroll takes the card's full width (--cw) and drops under the cost / wait pips (--nm-under), its rolled ends tighter.
+   On a tile whose inside is 54px or less (the desktop Codex, 59px) a name that needs a third line is hidden (.nm-long, from nmHTML), so the creature shows. */
 .card-tile > .nm{--nm-pad:calc(var(--nm-cap) + .3em);
   --nm-room:calc(min(94cqw, 100cqw - 2 * var(--nm-edge)) - 2 * var(--nm-pad));
-  --nm-over:clamp(0px, (max(var(--nm-lw, 6), var(--nm-w, 6) * .58) * 9px - var(--nm-room)) * 999, 999px);
+  --nm-over:clamp(0px, (max(var(--nm-lw, 6), var(--nm-w, 6) * .58) * max(9px, var(--cw) * .063) - var(--nm-room)) * 999, 999px);
   --nm-under:min((var(--nm-cem, 0) + var(--nm-wem, 0)) * 999px + var(--nm-ring) * 999, max(14px, var(--cw) * .148, var(--nm-ring)) - 11px);
-  --nm-padx:min(var(--nm-pad), max(0px, (var(--cw) - 59px) * .07, var(--nm-pad) - var(--nm-over)));
+  --nm-padx:min(var(--nm-pad), max(var(--nm-cap) + 1px, var(--nm-pad) - var(--nm-over))); /* never narrower than the rolled ends: they painted over the first and last letters */
   padding-left:var(--nm-padx); padding-right:var(--nm-padx);
   width:max-content; max-width:min(var(--cw), max(min(94cqw, 100cqw - 2 * var(--nm-edge)), var(--nm-over)));
   margin-left:50% !important; margin-right:0 !important; translate:-50% 0;
   margin-top:max(1px, 1.6cqw, min(var(--nm-over), var(--nm-under))) !important;}
-.card-tile > .nm .nmt{overflow-wrap:break-word; word-break:normal; hyphens:none; letter-spacing:min(0px, (var(--cw) - 70px) * .05); /* a tile under 70px: a hair tighter, so the longest names keep to 3 lines */
+@container (max-width: 54px){ .card-tile > .nm.nm-long{display:none !important;} }
+@container (max-width: 66px){ .card-tile > .nm.nm-xlong{display:none !important;} }
+html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars:10 4 4;} /* a word wider than the card breaks at a hyphen point where the browser knows the language */
+.card-tile > .nm .nmt{min-width:0; overflow-wrap:break-word; word-break:normal;
   font-size:max(9px, min(calc(1em * var(--nm-s, 1)), calc(max(var(--nm-room), min(var(--nm-over), var(--cw) - 2 * var(--nm-padx))) / var(--nm-lw, 6))));}
 .card-tile.locked > .nm{filter:none;}
 /* ===== 2026-11-04 (package UI19): the Card editor, compacted (owner 23:01: "Compactify as much as you can", less margin under section titles) ===== */
