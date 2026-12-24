@@ -37,7 +37,8 @@ function oppMean(opps, fallback){ const xs = (opps || []).filter(Boolean).map(pt
 // ---- The result formula ----
 // The climb drift (item 3): theta[tier] is the average result per game (in the owner's units, K = unitK) a player needs to climb out of
 // that tier; theta = K (w - 1/2) with w the win share needed against your own tier: 0, 10, 25, 40, 50, 55, 55, 55, 60, 60 %.
-function theta(kind, tier){ return CFG.climb.theta[clamp(tier, 1, CFG.ladder.tiers) - 1] * kindOf(kind).K / CFG.climb.unitK; }
+// A kind may set thetaScale (owner units -> its points) instead of K / unitK (the Expedition: a run is not a 1v1 game).
+function theta(kind, tier){ const k = kindOf(kind); return CFG.climb.theta[clamp(tier, 1, CFG.ladder.tiers) - 1] * (k.thetaScale != null ? k.thetaScale : k.K / CFG.climb.unitK); }
 // 1v1: the chance to win against that rank; `edge` is the kind's measured lean (a human against a CPU-played stranger deck wins more).
 function expect1v1(kind, me, opp){ const k = kindOf(kind); return sig(LN10 * (me - opp) / k.W + (k.edge || 0)); }
 // The Expedition: a run's wins with a fixed chance p a fight (3 hearts, a heart back on the 3rd win, done at 10; draws count for nothing).
