@@ -37519,7 +37519,8 @@ function expeditionAct(a, b){
   else if(a === 'replay'){ expTutReplay(); return; }
   else if(a === 'lsel'){ expLeaderSel = Number(v) | 0; }
   else if(a === 'lead'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick: expLeaderSel}, Date.now()))) return draw(); expStartSel = []; }
-  else if(a === 'spick'){ const i = expStartSel.indexOf(v); if(i >= 0) expStartSel.splice(i, 1); else if(expStartSel.length < R.EX.START.PICK) expStartSel.push(v); }
+  else if(a === 'spick'){ const i = expStartSel.indexOf(v); if(i >= 0) expStartSel.splice(i, 1); else if(expStartSel.length < R.EX.START.PICK) expStartSel.push(v);
+    if(expStartSel.length === R.EX.START.PICK){ draw(); const go = document.querySelector('#playSubBody [data-ex="setout"]'); if(go && go.scrollIntoView) go.scrollIntoView({block: 'nearest'}); return; } } // the 3rd pick brings Set out into view
   else if(a === 'setout'){ const ids = expStartSel.slice(); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {cards: ids}, Date.now()))) return draw(); expStartSel = []; }
   else if(a === 'merge'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {merge: v}, Date.now()))) return draw(); showToast(TX('ui.ex4-merged', {name: (referenceBaseDefs()[v] || {}).name || v}), 'good'); }
   else if(a === 'history'){ expView = 'history'; expSelect = null; }
@@ -37661,7 +37662,7 @@ function expV4StartHTML(run){
   return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex4-start-title', {n: need}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name: (defs[run.leader] || {}).name || run.leader}))}</p>
     <div class="ex-thumbs ex4-base">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id]})).join('')}</div>
     <div class="ex-offers">${o.map(id=> expV4Tile(id, run, `data-ex="spick" data-v="${escapeAttr(id)}" aria-label="${escapeAttr((defs[id] || {}).name || id)}"`, expStartSel.includes(id))).join('')}</div>
-    <button type="button" class="btn primary big ex4-start-go" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
+    <button type="button" class="btn primary big" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
 }
 const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
 function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.MISSIONS[m.id]; if(!M) return '';
