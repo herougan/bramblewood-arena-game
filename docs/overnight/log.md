@@ -29,3 +29,4 @@
 - 05:50 CARDNAME1-FIX finished; my look at its shots: names clipped left / right (Irradiated Couatl, Cathedral Eagle) -> sent back with an overflow test.
 - 05:59 PUZZLE-CORE merged (a096dac7b; smoke 1 passed 6 cached; puzzle / perf1205d / sync3 3 passed 2 cached; perf1205d fresh). Self-check in: matrix corrected to 153 / 98 / 85 (04:50 over-claimed 7 cells); LANESPLIT replaces LOAD3 as lane A's next; SPREAD1-RULES + EXART1 launched; log times now from date.
 - 06:15 SPREAD1-RULES merged (spread1 / skspread1 / skspread2 / decisions 4 passed fresh); EXART1 boards updated on the round-4 canvas (95 images) + decisions merged; critic's 10 items queued (CRIT1-2 currency leak next in lane A); PUZZLE-CORE re-review SHIP (follow-ups queued as PZFOLLOW).
+- 06:17 QA: the tab-switch freeze has no player path; guard folded into CRIT1-2.

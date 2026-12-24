@@ -14,7 +14,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CRIT1-8 (lane A): phone fight: foe's Health / Lumber chip unlabeled beside yours under 'You'
 - [ ] CRIT1-9 (lane C-D): Trail Tree has no December (months start 2027-01): ten plain +XP rows
 - [ ] CRIT1-10 (lane E): Expedition Level reuses the main game's bare 'Level N' text: two 'Level N /200 XP' bars with different numbers
-- [ ] QA lead (unranked): switchTab('deck') during a live match froze the page for minutes (no tap found that does it) -> qa-explorer
+- [x] QA lead (checked 06:17): no player path to switchTab('deck') in a live match (result buttons endMatch first; nav hidden in fights); cause of the console freeze unknown -> fold the one-line guard `if(tab === 'deck' && matchState && !matchState.over) return;` into CRIT1-2
 
 ## Lane A: arena_app.js (one at a time)
 
