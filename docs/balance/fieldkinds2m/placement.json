@@ -57,7 +57,8 @@
    "fights": "all",
    "byFight": {
     "2-1": [],
-    "2-2": []
+    "2-2": [],
+    "2-3": []
    },
    "palette": [
     "crabShell"
@@ -70,7 +71,8 @@
     "2-5": "v1"
    },
    "reason": "crabShell on all 5: under a point.",
-   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 2-1, 2-2: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
+   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 2-1, 2-2: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after).",
+   "guestdeck3": "2026-12-25 (GUESTDECK3): crabShell off 2-3 (Hermit Row's Tide became the Tide-spout, so no ebb holds it)."
   },
   {
    "map": 3,
@@ -81,9 +83,14 @@
    ],
    "fights": "all",
    "byFight": {
-    "1-A-5": []
+    "1-A-5": [],
+    "1-A-4": [
+     "stormFlyers",
+     "homeHardy"
+    ]
    },
    "palette": [
+    "homeHardy",
     "stormFlyers"
    ],
    "from": {
@@ -93,7 +100,8 @@
     "1-A-5": "none",
     "1-A-1": "v1"
    },
-   "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal)."
+   "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal).",
+   "guestdeck3": "2026-12-25 (GUESTDECK3): homeHardy on 3-4 Harvest Mice beside Cloudy (it read 96%, target 60; Cloudy alone 80, with homeHardy 45.5 at 200 games; its deck holds its strongest pool cards)."
   },
   {
    "map": 4,
@@ -232,7 +240,8 @@
    "byFight": {
     "8-2": [],
     "8-4": [],
-    "8-5": []
+    "8-5": [],
+    "8-7": []
    },
    "palette": [
     "caveArmor"
@@ -247,7 +256,8 @@
     "8-5": "none",
     "8-6": "v1"
    },
-   "reason": "caveArmor on 9-1, 9-3, 9-6..9-8; off 9-2 / 9-4 / 9-5, which it took out of band (9-5 58 -> 41)."
+   "reason": "caveArmor on 9-1, 9-3, 9-6..9-8; off 9-2 / 9-4 / 9-5, which it took out of band (9-5 58 -> 41).",
+   "guestdeck3": "2026-12-25 (GUESTDECK3): caveArmor off 9-7 The Roost Above (PG reference 31 -> 41% at 200 games, target 60; at its story floor, no Health cut)."
   },
   {
    "map": 10,

@@ -906,7 +906,7 @@
     "midsummer"
    ],
    "2-3": [
-    "tide",
+    "tideSpout",
     "fog"
    ],
    "2-4": [
@@ -925,6 +925,9 @@
      "highTide": true
     }
    }
+  },
+  "guestdeck3": {
+   "2-3": "2026-12-25 (GUESTDECK3): tide+fog -> tideSpout+fog: the Tide made the PG reference win 31% (target 70); the beach keeps its Tide-spout (2-4 has it too): 69% at 200 games"
   }
  },
  "3": {
@@ -947,7 +950,7 @@
    ],
    "1-A-4": [
     "thunderstorm",
-    "rain"
+    "cloudy"
    ]
   },
   "boss": {
@@ -961,6 +964,9 @@
      "count": 2
     }
    }
+  },
+  "guestdeck3": {
+   "1-A-4": "2026-12-25 (GUESTDECK3): thunderstorm+rain -> thunderstorm+cloudy: Spring Rain healed the bigger reference units (96%, target 60); Cloudy instead (with homeHardy, placement.json)"
   }
  },
  "4": {
@@ -1208,7 +1214,7 @@
     "echoes"
    ],
    "8-4": [
-    "dark",
+    "echoes",
     "stalactites"
    ],
    "8-5": [
@@ -1216,7 +1222,7 @@
     "echoes"
    ],
    "8-6": [
-    "dark",
+    "stalactites",
     "fog"
    ],
    "8-7": [
@@ -1237,6 +1243,10 @@
      "stalactites": 50
     }
    }
+  },
+  "guestdeck3": {
+   "8-4": "2026-12-25 (GUESTDECK3): dark+stalactites -> echoes+stalactites: Darkness made it 55% (target 75); the Echo Chamber gets Echoes: 77.5% at 200 games",
+   "8-6": "2026-12-25 (GUESTDECK3): dark+fog -> stalactites+fog: Darkness made it 40% (target 65); glowworms light the deep, Stalactites instead: 68% at 200 games"
   }
  },
  "10": {
@@ -1302,7 +1312,7 @@
     "seasons"
    ],
    "25-3": [
-    "rain",
+    "windy",
     "timberFair"
    ],
    "25-4": [
@@ -1325,6 +1335,9 @@
     "timberFair"
    ],
    "tuned": {}
+  },
+  "guestdeck3": {
+   "25-3": "2026-12-25 (GUESTDECK3): rain+timberFair -> windy+timberFair: Spring Rain made it 54.5% (target 78); Windy instead: 80.5% at 200 games"
   }
  },
  "12": {
