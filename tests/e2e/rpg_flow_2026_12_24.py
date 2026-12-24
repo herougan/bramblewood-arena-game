@@ -5,9 +5,13 @@ file is aborted: no sign-in, no live database), at 390x844 and 1366x860.
 
 Steps: boot (splash, warband name) -> faction pick -> Tutorial I (coach tips closed, cards dragged) -> its result and "Your first deck"
 -> Tutorial II -> its top-up -> the main menu (NAV6: the Exploration box) -> the conquest map -> Map 0's first fight played by hand ->
-its results -> the rest of the road to Map 3 (read from the game: mainConquestMaps()), sped up (Auto-play at 5x) -> the Camp (deck
-editor: swap a card, save) once it opens -> the Shop (buy with the starting currency) once it opens -> Forge / Codex (open or the
-locked notice) -> a raid notice / a dungeon entry if unlocked -> Settings and Profile.
+its results -> the rest of the road to Map 3 (read from the game: mainConquestMaps()), sped up (Auto-play at 5x with the road measure's
+reference pilot, reduced motion) -> the Camp (deck editor: Suggest swap, Swap, Save) once it opens -> the Shop at Map 3's Traveller's Cart
+(a guest's Buy asks to sign in and spends nothing; then a Hedgerow Pouch bought as a signed-in player, stubbed as flows.py does) -> Forge
+/ Codex (open or the locked notice) -> a raid notice / a side map if open -> Profile and Settings. Pack openers, the won-card swap window,
+story beats and coach tips are played through as a player would (tear, tap the cards, Swap once then Keep, Skip, OK).
+A fight lost 3 times in a row is blocked for the guest's own deck (E2E-RPG-3: from Map 1 the road is tuned for a reference deck a new
+guest does not own); it is won by the admin Auto-win path (counts as a real win) and printed as a WARN, so the rest of the flow runs.
 At every step: no page error, no stuck overlay, the step's main action reachable and tappable (hit test: the element under its
 centre is the action itself), and the screen the step expects.
 
@@ -453,10 +457,25 @@ async def shop(f):
         if not await f.wait("currentTab === 'shop'", 10): f.fail(f'the Shop did not open: {await f.ev("currentTab")}'); return
     await pg.wait_for_timeout(1500); await f.clear(); await f.overflow('shop'); await f.shot('shop')
     gold0 = await f.ev("myCurrencies.gold|0"); cards0 = await f.ev("Object.values(myCardCopies).reduce((t, a)=> t + a.length, 0)")
-    cost = await f.ev("(PACK_DEFS.find(p=> p.id === 'bronze') || {cost: {}}).cost.gold")
+    cost = await f.ev("(getShopPacks().find(p=> p.id === 'bronze') || {cost: {}}).cost.gold")
     f.ok(f'{gold0} Maple Leaves, a Hedgerow Pouch costs {cost}')
-    if gold0 < (cost or 0): f.fail(f'the starting Maple Leaves ({gold0}) do not buy a Hedgerow Pouch ({cost})'); return
-    await f.tap('[data-buypack="bronze"]:not([data-qty])', 'Buy a Hedgerow Pouch')
+    if gold0 < (cost or 0): f.fail(f'the Maple Leaves ({gold0}) do not buy a Hedgerow Pouch ({cost})'); return
+    buy = '[data-buypack="bronze"]:not([data-qty])'
+    if not await f.ev("isSignedIn()"):
+        # a guest: packs bought with Leaves need an account (decisions REL1-2, ECON2B-5); the Shop says so and a tap asks to sign in, nothing is spent
+        if not await f.visible('#shopSignInBtn'): f.fail('a guest\'s Shop does not say that buying needs an account')
+        await f.tap(buy, 'Buy a Hedgerow Pouch (guest)')
+        await pg.wait_for_timeout(1000)
+        gate = await f.ev("(()=>{ const o = document.getElementById('authGateOverlay'); return !!(o && !o.hidden && getComputedStyle(o).display !== 'none'); })()")
+        if not gate: f.fail('a guest\'s Buy did not ask to sign in')
+        else: f.ok('a guest\'s Buy asks to sign in'); await f.shot('sign-in gate')
+        if await f.ev("myCurrencies.gold|0") != gold0: f.fail('a guest\'s Buy spent Leaves')
+        if gate:
+            await f.tap('#authGateCloseBtn', 'the sign-in window\'s close', secs=5); await pg.wait_for_timeout(700)
+            if await f.ev("(()=>{ const o = document.getElementById('authGateOverlay'); return !!(o && !o.hidden && getComputedStyle(o).display !== 'none'); })()"): f.fail('the sign-in window does not close'); return
+        # then the purchase itself, as a signed-in player (isSignedIn stubbed, as tests/e2e/flows.py does; no account, nothing leaves the machine)
+        await f.ev("(()=>{ window.__rpgIsSignedIn = isSignedIn; isSignedIn = ()=> true; renderShop(); })()"); await pg.wait_for_timeout(1200)
+    await f.tap(buy, 'Buy a Hedgerow Pouch')
     await pg.wait_for_timeout(1200)
     if await f.ev("(()=>{ const o = document.getElementById('packOpenOverlay'); return !!(o && o.isConnected && !o.hidden); })()"):
         torn, n = await f.pack_opener(); f.ok(f'pack opened ({torn} torn, {n} card taps)')
@@ -465,6 +484,7 @@ async def shop(f):
     if gold0 - gold1 != cost: f.fail(f'Maple Leaves {gold0} -> {gold1} (cost {cost})')
     if cards1 <= cards0: f.fail(f'no card credited ({cards0} -> {cards1} copies)')
     else: f.ok(f'Maple Leaves {gold0} -> {gold1}, copies {cards0} -> {cards1}')
+    await f.ev("(()=>{ if(window.__rpgIsSignedIn){ isSignedIn = window.__rpgIsSignedIn; delete window.__rpgIsSignedIn; } })()")
 
 async def menu_place(f, key, label, expect_js, locked_ok=True):
     """A main-menu place: open (the screen expect_js says) or locked (a toast, nothing else moves)."""
@@ -502,8 +522,17 @@ async def places(f):
     await f.begin('raid / dungeon')
     await menu_place(f, 'dungeons', 'Dungeons', "currentTab === 'play' && ['dungeons', 'raid'].includes(playSubTab)")
     await to_map(f)
-    raid = await f.ev("(()=>{ const q = s=> [...document.querySelectorAll(s)].filter(e=> e.offsetParent).map(e=> (e.getAttribute('aria-label') || e.title || e.textContent || '').trim().slice(0, 40)); return {raid: q('.map-raid, [data-raid], .raid-notice, .map-raiders'), subs: q('.map-sub-entrance, [data-submap], .map-cave'), spots: q('.map-spot')}; })()")
-    f.ok(f'on the map: {json.dumps(raid)}')
+    seen = await f.ev("""(()=>{ const q = s=> [...document.querySelectorAll(s)].filter(e=> e.getBoundingClientRect().width > 2).map(e=> (e.getAttribute('aria-label') || e.title || e.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40));
+      return {map: conquestSelectedMap, raid: q('[data-spot="raid"], .map-raiders'), caves: q('.map-cave'), open: [...document.querySelectorAll('.map-cave[data-submap]')].map(e=> e.dataset.submap), spots: q('.map-spot'),
+        raidOpen: tabOpen('raid'), dungeons: dailyDungeonsOpen()}; })()""")
+    f.ok(f'on the map: {json.dumps(seen)}')
+    if seen['open']:  # a side map (a dungeon entry) that is open: in and out
+        sub = seen['open'][0]; main = seen['map']
+        await f.tap(f'.map-cave[data-submap="{sub}"]', f'the side map {sub}')
+        if not await f.wait(f"conquestSelectedMap === '{sub}'", 10): f.fail(f'the side map {sub} did not open: {await f.ev("conquestSelectedMap")}')
+        else:
+            await pg.wait_for_timeout(1500); await f.clear(); await f.overflow('side map'); await f.shot('side map'); f.ok(f'side map {sub} open')
+            await f.ev(f"(()=>{{ conquestSelectedMap = '{main}'; conquestSelectedNodeKey = null; renderPlay(); }})()"); await pg.wait_for_timeout(1200)
     await f.begin('settings / profile')
     await menu_place(f, 'profile', 'Profile', "currentTab === 'profile'")
     if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8); await pg.wait_for_timeout(1000)
