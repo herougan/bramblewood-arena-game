@@ -41,6 +41,15 @@ SKTEXT1 (short lines through TX), SKMEASURE2 / 3 (prices), DOPA2 and FIELDKINDS2
 | pvp1-2026-11-06 | b | PvP decks 09 / 16 held the parked Chough and Stonedrop Vulture | MAPRM2's stand-ins, codes rebuilt, baked; fixed |
 | vfxf-2026-12-08 | a | MAPSK3 made the Fiddler Crab Swarm a Swarm card | listed (sea flourish); see brun for the page run |
 | vfxc-2026-12-07 | a | MAPRM2-1 took Pack Leader off its one carrier | off-map rule; the page check lends it for one call |
+| conq1-2026-12-16 | a | NAV6 (owner 02:25) folded the map list into the map pill under the profile icon | measures the pill when the list is folded; fixed (26 passed) |
+| nv-2026-10-19 | a | the same NAV6 move ("the map list is there") | the pill counts; fixed (118 passed) |
+| packset1-2026-11-22 | b + a | canonical/pack-bonus-suggestions.json not re-run since MAPSK3 / MAPRM2 (8 bonus cards now listed or fielded, TESTDEBT4-B34); the hummingbird tutorial pool shrank to 21 | regenerated (tools/packset1_suggest.js, baked); asks the panel's n / 16, not 24; static part 470 passed |
+| content16-2026-11-07 | b | the pack-plan proposal (adds, achievement cards) is stale against today's lists (TESTDEBT4-B14) | current contents regenerated (tool, proposal kept); left: re-seed the proposal (economy, ours) |
+| ui29-2026-11-07 | b | the Pack editor's counts vs pack-plan.json (B14) | the regenerated plan; see the run note below |
+| guardz1-2026-12-16 | ? | 390 reserve row: the deck widget paints over a guard plate (CI only) | see the run note below |
+| uifix3-2026-12-03 | flaky | CI: the previous crown still on screen when the aged-stamp step starts (crowns 1 -> 1 -> 1) | see the run note below |
+| perflab1-2026-12-16 | not run | CI: every lab step failed (311 s); the road button the lab taps exists | not run here (the UI lock was busy all evening); PERFLABFLAKE1 |
+| fxlayer1-2026-12-17 | not run | CI killed it at 1800 s (TESTDEBT4-B36) | not run here; B36 |
 | uifin-2026-11-18 | a | MAPS3 / PRICE1 re-derive MAP_FOCUS_SKILLS from the owner's table (tools/mapfocus_from_skills_2026_12_13.js), not BIOAUDIT1's Level 1 carrier rule | left: re-point check 6 to that derivation (a browser step); item TESTDEBT5-B6 |
 | node-ids-2026-10-14 | c | MAPS2 kept The Long Burrow / Undercroft codes at their difficulty map (33, 25); MAPORDER1-B: a code starts with its map's number (9, 46) | TESTDEBT5-1 (owner) |
 | bf5-2026-10-21 | c | MAPSK3-7 gave the Barrow Leech Bat a third skill (Leech) | TESTDEBT5-4: drop Nocturnal 1, after BAL1224 (12 road fights) |
