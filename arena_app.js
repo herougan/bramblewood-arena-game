@@ -13257,8 +13257,8 @@ const SKIRMISH_FIRST_PACK_CARDS = {
 // tools/rw3_first_rewards_2026_10_23.js (empty today: every skirmish has a card); read by nodeFirstClearPacks.
 /* RW3-PACKS-START (generated: node tools/rw3_first_rewards_2026_10_23.js apply) */
 const SKIRMISH_FIRST_PACKS = {
-  'msn:30-5': {kind:'free', id:'gold'}, // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-6): MAPRM2-12 left it no first-clear card (no fitting pack card is free); RW3's rule pays the season's pack instead
-  'me:20-A-1': {kind:'free', id:'gold'}, // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-6): as above
+  'msn:30-5': {kind:'free', id:'gloomroot'}, // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-6): MAPRM2-12 left it no first-clear card (no fitting pack card is free); RW3's rule pays the season's pack instead (Gloomroot from Map 32, mapEndPackId)
+  'me:20-A-1': {kind:'free', id:'gloomroot'}, // 2026-12-24 (TESTDEBT5, decision TESTDEBT5-6): as above
   'mi:17-A-5': {kind:'free', id:'gold'}, // 2026-12-05 (BIOME2-B): a new fight with no exclusive card (the map's own cards are the other fights' rewards): a free gold pack (RW3 GD2-4)
   'mi:17-A-6': {kind:'free', id:'gold'}, // 2026-12-05 (BIOME2-B): a new fight with no exclusive card (the map's own cards are the other fights' rewards): a free gold pack (RW3 GD2-4)
   'mwg:34-2': {kind:'free', id:'gold'}, // 2026-12-05 (BIOME2-B): a new fight with no exclusive card (the map's own cards are the other fights' rewards): a free gold pack (RW3 GD2-4)

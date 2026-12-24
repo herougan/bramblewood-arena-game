@@ -33,12 +33,12 @@ SKTEXT1 (short lines through TX), SKMEASURE2 / 3 (prices), DOPA2 and FIELDKINDS2
 | en6-2026-10-24 | a | Snow Ermine over band at SKMEASURE2's prices, on the known list | reads tests/lib/known-out-of-band.js (refit SKMEASURE4 a); fixed |
 | faction2-2026-12-01 | a | Shellwright Apprentice (known out-of-band since 11-22) | reads the known list; fixed |
 | eng50-2026-11-17 | a | Booming Bittern over band, parked by MAPRM2-11 | parked cards skipped; fixed |
-| content12-2026-11-06 | a + b | Malachite Golem / Shellwright known; MAPSK3 made two twin lines (Bolas Spider = Gallery Orb-weaver; Slow-worm = Rivergate Recruit) | known list; Bolas Spider 3/8 (TESTDEBT5-2); the Slow-worm twin is left to BAL1224 (Map 1 fights play it) |
+| content12-2026-11-06 | a + b | Malachite Golem / Shellwright known; MAPSK3 made two twin lines (Bolas Spider = Gallery Orb-weaver; Slow-worm = Rivergate Recruit) | known list; Bolas Spider 3/8 (TESTDEBT5-2; 14-A-2 fields it, road-check); the Slow-worm twin is left to BAL1224 (Map 1 fights play it) |
 | unit-themes-2026-10-19 | a | canonical/unit-themes.json stale since MAPRM2 / MAPSK3; a variant of the over-budget Stonedrop Vulture flagged belowBase by the tool | regenerated; the tool's flag honoured; fixed |
 | en8-2026-10-24 | a | MAPRM2-8 / -14 moved and redesigned the Hazel Coppice; Coppice is on no card | accepts both; fixed |
 | n221-2026-10-24 | a + c | Slow premieres on Map 23 (owner table), MAPS3 letter ids, Map 41+ outside the tool; Sturdy (Grovebearer Dragon Turtle, Map 40) on no table row | stale parts re-pointed; Sturdy left for MAPRM2-HOME |
 | cs-d-2026-10-30 | b | UIUX1-E2 hand-wrote a second --match-card-h formula for layout A's top row | the row re-declares the one formula with --mc-top / --mc-k (same values); test counts distinct formulas; fixed |
-| gd2-2026-10-22 | b | first clears paid parked cards (20-1, 65-1, 72-5), 69-2 paid 69-3's Pangolin Roller, 30-1 paid 28-5's Tarsier (REWARDS4160) | five re-pointed (TESTDEBT5-3); fixed |
+| gd2-2026-10-22 | b | first clears paid parked cards (20-1, 65-1, 72-5), 69-2 paid 69-3's Pangolin Roller, 30-1 paid 28-5's Tarsier (REWARDS4160) | five re-pointed (TESTDEBT5-3); 30-5 / 20-A-1 pay the season's Gloomroot pack (TESTDEBT5-6); fixed |
 | pvp1-2026-11-06 | b | PvP decks 09 / 16 held the parked Chough and Stonedrop Vulture | MAPRM2's stand-ins, codes rebuilt, baked; fixed |
 | vfxf-2026-12-08 | a | MAPSK3 made the Fiddler Crab Swarm a Swarm card | listed (sea flourish); fixed (76 passed) |
 | vfxc-2026-12-07 | a | MAPRM2-1 took Pack Leader off its one carrier | off-map rule; the page check lends it for one call; fixed (72 passed) |
