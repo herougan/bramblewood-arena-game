@@ -80,12 +80,12 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
           ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
         else ok(c.theirs.length && c.theirs.every(x=> /~boss$/.test(x)), w + ' px: the boss\'s army at Level 10 (~boss copies)');
         ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed'); }
-      if(res === 'real'){ await pg.evaluate(()=>{ matchState.autoplay = true; }); }
+      const t0 = Date.now(); if(res === 'real'){ await pg.evaluate(()=>{ matchState.autoplay = true; }); }
       else await pg.evaluate(async r=>{ const m = matchState; if(r === 'w'){ m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; } else if(r === 'l'){ m.players[1].hq.shield = 0; m.players[1].hq.hp = 0; m.forcedWinner = 2; } else m.forcedWinner = 0;
         await resolveRound({manual: true, run: ()=> true}); }, res);
       await pg.waitForSelector('#wlPrimaryBtn', {timeout: res === 'real' ? 300000 : 40000}); await pg.waitForTimeout(300);
       const after = await save(), real = res === 'real' ? (after.run.log.slice().reverse().find(e=> typeof e === 'string' || (e && e.fight)) || {}) : null;
-      if(res === 'real'){ const r = typeof real === 'string' ? real : real.fight; ok(['w', 'l', 'd'].includes(r) && real.facts && real.facts.turns >= 1, w + ' px: the real match settled into the run with its fight facts (' + JSON.stringify(real).slice(0, 160) + ')'); }
+      if(res === 'real'){ const r = typeof real === 'string' ? real : real.fight, turns = real.facts ? real.facts.turns : 0; console.log('  real match (Auto-play, Fast, reduced motion): ' + turns + ' turns in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + (turns ? ((Date.now() - t0) / 1000 / turns).toFixed(1) : '-') + ' s a turn'); ok(['w', 'l', 'd'].includes(r) && real.facts && real.facts.turns >= 1, w + ' px: the real match settled into the run with its fight facts (' + JSON.stringify(real).slice(0, 160) + ')'); }
       if(shot && !shots.has('match')){ shots.add('match'); await pg.screenshot({path: path.join(shot, 'match-' + w + '.png')}); }
       await click('#wlPrimaryBtn'); await pg.waitForTimeout(500);
       return {before, after};
