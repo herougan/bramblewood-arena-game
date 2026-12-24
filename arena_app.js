@@ -3886,6 +3886,33 @@ function stunRounds(v){ const n = v === true ? 1 : Number(v) || 0; return n > 5 
 // 2026-10-16 skill audit: a short text gets (value, its second number, the card's effects), like desc does, so Swarm and Defiance
 // can say their "+N each".
 function skillText(p, v, e){ const f = SKILL_TEXT[p.key], n = p.numberKey ? (e||{})[p.numberKey] : undefined; try{ return f ? f(v, n, e) : p.desc(v, n, e); }catch(_){ return p.desc(v, n, e); } }
+// 2026-12-24 (package SKTEXT1, owner 12-24 11:51 #8: "Change skill descriptions to be clear. Use the long descriptions in the codex skill description side-window"):
+// a skill has a short line (cards, tooltips, the fight: skillText) and a long one (the Codex side area). TX keys by registry key (p.key):
+//   ui.skshort-<key>  a short line that was English in this file (SKTEXT1_SHORT wires it in); every other short line keeps its own key
+//   ui.sklong-<key>   the full rule in plain sentences, with the short line's {placeholders} filled the same way
+//   ui.skweak-<key>   what beats it, one line; ui.skcombo-<key>   what it pairs with, one line (both only where the docs know)
+// No long text: the short line and its Codex notes, as the Codex list reads them.
+const SKTEXT1_SHORT = {};
+Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
+function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
+function skillTextVars(p, v, e){ // the {placeholders} the short line filled (every TX call it made), plus n
+  const vars = {}, T0 = TX, root = typeof window !== 'undefined' ? window : globalThis;
+  root.TX = (k, o)=>{ if(o) Object.keys(o).forEach(x=>{ if(!(x in vars)) vars[x] = o[x]; }); return T0(k, o); };
+  try{ skillText(p, v, e || {}); }catch(_){} finally{ root.TX = T0; }
+  if(vars.n == null) vars.n = numOr(v, p.defaultValue != null ? p.defaultValue : 1);
+  return vars;
+}
+function skillLongText(p, v, e){
+  if(!p) return '';
+  if(v === undefined || (v === true && p.kind === 'number')) v = p.kind === 'number' ? (p.defaultValue != null ? p.defaultValue : 1) : true;
+  if(skTextHas('ui.sklong-' + p.key)) return TX('ui.sklong-' + p.key, skillTextVars(p, v, e));
+  let t = ''; try{ t = skillText(p, v, e || {}); }catch(_){}
+  if(p.codexNote) t += ' ' + p.codexNote;
+  const cx = typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[p.key]; if(cx) t += ' ' + cx();
+  return t;
+}
+function skillWeakText(key){ return skTextHas('ui.skweak-' + key) ? TX('ui.skweak-' + key) : ''; }
+function skillComboText(key){ return skTextHas('ui.skcombo-' + key) ? TX('ui.skcombo-' + key) : ''; }
 /* ---- Skill reveal (2026-10-15) [SKILL_REVEAL_BEGIN] ----
    User: "I don't want to show diurnal and tide till Map 1 and 2 respectively. Is there a way we can Hide their skills as '?'
    until they become relevant for the first time?" + "I actually want all the fish to have tide and some of the animals to have
