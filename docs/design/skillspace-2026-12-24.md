@@ -94,14 +94,15 @@ Each skill sits in its main cell only (Venomous = HI DOT, Arrow = TU DMG). The l
 | ST BUF | 🛡 +0/+1 itself | 4 (2) | none |
 | PE MIN | 💀 exile itself | 4 (0) | none |
 | KI BUF | 🎯 +0/+1 itself | 3 (3) | **Momentum {hp}** (Spoils) |
-| RD BUF | ✅ +0/+N itself | 3 (3) | Empower |
+| RD BUF | ✅ Empower (mostly +0/+N itself) | 4 (4) | Empower |
+| RD HEA | ✅ Nurse (itself or allies beside) | 4 (4) | Nursing (every turn) |
 | PE DMG | 💀 2 to the enemies beside | 3 (3) | **Landslide** (built; on no card) |
 | PL CTL | ⬆️ +2 Wait to the enemies beside | 3 (3) | ⬆️ Delay |
 | PE CRD | 💀 Draw | 3 (3) | none |
 | PL SUM | ⬆️ Growth Sprout | 3 (2) | **Sprout** (built; on no card) |
 | OT BUF | ally played: grant it a skill | 3 (3) | Grant, Kin Rally |
 | TU SUM | ⏱️ Spawn a token | 2 (1) | **Spawner** |
-| RD DMG | ✅ deal damage | 3 (1) | none: "Inflict X damage" stays an action (owner 16:03) |
+| RD DMG | ✅ deal damage | 4 (2) | none: "Inflict X damage" stays an action (owner 16:03) |
 
 ### 1c. Dense and empty regions
 
@@ -122,7 +123,7 @@ Each skill sits in its main cell only (Venomous = HI DOT, Arrow = TU DMG). The l
 | Region | Today | What would live there | Gap |
 |---|---|---|---|
 | OT × CTL / TEM: react to the enemy's play or clock | Ambush and Trap deal damage only. The engine's On Enemy Ready hook is built and on no card | "When the enemy facing it becomes Ready: it gets +1 Wait" | G1 |
-| Answers to holds | Wakeful covers Sleep only and is on no card. Echolocation and Keen Sense stop Blind. Fire thaws Frozen (an element rule) | "Shake off Stun, Sleep or Frozen" | G2 |
+| Answers to holds | Wakeful covers Sleep only and is on no card. Echolocation and Keen Sense stop Blind. Fire thaws Frozen (an element rule). Cleanse (Renewal) takes debuffs, not holds | "Shake off Stun, Sleep or Frozen" | G2 |
 | RES and CRD aimed at the enemy | Pickpocket's fallback; Plunder (Gold only) | Burn Lumber, a tax, junk cards, a peek | G3, G4 |
 | HD row (hand, deck, pitch) | Devour; one card with a braced On Pitch | Choose, see, cut costs | G4 |
 | KI and PE beyond damage, spawn and buff | Momentum, Stampede, Nova, Progeny, Thanatosis | 💀 a hold or debuff on the killer (Rend 💀 and Enfeeble 💀 are built, on no card) | small |
@@ -146,7 +147,7 @@ SKILLRULE1 holds for every gap below: each skill is strong at Level 1 and fills 
 | **G1** | **Forecast answers on the board.** A unit that reacts by itself when an enemy readies or is played, with a hold or a delay, not damage | Instant answers from hand exist (⬆️ Delay, ⬆️ Stun, the Darts, Tsunami). A standing guard is public (F3 fair). The opponent plays around it, which is the juke (feeling 1). Delay beats cancel (F4). It gives the player the tool that G1's CPU work gives the CPU. The hook exists | Maps 50-60 | Mongoose: "when the enemy facing it becomes Ready: +1 Wait to that unit, once a round" | Reflex, Instinct |
 | **G2** | **Answers to holds.** A cleanse or ward for Stun, Sleep, Frozen, Bound, Webbed and the rest | 16 named holds, plus 3 braced ⬆️ Delay cards, against almost no answer. F3: the player must have an answer in the pool. Holds stack late (Powders, Darts, Petrify, Chained) | Maps 50-60 | Honey Badger: Wakeful – {Stun, Sleep, Frozen}; Oxpecker: each turn, an ally beside it sheds one hold | none needed: widen **Wakeful** (built, Sleep only) with kinds |
 | **G3** | **Pressure on the economy.** Burn or tax the enemy's resources, in public | Settled rule (rules 10-19 SK2b): "costly cards need an economy the opponent can attack". Nothing does except Pickpocket's fallback and Plunder (Gold). Stone and Metal decks (Maps 41+) get a planning problem. A tax is a standing forecast | Maps 61-80 | Leafcutter Ant: its hits on the bramble burn 1 Lumber. Toll Goose: while it stands, the enemy's first card each turn costs 1 more | none |
-| **G4** | **The card layer** (choose, see, deny cards). SKILLGAP1 planned 9 names; none is built | The HD row holds 1 named skill. PREMDENSITY-1 can't fit 9: pick 2. Hush (the next enemy On Emerge fizzles) answers big instant arrivals (F4). Sniff Out (look at 3, take 1) cuts variance | Hush in Maps 50-60, Sniff Out in Maps 61-80 | Meerkat Sentry: Hush. Truffle Pig: Sniff Out 3 | his names from SKILLGAP1 (Codex Planned) |
+| **G4** | **The card layer** (choose, see, deny cards). SKILLGAP1 put 10 names in the Codex as Planned (Fight or Flight, Sniff Out, Shoo, Burrow Back, Burrs, Trailblaze, Magpie, Hush, Clean Kill, Muffle); none is built | The HD row holds 1 named skill. PREMDENSITY-1 can't fit 10: pick 2. Hush (the next enemy On Emerge fizzles) answers big instant arrivals (F4). Sniff Out (look at 3, take 1) cuts variance | Hush in Maps 50-60, Sniff Out in Maps 61-80 | Meerkat Sentry: Hush. Truffle Pig: Sniff Out 3 | his names from SKILLGAP1 (Codex Planned) |
 | **G5** | **Element identity in the magic band.** Attunement N – {element} (your hits of that element +N) is built and on no card | Each element gets a deck plan (Section 3c). Bolts, Blasts and Beams are his "more magical" shapes, and Maps 50+ are magic. It is a public, lasting aura the opponent can kill first (a target in the window, F2) | Maps 50-60 | Salamander Sage: Attunement 1 – Fire | none needed: Attunement exists |
 | **G6** | **Position by choice.** Today a unit only moves by rule (Restless, Wave, Scurry on play) | Slot choice is the juke (feeling 1). A unit that steps aside from a visible threat makes the forecast a two-sided duel. Adjacency is already rich (Pack, Guard, Inspiring, Formation); lanes after the play are not | Maps 61-80 | Basilisk Lizard: once a fight, when an enemy at Wait 1 faces it, it steps to a free lane beside | Flank |
 | **G7** | **Comeback when your bramble is low.** Last Stand (bramble at a third or less: {X}) is built and on no card | The comeback (feeling 6) has unit-HP forms (Rage, Desperado) but no bramble-HP form on a card. A public condition: the opponent sees it coming and can race or hold | Maps 61-80 (a premiere: players have never met it) | Old Badger: Last Stand – {+2/+2, Taunt} | Second Wind |
@@ -243,11 +244,11 @@ The owner's line: "Inflict X damage" stays an action. The same reading already s
 |---|---|---|---|---|
 | Tribute | 3 | TU RES | The same rule and price as Prospecting (skill-costs says so) | "Prospecting 1" |
 | Pack Howl (Map 43 premiere) | 1 | OT DOT | One card; a wrapper over On Ally Played | "When you play a Wolf: the enemy facing it Bleeds 1" |
-| Kin Rally | 2 | OT BUF | A wrapper over On Ally Played; Cape Buffalo Bulwark carries the braced form | "When you play a Kin: it gets +1/+1" |
+| Kin Rally | 2 | OT BUF | A wrapper over On Ally Played. The braced "On Ally Played: that ally ..." form is on 3 cards (Cape Buffalo Bulwark grants it Sturdy) | "When you play a Kin: it gets +1/+1" |
 | Gash | 1 | PL DOT | Bleed's ⬆️ form under its own name | "⬆️ Bleed 3 to the enemy facing it" |
 | Render | 0 (2 not obtainable) | PL DEB | Daunt's ⬆️ form | "⬆️ Daunt 2 to the enemy facing it" |
 | Assault (Map 49 premiere) | 1 | SW AMP | A name for a stat line (+N Attack on its own swings) | "+2 Attack when it swings", or print the Attack |
-| Temper (planned premiere, Map 54) | 1 | RD BUF | ✅ Grant Armor; Rivergate Quartermaster carries it braced | "✅ An ally beside it: +1 Armor" |
+| Temper (planned premiere, Map 54) | 1 | RD BUF | ✅ Grant Armor to an ally. Rivergate Quartermaster carries the braced form (every ally) | "✅ An ally beside it: +1 Armor" |
 | Rend | 0 | HI DEB | Lays the same Fragile tokens on hit as Fragile (Embrittle {when: hit}) | "Fragile 1" |
 | Sprout | 0 | PL SUM | 3 cards carry the braced form | "⬆️ Spawn 1 Growth Sprout" |
 | Landslide | 0 | PE DMG | 3 cards carry the braced form | "💀 2 to the enemies beside it" |
@@ -279,8 +280,8 @@ The owner's line: "Inflict X damage" stays an action. The same reading already s
 | ⬆️ / 💀 Draw | 6 / 3 | Stays the Draw action (already a label) |
 | 💀 Poison 1 to its killer | 5 | If Warning Colours comes later, these 5 carry Poisonous; otherwise plain |
 | 🎯 +0/+1 itself | 3 | **Momentum {hp}** (Spoils): the same rule; use the name |
-| 🛡 / ✅ +0/+1 itself | 4 / 3 | "Grows when struck / when Ready": plain reads clearly |
-| ✅ deal damage | 3 | Plain (owner 16:03) |
+| 🛡 +0/+1 itself; ✅ Empower | 4 / 4 | "Grows when struck / when Ready": plain reads clearly |
+| ✅ deal damage | 4 | Plain (owner 16:03) |
 
 ## 5. Recommendations (owner decisions, for filing)
 
@@ -302,7 +303,7 @@ The 5 changes with the most play value per word. Each body is under 100 words.
    "options": ["a) Premiere in Maps 50-60", "b) After Map 60", "c) No"], "default": "a"},
   {"id": "SKSPACE1-4", "status": "YET", "kind": "Design", "area": "Skills", "group": "game", "asked": "2026-12-24", "source": "SKSPACE1",
    "title": "Answers to holds: Wakeful as a family",
-   "body": "Holds are dense (16 named: Stun, Sleep, Freeze, Web, Strangle, Blind, the Powders and Darts ...); answers are nearly absent: Wakeful (Sleep only) and Renewal are on no obtainable card. Proposal: Wakeful takes kinds, Wakeful – {Stun, Sleep, Frozen ...}, plus one form that sheds one hold from an ally beside it each turn. No new name. Premiere in Maps 50-60, where holds stack. Example: honey badger, oxpecker.",
+   "body": "Holds are dense (16 named: Stun, Web, Strangle, Blind, Absolute Zero, the Powders and Darts ...); answers are nearly absent: Wakeful (Sleep only) is on no card, and Cleanse takes debuffs, not holds. Proposal: Wakeful takes kinds, Wakeful – {Stun, Sleep, Frozen ...}, plus one form that sheds one hold from an ally beside it each turn. No new name. Premiere in Maps 50-60, where holds stack. Example: honey badger, oxpecker.",
    "options": ["a) Kinds and the ally form", "b) Kinds on itself only", "c) No"], "default": "a"},
   {"id": "SKSPACE1-5", "status": "YET", "kind": "Design", "area": "Skills", "group": "game", "asked": "2026-12-24", "source": "SKSPACE1",
    "title": "Skills that pressure the enemy's economy",
