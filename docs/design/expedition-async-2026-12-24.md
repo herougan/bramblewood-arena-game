@@ -206,7 +206,7 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | Heal | 1 heart back on the 3rd match win, once, never above 3 (`EX.HEAL_EVERY = 3`: every 3rd win) | EXA-12 |
 | Campfire | Rest: +10 Health for your bramble in the next fight (no heart; owner call EXA-CAMP); its other choices as v0.2 | EXA-18 |
 | A round | The fight (both brambles at 14 + round, cap 40, plus each side's Health effects), Shells 12 + round won or lost, a card pick (1 of 3 or pass for 10 Shells; a win one band up), the missions, then one activity | EXA-4, EXA-15, EXA-18 |
-| The boss | After round 5's pick: the day's road boss (Maps 5-8) with 3 of 7 goals. Each goal met: an artefact pick a band up, won or lost; a win: a boon. Default goals only: a loss costs no heart, a win does not count toward the 10 (`EX.BOSS.COUNTS = true` makes it a match; owner call EXA-BOSS) | EXA-13 |
+| The boss | After round 5's pick: the day's road boss (Maps 8-13 since EXA-23, played at Level 10) with 3 of 7 goals. Each goal met: an artefact pick a band up, won or lost; a win: a boon. Default goals only: a loss costs no heart, a win does not count toward the 10 (`EX.BOSS.COUNTS = true` makes it a match; owner call EXA-BOSS) | EXA-13 |
 | Missions | 2 at the start (1 primary, 1 secondary); a met one leaves at once, pays (primary: an artefact pick; secondary: 30 Shells) and is replaced as the next fight starts; every 2 fights (the boss counts) a top-up fills a slot neither held nor owed, so at most 3; a new one is a primary when none is held | EXA-14 |
 | Activities | One after every round: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1 by weight, the day's featured one double, the Temple at most once in 5 rounds | EXA-15 |
 | Cards | Every card plays at its Level 10 form: no levels in a run; Train, Catalyst, Anneal, Tithe and the level-only artefacts are not offered; Merge gives +1/+1 (3 a card) | EXA-19 |
@@ -221,7 +221,46 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | Package | Change from section 4's plan |
 |---|---|
 | EXPASYNC3 | Built 12-24 (EXA-21): `snapshotOf`, `checkSnap` (log replay, key order free), `botSnap` seeded by (day, round, wins, slot), `poolFor` / `pickFoe` / `setFoe` (ranked: tier band and record; casual: the stage, newest likeliest), `league()` for the async sim; `newRun` takes `{unlocked, ranked}`; `finishRun` returns the run record for the rank and progress modules |
-| EXPASYNC4 | The fight: your 12 cards at Level 10, the leader beside them (summoned as a Leader), both brambles at `pending.hp` (+ `fightMods(run).hp` on your side), the boss from `pending.foe`; pass `'draw'` and `fightFacts` |
+| EXPASYNC4 | The fight: your 12 cards at Level 10, the leader beside them (summoned as a Leader), both brambles at `pending.hp` (+ `fightMods(run).hp` on your side), the boss from `pending.foe`; pass `'draw'` and `fightFacts`. Built headless 12-24 (EXPASYNC4-SIM, 6d: `tools/rogue/fight.js`); the page's copy comes with EXPASYNC5L |
 | EXPASYNC5 | Screens: the leader pick (4 columns), the 3-of-6 pick, hearts, the missions panel, the boss with its goals, the activity of the round; no level or XP on Expedition cards; the leader's mastery rarity on its frame |
 | EXPASYNC8 | Endless on hearts (no stakes) |
+
+### 6d. EXPASYNC4-SIM: the whole loop on the real engine (2026-12-24)
+**The fight** (`tools/rogue/fight.js`, EXA-22; the screens copy it into `ROGUE2_FIGHT`):
+- Both armies as their Level 10 copies with every run add-on (`expeditionArmyDeck`), each side's ids its own. Each leader waits in reserve beside them and comes out when it can be paid for (`reserveLeaders`, `leaderPlan`).
+- Both brambles: `pending.hp` + that side's `fightMods(...).hp`, less the other side's "foe bramble weaker". Each side brings its own Shield, Armour, Lumber, opening cards and perk artefacts; the other side's hand is smaller by its `foeHand`.
+- The field: the round's road map (`EX.RD.ROAD` by act), plus both sides' Clear, Calm and Tide, and each side's field kinds on its own side. A Day field against a Night field: neither.
+- The boss: its road node (gimmick, field, Shield, leaders), its deck at Level 10. The road-level deck was won 96% (Maps 5-8).
+- The engine's CPU plays both sides, level 2 (the game's CPU); 3 (the sim AI) on your side measures a pilot edge. Battle mode `open`. The result is `true` / `false` / `'draw'`, with `fightFacts`.
+
+**The league** (`tools/rogue/async.js`): 24 bot runs a day (botAnswer's picks), ranked pools of each other's snapshots (bots fill), the whole loop to 10 wins or 0 hearts. Shards by day. E2's clock: 18 s a fight round, 8 s a pick, 30 s for the start.
+
+| World (days 600-604, 120 runs each) | Reach 10 | Under 5 | Mean wins | Match won | Boss won | Goal ≥ 1 | Missions | Min a round / run (won) |
+|---|---|---|---|---|---|---|---|---|
+| CPU mirror, 2:2 (72 runs) | 8% | 78% | 2.9 | 48% | 50% | 89% | 2.3 | 3.2 / 37 |
+| **Pilot world, 3:2, before** (boss Maps 5-8) | 15% | 60% | 4.1 | 56% | 57% | 94% | 3.2 | 3.2 / 39 |
+| **Pilot world, 3:2, after** (boss Maps 8-13) | 15% | 65% | 4.1 | 56% | 45% | 88% | 3.0 | 3.2 / 37 |
+| After, days 600-609 (240 runs) | 12% | 67% | 3.8 | 55% | 52% | 83% | 3.3 | 3.1 / 37 |
+| Snapshots at CPU level 1, 3:1 | 8% | 65% | 3.7 | 53% | 60% | 94% | 3.1 | 3.1 / 37 |
+| An assumed 65% edge (2:2, a lost match won 33% of the time) | 29% | 33% | 6.1 | 68% | 49% | 93% | 4.3 | 3.3 / 38 |
+
+- **The edge:** level 3 beats level 2 **54%** on the same decks, both seats (440 fights; AI2's bench: 54.1%). The rank design assumes 65% (RANK1-6). Side A, which plays first, wins 48% of mirror fights.
+- **E3:** the clear share follows the edge, not the economy. Every run has the same offers, and matched pools pull each fight toward even. At the sim AI's edge, 12-15% reach 10. At 65-68%, 29% do. Snapshots played at CPU level 1 were no easier (53% won). A richer economy (4 card picks, Shells 16 + round, secondary missions 45) gave 12% and 65% under 5, against 15% and 65% (not adopted). So RANK1-6 a applies: the ramp takes its step down, and the real edge is read from live play (EXPASYNC7).
+- **Bramble Health** (EXA-24, kept at 14 + round): at 10 / 12 / 18 fights lasted 7.9 / 8.2 / 9.1 rounds (8.6 at 14), but 12% / 10% / 13% of runs reached 10 (15% at 14).
+- **The boss** (EXA-23): at Level 10, Maps 5-8 were won 64%, so the range is Maps 8-13 (51% in the boss bench, 45-52% in leagues). Per boss: Map 8 19%, 9 89%, 10 18%, 11 90%, 12 58%, 13 67%. Goals over Maps 8-13 (228 fights):
+
+| keep3 | noLoss | firstBlood | slayer | wall | hold | swift |
+|---|---|---|---|---|---|---|
+| 99% | 23% | 6% | 26% | 31% | 69% | 23% |
+
+  First Blood (a kill by round 2) is near impossible; a kill by round 4 would hold in 47%. Keep 3 always holds. The goal numbers are unchanged (they enter the replay).
+- **The leaders decide most runs** (mean wins, pilot world, 240 runs):
+
+| Gold-throat Elder | Yeti Chieftain | Wolfsbane Alpha | Legate of Rivergate | Wandering Mage | Wandering Traveller |
+|---|---|---|---|---|---|
+| 6.7 | 4.5 | 3.9 | 2.9 | 1.8 | 0.9 |
+
+  The Riverbank base and the two Wandering leaders hold most of "under 5". Evening them out is card data (a follow-up), not EX.
+- **E2:** a fight lasts about 8.6 rounds. At 18 s a round, a round takes 3.1 min with its stops (target 2.5), a won run 37 min (target 40). At 14 s a fight round (the midpoint of qa2's measure) a round takes about 2.5 min. EXPASYNC5L's timed e2e settles it.
+- **Bots at high records** have unearned wins: winners beat them 70-88% at rounds 10-12. The more real snapshots a round has, the harder a deep run gets.
 
