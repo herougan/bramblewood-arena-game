@@ -292,7 +292,6 @@
  "a Speckled Egg": "まだら模様の卵",
  "A spiral shell": "巻き貝",
  "A starting mark.": "開始の印。",
- "A still pond where the beach stream widens — lily pads, beaver dams and very territorial ducks.": "浜の小川が広がる静かな池。スイレンの葉、ビーバーのダム、縄張り意識の強いカモ。",
  "A stone spiral, coiled tighter than any snail.": "どんなカタツムリよりもきつく巻いた、石のうず巻き。",
  "A strange day": "不思議な日",
  "A stranger's deck from your tier": "同じ階層の見知らぬ人のデッキ",
@@ -344,7 +343,6 @@
  "A whole street of shells, and every one of them is occupied.": "通りじゅう貝殻だらけで、どれも空き家じゃない。",
  "A whole village lives inside the hedge walls.": "生け垣の壁の中に、村がまるごと住んでいる。",
  "A wide brown river under a hot, hazy sky — a storm builds over it, and everything in it bites.": "蒸し暑く霞んだ空の下の広い茶色の川——嵐が育ち、川の中のものは何でも噛みつく。",
- "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "外れの先に広がるクローバーの草地——ウサギ、ハト、ネズミ、急ぐ者は誰もいない。",
  "A wingbeat of ash and grit — the first thing anyone opposite it does is cough and freeze.": "灰と砂のはばたき――向かいに立った者は、まず咳きこみ、そして凍りつく。",
  "a Woodland Egg": "森の卵",
  "A worker who picked up a twig one day and never put it down.": "ある日小枝を拾って、二度と手放さなかった働き者。",
@@ -987,7 +985,6 @@
  "Custom Trigger(s)": "カスタムトリガー",
  "Cut it in half and it just keeps working.": "半分に切っても、そのまま働き続ける。",
  "Cut it in half and you have done it a favour.": "半分に切れば、むしろありがたがられる。",
- "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "切り株まで伐っても、まっすぐな枝が輪になって生えてくる。しばらく放っておけば、元どおり。",
  "Cypress Roots": "イトスギの根",
  "Daemonic": "デーモニック",
  "Daily dungeon": "デイリーダンジョン",
@@ -4906,5 +4903,8 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1}が{v2}を持ち上げたが、挟まれていてその場で揺れるだけ。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1}が{v2}を{v3}へ隣のユニットに叩きつけた！",
  "＋ Add": "＋ 追加",
- "＋ Befriend": "＋ 友だちになる"
+ "＋ Befriend": "＋ 友だちになる",
+ "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "切り株まで伐っても、まっすぐな枝が輪になって生えてくる。しばらく放っておけば、元どおり。",
+ "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": "砂丘の向こうに広がるクローバーの草地——ウサギ、ハト、ネズミ、急ぐ者は誰もいない。",
+ "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": "草地の小川が広がる静かな池。スイレンの葉、ビーバーのダム、縄張り意識の強いカモ。"
 }

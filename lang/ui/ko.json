@@ -196,7 +196,6 @@
  "a Speckled Egg": "얼룩 알",
  "A spiral shell": "나선 고둥",
  "A starting mark.": "시작 표식.",
- "A still pond where the beach stream widens — lily pads, beaver dams and very territorial ducks.": "해변 시냇물이 넓어지는 곳의 고요한 연못. 수련 잎, 비버의 댐, 텃세 심한 오리들.",
  "A stone spiral, coiled tighter than any snail.": "어떤 달팽이보다도 촘촘하게 감긴 돌 소용돌이.",
  "A strange day": "이상한 날",
  "A stranger's deck from your tier": "같은 등급 낯선 이의 덱",
@@ -232,7 +231,6 @@
  "A white bundle on the pack ice, drinking the richest milk in the sea.": "유빙 위의 하얀 꾸러미, 바다에서 가장 진한 젖을 먹는다.",
  "A whole pack went into the pool after one stuck horse.": "빠진 말 한 마리를 쫓아 무리 전체가 웅덩이에 들어갔다.",
  "A wide brown river under a hot, hazy sky — a storm builds over it, and everything in it bites.": "무덥고 흐릿한 하늘 아래 넓은 갈색 강 — 폭풍이 일고, 강 속의 모든 것이 문다.",
- "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "변두리 너머의 드넓은 클로버 초원 — 토끼와 비둘기와 쥐, 서두르는 이는 아무도 없다.",
  "a Woodland Egg": "숲속 알",
  "A wreck, furred with coral. Rivergate colours on the stern.": "산호로 뒤덮인 난파선이에요. 고물에 강문 깃발 색이 있어요.",
  "A yellow fog that hangs at head height, and at wing height too.": "머리 높이에, 그리고 날개 높이에도 걸려 있는 노란 안개.",
@@ -572,7 +570,6 @@
  "Currency": "화폐",
  "Cursed ground: {v1} damage a round to whoever stands here": "저주받은 땅: 여기 선 쪽은 라운드마다 피해 {v1}",
  "Custom Trigger(s)": "사용자 지정 트리거",
- "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "그루터기까지 베어도 곧은 가지가 둥글게 다시 돋는다. 잠시 내버려 두면 다시 온전해진다.",
  "Daemonic": "악마",
  "Daily dungeon": "일일 던전",
  "Damage dealt": "준 피해",
@@ -2701,5 +2698,8 @@
  "ℹ️ Details": "ℹ️ 정보",
  "↑ Way out": "↑ 나가는 길",
  "＋ Add": "＋ 추가",
- "＋ Befriend": "＋ 친구 맺기"
+ "＋ Befriend": "＋ 친구 맺기",
+ "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "그루터기까지 베어도 곧은 가지가 둥글게 다시 돋는다. 잠시 내버려 두면 다시 온전해진다.",
+ "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": "모래언덕 뒤의 드넓은 클로버 초원 — 토끼와 비둘기와 쥐, 서두르는 이는 아무도 없다.",
+ "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": "초원 시냇물이 넓어지는 곳의 고요한 연못. 수련 잎, 비버의 댐, 텃세 심한 오리들."
 }

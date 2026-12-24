@@ -1,0 +1,64 @@
+{
+ "tx": {
+  "ui.s1l-m4a2": {
+   "en": "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.",
+   "fr": "Les unités à Livraison déposent du Bois le tour où elles deviennent Prêtes, une fois. Dépensez-le avant les castors.",
+   "de": "Einheiten mit Lieferung bringen Holz in der Runde, in der sie bereit werden, einmal. Gib es aus, bevor die Biber es tun.",
+   "es": "Las unidades con Entrega dejan Madera la ronda en que quedan Listas, una vez. Gástala antes que los castores.",
+   "it": "Le unità con Consegna portano Legname nel turno in cui diventano Pronte, una volta. Spendilo prima dei castori.",
+   "pt": "As unidades com Entrega deixam Madeira na ronda em que ficam Prontas, uma vez. Gasta-a antes dos castores.",
+   "tl": "Nag-iiwan ng Kahoy ang mga unit na may Padala sa round na naging Handa sila, minsan. Gastusin mo bago maunahan ng mga beaver.",
+   "ta": "விநியோகம் உள்ள அலகுகள் தயாராகும் சுற்றில் மரம் கொண்டு வரும், ஒரு முறை. நீர்நாய்களுக்கு முன் அதைச் செலவழி.",
+   "id": "Unit dengan Kiriman mengantar Kayu pada ronde mereka menjadi Siap, sekali. Habiskan sebelum para berang-berang.",
+   "zh-Hans": "有补给的单位在进入可行动的那一回合送来木材，仅一次。赶在海狸之前用掉它。",
+   "zh-Hant": "有補給的單位在進入可行動的那一回合送來木材，僅一次。趕在海狸之前用掉它。",
+   "ja": "配達を持つユニットは準備OKになったラウンドに木材を届ける（1回）。ビーバーより先に使おう。",
+   "ko": "배달 유닛은 준비되는 라운드에 목재를 가져온다, 한 번. 비버보다 먼저 써라."
+  },
+  "ui.s1l-m5a": {
+   "en": "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.",
+   "fr": "Des ailes partout, et beaucoup tirent. Les flèches partent à Vitesse 0, après les frappes.",
+   "de": "Überall Flügel, und viele davon schießen. Pfeile fliegen mit Tempo 0, nach den Hieben.",
+   "es": "Alas por todas partes, y muchas disparan. Las flechas salen a Velocidad 0, tras los golpes.",
+   "it": "Ali ovunque, e molte tirano. Le frecce partono a Velocità 0, dopo i colpi.",
+   "pt": "Asas por todo o lado, e muitas disparam. As flechas saem à Velocidade 0, depois dos ataques.",
+   "tl": "Pakpak kahit saan, at marami sa kanila ang pumapana. Lumilipad ang mga palaso sa Speed 0, pagkatapos ng mga atake.",
+   "ta": "எங்கும் இறக்கைகள், அவற்றில் பல எய்கின்றன. அம்புகள் வேகம் 0-இல், தாக்குதல்களுக்குப் பின் பறக்கும்.",
+   "id": "Sayap di mana-mana, dan banyak yang menembak. Panah melesat di Kecepatan 0, setelah serangan biasa.",
+   "zh-Hans": "到处都是翅膀，很多还会射箭。箭以速度 0 发射，在其他攻击之后。",
+   "zh-Hant": "到處都是翅膀，很多還會射箭。箭以速度 0 發射，在其他攻擊之後。",
+   "ja": "どこもかしこも翼だらけ、しかも多くは矢を射る。矢はスピード0で、他の攻撃の後に飛ぶ。",
+   "ko": "사방이 날개, 그중 다수가 활을 쏜다. 화살은 속도 0으로, 다른 공격 다음에 날아간다."
+  }
+ },
+ "flavor": {
+  "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": {
+   "fr": "Une vaste prairie de trèfle derrière les dunes — lapins, pigeons et souris, et personne ne se presse.",
+   "de": "Eine weite Kleewiese hinter den Dünen – Kaninchen, Tauben und Mäuse, und keiner hat es eilig.",
+   "es": "Un amplio prado de tréboles tras las dunas: conejos, palomas y ratones, y nadie con prisa.",
+   "it": "Un ampio prato di trifoglio dietro le dune: conigli, piccioni e topi, e nessuno ha fretta.",
+   "pt": "Um vasto prado de trevo atrás das dunas: coelhos, pombos e ratos, e ninguém com pressa.",
+   "tl": "Isang malawak na luntiang klouber sa likod ng mga buhanginan — mga kuneho, kalapati at daga, at walang nagmamadali.",
+   "ta": "மணல் குன்றுகளுக்குப் பின்னால் ஒரு பரந்த க்ளோவர் புல்வெளி — முயல்கள், புறாக்கள், எலிகள், யாருக்கும் அவசரமில்லை.",
+   "id": "Padang semanggi luas di balik bukit pasir — kelinci, merpati dan tikus, dan tak ada yang terburu-buru.",
+   "zh-Hans": "沙丘后面一大片三叶草草地——兔子、鸽子和老鼠，谁也不着急。",
+   "zh-Hant": "沙丘後面一大片三葉草草地——兔子、鴿子和老鼠，誰也不著急。",
+   "ja": "砂丘の向こうに広がるクローバーの草地——ウサギ、ハト、ネズミ、急ぐ者は誰もいない。",
+   "ko": "모래언덕 뒤의 드넓은 클로버 초원 — 토끼와 비둘기와 쥐, 서두르는 이는 아무도 없다."
+  },
+  "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": {
+   "fr": "Un étang calme où le ruisseau du pré s'élargit : nénuphars, barrages de castors et canards très territoriaux.",
+   "de": "Ein stiller Teich, wo sich der Wiesenbach weitet – Seerosenblätter, Biberdämme und sehr revierbewusste Enten.",
+   "es": "Un estanque tranquilo donde el arroyo del prado se ensancha: nenúfares, presas de castor y patos muy territoriales.",
+   "it": "Uno stagno quieto dove il ruscello del prato si allarga: ninfee, dighe di castori e anatre molto territoriali.",
+   "pt": "Um lago calmo onde o riacho do prado se alarga: nenúfares, represas de castores e patos muito territoriais.",
+   "tl": "Isang tahimik na lawa kung saan lumalapad ang sapa ng parang — mga dahon ng lotus, dam ng beaver at mga pato na napakaterritoryal.",
+   "ta": "புல்வெளி ஓடை அகலமாகும் இடத்தில் அமைதியான குளம் — அல்லி இலைகள், நீர்நாய் அணைகள், மிகவும் எல்லை பிடிவாதமுள்ள வாத்துகள்.",
+   "id": "Kolam tenang tempat sungai kecil padang melebar — daun teratai, bendungan berang-berang, dan bebek yang sangat teritorial.",
+   "zh-Hans": "草地溪流变宽处的一池静水——睡莲叶、海狸坝，还有地盘意识极强的鸭子。",
+   "zh-Hant": "草地溪流變寬處的一池靜水——睡蓮葉、海狸壩，還有地盤意識極強的鴨子。",
+   "ja": "草地の小川が広がる静かな池。スイレンの葉、ビーバーのダム、縄張り意識の強いカモ。",
+   "ko": "초원 시냇물이 넓어지는 곳의 고요한 연못. 수련 잎, 비버의 댐, 텃세 심한 오리들."
+  }
+ }
+}

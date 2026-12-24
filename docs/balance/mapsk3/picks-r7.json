@@ -1,0 +1,91 @@
+{
+ "mc:3-7": {
+  "code": "5-7",
+  "map": "mc",
+  "key": "3-7",
+  "deck": {
+   "gannet-nestweaver": 3,
+   "razorbill": 4,
+   "puffin-diver": 4,
+   "grey-seal-bull": 4,
+   "kittiwake-flock": 4
+  },
+  "why": "cormorant -4 / kittiwake-flock +4",
+  "a0": 53,
+  "a": 39.3,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "gannet-nestweaver": 3,
+   "razorbill": 4,
+   "cormorant": 4,
+   "puffin-diver": 4,
+   "grey-seal-bull": 4
+  },
+  "start": 53,
+  "id": "5-7~25",
+  "note": "2026-12-24 (MAPSK3 review): the swap (39.3) over Shield 0 -> 23 (40.5): road retunes are swaps where one lands"
+ },
+ "mb:2-5": {
+  "code": "2-5",
+  "map": "mb",
+  "key": "2-5",
+  "deck": {
+   "driftwood-crab": 3,
+   "salvager-hermit-crab": 2,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 4,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 3
+  },
+  "why": "driftwood-crab -1 / purple-sea-urchin +1",
+  "a0": 53.3,
+  "a": 43.5,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 2,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 3,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 3
+  },
+  "start": 53.3,
+  "id": "2-5~13"
+ },
+ "mq:1-A-5": {
+  "code": "3-5",
+  "map": "mq",
+  "key": "1-A-5",
+  "deck": {
+   "lucky-hopper": 4,
+   "courier-pigeon": 1,
+   "red-backed-salamander": 4,
+   "cottontail": 1,
+   "jay-pilferer": 4,
+   "terrier-pup": 2,
+   "old-shell": 2
+  },
+  "why": "springtail-hopper -2 / jay-pilferer +2",
+  "a0": 57.8,
+  "a": 50.5,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "lucky-hopper": 4,
+   "courier-pigeon": 1,
+   "red-backed-salamander": 4,
+   "cottontail": 1,
+   "jay-pilferer": 2,
+   "springtail-hopper": 2,
+   "terrier-pup": 2,
+   "old-shell": 2
+  },
+  "start": 57.8,
+  "id": "3-5~58"
+ }
+}

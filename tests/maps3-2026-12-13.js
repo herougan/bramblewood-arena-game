@@ -8,15 +8,16 @@ const B = require('../tools/lib_bramble.js');
 let fail = 0, n = 0; const ok = (c, m) => { n++; if(!c){ fail++; console.log('  ✗', m); } };
 const MAPS = B.G.CONQUEST_MAPS, mains = MAPS.filter(m => !m.sub), by = id => MAPS.find(m => m.id === id);
 const KEY = 'bramblewood_conquest_progress_v1', store = {};
-const names = ['MO1_OLD_CHAIN', 'MO3_OLD_CHAIN', 'MO4_OLD_CHAIN', 'MO5_OLD_CHAIN', 'mo1OldOpen', 'loadConquestProgress', 'isMapUnlocked', 'conquestMapCleared', 'conquestNodeId', 'baseKind', 'KIND_BASE', 'dungeonHiddenFromPlayer', 'mainConquestMaps'];
+const names = ['MO1_OLD_CHAIN', 'MO3_OLD_CHAIN', 'MO4_OLD_CHAIN', 'MO5_OLD_CHAIN', 'MO6_OLD_CHAIN' /* 2026-12-24 (MAPSK3) */, 'mapsk3OwedOf', 'mapsk3PayOwed', 'mapRewardNodeKey', 'mo1OldOpen', 'loadConquestProgress', 'isMapUnlocked', 'conquestMapCleared', 'conquestNodeId', 'baseKind', 'KIND_BASE', 'dungeonHiddenFromPlayer', 'mainConquestMaps'];
 const ctx = vm.createContext({CONQUEST_MAPS: MAPS, adminModeEnabled: false, Date, JSON, Set, Object, Array, Math, console,
   localStorage: {getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }},
   CONQUEST_PROGRESS_KEY: KEY, loadDialogueFlags: () => ({}), migrateNodeIdString: s => s, rankAtLeast: () => false, saveConquestProgress: p => { store[KEY] = JSON.stringify(p); }});
-vm.runInContext(names.map(B.grab).join('\n') + '\nthis.api = {loadConquestProgress, isMapUnlocked, conquestMapCleared};', ctx);
+vm.runInContext(names.map(B.grab).join('\n') + '\nthis.api = {loadConquestProgress, isMapUnlocked, conquestMapCleared, mapsk3PayOwed};', ctx);
 vm.runInContext(['mapNumberOf', 'skirmishCode'].map(B.grab).join('\n') + '\nthis.code = skirmishCode;', ctx);
 const A = ctx.api, code = ctx.code;
 // 1. the order, by number (the owner's table, SKMAP2)
-const ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt','mfs','mtp','mv','msr','mcq','mbs','mpc','mdv','mtr','mbc','mrf','mkf','mdd','msf','mbk','mfj','m21','m3','m11'];
+// 2026-12-24 (MAPSK3, owner 12-24 11:51 "Swap map 2 with 3"): Pebble Beach is Map 2, Clovermead Map 3
+const ORDER = ['m1','mf','mb','mq','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt','mfs','mtp','mv','msr','mcq','mbs','mpc','mdv','mtr','mbc','mrf','mkf','mdd','msf','mbk','mfj','m21','m3','m11'];
 ORDER.forEach((id, i) => ok(mains[i] && mains[i].id === id && B.G.mapNumberOf(id) === i, `Map ${i} is ${id} (${mains[i] && mains[i].id})`));
 const NAMES = {mtg:'Windfall Orchard', mr:'Redwood Giants', mv:'The Scout Camp', mrf:'The Watchtowers', mdd:'The Jungle', msf:'The Cenote', m21:'The Frozen Crown', m3:'Ashen Slopes'};
 ok(Object.entries(NAMES).every(([id, n]) => by(id).name === n), 'the eight renames');
@@ -48,5 +49,22 @@ fx.saves.forEach(s => {
   const s = fx.saves[1]; store[KEY] = JSON.stringify({completed: s.completed, raidUnlocked: [], ranks: {}}); const q = A.loadConquestProgress(), n1 = (q.keepOpen || []).length; const r = A.loadConquestProgress(); ok((r.keepOpen || []).length === n1, 'a migrated save is not migrated twice'); }
 // 5. the chain: Scout Camp after the Tide Pools, the Frozen Crown after the Frozen Fjord, Wolfsbane after Goldfeather Keep, Waterfall Gorge after the Old Bramble (the Babel Spire aside)
 ok(by('mv').unlockAfter === 'mtp' && by('m21').unlockAfter === 'mfj' && by('m6').unlockAfter === 'm24' && by('mwg').unlockAfter === 'mo' && by('tw').unlockAfter === 'm24', 'chain follows the table');
+// 6. 2026-12-24 (MAPSK3, owner 12-24 11:51 "Swap map 2 with 3"; coordinator review): a save from just before the swap (every older step done) keeps every map
+// it had open and opens Pebble Beach after Thistlewood; Map 3's free pack and the first egg came from Pebble Beach then and come from Clovermead now, so a save
+// that cleared Clovermead and not Pebble Beach is owed them (held pack, egg), paid once
+{ const flags = {}, held = [], eggs = []; Object.assign(ctx, {MAP_FREE_PACKS: {3: 'bronze'}, holdPackForArmoury: r => held.push(r), grantEgg: (k, f) => eggs.push(k + '@' + f),
+    loadDialogueFlags: () => flags, setDialogueFlag: (k, v) => { flags[k] = v; }});
+  const all = id => by(id).nodes.map(x => id + ':' + x.key), pre = {mo1130: 1, mo1205: 1, bio1205: 1, maps2: 1, maps3: 1};
+  const load = done => { Object.keys(store).forEach(k => delete store[k]); store[KEY] = JSON.stringify(Object.assign({completed: done, raidUnlocked: [], ranks: {}}, pre)); return A.loadConquestProgress(); };
+  let p = load(all('m1').concat(all('mf'), all('mq').slice(0, 2)));
+  ok(p.mapsk3 === 1 && A.isMapUnlocked(by('mq'), p) && A.isMapUnlocked(by('mb'), p) && !A.isMapUnlocked(by('mp'), p), 'MAPSK3: Thistlewood cleared, Clovermead half done: Clovermead stays open, Pebble Beach opens, Lilypad Reach waits');
+  ok(JSON.stringify(p.mapsk3Owed) === JSON.stringify(['egg']), `MAPSK3: Clovermead half done, no Pebble Beach fight: the first egg is owed, the pack not yet (Clovermead's ender pays it) (${JSON.stringify(p.mapsk3Owed)})`);
+  p = load(all('m1').concat(all('mf'), all('mq')));
+  ok(JSON.stringify(p.mapsk3Owed) === JSON.stringify(['pack3', 'egg']) && A.isMapUnlocked(by('mb'), p), `MAPSK3: Clovermead cleared, Pebble Beach not: Map 3's pack and the egg are owed (${JSON.stringify(p.mapsk3Owed)})`);
+  const paid = A.mapsk3PayOwed(), again = A.mapsk3PayOwed();
+  ok(paid === 2 && again === 0 && JSON.stringify(held) === JSON.stringify([{kind: 'free', id: 'bronze'}]) && JSON.stringify(eggs) === JSON.stringify(['water@mq']) && flags['egg:first'] === true && !A.loadConquestProgress().mapsk3Owed, `MAPSK3: paid once: a held bronze pack, a water egg, the egg flag set (${JSON.stringify([paid, again, held, eggs])})`);
+  p = load(all('m1').concat(all('mf'), all('mq'), all('mb')));
+  ok(!p.mapsk3Owed, 'MAPSK3: Pebble Beach cleared too: nothing owed (its ender paid the pack and its first clear the egg)');
+  Object.keys(store).forEach(k => delete store[k]); ok(A.loadConquestProgress().mapsk3 === 1 && !A.loadConquestProgress().mapsk3Owed, 'MAPSK3: a new save starts on the new chain, owes nothing'); }
 console.log(`maps3-2026-12-13: ${n - fail} of ${n} passed`);
 process.exit(fail ? 1 : 0);
