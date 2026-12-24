@@ -49,29 +49,6 @@
   },
   {
    "map": 2,
-   "id": "mq",
-   "name": "Clovermead",
-   "fieldKinds": [
-    "stormFlyers"
-   ],
-   "fights": "all",
-   "byFight": {
-    "1-A-5": []
-   },
-   "palette": [
-    "stormFlyers"
-   ],
-   "from": {
-    "1-A-2": "v1",
-    "1-A-3": "v1",
-    "1-A-4": "v1",
-    "1-A-5": "none",
-    "1-A-1": "v1"
-   },
-   "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal)."
-  },
-  {
-   "map": 3,
    "id": "mb",
    "name": "Pebble Beach",
    "fieldKinds": [
@@ -94,6 +71,29 @@
    },
    "reason": "crabShell on all 5: under a point.",
    "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 2-1, 2-2: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
+  },
+  {
+   "map": 3,
+   "id": "mq",
+   "name": "Clovermead",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "1-A-5": []
+   },
+   "palette": [
+    "stormFlyers"
+   ],
+   "from": {
+    "1-A-2": "v1",
+    "1-A-3": "v1",
+    "1-A-4": "v1",
+    "1-A-5": "none",
+    "1-A-1": "v1"
+   },
+   "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal)."
   },
   {
    "map": 4,

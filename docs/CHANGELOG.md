@@ -1,3 +1,9 @@
+## 2026-12-24 Package TESTFIX1224: batch test fixes
+- **Players:** Expedition starters: Lotus Frog replaces Grass Snake; Skyward takes two more Razorbills and a second Eagle Sharpshooter for Great Skua and Hawk Arrowkeeper (TESTFIX1224-1). Emoji missing from the sets (15 or so, e.g. the Expedition's artefacts) now draw in the chosen style.
+- **Data:** MAPSK3 had swapped Maps 2 / 3 only in `canonical/map-fields.json`; its sources (`docs/design/field3-2026-12-01.json`, `docs/balance/fieldkinds2m/placement.json`) are renumbered to match. The live file is unchanged.
+- **Model:** `finishRun` records a leader only for a well-formed id, as an own key.
+- **Tests:** emoji-atlas reads the page through `tests/lib/built-page.js`.
+
 ## 2026-12-24 Package EXPASYNC3: Expedition snapshots, the replay check, bots, the pool and a bot league (model only)
 - **Players:** nothing changes yet (the screens and live rows are EXPASYNC4-7).
 - **Model (`bramblewood-rogue.js`):** `snapshotOf(run)` at a match's start (seed, day, choice log and the fighting state, rules version `RV`); `checkSnap(ctx, snap)` replays the log and refuses anything that does not rebuild the same state (key order free, size 12 KB, known cards); `botAnswer` (one bot policy), `botSnap(ctx, day, round, wins, i)` (bot runs seeded by the day, valid through the same check); `poolFor` (the stage's rows: newest per owner, 14 days, not mine or met, within 2 wins, bots to 12) and `pickFoe` (closest record, a player before a bot, seeded) and `setFoe` (kept once); `league(ctx, day, n, fight)` in `tools/rogue/sim.js` runs bot runs through the whole loop against each other's snapshots with a caller's fight.
