@@ -32,13 +32,12 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [~] LABDOD1-SIM FIXING 06:25 (review FIX FIRST: the heart every 3rd win was silent and touches EXA-CAMP -> HEAL_EVERY 0, handed to EXBAL2; v2-vs-v4 claim reworded; numbers requoted from the results file; leftover switches)
 - [ ] EXRULES1: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
 
 ## Lane B: cards.json / decks
-- [~] FACTIONKIT1+GUESTDECK4 IN REVIEW 06:37 (gd4kit 9b9812049: honest PG-walk references; 26 swap fixes; Maps 0-4 faction gap 17.0 / 18.3 not closed; FACTIONKIT1-2 YET 'apply it')
+- [~] FACTIONKIT1+GUESTDECK4 FIXING 06:54 (review FIX FIRST: ref6 floor n>200 vs 161 fights; bal24 pin 36 -> 37 + mtg pro_ease rows; FACTIONKIT1-2 must state the gap; GUESTDECK4-1 / protocol say REF6 not re-run but it was)
 - [ ] TESTDEBT6 (after gd4kit merges): pref + bal24 (PRO-ease marks) fail on the batch head; ref6's index.html label check stale (labels live in asset files); winrate-panel 5 failures (Maps 51-56 report); road-rarity 49 (TESTDEBT4-B29, also on main)
 - [ ] FACTIONKIT2: Hummingbirds at Map 0 need a 3-Attack card at Map 0's budget (card-stat change; owner cards: numbers only)
 - [ ] GUESTDECK5: 14 fights 20+ too easy on the honest yardstick (30-4, 28-5, 28-7, 27-4, 25-7, 38-5, 41-5, 46-4, 46-10, 45-2, 45-3 + bosses 30-7, 37-7, 36-3); full curve pass
@@ -49,7 +48,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
-- [~] CRITC1 IN REVIEW 06:37 (critc1 a756eb796: 'road' in 38 texts x 12 packs, SS / SSS tip, December tree + month fallback; arena_app.js literals left for lane A)
+- [~] CRITC1 FIXING 06:54 (review: codex-book + z tests expect old wording; Dec set reuse; de wording; rules-wording lines)
 - [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 
@@ -59,6 +58,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- LABDOD1-SIM (06:54, merged after re-review SHIP; smoke 2 passed 5 cached; labdod1 / expasync2b / 3 / 4 / rogue2 / expunlock1 / spread1 / perf1205d 9 passed fresh): sim bot policy, activity options measured + retuned, the bag (RV 3), EXA-40..47; the heart rule not adopted -> EXBAL2; expasync5 e2e still to run
 - FK2FIX (06:37, merged): fieldkinds2 green (GUESTDECK2 swapped 9-5's last Crab -> Crab Shells off 9-5, FK2FIX-1 DONE; TESTDEBT5's QUICK-2 wording -> log line re-pinned)
 - SPREAD1-RULES (06:15, merged): checks for PREMDENSITY-1 (broken on Maps 40-49: 1.8 premier skills a map) and SKSPREAD2-1 (6 breaks, queued SPREAD1-SKS); clump / gap test; SPREAD1-1 now Stomping Grounds 23, Test Lab 28
 - EXART1 (06:15, merged decisions; 17 boards on round-4 page 'Expedition items: art'): EXART1-1..4 YET; picked seals / emotes / pets fail qa.py stray pixels -> clean before import
