@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '8d2c1e5c560d', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = '75a1d2ab3d57', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18250,7 +18250,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"65-1", kind:"skirmish", name:"The Picket Line", icon:"🚩", leaders:["dhole-runner"], showcase:"dhole-runner", deck:{"armored-mastiff":4,"dhole-runner":4,"trebuchet-crew":1,"woodpecker-sapper":4,"beetle-battering-ram":2}      , requires:[]   },
       { key:"65-2", kind:"skirmish", name:"Mud Ford", icon:"🌾", leaders:["cape-buffalo-bulwark"], showcase:"golden-pheasant", deck:{"cape-buffalo-bulwark":2,"armored-mastiff":3,"dhole-runner":5,"golden-pheasant":3,"woodpecker-sapper":3}    , requires:["65-1"]   },
-      { key:"65-3", kind:"skirmish", name:"Burnt Farmstead", icon:"🏚️", leaders:["war-hound"], showcase:"rockslide-ram", deck:{"war-hound":3,"goose-sentry":4,"rockslide-ram":3,"dhole-runner":5,"squires-mount":1}    , requires:["65-2"]   },
+      { key:"65-3", kind:"skirmish", name:"Burnt Farmstead", icon:"🏚️", leaders:["war-hound"], showcase:"rockslide-ram", deck:{"war-hound":3,"rockslide-ram":3,"dhole-runner":2,"squires-mount":3,"beetle-battering-ram":2,"cape-buffalo-bulwark":3}      , requires:["65-2"]   },
       { key:"65-4", kind:"elite", name:"Signal Hill", icon:"⛰️", leaders:["golden-pheasant"], showcase:"trebuchet-crew", deck:{"golden-pheasant":3,"squires-mount":3,"trebuchet-crew":3,"dhole-runner":4,"woodpecker-sapper":4,"war-hound":1}  , requires:["65-3"]   },
       { key:"65-5", kind:"skirmish", name:"Supply Wagons", icon:"🛒", leaders:["squires-mount"], showcase:"squires-mount", deck:{"squires-mount":3,"goose-sentry":4,"beetle-battering-ram":2,"rockslide-ram":4,"trebuchet-crew":4}  , requires:["65-4"]   },
       { key:"65-6", kind:"elite", name:"The Front", icon:"🛡️", leaders:["beetle-battering-ram"], showcase:"beetle-battering-ram", deck:{"beetle-battering-ram":2,"cape-buffalo-bulwark":3,"trebuchet-crew":3,"rockslide-ram":3,"ur-elk":2,"armored-mastiff":3,"squires-mount":2}      , requires:["65-5"]   },
@@ -18281,7 +18281,7 @@ const CONQUEST_MAPS = [
       { key:"68-1", kind:"skirmish", name:"The Black Seep", icon:"⚫", leaders:["carrion-crow"], showcase:"bison-bulldozer", deck:{"bison-bulldozer":3,"barrow-leech-bat":4,"carrion-crow":4,"sabretooth-fossil":3}      , requires:[]   },
       { key:"68-2", kind:"skirmish", name:"Bubbling Pool", icon:"🫧", leaders:["grindstone-boar"], showcase:"grindstone-boar", deck:{"grindstone-boar":4,"raven-scout":3,"skull-vulture":4,"sabretooth-fossil":2,"carrion-crow":3}, requires:["68-1"]   },
       { key:"68-3", kind:"skirmish", name:"Mammoth Rib", icon:"🦴", leaders:["timber-wolf-pack"], showcase:"timber-wolf-pack", deck:{"timber-wolf-pack":4,"sabretooth-fossil":2,"corpse-flower-beetle":1,"basalt-boar":4,"dire-wolf-fossil":5}    , requires:["68-2"]   },
-      { key:"68-4", kind:"skirmish", name:"Scavenger Ring", icon:"🦅", leaders:["barrow-leech-bat"], showcase:"raven-scout", deck:{"raven-scout":3,"carrion-crow":5,"skull-vulture":4,"sandstorm-roc":1,"barrow-leech-bat":4}      , requires:["68-3"]   },
+      { key:"68-4", kind:"skirmish", name:"Scavenger Ring", icon:"🦅", leaders:["barrow-leech-bat"], showcase:"raven-scout", deck:{"raven-scout":3,"carrion-crow":5,"skull-vulture":4,"barrow-leech-bat":1,"basalt-boar":1,"dire-wolf-fossil":3}        , requires:["68-3"]   },
       { key:"68-5", kind:"elite", name:"Sticky Ground", icon:"🕸️", leaders:["bison-bulldozer"], showcase:"grindstone-boar", deck:{"grindstone-boar":4,"basalt-boar":4,"bison-bulldozer":4,"sandstorm-roc":3,"corpse-flower-beetle":3}, requires:["68-4"]   },
       { key:"68-6", kind:"elite", name:"Oil Slick", icon:"🛢️", leaders:["grindstone-boar"], showcase:"barrow-leech-bat", deck:{"grindstone-boar":4,"timber-wolf-pack":4,"dire-wolf-fossil":3,"barrow-leech-bat":4,"skull-vulture":1,"carrion-crow":2}        , requires:["68-5"]   },
       { key:"68-7", kind:"boss", name:"The Tar Monarch", icon:"👑", leaders:["flagellant-vulture"]  , showcase:"sandstorm-roc", deck:{"sandstorm-roc":4,"basalt-boar":3,"grindstone-boar":4,"raven-scout":3,"flagellant-vulture":4,"sabretooth-fossil":1,"skull-vulture":1}  , requires:["68-6"]   },
@@ -18367,7 +18367,7 @@ const CONQUEST_MAPS = [
       { key:"72-3", kind:"skirmish", name:"The Narrows", icon:"🌊", leaders:["greenland-shark"], showcase:"beluga", deck:{"greenland-shark":2,"ice-worm":4,"beluga":3,"ice-crawler":4,"mammoth-fossil":3}    , requires:["72-2"]   },
       { key:"72-4", kind:"skirmish", name:"Brittle Bay", icon:"❄️", leaders:["glacier-wolf-pack"], showcase:"glacier-wolf-pack", deck:{"glacier-wolf-pack":4,"ice-worm":4,"arctic-fox-raider":3,"glasswing-moth":4}, requires:["72-3"]   },
       { key:"72-5", kind:"skirmish", name:"Whale Song", icon:"🐋", leaders:["bowhead-whale"], showcase:"bowhead-whale", deck:{"bowhead-whale":1,"beluga":3,"snow-ermine":4,"ice-crawler":4,"old-sturgeon":4}  , requires:["72-4"]   },
-      { key:"72-6", kind:"elite", name:"Glacier Mouth", icon:"🏔️", leaders:["frostbitten-wolverine"], showcase:"frostbitten-wolverine", deck:{"frostbitten-wolverine":4,"glacier-wolf-pack":3,"walrus-icebreaker":1,"snow-ermine":1,"ice-worm":4,"gannet-nestweaver":1,"mammoth-fossil":4}        , requires:["72-5"]   },
+      { key:"72-6", kind:"elite", name:"Glacier Mouth", icon:"🏔️", leaders:["frostbitten-wolverine"], showcase:"frostbitten-wolverine", deck:{"frostbitten-wolverine":4,"glacier-wolf-pack":3,"snow-ermine":4,"ice-worm":4,"gannet-nestweaver":1,"mammoth-fossil":2}          , requires:["72-5"]   },
       { key:"72-7", kind:"miniboss", name:"The Fjord Lord", icon:"👑", leaders:["bowhead-whale"], showcase:"bowhead-whale", deck:{"bowhead-whale":2,"mammoth-fossil":5,"frostbitten-wolverine":4,"ringed-seal":1,"gannet-nestweaver":1,"glasswing-moth":5,"ice-crawler":2}      , requires:["72-6"]   },
     ]},
   { id:"m21", unlockAfter:"mfj", name:"The Frozen Crown"  , icon:"🏔️", blurb:"Above the clouds, the storm has passed. The air is thin and still, and everything that lives this high has had all night to rest.", sequential:true,
@@ -18391,7 +18391,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"m11", unlockAfter:"m3", name:"The Sundered Peak", icon:"🌋", blurb:"The mountain’s broken crown — apex predators, and no scouts left to send ahead of you.", sequential:true,
     nodes: [
-      { key:"20-1", kind:"skirmish", name:"Silverback Watch", icon:"🦍", leaders:["silverback-brawler"], shieldOverride:40, deck:{"barrow-leech-bat":1,"cataphract-destrier":1,"deep-cave-troll":5,"fire-chaser-beetle":4,"rockslide-ram":4,"snow-owl-sentinel":1}                                  , flavor:"The watch has not missed an approach in living memory.", requires:[], showcase:"fire-chaser-beetle" },
+      { key:"20-1", kind:"skirmish", name:"Silverback Watch", icon:"🦍", leaders:["silverback-brawler"], shieldOverride:40, deck:{"deep-cave-troll":5,"fire-chaser-beetle":4,"mountain-hare":4,"salamander-pyromancer":1,"berserker-boar":1,"scree-goat":1}                                    , flavor:"The watch has not missed an approach in living memory.", requires:[], showcase:"fire-chaser-beetle" },
       { key:"20-2", kind:"skirmish", name:"Grizzly Frontier", icon:"🐻", showcase:"deep-cave-troll"  , leaders:["grizzly-vanguard"], shieldOverride:40, deck:{"deep-cave-troll":4,"basalt-boar":5,"dhole-matriarch":1,"alpha-howler":2,"obsidian-scorpion":1,"bogfire-newt":4}                                  , flavor:"Even the cubs here have already learned to hold ground.", requires:["20-1"] },
       { key:"20-3", kind:"skirmish", name:"Panther Ledge", icon:"🐆", shieldOverride:27, showcase:"ash-moth"  , leaders:["caldera-snow-leopard"], deck:{"fire-chaser-beetle":3,"obsidian-scorpion":3,"mountain-hare":3,"bogfire-newt":4,"salamander-pyromancer":1}                                    , flavor:"Three cats, one ledge, and no agreement about who owns it.", requires:["20-1"] },
       { key:"20-4", kind:"skirmish", name:"Shrine Steps", icon:"🛕", shieldOverride:40, leaders:["pall-wraith"], deck:{"rockslide-ram":4,"arctic-tern":4,"basalt-boar":5,"glacial-ape-king":1,"stalactite-golem":5,"salamander-pyromancer":1}                                                , rules:{}  , hqHp:92, flavor:"Every step is a prayer. Every prayer is answered with a shove.", requires:["20-2","20-3"]  , showcase:"arctic-tern" },
