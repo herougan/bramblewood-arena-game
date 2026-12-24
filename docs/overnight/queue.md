@@ -11,6 +11,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CRIT1-5 (lane E): the Expedition match result uses RPG text (deck advice, 'Rework my deck' leaves the run); never says a heart was lost or wins of 10
 - [ ] CRIT1-6 (lane A): map stop names cut off at 390 ('The Thistle Ba…')
 - [ ] CRIT1-7 (lane C, texts): the main mode has five names (Exploration, Map, Road, Conquest, skirmish); home tip 'S is the rarest' is wrong (SS / SSS)
+- [ ] CRIT1-7B (lane A): arena_app.js / template literals still saying Conquest / skirmish (arena_app.js 5215, 8997, 9165, 15250, 17506, 20120, 21210, 25955, 54187, 71772; arena_template.html 17436, 17439, 17461)
 - [ ] CRIT1-8 (lane A): phone fight: foe's Health / Lumber chip unlabeled beside yours under 'You'
 - [ ] CRIT1-9 (lane C-D): Trail Tree has no December (months start 2027-01): ten plain +XP rows
 - [ ] CRIT1-10 (lane E): Expedition Level reuses the main game's bare 'Level N' text: two 'Level N /200 XP' bars with different numbers
@@ -48,7 +49,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
-- [~] CRITC1 FIXING 06:54 (review: codex-book + z tests expect old wording; Dec set reuse; de wording; rules-wording lines)
 - [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 
@@ -58,6 +58,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- CRITC1 (07:05, merged after re-review SHIP; smoke 2 passed 5 cached; glossary1 / codex-book / z / expunlock1 / game-texts / perf1205d 3 passed 3 cached): 'road' in 38 texts x 12 packs; December tree reuses 2027-12's set; CRITC1-2 (rank tip) YET; arena_app.js literals -> lane A follow-up CRIT1-7B
 - LABDOD1-SIM (06:54, merged after re-review SHIP; smoke 2 passed 5 cached; labdod1 / expasync2b / 3 / 4 / rogue2 / expunlock1 / spread1 / perf1205d 9 passed fresh): sim bot policy, activity options measured + retuned, the bag (RV 3), EXA-40..47; the heart rule not adopted -> EXBAL2; expasync5 e2e still to run
 - FK2FIX (06:37, merged): fieldkinds2 green (GUESTDECK2 swapped 9-5's last Crab -> Crab Shells off 9-5, FK2FIX-1 DONE; TESTDEBT5's QUICK-2 wording -> log line re-pinned)
 - SPREAD1-RULES (06:15, merged): checks for PREMDENSITY-1 (broken on Maps 40-49: 1.8 premier skills a map) and SKSPREAD2-1 (6 breaks, queued SPREAD1-SKS); clump / gap test; SPREAD1-1 now Stomping Grounds 23, Test Lab 28

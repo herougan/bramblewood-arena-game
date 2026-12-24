@@ -41,3 +41,4 @@
 - 06:54 LABDOD1-SIM merged (9 passed fresh). gd4kit review FIX FIRST (2 test pins + 2 texts) and CRITC1 review FIX FIRST (2 tests + wording) sent back.
 - 06:54 EXRULES1 launched in lane R (Campfire choices, the three open Expedition rules from measures, Devour at Level 10, Trail Tree tip).
 - 06:58 server restart: resumed CARDNAME1-FIX, gd4kit (fixes committed, not pushed), EXRULES1, CRITC1 re-review; critic 2 auto-resumed. CRITC1-2 (rank tip, rules wording) YET for the owner.
+- 07:05 CRITC1 merged (re-review SHIP; tests 3 passed 3 cached, smoke ok).
