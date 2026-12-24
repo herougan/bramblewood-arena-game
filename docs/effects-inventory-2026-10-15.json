@@ -21973,10 +21973,48 @@
   "area": "rewards-results",
   "name": "Dungeon chest kinds and their slot grids",
   "trigger": "a daily dungeon floor won (before the results), a chest:true node won, the group dungeon's run (before its rewards window)",
-  "current": "FX.V.chestSlots (chestOpen in slot mode): the kind's chest (wood 1x3, iron 2x3, gilded 3x4, bramble 4x4; own palette and size, 1-3 wobbles; bramble has thorns and berries) drops, bursts, its name lands, its grid of sockets springs up with the light, the loot flies out face-down into the first sockets, then CHEST2's roll and flip by rarity (a slot once it is in; a rare tier's repeat x .6 quicker); empty sockets stay dim. Kind: the smallest grid that holds the loot, one size up for a boss / a run cleared / a Legendary-tier item. Low: 1-2 wobbles, 6 sparks; reduced motion: opened, faces fade; None: no chest",
+  "current": "FX.V.chestSlots (chestOpen in slot mode): the kind's chest (wood 1x3, iron 2x3, gilded 3x4, bramble 4x4; own palette and size, 1-3 wobbles) drops, bursts and opens up into its own NxM inside; the slot show is CHEST4's (chest-show).",
   "priority": 2,
   "themeNotes": "CHEST3 (FX.V section 10); owner 2026-12-19 03:06.",
-  "inGameHook": "chest1Play (items.slots): resolveRoundCore (chest1ForMatch), gdRewardsShow (arena_app.js CHEST1 block)"
+  "inGameHook": "chest1Play (items.slots): resolveRoundCore (chest1ForMatch), gdRewardsShow (arena_app.js CHEST1 block)",
+  "updated": "2026-12-24"
+ },
+ {
+  "quality": "good — CHEST4",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js",
+   "arena_template.html"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "chest4.js",
+  "added": "2026-12-24",
+  "id": "chest-show",
+  "area": "rewards-results",
+  "name": "Chest slot show: rarity climb, live sort, reveal by pitch, big win",
+  "trigger": "every dungeon chest (chest1Play in slot mode)",
+  "current": "the open chest round its NxM grid (no count, empty cells bare); the slots won pop in one by one; all climb Common to their rarity together, slowing near their own (below Epic 0.5-1 s, Epic-Unique ~2 s, Legendary+ ~4 s), teases; Epic+ start mixed and slide into order; items show lowest first at chestPitch(rank, streak); a Legendary+ last: dim, tremble, hit-stop, impact frame, flash, shockwave, rays"
+ },
+ {
+  "quality": "good — LOOT1",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "arena_app.js",
+   "arena_template.html"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "chest4.js",
+  "added": "2026-12-24",
+  "id": "loot-magnet",
+  "area": "rewards-results",
+  "name": "Loot magnet (claims and a fight's kill drops)",
+  "trigger": "rewardRush: notices, weekly quests, errands, achievements, the Trail; loot1Gather at a map fight's end",
+  "current": "the loot litters round the claim (or lies where the units fell), the tally pulses, each icon is pulled in along a curve, farthest first, faster and faster, each ticking its number; a kill drop (loot1Spawn) pops out where its unit fell and lies still until then"
  },
  {
   "quality": "good — PERSONAL3",

@@ -353,3 +353,9 @@ cd1MudSplat
 cd1TrapSnap
 # 2026-12-14 (package TILES1-FIELDS20): the tile fields' ring (manifest/tf20.js)
 tf20Ring
+# 2026-12-24 (package LOOT1): the loot magnet (rewardRush and its tally); manifest/chest4.js gives it a stand-in wallet (CURRENCY_META, myCurrencies, _rrTally, _rrFade)
+rewardRushTally
+rewardRushRow
+fmtRushNum
+rewardRushStars
+rewardRush

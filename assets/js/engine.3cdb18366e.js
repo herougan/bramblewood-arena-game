@@ -26280,7 +26280,7 @@ const c4Rng = seed=>{ if(typeof seed !== 'number' || !isFinite(seed)) return Mat
 M.chestPitch = (rank, streak)=> Math.pow(2, (Math.max(0, rank | 0) + .25*Math.min(12, Math.max(0, streak | 0)))/12);
 M.chestClimb = function(rank, rnd, red){
   const k = Math.max(0, Math.min(13, rank | 0)); rnd = rnd || Math.random;
-  if(red){ const len = 200 + 40*k; return {pings: Array.from({length: k}, (_, j)=> Math.round(len*(j + 1)/k)), len, tease: 'none', hold: 0}; }
+  if(red){ const len = 150 + 30*k; return {pings: Array.from({length: k}, (_, j)=> Math.round(len*(j + 1)/k)), len, tease: 'none', hold: 0}; }
   const D = k < C4_EPIC ? 500 + 125*k : k < C4_LEG ? 1850 + 150*(k - C4_EPIC) : Math.min(4300, 3800 + 125*(k - C4_LEG)), hi = k >= C4_EPIC, p = rnd();
   const tease = k < 2 ? 'none' : hi ? (p < .3 ? 'burst' : p < .55 ? 'last' : p < .75 ? 'second' : 'none') : (p < .12 ? 'last' : p < .22 ? 'second' : 'none');
   const hold = tease === 'none' ? 0 : hi ? Math.round(D*(tease === 'burst' ? .32 : tease === 'last' ? .28 : .22)) : 300, len = hi ? D : D + hold;
@@ -26295,13 +26295,13 @@ function c4Plan(ranks, o){
   const n = ranks.length, red = o.red, rnd = o.rnd, hiN = ranks.filter(r=> r >= C4_EPIC).length, start = ranks.map((r, i)=> i);
   if(!red && hiN > 1){ const p = start.slice(0, hiN); for(let i = hiN - 1; i > 0; i--){ const j = Math.floor(rnd()*(i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; } p.forEach((c, i)=> start[i] = c); }
   const byCell = []; start.forEach((c, i)=> byCell[c] = i);
-  let gaps = byCell.map((_, c)=> red ? 40 : Math.min(140, 70 + 10*c)); const gs = gaps.slice(1).reduce((a, b)=> a + b, 0); if(!red && gs > 1000) gaps = gaps.map(g=> g*1000/gs);
+  let gaps = byCell.map((_, c)=> red ? 30 : Math.min(140, 70 + 10*c)); const gs = gaps.slice(1).reduce((a, b)=> a + b, 0); if(!red && gs > 1000) gaps = gaps.map(g=> g*1000/gs);
   const app = []; let t = red ? 150 : o.burst + (o.lo ? 260 : 300); byCell.forEach((i, c)=>{ if(c) t += gaps[c]; app[i] = Math.round(t); });
-  const P0 = t + (red ? 60 : 280), climbs = ranks.map(r=> M.chestClimb(r, rnd, red)), s = start.map(c=> Math.round(P0 + (red ? 0 : 30*c))), land = climbs.map((c, i)=> s[i] + c.len);
+  const P0 = t + (red ? 40 : 280), climbs = ranks.map(r=> M.chestClimb(r, rnd, red)), s = start.map(c=> Math.round(P0 + (red ? 0 : 30*c))), land = climbs.map((c, i)=> s[i] + c.len);
   const moved = start.some((c, i)=> c !== i), allLand = Math.max(...land), sortAt = allLand + (moved ? 250 : 0), sortMs = moved ? 380 : 0;
-  const great = !red && ranks[0] >= C4_LEG, rev = [], streak = [], pitch = []; let r0 = sortAt + sortMs + (moved ? 150 : red ? 80 : 260), run = 0, hit = 0;
+  const great = !red && ranks[0] >= C4_LEG, rev = [], streak = [], pitch = []; let r0 = sortAt + sortMs + (moved ? 150 : red ? 60 : 260), run = 0, hit = 0;
   for(let i = n - 1; i >= 0; i--){ const r = ranks[i]; if(!i && great){ hit = Math.round(r0 + 380); r0 = hit + C4_STOP; }
-    rev[i] = Math.round(r0); streak[i] = run; pitch[i] = M.chestPitch(r, run); run = r >= C4_FX ? run + 1 : 0; r0 += red ? 40 : r >= C4_EPIC ? 150 : r >= C4_FX ? 110 : 60; }
+    rev[i] = Math.round(r0); streak[i] = run; pitch[i] = M.chestPitch(r, run); run = r >= C4_FX ? run + 1 : 0; r0 += red ? 30 : r >= C4_EPIC ? 150 : r >= C4_FX ? 110 : 60; }
   return {start, app, climbs, s, land, moved, sortAt, sortMs, rev, streak, pitch, great, hit, settle: Math.round(rev[0] + (red ? 200 : great ? 720 : ranks[0] >= C4_FX ? 380 : 240))};
 }
 const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, short = H < 560, tsMax = W >= 600 ? 76 : 60;
@@ -26451,7 +26451,7 @@ M.chestOpen = function(items, o){
       const ox = cellR[C4.start[i]].left - cellR[i].left, oy = cellR[C4.start[i]].top - cellR[i].top, off = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
       const tr = [[a, `${ox.toFixed(1)}px ${(oy - ts*.3).toFixed(1)}px`, 'cubic-bezier(.3,1.4,.5,1)'], [a + 200, off]];
       if(C4.start[i] !== i) tr.push([C4.sortAt, off, 'cubic-bezier(.5,0,.3,1)'], [C4.sortAt + C4.sortMs, '0px 0px']);
-      if(top0){ for(let k = 0; k < 8; k++) tr.push([C4.hit - 360 + k*45, `${k % 2 ? 2 : -2}px ${k % 3 - 1}px`]); tr.push([C4.hit, '0px 0px']); }
+      if(top0){ tr.push([C4.hit - 380, '0px 0px']); for(let k = 0; k < 8; k++) tr.push([C4.hit - 360 + k*45, `${k % 2 ? 2 : -2}px ${k % 3 - 1}px`]); tr.push([C4.hit, '0px 0px']); }
       T(t, 'translate', tr);
       if(r >= C4_FX){ const ring = q('.c4-ring'); T(ring, 'opacity', [[ld, 0, 'step-end'], [ld + 1, .9], [ld + 380, 0], [rv, 0, 'step-end'], [rv + 1, .9], [rv + 440, 0]]);
         T(ring, 'scale', [[ld, '.85'], [ld + 380, '1.8', 'step-end'], [rv, '.85'], [rv + 440, r >= C4_EPIC ? '2.4' : '1.9']]); }
@@ -26474,7 +26474,7 @@ M.chestOpen = function(items, o){
   T(hint, 'opacity', [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
   T(go, 'opacity', [[settle, 0], [settle + 220, 1]]); if(!red) T(go, 'translate', [[settle, '0px 8px', 'ease-out'], [settle + 220, '0px 0px']]);
   const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
-  const S = (ms, name, ...a)=> timer(ms, ()=> snd(name, ...a));
+  const S = (ms, name, ...a)=> timer(ms, ()=>{ const K = soundKit(); if(K && typeof K[name] === 'function') K[name](...a); });
   const kit = (ms, name, ...a)=> timer(ms, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K[name] === 'function') K[name](...a); }catch(e){} });
   if(red) S(80, 'chestBurst', heat);
   else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(heat >= 2 && !lo) kit(wob0, 'rareRise', heat >= 3);
@@ -26483,7 +26483,7 @@ M.chestOpen = function(items, o){
     let lastPing = -1e9, rise6 = Infinity; const leg = ranks[0] >= C4_LEG;
     tokEls.forEach((t, i)=>{ const c = C4.climbs[i], s = C4.s[i], r = ranks[i];
       if(!red){ S(C4.app[i] + 20, 'lootPop', Math.min(7, C4.start[i]));
-        c.pings.forEach((pt, j)=> timer(s + pt, ()=>{ const now = performance.now(); if(now - lastPing < 38 && j < r - 1) return; lastPing = now; snd('chestPing', j + 1); }));
+        c.pings.forEach((pt, j)=> timer(s + pt, ()=>{ const now = performance.now(), K = soundKit(); if(now - lastPing < 38 && j < r - 1) return; lastPing = now; if(K && K.chestPing) K.chestPing(j + 1); }));
         if(c.hold >= 400){ const after = c.tease === 'second' ? c.pings[0] : c.tease === 'last' ? c.pings[r - 2] : c.pings[r - Math.min(4, r - 1) - 1]; kit(s + after + 150, 'heartbeat', false); if(c.hold > 1000) kit(s + after + 650, 'heartbeat', true); }
         if(r >= 6) rise6 = Math.min(rise6, s + c.pings[5]); }
       if(r >= C4_FX) kit(C4.land[i], 'packReveal', r >= C4_LEG ? 11 : r >= C4_EPIC ? 7 : 4);
