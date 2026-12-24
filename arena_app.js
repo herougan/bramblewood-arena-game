@@ -3291,27 +3291,40 @@ const KEYWORD_RESOURCES = [
   {name:'Lumber', re:'lumber', c:'#a0662f'}, {name:'Stone', re:'stone', c:'#7d8590', cs:true}, {name:'Metal', re:'metal', c:'#6f8fae', cs:true},
   {name:'Grace', re:'grace', c:'#c39a1e', cs:true}, {name:'Prayer', re:'prayer', c:'#b8892a', cs:true}, {name:'Darkness', re:'darkness|dark points?', c:'#8b3fbf'},
   {name:'Echoes', re:'echo(?:es)?', c:'#6b7fd1', cs:true}, {name:'Elemental Energy', re:'elemental energy', c:'#0e9fb8'}, {name:'Uranium', re:'uranium', c:'#5fa83a'},
-  {name:'Fire', re:'fire(?= damage)', c:'#e2562b'}, {name:'Cold', re:'cold(?= damage)', c:'#3d9fd8'}, {name:'Acid', re:'acid(?= damage)', c:'#8fb82e'},
+  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', c:'#ffc414', el:'shock'}, // 2026-12-24 (CODEX3): the element words, in the element tokens
   // 2026-10-16 skill audit: the other damage types the skill lines name. Named "… damage" so the Magic and Psychic skill names
   // stay keywords of their own.
-  {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage)', c:'#2b8fcf'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
+  {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage| \\()', c:'#2b8fcf', el:'water'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
 ];
+// 2026-12-24 (CODEX3, owner 12-24 11:51 #3 "color the text for elemental bolt, blast, arrow, darts, beams"): the element of each such skill
+// (the engine's BOLT_ELEMENTS, Blast kinds, arrow and dart kinds; tests/codex3-2026-12-24.js checks them against it). Colours: --el-* tokens.
+const SKILL_ELEMENT = {fireBolt:'fire', acidBolt:'acid', poisonBolt:'poison', iceBolt:'ice', shockBolt:'shock', waterBolt:'water', spitfire:'fire',
+  blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock', fireArrow:'fire', iceArrow:'ice', poisonArrow:'poison',
+  iceDart:'ice', poisonDart:'poison', fireDart:'fire'};
+const DMG_ELEMENT = {heat:'fire', cold:'ice', shock:'shock', water:'water', poison:'poison', acid:'acid', magic:'magic'}; // a beam's element is its damage type
+const elMark = (el, html)=> el ? `<b class="kw el el-${el}">${html}</b>` : html;
+const skillNameHTML = (key, name)=> elMark(SKILL_ELEMENT[key], escapeHtml(name));
 let _kwReg = null;
+const kwLang = ()=>{ try{ return window.BramblewoodI18n.current(); }catch(e){ return 'en'; } };
 function keywordRegistry(){
-  if(_kwReg) return _kwReg;
+  if(_kwReg && _kwReg.lang === kwLang()) return _kwReg;
   const list = [];
   STATUS_KEYWORDS.forEach(kw=> list.push({key:'st:' + kw.k, src: kw.re.source.replace(/^\\b\(|\)\\b$/g, ''), c: kw.c, cs: kw.cs, gloss: {name: kw.name, c: kw.c, text: kw.text}})); // + cs (2026-10-16 skill audit)
-  KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs}));
+  KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs, el: r.el}));
+  // CODEX3: the elemental skill names, as written here and as this language writes them. A one-word name (Cinder, Ice, Spark) only before its number.
+  Object.keys(SKILL_ELEMENT).forEach(k=>{ const p = (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : []).find(x=> x.key === k); if(!p || !p.label) return;
+    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !nb && !/\s/.test(l);
+      list.push({key:'el:' + k, el: SKILL_ELEMENT[k], cs: true, nb, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s') + (one ? '(?=\\s+(?:\\d|N\\b|—))' : '(?:s)?')}); }); });
   KEYWORD_TERMS.forEach(t=> list.push({key:'term:' + t.name, src: t.re, cs: t.cs, gloss: t.text ? {name: t.name, text: t.text} : null}));
   const taken = new Set(list.map(x=> x.key.split(':')[1].toLowerCase()).concat(STATUS_KEYWORDS.map(k=> k.name.toLowerCase())));
   // 2026-10-16 skill audit: SKILL_DEFS (PASSIVE_DEFS plus Explode, Chained, Render, Revive, Progeny, Make Tipsy …), so every "+ Add Skill" name is a keyword.
-  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase())) return; /* reserved: Worthy's empty slot (2026-10-16) */ taken.add(l.toLowerCase());
+  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase()) || (SKILL_ELEMENT[p.key] && /\s/.test(l))) return; /* CODEX3: marked above, in its element */ /* reserved: Worthy's empty slot (2026-10-16) */ taken.add(l.toLowerCase());
     // 2026-10-16 skill audit: a plural still matches ("Changelings", "Swimmers"), and so does a name with & or ' after the text is
     // escaped for HTML ("Slash &amp; Burn", "Nature&#39;s Force").
     list.push({key:'skill:' + p.key, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s').replace(/&/g, '(?:&|&amp;)').replace(/'/g, "(?:'|&#39;|&#x27;|’)") + '(?:s)?', cs: true}); });
   list.sort((x, y)=> y.src.length - x.src.length);
-  const re = new RegExp(list.map((x, i)=> `(?<k${i}>\\b(?:${x.src})\\b)`).join('|'), 'gi');
-  return (_kwReg = {list, re});
+  const re = new RegExp(list.map((x, i)=> `(?<k${i}>${x.nb ? x.src : `\\b(?:${x.src})\\b`})`).join('|'), 'gi'); // nb: \b never matches beside CJK or Cyrillic
+  return (_kwReg = {list, re, lang: kwLang()});
 }
 function keywordizeHTML(html, seen){
   if(html == null) return '';
@@ -3328,6 +3341,7 @@ function keywordizeHTML(html, seen){
       if(!kw) return m;
       if(kw.cs && m[0] !== m[0].toUpperCase()) return m; // "Ready", "Wait", skill names: only when written as the game word
       if(seen && kw.gloss) seen.set(kw.key, kw.gloss);
+      if(kw.el) return elMark(kw.el, m);
       const dk = kwGlossOf(kw.key) ? ` data-kw="${kw.key}"` : ''; // 2026-11-28 (UIPOLISH1 #2): a word with a meaning opens the one glossary window
       return kw.c ? `<b class="kw"${dk} style="--kw:${kw.c}">${m}</b>` : `<b class="kw kw-term"${dk}>${m}</b>`;
     });
@@ -4238,6 +4252,7 @@ function describeEffects(def, liveCard, opt){
     const commaIdx = preview.indexOf(', ');
     let detail = commaIdx>=0 ? preview.slice(commaIdx+2) : preview;
     detail = detail.charAt(0).toUpperCase() + detail.slice(1);
+    if(t.do === 'positionBeam') detail = elMark(DMG_ELEMENT[t.dmgType], detail); // 2026-12-24 (CODEX3): an elemental beam in its colour
     // Live-value substitution (2026-09-30): triggerPreviewText always prints the generic "its own
     // Attack"/"its own Health" phrase (it has no concept of a live match -- it's also the editor's
     // own authoring-time preview). Once an actual live board instance is available, swap that
@@ -8894,6 +8909,7 @@ function pixelReveal(ms){
 }
 function renderCodex(){
   syncTextFilterPage(); // 2026-10-18: a new Codex sub-tab starts with empty search boxes
+  if(codexSubTab !== 'skills') cxSideClose(true); // 2026-12-24 (CODEX3)
   try{ if(phylaUnlocked() && !adminModeEnabled) setTimeout(()=>{ try{ playDialogue('unlock_phyla', {once:true}); }catch(e){} }, 600); }catch(e){}
   try{ if(!loadDialogueFlags()[RARITY_LESSON_FLAG]) setTimeout(()=>{ try{ maybeRarityLesson(); }catch(e){} }, 900); }catch(e){} // 2026-10-14 rarity lesson
   // 2026-09-25 (task #352): Recently Deleted and the transaction Log are admin/debug-only views --
@@ -9770,7 +9786,7 @@ function skillPickIcon(k){ if(k === UI18_MYSTERY) return '?'; if(String(k).start
 function skillPickerChipsHTML(list, on){
   return `<div class="cx-skill-groups"><b>${escapeHtml(TX('ui.tx-skill-groups'))}</b><small>${escapeHtml(TX('ui.tx-skill-groups-hint'))}</small></div>`
     + `<div class="cx-skill-chips is-groups">${(ui18MysteryCount() || on.has(UI18_MYSTERY)) ? `<button type="button" class="chip cx-sk-chip is-group is-mystery" data-cxskill="${UI18_MYSTERY}" aria-pressed="${on.has(UI18_MYSTERY)}" title="${escapeAttr(TX('ui.codex-skill-mystery-tip'))}">? ${escapeHtml(TX('ui.codex-skill-mystery'))}</button>` : ''}${SKILL_AGGREGATES.map(a=> `<button type="button" class="chip cx-sk-chip is-group" data-cxskill="agg:${a.id}" aria-pressed="${on.has('agg:' + a.id)}">${a.icon} ${escapeHtml(a.label())}</button>`).join('')}</div>`
-    + (list.length ? `<div class="cx-skill-chips">${list.map(s=> `<button type="button" class="chip cx-sk-chip" data-cxskill="${escapeAttr(s.key)}" aria-pressed="${on.has(s.key)}">${s.icon} ${escapeHtml(s.name)}</button>`).join('')}</div>` : `<p class="cx-skill-none">${escapeHtml(TX('ui.codex-skill-none'))}</p>`);
+    + (list.length ? `<div class="cx-skill-chips">${list.map(s=> `<button type="button" class="chip cx-sk-chip" data-cxskill="${escapeAttr(s.key)}" aria-pressed="${on.has(s.key)}">${s.icon} ${s.key === 'fireBolt' /* the Bolt family chip has no one element */ ? escapeHtml(s.name) : skillNameHTML(s.key, s.name)}</button>`).join('')}</div>` : `<p class="cx-skill-none">${escapeHtml(TX('ui.codex-skill-none'))}</p>`);
 }
 // ---- sorts ----
 const CF_SORTS = [['cost', ()=> TX('ui.tx-sort-cost')], ['wait', ()=> TX('ui.tx-sort-wait')], ['attack', ()=> TX('ui.tx-sort-attack')], ['health', ()=> TX('ui.tx-sort-health')], ['rarity', ()=> TX('ui.tx-sort-rarity')],
@@ -11659,7 +11675,7 @@ function bookFirstMapHTML(e){
 function bookEntryHTML(e, letter){
   // 2026-12-23 (package CODEX2): one row (icon, name, kind, one line); the rest is in openSkillDetails
   const open = e.hint ? '' : ' role="button" tabindex="0" data-bkopen="' + escapeAttr(e.key || '') + '"', kind = bookKindOf(e);
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e) /* 2026-10-18 (owner 23:05); 2026-12-09 TESTFIX44: right after the name */}${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${skillNameHTML(e.key, e.name)}${legendaryTagHTML(e) /* 2026-10-18 (owner 23:05); 2026-12-09 TESTFIX44: right after the name */}${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
 // 2026-12-23 (package CODEX2): a skill's kind is the card filter's skill group its name says, else the first that holds it (Armor's text says "arrow")
 function bookKindOf(e){
@@ -11708,35 +11724,87 @@ function skillDetails(key){
 const SKILL_DETAIL_CARDS = 12;
 function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
-  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${escapeHtml(x.name)}</button>`).join('');
+  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
+  // 2026-12-24 (CODEX3, owner 12-24 11:51 #6): SKTEXT1's long text, weaknesses and combos where a key exists; else today's text
+  const skTx = pre=>{ const k = pre + e.key; return (typeof BW_TEXT !== 'undefined' && BW_TEXT[k]) ? keywordizeHTML(escapeHtml(TX(k, {n: S.values[0] || 'N'}))) : ''; };
+  const long = skTx('ui.skl-'), weak = skTx('ui.skw-'), combo = skTx('ui.skc-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
   const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
   const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
   const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);
   const q = S.hidden ? `<span class="sd-q" title="${escapeAttr(TX('ui.codex2-unmet'))}" aria-label="${escapeAttr(TX('ui.codex2-unmet'))}">? ×${S.hidden}</span>` : '';
   return `<div class="sd" data-sdkey="${escapeAttr(e.key)}">
     <div class="sd-head"><span class="bk-ico" data-sk="${escapeAttr(e.key)}" aria-hidden="true">${e.icon}</span>${facts.length ? `<p class="sd-facts">${facts.map(f=> `<span>${escapeHtml(f)}</span>`).join('')}</p>` : ''}${legendaryTagHTML(e)}</div>
-    <p class="sd-text">${e.html}</p>
+    <p class="sd-text">${long || e.html}</p>
     ${kind && kind.id === 'damage' ? `<details class="sd-key"><summary>${escapeHtml(TX('ui.codex-dmg-key-title'))}</summary><p>${escapeHtml(TX('ui.codex-dmg-key'))}</p></details>` : ''}
-    ${sec(TX('ui.codex2-answers'), S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-answers') : TX('ui.codex3-weak'), line(weak) + (S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : ''))}
     ${sec(TX('ui.codex2-beats'), S.beats.length ? `<div class="sd-chips">${chips(S.beats)}</div>` : '')}
-    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), line(combo) + (S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : ''))}
     ${sec(TX('ui.ui54-cards'), tiles(S.cards))}
     ${sec(TX('ui.codex2-givers'), tiles(S.givers))}
     ${S.cards.length ? `<button type="button" class="btn small sd-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : ''}
   </div>`;
 }
+// 2026-12-24 (CODEX3, owner 12-24 11:51 #6 "The skills description have its own area, revealing itself and pushing the codex slightly
+// (transition) to the left"): from 900 px an <aside> beside the page (no scrim, the Codex stays usable); under that the full-height sheet.
+let cxSide = null; // {el, key}
+const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;
+const cxSideStill = ()=> reducedMotion() || window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function skillDetailsWire(root){
+  root.addEventListener('click', ev=>{
+    const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
+    if(ev.target.closest('[data-cxclose]')) cxSideClose();
+    else if(chip) openSkillDetails(chip.dataset.bkopen);
+    else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard, {generic:true}); }
+    else if(show){ bwSheetClose(); cxSideClose(true); codexShowCardsWithSkill(show.dataset.bkskill); }
+  });
+}
 function openSkillDetails(key){
   const S = skillDetails(key); if(!S) return;
-  bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
-    ov.classList.add('sd-ov');
-    ov.addEventListener('click', ev=>{
-      const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
-      if(chip) openSkillDetails(chip.dataset.bkopen);
-      else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard, {generic:true}); }
-      else if(show){ bwSheetClose(); codexShowCardsWithSkill(show.dataset.bkskill); }
-    });
-    try{ wireCardTileFlourish(ov); }catch(_){}
-  }});
+  if(!cxSideWide()){
+    bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
+      ov.classList.add('sd-ov'); ov.querySelector('.bws-head h2').innerHTML = skillNameHTML(S.e.key, S.e.name);
+      skillDetailsWire(ov);
+      try{ wireCardTileFlourish(ov); }catch(_){}
+    }});
+    return;
+  }
+  bwSheetClose();
+  const fresh = !cxSide;
+  if(fresh){
+    document.querySelectorAll('.cx-side').forEach(x=> x.remove()); // one still sliding out
+    const el = document.createElement('aside'); el.className = 'cx-side sd-ov'; document.body.appendChild(el);
+    skillDetailsWire(el); cxSide = {el};
+  }
+  cxSide.key = S.e.key;
+  const el = cxSide.el; el.setAttribute('aria-label', S.e.name);
+  el.innerHTML = `<header class="bws-head"><h2>${skillNameHTML(S.e.key, S.e.name)}</h2><button type="button" class="modal-close-btn" data-cxclose aria-label="${escapeAttr(_t('Close'))}">✕</button></header><div class="cx-side-body">${skillDetailsHTML(S)}</div>`;
+  try{ wireCardTileFlourish(el); }catch(_){}
+  if(fresh){ void el.offsetWidth; document.documentElement.classList.add('cx-side-open'); cxSideRelayout(); }
+  el.querySelector('[data-cxclose]').focus({preventScroll: true});
+  cxSideMark();
+}
+function cxSideMark(){ document.querySelectorAll('#bkBook [data-bkopen]').forEach(b=>{ const on = !!cxSide && b.dataset.bkopen === cxSide.key; b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); }); }
+// the book has a new width: pack its pages again and stay on the skill's page
+function cxSideRelayout(key){
+  const want = key || (cxSide && cxSide.key);
+  setTimeout(()=>{ const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+    bookBuild(true);
+    const i = B.pages.findIndex(pg=> (pg.items || []).some(n=> B.items[n].e && B.items[n].e.key === want));
+    if(i >= 0){ skillBookPage = i; bookDraw(); }
+    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); } // focus goes back to its row
+  }, cxSideStill() ? 0 : 360); // after the .25s push has settled
+}
+function cxSideClose(now){
+  if(!cxSide) return; const {el, key} = cxSide; cxSide = null;
+  document.documentElement.classList.remove('cx-side-open');
+  el.classList.remove('sd-ov'); el.inert = true;
+  if(now === true || cxSideStill()) el.remove(); else setTimeout(()=> el.remove(), 270);
+  cxSideMark();
+  if(now !== true) cxSideRelayout(key);
+}
+if(typeof document !== 'undefined'){
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
+  window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 }
 const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
@@ -11824,9 +11892,10 @@ function bookDraw(){
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
   book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
-  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt > 400) openSkillDetails(b.dataset.bkopen); };
+  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); }; // CODEX3: a second tap closes
     b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
   codexTurnFn = bookTurn;
+  cxSideMark();
 }
 function bookTurn(dir){
   const S = codexBookState, book = document.getElementById('bkBook'); if(!S || !book || !S.pages) return;
@@ -56020,6 +56089,16 @@ function logChipify(row, text, ev){
     if(at < text.length) row.appendChild(document.createTextNode(text.slice(at)));
   }catch(e){ row.textContent = text; }
 }
+// 2026-12-24 (CODEX3): the log's plain text: elemental skill names, and (English; other languages translate the whole line after) its phrases.
+const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
+function elTintLog(row){
+  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:')), en = kwLang() === 'en';
+  const re = new RegExp((en ? ['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'] : []).concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
+    for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
+      const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }
+    if(out.length) n.replaceWith(...out, t.slice(at)); });
+}
 const LOG_PLAY_TYPES = new Set(['play', 'spell', 'fieldSet']);
 const LOG_ATTACK_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'tipsySwing', 'sweepWhiff']);
 function logIsHeadline(ev){ return !!ev && (LOG_PLAY_TYPES.has(ev.type) || (LOG_ATTACK_TYPES.has(ev.type) && !ev.ranged && !ev.source)); }
@@ -56049,6 +56128,7 @@ function renderLogLine(ev){
   row.className = 'log-row '+cls+(logIsHeadline(ev) ? ' log-head' : ' log-sub');
   row.textContent = text;
   logChipify(row, text, ev); // 2026-10-30 (package CS-B): the cards it names are inline Chips
+  elTintLog(row); // 2026-12-24 (CODEX3): elemental bolts and arrows in their colour
   log.appendChild(row);
   fix3PinLogSoon(log);
 }
@@ -71282,7 +71362,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
-  tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); // 2026-12-18 (UIUX1-A): a sheet never outlives its page
+  tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange(); // 2026-11-19 (package REL3)

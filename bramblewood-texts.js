@@ -5145,7 +5145,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.nav5-explore": "Exploration",
   "ui.nav5-ascend": "Ascend",
   "ui.dopa2-look": "New look: {name}",
-  "ui.nav6-boss": "Boss unlocked"
+  "ui.nav6-boss": "Boss unlocked",
+  "ui.codex3-weak": "Weaknesses"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

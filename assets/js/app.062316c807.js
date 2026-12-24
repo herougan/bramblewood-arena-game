@@ -1980,22 +1980,32 @@ const KEYWORD_RESOURCES = [
   {name:'Lumber', re:'lumber', c:'#a0662f'}, {name:'Stone', re:'stone', c:'#7d8590', cs:true}, {name:'Metal', re:'metal', c:'#6f8fae', cs:true},
   {name:'Grace', re:'grace', c:'#c39a1e', cs:true}, {name:'Prayer', re:'prayer', c:'#b8892a', cs:true}, {name:'Darkness', re:'darkness|dark points?', c:'#8b3fbf'},
   {name:'Echoes', re:'echo(?:es)?', c:'#6b7fd1', cs:true}, {name:'Elemental Energy', re:'elemental energy', c:'#0e9fb8'}, {name:'Uranium', re:'uranium', c:'#5fa83a'},
-  {name:'Fire', re:'fire(?= damage)', c:'#e2562b'}, {name:'Cold', re:'cold(?= damage)', c:'#3d9fd8'}, {name:'Acid', re:'acid(?= damage)', c:'#8fb82e'},
-  {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage)', c:'#2b8fcf'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
+  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', c:'#ffc414', el:'shock'},
+  {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage| \\()', c:'#2b8fcf', el:'water'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
 ];
+const SKILL_ELEMENT = {fireBolt:'fire', acidBolt:'acid', poisonBolt:'poison', iceBolt:'ice', shockBolt:'shock', waterBolt:'water', spitfire:'fire',
+  blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock', fireArrow:'fire', iceArrow:'ice', poisonArrow:'poison',
+  iceDart:'ice', poisonDart:'poison', fireDart:'fire'};
+const DMG_ELEMENT = {heat:'fire', cold:'ice', shock:'shock', water:'water', poison:'poison', acid:'acid', magic:'magic'};
+const elMark = (el, html)=> el ? `<b class="kw el el-${el}">${html}</b>` : html;
+const skillNameHTML = (key, name)=> elMark(SKILL_ELEMENT[key], escapeHtml(name));
 let _kwReg = null;
+const kwLang = ()=>{ try{ return window.BramblewoodI18n.current(); }catch(e){ return 'en'; } };
 function keywordRegistry(){
-  if(_kwReg) return _kwReg;
+  if(_kwReg && _kwReg.lang === kwLang()) return _kwReg;
   const list = [];
   STATUS_KEYWORDS.forEach(kw=> list.push({key:'st:' + kw.k, src: kw.re.source.replace(/^\\b\(|\)\\b$/g, ''), c: kw.c, cs: kw.cs, gloss: {name: kw.name, c: kw.c, text: kw.text}}));
-  KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs}));
+  KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs, el: r.el}));
+  Object.keys(SKILL_ELEMENT).forEach(k=>{ const p = (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : []).find(x=> x.key === k); if(!p || !p.label) return;
+    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !nb && !/\s/.test(l);
+      list.push({key:'el:' + k, el: SKILL_ELEMENT[k], cs: true, nb, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s') + (one ? '(?=\\s+(?:\\d|N\\b|—))' : '(?:s)?')}); }); });
   KEYWORD_TERMS.forEach(t=> list.push({key:'term:' + t.name, src: t.re, cs: t.cs, gloss: t.text ? {name: t.name, text: t.text} : null}));
   const taken = new Set(list.map(x=> x.key.split(':')[1].toLowerCase()).concat(STATUS_KEYWORDS.map(k=> k.name.toLowerCase())));
-  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase())) return;   taken.add(l.toLowerCase());
+  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase()) || (SKILL_ELEMENT[p.key] && /\s/.test(l))) return;     taken.add(l.toLowerCase());
     list.push({key:'skill:' + p.key, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s').replace(/&/g, '(?:&|&amp;)').replace(/'/g, "(?:'|&#39;|&#x27;|’)") + '(?:s)?', cs: true}); });
   list.sort((x, y)=> y.src.length - x.src.length);
-  const re = new RegExp(list.map((x, i)=> `(?<k${i}>\\b(?:${x.src})\\b)`).join('|'), 'gi');
-  return (_kwReg = {list, re});
+  const re = new RegExp(list.map((x, i)=> `(?<k${i}>${x.nb ? x.src : `\\b(?:${x.src})\\b`})`).join('|'), 'gi');
+  return (_kwReg = {list, re, lang: kwLang()});
 }
 function keywordizeHTML(html, seen){
   if(html == null) return '';
@@ -2012,6 +2022,7 @@ function keywordizeHTML(html, seen){
       if(!kw) return m;
       if(kw.cs && m[0] !== m[0].toUpperCase()) return m;
       if(seen && kw.gloss) seen.set(kw.key, kw.gloss);
+      if(kw.el) return elMark(kw.el, m);
       const dk = kwGlossOf(kw.key) ? ` data-kw="${kw.key}"` : '';
       return kw.c ? `<b class="kw"${dk} style="--kw:${kw.c}">${m}</b>` : `<b class="kw kw-term"${dk}>${m}</b>`;
     });
@@ -2738,6 +2749,7 @@ function describeEffects(def, liveCard, opt){
     const commaIdx = preview.indexOf(', ');
     let detail = commaIdx>=0 ? preview.slice(commaIdx+2) : preview;
     detail = detail.charAt(0).toUpperCase() + detail.slice(1);
+    if(t.do === 'positionBeam') detail = elMark(DMG_ELEMENT[t.dmgType], detail);
     if(liveCard){
       const atkVal = liveAmountValue('attack', liveCard), hpVal = liveAmountValue('health', liveCard);
       if(t.amount==='attack' && atkVal!=null) detail = detail.replace('its own Attack', `<span class="live-stat-val">${atkVal}</span>`);
@@ -2961,7 +2973,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '74e5f22eb1ff', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = 'c9ef14424685', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -6144,6 +6156,7 @@ function pixelReveal(ms){
 }
 function renderCodex(){
   syncTextFilterPage();
+  if(codexSubTab !== 'skills') cxSideClose(true);
   try{ if(phylaUnlocked() && !adminModeEnabled) setTimeout(()=>{ try{ playDialogue('unlock_phyla', {once:true}); }catch(e){} }, 600); }catch(e){}
   try{ if(!loadDialogueFlags()[RARITY_LESSON_FLAG]) setTimeout(()=>{ try{ maybeRarityLesson(); }catch(e){} }, 900); }catch(e){}
   if((codexSubTab==='deleted' || codexSubTab==='txns' || codexSubTab==='reference') && !adminModeEnabled){ codexSubTab = 'browse'; }
@@ -6807,7 +6820,7 @@ function skillPickIcon(k){ if(k === UI18_MYSTERY) return '?'; if(String(k).start
 function skillPickerChipsHTML(list, on){
   return `<div class="cx-skill-groups"><b>${escapeHtml(TX('ui.tx-skill-groups'))}</b><small>${escapeHtml(TX('ui.tx-skill-groups-hint'))}</small></div>`
     + `<div class="cx-skill-chips is-groups">${(ui18MysteryCount() || on.has(UI18_MYSTERY)) ? `<button type="button" class="chip cx-sk-chip is-group is-mystery" data-cxskill="${UI18_MYSTERY}" aria-pressed="${on.has(UI18_MYSTERY)}" title="${escapeAttr(TX('ui.codex-skill-mystery-tip'))}">? ${escapeHtml(TX('ui.codex-skill-mystery'))}</button>` : ''}${SKILL_AGGREGATES.map(a=> `<button type="button" class="chip cx-sk-chip is-group" data-cxskill="agg:${a.id}" aria-pressed="${on.has('agg:' + a.id)}">${a.icon} ${escapeHtml(a.label())}</button>`).join('')}</div>`
-    + (list.length ? `<div class="cx-skill-chips">${list.map(s=> `<button type="button" class="chip cx-sk-chip" data-cxskill="${escapeAttr(s.key)}" aria-pressed="${on.has(s.key)}">${s.icon} ${escapeHtml(s.name)}</button>`).join('')}</div>` : `<p class="cx-skill-none">${escapeHtml(TX('ui.codex-skill-none'))}</p>`);
+    + (list.length ? `<div class="cx-skill-chips">${list.map(s=> `<button type="button" class="chip cx-sk-chip" data-cxskill="${escapeAttr(s.key)}" aria-pressed="${on.has(s.key)}">${s.icon} ${s.key === 'fireBolt'   ? escapeHtml(s.name) : skillNameHTML(s.key, s.name)}</button>`).join('')}</div>` : `<p class="cx-skill-none">${escapeHtml(TX('ui.codex-skill-none'))}</p>`);
 }
 const CF_SORTS = [['cost', ()=> TX('ui.tx-sort-cost')], ['wait', ()=> TX('ui.tx-sort-wait')], ['attack', ()=> TX('ui.tx-sort-attack')], ['health', ()=> TX('ui.tx-sort-health')], ['rarity', ()=> TX('ui.tx-sort-rarity')],
   ['level', ()=> TX('ui.tx-sort-level')], ['br', ()=> TX('ui.tx-sort-br')], ['name', ()=> TX('ui.tx-sort-name')]];
@@ -8098,7 +8111,7 @@ function bookFirstMapHTML(e){
 }
 function bookEntryHTML(e, letter){
   const open = e.hint ? '' : ' role="button" tabindex="0" data-bkopen="' + escapeAttr(e.key || '') + '"', kind = bookKindOf(e);
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${skillNameHTML(e.key, e.name)}${legendaryTagHTML(e)  }${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
 function bookKindOf(e){
   if(e.ch !== 'sk' || e.hint) return null;
@@ -8144,35 +8157,83 @@ function skillDetails(key){
 const SKILL_DETAIL_CARDS = 12;
 function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
-  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${escapeHtml(x.name)}</button>`).join('');
+  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
+  const skTx = pre=>{ const k = pre + e.key; return (typeof BW_TEXT !== 'undefined' && BW_TEXT[k]) ? keywordizeHTML(escapeHtml(TX(k, {n: S.values[0] || 'N'}))) : ''; };
+  const long = skTx('ui.skl-'), weak = skTx('ui.skw-'), combo = skTx('ui.skc-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
   const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
   const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
   const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);
   const q = S.hidden ? `<span class="sd-q" title="${escapeAttr(TX('ui.codex2-unmet'))}" aria-label="${escapeAttr(TX('ui.codex2-unmet'))}">? ×${S.hidden}</span>` : '';
   return `<div class="sd" data-sdkey="${escapeAttr(e.key)}">
     <div class="sd-head"><span class="bk-ico" data-sk="${escapeAttr(e.key)}" aria-hidden="true">${e.icon}</span>${facts.length ? `<p class="sd-facts">${facts.map(f=> `<span>${escapeHtml(f)}</span>`).join('')}</p>` : ''}${legendaryTagHTML(e)}</div>
-    <p class="sd-text">${e.html}</p>
+    <p class="sd-text">${long || e.html}</p>
     ${kind && kind.id === 'damage' ? `<details class="sd-key"><summary>${escapeHtml(TX('ui.codex-dmg-key-title'))}</summary><p>${escapeHtml(TX('ui.codex-dmg-key'))}</p></details>` : ''}
-    ${sec(TX('ui.codex2-answers'), S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-answers') : TX('ui.codex3-weak'), line(weak) + (S.answers.length || S.hidden ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : ''))}
     ${sec(TX('ui.codex2-beats'), S.beats.length ? `<div class="sd-chips">${chips(S.beats)}</div>` : '')}
-    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), line(combo) + (S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : ''))}
     ${sec(TX('ui.ui54-cards'), tiles(S.cards))}
     ${sec(TX('ui.codex2-givers'), tiles(S.givers))}
     ${S.cards.length ? `<button type="button" class="btn small sd-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : ''}
   </div>`;
 }
+let cxSide = null;
+const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;
+const cxSideStill = ()=> reducedMotion() || window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function skillDetailsWire(root){
+  root.addEventListener('click', ev=>{
+    const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
+    if(ev.target.closest('[data-cxclose]')) cxSideClose();
+    else if(chip) openSkillDetails(chip.dataset.bkopen);
+    else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard, {generic:true}); }
+    else if(show){ bwSheetClose(); cxSideClose(true); codexShowCardsWithSkill(show.dataset.bkskill); }
+  });
+}
 function openSkillDetails(key){
   const S = skillDetails(key); if(!S) return;
-  bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
-    ov.classList.add('sd-ov');
-    ov.addEventListener('click', ev=>{
-      const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
-      if(chip) openSkillDetails(chip.dataset.bkopen);
-      else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard, {generic:true}); }
-      else if(show){ bwSheetClose(); codexShowCardsWithSkill(show.dataset.bkskill); }
-    });
-    try{ wireCardTileFlourish(ov); }catch(_){}
-  }});
+  if(!cxSideWide()){
+    bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
+      ov.classList.add('sd-ov'); ov.querySelector('.bws-head h2').innerHTML = skillNameHTML(S.e.key, S.e.name);
+      skillDetailsWire(ov);
+      try{ wireCardTileFlourish(ov); }catch(_){}
+    }});
+    return;
+  }
+  bwSheetClose();
+  const fresh = !cxSide;
+  if(fresh){
+    document.querySelectorAll('.cx-side').forEach(x=> x.remove());
+    const el = document.createElement('aside'); el.className = 'cx-side sd-ov'; document.body.appendChild(el);
+    skillDetailsWire(el); cxSide = {el};
+  }
+  cxSide.key = S.e.key;
+  const el = cxSide.el; el.setAttribute('aria-label', S.e.name);
+  el.innerHTML = `<header class="bws-head"><h2>${skillNameHTML(S.e.key, S.e.name)}</h2><button type="button" class="modal-close-btn" data-cxclose aria-label="${escapeAttr(_t('Close'))}">✕</button></header><div class="cx-side-body">${skillDetailsHTML(S)}</div>`;
+  try{ wireCardTileFlourish(el); }catch(_){}
+  if(fresh){ void el.offsetWidth; document.documentElement.classList.add('cx-side-open'); cxSideRelayout(); }
+  el.querySelector('[data-cxclose]').focus({preventScroll: true});
+  cxSideMark();
+}
+function cxSideMark(){ document.querySelectorAll('#bkBook [data-bkopen]').forEach(b=>{ const on = !!cxSide && b.dataset.bkopen === cxSide.key; b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); }); }
+function cxSideRelayout(key){
+  const want = key || (cxSide && cxSide.key);
+  setTimeout(()=>{ const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+    bookBuild(true);
+    const i = B.pages.findIndex(pg=> (pg.items || []).some(n=> B.items[n].e && B.items[n].e.key === want));
+    if(i >= 0){ skillBookPage = i; bookDraw(); }
+    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); }
+  }, cxSideStill() ? 0 : 360);
+}
+function cxSideClose(now){
+  if(!cxSide) return; const {el, key} = cxSide; cxSide = null;
+  document.documentElement.classList.remove('cx-side-open');
+  el.classList.remove('sd-ov'); el.inert = true;
+  if(now === true || cxSideStill()) el.remove(); else setTimeout(()=> el.remove(), 270);
+  cxSideMark();
+  if(now !== true) cxSideRelayout(key);
+}
+if(typeof document !== 'undefined'){
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
+  window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 }
 const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
@@ -8253,9 +8314,10 @@ function bookDraw(){
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
   book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
-  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt > 400) openSkillDetails(b.dataset.bkopen); };
+  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); };
     b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
   codexTurnFn = bookTurn;
+  cxSideMark();
 }
 function bookTurn(dir){
   const S = codexBookState, book = document.getElementById('bkBook'); if(!S || !book || !S.pages) return;
@@ -38469,6 +38531,15 @@ function logChipify(row, text, ev){
     if(at < text.length) row.appendChild(document.createTextNode(text.slice(at)));
   }catch(e){ row.textContent = text; }
 }
+const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
+function elTintLog(row){
+  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:')), en = kwLang() === 'en';
+  const re = new RegExp((en ? ['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'] : []).concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
+    for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
+      const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }
+    if(out.length) n.replaceWith(...out, t.slice(at)); });
+}
 const LOG_PLAY_TYPES = new Set(['play', 'spell', 'fieldSet']);
 const LOG_ATTACK_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'tipsySwing', 'sweepWhiff']);
 function logIsHeadline(ev){ return !!ev && (LOG_PLAY_TYPES.has(ev.type) || (LOG_ATTACK_TYPES.has(ev.type) && !ev.ranged && !ev.source)); }
@@ -38483,6 +38554,7 @@ function renderLogLine(ev){
   row.className = 'log-row '+cls+(logIsHeadline(ev) ? ' log-head' : ' log-sub');
   row.textContent = text;
   logChipify(row, text, ev);
+  elTintLog(row);
   log.appendChild(row);
   fix3PinLogSoon(log);
 }
@@ -50253,7 +50325,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
-  tabSwitchSeq++; pageBackOverride = null; bwSheetClose();
+  tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true);
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0);
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner();
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange();
