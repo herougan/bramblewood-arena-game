@@ -18,6 +18,7 @@ centre is the action itself), and the screen the step expects.
   python3 tests/e2e/rpg_flow_2026_12_24.py            both widths
   python3 tests/e2e/rpg_flow_2026_12_24.py 390        one width
   RPGFLOW_SHOTS=1 ...                                  a picture of every step in tests/out/e2e-shots/rpgflow/
+  python3 tests/e2e/rpg_flow_2026_12_24.py 390 --resume   on from the last finished segment (after a run was stopped from outside)
 Exit 0 / 1. The flow runs as segments (tutorial, road x N, rest), each its own process that takes the ui lock and gives it back
 (tools/pipeline/locked.sh), so no segment holds it more than about 9 minutes (2026-12-24, coordinator: other packages' browser tests
 queue behind it); the save passes between segments in tests/out/rpgflow-state-<width>.json. Run it plainly, not under locked.sh
@@ -599,20 +600,24 @@ async def run_segment(seg, w, h, state_file):
             try: st['ls'] = await f.ev("Object.assign({}, localStorage)")
             except Exception: pass
             st['flow'] = {k: getattr(f, k) for k in KEEP}
-            st.setdefault('fails', []).extend(fails); st['out'] = out
+            st.setdefault('fails', []).extend(fails); st['out'] = out; st['seg'] = seg
             log(w, f'segment {seg}: {out}; {time.time() - t0:.0f}s; closed so far {f.closed}; won by the Auto-win path (blocked) {f.bypassed}')
             json.dump(st, open(state_file, 'w'))
             await b.close()
 
-def run_width(w, h):
+def run_width(w, h, resume=False):
     """The whole flow at one width as segments, each its own process under the ui lock (taken and given back per segment, so other
     packages' browser tests run in between); under a lock already held (PIPELINE_LOCK_HELD) the segments run straight."""
     import subprocess
     state = os.path.join(ROOT, 'tests', 'out', f'rpgflow-state-{w}.json')
     os.makedirs(os.path.dirname(state), exist_ok=True)
-    if os.path.exists(state): os.remove(state)
+    plan = ['tutorial']
+    if resume and os.path.exists(state):  # --resume: on from the last finished segment's save (a run stopped from outside, e.g. a time limit)
+        st = json.load(open(state)); plan = [] if st.get('out') == 'stop' else ['road'] if st.get('out') == 'more' else ['rest'] if st.get('seg') in ('tutorial', 'road') else []
+        print(f'== {w}x{h}: resuming after segment {st.get("seg")} ({st.get("out")}): {plan or "nothing left"}', flush=True)
+    elif os.path.exists(state): os.remove(state)
     held = bool(os.environ.get('PIPELINE_LOCK_HELD') or os.environ.get('CI') == 'true' or os.environ.get('BW_NO_LOCK'))  # as tests/run.js's LOCK_UI
-    plan, t0 = ['tutorial'], time.time()
+    t0 = time.time()
     while plan:
         seg = plan.pop(0)
         cmd = [sys.executable, os.path.abspath(__file__), str(w), '--segment', seg, '--state', state]
@@ -633,9 +638,10 @@ def main():
         w = int(args[0]); asyncio.run(run_segment(seg, w, 844 if w < 800 else 860, state))
         sys.exit(1 if fails else 0)
     widths = [(1366, 860), (390, 844)]
-    if args: widths = [x for x in widths if str(x[0]) == args[0]] or [(int(args[0]), 844 if int(args[0]) < 800 else 860)]
+    nums = [a for a in args if a.isdigit()]
+    if nums: widths = [x for x in widths if str(x[0]) == nums[0]] or [(int(nums[0]), 844 if int(nums[0]) < 800 else 860)]
     allf = []
-    for w, h in widths: allf += run_width(w, h)
+    for w, h in widths: allf += run_width(w, h, resume='--resume' in args)
     print(('rpg_flow: ' + str(len(allf)) + ' failed\n  ' + '\n  '.join(allf)) if allf else 'rpg_flow: all ok', flush=True)
     sys.exit(1 if allf else 0)
 
