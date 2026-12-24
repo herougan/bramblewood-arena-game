@@ -60,6 +60,7 @@ function budget(){
       }
       cards.push({id, n: d.name, i: d.icon || '', r: d.rarity || '', sp: d.species || '', an: d.animal || '', ar: (d.archetypes || []).slice(0, 6), src, om, ml: ml ? [ml.n, ml.loc] : null, pk,
         b: base, c: d.cost || 0, w: d.wait || 0, ks: [...keys].filter(k=> k !== 'triggers').sort(), trig: ((d.effects || {}).triggers || []).length,
+        beam: ((d.effects || {}).triggers || []).filter(t=> t.do === 'positionBeam').map(t=> t.dmgType || 'magic'),  // 2026-12-24 (HUBPREM1): the engine's default is magic
         tok: !!d.token, test: !!d.test, hid: !!d.hidden, un: !!d.unattainable, egg: (()=>{ try{ return isEasterEgg(d); }catch(e){ return !!d.easterEgg; } })(),
         fl: d.flavor || '', as: (()=>{ try{ return artSig(d.art); }catch(e){ return ''; } })(), lv});  // 2026-12-06 (HUB6b): the game's own art stamp, to hide an art flag once the art changed
     });
@@ -67,7 +68,7 @@ function budget(){
     [].concat(typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : [], typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(s=>{
       if(!s || !s.key || seen.has(s.key)) return; seen.add(s.key);
       let txt = ''; try{ txt = strip(skillText(s, s.kind === 'twoNumber' ? ['N', 'N'] : 'N', {})); }catch(e){ try{ txt = strip(s.desc('N')); }catch(e2){} }
-      skills.push({k: s.key, l: s.label || s.key, i: (typeof SKILL_ICON !== 'undefined' && SKILL_ICON[s.key]) || '', cat: s.category || '', txt});
+      skills.push({k: s.key, l: s.label || s.key, i: (typeof SKILL_ICON !== 'undefined' && SKILL_ICON[s.key]) || '', cat: s.category || '', txt, el: typeof SKILL_ELEMENT !== 'undefined' && SKILL_ELEMENT[s.key] || '', ret: s.retired ? 1 : 0});  // 2026-12-24 (HUBPREM1): the game's own element of the skill
     });
     const maps = CONQUEST_MAPS.map(m=>{
       let num = null, dn = 'cycle'; try{ num = mapNumberOf(m.id); }catch(e){} try{ dn = mapDayNight(m.id); }catch(e){}
