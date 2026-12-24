@@ -167,7 +167,7 @@ const KEYS = ['ui.skn-paralysis-powder', 'ui.sk-paralysis-powder', 'ui.powder-lo
   'ui.vulnerable-tip', 'ui.stn-feeble', 'ui.st-feeble-tokens', 'ui.ls-feeble', 'ui.feeble-tip', 'ui.log-vuln-hit', 'ui.log-enfeeble', 'ui.log-feeble-hit', 'ui.log-grant', 'ui.float-feeble'];
 KEYS.forEach(k=> ok(TX[k] && app.includes(`'${k}'`), `${k}: a text, used`));
 ok(['ui.sk-paralysis-powder', 'ui.sk-rend', 'ui.sk-enfeeble', 'ui.sk-armourer'].every(k=> TX[k].split(/\s+/).length <= 20), 'the card lines are under 20 words');
-ok(TX['ui.skn-exploit'] === 'Exploit' && /Exploit tokens/.test(TX['ui.sk-exploit']) && /Exploit, Feeble/.test(TX['ui.act-cleanse-desc']) /* RULES2: Vulnerable benched */, 'Exploit is shown as Exploit again (OWN-1117-2: "Exploit tokens"); Cleanse lists the new tokens');
+ok(TX['ui.skn-exploit'] === 'Exploit' && /Exploit token/.test(TX['ui.sk-exploit']) /* SKTEXT1 (2026-12-24): token{s} */ && /Exploit, Feeble/.test(TX['ui.act-cleanse-desc']) /* RULES2: Vulnerable benched */, 'Exploit is shown as Exploit again (OWN-1117-2: "Exploit tokens"); Cleanse lists the new tokens');
 const LEAD = /^[\s \u{1F000}-\u{1FAFF}☀-➿️‍↗]+/u;
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json'); const miss = KEYS.concat(['ui.skn-exploit', 'ui.sk-exploit', 'ui.act-cleanse-desc']).filter(k=> !pk[TX[k].replace(LEAD, '')]); ok(!miss.length, `${L}: the ENG50 texts are translated ${miss.join(', ')}`); }
 ok(/\{key:'paralysisPowder', category:'evergreen'/.test(app) && /\{key:'rend', category:'evergreen'/.test(app) && /\{key:'enfeeble', category:'evergreen'/.test(app) && /\{key:'armourer', category:'passive'/.test(app), 'the four skills are in PASSIVE_DEFS (the editor\'s picker, the Codex)');

@@ -143,7 +143,7 @@ const fx = (ev, kind, att)=> ev.filter(x=> x.type === 'statusFx' && x.kind === k
   const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'], packs = {}; LANGS.forEach(l=> packs[l] = JSON.parse(rd('lang/' + l + '.json')));
   const KEYS = ['ui.sknew1-tok-harden', 'ui.sknew1-who-foe', 'ui.skn-sleep-dart', 'ui.sk-dart-ice', 'ui.skn-shock-blast', 'ui.sk-blast-poison', 'ui.skn-serrated-arrow', 'ui.sk-endurance', 'ui.sk-temper', 'ui.sk-gorge', 'ui.sk-natural-leader', 'ui.sk-acid-bolt', 'ui.sk-hibernate', 'ui.cards1-corrode', 'ui.e10-gorge-name'];
   KEYS.forEach(k=>{ const m = texts.match(new RegExp('"' + k.replace(/[.]/g, '\\.') + '": "((?:[^"\\\\]|\\\\.)*)"')); ok(!!m, 'TX ' + k); if(!m) return; const en = JSON.parse('"' + m[1] + '"').replace(/^[^\w{(]+/u, '');
-    LANGS.forEach(l=> ok(packs[l][en] && packs[l][en] !== en && (en.match(/\{\w+\}/g) || []).every(p=> packs[l][en].includes(p)), `11. ${l}: ${k}`)); });
+    LANGS.forEach(l=> ok(packs[l][en] && packs[l][en] !== en && (en.match(/\{\w+\}/g) || []).filter(p=> p !== '{s}' /* SKTEXT1 (2026-12-24): an English plural {s} may be dropped (docs/guides/i18n.md) */).every(p=> packs[l][en].includes(p)), `11. ${l}: ${k}`)); });
   ok(/"ui\.e10-gorge-name": "Fester"/.test(texts) && /"ui\.skn-gorge": "Gorge"/.test(texts), '11. the Parasite\'s second feed reads Fester; Gorge is the new skill'); }
 
 // ================= 12. browser (admin): the Codex lists the skills that came back =================
