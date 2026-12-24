@@ -2208,7 +2208,7 @@ PASSIVE_DEFS.push(
   {key:'mach', category:'passive', label:TX('ui.eng27-mach-name'), kind:'boolean', desc:()=> TX('ui.eng27-mach')},
   {key:'antiAirOnly', category:'passive', label:TX('ui.eng27-antiair-name'), kind:'boolean', desc:()=> TX('ui.eng27-antiair')},
   {key:'doubleTime', category:'passive', label:TX('ui.eng27-double-time-name'), kind:'boolean', desc:()=> TX('ui.eng27-double-time')},
-  {key:'encore', category:'passive', label:TX('ui.eng27-encore-name'), kind:'text', placeholder:'Kill  ·  Night  ·  Tide or Wind', desc:v=> TX('ui.eng27-encore', {x: eng27EncoreWhen(v)}),
+  {key:'encore', category:'passive', label:TX('ui.eng27-encore-name'), kind:'text', placeholder:'Kill  ·  Night  ·  Tide or Wind', desc:v=>{ const x = eng27EncoreWhen(v); return x === 'Kill' ? TX('ui.eng27-encore-kill') : TX('ui.eng27-encore', {x}); }, /* SKTEXT1 (2026-12-24): plain Encore says its kill in words */
     get:e=> e.encore ? eng27EncoreWhen(e.encore) : undefined, apply:(e, v)=>{ e.encore = parseBloomCopyText(v) || true; }},
   {key:'grantSkill', category:'passive', label:TX('ui.eng27-grant-name'), kind:'text', placeholder:'quick, 2', desc:v=> TX('ui.eng27-grant', {x: grantText((eng27GrantOf(v) || {}).skills || {}) || TX('ui.cx-nothing'), n: eng27GrantN(eng27GrantOf(v))}),
     get:e=> e.grantSkill ? grantToText(e.grantSkill.skills || {}) + ', ' + eng27GrantN(e.grantSkill) : undefined, apply:(e, v)=>{ const g = eng27GrantOf(v); if(g) e.grantSkill = g; }},
@@ -3450,11 +3450,9 @@ const SKILL_TEXT = {
   nursing: v=> `Heal your weakest wounded unit for ${numOr(v, 2)} every upkeep.`, // 2026-10-15
   backstab: v=> TX('ui.sk-backstab', {n: numOr(v, 2)}), // 2026-10-23 (package EN, owner D21): the edge is the target's state now
   shieldCall: ()=> `Once a battle, the first enemy skill aimed at one of your units hits a 0/10 Guardian shield instead.`,
-  boomerang: ()=> `Its throw comes back next round and hits the same target again. Catch it!`,
   trident: ()=> `One three-pronged swing straight ahead: full Attack in front, half to the units on its left and right.`, // 2026-10-17
   pitchfork: ()=> `One four-pronged swing, aimed left or right at random: half Attack on each of 4 neighbouring columns.`, // 2026-10-17
   octolash: ()=> `Hits the 8 nearest enemy units with full Attack.`,
-  rainmaker: v=> `When played, Spring Rain falls for ${numOr(v, 3)} rounds (every unit heals 2 a round).`, // 2026-10-16 skill audit
   rainrunner: v=> `In rain: +${v}/+${v}, and it can't be blocked.`,
   moonborn: v=> `At night: up to +${v}/+${v}, depending on the moon's phase.`,
   frostbite: v=> `Each time frost chills it, it gains +${v}/+${v} for good.`,
@@ -3536,7 +3534,6 @@ Object.assign(SKILL_TEXT, {
   avalanche: v=> `When it arrives, every enemy unit without Flying takes ${v||1} cold damage and +1 Wait.`,
   tsunami: v=> `When it arrives, every enemy unit gets +1 Wait; non-swimmers take ${v||1} water damage. Starts the Tide.`,
   dragonLightning: v=> `Its hits call red lightning: ${v||1} damage to the target and a unit adjacent to it, ignoring Armor.`,
-  wither: v=> `Its hits wither: -${v||1} max Health a round for 3 rounds, and no healing meanwhile.`,
 });
 // 2026-10-14 (sixth pass): Fencing, Fireball, Meteor, Banana, Bananarang, Durian, Shield, Electricity, Keen Sense.
 Object.assign(SKILL_TEXT, {
@@ -3555,13 +3552,9 @@ Object.assign(SKILL_TEXT, {
 Object.assign(SKILL_TEXT, {
   venomous: v=> TX('ui.eng33-venomous', {n: numOr(v, 2)}) /* ENG33: an old Venomous reads as the new one */,
   toxin: v=> `Its hits add ${numOr(v, 1)} Toxin: a poison that never wears off and can't be cured.`,
-  weaken: v=> `Its hits take ${numOr(v, 1)} Attack from the target for good.`,
-  wilting: v=> `Each time it is hit, it loses ${numOr(v, 1)} Attack for good.`,
   bulldoze: ()=> TX('ui.sk-bulldoze'), // BIOME3 (2026-12-06): was the +N Wait shove
-  tangle: v=> `Its hits Bind the target: it can't attack for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}.`,
+  tangle: v=> TX('ui.eng9-tangle', {n: numOr(v, 1)}), // SKTEXT1 (2026-12-24): its Tangled rule (was Bind's old line)
   strangle: v=> `Its hits Bind the target for a round and squeeze it for ${numOr(v, 2)}.`,
-  invincible: v=> `Takes no damage for its first ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}.`,
-  invisible: v=> `Can't be found for its first ${numOr(v, 2)} rounds, or until it attacks.`,
   sonar: ()=> `Never misses from Darkness, Blind, Smoke or Fog, and can't be Blinded.`,
   poisonGas: v=> `When played, every enemy unit gets ${numOr(v, 2)} Poison.`,
   absoluteZero: ()=> `When played, every enemy unit is Frozen for the round.`,
@@ -3579,8 +3572,6 @@ Object.assign(SKILL_TEXT, {
   atheist: ()=> `Half damage from magic, Devilry and Ecclesia. Immune to the Leylines.`, // 2026-10-16
   taunt: ()=> `Enemies facing it or beside that column must attack it.`,
   amore: ()=> TX('ui.sk-amore'), // 2026-10-16; 2026-10-18 (package D): terse, the rest in the Codex
-  molting: v=> `Every 2 rounds: +${numOr(v, 1)}/+${numOr(v, 1)} for good, but +1 Wait.`, // 2026-10-16
-  bludgeon: ()=> `Its hits take 1 Attack and knock out one of the target's skills.`, // 2026-10-16
 });
 // 2026-10-14 (seventh pass): Psychic and Smoke Bomb.
 Object.assign(SKILL_TEXT, {
@@ -3628,7 +3619,7 @@ Object.assign(SKILL_TEXT, {
   blind: procSkillText('Blind the target'), tipsy: procSkillText('make the target Tipsy'), confuse: procSkillText('Confuse the target'),
   shock: procSkillText('Shock the target'), stagger: procSkillText('Stagger the target'),
   chained: v=> { const [on, n] = Array.isArray(v) ? v : ['damage', 1]; return on === 'enemySpawn' ? TX('ui.rc1-chained-spawn') /* ENG-RC1 (2026-11-12) */ : TX('ui.eng9-chained', {n: Number(n)||1}); }, chainedOld: v=> { const [on, n] = Array.isArray(v) ? v : ['damage', 1]; return on === 'enemySpawn' ? `Can't attack until the opponent plays a card.` : `Can't attack until one hit deals it more than ${Number(n)||1} damage.`; },
-  render: v=> `When played, the enemy facing it loses ${numOr(v, 1)} Attack.`,
+  render: v=> TX('ui.en8-render', {n: numOr(v, 1)}), // SKTEXT1 (2026-12-24): Daunt counters (was the pre-EN8 Attack loss)
   undead: ()=> TX('ui.eng9-undead'), // 2026-10-19 (package RV); ENG9 (2026-10-26): Undead (was Revive)
   thanatosis: ()=> TX('ui.eng33-thanatosis'), poisonous: v=> TX('ui.eng33-poisonous', {n: numOr(v, 2)}), // ENG33 (2026-11-07)
   onDeathSpawn: v=> Array.isArray(v) && v[0] ? `When it dies, ${Number(v[1])||1}× ${cardName(v[0])} take its place.` : `When it dies, new units take its place.`,
@@ -3637,7 +3628,6 @@ Object.assign(SKILL_TEXT, {
 Object.assign(SKILL_TEXT, {
   sap: ()=> `Heals for the damage its hits deal.`, // Leech
   vanguard: v=> `Starts in your opening hand (a random card is discarded for it). As your first card this game: +${numOr(v, 1)}/+${numOr(v, 1)}.`,
-  web: v=> `Its hits Web the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}.`,
   sentry: ()=> `Once a round, it attacks an enemy unit that enters one of the 3 slots facing it.`,
   carrion: v=> `Whenever another unit dies, heal ${numOr(v, 2)}.`,
   hoard: v=> `+1 Attack for every ${numOr(v, 2)} Lumber you hold.`,
@@ -3890,12 +3880,11 @@ function skillText(p, v, e){ const f = SKILL_TEXT[p.key], n = p.numberKey ? (e||
 // a skill has a short line (cards, tooltips, the fight: skillText) and a long one (the Codex side area). TX keys by registry key (p.key):
 //   ui.skshort-<key>  a short line that was English in this file (SKTEXT1_SHORT wires it in); every other short line keeps its own key
 //   ui.sklong-<key>   the full rule in plain sentences, with the short line's {placeholders} filled the same way
-//   ui.skweak-<key>   what beats it, one line; ui.skcombo-<key>   what it pairs with, one line (both only where the docs know)
+//   ui.skweak-<key>   what beats it, one line; ui.skcombo-<key>   what it pairs with, one line (both only where the docs know; the Codex reads them directly)
 // No long text: the short line and its Codex notes, as the Codex list reads them.
 const SKTEXT1_SHORT = { // key -> the vars its ui.skshort-<key> line takes
-  tangle: v=> ({n: numOr(v, 1)}), web: v=> ({n: numOr(v, 1)}), wither: v=> ({n: numOr(v, 1)}), weaken: v=> ({n: numOr(v, 1)}), wilting: v=> ({n: numOr(v, 1)}),
-  render: v=> ({n: numOr(v, 1)}), bludgeon: ()=> ({}), arrowCount: v=> ({n: numOr(v, 1)}), boomerang: ()=> ({}),
-  invincible: v=> ({n: numOr(v, 1)}), invisible: v=> ({n: numOr(v, 1)}), rainmaker: v=> ({n: numOr(v, 3)}), molting: v=> ({n: numOr(v, 1)}),
+  web: v=> ({n: numOr(v, 1)}), wither: v=> ({n: numOr(v, 1)}), weaken: v=> ({n: numOr(v, 1)}), wilting: v=> ({n: numOr(v, 1)}), bludgeon: ()=> ({}), arrowCount: v=> ({n: numOr(v, 1)}), boomerang: ()=> ({}),
+  invincible: v=> ({n: numOr(v, 1)}), invisible: v=> ({n: numOr(v, 2)}), rainmaker: v=> ({n: numOr(v, 3)}), molting: v=> ({n: numOr(v, 1)}),
 };
 Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
 function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
@@ -3915,8 +3904,6 @@ function skillLongText(p, v, e){
   const cx = typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[p.key]; if(cx) t += ' ' + cx();
   return t;
 }
-function skillWeakText(key){ return skTextHas('ui.skweak-' + key) ? TX('ui.skweak-' + key) : ''; }
-function skillComboText(key){ return skTextHas('ui.skcombo-' + key) ? TX('ui.skcombo-' + key) : ''; }
 /* ---- Skill reveal (2026-10-15) [SKILL_REVEAL_BEGIN] ----
    User: "I don't want to show diurnal and tide till Map 1 and 2 respectively. Is there a way we can Hide their skills as '?'
    until they become relevant for the first time?" + "I actually want all the fish to have tide and some of the animals to have

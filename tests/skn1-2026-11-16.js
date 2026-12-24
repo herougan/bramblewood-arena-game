@@ -91,7 +91,7 @@ function put(e, P, pid, id, slot){ e.debugSpawnCard(P, so, pid, id, 'left', {}, 
 { const tx = rd('bramblewood-texts.js'), txv = k=> (tx.match(new RegExp('"' + k.replace(/[.]/g, '\\.') + '":\\s*"((?:[^"\\\\]|\\\\.)*)"')) || [])[1];
   const T = {'ui.skn-fire-arrow': 'Arrow (Flaming)', 'ui.skn-bramble-armor': 'Fortify: +1 Armor', 'ui.eng24-barmor-head': 'Fortify: +{n} Armor', 'ui.skn-foe-plenty': 'Against All Odds', 'ui.skn1-fog': 'Fog'};
   for(const [k, v] of Object.entries(T)) ok(txv(k) === v, `${k}: "${txv(k)}"`);
-  ok(/When it attacks|Its hits/.test(txv('ui.ui31-daunt') || '') /* SKTEXT1 (2026-12-24): plain wording */ && /only if no enemy faces it/.test(txv('ui.sk-counterattack') || '') && !/Diurnal/.test(txv('ui.sk-illuminate') || 'Diurnal') && /pays 1 Lumber|1 Lumber per copy/.test(txv('ui.eng28-offspring') || '') /* SKTEXT1 */, 'Daunt, Counterattack, Illuminate and Offspring texts say the new rule');
+  ok(/When it attacks|Its hits/.test(txv('ui.ui31-daunt') || '') /* SKTEXT1 (2026-12-24): plain wording */ && /only if no enemy faces it/.test(txv('ui.sk-counterattack') || '') && !/Diurnal/.test(txv('ui.sk-illuminate') || 'Diurnal') && /pays 1 Lumber/.test(txv('ui.eng28-offspring') || ''), 'Daunt, Counterattack, Illuminate and Offspring texts say the new rule');
   ok(!/"ui\.skn-fire-(arrow|bolt)-(bramble|poison|bleed)"/.test(tx), 'the six rider labels are deleted');
   for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const L = J('lang/' + code + '.json');
     const keys = ['ui.skn-fire-arrow', 'ui.skn-bramble-armor', 'ui.eng24-barmor-head', 'ui.skn-foe-plenty', 'ui.ui31-daunt', 'ui.sk-counterattack', 'ui.sk-illuminate', 'ui.eng28-offspring', 'ui.sk-bulwark-codex'];
