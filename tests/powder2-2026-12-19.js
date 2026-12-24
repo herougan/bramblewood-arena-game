@@ -100,7 +100,7 @@ for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-H
 { const D = J('docs/decisions.json'), list = Array.isArray(D) ? D : (D.items || []), d = list.find(x=> x.id === 'POWDER2-1');
   ok(d && d.status === 'DONE', 'decisions.json: POWDER2-1, the owner\'s rule, DONE'); }
 ok(/POWDER2/.test(rd('docs/project-state.md')) && /front 3/.test(rd('docs/project-state.md')), 'project-state: the Powders line names POWDER2 and the owner\'s words');
-ok(/POWDER2/.test(rd('docs/CHANGELOG.md').slice(0, 20000)), 'CHANGELOG entry at the top');
+ok(/## \d{4}-\d\d-\d\d Package POWDER2\b/.test(rd('docs/CHANGELOG.md')), 'CHANGELOG entry'); // 2026-12-24 (TESTDEBT5): later packages' entries push it down (it was "at the top" on its day)
 ok(/powder2-2026-12-19/.test(rd('tests/run-all.sh')), 'run-all.sh lists this test');
 
 console.log(`powder2: ${pass} passed, ${fail} failed`);
