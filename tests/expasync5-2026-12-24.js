@@ -49,23 +49,38 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const home = await pg.locator('#playSubBody .ex4-home').innerText();
     ok(/Changes in \d+h \d+m/.test(home) && /double XP/i.test(home) && /Level 1/.test(home) && /Start a run/.test(home), w + ' px: home: the twist and when it changes, the first-play x2, the Level, Start a run');
     ok(await pg.locator('#playSubBody [data-ex="new"]').count() === 1 && await pg.locator('#playSubBody [data-ex="daily"], #playSubBody .ex-thumbs').count() === 0, w + ' px: home: one Start, no deck list, no daily');
+    const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); return !!e && !!e.offsetParent; };
+      return {nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar'), energy: vis('#energyPill'), menu: (document.querySelector('#playSubBody [data-ex="menu"]') || {}).textContent, info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
+        buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
+    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu === '🏠' && tree.info === 'ⓘ' && JSON.stringify(tree.buttons) === '["new"]', w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
     ok(await scr() === 'leader', w + ' px: Start a run opens the leader pick');
     let s = await save(); ok(s.run && s.run.v === 4 && s.run.pending.k === 'leader' && s.run.pending.o.length === 1 && s.run.pending.o[0] === 'wandering-traveller', w + ' px: a new player is offered the Wandering Traveller alone (' + (s.run && s.run.pending.o) + ')');
     ok(await pg.locator('.ex4-lead.locked').count() === 3 && /Finish 1 runs?/.test(await pg.locator('.ex4-lead.locked').first().innerText()), w + ' px: three black slots with their tasks, no card shown');
+    const lb = await pg.evaluate(()=>{ const base = BramblewoodRogue.LEADER_BASE['wandering-traveller'] || {}, th = [...document.querySelectorAll('#playSubBody .ex4-base .ex-th')], row = document.querySelector('.ex4-leads'), cols = [...document.querySelectorAll('.ex4-lead')].map(e=> e.getBoundingClientRect());
+      return {want: Object.keys(base).sort(), got: th.map(e=> (e.dataset.defid || '').replace(/~rg10~ex$/, '')), pops: th.every(e=> /~rg10~ex$/.test(e.dataset.defid || '')), oneRow: cols.every(r=> Math.abs(r.top - cols[0].top) < 2)}; });
+    ok(lb.want.length && JSON.stringify(lb.got) === JSON.stringify(lb.want) && lb.pops, w + ' px: the leader pick shows the leader\'s own base, each card its Level 10 copy (' + lb.got.join(',') + ')');
+    ok(lb.oneRow, w + ' px: the four leader columns sit in one row');
     await look('leader');
     await click('[data-ex="lead"]'); ok(await scr() === 'start', w + ' px: the leader taken, the start cards');
     s = await save(); ok(Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 9 && s.run.pending.o.length === 6, w + ' px: the leader brings 9 Commons, 6 offered');
     ok(await pg.locator('[data-ex="setout"]').isDisabled(), w + ' px: Set out waits for 3');
     for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click();
     await look('start');
+    const tile = pg.locator('#playSubBody [data-ex="spick"] .card-tile').first(); await tile.hover(); await pg.waitForSelector('#cardPop:not([hidden])', {timeout: 5000}).catch(()=>{}); await pg.waitForTimeout(300);
+    const pop = await pg.evaluate(()=>{ const t = document.querySelector('#playSubBody [data-ex="spick"] .card-tile'), id = t.dataset.defid, d = getCardDefs()[id], b = referenceBaseDefs()[d.derivedFrom], p = document.getElementById('cardPop');
+      const vis = sel=> [...p.querySelectorAll(sel)].filter(e=> e.offsetParent).length;
+      return {id, open: !p.hidden, atk: d.attack, hp: d.health, batk: b.attack, bhp: b.health, txt: p.innerText, popId: (p.querySelector('[data-defid]') || {dataset: {}}).dataset.defid || null, q: vis('.eng28-later-row') + vis('.skill-q'), lv: vis('.levelbadge')}; });
+    ok(/~rg10~ex$/.test(pop.id) && pop.open && pop.txt.includes(String(pop.atk)) && pop.txt.includes(String(pop.hp)) && pop.q === 0 && pop.lv === 0 && !/higher level/.test(pop.txt),
+      w + ' px: the card pop shows the Level 10 card (' + pop.id + ' ' + pop.atk + '/' + pop.hp + ', base ' + pop.batk + '/' + pop.bhp + '), no "?" line, no level');
+    if(shot) await pg.screenshot({path: path.join(shot, 'pop-' + w + '.png')}); await pg.mouse.move(2, 2); await pg.waitForTimeout(300);
     await click('[data-ex="setout"]'); ok(await scr() === 'fight', w + ' px: Set out opens round 1\'s match');
     s = await save(); ok(Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 12 && s.run.pending.foe && s.run.pending.foe.bot, w + ' px: 12 cards; the foe (a saved run of the stage, a bot today) is chosen and saved before the fight');
     ok(/Wanderer/.test(await pg.locator('#playSubBody').innerText()) && await pg.locator('.ex4-foe .ex-th').count() > 0, w + ' px: the hand-off names the foe and shows its army');
     await look('fight');
-    const seen = new Set(['leader', 'start']);
+    const seen = new Set(['leader', 'start']); let probed = false;
     // one match: start it, check its setup (first time), settle it as asked (w / l / d, or real: Auto-play), back to the run
     const play = async (res, check)=>{
       const before = await save(); await click('[data-ex="fight"]');
@@ -83,11 +98,21 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed');
         const cd = await pg.evaluate(()=>{ openCardDetail(matchState.players[1].hand[0].defId); const o = [...document.querySelectorAll('.c2-lv, .c2-levels')].filter(e=> e.offsetParent).length; document.querySelector('#cdCloseXBtn') && document.querySelector('#cdCloseXBtn').click(); return o; });
         ok(cd === 0, w + ' px: a card\'s details in the match show no level'); await pg.waitForTimeout(200); }
+      if(check && res !== 'real' && !probed){ probed = true;
+        const u = await pg.evaluate(()=>{ const ev = [], fake = {kill(a){ a.push({type: 'death', side: 'B'}); }, undead(a){ a.push({type: 'death', side: 'A', revives: {}}); }, lose(a, b){ b.push({type: 'death', side: 'A'}); }, plain(){ return 1; }};
+          const m = {engine: fake, round: 1, rogue: {}, stats: {'A|x': {side: 'A', played: 2}}, players: {1: {row: {left: [], center: [], right: []}, hq: {hp: 30, maxHp: 30}}}};
+          expeditionWatch(m); fake.kill(ev); m.round = 3; fake.undead(ev); fake.lose(null, []); fake.kill([]); m.round = 5; fake.plain(); return expeditionFacts(m); });
+        ok(u.kills === 2 && u.lost === 1 && u.firstKill === 1 && u.turns === 5 && u.played === 2, w + ' px: every engine call\'s deaths count, by round, a revive is none (' + JSON.stringify(u) + ')');
+        const rs = await pg.evaluate(()=>{ const m = matchState; m.round = 4; m.rogue.dl.push(['B', 2]); saveResumeSnapshot(); const uid = m.matchUid; matchState = null;
+          const ok = resumeAbandonedMatchNow(), n = matchState; return {ok, same: !!n && n.matchUid === uid, watched: !!(n && n.engine._exWatch), dl: n && n.rogue.dl, round: n && n.round, facts: n && expeditionFacts(n)}; });
+        ok(rs.ok && rs.same && rs.watched && rs.round === 4 && JSON.stringify(rs.dl) === '[["B",2]]' && rs.facts.kills === 1 && rs.facts.firstKill === 2, w + ' px: a reloaded match keeps its deaths and rounds and is watched again (' + JSON.stringify(rs) + ')'); }
       const t0 = Date.now(); if(res === 'real'){ await pg.evaluate(()=>{ matchState.autoplay = true; }); }
       else await pg.evaluate(async r=>{ const m = matchState; if(r === 'w'){ m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; } else if(r === 'l'){ m.players[1].hq.shield = 0; m.players[1].hq.hp = 0; m.forcedWinner = 2; } else m.forcedWinner = 0;
         await resolveRound({manual: true, run: ()=> true}); }, res);
       await pg.waitForSelector('#wlPrimaryBtn', {timeout: res === 'real' ? 300000 : 40000}); await pg.waitForTimeout(300);
       const after = await save(), real = res === 'real' ? (after.run.log.slice().reverse().find(e=> typeof e === 'string' || (e && e.fight)) || {}) : null;
+      if(res === 'real'){ const st = await pg.evaluate(()=>{ const o = {A: 0, B: 0}; Object.values(matchState.stats || {}).forEach(x=>{ if(x && (x.side === 'A' || x.side === 'B')) o[x.side] += x.deaths | 0; }); return o; }), F = real.facts || {};
+        ok(F.lost <= st.A && F.kills <= st.B && (st.A + st.B === 0 || F.lost + F.kills > 0), w + ' px: the real match\'s facts count its deaths (' + F.lost + '/' + st.A + ' lost, ' + F.kills + '/' + st.B + ' kills)'); }
       if(res === 'real'){ const r = typeof real === 'string' ? real : real.fight, turns = real.facts ? real.facts.turns : 0; console.log('  real match (Auto-play, Fast, reduced motion): ' + turns + ' turns in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + (turns ? ((Date.now() - t0) / 1000 / turns).toFixed(1) : '-') + ' s a turn'); ok(['w', 'l', 'd'].includes(r) && real.facts && real.facts.turns >= 1, w + ' px: the real match settled into the run with its fight facts (' + JSON.stringify(real).slice(0, 160) + ')'); }
       if(shot && !shots.has('match')){ shots.add('match'); await pg.screenshot({path: path.join(shot, 'match-' + w + '.png')}); }
       await click('#wlPrimaryBtn'); await pg.waitForTimeout(500);
@@ -158,6 +183,9 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(s.run.over === 'cleared' && s.run.wins === 10 && s.run.draws === 1 && seen.has('ten'), w + ' px: 10 wins, Rest here: the run is won (' + s.run.over + ' ' + s.run.wins + '-' + s.run.losses + '-' + s.run.draws + ')');
     ok(p.hist.length === 2 && p.n.clears === 1 && p.hist[0].fresh === 0 && p.hist[1].fresh === 1 && /Expedition cleared/.test(await pg.locator('#playSubBody').innerText()), w + ' px: the clear is counted; no second x2 today (' + JSON.stringify(p.hist.map(r=> [r.over, r.fresh, r.xp])) + ' ' + JSON.stringify(p.n) + ')');
     await look('end-won');
+    ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() > 0, w + ' px: a won run\'s end offers the week\'s card pick');
+    await click('#playSubBody [data-ex="front"]'); ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() === 0, w + ' px: the home shows no card pick (only Start a run)');
+    await click('#playSubBody [data-ex="menu"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> currentTab) === 'home', w + ' px: 🏠 leads to the Main Menu');
     ok(await pg.evaluate(()=> JSON.stringify(myCurrencies)) === wallet, w + ' px: no main-game currency moved');
     ok(await pg.evaluate(k=> PROGRESS_KEYS.includes(k) && typeof PROGRESS_MERGE_KEYS[k] === 'function', PKEY), w + ' px: the progress save rides the progress blob');
     ok(errs.length === 0, w + ' px: no page errors ' + errs.slice(0, 2).join(' | '));

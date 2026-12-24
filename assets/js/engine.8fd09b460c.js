@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0752296cbc", "es": "assets/lang/es.js?v=18dddaeb7a", "fr": "assets/lang/fr.js?v=c2255d1d3a", "id": "assets/lang/id.js?v=eebb243bc5", "it": "assets/lang/it.js?v=a20deef213", "ja": "assets/lang/ja.js?v=7da23ebc53", "ko": "assets/lang/ko.js?v=f45b898629", "pt": "assets/lang/pt.js?v=ae4de40d9a", "ta": "assets/lang/ta.js?v=67ec1c2fd7", "tl": "assets/lang/tl.js?v=6e6d23448c", "zh-Hans": "assets/lang/zh-Hans.js?v=2db1d45d41", "zh-Hant": "assets/lang/zh-Hant.js?v=69c38b851e"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c8c2fbd4ab", "es": "assets/lang/es.js?v=746e5b915d", "fr": "assets/lang/fr.js?v=1ce17cb20e", "id": "assets/lang/id.js?v=8a9939e560", "it": "assets/lang/it.js?v=98ebbbd3c8", "ja": "assets/lang/ja.js?v=1d059ef21b", "ko": "assets/lang/ko.js?v=7ea6321a22", "pt": "assets/lang/pt.js?v=dd0ba59140", "ta": "assets/lang/ta.js?v=881e8fe786", "tl": "assets/lang/tl.js?v=9873990ff7", "zh-Hans": "assets/lang/zh-Hans.js?v=4a63ecd207", "zh-Hant": "assets/lang/zh-Hant.js?v=e93dca4ede"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30300,12 +30300,6 @@ const TEXT =  {
   "ui.ex-s-twin-d": "Copy a card.",
   "ui.ex-shells-aria": "{n} Shells",
   "ui.ex-skip": "Skip (+{n} 🐚)",
-  "ui.ex-st-bogland": "Bogland",
-  "ui.ex-st-bogland-d": "Poison, swarms and long fights in the mud.",
-  "ui.ex-st-riverbank": "Riverbank",
-  "ui.ex-st-riverbank-d": "Sturdy fronts, Tide and steady Lumber. Forgiving.",
-  "ui.ex-st-skyward": "Skyward",
-  "ui.ex-st-skyward-d": "Flyers and arrows over the front line. Fast, fragile.",
   "ui.ex-stop-aria": "{kind}, row {row}",
   "ui.ex-title": "Expedition",
   "ui.ex-tobattle": "To battle",
