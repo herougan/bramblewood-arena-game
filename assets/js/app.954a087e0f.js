@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '7a3a4ece0033', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
+const BUILD_ID = '20c0050047b0', BUILD_CARD_HASH = '452c1405bed1e58b12fe4e94a0cf6825ffcf3ab7e9657f119867ed37f4dfc13d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17144,12 +17144,13 @@ function rewardRush(fromRect, reward, opts){
   });
   const scheduleFade = (ms)=>{ clearTimeout(_rrFade); _rrFade = setTimeout(()=>{ const t = _rrTally; if(!t) return; t.classList.remove('is-in'); t.classList.add('is-out'); setTimeout(()=>{ if(t === _rrTally){ t.remove(); _rrTally = null; } }, 600); }, ms); };
   const settleRow = (k, row)=>{ if(k !== 'xp'){ row._val = row._target; row.querySelector('b').textContent = fmtRushNum(row._val); } };
-  if(reducedMotion()){ rows.forEach(({k, row})=> settleRow(k, row)); scheduleFade(2600); return Promise.resolve(); }
+  const fxl = fxLevel(), low = fxl === 'low';
+  if(reducedMotion() || fxl === 'none'){ rows.forEach(({k, row})=> settleRow(k, row)); scheduleFade(2600); return Promise.resolve(); }
   if(!litter) rewardRushStars(cx, cy, opts.big ? 30 : 20);
-  const swarm = litter ? litter.length : Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6))));
+  const swarm = litter ? litter.length : Math.min(low ? 16 : 48, Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6)))));
   const ics = [];
   rows.forEach(({k, v, glyph, row}, ri)=>{
-    const n = litter ? (ri ? 0 : litter.length) : Math.max(3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
+    const n = litter ? (ri ? 0 : litter.length) : Math.max(low ? 2 : 3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
     if(!n){ settleRow(k, row); return; }
     row._pending = (row._pending || 0) + n;
     for(let i = 0; i < n; i++) ics.push({k, glyph, row, per: v / n});
@@ -17167,7 +17168,7 @@ function rewardRush(fromRect, reward, opts){
       {transform:'translate(-50%, -50%) scale(1)', opacity:1}], {duration:dur, delay, easing:'cubic-bezier(.3,.7,.4,1)', fill:'both'});
   });
   const pull0 = litter ? 80 : sprayEnd + 140;
-  setTimeout(()=>{ rows.forEach(({row})=>{ if(!row.isConnected) return; const rr = row.getBoundingClientRect();
+  if(!low) setTimeout(()=>{ rows.forEach(({row})=>{ if(!row.isConnected) return; const rr = row.getBoundingClientRect();
     for(let q = 0; q < 2; q++){ const ring = document.createElement('span'); ring.className = 'rr-pull'; ring.style.left = (rr.left + 18) + 'px'; ring.style.top = (rr.top + rr.height / 2) + 'px'; document.body.appendChild(ring);
       const a = ring.animate([{transform:'translate(-50%, -50%) scale(.15)', opacity:.9}, {transform:'translate(-50%, -50%) scale(1)', opacity:0}], {duration:700, delay:q * 160, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'});
       a.onfinish = ()=> ring.remove(); setTimeout(()=> ring.remove(), 1400); } });
@@ -35549,7 +35550,7 @@ async function resolveRoundCore(opts){
   }
   if(m._rrGen !== gen) return;
   SoundKit.stopAll({graceMs: 450});
-  if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } }
+  if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; }
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } }
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn');
   renderMatchUI();
@@ -38159,9 +38160,7 @@ function lockShards(lock){
   });
 }
 function chest1Tier(rarity){ const t = RARITY_TIER_BANDS.indexOf(rarity || 'common'); return t >= 11 ? 3 : t >= 7 ? 2 : t >= 4 ? 1 : 0; }
-const CHEST4_LADDER = ['common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];
-function chest4Rank(rarity){ const d = rarityDef(rarity || 'common'); return Math.max(0, CHEST4_LADDER.indexOf(d.as || d.key)); }
-function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: chest4Rank(rarity), label: label || ''}; }
+function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: roadRarityStep(rarity), label: label || ''}; }
 function chest4Face(kind, id){
   if(kind === 'currency') return (CURRENCY_META[id] || {}).glyph || '';
   if(kind === 'egg') return escapeHtml((EGG_KINDS[id] || {}).icon || '🥚');
@@ -38185,7 +38184,7 @@ function chest1Play(items){
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen;
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
-  const ladder = CHEST4_LADDER.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; });
+  const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; });
   return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
@@ -38220,7 +38219,7 @@ function loot1Spawn(m, uid, cardEl, mark){
   try{ SoundKit.at(cardEl && cardEl.isConnected ? cardEl : h, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
 }
 function loot1Gather(m){
-  const L = m && m.loot1; if(!L || L.paid || !L.drops.length) return Promise.resolve(false);
+  const L = m && m.loot1; if(!L || L.paid || !L.drops.length || m.rewardDuplicate) return Promise.resolve(false);
   L.paid = true;
   if(L.gold > 0) grantCurrency('gold', L.gold);
   if(L.shards > 0){ for(let i = 0; i < L.shards; i++) unlockCardForPlayer(LOOT1.shardId, 'materia');

@@ -26085,13 +26085,14 @@ function rewardRush(fromRect, reward, opts){
   });
   const scheduleFade = (ms)=>{ clearTimeout(_rrFade); _rrFade = setTimeout(()=>{ const t = _rrTally; if(!t) return; t.classList.remove('is-in'); t.classList.add('is-out'); setTimeout(()=>{ if(t === _rrTally){ t.remove(); _rrTally = null; } }, 600); }, ms); };
   const settleRow = (k, row)=>{ if(k !== 'xp'){ row._val = row._target; row.querySelector('b').textContent = fmtRushNum(row._val); } };
-  if(reducedMotion()){ rows.forEach(({k, row})=> settleRow(k, row)); scheduleFade(2600); return Promise.resolve(); }
+  const fxl = fxLevel(), low = fxl === 'low'; // Effects None as reduced motion: the numbers change, nothing flies; Low: 16 icons at most, no pulse rings
+  if(reducedMotion() || fxl === 'none'){ rows.forEach(({k, row})=> settleRow(k, row)); scheduleFade(2600); return Promise.resolve(); }
   if(!litter) rewardRushStars(cx, cy, opts.big ? 30 : 20);
   // how many icons: more for bigger hauls, so a Claim all feels like a flood (a fight's drops: one each)
-  const swarm = litter ? litter.length : Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6))));
+  const swarm = litter ? litter.length : Math.min(low ? 16 : 48, Math.max(6, Math.min(opts.big ? 48 : 28, Math.round(6 + Math.log2(total + 1) * (opts.big ? 4 : 2.6)))));
   const ics = [];
   rows.forEach(({k, v, glyph, row}, ri)=>{
-    const n = litter ? (ri ? 0 : litter.length) : Math.max(3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
+    const n = litter ? (ri ? 0 : litter.length) : Math.max(low ? 2 : 3, Math.round(swarm * (entries.length === 1 ? 1 : Math.max(0.25, v / total))));
     if(!n){ settleRow(k, row); return; }
     row._pending = (row._pending || 0) + n;
     for(let i = 0; i < n; i++) ics.push({k, glyph, row, per: v / n});
@@ -26111,7 +26112,7 @@ function rewardRush(fromRect, reward, opts){
   });
   // the magnet: the rows pulse, then the farthest icon goes first, each a little sooner than the last
   const pull0 = litter ? 80 : sprayEnd + 140;
-  setTimeout(()=>{ rows.forEach(({row})=>{ if(!row.isConnected) return; const rr = row.getBoundingClientRect();
+  if(!low) setTimeout(()=>{ rows.forEach(({row})=>{ if(!row.isConnected) return; const rr = row.getBoundingClientRect();
     for(let q = 0; q < 2; q++){ const ring = document.createElement('span'); ring.className = 'rr-pull'; ring.style.left = (rr.left + 18) + 'px'; ring.style.top = (rr.top + rr.height / 2) + 'px'; document.body.appendChild(ring);
       const a = ring.animate([{transform:'translate(-50%, -50%) scale(.15)', opacity:.9}, {transform:'translate(-50%, -50%) scale(1)', opacity:0}], {duration:700, delay:q * 160, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'});
       a.onfinish = ()=> ring.remove(); setTimeout(()=> ring.remove(), 1400); } });
@@ -52223,7 +52224,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
-  if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost
+  if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost; a Quit during it ends here
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1
   renderMatchUI();
@@ -55656,10 +55657,8 @@ function lockShards(lock){
 // 2026-12-02 (package CHEST1): dungeon rewards (a daily dungeon floor won, the group dungeon's run) and the cosmetic pack open from a chest first
 // (FX.V.chestOpen). Effects None: no chest; reduced motion: a quick fade.
 function chest1Tier(rarity){ const t = RARITY_TIER_BANDS.indexOf(rarity || 'common'); return t >= 11 ? 3 : t >= 7 ? 2 : t >= 4 ? 1 : 0; }
-// 2026-12-24 (package CHEST4): the slot show's rarity ladder (Common .. Daemonic): an item's rank is its rarity's place (a special rarity counts as the one it stands for)
-const CHEST4_LADDER = ['common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];
-function chest4Rank(rarity){ const d = rarityDef(rarity || 'common'); return Math.max(0, CHEST4_LADDER.indexOf(d.as || d.key)); }
-function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: chest4Rank(rarity), label: label || ''}; }
+// 2026-12-24 (package CHEST4): rank = the rarity's step on the road's ladder (ROAD_RARITY_STEPS, Common 0 .. Daemonic 13), which the slot show climbs
+function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: roadRarityStep(rarity), label: label || ''}; }
 // 2026-12-24 (package CHEST4, owner 16:03: "we havent stabilised on how we want to show materia like iron shards, dragon scale, phoenix feathers"): the one place a
 // chest item's face is drawn (the reward screens' looks: a currency's glyph, a card's or a Materia's art, an egg's icon; the count is the slot's badge).
 // DESIGN4's pick for Materia replaces this function only.
@@ -55687,7 +55686,7 @@ function chest1Play(items){
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen; // 2026-12-19 (package CHEST3): dungeon loot opens a chest of its kind, then its grid of slots that roll and flip by rarity (CHEST2)
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
-  const ladder = CHEST4_LADDER.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; }); // 2026-12-24 (package CHEST4): the rarity names the slots climb through
+  const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; }); // 2026-12-24 (package CHEST4): the rarity names the slots climb through
   return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
@@ -55734,7 +55733,7 @@ function loot1Spawn(m, uid, cardEl, mark){
 }
 // the fight's end, won or lost: the drops are paid, then the magnet pulls them into the wallet; the results list them (rewardsPanelHTML). True when anything was paid
 function loot1Gather(m){
-  const L = m && m.loot1; if(!L || L.paid || !L.drops.length) return Promise.resolve(false);
+  const L = m && m.loot1; if(!L || L.paid || !L.drops.length || m.rewardDuplicate) return Promise.resolve(false);
   L.paid = true;
   if(L.gold > 0) grantCurrency('gold', L.gold);
   if(L.shards > 0){ for(let i = 0; i < L.shards; i++) unlockCardForPlayer(LOOT1.shardId, 'materia');

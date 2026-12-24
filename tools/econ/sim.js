@@ -7,6 +7,8 @@
 // are read out of arena_app.js through tools/lib_bramble.js (ECON1's halving applied as the source applies it). The ECON2 block and the
 // PLAYERS block are the things to argue with. Not modelled (each adds income, so the free numbers are a floor): daily quest tiers, the
 // level track, achievements, errands, card drops, capsules from first clears, Kibble / Beer / Materia.
+// 2026-12-24 (package LOOT1): kill drops are (source 'kills'): the game's LOOT1 table x the enemy units a road fight kills (A.killsPerFight), on
+// every try of a road fight, a repeat and a Murgle floor, won or lost.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -28,6 +30,8 @@ const N = {NODE: ev('CONQUEST_NODE_REWARDS'), STEP: ev('FIRST_CLEAR_MAP_STEP'), 
   ...evLine('TRAIL_TIER_COST', ['TRAIL_TIER_COST', 'TRAIL_TIERS', 'TRAIL_CH_POINTS', 'TRAIL_CH_PER_WEEK', 'TRAIL_FIRST_WIN']),
   ...evLine('MAP_END_PACKS', ['MAP_END_PACK_CARDS']), ...evLine('FACTION_PACK_OWN', ['FACTION_PACK_OWN', 'FACTION_PACK_GENERAL']), ...evLine('FREE_ENERGY_KEY', ['FREE_ENERGY_AMOUNT']), ...evLine('ENERGY_CAPSULE_KEY', ['ENERGY_CAPSULE_AMOUNT'])};
 const econ = new Function(econSrc + '\nreturn {econScale};')();
+// LOOT1 (2026-12-24): a fight's kill drops in Leaves: LOOT1.chance of each kill (at most LOOT1.max drops), 1 or 2 Leaves each (loot1Roll)
+const LOOT1 = (()=>{ try{ return new Function(B.grab('LOOT1') + '\nreturn LOOT1;')(); }catch(e){ return {chance: 0, max: 0}; } })();
 const MAIN = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved);
 const nodeEnergyCost = new Function('CONQUEST_MAPS', 'mainConquestMaps', 'baseKind', B.grab('mapEnergyBase') + '\n' + B.grab('nodeEnergyCost') + '\nreturn nodeEnergyCost;')(G.CONQUEST_MAPS, ()=> MAIN, G.baseKind);
 const gameTier = new Function('baseKind', 'mapUnlockNumberOf', 'mapOfNode', 'CONQUEST_MAPS', 'nodeEnergyCost', econSrc + '\n' + B.grab('CONQUEST_NODE_REWARDS') + '\n' + B.grab('FIRST_CLEAR_MAP_STEP') + '\n' + B.grab('nodeRewardTier') + '\nreturn nodeRewardTier;')(G.baseKind, G.mapUnlockNumberOf, G.mapOfNode, G.CONQUEST_MAPS, nodeEnergyCost);
@@ -50,7 +54,8 @@ const ECON2 = {
 (args.filter((a, i)=> args[i - 1] === '--set')).forEach(kv=>{ const [k, v] = kv.split('='); ECON2[k] = JSON.parse(v); }); // --set dupProtect=false (one change at a time)
 
 // ---------- players (argue with these) ----------
-const A = {winFloor: 0.15, murgleWin: 0.70, pvpWin: 0.55, coopFull: 0.5, coopPart: 0.25, deck: [['common', 13], ['uncommon', 6], ['rare', 1]], newCopiesPerMap: +opt('churn', 8), trekChallengesPerWeek: 2}; // --churn 20: the player rebuilds to each map's best deck
+const A = {killsPerFight: 1.85 /* LOOT1 measure 12-24: enemy units killed a road fight, Maps 0-20, all games (docs/design/chest4-log-2026-12-24.md) */, winFloor: 0.15, murgleWin: 0.70, pvpWin: 0.55, coopFull: 0.5, coopPart: 0.25, deck: [['common', 13], ['uncommon', 6], ['rare', 1]], newCopiesPerMap: +opt('churn', 8), trekChallengesPerWeek: 2}; // --churn 20: the player rebuilds to each map's best deck
+const KILL_GOLD = Math.min(LOOT1.max, A.killsPerFight) * LOOT1.chance * 1.5; // Leaves a fight's kills drop (LOOT1)
 const PLAYERS = {
   casual: {label: 'Free, casual: 2 sessions a day, 3 notices, weekly tiers 1-2, 3 PvP and Murgle from Map 11, a co-op run from Map 16', sessions: 2, notices: 3, pvp: 3, coop: 1, murgle: true},
   light: {label: 'Free, light: 1 session a day, 1 notice, no PvP, no Murgle, no co-op', sessions: 1, notices: 1, pvp: 0, coop: 0, murgle: false},
@@ -110,7 +115,8 @@ function run(PL, planName){
   const nAvg = k=> Object.keys(N.QRW).reduce((s, r)=> s + N.QRW[r] / 100 * ((N.QRR[r] || {})[k] || 0), 0);
   const trekNoticePts = Object.keys(N.QRW).reduce((s, r)=> s + N.QRW[r] / 100 * (N.TNP[r] || 0), 0);
   const repeatPay = ()=>{ const fs2 = (fightsAt[n] || []).filter(f=> G.baseKind(f.node.kind) === 'skirmish'); const e = fs2.length ? fs2.reduce((s, f)=> s + f.e, 0) / fs2.length : 1;
-    return {gold: econ.econScale('conquestRepeat', 'gold', N.NODE.skirmish.repeat.gold * e) * N.RANK_MULT.S / e, dust: econ.econScale('conquestRepeat', 'dust', Math.max(1, N.NODE.skirmish.repeat.dust) * e) * N.RANK_MULT.S / e}; };
+    const at = (fightsAt[Math.min(20, n)] || []).filter(f=> G.baseKind(f.node.kind) === 'skirmish'), ke = at.length ? at.reduce((s, f)=> s + f.e, 0) / at.length : e; // LOOT1: a repeat's Energy for its kill count (past Map 20: Map 20's skirmishes)
+    return {ke, gold: econ.econScale('conquestRepeat', 'gold', N.NODE.skirmish.repeat.gold * e) * N.RANK_MULT.S / e, dust: econ.econScale('conquestRepeat', 'dust', Math.max(1, N.NODE.skirmish.repeat.dust) * e) * N.RANK_MULT.S / e}; };
   const firstPay = f=>{ const t = gameTier(f.node, G.mapOfNode(f.node)); let g = t.first.gold, d = t.first.dust;
     if(E2 && E2.preForgeDust < 1 && n <= 10){ const cut = d * (1 - E2.preForgeDust); d -= cut; g += cut * 2 / 3; } return {gold: g, dust: d}; };
   const coopRun = (()=>{ const full = [2500, 3000, 3500, 4000, 5000].reduce((s, x)=> s + x, 0) * 1.1, avg = full * (A.coopFull + (1 - A.coopFull) * A.coopPart * 0.5); return {gold: econ.econScale('coopDungeon', 'gold', avg / 48), dust: econ.econScale('coopDungeon', 'dust', 3 * avg / 190)}; })();
@@ -150,7 +156,7 @@ function run(PL, planName){
     let E = PL.sessions * (capE + 6) + N.FREE_ENERGY_AMOUNT + bonusE; bonusE = 0; let blocked = false;
     // the day's dailies
     if(n >= 4){ ['gold', 'dust', 'gems'].forEach(k=> earn('notices', k, PL.notices * nAvg(k))); earn('notices', metalKey, PL.notices * nAvg('metal')); }
-    if(n >= 11 && PL.murgle){ const keys = (N.DDW.keysPerDay * 7 + N.DDW.mondayKeys) / 7 * A.murgleWin; earn('murgle', 'gold', keys * N.DDP.mm.gold); earn('murgle', 'dust', keys * N.DDP.mm.dust); }
+    if(n >= 11 && PL.murgle){ const tries = (N.DDW.keysPerDay * 7 + N.DDW.mondayKeys) / 7, keys = tries * A.murgleWin; earn('murgle', 'gold', keys * N.DDP.mm.gold); earn('murgle', 'dust', keys * N.DDP.mm.dust); earn('kills', 'gold', tries * KILL_GOLD); }
     if(n >= 11 && PL.pvp) earn('pvp', 'gold', PL.pvp * econ.econScale('arena', 'gold', A.pvpWin * 4 + (1 - A.pvpWin) * 1));
     if(n >= 16 && PL.coop){ earn('coop', 'gold', coopRun.gold * PL.coop); earn('coop', 'dust', coopRun.dust * PL.coop); E -= 5 * PL.coop; }
     if(d % 7 === 6 && n >= 4){ const T = N.QT.weekly, q = [T[0].quests.length, T[1].quests.length, n >= 11 && PL.pvp ? 1 : 0]; ['gold', 'dust', 'metal'].forEach(k=> earn('weekly', k === 'metal' ? metalKey : k, q.reduce((s, c, i)=> s + c * (T[i].reward[k] || 0), 0)));
@@ -164,11 +170,11 @@ function run(PL, planName){
       const f = ROAD_FIGHTS[fi]; if(left == null) left = f.e / f.p;
       const use = Math.min(E, left); E -= use; left -= use;
       if(left > 1e-9) break;
-      const pay = firstPay(f); earn('firstClears', 'gold', pay.gold); earn('firstClears', 'dust', pay.dust); left = null; fi++;
+      const pay = firstPay(f); earn('firstClears', 'gold', pay.gold); earn('firstClears', 'dust', pay.dust); earn('kills', 'gold', KILL_GOLD / f.p); left = null; fi++; // LOOT1: 1/p tries, each drops
       if(fi >= ROAD_FIGHTS.length || ROAD_FIGHTS[fi].n !== n){ mapEnd(); n = fi < ROAD_FIGHTS.length ? ROAD_FIGHTS[fi].n : 21; arrived = false; delete deck.__paid; }
     }
     if(fi >= ROAD_FIGHTS.length){ if(FIN.finishes && FIN.finishesFrom <= 20) buyFinishes(0); buyPacks(0); meltAll(); } // Map 20 cleared: Maps 21+ are not in the road measure; the day's Energy goes to repeats and the Leaves to packs
-    if(E > 1e-9){ const rp = repeatPay(); earn('repeats', 'gold', E * rp.gold); earn('repeats', 'dust', E * rp.dust); if(blocked) blockedDays++; }
+    if(E > 1e-9){ const rp = repeatPay(); earn('repeats', 'gold', E * rp.gold); earn('repeats', 'dust', E * rp.dust); earn('kills', 'gold', E / rp.ke * KILL_GOLD); if(blocked) blockedDays++; }
     if(!bought) reads.leavesPeakBeforeShop = Math.max(reads.leavesPeakBeforeShop, W.gold); reads.mostPacksOneDay = Math.max(reads.mostPacksOneDay, bought - bought0);
     const inc = {}; Object.keys(src).forEach(s=>{ if(typeof src[s] !== 'object') return; inc[s] = {}; Object.keys(src[s]).forEach(k=> inc[s][k] = src[s][k] - ((day0[s] || {})[k] || 0)); });
     days.push({day: d + 1, map: n, fights: fi, wallet: {gold: W.gold, dust: W.dust, gems: W.gems, metal: W[metalKey] || 0}, packs, packCards, melted, cover, forgeSpent, capE, trekTier, blockedDays, inc,

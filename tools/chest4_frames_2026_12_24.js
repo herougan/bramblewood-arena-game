@@ -16,7 +16,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
 const START = `((kind, loot, seed)=>{ const defs = Object.values(getCardDefs()).filter(d=> d.art && !d.test && d.cardType !== 'materia'), card = r=> (defs.find(d=> d.rarity === r) || {}).id;
   const R = loot === 'plain' ? {gold: 46, dust: 69, gems: 2} : {gold: 240, dust: 90, gems: 6, metal: 2, cards: [card('rare'), card('epic'), card('heroic'), card('legendary')], materia: {'iron-shard': 2, 'river-pearl': 1}};
   const items = chest1Items(R); items.slots = true;
-  const ladder = CHEST4_LADDER.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; });
+  const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; });
   FX.V.chestSlots(items, {kind, seed, level: 'high', dwell: 0, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), ladder,
     kinds: {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')}}});
   const st = FX.V.chestState(); st.anims.forEach(a=> a.pause()); window.__chest = st; return st.plan; })`;
