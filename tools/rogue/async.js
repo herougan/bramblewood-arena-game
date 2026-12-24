@@ -4,13 +4,15 @@
 //   node tools/rogue/async.js run --days 550-553 [--n 24] [--ai 3:2] [--edge] [--variants FILE] [--only ids] --out part.jsonl   (one line a run, + edge lines)
 //   node tools/rogue/async.js sum part*.jsonl
 // --ai A:B: your side's CPU level and the snapshot's (2:2 the CPU mirror; 3:2 the pilot world: every player beats a CPU-played snapshot by the
-// sim AI's edge). --edge: each fight is also played with the levels 3:2 and 2:3 on the same decks (the edge RANK1-6 assumes is 65%).
+// sim AI's edge). --edge: each fight is also played with the levels 3:2 and 2:3 on the same decks (the edge RANK1-6 assumes is 65%). --flip q: a lost or
+// drawn match is won with odds q (an assumed pilot edge, e.g. RANK1-6's 65%; the fight's facts stay as fought). --bench: each boss fight is also fought
+// against every road boss of Maps 5-14 (Level 10 and road decks), for EX.BOSS.MAPS.
 // Shard by days (one process a block; 2 cores shared: nice -n 10, keep a block under ~10 minutes).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js'));
-const F = require('./fight.js'), S = require('./sim.js');
+const F = require('./fight.js'), S = require('./sim.js'), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
 // E2's clock (seconds): a fight round at Fast (sim.js SEC), a pick, an activity, the start (leader + 3 of 6), the boss's opener.
 const SEC = {round: 18, step: 8, act: 20, start: 30, opener: 6};
 const EX0 = JSON.parse(JSON.stringify(R.EX)), GOALS0 = JSON.parse(JSON.stringify(R.GOALS)), MISSIONS0 = JSON.parse(JSON.stringify(R.MISSIONS));
@@ -20,25 +22,29 @@ const reset = (T, T0)=>{ Object.keys(T).forEach(k=> delete T[k]); Object.assign(
 function withVariant(v, fn){ try{ deep(R.EX, v.ex); deep(R.GOALS, v.goals); deep(R.MISSIONS, v.missions); return fn(); } finally { reset(R.EX, EX0); reset(R.GOALS, GOALS0); reset(R.MISSIONS, MISSIONS0); } }
 
 // One day's league: n runs; returns a row a run (and the edge rows).
-function day(d, n, ai, edge, v){
-  const cx = {defs: S.ctx.defs, road: S.ctx.road}, fights = new Map(), edges = []; // a fresh ctx: the model's bot memo is per ctx (a variant changes the bots)
+function day(d, n, ai, edge, v, bench, flip){
+  const cx = {defs: S.ctx.defs, road: S.ctx.road}, fights = new Map(), edges = [], benches = []; // a fresh ctx: the model's bot memo is per ctx (a variant changes the bots)
   const fight = (run, x)=>{ const boss = !!(x && x.boss), o = F.fight(cx, run, {aiA: ai[0], aiB: ai[1], boss: v.boss});
+    if(flip && !boss && o.res !== true && Gh.mulberry32(Gh.hashStr(run.seed + '|flip|' + run.fights))() < flip) o.res = true; // an assumed pilot edge: a lost or drawn match won with odds flip
     const rec = {r: run.round, kind: boss ? 'boss' : 'fight', res: o.res === true ? 'w' : o.res === false ? 'l' : 'd', rounds: o.rounds, bot: !boss && !!(x && x.bot), hp: o.hpA, foeHp: o.hpB, facts: o.facts};
     if(edge && !boss){ const e = {}; [[3, 2], [2, 3], [2, 2]].forEach(([a, b])=>{ const z = a === ai[0] && b === ai[1] ? o : F.fight(cx, run, {aiA: a, aiB: b}); e[a + ':' + b] = z.res === true ? 1 : z.res === false ? 0 : 0.5; }); edges.push(e); }
+    if(bench && boss) for(let m = 5; m <= 14; m++) for(const lv of [F.LEVEL, 'road']){ const node = (cx.road[m] || {nodes: {}}).nodes.boss, c = JSON.parse(JSON.stringify(run)); if(!node || !node.length) continue;
+      c.pending.foe = {map: m, id: cx.road[m].id, node: node[0]}; const z = F.fight(cx, c, {aiA: ai[0], aiB: ai[1], boss: {level: lv}});
+      benches.push({v: v.id, ai: ai.join(':'), bench: {map: m, lv, res: z.res === true ? 'w' : z.res === false ? 'l' : 'd', facts: z.facts, rounds: z.rounds}}); }
     (fights.get(run) || fights.set(run, []).get(run)).push(rec); return o; };
   const L = S.league(cx, d, n, fight);
   return L.runs.map((run, i)=>{ const fs_ = fights.get(run) || [], steps = run.log.filter(e=> typeof e === 'object' && !e.fight).length;
     const sec = SEC.start + fs_.reduce((t, f)=> t + f.rounds * SEC.round + (f.kind === 'boss' ? SEC.opener : 0), 0) + steps * SEC.step;
-    return {v: v.id, ai: ai.join(':'), day: d, i, over: run.over, wins: run.wins, losses: run.losses, draws: run.draws, rounds: run.round, mdone: run.mdone, arts: run.relics.length, army: R.armySize(run),
-      boss: run.boss, leader: run.leader, fights: fs_, min: +(sec / 60).toFixed(2), real: L.meets.filter(m=> m.me === 'p' + i && !m.bot).length, met: L.meets.filter(m=> m.me === 'p' + i).length}; }).concat(edges.map(e=> ({v: v.id, edge: e, day: d})));
+    return {v: v.id, ai: ai.join(':') + (flip ? ' flip' + flip : ''), day: d, i, over: run.over, wins: run.wins, losses: run.losses, draws: run.draws, rounds: run.round, mdone: run.mdone, arts: run.relics.length, army: R.armySize(run),
+      boss: run.boss, leader: run.leader, fights: fs_, min: +(sec / 60).toFixed(2), real: L.meets.filter(m=> m.me === 'p' + i && !m.bot).length, met: L.meets.filter(m=> m.me === 'p' + i).length}; }).concat(edges.map(e=> ({v: v.id, edge: e, day: d})), benches);
 }
 function arg(a, k, d){ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; }
 function cmdRun(a){
-  const [d0, d1] = String(arg(a, '--days', '550')).split('-').map(Number), n = +arg(a, '--n', 24), ai = String(arg(a, '--ai', '2:2')).split(':').map(Number), edge = a.includes('--edge');
+  const [d0, d1] = String(arg(a, '--days', '550')).split('-').map(Number), n = +arg(a, '--n', 24), ai = String(arg(a, '--ai', '2:2')).split(':').map(Number), edge = a.includes('--edge'), bench = a.includes('--bench'), flip = +arg(a, '--flip', 0);
   const file = arg(a, '--variants', null), only = arg(a, '--only', ''); let vs = file ? JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8')) : [{id: 'base'}];
   if(only) vs = vs.filter(v=> only.split(',').includes(v.id));
   const out = arg(a, '--out', null), rows = [];
-  vs.forEach(v=>{ for(let d = d0; d <= (d1 || d0); d++){ const t = Date.now(), got = withVariant(v, ()=> day(d, n, ai, edge, v)); rows.push(...got);
+  vs.forEach(v=>{ for(let d = d0; d <= (d1 || d0); d++){ const t = Date.now(), got = withVariant(v, ()=> day(d, n, ai, edge, v, bench, flip)); rows.push(...got);
     if(out) fs.appendFileSync(out, got.map(r=> JSON.stringify(r)).join('\n') + '\n'); console.error(v.id + ' day ' + d + ': ' + ((Date.now() - t) / 1000).toFixed(0) + ' s'); } });
   if(!out) console.log(summary(rows));
 }
@@ -46,6 +52,7 @@ function cmdRun(a){
 const pct = (k, n)=> n ? (100 * k / n).toFixed(0) + '%' : '-', mean = a=> a.length ? a.reduce((x, y)=> x + y, 0) / a.length : 0;
 const med = a=>{ if(!a.length) return 0; const s = a.slice().sort((x, y)=> x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 function summary(rows){
+  const benchRows = rows.filter(r=> r.bench); rows = rows.filter(r=> !r.bench);
   const by = {}; rows.forEach(r=>{ const k = r.v + (r.ai ? ' ' + r.ai : ''); if(r.edge) (by[r.v + ' edge'] = by[r.v + ' edge'] || []).push(r); else (by[k] = by[k] || []).push(r); });
   const out = ['variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met'];
   Object.keys(by).sort().forEach(k=>{ const rs = by[k];
@@ -63,6 +70,12 @@ function summary(rows){
     const leaders = {}; rs.forEach(r=>{ const l = leaders[r.leader] = leaders[r.leader] || [0, 0]; l[0]++; l[1] += r.wins; });
     out.push('   leaders (runs, mean wins): ' + Object.keys(leaders).sort().map(l=> l + ' ' + leaders[l][0] + ' ' + (leaders[l][1] / leaders[l][0]).toFixed(1)).join(', ') + ' | bramble hp r1 ' + mean(M.filter(f=> f.r === 1).map(f=> f.hp)).toFixed(0) + ', r5 ' + mean(M.filter(f=> f.r === 5).map(f=> f.hp)).toFixed(0) + ', r10 ' + mean(M.filter(f=> f.r === 10).map(f=> f.hp)).toFixed(0));
   });
+  if(benchRows.length){ const gk = Object.keys(R.GOALS), C3 = (n)=> n < 3 ? 0 : n * (n - 1) * (n - 2) / 6, cell = {};
+    benchRows.forEach(r=>{ const b = r.bench, k = r.v + ' ' + r.ai + ' Map ' + String(b.map).padStart(2) + ' ' + b.lv; const c = cell[k] = cell[k] || {n: 0, w: 0, any3: 0, g: {}};
+      const F = Object.assign({won: b.res === 'w' ? 1 : 0}, b.facts), met = gk.filter(g=>{ const G = R.GOALS[g]; return (!G.win || F.won) && F[G.k] >= (G.min == null ? -Infinity : G.min) && F[G.k] <= (G.max == null ? Infinity : G.max); });
+      c.n++; c.w += b.res === 'w'; c.any3 += 1 - C3(gk.length - met.length) / C3(gk.length); met.forEach(g=> c.g[g] = (c.g[g] || 0) + 1); });
+    out.push('boss bench (each boss fight of the league fought against every road boss of Maps 5-14; goal>=1: the chance 3 random goals of ' + gk.length + ' hold at least one)');
+    Object.keys(cell).sort().forEach(k=>{ const c = cell[k]; out.push('   ' + k.padEnd(28) + ' n ' + c.n + ' won ' + pct(c.w, c.n) + ' goal>=1 ' + pct(c.any3 * 1000, c.n * 1000) + ' | ' + gk.map(g=> g + ' ' + pct(c.g[g] || 0, c.n)).join(' ')); }); }
   return out.join('\n');
 }
 function cmdSum(files){ console.log(summary(files.flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))))); }
