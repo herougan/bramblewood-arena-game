@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '20d9f81986e3', BUILD_CARD_HASH = '5b0e05688f24d12da8f66e5c5cc95b3c2282d7228bf091c505e32c4628648fb2';
+const BUILD_ID = '0696818d5669', BUILD_CARD_HASH = '5b0e05688f24d12da8f66e5c5cc95b3c2282d7228bf091c505e32c4628648fb2';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9307,6 +9307,8 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mi:17-A-1': 'arctic-cod',
 };
 const SKIRMISH_FIRST_PACKS = {
+  'msn:30-5': {kind:'free', id:'gold'},
+  'me:20-A-1': {kind:'free', id:'gold'},
   'mi:17-A-5': {kind:'free', id:'gold'},
   'mi:17-A-6': {kind:'free', id:'gold'},
   'mwg:34-2': {kind:'free', id:'gold'},
