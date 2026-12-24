@@ -22,7 +22,10 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:8, bloodPrice:8, drain:12, essence:8, plating:8, cook:5, catalyst:3, grace:0.5},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5},
+  // LABDOD1-SIM (2026-12-25, tools/rogue/labdod.js probe): Reagent 8 -> 4 Health (EXA-42: the one Laboratory option worse than Walk on, -1.8 points of a match,
+  // a Tier 1 artefact -4.0; 437 visits); Cook 5 -> 3 (EXA-44: +5 for every match beat Rest's +10 for one from the 2nd match on; a point of Health is 0.44
+  // points of a match, so +3 for the ~3.5 matches left is Rest's worth, Cook the early pick, Rest the late or last-heart one).
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
@@ -314,7 +317,8 @@ const OPT = {
     go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
   stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
   // Forge: 3 of these
-  temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1), r)}),
+  // LABDOD1-SIM (2026-12-25, EXA-43): a v 4 run's Health is full but after a cost, so Temper never rolls Mend there (it read 0 points of a match)
+  temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> (k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1) && (k !== 'mend' || run.v !== ROUND_V)), r)}),
     go:(ctx, run, o)=>{ if(!BR_UP[o.s]) return false; if(o.s === 'hp'){ run.maxHp += BR_UP.hp; run.hp += BR_UP.hp; } else { const br = run.br = brOf(run); br[o.s] += BR_UP[o.s]; } return true; }},
   hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:statUp(0, 3)}, sharpen:{need:1, go:statUp(2, 0)},
   tech:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), can:(ctx, run, o, id)=> !(run.patches[id] || {}).tech, go:(ctx, run, o, [id])=>{ patchOf(run, id).tech = o.t; return true; }},
@@ -870,4 +874,5 @@ const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGET
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
+Object.assign(api, {openStop, bagFor}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

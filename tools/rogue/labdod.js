@@ -7,7 +7,7 @@
 //     --a / --b: the two answerers (default policy / random; 'policy:{"D":11}' is the policy with other weights).
 //   node tools/rogue/labdod.js probe --acts lab,forge,altar,camp,temple,shop --days 710-711 [--n 12] [--every 2] [--panel 10] [--horizon 0] --out probe.jsonl
 //     The balance measure: a policy league; at every --every-th round's activity of each run, that state is copied and each named activity is
-//     opened there (the Shop only where the day put one); each option it offers is taken (on the card the policy would pick), and Walk on (the
+//     opened there (the Shop too: its stock as the model makes it there); each option it offers is taken (on the card the policy would pick), and Walk on (the
 //     Campfire: Rest). Each copy's next match is fought against a panel of --panel foes: the same league's snapshots at that round (a first pass
 //     of the day keeps them; nearest in wins first), else the day's bots; the same foes and seeds for every option. An option's worth is its share
 //     won less Walk on's, in points of a match. --horizon h also plays each copy on under
@@ -90,11 +90,11 @@ function probeAt(cx, run, kinds, h, k, d, i, foes){
   const rows = [], p0 = run.pending;
   kinds.forEach(K=>{
     const base = clone(run);
-    if(K === 'shop'){ if(p0.k !== 'shop' || p0.sold.length) return; }
+    if(K === 'shop'){ if(p0.k !== 'shop' || p0.sold.length) base.pending = R.openStop(cx, base, 'shop'); } // the day's own Shop, else one opened here
     else base.pending = K === 'camp' ? {k: 'camp', o: R.actOffers(cx, base, 'camp')} : {k: 'act', a: K, o: R.actOffers(cx, base, K)};
     const {out, pol} = candidates(cx, base); if(out.length < 2) return;
     const cand = out.map(x=>{ const c = clone(base); if(!R.choose(cx, c, x.c, 0)) return null; const rate = k ? panel(cx, c, k, d, foes) : null, res = h ? rollout(cx, c, run.round, h) : [];
-      const o = base.pending.k === 'act' && Number.isInteger(x.c.pick) ? base.pending.o[x.c.pick] : null, roll = o ? (o.k || o.t || o.s || (o.art && R.ARTS[o.art] ? 'T' + R.ARTS[o.art].t : '')) : '';
+      const o = base.pending.k === 'act' && Number.isInteger(x.c.pick) ? base.pending.o[x.c.pick] : null, roll = o ? (o.k || o.t || (typeof o.s === 'string' ? o.s : '') || (o.art && R.ARTS[o.art] ? 'T' + R.ARTS[o.art].t : '')) : ''; // (Transmute's s is a seed)
       return {id: x.id, roll, c: x.c, v: +x.v.toFixed(2), rate: rate == null ? null : +rate.toFixed(3), gain: wins(res), res: res.join(''), over: c.over || null}; }).filter(Boolean);
     rows.push({kind: 'probe', act: K, day: d, i, r: run.round, w: run.wins, hearts: run.hearts, leader: run.leader, offered: K === 'shop' ? null : base.pending.o.map(o=> o.id), pol, k, h, cand}); });
   return rows; }
@@ -148,7 +148,7 @@ function summary(rows, a_rolls){
       + (rs[0].h ? ', ' + mean(lb.map(c=> c.gain)).toFixed(2) + ' wins in ' + rs[0].h + ' rounds' : '') + '; the policy takes ' + baseId + ' ' + pct(polBase, L.length));
     out.push('   option        offered   d match pts (se)   best of visit  policy picks  policy value d' + (rs[0].h ? '   d wins (se)' : ''));
     const sig = x=> mean(x.dr) - 2 * se(x.dr) > 0 ? ' +' : mean(x.dr) + 2 * se(x.dr) < 0 ? ' -' : '  ';
-    if(a_rolls) rs.forEach(r=>{ const b = r.cand.find(c=> c.id === baseId); if(!b) return; r.cand.forEach(c=>{ if(!c.roll || c.rate == null || b.rate == null) return; const x = ids[c.id + '/' + c.roll] = ids[c.id + '/' + c.roll] || {d: [], dr: [], best: 0, pol: 0, n: 0, val: [], sub: true};
+    if(a_rolls) rs.forEach(r=>{ const b = r.cand.find(c=> c.id === baseId); if(!b) return; r.cand.forEach(c=>{ if(!c.roll || /^\d+$/.test(c.roll) || c.rate == null || b.rate == null) return; const x = ids[c.id + '/' + c.roll] = ids[c.id + '/' + c.roll] || {d: [], dr: [], best: 0, pol: 0, n: 0, val: [], sub: true};
       x.n++; x.dr.push(100 * (c.rate - b.rate)); x.pol += r.pol === c.id; x.val.push(c.v - b.v); }); });
     Object.keys(ids).sort((a, b)=> mean(ids[b].dr) - mean(ids[a].dr)).forEach(id=>{ const x = ids[id], f = v=> (v >= 0 ? '+' : '') + v.toFixed(1);
       out.push('   ' + id.padEnd(14) + String(x.n).padStart(6) + ('    ' + f(mean(x.dr)) + ' (' + se(x.dr).toFixed(1) + ')' + sig(x)).padEnd(20) + pct(x.best, x.n).padStart(13) + pct(x.pol, x.n).padStart(13) + f(mean(x.val)).padStart(14)

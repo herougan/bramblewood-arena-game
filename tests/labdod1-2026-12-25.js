@@ -5,7 +5,7 @@
 //      (Train, Catalyst, Anneal, Tithe) are never offered; a bad answer changes nothing; the Shop's buys do what they say;
 //   2. the bots' pick policy (tools/rogue/policy.js): it always answers, the same state gives the same answer, it never gives up its best card, takes a
 //      strong card over a weak one, keeps Health when it costs a match; a small league through the loop with it;
-//   3. the numbers the measures set (EXA-40 to EXA-45; tools/rogue/labdod.js) are the ones in EX.
+//   3. the numbers the measures set (EXA-40 to EXA-46; tools/rogue/labdod.js) are the ones in EX.
 // Also reads bramblewood-engine.js, bramblewood-ghosts.js, bramblewood-budget.js, bramblewood-integrity.js, tools/lib_bramble.js, tools/rogue/fight.js,
 // tools/rogue/sim.js, tools/rogue/policy.js, tools/rogue/labdod.js, tools/rogue/async.js, arena_app.js, canonical/cards.json, canonical/map-pools.json.
 'use strict';
@@ -150,14 +150,19 @@ const before = (run, id)=> clone(l10(run, id) || {});
   run.pending = {k: 'steps', steps: [{t: 'card', o: [weak, strong]}], next: {k: 'open', a: 'shop'}}; const c = P.choices(ctx, run)[0].c; ok(c.pick === 1, 'the policy takes ' + strong + ' over ' + weak + ' (' + JSON.stringify(c) + ')');
   const r2 = at('pol-thin', 1, 2, 4); r2.pending = {k: 'act', a: 'lab', o: [{id: 'distil'}]}; const pw = Object.keys(r2.army).sort().map(id=> [id, P.power(r2, id)]).sort((x, y)=> x[1] - y[1]);
   const d = P.choices(ctx, r2)[0].c; ok(d.card === pw[0][0], 'Distil gives up the weakest card (' + d.card + ', weakest ' + pw[0][0] + ')');
-  const r3 = at('pol-hp', 2, 0, 9); r3.hp = r3.maxHp; r3.pending = {k: 'act', a: 'lab', o: [{id: 'reagent', art: 'acorn'}]}; ok(P.choices(ctx, r3)[0].c.leave === true, 'Reagent: 8 Health is worth more than 40 Shells'); }
+  const r3 = at('pol-hp', 2, 0, 9); r3.hp = r3.maxHp = EX.HP; r3.pending = {k: 'act', a: 'lab', o: [{id: 'reagent', art: 'pebble'}]};
+  ok(P.choices(ctx, r3)[0].c.leave === true, 'Reagent: ' + EX.ACT.reagent + ' Health in every match is worth more than the Pebble (+10 Shells a pass)');
+  r3.pending = {k: 'act', a: 'lab', o: [{id: 'reagent', art: 'stoneSkin'}]}; ok(P.choices(ctx, r3)[0].c.pick === 0, 'Reagent: but not more than Stone Skin (Armour 1 for the bramble)'); }
 { // a small mixed league through the loop (both answerers run, the counts come back)
   const rows = LD.aiDay(705, 4, false, {id: 'test'}), ai = rows.filter(r=> r.kind === 'ai');
   ok(ai.length === 8 && ai.filter(r=> r.pol).length === 4 && ai.every(r=> r.over || r.round >= 1), 'a 4-run league twice (policy on even, then odd runs): ' + ai.map(r=> (r.pol ? 'p' : 'r') + r.wins).join(' '));
   ok(ai.filter(r=> r.pol).every(r=> Object.keys(r.picks).length > 0), 'the policy\'s answers are counted'); }
 
-// ---- 3. the measured numbers (EXA-40 to EXA-45; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 8)
-eq(EX.ACT, EX.ACT, 'EX.ACT read');
+// ---- 3. the measured numbers (EXA-40 to EXA-46; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
+eq([EX.RD.BAG, EX.RD.GROW, R.RV], [true, 0, 3], 'the activity bag on, cards by act, snapshot rules 3 (EXA-40, EXA-41)');
+eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST], [4, 3, 10], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18)');
+{ let mend = 0; for(let i = 0; i < 200; i++){ const run = at('temper' + i, i % 4, 0); mend += R.OPT.temper.roll(ctx, run, Gh.mulberry32(i)).s === 'mend' ? 1 : 0; }
+  ok(mend === 0, 'Temper never rolls Mend in a v 4 run (EXA-43)'); }
 
 console.log(`labdod1: ${checks - fails}/${checks} checks passed`);
 process.exit(fails ? 1 : 0);
