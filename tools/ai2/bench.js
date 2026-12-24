@@ -10,8 +10,8 @@
 //        it came, ...) and, with --regret, every seat-1 decision scored by rollouts (tools/bench/lookahead.js's method: replay the game to the
 //        decision, try each choice, play both seats R=2 rounds on K=2 fixed RNGs, HQ + board score): the CPU's pick against the best choice.
 //   node tools/ai2/bench.js report --tags a,b [--a 3]   win rate of level a (95% CI), per deck, and the time per turn of each level
-//   node tools/ai2/bench.js sweep --level 3 [--shard 0/2] --tag <t>   every fieldable card, 4 copies in a plain deck vs itself (card-matrix
-//        style): crashes, stalls (a game past its round cap or over 20 s) and draws, per card.
+//   node tools/ai2/bench.js sweep --level 3 [--games 1|2] [--shard 0/2] --tag <t>   every fieldable card, 4 copies in a plain deck vs itself
+//        (card-matrix style; game 0 the level on both seats, game 1 vs level 2): crashes, stalls (a game over 20 s) and draws, per card.
 const fs = require('fs'), path = require('path');
 const L = require('./lib.js');
 const argv = process.argv.slice(2), CMD = argv[0] || 'help';
@@ -190,7 +190,7 @@ function sweep() {
     const deck = { [id]: 4 }; filler.forEach(f => { deck[f] = (deck[f] || 0) + 4; });
     const ctx = { en: { kind: 'mirror' }, defs, rules: { phase: 'cycle', aiGuardLethal: true }, mode: G.CONQUEST_DEFAULT_MODE || 'open', cpu: LV, myCastle: castle, mineCache: new Map(), seedBase: L.fnv('ai2sweep|' + id) };
     ctx.mine = ctx.oppMine = deck; const row = { id, games: 0, err: null, draws: 0, slow: 0, ms: 0 };
-    for (let k = 0; k < 2; k++) { const s = Date.now();
+    for (let k = 0; k < +opt('games', 1); k++) { const s = Date.now(); // game 0: the level on both seats; game 1: vs level 2
       try { const r = L.playSeats(ctx, L.seedOf(ctx, k), LV, k ? 2 : LV); row.games++; if (r.res === 0.5) row.draws++; } catch (e) { row.err = String(e && e.stack || e).split('\n').slice(0, 3).join(' | '); break; }
       const dt = Date.now() - s; row.ms += dt; if (dt > 20000) row.slow++; }
     fs.appendFileSync(file, JSON.stringify(row) + '\n'); });
