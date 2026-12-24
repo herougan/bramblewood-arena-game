@@ -63,7 +63,7 @@ const LIST = flag('--list');
 const TEST_TIMEOUT = +process.env.BW_TEST_TIMEOUT || 600;
 // 2026-11-28 (TESTFIX14): tests known to take longer than the cap get their own (seconds); flows.py walks every page, about 10-11 min
 // 2026-12-11 (TESTDEBT1): lookahead plays 200 mirror fights with the look-ahead pilot (about 3 s a fight): 404-512 s alone, killed at 600 s in the 05:34 full run beside another test (-j 2)
-const TEST_CAPS = { 'tests/e2e/flows.py': 1500, 'tests/e2e/rpg_flow_2026_12_24.py': 2700 /* 2026-12-24 (E2E-RPG): a new guest's tutorial and road to Map 3, one width a run, about 20-30 min */, 'tests/lookahead-2026-11-22.js': 1200, 'tests/fxlayer1-2026-12-17.js': 1800, 'tests/uiux1e-2026-12-19.js': 1800 }; // 2026-12-23 (BATTLE2): four page sizes of fx checks, six widths of fight checks
+const TEST_CAPS = { 'tests/e2e/flows.py': 1500, 'tests/e2e/rpg_flow_2026_12_24.py': 7200 /* 2026-12-24 (E2E-RPG): a new guest's tutorial and road to Map 3, one width a run, about 22 min of play in segments of at most ~9 min under the lock (SELF_LOCK), plus the waits for the lock between them */, 'tests/lookahead-2026-11-22.js': 1200, 'tests/fxlayer1-2026-12-17.js': 1800, 'tests/uiux1e-2026-12-19.js': 1800 }; // 2026-12-23 (BATTLE2): four page sizes of fx checks, six widths of fight checks
 
 // ---- the list, read from run-all.sh ----
 const runAll = fs.readFileSync(path.join(ROOT, 'tests', 'run-all.sh'), 'utf8');
@@ -240,13 +240,15 @@ solo.forEach(t => queue.splice(queue.indexOf(t), 1));
 // browser tests or a simulation never run beside it (timing checks failed at load 8-9); its time limit starts once it holds the lock
 const LOCK_UI = process.env.CI !== 'true' && !process.env.PIPELINE_LOCK_HELD && !process.env.BW_NO_LOCK;
 const LOCK_WAIT = +process.env.BW_LOCK_WAIT || 3600;
+// 2026-12-24 (E2E-RPG): a long browser test that takes and gives back the lock per segment itself (each segment under locked.sh), so other packages' tests run between its segments
+const SELF_LOCK = new Set(['tests/e2e/rpg_flow_2026_12_24.py']);
 const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
 const lockHolder = () => { try { return fs.readFileSync(path.join(CACHE_DIR, '..', 'bramble-pipeline.lock'), 'utf8').trim(); } catch (e) { return '?'; } };
 function runOne(t) {
   return new Promise(resolve => {
     let t0 = Date.now();
     const argv = [t.file, ...(t.extra ? t.extra.split(/\s+/) : [])];
-    const locked = LOCK_UI && isBrowser(t);
+    const locked = LOCK_UI && isBrowser(t) && !SELF_LOCK.has(t.file);
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
     const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
     const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', 'ui', t.cmd, ...argv], { cwd: ROOT, env, detached: true })

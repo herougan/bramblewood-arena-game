@@ -18,7 +18,10 @@ centre is the action itself), and the screen the step expects.
   python3 tests/e2e/rpg_flow_2026_12_24.py            both widths
   python3 tests/e2e/rpg_flow_2026_12_24.py 390        one width
   RPGFLOW_SHOTS=1 ...                                  a picture of every step in tests/out/e2e-shots/rpgflow/
-Exit 0 / 1. Run under the ui lock (tests/run.js takes it for tests/e2e/*; by hand: bash tools/pipeline/locked.sh --class ui ...).
+Exit 0 / 1. The flow runs as segments (tutorial, road x N, rest), each its own process that takes the ui lock and gives it back
+(tools/pipeline/locked.sh), so no segment holds it more than about 9 minutes (2026-12-24, coordinator: other packages' browser tests
+queue behind it); the save passes between segments in tests/out/rpgflow-state-<width>.json. Run it plainly, not under locked.sh
+(under a lock already held the segments run straight); tests/run.js leaves this file's locking to it (SELF_LOCK).
 """
 import asyncio, sys, os, time, json, re
 from playwright.async_api import async_playwright
@@ -36,15 +39,16 @@ def log(w, msg): print(f'  {w:>4} {msg}', flush=True)
 
 class Flow:
     def __init__(self, pg, w):
-        self.pg, self.w, self.errs, self.seen_errs, self.step, self.n = pg, w, [], 0, 'boot', 0
+        self.pg, self.w, self.errs, self.seen_errs, self.step, self.n_shot = pg, w, [], 0, 'boot', 0
         self.closed = {}; self.done_camp = False; self.swapped = False; self.noted = {}; self.bypassed = []
+        self.n, self.streak, self.last, self.ck_map = 0, 0, None, None
     def fail(self, msg):
         fails.append(f'{self.w} [{self.step}] {msg}'); log(self.w, f'FAIL [{self.step}] {msg}')
     def ok(self, msg): log(self.w, f'ok   [{self.step}] {msg}')
     async def shot(self, name):
         if not SHOTS: return
-        os.makedirs(SHOT_DIR, exist_ok=True); self.n += 1
-        try: await self.pg.screenshot(path=os.path.join(SHOT_DIR, f'{self.w}-{self.n:02d}-{re.sub(r"[^a-z0-9]+", "-", name.lower())}.png'))
+        os.makedirs(SHOT_DIR, exist_ok=True); self.n_shot += 1
+        try: await self.pg.screenshot(path=os.path.join(SHOT_DIR, f'{self.w}-{self.n_shot:02d}-{re.sub(r"[^a-z0-9]+", "-", name.lower())}.png'))
         except Exception: pass
     async def begin(self, step):
         await self.check_errors(); self.step = step; log(self.w, f'---- {step}')
@@ -260,7 +264,7 @@ async def results(f, label):
 ROAD = """(()=>{ const p = loadConquestProgress(), main = mainConquestMaps(), nf = homeNextFight();
   return {passed: mapsPassed(), maps: main.slice(0, 5).map(m=> m.id), next: nf ? {map: nf.map.id, mapNo: main.indexOf(nf.map), node: nf.node.key, name: nf.node.name, kind: nf.node.kind} : null,
     energy: currentEnergy(), done: (p.completed || []).length, tab: currentTab, sub: playSubTab, match: !!matchState}; })()"""
-CKPT = os.environ.get('RPGFLOW_CKPT')  # dev only: a folder to save (RPGFLOW_SAVE=1) or start from (RPGFLOW_FROM=<name>) a save
+CKPT = os.environ.get('RPGFLOW_CKPT')  # dev only: a folder for a save at each map (RPGFLOW_SAVE=1)
 async def save_ckpt(f, name):
     if not (CKPT and os.environ.get('RPGFLOW_SAVE')): return
     os.makedirs(CKPT, exist_ok=True)
@@ -353,7 +357,7 @@ async def road_fight(f, label, auto, bypass=False):
     if not await to_map(f): f.fail(f'not back on the map: {await f.ev(ROAD)}'); await f.shot(label + ' not on map')
     return s['winner'] if s else None
 
-async def road(f):
+async def road_intro(f):
     pg, w = f.pg, f.w
     log(w, 'road: ' + json.dumps(await f.ev(ROAD)))
     # ---- 5. the main menu: the Exploration box, open
@@ -374,26 +378,30 @@ async def road(f):
     await f.begin('conquest map')
     if not await f.wait("currentTab === 'play' && playSubTab === 'conquest' && !!document.getElementById('mapDockFight')", 20): f.fail(f'the Exploration box did not open the map at a fight: {await f.ev(ROAD)}')
     await pg.wait_for_timeout(1500); await f.clear(); await f.overflow('conquest map'); await f.shot('conquest map')
-    # ---- 7. the road: Map 0's first fight by hand, then on (Auto-play at 5x) until Map TARGET_MAP opens
-    n, streak, last = 0, 0, None
-    while n < 90:
+async def road_loop(f, budget):
+    """The road from where the save stands: Map 0's first fight by hand, the rest sped up, until Map TARGET_MAP is open (True) or the
+    segment's time budget is spent (False: the next segment carries on from the save)."""
+    t0 = time.time(); played = 0
+    while f.n < 90:
         r = await f.ev(ROAD)
-        if r['passed'] >= TARGET_MAP - 1: break
-        if not r['next']: f.fail(f'no next fight on the road: {r}'); break
-        n += 1; label = f'fight {n} {r["next"]["mapNo"]}:{r["next"]["node"]} {r["next"]["name"]}'
-        if r['next']['map'] != getattr(f, 'ck_map', None): f.ck_map = r['next']['map']; await save_ckpt(f, f'map{r["next"]["mapNo"]}')
+        if r['passed'] >= TARGET_MAP - 1:
+            f.ok('road: ' + json.dumps(r)); await save_ckpt(f, 'road-end'); return True
+        if not r['next']: f.fail(f'no next fight on the road: {r}'); return True
+        if played and time.time() - t0 > budget: return False
+        await to_map(f)
+        f.n += 1; played += 1; label = f'fight {f.n} {r["next"]["mapNo"]}:{r["next"]["node"]} {r["next"]["name"]}'
+        if r['next']['map'] != f.ck_map: f.ck_map = r['next']['map']; await save_ckpt(f, f'map{r["next"]["mapNo"]}')
         await f.begin(label)
         key = r['next']['map'] + ':' + r['next']['node']
-        bypass = streak >= BLOCK_AFTER and key == last
+        bypass = f.streak >= BLOCK_AFTER and key == f.last
         if bypass:
             f.bypassed.append(key)
-            log(f.w, f'WARN {key} {r["next"]["name"]} lost {streak} times in a row with the reference pilot: won by the admin Auto-win path so the flow goes on (E2E-RPG-3)')
-        win = await road_fight(f, label, auto=(n > 1), bypass=bypass)
+            log(f.w, f'WARN {key} {r["next"]["name"]} lost {f.streak} times in a row with the reference pilot: won by the admin Auto-win path so the flow goes on (E2E-RPG-3)')
+        win = await road_fight(f, label, auto=(f.n > 1), bypass=bypass)
         if win == 1 and not await f.ev(f"loadConquestProgress().completed.includes(conquestNodeId('{r['next']['map']}', '{r['next']['node']}'))"): f.fail(f'{key} won but not cleared (progress)')
-        streak = 0 if win == 1 else (streak + 1 if key == last else 1); last = key
+        f.streak = 0 if win == 1 else (f.streak + 1 if key == f.last else 1); f.last = key
         if not f.done_camp and await f.ev("!!document.querySelector('.map-spot[data-spot=\"deck\"]')"): await camp(f)
-    f.ok('road: ' + json.dumps(await f.ev(ROAD)))
-    await save_ckpt(f, 'road-end')
+    f.fail('90 fights and Map %d is still closed' % TARGET_MAP); return True
 
 async def camp(f):
     """The Camp: its map spot (new after 0-1 and 0-2), then the deck editor: Suggest swap -> Swap, then Save; the saved deck changed."""
@@ -547,42 +555,89 @@ async def places(f):
         if await f.ev("!!(SETTINGS_OPEN && SETTINGS_OPEN.size)"): f.fail('Escape did not close Settings')
     await f.check_errors()
 
-async def run_width(b, w, h):
-    print(f'== {w}x{h}', flush=True)
-    ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=False)
-    async def offline(r):
-        u = r.request.url
-        if u.startswith(('file:', 'data:', 'blob:')): await r.continue_()
-        else: await r.abort()
-    await ctx.route('**/*', offline)
-    pg = await ctx.new_page(); f = Flow(pg, w)
-    pg.on('pageerror', lambda e: f.errs.append(str(e)[:300])); pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
-    t0 = time.time(); start = os.environ.get('RPGFLOW_FROM')
-    try:
-        if start:  # dev only: start from a saved checkpoint
-            data = open(os.path.join(CKPT, f'{w}-{start}.json')).read()
-            await pg.add_init_script("(()=>{ if(sessionStorage.getItem('rpgflow_loaded')) return; sessionStorage.setItem('rpgflow_loaded', '1'); localStorage.clear(); const d = " + data + "; Object.keys(d).forEach(k=> localStorage.setItem(k, d[k])); })()")
-            await pg.goto(URL); await f.wait("typeof mapsPassed === 'function' && typeof currentTab !== 'undefined'", 40); await pg.wait_for_timeout(3000)
-        elif not await tutorial(f, t0): return
-        if start != 'road-end': await road(f)
-        await shop(f)
-        await places(f)
-    except Exception as e:
-        f.fail('exception ' + str(e)[:400]); await f.shot('exception')
-    finally:
-        await f.check_errors()
-        log(w, f'closed in-between screens: {f.closed}; fights won by the Auto-win path (blocked): {f.bypassed}; {time.time() - t0:.0f}s')
-        await ctx.close()
+KEEP = ['closed', 'done_camp', 'swapped', 'noted', 'bypassed', 'n', 'streak', 'last', 'ck_map', 'n_shot']
+SEG_BUDGET = int(os.environ.get('RPGFLOW_SEG_SECS', '420'))  # a road segment starts no fight after this many seconds (one segment holds the ui lock about 8-9 min)
 
-async def main():
-    widths = [(1366, 860), (390, 844)]
-    if len(sys.argv) > 1: widths = [x for x in widths if str(x[0]) == sys.argv[1]] or [(int(sys.argv[1]), 844)]
+async def run_segment(seg, w, h, state_file):
+    """One segment in its own browser, from the save in state_file (none for 'tutorial'); writes the save and the flow's notes back.
+    Segments: tutorial (boot to the conquest map and the first fight by hand), road (sped-up fights for SEG_BUDGET s; again until Map
+    TARGET_MAP opens), rest (the Shop, the locked places, Profile, Settings). A reload between segments is a player closing and reopening."""
+    st = json.load(open(state_file)) if os.path.exists(state_file) else {}
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=EXE, args=['--autoplay-policy=no-user-gesture-required'])
-        for w, h in widths: await run_width(b, w, h)
-        await b.close()
-    print(('rpg_flow: ' + str(len(fails)) + ' failed\n  ' + '\n  '.join(fails)) if fails else 'rpg_flow: all ok', flush=True)
-    sys.exit(1 if fails else 0)
+        ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=False)
+        async def offline(r):
+            u = r.request.url
+            if u.startswith(('file:', 'data:', 'blob:')): await r.continue_()
+            else: await r.abort()
+        await ctx.route('**/*', offline)
+        pg = await ctx.new_page(); f = Flow(pg, w)
+        for k, v in st.get('flow', {}).items(): setattr(f, k, v)
+        pg.on('pageerror', lambda e: f.errs.append(str(e)[:300])); pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
+        t0 = time.time(); out = 'done'
+        try:
+            if seg == 'tutorial':
+                if await tutorial(f, t0):
+                    await road_intro(f)
+                    out = 'done' if await road_loop(f, 0) else 'more'  # the first fight (by hand), then the segment ends
+                else: out = 'stop'
+            else:
+                save = st.get('ls')
+                if not save: f.fail(f'{seg}: no save from the segment before'); out = 'stop'
+                else:
+                    await pg.add_init_script("(()=>{ if(sessionStorage.getItem('rpgflow_loaded')) return; sessionStorage.setItem('rpgflow_loaded', '1'); sessionStorage.setItem('bramblewood_seen_splash', '1'); localStorage.clear(); const d = " + json.dumps(save) + "; Object.keys(d).forEach(k=> localStorage.setItem(k, d[k])); })()")
+                    await pg.goto(URL)
+                    if not await f.wait("typeof mapsPassed === 'function' && typeof currentTab !== 'undefined' && !!document.body", 60): f.fail(f'{seg}: the page did not come back from the save'); out = 'stop'
+                    else:
+                        await pg.wait_for_timeout(2500); await f.clear()
+                        if seg == 'road': out = 'done' if await road_loop(f, SEG_BUDGET) else 'more'
+                        elif seg == 'rest': await shop(f); await places(f)
+        except Exception as e:
+            f.fail('exception ' + str(e)[:400]); await f.shot('exception'); out = 'stop'
+        finally:
+            await f.check_errors()
+            try: st['ls'] = await f.ev("Object.assign({}, localStorage)")
+            except Exception: pass
+            st['flow'] = {k: getattr(f, k) for k in KEEP}
+            st.setdefault('fails', []).extend(fails); st['out'] = out
+            log(w, f'segment {seg}: {out}; {time.time() - t0:.0f}s; closed so far {f.closed}; won by the Auto-win path (blocked) {f.bypassed}')
+            json.dump(st, open(state_file, 'w'))
+            await b.close()
+
+def run_width(w, h):
+    """The whole flow at one width as segments, each its own process under the ui lock (taken and given back per segment, so other
+    packages' browser tests run in between); under a lock already held (PIPELINE_LOCK_HELD) the segments run straight."""
+    import subprocess
+    state = os.path.join(ROOT, 'tests', 'out', f'rpgflow-state-{w}.json')
+    os.makedirs(os.path.dirname(state), exist_ok=True)
+    if os.path.exists(state): os.remove(state)
+    held = bool(os.environ.get('PIPELINE_LOCK_HELD') or os.environ.get('CI') == 'true' or os.environ.get('BW_NO_LOCK'))  # as tests/run.js's LOCK_UI
+    plan, t0 = ['tutorial'], time.time()
+    while plan:
+        seg = plan.pop(0)
+        cmd = [sys.executable, os.path.abspath(__file__), str(w), '--segment', seg, '--state', state]
+        if not held: cmd = ['bash', os.path.join(ROOT, 'tools', 'pipeline', 'locked.sh'), '--class', 'ui'] + cmd
+        print(f'== {w}x{h} segment {seg}', flush=True)
+        subprocess.run(cmd, cwd=ROOT)
+        st = json.load(open(state)) if os.path.exists(state) else {'out': 'stop', 'fails': [f'{w} [{seg}] the segment wrote no state']}
+        if st.get('out') == 'stop': break
+        if seg in ('tutorial', 'road'): plan.append('road' if st.get('out') == 'more' else 'rest')
+    st = json.load(open(state)) if os.path.exists(state) else {'fails': [f'{w}: no state']}
+    print(f'== {w}x{h}: {time.time() - t0:.0f}s; fights won by the Auto-win path (blocked, E2E-RPG-3): {st.get("flow", {}).get("bypassed")}', flush=True)
+    return st.get('fails', [])
+
+def main():
+    args = sys.argv[1:]
+    if '--segment' in args:
+        seg, state = args[args.index('--segment') + 1], args[args.index('--state') + 1]
+        w = int(args[0]); asyncio.run(run_segment(seg, w, 844 if w < 800 else 860, state))
+        sys.exit(1 if fails else 0)
+    widths = [(1366, 860), (390, 844)]
+    if args: widths = [x for x in widths if str(x[0]) == args[0]] or [(int(args[0]), 844 if int(args[0]) < 800 else 860)]
+    allf = []
+    for w, h in widths: allf += run_width(w, h)
+    print(('rpg_flow: ' + str(len(allf)) + ' failed\n  ' + '\n  '.join(allf)) if allf else 'rpg_flow: all ok', flush=True)
+    sys.exit(1 if allf else 0)
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    main()
