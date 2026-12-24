@@ -2842,6 +2842,20 @@
    "updated": "2026-12-25T06:15:35",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FK2FIX",
+   "kind": "package",
+   "branch": "fk2fix",
+   "worktree": "/home/claude/wt-fk2fix",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T06:30:03",
+   "updated": "2026-12-25T06:30:03",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
