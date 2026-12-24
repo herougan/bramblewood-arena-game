@@ -3,6 +3,20 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 - [ ] SELF1-1 LANESPLIT (lane A, next after CARDNAME1-FIX; replaces LOAD3; brief /home/claude/briefs/selfcheck-0535.md): Expedition UI -> bramblewood-expedition-ui.js, puzzle screens -> bramblewood-puzzle-ui.js (hooks + ensureGroup), puzzle data lazy via setData; >= 400 K chars headroom; then EXUI1 / EXFEEL1 (lane E) and PUZZLE2-4 (lane P) run beside lane A. Was LOAD3: win back app-script headroom (perf1205d ceiling 9e6, now ~8.98e6): move rarely opened screens into split groups (tools/build/load_groups.json, LOAD2's ensureGroup) and puzzle data out of the app script (fetched or grouped on first open); target >= 400 KB headroom, no ceiling raise
 
+## Critic 2 06:20 (brief /home/claude/briefs/critic-0620.md), ranked by player impact
+- [ ] CRIT2-1 (lane A): deck editor at 390: 7 controls (one says "Hold Shift"), first pool card ~2 screens down
+- [ ] CRIT2-2 (card names, with CARDNAME2): evidence favours Look 2 + left-aligned names in the phone hand (only 33-42% of each name shows with 5 cards); CARDNAME1-1 needs the owner's confirm
+- [ ] CRIT2-3 RUNNING 07:45 (fx file + 1 line in A): loot chests show won cards with no names and replace the named card flip -> visible caption, NEW chip, tap opens the card pop
+- [ ] CRIT2-4 (lane A): pack summary at 390: 64 px cards, badges and confetti over names and buttons
+- [ ] CRIT2-5 (with E2E-RPG-5): the guest sign-in banner covers the open card detail
+- [ ] CRIT2-6 (lane A): silent taps: locked Claim all, bramble tiles, card tiles
+- [ ] CRIT2-7 (lane A): card detail chip line repeats facts ("Faction Factions", a Heron chip on a willow)
+- [ ] CRIT2-8 (lane A): Claim all waits for Map 15 -> 6 ready claims = 6 ceremonies
+- [ ] CRIT2-9 (lane A): raid "Coming Up" boxes look like broken images
+- [ ] CRIT2-10 (lane A, amends UIFILTER1-1): sub-tab labels hidden even at 1366
+- [x] Harness: tools/shot.py threaded server (07:45, coordinator)
+- CRIT1-2's test must also cover: Card Collector fires for a brand-new guest right after Tutorial I with 2 cards owned (g390d-06-node-picked.png)
+
 ## Critic 04:50 (brief /home/claude/briefs/critic-0450.md), ranked by player impact
 - [ ] CRIT1-2 (lane A, NEXT after CARDNAME1-FIX, small): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
 - [ ] CRIT1-1 (lane A, with E2E-RPG-5): the Expedition tour's dialogue dock covers Start a run and every choice; stale bubbles reappear (boss match, end screen); tests run with the tour off

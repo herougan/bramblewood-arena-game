@@ -43,7 +43,8 @@ def serve(rev=None):
             self.send_response(200); self.send_header('Content-Type', self.guess_type(p)); self.send_header('Content-Length', str(len(r.stdout)))
             self.end_headers(); self.wfile.write(r.stdout)
     handler = functools.partial(Quiet, directory=ROOT)
-    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)  # 2026-12-25 (CRIT2 harness note): threaded, a single-threaded server hung 2 of 5 fresh-guest loads on "Waking the woods…"
+    httpd.daemon_threads = True
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 

@@ -47,3 +47,4 @@
 - 07:06 running: CARDNAME1-FIX (A, after the restart), gd4kit fixes testing (B), EXRULES1 (R), critic 2.
 - 07:06 next: gd4kit merge -> TESTDEBT6 (pref / bal24 / ref6 / winrate-panel); CRIT1-2 then LANESPLIT in lane A after CARDNAME1-FIX.
 - 07:06 batch-1023e waiting for the owner's release yes; main untouched.
+- 07:45 critic 2 in: 10 items queued (CRIT2-3 chest names launched beside lane A); tools/shot.py threaded server fixed by the coordinator.
