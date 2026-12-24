@@ -1,0 +1,87 @@
+{
+ "mkf:70-5": {
+  "code": "33-5",
+  "map": "mkf",
+  "key": "70-5",
+  "deck": {
+   "selkie-wavebinder": 2,
+   "leopard-seal": 3,
+   "kelpborn-otter": 5,
+   "purple-sea-urchin": 4,
+   "glass-octopus": 2,
+   "river-mink": 2
+  },
+  "why": "sea-bass -2 / glass-octopus +2; megalodon-fossil -1 / river-mink +1; selkie-wavebinder -1 / river-mink +1",
+  "a0": 61.5,
+  "a": 54,
+  "target": 46.8,
+  "lo": 38.8,
+  "hi": 54.8,
+  "deck0": {
+   "selkie-wavebinder": 3,
+   "leopard-seal": 3,
+   "kelpborn-otter": 5,
+   "purple-sea-urchin": 4,
+   "sea-bass": 2,
+   "megalodon-fossil": 1
+  },
+  "start": 56.8,
+  "id": "33-5~c36"
+ },
+ "mpd:18-A-8": {
+  "code": "20-8",
+  "map": "mpd",
+  "key": "18-A-8",
+  "deck": {
+   "dromedary": 2,
+   "dune-packrat": 3,
+   "fennec-fox": 2,
+   "dune-jackal": 4,
+   "pale-oryx": 1,
+   "fire-hawk": 2
+  },
+  "why": "fennec-fox -2 / fire-hawk +2",
+  "a0": 72,
+  "a": 66.3,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "dromedary": 2,
+   "dune-packrat": 3,
+   "fennec-fox": 4,
+   "dune-jackal": 4,
+   "pale-oryx": 1
+  },
+  "start": 72,
+  "id": "20-8~a32"
+ },
+ "mw:5-2": {
+  "code": "6-2",
+  "map": "mw",
+  "key": "5-2",
+  "deck": {
+   "marsh-mallow-hare": 4,
+   "nutria-reedcutter": 4,
+   "planarian-splitter": 4,
+   "swamp-alligator": 1,
+   "raft-spider": 1
+  },
+  "why": "muskrat-reedgatherer -1 / nutria-reedcutter +1; swamp-alligator -2 / anhinga-spearbird +2; raft-spider -3 / planarian-splitter +3; anhinga-spearbird -1 / marsh-mallow-hare +1; anhinga-spearbird -1 / raft-spider +1",
+  "a0": 99.8,
+  "a": 97,
+  "target": 84,
+  "lo": 76,
+  "hi": 92,
+  "deck0": {
+   "marsh-mallow-hare": 3,
+   "muskrat-reedgatherer": 1,
+   "nutria-reedcutter": 3,
+   "planarian-splitter": 1,
+   "raft-spider": 3,
+   "swamp-alligator": 3
+  },
+  "start": 99.8,
+  "id": "6-2~m339"
+ }
+}
