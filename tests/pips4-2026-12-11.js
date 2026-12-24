@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // 2026-12-11 (package PIPS4): the engine state the board pips lacked (owner 12-11 13:15: "Pips fade out after play -> not relevant to map at the moment").
 //   1. engine getters (read-only): fieldActive (heat / rain / storm / dry ...), fireOnBoard, resourceInFight ({have, use} per side)
-//   2. engine counts: Momentum's kills (c.momentumKills) and Frostbite's chills (c.frostbiteChills) rise as the rules apply them, one per event
+//   2. engine counts: Momentum's kills (c.momentumKills) rise as the rule applies them, one per event (FROSTBITE2, 2026-12-24: Frostbite's chill growth is retired)
 //   3. the built page: a Dry pip fades on a fight with no dry field and comes back when Scorching arrives (a real engine); a maker whose side cannot
-//      spend Stone fades, back once a Stone card is in hand; Momentum / Frostbite carry their count on the pip's corner
+//      spend Stone fades, back once a Stone card is in hand; Momentum carries its count on the pip's corner; Frost-Bite fades off cold ground
 // The getters are display only: tests/card-matrix.js stays byte-identical (run it without --update).
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -50,11 +50,12 @@ const spawn = (w, pid, id, side)=>{ ok(w.e.debugSpawnCard(w.P, so, pid, id, side
 { const res = H.runBoard({defs, seed: 3, rounds: 8, hqHp: {A: 60, B: 60}, A: [{id: 'p4-ermine', side: 'left'}], B: [{id: 'pond-trout', side: 'left', hp: 1}, {id: 'pond-duck', side: 'left', hp: 1}, {id: 'cottontail', side: 'left', hp: 1}]});
   const c = H.boardCards(res.players[1]).find(x=> x.defId === 'p4-ermine'), evs = res.events.filter(e=> e.type === 'statusFx' && e.kind === 'momentum' && c && e.attUid === c.uid);
   ok(c && evs.length >= 2 && c.momentumKills === evs.length, `Momentum: kills count with the rule (${c && c.momentumKills} kills, ${evs.length} momentum events)`); }
-// Frostbite's chills on the Frigid field, one per frostbite event
+// FROSTBITE2 (2026-12-24): the key frostbite is Frost-Bite; the Frigid frost's chills grow the card no more (the field's own Frostbite rule is the enemy side's)
 { const w = mk({frostCount: 1}); w.e.setField('frozen'); const c = spawn(w, 1, 'p4-ermine'); spawn(w, 2, 'pond-trout'); const evs = [], st = {};
   const a0 = c.atk; for(let r = 1; r <= 4; r++){ w.e.roundStart(w.P, r, so, st, evs); }
   const fb = evs.filter(e=> e.type === 'statusFx' && e.kind === 'frostbite' && e.targetUid === c.uid);
-  ok(fb.length >= 2 && c.frostbiteChills === fb.length && c.atk - a0 === 2 * fb.length, `Frostbite: chills count with the rule (${c.frostbiteChills} chills, ${fb.length} events, +${c.atk - a0} Attack)`); }
+  ok(!fb.length && c.atk === a0 && !(c.frostbiteChills > 0), `Frost-Bite: no chill growth (${fb.length} events, +${c.atk - a0} Attack)`);
+  ok(w.e.fieldActive('frost'), 'Frigid is cold ground (the Frost-Bite pip reads fieldActive frost)'); }
 // 3. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -95,15 +96,19 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     m = mk(); T = 20000; let hm = html({masonry: 2}); o.masonAway = !!(pip(hm, 'masonry') && pip(hm, 'masonry').classList.contains('p3-away'));
     m.players[1].hand.push({uid: 501, defId: 'malachite-golem'}); T += 200; hm = html({masonry: 2}); o.masonBack = !!(pip(hm, 'masonry') && pip(hm, 'masonry').classList.contains('p3-back'));
     // counts on the corner
-    mk(); T = 30000; cur = {uid: 7, defId: 'snow-ermine', hp: 10, maxHp: 10, wait: 0, momentumKills: 2, frostbiteChills: 3};
-    h = html({momentum: true, frostbite: 2}, 'snow-ermine'); o.momN = pip(h, 'momentum') && pip(h, 'momentum').getAttribute('data-p2n'); o.fbN = pip(h, 'frostbite') && pip(h, 'frostbite').getAttribute('data-p2n');
+    mk(); T = 30000; cur = {uid: 7, defId: 'snow-ermine', hp: 10, maxHp: 10, wait: 0, momentumKills: 2};
+    h = html({momentum: true}, 'snow-ermine'); o.momN = pip(h, 'momentum') && pip(h, 'momentum').getAttribute('data-p2n');
+    // FROSTBITE2 (2026-12-24): Frost-Bite fades while the field is not cold, back on Frigid (as Heat)
+    m = mk(); T = 40000; h = html({frostbite: true}); o.fbAway = !!(pip(h, 'frostbite') && pip(h, 'frostbite').classList.contains('p3-away'));
+    m.engine.setField('frozen'); T += 200; h = html({frostbite: true}); o.fbBack = !!(pip(h, 'frostbite') && pip(h, 'frostbite').classList.contains('p3-back'));
     cur = {uid: 7, defId: 'snow-ermine', hp: 10, maxHp: 10, wait: 0}; h = html({momentum: true}, 'snow-ermine'); o.momNone = !h.querySelector('[data-p2n]');
     window.currentCardByUidSafe = real; return o; });
   ok(st.dryAway && st.dryGone, 'a Dry pip on a fight with no dry field fades out after play and leaves');
   ok(st.dryBack && st.dryShown, 'when Scorching arrives the Dry pip fades back in');
   ok(st.heatAway && st.heatBack, 'Heat fades while the field is not hot, back when it is');
   ok(st.masonAway && st.masonBack, 'Masonry fades while its side has no use for Stone, back with a Stone-cost card in hand');
-  ok(st.momN === '2' && st.fbN === '3', `Momentum / Frostbite counts on the corner (${st.momN}, ${st.fbN})`);
+  ok(st.momN === '2', `Momentum's count on the corner (${st.momN})`);
+  ok(st.fbAway && st.fbBack, 'Frost-Bite fades while the field is not cold, back on Frigid');
   ok(st.momNone, 'no count before the first kill');
   ok(!errs.length, 'no page errors ' + JSON.stringify(errs.slice(0, 2)));
   await b.close(); srv.close();
