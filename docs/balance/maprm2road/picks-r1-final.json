@@ -4,17 +4,16 @@
   "map": "m11",
   "key": "20-8",
   "deck": {
-   "cataphract-destrier": 1,
+   "cataphract-destrier": 4,
    "obsidian-scorpion": 1,
    "stalactite-golem": 3,
-   "arctic-tern": 4,
    "bogfire-newt": 3,
    "ember-revenant": 1,
-   "ash-cloud-condor": 3
+   "basalt-boar": 4
   },
-  "why": "cataphract-destrier -3 / ash-cloud-condor +3",
+  "why": "arctic-tern -4 / basalt-boar +4",
   "a0": 66.5,
-  "a": 32.8,
+  "a": 28.3,
   "target": 31.2,
   "lo": 23.2,
   "hi": 39.2,
@@ -27,7 +26,7 @@
    "ember-revenant": 1
   },
   "start": 66.5,
-  "id": "40-8~r14"
+  "id": "40-8~r1115"
  },
  "m11:20-9": {
   "code": "40-9",
@@ -444,13 +443,12 @@
    "trebuchet-crew": 3,
    "rockslide-ram": 3,
    "ur-elk": 2,
-   "dhole-runner": 2,
-   "armored-mastiff": 3
+   "armored-mastiff": 3,
+   "squires-mount": 2
   },
-  "shieldOverride": 62,
-  "why": "Shield 41 -> 62 (rule 41)",
+  "why": "dhole-runner -2 / squires-mount +2",
   "a0": 54.5,
-  "a": 50.2,
+  "a": 48.3,
   "target": 49.7,
   "lo": 41.7,
   "hi": 57.7,
@@ -464,6 +462,6 @@
    "armored-mastiff": 3
   },
   "start": 54.5,
-  "id": "27-6~r139"
+  "id": "27-6~r129"
  }
 }
