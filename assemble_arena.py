@@ -61,9 +61,11 @@ app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
 app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()
 # 2026-12-24 (package EXPASYNC5L): Expedition progress (BramblewoodExProgress: XP, Level, unlocks, history; canonical/expedition-progress.json without its look notes)
-# its 159 items as id and Level only (the page reads nothing else of them; their names and looks stay in the canonical file)
+# its items as id and Level only (the page draws their names and looks from the cosmetics catalogue)
 _exp = json.loads(_page_json("canonical/expedition-progress.json", ("_about", "look")))
-_exp["items"] = [{"id": it["id"], "source": {k: it["source"][k] for k in ("from", "level") if k in it["source"]}} for it in _exp["items"]]
+_exp["items"] = [{"id": it["id"], "source": {k: it["source"][k] for k in ("from", "level") if k in it["source"]}}
+                 for c in json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8"))["categories"].values()
+                 for it in c["items"] if it["source"]["kind"] == "expedition"]  # 2026-12-25 (EXPASYNC5L-2): the items moved to cosmetics.json
 app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.

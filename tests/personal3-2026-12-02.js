@@ -138,7 +138,7 @@ async function browser(){
       cos2OpenWardrobe('card-back'); const swatches = document.querySelectorAll('.cos2-tile .cos2-back.bw-back').length; cos2CloseWardrobe(); return {a, b, c, note, fOn, pearl, off, swatches}; })()`);
     ok(wr.a === 'card-skin:house-cat-hearth-glow,card-skin:old-snapjaw-swamp-mist' && wr.b === 'card-skin:old-snapjaw-swamp-mist' && wr.c === wr.a, 'the Wardrobe shows each worn skin; a tap takes one off and puts it back ' + JSON.stringify(wr));
     ok(wr.note && wr.fOn === 'foil:sakura' && wr.pearl === 'foil:pearl' && wr.off === null, 'finishes: the rule note, one picked, a second tap gives each copy its own back');
-    ok(wr.swatches === 11, 'card backs show as backs in the Wardrobe (11)');
+    ok(wr.swatches === 15, 'card backs show as backs in the Wardrobe (15: 11 + the 4 Expedition ones)');
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));
   } finally { await b.close(); }
 }

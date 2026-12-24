@@ -32,7 +32,8 @@
   "milestone": "Card / tribe milestone",
   "level": "Level track",
   "pack": "Cosmetic pack / skirmish drop",
-  "laurels": "Laurel shelf (earned in the Arena)"
+  "laurels": "Laurel shelf (earned in the Arena)",
+  "expedition": "earned in the Expedition: its Level, achievements and monthly Trail Tree (EXPASYNC5L-2)"
  },
  "slots": [
   {
@@ -1285,6 +1286,63 @@
      "exists": "",
      "glyph": "🎴",
      "artTodo": "PERSONAL6"
+    },
+    {
+     "id": "card-back:folded-map",
+     "name": "Folded Map",
+     "rarity": "rare",
+     "look": "a creased trail map, a dotted route and an X",
+     "glyph": "🎴",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 25,
+      "detail": "Expedition Level 25"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "card-back:caravan-canvas",
+     "name": "Caravan Canvas",
+     "rarity": "veryrare",
+     "look": "a patched wagon canvas with a lantern hook",
+     "glyph": "🎴",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 55,
+      "detail": "Expedition Level 55"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "card-back:night-caravan",
+     "name": "Night Caravan",
+     "rarity": "epic",
+     "look": "wagons under the moon, every window lit",
+     "glyph": "🎴",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 75,
+      "detail": "Expedition Level 75"
+     },
+     "artTodo": true,
+     "announce": true
+    },
+    {
+     "id": "card-back:five-lanterns",
+     "name": "Five Lanterns",
+     "rarity": "epic",
+     "look": "five lanterns on a dark blue weave",
+     "glyph": "🎴",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "clear5",
+      "detail": "Expedition achievement: Five Lanterns Lit"
+     },
+     "artTodo": true
     }
    ]
   },
@@ -1473,6 +1531,20 @@
      "look": "hammered gold filigree",
      "exists": "art/boardframes/gold.png",
      "glyph": "🖼️"
+    },
+    {
+     "id": "board-frame:curio-cabinet",
+     "name": "Curio Cabinet",
+     "rarity": "rare",
+     "look": "a dark wood frame of little shelves and trinkets",
+     "glyph": "🖼️",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "relics12",
+      "detail": "Expedition achievement: Magpie"
+     },
+     "artTodo": true
     }
    ]
   },
@@ -2553,6 +2625,62 @@
      "exists": "",
      "glyph": "🐆",
      "legacy": "jaguar"
+    },
+    {
+     "id": "avatar:road-rat",
+     "name": "Road Rat",
+     "rarity": "common",
+     "look": "a road-folk rat in a patched cloak",
+     "glyph": "🐀",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 5,
+      "detail": "Expedition Level 5"
+     },
+     "legacy": "road-rat"
+    },
+    {
+     "id": "avatar:badger-pathfinder",
+     "name": "Badger Pathfinder",
+     "rarity": "rare",
+     "look": "a badger with a lantern and a stick",
+     "glyph": "🦡",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 24,
+      "detail": "Expedition Level 24"
+     },
+     "legacy": "badger-pathfinder"
+    },
+    {
+     "id": "avatar:snail-pilgrim",
+     "name": "Snail Pilgrim",
+     "rarity": "veryrare",
+     "look": "a snail with a walking staff, slow and sure",
+     "glyph": "🐌",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 52,
+      "detail": "Expedition Level 52"
+     },
+     "legacy": "snail-pilgrim"
+    },
+    {
+     "id": "avatar:raccoon-rummager",
+     "name": "Raccoon Rummager",
+     "rarity": "epic",
+     "look": "a raccoon with a sack of finds",
+     "glyph": "🦝",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 74,
+      "detail": "Expedition Level 74"
+     },
+     "legacy": "raccoon-rummager"
     }
    ]
   },
@@ -2806,6 +2934,522 @@
      "exists": "AVATAR_TITLES",
      "glyph": "🏷️",
      "legacy": "glade-laureate"
+    },
+    {
+     "id": "title:day-tripper",
+     "name": "Day-Tripper",
+     "rarity": "common",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 3,
+      "detail": "Expedition Level 3"
+     },
+     "legacy": "day-tripper"
+    },
+    {
+     "id": "title:puddle-jumper",
+     "name": "Puddle Jumper",
+     "rarity": "common",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 7,
+      "detail": "Expedition Level 7"
+     },
+     "legacy": "puddle-jumper"
+    },
+    {
+     "id": "title:map-crumpler",
+     "name": "Map Crumpler",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 11,
+      "detail": "Expedition Level 11"
+     },
+     "legacy": "map-crumpler"
+    },
+    {
+     "id": "title:snack-packer",
+     "name": "Snack Packer",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 14,
+      "detail": "Expedition Level 14"
+     },
+     "legacy": "snack-packer"
+    },
+    {
+     "id": "title:signpost-reader",
+     "name": "Signpost Reader",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 17,
+      "detail": "Expedition Level 17"
+     },
+     "legacy": "signpost-reader"
+    },
+    {
+     "id": "title:blister-survivor",
+     "name": "Blister Survivor",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 21,
+      "detail": "Expedition Level 21"
+     },
+     "legacy": "blister-survivor"
+    },
+    {
+     "id": "title:sock-optimist",
+     "name": "Sock Optimist",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 26,
+      "detail": "Expedition Level 26"
+     },
+     "legacy": "sock-optimist"
+    },
+    {
+     "id": "title:long-hauler",
+     "name": "Long-Hauler",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 31,
+      "detail": "Expedition Level 31"
+     },
+     "legacy": "long-hauler"
+    },
+    {
+     "id": "title:campfire-storyteller",
+     "name": "Campfire Storyteller",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 36,
+      "detail": "Expedition Level 36"
+     },
+     "legacy": "campfire-storyteller"
+    },
+    {
+     "id": "title:trail-cartographer",
+     "name": "Trail Cartographer",
+     "rarity": "veryrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 41,
+      "detail": "Expedition Level 41"
+     },
+     "legacy": "trail-cartographer"
+    },
+    {
+     "id": "title:knows-a-shortcut",
+     "name": "Knows a Shortcut",
+     "rarity": "veryrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 45,
+      "detail": "Expedition Level 45"
+     },
+     "legacy": "knows-a-shortcut"
+    },
+    {
+     "id": "title:halfway-home",
+     "name": "Halfway Home",
+     "rarity": "veryrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 51,
+      "detail": "Expedition Level 51"
+     },
+     "legacy": "halfway-home"
+    },
+    {
+     "id": "title:weatherproof",
+     "name": "Weatherproof",
+     "rarity": "veryrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 56,
+      "detail": "Expedition Level 56"
+     },
+     "legacy": "weatherproof"
+    },
+    {
+     "id": "title:road-folk-royalty",
+     "name": "Road-Folk Royalty",
+     "rarity": "superrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 61,
+      "detail": "Expedition Level 61"
+     },
+     "legacy": "road-folk-royalty"
+    },
+    {
+     "id": "title:never-unpacks",
+     "name": "Never Unpacks",
+     "rarity": "superrare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 66,
+      "detail": "Expedition Level 66"
+     },
+     "legacy": "never-unpacks"
+    },
+    {
+     "id": "title:seen-every-weather",
+     "name": "Seen Every Weather",
+     "rarity": "epic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 71,
+      "detail": "Expedition Level 71"
+     },
+     "legacy": "seen-every-weather"
+    },
+    {
+     "id": "title:the-long-way-round",
+     "name": "The Long Way Round",
+     "rarity": "epic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 76,
+      "detail": "Expedition Level 76"
+     },
+     "legacy": "the-long-way-round"
+    },
+    {
+     "id": "title:trail-elder",
+     "name": "Trail Elder",
+     "rarity": "heroic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 81,
+      "detail": "Expedition Level 81"
+     },
+     "legacy": "trail-elder"
+    },
+    {
+     "id": "title:wanderer-of-wanderers",
+     "name": "Wanderer of Wanderers",
+     "rarity": "heroic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 85,
+      "detail": "Expedition Level 85"
+     },
+     "legacy": "wanderer-of-wanderers"
+    },
+    {
+     "id": "title:has-walked-everywhere",
+     "name": "Has Walked Everywhere",
+     "rarity": "heroic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 91,
+      "detail": "Expedition Level 91"
+     },
+     "legacy": "has-walked-everywhere"
+    },
+    {
+     "id": "title:lantern-road-legend",
+     "name": "Lantern Road Legend",
+     "rarity": "heroic",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 94,
+      "detail": "Expedition Level 94"
+     },
+     "legacy": "lantern-road-legend"
+    },
+    {
+     "id": "title:homecomer",
+     "name": "Homecomer",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "clear1",
+      "detail": "Expedition achievement: Home by Dusk"
+     },
+     "legacy": "homecomer"
+    },
+    {
+     "id": "title:the-wandering-one",
+     "name": "The Wandering One",
+     "rarity": "unique",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "ex-wandering-one",
+      "detail": "Expedition achievement: The Wandering One"
+     },
+     "legacy": "the-wandering-one"
+    },
+    {
+     "id": "title:blessed-wanderer",
+     "name": "Blessed Wanderer",
+     "rarity": "rare",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "boons5",
+      "detail": "Expedition achievement: Blessed Five"
+     },
+     "legacy": "blessed-wanderer"
+    },
+    {
+     "id": "title:frost-footed",
+     "name": "Frost-Footed",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-01",
+      "node": "trunk4",
+      "detail": "Trail Tree, Hoarfrost Trail"
+     },
+     "legacy": "frost-footed"
+    },
+    {
+     "id": "title:mud-season-veteran",
+     "name": "Mud Season Veteran",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-02",
+      "node": "trunk4",
+      "detail": "Trail Tree, Thaw Season"
+     },
+     "legacy": "mud-season-veteran"
+    },
+    {
+     "id": "title:chorus-croaker",
+     "name": "Chorus Croaker",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-03",
+      "node": "trunk4",
+      "detail": "Trail Tree, Frog Chorus"
+     },
+     "legacy": "chorus-croaker"
+    },
+    {
+     "id": "title:petal-dusted",
+     "name": "Petal-Dusted",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-04",
+      "node": "trunk4",
+      "detail": "Trail Tree, Blossom Drift"
+     },
+     "legacy": "petal-dusted"
+    },
+    {
+     "id": "title:dances-with-mayflies",
+     "name": "Dances with Mayflies",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-05",
+      "node": "trunk4",
+      "detail": "Trail Tree, Mayfly Dance"
+     },
+     "legacy": "dances-with-mayflies"
+    },
+    {
+     "id": "title:midsummer-rambler",
+     "name": "Midsummer Rambler",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-06",
+      "node": "trunk4",
+      "detail": "Trail Tree, Long Light"
+     },
+     "legacy": "midsummer-rambler"
+    },
+    {
+     "id": "title:firefly-catcher",
+     "name": "Firefly Catcher",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-07",
+      "node": "trunk4",
+      "detail": "Trail Tree, Firefly Nights"
+     },
+     "legacy": "firefly-catcher"
+    },
+    {
+     "id": "title:sun-baked",
+     "name": "Sun-Baked",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-08",
+      "node": "trunk4",
+      "detail": "Trail Tree, Dry Grass Wander"
+     },
+     "legacy": "sun-baked"
+    },
+    {
+     "id": "title:conker-champion",
+     "name": "Conker Champion",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-09",
+      "node": "trunk4",
+      "detail": "Trail Tree, Conker Season"
+     },
+     "legacy": "conker-champion"
+    },
+    {
+     "id": "title:briefly-lost-in-fog",
+     "name": "Briefly Lost in Fog",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-10",
+      "node": "trunk4",
+      "detail": "Trail Tree, Lantern Fog"
+     },
+     "legacy": "briefly-lost-in-fog"
+    },
+    {
+     "id": "title:follows-the-geese",
+     "name": "Follows the Geese",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-11",
+      "node": "trunk4",
+      "detail": "Trail Tree, Goose Skein"
+     },
+     "legacy": "follows-the-geese"
+    },
+    {
+     "id": "title:keeper-of-the-hearth",
+     "name": "Keeper of the Hearth",
+     "rarity": "uncommon",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-12",
+      "node": "trunk4",
+      "detail": "Trail Tree, Hearth and Holly"
+     },
+     "legacy": "keeper-of-the-hearth"
     }
    ]
   },
@@ -3100,6 +3744,134 @@
        "#2f9e5a"
       ]
      }
+    },
+    {
+     "id": "name-effect:campfire-flicker",
+     "name": "Campfire Flicker",
+     "rarity": "rare",
+     "look": "your name flickers in campfire orange",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 22,
+      "detail": "Expedition Level 22"
+     },
+     "fx": {
+      "kind": "flicker",
+      "colors": [
+       "#ff9f43"
+      ]
+     },
+     "legacy": "campfire-flicker"
+    },
+    {
+     "id": "name-effect:trail-dust",
+     "name": "Trail Dust",
+     "rarity": "veryrare",
+     "look": "dusty browns drift through your name",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 53,
+      "detail": "Expedition Level 53"
+     },
+     "fx": {
+      "kind": "gradient",
+      "colors": [
+       "#c8a46b",
+       "#8a6a43",
+       "#e3d3a8"
+      ]
+     },
+     "legacy": "trail-dust"
+    },
+    {
+     "id": "name-effect:starlit-wander",
+     "name": "Starlit Wander",
+     "rarity": "heroic",
+     "look": "pale blue letters drift like stars",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 83,
+      "detail": "Expedition Level 83"
+     },
+     "fx": {
+      "kind": "dance",
+      "colors": [
+       "#b9c6ff"
+      ]
+     },
+     "legacy": "starlit-wander"
+    },
+    {
+     "id": "name-effect:perfect-ten",
+     "name": "Perfect Ten",
+     "rarity": "epic",
+     "look": "gold letters that dance",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "ex-ten-for-ten",
+      "detail": "Expedition achievement: Ten for Ten"
+     },
+     "fx": {
+      "kind": "dance",
+      "colors": [
+       "#e3b23c"
+      ]
+     },
+     "legacy": "perfect-ten"
+    },
+    {
+     "id": "name-effect:petal-fall",
+     "name": "Petal Fall",
+     "rarity": "veryrare",
+     "look": "pink fading to white through your name",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-04",
+      "node": "crown",
+      "detail": "Trail Tree, Blossom Drift"
+     },
+     "fx": {
+      "kind": "gradient",
+      "colors": [
+       "#f4a7c3",
+       "#fff0f6",
+       "#e17aa8"
+      ]
+     },
+     "legacy": "petal-fall"
+    },
+    {
+     "id": "name-effect:harvest-gold",
+     "name": "Harvest Gold",
+     "rarity": "veryrare",
+     "look": "amber and gold roll through your name",
+     "glyph": "Aa",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-09",
+      "node": "crown",
+      "detail": "Trail Tree, Conker Season"
+     },
+     "fx": {
+      "kind": "gradient",
+      "colors": [
+       "#c8792a",
+       "#f2c14e",
+       "#8a4b1f"
+      ]
+     },
+     "legacy": "harvest-gold"
     }
    ]
   },
@@ -3285,6 +4057,284 @@
      "exists": "",
      "glyph": "🚩",
      "legacy": "crystal-cavern"
+    },
+    {
+     "id": "banner:dirt-road",
+     "name": "Dirt Road",
+     "rarity": "common",
+     "look": "a dusty brown track fading into a pale sky",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 8,
+      "detail": "Expedition Level 8"
+     },
+     "legacy": "dirt-road"
+    },
+    {
+     "id": "banner:hedgerow-lane",
+     "name": "Hedgerow Lane",
+     "rarity": "uncommon",
+     "look": "a green lane between tall hedges",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 18,
+      "detail": "Expedition Level 18"
+     },
+     "legacy": "hedgerow-lane"
+    },
+    {
+     "id": "banner:caravan-dusk",
+     "name": "Caravan Dusk",
+     "rarity": "rare",
+     "look": "beetle-drawn wagons on a violet dusk",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 33,
+      "detail": "Expedition Level 33"
+     },
+     "legacy": "caravan-dusk"
+    },
+    {
+     "id": "banner:starry-camp",
+     "name": "Starry Camp",
+     "rarity": "veryrare",
+     "look": "tents and a fire under a starfield",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 46,
+      "detail": "Expedition Level 46"
+     },
+     "legacy": "starry-camp"
+    },
+    {
+     "id": "banner:mountain-pass",
+     "name": "Mountain Pass",
+     "rarity": "superrare",
+     "look": "a winding pass at sunrise",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 64,
+      "detail": "Expedition Level 64"
+     },
+     "legacy": "mountain-pass"
+    },
+    {
+     "id": "banner:northern-ribbons",
+     "name": "Northern Ribbons",
+     "rarity": "epic",
+     "look": "green light ribbons over a snowy track",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 78,
+      "detail": "Expedition Level 78"
+     },
+     "legacy": "northern-ribbons"
+    },
+    {
+     "id": "banner:worlds-edge",
+     "name": "World's Edge",
+     "rarity": "heroic",
+     "look": "a cliff over a sea of clouds",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 92,
+      "detail": "Expedition Level 92"
+     },
+     "legacy": "worlds-edge"
+    },
+    {
+     "id": "banner:hoarfrost-path",
+     "name": "Hoarfrost Path",
+     "rarity": "rare",
+     "look": "a frosted white-blue track under a pale sun",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-01",
+      "node": "trunk10",
+      "detail": "Trail Tree, Hoarfrost Trail"
+     },
+     "legacy": "hoarfrost-path"
+    },
+    {
+     "id": "banner:meltwater",
+     "name": "Meltwater",
+     "rarity": "rare",
+     "look": "grey-green banks with silver rivulets",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-02",
+      "node": "trunk10",
+      "detail": "Trail Tree, Thaw Season"
+     },
+     "legacy": "meltwater"
+    },
+    {
+     "id": "banner:spring-pond",
+     "name": "Spring Pond",
+     "rarity": "rare",
+     "look": "reeds and ripples at dawn",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-03",
+      "node": "trunk10",
+      "detail": "Trail Tree, Frog Chorus"
+     },
+     "legacy": "spring-pond"
+    },
+    {
+     "id": "banner:orchard-lane",
+     "name": "Orchard Lane",
+     "rarity": "rare",
+     "look": "pink blossom arching over a lane",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-04",
+      "node": "trunk10",
+      "detail": "Trail Tree, Blossom Drift"
+     },
+     "legacy": "orchard-lane"
+    },
+    {
+     "id": "banner:meadow-hum",
+     "name": "Meadow Hum",
+     "rarity": "rare",
+     "look": "a buttercup meadow in golden haze",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-05",
+      "node": "trunk10",
+      "detail": "Trail Tree, Mayfly Dance"
+     },
+     "legacy": "meadow-hum"
+    },
+    {
+     "id": "banner:golden-hour",
+     "name": "Golden Hour",
+     "rarity": "rare",
+     "look": "long shadows over ripe wheat",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-06",
+      "node": "trunk10",
+      "detail": "Trail Tree, Long Light"
+     },
+     "legacy": "golden-hour"
+    },
+    {
+     "id": "banner:firefly-meadow",
+     "name": "Firefly Meadow",
+     "rarity": "rare",
+     "look": "a dark meadow full of drifting lights",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-07",
+      "node": "trunk10",
+      "detail": "Trail Tree, Firefly Nights"
+     },
+     "legacy": "firefly-meadow"
+    },
+    {
+     "id": "banner:dry-grass-sea",
+     "name": "Dry Grass Sea",
+     "rarity": "rare",
+     "look": "tawny grass waves under a white sky",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-08",
+      "node": "trunk10",
+      "detail": "Trail Tree, Dry Grass Wander"
+     },
+     "legacy": "dry-grass-sea"
+    },
+    {
+     "id": "banner:windfall-orchard",
+     "name": "Windfall Orchard",
+     "rarity": "rare",
+     "look": "apples in long grass, amber light",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-09",
+      "node": "trunk10",
+      "detail": "Trail Tree, Conker Season"
+     },
+     "legacy": "windfall-orchard"
+    },
+    {
+     "id": "banner:lantern-fog",
+     "name": "Lantern Fog",
+     "rarity": "rare",
+     "look": "lanterns glowing through thick mist",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-10",
+      "node": "trunk10",
+      "detail": "Trail Tree, Lantern Fog"
+     },
+     "legacy": "lantern-fog"
+    },
+    {
+     "id": "banner:skein-at-dusk",
+     "name": "Skein at Dusk",
+     "rarity": "rare",
+     "look": "geese in a V over a pink sky",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-11",
+      "node": "trunk10",
+      "detail": "Trail Tree, Goose Skein"
+     },
+     "legacy": "skein-at-dusk"
+    },
+    {
+     "id": "banner:snowed-in-hearth",
+     "name": "Snowed-In Hearth",
+     "rarity": "rare",
+     "look": "a warm window in falling snow",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-12",
+      "node": "trunk10",
+      "detail": "Trail Tree, Hearth and Holly"
+     },
+     "legacy": "snowed-in-hearth"
     }
    ]
   },
@@ -3488,6 +4538,135 @@
      "exists": "",
      "glyph": "🔲",
      "legacy": "prismatic"
+    },
+    {
+     "id": "border:rope",
+     "name": "Rope",
+     "rarity": "rare",
+     "look": "a twisted hemp rope rim",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 28,
+      "detail": "Expedition Level 28"
+     },
+     "legacy": "rope"
+    },
+    {
+     "id": "border:patchwork",
+     "name": "Patchwork",
+     "rarity": "veryrare",
+     "look": "sewn patches of faded indigo and brown",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 42,
+      "detail": "Expedition Level 42"
+     },
+     "legacy": "patchwork"
+    },
+    {
+     "id": "border:wagon-wheel",
+     "name": "Wagon Wheel",
+     "rarity": "veryrare",
+     "look": "a spoked wooden rim",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 57,
+      "detail": "Expedition Level 57"
+     },
+     "legacy": "wagon-wheel"
+    },
+    {
+     "id": "border:lantern-garland",
+     "name": "Lantern Garland",
+     "rarity": "epic",
+     "look": "small lanterns strung along the rim",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 73,
+      "detail": "Expedition Level 73"
+     },
+     "legacy": "lantern-garland"
+    },
+    {
+     "id": "border:compass-rim",
+     "name": "Compass Rim",
+     "rarity": "heroic",
+     "look": "a brass rim marked with the eight winds",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 93,
+      "detail": "Expedition Level 93"
+     },
+     "legacy": "compass-rim"
+    },
+    {
+     "id": "border:endless-road",
+     "name": "Endless Road",
+     "rarity": "epic",
+     "look": "a road that winds all the way round the rim",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "ex-last-signpost",
+      "detail": "Expedition achievement: Past the Last Signpost"
+     },
+     "legacy": "endless-road"
+    },
+    {
+     "id": "border:icicle-fringe",
+     "name": "Icicle Fringe",
+     "rarity": "veryrare",
+     "look": "a rim hung with small icicles",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-01",
+      "node": "crown",
+      "detail": "Trail Tree, Hoarfrost Trail"
+     },
+     "legacy": "icicle-fringe"
+    },
+    {
+     "id": "border:sunbeam",
+     "name": "Sunbeam",
+     "rarity": "veryrare",
+     "look": "warm rays slanting from the corners",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-06",
+      "node": "crown",
+      "detail": "Trail Tree, Long Light"
+     },
+     "legacy": "sunbeam"
+    },
+    {
+     "id": "border:flight-feathers",
+     "name": "Flight Feathers",
+     "rarity": "veryrare",
+     "look": "grey goose feathers along the rim",
+     "glyph": "🔲",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-11",
+      "node": "crown",
+      "detail": "Trail Tree, Goose Skein"
+     },
+     "legacy": "flight-feathers"
     }
    ]
   },
@@ -3691,6 +4870,92 @@
      "exists": "",
      "glyph": "🐲",
      "artTodo": "PERSONAL6"
+    },
+    {
+     "id": "emote:tip-of-the-hat",
+     "name": "Tip of the Hat",
+     "rarity": "uncommon",
+     "look": "a mouse doffs its hat",
+     "glyph": "🎩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 13,
+      "detail": "Expedition Level 13"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "emote:upside-down-map",
+     "name": "Upside-Down Map",
+     "rarity": "rare",
+     "look": "a mouse squints at a map held upside down",
+     "glyph": "🗺️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 35,
+      "detail": "Expedition Level 35"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "emote:campfire-song",
+     "name": "Campfire Song",
+     "rarity": "superrare",
+     "look": "a rat strums a tune by a fire",
+     "glyph": "🎶",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 63,
+      "detail": "Expedition Level 63"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "emote:hat-toss",
+     "name": "Hat Toss",
+     "rarity": "heroic",
+     "look": "a hare flings its cap in the air",
+     "glyph": "🧢",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 84,
+      "detail": "Expedition Level 84"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "emote:ribbit",
+     "name": "Ribbit",
+     "rarity": "veryrare",
+     "look": "a frog puffs out its throat",
+     "glyph": "🐸",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-03",
+      "node": "crown",
+      "detail": "Trail Tree, Frog Chorus"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "emote:phew",
+     "name": "Phew",
+     "rarity": "veryrare",
+     "look": "a hare fans itself with a leaf",
+     "glyph": "😮‍💨",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-08",
+      "node": "crown",
+      "detail": "Trail Tree, Dry Grass Wander"
+     },
+     "artTodo": true
     }
    ]
   },
@@ -4241,6 +5506,45 @@
      "look": "birdsong and marimba swell",
      "exists": "",
      "glyph": "🎺"
+    },
+    {
+     "id": "victory-sting:tin-whistle",
+     "name": "Tin Whistle",
+     "rarity": "rare",
+     "look": "a jaunty tin-whistle jig",
+     "glyph": "🎺",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 37,
+      "detail": "Expedition Level 37"
+     }
+    },
+    {
+     "id": "victory-sting:squeezebox-reel",
+     "name": "Squeezebox Reel",
+     "rarity": "superrare",
+     "look": "an accordion reel",
+     "glyph": "🎺",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 67,
+      "detail": "Expedition Level 67"
+     }
+    },
+    {
+     "id": "victory-sting:caravan-chorus",
+     "name": "Caravan Chorus",
+     "rarity": "heroic",
+     "look": "whistles, fiddle and stomping feet",
+     "glyph": "🎺",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 96,
+      "detail": "Expedition Level 96"
+     }
     }
    ]
   },
@@ -4604,6 +5908,163 @@
      "exists": "",
      "glyph": "💎",
      "artTodo": "PERSONAL6"
+    },
+    {
+     "id": "decor:brass-compass",
+     "name": "Brass Compass",
+     "rarity": "uncommon",
+     "look": "a little compass whose needle wobbles",
+     "glyph": "🧭",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 15,
+      "detail": "Expedition Level 15"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:knapsack",
+     "name": "Knapsack",
+     "rarity": "rare",
+     "look": "an overstuffed knapsack, a spoon poking out",
+     "glyph": "🎒",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 32,
+      "detail": "Expedition Level 32"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:kettle-on-the-boil",
+     "name": "Kettle on the Boil",
+     "rarity": "veryrare",
+     "look": "a kettle with a curl of steam",
+     "glyph": "🫖",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 48,
+      "detail": "Expedition Level 48"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:signpost",
+     "name": "Signpost",
+     "rarity": "superrare",
+     "look": "a little signpost pointing every way",
+     "glyph": "🪧",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 62,
+      "detail": "Expedition Level 62"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:brass-spyglass",
+     "name": "Brass Spyglass",
+     "rarity": "heroic",
+     "look": "a spyglass on a little tripod",
+     "glyph": "🔭",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 82,
+      "detail": "Expedition Level 82"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:travel-trunk",
+     "name": "Travel Trunk",
+     "rarity": "heroic",
+     "look": "a trunk covered in faded place stickers",
+     "glyph": "🧳",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 87,
+      "detail": "Expedition Level 87"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:map-table",
+     "name": "Map Table",
+     "rarity": "heroic",
+     "look": "a tiny table with a map and a candle",
+     "glyph": "🗺️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 98,
+      "detail": "Expedition Level 98"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:caravan-in-miniature",
+     "name": "Caravan in Miniature",
+     "rarity": "rare",
+     "look": "a toy caravan of six tiny wagons",
+     "glyph": "🛻",
+     "source": {
+      "kind": "expedition",
+      "from": "achievement",
+      "achievement": "ex-full-caravan",
+      "detail": "Expedition achievement: Full Caravan"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:rubber-boots",
+     "name": "Rubber Boots",
+     "rarity": "veryrare",
+     "look": "a pair of very muddy boots",
+     "glyph": "🥾",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-02",
+      "node": "crown",
+      "detail": "Trail Tree, Thaw Season"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:jar-of-fireflies",
+     "name": "Jar of Fireflies",
+     "rarity": "veryrare",
+     "look": "a jar of softly blinking lights",
+     "glyph": "🫙",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-07",
+      "node": "crown",
+      "detail": "Trail Tree, Firefly Nights"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "decor:mug-of-cocoa",
+     "name": "Mug of Cocoa",
+     "rarity": "veryrare",
+     "look": "a steaming mug with a marshmallow",
+     "glyph": "☕",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-12",
+      "node": "crown",
+      "detail": "Trail Tree, Hearth and Holly"
+     },
+     "artTodo": true
     }
    ]
   },
@@ -4791,6 +6252,827 @@
      "exists": "",
      "glyph": "🦜",
      "artTodo": "PERSONAL6"
+    },
+    {
+     "id": "pet:pack-beetle",
+     "name": "Pack Beetle",
+     "rarity": "veryrare",
+     "look": "a beetle hauling a tiny cart along the frame",
+     "glyph": "🪲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 43,
+      "detail": "Expedition Level 43"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "pet:lantern-moth",
+     "name": "Lantern Moth",
+     "rarity": "epic",
+     "look": "a moth circling a tiny lantern",
+     "glyph": "🦋",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 72,
+      "detail": "Expedition Level 72"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "pet:wandering-tortoise",
+     "name": "Wandering Tortoise",
+     "rarity": "heroic",
+     "look": "a tortoise with a tiny pack, in no hurry",
+     "glyph": "🐢",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 95,
+      "detail": "Expedition Level 95"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "pet:bumblebee",
+     "name": "Bumblebee",
+     "rarity": "veryrare",
+     "look": "a fuzzy bee bumbling along the frame",
+     "glyph": "🐝",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-05",
+      "node": "crown",
+      "detail": "Trail Tree, Mayfly Dance"
+     },
+     "artTodo": true
+    },
+    {
+     "id": "pet:fog-owlet",
+     "name": "Fog Owlet",
+     "rarity": "veryrare",
+     "look": "a small owl that blinks very slowly",
+     "glyph": "🦉",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-10",
+      "node": "crown",
+      "detail": "Trail Tree, Lantern Fog"
+     },
+     "artTodo": true
+    }
+   ]
+  },
+  "ex-heart": {
+   "group": "expedition",
+   "title": "Heart tokens (your three hearts in a run)",
+   "glyph": "❤️",
+   "legacyField": null,
+   "items": [
+    {
+     "id": "ex-heart:acorn-hearts",
+     "name": "Acorn Hearts",
+     "rarity": "common",
+     "look": "your three hearts are acorns; a spent one is a cracked shell",
+     "glyph": "🌰",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 2,
+      "detail": "Expedition Level 2"
+     }
+    },
+    {
+     "id": "ex-heart:clover-hearts",
+     "name": "Clover Hearts",
+     "rarity": "common",
+     "look": "three clover leaves; a spent one wilts",
+     "glyph": "🍀",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 9,
+      "detail": "Expedition Level 9"
+     }
+    },
+    {
+     "id": "ex-heart:lantern-hearts",
+     "name": "Lantern Hearts",
+     "rarity": "uncommon",
+     "look": "three paper lanterns; a spent one goes dark",
+     "glyph": "🏮",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 19,
+      "detail": "Expedition Level 19"
+     }
+    },
+    {
+     "id": "ex-heart:shell-hearts",
+     "name": "Shell Hearts",
+     "rarity": "rare",
+     "look": "three scallop shells; a spent one turns grey",
+     "glyph": "🐚",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 29,
+      "detail": "Expedition Level 29"
+     }
+    },
+    {
+     "id": "ex-heart:mushroom-hearts",
+     "name": "Mushroom Hearts",
+     "rarity": "rare",
+     "look": "three red caps; a spent one droops",
+     "glyph": "🍄",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 39,
+      "detail": "Expedition Level 39"
+     }
+    },
+    {
+     "id": "ex-heart:pinecone-hearts",
+     "name": "Pinecone Hearts",
+     "rarity": "veryrare",
+     "look": "three pinecones; a spent one is bare",
+     "glyph": "🌲",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 49,
+      "detail": "Expedition Level 49"
+     }
+    },
+    {
+     "id": "ex-heart:daisy-hearts",
+     "name": "Daisy Hearts",
+     "rarity": "veryrare",
+     "look": "three daisies; a spent one closes",
+     "glyph": "🌼",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 59,
+      "detail": "Expedition Level 59"
+     }
+    },
+    {
+     "id": "ex-heart:ember-hearts",
+     "name": "Ember Hearts",
+     "rarity": "superrare",
+     "look": "three glowing embers; a spent one is ash",
+     "glyph": "🔥",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 69,
+      "detail": "Expedition Level 69"
+     }
+    },
+    {
+     "id": "ex-heart:moon-hearts",
+     "name": "Moon Hearts",
+     "rarity": "epic",
+     "look": "three crescent moons; a spent one wanes",
+     "glyph": "🌙",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 79,
+      "detail": "Expedition Level 79"
+     }
+    },
+    {
+     "id": "ex-heart:sun-hearts",
+     "name": "Sun Hearts",
+     "rarity": "heroic",
+     "look": "three suns; a spent one sets",
+     "glyph": "☀️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 89,
+      "detail": "Expedition Level 89"
+     }
+    },
+    {
+     "id": "ex-heart:rainbow-hearts",
+     "name": "Rainbow Hearts",
+     "rarity": "heroic",
+     "look": "three rainbows; a spent one fades",
+     "glyph": "🌈",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 99,
+      "detail": "Expedition Level 99"
+     }
+    },
+    {
+     "id": "ex-heart:plain-hearts",
+     "name": "Plain Hearts",
+     "rarity": "common",
+     "look": "three red hearts; a spent one is grey",
+     "glyph": "❤️",
+     "source": {
+      "kind": "default"
+     }
+    },
+    {
+     "id": "ex-heart:snowflake-hearts",
+     "name": "Snowflake Hearts",
+     "rarity": "rare",
+     "look": "three snowflakes; a spent one melts",
+     "glyph": "❄️",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-01",
+      "node": "trunk7",
+      "detail": "Trail Tree, Hoarfrost Trail"
+     }
+    },
+    {
+     "id": "ex-heart:raindrop-hearts",
+     "name": "Raindrop Hearts",
+     "rarity": "rare",
+     "look": "three raindrops; a spent one dries",
+     "glyph": "💧",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-02",
+      "node": "trunk7",
+      "detail": "Trail Tree, Thaw Season"
+     }
+    },
+    {
+     "id": "ex-heart:lily-hearts",
+     "name": "Lily Hearts",
+     "rarity": "rare",
+     "look": "three lily flowers; a spent one closes",
+     "glyph": "🪷",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-03",
+      "node": "trunk7",
+      "detail": "Trail Tree, Frog Chorus"
+     }
+    },
+    {
+     "id": "ex-heart:blossom-hearts",
+     "name": "Blossom Hearts",
+     "rarity": "rare",
+     "look": "three blossoms; a spent one drops its petals",
+     "glyph": "🌸",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-04",
+      "node": "trunk7",
+      "detail": "Trail Tree, Blossom Drift"
+     }
+    },
+    {
+     "id": "ex-heart:bee-hearts",
+     "name": "Bee Hearts",
+     "rarity": "rare",
+     "look": "three bees; a spent one dozes",
+     "glyph": "🐝",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-05",
+      "node": "trunk7",
+      "detail": "Trail Tree, Mayfly Dance"
+     }
+    },
+    {
+     "id": "ex-heart:sunflower-hearts",
+     "name": "Sunflower Hearts",
+     "rarity": "rare",
+     "look": "three sunflowers; a spent one bows",
+     "glyph": "🌻",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-06",
+      "node": "trunk7",
+      "detail": "Trail Tree, Long Light"
+     }
+    },
+    {
+     "id": "ex-heart:firefly-hearts",
+     "name": "Firefly Hearts",
+     "rarity": "rare",
+     "look": "three fireflies; a spent one stops glowing",
+     "glyph": "✨",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-07",
+      "node": "trunk7",
+      "detail": "Trail Tree, Firefly Nights"
+     }
+    },
+    {
+     "id": "ex-heart:wheat-hearts",
+     "name": "Wheat Hearts",
+     "rarity": "rare",
+     "look": "three wheat ears; a spent one bends",
+     "glyph": "🌾",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-08",
+      "node": "trunk7",
+      "detail": "Trail Tree, Dry Grass Wander"
+     }
+    },
+    {
+     "id": "ex-heart:apple-hearts",
+     "name": "Apple Hearts",
+     "rarity": "rare",
+     "look": "three apples; a spent one is a core",
+     "glyph": "🍎",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-09",
+      "node": "trunk7",
+      "detail": "Trail Tree, Conker Season"
+     }
+    },
+    {
+     "id": "ex-heart:fallen-leaf-hearts",
+     "name": "Fallen Leaf Hearts",
+     "rarity": "rare",
+     "look": "three autumn leaves; a spent one crumbles",
+     "glyph": "🍂",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-10",
+      "node": "trunk7",
+      "detail": "Trail Tree, Lantern Fog"
+     }
+    },
+    {
+     "id": "ex-heart:feather-hearts",
+     "name": "Feather Hearts",
+     "rarity": "rare",
+     "look": "three grey feathers; a spent one drifts off",
+     "glyph": "🪶",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-11",
+      "node": "trunk7",
+      "detail": "Trail Tree, Goose Skein"
+     }
+    },
+    {
+     "id": "ex-heart:holly-berry-hearts",
+     "name": "Holly Berry Hearts",
+     "rarity": "rare",
+     "look": "three red berries; a spent one shrivels",
+     "glyph": "🍒",
+     "source": {
+      "kind": "expedition",
+      "from": "tree",
+      "month": "2027-12",
+      "node": "trunk7",
+      "detail": "Trail Tree, Hearth and Holly"
+     }
+    }
+   ]
+  },
+  "ex-tally": {
+   "group": "expedition",
+   "title": "Win tally (the ten marks of a run)",
+   "glyph": "▫️",
+   "legacyField": null,
+   "items": [
+    {
+     "id": "ex-tally:pebble-tally",
+     "name": "Pebble Tally",
+     "rarity": "common",
+     "look": "each win drops a river pebble into the row",
+     "glyph": "⚪",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 4,
+      "detail": "Expedition Level 4"
+     }
+    },
+    {
+     "id": "ex-tally:notch-stick",
+     "name": "Notch Stick",
+     "rarity": "uncommon",
+     "look": "a walking stick takes a notch for each win",
+     "glyph": "🪵",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 12,
+      "detail": "Expedition Level 12"
+     }
+    },
+    {
+     "id": "ex-tally:feather-tally",
+     "name": "Feather Tally",
+     "rarity": "rare",
+     "look": "a feather tucked in the row for each win",
+     "glyph": "🪶",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 23,
+      "detail": "Expedition Level 23"
+     }
+    },
+    {
+     "id": "ex-tally:pennant-tally",
+     "name": "Pennant Tally",
+     "rarity": "rare",
+     "look": "a small pennant goes up for each win",
+     "glyph": "🚩",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 34,
+      "detail": "Expedition Level 34"
+     }
+    },
+    {
+     "id": "ex-tally:candle-tally",
+     "name": "Candle Tally",
+     "rarity": "veryrare",
+     "look": "a candle is lit for each win",
+     "glyph": "🕯️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 44,
+      "detail": "Expedition Level 44"
+     }
+    },
+    {
+     "id": "ex-tally:bell-tally",
+     "name": "Bell Tally",
+     "rarity": "veryrare",
+     "look": "a tiny bell rings for each win",
+     "glyph": "🔔",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 54,
+      "detail": "Expedition Level 54"
+     }
+    },
+    {
+     "id": "ex-tally:star-tally",
+     "name": "Star Tally",
+     "rarity": "superrare",
+     "look": "a star lights for each win",
+     "glyph": "⭐",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 65,
+      "detail": "Expedition Level 65"
+     }
+    },
+    {
+     "id": "ex-tally:crown-tally",
+     "name": "Crown Tally",
+     "rarity": "heroic",
+     "look": "a tiny crown for each win",
+     "glyph": "👑",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 86,
+      "detail": "Expedition Level 86"
+     }
+    },
+    {
+     "id": "ex-tally:chalk-marks",
+     "name": "Chalk Marks",
+     "rarity": "common",
+     "look": "a chalk line for each win",
+     "glyph": "▫️",
+     "source": {
+      "kind": "default"
+     }
+    }
+   ]
+  },
+  "ex-stamp": {
+   "group": "expedition",
+   "title": "Run stamp (lands on a run's result card)",
+   "glyph": "🖋️",
+   "legacyField": null,
+   "items": [
+    {
+     "id": "ex-stamp:muddy-boot",
+     "name": "Muddy Boot",
+     "rarity": "common",
+     "look": "the result stamped as a brown boot print",
+     "glyph": "🥾",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 6,
+      "detail": "Expedition Level 6"
+     }
+    },
+    {
+     "id": "ex-stamp:postmark",
+     "name": "Postmark",
+     "rarity": "uncommon",
+     "look": "a round postmark with wavy lines",
+     "glyph": "📮",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 16,
+      "detail": "Expedition Level 16"
+     }
+    },
+    {
+     "id": "ex-stamp:wax-seal",
+     "name": "Wax Seal",
+     "rarity": "rare",
+     "look": "a red wax seal pressed with an acorn",
+     "glyph": "🔴",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 27,
+      "detail": "Expedition Level 27"
+     }
+    },
+    {
+     "id": "ex-stamp:pawprint",
+     "name": "Pawprint",
+     "rarity": "rare",
+     "look": "a muddy pawprint stamp",
+     "glyph": "🐾",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 38,
+      "detail": "Expedition Level 38"
+     }
+    },
+    {
+     "id": "ex-stamp:caravan-crest",
+     "name": "Caravan Crest",
+     "rarity": "veryrare",
+     "look": "a wagon-wheel crest stamp",
+     "glyph": "🛞",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 47,
+      "detail": "Expedition Level 47"
+     }
+    },
+    {
+     "id": "ex-stamp:compass-rose",
+     "name": "Compass Rose",
+     "rarity": "veryrare",
+     "look": "an eight-point compass stamp",
+     "glyph": "🧭",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 58,
+      "detail": "Expedition Level 58"
+     }
+    },
+    {
+     "id": "ex-stamp:gilded-seal",
+     "name": "Gilded Seal",
+     "rarity": "superrare",
+     "look": "a gold-leaf seal",
+     "glyph": "🟡",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 68,
+      "detail": "Expedition Level 68"
+     }
+    },
+    {
+     "id": "ex-stamp:moon-seal",
+     "name": "Moon Seal",
+     "rarity": "epic",
+     "look": "a silver crescent seal",
+     "glyph": "🌙",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 77,
+      "detail": "Expedition Level 77"
+     }
+    },
+    {
+     "id": "ex-stamp:comet-postmark",
+     "name": "Comet Postmark",
+     "rarity": "heroic",
+     "look": "a postmark with a comet tail",
+     "glyph": "☄️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 88,
+      "detail": "Expedition Level 88"
+     }
+    },
+    {
+     "id": "ex-stamp:seal-of-the-long-road",
+     "name": "Seal of the Long Road",
+     "rarity": "heroic",
+     "look": "a wax seal with a winding road",
+     "glyph": "📜",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 97,
+      "detail": "Expedition Level 97"
+     }
+    },
+    {
+     "id": "ex-stamp:ink-stamp",
+     "name": "Ink Stamp",
+     "rarity": "common",
+     "look": "the result in plain black ink",
+     "glyph": "🖋️",
+     "source": {
+      "kind": "default"
+     }
+    }
+   ]
+  },
+  "ex-badge-frame": {
+   "group": "profile",
+   "title": "Expedition Level frame (on the shared profile card)",
+   "glyph": "🎖️",
+   "legacyField": null,
+   "items": [
+    {
+     "id": "ex-badge-frame:reed",
+     "name": "Reed",
+     "rarity": "uncommon",
+     "look": "woven reed ring round your Expedition Level",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 10,
+      "detail": "Expedition Level 10"
+     }
+    },
+    {
+     "id": "ex-badge-frame:pine",
+     "name": "Pine",
+     "rarity": "rare",
+     "look": "a ring of pine needles and two cones",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 20,
+      "detail": "Expedition Level 20"
+     }
+    },
+    {
+     "id": "ex-badge-frame:copper",
+     "name": "Copper",
+     "rarity": "rare",
+     "look": "a hammered copper ring",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 30,
+      "detail": "Expedition Level 30"
+     }
+    },
+    {
+     "id": "ex-badge-frame:iron",
+     "name": "Iron",
+     "rarity": "veryrare",
+     "look": "a riveted iron ring",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 40,
+      "detail": "Expedition Level 40"
+     }
+    },
+    {
+     "id": "ex-badge-frame:silver",
+     "name": "Silver",
+     "rarity": "veryrare",
+     "look": "a bright silver ring, a small star on top",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 50,
+      "detail": "Expedition Level 50"
+     },
+     "announce": true
+    },
+    {
+     "id": "ex-badge-frame:gold",
+     "name": "Gold",
+     "rarity": "superrare",
+     "look": "a gold ring with a laurel sprig",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 60,
+      "detail": "Expedition Level 60"
+     }
+    },
+    {
+     "id": "ex-badge-frame:moonstone",
+     "name": "Moonstone",
+     "rarity": "epic",
+     "look": "a pale moonstone ring with a soft sheen",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 70,
+      "detail": "Expedition Level 70"
+     }
+    },
+    {
+     "id": "ex-badge-frame:amber",
+     "name": "Amber",
+     "rarity": "heroic",
+     "look": "a warm amber ring with a seed inside",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 80,
+      "detail": "Expedition Level 80"
+     }
+    },
+    {
+     "id": "ex-badge-frame:aurora",
+     "name": "Aurora",
+     "rarity": "heroic",
+     "look": "a ring that shifts green to violet",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 90,
+      "detail": "Expedition Level 90"
+     }
+    },
+    {
+     "id": "ex-badge-frame:wayfarers-crown",
+     "name": "Wayfarer's Crown",
+     "rarity": "unique",
+     "look": "a crown of twigs, lanterns and a compass, softly lit",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "expedition",
+      "from": "level",
+      "level": 100,
+      "detail": "Expedition Level 100"
+     },
+     "announce": true
+    },
+    {
+     "id": "ex-badge-frame:twig",
+     "name": "Twig",
+     "rarity": "common",
+     "look": "a ring of bare twigs (Levels 1-9)",
+     "glyph": "🎖️",
+     "source": {
+      "kind": "default"
+     }
     }
    ]
   }
