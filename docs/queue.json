@@ -2389,9 +2389,9 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-24T12:07:28",
-   "updated": "2026-12-24T14:28:57",
+   "updated": "2026-12-24T14:35:00",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -2406,6 +2406,20 @@
    "status": "running",
    "started": "2026-12-24T12:23:49",
    "updated": "2026-12-24T12:23:49",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "FROSTBITE2",
+   "kind": "package",
+   "branch": "frostbite2",
+   "worktree": "/home/claude/wt-frostbite2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T14:35:45",
+   "updated": "2026-12-24T14:35:45",
    "last_log_line": "",
    "review": ""
   }
