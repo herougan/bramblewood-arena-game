@@ -39,11 +39,11 @@ SKTEXT1 (short lines through TX), SKMEASURE2 / 3 (prices), DOPA2 and FIELDKINDS2
 | cs-d-2026-10-30 | b | UIUX1-E2 hand-wrote a second --match-card-h formula for layout A's top row | the row re-declares the one formula with --mc-top / --mc-k (same values); test counts distinct formulas; fixed |
 | gd2-2026-10-22 | b | first clears paid parked cards (20-1, 65-1, 72-5), 69-2 paid 69-3's Pangolin Roller, 30-1 paid 28-5's Tarsier (REWARDS4160) | five re-pointed (TESTDEBT5-3); fixed |
 | pvp1-2026-11-06 | b | PvP decks 09 / 16 held the parked Chough and Stonedrop Vulture | MAPRM2's stand-ins, codes rebuilt, baked; fixed |
-| vfxf-2026-12-08 | a | MAPSK3 made the Fiddler Crab Swarm a Swarm card | listed (sea flourish); see brun for the page run |
-| vfxc-2026-12-07 | a | MAPRM2-1 took Pack Leader off its one carrier | off-map rule; the page check lends it for one call |
+| vfxf-2026-12-08 | a | MAPSK3 made the Fiddler Crab Swarm a Swarm card | listed (sea flourish); fixed (76 passed) |
+| vfxc-2026-12-07 | a | MAPRM2-1 took Pack Leader off its one carrier | off-map rule; the page check lends it for one call; fixed (72 passed) |
 | conq1-2026-12-16 | a | NAV6 (owner 02:25) folded the map list into the map pill under the profile icon | measures the pill when the list is folded; fixed (26 passed) |
 | nv-2026-10-19 | a | the same NAV6 move ("the map list is there") | the pill counts; fixed (118 passed) |
-| packset1-2026-11-22 | b + a | canonical/pack-bonus-suggestions.json not re-run since MAPSK3 / MAPRM2 (8 bonus cards now listed or fielded, TESTDEBT4-B34); the hummingbird tutorial pool shrank to 21 | regenerated (tools/packset1_suggest.js, baked); asks the panel's n / 16, not 24; static part 470 passed |
+| packset1-2026-11-22 | b + a | canonical/pack-bonus-suggestions.json not re-run since MAPSK3 / MAPRM2 (8 bonus cards now listed or fielded, TESTDEBT4-B34); the hummingbird tutorial pool shrank to 21 | regenerated (tools/packset1_suggest.js, baked); asks the panel's n / 16, not 24; fixed (494 passed) |
 | content16-2026-11-07 | b | the pack-plan proposal (adds, achievement cards) is stale against today's lists (TESTDEBT4-B14) | current contents regenerated (tool, proposal kept); left: re-seed the proposal (economy, ours) |
 | ui29-2026-11-07 | b | the Pack editor's counts vs pack-plan.json (B14) | the regenerated plan; see the run note below |
 | guardz1-2026-12-16 | ? | 390 reserve row: the deck widget paints over a guard plate (CI only) | see the run note below |
