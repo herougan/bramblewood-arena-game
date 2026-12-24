@@ -454,7 +454,7 @@ function openStop(ctx, run, kind){
 const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riverbank', 'gold-throat-elder': 'skyward', 'yeti-chieftain': 'skyward',
   'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
 // 2026-12-24 (EXPLEAD1, EXA-35): a leader's own 9 Commons where its starter's (baseOf) let the leader decide the run; the leader cards stay as they are
-// (shared with the RPG). Mean wins by leader on the starters' bases, 720 runs: Elder 6.3, Wolfsbane 5.2, Yeti 4.2, Legate 2.9, Mage 2.2, Traveller 0.8 (days 600-605);
+// (shared with the RPG). Mean wins on the starters' bases (tools/rogue/async.js --even, days 600-609, 120 runs each): Elder 6.4, Wolfsbane 5.0, Yeti 4.3, Legate 2.8, Mage 2.2, Traveller 0.8;
 // the bird-kin Elder (Esprit) keeps one bird; the vanilla Wandering two get cheap Commons from farther roads; Yeti takes the Riverbank's; Wolfsbane the bog's smallest.
 const LEADER_BASE = {
   'gold-throat-elder': {'kittiwake-flock': 1, 'limpet-clinger': 2, 'conch-crawler': 2, 'raft-spider': 2, 'water-vole': 2},
