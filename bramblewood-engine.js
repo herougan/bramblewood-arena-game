@@ -10025,8 +10025,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // with no slot: worth + AI_PLAN_NEUTRAL (about an average slot's score, so a spell is weighed against a unit fairly). Ties: the slot
   // nearest the centre, then aiLaneTie. Returns {hc, sl, s} (sl null: a card with no slot) or null.
   const AI_PLAN_NEUTRAL = 0.6, AI_PLAN_WIN = 50;
-  function aiPlanPlay(players, aiId, scored){
-    const ai = players[aiId], foe = players[otherId(aiId)], smartest = aiSmartest(); let best = null;
+  function aiPlanPlay(players, aiId, scored, live){
+    const ai = players[aiId], foe = players[otherId(aiId)], smartest = aiSmartest(), sim = aiSim(), opts2 = []; let best = null;
     const better = (s, sl)=> !best || s > best.s + 1e-9 || (Math.abs(s - best.s) <= 1e-9 && sl != null && best.sl != null && (Math.abs(sl) < Math.abs(best.sl) || (Math.abs(sl) === Math.abs(best.sl) && aiLaneTie(foe, sl, best.sl) === sl)));
     const legalAll0 = legalSlots(ai);
     scored.forEach(([hc, worth])=>{ if(!(worth > -50)) return; const d = CARD_DEFS[hc.defId] || {};
@@ -10034,12 +10034,113 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const legalAll = (d.effects || {}).huge ? legalSlots(ai, hc.defId) : legalAll0; // HUGE1 (2026-12-02): a Huge card's room
       if(!slotted || !legalAll.length){ const s = worth + AI_PLAN_NEUTRAL; if(better(s, null)) best = {hc, sl: null, s}; return; }
       const pk = packPlacementFor(ai, hc.defId), legal = pk != null && legalAll.includes(pk) ? [pk] : legalAll;
-      const score = aiSlotScorerSmartest(players, aiId, hc.defId);
+      const score = sim && AI_SIM.proj ? aiSimSlotScorer(players, aiId, hc.defId, live && live[hc.defId]) : aiSlotScorerSmartest(players, aiId, hc.defId); // AI2 (2026-12-24): the sim AI's projection
       const wins = aiWinEnds(players, aiId, hc.defId, legal);
-      legal.forEach(sl=>{ const s = worth + score(sl) + (smartest ? aiLaneBonus(sl) : rnd() * 0.4) + aiBloomSlotTerm(players, aiId, hc.defId, sl) + (wins && wins.includes(sl) ? AI_PLAN_WIN : 0);
+      legal.forEach(sl=>{ const s = worth + score(sl) + (sim && !AI_SIM.dice ? 0 : smartest ? aiLaneBonus(sl) : rnd() * 0.4) + aiBloomSlotTerm(players, aiId, hc.defId, sl) + (wins && wins.includes(sl) ? AI_PLAN_WIN : 0);
+        if(sim) opts2.push({hc, sl, s});
         if(better(s, sl)) best = {hc, sl, s}; }); });
+    const looks = AI_SIM.look === 1 || AI_SIM.look === 3 || (AI_SIM.look === 2 && (foe.playedThisTurn || !(foe.hand || []).length)); // 2: only when the board it sees is the board that fights
+    if(sim && looks && AI_SIM.K > 0 && opts2.length > 1){ // AI2 (2026-12-24): the sim AI's look-ahead over the best K options
+      opts2.sort((a, b)=> b.s - a.s || Math.abs(a.sl) - Math.abs(b.sl) || a.sl - b.sl);
+      // only when it can matter (lean): the bramble fight is close (yours within reach of its Attack, or its within reach of yours), or
+      // the two best options are near (AI_SIM.gap)
+      const hq = pl=> pl && pl.hq ? Math.max(0, pl.hq.hp || 0) + Math.max(0, pl.hq.shield || 0) : 99, atkOf = pl=> allLive(pl).reduce((t, c)=> t + (aiCanSwing(c) || (c.wait || 0) <= 1 ? aiSimSwing(c) : 0), 0);
+      const handAtk = Math.max(0, ...scored.map(([hc])=> live && live[hc.defId] ? live[hc.defId].atk : Number((CARD_DEFS[hc.defId] || {}).attack) || 0));
+      const stakes = hq(foe) <= atkOf(ai) + handAtk + AI_SIM.stake || hq(ai) <= atkOf(foe) + AI_SIM.stake, close = opts2[0].s - opts2[1].s < AI_SIM.gap;
+      if(AI_SIM.gate === 1 && !stakes && !close) return best;
+      if(AI_SIM.gate === 2 && (turnNo < 2 || allLive(foe).length < 2)) return best; // 2: not in the first two rounds, nor against one unit or none (where it rarely changes the pick)
+      // the K options played out: the best ones that differ (another card, or the same card facing another unit / an open column), so two
+      // look-alike open slots don't take two of the K
+      const sig = o=> o.hc.defId + '|' + ((aiFront(foe, o.sl) || {}).uid || 'open'), seen = new Set(), pick = [];
+      for(const o of opts2){ if(pick.length >= AI_SIM.K) break; const k = AI_SIM.diverse ? sig(o) : pick.length; if(seen.has(k)) continue; seen.add(k); pick.push(o); }
+      if(pick.length < 2) return best;
+      const st0 = aiSimState(), js = JSON.stringify(players), vals = pick.map(o=> aiSimPlayOut(players, aiId, {uid: o.hc.uid, sl: o.sl}, st0, js)), got = vals.filter(v=> v != null); if(!got.length) return best;
+      const floor = Math.min(...got);
+      let top = null; opts2.forEach(o=>{ const i = pick.indexOf(o), v = i >= 0 && vals[i] != null ? vals[i] : floor, s = o.s + AI_SIM.L2 * (v - floor);
+        if(!top || s > top.s + 1e-9) top = {hc: o.hc, sl: o.sl, s}; });
+      if(AI_SIM.log) AI_SIM.log.push({gap: opts2[0].s - opts2[1].s, gap3: opts2.length > 2 ? opts2[0].s - opts2[2].s : 99, stakes, flip: top.hc !== opts2[0].hc || top.sl !== opts2[0].sl, card: top.hc !== opts2[0].hc, r: turnNo, n: opts2.length,
+        cards: new Set(opts2.slice(0, AI_SIM.K).map(o=> o.hc.defId)).size, hqMe: hq(ai), hqFoe: hq(foe), atkMe: atkOf(ai), atkFoe: atkOf(foe), handAtk, first: !foe.playedThisTurn, foeN: allLive(foe).length, meN: allLive(ai).length,
+        open: opts2.slice(0, AI_SIM.K).map(o=> aiFront(foe, o.sl) ? 1 : 0).join(''), vals: vals.map(v=> v == null ? null : Math.round(v * 10) / 10)});
+      if(best.sl == null && best.s > top.s) return best; // a card with no slot stays the pick when it scored above
+      return top; }
     return best;
   }
+  // AI2 (2026-12-24): the sim AI (aiLevel 3, aiSim; sims only). What the level-2 CPU misses, measured by rollouts (docs/design/ai2-2026-12-24.md):
+  // the race (it blocks a 1/1 when the open column wins the fight in two rounds), the live Attack of a card on this board (Swarm and the rest:
+  // it reads the printed number) and the bramble damage still to come. Its pieces:
+  //   aiSimLive: each hand unit's Attack / Health / Wait if it were played now (previewPlayStats, the engine's own auras and counts);
+  //   aiSimProject: the next AI_SIM.H rounds of combat on the board as it stands (no new plays): each column's front units swing at each
+  //     other (live Attack less Armor; Wait w swings from round w; a stunned, frozen or sleeping unit misses this round's swing), an open
+  //     column's swing hits the bramble (Health + Shield). The position: (my bramble - yours) + AI_SIM.W x (board (Attack + Health) / 2, mine
+  //     - yours), +-AI_SIM.WIN when a bramble falls. A fogged enemy unit is not counted (FOG1). extra: the card being tried in a slot.
+  //   the planner (aiPlanPlay) scores a unit card x slot as its worth + AI_SIM.L x (the position with it there - without it - its own board
+  //     term), so the column's fight, the hit it stops or lands and the race decide the slot; no lane pull, no dice.
+  const AI_SIM = {H: 2, W: 0.5, WIN: 40, L: 1, resp: 1, pitchHand: 0, K: 3, L2: 1, proj: 0, look: 3, wallAtk: 0, gate: 0, stake: 2, gap: 1, dice: 1, live: 0, R: 1, PH: 0, diverse: 0};
+  function aiSimSwing(c){ let a = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c)); if(isRaging(c) && !quietOn()) a *= 2; return a * (c.confused > 0 ? 0.5 : 1); }
+  function aiSimLive(players, aiId){ const out = {}; (players[aiId].hand || []).forEach(hc=>{ if(out[hc.defId] !== undefined) return; const p = previewPlayStats(players, aiId, hc.uid); out[hc.defId] = p || null; }); return out; }
+  function aiSimProject(players, aiId, extra, po){
+    const foeId = otherId(aiId), H = po && po.H != null ? po.H : AI_SIM.H, shift = po && po.shift || 0; // shift: the board after a round's combat (its Waits count down first)
+    const off0 = c=> !!(c.stunned || c.frozen > 0 || dozing(c) || c.paralyzed > 0 || c.chained || inRitual(c) || c.playingDead != null);
+    const mk = (c, mine)=> ({mine, slot: c.slot, tail: hugeTailOf(c), atk: (c.atk || 0) > 0 ? aiSimSwing(c) : 0, hp: (c.hp || 0) + (c.tempHp || 0), arm: nominalArmorOf(c), wait: Math.max(0, (c.wait || 0) - shift), off: !shift && off0(c)});
+    const us = [];
+    allLive(players[aiId]).forEach(c=>{ if(Number.isInteger(c.slot) && !c.cageOf) us.push(mk(c, true)); });
+    aiFoes(allLive(players[foeId])).forEach(c=>{ if(Number.isInteger(c.slot) && !c.cageOf) us.push(mk(c, false)); });
+    if(extra) us.push({mine: true, slot: extra.slot, tail: extra.tail != null ? extra.tail : null, atk: extra.atk, hp: extra.hp, arm: extra.arm || 0, wait: extra.wait || 0, off: false});
+    const hq = pl=> pl && pl.hq ? Math.max(0, pl.hq.hp || 0) + Math.max(0, pl.hq.shield || 0) : 99;
+    let me = hq(players[aiId]), them = hq(players[foeId]);
+    const foe = players[foeId], answers = !shift && AI_SIM.resp && foe && !foe.playedThisTurn && (foe.hand || []).length > 0; // it still plays this round
+    for(let r = 0; r < H && me > 0 && them > 0; r++){
+      const front = (mine, sl)=> us.find(u=> u.mine === mine && u.hp > 0 && (u.slot === sl || u.tail === sl));
+      const dmg = new Map(); let toMe = 0, toThem = 0, big = 0;
+      us.forEach(u=>{ if(!(u.hp > 0) || !(u.atk > 0) || u.wait > r || (r === 0 && u.off)) return; const t = front(!u.mine, u.slot);
+        if(t) dmg.set(t, (dmg.get(t) || 0) + Math.max(0, u.atk - t.arm)); else if(u.mine){ toThem += u.atk; big = Math.max(big, u.atk); } else toMe += u.atk; });
+      if(r === 0 && answers) toThem -= big;
+      dmg.forEach((d, u)=>{ u.hp -= d; }); me -= toMe; them -= toThem; }
+    const board = mine=> us.reduce((t, u)=> t + (u.mine === mine && u.hp > 0 ? (u.atk + u.hp) / 2 : 0), 0);
+    return Math.max(0, me) - Math.max(0, them) + AI_SIM.W * (board(true) - board(false)) + (them <= 0 && me > 0 ? AI_SIM.WIN : me <= 0 && them > 0 ? -AI_SIM.WIN : 0);
+  }
+  // The planner's slot score for the sim AI (in place of aiSlotScorerSmartest): slot -> AI_SIM.L x (position with the card there - without it - its
+  // own board term). live: aiSimLive's entry for the card (null: its printed numbers).
+  function aiSimSlotScorer(players, aiId, defId, live){
+    const d = CARD_DEFS[defId] || {}, atk = live ? live.atk : Number(d.attack) || 0, hp = live ? live.hp : Number(d.health) || 0, wait = live && live.wait != null ? live.wait : Number(d.wait) || 0;
+    const huge = (d.effects || {}).huge && !(d.effects || {}).tiny, base = aiSimProject(players, aiId, null), own = AI_SIM.W * (atk + hp) / 2;
+    return sl=> AI_SIM.L * (aiSimProject(players, aiId, {slot: sl, tail: huge ? sl + (sl >= 0 ? 1 : -1) : null, atk, hp, wait, arm: Math.max(0, Number((d.effects || {}).armor) || 0)}) - base - own);
+  }
+  // AI2 (2026-12-24): the sim AI's one-play look-ahead. The planner's best AI_SIM.K options (and not playing) are each played out on a copy of
+  // the board through this round's combat by a side engine (its own copy of the defs, its own seeded dice, the same seed for every option),
+  // and the position after it (aiSimPos) is added x AI_SIM.L2. Nothing of the real fight changes: the board is a JSON copy, the side
+  // engine is loaded with this engine's round state first (aiSimState / aiSimLoad: the round, phase, field, tide, wind, the coin, uid and
+  // derived-def counters, curses, tiles), and its dice never touch rnd. Options it does not play out count as not playing.
+  let aiSimEng = null, aiSimDefs = null, aiSimR = null;
+  function aiSimState(){ const fl = {}; Object.keys(floors).forEach(k=>{ fl[k] = Object.assign({}, floors[k]); });
+    return {turnNo, phase, field: field && Object.assign({}, field), baseField: baseField && Object.assign({}, baseField), tideStart, zeitStart, windNow, windFrom, windGusts, windRound, windKind, suddenDeath, suddenDeathStage,
+      curInitiative, lunar, fullMoonWas, ashyUntil, fieldBreakUntil, combatNo, eng33Pass, firstBloodTaken, perishedTotal, uidCounter, derivedSeq, volcanoRiseFrom, cometRounds, volcanoResetAt,
+      en6RainWas, en6DryRun, en6RainSeen, en6SeasonWas, curses: Object.assign({}, curses), floors: fl}; }
+  function aiSimLoad(st){ ({turnNo, phase, field, baseField, tideStart, zeitStart, windNow, windFrom, windGusts, windRound, windKind, suddenDeath, suddenDeathStage, curInitiative, lunar, fullMoonWas, ashyUntil,
+      fieldBreakUntil, combatNo, eng33Pass, firstBloodTaken, perishedTotal, uidCounter, derivedSeq, volcanoRiseFrom, cometRounds, volcanoResetAt, en6RainWas, en6DryRun, en6RainSeen, en6SeasonWas} = st);
+    Object.keys(curses).forEach(k=>{ delete curses[k]; }); Object.assign(curses, st.curses); Object.keys(floors).forEach(k=>{ delete floors[k]; }); Object.assign(floors, st.floors); }
+  function aiSimPos(P, aiId){ const hq = pl=> Math.max(0, pl.hq.hp || 0) + Math.max(0, pl.hq.shield || 0), me = hq(P[aiId]), them = hq(P[otherId(aiId)]);
+    const board = pl=> allLive(pl).reduce((t, c)=> t + (c.cageOf ? 0 : (Math.max(0, c.atk || 0) + (c.hp || 0)) / 2), 0);
+    return me - them + AI_SIM.W * (board(P[aiId]) - board(P[otherId(aiId)])) + (P[otherId(aiId)].hq.hp <= 0 && P[aiId].hq.hp > 0 ? AI_SIM.WIN : P[aiId].hq.hp <= 0 && P[otherId(aiId)].hq.hp > 0 ? -AI_SIM.WIN : 0); }
+  function aiSimPlayOut(players, aiId, o, st0, js){ // st0 / js: this engine's round state and the board as JSON, made once a look
+    if(!aiSimEng){ aiSimDefs = Object.assign({}, CARD_DEFS); aiSimR = mulberry32(1); aiSimEng = makeSimEngine(aiSimDefs, ()=> aiSimR(), Object.assign({}, opts, {recordEvents: false, aiAim: true, aiLevel: 2})); }
+    Object.assign(aiSimDefs, derivedDefs); aiSimEng.aiSimLoad(st0 || aiSimState()); aiSimR = mulberry32((turnNo * 7919 + aiId * 104729 + 1) >>> 0);
+    const P = JSON.parse(js || JSON.stringify(players)), sideOf = id=> id === 1 ? 'A' : 'B', st = {}, foeId = otherId(aiId);
+    try{ if(o && o.uid != null && !aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null)) return null;
+      // the enemy still plays this round (it moves second): it answers. Its hand is hidden, so the answer is a plain wall facing the hardest
+      // hitter in an open column (it takes that swing; AI_SIM.look 3)
+      if(AI_SIM.look === 3 && !P[foeId].playedThisTurn && (P[foeId].hand || []).length){
+        if(!aiSimDefs['ai-sim-wall']) aiSimDefs['ai-sim-wall'] = {id: 'ai-sim-wall', name: 'Wall', attack: AI_SIM.wallAtk, health: 30, wait: 0, cost: 0, rarity: 'common', token: true, effects: {}};
+        let hit = null; allLive(P[aiId]).forEach(c=>{ if(!Number.isInteger(c.slot) || (c.wait || 0) > 0 || !((c.atk || 0) > 0)) return; const f = P[foeId], across = [...f.row.left, ...f.row.center, ...f.row.right].some(x=> x && !x.gap && x.hp > 0 && x.slot === c.slot);
+          if(!across && (!hit || c.atk > hit.atk)) hit = c; });
+        if(hit) aiSimEng.debugSpawnCard(P, sideOf, foeId, 'ai-sim-wall', hit.slot, st, null); }
+      let over = aiSimEng.resolveCombat(P, sideOf, st, null, (turnNo + 1) % 2 === 0 ? 1 : 2);
+      for(let r = 1; r < AI_SIM.R && !over; r++){ // AI_SIM.R > 1: the next rounds too, on the board as it stands (no new plays)
+        [1, 2].forEach(pid=>{ P[pid].playedThisTurn = false; P[pid].discardUsedThisTurn = false; });
+        aiSimEng.roundStart(P, turnNo + 1 + r, sideOf, st, null); over = aiSimEng.resolveCombat(P, sideOf, st, null, (turnNo + 1 + r) % 2 === 0 ? 1 : 2); }
+      if(!over && AI_SIM.PH > 0) return aiSimEng.aiSimProjectOn(P, aiId, AI_SIM.PH); // then AI_SIM.PH rounds of the cheap projection (aiSimProject)
+    }catch(e){ return null; }
+    return aiSimPos(P, aiId); }
   const AI_HIGH_VALUE = 1.5; // a card worth 1.5x the best card it can play now is worth gathering for (A2)
   const AI_SAVE_REACH = 2;   // ... when this turn's pitch and the next one cover what it still needs
   // ENG14 (2026-10-30, owner X24: "In Skirmishes where the AI plays high cost units, they don't get to play them, as they're always stuck in a
@@ -10304,7 +10405,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // threats) were almost never played. Now, holding a card it can't afford yet, it pitches its
     // weakest other card to the Graveyard first (+1 Lumber, once a turn, same as a player), and once
     // a saved-for card is affordable it usually plays that instead of a random free one.
-    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; };
+    // AI2 (2026-12-24): the sim AI reads a hand unit's live Attack / Health (aiSimLive) and counts skills as the budget does (no parameter keys,
+    // light skills half: bramblewood-budget.js skillCountOf), not every effect key.
+    const simLive = aiSim() && AI_SIM.live ? aiSimLive(players, aiId) : aiSim() ? {} : null, simBB = simLive ? eng36BB() : null;
+    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; if(simLive && AI_SIM.live){ const lv = simLive[id]; let k = Object.keys(d.effects||{}).length; try{ if(simBB && simBB.skillCountOf) k = simBB.skillCountOf(d.effects || {}); }catch(e){}
+        return (lv ? lv.atk : (d.attack||0)) + (lv ? lv.hp : (d.health||0))*0.45 + k*1.5 + costOfCard(id)*2; }
+      return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; };
     // The pitch (2026-10-18, CPU difficulty): the basic and smart CPUs pitch their weakest card (cardValue); the smartest pitches the
     // one least useful to it on this battlefield: a field card is kept for its moment (more so when it would help now), a unit that
     // would swing blind here is worth less, a Tide unit with the tide in or a flyer in the wind more. No dice.
@@ -10352,7 +10458,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const endLumber = (ai.lumber||0) - (bestNow ? costOfCard(bestNow.defId) : 0), reserve = aiReserveOf(ai);
       const why = target && (ai.hand.length >= 2 || target.leader) ? 'gather' /* FIX6: for its leader, even its last card */
         : endLumber < reserve && ai.hand.length >= (useful.length ? 3 : 2) ? 'reserve'
-        : !useful.length && ai.hand.length >= MAX_HAND ? 'full' : null;
+        : !useful.length && ai.hand.length >= MAX_HAND ? 'full'
+        : aiSim() && AI_SIM.pitchHand && ai.hand.length >= AI_SIM.pitchHand ? 'surplus' /* AI2 (2026-12-24): the sim AI turns a spare card into Lumber */ : null;
       if(why){
         let pool = ai.hand.filter(hc=> hc !== target && hc !== bestNow);
         // ENG14 (2026-10-30, X24): gathering for a card worth AI_PLAN_VALUE x its best play now and 1 short, it pitches that play when nothing else is left (the big card goes down now)
@@ -10446,7 +10553,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Focus (2026-10-18, the smartest CPU): a Ready unit that can kill one of your units this round from a slot it may take is
         // worth more (the better the victim, the more), and its pick is steadier (less noise).
         if(aiSmartest() && !d.cardType && !planOn){ const kv = aiBestKillNow(players, aiId, id); if(kv > 0) v += 1.5 + kv * 0.1; } // (the planner's slot score has the kill itself)
-        return v + rnd()*(aiSmartest() ? 0.5 : 1.5);
+        return v + (simLive && !AI_SIM.dice ? 0 : rnd()*(aiSmartest() ? 0.5 : 1.5)); // AI2 (2026-12-24): the sim AI plays its best option, no dice
       };
       // AI3 (2026-10-26, A1, owner #26): the turn planner (the smart and smartest CPUs in the game's own fights). It no longer picks the
       // card first and then its slot: every playable card in every slot it may take is one option, scored as the card's worth on this board
@@ -10457,7 +10564,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // keeps its card-then-slot pick.
       const scored = playable.map(hc=> [hc, situational(hc.defId)]);
       let best = scored.reduce((a, b)=> b[1] > a[1] ? b : a), planSlot = null;
-      if(planOn){ const pick = aiPlanPlay(players, aiId, scored); if(pick){ best = [pick.hc, pick.s]; planSlot = pick.sl; } }
+      if(planOn){ const pick = aiPlanPlay(players, aiId, scored, simLive); if(pick){ best = [pick.hc, pick.s]; planSlot = pick.sl; } }
       // Only a useless spell left? Hold it (fall through to equipment below) rather than waste the turn on it.
       if(best[1] > -50 && isEquipDef(CARD_DEFS[best[0].defId])) aiEquipPlay(players, sideOf, aiId, best[0], stats, events); // EQ (2026-10-19)
       else if(best[1] > -50 && isHazardDef(CARD_DEFS[best[0].defId])) placeHazard(players, sideOf, aiId, best[0].uid, null, null, stats, events); // EQ: aiHazardPick's slot
@@ -13337,7 +13444,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API /* 2026-10-19 (package EQ) */, swingTargets /* ENGPREV1 (2026-12-07): the landing preview */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
     /* 2026-12-23 (CARDSTAT2): display only, the Armor a hit would meet now; `card` may be a replay snapshot, auras are read off the live unit */ armorNow: (card, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ const u = [1,2].flatMap(p=> rowsUnitsOf(curPlayers[p])).find(x=> x && String(x.uid) === String(card.uid)) || card;
-      return {armor: nominalArmorOf(card, u) /* ARMOR1 (2026-12-23): the damage path's own sum */, magic: magicArmorOf(card)}; }finally{ curPlayers = prev; } }, darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = aiLevelOf(n); } /* AI2 (2026-12-24): 3 = the sim AI */, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, pipProgress /* COUNTPIP1 (2026-12-16): read-only, for the count pips */, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, fieldActive, fireOnBoard, resourceInFight /* PIPS4 (2026-12-11): read-only, for the board pips */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */, isTinyDef, aiHugeLoss /* BLOOM2 (2026-12-12) */, isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig /* SKNEW1 (2026-12-12) */ };
+      return {armor: nominalArmorOf(card, u) /* ARMOR1 (2026-12-23): the damage path's own sum */, magic: magicArmorOf(card)}; }finally{ curPlayers = prev; } }, darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = aiLevelOf(n); } /* AI2 (2026-12-24): 3 = the sim AI */, aiSimParams: p=> Object.assign(AI_SIM, p || {}) /* AI2: the sim AI's weights, for tuning */, aiSimLoad /* AI2: its side engine's round state */, aiSimProjectOn: (P, aiId, H)=>{ curPlayers = P; return aiSimProject(P, aiId, null, {H, shift: 1}); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, pipProgress /* COUNTPIP1 (2026-12-16): read-only, for the count pips */, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, fieldActive, fireOnBoard, resourceInFight /* PIPS4 (2026-12-11): read-only, for the board pips */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */, isTinyDef, aiHugeLoss /* BLOOM2 (2026-12-12) */, isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig /* SKNEW1 (2026-12-12) */ };
 }
 
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){

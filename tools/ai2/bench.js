@@ -21,6 +21,7 @@ const OUT = path.join(L.ROOT, 'docs', 'balance', 'ai2');
 const shard = (() => { const s = String(opt('shard', '0/1')).split('/').map(Number); return { i: s[0] || 0, n: s[1] || 1 }; })();
 const readJsonl = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
 const r1 = x => Math.round(x * 10) / 10, r3 = x => Math.round(x * 1000) / 1000;
+const SIMP = opt('sim') ? JSON.parse(opt('sim')) : null; // --sim '{"H":3}': the sim AI's weights for a tuning run (engine.aiSimParams)
 
 function mirror() {
   const A = +opt('a', 3), B = +opt('b', 2), pairs = +opt('pairs', 50), set = opt('decks', 'pro20'), tag = opt('tag', `m${A}v${B}`);
@@ -31,9 +32,9 @@ function mirror() {
     for (let k = 0; k < pairs; k++) for (const seat of [1, 2]) {
       if (job++ % shard.n !== shard.i || done.has(d.id + '|' + k + '|' + seat)) continue;
       ctx = ctx || L.mirrorCtx(d);
-      const r = L.playSeats(ctx, L.seedOf(ctx, k), seat === 1 ? A : B, seat === 1 ? B : A);
+      const c0 = process.cpuUsage(), r = L.playSeats(ctx, L.seedOf(ctx, k), seat === 1 ? A : B, seat === 1 ? B : A, null, SIMP), cu = process.cpuUsage(c0), cpu = (cu.user + cu.system) / 1000;
       const res = seat === 1 ? r.res : 1 - r.res, o = seat, b = 3 - seat;
-      fs.appendFileSync(file, JSON.stringify({ deck: d.id, k, seat, a: A, b: B, res, rounds: r.rounds, msA: r3(r.ms[o]), msB: r3(r.ms[b]), tA: r.turns[o], tB: r.turns[b] }) + '\n'); n++; } }
+      fs.appendFileSync(file, JSON.stringify({ deck: d.id, k, seat, a: A, b: B, res, rounds: r.rounds, msA: r3(r.ms[o]), msB: r3(r.ms[b]), tA: r.turns[o], tB: r.turns[b], cpu: r3(cpu), msGame: r3(r.msGame) }) + '\n'); n++; } }
   console.log(`mirror ${A} v ${B}: ${n} games in ${r1((Date.now() - t0) / 1000)} s -> ${path.relative(L.ROOT, file)}`);
 }
 
@@ -58,6 +59,10 @@ function report() {
     const o = out[k];
     console.log(`level ${k}: ${n} games, score ${(o.score * 100).toFixed(1)}% (95% CI ${(o.ci95[0] * 100).toFixed(1)}-${(o.ci95[1] * 100).toFixed(1)}, pair SE ${(se * 100).toFixed(1)}), draws ${draws}, seat 1 ${(o.seat1 * 100).toFixed(1)}% / seat 2 ${(o.seat2 * 100).toFixed(1)}%`);
     console.log(`  turn time: level ${R[0].a} ${o.msPerTurn.a} ms, level ${R[0].b} ${o.msPerTurn.b} ms (x${r3(o.msPerTurn.a / Math.max(1e-9, o.msPerTurn.b))}); a game's AI time ${o.msPerGame.a} / ${o.msPerGame.b} ms; ${o.rounds} rounds a game`);
+    const G = R.filter(x => x.msGame != null); if (G.length) { // the rest of a game (rules, combat, the harness) from the same games: what a game costs with a at one seat, at both
+      const rest = G.reduce((t, x) => t + x.msGame - x.msA - x.msB, 0) / G.length, a = G.reduce((t, x) => t + x.msA, 0) / G.length, b = G.reduce((t, x) => t + x.msB, 0) / G.length;
+      o.cost = { restMs: r1(rest), oneSeat: r3((rest + a + b) / (rest + 2 * b)), bothSeats: r3((rest + 2 * a) / (rest + 2 * b)) };
+      console.log(`  a game's time vs level ${R[0].b} on both seats: level ${R[0].a} on one seat x${o.cost.oneSeat}, on both x${o.cost.bothSeats} (rest of a game ${o.cost.restMs} ms)`); }
     console.log('  per deck: ' + o.perDeck.map(d => `${d.id} ${(d.score * 100).toFixed(0)}`).join(', ')); });
   if (opt('save')) { fs.writeFileSync(path.join(OUT, opt('save') + '.json'), JSON.stringify(out, null, 1) + '\n'); console.log('saved ' + opt('save') + '.json'); }
 }
@@ -94,7 +99,8 @@ function audit() {
       const rollout = (kk, ch, rollSeed) => { let cur = gm.seededRng(seed), n = 0, endR = Infinity;
         const g2 = O.playGame(gm, spec, ctx, ctx.mine, true, seed, () => cur(), {
           turn(p, g) { if (p !== me) return false; if (n < kk) { n++; return false; } if (n > kk) return false;
-            n++; if (ch.kind === 'play') g.engine.placeCard(g.P, g.sideOf, p, ch.uid, ch.slot, g.st, null);
+            n++; if (ch.kind === 'cpuAt') { const b = turnFacts(Object.assign(g, { ctxDefs: ctx.defs }), p); g.engine.setAiLevel(ch.lv); g.engine.aiTakeTurn(g.P, g.sideOf, p, g.st, null); ch.did = turnDiff(g, p, b); cur = gm.seededRng(rollSeed); endR = g.r + R; return true; }
+            if (ch.kind === 'play') g.engine.placeCard(g.P, g.sideOf, p, ch.uid, ch.slot, g.st, null);
             else if (ch.kind === 'pitch') { const hc = g.P[p].hand.find(h => h.uid === ch.uid); if (hc) g.engine.pitchCard(g.P, g.sideOf, p, hc, g.st, null); }
             if (ch.kind !== 'pass') { g.engine.setAiLevel(LV); g.engine.aiTakeTurn(g.P, g.sideOf, p, g.st, null); }
             cur = gm.seededRng(rollSeed); endR = g.r + R; return true; },
@@ -109,6 +115,9 @@ function audit() {
               // the winner's curse: the best of 10 noisy values is biased up, so the pick is re-scored against the CPU's own turn on K2 fresh RNGs
               const bi = vals.reduce((b, v, i) => v > vals[b] ? i : b, 0), K2 = +opt('K2', 4);
               if (cands[bi].kind !== 'cpu') { let gain = 0; for (let j = 0; j < K2; j++) { const rs = L.fnv(seed + '|ai2b|' + myTurn + '|' + j); gain += rollout(myTurn, cands[bi], rs) - rollout(myTurn, cands[0], rs); } row.gain = r1(gain / K2); } else row.gain = 0; } }
+          if (opt('vs')) { const K2 = +opt('K2', 4), alt = { kind: 'cpuAt', lv: +opt('vs') }; let a = 0, b = 0; // the same decision by level vs, the rest of the game at the level
+            for (let j = 0; j < K2; j++) { const rs = L.fnv(seed + '|ai2v|' + myTurn + '|' + j); b += rollout(myTurn, alt, rs); a += rollout(myTurn, { kind: 'cpu' }, rs); }
+            row.vs = { lv: alt.lv, gain: r1((b - a) / K2), did: alt.did }; }
           g._before = f; myTurn++; turns.push(row); return false; },
         after(p, g) { if (p !== me) return; const row = turns[turns.length - 1]; row.did = turnDiff(g, p, g._before);
           row.did.played.forEach(x => { const foe = frontAt(g.P[3 - p], x.slot); placed.push({ r: g.r, uid: x.uid, defId: x.defId, slot: x.slot, faced: foe ? { defId: foe.defId, atk: foe.atk, hp: foe.hp, wait: foe.wait || 0 } : null }); }); },
@@ -116,6 +125,29 @@ function audit() {
       fs.appendFileSync(file, JSON.stringify({ deck: d.id, k, level: LV, res: r.res, rounds: r.rounds, turns, placed }) + '\n');
       console.log(`${d.id} #${k}: ${r.res} in ${r.rounds} rounds (${r1((Date.now() - t0) / 1000)} s)`); } }
 }
+// explain one audited decision: the board, the hands, and how the CPU's turn and a choice play out (both seats the level, R rounds, K fresh RNGs)
+//   node tools/ai2/bench.js explain --deck 18-PRO-1 --k 0 --round 6 [--choice "play howler-monkey -3" | "pitch <defId>" | pass] [--level 2]
+function explain() {
+  const LV = +opt('level', 2), R = +opt('R', 2), K = +opt('K', 4), d = L.decks(opt('decks', 'pro20')).find(x => x.id === opt('deck')), kk = +opt('k', 0), round = +opt('round', 1);
+  const ctx = L.mirrorCtx(d), seed = L.seedOf(ctx, kk), gm = L.game(), O = L.O, spec = { level: 1, ai: LV, beeTank: false };
+  const show = (g, p) => { const pl = g.P[p]; return `HQ ${pl.hq.hp}+${pl.hq.shield || 0} Lumber ${pl.lumber || 0} | board ` + unitsOf(pl).sort((a, b) => a.slot - b.slot).map(c => `${c.slot}:${c.defId} ${c.atk}/${c.hp}${c.wait > 0 ? ' w' + c.wait : ''}`).join(', ') + ' | hand ' + pl.hand.map(h => h.defId).join(', '); };
+  const ch0 = String(opt('choice', '')).split(' '), choice = ch0[0] === 'play' ? { kind: 'play', defId: ch0[1], slot: +ch0[2] } : ch0[0] === 'pitch' ? { kind: 'pitch', defId: ch0[1] } : ch0[0] === 'pass' ? { kind: 'pass' } : null;
+  const run = (ch, rs, verbose) => { let cur = gm.seededRng(seed), endR = Infinity, hit = false;
+    const g2 = O.playGame(gm, spec, ctx, ctx.mine, true, seed, () => cur(), {
+      turn(p, g) { if (p !== 1 || hit || g.r !== round) return false; hit = true;
+        if (verbose) { console.log('round ' + g.r + ' seat 1: ' + show(g, 1)); console.log('         seat 2: ' + show(g, 2)); }
+        if (ch && ch.kind !== 'cpu') { const pl = g.P[p], hc = pl.hand.find(h => h.defId === ch.defId);
+          if (ch.kind === 'play' && hc) g.engine.placeCard(g.P, g.sideOf, p, hc.uid, ch.slot, g.st, null); else if (ch.kind === 'pitch' && hc) g.engine.pitchCard(g.P, g.sideOf, p, hc, g.st, null);
+          if (ch.kind !== 'pass') { g.engine.setAiLevel(LV); g.engine.aiTakeTurn(g.P, g.sideOf, p, g.st, null); } return true; }
+        return false; },
+      stop: g => { if (hit && endR === Infinity) { endR = g.r + R; if (rs != null) cur = gm.seededRng(rs); } if (verbose && hit) console.log('  after round ' + g.r + ': seat 1 ' + show(g, 1) + '\n                 seat 2 ' + show(g, 2)); return g.r >= endR; } });
+    return LA().score(g2, 1, 1); };
+  console.log('CPU turn:'); run({ kind: 'cpu' }, null, true);
+  if (choice) { console.log('choice ' + JSON.stringify(choice) + ':'); run(choice, null, true);
+    let a = 0, b = 0; for (let j = 0; j < K; j++) { const rs = L.fnv(seed + '|explain|' + j); a += run({ kind: 'cpu' }, rs, false); b += run(choice, rs, false); }
+    console.log(`score over ${K} RNGs, ${R} rounds after: CPU turn ${r1(a / K)}, choice ${r1(b / K)}`); }
+}
+const LA = () => require(path.join(L.ROOT, 'tools', 'bench', 'lookahead.js'));
 // audit summary: counters and the rollout regret by kind
 function auditReport() {
   const rows = String(opt('tags', opt('tag', 'audit'))).split(',').reduce((a, t) => a.concat(readJsonl(path.join(OUT, t + '.jsonl'))), []);
@@ -125,6 +157,14 @@ function auditReport() {
   console.log(`${rows.length} games, ${n} seat-1 turns, ${P.length} units placed`);
   console.log(`idle with a playable unit: ${idle.length} (${r1(idle.length / n * 100)}%); Lumber left at turn end ${r3(lumber)}`);
   console.log(`placed units dead the round they came: ${dead.length} (${r1(dead.length / Math.max(1, P.length) * 100)}%), ${deadFaced.length} of them facing a unit; into an open column ${intoOpen.length} (${r1(intoOpen.length / Math.max(1, P.length) * 100)}%)`);
+  const withV = T.filter(t => t.vs && t.did);
+  if (withV.length) { const same = t => JSON.stringify(t.vs.did.played.map(x => x.defId + '@' + x.slot)) === JSON.stringify(t.did.played.map(x => x.defId + '@' + x.slot)) && JSON.stringify(t.vs.did.pitched) === JSON.stringify(t.did.pitched);
+    const diff = withV.filter(t => !same(t)), cl = t => { const a = t.did.played[0], b = t.vs.did.played[0]; return !a && !b ? 'pitch' : !a ? 'plays (L' + t.vs.lv + ')' : !b ? 'holds (L' + t.vs.lv + ')' : a.defId === b.defId ? 'slot' : 'card'; };
+    const by = {}; diff.forEach(t => { const k = cl(t) + (t.vs.did.pitched.join() !== t.did.pitched.join() ? '+pitch' : ''); const o = by[k] = by[k] || { n: 0, gain: 0, sq: 0 }; const gn = Math.max(-50, Math.min(50, t.vs.gain)); o.n++; o.gain += gn; o.sq += gn * gn; });
+    const tot = diff.reduce((t, x) => t + Math.max(-50, Math.min(50, x.vs.gain)), 0);
+    console.log(`level ${withV[0].vs.lv} on the same ${withV.length} decisions: ${diff.length} differ; gain over the level's own turn (capped +-50) sum ${r1(tot)}, mean ${r1(tot / Math.max(1, diff.length))} a differing decision`);
+    Object.keys(by).sort((a, b) => by[b].n - by[a].n).forEach(k => { const o = by[k], m = o.gain / o.n, sd = Math.sqrt(Math.max(0, o.sq / o.n - m * m)); console.log(`  ${k.padEnd(18)} ${String(o.n).padStart(4)}  mean ${r1(m)} (SE ${r1(sd / Math.sqrt(o.n))})`); });
+    diff.sort((a, b) => a.vs.gain - b.vs.gain).slice(0, +opt('examples', 8)).forEach(t => console.log('  worst: ' + JSON.stringify({ deck: t.deck, game: t.kk, round: t.r, gain: t.vs.gain, l2: t.did.played.map(x => x.defId + '@' + x.slot).join() + (t.did.pitched.length ? ' pitch ' + t.did.pitched : ''), alt: t.vs.did.played.map(x => x.defId + '@' + x.slot).join() + (t.vs.did.pitched.length ? ' pitch ' + t.vs.did.pitched : '') }))); }
   const withC = T.filter(t => t.cands && t.did); if (!withC.length) return;
   const kinds = {}, ex = [];
   withC.forEach(t => { const best = t.cands.reduce((a, b) => b.v > a.v ? b : a), reg = t.gain != null ? t.gain : 0; // the re-scored gain (unbiased)
@@ -159,5 +199,5 @@ function sweep() {
   errs.slice(0, 10).forEach(x => console.log('  CRASH ' + x.id + ': ' + x.err));
 }
 
-if (CMD === 'mirror') mirror(); else if (CMD === 'report') report(); else if (CMD === 'audit') audit(); else if (CMD === 'audit-report') auditReport(); else if (CMD === 'sweep') sweep();
+if (CMD === 'mirror') mirror(); else if (CMD === 'report') report(); else if (CMD === 'audit') audit(); else if (CMD === 'audit-report') auditReport(); else if (CMD === 'sweep') sweep(); else if (CMD === 'explain') explain();
 else console.log(fs.readFileSync(__filename, 'utf8').split('\n').filter(l => l.startsWith('//')).slice(0, 14).join('\n'));

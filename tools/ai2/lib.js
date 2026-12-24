@@ -30,16 +30,16 @@ function mirrorCtx(d) {
 }
 // One game: seat 1 plays at lv1, seat 2 at lv2 (CPU levels, 3 = the sim AI). hooks: deckopt's (turn returning true = handled; stop).
 // Returns {res: 1 seat 1 won / 0 lost / 0.5 draw, rounds, ms: {1, 2} the seats' turn time, turns: {1, 2}}.
-function playSeats(ctx, seed, lv1, lv2, hooks) {
-  const gm = game(), ms = { 1: 0, 2: 0 }, turns = { 1: 0, 2: 0 }, lv = { 1: lv1, 2: lv2 };
+function playSeats(ctx, seed, lv1, lv2, hooks, simParams) {
+  const gm = game(), ms = { 1: 0, 2: 0 }, turns = { 1: 0, 2: 0 }, lv = { 1: lv1, 2: lv2 }, g0 = process.hrtime.bigint(); let tuned = !simParams;
   const spec = { level: 1, ai: lv1, beeTank: false };
   const g = O.playGame(gm, spec, ctx, ctx.mine, true, seed, null, {
-    turn(p, gg) { if (hooks && hooks.turn && hooks.turn(p, gg, lv[p])) return true;
+    turn(p, gg) { if (!tuned) { tuned = true; gg.engine.aiSimParams(simParams); } if (hooks && hooks.turn && hooks.turn(p, gg, lv[p])) return true;
       const t0 = process.hrtime.bigint(); gg.engine.setAiLevel(lv[p]); gg.engine.aiTakeTurn(gg.P, gg.sideOf, p, gg.st, null);
       ms[p] += Number(process.hrtime.bigint() - t0) / 1e6; turns[p]++; if (hooks && hooks.after) hooks.after(p, gg, lv[p]); return true; },
     stop: gg => !!(hooks && hooks.stop && hooks.stop(gg)) });
   const a = g.P[1].hq.hp <= 0, b = g.P[2].hq.hp <= 0;
-  return { res: a && !b ? 0 : b && !a ? 1 : 0.5, rounds: g.r, ms, turns, g };
+  return { res: a && !b ? 0 : b && !a ? 1 : 0.5, rounds: g.r, ms, turns, g, msGame: Number(process.hrtime.bigint() - g0) / 1e6 };
 }
 // game pair k of a deck: the same engine seed twice, the measured level on seat 1, then on seat 2
 const seedOf = (ctx, k) => (ctx.seedBase + Math.imul(k + 1, 2654435761)) >>> 0;
