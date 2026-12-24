@@ -3094,3 +3094,4 @@ New calls for you:
 - **NightCafe:** about 147 credits left after the field art.
 - **The claude.ai project** is well under its limit.
 - [ ] FIXB-TOOLS-F1 (12-18): follow-ups of TESTDEBT4-B5 / B14: (a) run `nice -n 10 node tools/opt/pro_ease.js --ref map,ladder... --tag <t>` on today's PRO decks (bal24 / pref still fail on PRO entries the 11-19 file lacks); (b) the pack plan's SEED proposal is stale: skirmish-unique cards in the proposal, 15+ adds over budget, achievement cards (12 are in packs today) need a decision (CONTENT16-3 a) before content16 / ui29 pass.
+- [ ] MAPRM2-PICKS0 (at the next release, after the push): back up and soft-delete the live row __cfg:map-picks:m1 with supabase/proposed/20261224_maprm2_clear_map_picks_m1.sql (folded into canonical/map-picks.json, decision MAPRM2-PICKS0); not before, or the live Admin view loses the owner's 12-04 Map 0 picks.
