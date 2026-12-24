@@ -455,7 +455,8 @@ const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riv
   'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
 // 2026-12-24 (EXPLEAD1, EXA-35): a leader's own 9 Commons where its starter's (baseOf) let the leader decide the run; the leader cards stay as they are
 // (shared with the RPG). Mean wins on the starters' bases (tools/rogue/async.js --even, days 600-609, 120 runs each): Elder 6.4, Wolfsbane 5.0, Yeti 4.3, Legate 2.8, Mage 2.2, Traveller 0.8;
-// the bird-kin Elder (Esprit) keeps one bird; the vanilla Wandering two get cheap Commons from farther roads; Yeti takes the Riverbank's; Wolfsbane the bog's smallest.
+// the bird-kin Elder (Esprit) keeps one bird; Yeti half Riverbank, half Skyward; Wolfsbane the bog's smallest; the vanilla Traveller cheap Commons from farther
+// roads; the Mage the Skyward's with a Gale Swift; Legate keeps the Riverbank's. After (same measure): 3.1-4.3 a leader, field 3.66; reach 10 3-8% (field 6%).
 const LEADER_BASE = {
   'gold-throat-elder': {'kittiwake-flock': 1, 'limpet-clinger': 2, 'conch-crawler': 2, 'raft-spider': 2, 'water-vole': 2},
   'wolfsbane-alpha': {'springtail-hopper': 2, 'cricket-drummer': 2, 'red-backed-salamander': 2, 'bramble-sprout': 2, 'mole-cricket-megaphone': 1},
@@ -606,7 +607,7 @@ function replay(ctx, seed, day, log, unlocked){
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 1, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
+const RV = 2, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
   const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
