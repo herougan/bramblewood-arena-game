@@ -3291,7 +3291,7 @@ const KEYWORD_RESOURCES = [
   {name:'Lumber', re:'lumber', c:'#a0662f'}, {name:'Stone', re:'stone', c:'#7d8590', cs:true}, {name:'Metal', re:'metal', c:'#6f8fae', cs:true},
   {name:'Grace', re:'grace', c:'#c39a1e', cs:true}, {name:'Prayer', re:'prayer', c:'#b8892a', cs:true}, {name:'Darkness', re:'darkness|dark points?', c:'#8b3fbf'},
   {name:'Echoes', re:'echo(?:es)?', c:'#6b7fd1', cs:true}, {name:'Elemental Energy', re:'elemental energy', c:'#0e9fb8'}, {name:'Uranium', re:'uranium', c:'#5fa83a'},
-  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', c:'#ffc414', el:'shock'}, // 2026-12-24 (CODEX3): the element words, in the element tokens
+  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', el:'shock'}, // 2026-12-24 (CODEX3): the element words, in the element tokens
   // 2026-10-16 skill audit: the other damage types the skill lines name. Named "… damage" so the Magic and Psychic skill names
   // stay keywords of their own.
   {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage| \\()', c:'#2b8fcf', el:'water'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
@@ -3311,14 +3311,14 @@ function keywordRegistry(){
   const list = [];
   STATUS_KEYWORDS.forEach(kw=> list.push({key:'st:' + kw.k, src: kw.re.source.replace(/^\\b\(|\)\\b$/g, ''), c: kw.c, cs: kw.cs, gloss: {name: kw.name, c: kw.c, text: kw.text}})); // + cs (2026-10-16 skill audit)
   KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs, el: r.el}));
-  // CODEX3: the elemental skill names, as written here and as this language writes them. A one-word name (Cinder, Ice, Spark) only before its number.
+  // 2026-12-24 (CODEX3): the elemental skill names, as written here and as this language writes them. A one-word name (Cinder, Ice, Spark, 余烬) only before its number.
   Object.keys(SKILL_ELEMENT).forEach(k=>{ const p = (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : []).find(x=> x.key === k); if(!p || !p.label) return;
-    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !nb && !/\s/.test(l);
+    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !/\s/.test(l);
       list.push({key:'el:' + k, el: SKILL_ELEMENT[k], cs: true, nb, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s') + (one ? '(?=\\s+(?:\\d|N\\b|—))' : '(?:s)?')}); }); });
   KEYWORD_TERMS.forEach(t=> list.push({key:'term:' + t.name, src: t.re, cs: t.cs, gloss: t.text ? {name: t.name, text: t.text} : null}));
   const taken = new Set(list.map(x=> x.key.split(':')[1].toLowerCase()).concat(STATUS_KEYWORDS.map(k=> k.name.toLowerCase())));
   // 2026-10-16 skill audit: SKILL_DEFS (PASSIVE_DEFS plus Explode, Chained, Render, Revive, Progeny, Make Tipsy …), so every "+ Add Skill" name is a keyword.
-  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase()) || (SKILL_ELEMENT[p.key] && /\s/.test(l))) return; /* CODEX3: marked above, in its element */ /* reserved: Worthy's empty slot (2026-10-16) */ taken.add(l.toLowerCase());
+  (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(p=>{ const l = String(p.label || '').trim(); if(p.reserved || l.length < 4 || taken.has(l.toLowerCase()) || (SKILL_ELEMENT[p.key] && /\s/.test(l))) return; /* 2026-12-24 (CODEX3): marked above, in its element */ /* reserved: Worthy's empty slot (2026-10-16) */ taken.add(l.toLowerCase());
     // 2026-10-16 skill audit: a plural still matches ("Changelings", "Swimmers"), and so does a name with & or ' after the text is
     // escaped for HTML ("Slash &amp; Burn", "Nature&#39;s Force").
     list.push({key:'skill:' + p.key, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s').replace(/&/g, '(?:&|&amp;)').replace(/'/g, "(?:'|&#39;|&#x27;|’)") + '(?:s)?', cs: true}); });
@@ -11750,7 +11750,7 @@ function skillDetailsHTML(S){
 // (transition) to the left"): from 900 px an <aside> beside the page (no scrim, the Codex stays usable); under that the full-height sheet.
 let cxSide = null; // {el, key}
 const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;
-const cxSideStill = ()=> reducedMotion() || window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cxSideStill = ()=> reducedMotion() || document.documentElement.dataset.fx === 'none';
 function skillDetailsWire(root){
   root.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
@@ -11786,15 +11786,18 @@ function openSkillDetails(key){
   cxSideMark();
 }
 function cxSideMark(){ document.querySelectorAll('#bkBook [data-bkopen]').forEach(b=>{ const on = !!cxSide && b.dataset.bkopen === cxSide.key; b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); }); }
-// the book has a new width: pack its pages again and stay on the skill's page
+// 2026-12-24 (CODEX3): the book has a new width once the push ends: pack its pages again and stay on the open skill's page
 function cxSideRelayout(key){
-  const want = key || (cxSide && cxSide.key);
-  setTimeout(()=>{ const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+  const wrap = document.getElementById('appWrap'); let done = false;
+  const run = ()=>{ if(done) return; done = true; wrap.removeEventListener('transitionend', end);
+    const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+    const want = cxSide ? cxSide.key : key; // read now: a chip in the area may have opened another skill meanwhile
     bookBuild(true);
     const i = B.pages.findIndex(pg=> (pg.items || []).some(n=> B.items[n].e && B.items[n].e.key === want));
     if(i >= 0){ skillBookPage = i; bookDraw(); }
-    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); } // focus goes back to its row
-  }, cxSideStill() ? 0 : 360); // after the .25s push has settled
+    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); } }; // focus goes back to its row
+  const end = e=>{ if(e.target === wrap && e.propertyName === 'padding-right') run(); };
+  if(cxSideStill()) setTimeout(run, 0); else { wrap.addEventListener('transitionend', end); setTimeout(run, 900); } // the timer: a push that never reports
 }
 function cxSideClose(now){
   if(!cxSide) return; const {el, key} = cxSide; cxSide = null;
@@ -11894,7 +11897,7 @@ function bookDraw(){
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
   book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
-  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); }; // CODEX3: a second tap closes
+  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); }; // 2026-12-24 (CODEX3): a second tap closes
     b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
   codexTurnFn = bookTurn;
   cxSideMark();
@@ -56095,8 +56098,8 @@ function logChipify(row, text, ev){
 const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
 function elTintLog(row){
   if(kwLang() !== 'en') return;
-  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:'));
-  const re = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  const reg = keywordRegistry(), names = reg.logNames || (reg.logNames = reg.list.filter(x=> x.key.startsWith('el:')));
+  const re = reg.logRe || (reg.logRe = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi'));
   [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
     for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
       const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }

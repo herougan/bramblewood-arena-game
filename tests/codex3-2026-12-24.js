@@ -44,6 +44,10 @@ const CONTRAST = `(()=>{ const lum = h=>{ const c = [1, 3, 5].map(i=>{ const v =
         book: document.querySelector('#bkBook').getBoundingClientRect().right, ctrl: document.querySelector('#n5Ctrls').getBoundingClientRect().right, over: document.documentElement.scrollWidth - innerWidth, row: !!document.querySelector('${row}.is-open'), title: !!a.querySelector('h2 .el-ice')}; })()`);
       ok(s.right === 0 && !s.scrim && s.inside && s.book <= s.left && s.ctrl <= s.left && s.over <= 1 && s.row && s.title, `${t} the area sits beside the Codex, no scrim (${JSON.stringify(s)})`);
       ok(await width() < w0 - 200, `${t} the Codex moved over`);
+      ok(await pg.evaluate("!document.querySelector('#bkBook .bk-two') && codexBookState.L.pages === 1"), `${t} the book repacked to one page`);
+      const chip = await pg.evaluate("(()=>{ const c = document.querySelector('.cx-side .sd-chip'); if(!c) return null; const k = c.dataset.bkopen; c.click(); return k; })()"); await pg.waitForTimeout(500);
+      ok(!chip || await pg.evaluate(`cxSide.key === '${chip}'`), `${t} a chip opens its skill in the area`);
+      await pg.evaluate("openSkillDetails('iceArrow')");
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(800);
       ok(await pg.evaluate(`!document.querySelector('.cx-side') && document.activeElement === document.querySelector('${row}')`), `${t} Escape closes, focus returns to the row`);
       ok(Math.abs(await width() - w0) < 2, `${t} the Codex moves back`);
@@ -57,6 +61,20 @@ const CONTRAST = `(()=>{ const lum = h=>{ const c = [1, 3, 5].map(i=>{ const v =
     // SKTEXT1's keys are used when they exist
     ok(await pg.evaluate(`(()=>{ const key = skillBookEntries().find(e=> e.ch === 'sk' && !e.hint).key; BW_TEXT['ui.sklong-' + key] = 'LONG TEXT'; BW_TEXT['ui.skweak-' + key] = 'WEAK TEXT'; BW_TEXT['ui.skcombo-' + key] = 'COMBO TEXT';
       const h = skillDetailsHTML(skillDetails(key)); return h.includes('<p class="sd-text">LONG TEXT') && h.includes('WEAK TEXT') && h.includes('COMBO TEXT') && h.includes(TX('ui.codex3-weak')); })()`), `${t} long text, weaknesses and combos from their keys`);
+    await ctx.close();
+  }
+  // the other languages: a one-word name (Ice, Cinder) is coloured before its number only, never inside another word; the coach tip stays readable
+  for(const lang of ['ta', 'zh-Hans', 'ko', 'ja']){
+    const ctx = await b.newContext({viewport: {width: 1366, height: 900}, colorScheme: 'dark'});
+    await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+    const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(lang + ': ' + String(e).slice(0, 160)));
+    await pg.addInitScript(INIT + `localStorage.setItem('bramblewood_lang_v1', '${lang}');`); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 120000});
+    await pg.waitForFunction("typeof switchTab === 'function' && window.BramblewoodI18n && BramblewoodI18n.translate('Ice') && BramblewoodI18n.translate('Ice') !== 'Ice'", null, {timeout: 120000});
+    const r = await pg.evaluate(`(()=>{ const out = {}; ['Ice', 'Cinder', 'Acid', 'Spark'].forEach(n=>{ const l = i18nHtmlText(n); const count = h=> (keywordizeHTML(h).match(/kw el el-/g) || []).length;
+      out[n] = [l !== n, count('x' + l + 'x y'), count(l + ' 2 — z')]; }); return out; })()`);
+    ok(Object.values(r).every(v=> v[0] && v[1] === 0 && v[2] === 1), `${lang}: one-word names only before their number ${JSON.stringify(r)}`);
+    const tip = await pg.evaluate(`(()=>{ const d = document.createElement('div'); d.className = 'coach-tip'; d.innerHTML = '<b class="kw el el-shock">x</b>'; document.body.appendChild(d); const c = getComputedStyle(d.firstChild).color; d.remove(); return c; })()`);
+    ok(tip === 'rgb(106, 77, 0)', `${lang}: the cream coach tip keeps the light element colours in dark mode (${tip})`);
     await ctx.close();
   }
   ok(!errs.length, 'no page errors ' + errs.slice(0, 3).join(' | '));

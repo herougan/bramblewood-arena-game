@@ -1,7 +1,8 @@
 ## 2026-12-24 Package CODEX3: element colours, the Codex's skill area
 - **Players:** bolt, blast, arrow and dart skill names (and "fire", "ice", "lightning", "water", "acid" in their lines) show in their element's colour on cards, tooltips, the Codex and the fight log (the fight log in English only). From 900 px a Codex skill opens in its own area on the right: the book moves over, no dark scrim; X, Escape or tapping the skill again closes it. A phone keeps a full-height sheet. "Countered by" is now "Weaknesses" for skills.
 - **Code:** `SKILL_ELEMENT` (matches the engine's `BOLT_ELEMENTS`), `--el-*` tokens (4.5:1 light and dark); `openSkillDetails` / `cxSideClose`; long text, weaknesses, combos read `ui.sklong-<key>` / `ui.skweak-<key>` / `ui.skcombo-<key>` when present. No beam carries an element yet (a `positionBeam` with a `dmgType` would colour). Also fixes the one-page book's turn buttons overlapping between 560 and 900 px.
-- Tests: `tests/codex3-2026-12-24.js`.
+- MAPBTN1: under 900 px the conquest map's World and Full screen buttons sit beside the sub-tabs, not under the Leaves pill and avatar; in full screen the map pill starts under them.
+- Tests: `tests/codex3-2026-12-24.js`, `tests/nav6-2026-12-24.js` (MAPBTN1 hit test).
 
 ## 2026-12-24 Package EXPASYNC2: the Expedition's round track (model only)
 - **Players:** nothing changes yet: the app still starts map runs (v 2) until EXPASYNC4-5 build the fight and the screens.

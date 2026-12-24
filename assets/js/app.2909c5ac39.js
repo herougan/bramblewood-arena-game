@@ -1980,7 +1980,7 @@ const KEYWORD_RESOURCES = [
   {name:'Lumber', re:'lumber', c:'#a0662f'}, {name:'Stone', re:'stone', c:'#7d8590', cs:true}, {name:'Metal', re:'metal', c:'#6f8fae', cs:true},
   {name:'Grace', re:'grace', c:'#c39a1e', cs:true}, {name:'Prayer', re:'prayer', c:'#b8892a', cs:true}, {name:'Darkness', re:'darkness|dark points?', c:'#8b3fbf'},
   {name:'Echoes', re:'echo(?:es)?', c:'#6b7fd1', cs:true}, {name:'Elemental Energy', re:'elemental energy', c:'#0e9fb8'}, {name:'Uranium', re:'uranium', c:'#5fa83a'},
-  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', c:'#ffc414', el:'shock'},
+  {name:'Fire', re:'fire(?= damage| \\()', c:'#e2562b', el:'fire'}, {name:'Cold', re:'cold(?= damage)|ice(?= \\()', c:'#3d9fd8', el:'ice'}, {name:'Acid', re:'acid(?= damage| \\()', c:'#8fb82e', el:'acid'}, {name:'Lightning damage', re:'lightning(?= damage| \\()', el:'shock'},
   {name:'Magic damage', re:'magic(?= damage)', c:'#4f6ef0'}, {name:'Water damage', re:'water(?= damage| \\()', c:'#2b8fcf', el:'water'}, {name:'Psychic damage', re:'psychic(?= damage)', c:'#b04fd0'},
 ];
 const SKILL_ELEMENT = {fireBolt:'fire', acidBolt:'acid', poisonBolt:'poison', iceBolt:'ice', shockBolt:'shock', waterBolt:'water', spitfire:'fire',
@@ -1997,7 +1997,7 @@ function keywordRegistry(){
   STATUS_KEYWORDS.forEach(kw=> list.push({key:'st:' + kw.k, src: kw.re.source.replace(/^\\b\(|\)\\b$/g, ''), c: kw.c, cs: kw.cs, gloss: {name: kw.name, c: kw.c, text: kw.text}}));
   KEYWORD_RESOURCES.forEach(r=> list.push({key:'res:' + r.name, src: r.re, c: r.c, cs: r.cs, el: r.el}));
   Object.keys(SKILL_ELEMENT).forEach(k=>{ const p = (typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : []).find(x=> x.key === k); if(!p || !p.label) return;
-    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !nb && !/\s/.test(l);
+    [...new Set([p.label, i18nHtmlText(p.label)])].forEach(l=>{ const nb = /[^\x00-\x7f]/.test(l), one = !/\s/.test(l);
       list.push({key:'el:' + k, el: SKILL_ELEMENT[k], cs: true, nb, src: l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s') + (one ? '(?=\\s+(?:\\d|N\\b|—))' : '(?:s)?')}); }); });
   KEYWORD_TERMS.forEach(t=> list.push({key:'term:' + t.name, src: t.re, cs: t.cs, gloss: t.text ? {name: t.name, text: t.text} : null}));
   const taken = new Set(list.map(x=> x.key.split(':')[1].toLowerCase()).concat(STATUS_KEYWORDS.map(k=> k.name.toLowerCase())));
@@ -2973,7 +2973,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0f6992be68e0', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = 'fb7a19afdd6b', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -8180,7 +8180,7 @@ function skillDetailsHTML(S){
 }
 let cxSide = null;
 const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;
-const cxSideStill = ()=> reducedMotion() || window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cxSideStill = ()=> reducedMotion() || document.documentElement.dataset.fx === 'none';
 function skillDetailsWire(root){
   root.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
@@ -8217,13 +8217,16 @@ function openSkillDetails(key){
 }
 function cxSideMark(){ document.querySelectorAll('#bkBook [data-bkopen]').forEach(b=>{ const on = !!cxSide && b.dataset.bkopen === cxSide.key; b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); }); }
 function cxSideRelayout(key){
-  const want = key || (cxSide && cxSide.key);
-  setTimeout(()=>{ const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+  const wrap = document.getElementById('appWrap'); let done = false;
+  const run = ()=>{ if(done) return; done = true; wrap.removeEventListener('transitionend', end);
+    const B = codexBookState; if(!B || !B.pages || !document.getElementById('bkBook')) return;
+    const want = cxSide ? cxSide.key : key;
     bookBuild(true);
     const i = B.pages.findIndex(pg=> (pg.items || []).some(n=> B.items[n].e && B.items[n].e.key === want));
     if(i >= 0){ skillBookPage = i; bookDraw(); }
-    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); }
-  }, cxSideStill() ? 0 : 360);
+    if(!cxSide && key){ const o = document.querySelector('#bkBook [data-bkopen="' + CSS.escape(key) + '"]'); if(o) o.focus({preventScroll: true}); } };
+  const end = e=>{ if(e.target === wrap && e.propertyName === 'padding-right') run(); };
+  if(cxSideStill()) setTimeout(run, 0); else { wrap.addEventListener('transitionend', end); setTimeout(run, 900); }
 }
 function cxSideClose(now){
   if(!cxSide) return; const {el, key} = cxSide; cxSide = null;
@@ -38536,8 +38539,8 @@ function logChipify(row, text, ev){
 const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
 function elTintLog(row){
   if(kwLang() !== 'en') return;
-  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:'));
-  const re = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  const reg = keywordRegistry(), names = reg.logNames || (reg.logNames = reg.list.filter(x=> x.key.startsWith('el:')));
+  const re = reg.logRe || (reg.logRe = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi'));
   [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
     for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
       const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }
