@@ -9,14 +9,14 @@ const L = require('../audit/lib'), {fs, path, ROOT} = L, acorn = L.req('acorn');
 // Load order as assemble_arena.py writes it (engine block = one <script>; template helper; gsap, Flip, supabase; arena_app.js). drift() flags a script the assembler names that this list lacks.
 const PAGE = [
   {block: 'engine', files: ['bramblewood-budget.js', 'bramblewood-skillparams.js', 'bramblewood-taxonomy.js', 'bramblewood-engine.js', 'bramblewood-ghosts.js', 'bramblewood-autobattle.js', 'bramblewood-raid.js',
-    'bramblewood-trench.js', 'bramblewood-coop.js', 'bramblewood-integrity.js', 'bramblewood-shaders.js', 'bramblewood-skillfx.js', 'bramblewood-procfx.js', 'bramblewood-unitfx.js', ...'abcdefghv'.split('').map(b=> `bramblewood-fx-${b}.js`),
+    'bramblewood-trench.js', 'bramblewood-coop.js', 'bramblewood-integrity.js', 'bramblewood-shaders.js', 'bramblewood-skillfx.js', 'bramblewood-procfx.js', 'bramblewood-unitfx.js', ...'abcdefgh'.split('').map(b=> `bramblewood-fx-${b}.js`) /* TESTDEBT5 (2026-12-24): fx-v rides in the app script */,
     'bramblewood-splash.js', 'bramblewood-i18n.js', 'bramblewood-texts.js', 'bramblewood-a11y.js', 'bramblewood-guild.js', 'bramblewood-cosmetics.js', 'bramblewood-ui-places.js',
     'bramblewood-ui-world.js', 'tools/skill_costs.js']},
   {block: 'template', files: ['arena_template.html']},
   {block: 'lib', files: [], provides: ['gsap', 'Flip', 'supabase']},
   {block: 'app', files: ['arena_app.js', 'bramblewood-rogue.js' /* TESTFIX1216B (2026-12-16): ROGUE3 appends the Expedition's run model to the app script */,
     'bramblewood-deckcheck.js' /* TESTFIX1218 (2026-12-18): UIUX1-G appends the deck checks after the run model */,
-    'bramblewood-ui-story.js', 'bramblewood-cinematic.js' /* FXMOVE1 (2026-12-24) */]},
+    'bramblewood-ui-story.js', 'bramblewood-cinematic.js' /* FXMOVE1 (2026-12-24) */, 'bramblewood-fx-v.js' /* TESTDEBT5 (2026-12-24) */]},
 ];
 const GLOBAL_OBJ = new Set(['window', 'globalThis', 'self', 'root', 'global']);
 const SYNC_CB = /^(forEach|map|filter|some|every|find|findIndex|findLast|reduce|flatMap|sort)$/;
