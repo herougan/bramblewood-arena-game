@@ -196,7 +196,6 @@
  "a Speckled Egg": "Telur Berbintik",
  "A spiral shell": "Cangkang spiral",
  "A starting mark.": "Tanda awal.",
- "A still pond where the beach stream widens — lily pads, beaver dams and very territorial ducks.": "Kolam tenang tempat sungai kecil pantai melebar — daun teratai, bendungan berang-berang, dan bebek yang sangat teritorial.",
  "A stone spiral, coiled tighter than any snail.": "Spiral batu, melingkar lebih rapat daripada siput mana pun.",
  "A strange day": "Hari yang aneh",
  "A stranger's deck from your tier": "Dek orang asing dari tingkatmu",
@@ -232,7 +231,6 @@
  "A white bundle on the pack ice, drinking the richest milk in the sea.": "Buntalan putih di atas es, meminum susu terkaya di lautan.",
  "A whole pack went into the pool after one stuck horse.": "Sekawanan penuh masuk ke kolam demi satu kuda yang terjebak.",
  "A wide brown river under a hot, hazy sky — a storm builds over it, and everything in it bites.": "Sungai cokelat yang lebar di bawah langit panas berkabut — badai menggumpal di atasnya, dan semua isinya menggigit.",
- "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "Padang semanggi luas di luar Pinggiran — kelinci, merpati dan tikus, dan tak ada yang terburu-buru.",
  "a Woodland Egg": "Telur Hutan",
  "A wreck, furred with coral. Rivergate colours on the stern.": "Bangkai kapal, berselimut karang. Warna Gerbang Sungai di buritannya.",
  "A yellow fog that hangs at head height, and at wing height too.": "Kabut kuning yang menggantung setinggi kepala, dan setinggi sayap juga.",
@@ -572,7 +570,6 @@
  "Currency": "Mata uang",
  "Cursed ground: {v1} damage a round to whoever stands here": "Tanah terkutuk: {v1} kerusakan per ronde bagi siapa pun yang berdiri di sini",
  "Custom Trigger(s)": "Pemicu Khusus",
- "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "Ditebang sampai tunggul, ia tumbuh lagi dalam lingkaran batang lurus. Biarkan sebentar dan ia utuh kembali.",
  "Daemonic": "Iblis",
  "Daily dungeon": "Ruang bawah harian",
  "Damage dealt": "Kerusakan diberikan",
@@ -2701,5 +2698,8 @@
  "ℹ️ Details": "ℹ️ Rincian",
  "↑ Way out": "↑ Jalan keluar",
  "＋ Add": "＋ Tambah",
- "＋ Befriend": "＋ Berteman"
+ "＋ Befriend": "＋ Berteman",
+ "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "Ditebang sampai tunggul, ia tumbuh lagi dalam lingkaran batang lurus. Biarkan sebentar dan ia utuh kembali.",
+ "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": "Padang semanggi luas di balik bukit pasir — kelinci, merpati dan tikus, dan tak ada yang terburu-buru.",
+ "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": "Kolam tenang tempat sungai kecil padang melebar — daun teratai, bendungan berang-berang, dan bebek yang sangat teritorial."
 }

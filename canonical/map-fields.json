@@ -277,8 +277,112 @@
     }
    }
   },
-  "mq": {
+  "mb": {
    "map": 2,
+   "name": "Pebble Beach",
+   "pool": [
+    "tide",
+    "midsummer",
+    "fog",
+    "tideSpout"
+   ],
+   "fights": {
+    "2-1": {
+     "fields": [
+      "tide"
+     ],
+     "rules": {
+      "tide": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-2": {
+     "fields": [
+      "midsummer"
+     ],
+     "rules": {
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-3": {
+     "fields": [
+      "tide",
+      "fog"
+     ],
+     "rules": {
+      "tide": true,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false,
+      "fieldKinds": [
+       "crabShell"
+      ]
+     }
+    },
+    "2-4": {
+     "fields": [
+      "midsummer",
+      "tideSpout"
+     ],
+     "rules": {
+      "phase": "day",
+      "tideSpout": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "fieldKinds": [
+       "crabShell"
+      ]
+     }
+    },
+    "2-5": {
+     "fields": [
+      "tide",
+      "fog"
+     ],
+     "tuned": [
+      "tide"
+     ],
+     "rules": {
+      "tide": true,
+      "highTide": true,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "tideSpout": false,
+      "fieldKinds": [
+       "crabShell"
+      ]
+     }
+    }
+   }
+  },
+  "mq": {
+   "map": 3,
    "name": "Clovermead",
    "pool": [
     "thunderstorm",
@@ -379,110 +483,6 @@
       "rapids": false,
       "highTide": false,
       "tideSpout": false
-     }
-    }
-   }
-  },
-  "mb": {
-   "map": 3,
-   "name": "Pebble Beach",
-   "pool": [
-    "tide",
-    "midsummer",
-    "fog",
-    "tideSpout"
-   ],
-   "fights": {
-    "2-1": {
-     "fields": [
-      "tide"
-     ],
-     "rules": {
-      "tide": true,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-2": {
-     "fields": [
-      "midsummer"
-     ],
-     "rules": {
-      "phase": "day",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-3": {
-     "fields": [
-      "tide",
-      "fog"
-     ],
-     "rules": {
-      "tide": true,
-      "field": "fog",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "crabShell"
-      ]
-     }
-    },
-    "2-4": {
-     "fields": [
-      "midsummer",
-      "tideSpout"
-     ],
-     "rules": {
-      "phase": "day",
-      "tideSpout": true,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "fieldKinds": [
-       "crabShell"
-      ]
-     }
-    },
-    "2-5": {
-     "fields": [
-      "tide",
-      "fog"
-     ],
-     "tuned": [
-      "tide"
-     ],
-     "rules": {
-      "tide": true,
-      "highTide": true,
-      "field": "fog",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "crabShell"
-      ]
      }
     }
    }

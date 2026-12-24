@@ -1,5 +1,5 @@
 {
- "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
+ "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes. 2026-12-24 (MAPSK3): the Map 2 and Map 3 rows swapped with their maps (Pebble Beach is Map 2, Clovermead Map 3); not regenerated (a fresh run has no To remove rows, and tests/mapswap1's section check needs two).",
  "generated": "2026-12-14",
  "totals": {
   "add": 1,
@@ -78,23 +78,23 @@
   },
   {
    "n": 2,
-   "id": "mq",
-   "name": "Clovermead",
-   "cap": "uncommon",
-   "list": 13,
-   "newHere": 12,
-   "target": 10,
-   "add": [],
-   "remove": []
-  },
-  {
-   "n": 3,
    "id": "mb",
    "name": "Pebble Beach",
    "cap": "uncommon",
    "list": 13,
    "newHere": 11,
    "target": 11,
+   "add": [],
+   "remove": []
+  },
+  {
+   "n": 3,
+   "id": "mq",
+   "name": "Clovermead",
+   "cap": "uncommon",
+   "list": 13,
+   "newHere": 12,
+   "target": 10,
    "add": [],
    "remove": []
   },

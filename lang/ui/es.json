@@ -292,7 +292,6 @@
  "a Speckled Egg": "un Huevo moteado",
  "A spiral shell": "Una caracola en espiral",
  "A starting mark.": "Una marca inicial.",
- "A still pond where the beach stream widens — lily pads, beaver dams and very territorial ducks.": "Un estanque tranquilo donde el arroyo de la playa se ensancha: nenúfares, presas de castor y patos muy territoriales.",
  "A stone spiral, coiled tighter than any snail.": "Una espiral de piedra, más enroscada que cualquier caracol.",
  "A strange day": "Un día extraño",
  "A stranger's deck from your tier": "El mazo de un desconocido de tu nivel",
@@ -344,7 +343,6 @@
  "A whole street of shells, and every one of them is occupied.": "Toda una calle de conchas, y todas están ocupadas.",
  "A whole village lives inside the hedge walls.": "Todo un pueblo vive dentro de las paredes del seto.",
  "A wide brown river under a hot, hazy sky — a storm builds over it, and everything in it bites.": "Un ancho río pardo bajo un cielo caluroso y brumoso: se forma una tormenta encima, y todo lo que hay en él muerde.",
- "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "Un amplio prado de tréboles más allá de las Afueras: conejos, palomas y ratones, y nadie con prisa.",
  "A wingbeat of ash and grit — the first thing anyone opposite it does is cough and freeze.": "Un aleteo de ceniza y arenilla: lo primero que hace quien está enfrente es toser y quedarse helado.",
  "a Woodland Egg": "un Huevo del bosque",
  "A worker who picked up a twig one day and never put it down.": "Una obrera que un día recogió una ramita y nunca la soltó.",
@@ -987,7 +985,6 @@
  "Custom Trigger(s)": "Disparador(es) personalizado(s)",
  "Cut it in half and it just keeps working.": "Córtalo por la mitad y sigue trabajando.",
  "Cut it in half and you have done it a favour.": "Córtalo por la mitad y le habrás hecho un favor.",
- "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "Cortado hasta el tocón, rebrota en un anillo de varas rectas. Déjalo un tiempo y vuelve a estar entero.",
  "Cypress Roots": "Raíces de ciprés",
  "Daemonic": "Demoníaca",
  "Daily dungeon": "Mazmorra diaria",
@@ -4903,5 +4900,8 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} levanta a {v2}, pero está encajada: se balancea en su sitio.",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ ¡{v1} estampa a {v2} {v3} contra la unidad de al lado!",
  "＋ Add": "＋ Añadir",
- "＋ Befriend": "＋ Hacerse amigos"
+ "＋ Befriend": "＋ Hacerse amigos",
+ "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "Cortado hasta el tocón, rebrota en un anillo de varas rectas. Déjalo un tiempo y vuelve a estar entero.",
+ "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": "Un amplio prado de tréboles tras las dunas: conejos, palomas y ratones, y nadie con prisa.",
+ "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": "Un estanque tranquilo donde el arroyo del prado se ensancha: nenúfares, presas de castor y patos muy territoriales."
 }

@@ -26,10 +26,10 @@ const byId = id=> CONQUEST_MAPS.find(m=> m.id === id);
 // Pebble Beach (Map 4), which waits on Map 9, The Morel Hollow (afterMapCleared "mu", its host's old distance)
 const mp = byId('mg'), mb = byId('mb'), lily = byId('mp');
 const mainsAll = CONQUEST_MAPS.filter(m=> !m.sub), mw = mainsAll[8];   // Map 8 by play order (mapIdAt(8)): the gate (2026-12-05, MAPORDER3: was Map 9)
-ok(lily && !lily.sub && !lily.entry && mainsAll[4] === lily && lily.unlockAfter === 'mb', 'Lilypad Reach is main Map 4, after Pebble Beach (2026-12-05, MAPORDER3: was Map 6 after Gannet Cliffs)');
+ok(lily && !lily.sub && !lily.entry && mainsAll[4] === lily && lily.unlockAfter === 'mq', 'Lilypad Reach is main Map 4, after Clovermead (2026-12-24, MAPSK3: Pebble Beach and Clovermead swapped, so Clovermead is Map 3; 2026-12-05, MAPORDER3: was Map 6 after Gannet Cliffs)');
 
 // --- 1. the entry
-ok(mp && mp.sub && mp.parent === 'mb' && mp.name === "Smugglers' Grotto" && mainsAll[3] === mb, "Smugglers' Grotto is a side map of Pebble Beach (Map 3, MAPORDER3)");
+ok(mp && mp.sub && mp.parent === 'mb' && mp.name === "Smugglers' Grotto" && mainsAll[2] === mb, "Smugglers' Grotto is a side map of Pebble Beach (Map 2 since MAPSK3, 2026-12-24; Map 3 since MAPORDER3)");
 ok(mp && mp.entry.after === '2-2' && mp.entry.x === 86 && mp.entry.y === 24, 'its entrance has not moved (after 2-2, at 86/24)');
 ok(mp && mw && mp.entry.afterMapCleared === mw.id && mw.id === 'mu' && mw.name === 'The Morel Hollow', 'it waits on Map 8, The Morel Hollow (afterMapCleared "mu" = mapIdAt(8), MAPORDER3)');
 

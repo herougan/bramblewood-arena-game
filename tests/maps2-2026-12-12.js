@@ -16,7 +16,8 @@ vm.runInContext(names.map(B.grab).join('\n') + '\nthis.api = {loadConquestProgre
 vm.runInContext(['mapNumberOf', 'skirmishCode'].map(B.grab).join('\n') + '\nthis.code = skirmishCode;', ctx);
 const A = ctx.api, code = ctx.code;
 // 1. the order, by number
-const ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt']; // 2026-12-13 (MAPS3): Maps 0-21 only; Maps 22 and up follow the owner's table, tested in tests/maps3-2026-12-13.js
+// 2026-12-24 (MAPSK3, owner 12-24 11:51 "Swap map 2 with 3"): Pebble Beach is Map 2, Clovermead Map 3
+const ORDER = ['m1','mf','mb','mq','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt']; // 2026-12-13 (MAPS3): Maps 0-21 only; Maps 22 and up follow the owner's table, tested in tests/maps3-2026-12-13.js
 ORDER.forEach((id, i) => ok(mains[i] && mains[i].id === id && B.G.mapNumberOf(id) === i, `Map ${i} is ${id} (${mains[i] && mains[i].id})`));
 ok(by('mh').name === 'Briar Garden' && by('mtg') && by('mj').name === 'The Open Blue', 'Briar Garden renamed, the Glade (Windfall Orchard since MAPS3) kept, the Open Blue kept (its number: tests/maps3)');
 ok(mains.length === 63 && mains[50].id === 'tw', 'the Babel Spire stays Map 50 (63 main slots since MAPS3)');
