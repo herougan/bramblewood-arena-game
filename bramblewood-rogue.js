@@ -22,10 +22,11 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1},
   // LABDOD1-SIM (2026-12-25, tools/rogue/labdod.js probe): Reagent 8 -> 4 Health (EXA-42: the one Laboratory option worse than Walk on, -1.8 points of a match,
   // a Tier 1 artefact -4.0; 437 visits); Cook 5 -> 3 (EXA-44: +5 for every match beat Rest's +10 for one from the 2nd match on; a point of Health is 0.44
-  // points of a match, so +3 for the ~3.5 matches left is Rest's worth, Cook the early pick, Rest the late or last-heart one).
+  // points of a match, so +3 for the ~3.5 matches left is Rest's worth, Cook the early pick, Rest the late or last-heart one); whet: the Whetstones a v 4
+  // run may take (EXA-43: +12.6 points of a match, the best of its visit 57%, so stacking one each Forge was the run's one line).
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
@@ -142,8 +143,9 @@ const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
 const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
-const ENHANCE = {armor:1, thorns:1, poison:1, bleed:1, regen:1, shield:2};
+const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // LABDOD1-SIM (2026-12-25, EXA-43): was thorns, poison, bleed, regen 1, shield 2 (Enhance read +0.1 points of a match, the best of its visit 19%)
 const BR_UP = {hp:6, sh:4, arm:1, mend:2}; // Temper: one Bramble stat at random
+const WHET = '{"army":{"f":"cheap","atk":1}}'; // the Whetstone's gift in run.fx (LABDOD1-SIM: counted for EX.ACT.whet)
 // Boons (BOON1): run-only patches on a card id (all its copies). Hardened adds on top of what the card has. Awakening comes in stage 6.
 const BOONS = {hearty:{atk:2, hp:2}, armor:{key:'armor', v:2}, thorns:{key:'thorns', v:2}, flying:{key:'flying', v:true}, poison:{key:'poison', v:1}};
 // Events, two choices each: placeholders for every outcome kind the model runs; stage 6 writes the 8-10 with their speakers.
@@ -330,7 +332,7 @@ const OPT = {
   anneal:{need:1, go:(ctx, run, o, [id])=>{ run.levels[id]++; return true; }},
   plating:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.plating; run.hp += EX.ACT.plating; return true; }},
   fletch:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'reach'), go:(ctx, run, o, [id])=> gives('reach', true)(run, id)},
-  whet:{need:0, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([{army:{f:'cheap', atk:1}}]); return true; }},
+  whet:{need:0, ok:(ctx, run)=> run.v !== ROUND_V || (run.fx || []).filter(f=> JSON.stringify(f) === WHET).length < EX.ACT.whet, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([JSON.parse(WHET)]); return true; }},
   // Altar: 2 of these, from different ways (Bestow, Sacrifice, Consume)
   blessing:{c:'bestow', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art), go:(ctx, run, o)=> gainArt(ctx, run, o.art)},
   anoint:{c:'bestow', need:1, go:(ctx, run, o, [id])=> gives('shield', 3)(run, id)},

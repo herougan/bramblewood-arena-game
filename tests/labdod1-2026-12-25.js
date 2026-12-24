@@ -90,7 +90,8 @@ const before = (run, id)=> clone(l10(run, id) || {});
   { const run = at('forge-plating', 2, 0, 9), h = run.hp, hp = run.maxHp; ok(doOpt(run, 'forge', {id: 'plating'}) && run.maxHp === hp + EX.ACT.plating && fightHp(run) === Math.max(-9, h + EX.ACT.plating - EX.HP), 'Plating: +' + EX.ACT.plating + ' max Health, the fight\'s bramble too'); }
   { const run = at('forge-fletch', 0, 0), id = units(run).find(x=> !(l10(run, x).effects || {}).reach && !(l10(run, x).effects || {}).flying); ok(doOpt(run, 'forge', {id: 'fletch'}, {card: id}) && l10(run, id).effects.reach === true, 'Fletch: Reach'); }
   { const run = at('forge-whet', 1, 0), cheap = units(run).filter(x=> !(Number(ctx.defs[x].cost) > 0)), dear = units(run).filter(x=> Number(ctx.defs[x].cost) > 0), b = {}; units(run).forEach(x=> b[x] = l10(run, x).attack);
-    ok(doOpt(run, 'forge', {id: 'whet'}), 'Whetstone is taken'); cheap.forEach(x=> ok(l10(run, x).attack === b[x] + 1, 'Whetstone: a free card +1 Attack (' + x + ')')); dear.forEach(x=> ok(l10(run, x).attack === b[x], 'Whetstone: a card that costs stays (' + x + ')')); }
+    ok(doOpt(run, 'forge', {id: 'whet'}), 'Whetstone is taken'); cheap.forEach(x=> ok(l10(run, x).attack === b[x] + 1, 'Whetstone: a free card +1 Attack (' + x + ')')); dear.forEach(x=> ok(l10(run, x).attack === b[x], 'Whetstone: a card that costs stays (' + x + ')'));
+    ok(EX.ACT.whet === 1 && !R.optOk(ctx, run, {id: 'whet'}) && !doOpt(run, 'forge', {id: 'whet'}), 'Whetstone: once a run (EXA-43)'); }
 }
 { // Altar
   let run = at('altar-blessing', 0, 0); { const o = roll(run, 'blessing'); ok(doOpt(run, 'altar', o) && run.relics.includes(o.art), 'Blessing: the artefact'); }
@@ -161,6 +162,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
 // ---- 3. the measured numbers (EXA-40 to EXA-46; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
 eq([EX.RD.BAG, EX.RD.GROW, R.RV], [true, 0, 3], 'the activity bag on, cards by act, snapshot rules 3 (EXA-40, EXA-41)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST], [4, 3, 10], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18)');
+eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
 { let mend = 0; for(let i = 0; i < 200; i++){ const run = at('temper' + i, i % 4, 0); mend += R.OPT.temper.roll(ctx, run, Gh.mulberry32(i)).s === 'mend' ? 1 : 0; }
   ok(mend === 0, 'Temper never rolls Mend in a v 4 run (EXA-43)'); }
 
