@@ -6367,5 +6367,7 @@
  "Exploration": "探索",
  "Ascend": "登頂",
  "New look: {name}": "新外觀：{name}",
- "Boss unlocked": "首領已解鎖"
+ "Boss unlocked": "首領已解鎖",
+ "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "有補給的單位在進入可行動的那一回合送來木材，僅一次。趕在海狸之前用掉它。",
+ "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "到處都是翅膀，很多還會射箭。箭以速度 0 發射，在其他攻擊之後。"
 }

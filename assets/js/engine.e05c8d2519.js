@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=892fd98dbe", "es": "assets/lang/es.js?v=cb3827475c", "fr": "assets/lang/fr.js?v=b9022507be", "id": "assets/lang/id.js?v=9d28eb8b2d", "it": "assets/lang/it.js?v=9bf076e80e", "ja": "assets/lang/ja.js?v=3476b01404", "ko": "assets/lang/ko.js?v=ff8db82884", "pt": "assets/lang/pt.js?v=8a940541cc", "ta": "assets/lang/ta.js?v=fc7cfc5a00", "tl": "assets/lang/tl.js?v=3f90e86e98", "zh-Hans": "assets/lang/zh-Hans.js?v=d2b2970ded", "zh-Hant": "assets/lang/zh-Hant.js?v=ad0a44ddbf"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6ebbdeff61", "es": "assets/lang/es.js?v=54939c18d9", "fr": "assets/lang/fr.js?v=f2d37d5581", "id": "assets/lang/id.js?v=b75577aff0", "it": "assets/lang/it.js?v=adb6dab984", "ja": "assets/lang/ja.js?v=a0eeb2790d", "ko": "assets/lang/ko.js?v=d2677ac837", "pt": "assets/lang/pt.js?v=77ae60968c", "ta": "assets/lang/ta.js?v=7f6cf3da0e", "tl": "assets/lang/tl.js?v=a895365fca", "zh-Hans": "assets/lang/zh-Hans.js?v=42ea000997", "zh-Hant": "assets/lang/zh-Hant.js?v=ad2591f6c5"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32412,7 +32412,7 @@ const TEXT =  {
   "ui.s1l-m3a1": "Watch the water, not the crabs. From the second round the tide comes in, goes out, comes in.",
   "ui.s1l-m3a2": "At Flood, every Tide card hits harder. At Ebb, they shell up. Count the waves.",
   "ui.s1l-m4a1": "Quiet on my pond. Ducks own the lilies, beavers own the dam, and nobody owns the frogs.",
-  "ui.s1l-m4a2": "That one floating belly-up isn't dead. Give it a round and it bobs back up.",
+  "ui.s1l-m4a2": "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.",
   "ui.s1l-m5a1": "Every ledge here belongs to a bird. Sing loud, and one of them belongs to us.",
   "ui.s1l-m5a2": "The sky fights for us up here. Claws without wings miss a flyer half the time.",
   "ui.s1l-bp1": "Four hundred and twelve stalks, and you're standing on three of them.",
@@ -32430,7 +32430,7 @@ const TEXT =  {
   "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
   "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",
   "ui.s1l-m4a": "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.",
-  "ui.s1l-m5a": "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.",
+  "ui.s1l-m5a": "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.",
   "ui.s1l-m6a": "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.",
   "ui.s1l-m6e": "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.",
   "ui.s1l-m7a": "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.",

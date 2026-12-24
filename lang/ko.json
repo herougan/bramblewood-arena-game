@@ -6368,5 +6368,7 @@
  "Exploration": "탐험",
  "Ascend": "등반",
  "New look: {name}": "새 외형: {name}",
- "Boss unlocked": "보스 해금"
+ "Boss unlocked": "보스 해금",
+ "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "배달 유닛은 준비되는 라운드에 목재를 가져온다, 한 번. 비버보다 먼저 써라.",
+ "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "사방이 날개, 그중 다수가 활을 쏜다. 화살은 속도 0으로, 다른 공격 다음에 날아간다."
 }

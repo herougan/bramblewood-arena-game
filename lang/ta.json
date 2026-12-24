@@ -6368,5 +6368,7 @@
  "Exploration": "ஆய்வுப் பயணம்",
  "Ascend": "உயர்வு",
  "New look: {name}": "புதிய தோற்றம்: {name}",
- "Boss unlocked": "பாஸ் திறக்கப்பட்டது"
+ "Boss unlocked": "பாஸ் திறக்கப்பட்டது",
+ "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "விநியோகம் உள்ள அலகுகள் தயாராகும் சுற்றில் மரம் கொண்டு வரும், ஒரு முறை. நீர்நாய்களுக்கு முன் அதைச் செலவழி.",
+ "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "எங்கும் இறக்கைகள், அவற்றில் பல எய்கின்றன. அம்புகள் வேகம் 0-இல், தாக்குதல்களுக்குப் பின் பறக்கும்."
 }
