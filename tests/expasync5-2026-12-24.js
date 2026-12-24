@@ -79,7 +79,9 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === 1, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
           ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
         else ok(c.theirs.length && c.theirs.every(x=> /~boss$/.test(x)), w + ' px: the boss\'s army at Level 10 (~boss copies)');
-        ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed'); }
+        ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed');
+        const cd = await pg.evaluate(()=>{ openCardDetail(matchState.players[1].hand[0].defId); const o = [...document.querySelectorAll('.c2-lv, .c2-levels')].filter(e=> e.offsetParent).length; document.querySelector('#cdCloseXBtn') && document.querySelector('#cdCloseXBtn').click(); return o; });
+        ok(cd === 0, w + ' px: a card\'s details in the match show no level'); await pg.waitForTimeout(200); }
       const t0 = Date.now(); if(res === 'real'){ await pg.evaluate(()=>{ matchState.autoplay = true; }); }
       else await pg.evaluate(async r=>{ const m = matchState; if(r === 'w'){ m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; } else if(r === 'l'){ m.players[1].hq.shield = 0; m.players[1].hq.hp = 0; m.forcedWinner = 2; } else m.forcedWinner = 0;
         await resolveRound({manual: true, run: ()=> true}); }, res);
