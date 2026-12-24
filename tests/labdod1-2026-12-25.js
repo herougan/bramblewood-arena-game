@@ -39,7 +39,7 @@ const roll = (run, id, s)=>{ const r = Gh.mulberry32(Gh.hashStr('labdod1:' + id 
 const fightHp = run=> (R.fightMods(run).hp | 0);
 
 // ---- 1a. the v 4 pools: no level-only option, every other one offered over 300 visits
-const v4pool = k=> R.POOLS[k].filter(id=> !R.NO_LEVEL.includes(id));
+const v4pool = k=> R.POOLS[k].filter(id=> !R.NO_LEVEL.includes(id) && !R.V4_OUT.includes(id));
 { const seen = {lab: new Set(), forge: new Set(), altar: new Set(), temple: new Set(), camp: new Set()};
   for(let i = 0; i < 300; i++){ const run = at('pool' + i, i % 4, 3 + i % 3, 2 + i % 12); run.relics.push('acorn'); run.hp = run.maxHp - 5; run.shells = 80; if(i % 3 === 0) run.floor = 13; // (Compress opens only above 12: after a Vow)
     if(i % 2){ const id = units(run)[0]; run.patches[id] = {atk: 0, hp: 0, add: {}, tech: 'barkPlate'}; }
@@ -163,6 +163,8 @@ const before = (run, id)=> clone(l10(run, id) || {});
 eq([EX.RD.BAG, EX.RD.GROW, R.RV], [true, 0, 3], 'the activity bag on, cards by act, snapshot rules 3 (EXA-40, EXA-41)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST], [4, 3, 10], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
+eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome'], 20], 'the Temple: no Cold Welcome in a v 4 run, the Moat 20% (EXA-45)');
+{ const run = at('cw-old', 0, 0, 4); run.field = ['coldWelcome']; ok(R.fieldRules({}, run).fieldKinds.some(e=> e.id === R.fkId('chill')), 'a run that laid Cold Welcome keeps it'); }
 { let mend = 0; for(let i = 0; i < 200; i++){ const run = at('temper' + i, i % 4, 0); mend += R.OPT.temper.roll(ctx, run, Gh.mulberry32(i)).s === 'mend' ? 1 : 0; }
   ok(mend === 0, 'Temper never rolls Mend in a v 4 run (EXA-43)'); }
 

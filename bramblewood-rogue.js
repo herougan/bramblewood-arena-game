@@ -127,6 +127,9 @@ const RELICS = ART_ROWS.map(a=> a[0]); // every artefact id, the Ledger's list (
 // EXPASYNC2B (owner 12-24 16:17: every Expedition card is its Level 10 form): a v 4 run is never offered what only raises levels.
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
+// LABDOD1-SIM (2026-12-25, EXA-45): never offered in a v 4 run either: the Temple's Cold Welcome (every enemy unit +1 Wait in every match) read +25.8 points
+// of a match and the best of its visit 86%; it stays on the Frost Charm (Tier 3) and the Eclipse Stone (Tier 4), and a run that laid it keeps it.
+const V4_OUT = ['coldWelcome'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -137,7 +140,7 @@ const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night'}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
   hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards'}},
-  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:10}},
+  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:20}}, // LABDOD1-SIM (EXA-45): the Moat 10 -> 20%
   vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
@@ -367,7 +370,7 @@ const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OP
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
-  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V || !NO_LEVEL.includes(id));
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V || (!NO_LEVEL.includes(id) && !V4_OUT.includes(id)));
   if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
   const cand = shuffle(pool, r).map(make).filter(o=> optOk(ctx, run, o));
@@ -876,5 +879,5 @@ const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGET
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
-Object.assign(api, {openStop, bagFor}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
+Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
