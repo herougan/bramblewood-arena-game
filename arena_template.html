@@ -15,6 +15,7 @@
     --accent:#8e5418; --accent-strong:#7d4a15; --accent-ink:#fff6e4;
     --banner:#3f5c3a; --banner-2:#2f4a2c; --banner-ink:#eee6cd;
     --attack:#a5342a; --health:#3d6e2e; --clear:#5fae4a; --clear-ink:#1f6b17; --map-ground:#1b2418; /* 2026-12-17 (MAPUI1) */
+    --el-fire:#9c3312; --el-ice:#0d5679; --el-water:#1b4c94; --el-shock:#6a4d00; --el-poison:#335a1c; --el-acid:#485600; --el-magic:#3145a8; /* 2026-12-24 (CODEX3): element text, 4.5:1 on the cream surfaces */
     /* 2026-09-25, per explicit request ("I think the damage counters can be bigger and lighter
        in color"): the on-CARD attack/health badges (.card-tile .atk/.hp below) always sit on the
        card face's own dark bottom edge (see the white-top/black-bottom card gradient's own
@@ -160,6 +161,7 @@
       --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
       --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
       --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
+      --el-fire:#ffa27a; --el-ice:#9bd6ff; --el-water:#86bcff; --el-shock:#ffd447; --el-poison:#93d96e; --el-acid:#c5e05a; --el-magic:#b6c2ff;
       --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
       --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
       --stone:#9aa8b0; --stone-soft:#2a3236;
@@ -178,6 +180,7 @@
     --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
     --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
     --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
+      --el-fire:#ffa27a; --el-ice:#9bd6ff; --el-water:#86bcff; --el-shock:#ffd447; --el-poison:#93d96e; --el-acid:#c5e05a; --el-magic:#b6c2ff;
     --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
     --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
     --stone:#9aa8b0; --stone-soft:#2a3236;
@@ -12486,6 +12489,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .skm-chip.is-new{border-style:dotted; border-color:var(--ink-muted);} .skm-chip.is-focus{background:var(--danger); border-color:var(--danger); border-style:solid; color:var(--bg);} /* 2026-11-16 (UX7): red = focus skills (MAP_FOCUS_SKILLS); new-but-not-focus is a dotted edge */ .skm-past{opacity:.55;} .skm-past.is-hit{opacity:1; border-color:var(--accent-strong);}
 .skm-pick{border-color:var(--danger); color:var(--danger);} .skm-pick.is-bad{text-decoration:line-through; opacity:.6;} .skm-none{font-size:12px; color:var(--ink-muted);}
 .bk-pager{display:flex; align-items:center; gap:4px;} .bk-pager .pg-info{margin:0;} .bk-pager .pg-edge{position:static; width:auto; flex-direction:row;} .bk-pager .pg-edge-l{order:-1;} .bk-pager .pg-edge-in{position:static; flex-direction:row; gap:4px;} .bk-pager .pg-edge-l .pg-edge-in{flex-direction:row-reverse;}
+.bk-pager .pg-tab, .bk-pager .pg-tab.pg-first, .bk-pager .pg-tab.pg-last{width:36px; height:32px; font-size:22px; border-radius:6px;} .bk-pager .pg-tab.pg-first, .bk-pager .pg-tab.pg-last{font-size:17px;} /* 2026-12-24 (CODEX3): one page beside the skill area (and on tablets) */
 @media (max-width:560px){ .bk-bar .bk-filter{flex-basis:100%;} #bkWrap.is-admin .bk-filter{padding-right:46px;} #bkWrap.is-admin.has-skm .bk-filter{padding-right:92px;} .bk-pager .pg-info .pg-of{min-width:7.5em; padding:6px 10px;} }
 .bk-bar .bk-filter small{color:var(--page-ink, #f5ecd2);}
 .bk-filter input{flex:1 1 auto; min-width:0; height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--surface-border); font:inherit; background:var(--surface); color:var(--ink);}
@@ -16683,6 +16687,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .n3-more-list{display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;}
 .n3-more-it{display:flex; align-items:center; gap:10px; min-height:52px; padding:0 12px; background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; color:var(--ink); font:700 15px 'Baloo 2', system-ui, sans-serif; cursor:pointer;} .n3-more-it.is-locked{opacity:.45;}
 @keyframes bwsUp{from{transform:translateY(40px); opacity:.4;} to{transform:none; opacity:1;}}
+@media (max-width:899px){ .sd-ov .bw-sheet{height:100%; max-height:100%; border-radius:0;} .sd-ov .bws-body{flex:1 1 auto;} } /* 2026-12-24 (CODEX3): skill details fill a phone */
 @media (prefers-reduced-motion:reduce){ .bw-sheet{animation:none;} }
 /* 2026-12-18 (UIUX1-C, Home v2 1 / 7 / 8 / 10): the road ribbon, the fight sheet, live chips and a tray of painted places; phone is one column, from 768 px the ribbon is left and the sheet right with chips and tray beneath */
 #view-home .home-menu.is-hv2{display:flex; flex-direction:column; max-width:min(560px, 100%); margin-top:10px; gap:8px;}
@@ -16721,6 +16726,17 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
   .hv2-more{display:grid;} .hv2-place{flex-basis:calc((100% - 40px) / 6);} .hv2-stop b{font-size:12px;} 
 }
 @media (min-width:900px){ .bws-grab{display:none;} .bw-sheet-ov{align-items:stretch; justify-content:flex-end;} .bw-sheet{width:380px; max-width:380px; max-height:none; height:100%; border:0; border-left:1px solid var(--surface-border); border-radius:0; box-shadow:-6px 0 24px rgba(0,0,0,.35); padding-bottom:14px; animation:none;} .n3-more-list{grid-template-columns:1fr;} }
+/* 2026-12-24 (CODEX3): the Codex's skill area: slides in from the right, the page moves over by its width; no scrim */
+.cx-side{position:fixed; top:0; right:0; bottom:0; width:var(--cx-side-w, 360px); z-index:120; display:flex; flex-direction:column; padding:10px 14px 0; background:var(--surface); color:var(--ink); border-left:1px solid var(--surface-border); box-shadow:-4px 0 14px rgba(0,0,0,.22); transform:translateX(105%); transition:transform .25s ease-out;}
+html.cx-side-open .cx-side{transform:none;}
+.cx-side-body{flex:1 1 auto; min-height:0; overflow-y:auto; padding:8px 0 16px; scrollbar-width:thin;}
+#appWrap{transition:padding-right .25s ease-out;}
+html.cx-side-open #appWrap{padding-right:var(--cx-side-w, 360px);}
+html.cx-side-open #n5Ctrls{margin-right:var(--cx-side-w, 360px);} /* 2026-12-24 (CODEX3): the floating controls stay beside it */
+.bk-entry.is-open{background:color-mix(in srgb, var(--accent) 16%, transparent); border-radius:10px;}
+.sd-line-tx{margin:0 0 8px; font-size:14px; line-height:1.45;}
+@media (prefers-reduced-motion:reduce){ .cx-side, #appWrap{transition:none;} }
+html[data-fx="none"] .cx-side, html[data-fx="none"] #appWrap{transition:none;}
 /* 2026-12-18 (UIUX1-D, owner 12-16 22:59): the Conquest map: leader portraits on the stops, ticks, the boss in mist at the top of the trail, a thin scroll bar */
 .map-node-face{display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative;}
 .map-node-face .card-art-img{width:100%; height:100%; object-fit:cover; display:block;} .map-node-face .ico-emoji-fallback{width:100%; height:100%; align-items:center; justify-content:center;}
@@ -16979,6 +16995,11 @@ summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} 
 /* CODEXSK1:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
+.kw.el{font-weight:800;} /* 2026-12-24 (CODEX3): elemental skill names and element words */
+.kw.el-fire{color:var(--el-fire);} .kw.el-ice{color:var(--el-ice);} .kw.el-water{color:var(--el-water);} .kw.el-shock{color:var(--el-shock);} .kw.el-poison{color:var(--el-poison);} .kw.el-acid{color:var(--el-acid);} .kw.el-magic{color:var(--el-magic);}
+.terrain-banner{--el-fire:#ffa27a; --el-ice:#9bd6ff; --el-water:#86bcff; --el-shock:#ffd447; --el-poison:#93d96e; --el-acid:#c5e05a; --el-magic:#b6c2ff;}
+.coach-tip{--el-fire:#9c3312; --el-ice:#0d5679; --el-water:#1b4c94; --el-shock:#6a4d00; --el-poison:#335a1c; --el-acid:#485600; --el-magic:#3145a8;} /* 2026-12-24 (CODEX3): cream in both themes, so the light element values */
+.cx-sk-chip[aria-pressed="true"] .kw.el, .cx-sk-chip.is-on .kw.el{color:inherit;}
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
 .achv-f.is-on{background:var(--accent); border-color:var(--accent);}
 .deck-size-warn-pill, .deck-size-ok-pill{color:var(--accent-strong);} /* was a fixed brown, 2.8:1 on dark */
@@ -17059,6 +17080,9 @@ body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conq
 body.conquest-full .conquest-admin-btn{top:calc(var(--map-top) + 54px) !important;}
 @media (max-width:899px){ body.conquest-full:not(.world-hidden):not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.world-hidden):not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:8px !important;} body.conquest-full:not(.world-hidden):not(.conquest-immersive) .conquest-admin-btn{top:54px !important;} }
 body.conquest-full.conquest-immersive .conquest-world-btn, body.conquest-full.conquest-immersive .conquest-fs-btn{top:8px !important;} body.conquest-full.conquest-immersive .conquest-admin-btn{top:54px !important;}
+@media (max-width:899px){ body.conquest-immersive.cq-trail-on .cq-pill-row{top:54px !important;} } /* 2026-12-24 (MAPBTN1): full screen, the pill starts under Home, World and Exit (over the inline top) */
+/* 2026-12-24 (MAPBTN1, found by UIGLOSS1): on a trail map under 900 px there is no map strip, so World and Full screen sat under the Leaves pill and the avatar; they go in the band beside the sub-tabs */
+@media (max-width:899px){ body.conquest-full.cq-trail-on:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full.cq-trail-on:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:54px !important;} }
 /* the admin tools (Layout / Links / Skirmishes / Map cards ...): one scrolling row of their own, in flow above the map (never over a node), never ghosted, only when the admin opens them; the .conquest-scrim look stays */
 body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto; left:auto; right:auto; max-width:none; flex:0 0 auto; margin:0 100px 8px 0; flex-wrap:wrap; opacity:1 !important; pointer-events:auto;}
 /* 2026-12-17 (package MAPUI1): a notice that can be cleared (finished, waiting to be claimed) sorts first, is greener than the rest, and shakes a little on arrival and about every 8 s (noticesClearableFirst) */
