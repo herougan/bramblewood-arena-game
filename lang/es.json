@@ -6487,7 +6487,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Unidades con Flecha, Flecha ígnea, Disparo doble y Andanada: cada flecha tuya pega más fuerte.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Venenoso y Polvo venenoso: el Veneno sigue actuando sobre las unidades Aturdidas.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Golpes de agua, lluvia y Marea dejan Mojados a los objetivos: el rayo hace 1 más y sigue.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Golpea a dos enemigos contiguos de enfrente, con todo su Ataque a cada uno.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Cada {n} turno{s}: actúa dos veces y luego queda Aturdida una ronda.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Su golpe también hace {n} de daño a cada unidad junto a su objetivo. Los golpes laterales cuentan como cuerpo a cuerpo: llevan Venenoso, Sangrado, Explotar e Inspiración.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Su golpe también hace {n} de daño a cada otro enemigo de la fila del objetivo. Cada uno de esos golpes tira su propio fallo y lleva sus efectos al golpear.",
@@ -6685,5 +6684,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Su lanzamiento vuelve a la ronda siguiente y golpea otra vez al objetivo. Si la lanzadora murió, golpea tu propio carril.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Al llegar, se copia hasta {n} vez/veces con la mitad de stats (Espera 1), 1 de Madera por copia.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "No puede actuar ni ser atacada hasta completar su ritual: muertes {p}, cartas robadas {d}, daño a la zarza {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Una vez por ronda, si tras su golpe se cumple {x}, vuelve a golpear. Muerte: su golpe mató a una unidad."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Una vez por ronda, si tras su golpe se cumple {x}, vuelve a golpear. Muerte: su golpe mató a una unidad.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Golpea hasta a dos enemigos contiguos de enfrente, con todo su Ataque a cada uno."
 }

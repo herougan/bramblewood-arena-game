@@ -6489,7 +6489,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "அம்பு, தீ அம்பு, இரட்டை எய்தல், அம்பு மழை உள்ள அலகுகள்: உன் ஒவ்வொரு அம்பும் வலுவாக அடிக்கும்.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "நஞ்சுள்ளதும் நஞ்சுப் பொடியும்: மயங்கிய அலகுகளில் நஞ்சு தொடர்ந்து துடிக்கும்.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "நீர் அடிகள், மழை, ஓதம் இலக்குகளை நனைக்கும்: மின்னல் 1 கூடுதல் தந்து தொடர்ந்து பாயும்.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "முன்னுள்ள இரண்டு பக்கத்துப் பக்கத்து எதிரிகளை ஒவ்வொன்றுக்கும் முழுத் தாக்குதலுடன் அடிக்கும்.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "ஒவ்வொரு {n} முறைக்கும்: இருமுறை செயல்பட்டு, பின் ஒரு சுற்றுக்கு மயங்கும்.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "இதன் வீச்சு இலக்கின் அருகிலுள்ள ஒவ்வொரு அலகுக்கும் {n} சேதமும் தரும். பக்க அடிகள் நெருங்கிய அடிகள்: நஞ்சு, இரத்தப்போக்கு, பயன்படுத்து, ஊக்கம் ஆகியவற்றைச் சுமக்கும்.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "இதன் வீச்சு இலக்கின் வரிசையிலுள்ள மற்ற ஒவ்வொரு எதிரிக்கும் {n} சேதமும் தரும். அந்த ஒவ்வொரு அடியும் தனியாகத் தவறலாம், அடிபடும் திறன்களையும் சுமக்கும்.",
@@ -6687,5 +6686,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "இதன் எறிதல் அடுத்த சுற்றில் திரும்பி இலக்கை மீண்டும் அடிக்கும். எறிந்தது இறந்திருந்தால், உன் சொந்தப் பாதையை அடிக்கும்.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "வந்ததும், பாதிப் புள்ளிகளுடன் (காத்திருப்பு 1) தன்னை {n} முறை வரை நகலெடுக்கும், ஒரு நகலுக்கு 1 மரம்.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "சடங்கு முடியும் வரை செயல்படாது, தாக்கப்படாது: இறப்புகள் {p}, எடுத்த அட்டைகள் {d}, முட்புதர் சேதம் {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "சுற்றுக்கு ஒருமுறை, வீச்சுக்குப் பின் {x} நிறைவேறினால் மீண்டும் வீசும். கொலை: இதன் வீச்சு ஓர் அலகைக் கொன்றது."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "சுற்றுக்கு ஒருமுறை, வீச்சுக்குப் பின் {x} நிறைவேறினால் மீண்டும் வீசும். கொலை: இதன் வீச்சு ஓர் அலகைக் கொன்றது.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "முன்னுள்ள இரண்டு வரை பக்கத்துப் பக்கத்து எதிரிகளை ஒவ்வொன்றுக்கும் முழுத் தாக்குதலுடன் அடிக்கும்."
 }

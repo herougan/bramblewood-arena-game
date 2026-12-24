@@ -6488,7 +6488,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Unità con Freccia, Freccia infuocata, Tiro doppio e Raffica: ogni tua freccia colpisce più forte.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Velenoso e Polvere velenosa: il Veleno continua a colpire le unità Stordite.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Colpi d’acqua, pioggia e Marea bagnano i bersagli: il fulmine infligge 1 in più e prosegue.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Colpisce due nemici affiancati di fronte, con tutto l’Attacco su ciascuno.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Ogni {n} turni: agisce due volte, poi resta Stordita per un round.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Il suo colpo infligge anche {n} danni a ogni unità accanto al bersaglio. I colpi laterali contano come mischia: portano Velenoso, Sanguinamento, Sfrutta e Ispirazione.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Il suo colpo infligge anche {n} danni a ogni altro nemico nella fila del bersaglio. Ciascuno di quei colpi tira il proprio mancato e porta i suoi effetti al colpo.",
@@ -6686,5 +6685,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Il suo lancio torna il round dopo e colpisce di nuovo il bersaglio. Se la lanciatrice è morta, colpisce la tua corsia.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "All’arrivo si copia fino a {n} volte a metà stat (Attesa 1), 1 Legname a copia.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Non può agire né essere attaccata finché il rituale non è compiuto: morti {p}, carte pescate {d}, danni al rovo {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Una volta a round, se dopo il colpo vale {x}, colpisce di nuovo. Uccisione: il suo colpo ha ucciso un’unità."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Una volta a round, se dopo il colpo vale {x}, colpisce di nuovo. Uccisione: il suo colpo ha ucciso un’unità.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Colpisce fino a due nemici affiancati di fronte, con tutto l’Attacco su ciascuno."
 }

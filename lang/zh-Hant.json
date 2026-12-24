@@ -6488,7 +6488,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "帶射箭、火焰箭、雙射和齊射的單位：你的每支箭都更痛。",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "劇毒和毒粉：中毒在眩暈的單位身上持續發作。",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "水攻擊、雨和潮汐使目標潮溼：閃電多1點並繼續傳導。",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "攻擊前方兩名相鄰的敵人，各造成完整攻擊。",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "每{n}輪：行動兩次，然後眩暈1回合。",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "它的揮擊還對目標兩側的每個單位造成{n}點傷害。側擊算近戰命中：附帶劇毒、流血、破綻和鼓舞。",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "它的揮擊還對目標所在橫排的其他每名敵人造成{n}點傷害。每一擊各自判定是否落空，並附帶命中效果。",
@@ -6686,5 +6685,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "投擲會在下回合飛回，再次擊中目標。若投擲者已死，會擊中你自己那一路。",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "登場時最多複製自身{n}次，屬性減半（等待1），每個花1木材。",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "儀式完成前無法行動也無法被攻擊：死亡{p}、抽牌{d}、荊棘傷害{c}。",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "每回合一次，揮擊後若{x}成立，就再揮擊一次。擊殺：它的揮擊擊殺了單位。"
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "每回合一次，揮擊後若{x}成立，就再揮擊一次。擊殺：它的揮擊擊殺了單位。",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "攻擊前方最多兩名相鄰的敵人，各造成完整攻擊。"
 }

@@ -6487,7 +6487,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Mga yunit na may Arrow, Fire Arrow, Twin Shot at Volley: mas malakas ang bawat palaso mo.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Venomous at Poison Powder: patuloy na tumatama ang Lason sa mga Na-stun na yunit.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Binabasa ng mga tamang tubig, ulan at Tide ang mga target: +1 ang kidlat at tumutuloy.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Tinatamaan ang dalawang magkatabing kaaway sa harap nito, buong Atake sa bawat isa.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Bawat {n} turno: dalawang beses itong kumikilos, saka Na-stun nang isang round.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Namiminsala rin ang hampas nito ng {n} sa bawat yunit na katabi ng target. Malapitang tama ang mga tama sa gilid: dala nila ang Venomous, Bleed, Exploit at Inspiration.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Namiminsala rin ang hampas nito ng {n} sa bawat ibang kaaway sa hanay ng target. Bawat isa sa mga tamang iyon ay may sariling tsansang sumablay at dala ang mga epekto sa pagtama.",
@@ -6685,5 +6684,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Bumabalik ang hagis nito sa susunod na round at tinatamaan muli ang target. Kung patay na ang naghagis, tatamaan nito ang sarili mong linya.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Pagdating, kinokopya nito ang sarili hanggang {n} beses na kalahati ang stats (Hintay 1), 1 Kahoy bawat kopya.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Hindi makakikilos o maaatake hanggang matapos ang ritwal nito: patay {p}, card na nabunot {d}, pinsala sa bramble {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Isang beses bawat round, kapag totoo ang {x} pagkatapos ng hampas nito, hahampas itong muli. Kill: nakapatay ang hampas nito."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Isang beses bawat round, kapag totoo ang {x} pagkatapos ng hampas nito, hahampas itong muli. Kill: nakapatay ang hampas nito.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Tinatamaan ang hanggang dalawang magkatabing kaaway sa harap nito, buong Atake sa bawat isa."
 }

@@ -6488,7 +6488,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Unités à Flèche, Flèche enflammée, Tir double et Volée : chacune de vos flèches frappe plus fort.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Venimeux et Poudre de poison : le Poison continue d’agir sur les unités Étourdies.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Coups d’eau, pluie et Marée rendent les cibles Mouillées : la foudre inflige 1 de plus et se propage.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Frappe deux ennemies côte à côte devant elle, avec toute son Attaque sur chacune.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Tous les {n} tour{s} : elle agit deux fois, puis est Étourdie pendant un tour.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Son coup inflige aussi {n} dégâts à chaque unité à côté de sa cible. Les coups latéraux comptent comme des coups de mêlée : ils portent Venimeux, Saignement, Faille et Inspiration.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Son coup inflige aussi {n} dégâts à chaque autre ennemie de la rangée de la cible. Chacun de ces coups tire son propre raté et porte ses effets au toucher.",
@@ -6686,5 +6685,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Son lancer revient au tour suivant et frappe encore la cible. Si la lanceuse est morte, il frappe votre propre couloir.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "À son arrivée, elle se copie jusqu’à {n} fois à moitié de ses stats (Attente 1), 1 Bois par copie.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Ne peut ni agir ni être attaquée avant la fin de son rituel : morts {p}, cartes piochées {d}, dégâts à la ronce {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Une fois par tour, si {x} est vrai après son coup, elle frappe encore. Mise à mort : son coup a tué une unité."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Une fois par tour, si {x} est vrai après son coup, elle frappe encore. Mise à mort : son coup a tué une unité.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Frappe jusqu’à deux ennemies côte à côte devant elle, avec toute son Attaque sur chacune."
 }

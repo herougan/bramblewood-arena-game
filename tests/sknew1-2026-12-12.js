@@ -168,7 +168,7 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     r.back.forEach(([k, v])=> ok(v, `12. Codex (admin) lists ${k} again`)); r.news.forEach(([k, v])=> ok(v, `12. Codex (admin) lists ${k}`));
     ok(!r.retired.length, '12. none of them is marked retired ' + r.retired.join(','));
     ok(r.harden === 'Every turn, an ally beside it gets 1 Sturdy (takes half). Tokens add up to 3 and one wears off each turn; only while Ready. Its Version sets when: every turn, on hit ...', '12. Harden\'s Codex line (TOKSK1) ' + r.harden);
-    ok(r.corrode && /strip 1 Armor for good/.test(r.corrode), '12. Corrode\'s line: strips Armor ' + r.corrode);
+    ok(r.corrode && /remove 1 Armor/.test(r.corrode), '12. Corrode\'s line: strips Armor ' + r.corrode); // SKTEXT1 (2026-12-24): plain wording, no "for good"
     ok(r.fester && r.gorgeLine && /no Lumber and no play/.test(r.gorgeLine), '12. Fester (the Parasite\'s feed) and Gorge are both listed');
     ok(!r.planned.includes('Gorge') && !r.planned.includes('Fester'), '12. the Planned chapter no longer lists Gorge or Fester');
     ok(r.tok === 'selectNumber' && r.tokOpts.join(',') === 'ally,beside,self,allies,random', '12. the card editor: Harden picks its target and N ' + r.tokOpts);

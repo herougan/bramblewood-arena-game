@@ -6488,7 +6488,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "矢・火矢・二連射・一斉射撃のユニット：味方の矢がすべて強くなる。",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "毒持ちと毒の粉：スタン中のユニットにも毒が効き続ける。",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "水の攻撃・雨・潮で対象が濡れると、雷は1増えてさらに伝わる。",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "正面の隣り合う敵2体を、それぞれ攻撃力そのままで攻撃する。",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "{n}手番ごとに2回行動し、その後1ラウンドスタンする。",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "攻撃は対象の隣のユニットそれぞれにも{n}ダメージ。横への攻撃も近接扱いで、毒持ち・出血・弱点・鼓舞が乗る。",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "攻撃は対象の列にいるほかの敵全員にも{n}ダメージ。それぞれ個別に命中判定し、命中時効果も乗る。",
@@ -6686,5 +6685,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "投げたものは次のラウンドに戻り、もう一度対象に当たる。投げ手が死んでいれば自分の列に当たる。",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "登場時、能力値半分（待機1）の分身を最大{n}体。1体につき木材1。",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "儀式が終わるまで行動も被攻撃もしない：死亡{p}・引いたカード{d}・イバラへのダメージ{c}。",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "1ラウンドに1回、攻撃の後に{x}を満たしていればもう一度攻撃する。撃破：その攻撃でユニットを倒した。"
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "1ラウンドに1回、攻撃の後に{x}を満たしていればもう一度攻撃する。撃破：その攻撃でユニットを倒した。",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "正面の隣り合う敵を最大2体、それぞれ攻撃力そのままで攻撃する。"
 }

@@ -92,7 +92,7 @@ const same = (a, b)=> JSON.stringify(a) === JSON.stringify(b);
 
 // ---- texts and the budget
 const src = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8');
-ok(/fork: \(\)=> TX\('ui\.eng9-fork'\)/.test(src) && TEXT_D['ui.eng9-fork'] === 'Strikes up to 2 adjacent enemies in front of this unit', 'Fork card line (2026-10-26, ENG9: the owner\'s G2 text)');
+ok(/fork: \(\)=> TX\('ui\.eng9-fork'\)/.test(src) && TEXT_D['ui.eng9-fork'] === 'Strikes up to two side-by-side enemies in front of it, with full Attack on each.', 'Fork card line (2026-10-26, ENG9: the owner\'s G2 text; 2026-12-24 SKTEXT1: clearer, says full Attack on each)');
 ok(/trident: \(\)=> `One three-pronged swing straight ahead: full Attack in front, half to the units on its left and right\.`/.test(src), 'Trident card line');
 ok(/pitchfork: \(\)=> `One four-pronged swing, aimed left or right at random: half Attack on each of 4 neighbouring columns\.`/.test(src), 'Pitchfork card line');
 ok(/\{key:'trident'[^\n]*half \(rounded down, at least 1\)/.test(src) && /\{key:'pitchfork'[^\n]*half its Attack/.test(src) && /sk1Patch\(PASSIVE_DEFS, 'fork', \{desc:\(\)=> TX\('ui\.eng9-fork'\)/.test(src), 'the editor texts (Fork: ENG9)');

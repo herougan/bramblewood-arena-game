@@ -6488,7 +6488,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Unit dengan Panah, Panah Api, Tembakan Ganda, dan Hujan Panah: tiap panahmu lebih keras.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Berbisa dan Bubuk Racun: Racun terus berdetak pada unit yang Pingsan.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Serangan air, hujan, dan Pasang membuat target Basah: petir +1 dan menjalar.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Mengenai dua musuh berdampingan di depannya, Serangan penuh ke masing-masing.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Tiap {n} giliran: ia bertindak dua kali, lalu Pingsan satu ronde.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Ayunannya juga memberi {n} kerusakan ke tiap unit di samping targetnya. Serangan samping dihitung serangan jarak dekat: membawa Berbisa, Pendarahan, Eksploitasi, dan Inspirasi.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Ayunannya juga memberi {n} kerusakan ke tiap musuh lain di baris target. Tiap serangan itu punya peluang meleset sendiri dan membawa efek saat kena.",
@@ -6686,5 +6685,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Lemparannya kembali ronde berikutnya dan mengenai target lagi. Bila pelemparnya mati, ia mengenai jalurmu sendiri.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Saat tiba, ia menyalin dirinya hingga {n} kali dengan separuh stat (Tunggu 1), 1 Kayu per salinan.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Tak bisa bertindak atau diserang sampai ritualnya selesai: kematian {p}, kartu ditarik {d}, kerusakan semak {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Sekali per ronde, jika {x} terpenuhi setelah ayunannya, ia mengayun lagi. Kill: ayunannya membunuh unit."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Sekali per ronde, jika {x} terpenuhi setelah ayunannya, ia mengayun lagi. Kill: ayunannya membunuh unit.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Mengenai hingga dua musuh berdampingan di depannya, Serangan penuh ke masing-masing."
 }

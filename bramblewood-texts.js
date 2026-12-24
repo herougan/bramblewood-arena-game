@@ -2825,7 +2825,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng9-log-tangled": "🌿 {a} tangles {t} (Tangled {n}).",
   "ui.eng9-bound-text": "it can't move (Guardian, Rampart, Dive, Charge) nor dodge as a Flyer; its hits deal half.",
   "ui.eng9-strangle": "Its hits Bind the target for a round (half damage, no moving) and squeeze it: {n} damage at the start of the round it is Bound.",
-  "ui.eng9-fork": "Strikes two side-by-side enemies in front of it, with full Attack on each.",
+  "ui.eng9-fork": "Strikes up to two side-by-side enemies in front of it, with full Attack on each.",
   "ui.eng9-fork-codex": "Two side-by-side lines among left, centre and right: the centre and one side, never left and right together. Only when none of the three holds an enemy does it hit the bramble. Full Attack on each line.",
   "ui.eng9-trident": "One swing with three prongs, aimed straight ahead: the unit in front takes its full Attack, the units to its left and right half. It hits the bramble only when none of the three holds an enemy.",
   "ui.eng9-pitchfork": "One swing with four prongs, aimed left or right at random; every prong deals half its Attack. It hits the bramble only when none of its lines holds an enemy.",

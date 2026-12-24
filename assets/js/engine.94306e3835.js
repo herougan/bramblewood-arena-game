@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=96d168b979", "es": "assets/lang/es.js?v=d68c6fd6bc", "fr": "assets/lang/fr.js?v=747ca6003f", "id": "assets/lang/id.js?v=ea511cfa65", "it": "assets/lang/it.js?v=f501a10806", "ja": "assets/lang/ja.js?v=fb8059d8b8", "ko": "assets/lang/ko.js?v=69c409dd9f", "pt": "assets/lang/pt.js?v=a54e00fb75", "ta": "assets/lang/ta.js?v=a4beba1651", "tl": "assets/lang/tl.js?v=5dbfe55732", "zh-Hans": "assets/lang/zh-Hans.js?v=f689a456dd", "zh-Hant": "assets/lang/zh-Hant.js?v=6135f79a12"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1d4c0d6e32", "es": "assets/lang/es.js?v=13ddac3dc5", "fr": "assets/lang/fr.js?v=99b8927f6e", "id": "assets/lang/id.js?v=e019b58942", "it": "assets/lang/it.js?v=872c739871", "ja": "assets/lang/ja.js?v=d2bdb0ac97", "ko": "assets/lang/ko.js?v=b281943eb3", "pt": "assets/lang/pt.js?v=0eb7ade1d1", "ta": "assets/lang/ta.js?v=ac6f11fbab", "tl": "assets/lang/tl.js?v=21d66aa8bf", "zh-Hans": "assets/lang/zh-Hans.js?v=5115393f6b", "zh-Hant": "assets/lang/zh-Hant.js?v=e2084d5908"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30610,7 +30610,7 @@ const TEXT =  {
   "ui.eng9-log-tangled": "🌿 {a} tangles {t} (Tangled {n}).",
   "ui.eng9-bound-text": "it can't move (Guardian, Rampart, Dive, Charge) nor dodge as a Flyer; its hits deal half.",
   "ui.eng9-strangle": "Its hits Bind the target for a round (half damage, no moving) and squeeze it: {n} damage at the start of the round it is Bound.",
-  "ui.eng9-fork": "Strikes two side-by-side enemies in front of it, with full Attack on each.",
+  "ui.eng9-fork": "Strikes up to two side-by-side enemies in front of it, with full Attack on each.",
   "ui.eng9-fork-codex": "Two side-by-side lines among left, centre and right: the centre and one side, never left and right together. Only when none of the three holds an enemy does it hit the bramble. Full Attack on each line.",
   "ui.eng9-trident": "One swing with three prongs, aimed straight ahead: the unit in front takes its full Attack, the units to its left and right half. It hits the bramble only when none of the three holds an enemy.",
   "ui.eng9-pitchfork": "One swing with four prongs, aimed left or right at random; every prong deals half its Attack. It hits the bramble only when none of its lines holds an enemy.",
@@ -31113,7 +31113,7 @@ const TEXT =  {
   "ui.eng27-double-time": "It performs its actions twice: two swings, and its shots twice.",
   "ui.eng27-encore-name": "Encore",
   "ui.eng27-encore-head": "Encore ({x})",
-  "ui.eng27-encore": "Once a round, if its swing kills a unit, it swings again.",
+  "ui.eng27-encore": "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.",
   "ui.eng27-grant-name": "Grant",
   "ui.eng27-grant-head": "Grant ({x}) {n}",
   "ui.eng27-grant": "On Emerge, the {n} nearest allies gain {x} for the fight.",

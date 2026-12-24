@@ -6487,7 +6487,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "Einheiten mit Pfeil, Feuerpfeil, Doppelschuss und Salve: Jeder deiner Pfeile trifft härter.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "Giftig und Giftpulver: Gift tickt auf den betäubten Einheiten weiter.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "Wassertreffer, Regen und Gezeiten machen Ziele nass: Blitze machen 1 mehr und springen weiter.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "Trifft zwei nebeneinanderstehende Gegner vor ihr, mit vollem Angriff auf jeden.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "Alle {n} Züge: Sie handelt zweimal, dann ist sie eine Runde betäubt.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "Ihr Schlag macht auch {n} Schaden an jeder Einheit neben dem Ziel. Die Seitentreffer zählen als Nahkampftreffer: Sie tragen Giftig, Blutung, Schwachstelle und Inspiration.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "Ihr Schlag macht auch {n} Schaden an jedem anderen Gegner in der Reihe des Ziels. Jeder dieser Treffer würfelt sein eigenes Verfehlen und trägt seine Treffereffekte.",
@@ -6685,5 +6684,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Ihr Wurf kehrt nächste Runde zurück und trifft das Ziel erneut. Ist die Werferin tot, trifft er deine eigene Bahn.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Beim Erscheinen kopiert sie sich bis zu {n}-mal mit halben Werten (Warten 1), 1 Holz pro Kopie.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Kann weder handeln noch angegriffen werden, bis ihr Ritual erfüllt ist: Tode {p}, gezogene Karten {d}, Dornbuschschaden {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Einmal pro Runde: Gilt nach ihrem Schlag {x}, schlägt sie erneut zu. Kill: Ihr Schlag hat eine Einheit getötet."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "Einmal pro Runde: Gilt nach ihrem Schlag {x}, schlägt sie erneut zu. Kill: Ihr Schlag hat eine Einheit getötet.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "Trifft bis zu zwei nebeneinanderstehende Gegner vor ihr, mit vollem Angriff auf jeden."
 }

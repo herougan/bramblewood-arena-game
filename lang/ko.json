@@ -6489,7 +6489,6 @@
  "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.": "화살, 불화살, 쌍사, 일제 사격 유닛: 내 화살이 모두 더 세져요.",
  "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.": "맹독성과 독 가루: 기절한 유닛에게 독이 계속 작동해요.",
  "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.": "물 공격, 비, 조수로 대상이 젖으면 번개가 1 더 주고 번져요.",
- "Strikes two side-by-side enemies in front of it, with full Attack on each.": "앞의 나란한 적 둘을 각각 온전한 공격으로 쳐요.",
  "Every {n} turn{s}: it acts twice, then is Stunned for a round.": "{n}차례마다 두 번 행동한 뒤 1라운드 동안 기절해요.",
  "Its swing also deals {n} damage to each unit beside its target. The side hits count as melee hits: they carry Venomous, Bleed, Exploit and Inspiration.": "공격이 대상 옆의 유닛마다 피해 {n}도 줘요. 옆 공격도 근접으로 쳐서 맹독성, 출혈, 약점, 고무가 실려요.",
  "Its swing also deals {n} damage to every other enemy in the target's row. Each of those hits rolls its own miss and carries its on-hit skills.": "공격이 대상과 같은 줄의 다른 적 모두에게 피해 {n}도 줘요. 각각 따로 빗나감을 판정하고 적중 효과가 실려요.",
@@ -6687,5 +6686,6 @@
  "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "던진 것이 다음 라운드에 돌아와 대상을 다시 쳐요. 던진 유닛이 죽었으면 내 줄을 쳐요.",
  "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "도착하면 능력치 절반(대기 1)의 복제를 최대 {n}번, 복제마다 목재 1.",
  "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "의식이 끝날 때까지 행동할 수도 공격받을 수도 없어요: 죽음 {p}, 뽑은 카드 {d}, 가시덤불 피해 {c}.",
- "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "라운드에 한 번, 공격 후 {x}이(가) 맞으면 한 번 더 공격해요. 처치: 그 공격으로 유닛을 처치했어요."
+ "Once a round, if {x} holds after its swing, it swings again. Kill: its swing killed a unit.": "라운드에 한 번, 공격 후 {x}이(가) 맞으면 한 번 더 공격해요. 처치: 그 공격으로 유닛을 처치했어요.",
+ "Strikes up to two side-by-side enemies in front of it, with full Attack on each.": "앞의 나란한 적을 최대 둘까지 각각 온전한 공격으로 쳐요."
 }
