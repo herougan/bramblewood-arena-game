@@ -2688,6 +2688,20 @@
    "updated": "2026-12-24T23:15:07",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT5",
+   "kind": "package",
+   "branch": "testdebt5",
+   "worktree": "/home/claude/wt-testdebt5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T23:19:45",
+   "updated": "2026-12-24T23:19:45",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
