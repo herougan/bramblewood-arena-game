@@ -2618,6 +2618,20 @@
    "updated": "2026-12-24T18:47:50",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ANNOUNCE1",
+   "kind": "package",
+   "branch": "announce1",
+   "worktree": "/home/claude/wt-announce1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T19:50:26",
+   "updated": "2026-12-24T19:50:26",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
