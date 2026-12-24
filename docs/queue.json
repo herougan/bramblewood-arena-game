@@ -2562,6 +2562,20 @@
    "updated": "2026-12-24T16:19:14",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "ALTART1",
+   "kind": "package",
+   "branch": "altart1",
+   "worktree": "/home/claude/wt-altart1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T17:25:24",
+   "updated": "2026-12-24T17:31:31",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
