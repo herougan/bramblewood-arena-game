@@ -199,9 +199,10 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | Hearts | 3. A lost match costs 1, a draw nothing (and is no win), 0 ends the run | EXA-10 |
 | Win | 10 match wins: Rest here (cleared) or Endless (same hearts; round 100 stops it). A fall after the 10th win keeps the clear | EXA-11 |
 | Heal | 1 heart back on the 3rd match win, once, never above 3 (`EX.HEAL_EVERY = 3`: every 3rd win) | EXA-12 |
+| Campfire | Rest: +10 Health for your bramble in the next fight (no heart; owner call EXA-CAMP); its other choices as v0.2 | EXA-18 |
 | A round | The fight (both brambles at 14 + round, cap 40, plus each side's Health effects), Shells 12 + round won or lost, a card pick (1 of 3 or pass for 10 Shells; a win one band up), the missions, then one activity | EXA-4, EXA-15, EXA-18 |
-| The boss | After round 5's pick: the day's road boss (Maps 5-8) with 3 of 7 goals. Each goal met: an artefact pick a band up; a win: a boon; a loss costs no heart (`EX.BOSS.HEART`). Not a match: no win, no heal | EXA-13 |
-| Missions | 2 at the start (1 primary, 1 secondary); +1 after every 2nd fight (the boss counts), up to 3; a met one leaves at once and pays (primary: an artefact pick; secondary: 30 Shells); a refresh brings a primary when none is held | EXA-14 |
+| The boss | After round 5's pick: the day's road boss (Maps 5-8) with 3 of 7 goals. Each goal met: an artefact pick a band up, won or lost; a win: a boon. Default goals only: a loss costs no heart, a win does not count toward the 10 (`EX.BOSS.COUNTS = true` makes it a match; owner call EXA-BOSS) | EXA-13 |
+| Missions | 2 at the start (1 primary, 1 secondary); a met one leaves at once, pays (primary: an artefact pick; secondary: 30 Shells) and is replaced as the next fight starts; every 2 fights (the boss counts) a top-up fills a slot neither held nor owed, so at most 3; a new one is a primary when none is held | EXA-14 |
 | Activities | One after every round: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1 by weight, the day's featured one double, the Temple at most once in 5 rounds | EXA-15 |
 | Cards | Every card plays at its Level 10 form: no levels in a run; Train, Catalyst, Anneal, Tithe and the level-only artefacts are not offered; Merge gives +1/+1 (3 a card) | EXA-19 |
 | The day | Fixes the structure for every run that day: the twist (one of 10: 6 fields, 4 rule tweaks), the 4 leaders, the activity after each round, the boss and its goals. The run's seed draws what each pick shows | EXA-17 |

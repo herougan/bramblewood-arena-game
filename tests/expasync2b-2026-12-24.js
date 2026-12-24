@@ -167,9 +167,11 @@ function walk(seed, day, pr, o){
   const st = won.pending.steps.map(s=> s.t); eq(st.filter(t=> t === 'relic').length >= met.length && st.includes('boon'), true, 'a won boss: an artefact pick a goal met, and a boon (' + st + ')');
   const rel = [].concat(...won.pending.steps.filter(s=> s.t === 'relic').map(s=> s.o)); ok(new Set(rel).size === rel.length, 'no artefact offered twice in one set of picks');
   ok(won.wins === w0 && won.hearts === h0 && won.boss.won === true && won.bosses === 1, 'the boss is no match win and costs no heart');
-  settle(lost, false, none); ok(lost.hearts === h0 && lost.losses === five.losses && !lost.boss.won && (lost.pending.steps || []).every(s=> s.t !== 'boon'), 'a lost boss costs no heart (EX.BOSS.HEART 0), pays no boon');
+  settle(lost, false, none); ok(lost.hearts === h0 && lost.losses === five.losses && !lost.boss.won && (lost.pending.steps || []).every(s=> s.t !== 'boon'), 'a lost boss costs no heart (EX.BOSS.COUNTS false), pays no boon');
   settle(bare, true); eq(bare.boss.met, [], 'a boss fight without facts meets no goal');
-  const keep = EX.BOSS.HEART; try{ EX.BOSS.HEART = 1; settle(heart, false, none); ok(heart.hearts === h0 - 1, 'the switch: a lost boss costs a heart'); } finally { EX.BOSS.HEART = keep; }
+  const keep = EX.BOSS.COUNTS, cw = clone(five); try{ EX.BOSS.COUNTS = true; settle(heart, false, none); ok(heart.hearts === h0 - 1 && heart.losses === five.losses + 1, 'COUNTS true: a lost boss costs a heart like a match');
+    settle(cw, true, hit); ok(cw.wins === w0 + 1 && cw.boss.met.length === met.length, 'COUNTS true: a won boss counts toward the 10; its goals pay the same'); } finally { EX.BOSS.COUNTS = keep; }
+  ok(EX.BOSS.COUNTS === false, 'the default: the boss is goals only');
   ok(won.pending.next.k === 'open' && won.pending.next.a === R.activityFor(day, 5), 'after the boss: round 5\'s activity');
   toFight(won); ok(won.pending.k === 'fight' && won.pending.kind === 'fight' && won.round === 6, 'then round 6');
   for(let r = 6; r <= 11 && !won.over && won.pending.k === 'fight'; r++){ settle(won, true, FACT()); ok(won.pending.k === 'end' || !(won.pending.next && won.pending.next.kind === 'boss'), 'no second boss (round ' + r + ')'); if(won.pending.k !== 'end') toFight(won); }
@@ -180,14 +182,20 @@ function walk(seed, day, pr, o){
   const run = startRun('missions', 405);
   const counts = []; for(let i = 0; i < 6; i++){ settle(run, 'draw'); counts.push(run.missions.length); toFight(run); }
   eq(counts, [2, 3, 3, 3, 3, 3], 'no mission met: 2, then 3 after fight 2, never 4');
+  const NONE = FACT({lost: 2, alive: 0, turns: 12, firstKill: 0, hqLost: 30, kills: 0, played: 0}); // meets no one-fight mission
   const m = startRun('missions2', 405); m.missions = [{id: 'flawless', got: 0}, {id: 'wins3', got: 0}];
   const s0 = m.shells; settle(m, true, FACT({lost: 0}));
-  ok(m.mdone === 1 && m.missions.map(x=> x.id).join() === 'wins3' && m.shells - s0 === EX.RD.SHELLS + 1 + EX.MISSION.SHELLS, 'a secondary met leaves at once and pays 30 Shells');
+  ok(m.mdone === 1 && m.missions.map(x=> x.id).join() === 'wins3' && m.owed === 1 && m.shells - s0 === EX.RD.SHELLS + 1 + EX.MISSION.SHELLS, 'a secondary met leaves at once, pays 30 Shells, its slot owed');
   ok(m.missions[0].got === 1, 'a tally counts the win');
-  toFight(m); settle(m, true, FACT({lost: 2})); ok(m.missions.length === 2 && !R.MISSIONS[m.missions[1].id].p, 'the refresh after fight 2 brings a secondary (a primary is held)');
-  toFight(m); settle(m, true, FACT({lost: 2})); ok(m.mdone >= 2 && !m.missions.some(x=> x.id === 'wins3'), 'the primary (win 3) met on the third win');
+  toFight(m); ok(m.missions.length === 2 && m.owed === 0 && !R.MISSIONS[m.missions[1].id].p, 'replaced as the next fight starts (a secondary: a primary is held)');
+  settle(m, true, NONE); ok(m.missions.length === 3, 'fight 2: the top-up fills the empty slot (3)');
+  toFight(m); settle(m, true, NONE); ok(m.mdone === 2 && !m.missions.some(x=> x.id === 'wins3') && m.missions.length === 2 && m.owed === 1, 'the primary (win 3) met on the third win; its slot owed');
   ok(m.pending.steps.some(s=> s.t === 'relic'), 'a primary pays an artefact pick');
-  toFight(m); settle(m, 'draw', FACT()); ok(m.missions.some(x=> R.MISSIONS[x.id].p), 'the next refresh brings a primary when none is held (' + m.missions.map(x=> x.id) + ')');
+  toFight(m); ok(m.missions.length === 3 && m.missions.some(x=> R.MISSIONS[x.id].p), 'replaced as the next fight starts by a primary (none was held) (' + m.missions.map(x=> x.id) + ')');
+  settle(m, 'draw', NONE); ok(m.missions.length + m.owed === 3, 'fight 4: full (held + owed), the top-up adds nothing (' + m.missions.length + ' + ' + m.owed + ')');
+  const full = startRun('missions5', 405); full.missions = [{id: 'flawless', got: 0}, {id: 'wins3', got: 2}]; settle(full, 'draw', NONE); toFight(full); settle(full, true, NONE);
+  ok(full.missions.length === 2 && full.owed === 1, 'fight 2 meets a mission: the top-up leaves its owed slot alone (' + full.missions.map(x=> x.id) + ')');
+  toFight(full); ok(full.missions.length === 3 && full.owed === 0, 'and the next fight fills it: never more than 3');
   const nf = startRun('missions3', 405); nf.missions = [{id: 'flawless', got: 0}, {id: 'kills12', got: 0}]; settle(nf, true);
   ok(nf.missions.length === 2 && nf.mdone === 0, 'a fight without facts meets no one-fight mission');
   const st = startRun('missions4', 405); st.missions = [{id: 'hoard', got: 0}, {id: 'arts4', got: 0}]; st.shells = 95; settle(st, false, FACT());
@@ -227,6 +235,8 @@ function walk(seed, day, pr, o){
   ok(JSON.stringify(run.pending) === p0 && !Object.keys(run.levels).length, 'the stop stays open; still no levels'); eq(run.log.slice(log0), [{merge: twin}], 'the merge is logged');
   run.army[twin] = 5; run.army[extra] += 4; ok(R.choose(ctx, run, {merge: twin}) && R.choose(ctx, run, {merge: twin}) && !R.choose(ctx, run, {merge: twin}) && run.patches[twin].merged === EX.RD.MERGE_MAX, 'at most ' + EX.RD.MERGE_MAX + ' merges a card');
   ok(!R.choose(ctx, run, {merge: Object.keys(run.army).sort().find(id=> run.army[id] === 1)}), 'no merge of a single copy');
+  const rest = clone(run); rest.pending = {k: 'camp', o: R.actOffers(ctx, rest, 'camp')}; ok(R.choose(ctx, rest, {pick: 'rest'}) && rest.rest === EX.RD.REST && R.fightMods(rest).hp === EX.RD.REST + rest.hp - EX.HP, 'a Campfire Rest: the next fight\'s bramble +10 Health');
+  ok(rest.hearts === run.hearts, 'Rest returns no heart'); settle(rest, true, FACT()); ok(rest.rest === 0, 'the Rest lasts one fight');
   ok(R.fightMods(run).hp === 0, 'a fresh run adds no bramble Health'); run.maxHp += 6; run.hp += 6; ok(R.fightMods(run).hp === 6, 'Health gains add to the fight bramble (EXA-18)');
   run.hp -= 10; ok(R.fightMods(run).hp === -4, 'costs lower it until healed'); ok(!('hp' in R.fightMods(R.newRun('m', 'riverbank', 1))), 'a v 2 run: no such add-on');
 }
