@@ -455,6 +455,8 @@ const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riv
   'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
 // 2026-12-24 (EXPLEAD1): a leader's own 9 Commons where its starter's (baseOf) let the leader decide the run; leader cards stay as they are (shared with the RPG).
 const LEADER_BASE = {};
+// EXPLEAD1: a leader's extra bramble Health in every fight (its run starts at EX.HP + this: fightMods), where a base alone could not even it out.
+const LEADER_HP = {};
 // EXPASYNC2B (owner 17:09, for EXPUNLOCK1): what a player has unlocked, as given ({leaders?, cards?}: sorted id lists), or null for everything.
 function unlockedOf(u){ if(!isObj(u)) return null; const out = {}, ids = a=> Array.isArray(a) ? [...new Set(a.filter(x=> typeof x === 'string'))].sort() : null;
   ['leaders', 'cards'].forEach(k=>{ const v = ids(u[k]); if(v) out[k] = v; }); return Object.keys(out).length ? out : null; }
@@ -507,7 +509,8 @@ function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader),
   return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
 function chooseLeader(ctx, run, p, c){
   const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
-  Object.assign(run, {leader: id, starter: LEADERS[id], army: own(LEADER_BASE, id) ? Object.assign({}, LEADER_BASE[id]) : baseOf(ctx, LEADERS[id])}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
+  const hp = EX.HP + (own(LEADER_HP, id) ? LEADER_HP[id] : 0); // EXPLEAD1
+  Object.assign(run, {leader: id, starter: LEADERS[id], army: own(LEADER_BASE, id) ? Object.assign({}, LEADER_BASE[id]) : baseOf(ctx, LEADERS[id]), hp, maxHp: hp}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
 }
 function chooseStart(ctx, run, p, c){
   const ids = Array.isArray(c.cards) ? c.cards : [];
@@ -838,9 +841,10 @@ function keepRun(x, y){
 
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
-  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, replay, LEADERS, LEADER_BASE, TWISTS, GOALS, MISSIONS, FACTS, LEVEL_ONLY, NO_LEVEL, MASTERY, mastery,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, replay, LEADERS, TWISTS, GOALS, MISSIONS, FACTS, LEVEL_ONLY, NO_LEVEL, MASTERY, mastery,
   fightFacts, dayOf, bossFor, activityFor, baseOf, unlockedOf, runRecord, RV, SNAP, SNAP_KEYS, snapshotOf, checkSnap, botAnswer, botFacts, botSnap, poolFor, pickFoe, setFoe, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
+Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

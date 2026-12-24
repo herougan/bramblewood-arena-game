@@ -19,10 +19,12 @@ const SEC = {round: 18, step: 8, act: 20, start: 30, opener: 6};
 const EX0 = JSON.parse(JSON.stringify(R.EX)), GOALS0 = JSON.parse(JSON.stringify(R.GOALS)), MISSIONS0 = JSON.parse(JSON.stringify(R.MISSIONS));
 const deep = (a, b)=>{ Object.keys(b || {}).forEach(k=>{ if(b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') deep(a[k], b[k]); else a[k] = JSON.parse(JSON.stringify(b[k])); }); return a; };
 const reset = (T, T0)=>{ Object.keys(T).forEach(k=> delete T[k]); Object.assign(T, JSON.parse(JSON.stringify(T0))); };
-// A variant: {id, ex: {deep EX patch}, goals: {id: patch}, missions: {id: patch}, bases: {leader: {card: copies}} (EXPLEAD1: R.LEADER_BASE)}; everything back as it was after.
-const BASES0 = JSON.parse(JSON.stringify(R.LEADER_BASE));
-function withVariant(v, fn){ try{ deep(R.EX, v.ex); deep(R.GOALS, v.goals); deep(R.MISSIONS, v.missions); Object.assign(R.LEADER_BASE, JSON.parse(JSON.stringify(v.bases || {}))); return fn(); }
-  finally { reset(R.EX, EX0); reset(R.GOALS, GOALS0); reset(R.MISSIONS, MISSIONS0); reset(R.LEADER_BASE, BASES0); } }
+// A variant: {id, ex: {deep EX patch}, goals: {id: patch}, missions: {id: patch}, bases: {leader: {card: copies}}, hp: {leader: n}, starters: {leader: starter}
+// (EXPLEAD1: R.LEADER_BASE, R.LEADER_HP, R.LEADERS)}; everything back as it was after.
+const BASES0 = JSON.parse(JSON.stringify(R.LEADER_BASE)), HP0 = JSON.parse(JSON.stringify(R.LEADER_HP)), LEADERS0 = JSON.parse(JSON.stringify(R.LEADERS));
+function withVariant(v, fn){ try{ deep(R.EX, v.ex); deep(R.GOALS, v.goals); deep(R.MISSIONS, v.missions);
+    Object.assign(R.LEADER_BASE, JSON.parse(JSON.stringify(v.bases || {}))); Object.assign(R.LEADER_HP, v.hp || {}); Object.assign(R.LEADERS, v.starters || {}); return fn(); }
+  finally { reset(R.EX, EX0); reset(R.GOALS, GOALS0); reset(R.MISSIONS, MISSIONS0); reset(R.LEADER_BASE, BASES0); reset(R.LEADER_HP, HP0); reset(R.LEADERS, LEADERS0); } }
 
 // One day's league: n runs; returns a row a run (and the edge rows).
 function day(d, n, ai, edge, v, bench, flip, even){
