@@ -71,7 +71,7 @@ Benchmarks (sources at the end):
 | E4 | Separate economy | test: no currency crosses to the main game except the weekly card pick and Ledger cosmetics | 0 leaks | ECON2B-1 done | 12-21 | ROGUE stage 3 |
 | E5 | A guest's run is kept on sign-up | merge test, two devices | 100% | spec | 12-17 | ROGUE3 |
 | E6 | Real opponents | share of online fights against real snapshots, once a round has 12 active snapshots | ≥ 70% | spec (needs the `ghost_decks` mode SQL, waiting on "apply it") | after the SQL | EXPASYNC7 |
-| E7 | Forged snapshots refused | validator tests (log replay, `rv`, size, ids) | 0 accepted | the choice log and replay built (EXPASYNC2, 12-24: a forged pick, merge or result replays to null); the validator next | 12-28 | EXPASYNC3 |
+| E7 | Forged snapshots refused | validator tests (log replay, `rv`, size, ids) | 0 accepted | **met** (EXPASYNC3, 12-24: `checkSnap` refuses 21 of 21 forgeries in tests/expasync3: army, record, hearts, artefacts, stats, log answers and results, seed, day, rules version, size, unknown cards, leader, Health); server-side check waits for EXPASYNC9 | 12-28 | EXPASYNC3 |
 
 ## F. Economy (differentiated and not confusing; owner 09:26)
 | ID | Objective | Measure | Target | Now | By | Package |
