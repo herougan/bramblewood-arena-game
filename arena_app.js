@@ -56089,11 +56089,12 @@ function logChipify(row, text, ev){
     if(at < text.length) row.appendChild(document.createTextNode(text.slice(at)));
   }catch(e){ row.textContent = text; }
 }
-// 2026-12-24 (CODEX3): the log's plain text: elemental skill names, and (English; other languages translate the whole line after) its phrases.
+// 2026-12-24 (CODEX3): the log's elemental skill names and phrases, English only (other languages translate the whole line after it is added; splitting it would stop that).
 const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
 function elTintLog(row){
-  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:')), en = kwLang() === 'en';
-  const re = new RegExp((en ? ['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'] : []).concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  if(kwLang() !== 'en') return;
+  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:'));
+  const re = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
   [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
     for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
       const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }

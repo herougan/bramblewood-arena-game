@@ -2973,7 +2973,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c9ef14424685', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = '59dc690d4f29', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -38533,8 +38533,9 @@ function logChipify(row, text, ev){
 }
 const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};
 function elTintLog(row){
-  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:')), en = kwLang() === 'en';
-  const re = new RegExp((en ? ['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'] : []).concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
+  if(kwLang() !== 'en') return;
+  const names = keywordRegistry().list.filter(x=> x.key.startsWith('el:'));
+  const re = new RegExp(['\\b(?:' + Object.keys(LOG_EL_WORDS).join('|') + ')\\b'].concat(names.map(x=> x.nb ? x.src : `\\b(?:${x.src})\\b`)).join('|'), 'gi');
   [...row.childNodes].forEach(n=>{ if(n.nodeType !== 3) return; const t = n.textContent, out = []; let at = 0;
     for(const m of t.matchAll(re)){ const el = LOG_EL_WORDS[m[0].toLowerCase()] || (names.find(x=> new RegExp('^(?:' + x.src.replace(/\(\?=.*$/, '') + ')$', 'i').test(m[0])) || {}).el; if(!el) continue;
       const b = document.createElement('b'); b.className = 'kw el el-' + el; b.textContent = m[0]; out.push(t.slice(at, m.index), b); at = m.index + m[0].length; }
