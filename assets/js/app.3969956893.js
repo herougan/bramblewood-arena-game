@@ -2973,7 +2973,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '59dc690d4f29', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
+const BUILD_ID = '0f6992be68e0', BUILD_CARD_HASH = 'e0a9359f7f6762b4a3edee899baaadefe08069c8814eba4263650b7561e11738';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -8158,8 +8158,10 @@ const SKILL_DETAIL_CARDS = 12;
 function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
-  const skTx = pre=>{ const k = pre + e.key; return (typeof BW_TEXT !== 'undefined' && BW_TEXT[k]) ? keywordizeHTML(escapeHtml(TX(k, {n: S.values[0] || 'N'}))) : ''; };
-  const long = skTx('ui.skl-'), weak = skTx('ui.skw-'), combo = skTx('ui.skc-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
+  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+    const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key);
+    return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
+  const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
   const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
   const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
   const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);

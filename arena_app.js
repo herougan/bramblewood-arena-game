@@ -11726,8 +11726,10 @@ function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
   // 2026-12-24 (CODEX3, owner 12-24 11:51 #6): SKTEXT1's long text, weaknesses and combos where a key exists; else today's text
-  const skTx = pre=>{ const k = pre + e.key; return (typeof BW_TEXT !== 'undefined' && BW_TEXT[k]) ? keywordizeHTML(escapeHtml(TX(k, {n: S.values[0] || 'N'}))) : ''; };
-  const long = skTx('ui.skl-'), weak = skTx('ui.skw-'), combo = skTx('ui.skc-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
+  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+    const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key); // SKTEXT1 fills every placeholder of its long line
+    return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
+  const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
   const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
   const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
   const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);

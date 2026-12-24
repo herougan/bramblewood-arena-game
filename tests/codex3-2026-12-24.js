@@ -55,7 +55,7 @@ const CONTRAST = `(()=>{ const lum = h=>{ const c = [1, 3, 5].map(i=>{ const v =
       ok(await pg.evaluate("!document.querySelector('.cx-side') && !document.documentElement.classList.contains('cx-side-open')"), `${t} leaving the Codex closes it`);
     }
     // SKTEXT1's keys are used when they exist
-    ok(await pg.evaluate(`(()=>{ const key = skillBookEntries().find(e=> e.ch === 'sk' && !e.hint).key; BW_TEXT['ui.skl-' + key] = 'LONG TEXT'; BW_TEXT['ui.skw-' + key] = 'WEAK TEXT'; BW_TEXT['ui.skc-' + key] = 'COMBO TEXT';
+    ok(await pg.evaluate(`(()=>{ const key = skillBookEntries().find(e=> e.ch === 'sk' && !e.hint).key; BW_TEXT['ui.sklong-' + key] = 'LONG TEXT'; BW_TEXT['ui.skweak-' + key] = 'WEAK TEXT'; BW_TEXT['ui.skcombo-' + key] = 'COMBO TEXT';
       const h = skillDetailsHTML(skillDetails(key)); return h.includes('<p class="sd-text">LONG TEXT') && h.includes('WEAK TEXT') && h.includes('COMBO TEXT') && h.includes(TX('ui.codex3-weak')); })()`), `${t} long text, weaknesses and combos from their keys`);
     await ctx.close();
   }
