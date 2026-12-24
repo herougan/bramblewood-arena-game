@@ -10,5 +10,10 @@
   "assets/js/ref-decks": 354215,
   "assets/js/grp-admin": 351303,
   "assets/js/grp-pack": 41202
+ },
+ "appMovedIn": {
+  "_about": "2026-12-24 (TESTDEBT5): bytes of engine-script code that later packages moved to the end of the app script (each the engine's shrink at its move); audit2's 'app is lowered' check takes them off",
+  "bramblewood-cinematic.js (FXMOVE1)": 50622,
+  "bramblewood-fx-v.js (TESTDEBT5)": 263538
  }
 }
