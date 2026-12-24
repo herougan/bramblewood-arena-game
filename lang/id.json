@@ -6725,5 +6725,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Bunuh sebelum sumbunya habis, jauhkan unit darinya, atau bertahan dengan Perisai dan Kokoh.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Rapuhkan atau Robek dulu: tetangga yang Rapuh menerima ganda.",
  "True Sight sees through its disguise.": "Penglihatan Sejati menembus penyamarannya.",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Mulai ronde 2, tiap ronde, Racun menyebar dari {n} unit musuh Teracuni acak: masing-masing menularkan 1 Racun ke unit di sampingnya. Pembawa tetap memegang Racunnya; unit kebal racun tak pernah tertular."
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Mulai ronde 2, tiap ronde, Racun menyebar dari {n} unit musuh Teracuni acak: masing-masing menularkan 1 Racun ke unit di sampingnya. Pembawa tetap memegang Racunnya; unit kebal racun tak pernah tertular.",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "Serangannya menaruh {n} token Eksploitasi pada target: tiap serangan berikutnya memakai satu untuk +1 kerusakan.",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "Saat tiba ia memungut senjata musuh terjatuh terdekat; serangannya mencuri senjata selama ia tak memegang satu.",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "Selama Siap, tiap giliran perawatan: {n} kerusakan dingin ke musuh di hadapannya; 1 dari 2 membeku.",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "Selama Siap, tiap giliran perawatan: {n} kerusakan asam ke musuh di hadapannya, menembus Zirah; ganda ke Bangunan.",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Lemparannya kembali ronde berikutnya dan mengenai target lagi. Bila pelemparnya mati, ia mengenai jalurmu sendiri.",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Saat tiba, ia menyalin dirinya hingga {n} kali dengan separuh stat (Tunggu 1), 1 Kayu per salinan.",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Tak bisa bertindak atau diserang sampai ritualnya selesai: kematian {p}, kartu ditarik {d}, kerusakan semak {c}."
 }

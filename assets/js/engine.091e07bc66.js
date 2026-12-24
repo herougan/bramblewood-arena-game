@@ -27680,7 +27680,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ecc794e4f3", "es": "assets/lang/es.js?v=278d2359ea", "fr": "assets/lang/fr.js?v=8ace9a1ad1", "id": "assets/lang/id.js?v=9931660c10", "it": "assets/lang/it.js?v=639c2d7f70", "ja": "assets/lang/ja.js?v=2d10b975f1", "ko": "assets/lang/ko.js?v=f7300d1d86", "pt": "assets/lang/pt.js?v=37db638010", "ta": "assets/lang/ta.js?v=48c4e5c358", "tl": "assets/lang/tl.js?v=8f0f0443e3", "zh-Hans": "assets/lang/zh-Hans.js?v=e1bcfcde2c", "zh-Hant": "assets/lang/zh-Hant.js?v=04ebaa1a92"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=10a80b9da3", "es": "assets/lang/es.js?v=1ac5434008", "fr": "assets/lang/fr.js?v=afd63be000", "id": "assets/lang/id.js?v=8d51f3719a", "it": "assets/lang/it.js?v=14c1913c69", "ja": "assets/lang/ja.js?v=4f989941f3", "ko": "assets/lang/ko.js?v=e229b8ae6d", "pt": "assets/lang/pt.js?v=6bfb9348bd", "ta": "assets/lang/ta.js?v=d314875684", "tl": "assets/lang/tl.js?v=6ad6b10e9b", "zh-Hans": "assets/lang/zh-Hans.js?v=6e73c2eaf8", "zh-Hant": "assets/lang/zh-Hant.js?v=bfa18185af"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29009,9 +29009,9 @@ const TEXT =  {
   "ui.sk-wave-right": "Hits push the target {n} column{s} right; crashing into a unit deals {n} to both.",
   "ui.skx-wave": "Either way: it leans toward the middle. It stops beside the unit it crashes into.",
   "ui.sk-nullify": "Its hits trigger no reactions. Units it kills skip their death effects and go to the {zone}.",
-  "ui.sk-ice-bolt": "While Ready, every upkeep: {n} cold damage to the enemy facing it (or the nearest), with a 1 in 2 chance to Freeze it.",
-  "ui.sk-ice-arrow": "While Ready, every upkeep: {n} cold damage to the enemy facing it (or the nearest), with a 1 in 2 chance to Freeze it.",
-  "ui.sk-acid-bolt": "While Ready, every upkeep: {n} acid damage to the enemy facing it (or the nearest), past Armor; double to Structures.",
+  "ui.sk-ice-bolt": "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.",
+  "ui.sk-ice-arrow": "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.",
+  "ui.sk-acid-bolt": "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.",
   "ui.sk-pounce": "When played: {n} damage to the foe facing it, else one beside it, else the bramble.",
   "ui.sk-bloodlust": "After killing the foe facing it, it leaps to the nearest enemy. Half damage to Structures and brambles.",
   "ui.sk-chilli": "When first Ready: +{n} Attack and fire attacks, but it takes 1 damage every upkeep.",
@@ -29037,7 +29037,7 @@ const TEXT =  {
   "ui.de-egg-note": "Only a hatch on the battlefield: your egg card stays in your collection.",
   "ui.de-devour": "Once, using your play: drag a hand card onto it to eat it for +{a}/+{h}.",
   "ui.de-devour-grant": "Once, using your play: drag a hand card onto it to eat it for +{a}/+{h} and {grant}.",
-  "ui.de-ritual": "Sealed until its ritual is done (deaths: {p}, cards drawn: {d}, bramble damage: {c}); until then it can't act or be attacked.",
+  "ui.de-ritual": "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.",
   "ui.ui7-poison-tip": "Poison tokens: {n}. It takes damage equal to its stacks each round, then loses 1 stack.",
   "ui.ui7-poison-skill-tip": "Poisonous {n}: its hits give the target Poison.",
   "ui.ui7-regen-tip": "Regenerate {n}: heals {n} Health at the start of every round.",
@@ -29203,7 +29203,7 @@ const TEXT =  {
   "ui.sk2-quarry": "Each turn while Ready, pay {l} Lumber to gain {n} Stone. Can't pay: nothing happens.",
   "ui.sk2-smelter-1": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, if you have them.",
   "ui.sk2-smelter": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, up to {n} times.",
-  "ui.sk2-disarm": "When it arrives, it grabs the nearest dropped enemy weapon. Its hits steal the target's weapon, unless it already holds one.",
+  "ui.sk2-disarm": "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.",
   "ui.sk2-sabotage": "Its hits destroy {n} of the opponent's resources, lowest rank first.",
   "ui.sk2-arson": "Its hits burn {n} of the opponent's Lumber.",
   "ui.sk2-fortification": "On Emerge, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.",
@@ -29597,7 +29597,7 @@ const TEXT =  {
   "ui.sk-sentry-codex": "On Enemy Enters (Facing): Damage N. Played, spawned, stepping up or moved in. Off while Waiting, Stunned, Frozen or Asleep.",
   "ui.sk-expose": "Its hits strip the target's hiding for {n} round{s}: Invisible, Evasive, Smoke and Shadow stop working.",
   "ui.sk-expose-codex": "On Hit: Expose N. A Stealth unit is blocked as anyone is. Flying and Swift still dodge.",
-  "ui.sk-exploit": "Its hits put {n} Exploit token{s} on the target: each later hit on it deals 1 more and uses one up.",
+  "ui.sk-exploit": "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.",
   "ui.sk-exploit-codex": "On Hit: Exploit N. Each hit uses one token, shots too; Poison and Bleed ticks don't. Armor still counts.",
   "ui.sk-siege": "Deals {n} more damage to Structures and to the enemy bramble.",
   "ui.sk-siege-codex": "Demolisher (Structures) and the old Siege (the bramble) are one skill now. An old Demolisher card reads as Siege.",
@@ -31143,7 +31143,7 @@ const TEXT =  {
   "ui.eng28-mulligan": "In your opening hand, it shuffles back into your deck and you draw a card.",
   "ui.eng28-mulligan-log": "{name} shuffles back into the deck; a new card is drawn.",
   "ui.eng28-offspring-name": "Offspring",
-  "ui.eng28-offspring": "On arrival, it copies itself up to {n} time{s} at half Attack and Health (Wait 1), paying 1 Lumber per copy. No Lumber, no copies.",
+  "ui.eng28-offspring": "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.",
   "ui.eng28-devour-name": "Devour",
   "ui.eng28-swarm-species": "+{n} Attack for every ally of its own species.",
   "ui.eng28-later": "Learnt at a higher level",
@@ -32995,7 +32995,7 @@ const TEXT =  {
   "ui.sklong-greaterPoison": "Each hit that gets through turns all the target's Poison into Deadly Poison and adds {n} Deadly Poison. Deadly Poison deals 1 per stack each round and never wears off. Cure removes Poison first, then Deadly Poison. Structures and poison-proof units take none.",
   "ui.sklong-hemorrhage": "Each swing it lands on a Bleeding unit first doubles the Bleed it already has, then adds {n} Bleed. A target with no Bleed only gets the {n}. Ghosts don't bleed.",
   "ui.sklong-detonate": "Each hit or shot it lands makes the target's Poison tick {n} time{s} right away, before the hit: each tick deals what a round's Poison tick would and takes one stack off.",
-  "ui.sklong-proliferate": "From round 2, each round, {n} random Poisoned enemy unit{s} each pass 1 Poison to a unit beside them. A carrier keeps its own Poison; poison-proof units never catch it.",
+  "ui.sklong-proliferate": "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.",
   "ui.sklong-gash": "When you play it, the enemy facing it gets {n} Bleed. Bleed hurts a unit each time it attacks or uses a skill, and one wears off at each round's end.",
   "ui.sklong-frenzy": "While it has any status on it (Poison, Bleed, Stun, Frozen, Blind and the like), it attacks twice, and each of its hits adds 1 Bleed to the target.",
   "ui.sklong-rupture": "Its swings deal extra damage equal to the Bleed on itself.",
@@ -33029,7 +33029,7 @@ const TEXT =  {
   "ui.skcombo-wet": "Electricity, Chain Lightning and other lightning: each hit on a Wet unit deals 1 more and runs on.",
   "ui.skweak-wet": "A fire hit or dry weather dries it; a dry unit or a Flyer breaks the chain.",
   "ui.skshort-arrowCount": "Its Arrow fires {n} time{s} a round, each arrow aimed on its own.",
-  "ui.skshort-boomerang": "Its throw comes back next round and hits the same target again. If the thrower is gone, it hits your unit or bramble in that lane.",
+  "ui.skshort-boomerang": "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.",
   "ui.sklong-arrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} damage. Armor stops arrows. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-fireArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} fire damage. A fire hit sets a dry unit Burning, dries a Wet one and thaws a Frozen one. Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",
   "ui.sklong-iceArrow": "Every upkeep while it is Ready, it shoots the enemy facing it (or the nearest) for {n} cold damage, with a 1 in 2 chance to Freeze it until the round ends (not a unit already Frozen). Arrows fly at Speed 0, after the swings; all arrow skills count as one skill.",

@@ -6725,5 +6725,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "在引信烧完前击杀它，让单位远离它，或用护盾和坚固硬扛。",
  "Embrittle or Rend first: Fragile neighbours take double.": "先用致脆或撕裂：脆弱的邻近单位受到双倍伤害。",
  "True Sight sees through its disguise.": "真视能看穿它的伪装。",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "从第2回合起，每回合中毒会从随机{n}名中毒的敌人身上扩散：每名各将1层中毒传给相邻单位。传播者保留自己的中毒；免疫中毒的单位不会被传染。"
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "从第2回合起，每回合中毒会从随机{n}名中毒的敌人身上扩散：每名各将1层中毒传给相邻单位。传播者保留自己的中毒；免疫中毒的单位不会被传染。",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "它的攻击在目标身上放置{n}个破绽标记：之后每次命中消耗1个，伤害+1。",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "登场时捡起最近的敌方掉落武器；未持有武器时，它的攻击会偷走武器。",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "可进行期间，每个维持阶段：对正对的敌人造成{n}点冰冷伤害；1/2几率冰冻。",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "可进行期间，每个维持阶段：对正对的敌人造成{n}点酸蚀伤害，无视护甲；对建筑翻倍。",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "投掷会在下回合飞回，再次击中目标。若投掷者已死，会击中你自己那一路。",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "登场时最多复制自身{n}次，属性减半（等待1），每个花1木材。",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "仪式完成前无法行动也无法被攻击：死亡{p}、抽牌{d}、荆棘伤害{c}。"
 }

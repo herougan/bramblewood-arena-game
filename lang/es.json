@@ -6724,5 +6724,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Mátala antes de que se acabe la mecha, aleja tus unidades o protégete con Escudo y Robusto.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Primero Fragilizar o Desgarrar: los vecinos Frágiles reciben el doble.",
  "True Sight sees through its disguise.": "Visión Verdadera ve a través de su disfraz.",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Desde la ronda 2, cada ronda, el Veneno se extiende desde {n} enemigo(s) Envenenado(s) al azar: cada uno pasa 1 de Veneno a una unidad a su lado. El portador conserva su Veneno; los inmunes nunca lo contraen."
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Desde la ronda 2, cada ronda, el Veneno se extiende desde {n} enemigo(s) Envenenado(s) al azar: cada uno pasa 1 de Veneno a una unidad a su lado. El portador conserva su Veneno; los inmunes nunca lo contraen.",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "Sus golpes ponen {n} ficha{s} de Explotar en el objetivo: cada golpe posterior gasta una por +1 de daño.",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "Al llegar recoge el arma enemiga caída más cercana; sus golpes roban armas mientras no tenga ninguna.",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "Mientras está Lista, en cada mantenimiento: {n} de daño de frío al enemigo de enfrente; 1 de cada 2 lo Congela.",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "Mientras está Lista, en cada mantenimiento: {n} de daño de ácido al enemigo de enfrente, atravesando la Armadura; doble a estructuras.",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Su lanzamiento vuelve a la ronda siguiente y golpea otra vez al objetivo. Si la lanzadora murió, golpea tu propio carril.",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Al llegar, se copia hasta {n} vez/veces con la mitad de stats (Espera 1), 1 de Madera por copia.",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "No puede actuar ni ser atacada hasta completar su ritual: muertes {p}, cartas robadas {d}, daño a la zarza {c}."
 }

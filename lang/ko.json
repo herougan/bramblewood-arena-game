@@ -6726,5 +6726,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "도화선이 다 타기 전에 처치하거나, 유닛을 떨어뜨리거나, 보호막과 튼튼으로 버텨요.",
  "Embrittle or Rend first: Fragile neighbours take double.": "먼저 취약화나 찢기: 깨지기 쉬운 이웃은 2배로 받아요.",
  "True Sight sees through its disguise.": "진실의 눈은 변장을 꿰뚫어 봐요.",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2라운드부터 매 라운드 중독된 무작위 적 {n}명에게서 독이 퍼져요: 각각 옆의 유닛에게 독 1을 옮겨요. 옮긴 쪽의 독은 그대로이고, 독 면역 유닛에게는 옮지 않아요."
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2라운드부터 매 라운드 중독된 무작위 적 {n}명에게서 독이 퍼져요: 각각 옆의 유닛에게 독 1을 옮겨요. 옮긴 쪽의 독은 그대로이고, 독 면역 유닛에게는 옮지 않아요.",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "공격이 대상에 약점 토큰 {n}개를 놓아요: 이후 공격마다 하나를 써서 피해 +1.",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "도착하면 가장 가까이 떨어진 적 무기를 주워요. 무기가 없는 동안 공격으로 무기를 훔쳐요.",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "가능한 동안 매 유지 단계: 맞은편 적에게 냉기 피해 {n}, 1/2로 빙결.",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "가능한 동안 매 유지 단계: 맞은편 적에게 방어구를 무시하는 산성 피해 {n}. 건축물에는 2배.",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "던진 것이 다음 라운드에 돌아와 대상을 다시 쳐요. 던진 유닛이 죽었으면 내 줄을 쳐요.",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "도착하면 능력치 절반(대기 1)의 복제를 최대 {n}번, 복제마다 목재 1.",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "의식이 끝날 때까지 행동할 수도 공격받을 수도 없어요: 죽음 {p}, 뽑은 카드 {d}, 가시덤불 피해 {c}."
 }

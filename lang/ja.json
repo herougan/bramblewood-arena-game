@@ -6725,5 +6725,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "導火線が尽きる前に倒すか、ユニットを離すか、シールドと頑丈で耐える。",
  "Embrittle or Rend first: Fragile neighbours take double.": "先にもろくするか引き裂く：もろい隣接ユニットは2倍のダメージ。",
  "True Sight sees through its disguise.": "真実の目は変装を見破る。",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2ラウンド目から毎ラウンド、毒を受けたランダムな敵{n}体から毒が広がる：それぞれ隣のユニットに毒を1移す。移した側の毒は減らず、毒無効のユニットには移らない。"
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "2ラウンド目から毎ラウンド、毒を受けたランダムな敵{n}体から毒が広がる：それぞれ隣のユニットに毒を1移す。移した側の毒は減らず、毒無効のユニットには移らない。",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "その攻撃は対象に弱点トークンを{n}個置く：以後の攻撃は1つ使ってダメージ+1。",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "登場時、最寄りの落ちた敵の武器を拾う。武器を持っていない間、攻撃で武器を奪う。",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "準備OKの間、毎アップキープ：正面の敵に冷気ダメージ{n}。2分の1で凍結。",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "準備OKの間、毎アップキープ：正面の敵に装甲を無視する酸ダメージ{n}。建造物には2倍。",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "投げたものは次のラウンドに戻り、もう一度対象に当たる。投げ手が死んでいれば自分の列に当たる。",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "登場時、能力値半分（待機1）の分身を最大{n}体。1体につき木材1。",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "儀式が終わるまで行動も被攻撃もしない：死亡{p}・引いたカード{d}・イバラへのダメージ{c}。"
 }

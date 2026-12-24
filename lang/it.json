@@ -6725,5 +6725,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Uccidila prima che finisca la miccia, tieni lontane le unità o proteggiti con Scudo e Robusto.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Prima Fragilizzare o Squarciare: i vicini Fragili subiscono il doppio.",
  "True Sight sees through its disguise.": "Vista Vera vede oltre il suo travestimento.",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Dal round 2, a ogni round, il Veleno si diffonde da {n} nemici Avvelenati a caso: ognuno passa 1 Veleno a un’unità accanto. Il portatore tiene il suo Veleno; gli immuni non lo prendono mai."
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Dal round 2, a ogni round, il Veleno si diffonde da {n} nemici Avvelenati a caso: ognuno passa 1 Veleno a un’unità accanto. Il portatore tiene il suo Veleno; gli immuni non lo prendono mai.",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "I suoi colpi mettono {n} segnalini Sfrutta sul bersaglio: ogni colpo successivo ne usa uno per +1 danno.",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "All’arrivo prende l’arma nemica caduta più vicina; i suoi colpi rubano armi finché non ne ha una.",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "Finché è Pronta, a ogni mantenimento: {n} danni da freddo al nemico di fronte; 1 volta su 2 lo Congela.",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "Finché è Pronta, a ogni mantenimento: {n} danni da acido al nemico di fronte, oltre l’Armatura; doppi alle strutture.",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Il suo lancio torna il round dopo e colpisce di nuovo il bersaglio. Se la lanciatrice è morta, colpisce la tua corsia.",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "All’arrivo si copia fino a {n} volte a metà stat (Attesa 1), 1 Legname a copia.",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Non può agire né essere attaccata finché il rituale non è compiuto: morti {p}, carte pescate {d}, danni al rovo {c}."
 }

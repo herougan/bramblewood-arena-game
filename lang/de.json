@@ -6724,5 +6724,12 @@
  "Kill it before the fuse runs out, keep units away from it, or brace with Shield and Sturdy.": "Töte sie, bevor die Lunte abbrennt, halte Einheiten fern oder schütze mit Schild und Robust.",
  "Embrittle or Rend first: Fragile neighbours take double.": "Zuerst Spröde machen oder Zerreißen: Zerbrechliche Nachbarn nehmen doppelt.",
  "True Sight sees through its disguise.": "Wahre Sicht durchschaut ihre Verkleidung.",
- "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Ab Runde 2 breitet sich jede Runde Gift von {n} zufälligen vergifteten Gegner(n) aus: Jeder gibt 1 Gift an eine Einheit daneben weiter. Der Träger behält sein Gift; giftfeste Einheiten fangen es nie."
+ "From round 2, each round, Poison spreads from {n} random Poisoned enemy unit{s}: each passes 1 Poison to a unit beside it. A carrier keeps its own Poison; poison-proof units never catch it.": "Ab Runde 2 breitet sich jede Runde Gift von {n} zufälligen vergifteten Gegner(n) aus: Jeder gibt 1 Gift an eine Einheit daneben weiter. Der Träger behält sein Gift; giftfeste Einheiten fangen es nie.",
+ "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.": "Ihre Treffer legen {n} Schwachstellen-Marke(n) auf das Ziel: Jeder spätere Treffer verbraucht eine für +1 Schaden.",
+ "On arrival it grabs the nearest dropped enemy weapon; its hits steal weapons while it holds none.": "Beim Erscheinen schnappt sie die nächste fallengelassene Feindwaffe; ihre Treffer stehlen Waffen, solange sie keine hält.",
+ "While Ready, every upkeep: {n} cold damage to the enemy facing it; 1 in 2 it Freezes.": "Solange bereit, jede Unterhaltsphase: {n} Kälteschaden am Gegner gegenüber; zu 1 von 2 friert er ein.",
+ "While Ready, every upkeep: {n} acid damage to the enemy facing it, past Armor; double to Structures.": "Solange bereit, jede Unterhaltsphase: {n} Säureschaden am Gegner gegenüber, durch Rüstung; doppelt gegen Bauwerke.",
+ "Its throw returns next round and hits the target again. If the thrower died, it hits your own lane.": "Ihr Wurf kehrt nächste Runde zurück und trifft das Ziel erneut. Ist die Werferin tot, trifft er deine eigene Bahn.",
+ "On arrival, it copies itself up to {n} time{s} at half stats (Wait 1), 1 Lumber per copy.": "Beim Erscheinen kopiert sie sich bis zu {n}-mal mit halben Werten (Warten 1), 1 Holz pro Kopie.",
+ "Can't act or be attacked until its ritual is done: deaths {p}, cards drawn {d}, bramble damage {c}.": "Kann weder handeln noch angegriffen werden, bis ihr Ritual erfüllt ist: Tode {p}, gezogene Karten {d}, Dornbuschschaden {c}."
 }
