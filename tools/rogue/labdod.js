@@ -4,6 +4,7 @@
 //   node tools/rogue/labdod.js ai --days 700-704 [--n 24] [--ranked] [--variants FILE --only id] --out ai.jsonl
 //     The AI measure: each day's league twice on the same seeds, the policy (tools/rogue/policy.js) on the even runs, then on the odd ones, the model's
 //     bot (R.botAnswer: random options and cards, the best-ranked card, the cheapest buys) on the others; casual pools unless --ranked.
+//     --a / --b: the two answerers (default policy / random; 'policy:{"D":11}' is the policy with other weights).
 //   node tools/rogue/labdod.js probe --acts lab,forge,altar,camp,temple,shop --days 710-711 [--n 12] [--every 2] [--panel 10] [--horizon 0] --out probe.jsonl
 //     The balance measure: a policy league; at every --every-th round's activity of each run, that state is copied and each named activity is
 //     opened there (the Shop only where the day put one); each option it offers is taken (on the card the policy would pick), and Walk on (the
@@ -38,20 +39,23 @@ function counted(fn){ const seen = new Map(); const ans = (cx, run, i)=>{ const 
   ans.seen = seen; return ans; }
 
 // ---- the AI measure
-function aiDay(d, n, ranked, v){
-  const rows = [];
+// An answerer: 'random' (the model's bot), 'policy', or 'policy:{W patch}' (the policy with other weights, for A / B checks of the policy itself).
+function arm(spec){ if(!spec || spec === 'random') return (c, run)=> R.botAnswer(c, run); const w = spec.startsWith('policy:') ? JSON.parse(spec.slice(7)) : {};
+  return (c, run)=>{ const keep = Object.assign({}, P.W); Object.assign(P.W, w); try{ return P.answer(c, run); } finally { Object.assign(P.W, keep); } }; }
+function aiDay(d, n, ranked, v, arms){
+  const rows = [], [fa, fb] = (arms || ['policy', 'random']).map(arm);
   [0, 1].forEach(swap=>{ const cx = {defs: S.ctx.defs, road: S.ctx.road}, pol = i=> (i + swap) % 2 === 0, meets = [];
-    const ans = counted((c, run, i)=> pol(i) ? P.answer(c, run) : R.botAnswer(c, run)), idx = new Map();
+    const ans = counted((c, run, i)=> pol(i) ? fa(c, run) : fb(c, run)), idx = new Map();
     const fight = (run, x)=>{ const o = F.fight(cx, run, {aiA: 2, aiB: 2}); if(!(x && x.boss)){ const j = x && !x.bot ? +String(x.owner).slice(1) : null;
         meets.push({me: pol(idx.get(run)), foe: j == null ? 'bot' : pol(j), res: resOf(o), r: run.round}); } return o; };
     const L = S.league(cx, d, n, fight, {answer: (c, run, i)=>{ idx.set(run, i); return ans(c, run, i); }, ranked}); // (each run answers its leader before its first fight)
-    L.runs.forEach((run, i)=> rows.push({v: v.id, kind: 'ai', day: d, swap, i, pol: pol(i), ranked, wins: run.wins, losses: run.losses, rounds: run.round, over: run.over, leader: run.leader,
+    L.runs.forEach((run, i)=> rows.push({v: v.id, kind: 'ai', day: d, swap, i, pol: pol(i), arm: (arms || ['policy', 'random'])[pol(i) ? 0 : 1], ranked, wins: run.wins, losses: run.losses, rounds: run.round, over: run.over, leader: run.leader,
       army: R.armySize(run), arts: run.relics.length, shells: run.shells, boss: run.boss, picks: ans.seen.get(run) || {}}));
     rows.push({v: v.id, kind: 'meets', day: d, swap, meets}); });
   return rows; }
 function cmdAi(a){
-  const n = +arg(a, '--n', 24), ranked = a.includes('--ranked'), out = arg(a, '--out', null), all = [];
-  variants(a).forEach(v=> days(a).forEach(d=>{ const t = Date.now(), rows = A.withVariant(v, ()=> aiDay(d, n, ranked, v)); all.push(...rows);
+  const n = +arg(a, '--n', 24), ranked = a.includes('--ranked'), out = arg(a, '--out', null), all = [], arms = [arg(a, '--a', 'policy'), arg(a, '--b', 'random')];
+  variants(a).forEach(v=> days(a).forEach(d=>{ const t = Date.now(), rows = A.withVariant(v, ()=> aiDay(d, n, ranked, Object.assign({}, v, {id: v.id + (arms.join() === 'policy,random' ? '' : ' ' + arms.join(' vs '))}), arms)); all.push(...rows);
     if(out) fs.appendFileSync(out, rows.map(r=> JSON.stringify(r)).join('\n') + '\n'); console.error('ai ' + v.id + ' day ' + d + ': ' + ((Date.now() - t) / 1000).toFixed(0) + ' s'); }));
   if(!out) console.log(summary(all)); }
 
@@ -122,16 +126,16 @@ function summary(rows){
   [...new Set(ai.map(r=> r.v + (r.ranked ? ' ranked' : ' casual')))].sort().forEach(k=>{ const rs = ai.filter(r=> r.v + (r.ranked ? ' ranked' : ' casual') === k);
     out.push('AI ' + k + ': runs ' + rs.length);
     [true, false].forEach(pol=>{ const g = rs.filter(r=> r.pol === pol), w = g.map(r=> r.wins), pk = {}; g.forEach(r=> Object.keys(r.picks).forEach(t=> pk[t] = (pk[t] || 0) + r.picks[t]));
-      out.push('  ' + (pol ? 'policy' : 'random') + ' n ' + g.length + ' mean wins ' + mean(w).toFixed(2) + ' (se ' + se(w).toFixed(2) + ') reach 10 ' + pct(g.filter(r=> r.wins >= R.EX.WIN).length, g.length)
+      out.push('  ' + ((g[0] && g[0].arm) || (pol ? 'policy' : 'random')) + ' n ' + g.length + ' mean wins ' + mean(w).toFixed(2) + ' (se ' + se(w).toFixed(2) + ') reach 10 ' + pct(g.filter(r=> r.wins >= R.EX.WIN).length, g.length)
         + ' under 3 ' + pct(g.filter(r=> r.wins < 3).length, g.length) + ' | army ' + mean(g.map(r=> r.army)).toFixed(1) + ' arts ' + mean(g.map(r=> r.arts)).toFixed(1) + ' shells left ' + mean(g.map(r=> r.shells)).toFixed(0)
         + ' boss won ' + pct(g.filter(r=> r.boss && r.boss.won).length, g.filter(r=> r.boss).length));
       out.push('     per run: ' + Object.keys(pk).sort().map(t=> t + ' ' + (pk[t] / g.length).toFixed(2)).join(', ')); });
     const pair = new Map(); rs.forEach(r=>{ const key = r.day + '|' + r.i; const x = pair.get(key) || pair.set(key, {}).get(key); x[r.pol ? 'p' : 'q'] = r.wins; });
     const diffs = [...pair.values()].filter(x=> x.p != null && x.q != null).map(x=> x.p - x.q);
-    out.push('  same seed, policy less random: ' + mean(diffs).toFixed(2) + ' wins (se ' + se(diffs).toFixed(2) + ', ' + diffs.length + ' seeds; policy ahead ' + pct(diffs.filter(x=> x > 0).length, diffs.length) + ', behind ' + pct(diffs.filter(x=> x < 0).length, diffs.length) + ')'); });
+    out.push('  same seed, A less B: ' + mean(diffs).toFixed(2) + ' wins (se ' + se(diffs).toFixed(2) + ', ' + diffs.length + ' seeds; policy ahead ' + pct(diffs.filter(x=> x > 0).length, diffs.length) + ', behind ' + pct(diffs.filter(x=> x < 0).length, diffs.length) + ')'); });
   if(meets.length){ const h = meets.filter(m=> m.me === true && m.foe === false), b = meets.filter(m=> m.foe === 'bot');
-    out.push('  head to head, policy vs random: ' + h.length + ' matches, policy won ' + pct(h.filter(m=> m.res === 'w').length, h.length) + ', lost ' + pct(h.filter(m=> m.res === 'l').length, h.length)
-      + ' | vs bots: policy won ' + pct(b.filter(m=> m.me === true && m.res === 'w').length, b.filter(m=> m.me === true).length) + ', random ' + pct(b.filter(m=> m.me === false && m.res === 'w').length, b.filter(m=> m.me === false).length)); }
+    out.push('  head to head, A vs B: ' + h.length + ' matches, A won ' + pct(h.filter(m=> m.res === 'w').length, h.length) + ', lost ' + pct(h.filter(m=> m.res === 'l').length, h.length)
+      + ' | vs bots: A won ' + pct(b.filter(m=> m.me === true && m.res === 'w').length, b.filter(m=> m.me === true).length) + ', B ' + pct(b.filter(m=> m.me === false && m.res === 'w').length, b.filter(m=> m.me === false).length)); }
   const pr = rows.filter(r=> r.kind === 'probe');
   [...new Set(pr.map(r=> r.v + ' ' + r.act))].sort().forEach(k=>{ const rs = pr.filter(r=> r.v + ' ' + r.act === k), act = rs[0].act, baseId = act === 'camp' ? 'rest' : 'leave', ids = {};
     rs.forEach(r=>{ const b = r.cand.find(c=> c.id === baseId); if(!b) return;

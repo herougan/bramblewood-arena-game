@@ -27,7 +27,10 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
   // Merge: a copy onto its twin, +1/+1, at most MERGE_MAX times a card.
-  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10},
+  RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
+    // LABDOD1-SIM (2026-12-25, SPREAD1-EX): BAG deals the activity after each round from a shuffled bag of the six and the day's featured one (ACTS' weights
+    // and FEATURE then unused), never the same twice in a row; GROW: a round r's cards come from Maps 1 to GROW + r (up to 20), not a block an act.
+    BAG:false, GROW:0},
   // HEARTS, a loss costs one, a draw nothing; WIN match wins win the run; a heart back on match win HEAL_AT, never above HEARTS (HEAL_EVERY n: every nth win instead).
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   // The CPU boss after round AFTER: the day's road boss from MAPS with GOALS goals (an artefact pick each, won or lost). COUNTS false: goals only, no heart lost,
@@ -168,7 +171,8 @@ function foeFor(ctx, run, kind, row, lane){
 // Card offers come from the act's map lists: never tokens, test, Easter-egg, hero, raid or Leader cards, nor one over its copy or rank cap.
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act, run){
-  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
+  const grow = EX.RD.GROW && run && run.v === ROUND_V && Number.isFinite(run.round) ? [1, Math.min(EX.ACT_MAPS[EX.ACT_MAPS.length - 1][1], EX.RD.GROW + run.round)] : null; // LABDOD1-SIM: RD.GROW
+  const [lo, hi] = grow || EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
   for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
   return [...out].sort();
 }
@@ -504,11 +508,20 @@ function bossFor(ctx, day){ const out = [];
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
 // The activity after round r: a function of (day, r) alone, by weight, the Temple at most once in a block of ACT rounds.
 function activityFor(day, r){
+  if(EX.RD.BAG) return bagFor(day, r);
   const W = Object.assign({}, EX.RD.ACTS); W[dayOf(day).feature] *= EX.RD.FEATURE; let temple = false, out = null;
   for(let k = (Math.ceil(r / EX.RD.ACT) - 1) * EX.RD.ACT + 1; k <= r; k++){ const w = Object.assign({}, W); if(temple) delete w.temple;
     out = pickW(w, rngFor('expedition-day', day, 'act', k)); temple = temple || out === 'temple'; }
   return out;
 }
+// LABDOD1-SIM (2026-12-25, SPREAD1-EX): the bag. Each round takes the first activity left in the bag that is not the last one dealt; an empty bag (or one
+// holding only that) takes a fresh shuffle of the six and the featured one. A function of (day, r) alone, as the weights were.
+function bagFor(day, r){
+  const kinds = Object.keys(EX.RD.ACTS).concat([dayOf(day).feature]); let left = [], prev = null, refills = 0;
+  for(let k = 1; k <= r; k++){ let i = left.findIndex(x=> x !== prev);
+    if(i < 0){ left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'bag', refills++))); i = left.findIndex(x=> x !== prev); }
+    prev = left.splice(i, 1)[0]; }
+  return prev; }
 // A starter's base: its Commons, one copy each, then second copies in its list's order, up to BASE.
 function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Object.keys(deck).filter(id=> ctx.defs[id] && (ctx.defs[id].rarity || 'common') === 'common'), out = {};
   for(let c = 1, n = 0; n < EX.START.BASE && ids.some(id=> deck[id] >= c); c++) ids.forEach(id=>{ if(n < EX.START.BASE && deck[id] >= c){ out[id] = c; n++; } });

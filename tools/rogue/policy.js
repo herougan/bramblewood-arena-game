@@ -13,10 +13,13 @@ const R = require(path.join(ROOT, 'bramblewood-rogue.js')), Gh = require(path.jo
 globalThis.BramblewoodRogue = R; globalThis.BramblewoodGhosts = Gh; // the page's globals, read by expeditionArmyDeck inside lib_bramble
 const B = require(path.join(ROOT, 'tools/lib_bramble.js')), G = B.G;
 
-// The weights (deck points: D cards drawn a fight x a card's power; a power point is about one Attack). HW a point of bramble Health in every fight
+// The weights (deck points: a fight deals about D cards, so up to D copies count in full, more share D; a power point is about one Attack). Picked by
+// head-to-head leagues (tools/rogue/labdod.js ai --a / --b, days 720-732, 72 seeds each): D 11 beat D 14 (55% of 149 matches, +1.0 wins a seed: a thin
+// army of the best cards, the picks passed for Shells), 'linear' beat 'product' (55% of 229), HW 0.35 beat 1.0 (57% of 218). HW a point of bramble Health in every fight
 // to come, SW a Shell (up to SHELLS, a third after), REM the fights a one-fight gift is shared over, FLOOR a step of the army floor, MERGE the least a Merge
-// must add, AHEAD the rounds ahead the 14-floor is read at (Health under the floor starts to count once the round lifts it).
-const W = {D: 11, HW: 1.0, SW: 0.03, SHELLS: 120, REM: 4, FLOOR: 0.3, MERGE: 0.2, AHEAD: 2};
+// must add, AHEAD the rounds ahead the 14-floor is read at (Health under the floor starts to count once the round lifts it). FORM 'product': a unit's
+// body is 2 x sqrt((Attack + 0.5) x (Health + 2.5 x Armour)), so a wall with no Attack or a glass cannon count less than both ('linear': Attack + 0.45 Health).
+const W = {D: 11, HW: 0.35, SW: 0.03, SHELLS: 120, REM: 4, FLOOR: 0.3, MERGE: 0.2, AHEAD: 2, FORM: 'linear'};
 // A skill's worth on a card: a number per point, true once; twinStrike is worth part of the card's Attack; any other effect 1.5 (as Gh.cardPower).
 const KW = {armor: 1.3, thorns: 0.5, poison: 1.0, bleed: 0.8, regen: 0.8, shield: 0.5, flying: 1.5, evasive: 1.5, reach: 0.6, guardian: 0.8, endurance: 1.0};
 function effVal(e, atk){ let v = 0;
@@ -38,9 +41,11 @@ function power(run, id){
   const b = base10(id); if(!b) return 0;
   const p = (run.patches || {})[id] || {}, m = R.cardMods(G.referenceBaseDefs(), run, id), eff = R.mergeEffects(Object.assign({}, b.eff, p.add || {}), m);
   const atk = b.unit ? Math.max(0, b.atk + (p.atk || 0) + m.atk) : 0, hp = b.unit ? Math.max(1, b.hp + (p.hp || 0) + m.hp) : 0;
+  if(W.FORM === 'product' && b.unit){ const arm = Number(eff.armor) || 0, rest = effVal(Object.assign({}, eff, {armor: 0}), atk);
+    return (2 * Math.sqrt((atk + 0.5) * (hp + 2.5 * arm)) + rest) / (1 + 0.3 * b.wait) - 0.6 * b.cost; }
   return (atk + 0.45 * hp + effVal(eff, atk)) / (1 + 0.3 * b.wait) - 0.6 * b.cost; }
-// The army: D draws a fight from its copies, so the mean copy's power times D.
-function deckVal(run){ let n = 0, s = 0; Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0; n += c; s += c * power(run, id); }); return n ? W.D * s / n : 0; }
+// The army: a fight deals about D cards, so every copy counts up to D copies, and beyond that the copies share D (the mean copy's power times D).
+function deckVal(run){ let n = 0, s = 0; Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0; n += c; s += c * power(run, id); }); return n ? s * Math.min(1, W.D / n) : 0; }
 // Field kinds: the army's share that each helps (fieldRules lays each kind once).
 function share(run, k){ let n = 0, t = 0; Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, e = Object.assign({}, (base10(id) || {}).eff, R.cardMods(G.referenceBaseDefs(), run, id).add); t += c; if(e[k]) n += c; }); return t ? n / t : 0; }
 const FKV = {mend: ()=> 2.5, hardy: ()=> W.D * 0.45, armour: ()=> W.D * KW.armor, tithe: ()=> 2, guards: run=> W.D * KW.armor * share(run, 'guardian'), raptors: run=> W.D * share(run, 'flying'),

@@ -7,7 +7,7 @@
 // sim AI's edge). --edge: each fight is also played with the levels 3:2 and 2:3 on the same decks (the edge RANK1-6 assumes is 65%). --flip q: a lost or
 // drawn match is won with odds q (an assumed pilot edge, e.g. RANK1-6's 65%; the fight's facts stay as fought). --bench: each boss fight is also fought
 // against every road boss of Maps 5-14 (Level 10 and road decks), for EX.BOSS.MAPS. --even (EXPLEAD1): run i takes leader i mod 6 (sorted ids), so each
-// leader gets n / 6 runs a day (bots still take the day's leaders).
+// leader gets n / 6 runs a day (bots still take the day's leaders). --policy (LABDOD1-SIM): the runs answer with tools/rogue/policy.js, not the model's bot.
 // Shard by days (one process a block; 2 cores shared: nice -n 10, keep a block under ~10 minutes).
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -27,7 +27,7 @@ function withVariant(v, fn){ try{ deep(R.EX, v.ex); deep(R.GOALS, v.goals); deep
   finally { reset(R.EX, EX0); reset(R.GOALS, GOALS0); reset(R.MISSIONS, MISSIONS0); reset(R.LEADER_BASE, BASES0); reset(R.LEADER_HP, HP0); reset(R.LEADERS, LEADERS0); } }
 
 // One day's league: n runs; returns a row a run (and the edge rows).
-function day(d, n, ai, edge, v, bench, flip, even){
+function day(d, n, ai, edge, v, bench, flip, even, policy){
   const cx = {defs: S.ctx.defs, road: S.ctx.road}, fights = new Map(), edges = [], benches = []; // a fresh ctx: the model's bot memo is per ctx (a variant changes the bots)
   const fight = (run, x)=>{ const boss = !!(x && x.boss), o = F.fight(cx, run, {aiA: ai[0], aiB: ai[1], boss: v.boss});
     if(flip && !boss && o.res !== true && Gh.mulberry32(Gh.hashStr(run.seed + '|flip|' + run.fights))() < flip) o.res = true; // an assumed pilot edge: a lost or drawn match won with odds flip
@@ -37,19 +37,20 @@ function day(d, n, ai, edge, v, bench, flip, even){
       c.pending.foe = {map: m, id: cx.road[m].id, node: node[0]}; const z = F.fight(cx, c, {aiA: ai[0], aiB: ai[1], boss: {level: lv}});
       benches.push({v: v.id, ai: ai.join(':'), bench: {map: m, lv, res: z.res === true ? 'w' : z.res === false ? 'l' : 'd', facts: z.facts, rounds: z.rounds}}); }
     (fights.get(run) || fights.set(run, []).get(run)).push(rec); return o; };
-  const lead = Object.keys(R.LEADERS).sort(), L = S.league(cx, d, n, fight, even ? {lead: i=> lead[i % lead.length]} : undefined);
+  const lead = Object.keys(R.LEADERS).sort(), lo = Object.assign(even ? {lead: i=> lead[i % lead.length]} : {}, policy ? {answer: (c, run)=> require('./policy.js').answer(c, run)} : {});
+  const L = S.league(cx, d, n, fight, Object.keys(lo).length ? lo : undefined);
   return L.runs.map((run, i)=>{ const fs_ = fights.get(run) || [], steps = run.log.filter(e=> typeof e === 'object' && !e.fight).length;
     const sec = SEC.start + fs_.reduce((t, f)=> t + f.rounds * SEC.round + (f.kind === 'boss' ? SEC.opener : 0), 0) + steps * SEC.step;
     return {v: v.id, ai: ai.join(':') + (flip ? ' flip' + flip : ''), day: d, i, over: run.over, wins: run.wins, losses: run.losses, draws: run.draws, rounds: run.round, mdone: run.mdone, arts: run.relics.length, army: R.armySize(run),
-      boss: run.boss, leader: run.leader, fights: fs_, min: +(sec / 60).toFixed(2), real: L.meets.filter(m=> m.me === 'p' + i && !m.bot).length, met: L.meets.filter(m=> m.me === 'p' + i).length}; }).concat(edges.map(e=> ({v: v.id, edge: e, day: d})), benches);
+      boss: run.boss, leader: run.leader, fights: fs_, min: +(sec / 60).toFixed(2), acts: Array.from({length: Math.max(0, run.round - 1)}, (_, k)=> R.activityFor(d, k + 1)) /* LABDOD1-SIM: the activities met */, real: L.meets.filter(m=> m.me === 'p' + i && !m.bot).length, met: L.meets.filter(m=> m.me === 'p' + i).length}; }).concat(edges.map(e=> ({v: v.id, edge: e, day: d})), benches);
 }
 function arg(a, k, d){ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; }
 function cmdRun(a){
-  const [d0, d1] = String(arg(a, '--days', '550')).split('-').map(Number), n = +arg(a, '--n', 24), ai = String(arg(a, '--ai', '2:2')).split(':').map(Number), edge = a.includes('--edge'), bench = a.includes('--bench'), flip = +arg(a, '--flip', 0), even = a.includes('--even');
+  const [d0, d1] = String(arg(a, '--days', '550')).split('-').map(Number), n = +arg(a, '--n', 24), ai = String(arg(a, '--ai', '2:2')).split(':').map(Number), edge = a.includes('--edge'), bench = a.includes('--bench'), flip = +arg(a, '--flip', 0), even = a.includes('--even'), policy = a.includes('--policy');
   const file = arg(a, '--variants', null), only = arg(a, '--only', ''); let vs = file ? JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8')) : [{id: 'base'}];
   if(only) vs = vs.filter(v=> only.split(',').includes(v.id));
   const out = arg(a, '--out', null), rows = [];
-  vs.forEach(v=>{ for(let d = d0; d <= (d1 || d0); d++){ const t = Date.now(), got = withVariant(v, ()=> day(d, n, ai, edge, v, bench, flip, even)); rows.push(...got);
+  vs.forEach(v=>{ for(let d = d0; d <= (d1 || d0); d++){ const t = Date.now(), got = withVariant(v, ()=> day(d, n, ai, edge, v, bench, flip, even, policy)); rows.push(...got);
     if(out) fs.appendFileSync(out, got.map(r=> JSON.stringify(r)).join('\n') + '\n'); console.error(v.id + ' day ' + d + ': ' + ((Date.now() - t) / 1000).toFixed(0) + ' s'); } });
   if(!out) console.log(summary(rows));
 }
@@ -73,6 +74,9 @@ function summary(rows){
     const hist = Array.from({length: R.EX.WIN + 1}, (_, w)=> rs.filter(r=> Math.min(R.EX.WIN, r.wins) === w).length);
     out.push('   wins: ' + hist.map((c, w)=> w + ':' + pct(c, rs.length)).join(' ') + ' | by round: ' + [1, 2, 3, 4, 5, 6, 8, 10, 12].map(r=>{ const f = M.filter(x=> x.r === r); return 'r' + r + ' ' + pct(f.filter(x=> x.res === 'w').length, f.length); }).join(' '));
     const leaders = {}; rs.forEach(r=>{ const l = leaders[r.leader] = leaders[r.leader] || [0, 0, 0]; l[0]++; l[1] += r.wins; l[2] += r.wins >= R.EX.WIN; }); // EXPLEAD1: + reach 10
+    const A = rs.filter(r=> r.acts), K = ['shop', 'forge', 'lab', 'altar', 'camp', 'temple']; // LABDOD1-SIM (2026-12-25): the activities a run met (SPREAD1's measures)
+    if(A.length) out.push('   activities: ' + mean(A.map(r=> new Set(r.acts).size)).toFixed(2) + ' of 6 a run, met ' + K.map(k=> k + ' ' + pct(A.filter(r=> r.acts.includes(k)).length, A.length)).join(' ')
+      + ' | same twice in a row ' + pct(A.filter(r=> r.acts.some((x, i)=> i && x === r.acts[i - 1])).length, A.length) + ' of runs, the Shop by round 3 ' + pct(A.filter(r=> r.acts.slice(0, 3).includes('shop')).length, A.length));
     out.push('   leaders (runs, mean wins, reach 10): ' + Object.keys(leaders).sort().map(l=> l + ' ' + leaders[l][0] + ' ' + (leaders[l][1] / leaders[l][0]).toFixed(1) + ' ' + pct(leaders[l][2], leaders[l][0])).join(', ') + ' | bramble hp r1 ' + mean(M.filter(f=> f.r === 1).map(f=> f.hp)).toFixed(0) + ', r5 ' + mean(M.filter(f=> f.r === 5).map(f=> f.hp)).toFixed(0) + ', r10 ' + mean(M.filter(f=> f.r === 10).map(f=> f.hp)).toFixed(0));
   });
   if(benchRows.length){ const gk = Object.keys(R.GOALS), C3 = (n)=> n < 3 ? 0 : n * (n - 1) * (n - 2) / 6, cell = {};
