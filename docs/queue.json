@@ -2702,6 +2702,20 @@
    "updated": "2026-12-24T23:24:44",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXPLEAD1",
+   "kind": "package",
+   "branch": "explead1",
+   "worktree": "/home/claude/wt-explead1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T23:24:53",
+   "updated": "2026-12-24T23:24:53",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

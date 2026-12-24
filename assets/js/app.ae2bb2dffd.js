@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bf1369884231', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '6c6ce8b9fc05', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -52626,6 +52626,13 @@ function openStop(ctx, run, kind){
 }
 const LEADERS = {'legate-of-rivergate': 'riverbank', 'wandering-traveller': 'riverbank', 'gold-throat-elder': 'skyward', 'yeti-chieftain': 'skyward',
   'wolfsbane-alpha': 'bogland', 'wandering-mage': 'bogland'};
+const LEADER_BASE = {
+  'gold-throat-elder': {'kittiwake-flock': 1, 'limpet-clinger': 2, 'conch-crawler': 2, 'raft-spider': 2, 'water-vole': 2},
+  'wolfsbane-alpha': {'springtail-hopper': 2, 'cricket-drummer': 2, 'red-backed-salamander': 2, 'bramble-sprout': 2, 'mole-cricket-megaphone': 1},
+  'wandering-traveller': {'cave-pseudoscorpion': 2, 'feral-tomcat': 2, 'gale-swift': 2, 'kittiwake-flock': 2, 'krill-swarm': 1},
+  'yeti-chieftain': {'kittiwake-flock': 2, 'cormorant': 2, 'water-vole': 2, 'raft-spider': 1, 'limpet-clinger': 1, 'conch-crawler': 1},
+  'wandering-mage': {'kittiwake-flock': 2, 'cormorant': 2, 'gannet-nestweaver': 1, 'skylark': 1, 'shell-drop-gull': 2, 'gale-swift': 1}};
+const LEADER_HP = {'wandering-traveller': 6, 'wolfsbane-alpha': -10};
 function unlockedOf(u){ if(!isObj(u)) return null; const out = {}, ids = a=> Array.isArray(a) ? [...new Set(a.filter(x=> typeof x === 'string'))].sort() : null;
   ['leaders', 'cards'].forEach(k=>{ const v = ids(u[k]); if(v) out[k] = v; }); return Object.keys(out).length ? out : null; }
 const TWISTS = {sunlit:{phase:'day'}, moonlit:{phase:'night'}, highWater:{tide:1}, mendingGround:{fk:'mend'}, raptorRoost:{fk:'raptors'}, nettles:{fk:'sting'},
@@ -52666,10 +52673,11 @@ function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Ob
   return out; }
 function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader), deck = starterArmy(run.starter), common = id=> rk(ctx, id) === 1 && canAdd(ctx, run, id);
   const mine = shuffle(Object.keys(deck).filter(id=> deck[id] > (run.army[id] || 0) && common(id)).sort(), r).slice(0, EX.START.OWN);
-  return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
+  return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && !mine.includes(id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
 function chooseLeader(ctx, run, p, c){
   const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
-  Object.assign(run, {leader: id, starter: LEADERS[id], army: baseOf(ctx, LEADERS[id])}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
+  const hp = EX.HP + (own(LEADER_HP, id) ? LEADER_HP[id] : 0);
+  Object.assign(run, {leader: id, starter: LEADERS[id], army: own(LEADER_BASE, id) ? Object.assign({}, LEADER_BASE[id]) : baseOf(ctx, LEADERS[id]), hp, maxHp: hp}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
 }
 function chooseStart(ctx, run, p, c){
   const ids = Array.isArray(c.cards) ? c.cards : [];
@@ -52743,7 +52751,7 @@ function replay(ctx, seed, day, log, unlocked){
     const ok = f != null ? own(RES, f) && fightDone(ctx, run, RES[f], 0, 0, isObj(e) ? e.facts : null) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
   return run;
 }
-const RV = 1, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
+const RV = 2, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
   const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
@@ -52956,6 +52964,7 @@ const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGET
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
+Object.assign(api, {LEADER_BASE, LEADER_HP});
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 (function(root){
 'use strict';
