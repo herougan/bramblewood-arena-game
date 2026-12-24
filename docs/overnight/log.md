@@ -36,3 +36,4 @@
 - 06:20 SPREAD1 done + SPREAD1-RULES merged; LABDOD1: art done (LABDOD1-ART-1 YET), sim / AI / balance in review; feel waits on EXFEEL1 (lane E after LANESPLIT).
 - 06:20 critic 2 launched with a different focus (RPG depth, feel, card-name style), skipping critic-0450's items.
 - 06:20 batch-1023e: waiting for the owner's release yes; main untouched.
+- 06:25 LABDOD1-SIM review: FIX FIRST (silent heart rule dropped -> EXBAL2; wrong 'v2 unchanged' claim; numbers not in the results file); sent back.

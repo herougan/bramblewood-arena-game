@@ -32,7 +32,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [~] LABDOD1-SIM IN REVIEW 06:19 (labdod1sim, 11 commits: sim bot policy 3.85 vs 2.13 wins; activity numbers per option; the bag adopted; a heart back every 3rd win; RV 3; EXA-40..47 DONE)
+- [~] LABDOD1-SIM FIXING 06:25 (review FIX FIRST: the heart every 3rd win was silent and touches EXA-CAMP -> HEAL_EVERY 0, handed to EXBAL2; v2-vs-v4 claim reworded; numbers requoted from the results file; leftover switches)
 - [ ] EXRULES1: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
