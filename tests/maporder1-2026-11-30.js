@@ -11,7 +11,8 @@ const MAPS = B.G.CONQUEST_MAPS, by = id=> MAPS.find(m=> m.id === id), mains = MA
 
 // 1. the order (MAPORDER2): ids by number, reserved and endless slots
 // 2026-12-12 (MAPS2, owner 12-12 01:57): the owner's Maps 0-40 order (Caves & Alcoves 9, Briar Garden 10, Tranquil Glade 11 ... six new maps, the Open Blue after 40 at 43)
-const R = 'R', ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd',
+// 2026-12-24 (MAPSK3, owner 12-24 11:51: "Swap map 2 with 3"): Pebble Beach is Map 2, Clovermead Map 3
+const R = 'R', ORDER = ['m1','mf','mb','mq','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd',
   'mt','mfs','mtp','mv','msr','mcq','mbs','mpc','mdv','mtr','mbc','mrf','mkf','mdd','msf','mbk','mfj','m21','m3','m11','m23','m24','m6','mi','m22','m10','mbb','mcm','mo','tw','mwg','mjr','msn','m9','me','mj',R,R,R,R,R,R]; // 2026-12-13 (MAPS3, owner table SKMAP2): Maps 21-40 follow the table, the 13 maps no longer in 0-40 follow Goldfeather Keep, the Babel Spire stays Map 50
 const NEWMAPS = ['mtg','mcm','mrf','mdd','msf','msn','mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj']; // empty map-pools entries until the next card package
 ok(mains.length === 63 && B.G.mapNumberOf('tw') === 50, `63 main slots (MAPS3), the Babel Spire stays Map 50 (${mains.length})`);
@@ -82,9 +83,9 @@ const t = ['mtut:tutorial', 'mtut:tutorial2'];
 // d. a new save never migrates; a migrated save does not run again
 { Object.keys(store).forEach(k=> delete store[k]); const p = A.loadConquestProgress(); ok(p.mo1130 === 1 && !p.keepOpen, 'a new save starts on the new chain');
   save(t.concat(story('m1')), {mo1130: 1}); const q = A.loadConquestProgress(); ok(!q.keepOpen, 'a save already on the new chain is not migrated again'); }
-// e. the new chain alone: Map 2 (Clovermead) opens after Thistlewood, the Babel Spire after Goldfeather Keep
+// e. the new chain alone: Map 2 (Pebble Beach since MAPSK3, 2026-12-24; was Clovermead) opens after Thistlewood, the Babel Spire after Goldfeather Keep
 { save(t.concat(story('m1'), story('mf')), {mo1130: 1}); const p = A.loadConquestProgress();
-  ok(A.isMapUnlocked(by('mq'), p) && !A.isMapUnlocked(by('ml'), p), 'new chain: Clovermead opens after Thistlewood');
+  ok(A.isMapUnlocked(by('mb'), p) && !A.isMapUnlocked(by('mq'), p) && !A.isMapUnlocked(by('ml'), p), 'new chain: Pebble Beach opens after Thistlewood, Clovermead waits');
   ok(by('tw').unlockAfter === 'm24', 'the Babel Spire (Map 50) opens after Goldfeather Keep'); }
 
 console.log(`maporder1-2026-11-30: ${n - fail} of ${n} passed`);

@@ -292,7 +292,6 @@
  "a Speckled Egg": "一枚斑点蛋",
  "A spiral shell": "一只螺旋贝壳",
  "A starting mark.": "一个起始标记。",
- "A still pond where the beach stream widens — lily pads, beaver dams and very territorial ducks.": "海滩溪流变宽处的一池静水——睡莲叶、海狸坝，还有地盘意识极强的鸭子。",
  "A stone spiral, coiled tighter than any snail.": "一圈石头螺旋，盘得比任何蜗牛都紧。",
  "A strange day": "奇怪的一天",
  "A stranger's deck from your tier": "一位同段位陌生人的卡组",
@@ -344,7 +343,6 @@
  "A whole street of shells, and every one of them is occupied.": "一整条街的贝壳，每一个都有人住。",
  "A whole village lives inside the hedge walls.": "树篱墙里住着整整一个村子。",
  "A wide brown river under a hot, hazy sky — a storm builds over it, and everything in it bites.": "宽阔的褐色河流笼罩在闷热朦胧的天空下——风暴正在酝酿，河里的一切都会咬人。",
- "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "郊野之外一大片三叶草草地——兔子、鸽子和老鼠，谁也不着急。",
  "A wingbeat of ash and grit — the first thing anyone opposite it does is cough and freeze.": "一阵灰烬与砂砾的振翅——它对面的谁都会先咳嗽，然后僵住。",
  "a Woodland Egg": "一枚林地蛋",
  "A worker who picked up a twig one day and never put it down.": "一只工蚁，某天捡起一根小树枝，就再也没放下过。",
@@ -987,7 +985,6 @@
  "Custom Trigger(s)": "自定义触发",
  "Cut it in half and it just keeps working.": "把它切成两半，它照样继续干活。",
  "Cut it in half and you have done it a favour.": "把它切成两半，你等于帮了它一个忙。",
- "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "砍到只剩树桩，它又长出一圈笔直的枝干。让它静一阵子，便完好如初。",
  "Cypress Roots": "柏树根",
  "Daemonic": "恶魔",
  "Daily dungeon": "每日地牢",
@@ -4906,5 +4903,8 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} 托起了 {v2}，但它被卡住了：只能在原地晃动。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} 把 {v2} 向{v3}猛撞到旁边的单位上！",
  "＋ Add": "＋ 添加",
- "＋ Befriend": "＋ 交个朋友"
+ "＋ Befriend": "＋ 交个朋友",
+ "Cut to the stump, it grows back in a ring of straight poles. Leave it alone a while and it is whole again.": "砍到只剩树桩，它又长出一圈笔直的枝干。让它静一阵子，便完好如初。",
+ "A wide clover meadow behind the dunes — rabbits, pigeons and mice, and nobody in a hurry.": "沙丘后面一大片三叶草草地——兔子、鸽子和老鼠，谁也不着急。",
+ "A still pond where the meadow stream widens — lily pads, beaver dams and very territorial ducks.": "草地溪流变宽处的一池静水——睡莲叶、海狸坝，还有地盘意识极强的鸭子。"
 }

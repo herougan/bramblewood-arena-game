@@ -57,7 +57,8 @@ const TF = (hook, action, uid, defId, side)=> `{type:'triggerFired', side:'${sid
 // [name, js through the game's gate, ms to wait]
 const EVENTS = [
   ['Slow: a hit by a Slow unit (slowClock)', R(`{type:'hit', side:'B', attUid:${U('2:-1')}, attDefId:'ancient-sloth-titan', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'badger-sapper', dmg:2}`), 700],
-  ['Dogfighter: a hit on a flyer (dogfighterClip)', R(`{type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'hawk-arrowkeeper', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'bee-drone', dmg:2}`), 900],
+  // 2026-12-24 (MAPSK3-3): Hawk Arrowkeeper lost Dogfighter (it premieres on Map 38); the Great Skua keeps it
+  ['Dogfighter: a hit on a flyer (dogfighterClip)', R(`{type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'great-skua', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'bee-drone', dmg:2}`), 900],
   ['Damage: the hit after a damage action (damageSpark)', `(()=>{ renderVfxForEvent(${TF('perTurn', 'damage', U('2:0'), 'lone-grey-wolf')}); renderVfxForEvent({type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'lone-grey-wolf', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'badger-sapper', dmg:1, ranged:true}); })()`, 900],
   ['Draw: a draw after a drawCard trigger (drawFlick)', `(()=>{ renderVfxForEvent(${TF('perTurn', 'drawCard', U('1:0'), 'badger-sapper', 'A')}); renderVfxForEvent({type:'draw', side:'A', defId:'quarry-mole', uid:98765}); })()`, 700],
   ['Anchor: an Anchor unit holds against a push (anchorClank; ENG1204: the engine\'s anchorHold, was a stand-in on landing)', R(`{type:'anchorHold', side:'A', defId:'pack-mule', uid:${U('1:0')}, how:'push'}`), 800],
