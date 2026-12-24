@@ -2,7 +2,7 @@
 Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. Lanes run one package at a time; C / D items run alongside anything.
 
 ## Lane A: arena_app.js (one at a time)
-- [~] EXPASYNC5L-2 IN REVIEW 04:05 (356e8cc0e on exp5l2: Trail Tree + Unlocks pages, earned items wearable, profile card shows Expedition Level and badges)
+- [~] EXPASYNC5L-2 FIXING 04:15 (review FIX FIRST: Wardrobe redraw guard, grant cost per render, treeItems filter, no buttons beside Start a run per owner 17:09, dark shots)
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
 - [ ] CARDNAME1-FIX: 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window

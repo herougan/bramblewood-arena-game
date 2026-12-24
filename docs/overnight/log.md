@@ -7,3 +7,4 @@
 - 04:05 EXPASYNC5L-2 finished -> package review; ARTFIX1 launched; SPREAD1's activity-bag proposal handed to LABDOD1-SIM to measure. Running: LABDOD1-SIM, FACTIONKIT1+GUESTDECK4, ARTFIX1, review.
 - 04:10 ARTFIX1 finished; held on its branch (card art not rejected -> owner's 11-13 rule), ARTFIX1-1 YET.
 - 04:12 PUZZLE-CORE launched (puzzles' data + logic outside arena_app.js, so the puzzles move while lane A is busy).
+- 04:15 EXPASYNC5L-2 review: FIX FIRST (4 fixes + owner's 'only Start a run'); sent back to its agent.
