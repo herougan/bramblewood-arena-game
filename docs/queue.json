@@ -2450,6 +2450,34 @@
    "updated": "2026-12-24T15:56:08",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "SKSPACE1",
+   "kind": "package",
+   "branch": "skspace1",
+   "worktree": "/home/claude/wt-skspace1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:05:04",
+   "updated": "2026-12-24T16:05:04",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DESIGN4",
+   "kind": "package",
+   "branch": "none",
+   "worktree": "/home/claude/d4canvas",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T16:05:04",
+   "updated": "2026-12-24T16:05:04",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
