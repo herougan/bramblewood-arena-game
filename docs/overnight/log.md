@@ -48,3 +48,8 @@
 - 07:06 next: gd4kit merge -> TESTDEBT6 (pref / bal24 / ref6 / winrate-panel); CRIT1-2 then LANESPLIT in lane A after CARDNAME1-FIX.
 - 07:06 batch-1023e waiting for the owner's release yes; main untouched.
 - 07:45 critic 2 in: 10 items queued (CRIT2-3 chest names launched beside lane A); tools/shot.py threaded server fixed by the coordinator.
+- 07:51 wake-up 6: nothing new to merge since 07:05 (gd4kit pushed its fixes, report pending; CARDNAME1-FIX re-merged the batch, testing; EXRULES1 has tests committed; CHESTNAME1 building).
+- 07:51 self-check 2 launched (audit since 05:35, morning status per owner ask) -> /home/claude/briefs/selfcheck-0750.md.
+- 07:51 critic 3 launched (the Expedition after tonight's merges, new + returning player) -> /home/claude/briefs/critic-0750.md.
+- 07:51 DoD matrix unchanged since 07:05 (no merge since).
+- 07:51 batch-1023e: 21 packages waiting for the owner's release yes; main untouched. Load ~3.8.
