@@ -84,6 +84,7 @@ function fight(ctx, run, opts){
   }
   const a = P[1].hq.hp <= 0, b = P[2].hq.hp <= 0, res = over && b && !a ? true : over && a && !b ? false : 'draw';
   const alive = [...P[1].row.left, ...P[1].row.center, ...P[1].row.right].filter(c=> c && !c.gap && c.kind !== 'hq' && (c.hp == null || c.hp > 0)).length;
-  return {res, facts: R.fightFacts(events, 'A', {alive, hqLost: Math.max(0, hp0 - Math.max(0, P[1].hq.hp))}), rounds: Math.min(r, E.DRAW_ROUND_CAP), hpA: f.hpA, hpB: f.hpB, cpuA: f.cpuA, cpuB: f.cpuB};
+  const led = id=> !!(id === 1 ? f.A.leader : f.B.leader) && !(P[id].reserveLeaders || []).length; // the leader came out
+  return {res, facts: R.fightFacts(events, 'A', {alive, hqLost: Math.max(0, hp0 - Math.max(0, P[1].hq.hp))}), rounds: Math.min(r, E.DRAW_ROUND_CAP), hpA: f.hpA, hpB: f.hpB, cpuA: f.cpuA, cpuB: f.cpuB, led: [led(1), led(2)]};
 }
 module.exports = {fight, setup, rulesOf, deckOf, sideOf, LEVEL};
