@@ -10054,7 +10054,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Attack). Nothing of the real fight changes: the board is a JSON copy; the side engine has its own copy of the defs and its own seeded dice
   // (never rnd) and is loaded with this engine's round state first (aiSimState / aiSimLoad). engine.aiSimParams(p) sets the weights
   // ({R: 2, K: 3, gate: 0}: the deep setting, stronger and dearer).
-  const AI_SIM = {K: 2, R: 1, PH: 1, gate: 2, W: 0.5, WIN: 40, L2: 1, looks: 0, playouts: 0};
+  const AI_SIM = {K: 2, R: 1, PH: 1, gate: 2, W: 0.5, WIN: 40, L2: 1, looks: 0, playouts: 0, fails: 0};
   let aiSimEng = null, aiSimDefs = null, aiSimR = null;
   function aiSimSwing(c){ let a = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c)); if(isRaging(c) && !quietOn()) a *= 2; return a * (c.confused > 0 ? 0.5 : 1); }
   // The cheap projection: H rounds of combat on the board as it stands after a round (Waits count down first): each column's front units swing
@@ -10099,7 +10099,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         [1, 2].forEach(pid=>{ P[pid].playedThisTurn = false; P[pid].discardUsedThisTurn = false; });
         aiSimEng.roundStart(P, turnNo + 1 + r, sideOf, st, null); over = aiSimEng.resolveCombat(P, sideOf, st, null, (turnNo + 1 + r) % 2 === 0 ? 1 : 2); }
       if(!over && AI_SIM.PH > 0) return aiSimEng.aiSimProjectOn(P, aiId, AI_SIM.PH);
-    }catch(e){ return null; }
+    }catch(e){ AI_SIM.fails++; return null; } // a play-out that throws counts as not played out (level 2's pick stands); counted for the bench
     return aiSimPos(P, aiId); }
   // The look over the planner's options (opts2: {hc, sl, s}, every unit card x slot): the new pick, or null to keep level 2's (best).
   function aiSimLook(players, aiId, opts2, best){

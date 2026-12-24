@@ -191,11 +191,11 @@ function sweep() {
     const ctx = { en: { kind: 'mirror' }, defs, rules: { phase: 'cycle', aiGuardLethal: true }, mode: G.CONQUEST_DEFAULT_MODE || 'open', cpu: LV, myCastle: castle, mineCache: new Map(), seedBase: L.fnv('ai2sweep|' + id) };
     ctx.mine = ctx.oppMine = deck; const row = { id, games: 0, err: null, draws: 0, slow: 0, ms: 0 };
     for (let k = 0; k < +opt('games', 1); k++) { const s = Date.now(); // game 0: the level on both seats; game 1: vs level 2
-      try { const r = L.playSeats(ctx, L.seedOf(ctx, k), LV, k ? 2 : LV); row.games++; if (r.res === 0.5) row.draws++; } catch (e) { row.err = String(e && e.stack || e).split('\n').slice(0, 3).join(' | '); break; }
+      try { const r = L.playSeats(ctx, L.seedOf(ctx, k), LV, k ? 2 : LV); row.games++; if (r.res === 0.5) row.draws++; const sp = r.g.engine.aiSimParams(); row.looks = (row.looks || 0) + sp.looks; row.playouts = (row.playouts || 0) + sp.playouts; row.fails = (row.fails || 0) + sp.fails; } catch (e) { row.err = String(e && e.stack || e).split('\n').slice(0, 3).join(' | '); break; }
       const dt = Date.now() - s; row.ms += dt; if (dt > 20000) row.slow++; }
     fs.appendFileSync(file, JSON.stringify(row) + '\n'); });
   const rows = readJsonl(file), errs = rows.filter(x => x.err), slow = rows.filter(x => x.slow);
-  console.log(`sweep level ${LV}: ${rows.length} cards (${ids.length} fieldable), ${errs.length} crashed, ${slow.length} slow (> 20 s), ${rows.reduce((t, x) => t + x.draws, 0)} draws; ${r1((Date.now() - t0) / 1000)} s`);
+  console.log(`sweep level ${LV}: ${rows.length} cards (${ids.length} fieldable), ${errs.length} crashed, ${slow.length} slow (> 20 s), ${rows.reduce((t, x) => t + x.draws, 0)} draws; play-outs ${rows.reduce((t, x) => t + (x.playouts || 0), 0)}, failed ${rows.reduce((t, x) => t + (x.fails || 0), 0)}${rows.some(x => x.fails) ? ' (' + rows.filter(x => x.fails).map(x => x.id).slice(0, 12).join(', ') + ')' : ''}; ${r1((Date.now() - t0) / 1000)} s`);
   errs.slice(0, 10).forEach(x => console.log('  CRASH ' + x.id + ': ' + x.err));
 }
 
