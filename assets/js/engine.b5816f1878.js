@@ -27850,7 +27850,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=03102ea9a9", "es": "assets/lang/es.js?v=6df3fe750d", "fr": "assets/lang/fr.js?v=aac3e703c0", "id": "assets/lang/id.js?v=939db38861", "it": "assets/lang/it.js?v=110c0fecd0", "ja": "assets/lang/ja.js?v=cc6304e5d0", "ko": "assets/lang/ko.js?v=4fe30a9db4", "pt": "assets/lang/pt.js?v=683203abee", "ta": "assets/lang/ta.js?v=2513b7104b", "tl": "assets/lang/tl.js?v=c9c71760cd", "zh-Hans": "assets/lang/zh-Hans.js?v=3db1c610b2", "zh-Hant": "assets/lang/zh-Hant.js?v=fe03b841cf"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e2f682ec9f", "es": "assets/lang/es.js?v=f9bfc42429", "fr": "assets/lang/fr.js?v=d6c11a738a", "id": "assets/lang/id.js?v=8116643698", "it": "assets/lang/it.js?v=0ef4ff64ed", "ja": "assets/lang/ja.js?v=5087e9c379", "ko": "assets/lang/ko.js?v=0e2b5f179a", "pt": "assets/lang/pt.js?v=015f70ec76", "ta": "assets/lang/ta.js?v=4c5464806c", "tl": "assets/lang/tl.js?v=ff7c1dbcfa", "zh-Hans": "assets/lang/zh-Hans.js?v=3ae4e48f40", "zh-Hant": "assets/lang/zh-Hant.js?v=c42d373e91"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -33098,7 +33098,6 @@ const TEXT =  {
   "ui.ex-a-aegisWood": "Aegis of the Wood",
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
-  "ui.nav5-ascend": "Ascend",
   "ui.dopa2-look": "New look: {name}",
   "ui.nav6-boss": "Boss unlocked",
   "ui.sklong-emboldenHit": "Each hit it lands makes a random ally beside it Mighty for {n} round{s}: that ally deals double damage. More hits add rounds, up to 3.",
@@ -33432,7 +33431,7 @@ const TEXT =  {
   "ui.fb2-permafrost-float": "🧊 Permafrost",
   "ui.fb2-log-lay": "locked {name} in Permafrost 🧊",
   "ui.fb2-log-held": "stays Frozen: Permafrost 🧊",
-  "ui.ex4-best": "Best: {n} wins",
+  "ui.ex4-best": "Best: {n} win{s}",
   "ui.ex4-boss-counts": "A match: a loss costs a heart.",
   "ui.ex4-boss-free": "No heart at stake. Its goals pay, win or lose.",
   "ui.ex4-changes": "Changes in {h}h {m}m",
@@ -33483,25 +33482,25 @@ const TEXT =  {
   "ui.ex4-merge-aria": "Merge a copy of {name} into its twin: +1/+1",
   "ui.ex4-merged": "{name} merged: +1/+1",
   "ui.ex4-missions": "Missions",
-  "ui.ex4-missions-n": "{n} missions",
+  "ui.ex4-missions-n": "{n} mission{s}",
   "ui.ex4-more": "Pick {n} more",
-  "ui.ex4-new-cards": "{n} new card sets",
-  "ui.ex4-new-looks": "{n} new looks",
+  "ui.ex4-new-cards": "{n} new card set{s}",
+  "ui.ex4-new-looks": "{n} new look{s}",
   "ui.ex4-none": "No runs yet.",
   "ui.ex4-note": "Round {r} · {w}/{max} wins",
-  "ui.ex4-res-fell": "Fell at {n} wins",
-  "ui.ex4-res-left": "Left at {n} wins",
+  "ui.ex4-res-fell": "Fell at {n} win{s}",
+  "ui.ex4-res-left": "Left at {n} win{s}",
   "ui.ex4-res-won": "Won the run: {n} wins",
   "ui.ex4-rest-d": "+{n} Health for your bramble next match",
   "ui.ex4-rest-here": "Rest here (run won)",
   "ui.ex4-round": "Round {n}",
-  "ui.ex4-runs": "{n} runs",
+  "ui.ex4-runs": "{n} run{s}",
   "ui.ex4-setout": "Set out",
   "ui.ex4-sky-aria": "Wins in your last {n} runs",
   "ui.ex4-stake": "A loss costs a heart. A draw costs nothing.",
   "ui.ex4-start": "Start a run",
   "ui.ex4-start-title": "Pick {n} starting cards",
-  "ui.ex4-task-finished": "Finish {n} runs",
+  "ui.ex4-task-finished": "Finish {n} run{s}",
   "ui.ex4-task-wins": "Win {n} matches",
   "ui.ex4-task-bestWins": "Reach {n} wins in one run",
   "ui.ex4-task-clears": "Win a run",

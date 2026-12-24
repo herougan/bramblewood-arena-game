@@ -6320,7 +6320,6 @@
  "Poison Needle": "Giftnadel",
  "Poison Gland": "Giftdrüse",
  "Exploration": "Erkundung",
- "Ascend": "Aufstieg",
  "New look: {name}": "Neuer Look: {name}",
  "Boss unlocked": "Boss freigeschaltet",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Einheiten mit Lieferung bringen Holz in der Runde, in der sie bereit werden, einmal. Gib es aus, bevor die Biber es tun.",
@@ -6783,5 +6782,13 @@
  "After every match: take a card, or pass for Shells.": "Nach jedem Match: Nimm eine Karte oder passe für Muscheln.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "Jeder Gang bringt Expeditions-EP. Dein erster beendeter Lauf am Tag bringt doppelt.",
  "A fire. Rest for a stronger bramble next match.": "Ein Feuer. Raste für eine stärkere Dornenhecke im nächsten Match.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Ein Halt zwischen den Matches. Verschmelze Zwillinge deiner Armee für +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Ein Halt zwischen den Matches. Verschmelze Zwillinge deiner Armee für +1/+1.",
+ "Best: {n} win{s}": "Bestwert: {n} Siege",
+ "{n} mission{s}": "{n} Missionen",
+ "{n} new card set{s}": "{n} neue Kartensets",
+ "{n} new look{s}": "{n} neue Looks",
+ "Fell at {n} win{s}": "Gefallen bei {n} Siegen",
+ "Left at {n} win{s}": "Verlassen bei {n} Siegen",
+ "{n} run{s}": "{n} Läufe",
+ "Finish {n} run{s}": "Beende {n} Läufe"
 }

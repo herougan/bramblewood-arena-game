@@ -6321,7 +6321,6 @@
  "Poison Needle": "毒針",
  "Poison Gland": "毒腺",
  "Exploration": "探検",
- "Ascend": "昇頂",
  "New look: {name}": "新しい見た目：{name}",
  "Boss unlocked": "ボス解放",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "配達を持つユニットは準備OKになったラウンドに木材を届ける（1回）。ビーバーより先に使おう。",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "対戦のたびに、カードを1枚取るか、見送って貝がらをもらう。",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "歩くたびに遠征の経験値がもらえる。毎日最初に終えた挑戦は2倍だ。",
  "A fire. Rest for a stronger bramble next match.": "焚き火だ。休めば次の対戦でいばらが強くなる。",
- "One stop between matches. Merge twins in your army for +1/+1.": "対戦の合間のひと休み。軍の同じカードを合体すると+1/+1。"
+ "One stop between matches. Merge twins in your army for +1/+1.": "対戦の合間のひと休み。軍の同じカードを合体すると+1/+1。",
+ "Best: {n} win{s}": "最高:{n}勝",
+ "{n} mission{s}": "ミッション{n}個",
+ "{n} new card set{s}": "新しいカードセット{n}個",
+ "{n} new look{s}": "新しい見た目{n}個",
+ "Fell at {n} win{s}": "{n}勝で力尽きた",
+ "Left at {n} win{s}": "{n}勝で離脱",
+ "{n} run{s}": "{n}回",
+ "Finish {n} run{s}": "{n}回挑戦を終える"
 }

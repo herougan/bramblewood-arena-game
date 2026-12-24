@@ -6321,7 +6321,6 @@
  "Poison Needle": "Aiguille à poison",
  "Poison Gland": "Glande à poison",
  "Exploration": "Exploration",
- "Ascend": "Ascension",
  "New look: {name}": "Nouveau style : {name}",
  "Boss unlocked": "Boss débloqué",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Les unités à Livraison déposent du Bois le tour où elles deviennent Prêtes, une fois. Dépensez-le avant les castors.",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "Après chaque match : prenez une carte, ou passez pour des Coquillages.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "Chaque balade rapporte de l'XP d'Expédition. Votre première partie terminée du jour en rapporte le double.",
  "A fire. Rest for a stronger bramble next match.": "Un feu. Reposez-vous pour un roncier plus solide au prochain match.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Une halte entre les matchs. Fusionnez les jumelles de votre armée pour +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Une halte entre les matchs. Fusionnez les jumelles de votre armée pour +1/+1.",
+ "Best: {n} win{s}": "Record : {n} victoires",
+ "{n} mission{s}": "{n} missions",
+ "{n} new card set{s}": "{n} nouveaux lots de cartes",
+ "{n} new look{s}": "{n} nouveaux styles",
+ "Fell at {n} win{s}": "Tombé à {n} victoires",
+ "Left at {n} win{s}": "Abandonné à {n} victoires",
+ "{n} run{s}": "{n} parties",
+ "Finish {n} run{s}": "Terminer {n} parties"
 }

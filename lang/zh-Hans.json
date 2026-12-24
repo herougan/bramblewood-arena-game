@@ -6321,7 +6321,6 @@
  "Poison Needle": "毒针",
  "Poison Gland": "毒腺",
  "Exploration": "探索",
- "Ascend": "登顶",
  "New look: {name}": "新外观：{name}",
  "Boss unlocked": "首领已解锁",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "有补给的单位在进入可行动的那一回合送来木材，仅一次。赶在海狸之前用掉它。",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "每场对局后:拿一张卡,或放弃换贝壳。",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "每次出行都得远征经验。每天首个完成的一局得双倍。",
  "A fire. Rest for a stronger bramble next match.": "一堆篝火。休息一下,下一场对局荆棘丛更强。",
- "One stop between matches. Merge twins in your army for +1/+1.": "对局之间的一站。合并军中同名卡可得+1/+1。"
+ "One stop between matches. Merge twins in your army for +1/+1.": "对局之间的一站。合并军中同名卡可得+1/+1。",
+ "Best: {n} win{s}": "最佳:{n} 胜",
+ "{n} mission{s}": "{n}个任务",
+ "{n} new card set{s}": "{n}组新卡",
+ "{n} new look{s}": "{n}个新外观",
+ "Fell at {n} win{s}": "止步于{n}胜",
+ "Left at {n} win{s}": "在{n}胜时离开",
+ "{n} run{s}": "{n}局",
+ "Finish {n} run{s}": "完成{n}局"
 }

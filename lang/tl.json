@@ -6320,7 +6320,6 @@
  "Poison Needle": "Karayom ng Lason",
  "Poison Gland": "Glandula ng Lason",
  "Exploration": "Paggalugad",
- "Ascend": "Pag-akyat",
  "New look: {name}": "Bagong itsura: {name}",
  "Boss unlocked": "Bukas na ang boss",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Nag-iiwan ng Kahoy ang mga unit na may Padala sa round na naging Handa sila, minsan. Gastusin mo bago maunahan ng mga beaver.",
@@ -6783,5 +6782,13 @@
  "After every match: take a card, or pass for Shells.": "Pagkatapos ng bawat laban: kumuha ng baraha, o laktawan para sa Kabibe.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "May Expedition XP ang bawat lakad. Doble ang unang natapos mong takbo bawat araw.",
  "A fire. Rest for a stronger bramble next match.": "Isang apoy. Magpahinga para sa mas matibay na dawag sa susunod na laban.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Isang hinto sa pagitan ng laban. Pagsamahin ang kambal sa hukbo para sa +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Isang hinto sa pagitan ng laban. Pagsamahin ang kambal sa hukbo para sa +1/+1.",
+ "Best: {n} win{s}": "Pinakamataas: {n} panalo",
+ "{n} mission{s}": "{n} misyon",
+ "{n} new card set{s}": "{n} bagong set ng baraha",
+ "{n} new look{s}": "{n} bagong itsura",
+ "Fell at {n} win{s}": "Bumagsak sa {n} panalo",
+ "Left at {n} win{s}": "Iniwan sa {n} panalo",
+ "{n} run{s}": "{n} takbo",
+ "Finish {n} run{s}": "Tapusin ang {n} takbo"
 }

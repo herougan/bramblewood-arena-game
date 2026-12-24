@@ -6321,7 +6321,6 @@
  "Poison Needle": "Agulha de veneno",
  "Poison Gland": "Glândula de veneno",
  "Exploration": "Exploração",
- "Ascend": "Ascensão",
  "New look: {name}": "Novo visual: {name}",
  "Boss unlocked": "Chefe desbloqueado",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "As unidades com Entrega deixam Madeira na ronda em que ficam Prontas, uma vez. Gasta-a antes dos castores.",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "Após cada partida: pegue uma carta ou passe por Conchas.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "Cada passeio rende XP de Expedição. Sua primeira partida terminada do dia rende o dobro.",
  "A fire. Rest for a stronger bramble next match.": "Uma fogueira. Descanse para ter um silvado mais forte na próxima partida.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Uma parada entre partidas. Funda gêmeas do exército para +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Uma parada entre partidas. Funda gêmeas do exército para +1/+1.",
+ "Best: {n} win{s}": "Recorde: {n} vitórias",
+ "{n} mission{s}": "{n} missões",
+ "{n} new card set{s}": "{n} novos conjuntos de cartas",
+ "{n} new look{s}": "{n} novos visuais",
+ "Fell at {n} win{s}": "Caiu com {n} vitórias",
+ "Left at {n} win{s}": "Abandonado com {n} vitórias",
+ "{n} run{s}": "{n} partidas",
+ "Finish {n} run{s}": "Termine {n} partidas"
 }

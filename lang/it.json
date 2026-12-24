@@ -6321,7 +6321,6 @@
  "Poison Needle": "Ago velenoso",
  "Poison Gland": "Ghiandola velenifera",
  "Exploration": "Esplorazione",
- "Ascend": "Ascesa",
  "New look: {name}": "Nuovo look: {name}",
  "Boss unlocked": "Boss sbloccato",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Le unità con Consegna portano Legname nel turno in cui diventano Pronte, una volta. Spendilo prima dei castori.",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "Dopo ogni partita: prendi una carta o passa per delle Conchiglie.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "Ogni passeggiata dà XP Spedizione. La prima corsa completata del giorno ne dà il doppio.",
  "A fire. Rest for a stronger bramble next match.": "Un fuoco. Riposa per un rovo più forte nella prossima partita.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Una sosta tra le partite. Fondi le gemelle del tuo esercito per +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Una sosta tra le partite. Fondi le gemelle del tuo esercito per +1/+1.",
+ "Best: {n} win{s}": "Record: {n} vittorie",
+ "{n} mission{s}": "{n} missioni",
+ "{n} new card set{s}": "{n} nuovi set di carte",
+ "{n} new look{s}": "{n} nuovi stili",
+ "Fell at {n} win{s}": "Caduto a {n} vittorie",
+ "Left at {n} win{s}": "Lasciato a {n} vittorie",
+ "{n} run{s}": "{n} corse",
+ "Finish {n} run{s}": "Completa {n} corse"
 }

@@ -6321,7 +6321,6 @@
  "Poison Needle": "Jarum Racun",
  "Poison Gland": "Kelenjar Racun",
  "Exploration": "Penjelajahan",
- "Ascend": "Pendakian",
  "New look: {name}": "Tampilan baru: {name}",
  "Boss unlocked": "Bos terbuka",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Unit dengan Kiriman mengantar Kayu pada ronde mereka menjadi Siap, sekali. Habiskan sebelum para berang-berang.",
@@ -6784,5 +6783,13 @@
  "After every match: take a card, or pass for Shells.": "Setelah tiap laga: ambil kartu, atau lewati demi Kerang.",
  "Every walk earns Expedition XP. Your first finished run each day earns double.": "Setiap perjalanan memberi XP Ekspedisi. Perjalanan pertama yang selesai tiap hari memberi ganda.",
  "A fire. Rest for a stronger bramble next match.": "Api unggun. Istirahat agar semakmu lebih kuat di laga berikutnya.",
- "One stop between matches. Merge twins in your army for +1/+1.": "Satu persinggahan antarlaga. Gabungkan kartu kembar di pasukanmu untuk +1/+1."
+ "One stop between matches. Merge twins in your army for +1/+1.": "Satu persinggahan antarlaga. Gabungkan kartu kembar di pasukanmu untuk +1/+1.",
+ "Best: {n} win{s}": "Terbaik: {n} menang",
+ "{n} mission{s}": "{n} misi",
+ "{n} new card set{s}": "{n} set kartu baru",
+ "{n} new look{s}": "{n} tampilan baru",
+ "Fell at {n} win{s}": "Gugur di {n} menang",
+ "Left at {n} win{s}": "Ditinggal di {n} menang",
+ "{n} run{s}": "{n} perjalanan",
+ "Finish {n} run{s}": "Selesaikan {n} perjalanan"
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-16 (package ROGUE6, Expedition stage 5): the tutorial and tips on the built page. The seven lines read in <= 60 s (SMART C4, summed from dialogueReadMs, also at the slowest speed),
-// each is one tap, "Skip tips" works from any step, a returning player never sees them again, a guest and an account (progress blob + merge) alike, "How it works" replays them, tips sit on the hand-off and the End screen.
+// each is one tap, "Skip tips" works from any step, a returning player never sees them again, a guest and an account (progress blob + merge) alike, "How it works" replays them.
+// 2026-12-24 (EXPASYNC5L): on the v 4 run's screens (home, leader, start cards, the match, the first pick, an activity, the boss, the end); the v 2 tips are gone with its screens.
 'use strict';
 const homeExp = async p=>{ await p.evaluate(()=> nav3MoreSheet()); await p.waitForTimeout(400); await p.locator('.bw-sheet [data-n3p="exp"]').click(); }; // 2026-12-18 (UIUX1-C): the Expedition note moved into the More sheet
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -38,34 +39,33 @@ const TK = 'bramblewood_ex_tut_v1';
     ok(await pg.locator('#dialogueDock .dlg-reply').count() === 2, w + ' px: one tap goes on, "Skip tips" sits beside it');
     if(shot) await pg.screenshot({path: path.join(shot, 'tut1-' + w + (theme ? '-dark' : '') + '.png')});
     await tap(pg, 0); let f = await flag(pg); ok(f && f.seen['1'] === 1 && !f.off, w + ' px: Got it marks line 1 seen');
-    // moment 2: Starter
-    await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: line 2 on the Starter screen');
+    // moment 2: the leader pick (2026-12-24, EXPASYNC5L: the v 4 run; the lines were retold)
+    await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: line 2 on the leader pick');
     if(shot) await pg.screenshot({path: path.join(shot, 'tut2-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
-    await pg.locator('[data-ex="go"]').click(); await pg.waitForTimeout(500);
-    // moment 3: Map row 1
-    ok(await ask(pg, await T(pg, 'ui.ex-tut-3')), w + ' px: line 3 on the map, row 1'); if(shot) await pg.screenshot({path: path.join(shot, 'tut3-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
-    // moment 4: an elite (put one on the next row), 5: before fight 1, 6: first reward (use the real model through the save)
-    await pg.evaluate(()=>{ const R = BramblewoodRogue; window.__lane = R.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; });
-    await pg.locator('.ex-n.next[data-v="' + await pg.evaluate(()=> window.__lane) + '"]').click(); await pg.waitForTimeout(500);
-    ok(await ask(pg, await T(pg, 'ui.ex-tut-5')), w + ' px: line 5 before fight 1'); ok(await pg.locator('#playSubBody .ex-pill.ex-hl').count() === 1, w + ' px: the ❤ is lit while it speaks');
-    ok(await pg.locator('#playSubBody .ex-tip').count() === 1, w + ' px: a tip sits on the loading beat'); if(shot) await pg.screenshot({path: path.join(shot, 'tut5-' + w + (theme ? '-dark' : '') + '.png')});
-    await tap(pg, 0); ok(await pg.locator('#playSubBody .ex-pill.ex-hl').count() === 0, w + ' px: the ❤ light goes out');
+    await pg.locator('[data-ex="lead"]').click(); await pg.waitForTimeout(500);
+    // moment 3: the start cards
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-3')), w + ' px: line 3 on the start cards'); if(shot) await pg.screenshot({path: path.join(shot, 'tut3-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
+    // moment 5: before match 1 (3 cards picked, Set out), 6: first reward (use the real model through the save)
+    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await pg.waitForTimeout(500);
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-5')), w + ' px: line 5 before match 1'); ok(await pg.locator('#playSubBody .ex-pill.ex-hl').count() === 1, w + ' px: the hearts are lit while it speaks');
+    if(shot) await pg.screenshot({path: path.join(shot, 'tut5-' + w + (theme ? '-dark' : '') + '.png')});
+    await tap(pg, 0); ok(await pg.locator('#playSubBody .ex-pill.ex-hl').count() === 0, w + ' px: the hearts\' light goes out');
     // moment 6 and 7: put the run at a Reward, then at its End
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ const r = s.run; r.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(r.army).slice(0, 3)}]}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); });
     ok(await ask(pg, await T(pg, 'ui.ex-tut-6')), w + ' px: line 6 on the first reward'); if(shot) await pg.screenshot({path: path.join(shot, 'tut6-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
-    for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: []}"], ['event', "{k: 'event', id: 'toll'}"]]){
+    for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: []}"], ['event', "{k: 'act', a: 'lab', o: []}"] /* a v 4 activity speaks the 'event' line */]){
       await pg.evaluate(p=>{ expeditionUpdate(s=>{ s.run.pending = JSON.parse(p); s.run.over = null; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }, pend.replace(/'/g, '"').replace(/([{,]\s*)(\w+):/g, '$1"$2":'));
       ok(await ask(pg, await T(pg, 'ui.ex-tut-' + k)), w + ' px: the first ' + k + ' speaks its own line'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-' + k + '-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0); }
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; return true; }); });
 
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; s.run.over = 'fell'; return true; }); renderExpeditionSubTab(document.getElementById('playSubBody')); });
-    ok(await ask(pg, await T(pg, 'ui.ex-tut-7')), w + ' px: line 7 on the End screen'); ok(await pg.locator('#playSubBody .ex-tip').count() === 1, w + ' px: a tip sits on the End screen');
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-7')), w + ' px: line 7 on the End screen');
     if(shot) await pg.screenshot({path: path.join(shot, 'tut7-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
     ok(Object.keys((await flag(pg)).seen).length >= 5, w + ' px: the lines met are all marked seen');
-    // line 4: a map that offers an elite (line 3 already spoke)
-    const seed = await pg.evaluate(()=>{ const R = BramblewoodRogue; for(let i = 0; i < 300; i++){ const sd = 'e' + i.toString(36).padStart(6, '0'), r = R.newRun(sd, 'riverbank', Date.now()); r.row = 1; r.lane = 1; r.path = '1'; if(R.reachable(r).some(x=> x.kind === 'elite')){ expeditionUpdate(s=>{ s.run = r; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); return sd; } } return null; });
-    ok(seed && await ask(pg, await T(pg, 'ui.ex-tut-4')), w + ' px: line 4 on a map that offers an elite'); if(shot) await pg.screenshot({path: path.join(shot, 'tut4-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
-    // a returning player: reload keeps the flag, nothing speaks again on the Front, the Starter or the map
+    // line 4: the boss's hand-off
+    const seed = await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.over = null; s.run.counted = false; s.run.pending = {k: 'fight', r: 5, kind: 'boss', hp: 19, map: 8, foe: null, goals: BramblewoodRogue.dayOf(s.run.day).goals}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); return (document.querySelector('#playSubBody .ex') || {dataset: {}}).dataset.screen; });
+    ok(seed === 'fight' && await ask(pg, await T(pg, 'ui.ex-tut-4')), w + ' px: line 4 on the boss\'s hand-off'); if(shot) await pg.screenshot({path: path.join(shot, 'tut4-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
+    // a returning player: reload keeps the flag, nothing speaks again on the Front
     await pg.close(); pg = await open(); await homeExp(pg); await pg.waitForTimeout(600);
     ok(!(await ask(pg)) , w + ' px: a returning player hears no line again (Front)');
     await pg.locator('[data-ex="front"]').count(); f = await flag(pg); ok(f && f.seen['1'] === 1, w + ' px: the flag survived the reload');
@@ -79,11 +79,11 @@ const TK = 'bramblewood_ex_tut_v1';
     pg = await c2.newPage(); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH + DONE); await pg.goto(url); await pg.waitForTimeout(1800);
     await homeExp(pg); await pg.waitForTimeout(600); await ask(pg); await tap(pg, 0);
     await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: (skip test) line 2 shows'); await pg.locator('#dialogueDock .dlg-reply').nth(1).click(); f = await flag(pg); ok(f && f.off === 1, w + ' px: the Skip tap itself switches the tips off (nothing waits for the line to end)');
-    await pg.locator('[data-ex="go"]').click(); await pg.waitForTimeout(500); ok(!(await ask(pg)), w + ' px: no line 3 after Skip tips');
-    await pg.evaluate(()=>{ const R = BramblewoodRogue; const l = R.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; document.querySelector('.ex-n.next[data-v="' + l + '"]').click(); }); await pg.waitForTimeout(500);
-    ok(await pg.locator('#playSubBody .ex-tip').count() === 0 && !(await ask(pg)), w + ' px: no tip and no line 5 after Skip tips');
+    await pg.locator('[data-ex="lead"]').click(); await pg.waitForTimeout(500); ok(!(await ask(pg)), w + ' px: no line 3 after Skip tips');
+    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await pg.waitForTimeout(500);
+    ok(!(await ask(pg)), w + ' px: no line 5 after Skip tips');
     // How it works replays the seven even when off, flags untouched
-    await pg.evaluate(()=>{ expView = 'front'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); await pg.locator('.ex-how summary').click(); await pg.locator('[data-ex="replay"]').click();
+    await pg.evaluate(()=>{ expView = 'front'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); await pg.locator('[data-ex="replay"]').click();
     ok(await ask(pg, await T(pg, 'ui.ex-tut-1')), w + ' px: How it works replays line 1 (even with tips off)'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-replay-' + w + (theme ? '-dark' : '') + '.png')}); await pg.locator('#dialogueDock .dlg-reply').nth(0).click(); await pg.waitForTimeout(1500);
     ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: the replay goes on to line 2 with one tap'); await pg.locator('#dialogueDock .dlg-reply').nth(1).click(); await pg.waitForTimeout(1500);
     ok((await said(pg)) === await T(pg, 'ui.ex-tut-bye'), w + ' px: Skip tips in the replay jumps to the closing line');
@@ -99,8 +99,8 @@ const TK = 'bramblewood_ex_tut_v1';
       await p3.reload(); await p3.waitForTimeout(1800); await homeExp(p3); ok(await ask(p3), w + ' px: it comes back after a reload');
       await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
       await p3.locator('[data-ex="new"]').click(); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
-      await p3.locator('[data-ex="go"]').click(); await p3.waitForTimeout(500); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
-      await p3.evaluate(()=>{ const l = BramblewoodRogue.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; document.querySelector('.ex-n.next[data-v="' + l + '"]').click(); }); await p3.waitForTimeout(400);
+      await p3.locator('[data-ex="lead"]').click(); await p3.waitForTimeout(500); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
+      for(let i = 0; i < 3; i++) await p3.locator('[data-ex="spick"]').nth(i).click(); await p3.locator('[data-ex="setout"]').click(); await p3.waitForTimeout(400);
       await p3.locator('#dialogueDock .dlg-reply').nth(0).click().catch(()=>{}); await p3.waitForTimeout(4200);
       await p3.locator('[data-ex="fight"]').click(); await p3.waitForTimeout(1200);
       ok(await p3.evaluate(()=> !!matchState), w + ' px: (fight) the Expedition fight started');

@@ -16,7 +16,7 @@ const ctx = {defs, road: R.roadFrom(MAINS, poolOf)};
 
 // ---- the app's run functions, cut from arena_app.js, on a stub page (localStorage, the screens) with the real fight setup (lib_bramble)
 function store(){ const m = new Map(), writes = []; return {writes, getItem: k=> m.has(k) ? m.get(k) : null, setItem: (k, v)=>{ writes.push(k); m.set(k, String(v)); }, removeItem: k=> m.delete(k), keys: ()=> [...m.keys()]}; }
-const NAMES = ['hashStr', 'seededRng', 'expeditionRng', 'expeditionCtx', 'expeditionLoad', 'expeditionUpdate', 'expeditionFightRule', 'expeditionFightLost', 'startExpeditionFight', 'settleExpeditionFight', 'expeditionDecideNow', 'expeditionPickOk', 'expeditionClaimPick'];
+const NAMES = ['hashStr', 'seededRng', 'expeditionRng', 'expeditionCtx', 'expeditionLoad', 'expeditionUpdate', 'expeditionCount' /* EXPASYNC5L: a finished run counted */, 'expeditionFightRule', 'expeditionFightLost', 'startExpeditionFight', 'settleExpeditionFight', 'expeditionDecideNow', 'expeditionPickOk', 'expeditionClaimPick'];
 function page(ls, over){
   const spy = {unlock: [], resumed: 0, rendered: 0, decided: 0, story: 0};
   const env = Object.assign({localStorage: ls, referenceBaseDefs: ()=> defs, mainConquestMaps: ()=> MAINS, mapPoolIds: poolOf, dungeonDayIndex: ()=> 20437, CONQUEST_MAPS: G.CONQUEST_MAPS,
@@ -102,7 +102,7 @@ ok(setOf('FORFEIT_MODES').has('rogue'), 'a forfeit is a loss');
 ok(/function recordCardStatsForMatch\(m\)\{[\s\S]{0,200}m\.mode === 'rogue'/.test(app), 'no card records');
 ok(/function noteSighted\(defIds\)\{\n  if\(!defIds \|\| \(matchState && \(matchState\.fxLib \|\| matchState\.mode === 'rogue'\)\)\) return;/.test(app), 'no Codex sightings (spec 12)');
 ok(/function settleBlossoms\(m\)\{\n  if\(!m \|\| m\.blossomsSettled \|\| m\.mode !== 'conquest'/.test(app), 'no Briar Blossoms (conquest only)');
-ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n    if\(m\.mode === 'rogue'\) settleExpeditionFight\(m\);/.test(app), 'the result goes into the run as soon as it is decided');
+ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n    if\(m\.mode === 'rogue'\) settleExpeditionFight\(m(, events)?\);/.test(app), 'the result goes into the run as soon as it is decided'); // EXPASYNC4: + the round's events (fight facts)
 ok(/if\(mode==='rogue'\)\{ expView = 'play'; playSubTab = 'expedition'; endMatch\(\); return; \}/.test(app), 'the results\' button never plays the same stop again');
 
 // ---- 2b. (review) a round decided lost is written before its replay: a refresh then cannot fight the stop again
@@ -115,7 +115,7 @@ ok(/if\(mode==='rogue'\)\{ expView = 'play'; playSubTab = 'expedition'; endMatch
   const R2 = page(ls, {loadResumeSnapshot: ()=> snap}); ok(R2.startExpeditionFight() === false && R2.spy.rendered === 0 && R2.spy.resumed === 0, 'a refresh mid-replay: nothing to resume, no fight again');
   ok(P.expeditionDecideNow(m) === false && P.settleExpeditionFight(m) === null && save(ls).meta.n.runs === 1, 'the end of the replay decides nothing twice'); }
 { const i = app.indexOf("  let over = (m.forcedWinner!=null) ? true : (opts && opts.run)"), line = app.slice(app.indexOf('\n', i) + 1, app.indexOf('\n', app.indexOf('\n', i) + 1));
-  ok(/^  if\(over && m\.mode === 'rogue'\) expeditionDecideNow\(m\);/.test(line), 'resolveRoundCore decides a run fight right after the combat, before the replay'); }
+  ok(/^  if\(over && m\.mode === 'rogue'\) expeditionDecideNow\(m(, events)?\);/.test(line), 'resolveRoundCore decides a run fight right after the combat, before the replay'); }
 // ---- 2c. (review) a refresh deals the same round: the run's rng restarts each round from (seed, round) and the snapshot keeps its draws
 { const P = page(store()), rg = {seed: 4242}, live = P.expeditionRng(rg); live.round(3); for(let i = 0; i < 7; i++) live();
   const snapRg = JSON.parse(JSON.stringify(rg)), next = [live(), live(), live()];
