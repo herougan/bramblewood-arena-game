@@ -261,6 +261,7 @@ alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode
 | 6.7 | 4.5 | 3.9 | 2.9 | 1.8 | 0.9 |
 
   The Riverbank base and the two Wandering leaders hold most of "under 5". Evening them out is card data (a follow-up), not EX.
+  EXPLEAD1 (EXA-35, EXA-36) evened them with each leader's own 9 Commons and two Health offsets: 3.1-4.3 mean wins a leader (field 3.66), reach 10 3-8%, 120 runs each (`async.js --even`, days 600-609).
 - **E2:** a fight lasts about 8.6 rounds. At 18 s a round, a round takes 3.1 min with its stops (target 2.5), a won run 37 min (target 40). At 14 s a fight round (the midpoint of qa2's measure) a round takes about 2.5 min. EXPASYNC5L's timed e2e settles it.
 - **Bots at high records** have unearned wins: winners beat them 70-88% at rounds 10-12. The more real snapshots a round has, the harder a deep run gets.
 
