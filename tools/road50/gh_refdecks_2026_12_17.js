@@ -17,7 +17,9 @@ if(a[0] === 'run'){
   const [lo, hi] = opt('maps', /^\d+-\d+$/.test(opt('variants', '')) ? opt('variants') : '22-37').split('-').map(Number), sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl');
   const maps = []; for(let m = lo; m <= hi; m++) if((m - lo) % of === sh) maps.push(m);
   for(const m of maps){ const tmp = path.join(os.tmpdir(), `refdeck-${m}.json`), t = Date.now();
-    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', opt('only', '') === 'road' ? 'road' : 'walk'), `--out=${tmp}`], {cwd: ROOT, stdio: 'inherit'});
+    // 2026-12-24 (GUESTDECK2): only=hummingbirds (gauntlet.yml's only input) walks the Hummingbirds (skirmish_pass --side); only=legacy the pre-PG walk
+    const side = opt('only', '') === 'hummingbirds' ? ['--side=hummingbirds'] : opt('only', '') === 'legacy' ? ['--walk=legacy'] : [];
+    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', opt('only', '') === 'road' ? 'road' : 'walk'), `--out=${tmp}`].concat(side), {cwd: ROOT, stdio: 'inherit'});
     const rec = JSON.parse(fs.readFileSync(tmp, 'utf8'));
     if(rec.road && rec.road[m]) fs.appendFileSync(out, JSON.stringify({map: m, built: rec.road[m], pool: rec.pool, s: Math.round((Date.now() - t) / 1000)}) + '\n'); }
 } else if(a[0] === 'sum'){
