@@ -4,7 +4,7 @@ Built from evidence on `batch-1023e` at c2044f587 (read only; no test or sim run
 **D** done (evidence named) · **P** partial (what is missing named) · **M** missing (no evidence found) · **–** does not apply.
 Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.git/bw-test-cache/test-cache.json` holds a pass for it (cached, not re-run fresh tonight). **Review D** = a "<PKG> review" commit and a merge on the batch. **Texts D** = TX keys present in all 12 packs (checked for the 356 `ui.ex-*` keys: 0 missing in every `lang/<code>.json`) and a tip line exists.
 
-**Counts (43 rows x 9 = 387 cells), corrected 06:00 (self-check):** done 153 · partial 98 · missing 85 · n/a 51 (03:50: 153 / 96 / 87; the 04:50 refresh over-claimed 7 cells). By part: Expedition (18 rows) D 73 / P 44 / M 34; RPG (22) D 80 / P 41 / M 51; Style (2) D 0 / P 8 / M 0; Spread (1) D 0 / P 5 / M 0.
+**Counts (43 rows x 9 = 387 cells), refreshed 06:20:** done 175 · partial 96 · missing 65 · n/a 51 (03:50: 153 / 96 / 87; 06:00 corrected: 153 / 98 / 85). By part: Expedition (18 rows) D 73 / P 44 / M 34; RPG (22) D 100 / P 41 / M 31; Style (2) D 0 / P 8 / M 0; Spread (1) D 2 / P 3 / M 0.
 **Added counting rules (06:00):** Tests D needs a pass on batch-head inputs (`node tests/run.js --list` shows cached, or a fresh run), not a pass from an older build. Review D needs a package-reviewer SHIP after any FIX FIRST (re-review the fix diff before merging).
 
 ## Matrix
@@ -40,11 +40,11 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | R9 | RPG: dungeons / raids / co-op | P | P | D | P | D | D | D | P | D |
 | R10 | RPG: Codex | D | D | D | – | – | D | D | D | D |
 | R11 | RPG: achievements, notices, quests | D | D | P | – | – | D | D | D | D |
-| R12 | Puzzle: 🔍 Look closer | M | P | M | M | – | M | M | M | M |
-| R13 | Puzzle: 🦉 Who goes there? | M | P | P | M | – | M | M | M | M |
-| R14 | Puzzle: 🧩 Paths | M | P | M | M | – | M | M | M | M |
-| R15 | Puzzle: 🔮 Next round | M | P | P | M | – | M | M | M | M |
-| R16 | Puzzle: 🎖️ Drill | M | P | M | M | P | M | M | M | M |
+| R12 | Puzzle: 🔍 Look closer | D | P | M | M | – | D | M | D | D |
+| R13 | Puzzle: 🦉 Who goes there? | D | P | P | M | – | D | M | D | D |
+| R14 | Puzzle: 🧩 Paths | D | P | M | M | – | D | M | D | D |
+| R15 | Puzzle: 🔮 Next round | D | P | P | M | – | D | M | D | D |
+| R16 | Puzzle: 🎖️ Drill | D | P | M | M | P | D | M | D | D |
 | R17 | RPG: JUNIOR1 (21 junior achievements) | M | M | P | P | – | M | P | M | M |
 | R18 | RPG: FACTION3 (the stacking rule) | M | M | – | M | – | M | – | M | M |
 | R19 | RPG: PvP and ranks | P | P | P | P | D | P | D | P | D |
@@ -53,7 +53,7 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | R22 | RPG: announcements (needs the server) | P | M | – | – | – | M | M | P | D |
 | S1 | Style: how a card name is written | P | – | – | – | – | P | – | P | P |
 | S2 | Style: how a card name looks on the card | – | P | P | – | – | – | – | P | P |
-| P1 | Spread: where every mechanic / activity appears, how often | P | P | – | P | – | – | – | P | P |
+| P1 | Spread: where every mechanic / activity appears, how often | D | P | – | P | – | – | – | D | P |
 
 ## Evidence per row
 Shots are under `docs/screens/`; tests under `tests/`; code in `bramblewood-rogue.js` (model), `arena_app.js` blocks ROGUE2_UI / EXPASYNC4 / EXPASYNC5L (L37072-37758).
@@ -148,3 +148,8 @@ Next below the line: ALTART1-CODE (R21), EXPASYNC7 (X18, waits on "apply it"), C
 - X15 Art -> P: earned items are emoji only, 27 items marked `artTodo` (EXART1). X15 Texts -> P: no tip line for the Level bar that opens the Trail Tree (TREETIP in EXRULES1). X15 Review -> P: the fix diff merged without a re-review SHIP.
 - X18 AI -> P: Expedition bots still pick at random (LABDOD1-SIM / EXAI2).
 - P1 Rules / UI / Tests -> P: SPREAD1 does not check PREMDENSITY-1 or SKSPREAD2-1, and SPREAD1-1's Test Lab target (Map 27) is a clump on its own list (SPREAD1-RULES).
+
+## Refresh 06:20
+- R12-R16 (the five puzzle kinds): Rules, Texts, Tests, Review -> D (PUZZLE-CORE merged a096dac7b: canonical/puzzles.json 43 puzzles, BramblewoodPuzzle with pinned Next round answers; 163 ui.pz-* keys in 12 packs with one tip each; tests/puzzle-core fresh after the merge; re-review SHIP). UI / Feel stay M until PUZZLE2-4 wire the screens (after LANESPLIT).
+- P1: Rules, Tests -> D (SPREAD1-RULES merged: PREMDENSITY-1 and SKSPREAD2-1 checks, a test that fails on new clumps and 9-map gaps; spread1 fresh at 06:15). Review stays P (coordinator review only).
+- Not moved: X10 / X14 / X15 Art (EXART1 boards are choices; D needs the owner's pick and the import). LABDOD1-SIM in review (X5-X9 Balance / AI move at its merge).

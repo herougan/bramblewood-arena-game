@@ -31,3 +31,8 @@
 - 06:15 SPREAD1-RULES merged (spread1 / skspread1 / skspread2 / decisions 4 passed fresh); EXART1 boards updated on the round-4 canvas (95 images) + decisions merged; critic's 10 items queued (CRIT1-2 currency leak next in lane A); PUZZLE-CORE re-review SHIP (follow-ups queued as PZFOLLOW).
 - 06:17 QA: the tab-switch freeze has no player path; guard folded into CRIT1-2.
 - 06:19 LABDOD1-SIM finished -> package review. fieldkinds2 fails 2 checks on the batch head (not from tonight's unmerged work) -> FK2FIX launched to bisect.
+- 06:20 wake-up 4: nothing new merged since 06:15 (LABDOD1-SIM in review, CARDNAME1-FIX fixing, FK2FIX bisecting, CRITC1 + FACTIONKIT1 running).
+- 06:20 DoD matrix refreshed: done 153 -> 175 (puzzle rows R12-R16 rules / texts / tests / review; P1 rules / tests).
+- 06:20 SPREAD1 done + SPREAD1-RULES merged; LABDOD1: art done (LABDOD1-ART-1 YET), sim / AI / balance in review; feel waits on EXFEEL1 (lane E after LANESPLIT).
+- 06:20 critic 2 launched with a different focus (RPG depth, feel, card-name style), skipping critic-0450's items.
+- 06:20 batch-1023e: waiting for the owner's release yes; main untouched.
