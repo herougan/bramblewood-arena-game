@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '051e3ff5a55a', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'c721db7d3969', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18090,7 +18090,7 @@ const CONQUEST_MAPS = [
   { id:"mf", mapField:{undergrowth:true}  , unlockAfter:"m1", name:"Thistlewood", icon:"🌼", blurb:"Thistle and fern under the first big trees — hedgerows, burrows and a lot of small, busy things.", sequential:true,
     nodes: [
       { key:"1-1", kind:"skirmish", name:"Hedgerow Scouts", icon:"🐇", showcase:"cricket-drummer", deck:{"cottontail":1,"cricket-drummer":4,"hedgerow-shrew":4,"meadow-rabbit":4,"slow-worm":4,"soldier-ant":3}                    , characterId:"castle", hqHp:10, flavor:"Every hedge here has ears in it.", requires:[], fixedPos:{"x":15,"y":45} },
-      { key:"1-2", homeBrambleLead:0  , kind:"skirmish", name:"Cricket Chorus", icon:"🦗", deck:{"cricket-drummer":4,"bramble-sprout":4,"soldier-ant":4,"hedgerow-shrew":4,"honey-bee":2,"slow-worm":2}                          , characterId:"castle", hqHp:12, flavor:"The drumming stops the moment you step into the grass.", requires:["1-1"], fixedPos:{"x":40,"y":60}, showcase:"cricket-drummer" },
+      { key:"1-2", homeBrambleLead:0  , kind:"skirmish", name:"Cricket Chorus", icon:"🦗", deck:{"cricket-drummer":4,"bramble-sprout":4,"soldier-ant":4,"hedgerow-shrew":4,"slow-worm":2,"meadow-rabbit":2}                            , characterId:"castle", hqHp:12, flavor:"The drumming stops the moment you step into the grass.", requires:["1-1"], fixedPos:{"x":40,"y":60}, showcase:"cricket-drummer" },
       { key:"1-3", curveTarget:.85  , homeBrambleLead:0  , kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Burrow Line", icon:"🕳️", showcase:"soldier-ant", deck:{"hedgerow-shrew":4,"bramble-sprout":4,"soldier-ant":1,"honey-bee":4,"meadow-rabbit":4,"slow-worm":3}                            , characterId:"castle", hqHp:14, flavor:"The field looks flat. Underneath it is not.", requires:["1-1"], fixedPos:{"x":40,"y":30} },
       { key:"1-4", curveTarget:.80  , homeBrambleLead:0  , kind:"skirmish", name:"Sapper Hedge", icon:"🦔", deck:{"bramble-sprout":4,"honey-bee":4,"soldier-ant":1,"slow-worm":3,"meadow-rabbit":4,"hedgerow-shrew":4}                                  , characterId:"castle", hqHp:12, flavor:"Someone has been digging trenches under the thistles.", requires:["1-2","1-3"], fixedPos:{"x":65,"y":45}, showcase:"bramble-sprout" },
       { key:"1-5", kind:"elite", name:"The Thistle Baron", icon:"🌼", shieldOverride:2, hqHp:24, deck:{"thistle-baron":1,"jackrabbit-sprinter":1,"opossum-faker":2,"hazel-coppice":4,"honey-bee":4,"mole-cricket-megaphone":4,"bramble-sprout":4}                                        , leaders:["thistle-baron"]  , flavor:"He owns every stalk from here to the dunes, and he counts them.", characterId:"plains-terrace", rules:{"bossGimmick":"thistlePrick"}  , requires:["1-4"], fixedPos:{"x":85,"y":45}, ender:true, showcase:"thistle-baron" },
