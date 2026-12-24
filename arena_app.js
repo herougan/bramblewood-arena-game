@@ -37079,9 +37079,9 @@ function expeditionUpdate(fn){
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
-  const R = BramblewoodRogue, day = dungeonDayIndex(), rec = R.finishRun(s.meta, s.run, day), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
-  if(!P || !rec || typeof rec !== 'object') return;
-  let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){} const p = P.parse(raw); if(raw == null) P.catchUp(p, s.meta);
+  const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
+  let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta); // the runs before this one (finishRun counts it next)
+  const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
   s.run.prog = {xp: out.xp, fresh: out.fresh, from: out.levelFrom, to: out.levelTo, leaders: out.leaders, bundles: out.bundles, ach: out.ach, items: out.items.length};
@@ -49596,6 +49596,7 @@ function autoplayAllowed(m){
   if(m && m.mode === 'pvp' && !m.testKit) return !!(adminModeEnabled || mapsPassed() >= FIX3_PVP_AUTO_MAP);
   // 2026-10-30 (package COOP3, owner W6: "Give auto-play to multi-player dungeons."): a group dungeon, always (for your own seat: autoplayStep's gdAutoStep)
   if(m && m.mode === 'coop' && m.coop) return true;
+  if(m && m.mode === 'rogue' && m.rogue && m.rogue.v4) return true; // 2026-12-24 (EXPASYNC5L, plan 1b): an Expedition match may be auto-played (a run is many matches)
   if(!m || m.mode !== 'conquest' || !m.conquestNode || m.testKit) return false;
   if(adminModeEnabled) return true;
   return nodeBestRankS(m.conquestNode.mapId, m.conquestNode.nodeId) && autoTier('auto');

@@ -2985,7 +2985,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '89d4bf90a37d', BUILD_CARD_HASH = '1343e9a4026ffbc4ec881b1d334dd517f79a395479f97d4cbfda19adcae66742';
+const BUILD_ID = 'a76b86f03b55', BUILD_CARD_HASH = '1343e9a4026ffbc4ec881b1d334dd517f79a395479f97d4cbfda19adcae66742';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13951,7 +13951,9 @@ const SYNC3_RELOAD = {
   'bramblewood_dups_fed_v1': ()=>{ myDupsFed = JSON.parse(localStorage.getItem('bramblewood_dups_fed_v1') || '{}') || {}; },
 };
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
-  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
+  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
+  const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; }
+  return true; }
 Promise.resolve().then(expeditionRegisterSave);
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 Promise.resolve().then(expeditionLateDraw);
@@ -25099,18 +25101,26 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(!(opts && opts.noOpener)) try{ showVersusOpener(found.map || CONQUEST_MAPS.find(x=> x.id===mapId), node, myCharacter, enemyCharacter); }catch(e){}
   return true;
 }
-function expeditionCtx(){ return {defs: referenceBaseDefs(), road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}; }
+function expeditionCtx(){ const defs = referenceBaseDefs(), m = expeditionCtx.memo; if(m && m.defs === defs) return m; return (expeditionCtx.memo = {defs, road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}); }
 function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
 function expeditionUpdate(fn){
   const R = BramblewoodRogue, s = expeditionLoad(), out = fn(s); if(!out) return out;
-  if(s.run && s.run.over && !s.run.counted) R.finishRun(s.meta, s.run, dungeonDayIndex());
+  if(s.run && s.run.over && !s.run.counted) expeditionCount(s);
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
+}
+function expeditionCount(s){
+  const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
+  let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta);
+  const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
+  const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
+  if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
+  s.run.prog = {xp: out.xp, fresh: out.fresh, from: out.levelFrom, to: out.levelTo, leaders: out.leaders, bundles: out.bundles, ach: out.ach, items: out.items.length};
 }
 function expeditionArmyDeck(run, base, overlay){
   const out = {};
   Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
-    const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
+    const L = Math.max(0, Math.round(Number(run.levels[id]) || (run.v === BramblewoodRogue.ROUND_V ? 10 : 1))), p = run.patches[id] || {}, did = id + '~rg' + L;
     const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
     const m = BramblewoodRogue.cardMods(base, run, id);
     const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: BramblewoodRogue.mergeEffects(Object.assign(effectsAtLevel(b, L), p.add || {}), m)});
@@ -25174,6 +25184,7 @@ function startExpeditionFight(){
   const run = expeditionLoad().run, rule = expeditionFightRule(run, loadResumeSnapshot()); if(!rule) return false;
   if(rule === 'resume') return resumeAbandonedMatchNow() ? 'resumed' : expeditionFightLost(run.id);
   if(rule === 'lost') return expeditionFightLost(run.id);
+  if(run.v === BramblewoodRogue.ROUND_V) return expeditionStartV4(run.id);
   const f = expeditionFightSetup(run); if(!f) return false;
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
@@ -25192,20 +25203,106 @@ function startExpeditionFight(){
   if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){}
   return 'started';
 }
-function settleExpeditionFight(m){
+function settleExpeditionFight(m, events){
   if(!m || m.mode !== 'rogue' || !m.rogue || m.rogue.settled || m.rewardDuplicate || typeof BramblewoodRogue === 'undefined') return null;
   m.rogue.settled = true;
-  const won = m.winner === 1, hp = won ? Math.max(0, m.players[1].hq.hp) : 0; let out = null;
+  const v4 = !!m.rogue.v4, won = m.winner === 1, res = v4 ? (won ? true : m.winner === 2 ? false : 'draw') : won, hp = won ? Math.max(0, m.players[1].hq.hp) : 0, facts = v4 ? expeditionFacts(m, events) : null; let out = null;
   expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
-    if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, won, hp, Date.now())) return false;
-    out = {won, hp: run.hp, over: run.over}; return true; });
+    if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, res, hp, Date.now(), facts)) return false;
+    out = {won, res, hp: run.hp, over: run.over}; return true; });
   return (m.rogueResult = out);
 }
-function expeditionDecideNow(m){
+function expeditionDecideNow(m, events){
   if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
   const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
-  noteMatchResultDecided(m); settleExpeditionFight(m); return true;
+  noteMatchResultDecided(m); settleExpeditionFight(m, events); return true;
 }
+const EXP_LEVEL = 10, EXP_CPU = 2;
+function expV4Side(x, round){ return {v: BramblewoodRogue.ROUND_V, round, army: Object.assign({}, x.army || {}), patches: x.patches || {}, relics: x.relics || [], field: x.field || [], fx: x.fx || [],
+  br: x.br || {}, hp: Number.isFinite(x.hp) ? x.hp : BramblewoodRogue.EX.HP, maxHp: Number.isFinite(x.maxHp) ? x.maxHp : BramblewoodRogue.EX.HP, rest: x.rest | 0, twist: x.twist || null, leader: x.leader || null, boons: [], levels: {}}; }
+function expV4Deck(s, tag, ov){
+  const army = Object.assign({}, s.army), base = referenceBaseDefs(); if(s.leader && base[s.leader]) army[s.leader] = (army[s.leader] || 0) + 1;
+  const levels = {}; Object.keys(army).forEach(id=> levels[id] = EXP_LEVEL);
+  const tmp = {}, raw = expeditionArmyDeck(Object.assign({}, s, {army, levels}), base, tmp), deck = {}; let leader = null;
+  Object.keys(raw).sort().forEach(did=>{ const id = did + tag, d = tmp[did]; ov[id] = Object.assign({}, d, {id});
+    if(d.derivedFrom === s.leader && !leader){ leader = id; if(raw[did] > 1) deck[id] = raw[did] - 1; } else deck[id] = raw[did]; });
+  return {deck, leader};
+}
+function expV4Rules(base, a, b){
+  const R = BramblewoodRogue, fxs = s=> R.fxList(s), strip = f=>{ const o = Object.assign({}, f); delete o.fk; delete o.phase; delete o.army; return o; };
+  const r = R.fieldRules(base, {relics: [], field: [], fx: fxs(a).concat(b ? fxs(b) : []).map(strip)});
+  const ph = s=> fxs(s).filter(f=> f.phase).map(f=> f.phase).pop(), pa = ph(a), pb = b ? ph(b) : undefined, p = pa && pb && pa !== pb ? null : pa || pb;
+  if(p && !r.crushingDepths) r.phase = p;
+  const kA = R.fieldRules({}, a).fieldKinds || [], kB = b ? (R.fieldRules({fieldKindsHome: 'A'}, b).fieldKinds || []).map(e=> Object.assign({}, e, {id: e.id + 'Foe'})) : [];
+  if(kA.length || kB.length) r.fieldKinds = [].concat(r.fieldKinds || [], kA, kB);
+  return r;
+}
+function expeditionV4Foe(runId){
+  const R = BramblewoodRogue;
+  expeditionUpdate(s=>{ const r = s.run, p = r && r.pending; if(!r || r.id !== runId || !p || p.k !== 'fight' || p.kind !== 'fight' || p.foe) return false;
+    const ctx = expeditionCtx(); return R.setFoe(r, R.pickFoe(r, R.poolFor(ctx, r, [], 'me'))); });
+  const run = expeditionLoad().run; return run && run.id === runId && run.pending ? run.pending.foe : null;
+}
+function expeditionV4Setup(run){
+  const R = BramblewoodRogue, p = run.pending; if(!p || p.k !== 'fight' || !p.foe) return null;
+  matchDefsOverlay = {}; matchLeaderGrantMap = null; const ov = matchDefsOverlay, me = expV4Side(run, run.round), fmA = R.fightMods(me), A = expV4Deck(me, '', ov), boss = p.kind === 'boss';
+  let B, foe = null, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = CONQUEST_DEFAULT_MODE, hqB = {}, node = null, mapId = null, cpu = EXP_CPU;
+  if(boss){ const m = CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && (m.nodes || []).find(n=> n.key === p.foe.node); if(!node) return null;
+    mapId = m.id; NODE_MAP_HINT.set(node, m.id); matchLeaderGrantMap = prepareLeaderGrants(node); const s = {2: {hq: {}}}; applySkirmishSetup(s, node); hqB = s[2].hq;
+    invalidateCardDefs(); const lead = id=> expV4Deck(expV4Side({leader: (getCardDefs()[id] || {}).derivedFrom || id}), '~boss', ov).leader || id;
+    B = {deck: expV4Deck(expV4Side({army: node.deck || {}}), '~boss', ov).deck, leader: null, reserve: (s[2].reserveLeaders || []).map(lead), openingExtra: s[2].openingExtra};
+    rules = expV4Rules(fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
+  else { foe = expV4Side(p.foe, run.round); fmB = R.fightMods(foe); const d = expV4Deck(foe, '~fo', ov); B = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
+    const m = mainConquestMaps()[p.map]; mapId = m ? m.id : null; node = m && (m.nodes || []).find(n=> n.kind === 'skirmish') || null;
+    rules = expV4Rules(m ? fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); }
+  invalidateCardDefs();
+  const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
+  const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
+  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: hpOf(fmB, fmA), castle, kind: p.kind,
+    name: boss ? node.name : expFoeName(p.foe), seed: ((p.seed >>> 0) ^ hashStr(String(boss ? 'boss' : p.foe.owner || 'foe'))) >>> 0};
+}
+function expeditionV4Deal(engine, f, stats, events){
+  const P = {1: engine.newPlayer(1, f.A.deck, f.castle(f.hpA)), 2: engine.newPlayer(2, f.B.deck, f.castle(f.hpB))}, side = id=> id === 1 ? 'A' : 'B';
+  if(f.boss){ Object.assign(P[2].hq, f.hqB); if(f.hqB.shieldLayers) P[2].hq.shieldLayers = f.hqB.shieldLayers.slice(); if(f.B.openingExtra) P[2].openingExtra = f.B.openingExtra; P[2].loopCards = []; }
+  if(f.B.leader){ P[2].reserveLeaders = [f.B.leader]; P[2].leaderPlan = true; } else if(f.B.reserve && f.B.reserve.length) P[2].reserveLeaders = f.B.reserve.slice();
+  [[1, f.fmA, f.fmB, f.me], [2, f.fmB, f.fmA, f.foe]].forEach(([id, fm, other, s])=>{ const pl = P[id];
+    if(fm.arm) pl.hqArmor = (pl.hqArmor || 0) + fm.arm; if(fm.sh){ pl.hq.shield = (pl.hq.shield || 0) + fm.sh; pl.hq.maxShield = Math.max(pl.hq.maxShield || 0, pl.hq.shield); }
+    if(fm.lumber) pl.lumber = (pl.lumber || 0) + fm.lumber;
+    engine.draw(pl, Math.max(1, 3 + (fm.draw || 0) - (other.foeHand || 0)), side(id), stats, events);
+    if(s) applyPerkRanks(BramblewoodRogue.relicRanks(s), engine, pl, stats); });
+  if(f.boss && f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events);
+  return P;
+}
+function expeditionStartV4(runId){
+  let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
+  if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
+  const f = expeditionV4Setup(run); if(!f) return false;
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true}, rng = expeditionRng(rogue);
+  const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
+  const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  rng.round(1); currentMatchSeed = f.seed;
+  storyBeforeFight();
+  matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
+    mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.A.deck), 2: count(f.B.deck)},
+    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.name, leaderDefId: f.A.leader, leaderUid: null, _rogueRng: rng, rogue,
+    conquestNode: f.node && f.mapId ? {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name} : null};
+  const uid = matchUidOf(matchState);
+  if(!expeditionUpdate(s=>{ const p = s.run && s.run.id === run.id && s.run.pending; if(!p || p.k !== 'fight' || p.live) return false;
+    p.live = uid; s.run.updatedAt = Math.max(Date.now(), (s.run.updatedAt || 0) + 1); return true; })){ matchState = null; return false; }
+  lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set();
+  renderPlay();
+  if(f.boss) try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.castle(f.hpA), f.castle(f.hpB)); }catch(e){}
+  return 'started';
+}
+function expeditionFacts(m, events){
+  const ev = [], rounds = (m._csEv || []).slice(); if(Array.isArray(events) && rounds[rounds.length - 1] !== events) rounds.push(events);
+  rounds.forEach((list, i)=>{ ev.push({type: 'roundStart', round: i + 1}); (list || []).forEach(e=>{ if(e && e.type === 'death') ev.push(e); }); });
+  ev.push({type: 'roundStart', round: m.round | 0});
+  Object.keys(m.stats || {}).forEach(k=>{ const s = m.stats[k]; if(s && s.side === 'A') for(let i = 0; i < (s.played | 0); i++) ev.push({type: 'play', side: 'A'}); });
+  const P = m.players[1], alive = [...P.row.left, ...P.row.center, ...P.row.right].filter(c=> c && !c.gap && c.kind !== 'hq' && (c.hp == null || c.hp > 0)).length;
+  return BramblewoodRogue.fightFacts(ev, 'A', {alive, hqLost: Math.max(0, P.hq.maxHp - Math.max(0, P.hq.hp))});
+}
+function expFoeName(f){ const d = f && f.leader && referenceBaseDefs()[f.leader]; return f && f.bot ? TX('ui.ex4-wanderer') : d ? d.name : TX('ui.ex-rival'); }
 function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
 function expeditionClaimPick(i){
   let id = null;
@@ -25228,7 +25325,7 @@ const bwExpedition = {
   },
 };
 try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
-let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false;
+let expView = 'front', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
 function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
   : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
@@ -25285,7 +25382,8 @@ function expKitHTML(run){
   return (arts ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-artefacts'))}</p><div class="ex-relics">${arts}</div>` : '') + (fields ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-fields'))}</p><div class="ex-relics">${fields}</div>` : '')
     + (br.length ? `<p class="ex-chips">${br.map(t=> `<span class="ex-chip">🌿 ${escapeHtml(t)}</span>`).join('')}</p>` : '');
 }
-function expTile(id, defs, run, attrs, label){ const d = defs[id]; if(!d) return ''; return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
+function expTile(id, defs, run, attrs, label){ const v4 = expIsV4(run), d = v4 ? expV4Def(id, run) : defs[id]; if(!d) return ''; if(v4 && !label) return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}</button>`;
+  return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 function expMapHTML(run){
   const R = BramblewoodRogue, map = R.makeMap(run.seed, run.v)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
@@ -25337,7 +25435,7 @@ function expCampHTML(run){
   const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
   const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-camp-d'))}</p><div class="ex-list">
-    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-heal', {n: heal}))}</span></span></button>
+    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-rest-d', {n: R.EX.RD.REST + R.fxSum(run, 'rest')})   : TX('ui.ex-heal', {n: heal}))}</span></span></button>
     ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
 }
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
@@ -25379,49 +25477,13 @@ function expShopHTML(run, defs){
       return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
-function expEndHTML(run, meta){
-  const R = BramblewoodRogue, sc = R.score(run), best = sc >= meta.n.best && meta.n.runs > 0, title = run.over === 'cleared' ? TX('ui.ex-end-cleared') : run.over === 'left' ? TX('ui.ex-end-left') : TX('ui.ex-end-fell');
-  const unl = [['act1', 'ui.ex-u-act1'], ['act2', 'ui.ex-u-act2'], ['clear', 'ui.ex-u-clear']].filter(u=> run.bosses >= ['act1', 'act2', 'clear'].indexOf(u[0]) + 1).map(u=> `<span class="ex-chip on">🔓 ${escapeHtml(u[0] === 'act1' ? TX('ui.ex-u-act1') : u[0] === 'act2' ? TX('ui.ex-u-act2') : TX('ui.ex-u-clear'))}</span>`).join('');
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${run.over === 'cleared' ? '👑' : '🧭'}</div><h2>${escapeHtml(title)}</h2>
-    <p class="ex-score">${escapeHtml(TX('ui.ex-score', {n: sc}))}${best ? ` <span class="ex-chip on">${escapeHtml(TX('ui.ex-best'))}</span>` : ''}</p>
-    <p class="ex-sub">${escapeHtml(TX('ui.ex-end-line', {bosses: run.bosses, stops: run.done, hp: Math.max(0, run.hp)}))}</p>${expTipHTML(run.done + 3)}${unl ? `<p class="ex-chips">${unl}</p>` : ''}
-    <div class="ex-row"><button type="button" class="btn" data-ex="share">${escapeHtml(TX('ui.ex-share'))}</button><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex-ledger'))}</button></div>
-    <button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex-new'))}</button></div>`;
-}
-function expFrontHTML(st){
-  const R = BramblewoodRogue, run = st.run, meta = st.meta, live = run && !run.over, day = dungeonDayIndex(), done = meta.daily[day], defs = referenceBaseDefs();
-  const pick = meta.pick ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${meta.pick.o.filter(id=> defs[id]).map((id, i)=> `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>`).join('')}</div></div>` : '';
-  const ms = R.milestones(meta);
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🧭</div><h1 class="ex-title">${escapeHtml(TX('ui.ex-title'))}</h1><p class="ex-sub">${escapeHtml(TX('ui.ex-intro'))}</p>
-    ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))} · ${escapeHtml(TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}))}</button>` : ''}
-    <button type="button" class="btn ${live ? '' : 'primary big'}" data-ex="new">${escapeHtml(TX('ui.ex-new'))}</button>
-    <button type="button" class="btn" data-ex="daily">🗓️ ${escapeHtml(TX('ui.ex-daily'))}<span class="ex-s">${escapeHtml(done ? TX('ui.ex-daily-best', {n: done.s}) : TX('ui.ex-daily-d'))}</span></button></div>
-    ${pick}
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex-ledger'))}</h2><p class="ex-chips">
-      <span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex-clears', {n: meta.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex-bestn', {n: meta.n.best}))}</span><span class="ex-chip">🔥 ${escapeHtml(TX('ui.ex-streak', {n: meta.n.streak}))}</span>
-      <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏺 ${escapeHtml(TX('ui.ex-arts-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
-      ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))} · ${escapeHtml(TX('ui.ex-soon'))}</span>`).join('')}</p>` : ''}</div>
-    <details class="panel ex-how"><summary>${escapeHtml(TX('ui.ex-how'))}</summary><ol><li>${escapeHtml(TX('ui.ex-how1'))}</li><li>${escapeHtml(TX('ui.ex-how2'))}</li><li>${escapeHtml(TX('ui.ex-how3'))}</li><li>${escapeHtml(TX('ui.ex-how4'))}</li></ol><button type="button" class="btn" data-ex="replay">${escapeHtml(TX('ui.ex-tut-replay'))}</button></details>`;
-}
-function expStarterHTML(st){
-  const R = BramblewoodRogue, defs = referenceBaseDefs(), list = R.starters(st.meta);
-  if(!list.some(s=> s.id === expStarter)) expStarter = list[0].id;
-  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex-starter-title'))}</h2></div>
-    ${list.map(s=>{ const t = expStarterText(s.id), ids = Object.keys(s.deck).slice(0, 4);
-      return `<button type="button" class="panel ex-starter${s.id === expStarter ? ' sel' : ''}" data-ex="pickst" data-v="${s.id}" aria-pressed="${s.id === expStarter}"><b>${s.icon} ${escapeHtml(t[0])}</b><span class="ex-sub">${escapeHtml(t[1])}</span>
-        <span class="ex-thumbs">${ids.map(id=> expThumb(id, defs, {})).join('')}</span><span class="ex-s">${escapeHtml(TX('ui.ex-starter-line'))}</span></button>`; }).join('')}
-    <p class="panel ex-sub ex-lock">🔒 ${escapeHtml(TX('ui.ex-more'))}</p>
-    <button type="button" class="btn primary big" data-ex="go">${escapeHtml(TX('ui.ex-setout', {name: expStarterText(expStarter)[0]}))}</button>`;
-}
 function renderExpeditionSubTab(body){
   if(!body || typeof BramblewoodRogue === 'undefined') return;
   const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
   expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } };
+  if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st);
   let html, hud = '';
-  if(expView === 'starter') html = expStarterHTML(st);
-  else if(expView === 'front' || !run) html = expFrontHTML(st);
-  else if(run.over) html = expEndHTML(run, st.meta);
-  else { hud = expHudHTML(run); const p = run.pending;
+  { hud = expHudHTML(run); const p = run.pending;
     html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : p.k === 'act' ? expActHTML(run) : expEventHTML(run); }
   body.innerHTML = `<div class="ex ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${expView === 'play' && run ? (run.over ? 'end' : run.pending ? run.pending.k : 'map') : expView}">${hud}${html}</div>`;
   body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
@@ -25431,7 +25493,7 @@ function expeditionFail(){ showToast(TX('ui.ex-cant'), 'warn'); }
 function expeditionDo(fn){ const R = BramblewoodRogue, ctx = expeditionCtx(); const ok = expeditionUpdate(s=> s.run && !!fn(R, ctx, s.run, s)); if(!ok) expeditionFail(); return !!ok; }
 function expeditionStartRun(make){
   const R = BramblewoodRogue, now = Date.now();
-  expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); R.finishRun(s.meta, s.run, dungeonDayIndex()); } s.run = make(R, now); return true; });
+  expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); if(!s.run.counted) expeditionCount(s); } s.run = make(R, now); return true; });
   try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(e){}
   expView = 'play'; expSelect = null; expArmyOpen = false;
 }
@@ -25441,14 +25503,19 @@ function expeditionAct(a, b){
   else if(a === 'leave'){ expView = 'front'; expSelect = null; expArmyOpen = false; }
   else if(a === 'continue'){ expView = 'play'; }
   else if(a === 'army'){ expArmyOpen = !expArmyOpen; }
-  else if(a === 'new' || a === 'daily'){
-    const go = ()=>{ if(a === 'new') expView = 'starter'; else expeditionStartRun((R2, now)=> R2.newDailyRun(dungeonDayIndex(), now)); draw(); };
+  else if(a === 'new'){
+    const go = ()=>{ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'), day = dungeonDayIndex(), unlocked = expUnlocked(expeditionLoad().meta);
+      expeditionStartRun((R2, now)=> R2.newRun(seed, null, now, R2.ROUND_V, day, {unlocked, ranked: false})); expLeaderSel = 0; expStartSel = []; draw(); };
     if(live){ bwConfirm({title: TX('ui.ex-abandon-title'), body: TX('ui.ex-abandon-body'), okLabel: TX('ui.ex-new'), focusCancel: true}).then(ok=>{ if(ok) go(); }); return; }
     go(); return;
   }
   else if(a === 'replay'){ expTutReplay(); return; }
-  else if(a === 'pickst'){ expStarter = v; }
-  else if(a === 'go'){ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'); expeditionStartRun((R2, now)=> R2.newRun(seed, expStarter, now)); }
+  else if(a === 'lsel'){ expLeaderSel = Number(v) | 0; }
+  else if(a === 'lead'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick: expLeaderSel}, Date.now()))) return draw(); expStartSel = []; }
+  else if(a === 'spick'){ const i = expStartSel.indexOf(v); if(i >= 0) expStartSel.splice(i, 1); else if(expStartSel.length < R.EX.START.PICK) expStartSel.push(v); }
+  else if(a === 'setout'){ const ids = expStartSel.slice(); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {cards: ids}, Date.now()))) return draw(); expStartSel = []; }
+  else if(a === 'merge'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {merge: v}, Date.now()))) return draw(); showToast(TX('ui.ex4-merged', {name: (referenceBaseDefs()[v] || {}).name || v}), 'good'); }
+  else if(a === 'history'){ expView = 'history'; expSelect = null; }
   else if(a === 'enter'){ expeditionDo((R2, ctx, run)=> R2.enter(ctx, run, Number(v), Date.now())); }
   else if(a === 'fight'){ const r = startExpeditionFight(); if(r === 'started' || r === 'resumed') return; if(!r) showToast(TX('ui.ex-cant'), 'warn'); }
   else if(a === 'choose'){ let c = null; try{ c = JSON.parse(b.dataset.c); }catch(e){} if(!c || !expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
@@ -25515,6 +25582,132 @@ function expTutReplay(){
   const end = ()=>{ expTutOpen = null; }; playDialogue('ex-tut:replay', {force: true, expand: true, onDone: end, onAfk: end});
 }
 function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.ex-tip-' + (1 + Math.abs(i | 0) % EXP_TIPS)))}</p>`; }
+let expLeaderSel = 0, expStartSel = [];
+function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
+function expProgressLoad(meta){ const P = BramblewoodExProgress; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){} const p = P.parse(raw); if(raw == null && meta) P.catchUp(p, meta); return p; }
+function expUnlocked(meta){ const R = BramblewoodRogue, ctx = expeditionCtx(), pool = [];
+  for(let a = 1; a <= R.EX.TIER_ODDS.length; a++) pool.push(...R.cardPool(ctx, a)); return BramblewoodExProgress.unlockedFor(expProgressLoad(meta), pool); }
+function expV4Def(id, run){ const tmp = {}; expeditionArmyDeck(Object.assign(expV4Side(run || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), referenceBaseDefs(), tmp);
+  const d = Object.values(tmp)[0]; return d ? Object.assign({}, d, {id, level: d.baseLevel}) : referenceBaseDefs()[id]; }
+function expV4Tile(id, run, attrs, sel){ const d = expV4Def(id, run); if(!d) return ''; return `<button type="button" class="ex-offer${sel ? ' sel' : ''}" ${attrs} aria-pressed="${!!sel}">${cardTileHTML(d, {inPlay: true})}</button>`; }
+const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};
+function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
+function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }
+function expHearts(n){ const max = BramblewoodRogue.EX.HEARTS; return `<span class="ex4-hearts" role="img" aria-label="${escapeAttr(TX('ui.ex4-hearts-aria', {n, max}))}">${'❤️'.repeat(Math.max(0, n))}${'🖤'.repeat(Math.max(0, max - n))}</span>`; }
+function expResultText(over, wins){ return over === 'cleared' ? TX('ui.ex4-res-won', {n: wins}) : over === 'left' ? TX('ui.ex4-res-left', {n: wins}) : TX('ui.ex4-res-fell', {n: wins}); }
+function expLevelHTML(p){ const L = BramblewoodExProgress.levelOf(p.xp), pct = L.need ? Math.round(100 * L.into / L.need) : 100;
+  return `<div class="ex4-lv"><b>${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.ex4-xp', {a: L.into, b: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.ex4-xp', {a: L.into, b: L.need}))}</small></div>`; }
+function expMeHTML(p){ const av = loadAvatar();
+  return `<div class="ex4-me ui14-vs-card" ${ui16LookAttrs(av, ['border', 'font'])}>${avatarHTML(av, 48)}<div class="ex4-me-t"><div class="ui16-name">${ui16NameHTML(av, myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'))}</div>${expLevelHTML(p)}</div></div>`; }
+function expRecHTML(r, big){ const defs = referenceBaseDefs(), lead = r.leader && defs[r.leader];
+  return `<div class="ex4-rec${big ? ' big' : ''}">${lead ? expThumb(r.leader, defs, {}) : ''}<span><b>${escapeHtml(expResultText(r.over, r.wins))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></div>`; }
+function expV4HomeHTML(st){
+  const R = BramblewoodRogue, run = st.run, live = !!run && !run.over, day = dungeonDayIndex(), p = expProgressLoad(st.meta), tw = expTwistInfo(R.dayOf(day).twist), defs = referenceBaseDefs();
+  const fresh = p.freshDay < day, last = p.hist[0];
+  const pick = st.meta.pick ? `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${st.meta.pick.o.filter(id=> defs[id]).map((id, i)=> `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>`).join('')}</div></div>` : '';
+  return `<div class="panel ex-center ex4-home">${expMeHTML(p)}
+    <div class="ex4-day"><i aria-hidden="true">${tw.icon}</i><span><b>${escapeHtml(tw.name)}</b><small>${escapeHtml(tw.lines.join(' · '))}</small></span><em>${escapeHtml(expChangesIn())}</em></div>
+    <p class="ex4-fresh${fresh ? ' on' : ''}">${escapeHtml(fresh ? TX('ui.ex4-fresh-on') : TX('ui.ex4-fresh-off'))}</p>
+    ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))}<span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN}) : TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp})  )}</span></button>`
+      : `<button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button>`}
+    <button type="button" class="ex-x ex4-help" data-ex="replay" aria-label="${escapeAttr(TX('ui.ex-how'))}">?</button></div>
+    ${pick}
+    ${last ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex4-last'))}</h2>${expRecHTML(last, true)}<button type="button" class="btn ghost small" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div>` : ''}`;
+}
+function expHistoryHTML(st){
+  const p = expProgressLoad(st.meta), hist = p.hist, top = Math.max(BramblewoodRogue.EX.WIN, ...hist.map(r=> r.wins));
+  const strip = hist.length ? `<div class="ex4-sky" role="img" aria-label="${escapeAttr(TX('ui.ex4-sky-aria', {n: hist.length}))}">${hist.slice().reverse().map(r=> `<i class="${r.cleared ? 'won' : ''}" style="height:${Math.max(6, Math.round(100 * r.wins / top))}%" title="${escapeAttr(expResultText(r.over, r.wins))}"></i>`).join('')}</div>` : '';
+  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-history'))}</h2></div>
+    <div class="panel"><p class="ex-chips"><span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex4-runs', {n: p.n.finished}))}</span><span class="ex-chip">👑 ${escapeHtml(TX('ui.ex-clears', {n: p.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex4-best', {n: p.n.bestWins}))}</span></p>${strip}</div>
+    <div class="panel ex4-hist">${hist.length ? hist.map(r=> expRecHTML(r)).join('') : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-none'))}</p>`}</div>`;
+}
+function expV4LeaderHTML(run, st){
+  const R = BramblewoodRogue, P = BramblewoodExProgress, o = run.pending.o, defs = referenceBaseDefs(), p = expProgressLoad(st.meta);
+  if(!(expLeaderSel >= 0 && expLeaderSel < o.length)) expLeaderSel = 0;
+  const locked = P.leaderRoster(p).filter(x=> !x.unlocked && !o.includes(x.id)).slice(0, Math.max(0, R.EX.START.CHARS - o.length));
+  const cols = o.map((id, i)=>{ const m = R.mastery(st.meta, id), name = (defs[id] || {}).name || id;
+    return `<button type="button" class="ex4-lead${i === expLeaderSel ? ' sel' : ''}" data-ex="lsel" data-v="${i}" aria-pressed="${i === expLeaderSel}" ${expRarityStyle(m.rarity)}>${cardTileHTML(expV4Def(id, run), {inPlay: true})}<span class="ex-s ex-rar">${escapeHtml(TX('ui.ex4-mastery', {r: rarityLabelOf(m.rarity)}))}</span><span class="ex-s">${escapeHtml(expStarterText(R.LEADERS[id])[0])}</span></button>`; }).join('')
+    + locked.map(x=> `<div class="ex4-lead locked" role="img" aria-label="${escapeAttr(TX('ui.ex4-locked') + ': ' + TX('ui.ex4-task-' + x.task.n, {n: x.need}))}"><span class="ex4-sil" aria-hidden="true">🔒</span><span class="ex-s">${escapeHtml(TX('ui.ex4-task-' + x.task.n, {n: x.need}))}</span><span class="ex-s"><b>${Math.min(x.have, x.need)} / ${x.need}</b></span></div>`).join('');
+  const name = (defs[o[expLeaderSel]] || {}).name || o[expLeaderSel];
+  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-leader-title'))}</h2></div>
+    <div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-leader-d'))}</p><div class="ex4-leads">${cols}</div>
+    <button type="button" class="btn primary big" data-ex="lead">${escapeHtml(TX('ui.ex4-lead-with', {name}))}</button></div>`;
+}
+function expV4StartHTML(run){
+  const R = BramblewoodRogue, defs = referenceBaseDefs(), o = run.pending.o, need = R.EX.START.PICK; expStartSel = expStartSel.filter(id=> o.includes(id));
+  const left = need - expStartSel.length;
+  return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex4-start-title', {n: need}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name: (defs[run.leader] || {}).name || run.leader}))}</p>
+    <div class="ex-thumbs ex4-base">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id]})).join('')}</div>
+    <div class="ex-offers">${o.map(id=> expV4Tile(id, run, `data-ex="spick" data-v="${escapeAttr(id)}" aria-label="${escapeAttr((defs[id] || {}).name || id)}"`, expStartSel.includes(id))).join('')}</div>
+    <button type="button" class="btn primary big" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
+}
+const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
+function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.MISSIONS[m.id]; if(!M) return '';
+  const n = expMissionN(M), got = M.sum ? Math.min(n, m.got | 0) : M.state === 'arts' ? run.relics.length : M.state === 'army' ? R.armySize(run) : M.state === 'shells' ? run.shells : null;
+  const pay = M.p ? '🏺' : '🐚' + R.EX.MISSION.SHELLS, text = TX('ui.ex4-m-' + m.id, {n});
+  return `<span class="ex4-ms${M.p ? ' p' : ''}" title="${escapeAttr(M.p ? TX('ui.ex4-m-pays-art') : TX('ui.ex4-m-pays-shells', {n: R.EX.MISSION.SHELLS}))}"><span>${escapeHtml(text)}</span>${got != null ? `<b>${Math.min(got, n)}/${n}</b>` : ''}<i aria-hidden="true">${pay}</i></span>`; }
+function expV4HudHTML(run){
+  const R = BramblewoodRogue, n = R.armySize(run), tw = expTwistInfo(run.twist);
+  return `<div class="ex-hud ex4-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
+    <span class="ex-pill">${expHearts(run.hearts)}</span>
+    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex4-wins-aria', {n: run.wins, max: R.EX.WIN}))}">🏆 <b>${run.wins}</b>/${R.EX.WIN}</span>
+    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
+    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
+    <span class="ex-act" title="${escapeAttr(tw.name + ': ' + tw.lines.join(' · '))}">${tw.icon} ${escapeHtml(TX('ui.ex4-round', {n: run.round}))}</span></div>
+    ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}
+    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
+}
+function expV4ArmyHTML(run){ const R = BramblewoodRogue, defs = referenceBaseDefs(), stop = run.pending && run.pending.k !== 'fight' && run.pending.k !== 'leader' && run.pending.k !== 'start';
+  const can = id=> stop && run.army[id] >= 2 && R.armySize(run) > run.floor && ((run.patches[id] || {}).merged | 0) < R.EX.RD.MERGE_MAX;
+  return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> can(id) ? `<span class="ex4-mg">${expThumb(id, defs, {n: run.army[id]})}<button type="button" class="btn small" data-ex="merge" data-v="${escapeAttr(id)}" aria-label="${escapeAttr(TX('ui.ex4-merge-aria', {name: (defs[id] || {}).name || id}))}">${escapeHtml(TX('ui.ex4-merge'))}</button></span>` : expThumb(id, defs, {n: run.army[id]})).join('')}</div>`; }
+function expBossName(p){ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id), n = m && (m.nodes || []).find(x=> x.key === p.foe.node); return n ? n.name : TX('ui.ex-k-boss'); }
+function expV4FightHTML(run){
+  const R = BramblewoodRogue, p = run.pending, boss = p.kind === 'boss', rule = expeditionFightRule(run, loadResumeSnapshot()), defs = referenceBaseDefs(), f = p.foe || {};
+  const btn = `<button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.pro-fight'))}</button>${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex4-cutshort'))}</p>` : ''}`;
+  if(boss) return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">👑</div><h2>${escapeHtml(expBossName(p))}</h2><p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
+    <div class="ex-list ex4-goals"><p class="ex-kit-h">${escapeHtml(TX('ui.ex4-goals'))}</p>${(p.goals || []).map(g=>{ const G = R.GOALS[g] || {}; return `<div class="ex-line"><i aria-hidden="true">🎯</i><span><b>${escapeHtml(TX('ui.ex4-g-' + g, {min: G.min, max: G.max}))}</b><span class="ex-s">${escapeHtml(TX('ui.ex4-g-pays'))}</span></span></div>`; }).join('')}</div>${btn}</div>`;
+  const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
+  return `<div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-round', {n: p.r}))}</p><h2>${escapeHtml(expFoeName(f))}</h2>
+    <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
+    ${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id]})).join('')}</div>` : ''}
+    <p class="ex-sub">${escapeHtml(TX('ui.ex4-stake'))}</p>${btn}</div>`;
+}
+function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
+  return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}</p>`; }
+function expV4EndOfferHTML(run){ const R = BramblewoodRogue;
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🏔️</div><h2>${escapeHtml(TX('ui.ex4-ten', {n: R.EX.WIN}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-ten-d'))}</p>
+    <button type="button" class="btn primary big" data-ex="choose" ${expC({pick: 'rest'})}>${escapeHtml(TX('ui.ex4-rest-here'))}</button><button type="button" class="btn" data-ex="choose" ${expC({pick: 'endless'})}>${escapeHtml(TX('ui.ex4-endless'))}</button></div>`; }
+function expV4EndHTML(run, st){
+  const R = BramblewoodRogue, g = run.prog, defs = referenceBaseDefs(), title = run.over === 'cleared' ? TX('ui.ex-end-cleared') : run.over === 'left' ? TX('ui.ex-end-left') : TX('ui.ex4-end-fell');
+  const gotLead = g && g.leaders.length ? g.leaders.map(id=> `<span class="ex-chip on">🔓 ${escapeHtml((defs[id] || {}).name || id)}</span>`).join('') : '';
+  const ach = g && g.ach.length ? g.ach.map(id=> (BramblewoodExProgress.DATA.achievements.find(a=> a.id === id) || {})).filter(a=> a.id).map(a=> `<span class="ex-chip on" title="${escapeAttr(_t(a.desc || ''))}">${escapeHtml(a.icon)} ${escapeHtml(_t(a.name))}</span>`).join('') : '';
+  const lv = g ? `<p class="ex4-xpline"><b>${escapeHtml(TX('ui.rel3-xp', {n: g.xp}))}</b>${g.fresh ? ` <span class="ex-chip on">${escapeHtml(TX('ui.ex4-fresh-tag'))}</span>` : ''}</p><p class="ex-sub">${escapeHtml(g.to > g.from ? TX('ui.ex4-level-up', {a: g.from, b: g.to}) : TX('ui.res3-lt-level', {n: g.to}))}</p>` : '';
+  const more = g ? [g.bundles.length ? TX('ui.ex4-new-cards', {n: g.bundles.length}) : '', g.items ? TX('ui.ex4-new-looks', {n: g.items}) : ''].filter(Boolean).map(t=> `<span class="ex-chip on">✨ ${escapeHtml(t)}</span>`).join('') : '';
+  const pick = st.meta.pick ? `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${st.meta.pick.o.filter(id=> defs[id]).map((id, i)=> `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>`).join('')}</div></div>` : '';
+  return `<div class="panel ex-center ex4-end"><p class="ex4-big">${run.wins}</p><p class="ex4-big-l">${escapeHtml(TX('ui.ex4-wins-of', {max: R.EX.WIN}))}</p><h2>${escapeHtml(title)}</h2>
+    <p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>
+    ${lv}${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
+    <button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button><div class="ex-row"><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex4-home'))}</button><button type="button" class="btn" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div></div>${pick}`;
+}
+function renderExpedition4(body, st){
+  const run = st.run, v4 = expIsV4(run), live = v4 && !run.over; let html, hud = '', scr;
+  if(expView === 'history'){ html = expHistoryHTML(st); scr = 'history'; }
+  else if(expView === 'play' && v4 && run.over){ html = expV4EndHTML(run, st); scr = 'end'; }
+  else if(expView === 'play' && live){ const p = run.pending; scr = p.k === 'end' ? 'ten' : p.k;
+    if(p.k === 'fight' && p.kind === 'fight' && !p.foe && expeditionV4Foe(run.id)) return renderExpedition4(body, expeditionLoad());
+    if(p.k !== 'leader' && p.k !== 'start') hud = expV4HudHTML(run);
+    html = expSelect ? expSelectHTML(run, referenceBaseDefs()) : p.k === 'leader' ? expV4LeaderHTML(run, st) : p.k === 'start' ? expV4StartHTML(run) : p.k === 'fight' ? expV4FightHTML(run)
+      : p.k === 'end' ? expV4EndOfferHTML(run) : (p.k === 'steps' ? expV4LastHTML(run) + expStepHTML(run, referenceBaseDefs()) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, referenceBaseDefs()) : expActHTML(run)); }
+  else { html = expV4HomeHTML(st); scr = 'front'; }
+  body.innerHTML = `<div class="ex ex4 ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${scr}">${hud}${html}</div>`;
+  body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
+  expTutMoment4(run, scr);
+}
+function expTutMoment4(run, scr){
+  if(typeof playDialogue !== 'function' || expTutLoad().off || expView === 'history') return;
+  const k = {front: '1', leader: '2', start: '3', fight: run && run.pending && run.pending.kind === 'boss' ? '4' : '5', steps: run && run.pending && run.pending.steps && run.pending.steps[0].t === 'card' ? '6' : null, end: '7', camp: 'camp', shop: 'shop', act: 'event'}[scr];
+  if(k) expTutPlay(k, {hl: k === '5'});
+}
 const RIVAL_TAUNTS = {
   skirmish: ['These woods are ours. Turn back.', 'You’re a long way from your castle, little one.', 'Another stray from the walls? Easy pickings.', 'We heard you coming three trees ago.', 'Hand over the acorns and nobody gets hurt.', 'Wrong path, traveller.'],
   elite: ['You beat the scouts. Now meet the real patrol.', 'Word travels fast. So will you — back home.', 'We’ve trained for someone like you.', 'Impressive, for an outsider. It ends here.'],
@@ -29667,7 +29860,7 @@ function endMatch(opts){
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; }
   try{ packHoldForReplay = 0; }catch(e){}
   standardMatchActive = false;
-  try{ battleNoticeClear(); }catch(e){}
+  try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){}
   if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial();
   try{ EMOTE_LAST_HIT.clear(); }catch(e){}
   try{ document.querySelectorAll('body > .speech-bubble').forEach(b=> b.remove()); barkCurrent = null; }catch(e){}
@@ -30270,7 +30463,7 @@ function renderMatchUI(){
   const showPassOverlay = isPc && m.awaitingPass && !m.over;
   const showWinModal = m.over && !m.winModalDismissed && !m.coop;
   try{ if(showWinModal && (coachOpen || coachShield)) hideCoachTip(); }catch(e){}
-  try{ document.body.classList.toggle('match-ended', !!m.over && m.mode!=='sandbox'); }catch(e){}
+  try{ document.body.classList.toggle('match-ended', !!m.over && m.mode!=='sandbox'); document.body.classList.toggle('ex4-fight', m.mode === 'rogue' && !!(m.rogue && m.rogue.v4));   }catch(e){}
   try{ requestAnimationFrame(()=> syncFightBackdrop(m)); closeGravePeek(); }catch(e){}
   const deckTotals = m.deckTotals || {1:p1.deck.length, 2:p2.deck.length};
   const holdingCard = m.selectedUid!=null;
@@ -33568,6 +33761,7 @@ function autoplayAllowed(m){
   if(m && m.mode === 'raidOffline' && m.raidFull && m.raidDef && !m.testKit) return !!(adminModeEnabled || raidAutoOpen(m.raidDef));
   if(m && m.mode === 'pvp' && !m.testKit) return !!(adminModeEnabled || mapsPassed() >= FIX3_PVP_AUTO_MAP);
   if(m && m.mode === 'coop' && m.coop) return true;
+  if(m && m.mode === 'rogue' && m.rogue && m.rogue.v4) return true;
   if(!m || m.mode !== 'conquest' || !m.conquestNode || m.testKit) return false;
   if(adminModeEnabled) return true;
   return nodeBestRankS(m.conquestNode.mapId, m.conquestNode.nodeId) && autoTier('auto');
@@ -35038,7 +35232,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2);
-  if(over && m.mode === 'rogue') expeditionDecideNow(m);
+  if(over && m.mode === 'rogue') expeditionDecideNow(m, events);
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u)));
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0;
   if(QUEST_COUNTING_MODES.has(m.mode)) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
@@ -35280,7 +35474,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m);
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
-    if(m.mode === 'rogue') settleExpeditionFight(m);
+    if(m.mode === 'rogue') settleExpeditionFight(m, events);
     dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end');
     if(m.xpBefore == null) m.xpBefore = loadXp().xp;
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
@@ -45786,11 +45980,14 @@ function nav5MenuHTML(o){
   const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
     ${explore}
-    <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.nav5-ascend'))}</span><span>${shut ? '🔒 ' : ''}${escapeHtml(TX('ui.ex-title'))}</span></button>
+    <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.ex-title'))}</span><span>${shut ? '🔒' : escapeHtml(expMenuLine())}</span></button>
     <nav class="n5-dest" aria-label="${escapeAttr(TX('ui.nav4-main-menu'))}">${dest}</nav>
     <div class="n5-foot">${homeChipsHTML()}<button type="button" class="hv2-chip" id="homeMoreBtn"><span aria-hidden="true">⋯</span><b>${escapeHtml(TX('ui.uiux1a-more'))}</b></button></div>
   </div>`;
 }
+function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().run;
+  if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
+  const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function nav5Wire(root){
   root.querySelectorAll('[data-n5]').forEach(b=> b.addEventListener('click', ()=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n5); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); }));
   const a = root.querySelector('#homeAscendBtn'); if(a) a.addEventListener('click', ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); else { denyShake(a); showToast(TX('toast.that-opens-up-later-keep-pushing')); } });
@@ -52954,6 +53151,156 @@ const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGET
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+var __EXPROGRESS__ = {"version":1,"xp":{"finish":100,"win":50,"goal":25,"mission":15,"clear":200,"freshMult":2,"medal":{"1":100,"2":250,"3":500}},"fresh":{"name":"Fresh Tracks","line":"Your first finished run of the day earns double XP."},"curve":{"max":100,"early":{"to":19,"base":200,"step":50},"late":{"base":1150,"step":10}},"categories":{"ex-heart":{"group":"expedition","title":"Heart tokens (your three hearts in a run)","glyph":"❤️"},"ex-tally":{"group":"expedition","title":"Win tally (the ten marks of a run)","glyph":"▫️"},"ex-stamp":{"group":"expedition","title":"Run stamp (lands on a run's result card)","glyph":"🖋️"},"ex-badge-frame":{"group":"profile","title":"Expedition Level frame (on the shared profile card)","glyph":"🎖️"}},"items":[{"id":"ex-heart:acorn-hearts","category":"ex-heart","name":"Acorn Hearts","rarity":"common","glyph":"🌰","source":{"kind":"expedition","from":"level","level":2,"detail":"Expedition Level 2"}},{"id":"title:day-tripper","category":"title","name":"Day-Tripper","rarity":"common","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":3,"detail":"Expedition Level 3"}},{"id":"ex-tally:pebble-tally","category":"ex-tally","name":"Pebble Tally","rarity":"common","glyph":"⚪","source":{"kind":"expedition","from":"level","level":4,"detail":"Expedition Level 4"}},{"id":"avatar:road-rat","category":"avatar","name":"Road Rat","rarity":"common","glyph":"🐀","source":{"kind":"expedition","from":"level","level":5,"detail":"Expedition Level 5"}},{"id":"ex-stamp:muddy-boot","category":"ex-stamp","name":"Muddy Boot","rarity":"common","glyph":"🥾","source":{"kind":"expedition","from":"level","level":6,"detail":"Expedition Level 6"}},{"id":"title:puddle-jumper","category":"title","name":"Puddle Jumper","rarity":"common","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":7,"detail":"Expedition Level 7"}},{"id":"banner:dirt-road","category":"banner","name":"Dirt Road","rarity":"common","glyph":"🚩","source":{"kind":"expedition","from":"level","level":8,"detail":"Expedition Level 8"}},{"id":"ex-heart:clover-hearts","category":"ex-heart","name":"Clover Hearts","rarity":"common","glyph":"🍀","source":{"kind":"expedition","from":"level","level":9,"detail":"Expedition Level 9"}},{"id":"ex-badge-frame:reed","category":"ex-badge-frame","name":"Reed","rarity":"uncommon","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":10,"detail":"Expedition Level 10"}},{"id":"title:map-crumpler","category":"title","name":"Map Crumpler","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":11,"detail":"Expedition Level 11"}},{"id":"ex-tally:notch-stick","category":"ex-tally","name":"Notch Stick","rarity":"uncommon","glyph":"🪵","source":{"kind":"expedition","from":"level","level":12,"detail":"Expedition Level 12"}},{"id":"emote:tip-of-the-hat","category":"emote","name":"Tip of the Hat","rarity":"uncommon","glyph":"🎩","source":{"kind":"expedition","from":"level","level":13,"detail":"Expedition Level 13"},"artTodo":true},{"id":"title:snack-packer","category":"title","name":"Snack Packer","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":14,"detail":"Expedition Level 14"}},{"id":"decor:brass-compass","category":"decor","name":"Brass Compass","rarity":"uncommon","glyph":"🧭","source":{"kind":"expedition","from":"level","level":15,"detail":"Expedition Level 15"},"artTodo":true},{"id":"ex-stamp:postmark","category":"ex-stamp","name":"Postmark","rarity":"uncommon","glyph":"📮","source":{"kind":"expedition","from":"level","level":16,"detail":"Expedition Level 16"}},{"id":"title:signpost-reader","category":"title","name":"Signpost Reader","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":17,"detail":"Expedition Level 17"}},{"id":"banner:hedgerow-lane","category":"banner","name":"Hedgerow Lane","rarity":"uncommon","glyph":"🚩","source":{"kind":"expedition","from":"level","level":18,"detail":"Expedition Level 18"}},{"id":"ex-heart:lantern-hearts","category":"ex-heart","name":"Lantern Hearts","rarity":"uncommon","glyph":"🏮","source":{"kind":"expedition","from":"level","level":19,"detail":"Expedition Level 19"}},{"id":"ex-badge-frame:pine","category":"ex-badge-frame","name":"Pine","rarity":"rare","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":20,"detail":"Expedition Level 20"}},{"id":"title:blister-survivor","category":"title","name":"Blister Survivor","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":21,"detail":"Expedition Level 21"}},{"id":"name-effect:campfire-flicker","category":"name-effect","name":"Campfire Flicker","rarity":"rare","glyph":"Aa","source":{"kind":"expedition","from":"level","level":22,"detail":"Expedition Level 22"},"fx":{"kind":"flicker","colors":["#ff9f43"]}},{"id":"ex-tally:feather-tally","category":"ex-tally","name":"Feather Tally","rarity":"rare","glyph":"🪶","source":{"kind":"expedition","from":"level","level":23,"detail":"Expedition Level 23"}},{"id":"avatar:badger-pathfinder","category":"avatar","name":"Badger Pathfinder","rarity":"rare","glyph":"🦡","source":{"kind":"expedition","from":"level","level":24,"detail":"Expedition Level 24"}},{"id":"card-back:folded-map","category":"card-back","name":"Folded Map","rarity":"rare","glyph":"🎴","source":{"kind":"expedition","from":"level","level":25,"detail":"Expedition Level 25"},"artTodo":true},{"id":"title:sock-optimist","category":"title","name":"Sock Optimist","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":26,"detail":"Expedition Level 26"}},{"id":"ex-stamp:wax-seal","category":"ex-stamp","name":"Wax Seal","rarity":"rare","glyph":"🔴","source":{"kind":"expedition","from":"level","level":27,"detail":"Expedition Level 27"}},{"id":"border:rope","category":"border","name":"Rope","rarity":"rare","glyph":"🔲","source":{"kind":"expedition","from":"level","level":28,"detail":"Expedition Level 28"}},{"id":"ex-heart:shell-hearts","category":"ex-heart","name":"Shell Hearts","rarity":"rare","glyph":"🐚","source":{"kind":"expedition","from":"level","level":29,"detail":"Expedition Level 29"}},{"id":"ex-badge-frame:copper","category":"ex-badge-frame","name":"Copper","rarity":"rare","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":30,"detail":"Expedition Level 30"}},{"id":"title:long-hauler","category":"title","name":"Long-Hauler","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":31,"detail":"Expedition Level 31"}},{"id":"decor:knapsack","category":"decor","name":"Knapsack","rarity":"rare","glyph":"🎒","source":{"kind":"expedition","from":"level","level":32,"detail":"Expedition Level 32"},"artTodo":true},{"id":"banner:caravan-dusk","category":"banner","name":"Caravan Dusk","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"level","level":33,"detail":"Expedition Level 33"}},{"id":"ex-tally:pennant-tally","category":"ex-tally","name":"Pennant Tally","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"level","level":34,"detail":"Expedition Level 34"}},{"id":"emote:upside-down-map","category":"emote","name":"Upside-Down Map","rarity":"rare","glyph":"🗺️","source":{"kind":"expedition","from":"level","level":35,"detail":"Expedition Level 35"},"artTodo":true},{"id":"title:campfire-storyteller","category":"title","name":"Campfire Storyteller","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":36,"detail":"Expedition Level 36"}},{"id":"victory-sting:tin-whistle","category":"victory-sting","name":"Tin Whistle","rarity":"rare","glyph":"🎺","source":{"kind":"expedition","from":"level","level":37,"detail":"Expedition Level 37"}},{"id":"ex-stamp:pawprint","category":"ex-stamp","name":"Pawprint","rarity":"rare","glyph":"🐾","source":{"kind":"expedition","from":"level","level":38,"detail":"Expedition Level 38"}},{"id":"ex-heart:mushroom-hearts","category":"ex-heart","name":"Mushroom Hearts","rarity":"rare","glyph":"🍄","source":{"kind":"expedition","from":"level","level":39,"detail":"Expedition Level 39"}},{"id":"ex-badge-frame:iron","category":"ex-badge-frame","name":"Iron","rarity":"veryrare","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":40,"detail":"Expedition Level 40"}},{"id":"title:trail-cartographer","category":"title","name":"Trail Cartographer","rarity":"veryrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":41,"detail":"Expedition Level 41"}},{"id":"border:patchwork","category":"border","name":"Patchwork","rarity":"veryrare","glyph":"🔲","source":{"kind":"expedition","from":"level","level":42,"detail":"Expedition Level 42"}},{"id":"pet:pack-beetle","category":"pet","name":"Pack Beetle","rarity":"veryrare","glyph":"🪲","source":{"kind":"expedition","from":"level","level":43,"detail":"Expedition Level 43"},"artTodo":true},{"id":"ex-tally:candle-tally","category":"ex-tally","name":"Candle Tally","rarity":"veryrare","glyph":"🕯️","source":{"kind":"expedition","from":"level","level":44,"detail":"Expedition Level 44"}},{"id":"title:knows-a-shortcut","category":"title","name":"Knows a Shortcut","rarity":"veryrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":45,"detail":"Expedition Level 45"}},{"id":"banner:starry-camp","category":"banner","name":"Starry Camp","rarity":"veryrare","glyph":"🚩","source":{"kind":"expedition","from":"level","level":46,"detail":"Expedition Level 46"}},{"id":"ex-stamp:caravan-crest","category":"ex-stamp","name":"Caravan Crest","rarity":"veryrare","glyph":"🛞","source":{"kind":"expedition","from":"level","level":47,"detail":"Expedition Level 47"}},{"id":"decor:kettle-on-the-boil","category":"decor","name":"Kettle on the Boil","rarity":"veryrare","glyph":"🫖","source":{"kind":"expedition","from":"level","level":48,"detail":"Expedition Level 48"},"artTodo":true},{"id":"ex-heart:pinecone-hearts","category":"ex-heart","name":"Pinecone Hearts","rarity":"veryrare","glyph":"🌲","source":{"kind":"expedition","from":"level","level":49,"detail":"Expedition Level 49"}},{"id":"ex-badge-frame:silver","category":"ex-badge-frame","name":"Silver","rarity":"veryrare","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":50,"detail":"Expedition Level 50"},"announce":true},{"id":"title:halfway-home","category":"title","name":"Halfway Home","rarity":"veryrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":51,"detail":"Expedition Level 51"}},{"id":"avatar:snail-pilgrim","category":"avatar","name":"Snail Pilgrim","rarity":"veryrare","glyph":"🐌","source":{"kind":"expedition","from":"level","level":52,"detail":"Expedition Level 52"}},{"id":"name-effect:trail-dust","category":"name-effect","name":"Trail Dust","rarity":"veryrare","glyph":"Aa","source":{"kind":"expedition","from":"level","level":53,"detail":"Expedition Level 53"},"fx":{"kind":"gradient","colors":["#c8a46b","#8a6a43","#e3d3a8"]}},{"id":"ex-tally:bell-tally","category":"ex-tally","name":"Bell Tally","rarity":"veryrare","glyph":"🔔","source":{"kind":"expedition","from":"level","level":54,"detail":"Expedition Level 54"}},{"id":"card-back:caravan-canvas","category":"card-back","name":"Caravan Canvas","rarity":"veryrare","glyph":"🎴","source":{"kind":"expedition","from":"level","level":55,"detail":"Expedition Level 55"},"artTodo":true},{"id":"title:weatherproof","category":"title","name":"Weatherproof","rarity":"veryrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":56,"detail":"Expedition Level 56"}},{"id":"border:wagon-wheel","category":"border","name":"Wagon Wheel","rarity":"veryrare","glyph":"🔲","source":{"kind":"expedition","from":"level","level":57,"detail":"Expedition Level 57"}},{"id":"ex-stamp:compass-rose","category":"ex-stamp","name":"Compass Rose","rarity":"veryrare","glyph":"🧭","source":{"kind":"expedition","from":"level","level":58,"detail":"Expedition Level 58"}},{"id":"ex-heart:daisy-hearts","category":"ex-heart","name":"Daisy Hearts","rarity":"veryrare","glyph":"🌼","source":{"kind":"expedition","from":"level","level":59,"detail":"Expedition Level 59"}},{"id":"ex-badge-frame:gold","category":"ex-badge-frame","name":"Gold","rarity":"superrare","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":60,"detail":"Expedition Level 60"}},{"id":"title:road-folk-royalty","category":"title","name":"Road-Folk Royalty","rarity":"superrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":61,"detail":"Expedition Level 61"}},{"id":"decor:signpost","category":"decor","name":"Signpost","rarity":"superrare","glyph":"🪧","source":{"kind":"expedition","from":"level","level":62,"detail":"Expedition Level 62"},"artTodo":true},{"id":"emote:campfire-song","category":"emote","name":"Campfire Song","rarity":"superrare","glyph":"🎶","source":{"kind":"expedition","from":"level","level":63,"detail":"Expedition Level 63"},"artTodo":true},{"id":"banner:mountain-pass","category":"banner","name":"Mountain Pass","rarity":"superrare","glyph":"🚩","source":{"kind":"expedition","from":"level","level":64,"detail":"Expedition Level 64"}},{"id":"ex-tally:star-tally","category":"ex-tally","name":"Star Tally","rarity":"superrare","glyph":"⭐","source":{"kind":"expedition","from":"level","level":65,"detail":"Expedition Level 65"}},{"id":"title:never-unpacks","category":"title","name":"Never Unpacks","rarity":"superrare","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":66,"detail":"Expedition Level 66"}},{"id":"victory-sting:squeezebox-reel","category":"victory-sting","name":"Squeezebox Reel","rarity":"superrare","glyph":"🎺","source":{"kind":"expedition","from":"level","level":67,"detail":"Expedition Level 67"}},{"id":"ex-stamp:gilded-seal","category":"ex-stamp","name":"Gilded Seal","rarity":"superrare","glyph":"🟡","source":{"kind":"expedition","from":"level","level":68,"detail":"Expedition Level 68"}},{"id":"ex-heart:ember-hearts","category":"ex-heart","name":"Ember Hearts","rarity":"superrare","glyph":"🔥","source":{"kind":"expedition","from":"level","level":69,"detail":"Expedition Level 69"}},{"id":"ex-badge-frame:moonstone","category":"ex-badge-frame","name":"Moonstone","rarity":"epic","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":70,"detail":"Expedition Level 70"}},{"id":"title:seen-every-weather","category":"title","name":"Seen Every Weather","rarity":"epic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":71,"detail":"Expedition Level 71"}},{"id":"pet:lantern-moth","category":"pet","name":"Lantern Moth","rarity":"epic","glyph":"🦋","source":{"kind":"expedition","from":"level","level":72,"detail":"Expedition Level 72"},"artTodo":true},{"id":"border:lantern-garland","category":"border","name":"Lantern Garland","rarity":"epic","glyph":"🔲","source":{"kind":"expedition","from":"level","level":73,"detail":"Expedition Level 73"}},{"id":"avatar:raccoon-rummager","category":"avatar","name":"Raccoon Rummager","rarity":"epic","glyph":"🦝","source":{"kind":"expedition","from":"level","level":74,"detail":"Expedition Level 74"}},{"id":"card-back:night-caravan","category":"card-back","name":"Night Caravan","rarity":"epic","glyph":"🎴","source":{"kind":"expedition","from":"level","level":75,"detail":"Expedition Level 75"},"artTodo":true,"announce":true},{"id":"title:the-long-way-round","category":"title","name":"The Long Way Round","rarity":"epic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":76,"detail":"Expedition Level 76"}},{"id":"ex-stamp:moon-seal","category":"ex-stamp","name":"Moon Seal","rarity":"epic","glyph":"🌙","source":{"kind":"expedition","from":"level","level":77,"detail":"Expedition Level 77"}},{"id":"banner:northern-ribbons","category":"banner","name":"Northern Ribbons","rarity":"epic","glyph":"🚩","source":{"kind":"expedition","from":"level","level":78,"detail":"Expedition Level 78"}},{"id":"ex-heart:moon-hearts","category":"ex-heart","name":"Moon Hearts","rarity":"epic","glyph":"🌙","source":{"kind":"expedition","from":"level","level":79,"detail":"Expedition Level 79"}},{"id":"ex-badge-frame:amber","category":"ex-badge-frame","name":"Amber","rarity":"heroic","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":80,"detail":"Expedition Level 80"}},{"id":"title:trail-elder","category":"title","name":"Trail Elder","rarity":"heroic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":81,"detail":"Expedition Level 81"}},{"id":"decor:brass-spyglass","category":"decor","name":"Brass Spyglass","rarity":"heroic","glyph":"🔭","source":{"kind":"expedition","from":"level","level":82,"detail":"Expedition Level 82"},"artTodo":true},{"id":"name-effect:starlit-wander","category":"name-effect","name":"Starlit Wander","rarity":"heroic","glyph":"Aa","source":{"kind":"expedition","from":"level","level":83,"detail":"Expedition Level 83"},"fx":{"kind":"dance","colors":["#b9c6ff"]}},{"id":"emote:hat-toss","category":"emote","name":"Hat Toss","rarity":"heroic","glyph":"🧢","source":{"kind":"expedition","from":"level","level":84,"detail":"Expedition Level 84"},"artTodo":true},{"id":"title:wanderer-of-wanderers","category":"title","name":"Wanderer of Wanderers","rarity":"heroic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":85,"detail":"Expedition Level 85"}},{"id":"ex-tally:crown-tally","category":"ex-tally","name":"Crown Tally","rarity":"heroic","glyph":"👑","source":{"kind":"expedition","from":"level","level":86,"detail":"Expedition Level 86"}},{"id":"decor:travel-trunk","category":"decor","name":"Travel Trunk","rarity":"heroic","glyph":"🧳","source":{"kind":"expedition","from":"level","level":87,"detail":"Expedition Level 87"},"artTodo":true},{"id":"ex-stamp:comet-postmark","category":"ex-stamp","name":"Comet Postmark","rarity":"heroic","glyph":"☄️","source":{"kind":"expedition","from":"level","level":88,"detail":"Expedition Level 88"}},{"id":"ex-heart:sun-hearts","category":"ex-heart","name":"Sun Hearts","rarity":"heroic","glyph":"☀️","source":{"kind":"expedition","from":"level","level":89,"detail":"Expedition Level 89"}},{"id":"ex-badge-frame:aurora","category":"ex-badge-frame","name":"Aurora","rarity":"heroic","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":90,"detail":"Expedition Level 90"}},{"id":"title:has-walked-everywhere","category":"title","name":"Has Walked Everywhere","rarity":"heroic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":91,"detail":"Expedition Level 91"}},{"id":"banner:worlds-edge","category":"banner","name":"World's Edge","rarity":"heroic","glyph":"🚩","source":{"kind":"expedition","from":"level","level":92,"detail":"Expedition Level 92"}},{"id":"border:compass-rim","category":"border","name":"Compass Rim","rarity":"heroic","glyph":"🔲","source":{"kind":"expedition","from":"level","level":93,"detail":"Expedition Level 93"}},{"id":"title:lantern-road-legend","category":"title","name":"Lantern Road Legend","rarity":"heroic","glyph":"🏷️","source":{"kind":"expedition","from":"level","level":94,"detail":"Expedition Level 94"}},{"id":"pet:wandering-tortoise","category":"pet","name":"Wandering Tortoise","rarity":"heroic","glyph":"🐢","source":{"kind":"expedition","from":"level","level":95,"detail":"Expedition Level 95"},"artTodo":true},{"id":"victory-sting:caravan-chorus","category":"victory-sting","name":"Caravan Chorus","rarity":"heroic","glyph":"🎺","source":{"kind":"expedition","from":"level","level":96,"detail":"Expedition Level 96"}},{"id":"ex-stamp:seal-of-the-long-road","category":"ex-stamp","name":"Seal of the Long Road","rarity":"heroic","glyph":"📜","source":{"kind":"expedition","from":"level","level":97,"detail":"Expedition Level 97"}},{"id":"decor:map-table","category":"decor","name":"Map Table","rarity":"heroic","glyph":"🗺️","source":{"kind":"expedition","from":"level","level":98,"detail":"Expedition Level 98"},"artTodo":true},{"id":"ex-heart:rainbow-hearts","category":"ex-heart","name":"Rainbow Hearts","rarity":"heroic","glyph":"🌈","source":{"kind":"expedition","from":"level","level":99,"detail":"Expedition Level 99"}},{"id":"ex-badge-frame:wayfarers-crown","category":"ex-badge-frame","name":"Wayfarer's Crown","rarity":"unique","glyph":"🎖️","source":{"kind":"expedition","from":"level","level":100,"detail":"Expedition Level 100"},"announce":true},{"id":"ex-heart:plain-hearts","category":"ex-heart","name":"Plain Hearts","rarity":"common","glyph":"❤️","source":{"kind":"default"}},{"id":"ex-tally:chalk-marks","category":"ex-tally","name":"Chalk Marks","rarity":"common","glyph":"▫️","source":{"kind":"default"}},{"id":"ex-stamp:ink-stamp","category":"ex-stamp","name":"Ink Stamp","rarity":"common","glyph":"🖋️","source":{"kind":"default"}},{"id":"ex-badge-frame:twig","category":"ex-badge-frame","name":"Twig","rarity":"common","glyph":"🎖️","source":{"kind":"default"}},{"id":"title:homecomer","category":"title","name":"Homecomer","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"achievement","achievement":"clear1","detail":"Expedition achievement: Home by Dusk"}},{"id":"card-back:five-lanterns","category":"card-back","name":"Five Lanterns","rarity":"epic","glyph":"🎴","source":{"kind":"expedition","from":"achievement","achievement":"clear5","detail":"Expedition achievement: Five Lanterns Lit"},"artTodo":true},{"id":"name-effect:perfect-ten","category":"name-effect","name":"Perfect Ten","rarity":"epic","glyph":"Aa","source":{"kind":"expedition","from":"achievement","achievement":"ex-ten-for-ten","detail":"Expedition achievement: Ten for Ten"},"fx":{"kind":"dance","colors":["#e3b23c"]}},{"id":"decor:caravan-in-miniature","category":"decor","name":"Caravan in Miniature","rarity":"rare","glyph":"🛻","source":{"kind":"expedition","from":"achievement","achievement":"ex-full-caravan","detail":"Expedition achievement: Full Caravan"},"artTodo":true},{"id":"title:the-wandering-one","category":"title","name":"The Wandering One","rarity":"unique","glyph":"🏷️","source":{"kind":"expedition","from":"achievement","achievement":"ex-wandering-one","detail":"Expedition achievement: The Wandering One"}},{"id":"board-frame:curio-cabinet","category":"board-frame","name":"Curio Cabinet","rarity":"rare","glyph":"🖼️","source":{"kind":"expedition","from":"achievement","achievement":"relics12","detail":"Expedition achievement: Magpie"},"artTodo":true},{"id":"title:blessed-wanderer","category":"title","name":"Blessed Wanderer","rarity":"rare","glyph":"🏷️","source":{"kind":"expedition","from":"achievement","achievement":"boons5","detail":"Expedition achievement: Blessed Five"}},{"id":"border:endless-road","category":"border","name":"Endless Road","rarity":"epic","glyph":"🔲","source":{"kind":"expedition","from":"achievement","achievement":"ex-last-signpost","detail":"Expedition achievement: Past the Last Signpost"}},{"id":"title:frost-footed","category":"title","name":"Frost-Footed","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-01","node":"trunk4","detail":"Trail Tree, Hoarfrost Trail"}},{"id":"ex-heart:snowflake-hearts","category":"ex-heart","name":"Snowflake Hearts","rarity":"rare","glyph":"❄️","source":{"kind":"expedition","from":"tree","month":"2027-01","node":"trunk7","detail":"Trail Tree, Hoarfrost Trail"}},{"id":"banner:hoarfrost-path","category":"banner","name":"Hoarfrost Path","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-01","node":"trunk10","detail":"Trail Tree, Hoarfrost Trail"}},{"id":"border:icicle-fringe","category":"border","name":"Icicle Fringe","rarity":"veryrare","glyph":"🔲","source":{"kind":"expedition","from":"tree","month":"2027-01","node":"crown","detail":"Trail Tree, Hoarfrost Trail"}},{"id":"title:mud-season-veteran","category":"title","name":"Mud Season Veteran","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-02","node":"trunk4","detail":"Trail Tree, Thaw Season"}},{"id":"ex-heart:raindrop-hearts","category":"ex-heart","name":"Raindrop Hearts","rarity":"rare","glyph":"💧","source":{"kind":"expedition","from":"tree","month":"2027-02","node":"trunk7","detail":"Trail Tree, Thaw Season"}},{"id":"banner:meltwater","category":"banner","name":"Meltwater","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-02","node":"trunk10","detail":"Trail Tree, Thaw Season"}},{"id":"decor:rubber-boots","category":"decor","name":"Rubber Boots","rarity":"veryrare","glyph":"🥾","source":{"kind":"expedition","from":"tree","month":"2027-02","node":"crown","detail":"Trail Tree, Thaw Season"},"artTodo":true},{"id":"title:chorus-croaker","category":"title","name":"Chorus Croaker","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-03","node":"trunk4","detail":"Trail Tree, Frog Chorus"}},{"id":"ex-heart:lily-hearts","category":"ex-heart","name":"Lily Hearts","rarity":"rare","glyph":"🪷","source":{"kind":"expedition","from":"tree","month":"2027-03","node":"trunk7","detail":"Trail Tree, Frog Chorus"}},{"id":"banner:spring-pond","category":"banner","name":"Spring Pond","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-03","node":"trunk10","detail":"Trail Tree, Frog Chorus"}},{"id":"emote:ribbit","category":"emote","name":"Ribbit","rarity":"veryrare","glyph":"🐸","source":{"kind":"expedition","from":"tree","month":"2027-03","node":"crown","detail":"Trail Tree, Frog Chorus"},"artTodo":true},{"id":"title:petal-dusted","category":"title","name":"Petal-Dusted","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-04","node":"trunk4","detail":"Trail Tree, Blossom Drift"}},{"id":"ex-heart:blossom-hearts","category":"ex-heart","name":"Blossom Hearts","rarity":"rare","glyph":"🌸","source":{"kind":"expedition","from":"tree","month":"2027-04","node":"trunk7","detail":"Trail Tree, Blossom Drift"}},{"id":"banner:orchard-lane","category":"banner","name":"Orchard Lane","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-04","node":"trunk10","detail":"Trail Tree, Blossom Drift"}},{"id":"name-effect:petal-fall","category":"name-effect","name":"Petal Fall","rarity":"veryrare","glyph":"Aa","source":{"kind":"expedition","from":"tree","month":"2027-04","node":"crown","detail":"Trail Tree, Blossom Drift"},"fx":{"kind":"gradient","colors":["#f4a7c3","#fff0f6","#e17aa8"]}},{"id":"title:dances-with-mayflies","category":"title","name":"Dances with Mayflies","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-05","node":"trunk4","detail":"Trail Tree, Mayfly Dance"}},{"id":"ex-heart:bee-hearts","category":"ex-heart","name":"Bee Hearts","rarity":"rare","glyph":"🐝","source":{"kind":"expedition","from":"tree","month":"2027-05","node":"trunk7","detail":"Trail Tree, Mayfly Dance"}},{"id":"banner:meadow-hum","category":"banner","name":"Meadow Hum","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-05","node":"trunk10","detail":"Trail Tree, Mayfly Dance"}},{"id":"pet:bumblebee","category":"pet","name":"Bumblebee","rarity":"veryrare","glyph":"🐝","source":{"kind":"expedition","from":"tree","month":"2027-05","node":"crown","detail":"Trail Tree, Mayfly Dance"},"artTodo":true},{"id":"title:midsummer-rambler","category":"title","name":"Midsummer Rambler","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-06","node":"trunk4","detail":"Trail Tree, Long Light"}},{"id":"ex-heart:sunflower-hearts","category":"ex-heart","name":"Sunflower Hearts","rarity":"rare","glyph":"🌻","source":{"kind":"expedition","from":"tree","month":"2027-06","node":"trunk7","detail":"Trail Tree, Long Light"}},{"id":"banner:golden-hour","category":"banner","name":"Golden Hour","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-06","node":"trunk10","detail":"Trail Tree, Long Light"}},{"id":"border:sunbeam","category":"border","name":"Sunbeam","rarity":"veryrare","glyph":"🔲","source":{"kind":"expedition","from":"tree","month":"2027-06","node":"crown","detail":"Trail Tree, Long Light"}},{"id":"title:firefly-catcher","category":"title","name":"Firefly Catcher","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-07","node":"trunk4","detail":"Trail Tree, Firefly Nights"}},{"id":"ex-heart:firefly-hearts","category":"ex-heart","name":"Firefly Hearts","rarity":"rare","glyph":"✨","source":{"kind":"expedition","from":"tree","month":"2027-07","node":"trunk7","detail":"Trail Tree, Firefly Nights"}},{"id":"banner:firefly-meadow","category":"banner","name":"Firefly Meadow","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-07","node":"trunk10","detail":"Trail Tree, Firefly Nights"}},{"id":"decor:jar-of-fireflies","category":"decor","name":"Jar of Fireflies","rarity":"veryrare","glyph":"🫙","source":{"kind":"expedition","from":"tree","month":"2027-07","node":"crown","detail":"Trail Tree, Firefly Nights"},"artTodo":true},{"id":"title:sun-baked","category":"title","name":"Sun-Baked","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-08","node":"trunk4","detail":"Trail Tree, Dry Grass Wander"}},{"id":"ex-heart:wheat-hearts","category":"ex-heart","name":"Wheat Hearts","rarity":"rare","glyph":"🌾","source":{"kind":"expedition","from":"tree","month":"2027-08","node":"trunk7","detail":"Trail Tree, Dry Grass Wander"}},{"id":"banner:dry-grass-sea","category":"banner","name":"Dry Grass Sea","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-08","node":"trunk10","detail":"Trail Tree, Dry Grass Wander"}},{"id":"emote:phew","category":"emote","name":"Phew","rarity":"veryrare","glyph":"😮‍💨","source":{"kind":"expedition","from":"tree","month":"2027-08","node":"crown","detail":"Trail Tree, Dry Grass Wander"},"artTodo":true},{"id":"title:conker-champion","category":"title","name":"Conker Champion","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-09","node":"trunk4","detail":"Trail Tree, Conker Season"}},{"id":"ex-heart:apple-hearts","category":"ex-heart","name":"Apple Hearts","rarity":"rare","glyph":"🍎","source":{"kind":"expedition","from":"tree","month":"2027-09","node":"trunk7","detail":"Trail Tree, Conker Season"}},{"id":"banner:windfall-orchard","category":"banner","name":"Windfall Orchard","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-09","node":"trunk10","detail":"Trail Tree, Conker Season"}},{"id":"name-effect:harvest-gold","category":"name-effect","name":"Harvest Gold","rarity":"veryrare","glyph":"Aa","source":{"kind":"expedition","from":"tree","month":"2027-09","node":"crown","detail":"Trail Tree, Conker Season"},"fx":{"kind":"gradient","colors":["#c8792a","#f2c14e","#8a4b1f"]}},{"id":"title:briefly-lost-in-fog","category":"title","name":"Briefly Lost in Fog","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-10","node":"trunk4","detail":"Trail Tree, Lantern Fog"}},{"id":"ex-heart:fallen-leaf-hearts","category":"ex-heart","name":"Fallen Leaf Hearts","rarity":"rare","glyph":"🍂","source":{"kind":"expedition","from":"tree","month":"2027-10","node":"trunk7","detail":"Trail Tree, Lantern Fog"}},{"id":"banner:lantern-fog","category":"banner","name":"Lantern Fog","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-10","node":"trunk10","detail":"Trail Tree, Lantern Fog"}},{"id":"pet:fog-owlet","category":"pet","name":"Fog Owlet","rarity":"veryrare","glyph":"🦉","source":{"kind":"expedition","from":"tree","month":"2027-10","node":"crown","detail":"Trail Tree, Lantern Fog"},"artTodo":true},{"id":"title:follows-the-geese","category":"title","name":"Follows the Geese","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-11","node":"trunk4","detail":"Trail Tree, Goose Skein"}},{"id":"ex-heart:feather-hearts","category":"ex-heart","name":"Feather Hearts","rarity":"rare","glyph":"🪶","source":{"kind":"expedition","from":"tree","month":"2027-11","node":"trunk7","detail":"Trail Tree, Goose Skein"}},{"id":"banner:skein-at-dusk","category":"banner","name":"Skein at Dusk","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-11","node":"trunk10","detail":"Trail Tree, Goose Skein"}},{"id":"border:flight-feathers","category":"border","name":"Flight Feathers","rarity":"veryrare","glyph":"🔲","source":{"kind":"expedition","from":"tree","month":"2027-11","node":"crown","detail":"Trail Tree, Goose Skein"}},{"id":"title:keeper-of-the-hearth","category":"title","name":"Keeper of the Hearth","rarity":"uncommon","glyph":"🏷️","source":{"kind":"expedition","from":"tree","month":"2027-12","node":"trunk4","detail":"Trail Tree, Hearth and Holly"}},{"id":"ex-heart:holly-berry-hearts","category":"ex-heart","name":"Holly Berry Hearts","rarity":"rare","glyph":"🍒","source":{"kind":"expedition","from":"tree","month":"2027-12","node":"trunk7","detail":"Trail Tree, Hearth and Holly"}},{"id":"banner:snowed-in-hearth","category":"banner","name":"Snowed-In Hearth","rarity":"rare","glyph":"🚩","source":{"kind":"expedition","from":"tree","month":"2027-12","node":"trunk10","detail":"Trail Tree, Hearth and Holly"}},{"id":"decor:mug-of-cocoa","category":"decor","name":"Mug of Cocoa","rarity":"veryrare","glyph":"☕","source":{"kind":"expedition","from":"tree","month":"2027-12","node":"crown","detail":"Trail Tree, Hearth and Holly"},"artTodo":true}],"leaders":[{"id":"wandering-traveller","task":null,"line":"Knows every road, and a few that are not roads."},{"id":"gold-throat-elder","task":{"n":"finished","at":1},"line":"Sings the flock home, a little off-key."},{"id":"wolfsbane-alpha","task":{"n":"wins","at":12},"line":"Leads from the front; eats from the front too."},{"id":"wandering-mage","task":{"n":"finished","at":8},"line":"Claims the bog is a shortcut. It never is."},{"id":"legate-of-rivergate","task":{"n":"bestWins","at":7},"line":"Marches in step, even on stepping stones."},{"id":"yeti-chieftain","task":{"n":"clears","at":1},"line":"Comes down from the peaks for worthy company."}],"bundles":[{"id":"powder-puffs","name":"Powder Puffs","cards":["amber-cicada","garden-tiger-moth","fungus-gnat-cloud"],"task":{"n":"finished","at":2},"line":"Sneeze responsibly."},{"id":"now-you-see-me","name":"Now You See Me","cards":["fawn-scout","glasswing-butterfly","leafy-sea-dragon"],"task":{"n":"wins","at":6},"line":"They were here all along. Probably."},{"id":"sticky-fingers","name":"Sticky Fingers","cards":["gloom-gibbon","kinkajou-lurker","dune-packrat"],"task":{"n":"finished","at":4},"line":"Check your pockets after every round."},{"id":"tangled-up","name":"Tangled Up","cards":["bolas-spider","velvet-worm","barrow-leech-bat"],"task":{"n":"goals","at":3},"line":"Hold still. No, really, you have to."},{"id":"short-fuse","name":"Short Fuse","cards":["dust-hyena","sand-cat","frillneck-duelist"],"task":{"n":"wins","at":20},"line":"Nothing fights harder than a cornered cat."},{"id":"ink-and-echo","name":"Ink and Echo","cards":["drowned-matriarch","echo-screecher","blue-ringed-octopus"],"task":{"n":"bestWins","at":5},"line":"Heard in the dark, felt in the deep."},{"id":"brood-season","name":"Brood Season","cards":["wolf-spider-mother","royal-flush-sea-slug","coral-polyp-colony"],"task":{"n":"finished","at":12},"line":"One becomes several, quickly."},{"id":"bloom-and-glow","name":"Bloom and Glow","cards":["phoenix-mushrooms","puffball-bombardier","glowworm-cluster"],"task":{"n":"missions","at":10},"line":"Pretty, bright, and best not sniffed."},{"id":"siegeworks","name":"Siegeworks","cards":["siege-rhino","pistol-shrimp","nightjar-drifter"],"task":{"n":"wins","at":40},"line":"Walls are only suggestions."},{"id":"double-trouble","name":"Double Trouble","cards":["antler-skirmisher","stag-knight","grizzly-vanguard"],"task":{"n":"wins","at":60},"line":"Why hit once when twice is right there?"}],"achievements":[{"id":"ex-first-steps","icon":"🥾","name":"First Steps","desc":"Finish your first run.","tier":1,"rule":{"n":"finished","at":1}},{"id":"ex-runs-10","icon":"🎒","name":"Well-Worn Boots","desc":"Finish 10 runs.","tier":1,"rule":{"n":"finished","at":10}},{"id":"ex-runs-50","icon":"🗺️","name":"Old Hand","desc":"Finish 50 runs.","tier":2,"rule":{"n":"finished","at":50}},{"id":"ex-runs-200","icon":"🏕️","name":"Lives Out of a Knapsack","desc":"Finish 200 runs.","tier":3,"rule":{"n":"finished","at":200}},{"id":"ex-wins-25","icon":"🤝","name":"Twenty-Five Scuffles","desc":"Win 25 matches.","tier":1,"rule":{"n":"wins","at":25}},{"id":"ex-wins-100","icon":"💯","name":"A Hundred Scuffles","desc":"Win 100 matches.","tier":2,"rule":{"n":"wins","at":100}},{"id":"ex-wins-500","icon":"🏔️","name":"Five Hundred Scuffles","desc":"Win 500 matches.","tier":3,"rule":{"n":"wins","at":500}},{"id":"clear1","icon":"🏠","name":"Home by Dusk","desc":"Win a run (10 wins).","tier":2,"rule":{"n":"clears","at":1},"item":"title:homecomer"},{"id":"clear5","icon":"🏮","name":"Five Lanterns Lit","desc":"Win 5 runs.","tier":3,"rule":{"n":"clears","at":5},"item":"card-back:five-lanterns"},{"id":"ex-not-a-scratch","icon":"❤️","name":"Not a Scratch","desc":"Win a run with all 3 hearts.","tier":3,"rule":{"run":{"cleared":[1],"hearts":[3]}}},{"id":"ex-by-a-whisker","icon":"🐭","name":"By a Whisker","desc":"Win a run with 1 heart left.","tier":2,"rule":{"run":{"cleared":[1],"hearts":[1,1]}}},{"id":"ex-ten-for-ten","icon":"🌟","name":"Ten for Ten","desc":"Reach 10 wins before your first loss.","tier":3,"rule":{"run":{"opening":[10]}},"item":"name-effect:perfect-ten","announce":true},{"id":"ex-full-caravan","icon":"👥","name":"Full Caravan","desc":"Unlock every leader.","tier":2,"rule":{"n":"leaders","at":6},"item":"decor:caravan-in-miniature"},{"id":"ex-three-guides","icon":"🧭","name":"Three Guides Home","desc":"Win runs with 3 different leaders.","tier":3,"rule":{"n":"clearLeaders","at":3}},{"id":"ex-fond","icon":"💛","name":"Fond of Them","desc":"Raise a leader's mastery to Rare.","tier":1,"rule":{"mastery":"rare"}},{"id":"ex-wandering-one","icon":"✨","name":"The Wandering One","desc":"Raise a leader's mastery to Unique.","tier":3,"rule":{"mastery":"unique"},"item":"title:the-wandering-one","announce":true},{"id":"ex-hat-trick","icon":"🎯","name":"Hat Trick","desc":"Meet all 3 boss goals in one fight.","tier":3,"rule":{"run":{"goals":[3]}}},{"id":"ex-boss-toppler","icon":"👑","name":"Boss Toppler","desc":"Beat the boss.","tier":1,"rule":{"run":{"bossWon":[1]}}},{"id":"ex-goals-25","icon":"🥅","name":"Goal Getter","desc":"Meet 25 boss goals.","tier":2,"rule":{"n":"goals","at":25}},{"id":"ex-errands-10","icon":"📜","name":"Errand Runner","desc":"Complete 10 missions.","tier":1,"rule":{"n":"missions","at":10}},{"id":"ex-busy-day","icon":"📋","name":"Busy Day","desc":"Complete 6 missions in one run.","tier":2,"rule":{"run":{"missions":[6]}}},{"id":"relics12","icon":"🧿","name":"Magpie","desc":"Find 12 different artefacts.","tier":2,"rule":{"ledger":"relics","at":12},"item":"board-frame:curio-cabinet"},{"id":"boons5","icon":"🙏","name":"Blessed Five","desc":"Receive all 5 boons at least once.","tier":1,"rule":{"ledger":"boons","at":5},"item":"title:blessed-wanderer"},{"id":"ex-thrice-merged","icon":"🧬","name":"Thrice Merged","desc":"Merge one card 3 times in a run.","tier":1,"rule":{"run":{"mergeMax":[3]}}},{"id":"ex-overpacked","icon":"🧳","name":"Overpacked","desc":"Hold 6 artefacts in one run.","tier":2,"rule":{"run":{"artefacts":[6]}}},{"id":"ex-keep-walking","icon":"🚶","name":"Keep Walking","desc":"Reach 15 wins in one run.","tier":2,"rule":{"run":{"wins":[15]}}},{"id":"ex-last-signpost","icon":"🪧","name":"Past the Last Signpost","desc":"Reach 25 wins in one run.","tier":3,"rule":{"run":{"wins":[25]}},"item":"border:endless-road","announce":true},{"id":"ex-commoner","icon":"🌾","name":"Commoner's Crown","desc":"Win a run with an army of Commons only.","tier":3,"rule":{"run":{"cleared":[1],"commons":[1]}}},{"id":"ex-every-weather","icon":"🌦️","name":"Every Weather","desc":"Finish a run under each of the day's twists.","tier":3,"rule":{"n":"twists","at":10}},{"id":"ex-nothing-black","icon":"🔓","name":"Nothing Left Black","desc":"Unlock every card bundle.","tier":2,"rule":{"n":"bundles","at":10}},{"id":"ex-morning-person","icon":"🌅","name":"Morning Person","desc":"Earn Fresh Tracks on 30 days.","tier":2,"rule":{"n":"fresh","at":30}}],"history":{"keep":30},"tree":{"marks":{"win":1,"finish":2},"trunk":[{"at":6,"xp":100},{"at":15,"xp":100},{"at":27,"xp":150},{"at":42,"xp":150,"item":"trunk4"},{"at":60,"xp":150},{"at":80,"xp":200},{"at":105,"xp":200,"item":"trunk7"},{"at":135,"xp":200},{"at":170,"xp":250},{"at":210,"xp":300,"item":"trunk10"}],"branches":[{"opens":2},{"opens":4},{"opens":6}],"taskXp":200,"crown":{"trunk":10,"tasks":4,"xp":300},"tasks":[{"id":"tally-ho","name":"Tally Ho","desc":"Win 15 matches.","rule":{"sum":"wins","n":15}},{"id":"two-guides","name":"Two Guides","desc":"Finish runs with 2 different leaders.","rule":{"distinct":"leader","n":2}},{"id":"high-five","name":"High Five","desc":"Reach 5 wins in a run.","rule":{"runs":{"wins":[5]},"n":1}},{"id":"plain-folk","name":"Plain Folk","desc":"Win 3 matches in a run with Commons only.","rule":{"runs":{"commons":[1],"wins":[3]},"n":1}},{"id":"boss-botherer","name":"Boss Botherer","desc":"Meet 3 boss goals.","rule":{"sum":"goals","n":3}},{"id":"big-family","name":"Big Family","desc":"Finish a run with 18 or more cards.","rule":{"runs":{"finished":[1],"army":[18]},"n":1}},{"id":"early-bird","name":"Early Bird","desc":"Earn Fresh Tracks on 4 days.","rule":{"sum":"fresh","n":4}},{"id":"weather-watcher","name":"Weather Watcher","desc":"Finish runs under 3 different twists.","rule":{"distinct":"twist","n":3}},{"id":"errand-season","name":"Errand Season","desc":"Complete 6 missions.","rule":{"sum":"missions","n":6}},{"id":"travelling-light","name":"Travelling Light","desc":"Finish a run with 12 cards or fewer.","rule":{"runs":{"finished":[1],"army":[0,12]},"n":1}},{"id":"topple-the-boss","name":"Topple the Boss","desc":"Beat the boss.","rule":{"runs":{"bossWon":[1]},"n":1}},{"id":"spit-and-polish","name":"Spit and Polish","desc":"Merge 6 times.","rule":{"sum":"merges","n":6}},{"id":"hot-paws","name":"Hot Paws","desc":"Win 3 matches in a row.","rule":{"runs":{"streak":[3]},"n":1}},{"id":"pack-rat","name":"Pack Rat","desc":"End a run holding 4 or more artefacts.","rule":{"runs":{"artefacts":[4]},"n":1}}],"months":{"2027-01":{"theme":"Hoarfrost Trail","items":{"trunk4":"title:frost-footed","trunk7":"ex-heart:snowflake-hearts","trunk10":"banner:hoarfrost-path","crown":"border:icicle-fringe"}},"2027-02":{"theme":"Thaw Season","items":{"trunk4":"title:mud-season-veteran","trunk7":"ex-heart:raindrop-hearts","trunk10":"banner:meltwater","crown":"decor:rubber-boots"}},"2027-03":{"theme":"Frog Chorus","items":{"trunk4":"title:chorus-croaker","trunk7":"ex-heart:lily-hearts","trunk10":"banner:spring-pond","crown":"emote:ribbit"}},"2027-04":{"theme":"Blossom Drift","items":{"trunk4":"title:petal-dusted","trunk7":"ex-heart:blossom-hearts","trunk10":"banner:orchard-lane","crown":"name-effect:petal-fall"}},"2027-05":{"theme":"Mayfly Dance","items":{"trunk4":"title:dances-with-mayflies","trunk7":"ex-heart:bee-hearts","trunk10":"banner:meadow-hum","crown":"pet:bumblebee"}},"2027-06":{"theme":"Long Light","items":{"trunk4":"title:midsummer-rambler","trunk7":"ex-heart:sunflower-hearts","trunk10":"banner:golden-hour","crown":"border:sunbeam"}},"2027-07":{"theme":"Firefly Nights","items":{"trunk4":"title:firefly-catcher","trunk7":"ex-heart:firefly-hearts","trunk10":"banner:firefly-meadow","crown":"decor:jar-of-fireflies"}},"2027-08":{"theme":"Dry Grass Wander","items":{"trunk4":"title:sun-baked","trunk7":"ex-heart:wheat-hearts","trunk10":"banner:dry-grass-sea","crown":"emote:phew"}},"2027-09":{"theme":"Conker Season","items":{"trunk4":"title:conker-champion","trunk7":"ex-heart:apple-hearts","trunk10":"banner:windfall-orchard","crown":"name-effect:harvest-gold"}},"2027-10":{"theme":"Lantern Fog","items":{"trunk4":"title:briefly-lost-in-fog","trunk7":"ex-heart:fallen-leaf-hearts","trunk10":"banner:lantern-fog","crown":"pet:fog-owlet"}},"2027-11":{"theme":"Goose Skein","items":{"trunk4":"title:follows-the-geese","trunk7":"ex-heart:feather-hearts","trunk10":"banner:skein-at-dusk","crown":"border:flight-feathers"}},"2027-12":{"theme":"Hearth and Holly","items":{"trunk4":"title:keeper-of-the-hearth","trunk7":"ex-heart:holly-berry-hearts","trunk10":"banner:snowed-in-hearth","crown":"decor:mug-of-cocoa"}}}}};
+(function(root){
+'use strict';
+let bud = null;
+function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
+const D = typeof __EXPROGRESS__ !== 'undefined' ? __EXPROGRESS__
+  : (typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'expedition-progress.json')) : null);
+const KEY = 'bramblewood_exprogress_v1', DONE_KEEP = 60;
+const N_KEYS = ['runs', 'finished', 'left', 'wins', 'clears', 'goals', 'missions', 'fresh', 'bestWins'];
+const REC_NUM = ['day', 'at', 'finished', 'cleared', 'wins', 'losses', 'draws', 'hearts', 'bossWon', 'goals', 'missions', 'artefacts', 'merges', 'mergeMax', 'army', 'commons', 'streak', 'opening', 'fresh', 'xp'];
+const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
+const own = (o, k)=> isObj(o) && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+const num = x=> Math.max(0, Math.floor(Number(x) || 0));
+const str = (x, n)=> typeof x === 'string' && x.length <= (n || 80) ? x : null;
+const strs = (a, n)=> (Array.isArray(a) ? a : []).filter(x=> str(x)).slice(0, n || 200);
+const uniq = a=> [...new Set(a)];
+function needOf(L){ const c = D.curve; return L <= c.early.to ? c.early.base + c.early.step * (L - 1) : c.late.base + c.late.step * (L - c.early.to - 1); }
+function levelOf(xp){ xp = num(xp); let L = 1, at = 0;
+  while(L < D.curve.max && xp >= at + needOf(L)){ at += needOf(L); L++; }
+  return {level: L, into: xp - at, need: L < D.curve.max ? needOf(L) : 0, xp}; }
+const LEVEL_ITEM = {}; D.items.forEach(it=>{ if(it.source.from === 'level') LEVEL_ITEM[it.source.level] = it.id; });
+function recordOf(run, defs, opts){
+  if(!isObj(run) || !run.over || !Number.isFinite(run.hearts)) return null;
+  opts = opts || {}; const R = root && root.BramblewoodRogue, B = (R && R.EX && R.EX.BOSS) || {};
+  const after = Number.isFinite(opts.bossAfter) ? opts.bossAfter : Number.isFinite(B.AFTER) ? B.AFTER : 5, counts = opts.bossCounts != null ? !!opts.bossCounts : !!B.COUNTS;
+  const army = isObj(run.army) ? run.army : {}, ids = Object.keys(army), patches = isObj(run.patches) ? run.patches : {};
+  const fights = (Array.isArray(run.log) ? run.log : []).map(e=> typeof e === 'string' ? e : isObj(e) ? e.fight : null).filter(r=> r === 'w' || r === 'l' || r === 'd');
+  let streak = 0, best = 0, opening = 0, lost = false;
+  fights.forEach((r, i)=>{ if(i === after && run.boss && !counts) return;
+    if(r === 'w'){ best = Math.max(best, ++streak); if(!lost) opening++; } else if(r === 'l'){ streak = 0; lost = true; } });
+  const merged = ids.map(id=> num((patches[id] || {}).merged)), over = str(run.over, 12), done = over === 'fell' || over === 'cleared';
+  return {id: String(run.id), day: num(run.day), at: num(run.updatedAt), leader: str(run.leader), twist: str(run.twist), over,
+    finished: done ? 1 : 0, cleared: over === 'cleared' ? 1 : 0, wins: num(run.wins), losses: num(run.losses), draws: num(run.draws), hearts: num(run.hearts),
+    bossWon: isObj(run.boss) && run.boss.won ? 1 : 0, goals: isObj(run.boss) && Array.isArray(run.boss.met) ? run.boss.met.length : 0, missions: num(run.mdone),
+    artefacts: Array.isArray(run.relics) ? run.relics.length : 0, merges: merged.reduce((a, b)=> a + b, 0), mergeMax: Math.max(0, ...merged),
+    army: ids.reduce((a, id)=> a + num(army[id]), 0), commons: defs && ids.length && ids.every(id=> defs[id] && Bud().rankOf(defs[id].rarity) <= 1) ? 1 : 0,
+    streak: best, opening};
+}
+function runXp(rec){ const X = D.xp, parts = {finish: rec.finished ? X.finish : 0, wins: num(rec.wins) * X.win, goals: num(rec.goals) * X.goal, missions: num(rec.missions) * X.mission, clear: rec.cleared ? X.clear : 0};
+  const base = Object.keys(parts).reduce((a, k)=> a + parts[k], 0), mult = rec.fresh ? X.freshMult : 1; return {parts, base, mult, total: base * mult}; }
+const inRange = (v, r)=> v >= (r[0] == null ? -Infinity : r[0]) && v <= (r[1] == null ? Infinity : r[1]);
+const runMeets = (spec, rec)=> !!rec && Object.keys(spec).every(k=> inRange(num(rec[k]), spec[k]));
+const DERIVED = {leaders: p=> leadersOpen(p).length, bundles: p=> bundlesOpen(p).length, twists: p=> p.twists.length,
+  clearLeaders: p=> Object.keys(p.leaders).filter(id=> p.leaders[id].clears > 0).length};
+function have(rule, p, ctx){ return rule.ledger ? num(((ctx || {}).ledger || {})[rule.ledger]) : own(DERIVED, rule.n) ? DERIVED[rule.n](p) : num(p.n[rule.n]); }
+function meets(rule, p, rec, ctx){
+  if(!rule) return true;
+  if(rule.run) return runMeets(rule.run, rec);
+  if(rule.mastery){ const m = isObj(ctx && ctx.mastery) ? ctx.mastery : {}, want = Bud().rankOf(rule.mastery); return Object.keys(m).some(id=> Bud().rankOf(m[id]) >= want); }
+  return have(rule, p, ctx) >= rule.at;
+}
+const leadersOpen = p=> D.leaders.filter(l=> meets(l.task, p)).map(l=> l.id);
+const bundlesOpen = p=> D.bundles.filter(b=> meets(b.task, p)).map(b=> b.id);
+function leaderRoster(p){ return D.leaders.map(l=> ({id: l.id, unlocked: meets(l.task, p), task: l.task, have: l.task ? have(l.task, p) : 0, need: l.task ? l.task.at : 0})); }
+function lockedCards(p){ const open = bundlesOpen(p); return D.bundles.filter(b=> !open.includes(b.id)).reduce((a, b)=> a.concat(b.cards), []).sort(); }
+function filterPool(ids, locked){ const L = new Set(Array.isArray(locked) ? locked : []); return (ids || []).filter(id=> !L.has(id)); }
+function unlockedFor(p, pool){ const out = {}, open = leadersOpen(p), locked = lockedCards(p);
+  if(open.length < D.leaders.length) out.leaders = open.slice().sort();
+  if(locked.length) out.cards = uniq(filterPool(pool, locked)).sort();
+  return out; }
+function bundlesView(p){ return D.bundles.map(b=> ({id: b.id, unlocked: meets(b.task, p), cards: b.cards.slice(), task: b.task, have: have(b.task, p), need: b.task.at})); }
+function achievementsView(p, ctx){ return D.achievements.map(a=>{ const r = a.rule, counted = !!(r.n || r.ledger);
+  return {id: a.id, icon: a.icon, name: a.name, desc: a.desc, tier: a.tier, item: a.item || null, done: own(p.ach, a.id), have: counted ? Math.min(r.at, have(r, p, ctx)) : own(p.ach, a.id) ? 1 : 0, need: counted ? r.at : 1}; }); }
+function monthOf(day){ const d = new Date(num(day) * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); }
+function tasksOf(key){ const [y, mo] = key.split('-').map(Number), a = D.tree.tasks, k = 2 * D.tree.branches.length, at = ((y * 12 + mo - 1) * k) % a.length;
+  return Array.from({length: k}, (_, i)=> a[(at + i) % a.length]); }
+const nodeIds = key=> D.tree.trunk.map((t, i)=> 'trunk' + (i + 1)).concat(tasksOf(key).map(t=> 'task:' + t.id), ['crown']);
+function treeAfter(p, rec, day){
+  const T = D.tree, key = monthOf(day), out = {xp: 0, nodes: [], items: []};
+  if(p.month && p.month.key > key) return out;
+  if(!p.month || p.month.key !== key) p.month = {key, marks: 0, t: {}, d: {}, nodes: []};
+  const m = p.month, tasks = tasksOf(key), items = ((T.months[key] || {}).items) || {};
+  m.marks += num(rec.wins) * T.marks.win + (rec.finished ? T.marks.finish : 0);
+  tasks.forEach(t=>{ const r = t.rule;
+    if(r.sum) m.t[t.id] = num(m.t[t.id]) + num(rec[r.sum]);
+    else if(r.runs) m.t[t.id] = num(m.t[t.id]) + (runMeets(r.runs, rec) ? 1 : 0);
+    else if(r.distinct && rec.finished && str(rec[r.distinct])){ m.d[r.distinct] = uniq((m.d[r.distinct] || []).concat([rec[r.distinct]])); m.t[t.id] = m.d[r.distinct].length; } });
+  const done = id=> m.nodes.includes(id), finish = (id, xp, item)=>{ m.nodes.push(id); out.nodes.push(id); out.xp += xp; if(item && items[item]){ out.items.push(items[item]); p.treeItems = uniq(p.treeItems.concat([items[item]])); } };
+  T.trunk.forEach((n, i)=>{ if(!done('trunk' + (i + 1)) && m.marks >= n.at) finish('trunk' + (i + 1), n.xp, n.item); });
+  tasks.forEach((t, i)=>{ const b = T.branches[Math.floor(i / 2)]; if(!done('task:' + t.id) && done('trunk' + b.opens) && num(m.t[t.id]) >= t.rule.n) finish('task:' + t.id, T.taskXp); });
+  if(!done('crown') && done('trunk' + T.crown.trunk) && tasks.filter(t=> done('task:' + t.id)).length >= T.crown.tasks) finish('crown', T.crown.xp, 'crown');
+  return out;
+}
+function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && p.month.key === key ? p.month : {marks: 0, t: {}, nodes: []}, M = T.months[key] || {};
+  return {key, theme: M.theme || null, marks: m.marks, items: Object.assign({}, M.items || {}),
+    trunk: T.trunk.map((n, i)=> ({id: 'trunk' + (i + 1), at: n.at, xp: n.xp, item: n.item ? (M.items || {})[n.item] || null : null, done: m.nodes.includes('trunk' + (i + 1))})),
+    tasks: tasksOf(key).map((t, i)=> ({id: t.id, name: t.name, desc: t.desc, branch: Math.floor(i / 2), open: m.nodes.includes('trunk' + T.branches[Math.floor(i / 2)].opens),
+      have: Math.min(t.rule.n, num(m.t[t.id])), need: t.rule.n, done: m.nodes.includes('task:' + t.id)})),
+    crown: {item: (M.items || {}).crown || null, done: m.nodes.includes('crown')}}; }
+function newProgress(){ const n = {}; N_KEYS.forEach(k=> n[k] = 0); return {v: 1, xp: 0, n, freshDay: -1, leaders: {}, twists: [], ach: {}, hist: [], done: [], month: null, treeItems: []}; }
+const ID = /^[a-z0-9-]{1,60}$/;
+function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, leader: ID.test(r.leader) ? r.leader : null, twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
+function normProgress(o){
+  const z = newProgress(); if(!isObj(o)) return z;
+  z.xp = num(o.xp); N_KEYS.forEach(k=> z.n[k] = num(o.n && o.n[k])); z.freshDay = Number.isFinite(o.freshDay) ? Math.max(-1, Math.floor(o.freshDay)) : -1;
+  Object.keys(isObj(o.leaders) ? o.leaders : {}).forEach(id=>{ const e = o.leaders[id]; if(ID.test(id) && isObj(e)) z.leaders[id] = {runs: num(e.runs), clears: num(e.clears), best: num(e.best)}; });
+  z.twists = uniq(strs(o.twists, 50)); z.treeItems = uniq(strs(o.treeItems, 400)); z.done = strs(o.done, DONE_KEEP);
+  Object.keys(isObj(o.ach) ? o.ach : {}).forEach(id=>{ if(D.achievements.some(a=> a.id === id)) z.ach[id] = num(o.ach[id]) || 1; });
+  z.hist = (Array.isArray(o.hist) ? o.hist : []).map(cleanRec).filter(Boolean).slice(0, D.history.keep);
+  const m = o.month; if(isObj(m) && /^\d{4}-\d{2}$/.test(m.key)){ const t = {}, d = {};
+    const known = tasksOf(m.key).map(x=> x.id); Object.keys(isObj(m.t) ? m.t : {}).forEach(k=>{ if(known.includes(k)) t[k] = num(m.t[k]); });
+    ['leader', 'twist'].forEach(k=>{ if(isObj(m.d) && Array.isArray(m.d[k])) d[k] = uniq(strs(m.d[k], 50)); });
+    z.month = {key: m.key, marks: num(m.marks), t, d, nodes: uniq(strs(m.nodes, 40)).filter(id=> nodeIds(m.key).includes(id))}; }
+  return z;
+}
+function parse(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} return normProgress(o); }
+function apply(p, rec, ctx){
+  ctx = ctx || {}; rec = cleanRec(rec); if(!rec || p.done.includes(rec.id)) return null;
+  const day = Number.isFinite(ctx.day) ? Math.floor(ctx.day) : rec.day, L0 = levelOf(p.xp).level, before = {leaders: leadersOpen(p), bundles: bundlesOpen(p)};
+  rec.fresh = rec.finished && day > p.freshDay ? 1 : 0; if(rec.fresh) p.freshDay = day;
+  const n = p.n, run = runXp(rec), out = {xp: run.total, run, fresh: !!rec.fresh, levelFrom: L0, items: [], ach: [], leaders: [], bundles: [], nodes: []};
+  n.runs++; n.finished += rec.finished; n.left += rec.finished ? 0 : 1; n.wins += rec.wins; n.clears += rec.cleared; n.goals += rec.goals; n.missions += rec.missions; n.fresh += rec.fresh;
+  n.bestWins = Math.max(n.bestWins, rec.wins);
+  if(rec.leader){ const L = own(p.leaders, rec.leader) ? p.leaders[rec.leader] : (p.leaders[rec.leader] = {runs: 0, clears: 0, best: 0}); L.runs += rec.finished; L.clears += rec.cleared; L.best = Math.max(L.best, rec.wins); }
+  if(rec.finished && rec.twist && !p.twists.includes(rec.twist)) p.twists.push(rec.twist);
+  const t = treeAfter(p, rec, day); out.xp += t.xp; out.nodes = t.nodes; out.items.push(...t.items);
+  D.achievements.forEach(a=>{ if(own(p.ach, a.id) || !meets(a.rule, p, rec, ctx)) return; p.ach[a.id] = rec.at || 1; out.ach.push(a.id); out.xp += D.xp.medal[a.tier]; if(a.item) out.items.push(a.item); });
+  p.xp += out.xp; out.levelTo = levelOf(p.xp).level;
+  for(let L = L0 + 1; L <= out.levelTo; L++) if(LEVEL_ITEM[L]) out.items.push(LEVEL_ITEM[L]);
+  out.leaders = leadersOpen(p).filter(id=> !before.leaders.includes(id)); out.bundles = bundlesOpen(p).filter(id=> !before.bundles.includes(id));
+  p.hist = [Object.assign({}, rec, {xp: out.xp})].concat(p.hist).slice(0, D.history.keep); p.done = [rec.id].concat(p.done).slice(0, DONE_KEEP);
+  return out;
+}
+function addXp(p, xp){ const L0 = levelOf(p.xp).level, add = num(xp), items = []; p.xp += add; const L1 = levelOf(p.xp).level;
+  for(let L = L0 + 1; L <= L1; L++) if(LEVEL_ITEM[L]) items.push(LEVEL_ITEM[L]);
+  return {xp: add, levelFrom: L0, levelTo: L1, items}; }
+function itemsEarned(p){ const L = levelOf(p.xp).level, out = [];
+  for(let k = 2; k <= L; k++) if(LEVEL_ITEM[k]) out.push(LEVEL_ITEM[k]);
+  D.achievements.forEach(a=>{ if(a.item && own(p.ach, a.id)) out.push(a.item); });
+  return uniq(out.concat(p.treeItems)); }
+function catchUp(p, meta){ const m = isObj(meta) && isObj(meta.n) ? meta.n : {}; p.n.runs = Math.max(p.n.runs, num(m.runs)); p.n.finished = Math.max(p.n.finished, num(m.runs)); p.n.clears = Math.max(p.n.clears, num(m.clears)); return p; }
+function mergeProgress(a, b){
+  const A = parse(a), B = parse(b), z = newProgress(), u = (x, y)=> uniq(x.concat(y));
+  z.xp = Math.max(A.xp, B.xp); N_KEYS.forEach(k=> z.n[k] = Math.max(A.n[k], B.n[k])); z.freshDay = Math.max(A.freshDay, B.freshDay);
+  u(Object.keys(A.leaders), Object.keys(B.leaders)).forEach(id=>{ const x = own(A.leaders, id) ? A.leaders[id] : {}, y = own(B.leaders, id) ? B.leaders[id] : {}; z.leaders[id] = {runs: Math.max(num(x.runs), num(y.runs)), clears: Math.max(num(x.clears), num(y.clears)), best: Math.max(num(x.best), num(y.best))}; });
+  z.twists = u(A.twists, B.twists); z.treeItems = u(A.treeItems, B.treeItems); z.done = u(A.done, B.done).slice(0, DONE_KEEP);
+  u(Object.keys(A.ach), Object.keys(B.ach)).forEach(id=> z.ach[id] = Math.min(A.ach[id] || Infinity, B.ach[id] || Infinity));
+  const seen = new Set(); z.hist = A.hist.concat(B.hist).sort((x, y)=> y.at - x.at).filter(r=> !seen.has(r.id) && seen.add(r.id)).slice(0, D.history.keep);
+  const ma = A.month, mb = B.month;
+  if(ma && mb && ma.key === mb.key){ const t = {}, d = {}; u(Object.keys(ma.t), Object.keys(mb.t)).forEach(k=> t[k] = Math.max(num(ma.t[k]), num(mb.t[k])));
+    u(Object.keys(ma.d), Object.keys(mb.d)).forEach(k=> d[k] = u(ma.d[k] || [], mb.d[k] || []));
+    z.month = {key: ma.key, marks: Math.max(ma.marks, mb.marks), t, d, nodes: u(ma.nodes, mb.nodes)}; }
+  else z.month = !ma || (mb && mb.key > ma.key) ? mb : ma;
+  return JSON.stringify(z);
+}
+const api = {KEY, DATA: D, needOf, levelOf, recordOf, runXp, meets, leaderRoster, lockedCards, filterPool, unlockedFor, bundlesView, achievementsView,
+  monthOf, tasksOf, treeView, newProgress, normProgress, parse, apply, addXp, itemsEarned, catchUp, mergeProgress, merge: {[KEY]: mergeProgress}};
+if(typeof module !== 'undefined' && module.exports) module.exports = api;
+if(root) root.BramblewoodExProgress = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 (function(root){
 'use strict';
