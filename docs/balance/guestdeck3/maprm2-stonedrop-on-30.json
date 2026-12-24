@@ -1,0 +1,786 @@
+{
+ "_about": "MAPRM2: the game's To remove tiles per main map (tools/maprm2_list_2026_12_24.js)",
+ "maps": [
+  {
+   "n": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "focus": [
+    "swarm",
+    "foraging"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "focus": [
+    "thorns",
+    "inspiring",
+    "diurnal"
+   ],
+   "special": [
+    "Esprit"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 2,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "focus": [
+    "tide",
+    "armor",
+    "crabClaws"
+   ],
+   "special": [
+    "Loyal"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 3,
+   "id": "mq",
+   "name": "Clovermead",
+   "focus": [
+    "guardian",
+    "swift",
+    "nursing"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "focus": [
+    "delivery",
+    "waterBolt",
+    "wet"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "focus": [
+    "arrow",
+    "flying"
+   ],
+   "special": [
+    "Fencing"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "focus": [
+    "poison",
+    "ambush",
+    "strangle",
+    "cure"
+   ],
+   "special": [
+    "Bulwark"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "focus": [
+    "parasite",
+    "bleed",
+    "sap",
+    "nocturnal"
+   ],
+   "special": [
+    "Smoke Bomb"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "focus": [
+    "poisonPowder",
+    "sleepPowder",
+    "bloomCopy"
+   ],
+   "special": [
+    "Broodmother"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "focus": [
+    "illuminate",
+    "sonar",
+    "keenSense"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "focus": [
+    "plunder",
+    "paralysisPowder",
+    "stealth"
+   ],
+   "special": [
+    "Dynamite"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "focus": [
+    "twinStrike",
+    "pounce",
+    "offspring"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "focus": [
+    "taunt",
+    "shield"
+   ],
+   "special": [
+    "Carnage"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "focus": [
+    "shockBolt",
+    "pierce",
+    "sweep",
+    "sweepWide"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "focus": [
+    "wave",
+    "ink",
+    "stunOnHit",
+    "poisonBarbs"
+   ],
+   "special": [
+    "Trident",
+    "Octolash"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "focus": [
+    "evasive",
+    "poisonArrow",
+    "spawner"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "focus": [
+    "mighty",
+    "dart",
+    "fork",
+    "recoil"
+   ],
+   "special": [
+    "Fortify"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "focus": [
+    "bulldoze",
+    "carnage",
+    "overwhelm"
+   ],
+   "special": [
+    "Siege"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "focus": [
+    "intimidate",
+    "pickpocket"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "focus": [
+    "fireBolt",
+    "desperado",
+    "exploit",
+    "dry"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "focus": [
+    "rage",
+    "fireArrow",
+    "poisonBolt"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "focus": [
+    "forestry",
+    "pack",
+    "iceArrow"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "focus": [
+    "iceBolt",
+    "hibernate",
+    "expose",
+    "prepare"
+   ],
+   "special": [
+    "Frost-Bite"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "focus": [
+    "regen",
+    "weaken",
+    "slow"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "focus": [
+    "twinShot",
+    "serratedArrow",
+    "smokeBomb",
+    "bounty"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "focus": [
+    "shockBlast",
+    "momentum",
+    "devour"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "focus": [
+    "mining",
+    "quarrying",
+    "prospecting",
+    "barter"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "focus": [
+    "haste",
+    "puncture",
+    "embolden",
+    "bludgeon"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "focus": [
+    "mountainClimber",
+    "enfeeble",
+    "masonry"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "focus": [
+    "fireDart",
+    "serratedDart",
+    "injured",
+    "wither"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "focus": [
+    "scavenge",
+    "corrode"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "archer",
+     "name": "Archer",
+     "cards": [
+      {
+       "id": "stonedrop-vulture",
+       "yesOn": [],
+       "pool": [
+        30
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "focus": [
+    "excavate",
+    "harbinger",
+    "carrion"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "focus": [
+    "bulwark",
+    "fortify",
+    "sharpen",
+    "counterattack"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "focus": [
+    "mimic",
+    "waterBlast",
+    "tangle"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "focus": [
+    "poisonDart",
+    "web",
+    "gorge"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "focus": [
+    "tiny",
+    "blind",
+    "chained",
+    "inherentDarkness"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "focus": [
+    "salvage",
+    "dynamite",
+    "poisonBlast",
+    "acidBolt"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "focus": [
+    "iceDart",
+    "brittle",
+    "brittleHit"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "focus": [
+    "blast",
+    "endurance",
+    "dogfighter"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "harden",
+    "immolation"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "focus": [
+    "huge",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 41,
+   "id": "m23",
+   "name": "The Goldfeather Siege",
+   "focus": [
+    "pitchfork"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 42,
+   "id": "m24",
+   "name": "Goldfeather Keep",
+   "focus": [
+    "hoard",
+    "stem",
+    "armourer"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 43,
+   "id": "m6",
+   "name": "Wolfsbane Tundra",
+   "focus": [
+    "packHowl",
+    "bola"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 44,
+   "id": "mi",
+   "name": "The Ice Hollow",
+   "focus": [
+    "electricity"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 45,
+   "id": "m22",
+   "name": "Rimefire Springs",
+   "focus": [
+    "heat"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 46,
+   "id": "m10",
+   "name": "Eyrie Heights",
+   "focus": [
+    "decay",
+    "backstab"
+   ],
+   "special": [
+    "Fletcher"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 47,
+   "id": "mbb",
+   "name": "Bamboo Forest",
+   "focus": [
+    "rainmaker"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 48,
+   "id": "mcm",
+   "name": "The Caravan Market",
+   "focus": [
+    "usurper",
+    "coffee"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 49,
+   "id": "mo",
+   "name": "The Old Bramble",
+   "focus": [
+    "assault",
+    "thanatosis"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 50,
+   "id": "tw",
+   "name": "The Babel Spire",
+   "focus": [],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 51,
+   "id": "mwg",
+   "name": "Waterfall Gorge",
+   "focus": [
+    "acidBolt",
+    "masonry",
+    "waterBlast"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 52,
+   "id": "mjr",
+   "name": "Jungle River",
+   "focus": [
+    "devour",
+    "weaken"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 53,
+   "id": "msn",
+   "name": "Storm Night",
+   "focus": [
+    "shockBlast",
+    "momentum"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 54,
+   "id": "m9",
+   "name": "The Basalt Steps",
+   "focus": [
+    "harden",
+    "temper",
+    "sharpen",
+    "mining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 55,
+   "id": "me",
+   "name": "Eye of the Volcano",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 56,
+   "id": "mj",
+   "name": "The Open Blue",
+   "focus": [],
+   "special": [],
+   "yes": null,
+   "remove": []
+  }
+ ]
+}
