@@ -66,12 +66,12 @@ Benchmarks (sources at the end):
 | ID | Objective | Measure | Target | Now | By | Package |
 |---|---|---|---|---|---|---|
 | E1 | Anyone can play after the tutorial | guest e2e: tutorial part 1 → Expedition | works signed out | guest e2e passes (tests/rogue5: tutorial done, signed out: Home note, Front, Starter, Map, a fight, Reward, Map; 12-16, ROGUE5); the full-run timing waits for stage 5 | 12-21 | ROGUE stages 3-4 |
-| E2 | Run length (20 rounds) | tools/rogue/sim.js async mode and the timed e2e | a round median ≤ 2.5 min; a run ≤ 50 min, saved after every step | the model saves after every fight and answer (EXPASYNC2, 12-24); times wait for the async sim | 12-31 | EXPASYNC4, EXPASYNC5 |
-| E3 | Difficulty (20 rounds) | sim: first runs against a matched pool | 20-30% survive 20 rounds; per-round win rate against the pool 45-60% | the round track built (EXPASYNC2, 12-24); first stake / Heart numbers untuned | 12-31 | EXPASYNC4 |
+| E2 | Run length (to 10 wins or 3 hearts lost) | tools/rogue/sim.js async mode and the timed e2e | a round median ≤ 2.5 min (with its activity); a run ≤ 40 min (a won run is 10-14 rounds + the boss), saved after every step | the v 4 model saves after every fight and answer (EXPASYNC2B, 12-24); times wait for the async sim | 12-31 | EXPASYNC4, EXPASYNC5 |
+| E3 | Difficulty (10 wins, 3 hearts) | sim: first runs against a matched pool | 20-30% of first runs reach 10 wins; per-match win rate against the pool 45-60%; the boss won 35-55%, at least one boss goal met in ≥ 70% of boss fights | the v 4 rules built (EXPASYNC2B, 12-24); bramble Health, boss and goal numbers untuned | 12-31 | EXPASYNC4 |
 | E4 | Separate economy | test: no currency crosses to the main game except the weekly card pick and Ledger cosmetics | 0 leaks | ECON2B-1 done | 12-21 | ROGUE stage 3 |
 | E5 | A guest's run is kept on sign-up | merge test, two devices | 100% | spec | 12-17 | ROGUE3 |
 | E6 | Real opponents | share of online fights against real snapshots, once a round has 12 active snapshots | ≥ 70% | spec (needs the `ghost_decks` mode SQL, waiting on "apply it") | after the SQL | EXPASYNC7 |
-| E7 | Forged snapshots refused | validator tests (log replay, `rv`, size, ids) | 0 accepted | the choice log and replay built (EXPASYNC2, 12-24: a forged pick, merge or result replays to null); the validator next | 12-28 | EXPASYNC3 |
+| E7 | Forged snapshots refused | validator tests (log replay, `rv`, size, ids) | 0 accepted | **met** (EXPASYNC3, 12-24: `checkSnap` refuses 21 of 21 forgeries in tests/expasync3: army, record, hearts, artefacts, stats, log answers and results, seed, day, rules version, size, unknown cards, leader, Health); server-side check waits for EXPASYNC9 | 12-28 | EXPASYNC3 |
 
 ## F. Economy (differentiated and not confusing; owner 09:26)
 | ID | Objective | Measure | Target | Now | By | Package |

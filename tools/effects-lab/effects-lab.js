@@ -359,6 +359,7 @@
   $$('[data-st]').forEach(b=> b.addEventListener('click', ()=>{
     const c = $('#statusStage .board-card'); if(!c) return; const k = b.dataset.st;
     if(k === 'frost'){ const on = !c.classList.contains('is-frozen'); c.classList.toggle('is-frozen', on); if(on) S('freezeChime'); }
+    if(k === 'permafrost'){ const on = !c.classList.contains('is-permafrost'); c.classList.toggle('is-frozen', on || c.classList.contains('is-frozen')); c.classList.toggle('is-permafrost', on); if(on) S('freezeChime'); } // FROSTBITE2 (2026-12-24): the Permafrost rim on a Frozen card
     if(k === 'shock'){ glitchVfx(c); S('shockTone'); }
     if(k === 'feather'){ featherBurst(c); S('featherFlutter'); S('hitAt', 3, false); }
     if(k === 'shatter'){ c.classList.remove('is-frozen'); if(pixelShatterVfx(c, 900)){ S('pixelShatter'); setTimeout(()=>{ const t = c.querySelector('.card-tile'); if(t) gsap.to(t, {opacity:1, duration:.3}); }, 1400); } }
