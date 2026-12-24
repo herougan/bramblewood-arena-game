@@ -1,3 +1,9 @@
+## 2026-12-25 Package ARTFIX1: baked-in grey frames and flat grey / see-through card backgrounds
+- **Frames** (10 scene halves, 31 battle floors, 9 card portraits): the grey sheet gutter or rim is trimmed and the edge filled by mirroring the picture itself.
+- **Card backgrounds** (the other 76 of 85 portraits changed, e.g. Eastern Newt, Common Carp): flat grey or see-through areas now show a softened backdrop cut from the game's own battle art, matched to the animal; a few got only an edge repair. No new generations, nothing bought.
+- **QA** (`tools/art/qa.py`, fails before -> after): cards 41 -> 6, floors 19 -> 2, scenes 6 -> 0. Left for a later redo: oarfish, opah (water banding), obsidian-scorpion, savanna-cheetah, floors m21 and mt (stray pixels), phoenix-fledgling and rockslide-ram (89 px source).
+- **For the owner:** before / after sheet `docs/review/artfix1-sheet.webp`; any picture can be reverted from git.
+
 ## 2026-12-25 Package SPREAD1: how every mechanic and activity is spread (Maps 0-49, Expedition rounds 1-20)
 - **Chart** (owner 12-25 03:12): `docs/design/spread1-2026-12-25.md`, `.png`, `.json` from `tools/spread1/spread_2026_12_25.js` (+ `chart_png_2026_12_25.py`): each skill family, field, RPG place, side map, dungeon, puzzle, curiosity, free pack and boss by the map it first appears on and how often after; the Expedition's activity a round over 2,000 days with a run-length model that matches the saved league.
 - **Found:** clumps on Map 21 (6 new places), 8, 11 and 27 (5-6 new skills); no new place on Maps 22-30 / 33-39, no curiosity on 22-38, no free pack after 20; 20 skills met on one map only; the Temple met in 38.5% of runs, 56% of runs meet an activity twice in a row.
