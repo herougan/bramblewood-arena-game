@@ -1,0 +1,181 @@
+{
+ "mb:2-5": {
+  "code": "2-5",
+  "map": "mb",
+  "key": "2-5",
+  "deck": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 2,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1
+  },
+  "shieldOverride": 0,
+  "hqHp": 30,
+  "why": "Shield 8 -> 0; Health 17 -> 15 (hqHp 30, the story floor)",
+  "a0": 15.8,
+  "a": 32.5,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 2,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1
+  },
+  "start": 15.8,
+  "id": "2-5~h2"
+ },
+ "mq:1-A-4": {
+  "code": "3-4",
+  "map": "mq",
+  "key": "1-A-4",
+  "deck": {
+   "red-backed-salamander": 4,
+   "jay-pilferer": 4,
+   "terrier-pup": 1,
+   "meadow-rabbit": 1,
+   "cottontail": 1,
+   "chipmunk-cavalry": 4
+  },
+  "why": "springtail-hopper -4 / chipmunk-cavalry +4",
+  "a0": 46.3,
+  "a": 61.8,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "red-backed-salamander": 4,
+   "jay-pilferer": 4,
+   "terrier-pup": 1,
+   "springtail-hopper": 4,
+   "meadow-rabbit": 1,
+   "cottontail": 1
+  },
+  "start": 46.3,
+  "id": "3-4~r115"
+ },
+ "m4:8-7": {
+  "code": "9-7",
+  "map": "m4",
+  "key": "8-7",
+  "deck": {
+   "vampire-bat": 1,
+   "giant-cave-huntsman": 1,
+   "hawthorn-shieldbug": 1,
+   "gallery-orb-weaver": 3,
+   "cave-olm": 4,
+   "cinder-gecko": 3,
+   "cave-cricket": 1
+  },
+  "why": "corpse-flower-beetle -1 / cave-cricket +1",
+  "a0": 36.5,
+  "a": 44.3,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "vampire-bat": 1,
+   "giant-cave-huntsman": 1,
+   "corpse-flower-beetle": 1,
+   "hawthorn-shieldbug": 1,
+   "gallery-orb-weaver": 3,
+   "cave-olm": 4,
+   "cinder-gecko": 3
+  },
+  "start": 36.5,
+  "id": "9-7~r11"
+ },
+ "mv:11-A-4": {
+  "code": "24-4",
+  "map": "mv",
+  "key": "11-A-4",
+  "deck": {
+   "raccoon-bandit": 1,
+   "raccoon-warlord": 4,
+   "frostbitten-wolverine": 4,
+   "gangrenous-leech": 4,
+   "quill-flinger-porcupine": 2,
+   "acorn-pelter-squirrel": 1
+  },
+  "shieldOverride": 96,
+  "why": "Shield 39 -> 96 (rule 48)",
+  "a0": 52.3,
+  "a": 44.5,
+  "target": 35,
+  "lo": 27,
+  "hi": 43,
+  "deck0": {
+   "raccoon-bandit": 1,
+   "raccoon-warlord": 4,
+   "frostbitten-wolverine": 4,
+   "gangrenous-leech": 4,
+   "quill-flinger-porcupine": 2,
+   "acorn-pelter-squirrel": 1
+  },
+  "start": 52.3,
+  "id": "24-4~r191"
+ },
+ "md:18-1": {
+  "code": "19-1",
+  "map": "md",
+  "key": "18-1",
+  "deck": {
+   "armadillo-guard": 3,
+   "dune-jackal": 4,
+   "frillneck-duelist": 4,
+   "roadrunner-courier": 4,
+   "worker-ant": 1,
+   "caustic-scorpion": 1
+  },
+  "why": "caustic-scorpion -2 / frillneck-duelist +2",
+  "a0": 62.3,
+  "a": 68.8,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "armadillo-guard": 3,
+   "dune-jackal": 4,
+   "frillneck-duelist": 2,
+   "roadrunner-courier": 4,
+   "worker-ant": 1,
+   "caustic-scorpion": 3
+  },
+  "start": 62.3,
+  "id": "19-1~r130"
+ },
+ "mg:2-B-4": {
+  "code": "2-A-4",
+  "map": "mg",
+  "key": "2-B-4",
+  "deck": {
+   "pincushion-urchin": 3,
+   "limpet-clinger": 4,
+   "raccoon-nightcrew": 3,
+   "oystercatcher": 4
+  },
+  "why": "octopus-tactician deck copy -1 / pincushion-urchin +1 (it still leads, CONTENT12-2)",
+  "a0": 29.3,
+  "a": 52,
+  "target": 67.5,
+  "lo": 59.5,
+  "hi": 75.5,
+  "deck0": {
+   "octopus-tactician": 1,
+   "pincushion-urchin": 2,
+   "limpet-clinger": 4,
+   "raccoon-nightcrew": 3,
+   "oystercatcher": 4
+  },
+  "start": 46.5,
+  "id": "2-A-4~hpincus",
+  "forced": "the leader octopus-tactician stays (brought out once); its deck copy out (CONTENT12-2: a leader may sit outside its deck)"
+ }
+}
