@@ -38,3 +38,16 @@ wandering-traveller boss 40/75 53%
 wolfsbane-alpha boss 23/80 29%
 yeti-chieftain boss 18/49 37%
 600:12%(42) 601:34%(41) 602:24%(37) 603:54%(41) 604:62%(37) 605:39%(41) 606:28%(39) 607:82%(39) 608:21%(38) 609:97%(36)
+
+# config G (Mage on the Skyward base, Yeti on its starter's):
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 3:2      720      5%     67%        3.49   51%/49%/0% (51%/49%/0%)         50%      78%   1.03      2.83    20.3 / 39.8            3.20           8.8       99%
+   wins: 0:12% 1:17% 2:20% 3:8% 4:11% 5:11% 6:7% 7:3% 8:4% 9:2% 10:5% | by round: r1 52% r2 53% r3 50% r4 49% r5 51% r6 53% r8 51% r10 54% r12 46%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 120 3.0 2%, legate-of-rivergate 120 2.9 1%, wandering-mage 120 2.7 2%, wandering-traveller 120 3.9 10%, wolfsbane-alpha 120 4.0 7%, yeti-chieftain 120 4.4 12% | bramble hp r1 16, r5 21, r10 29
+gold-throat-elder boss 31/55 56%
+legate-of-rivergate boss 22/49 45%
+wandering-mage boss 24/44 55%
+wandering-traveller boss 35/68 51%
+wolfsbane-alpha boss 31/75 41%
+yeti-chieftain boss 43/79 54%
+600:21%(34) 601:50%(34) 602:30%(37) 603:53%(38) 604:62%(39) 605:38%(34) 606:30%(33) 607:90%(39) 608:20%(40) 609:98%(42)
