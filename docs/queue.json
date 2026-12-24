@@ -2646,6 +2646,34 @@
    "updated": "2026-12-24T20:26:14",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BAL1224",
+   "kind": "package",
+   "branch": "bal1224",
+   "worktree": "/home/claude/wt-bal1224",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T20:43:09",
+   "updated": "2026-12-24T20:54:35",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ANNOUNCE1B",
+   "kind": "package",
+   "branch": "announce1b",
+   "worktree": "/home/claude/wt-announce1b",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-24T21:05:36",
+   "updated": "2026-12-24T21:05:47",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
