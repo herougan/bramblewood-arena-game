@@ -61,6 +61,7 @@ const opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); ret
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const LO = 0.12, HI = 0.92; // the pass's band: not always losable, not auto-winnable
 const KEEP_CURRENT = argv.includes('--keep'); // decks: the map's current deck is a candidate (2026-10-19, package CB)
+const SEED_REC = opt('seed-rec', '') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, opt('seed-rec')), 'utf8')) : null; // GUESTDECK2: decks --seed-rec=<record.json>
 const REPAIR = argv.includes('--repair'); // decks: swap only the cards not held there (2026-12-14, BALROAD3)
 // 2026-12-15 (BALROAD5): --refresh=a,b (with --repair) re-picks those cards' slots as if stale, the card a candidate; --repair-games=N games a fight (24)
 const REFRESH = new Set((opt('refresh', '') || '').split(',').filter(Boolean)), REPAIR_GAMES = +opt('repair-games', 24);
@@ -174,8 +175,11 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
     const ps = held ? score(p) : -1; if(ps > best){ best = ps; deck = p; } } /* the pool only grows, so last map's deck is a candidate */
   // 2026-10-19 (package CB, --keep): the map's current deck is a candidate too (when every card of it is still owned there), so a rebuild
   // after a card pass keeps a deck unless the search finds a better one, instead of reshuffling every map
-  if(KEEP_CURRENT && G.WINRATE_REF_DECKS.road[mapNo]){ const cur = Object.assign({}, G.WINRATE_REF_DECKS.road[mapNo]), own = new Set(ids);
-    if(Object.keys(cur).every(id=> own.has(id)) && deckSize(cur) === 20){ const cs = score(cur); if(cs >= best){ best = cs; deck = cur; } } }
+  // 2026-12-24 (GUESTDECK2): --seed-rec=<record> (decks) makes that record's deck for this map the current one (a second pass on GitHub, whose shards
+  // build maps apart: each map then meets its own and the map before's first-pass decks, as the one-after-another build does)
+  const curDeck = SEED_REC && SEED_REC.road && SEED_REC.road[mapNo] ? Object.fromEntries(SEED_REC.road[mapNo].cards.map(c=> [c.id, c.n])) : KEEP_CURRENT ? G.WINRATE_REF_DECKS.road[mapNo] : null;
+  if(curDeck){ const cur = Object.assign({}, curDeck), own = new Set(ids);
+    if(Object.keys(cur).every(id=> own.has(id) && cur[id] <= cap(id)) && deckSize(cur) === 20){ const cs = score(cur); if(cs >= best){ best = cs; deck = cur; } } }
   const rnd = E.mulberry32(seed), top = ids.slice(0, 40);
   for(let it = 0; it < 40; it++){
     const cur = Object.keys(deck), out = cur[Math.floor(rnd() * cur.length)];
@@ -559,7 +563,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   // map (The Long Burrow, Map 35) builds no deck; the deck before is the nearest built one (Maps 37-40 are reserved)
   const OUT_FILE = opt('out', null) ? path.resolve(ROOT, opt('out')) : null, REP_FILE = OUT_FILE || DECKS_FILE;
   let rep = {}; try{ rep = JSON.parse(fs.readFileSync(REP_FILE, 'utf8')); }catch(e){}
-  rep.road = rep.road || {}; rep.note = OUT_FILE ? `Map reference decks, a record (tools/skirmish_pass.js decks --pool=${POOL_KIND} --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.` : 'Road decks (tools/skirmish_pass.js decks); the game reads them from arena_app.js WINRATE_REF_DECKS. Map 0 plays the Otter starter.';
+  rep.road = rep.road || {}; if(SEED_REC) Object.entries(SEED_REC.road || {}).forEach(([k, v])=>{ if(+k < FROM && !rep.road[k]) rep.road[k] = v; }); // GUESTDECK2: the maps before come from --seed rep.note = OUT_FILE ? `Map reference decks, a record (tools/skirmish_pass.js decks --pool=${POOL_KIND} --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.` : 'Road decks (tools/skirmish_pass.js decks); the game reads them from arena_app.js WINRATE_REF_DECKS. Map 0 plays the Otter starter.';
   if(OUT_FILE) rep.pool = POOL_KIND === 'walk' ? `walk${WALK_PG ? ' (PG, ' + WALK_SIDE + ')' : ' (legacy)'}: the cards at least ${WALK_K / 2 + 1} of ${WALK_K} BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..${WALK_K}) hold arriving at the map, up to the middle player's copies` : 'road: Base + every earlier main map\'s reward cards';
   const asCards = d=> ({cards: Object.entries(d).map(([id, n])=> ({id, name: (CARD_DEFS_BASELINE[id]||{}).name || id, n}))});
   for(let no = FROM; no <= TO; no++){ const t = Date.now(), fm = F.filter(f=> f.mapNo === no && !f.side && !f.endless); if(!fm.length){ console.log('Map', no, 'has no fights'); continue; }

@@ -18,8 +18,10 @@ if(a[0] === 'run'){
   const maps = []; for(let m = lo; m <= hi; m++) if((m - lo) % of === sh) maps.push(m);
   for(const m of maps){ const tmp = path.join(os.tmpdir(), `refdeck-${m}.json`), t = Date.now();
     // 2026-12-24 (GUESTDECK2): only=hummingbirds (gauntlet.yml's only input) walks the Hummingbirds (skirmish_pass --side); only=legacy the pre-PG walk
-    const side = opt('only', '') === 'hummingbirds' ? ['--side=hummingbirds'] : opt('only', '') === 'legacy' ? ['--walk=legacy'] : [];
-    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', opt('only', '') === 'road' ? 'road' : 'walk'), `--out=${tmp}`].concat(side), {cwd: ROOT, stdio: 'inherit'});
+    // only is a comma list: road | hummingbirds | legacy | seed:<record.json> (a second pass: skirmish_pass decks --seed-rec)
+    const tok = (opt('only', '') || '').split(',').filter(Boolean), seed = tok.find(t=> /^seed:/.test(t));
+    const side = (tok.includes('hummingbirds') ? ['--side=hummingbirds'] : []).concat(tok.includes('legacy') ? ['--walk=legacy'] : [], seed ? ['--seed-rec=' + seed.slice(5)] : []);
+    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', tok.includes('road') ? 'road' : 'walk'), `--out=${tmp}`].concat(side), {cwd: ROOT, stdio: 'inherit'});
     const rec = JSON.parse(fs.readFileSync(tmp, 'utf8'));
     if(rec.road && rec.road[m]) fs.appendFileSync(out, JSON.stringify({map: m, built: rec.road[m], pool: rec.pool, s: Math.round((Date.now() - t) / 1000)}) + '\n'); }
 } else if(a[0] === 'sum'){

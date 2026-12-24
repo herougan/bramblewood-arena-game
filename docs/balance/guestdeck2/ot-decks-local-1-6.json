@@ -1,0 +1,394 @@
+{
+ "road": {
+  "1": {
+   "pool": 22,
+   "score": 66.7,
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "rivergate-recruit",
+     "name": "Rivergate Recruit",
+     "n": 5
+    },
+    {
+     "id": "otter-ferryman",
+     "name": "Otter Ferryman",
+     "n": 2
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "n": 3
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "great-crested-grebe",
+     "name": "Great Crested Grebe",
+     "n": 3
+    },
+    {
+     "id": "elder-willow",
+     "name": "Elder Willow",
+     "n": 1
+    },
+    {
+     "id": "silver-minnow",
+     "name": "Minnow",
+     "n": 1
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "n": 1
+    },
+    {
+     "id": "hedgerow-shrew",
+     "name": "Common Shrew",
+     "n": 1
+    },
+    {
+     "id": "crossed-eyes",
+     "name": "Rock Pigeon",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  },
+  "2": {
+   "pool": 34,
+   "score": 38.3,
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "rivergate-recruit",
+     "name": "Rivergate Recruit",
+     "n": 5
+    },
+    {
+     "id": "otter-ferryman",
+     "name": "Otter Ferryman",
+     "n": 2
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "n": 3
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "great-crested-grebe",
+     "name": "Great Crested Grebe",
+     "n": 3
+    },
+    {
+     "id": "silver-minnow",
+     "name": "Minnow",
+     "n": 1
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "n": 1
+    },
+    {
+     "id": "crossed-eyes",
+     "name": "Rock Pigeon",
+     "n": 1
+    },
+    {
+     "id": "shell-cracker",
+     "name": "Shell-Cracker",
+     "n": 1
+    },
+    {
+     "id": "otter-shieldback",
+     "name": "Otter Shieldback",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  },
+  "3": {
+   "pool": 45,
+   "score": 73.3,
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "rivergate-recruit",
+     "name": "Rivergate Recruit",
+     "n": 5
+    },
+    {
+     "id": "otter-ferryman",
+     "name": "Otter Ferryman",
+     "n": 2
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "n": 3
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "great-crested-grebe",
+     "name": "Great Crested Grebe",
+     "n": 3
+    },
+    {
+     "id": "silver-minnow",
+     "name": "Minnow",
+     "n": 1
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "n": 1
+    },
+    {
+     "id": "crossed-eyes",
+     "name": "Rock Pigeon",
+     "n": 1
+    },
+    {
+     "id": "shell-cracker",
+     "name": "Shell-Cracker",
+     "n": 1
+    },
+    {
+     "id": "otter-shieldback",
+     "name": "Otter Shieldback",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  },
+  "4": {
+   "pool": 56,
+   "score": 71.4,
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "name": "Glintsnatch Magpie",
+     "n": 1
+    },
+    {
+     "id": "puddle-skimmer",
+     "name": "Pond Skater",
+     "n": 1
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "n": 1
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "n": 1
+    },
+    {
+     "id": "otter-ferryman",
+     "name": "Otter Ferryman",
+     "n": 4
+    },
+    {
+     "id": "conch-crawler",
+     "name": "Conch",
+     "n": 1
+    },
+    {
+     "id": "otter-angler",
+     "name": "Otter Angler",
+     "n": 4
+    },
+    {
+     "id": "otter-shieldback",
+     "name": "Otter Shieldback",
+     "n": 1
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 1
+    },
+    {
+     "id": "rivergate-recruit",
+     "name": "Rivergate Recruit",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  },
+  "5": {
+   "pool": 92,
+   "score": 58.3,
+   "cards": [
+    {
+     "id": "pond-paddler",
+     "name": "Pond Paddler",
+     "n": 3
+    },
+    {
+     "id": "puddle-skimmer",
+     "name": "Pond Skater",
+     "n": 1
+    },
+    {
+     "id": "nectar-sipper",
+     "name": "Nectar Sipper",
+     "n": 1
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "n": 1
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "n": 2
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "n": 2
+    },
+    {
+     "id": "otter-angler",
+     "name": "Otter Angler",
+     "n": 1
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "river-dolphin",
+     "name": "River Dolphin",
+     "n": 3
+    },
+    {
+     "id": "marsh-mallow-hare",
+     "name": "Brown Hare",
+     "n": 1
+    },
+    {
+     "id": "king-maker",
+     "name": "King Maker",
+     "n": 2
+    },
+    {
+     "id": "eagle-diver",
+     "name": "Eagle Diver",
+     "n": 2
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  },
+  "6": {
+   "pool": 98,
+   "score": 60.7,
+   "cards": [
+    {
+     "id": "pond-paddler",
+     "name": "Pond Paddler",
+     "n": 3
+    },
+    {
+     "id": "puddle-skimmer",
+     "name": "Pond Skater",
+     "n": 1
+    },
+    {
+     "id": "nectar-sipper",
+     "name": "Nectar Sipper",
+     "n": 1
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "n": 1
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "n": 2
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "river-dolphin",
+     "name": "River Dolphin",
+     "n": 3
+    },
+    {
+     "id": "marsh-mallow-hare",
+     "name": "Brown Hare",
+     "n": 1
+    },
+    {
+     "id": "king-maker",
+     "name": "King Maker",
+     "n": 2
+    },
+    {
+     "id": "eagle-diver",
+     "name": "Eagle Diver",
+     "n": 2
+    },
+    {
+     "id": "gannet-nestweaver",
+     "name": "Northern Gannet",
+     "n": 2
+    },
+    {
+     "id": "sunfeather-scout",
+     "name": "Sunfeather Scout",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-24"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=walk --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "walk (PG, otters): the cards at least 6 of 10 BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..10) hold arriving at the map, up to the middle player's copies"
+}
