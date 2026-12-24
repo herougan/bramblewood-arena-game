@@ -2590,6 +2590,20 @@
    "updated": "2026-12-24T18:36:34",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXPUNLOCK1",
+   "kind": "package",
+   "branch": "expunlock1",
+   "worktree": "/home/claude/wt-expunlock1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T18:40:02",
+   "updated": "2026-12-24T18:40:02",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
