@@ -8,8 +8,10 @@
 (function(root){
 'use strict';
 
-function Gh(){ return root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null); }
-function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null); }
+// 2026-12-24 (EXPASYNC3): kept once found (a require on every rng draw made Node runs spend most of their time resolving the module)
+let gh = null, bud = null;
+function Gh(){ return gh || (gh = root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null)); }
+function Bud(){ return bud || (bud = root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null)); }
 
 const KEY = 'bramblewood_expedition_v1';
 const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2,
@@ -575,6 +577,99 @@ function replay(ctx, seed, day, log){
     const ok = f != null ? own(RES, f) && fightDone(ctx, run, RES[f], 0, 0, isObj(e) ? e.facts : null) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
   return run;
 }
+// ---- EXPASYNC3 (2026-12-24, plan section 3; owner 12-24 16:17 "AI decks going through the whole loop (fighting each other - async battles like super auto pets,
+// collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick, and a league of bots.
+// A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
+// RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
+const RV = 1, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14};
+const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'twist'];
+const canon = x=> Array.isArray(x) ? '[' + x.map(canon).join(',') + ']' : isObj(x) ? '{' + Object.keys(x).sort().map(k=> JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}' : JSON.stringify(x);
+function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
+  const s = {rv: RV, seed: run.seed, day: run.day, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
+// A snapshot from anyone, checked: its size, rules version and cards, then its log replayed from (seed, day) to this very state (key order free, as a
+// database may sort keys). Returns the rebuilt run, or null; an object checked once is remembered.
+const CHECKED = new WeakMap();
+function checkSnap(ctx, s){
+  if(!isObj(s)) return null; if(CHECKED.has(s)) return CHECKED.get(s);
+  let run = null;
+  try{ if(s.rv === RV && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
+    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log), back = r && snapshotOf(r);
+      if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
+  CHECKED.set(s, run); return run;
+}
+// A bot's answer to whatever its run waits on (one step), from its seed and log length: the best-ranked card, a random option it can take, the Shop's
+// cheapest card or artefact it can pay for, Rest when hurt, Endless after the 10th win. Always answers (skip, leave or rest at worst).
+function botAnswer(ctx, run){
+  const p = run.pending; if(run.over || !p || p.k === 'fight') return false;
+  const r = rngFor(run.seed, 'bot', run.log.length), pick = a=> a[Math.floor(r() * a.length)], ch = c=> choose(ctx, run, c, 0), idx = a=> shuffle(a.map((x, i)=> i), r);
+  if(p.k === 'leader') return ch({pick: Math.floor(r() * p.o.length)});
+  if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
+  if(p.k === 'end') return ch({pick: 'endless'});
+  if(p.k === 'steps'){ const s = p.steps[0], order = s.t === 'card' ? idx(s.o).sort((a, b)=> rk(ctx, s.o[b]) - rk(ctx, s.o[a])) : idx(s.o);
+    return order.some(i=> ch({pick: i})) || ch({skip: true}); }
+  if(p.k === 'camp') return (run.hp < run.maxHp && ch({pick: 'rest'})) || idx(p.o).some(i=>{ const o = p.o[i]; return ch({pick: o.id, card: pick(optTargets(ctx, run, o, 0).concat(['']))}); }) || ch({pick: 'rest'});
+  if(p.k === 'act'){ for(const i of idx(p.o)){ const o = p.o[i], need = own(OPT, o.id) ? OPT[o.id].need : 0, cards = [];
+      for(let k = 0; k < need; k++){ const t = optTargets(ctx, run, o, k).filter(x=> !cards.includes(x)); if(t.length) cards.push(pick(t)); }
+      if(ch(need === 1 ? {pick: i, card: cards[0]} : {pick: i, cards})) return true; }
+    return ch({leave: true}); }
+  if(p.k === 'shop'){ const buy = p.stock.map((x, i)=> i).filter(i=> ['card', 'relic'].includes(p.stock[i].t) && !p.sold.includes(i) && p.stock[i].price <= run.shells).sort((a, b)=> p.stock[a].price - p.stock[b].price || a - b);
+    return buy.some(i=> ch({buy: i})) || ch({leave: true}); }
+  return false;
+}
+// A bot's fight facts, seeded by its run and fight count (a bot meets some goals and missions as a player would).
+function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
+  return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
+// A bot's run up to round r's match with exactly w wins (the others draws past 2 losses, so it never falls), on the day's structure; null if no such record.
+// Bots are seeded by (day, r, w, i): every player that day meets the same fill. Remembered per ctx.
+const BOTS = new WeakMap();
+function botSnap(ctx, day, r, w, i){
+  if(!(r >= 1) || !(w >= 0) || w > r - 1) return null;
+  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|'); BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
+  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w));
+  let lost = 0, out = null;
+  for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
+    if(p.k !== 'fight'){ if(!botAnswer(ctx, run)) break; continue; }
+    if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
+    const res = p.kind === 'boss' ? rngFor('bot|' + key, 'boss')() < 0.45 : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
+    if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
+  memo.set(key, out); return out;
+}
+// The stage's pool for run: rows [{owner, at, snap}] (the newest per owner, the last SNAP.DAYS days when now is given), at run's round, within NEAR wins,
+// not me, not met this run, each checked; then bots at (day, round, wins) up to POOL.
+function poolFor(ctx, run, rows, me, now){
+  const met = new Set(run.met || []), newest = {}, out = [];
+  (Array.isArray(rows) ? rows : []).forEach(x=>{ if(!isObj(x) || typeof x.owner !== 'string' || x.owner === me || met.has(x.owner) || !isObj(x.snap)) return;
+    if(Number.isFinite(now) && !(x.at >= now - SNAP.DAYS * 864e5)) return;
+    if(!newest[x.owner] || (x.at || 0) > (newest[x.owner].at || 0)) newest[x.owner] = x; });
+  Object.keys(newest).sort().forEach(o=>{ const s = newest[o].snap;
+    if(s.round === run.round && Math.abs((Number(s.wins) || 0) - run.wins) <= SNAP.NEAR && checkSnap(ctx, s)) out.push({owner: o, snap: s}); });
+  for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
+  return out;
+}
+// The pick: the closest record, a player before a bot in that group, seeded by (seed, round), so a reload picks the same.
+function pickFoe(run, pool){
+  const d = x=> Math.abs(x.snap.wins - run.wins), list = (pool || []).filter(x=> isObj(x) && isObj(x.snap)); if(!list.length) return null;
+  const best = Math.min(...list.map(d)), group = list.filter(x=> d(x) === best), real = group.filter(x=> !x.bot), from = real.length ? real : group;
+  return from[Math.floor(rngFor(run.seed, 'foe', run.round)() * from.length)];
+}
+// The foe kept in the waiting match (its fighting state, no log), once; its owner joins run.met. Neither is game state the replay rebuilds.
+function setFoe(run, x){ const p = run && run.pending; if(!p || p.k !== 'fight' || p.kind !== 'fight' || p.foe || !isObj(x) || !isObj(x.snap)) return false;
+  const f = {owner: x.owner, bot: !!x.bot}; SNAP_KEYS.forEach(k=> f[k] = x.snap[k]); p.foe = JSON.parse(JSON.stringify(f)); run.met = (run.met || []).concat([x.owner]); return true; }
+// The whole loop without a server: n bot runs start on the day; each round every run at its match uploads, then meets one from the stage's pool and fights it
+// with fight(run, foe) -> {res, facts} (foe: a pool entry, or {boss: node} for the boss), then walks its stops. Returns the runs and who met whom.
+function league(ctx, day, n, fight){
+  const runs = [], rows = [], meets = [];
+  for(let i = 0; i < n; i++){ const run = newRun('league|' + day + '|' + i, null, 0, ROUND_V, day); while(run.pending && run.pending.k !== 'fight' && botAnswer(ctx, run)); runs.push(run); }
+  const walk = run=>{ for(let g = 0; g < 500 && !run.over && run.pending && run.pending.k !== 'fight'; g++) if(run.pending.k === 'end' ? !choose(ctx, run, {pick: 'rest'}, 0) : !botAnswer(ctx, run)) break; }; // a league run rests at the 10th win
+  for(let round = 1; round <= EX.RD.STOP && runs.some(r=> !r.over); round++){
+    runs.forEach((run, i)=>{ if(!run.over && run.round === round){ const s = snapshotOf(run); if(s) rows.push({owner: 'p' + i, at: round, snap: s}); } });
+    runs.forEach((run, i)=>{ if(run.over || run.round !== round || !run.pending || run.pending.kind !== 'fight') return;
+      const x = pickFoe(run, poolFor(ctx, run, rows, 'p' + i)); setFoe(run, x); meets.push({round, me: 'p' + i, foe: x ? x.owner : null, bot: !!(x && x.bot)});
+      let out = fight(run, x); if(!fightDone(ctx, run, out.res, 0, 0, out.facts)) return; walk(run);
+      if(run.pending && run.pending.kind === 'boss'){ out = fight(run, {boss: run.pending.foe}); fightDone(ctx, run, out.res, 0, 0, out.facts); walk(run); } });
+  }
+  return {runs, meets};
+}
 // A fight's end: Health as the fight left it; a win pays Shells and lines up the stop's picks (made now, all at once); a boss lifts the army.
 // facts (v 4): fightFacts of the fight, for the boss's goals and the missions; hp is a v 4 fight's own Health, which never reaches the run (EXA-2).
 function fightDone(ctx, run, won, hp, now, facts){
@@ -734,7 +829,7 @@ function keepRun(x, y){
 const api = {KEY, EX, ROW_STOPS, SLOTS, STARTERS, PERK_TOP, RELICS, ARTS, TARGETS, FK, fkId, TEMPLE, TECH, MUTATE, ENHANCE, BR_UP, OPT, POOLS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   artRoll, artOffers, artPrice, gainArt, fxList, fxSum, brOf, cardMods, mergeEffects, fightMods, fieldRules, actOffers, optTargets, optOk,
   offerable, newRun, reachable, enter, fightDone, choose, abandon, ROUND_V, roundFight, replay, LEADERS, TWISTS, GOALS, MISSIONS, FACTS, LEVEL_ONLY, NO_LEVEL, MASTERY, mastery,
-  fightFacts, dayOf, bossFor, activityFor, baseOf, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  fightFacts, dayOf, bossFor, activityFor, baseOf, RV, SNAP, SNAP_KEYS, snapshotOf, checkSnap, botAnswer, botFacts, botSnap, poolFor, pickFoe, setFoe, league, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
