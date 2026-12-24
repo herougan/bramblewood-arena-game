@@ -463,9 +463,9 @@
     "Expose",
     "Prepare"
    ],
-   "ridesAlong": "Frostbite",
+   "ridesAlong": "Frost-Bite",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Expose, Prepare (Owl Sentinel from Map 21)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Expose, Prepare (Owl Sentinel from Map 21); FROSTBITE2 (12-24): Frost-Bite (owner 12-24 11:51) rides along in Frostbite's place (Snow Petrel)",
    "thematicAdditions": [],
    "premier2": {
     "phase": "21-40, apply now (PREMIER2-1)",
@@ -832,7 +832,7 @@
    ],
    "ridesAlong": "Avalanche, Shatter",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); FROSTBITE2 (12-24): Ice Blast's head-on target gets Permafrost, its status premieres here (Permafrost Mammoth, Avalanche Bear)",
    "thematicAdditions": []
   },
   "m3": {
