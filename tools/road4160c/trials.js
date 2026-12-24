@@ -8,7 +8,7 @@
 //   41-49 (a fight debuts at most one of its map's premieres, the first fight keeps its count); a skirmish's Rare-or-better share stays at a
 //   quarter or does not fall; no more repeated animals (cards of one family) than the deck had. A card off the fight's pool leaves first
 //   (22-6's Sulfur Vent Crab, 17-6 / 17-7's Common Eider: REWARDS4160 made them other fights' exclusives).
-//   gen   --base <rows.jsonl> --out <variants.json> [--picks picks.json] [--fights code,code] [--margin 2] [--shield]
+//   gen   --base <rows.jsonl> --out <variants.json> [--maps 41-49] [--picks picks.json] [--fights code,code] [--margin 2] [--shield]
 //         [--grow [--top 6] [--model rows]] [--hp] [--need id]   (ROAD4160-D: decks grown toward 20 cards, ROADFIX8-1 a; Health back to the
 //         bramble's own; only decks holding card id)
 //   run   --variants <json> --games G --seed S --shard i --of n --workers k --out f      (gauntlet.yml's CLI; --seed a number, e.g. 7300)
@@ -165,7 +165,9 @@ function grown(F, s, b, win, ok) {
 const HP = argv.includes('--hp'), NEED = arg('need', null); // --need <card id>: only trial decks that hold that card (ROAD4160-D: Trickster Fox's Scurry debut)
 const ownHq = (G, n, mapId) => { const bare = Object.assign({}, n); delete bare.hqHp; delete bare.shieldOverride; G.NODE_MAP_HINT.set(bare, mapId); return Math.round(G.skirmishCastle(bare).hp / G.BRAMBLE_SCALE); };
 function cmdGen() {
-  const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { if (x.curve && Math.max(x.mapNo, x.unlock || 0) >= 41 && Math.max(x.mapNo, x.unlock || 0) <= 49) base[fk(x.map, x.key)] = x; });
+  // 2026-12-24 (package MAPRM2-ROAD): --maps lo-hi (default 41-49); Maps 21-40 trials play the Map reference (cmdRun)
+  const [mLo, mHi] = arg('maps', '41-49').split('-').map(Number);
+  const r = rules(), G = r.G, base = {}; readRows(arg('base').split(',')).forEach(x => { if (x.curve && Math.max(x.mapNo, x.unlock || 0) >= mLo && Math.max(x.mapNo, x.unlock || 0) <= mHi) base[fk(x.map, x.key)] = x; });
   const picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')) : {}, margin = +arg('margin', 2);
   const only = (arg('fights', '') || '').split(',').filter(Boolean), vars = [], tally = [];
   for (const [k, b] of Object.entries(base)) {
@@ -207,7 +209,12 @@ function cmdRun() {
   fs.appendFileSync(out, ''); if (!mine.length) return;
   const G = lib().G, SR = require('../ref4160/series_ref.js');
   for (const v of mine) { const t = Date.now(), { m, n } = nodeOf(G, v.map, v.key); if (!n) { console.log('no fight', v.id); continue; }
-    const nn = trialNode(n, v); G.NODE_MAP_HINT.set(nn, m.id); const r = SR.measureFight(G, { map: m.id }, nn, games, seed, SET);
+    const nn = trialNode(n, v); G.NODE_MAP_HINT.set(nn, m.id);
+    // 2026-12-24 (MAPRM2-ROAD): a fight outside a road series (Maps 0-40) plays the Map reference as skirmish_pass measure does
+    // (G.simulateReferenceFight, same seeds); the series fights keep SR.measureFight
+    const S = G.roadCurveSeries && G.roadCurveSeries(G.referenceDeckFor(m.id, nn).mapNo);
+    const r = S && S.ref ? SR.measureFight(G, { map: m.id }, nn, games, seed, SET) : (q => ({ win: Math.round(q.wins / games * 1000) / 10, loss: Math.round(q.losses / games * 1000) / 10,
+      rounds: q.avgRounds == null ? null : Math.round(q.avgRounds * 10) / 10, hp: q.hp, shield: q.shield, overridden: q.overridden, series: null }))(G.simulateReferenceFight(m.id, nn, games, { seed0: seed, deck: null, refSet: null }));
     fs.appendFileSync(out, JSON.stringify({ id: v.id, map: v.map, key: v.key, code: v.code, why: v.why, target: v.target, lo: v.lo, hi: v.hi, start: v.start, games, seed, win: r.win, loss: r.loss, rounds: r.rounds, hp: r.hp, shield: r.shield, overridden: r.overridden, series: r.series, deck: v.deck, shieldOverride: v.shieldOverride, hqHp: v.hqHp, ms: Date.now() - t }) + '\n');
     console.log(v.id, r.win, Date.now() - t + 'ms'); }
 }
@@ -265,12 +272,12 @@ function cmdFixes() {
   const picks = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('picks')), 'utf8')), B = {}, B0 = {}, A = {};
   readRows(arg('b').split(',')).forEach(x => { B[fk(x.map, x.key)] = x; }); readRows(arg('base-b').split(',')).forEach(x => { B0[fk(x.map, x.key)] = x; });
   if (arg('a')) readRows(arg('a').split(',')).forEach(x => { A[fk(x.map, x.key)] = x; });
-  const tag = arg('tag', 'ROAD4160-C'), rows = [], date = '2026-12-23';
+  const tag = arg('tag', 'ROAD4160-C'), rows = [], date = arg('date', '2026-12-23'); // 2026-12-24 (MAPRM2-ROAD): --date, --what (the round's words in the note)
   for (const [k, p] of Object.entries(picks)) { const b = B[k], b0 = B0[k]; if (!b || !b0) { console.log(p.code, 'no B row'); continue; }
     const g0 = Math.abs(b0.win - p.target), g1 = Math.abs(b.win - p.target), forced = FORCE.includes(p.code), keep = g1 <= g0 - 2 || forced; // --force: a rule fix stays
     console.log(`${p.code.padEnd(7)} t ${p.target} A ${p.a0} -> ${p.a} | B ${b0.win} -> ${b.win} ${keep ? (forced && g1 > g0 - 2 ? 'KEEP (rule fix)' : 'KEEP') : 'drop'}  ${tidy(p.why)}`);
     if (!keep) continue;
-    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, Maps 41-49 ${arg('round', 'round 3')} on the series line${forced ? '; ' + arg('forced-why', 'the card off its pool out') : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` }; // 2026-12-23 (ROAD4160-D): --round / --forced-why name the round and a forced pick's reason
+    const row = { map: p.map, key: p.key, code: p.code, note: `${date} (${tag}, ${arg('what', 'Maps 41-49 ' + arg('round', 'round 3') + ' on the series line')}${forced ? '; ' + arg('forced-why', 'the card off its pool out') : ''}): ${tidy(p.why)}; 400 games, A 7300 ${p.a0} -> ${p.a}, B 9100 ${b0.win} -> ${b.win} (target ${p.target})` }; // 2026-12-23 (ROAD4160-D): --round / --forced-why name the round and a forced pick's reason
     if (keyOf(p.deck) !== keyOf(p.deck0)) row.deck = p.deck;
     if (p.shieldOverride !== undefined) row.shieldOverride = p.shieldOverride; if (p.hqHp != null) row.hqHp = p.hqHp;
     rows.push(row); }
