@@ -2800,6 +2800,20 @@
    "updated": "2026-12-25T04:19:02",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PUZZLE-CORE",
+   "kind": "package",
+   "branch": "puzzlecore",
+   "worktree": "/home/claude/wt-puzzlecore",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T05:46:28",
+   "updated": "2026-12-25T05:46:28",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
