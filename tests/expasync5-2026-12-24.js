@@ -91,11 +91,11 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
       return {before, after};
     };
     // walk the run's screens until it ends; plan(run) is the next match's result
-    const walk = async (plan, tag)=>{
+    const walk = async (plan, tag, until)=>{
       let first = true, merged = false;
       for(let g = 0; g < 300; g++){
         const sc = await scr(); seen.add(sc); s = await save(); const run = s.run;
-        if(sc === 'end') return;
+        if(sc === 'end' || (until && until(run))) return;
         if(sc === 'start'){ for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]'); continue; }
         if(sc === 'fight'){ const boss = run.pending.kind === 'boss'; if(boss){ seen.add('boss'); await look('boss'); } const res = plan(run); const r = await play(res, first || boss); first = false;
           const a = r.after.run, b4 = r.before.run;
@@ -143,7 +143,14 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const ei = s.run.pending.o.indexOf('gold-throat-elder');
     ok(s.run.pending.o.length === 2 && ei >= 0 && await pg.locator('.ex4-lead.locked').count() === 2, w + ' px: run 2 offers the Gold-throat Elder beside the Traveller, two black slots left');
     await pg.locator('[data-ex="lsel"]').nth(ei).click(); await click('[data-ex="lead"]'); s = await save(); ok(s.run.leader === 'gold-throat-elder', w + ' px: run 2 led by the Gold-throat Elder');
-    k = 0; await walk(run=> (++k === 1 ? 'd' : 'w'), 'run 2');
+    if(w !== WIDTHS[0]){ // the second width walks run 2's middle through the model (the first width plays every match on the page), to stay inside the runner's 10 minutes
+      for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]');
+      await walk(()=> 'd', 'run 2 (draw)', run=> run.draws >= 1);
+      await pg.evaluate(()=>{ const R = BramblewoodRogue, ctx = expeditionCtx(); expeditionUpdate(s=>{ const r = s.run;
+        for(let g = 0; g < 400 && !(r.wins >= 9 && r.pending && r.pending.k === 'fight' && r.pending.kind === 'fight'); g++){ const p = r.pending; if(!p) break;
+          if(p.k === 'fight') R.fightDone(ctx, r, true, 0, Date.now(), R.botFacts(r, true)); else if(p.k === 'end') R.choose(ctx, r, {pick: 'endless'}, Date.now()); else R.botAnswer(ctx, r); }
+        return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); }
+    k = 0; await walk(run=> (++k === 1 && run.draws === 0 ? 'd' : 'w'), 'run 2');
     s = await save(); p = await prog();
     ok(s.run.over === 'cleared' && s.run.wins === 10 && s.run.draws === 1 && seen.has('ten'), w + ' px: 10 wins, Rest here: the run is won (' + s.run.over + ' ' + s.run.wins + '-' + s.run.losses + '-' + s.run.draws + ')');
     ok(p.hist.length === 2 && p.n.clears === 1 && p.hist[0].fresh === 0 && p.hist[1].fresh === 1 && /Expedition cleared/.test(await pg.locator('#playSubBody').innerText()), w + ' px: the clear is counted; no second x2 today (' + JSON.stringify(p.hist.map(r=> [r.over, r.fresh, r.xp])) + ' ' + JSON.stringify(p.n) + ')');
