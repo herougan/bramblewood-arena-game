@@ -140,7 +140,7 @@ async function browser(){
         const home = await pg.evaluate(vis('nav3Home')), list = await pg.evaluate(vis('conquestMapList')), bar = await pg.evaluate(vis('playHomeTabBtn'));
         ok(home && home.l >= 0 && home.r <= w + 1 && home.t >= 0 && home.b <= h + 2, `B1. ${w}x${h} ${tab}: Home is on screen, the nav bar's first button (/* 2026-12-18 (TESTFIX1218B): layout A */ ${JSON.stringify(home)})`);
         ok(!bar, `B1. ${w}x${h} ${tab}: one Home (none in the tab bar, U3)`);
-        if(tab === 'conquest'){ ok(!!list, `B1. ${w}x${h}: the map list is there (the phone strip is back, U3)`);
+        if(tab === 'conquest'){ const pill = await pg.evaluate(vis('cqMapPill')); ok(!!list || !!pill /* 2026-12-24 (TESTDEBT5): NAV6 (owner 02:25) folds the map list into the map pill under the profile icon; a tap opens it */, `B1. ${w}x${h}: the map list is there, or the map pill that opens it (NAV6; the phone strip is back, U3)`);
           ok(!!(await pg.evaluate(vis('conquestWorldBtn'))), `B1. ${w}x${h}: the 🧭 World button is there to change maps`); }
       }
       await pg.evaluate("(()=>{ playSubTab = 'conquest'; switchTab('play'); return 1; })()"); await pg.waitForTimeout(400);

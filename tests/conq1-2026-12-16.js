@@ -37,7 +37,7 @@ async function browser(){
         let chipOverlap = 0; for(let x = 0; x < chips.length; x++) for(let y = x + 1; y < chips.length; y++){ const A = chips[x], B = chips[y]; if(Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) chipOverlap++; }
         const sbar = document.querySelector('.topbar').getBoundingClientRect(), btns = ['.conquest-world-btn', '.conquest-fs-btn'].map(s=> document.querySelector(s)).filter(Boolean);
         return {par: !!par, t2: par && par.classList.contains('tier-2'), name: [cs(a).animationName, cs(bb).animationName], z: cs(par).zIndex, pe: cs(par).pointerEvents, chipOverlap,
-          list: (()=>{ const f = document.querySelector('#conquestMapList .conquest-map-item'); return f ? f.getBoundingClientRect().top : null; })(), barBottom: sbar.bottom, wide: innerWidth >= 900,
+          list: (()=>{ const f = [...document.querySelectorAll('#conquestMapList .conquest-map-item')].find(e=> e.offsetParent) || document.querySelector('#cqMapPill') /* 2026-12-24 (TESTDEBT5): NAV6 (owner 02:25) folds the list into the map pill under the profile icon; the pill is what starts the column now */; return f ? f.getBoundingClientRect().top : null; })(), barBottom: sbar.bottom, wide: innerWidth >= 900,
           btnUnderBar: btns.filter(e=>{ const r = e.getBoundingClientRect(), x = Math.min(r.right, sbar.right) - Math.max(r.left, sbar.left), y = Math.min(r.bottom, sbar.bottom) - Math.max(r.top, sbar.top); return x > 3 && y > 3; }).length}; }, i);
       const r1 = await open(3), r2 = await open(25);
       ok(r1.par && !r1.t2 && r2.par && r2.t2, t + ': both layers per region (Maps 0-20 plain, 21+ tier-2 tint)');
