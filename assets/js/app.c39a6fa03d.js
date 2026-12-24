@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3cdf6e975efd', BUILD_CARD_HASH = '896b6b562c5d7875d54e214a76a088879692ebd84c92af80ea78b9baebc3e919';
+const BUILD_ID = '90b0dd0faefb', BUILD_CARD_HASH = '896b6b562c5d7875d54e214a76a088879692ebd84c92af80ea78b9baebc3e919';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17997,7 +17997,7 @@ const CONQUEST_MAPS = [
       { key:"2-2", enemyLevel:0.5, kind:"skirmish", name:"Gull Gang", icon:"🐦", leaders:["shell-drop-gull"], showcase:"oystercatcher", shieldOverride:0, deck:{"oystercatcher":3,"duck-paddler":1,"conch-crawler":4,"limpet-clinger":4,"anvil-thrush":4,"purple-sea-urchin":4}                                        , rules:{"tide":true}, flavor:"They are not after you. They are after your lunch.", requires:["2-1"] },
       { key:"2-3", kind:"skirmish", name:"Hermit Row", icon:"🐚", showcase:"open-ocean-hermit-crab"  , shieldOverride:0, leaders:["salvager-hermit-crab"], deck:{"conch-crawler":3,"purple-sea-urchin":4,"open-ocean-hermit-crab":3,"oystercatcher":1,"sea-turtle-elder":4,"anvil-thrush":2}                                                  , rules:{"tide":true}, flavor:"A whole street of shells, and every one of them is occupied.", requires:["2-2"] },
       { key:"2-4", kind:"skirmish", name:"Pelican Point", icon:"🪶", leaders:["pelican-diver"], shieldOverride:3, showcase:"conch-herald", deck:{"conch-herald":4,"oystercatcher":3,"limpet-clinger":4,"fiddler-crab-swarm":4,"purple-sea-urchin":4}                                                  , rules:{"tideSpout":true,"tide":true}, flavor:"Watch the sky. Then watch it again.", requires:["2-3"] },
-      { key:"2-5", kind:"elite", name:"The Old Shell", icon:"🐢", leaders:["old-shell"], shieldOverride:11, showcase:"old-shell", deck:{"old-shell":3,"driftwood-crab":4,"salvager-hermit-crab":2,"hedgerow-shrew":1,"purple-sea-urchin":3,"oystercatcher":4}                                          , rules:{"tide":true,"bossGimmick":"shellUp"}  , flavor:"It came up the beach before the castle was built, and it is in no hurry to leave.", requires:["2-4"], ender:true },
+      { key:"2-5", kind:"elite", name:"The Old Shell", icon:"🐢", leaders:["old-shell"], shieldOverride:8, showcase:"old-shell", deck:{"old-shell":3,"driftwood-crab":4,"salvager-hermit-crab":2,"hedgerow-shrew":1,"purple-sea-urchin":3,"oystercatcher":4}                                            , rules:{"tide":true,"bossGimmick":"shellUp"}  , flavor:"It came up the beach before the castle was built, and it is in no hurry to leave.", requires:["2-4"], ender:true },
     ]},
   { id:"mq", unlockAfter:"mb"  , mapField:{thunderstorm:true}  , name:"Clovermead", icon:"🍀", blurb:"A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.", sequential:true,
     nodes: [
