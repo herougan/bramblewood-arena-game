@@ -7343,5 +7343,6 @@
  "Ranked Live does not change your rank yet": "Ranked Live ändert deinen Rang noch nicht",
  "Arena rank": "Arenarang",
  "{n} turns": "{n} Züge",
- "Last turn: break their bramble now, or the run ends.": "Letzter Zug: Brich jetzt ihren Dornbusch, sonst endet der Lauf."
+ "Last turn: break their bramble now, or the run ends.": "Letzter Zug: Brich jetzt ihren Dornbusch, sonst endet der Lauf.",
+ "Each part has a turn limit. Run out and the run ends.": "Jeder Teil hat ein Zuglimit. Ist es erreicht, endet der Lauf."
 }

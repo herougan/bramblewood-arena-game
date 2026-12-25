@@ -176,7 +176,7 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
   [solo, duo, duo2].forEach(x=> x.peers.forEach(p=> p.close()));
 
   // ---- 5. a drop, a return, the host leaving (2026-12-25, RAIDBAL2: on the 20-turn limit; the vault's own short ones end this unattended run before the host drops)
-  C.DUNGEONS.hollow.floors.forEach(f=>{ delete f.turns; });
+  const shortTurns = C.DUNGEONS.hollow.floors.map(f=>{ const t = f.turns; delete f.turns; return t; });
   {
     const hub = C.createHub({defer: fn=> setImmediate(fn)}), clock = fakeClock();
     const host = C.createSession({transport: hub.connect('h'), me: {peerId: 'h', name: 'H', deck: deckFrom(31), castleHp: 15}, host: true, code: 'DROP01', typeId: 'hollow', deps, clock, seed: 99, autoPlay: 10});
@@ -199,6 +199,7 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
     ok(guest.T.round > r1 || guest.T.over, 'host gone: the new host runs the rounds (the CPU plays the old host\'s seat)');
     host.close(); guest.close();
   }
+  C.DUNGEONS.hollow.floors.forEach((f, i)=>{ f.turns = shortTurns[i]; });
 
   // ---- 5b. out of step: a client whose table drifted stops at the next round's hash and rebuilds the floor from the host's act log
   {

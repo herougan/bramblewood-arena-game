@@ -267,17 +267,17 @@ function createTable(opts){
   // leader in its own row, as a raid's CPU allies do (raidAllyLeaderOf); a CPU seat given its own deck keeps its own leader (or none).
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
     seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {}) /* SECREV2 (2026-12-16): a friend's deck as sent: known cards, 20 copies at most (1e9 froze every tab) */, leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
-  const aiLevel = opts.aiLevel != null ? opts.aiLevel : t.aiLevel != null ? t.aiLevel : 1, seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
+  const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs)); // DUNGEON1: every part's boss (one engine a run)
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
-  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel, battleMode: 'open',
+  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
     reserveRows: Math.max(1, n - 1) /* DUNGEON1 (note 21): the enemy side has at least 2 rows */, reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel,
+    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null}; // DUNGEON1: what advancePart needs
   // each seat's deck (shuffled by the floor's engine, in seat order), then its opening hand of 3
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
@@ -656,8 +656,11 @@ function createSession(opts){
   }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
   // A client that fell out of step (a missed act, a rejoin): it rebuilds the floor from the start message and the host's act log.
+  function sameDefs(start){ return !(opts.deps && opts.deps.defsHash && start.defsHash && opts.deps.defsHash !== start.defsHash); }
   function catchUp(start, log){
     S.startMsg = start; S.queue = []; S.log = []; S.T = null;
+    // 2026-12-25 (RAIDBAL2): a run begun on other cards or dungeon numbers would play out differently here: refused, as at the start
+    if(!(S.defsOk = sameDefs(start))){ S.pending = {}; S.syncing = false; emit('caughtUp', {T: null, ended: null, refused: true}); return; }
     log = log || []; let T = null; const floorAt = [...log].reverse().find(a=> a.kind === 'floor') || {seq: Infinity};
     log.forEach(a=>{ if(a.kind === 'floor' && a === floorAt){ S.floorIdx = a.idx; T = tableFor(start, a.idx, opts.deps, mySeat() != null ? mySeat() : 0); S.T = T; }
       else if(T && a.seq > floorAt.seq && a.kind !== 'end') { const was = T.floorIdx, r = applyHeadless(T, a); for(let i = was; i < T.floorIdx; i++) S.results[i] = 'won'; S.floorIdx = T.floorIdx; if(a.kind === 'round' && T.over) S.results[T.floorIdx] = T.over; void r; } // + DUNGEON1: parts won on the way
@@ -683,7 +686,7 @@ function createSession(opts){
       case 'full': if(msg.to === me.peerId) emit('full', msg); break;
       case 'ready': if(S.isHost && S.room && S.room.status === 'lobby'){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0){ S.room.seats[i].ready = !!msg.ready; if(msg.deck) S.room.seats[i].deck = msg.deck; if(msg.leader !== undefined) S.room.seats[i].leader = msg.leader; broadcastRoster(); } } break;
       case 'leave': onLeave(msg.from, !!msg.host); break;
-      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = !(opts.deps && opts.deps.defsHash && msg.start.defsHash && opts.deps.defsHash !== msg.start.defsHash); emit('start', msg.start); } break;
+      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = sameDefs(msg.start); emit('start', msg.start); } break;
       case 'act': if(!S.isHost || msg.epoch > S.epoch){ enqueue(msg.act); } break;
       // 2026-11-13 (package AUDIT1): a claim resent (heartbeat, roster) that already landed or waits in the batch is the same claim, not a second one
       case 'claim': if(S.isHost && msg.floor === S.floorIdx && !S.inbox.some(it=> it.cid === msg.cid) && !S.log.some(a=> a.cid === msg.cid)){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0 && i === msg.seat) hostInbox({seat: i, c: msg.c, cid: msg.cid}); } break;
@@ -774,8 +777,8 @@ function createSession(opts){
 
 // A short room code (6 letters / digits, no look-alikes: the coop_rooms check ^[A-Z0-9]{6}$)
 function newRoomCode(rnd){ rnd = rnd || Math.random; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 6; i++) s += A[Math.floor(rnd() * A.length)]; return s; }
-// The cards a room's fight reads, fingerprinted (each player's game must hold the same card data for the fight to run in step)
-function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|')); }
+// The cards a room's fight reads and the dungeons' numbers (+ RAIDBAL2, 2026-12-25), fingerprinted (each player's game must hold the same for the fight to run in step)
+function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|') + JSON.stringify(DUNGEONS)); }
 function roomCardIds(decks){ const ids = new Set(); Object.values(DUNGEONS).forEach(dg=> dg.floors.forEach(f=>{ Object.keys(f.deck).forEach(id=> ids.add(id)); if(f.boss) ids.add(f.boss.base); })); (decks || []).forEach(d=> Object.keys(d || {}).forEach(id=> ids.add(id))); return [...ids]; }
 
 const api = {DUNGEONS, ENERGY_COST, COLS, SEAT_KEYS, TEXT_KEYS, PING_MS, DROP_MS, BATCH_MS, RANK_MULT, PAY,

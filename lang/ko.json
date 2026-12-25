@@ -7345,5 +7345,6 @@
  "Ranked Live does not change your rank yet": "실시간 랭크전은 아직 랭크에 반영되지 않습니다",
  "Arena rank": "아레나 랭크",
  "{n} turns": "{n}턴",
- "Last turn: break their bramble now, or the run ends.": "마지막 턴: 지금 상대의 가시덤불을 부수지 못하면 도전이 끝납니다."
+ "Last turn: break their bramble now, or the run ends.": "마지막 턴: 지금 상대의 가시덤불을 부수지 못하면 도전이 끝납니다.",
+ "Each part has a turn limit. Run out and the run ends.": "각 부에는 턴 제한이 있습니다. 다 쓰면 도전이 끝납니다."
 }

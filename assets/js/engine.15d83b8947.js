@@ -10487,17 +10487,17 @@ function createTable(opts){
   const firstSeat = given.find(s=> s && !s.cpu && s.deck && Object.keys(s.deck).length) || given.find(s=> s && s.deck && Object.keys(s.deck).length) || {}, firstDeck = firstSeat.deck || {};
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
     seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {})  , leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
-  const aiLevel = opts.aiLevel != null ? opts.aiLevel : t.aiLevel != null ? t.aiLevel : 1, seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
+  const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs));
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
-  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel, battleMode: 'open',
+  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
     reserveRows: Math.max(1, n - 1)  , reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel,
+    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null};
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
   seats.forEach(s=> withSeat(T, s.seat, pl=> E.draw(pl, 3, 'A', T.stats, [])));
@@ -10806,8 +10806,10 @@ function createSession(opts){
     catchUp(start, (log || []).slice()); S.cpuKey = null; scheduleCpu(); maybeAutoPlay(); maybeRound();
   }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
+  function sameDefs(start){ return !(opts.deps && opts.deps.defsHash && start.defsHash && opts.deps.defsHash !== start.defsHash); }
   function catchUp(start, log){
     S.startMsg = start; S.queue = []; S.log = []; S.T = null;
+    if(!(S.defsOk = sameDefs(start))){ S.pending = {}; S.syncing = false; emit('caughtUp', {T: null, ended: null, refused: true}); return; }
     log = log || []; let T = null; const floorAt = [...log].reverse().find(a=> a.kind === 'floor') || {seq: Infinity};
     log.forEach(a=>{ if(a.kind === 'floor' && a === floorAt){ S.floorIdx = a.idx; T = tableFor(start, a.idx, opts.deps, mySeat() != null ? mySeat() : 0); S.T = T; }
       else if(T && a.seq > floorAt.seq && a.kind !== 'end') { const was = T.floorIdx, r = applyHeadless(T, a); for(let i = was; i < T.floorIdx; i++) S.results[i] = 'won'; S.floorIdx = T.floorIdx; if(a.kind === 'round' && T.over) S.results[T.floorIdx] = T.over; void r; }
@@ -10831,7 +10833,7 @@ function createSession(opts){
       case 'full': if(msg.to === me.peerId) emit('full', msg); break;
       case 'ready': if(S.isHost && S.room && S.room.status === 'lobby'){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0){ S.room.seats[i].ready = !!msg.ready; if(msg.deck) S.room.seats[i].deck = msg.deck; if(msg.leader !== undefined) S.room.seats[i].leader = msg.leader; broadcastRoster(); } } break;
       case 'leave': onLeave(msg.from, !!msg.host); break;
-      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = !(opts.deps && opts.deps.defsHash && msg.start.defsHash && opts.deps.defsHash !== msg.start.defsHash); emit('start', msg.start); } break;
+      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = sameDefs(msg.start); emit('start', msg.start); } break;
       case 'act': if(!S.isHost || msg.epoch > S.epoch){ enqueue(msg.act); } break;
       case 'claim': if(S.isHost && msg.floor === S.floorIdx && !S.inbox.some(it=> it.cid === msg.cid) && !S.log.some(a=> a.cid === msg.cid)){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0 && i === msg.seat) hostInbox({seat: i, c: msg.c, cid: msg.cid}); } break;
       case 'reject': if(msg.to === mySeat()) onReject({cid: msg.cid, why: msg.why, by: msg.by, seat: msg.to}); break;
@@ -10908,7 +10910,7 @@ function createSession(opts){
   return S;
 }
 function newRoomCode(rnd){ rnd = rnd || Math.random; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 6; i++) s += A[Math.floor(rnd() * A.length)]; return s; }
-function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|')); }
+function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|') + JSON.stringify(DUNGEONS)); }
 function roomCardIds(decks){ const ids = new Set(); Object.values(DUNGEONS).forEach(dg=> dg.floors.forEach(f=>{ Object.keys(f.deck).forEach(id=> ids.add(id)); if(f.boss) ids.add(f.boss.base); })); (decks || []).forEach(d=> Object.keys(d || {}).forEach(id=> ids.add(id))); return [...ids]; }
 const api = {DUNGEONS, ENERGY_COST, COLS, SEAT_KEYS, TEXT_KEYS, PING_MS, DROP_MS, BATCH_MS, RANK_MULT, PAY,
   PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, partTurns,   STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck,
@@ -25686,7 +25688,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=99055a2c94", "es": "assets/lang/es.js?v=7a456bb022", "fr": "assets/lang/fr.js?v=d4de70ec1e", "id": "assets/lang/id.js?v=4e6a72a0e4", "it": "assets/lang/it.js?v=7cc652d212", "ja": "assets/lang/ja.js?v=2329a3e403", "ko": "assets/lang/ko.js?v=098c1884c8", "pt": "assets/lang/pt.js?v=96e2b24bb3", "ta": "assets/lang/ta.js?v=0a3b1cc3aa", "tl": "assets/lang/tl.js?v=4a2c40adfa", "zh-Hans": "assets/lang/zh-Hans.js?v=a7e519f29b", "zh-Hant": "assets/lang/zh-Hant.js?v=a34f797773"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=37f320152f", "es": "assets/lang/es.js?v=666cafa3cb", "fr": "assets/lang/fr.js?v=16ed7f62d3", "id": "assets/lang/id.js?v=58304636a4", "it": "assets/lang/it.js?v=7496bf4f04", "ja": "assets/lang/ja.js?v=8e124d4d14", "ko": "assets/lang/ko.js?v=4bddf953f9", "pt": "assets/lang/pt.js?v=de67725340", "ta": "assets/lang/ta.js?v=d3faadc0e7", "tl": "assets/lang/tl.js?v=b0ef635569", "zh-Hans": "assets/lang/zh-Hans.js?v=49ef2aa204", "zh-Hant": "assets/lang/zh-Hant.js?v=c4d01f3738"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31597,7 +31599,8 @@ const TEXT =  {
   "ui.rank2-gone": "An unfinished game counted as a loss: {n} points",
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
-  "ui.rank2-live": "Ranked Live does not change your rank yet"
+  "ui.rank2-live": "Ranked Live does not change your rank yet",
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

@@ -5806,7 +5806,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-gone": "An unfinished game counted as a loss: {n} points",
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
-  "ui.rank2-live": "Ranked Live does not change your rank yet"
+  "ui.rank2-live": "Ranked Live does not change your rank yet",
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

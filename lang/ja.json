@@ -7344,5 +7344,6 @@
  "Ranked Live does not change your rank yet": "ライブランク戦はまだランクに影響しません",
  "Arena rank": "アリーナランク",
  "{n} turns": "{n} ターン",
- "Last turn: break their bramble now, or the run ends.": "最後のターン：今すぐ相手のイバラを壊さないと攻略は終わりです。"
+ "Last turn: break their bramble now, or the run ends.": "最後のターン：今すぐ相手のイバラを壊さないと攻略は終わりです。",
+ "Each part has a turn limit. Run out and the run ends.": "各パートにはターン制限があります。使い切ると攻略は終わりです。"
 }

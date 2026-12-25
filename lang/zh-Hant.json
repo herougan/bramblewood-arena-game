@@ -7344,5 +7344,6 @@
  "Ranked Live does not change your rank yet": "即時排位暫不影響你的段位",
  "Arena rank": "競技場段位",
  "{n} turns": "{n} 回合",
- "Last turn: break their bramble now, or the run ends.": "最後一回合：現在就擊破對方的荊棘，否則行程結束。"
+ "Last turn: break their bramble now, or the run ends.": "最後一回合：現在就擊破對方的荊棘，否則行程結束。",
+ "Each part has a turn limit. Run out and the run ends.": "每部分都有回合上限。用完後行程結束。"
 }
