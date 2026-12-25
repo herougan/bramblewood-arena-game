@@ -16637,7 +16637,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 }
 /* 9. the fight on an iPad in portrait: a bigger field and the hand on its own row (the Pass button no longer runs off the edge) */
 @media (min-width:561px) and (max-width:1199px) and (orientation:portrait){
-  #appWrap.in-match:not(.mb2-raid), #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.6;} /* 2026-12-25 (BATTLE1): the hand and piles too */
+  #appWrap.in-match:not(.mb2-raid), #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.3;} /* 2026-12-25 (BATTLE1): the hand and piles too, so 1.3 (was 1.6 for the board alone) */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:wrap; justify-content:center; row-gap:10px;}
   /* 2026-12-23 (BATTLE2): the leader joins the hand's own row, so the two centre together */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:block !important; content:''; order:7; flex-basis:100%; height:0;}
