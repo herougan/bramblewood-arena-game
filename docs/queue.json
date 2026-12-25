@@ -3402,6 +3402,20 @@
    "updated": "2026-12-25T21:43:54",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RAIDBAL2",
+   "kind": "package",
+   "branch": "raidbal2",
+   "worktree": "/home/claude/wt-raidbal2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T21:52:34",
+   "updated": "2026-12-25T21:52:35",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

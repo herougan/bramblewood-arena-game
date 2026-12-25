@@ -13,6 +13,7 @@
 //   5. every new text is a TX key with a translation in all 12 packs;
 //   6. the trench tuning at max level (+20% wall): prints the shift against tests/trench.js's population.
 'use strict';
+require('./lib/built-page.js'); // RAIDBAL2 (2026-12-25): the page's scripts live in assets/js now; run on its own, the test reads them as run.js does
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const G = require(path.join(ROOT, 'bramblewood-guild.js'));
