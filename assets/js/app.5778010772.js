@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c040db6a5249', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'bdc44157a397', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -55818,7 +55818,7 @@ M.chestOpen = function(items, o){
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
     if(greatRays) try{ const a0 = (total - C4.rev[0])*.03; idle2 = greatRays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:12000, iterations:Infinity}); }catch(e){}
-    const dwell = o.dwell != null ? o.dwell : kind || cap ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0 && !looked) timer(dwell, ()=> close()); };
+    const dwell = o.dwell != null ? o.dwell : kind ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0 && !looked) timer(dwell, ()=> close()); };
   let looked = false, unPop = null;
   const openCard = t=>{ if(closing || unPop || !settled || performance.now() - settledAt < 250) return;
     const show = o.onCard || (typeof openCardDetail === 'function' ? openCardDetail : null); if(!show) return;

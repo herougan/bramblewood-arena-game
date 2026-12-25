@@ -1489,7 +1489,7 @@ M.chestOpen = function(items, o){
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
     if(greatRays) try{ const a0 = (total - C4.rev[0])*.03; idle2 = greatRays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:12000, iterations:Infinity}); }catch(e){}
-    const dwell = o.dwell != null ? o.dwell : kind || cap ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0 && !looked) timer(dwell, ()=> close()); };
+    const dwell = o.dwell != null ? o.dwell : kind ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0 && !looked) timer(dwell, ()=> close()); };
   // 2026-12-25 (CHESTNAME1): a tap on a card opens its detail over the chest (the page is inert: the detail is woken for it); the chest then waits for Collect
   let looked = false, unPop = null;
   const openCard = t=>{ if(closing || unPop || !settled || performance.now() - settledAt < 250) return;
