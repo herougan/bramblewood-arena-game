@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'cc9624389f37', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'aed458d6bef9', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -48137,8 +48137,7 @@ function renderNest(){
     else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } });
   root.querySelectorAll('[data-nurture]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const id = finishNurture(b.dataset.nurture); if(!id) return; renderNest(); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){}
-    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok');
-    metaFx('levelUp', '#view-nest .hay-nest.is-hero', {text:'LEVEL 1!'}); });
+    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok'); });
   if(nestNurturePrefill) setTimeout(openNestPicker, 200);
   root.querySelectorAll('[data-egg]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const egg = nestState().eggs.find(e=> e.id === b.dataset.egg), icon = egg ? (egg.kind === 'baby' ? (NEST_TYPES[nestItemType(egg)]||{}).icon : (EGG_KINDS[egg.kind]||{}).icon) : '🥚';
