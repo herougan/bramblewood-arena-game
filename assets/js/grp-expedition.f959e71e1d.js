@@ -37,7 +37,7 @@ function expHeadHTML(scr, title){ const front = scr === 'front', say = 'Bramblew
   return `<div class="ex-head${front ? ' ex4-top' : ''}">${logo}${back}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${front ? expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : ''}${scr === 'profile' || scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
 function expBramble(run){ const R = BramblewoodRogue, p = run.pending, r = p && p.k === 'fight' ? p.r : run.round + 1;
   const cut = p && p.k === 'fight' && p.kind === 'fight' && p.foe ? R.fightMods(expV4Side(p.foe, r)).foeHp || 0 : 0;
-  return Math.max(1, Math.round((Math.min(R.EX.RD.HP[1], R.EX.RD.HP[0] + r) + (R.fightMods(Object.assign({}, run, {round: r})).hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, cut) / 100))); }
+  return Math.max(1, Math.round((Math.min(R.EX.RD.HP[1], R.EX.RD.HP[0] + r) + (R.fightMods(Object.assign({}, run, {round: r})).hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, cut) / 100))) + 2 * (R.relicRanks(run).r1 || 0); }
 function expBrambleAfter(run, v){ try{ const c = JSON.parse(JSON.stringify(run)); if(!BramblewoodRogue.choose(expeditionCtx(), c, {pick: v}, Date.now()) || !c.pending) return ''; const a = expBramble(run), b = expBramble(c); return a === b ? '' : `🌿 ${a} → ${b}`; }catch(e){ return ''; } }
 function expProfileHTML(st, scr){
   const av = loadAvatar(), name = myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'), p = expProgressLoad(st.meta);
