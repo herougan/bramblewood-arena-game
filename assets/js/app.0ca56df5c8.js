@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b8fef1d85fde', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '969a6448f7f1', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7436,7 +7436,7 @@ function nmHTML(name, costParts, wait){ const eng = name; name = nmShown(name); 
   const st = `--nm-lw:${Math.round(lw * 100) / 100};--nm-w:${Math.round(nmWidthEm(name) * 100) / 100};` + (ce ? `--nm-cem:${ce};` : '') + (we ? `--nm-wem:${we};` : '');
   const words = String(name || '').split(/\s+|(?<=-)/).filter(Boolean).map(nmWidthEm);
   const lines = room=>{ let n = 0, run = room; for(const e of words){ if(run + .25 + e <= room) run += .25 + e; else { n += Math.ceil(e / room) || 1; run = e % room || room; } } return n; };
-  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 || words.some(e=> e > 7) ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"`  } style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
+  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(6.9) > 3 ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"`  } style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
 function ownDefOf(d){ return d && d.derivedFrom && (d.granted || String(d.id).includes('~dv')) ? getCardDefs()[d.derivedFrom] || d : d; }
