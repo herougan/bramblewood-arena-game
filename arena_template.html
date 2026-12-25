@@ -4881,7 +4881,6 @@
   .deck-pill-count.ok{color:var(--health); border-color:var(--health);}
   .deck-menu-card-actions{display:flex; flex-wrap:wrap; gap:6px;}
   /* Deck import/export codes (2026-09-21) */
-  .deck-menu-bottom-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;}
 
   /* ---- Shop (2026-09-20) ---- */
   .shop-pack-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:14px; margin:14px 0;}
@@ -8228,6 +8227,12 @@
   .ss-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0; max-height:52vh; overflow:auto; padding:6px;}
   .ss-card{position:relative; width:82px;} .ss-card .card-tile{width:100% !important; pointer-events:none;}
   .ss-bonus{font-size:13px; color:var(--ink-muted);}
+  /* 2026-12-25 (UISWARM1, CRIT1-4): the first deck names every card, and sits above the sign-in strip */
+  .tut-reward.is-first-deck{z-index:1060;}
+  .is-first-deck .ss-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(56px, 1fr)); align-items:start; gap:10px 6px; max-height:56vh;}
+  .is-first-deck .ss-card{width:100%; max-width:82px; justify-self:center;}
+  .ss-face{display:block; position:relative;}
+  .ss-name{display:block; margin-top:16px; font:800 10px/1.15 'Baloo 2',system-ui,sans-serif; overflow-wrap:anywhere;}
   .ss-foot{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:8px;}
   .ss-deckbox{display:flex; flex-direction:column; align-items:center; justify-content:center; width:70px; height:88px; border-radius:10px; font-size:26px;
     background:repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 6px, transparent 6px 13px), #2f5b3a; border:2px solid #d7b46a; color:#fff;}
@@ -10204,10 +10209,6 @@
   .stamina-panel h3{margin:0 0 4px; font-size:16px; display:flex; gap:8px; align-items:baseline;} .stamina-panel h3 b{font-size:18px;}
   .stamina-panel .wp-stam-pips i:not(.on){background:rgba(120,80,30,.15); box-shadow:inset 0 0 0 1px rgba(120,80,30,.3);}
   .stamina-panel p{margin:0 0 8px; font-size:13px; opacity:.85;} .stamina-panel .wp-stam-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-  /* 2026-10-15: the Camp's door to the Tavern */
-  .camp-tavern-door{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px auto 6px; max-width:560px; padding:10px 14px; border-radius:12px; background:linear-gradient(135deg, rgba(92,52,20,.92), rgba(60,32,12,.92)); color:#fbe8cf; border:1px solid rgba(255,190,110,.45); box-shadow:0 2px 8px rgba(0,0,0,.25);}
-  .camp-tavern-door .ctd-ico{font-size:30px; line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}
-  .camp-tavern-door .ctd-txt{display:flex; flex-direction:column; flex:1 1 200px; min-width:0;} .camp-tavern-door .ctd-txt b{font:800 16px/1.2 'Baloo 2',system-ui,sans-serif; color:#ffd58a;} .camp-tavern-door .ctd-txt small{font-size:12.5px; opacity:.95;}
   /* Tavern recruit (2026-10-15) */
   .tavern-recruit{margin:14px auto 6px; max-width:560px; padding:12px 14px; border-radius:12px; background:rgba(255,248,230,.9); color:#3b2a14; border:1px solid rgba(120,80,30,.25);}
   .tavern-recruit h3{margin:0 0 4px; font-size:16px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;} .tavern-recruit h3 small{font-weight:600; font-size:12px; opacity:.8;}
@@ -11998,7 +11999,6 @@ body.cq-opening .map-trail-svg{display:none !important;}
 .ds-slot-pips i.on{border-style:solid; border-color:#c9a25a; background:rgba(240,196,76,.25);} .ds-slot-pips i.is-used{border-style:solid; border-color:#a7731f; background:#e0a92c;}
 .deck-slot-panel.is-ping{animation:dsSlotPing 1s ease 2;}
 @keyframes dsSlotPing{0%,100%{box-shadow:inset 0 0 0 1px rgba(138,90,32,.18);} 50%{box-shadow:inset 0 0 0 1px rgba(138,90,32,.18), 0 0 0 3px #f0c44c, 0 0 18px rgba(240,196,76,.7);}}
-#newDeckBtn.is-slot-full{opacity:.7;}
 @media (prefers-reduced-motion: reduce){ .deck-slot-panel.is-ping{animation:none; box-shadow:0 0 0 3px #f0c44c;} }
 .lp-item.is-locked{opacity:.45; filter:grayscale(.7); cursor:not-allowed;}
 
@@ -15021,10 +15021,15 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .dmp-type-emo{font-size:18px; line-height:1.05;}
 .ne-main-tag{display:inline-flex; flex-direction:column; align-items:center; line-height:1.1; padding:3px 12px;} .ne-main-tag small{font:700 10.5px 'Nunito',system-ui,sans-serif; opacity:.85;}
 /* 2026-12-23 (package DECK2): the deck list (board 22.4: a tile grid; swipe or ⋯ for Share / Delete) and the editor's swap. */
-.dl-page{display:flex; flex-direction:column; gap:12px; background:var(--surface); color:var(--ink); border-radius:16px; padding:12px;}
-.dl-head h2{margin:0;}
-.dl-list{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;}
-.dl-list .dmp-btn.ne-slot{width:100%; height:auto; min-height:150px;}
+/* 2026-12-25 (UISWARM1): tiles straight on the tent; no panel round them */
+.dl-page{display:flex; flex-direction:column; gap:12px; width:100%; max-width:1000px; margin:0 auto;}
+.dl-head h2{margin:0; color:var(--page-ink);}
+.dl-list{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; color:var(--ink);}
+.dl-list .dmp-btn.ne-slot{width:100%; height:auto; min-height:150px; padding:0 26px;}
+.dl-list .deck-slot-panel{display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; margin:0; min-height:150px; text-align:center; background:var(--surface); border:2px dashed var(--surface-border); border-radius:16px;}
+.dl-list .deck-slot-panel:not(.is-ping){box-shadow:none;}
+.dl-list .deck-slot-panel .wp-stam-row, .dl-list .deck-slot-panel .btn{justify-content:center; white-space:normal;}
+.camp-tavern-door{display:block; margin:14px auto 0; min-height:44px; padding:0 14px; border:0; background:none; color:var(--page-ink); font:800 16px 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .dl-row{position:relative; overflow:hidden; min-width:0; border-radius:16px; border:2px solid var(--surface-border);}
 .dl-row.is-main{border-color:var(--accent-strong);}
 .dl-acts{position:absolute; inset:0 0 0 auto; width:96px; display:flex; flex-direction:column; visibility:hidden;}
@@ -15047,6 +15052,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .dl-more{right:2px; bottom:2px;}
 @media (hover:none){ .dl-more:not(:focus-visible){opacity:0; pointer-events:none;} }
 @media (min-width:900px){ .dl-list{grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));} }
+@media (max-width:560px){ .dl-list .deck-slot-panel .bc-sep{display:none;} }
 .deck-do{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px;}
 .deck-add-head{margin:14px 0 2px; font-size:17px; scroll-margin-top:130px;} .deck-add-help{margin:0 0 8px;}
 #myDeckPool.pool-grid:not(.ui35-cmp){--card-full-col:min(200px, calc((100% - var(--cs-gap)) / 2));} /* cards being considered, in big view: 2 across on a phone */

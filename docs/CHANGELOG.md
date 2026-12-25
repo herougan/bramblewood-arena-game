@@ -7,6 +7,9 @@
 - **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
 - **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
 - **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js 2,260 characters smaller).
+## 2026-12-25 UISWARM1 deck list
+- Camp: deck tiles sit on the tent (no panel), three to a row on PC; an empty slot starts a deck, the next slot is the last tile; Import beside the title; the Tavern door is one link.
+- First deck window (CRIT1-4): every card named with its copies; the line counts the deck as saved; above the sign-in strip.
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
