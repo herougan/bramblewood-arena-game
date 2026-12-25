@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=75554f3306", "es": "assets/lang/es.js?v=2bf06831e3", "fr": "assets/lang/fr.js?v=25ba5901e6", "id": "assets/lang/id.js?v=23c7740bfe", "it": "assets/lang/it.js?v=f4d49ba4be", "ja": "assets/lang/ja.js?v=ffd3c98428", "ko": "assets/lang/ko.js?v=2cdea63a3f", "pt": "assets/lang/pt.js?v=fcc6fb9141", "ta": "assets/lang/ta.js?v=3428538be5", "tl": "assets/lang/tl.js?v=8a29f563b5", "zh-Hans": "assets/lang/zh-Hans.js?v=fe9906a4ad", "zh-Hant": "assets/lang/zh-Hant.js?v=b380f5fc02"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9fa2e99e93", "es": "assets/lang/es.js?v=6de9087778", "fr": "assets/lang/fr.js?v=178707fd5b", "id": "assets/lang/id.js?v=8166fa9e8e", "it": "assets/lang/it.js?v=d526df130b", "ja": "assets/lang/ja.js?v=b417302c3d", "ko": "assets/lang/ko.js?v=6fb8350172", "pt": "assets/lang/pt.js?v=c8f2d14a34", "ta": "assets/lang/ta.js?v=a447d5e3af", "tl": "assets/lang/tl.js?v=d6c0f84d92", "zh-Hans": "assets/lang/zh-Hans.js?v=4c130670fc", "zh-Hant": "assets/lang/zh-Hant.js?v=74ea277b1d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26198,7 +26198,6 @@ const TEXT =  {
   "ui.guild-rename-btn-tip": "Give your guild a new name. Costs 1 Rename Ticket.",
   "ui.guild-name-length": "Guild names need {min} to {max} characters ({n} now).",
   "ui.guild-name-unchanged": "That's already your guild's name.",
-  "ui.rename-ticket-inv-note": "spend one to rename your guild",
   "ui.rename-ticket-shop-line": "🎫 Spend one to give your guild a new name (guild owners only).",
   "ui.rename-ticket-you-carry": "You carry {n} of {cap}.",
   "ui.rename-ticket-full": "You already carry {cap}, the most you can hold.",
@@ -26248,7 +26247,6 @@ const TEXT =  {
   "ui.raid-ticket-item-desc": "Use one for an extra raid fight, even past {cap} tickets.",
   "ui.raid-ticket-shop-line": "🎫 One extra raid fight. Use it from the Inventory or the Raid screen, even when you already hold {cap} tickets.",
   "ui.raid-ticket-use": "Use a Raid Ticket ({n} left)",
-  "ui.raid-ticket-inv-note": "use one for an extra raid fight",
   "ui.raid-fight-costs": "A fight costs",
   "ui.raid-taking-part": "Taking part",
   "ui.raid-in": "✓ Taking part",
@@ -26413,8 +26411,6 @@ const TEXT =  {
   "ui.kit-boss-bonus": "This boss grants an item: +1 item in this fight.",
   "toast.kit-limit": "{max} items a fight.",
   "ui.node-grants-item": "🎒 This boss grants a field-kit item, and you can use {max} items in this fight.",
-  "ui.kit-inv-head": "{max} items a fight · up to {cap} of each",
-  "ui.kit-inv-note": "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.",
   "ui.kit-shop-rule": "{max} items a fight, against the computer.",
   "ui.dungeon-sweep": "🧹 Sweep",
   "ui.premium-badge": "Premium",
@@ -28030,7 +28026,6 @@ const TEXT =  {
   "ui.eb-kit-src": "Found on the road: {pct}% a road win for each ⚡ it used, up to {n} a day.",
   "ui.eb-kit-left": "{n} left today",
   "ui.eb-kit-done": "done for today",
-  "ui.eb-kit-more": "A notices and above · finished weekly tiers",
   "results.eb-capsule": "Energy capsule (+{n} ⚡)",
   "results.eb-capsule-tip": "An Energy capsule gives {n} Energy. Tap ⚡ Energy to use it.",
   "ui.econ1-blossoms": "Briar Blossoms",
@@ -31522,7 +31517,8 @@ const TEXT =  {
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
-  "ui.pf-logout": "Log out of this device"
+  "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

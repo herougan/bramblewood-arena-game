@@ -5,7 +5,7 @@ function renderVillage(){
   const view = root.querySelector('.vl-view'), map = root.querySelector('.vl-map');
   const [cx, cy, cw, ch] = [[290, 340, 720, 420], [290, 340, 720, 420], [80, 220, 1520, 600], [0, 0, 1600, 900], [0, 0, 1600, 900]][stage];
   const W = root.querySelector('.vl').clientWidth || 360, H = Math.max(300, Math.min(720, innerHeight * .66));
-  const s = stage < 2 ? Math.min(W / cw, H / ch) : W < 560 ? Math.max(W / cw, H / ch) : W / cw;
+  const s = Math.min(1, stage < 2 ? Math.min(W / cw, H / ch) : W < 560 ? Math.max(W / cw, Math.min(H / ch, W / 710)) : W / cw);
   map.style.cssText = `width:${cw * s}px;height:${ch * s}px`;
   view.style.cssText = `width:${Math.min(W, cw * s)}px;height:${ch * s}px`;
   map.firstElementChild.style.cssText = `width:${1600 * s}px;left:${-cx * s}px;top:${-cy * s}px`;
@@ -21,6 +21,6 @@ function renderVillage(){
     if(go){ b.type = 'button'; b.dataset.door = k; b.innerHTML = `<span>${escapeHtml(name)}</span>`; b.onclick = ()=> go(); }
     map.appendChild(b);
   });
-  view.scrollLeft = (850 - cx) * s - view.clientWidth / 2;
+  view.scrollLeft = (80 - cx) * s;
   if(!renderVillage.sized){ renderVillage.sized = true; let t = 0, w = innerWidth; addEventListener('resize', ()=>{ clearTimeout(t); t = setTimeout(()=>{ if(currentTab === 'village' && w !== innerWidth){ w = innerWidth; renderVillage(); } }, 150); }); }
 }
