@@ -13169,22 +13169,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .skirmish-editor .se-dg-wave{padding:3px 8px; border-radius:8px; background:rgba(120,90,160,.14); border:1px solid rgba(120,90,160,.3);}
   .skirmish-editor .se-dg-wave.is-last{background:rgba(160,60,60,.16); border-color:rgba(160,60,60,.4);}
   .skirmish-editor .se-dg-waves i{opacity:.5; font-style:normal;}
-  /* Faction packs (2026-10-11) */
-  .fp-shelf{max-width:980px; margin:14px auto 0;}
-  .fp-shelf h3{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px;}
-  .fp-food{margin-left:auto; font-size:13px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(214,160,40,.16); border:1px solid rgba(214,160,40,.4);}
-  .fp-subs{margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:15px;} .fp-subs small{font-size:12px; opacity:.75; margin-left:4px;} .fp-sub{opacity:.45;} .fp-sub.got{opacity:1;} /* 2026-10-11: subfactions collected */
-  .fp-row{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px dashed rgba(120,90,50,.3);}
-  .fp-pack{position:relative; width:46px; height:62px; border-radius:6px 6px 8px 8px; background:linear-gradient(160deg, color-mix(in srgb, var(--tint) 75%, #fff) 0%, var(--tint) 55%, color-mix(in srgb, var(--tint) 70%, #000) 100%);
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.25); display:grid; place-items:center;}
-  .fp-ico{font-size:24px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
-  .fp-n{position:absolute; right:-8px; top:-8px; font-size:11px; padding:1px 6px; border-radius:999px; background:#2b1d10; color:#ffe9b8;}
-  .fp-text{display:flex; flex-direction:column; gap:2px; min-width:0;}
-  .fp-text small{opacity:.85; line-height:1.35;}
-  .fp-how{opacity:.7 !important;}
-  .fp-acts{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;}
-  .fp-none{font-size:13px; opacity:.6; align-self:center;}
-  @media (max-width:560px){ .fp-row{grid-template-columns:auto 1fr;} .fp-acts{grid-column:1/-1; justify-content:flex-start;} }
   /* Pitch already used this turn (2026-10-11): the yield shows red and struck through */
   #graveyardDragTip.is-spent, .pitch-badge.is-spent{background:linear-gradient(180deg,#7a2020,#4a1010) !important; border-color:#ff8a8a !important; box-shadow:0 0 0 2px rgba(255,90,90,.35), 0 10px 24px rgba(0,0,0,.5) !important;}
   #graveyardDragTip.is-spent b, .pitch-badge.is-spent b{text-decoration:line-through; text-decoration-thickness:3px; color:#ffd0d0;}
@@ -17025,6 +17009,37 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs){scroll-snap-type:x proximity; scroll-padding-inline:12px;} #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs) > *{scroll-snap-align:center;}
 .shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
 @media (max-width:560px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
+/* 2026-12-25 (package UISWARM1-SHOP, boards d3d-shop "Shop 2. The stall front" and shop-notes; owner 12-25: no boxes; CRIT2-4): goods hang from rails, one dark shopkeeper window at the thumb, the pack summary readable at 390. */
+#view-shop.cart-scene > .panel:not(.shop-reveal-panel), #view-shop .shop-pack-grid > .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fbf0d5;}
+#view-shop.cart-scene > .panel{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 10px;}
+#view-shop .panel > .shop-guest-cta, #view-shop .panel > .ui29-shop-bar{flex:1 0 100%; justify-content:center; background:none; border:0; padding:4px 0; margin:0; color:#fbf0d5;}
+#view-shop .uxd-info{margin:0; order:2;} #view-shop .uxd-info > summary{color:#fbf0d5;} #view-shop .uxd-info > summary span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);} #view-shop .uxd-info[open]{flex:1 0 100%;} #view-shop .uxd-info .panel-sub{color:#fbf0d5;}
+#view-shop .forge-currency-row{margin:0;} #view-shop .forge-currency-row > .forge-cur-gold{display:none;} /* the bar above shows Maple Leaves */
+#view-shop .shelf-row{display:flex; flex-direction:column; margin-bottom:18px;} #view-shop .shelf-row.is-stepped{display:grid;}
+#view-shop .shelf-plank{order:-1; height:9px; margin-bottom:14px;} #view-shop .shelf-plank::before, #view-shop .shelf-plank::after, #view-shop .shelf-prop{display:none;}
+#view-shop .shelf-item::before{left:calc(50% - 1px); right:auto; width:2px; top:-14px; bottom:auto; height:22px; border-radius:0; background:#6a4122; z-index:-1; transform:none; opacity:1;}
+#view-shop .shelf-items{align-items:flex-start; min-height:0;}
+#view-shop .shelf-tape{max-width:118px; white-space:normal; text-align:center;}
+#view-shop .shop-stall{position:sticky; bottom:8px; z-index:8; padding-top:30px;}
+#view-shop .shop-keeper{position:absolute; left:14px; top:0; width:38px; line-height:0;} #view-shop .shop-keeper svg{width:100%; height:auto;}
+#view-shop.cart-scene .shop-counter{margin:0; padding:12px 14px; border:3px solid #f2e3bd; border-radius:12px; background:#2e1f14; color:#fbf0d5; box-shadow:0 0 0 2px #1a110a, 0 10px 24px rgba(0,0,0,.45);}
+#view-shop .shop-counter::after{content:none;} #view-shop .shop-counter .pq-opt:not(.is-on){color:#fbf0d5;}
+#view-shop .shop-counter:has(.btn-price) .sd-price:not(:has(small)){display:none;} .btn-price img, .btn-price svg{vertical-align:-2px;}
+#view-shop .wander-card{background:none; border:0; justify-content:center; padding:4px 0; color:#fbf0d5;} #view-shop .wander-card .wc-body{flex:0 1 auto;}
+#view-shop .cd-folk{display:none;}
+#packOpenOverlay .po2-sum-grid{row-gap:40px; padding-bottom:30px;}
+#packOpenOverlay .po2-sum-card .po2-new-tag{top:calc(100% + 12px) !important; left:6px; right:auto; translate:0 0; rotate:0deg;}
+#packOpenOverlay .po2-sum-card .po2-new-tag.ui23-late{left:auto; right:6px;}
+#packOpenOverlay .po2-sum-card .po2-x{top:calc(100% + 10px); right:auto; left:50%; translate:-50% 0;}
+#packOpenOverlay .po2-summary:not(.po2-all) .pack-open-foot{background:none; -webkit-backdrop-filter:none; backdrop-filter:none;}
+@media (max-width:560px){
+  #view-shop .shelf-items{gap:4px;} #view-shop .shelf-tape{max-width:100px; font-size:13px;}
+  #view-shop .shop-stall{bottom:calc(62px + env(safe-area-inset-bottom));}
+  #view-shop.cart-scene .shop-counter{grid-template-columns:1fr;} #view-shop .shop-counter .counter-goods{display:none;}
+  #packOpenOverlay .po2-sum-grid.is-balanced{max-width:100%; column-gap:10px;}
+  #packOpenOverlay .po2-sum-grid .po2-sum-card{width:min(112px, calc((94vw - 50px) / 3)) !important;}
+  #packOpenOverlay .po2-summary:not(.po2-all) .pack-open-foot{margin-top:24px;}
+}
 /* UXD:END */
 /* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
 @media (max-width:560px){
