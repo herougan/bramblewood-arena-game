@@ -8784,7 +8784,7 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
-function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
+function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, .way-scene, .pz-screen'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
 function setFxLevel(l){
   try{ localStorage.setItem(FX_KEY, l); }catch(e){}
@@ -22058,7 +22058,7 @@ const FEATURE_SPOTS = [
   // 2026-10-12 (22:25, user: "Note in your pack ... after clicking it, you get some stuff in your pack-inventory. Then it disappears
   // permanently. Move it to Gatorback Swamp"): Map 5 (Gatorback Swamp); one click opens the Inventory with a small gift, then it's gone.
   {key:'backpack', icon:'🎒', name:'A note in your pack', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_backpack', tabs:['inventory'], vanish:true,
-    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); try{ showToast(TX('toast.in-the-pack-3-kibble-and'), 'ok'); }catch(e){} },
+    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); return ['kibble', 'dust'].map(k=> `${(CURRENCY_META[k] || {}).glyph || ''} +${k === 'dust' ? 40 : 3}`); }, // shown in the note's scene (MAPACT1)
     go:()=> switchTab('inventory')},
   // 2026-10-15 (user: "Oh let's move Nest to map 4, it makes more sense in the mountains."): was Map 2 (Pebble Beach). A player
   // who already opened it keeps it (the unlock is stored by key, not by map); eggs found earlier wait in the pack (grantEgg).
@@ -22166,16 +22166,12 @@ function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEn
 // Its tab follows tabOpen / pl2SpotHidden as before (Admin can still open it from the Play tab).
 function ui6SpotOffMap(sp){ if(!sp || !sp.mapHidden) return false; try{ return !decorEditing(); }catch(e){ return true; } }
 function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); }
-function activateSpot(spot){
+function activateSpot(spot, gifts){
   if(spot.needs && !featureUnlocked(spot.needs)) return; // 2026-10-24 (package MAP, owner 13:16 #20)
   const first = !featureUnlocked(spot.key);
-  if(first) fxHook('mapSpotUnlock', document.querySelector(`[data-spot="${spot.key}"]`), spot.key); // each spot opens in its own way (FX.E, 2026-10-15)
-  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){} showToast(`${spot.icon} ${spot.name} — unlocked!`, 'ok');
+  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){}
     if(spot.key === 'deck') setTimeout(()=>{ try{ const n = releaseHeldPacks(); if(n) fxHook('heldPacks', n); }catch(e){} }, 1200); // fxHook: 2026-10-15 batch F // packs won before the Armoury (2026-10-15)
-    const script = DIALOGUES[spot.dialogue];
-    // A first visit whose conversation offers to take you there (a reply with an act) lets that reply do it (2026-10-12).
-    if(script && script.lines.some(l=> l.act || (l.options||[]).some(o=> o.act))){ playDialogue(spot.dialogue, {once:true, expand:true}); return; }
-    if(spot.dialogue) playDialogue(spot.dialogue, {once:true, expand:true}); } // (PL2: the Group Dungeon spot has no conversation)
+    pzCall('waySpot', spot, gifts); return; } // 2026-12-25 (package MAPACT1): the first visit is a wayside scene; its last button goes there
   spot.go();
 }
 // 2026-11-19 (package RAIDGATE): The Deep Dark's boss clear opens the first raid by itself (toast, its conversation); a Home note points to it
@@ -22298,6 +22294,13 @@ function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
+// 2026-12-25 (package MAPACT1): every small stop on the road has its own picture: art/wayside/<key>.png (cut from the game's art, tools/art/wayside_cut.py), or the picture named
+// here. The emoji stays as the fallback. The scene each stop opens is bramblewood-wayside-ui.js (lazy group `puzzle`, called with pzCall).
+const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
+  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};
+function wayArtUrl(key){ const p = /^coop/.test(key) ? 'wayside/gauntlet' : WAY_ART[key] || 'wayside/' + key; return p.startsWith('wayside/') && !ART_V[p] ? '' : artUrl(p); }
+function waySpriteHTML(key, fallback){ const u = wayArtUrl(key);
+  return u ? `<img class="way-sprite" src="${u}" alt="" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback; }
 // 2026-12-16 (package UISWEEP4): the Map Codex / The Arena / The Forge stops sat 3-11% apart on Map 11 and their labels ran into each other at 390; left to right, a stop that touches an earlier one steps aside (in the map's own units, kept inside the canvas)
 function spreadMapSpots(canvas){
   if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
@@ -22316,7 +22319,7 @@ function spreadMapSpots(canvas){
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect()), one = e=>{ const r = k(e), m = (f, p)=> f(...r.map(x=> x[p])); return [{left: m(Math.min, 'left') - 2, right: m(Math.max, 'right') + 2, top: m(Math.min, 'top') - 2, bottom: m(Math.max, 'bottom') + 2}]; }; // a landmark is one box, icon and name
   const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
-  cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{
+  [...cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden):not(.pz-stop)'), ...cv.querySelectorAll('.map-curio, .map-well, #mapCave, .map-courier, .map-wanderer')] /* 2026-12-25 (MAPACT1): the places keep their spot, the small stops step aside */.forEach(e=>{
     const mine = one(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
     for(let y = 8; y <= 92; y += 7) for(let x = 8; x <= 92; x += 7) at.push({x, y, dx: (x - x0) * C.width / 100, dy: (y - y0) * C.height / 100});
@@ -22353,7 +22356,7 @@ function mapSpotsHTML(map, positions, progress){
     const open = featureUnlocked(sp.key), waits = !!(sp.needs && !featureUnlocked(sp.needs)); // 2026-10-24 (package MAP, owner 13:16 #20): waits for the Notices
     const spr = areaSpriteOf(sp.key); // UIFX1
     return `<button type="button" class="map-spot ${waits ? 'is-waiting' : open?'is-open':'is-new'}${spr ? ' has-area-sprite' : ''}${sp.mapHidden ? ' ui6-map-hidden' /* X22: only the layout editor draws it */ : ''}" ${waits ? `data-needs="${escapeAttr(sp.needs)}" aria-disabled="true" ` : ''}data-spot="${sp.key}" data-lkey="~spot:${sp.key}" style="left:${x}%; top:${y}%; --shk:-${((sp.key||"").length*0.7)%5}s;" title="${escapeAttr(sp.name + (waits ? ' — ' + TX('ui.map-locked-for-now') : open ? '' : ' — something new!'))}" aria-label="${escapeAttr(sp.name)}">
-      <span class="map-spot-ico">${areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
+      <span class="map-spot-ico">${wayArtUrl(sp.key) ? waySpriteHTML(sp.key, sp.icon) : areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
   }).join('');
   return (links.length ? `<svg class="map-spot-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>` : '') + html;
 }
@@ -22365,8 +22368,8 @@ function mapWellHTML(){
   const seen = !!loadDialogueFlags()['seen:well_m1'];
   const p = decorPos('m1', '~well', {x:67, y:79});
   const gated = !decorRevealed('m1', '~well', '0-1'), m1 = CONQUEST_MAPS.find(m=> m.id==='m1');
-  return `<button type="button" class="map-well ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
-    <span class="mw-roof" aria-hidden="true"></span><span class="mw-posts" aria-hidden="true"></span><span class="mw-bucket" aria-hidden="true"></span><span class="mw-ring" aria-hidden="true"></span>
+  return `<button type="button" class="map-well ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
+    ${waySpriteHTML('well', '🪣')}
     ${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 // The little cave in Sunken Hollow (2026-10-08, user: "Add a small cave in the sunken hollow map. Nothing but text.
@@ -22644,7 +22647,7 @@ function mapCuriositiesHTML(map){
   const gate = c=> c.after !== undefined ? c.after : firstFightKey(map);
   return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const p = decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
     const gated = !decorRevealed(map.id, '~cur:' + c.key, gate(c));
-    return `<button type="button" class="map-curio ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${c.icon}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
+    return `<button type="button" class="map-curio ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(c.key, c.icon)}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
 }
 // 2026-10-25 (package FIX3, G20, owner: "After Map 10, the submap on Map 0 should give a tooltip on click, not dialogue"): once Map 10 is
 // cleared, Map 0's talking spots (the signpost, the old well) answer a tap with a short tip (their name), never a conversation, seen or not.
@@ -22656,12 +22659,7 @@ function visitCuriosity(key, el){
   const c = MAP_CURIOSITIES.find(x=> x.key === key); if(!c) return;
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet(c.map)){ try{ fxHook('curioBubble', el); }catch(e){} fix3QuietTip(el, c.icon, c.name, 'seen:' + c.dialogue); return; } // FIX3 (G20)
-  if(loadDialogueFlags()['seen:' + c.dialogue]) try{ fxHook('curioBubble', el); }catch(e){} // 2026-10-15 batch F
-  if(loadDialogueFlags()['seen:' + c.dialogue]){ showSpeechBubble(el, `${c.icon} ${CURIO_AFTER[Math.floor(Math.random()*CURIO_AFTER.length)]}`); return; }
-  fadeNewBang(el);
-  fxHook('mapCurioVisit', el, key); // the first look: a hop and a sparkle (FX.E, 2026-10-15)
-  try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-  playDialogue(c.dialogue, {once:true, expand:true, onAfk: ()=>{ if(el && el.isConnected){ el.classList.add('is-new'); } }});
+  pzCall('wayCurio', c, el); // 2026-12-25 (package MAPACT1): the talk, and the later looks, in the wayside scene
 }
 // Free pack couriers (2026-10-12, user: "I noticed I unlocked a pack ... these packs have to be represented by an icon on the
 // map. With a character"): while a map's free pack waits unopened, Burdock the courier mouse (Bramble until 2026-10-18) stands by the boss holding it.
@@ -22674,7 +22672,7 @@ function freePackCourierHTML(map, positions){
   const pack = getShopPacks().find(p=> p.id === pid); if(!pack) return '';
   const ni = map.nodes.findIndex(n=> n.key === key), base = (positions && positions[ni]) || {x:50, y:50};
   const p = decorPos(map.id, '~courier', {x: Math.max(6, Math.min(94, base.x + 7)), y: Math.max(10, Math.min(90, base.y + 12))});
-  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">🐭</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
+  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">${waySpriteHTML('courier', '🐭')}</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
 }
 function mapCaveHTML(){
   const m2 = CONQUEST_MAPS.find(m=> m.id==='m2'), gate = firstFightKey(m2);
@@ -22682,7 +22680,7 @@ function mapCaveHTML(){
   const n = Number(loadDialogueFlags()['cave_m2_talks']||0), done = n >= CAVE_M2_LINES.length;
   const p = decorPos('m2', '~cave', {x:22, y:30}), gated = !decorRevealed('m2', '~cave', gate);
   return `<button type="button" class="map-cave ${done ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapCave" data-lkey="~cave" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('A small cave' + (m2 ? decorGateNote(m2, '~cave', gate) : ''))}" aria-label="A small cave">
-    <span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth" aria-hidden="true"></span>${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    ${waySpriteHTML(done ? 'dweller' : 'cave', '🕳️')}${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 // ---- Wandering merchants (2026-10-10, user: "Wandering merchants have to be found manually throughout the map
 // though, until in the future, they reach a certain level that grants them a QoL to see all wandering merchants
@@ -22725,7 +22723,7 @@ function wandererMapHTML(map, positions){
   }
   const found = !!wandererState().found;
   return `<button type="button" class="map-wanderer ${found ? 'is-found' : ''}" id="mapWanderer" style="left:${best.x.toFixed(1)}%; top:${best.y.toFixed(1)}%;" title="${escapeAttr(found ? w.name + ' — open their stall' : 'Someone with a barrow…')}" aria-label="${escapeAttr(found ? w.name : 'A wandering merchant')}">
-    <span class="mwd-ico" aria-hidden="true">${w.icon}</span><span class="mwd-pack" aria-hidden="true">🎒</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    <span class="mwd-ico" aria-hidden="true">${waySpriteHTML(w.id, w.icon)}</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 function visitWanderer(el){
   const w = wanderingMerchantToday(); if(!w) return;
@@ -22734,7 +22732,7 @@ function visitWanderer(el){
   const bang = el && el.querySelector('.map-spot-new'); if(bang) bang.remove();
   if(el) el.classList.add('is-found');
   showSpeechBubble(el, `${w.icon} ${w.line}`);
-  setTimeout(()=> openWandererDeal(w), first ? 1100 : 300);
+  setTimeout(()=> openWandererDeal(w), first ? 700 : 200);
 }
 // Buying on the spot (2026-10-12, user: "Those wandering merchants. When they offer a pack, let me buy it right there and then.
 // With a small dialogue option + cost details"): the merchant's offer opens as a little conversation on the map: the pack,
@@ -22744,14 +22742,14 @@ function openWandererDeal(w){
   const st = wandererState(), p = wandererDealPack(), mp = wandererMysteryPack();
   let ov = document.getElementById('npcPromptOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id = 'npcPromptOverlay'; ov.className = 'modal-overlay npc-prompt-overlay'; document.body.appendChild(ov); }
-  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; ov.classList.remove('way-scene'); };
   // 2026-11-11 (package UI46 #2, owner 00:06: "once he has already sold you something, clicking him only plays a speech line and the shop menu no longer opens"):
   // his menu opens on every click, one row per thing on the barrow: today's deal ("Bought today" once sold) and, from Map 13, the Mystery Boosters
   // ("Sold out" at the last one). Anything still for sale is buyable; only the speech changes.
   const rows = [];
   if(p) rows.push({pack:p, cost:wandererDealCost(p), name:`${p.icon} <b>${escapeHtml(p.name)}</b>`, was:packCostHTML(p), sold:!!st.bought, soldText:'Bought today', buy:()=> buyPack(p.id, null, 1, {wanderer:true})});
   if(mp) rows.push({pack:mp, cost:mp.cost, name:wandererMysteryLineHTML(), sold:!mysteryPacksLeft(), soldText:'Sold out', buy:()=> buyPack(mp.id, null, 1)});
-  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; return; }
+  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; pzCall('wayBarrow', ov, w); return; }
   const priceOf = c=> [c.gold ? `${mapleLeafIconHTML()} ${c.gold}` : '', c.gems ? `🍂 ${c.gems}` : ''].filter(Boolean).join(' · ');
   const canPay = r=> canAffordPacks(Object.assign({}, r.pack, {cost:r.cost}), 1), live = rows.filter(r=> !r.sold);
   const have = `${mapleLeafIconHTML()} ${myCurrencies.gold||0}${(live.some(r=> r.cost.gems) ? ` · 🍂 ${myCurrencies.gems||0}` : '')}`;
@@ -22767,9 +22765,9 @@ function openWandererDeal(w){
     </div></div>`;
   ov.hidden = false;
   ov.querySelectorAll('[data-wd-close]').forEach(b=> b.onclick = close);
-  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } requireSignIn('to buy packs', ()=>{ close(); rows[+b.dataset.wdBuy].buy(); }); });
+  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } close(); requireSignIn('to buy packs', ()=> rows[+b.dataset.wdBuy].buy()); }); // 2026-12-25 (MAPACT1): closed first, a guest's sign-in window opens under the scene otherwise
   setTimeout(()=>{ try{ (ov.querySelector('[data-wd-buy]') || ov.querySelector('[data-wd-close]')).focus(); }catch(e){} }, 40);
-  try{ fxHook('wandererDeal', ov.querySelector('.npc-prompt')); }catch(e){} // 2026-10-15 batch F: the cart rattles in
+  pzCall('wayBarrow', ov, w); // 2026-12-25 (package MAPACT1): he rolls up on the map's own ground
 }
 // The Mystery Boosters on the barrow (2026-11-11, UI46): a pack only while the wanderer sells them (not `anytime`, from Map 13), listed until the day's last one is sold.
 function wandererMysteryPack(){ const mp = getShopPacks().find(x=> x.id === MYSTERY_PACK_ID); return mp && !mp.anytime && (mysteryPacksLeft() || (wandererState().mystery||0)) ? mp : null; }
@@ -22802,34 +22800,12 @@ function wireWanderingMerchantShop(root){
 }
 function visitSmallCave(el){
   if(!mapTapGate(el, 2600)) return;
-  const flags = loadDialogueFlags(), n = Number(flags['cave_m2_talks']||0);
-  try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-  fadeNewBang(el);
-  if(n >= CAVE_M2_LINES.length){ showSpeechBubble(el, '🐚 The cave dweller waves its little shell at you.'); return; }
-  showSpeechBubble(el, CAVE_M2_LINES[n]);
-  setDialogueFlag('cave_m2_talks', n + 1);
-  if(n + 1 === CAVE_M2_LINES.length){
-    setTimeout(()=>{ unlockCardForPlayer('tiny-cave-dweller', 'secret'); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-      showToast(TX('toast.tiny-cave-dweller-joined-your-nest'), 'ok'); if(el){ el.classList.remove('is-new'); el.classList.add('is-done'); } }, 1600);
-  }
+  pzCall('waySmallCave', el); // 2026-12-25 (package MAPACT1)
 }
 function visitOldWell(el){
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet('m1')){ fix3QuietTip(el, '🪣', TX('ui.fix3-old-well'), 'seen:well_m1'); return; } // FIX3 (G20): after Map 10, a tip
-  if(loadDialogueFlags()['seen:well_m1']){
-    try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-    if(el){ el.classList.remove('is-rippling'); void el.offsetWidth; el.classList.add('is-rippling'); }
-    showToast(TX('toast.the-water-is-still-something-down'));
-    return;
-  }
-  fadeNewBang(el);
-  playDialogue('well_m1', {once:true, expand:true, onDone: replies=>{
-    if(replies.includes('Toss in a leaf.')){
-      grantCurrency('gold', 25); saveCurrencies();
-      setTimeout(()=> showToast(TX('toast.a-leaf-floats-back-up-with'), 'ok'), 400);
-    }
-    if(el){ el.classList.add('is-rippling'); }
-  }});
+  pzCall('wayWell', el); // 2026-12-25 (package MAPACT1)
 }
 // The leaves part to reveal the map (end of the tutorial).
 function leavesRevealToMap(){
@@ -26301,20 +26277,20 @@ function claimErrand(id){
   return {dust: rw.dust, gold: rw.gold};
 }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
+function errandScript(t){
+  DIALOGUES['errand:' + t.id] = {lines:[
+    {who:t.who, text:t.ask, options:[{label:'I’ll do it.', goto:'yes'}, {label:'Not now.', goto:'no'}], silent:'no'},
+    {label:'yes', who:t.who, text:'Thank you! I’ll pin it on the Notices so you don’t forget.', goto:'__end'},
+    {label:'no', who:t.who, text:'I’ll leave a note on the Quest Board, in case you change your mind.'},
+  ]}; // 2026-10-12 (user: "NPCs always end with '...'"): no trailing "…" line any more
+}
 // After a Conquest win: sometimes, someone on the road asks a favour (a short conversation with a yes/no).
 function maybeOfferErrand(force){
   if(!errandsOpen()) return null;
   const e = loadErrands(); if(!force && (e.active.length >= ERRANDS_MAX || e.offers.length >= 2 || Math.random() >= ERRAND_OFFER_CHANCE)) return null;
   const t = pickErrandTemplate(e); if(!t) return null;
   e.offers.push({tid:t.id, at:Date.now()}); saveErrands(e);
-  DIALOGUES['errand:' + t.id] = {lines:[
-    {who:t.who, text:t.ask, options:[{label:'I’ll do it.', goto:'yes'}, {label:'Not now.', goto:'no'}], silent:'no'},
-    {label:'yes', who:t.who, text:'Thank you! I’ll pin it on the Notices so you don’t forget.', goto:'__end'},
-    {label:'no', who:t.who, text:'I’ll leave a note on the Quest Board, in case you change your mind.'},
-  ]}; // 2026-10-12 (user: "NPCs always end with '...'"): no trailing "…" line any more
-  const p = playDialogue('errand:' + t.id);
-  try{ fxHook('errandOffer', t.id); }catch(e){} // 2026-10-15 batch F
-  p.then(r=>{ try{ if(r && r.replies && r.replies[0] === 'I’ll do it.'){ if(acceptErrand(t.id)) showToast(TX('toast.errand-taken', {label: t.label}), 'ok'); } }catch(_){} });
+  // 2026-12-25 (package MAPACT1): the asker stands on the map by your pawn (wayGiver) and is met there, not over the results
   return t.id;
 }
 // 2026-10-31 (package UI10, owner EE1): a quest notice you have not hovered or clicked yet says NEW!; remembered per quest id on this device.
@@ -28638,7 +28614,7 @@ function ambushShouldTrigger(map, node){
 function ambushTheftCap(){ let n = 0; try{ n = Math.max(0, furthestMapReached()); }catch(e){} return Math.min(100, 15 + 5*n); }
 function ambushTheftRoll(){ const cap = ambushTheftCap(), lo = Math.min(10, cap); return lo + Math.floor(Math.random() * (cap - lo + 1)); }
 function ambushPopHTML(hb){ return `<div class="ambush-pop-card"><div class="ambush-pop-ico" aria-hidden="true">${hb ? '🐦' : '🦦'}⚔️</div><h3>Ambush!</h3><p>${hb ? 'A Sunfeather war-band drops out of the canopy.' : 'A Rivergate shield-line rises out of the shallows.'}</p><small>Lose, and they run off with some of your Maple Leaves.</small></div>`; }
-function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); return el; }
+function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); pzCall('wayAmbush', el, hb, conquestSelectedMap); /* 2026-12-25 (package MAPACT1) */ return el; }
 function runAmbush(map, nodeKey){
   const foe = ambushFoe(), hb = foe === 'hummingbirds', positions = mapNodePositions(map), i = map.nodes.findIndex(n=> n.key === nodeKey), at = positions[i] || {x:50, y:50};
   const pos = {x: Math.max(6, Math.min(94, at.x + 7)), y: Math.max(8, Math.min(92, at.y + 15))};
@@ -33059,10 +33035,10 @@ ${fogHTML}
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
-  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
+  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); let gifts = null; if(first && sp.gift) try{ gifts = sp.gift(); }catch(e){} activateSpot(sp, gifts); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
-  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
-    showSpeechBubble(b, `🐭 Delivery! One ${pack.name || 'pack'}, with the compliments of the road.`); setTimeout(()=>{ if(openFreePack(b.dataset.courier)) b.remove(); }, 900); }));
+  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return;
+pzCall('wayCourier', b.dataset.courier, map.id, b); }));
   mainEl.querySelectorAll('[data-curio]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; visitCuriosity(b.dataset.curio, b); }));
   // 2026-12-09 (POLISH1): a stop's name that runs past the screen edge or into its neighbour's name wraps (two lines) and slides inward; the rest stay on one line
   { const fit = ()=>{ const cv = mainEl.querySelector('#conquestCanvas'); if(!cv || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), k = r.width / cv.offsetWidth || 1, lo = (4 - r.left) / k, hi = (innerWidth - 4 - r.left) / k;
@@ -66190,7 +66166,7 @@ try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefaul
 // and from a plain screen goes on back, out of the page.
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen' /* 2026-12-25 (MAPACT1): the wayside scenes and the riddle too */)].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; } // 2026-12-15 (package MOBFIX1): back closes Settings first (it went on back, out of the page; in a fight it asked to forfeit)
     const ov = ui51Back.topPanel(), ae = document.activeElement;
@@ -73174,7 +73150,7 @@ function bubbleFollowRead(f){
 }
 function bubbleFollowWrite(f){
   const r = f.r; if(!r) return;
-  const l = Math.round(r.left + r.width/2 - f.bw/2), t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
+  const l = Math.round(Math.max(4, Math.min(innerWidth - f.bw - 4, r.left + r.width/2 - f.bw/2))) /* 2026-12-25 (MAPACT1): nor off its sides */, t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
   if(l !== f.l){ f.l = l; f.b.style.left = l + 'px'; }
   if(t !== f.t){ f.t = t; f.b.style.top = t + 'px'; }
 }

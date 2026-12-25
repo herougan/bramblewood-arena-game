@@ -6,6 +6,11 @@
 - **An example story** (owner 15:29: "Modification WILL happen"): every beat's map, size, speakers and lines are in `bramblewood-story2.js`, how-to at the top; the test names any line without a translation.
 - **Code:** `bramblewood-story2.js` (lazy, `ensureGroup('story2')`), the STORY2 block in `arena_app.js`, `bg` for `StoryUI.stage`. No rewards, rules or balance touched. Decision STORY2-1 (DONE, reversible).
 - **Test:** new `tests/story2-2026-12-25.js`; story1lines' ender check moved from Map 6 (a story map now) to Map 8.
+## 2026-12-25 Package MAPACT1: the small stops on the road
+- **Players:** every small stop on the road map has its own picture standing on the ground (52 new ones, cut from the game's art) and opens in one painted scene of the map you are on: who you met, one line, one bright button, the reward right there. Riddles, finds, the well, the small cave, the note, the kit, merchants, the courier, favours, the Ambush and places that open. Each has one small moment (the owl's stone lights up, the merchant rolls in, the raider leaps out). A finished stop turns small and grey.
+- **Players:** someone with a favour to ask now stands by your pawn on the map; they no longer talk over the results.
+- **No** reward, chance, price or fight changed; three quests are still the most, and nobody asks for a fourth. Decisions MAPACT1-1..3 (DONE, reversible). Catalogue: `docs/design/mapact1-2026-12-25.md`.
+- **Code:** `bramblewood-wayside-ui.js` (lazy group `puzzle`), `tools/art/wayside_cut.py`, `art/wayside/`. The translation tools read this script too (`SOURCES` in `tools/i18n_ui.py`). Test: `tests/mapact1-2026-12-25.js`; runs: the design note, section 6.
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
 - **Not in it:** MAPACT1, STORY2, EXBAL2 (the Expedition boss is still too easy for good players), RAIDBAL2, RANK2, POLISHBAR1.

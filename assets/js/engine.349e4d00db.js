@@ -21537,6 +21537,7 @@ css('curio', `
 @keyframes fxeFeath{0%{opacity:0; transform:translate(0,-26px) rotate(0);} 15%{opacity:1;} 50%{transform:translate(10px,-6px) rotate(40deg);} 90%{opacity:.8;} 100%{opacity:0; transform:translate(-4px,14px) rotate(-20deg);}}
 .fxe-cp.leafc{font-size:9px; animation:fxeFeath 7s ease-in-out infinite; opacity:0;}
 .fxe-cp.pearl{width:8px; height:8px; margin:-8px 0 0 2px; background:#fff; clip-path:polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation:fxeGlint 3.6s ease-in-out infinite; opacity:0;}
+.map-curio.is-done.fxe-cu .mcu-ico{animation:none !important;} .map-curio.is-done .fxe-cp{display:none;} /* 2026-12-25 (MAPACT1): a finished stop rests */
 @media (prefers-reduced-motion: reduce){ .map-curio.fxe-cu .mcu-ico, .fxe-cu .fxe-cp{animation:none !important;} .fxe-cu .fxe-cp{display:none;} }
 `);
 const CURIO_KIDS = {
@@ -21788,8 +21789,6 @@ M.hooks.mapWorldShown = function(mainEl, env){
   const fresh = open.filter(id=> !prev.includes(id)); if(!fresh.length || fresh.length > 2) return;
   later(()=> fresh.forEach(id=>{ const s = mainEl.querySelector('.world-stop.map-theme-' + id); if(s && s.isConnected) M.worldFogPeel(s); }), 500);
 };
-M.hooks.mapSpotUnlock = function(el, key, env){ M.spotUnlock(key, el); };
-M.hooks.mapCurioVisit = function(el, key, env){ M.curioFound(el, key); };
 M.hooks.mapPawnWalk = function(pawn, legs, env){ if(env.fxAtLeast('med')) M.pawnTrail(pawn, legs); };
 M.hooks.dragonScaleFound = function(sc, env){ later(()=> M.scaleFound(sc || {}), 1500); };
 M.hooks.questBoardOpen = function(modal, opening, env){ M.questBoardIdle(modal, opening); };
@@ -23435,9 +23434,7 @@ H.dialogueLine = (lineEl, line, id, env)=>{ if(!lineEl || !medOK(env)) return; l
 H.dialogueAfk = (lineEl, env)=>{ if(lineEl && medOK(env)) M.afkLine(lineEl); };
 H.dialogueAct = (act, env)=>{ if(medOK(env)) M.dialogueAct(document.getElementById('dialogueDock')); };
 H.curioBubble = (el, env)=>{ if(el && lowOK(env)) M.curioBubble(el); };
-H.errandOffer = (tid, env)=>{ if(medOK(env)) later(()=> M.errandOffer(document.querySelector('#dialogueDock .dlg-line:last-child') || document.getElementById('dialogueDock')), 500); };
 H.noticeSwap = (rect, env)=>{ if(rect && medOK(env)) M.noticeSwap(rect); };
-H.wandererDeal = (el, env)=>{ if(el && medOK(env)) M.wandererDeal(el); };
 H.questProgress = (counter, n, env)=>{ const b = document.getElementById('homeQuestsBtn'); if(visible(b) && medOK(env)) M.questProgress(b); };
 H.heldPacks = (n, env)=>{ if(n > 0 && medOK(env)) later(()=> M.heldPacks($('.map-spot[data-spot="deck"]'), {count:n}), 200); };
 H.pvpTicketUsed = (env)=>{ if(medOK(env)) M.pvpTicket(null, {at:{x:VW()/2, y:VH()*.22}}); };
@@ -25686,7 +25683,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c23eea9512", "es": "assets/lang/es.js?v=4d078f773e", "fr": "assets/lang/fr.js?v=8d79558be6", "id": "assets/lang/id.js?v=91eaf93e80", "it": "assets/lang/it.js?v=6a896d2f39", "ja": "assets/lang/ja.js?v=8de5ca2f52", "ko": "assets/lang/ko.js?v=c9c9f4e710", "pt": "assets/lang/pt.js?v=1b6c65c0df", "ta": "assets/lang/ta.js?v=6dbb90b114", "tl": "assets/lang/tl.js?v=e6b9234bfe", "zh-Hans": "assets/lang/zh-Hans.js?v=f31f548e20", "zh-Hant": "assets/lang/zh-Hant.js?v=f586e45c97"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3e7768c27d", "es": "assets/lang/es.js?v=d20de6396d", "fr": "assets/lang/fr.js?v=5830aec843", "id": "assets/lang/id.js?v=d0a3fc75be", "it": "assets/lang/it.js?v=8f35ed75e1", "ja": "assets/lang/ja.js?v=534c243c89", "ko": "assets/lang/ko.js?v=9ed25ebda6", "pt": "assets/lang/pt.js?v=8e52123cc5", "ta": "assets/lang/ta.js?v=9e80833f9d", "tl": "assets/lang/tl.js?v=f0f732231a", "zh-Hans": "assets/lang/zh-Hans.js?v=ee95172352", "zh-Hant": "assets/lang/zh-Hant.js?v=7898532148"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26403,10 +26400,8 @@ const TEXT =  {
   "toast.your-main-deck-has-cards-it-2": "Your main deck has {v1} cards. It needs exactly {DECK_SIZE} before queueing. Open Deck from Home to adjust it.",
   "dialog.your-opponent-left-the-match": "Your opponent left the match.",
   "toast.this-browser": "(this browser)",
-  "toast.in-the-pack-3-kibble-and": "🎒 In the pack: 🦴 3 Kibble and ✨ 40 Dust.",
   "toast.tiny-cave-dweller-joined-your-nest": "🐚 Tiny Cave Dweller joined your Nest, gold shell and all.",
   "toast.the-water-is-still-something-down": "💧 The water is still. Something down there remembers you.",
-  "toast.a-leaf-floats-back-up-with": "🍁 A leaf floats back up… with friends. +25 Maple Leaves.",
   "toast.level": "⭐ Level {after}!{v2}",
   "toast.xp": "✨ +{total} XP — {v2}",
   "toast.field-kit": "🎒 Field kit: {v1}",
@@ -26479,7 +26474,6 @@ const TEXT =  {
   "results.tower-refunded": "⚡ {n} Energy refunded: a lost Spire floor costs nothing.",
   "results.tower-replay": "A cleared Spire floor: free to fight again, no reward.",
   "toast.dust-maple-leaves": "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}",
-  "toast.errand-taken": "📌 Quest taken: {label}",
   "dialog.abandon-this-run-you-keep-the": "Abandon this run? You keep the rewards for the wins so far.",
   "results.vs": "VS",
   "results.rounds": "{rounds} rounds{v2}{v3}",
@@ -31480,12 +31474,8 @@ const TEXT =  {
   "ui.pz-glint": "Something glints here",
   "ui.pz-decoy": "{name}: not that one.",
   "ui.pz-clue-closeup": "Close-up",
-  "ui.pz-clue-words": "Its words",
-  "ui.pz-clue-skills": "Its skills",
   "ui.pz-no-skills": "No skills.",
-  "ui.pz-answer-now": "Answer now:",
   "ui.pz-next-clue": "Next clue",
-  "ui.pz-name-it": "Name it right",
   "ui.pz-wrong": "Not {name}.",
   "ui.pz-solved": "Solved!",
   "ui.pz-got": "{name} joins your collection.",
@@ -31569,6 +31559,12 @@ const TEXT =  {
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.way-back": "Back to the road",
+  "ui.way-closer": "Lean closer",
+  "ui.way-open": "Open it",
+  "ui.way-in": "Let’s go",
+  "ui.way-take": "Take it",
+  "ui.way-delivery": "Delivery! With the compliments of the road.",
   "ui.exs-hp": "Not enough Health",
   "ui.exs-sold": "Sold",
   "ui.exs-dear": "Not enough Shells",

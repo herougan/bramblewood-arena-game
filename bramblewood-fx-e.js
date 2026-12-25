@@ -1230,6 +1230,7 @@ css('curio', `
 @keyframes fxeFeath{0%{opacity:0; transform:translate(0,-26px) rotate(0);} 15%{opacity:1;} 50%{transform:translate(10px,-6px) rotate(40deg);} 90%{opacity:.8;} 100%{opacity:0; transform:translate(-4px,14px) rotate(-20deg);}}
 .fxe-cp.leafc{font-size:9px; animation:fxeFeath 7s ease-in-out infinite; opacity:0;}
 .fxe-cp.pearl{width:8px; height:8px; margin:-8px 0 0 2px; background:#fff; clip-path:polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation:fxeGlint 3.6s ease-in-out infinite; opacity:0;}
+.map-curio.is-done.fxe-cu .mcu-ico{animation:none !important;} .map-curio.is-done .fxe-cp{display:none;} /* 2026-12-25 (MAPACT1): a finished stop rests */
 @media (prefers-reduced-motion: reduce){ .map-curio.fxe-cu .mcu-ico, .fxe-cu .fxe-cp{animation:none !important;} .fxe-cu .fxe-cp{display:none;} }
 `);
 const CURIO_KIDS = {
@@ -1421,8 +1422,6 @@ M.inkWash_B = function(host){ // a single brush stroke wipes across
 // 10. Game hooks (2026-10-15). One line each in arena_app.js:
 //   renderConquestSubTab → fxHook('mapShown', host, map, canvas, progress)   every render of a map
 //   renderConquestWorld  → fxHook('mapWorldShown', mainEl)                    the world map
-//   activateSpot         → fxHook('mapSpotUnlock', spotEl, key)              first visit only
-//   visitCuriosity       → fxHook('mapCurioVisit', el, key)                   first visit only
 //   placeMapPawn         → fxHook('mapPawnWalk', pawn, legs)                  when the pawn walks
 //   rollDragonScale      → fxHook('dragonScaleFound', {index, total})
 //   openQuestsModal      → fxHook('questBoardOpen', modal, opening)
@@ -1520,8 +1519,6 @@ M.hooks.mapWorldShown = function(mainEl, env){
   const fresh = open.filter(id=> !prev.includes(id)); if(!fresh.length || fresh.length > 2) return;
   later(()=> fresh.forEach(id=>{ const s = mainEl.querySelector('.world-stop.map-theme-' + id); if(s && s.isConnected) M.worldFogPeel(s); }), 500);
 };
-M.hooks.mapSpotUnlock = function(el, key, env){ M.spotUnlock(key, el); };
-M.hooks.mapCurioVisit = function(el, key, env){ M.curioFound(el, key); };
 M.hooks.mapPawnWalk = function(pawn, legs, env){ if(env.fxAtLeast('med')) M.pawnTrail(pawn, legs); };
 M.hooks.dragonScaleFound = function(sc, env){ later(()=> M.scaleFound(sc || {}), 1500); };
 M.hooks.questBoardOpen = function(modal, opening, env){ M.questBoardIdle(modal, opening); };

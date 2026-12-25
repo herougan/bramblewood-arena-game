@@ -80,11 +80,12 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await goMap(pg, 'm1'); await pg.waitForTimeout(1500); await goMap(pg, 'mf'); await pg.waitForSelector('.pz-glint.is-found'); await pg.waitForTimeout(1500);
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
     await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
-    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved');
+    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds are shown in the wayside scene
     // Map 5: the eggs pay the Pigeon Peon
     ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
+    await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds first, then the card
     await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(1500); await shot('look-reward');
     await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
     ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
@@ -99,8 +100,11 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await shot('who-clue3');
     await pg.locator('.pz-x').click(); await tap('.pz-stop', 'the riddle stop again');
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
+    await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); // 2026-12-25 (MAPACT1)
+    ok(await pg.evaluate(()=> !document.getElementById('pzScreen') && currentTab === 'play'), tag + ': the phone\'s Back closes the riddle and stays on the map'); await tap('.pz-stop', 'the riddle stop after Back'); await pg.waitForSelector('#pzScreen');
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
     await shot('who-solved');
+    ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.locator('.toast').filter({hasText: 'Abbey Goose'}).count() === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)
     ok(await has(pg, 'abbey-goose') && await copies(pg, 'abbey-goose') === 1 && (await save(pg)).s['w1-mq-who'].stars === 1, tag + ': Abbey Goose once, one star after a wrong name and three clues');
     await pg.locator('.pz-x').click(); await pg.waitForTimeout(1500);
     ok(await pg.locator('.pz-stop.is-solved').count() === 1, tag + ': the stop stays, ticked');
