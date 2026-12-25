@@ -56,6 +56,11 @@
 - **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 49 / 42 / 29 / 39% at the map that opens it (was 22 / 4 / 4 / 5%), by Shield and enemy Level, bramble Health unchanged. The road check will show the Deep Dark's rows moved.
 - **Code:** `engine.resumeAt` (ids, turn count, phase of a picked-up fight; no rule changed); `gdSaveRun` / `gdResumeRun` and the session's `restore` (a run is its seed and act log); `raidResumeWire`; `raidOwnAttempts`, `raidRowsRead`, `raidLastCycle`; the run ledger `bramblewood_gd_ledger_v1`; cosmetics source kind `raid`.
 - **Tests:** `tests/raidpolish1-2026-12-25.js`, `tests/e2e/raidpolish1_2026_12_25.js`; pins moved in mx, mp1, raidgate, raid-ops, z, personal2. Tool `tools/raidpolish1/gh_dungeons_2026_12_25.js`. Audit: `docs/release/raid-audit-2026-12-25.md`.
+## 2026-12-25 Package POLISHBAR1: the polish bar and its checker
+- `docs/polish-bar.md`: levels 0-3 and ten level-2 questions; a page needs a passing check before review.
+- `tools/ui/polish_check.py`: every screen at 390 and 1366, English and German; names small taps, cut or tiny text, covered buttons, sideways scroll, low contrast, stale pictures. Test `tests/polishbar1-2026-12-25.js`.
+- First scores: `docs/release/polish-scores-2026-12-25.md`. No screen changed.
+
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
