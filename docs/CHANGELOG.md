@@ -1,6 +1,6 @@
 ## 2026-12-25 Package UISWARM1-RANKING: Ranking and the Arena landing
 - **Players:** Ranking shows your tier on its painted map, the points to the next tier and Play ranked; the six tiers as a ladder; the top 3 on a podium, then the rest. The Arena's buttons and today's fields stand on the sand without boxes; the rank chip opens Ranking.
-- **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 8 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
+- **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 9 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
 - **Doc:** `docs/design/uiswarm1/ranking.md`; decisions UISWARM1-RANKING-1, -2.
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
