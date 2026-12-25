@@ -4798,6 +4798,7 @@ function buildCardDefs(){
   // Owl Nightwatch, Tomcat and Sergeant Bramblefox were saved before their art existed and hid it).
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && !lc.art && b.art) lc.art = b.art; });
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.levelBonus == null && b.levelBonus) lc.levelBonus = JSON.parse(JSON.stringify(b.levelBonus)); }); // 2026-11-18 (LVL10 release): a live edit saved before LVL10 has no levelBonus; it keeps the built card's growth (was: the whole-card row dropped it and the card fell back to the old curve)
+  Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.creatorNote == null && b.creatorNote) lc.creatorNote = b.creatorNote; }); // 2026-12-25 (CLEANUP1-P1): a row saved before the card-notes file loaded (a poll brings it back) gets its note again; '' is a deliberate clear
   // 2026-10-16 (user: "All Worthy cards become Bounty."): the safety net for any way an old Worthy got into the overlay (a save, a restore).
   Object.keys(liveCards).forEach(id=>{ const m = migrateWorthyToBounty(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; });
   Object.keys(liveCards).forEach(id=>{ const m = sk1MigrateSiege(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; }); // 2026-10-19 (package SK1): Demolisher is Siege now
@@ -12720,6 +12721,7 @@ function openCardDetail(defId, opts){
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
   if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
+  if(adminModeEnabled && !bwDataReady('card-notes')){ let typed = false; overlay.addEventListener('input', ()=>{ typed = true; }, {once: true}); bwData('card-notes').then(()=>{ if(!typed && cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }, ()=>{}); } // 2026-12-25 (CLEANUP1-P1): the dated note arrives with the card-notes file
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
   overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
@@ -14839,7 +14841,7 @@ function readEditorFormIntoCard(){
   // clobbering it from a form field that no longer exists.
   c.tags = c.tags || [];
   c.flavor = document.getElementById('fFlavor').value.trim();
-  c.creatorNote = document.getElementById('fCreatorNote').value.trim();
+  { const el = document.getElementById('fCreatorNote'); if(el.value !== el.defaultValue) c.creatorNote = el.value.trim(); } // 2026-12-25 (CLEANUP1-P1): written only when changed since the form was drawn: a box drawn blank before the notes loaded never blanks one; clearing it on purpose does
   const bounty = Number(document.getElementById('fBounty').value)||0;
   // Stone/Metal reward (2026-09-27, item 6): same additive-only scope as Stone/Metal cost above
   // — captured in card data, not yet paid out by the engine's own bounty-payout logic.
@@ -24128,7 +24130,9 @@ const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
-function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; if(name === 'card-notes') bwCardNotesApply(__BW_DATA[name]); else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+// 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
   if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
@@ -24154,7 +24158,7 @@ function ensureGroup(name, retry){
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> ensureGroup(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
     document.head.appendChild(s); }));
 }
-openCardEditor = bwGate(['skill-costs'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
+openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
