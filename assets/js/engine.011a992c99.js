@@ -26099,7 +26099,6 @@ const TEXT =  {
   "ui.cx-sec-factions": "Factions",
   "ui.cx-sec-factions-tip": "Faction rewards: earned through road progress and achievements, never from packs",
   "ui.rp-where-faction": "A faction reward: earned through road progress (elites, bosses, every few wins) and some achievements, never from packs",
-  "ui.rp-achv-faction-chip": "🦦🌺 Faction cards +{n}",
   "ui.cx-sec-packs": "Packs",
   "ui.cx-sec-packs-tip": "Hedgerow Pouch, Tidemire Chest and Highcrest Case",
   "ui.cx-sec-mystery": "Mystery Booster",

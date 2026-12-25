@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '63fd656c7480', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'f6b9d79f79d4', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4791,8 +4791,9 @@ const SoundKit = (()=>{
 const UI_SFX_BACK = '.modal-close, .close-btn, .btn-close, .back-btn, [data-close], [aria-label="Close"], [aria-label="Back"]';
 const UI_SFX_TILES = '.home-tile, .hs-tile, .map-node, .conquest-node, .shop-item, .pack-tile, .codex-tile, .place-tile';
 try{ if(typeof document !== 'undefined'){
-  document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(!b || b.disabled) return;
-    try{ b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
+  document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(b && b.disabled) return;
+    try{ if(!b){ if(e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile), .map-node')) SoundKit.shelfPick(); return; }
+       b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
   let hovTile = null, hovAt = 0;
   document.addEventListener('pointerover', e=>{ if(e.pointerType !== 'mouse') return; const t = e.target && e.target.closest && e.target.closest(UI_SFX_TILES); if(t === hovTile) return; hovTile = t;
     const now = Date.now(); if(!t || now - hovAt < 120) return; hovAt = now; try{ SoundKit.uiHover(); }catch(_){} }, {passive: true});
@@ -9967,10 +9968,9 @@ function achievementRewardChipsHTML(reward, achvId){
   return Object.keys(reward).map(kind=>{
     const meta = CURRENCY_META[kind]; if(!meta) return '';
     return `<span class="hud-pill forge-cur-${kind}">${meta.glyph} +${reward[kind]}</span>`;
-  }).join('') + achievementFactionChipHTML(achvId) + cos2AchvChipsHTML(achvId);
+  }).join('') + cos2AchvChipsHTML(achvId);
 }
 function achievementFactionCards(achvId){ try{ return (FACTION_REWARD_TRACK.achievements || {})[achvId] | 0; }catch(e){ return 0; } }
-function achievementFactionChipHTML(achvId){ const n = achievementFactionCards(achvId); return n ? `<span class="hud-pill achv-faction-chip">${escapeHtml(TX('ui.rp-achv-faction-chip', {n}))}</span>` : ''; }
 const UI36_CARDS_KEY = 'bramblewood_arena_achv_cards_v1';
 function ui36AchvCards(){ try{ const o = JSON.parse(localStorage.getItem(UI36_CARDS_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
 function ui36SaveAchvCards(id, ids){ try{ const o = ui36AchvCards(); o[id] = (o[id] || []).concat(ids); localStorage.setItem(UI36_CARDS_KEY, JSON.stringify(o)); }catch(e){} }
@@ -9994,10 +9994,9 @@ function ui36CardsRowHTML(def, st){
     chips = ui36NextRarities(n).map(r=> cardChipHTML({rarity: r}, {mystery: true, label: TX('ui.ui36-next-card', {rarity: rarityDef(r).label})})).join('');
     label = TX('ui.ui36-cards-prize', {n});
   }
-  return `<div class="achv-cards" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-lbl">🃏 ${escapeHtml(label)}</span><span class="achv-cards-row">${chips}</span></div>`;
+  return `<div class="achv-cards" role="group" aria-label="${escapeAttr(label)}" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-row">${chips}</span></div>`;
 }
 const ACHV_TIER = {1:'bronze', 2:'silver', 3:'gold', 4:'dragon'};
-const ACHV_CLAIM_ALL_MAP = 15;
 let achvFilter = 'all', achvTier = '', achvReward = '';
 function achvRewardKinds(def){ return Object.keys(def.reward).concat(ui36AchvCardCount(def) ? ['cards'] : [], cos2AchvChipsHTML(def.id) ? ['cosmetics'] : []); }
 function achvRewardName(kind){ return kind === 'cards' || kind === 'cosmetics' ? TX('ui.achv2-' + kind) : _t((CURRENCY_META[kind] || {}).label || kind); }
@@ -10005,17 +10004,15 @@ function achievementsPanelHTML(){
   const ctx = achievementContext();
   const rows = ACHIEVEMENT_DEFS.map(def=> ({def, st: achievementStatus(def, ctx)}));
   const claimed = rows.filter(r=> r.st.claimed).length, ready = rows.filter(r=> r.st.claimable).length, total = rows.length;
-  const pct = Math.round(claimed / Math.max(1, total) * 100);
   const show = r=> (achvFilter === 'all' || (achvFilter === 'ready' && r.st.claimable) || (achvFilter === 'open' && !r.st.complete) || (achvFilter === 'done' && r.st.claimed))
     && (!achvTier || String(r.def.tier || 1) === achvTier) && (!achvReward || achvRewardKinds(r.def).includes(achvReward));
-  const claimAllOpen = adminModeEnabled || playerMapReach() >= ACHV_CLAIM_ALL_MAP;
   const tile = ({def, st})=>{ const p = Math.round((st.current/def.target)*100), tier = def.tier || 1, tierName = TX('ui.achv2-' + ACHV_TIER[tier]);
-    const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked') + (ui36AchvCardCount(def) ? (st.claimed ? ' has-card' : ' has-card is-card-hot') : '');
+    const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked');
     return `<article class="achv-tile ${state} tier-${tier}" data-achv-tile="${escapeAttr(def.id)}" aria-label="${escapeAttr(def.title)}: ${st.claimed ? 'claimed' : st.claimable ? 'ready to claim' : st.current + ' of ' + def.target}">
       <div class="achv-medal" title="${escapeAttr(tierName)}"><span>${def.icon}</span>${st.claimed ? '<i class="achv-stamp" aria-hidden="true">✓</i>' : ''}</div>
       <div class="achv-body"><b class="achv-title">${escapeHtml(def.title)}</b><p class="achv-desc">${escapeHtml(def.desc)}</p>
-        <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.claimed ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
-      <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${ui36CardsRowHTML(def, st)}${st.claimed ? `<span class="achv-claimed-badge">Claimed</span>` : st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div>
+        <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.complete ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
+      <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${ui36CardsRowHTML(def, st)}${st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div>
     </article>`; };
   const order = r=> r.st.claimable ? 0 : r.st.claimed ? 2 : 1;
   const tiles = rows.filter(show).sort((a, b)=> order(a) - order(b)).map(tile).join('');
@@ -10024,11 +10021,7 @@ function achievementsPanelHTML(){
   const kinds = [...new Set([].concat(...ACHIEVEMENT_DEFS.map(achvRewardKinds)))].map(k=> [k, achvRewardName(k)]).sort((a, b)=> a[1].localeCompare(b[1]));
   const sel = (id, any, cur, opts)=> `<select class="achv-sel" id="${id}" aria-label="${escapeAttr(any)}">${opt('', any, cur)}${opts}</select>`;
   return `<div class="panel achievements-panel">
-    <header class="achv-head">
-      <div class="achv-ring" style="--p:${pct}" aria-hidden="true"><span><b>${claimed}</b><small>of ${total}</small></span></div>
-      <div class="achv-head-txt"><h2>🏆 Achievements</h2><p class="panel-sub">${claimed} of ${total} claimed${ready ? ` · <b>${ready} ready to claim</b>` : ''}</p></div>
-    </header>
-    <button type="button" class="achv-cardbtn${claimAllOpen && ready ? ' has-ready' : ''}" id="achvClaimAll" ${claimAllOpen && ready ? '' : 'disabled'}><span class="acb-ico" aria-hidden="true">${claimAllOpen ? '🎁' : '🔒'}</span><span class="acb-txt">${escapeHtml(TX('ui.ui36-card-rewards'))}</span>${claimAllOpen ? `<b class="acb-n">${ready}</b>` : `<small class="acb-ready">${escapeHtml(TX('ui.pg-map-n', {n: ACHV_CLAIM_ALL_MAP}))}</small>`}</button>
+    <header class="achv-head"><h2>🏆 Achievements</h2><span class="achv-count">${claimed}/${total}</span>${ready > 1 ? `<button type="button" class="btn primary small achv-claim-btn-all" id="achvClaimAll">🎁 ${escapeHtml(TX('ui.ui36-card-rewards'))}</button>` : ''}</header>${''  }
     <div class="achv-bar-row">
       <div class="achv-filters" role="group" aria-label="Show">${f('all', '🏅', 'All', total)}${f('ready', '🎁', 'Ready', ready)}${f('open', '⏳', 'In progress', rows.filter(r=> !r.st.complete).length)}${f('done', '✅', 'Claimed', claimed)}</div>
       <div class="achv-picks">${sel('achvTierSel', TX('ui.achv2-any-tier'), achvTier, Object.keys(ACHV_TIER).map(t=> opt(t, TX('ui.achv2-' + ACHV_TIER[t]), achvTier)).join(''))}${sel('achvRewardSel', TX('ui.achv2-any-reward'), achvReward, kinds.map(k=> opt(k[0], k[1], achvReward)).join(''))}</div>
@@ -17303,7 +17296,7 @@ function errandsBoardHTML(){
   const act = e.active.map(x=>{ const t = ERRAND_TEMPLATES.find(z=> z.id===x.tid) || {mu:0.05, label:x.label}, v = errandProgress(x), done = v >= x.goal;
     const inner = `<div class="er-task"><span class="er-k">Task</span><span class="er-task-l">${escapeHtml(x.label)}</span></div>
       <div class="er-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${x.goal}" aria-valuenow="${v}" aria-label="${escapeAttr(x.label)}"><span class="er-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}<small>/${x.goal}</small></b></div>`;
-    const foot = done ? `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><span class="er-claimhint" aria-hidden="true">🎁 Click to claim</span>`
+    const foot = done ? `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><span class="er-claimhint" aria-hidden="true">🎁 Claim</span>`
       : `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><button type="button" class="er-drop" data-errand-drop="${x.id}" title="Give up this quest">✕ Drop</button>`;
     return writ(t, x.who, done ? 'is-ready' : '', done ? 'Done: claim it' : '', inner, foot, 'er:' + x.id, done ? x.id : ''); }).join('');
   const offers = e.offers.map(o=>{ const t = ERRAND_TEMPLATES.find(z=> z.id===o.tid); if(!t) return '';
@@ -17337,7 +17330,7 @@ function questsModalHTML(){
         <div class="qn-label">${escapeHtml(x.label)}</div>
         <div class="qn-prog"><span class="qn-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}/${x.goal}</b></div>
         <div class="qn-note-rw">${rewardChips(Object.fromEntries(Object.entries(rw).filter(([k])=> k !== 'xp')))}<span class="qn-rw" title="Experience">⭐ ${rw.xp}</span></div>
-        <div class="qn-foot">${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Click to claim</span>' : ''}
+        <div class="qn-foot">${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Claim</span>' : ''}
           ${canSwap ? `<button type="button" class="qn-swap" data-swap-id="${x.id}" title="Swap this notice for another, free once a day">🔄 Swap</button>` : ''}</div>
       </div>`; }).join('');
     return `<section class="qn-board qn-daily">
@@ -17359,7 +17352,7 @@ function questsModalHTML(){
             <div class="qn-label">${escapeHtml(x.label)}</div>
             <div class="qn-prog"><span class="qn-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}/${x.goal}</b></div>
             <div class="qn-note-rw">${rewardChips(t.reward)}${kind === 'weekly' ? `<span class="qn-rw-each" title="${escapeAttr(TX('ui.econ3-each-tip'))}">${escapeHtml(TX('ui.econ3-each'))}</span>` : ''  }</div>
-            ${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Click to claim</span>' : ''}
+            ${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Claim</span>' : ''}
           </div>`; }).join('')}</div>
       </div>`).join('')}
       ${hidden>0 ? `<div class="qn-more">🔒 ${hidden} more tier${hidden===1?'':'s'} pinned underneath, revealed when this one is done</div>` : ''}
@@ -17402,16 +17395,13 @@ function questsModalShellHTML(dailyBoard, section, nextMon, now){
       ${stShown ? `<button type="button" role="tab" class="qn-tab ${onSt ? 'is-on' : ''}" data-qn-tab="scales" aria-selected="${onSt}" aria-label="Scale Trail">🐉 <span class="st-tab-long">Scale </span>Trail${scaleTrailTabBadge()}</button>` : ''}
     </div>`;
   const body = onSt ? scaleTrailJournalHTML() : onErr
-    ? `<p class="qn-sub">The favours folk asked of you on the road. Take one, finish it, and claim the reward.</p>
-       <div class="qn-cork er-cork">${errandsBoardHTML()}</div>`
-    : `<p class="qn-sub">Jobs posted around the Bramblewood. Finish one, take it down, and claim the reward.</p>
-       ${''  }
+    ? `<div class="qn-cork er-cork">${errandsBoardHTML()}</div>`
+    : `${''  }
        <div class="qn-cork">
          ${dailyBoard()}
          ${section('weekly', 'Weekly', nextMon - now)}
          ${journeysHTML()}
-       </div>
-       <p class="qn-medals-moved">🏅 Medals are on your <button type="button" class="btn small ghost" id="qnToProfile">Profile</button></p>`;
+       </div>`;
   return `<div class="modal quests-modal qn-modal" role="dialog" aria-labelledby="qsTitle">
     <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 Notices</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
     ${tabs}
@@ -17495,7 +17485,6 @@ function openQuestsModal(focus){
     if(!t && noticesSubTab !== 'notices'){ noticesSubTab = 'notices'; openQuestsModal(); t = overlay.querySelector(b.dataset.qnGo); }
     if(!t) return;
     try{ t.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }catch(_){} t.classList.remove('qn-flash'); void t.offsetWidth; t.classList.add('qn-flash'); }));
-  { const tp = overlay.querySelector('#qnToProfile'); if(tp) tp.onclick = ()=>{ close(); switchTab('profile'); }; }
 }
 function questBoardEntrance(board){
   if(!board || reducedMotion() || typeof gsap === 'undefined') return;
@@ -37335,7 +37324,7 @@ function cos2StripHTML(){
 }
 function cos2AchvChipsHTML(achvId){
   return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
-    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}"><span aria-hidden="true">${cos2GlyphHTML(it)}</span> ${escapeHtml(_t(it.name))}</span>`).join('');
+    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}" role="img" aria-label="${escapeAttr(_t(it.name))}" title="${escapeAttr(_t(it.name))}">${cos2GlyphHTML(it)}</span>`).join('');
 }
 function expProgPeek(){ if(typeof BramblewoodExProgress === 'undefined') return null; let raw = null; try{ raw = localStorage.getItem(BramblewoodExProgress.KEY); }catch(e){} return BramblewoodExProgress.parse(raw); }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); }
