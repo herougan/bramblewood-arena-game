@@ -26,7 +26,7 @@ const L = require('./../tools/modesweep/lib.js');
   await pg.waitForTimeout(2600);
   const sp = await pg.evaluate(()=> [...document.querySelectorAll('#conquestCanvas .map-spot:not(.ui6-map-hidden)')].map(e=>{ const n = e.querySelector('.map-spot-name'), a = e.getBoundingClientRect(), q = n ? n.getBoundingClientRect() : a; return {k: e.dataset.lkey, l: Math.min(a.left, q.left), r: Math.max(a.right, q.right), t: Math.min(a.top, q.top), b: Math.max(a.bottom, q.bottom)}; }));
   const clash = []; for(let i = 0; i < sp.length; i++) for(let j = i + 1; j < sp.length; j++){ const a = sp[i], b = sp[j]; if(a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t) clash.push(a.k + ' x ' + b.k); }
-  ok(sp.length >= 3 && clash.length === 0, 'Map 11 at 390: ' + sp.length + ' stops, none touching (' + (clash.join(', ') || 'clean') + ')');
+  ok(sp.length >= 3 && clash.length === 0, 'Map 11 at 390: ' + sp.length + ' stops, none touching (' + (clash.join(', ') || 'clean') + ')' + (clash.length ? ' ' + JSON.stringify(sp) : ''));
   await pg.evaluate(()=>{ switchTab('home'); });
   await pg.evaluate(()=>{ showSignInBanner(); }); await pg.waitForTimeout(500);
   ok(await pg.evaluate(()=> document.body.classList.contains('has-signin-banner') && parseInt(getComputedStyle(document.getElementById('appWrap')).paddingBottom) >= document.getElementById('signInBanner').offsetHeight), 'the page reserves room for the sign-in banner');

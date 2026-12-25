@@ -64,7 +64,7 @@ ok(new Set(formula).size === 1, `3. one viewport formula for --match-card-h (fou
 ok(/#appWrap\.in-match, #appWrap\.in-match \.battlefield\{--match-card-h:calc\(clamp\(var\(--mc-min\), min\(\(100dvh - var\(--mc-top\)\) \/ var\(--mc-div\) \* var\(--mc-fit\), \(100vw - 110px\) \/ 6\.72\), var\(--mc-max\) \* var\(--mc-fit\)\) \* var\(--mc-k, 1\)\); --match-card-w:calc\(var\(--match-card-h\) \* \.8\);\}/.test(noCom),
   '3. the formula: clamp(min, min((100dvh - top) / 4.55 x fit, a row of 8.4 cards), max x fit) x k, w = h x .8');
 ok(/#appWrap\.in-match\{--mc-min:104px; --mc-top:214px; --mc-max:149px; --mc-fit:1; --mc-div:4\.55;\}/.test(noCom), '3. its defaults (a computer)');
-ok(/#appWrap\.in-match\{--mc-min:92px;\}/.test(noCom) && /#appWrap\.in-match \.battlefield\{--mc-k:1\.15;\}/.test(noCom), '3. a tablet: a 92px floor and the field x1.15, as parameters');
+ok(/#appWrap\.in-match\{--mc-min:92px;\}/.test(noCom) && !/--mc-k:1\.15/.test(noCom), '3. a tablet: a 92px floor; the field is the hand\'s size (BATTLE1)');
 ok(/#appWrap\.in-match\{--mc-top:250px; --mc-max:240px;\}/.test(noCom), '3. a big screen: as parameters');
 ok(/html\.is-desk-centre #appWrap\.in-match\{--mc-fit:var\(--res3-fit, 1\);\}/.test(noCom) && !/html\.is-desk-centre #appWrap\.in-match\{--match-card-h/.test(noCom),
   '3. a desktop window\'s --res3-fit is the formula\'s fit, not a copy of the formula');

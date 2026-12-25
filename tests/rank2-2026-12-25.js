@@ -72,8 +72,8 @@ async function units(){
 
 async function browser(){
   console.log('B. in the built game');
-  const {chromium} = require(process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/node_modules/playwright'), exe = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', shots = process.env.RANK2_SHOTS;
-  const b = await chromium.launch({headless: true, ...(fs.existsSync(exe) ? {executablePath: exe} : {}), args: ['--no-sandbox']});
+  const K = require('./lib/music2kit.js'), {chromium} = K.playwright(), exe = K.chromium(), shots = process.env.RANK2_SHOTS;
+  const b = await chromium.launch({headless: true, executablePath: exe, args: ['--no-sandbox']});
   try{ for(const [w, h] of shots ? [[390, 844], [1366, 860]] : [[390, 844]]){
     const pg = await b.newPage({viewport: {width: w, height: h}}), errs = []; pg.on('pageerror', e=> errs.push(e.message));
     await pg.route(/^https?:\/\/(?!localhost)/, r=> r.abort()); // nothing live

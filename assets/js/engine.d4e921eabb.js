@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=634e37c227", "es": "assets/lang/es.js?v=8fd72601e9", "fr": "assets/lang/fr.js?v=ecbf85b5c6", "id": "assets/lang/id.js?v=047ceb2f4c", "it": "assets/lang/it.js?v=0284424ebf", "ja": "assets/lang/ja.js?v=bf355b6a99", "ko": "assets/lang/ko.js?v=492c17bb27", "pt": "assets/lang/pt.js?v=fb92bf67f2", "ta": "assets/lang/ta.js?v=07e8ebd210", "tl": "assets/lang/tl.js?v=d0fa659007", "zh-Hans": "assets/lang/zh-Hans.js?v=3cca485967", "zh-Hant": "assets/lang/zh-Hant.js?v=e5b644794e"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2ffddfb7ad", "es": "assets/lang/es.js?v=a90e5e9f44", "fr": "assets/lang/fr.js?v=3578487126", "id": "assets/lang/id.js?v=d95514a39c", "it": "assets/lang/it.js?v=2540450cb4", "ja": "assets/lang/ja.js?v=fc9e281c8d", "ko": "assets/lang/ko.js?v=58a38ecb0b", "pt": "assets/lang/pt.js?v=39b895eced", "ta": "assets/lang/ta.js?v=6e7a5f5ef6", "tl": "assets/lang/tl.js?v=9cef06a01c", "zh-Hans": "assets/lang/zh-Hans.js?v=2ddc166dbf", "zh-Hant": "assets/lang/zh-Hant.js?v=666995f3d1"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26172,8 +26172,6 @@ const TEXT =  {
   "ui.swap-teach-lumber": "It costs 🪵 Lumber: pitch a card you don't need to the Graveyard for Lumber, then play it.",
   "ui.reveal-gate-mapnum": "Win a fight on Map {n} or further on to learn this.",
   "ui.reveal-gate-map": "Clear Map {n} to learn this.",
-  "ui.rating-moves-with-pvp-ranked": "Your rating goes up and down with your PvP and Ranked Live results in the Arena.",
-  "ui.no-ranked-players-yet": "No ranked players yet. Be the first! Win PvP or Ranked Live fights in the Arena to get on the board.",
   "ui.guild-sign-in-syncs": "Sign in to create or join a guild. Membership syncs across devices, like your progress and the Shop.",
   "ui.creative-desc": "While Ready, every upkeep it gives {n} Creativity counter(s) to a random other unit on your side. Creativity has no effect yet.",
   "ui.creative-text": "While Ready, give {n} Creativity to a random ally every upkeep.",
@@ -26194,7 +26192,6 @@ const TEXT =  {
   "ui.relic-codex-note": "An Ecclesia skill. The Relic appears the moment the unit dies, in its slot, with the card's art faded. It keeps keywords such as Flying, Guardian, Swimmer, Pierce, Reach, Evasive, Stealth and Nocturnal, and none of the card's other skills, Prayer, tokens, counters or buffs. It never has Relic itself, so it can't leave a Relic of its own.",
   "ui.relic-name": "{name} Relic",
   "ui.relic-log": "🏺 {name} remains where it fell.",
-  "ui.rank-from-pvp-ranked": "From Arena PvP and Ranked Live results",
   "ui.entrance-login-note": "No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to sync your progress and Shop packs across devices.",
   "toast.couldn-t-leave-the-guild": "Couldn't leave the guild ({err}). You're still in it; try again.",
   "ui.guild-rename-title": "Rename your guild",
@@ -26254,8 +26251,6 @@ const TEXT =  {
   "ui.raid-ticket-item-desc": "Use one for an extra raid fight, even past {cap} tickets.",
   "ui.raid-ticket-shop-line": "🎫 One extra raid fight. Use it from the Inventory or the Raid screen, even when you already hold {cap} tickets.",
   "ui.raid-ticket-use": "Use a Raid Ticket ({n} left)",
-  "ui.raid-ticket-inv-note": "use one for an extra raid fight",
-  "ui.raid-fight-costs": "A fight costs",
   "ui.raid-taking-part": "Taking part",
   "ui.raid-in": "✓ Taking part",
   "ui.raid-strong": "★ Competent participant",
@@ -26772,7 +26767,6 @@ const TEXT =  {
   "results.rating-change-from-this-fight": "Rating change from this fight",
   "results.rating": "{v1} {raidRatingDelta} rating",
   "results.raid-win-payout": "Raid win payout",
-  "results.rating-2": "{v1} {pvpRatingDelta} rating",
   "results.tickets-left": "🎟️ {pvpTicketsLeft}/{PVP_TICKETS_PER_DAY} tickets left",
   "results.laurels-earned-only-in-arena-fights": "Laurels: earned only in Arena fights against other players",
   "results.laurels": "🌿 {v1} Laurels",
@@ -26795,7 +26789,6 @@ const TEXT =  {
   "results.streak": "🔥 Streak: {gauntletStreakAfter}/{GAUNTLET_GOAL}",
   "results.gauntlet-win-payout": "Gauntlet win payout",
   "results.run-complete-bonus": "Run Complete bonus",
-  "results.your-ranked-tier-after-this-match": "Your ranked tier after this match",
   "results.rating-change-from-this-match": "Rating change from this match",
   "results.rating-3": "{v1} {liveRatingDelta} rating",
   "results.who-you-played": "Who you played",
@@ -30203,8 +30196,6 @@ const TEXT =  {
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
   "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
   "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it.",
-  "ui.wm1-region1": "The Bramblewood",
-  "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
@@ -31517,6 +31508,8 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.battle1-finish": "Skip",
+  "ui.tut-yard": "Training yard",
   "ui.uiswarm1-raid-later": "In a later update",
   "ui.exs-profile": "Profile",
   "ui.exs-edit": "Edit card",
@@ -31585,7 +31578,6 @@ const TEXT =  {
   "ui.rank2-final": "One final fight decides",
   "ui.rank2-final-ex": "One final run decides",
   "ui.rank2-pts": "{n} points",
-  "ui.rank2-days": "{n} days left this month",
   "ui.rank2-no-reward": "No rank rewards yet",
   "ui.rank2-win": "Win",
   "ui.rank2-loss": "Loss",

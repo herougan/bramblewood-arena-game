@@ -3,16 +3,51 @@
 - **Until the SQL is applied** the rank is kept on the device (and your save); the boards say they are not open yet. The old top 50 list is gone: it sorted by the old rating.
 - **Server (PROPOSED, NOT RUN):** `supabase/proposed/20261225_rank2.sql` + rollback, local proof `rank2-check/check_local.sh`, security note `rank2-2026-12-25.md`: results counted once, no points from the client, monthly soft reset, groups of 30. Live Ranked is wired but off until fights are replayed.
 - **Code:** `bramblewood-rank-ui.js` (new), `bramblewood-rank.js` now in the page; opponents are picked near your rank. Decisions RANK2-1 (waits on "apply it"), RANK2-2..6 DONE. **Test:** `tests/rank2-2026-12-25.js`; shots `docs/screens/rank2/`.
+## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
+- **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
+- **Not in it:** MAPACT1, STORY2, EXBAL2 (the Expedition boss is still too easy for good players), RAIDBAL2, RANK2, POLISHBAR1.
+
+## 2026-12-25 Package VFXREEL1: the Admin effects reel
+- **Admins:** Home has an "Effects reel" button. It opens a dark stage that plays the game's own effects by itself, 1.5 seconds each: foils, rarities, skills, fields and weather, big moments, skins and units, text. It starts with a short tour, nine at once at the end of each chapter; a chapter chip plays the whole chapter.
+- **Controls:** play, next and previous (also swipe and arrow keys), loop, 0.5x / 1x / 2x, sound, search, and a flag for keep / change / kill with a Copy button (kept on the device). Tap the stage to hold an effect and replay it.
+- **Players:** nothing. No button, and the script is not fetched.
+- **Code:** `bramblewood-vfxreel.js` and `tools/build/vfxreel.py` (load group "vfxreel": the Effects Lab's list and demos, so a new lab effect is in the reel at the next build). Test: `tests/vfxreel1-2026-12-25.js`. Decision VFXREEL1-1.
+## 2026-12-25 Package BATTLE1 (3): brambles as big as cards, centre strip
+- Both brambles are card-sized tiles in the Deck rows (were 64 px images in the side rails). Board basis: `d2a-battle-01`, `d3b-battle-1` (card-sized brambles, strip between the rows); the bramble stays in the row, not centred above and below the board.
+- The left rail's chips moved to the board's middle line: You (deck, hand, Lumber) left of centre, Enemy right.
+- At 1366x768 board cards are about 11% smaller (114x142, was 128x160): the shared size is the smaller one because four rows of 160 px cards need about 70 px more than the window has.
+- Tablets (561-899 px): the board's extra 15% is gone, so board and hand match (the larger size put the hand under Pass).
+- A full hand goes off centre rather than into the piles. Shots: `docs/screens/battle1/`, `docs/screens/uiswarm1/battle-*`.
+
+## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
+- (The phone's unlabelled foe chip: replaced by the labelled centre strip, below in (3).)
+- When neither side has a card left, Pass becomes Finish: the same rounds play with no waits or effects. Auto-play on an Expedition match starts at 3x.
+- Test: `tests/battle1-2026-12-25.js`.
+
+## 2026-12-25 Package BATTLE1: one card size in a fight, the hand stays in view
+- Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
+- Away from the hand the cards move only a few pixels (was a third of a card); a flatter fan.
+- Shots: `docs/screens/battle1/`.
+## 2026-12-25 Package UISWARM1 tutorial: the tour covers nothing, a training yard
+- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window and wait there (E2E-RPG-5). Toasts, NPC bubbles and the sign-in banner show one at a time and move clear of the buttons where there is room (CRIT2-5).
+- **Code:** `playDialogue` tip mode (`ex-tut:*`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
+- **Test:** new `tests/extour1-2026-12-25.js`.
 ## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
 - **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
 - Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
 ## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
 - **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
 - **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 69 / 54 / 45 / 37% at the map that opens it (was 22 / 4 / 4 / 5%). The road check will show the Deep Dark's rows moved.
+## 2026-12-25 Package EXLOOP1-UI: the screens of the new Expedition loop
+- **Players:** after every fight one screen: a card or 1 Shell, then the Shop drops over the scene, the round's system splashed across it (tap to enter), and two ways out that start the next fight. One top row (hearts, wins, Shells, bramble, army); missions and profile in the army drawer. Every Health option and Rest shows the bramble before and after; an option that cannot be paid in full is closed. Sold, held and too-dear goods say so.
+- **Code:** `bramblewood-expedition-ui.js`; `bramblewood-rogue.js` gains `fightRound`, `run.healed` and the payable rule (loop 5 runs only; bots read the same). The card editor shows the Expedition's badges and only looks you own or the Expedition unlocks.
+- **Next batch (cosmetic):** a closed Tales gives the card reason; reward / level-up / unlock moments; new art (laboratory, altar, campfire, shop cart).
+- **Tests:** `exnumbers` (every shown number against the model; an old v 4 run draws and finishes), `expasync5`.
+
 ## 2026-12-25 Package EXSHELL1: the Expedition is its own game
 - **Players:** the Expedition has its own header (title logo back to the main game, your Expedition profile), a painting behind every screen with a host on each activity, rows in place of boxes, one gold button. Profile and wardrobe are one page with a card editor under it. Card thumbnails are named; the HUD shows your bramble's Health; options that change it show "a to b"; after a choice a line says what happened; a run's match result shows hearts and wins (no deck advice); the run's end links to the Trail Tree, Unlocks and profile.
 - **Code:** screens moved from `arena_app.js` to `bramblewood-expedition-ui.js` (+ `.css`), cut into a load-on-first-use group; `arena_app.js` keeps the hooks. App script about 49 K under its 9 MB ceiling (was about 22 K).
-- **Not yet:** CRIT3-5 (who / how long on option lines, why an option is greyed), reward / level-up / unlock moments; both wait for EXLOOP1-UI. New art needed: a laboratory interior, an altar with standing stones, a campfire clearing, a shop cart.
+- **Not yet:** CRIT3-5 (who / how long on option lines, why an option is greyed), reward / level-up / unlock moments; see EXLOOP1-UI above. New art needed: a laboratory interior, an altar with standing stones, a campfire clearing, a shop cart.
 - **Tests:** `expasync5` covers the shell, profile, card editor, names, bramble chip and result line.
 
 ## 2026-12-25 Package EXLOOP1: the Expedition's new loop, and bots that build decks
@@ -30,6 +65,10 @@
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
 - **Code:** `bramblewood-village.js` (load group "village"), `villageStage()`, `art/village/`. Test: `tests/uiswarm1-village-2026-12-25.js`.
+## 2026-12-25 Package BATCHFIX2: the batch's new test failures
+- **Players:** the map's admin buttons no longer sit under the top bar on a wide screen. Full screen on a small phone keeps the map's buttons on one row. Sub-tab and main-menu names are at least 11 px. The guest line in the Shop and the player level on Home are readable. A deck warning goes under the count, so the first card stays on a phone's first screen.
+- **Code:** `cqBarPlace` re-places when the top bar changes; Nest grounds go through `artUrl`; three unused texts removed. Tests re-pointed to the MAPUI1 / UISWARM1 looks: mobile-nav, a11y2 (admin button row), uiux1c (five places), uxd (map name pill), uxb (Forge's one control and dark room), ui13, worldmap1; hb copies `tools/lib/gzfs.js`. The sweep lets goods sit under the shop's sticky counter only when scrolling uncovers them.
+
 ## 2026-12-25 Package UISWARM1-SHOP: the Shop as a stall front; a readable pack summary
 - **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
 - **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.

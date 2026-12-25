@@ -781,6 +781,10 @@ if not INLINE:
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
+    # 2026-12-25 (package VFXREEL1): the Admin effects reel (tools/build/vfxreel.py), fetched only when an admin opens it from Home
+    import sys as _sysvr; _sysvr.path.insert(0, SCRATCH + "tools/build")
+    import vfxreel as _vr
+    _group_urls["vfxreel"] = _js_asset("grp-vfxreel", _minify(_vr.bundle(), "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)

@@ -32,7 +32,7 @@ ok(kinds.every(c=> c.kind === 'baby') && kinds.length === BABY.length, `only Bab
 const K = new Function('cardSourceOf', fnSrc('isFactionPoolDef') + fnSrc('cardKindOf') + '\nreturn cardKindOf;')(d=> d.source || {kind: 'base'}); // 2026-12-06 (PACKS4-C): Faction = the Factions pool, read through isFactionPoolDef
 ok(K(byId['caiman-hatchling']) === 'baby' && K(byId['duckling']) === 'baby' && K(byId['otter-centurion']) === 'faction' && K(byId['otter-paddler']) === 'base' && K(byId['grass-viper']) === 'base',
   'cardKindOf: Baby wins (Duckling is a starter but Baby), a Factions-pool card is Faction, the rest (starters too, PACKS4-C) Base');
-ok(/cardKindChipHTML\(d\) \/\* 2026-11-01 \(package UI13, HH1\)/.test(fnSrc('openCardDetail')), 'the card detail shows the kind chip beside the rarity');
+ok(/cd-chip cd-rar[^\n]*`, cardKindChipHTML\(d\)/.test(app), 'the card detail shows the kind chip beside the rarity'); // 2026-12-25 (BATCHFIX2): reads the chips list itself, not a comment that was shortened
 ok(/id="fKind"/.test(app) && /if\(k\.value === 'baby'\) c\.kind = 'baby'; else delete c\.kind;/.test(fnSrc('readEditorFormIntoCard')), 'the editor has a Kind field; Save stores only Baby');
 { const up = fnSrc('rv2Update'), op = fnSrc('pk1OpenMapCards');
   ok(/t\.dataset\.rvBaby === '1'\) return;/.test(up), 'rv2Update: a Baby tile counts toward neither number');

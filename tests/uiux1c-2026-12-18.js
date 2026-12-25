@@ -36,7 +36,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       ok(g.tiles === 0, `${w}: the old tiles and notes are gone`);
       ok(g.sw <= g.iw, `${w}: no sideways scroll`);
       ok(!g.nav, `${w}: no nav bar on the main menu`);
-      ok(await pg.evaluate(()=> document.querySelectorAll('.n5-go').length === 8 && [...document.querySelectorAll('.n5-go')].every(e=> e.textContent.trim().length > 2)), `${w}: the 8 places, each named`);
+      ok(await pg.evaluate(()=> document.querySelectorAll('.n5-go').length === 5 /* 2026-12-25 (BATCHFIX2): UISWARM1-HOME-1, five places (Map, Profile, Settings were duplicates) */ && [...document.querySelectorAll('.n5-go')].every(e=> e.textContent.trim().length > 2)), `${w}: the 5 places, each named`);
       if(w === 390){
         // 2026-12-24 (NAV6): Exploration opens the road at the next stop's map
         await pg.evaluate(()=> document.getElementById('homeExploreBtn').click()); await pg.waitForTimeout(700);

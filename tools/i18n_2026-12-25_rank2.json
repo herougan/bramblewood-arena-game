@@ -90,21 +90,6 @@
    "{n}ポイント",
    "{n}점"
   ],
-  "ui.rank2-days": [
-   "{n} days left this month",
-   "{n} jours restants ce mois",
-   "Noch {n} Tage diesen Monat",
-   "Quedan {n} días este mes",
-   "{n} giorni alla fine del mese",
-   "{n} dias até o fim do mês",
-   "{n} araw na lang ngayong buwan",
-   "இம்மாதம் இன்னும் {n} நாட்கள்",
-   "{n} hari lagi bulan ini",
-   "本月还剩 {n} 天",
-   "本月還剩 {n} 天",
-   "今月はあと{n}日",
-   "이번 달 {n}일 남음"
-  ],
   "ui.rank2-no-reward": [
    "No rank rewards yet",
    "Pas encore de récompenses de rang",

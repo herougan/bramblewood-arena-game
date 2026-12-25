@@ -66,6 +66,12 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   await set('');
   await pg.evaluate(()=>{ const b = document.createElement('button'); b.dataset.ex = 'splash'; document.querySelector('#playSubBody .ex').appendChild(b); b.click(); }); await pg.waitForTimeout(300);
   ok(await pg.evaluate(()=> expeditionLoad().run.pending.k !== 'shop'), 'a tap on the splash enters the system');
+  // a run saved under the old rules (v 4, no loop) still draws at every stop and finishes
+  const old = await pg.evaluate(()=>{ const M = BramblewoodRogue, c = expeditionCtx(), seen = new Set(); let r = M.newRun('oldrun1', null, Date.now(), M.ROUND_V, dungeonDayIndex(), {unlocked: expUnlocked(expeditionLoad().meta), ranked: false});
+    for(let i = 0; i < 400 && !r.over; i++){ expeditionUpdate(s=>{ s.run = r; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); seen.add(r.pending.k);
+      if(r.pending.k === 'fight'){ if(r.pending.kind === 'fight' && !r.pending.foe) M.setFoe(r, M.pickFoe(r, M.poolFor(c, r, [], 'me'))); M.fightDone(c, r, i % 3 !== 0, 0, Date.now()); } else if(!M.botAnswer(c, r)) return {stuck: r.pending.k, seen: [...seen]}; }
+    return {loop: M.isLoop(r), over: r.over, seen: [...seen]}; });
+  ok(!old.loop && !!old.over && old.seen.includes('fight') && old.seen.includes('steps'), 'an old v 4 run draws and finishes: ' + JSON.stringify(old));
   ok(!errs.length, 'no page errors: ' + errs.slice(0, 2).join(' | '));
   await br.close(); srv.close();
   console.log(`exnumbers: ${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);
