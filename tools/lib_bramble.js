@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
+try{ require(path.join(ROOT, 'tools', 'lib', 'gzfs.js')); }catch(e){} // 2026-12-25 (TESTDEBT7): most docs/balance measures are .gz
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));
 const BramblewoodBudget = require(path.join(ROOT, 'bramblewood-budget.js')); // 2026-10-19 (BF): N(L) and the Forge curve (statsAtLevel)
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
