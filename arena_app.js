@@ -8769,7 +8769,7 @@ function fxLevelSetting(){
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
 function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
-function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
+function fxLevel(){ return ui27Away() || (typeof matchState !== 'undefined' && matchState && matchState.finishing) ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
 // 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the map's two always-on canvases (the ambience layer in
@@ -45014,7 +45014,7 @@ function maybeAutoSkip(){
     // in the vs-PC pass-and-play handoff window) may have done something in the meantime.
     if(curMe.playedThisTurn || hasAnyMeaningfulAction(cur, curMe)) return;
     skipTurn();
-  }, 500);
+  }, m.finishing ? 0 : 500);
 }
 // Drag-and-drop turn actions (2026-09-13): drag a hand card onto Left/Right/Discard,
 // or tap a card to "arm" it (m.selectedUid) then tap a zone — same fallback pattern
@@ -45181,7 +45181,7 @@ function wireDropZones(){
     discardZone.addEventListener('mouseleave', ()=> hideResourceTip());
   }
   const skipZone = document.getElementById('skipZone');
-  if(skipZone) skipZone.addEventListener('click', skipTurn);
+  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)){ m2.finishing = true; m2.speedMult = 20; } skipTurn(); });
   // Battle Log collapse toggle (2026-09-25) — direct classList/text flip, deliberately NOT a
   // renderPlay()/renderMatchUI() call: a full re-render rebuilds this whole template from scratch,
   // including a fresh empty #battleLog div, which would wipe whatever log lines renderLogLine has
@@ -45432,7 +45432,8 @@ function updateControlsDisabled(){
   // (2026-10-18, WP4: the Left/Right drop buttons #dropLeft/#dropRight are no longer drawn; their toggle went.)
   const discardEl = document.getElementById('dropDiscard'); if(discardEl){ discardEl.classList.toggle('disabled', me.discardUsedThisTurn || m.resolving || !pitchAllowedIn(m)); if(!pitchAllowedIn(m)) discardEl.removeAttribute('title'); }
   document.body.classList.toggle('pitch-locked', !pitchAllowedIn(m));
-  const skipEl = document.getElementById('skipZone'); if(skipEl) skipEl.classList.toggle('disabled', m.resolving || !!(m.coop && gdMyDone(m))); // + COOP2: my seat is done this turn
+  const skipEl = document.getElementById('skipZone'), fin = battle1CanFinish(m); if(skipEl) skipEl.classList.toggle('disabled', !fin && (m.resolving || !!(m.coop && gdMyDone(m)))); // + COOP2: my seat is done this turn
+  if(skipEl && fin){ const h = '⏩ ' + escapeHtml(TX('ui.battle1-finish')); if(skipEl.innerHTML !== h){ skipEl.innerHTML = h; skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} } }
   // Keep the direct-to-battlefield drop target (wired in wireDropZones above) gated the same
   // way as the dedicated Left/Right buttons — same underlying rule (already played this turn,
   // or the round is mid-resolve), just applied to whichever row is currently this player's own.
@@ -49824,6 +49825,7 @@ function ui16PitchToGrave(m, tile, ev){
 }
 async function autoplayStep(){
   const m = matchState; if(!m || !m.autoplay || m.over || m.resolving || m._autoBusy || m.awaitingPass || m._alliesOpening) return; // ENG51: never before a raid's allies open
+  if(m.mode === 'rogue' && !m._auto3){ m._auto3 = true; m.speedMult = Math.max(3, m.speedMult || 1); } // 2026-12-25 (CRIT3-4): an Expedition match on Auto runs at 3x
   if(m.coop) return gdAutoStep(m); // COOP2 had no Auto in a group dungeon; 2026-10-30 (package COOP3, W6): my seat's turn, as a claim
   if(document.querySelector('.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])')) return;
   m._autoBusy = true;
@@ -50047,6 +50049,9 @@ function centreFieldInFs(){
 }
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); }); // RES3 (2026-10-26, G10): a resize fits the match again (+ COOP3's --gd-k)
+// 2026-12-25 (CRIT3-4): neither side has a card left, so the rest is only the replay: Finish passes on with no waits or effects (same rounds, same result)
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+  && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
@@ -52618,7 +52623,7 @@ async function roundEndSettle(m){
   try{ roundEndClear(); }catch(e){}
   const pause = roundEndPauseMs(m); if(pause > 0 && matchState === m) await sleep(pause);
 }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function sleep(ms){ return new Promise(r=>setTimeout(r, typeof matchState !== 'undefined' && matchState && matchState.finishing ? 0 : ms)); }
 // Card drag trail (2026-10-06, effects "Coming next"): a faint sparkle trail follows a hand card
 // while it's dragged. Throttled to one sparkle per 40 ms and at most 14 alive; none with reduced motion.
 // 2026-10-08 (user: "dragging a card over your hand then releasing it makes the card hang. It
@@ -67463,16 +67468,17 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-19 (UIUX1-E, E2): the left rail: Lumber / Energy chips (a phone: both castles' Health too; from 900 px the castles are images in the rails, see the UIUX1E2 CSS) and the rails' board-edge offsets; read-only, so it never blocks a drag
+// 2026-12-19 (UIUX1-E, E2): the left rail: your Lumber / Energy chips (a phone: your castle's Health too; from 900 px the castles are images in the rails, see the UIUX1E2 CSS) and the rails' board-edge offsets; read-only, so it never blocks a drag
 function fightRailSync(){
   let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
   if(!on){ if(r) r.hidden = true; return; }
   if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', _t('Castle')); document.body.appendChild(r); }
-  const me = viewerHandPid(m), foe = me === 1 ? 2 : 1, hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
+  const me = viewerHandPid(m), hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
   const chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
+  const side = (pid, who)=>{ const p = m.players[pid], nm = _t('You') + ' ';
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
-  const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  // 2026-12-25 (CRIT1-8): yours only; an unlabelled foe chip beside yours read as your own Health
+  const h = side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
   r.hidden = false; handCentre();
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the rails, castles and hand follow the frame when the fit widens it

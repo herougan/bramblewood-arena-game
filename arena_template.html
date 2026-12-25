@@ -17224,7 +17224,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #fightRailL{display:none;}
 body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; gap:6px; position:fixed; left:3px; top:230px; z-index:60; pointer-events:none;}
 #fightRailL .fr-side{display:flex; flex-direction:column; gap:2px; padding:3px; border-radius:10px; background:color-mix(in srgb, var(--surface) 82%, transparent); border:1px solid var(--surface-border); box-shadow:0 2px 6px rgba(0,0,0,.25);}
-#fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-me{border-color:var(--health);}
+#fightRailL .fr-me{border-color:var(--health);}
 #fightRailL .fr-chip{display:flex; align-items:center; justify-content:flex-start; gap:2px; min-width:36px; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
 #fightRailL .fr-chip i{font-style:normal; font-size:12px;} #fightRailL .fr-chip b{font-weight:800;}
 #nav3FightBar{gap:6px;}
@@ -17250,7 +17250,6 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((100% - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), -10px) !important;}
 }
 @media (min-width:900px){ /* the rails as in the pick: yours on the left, the enemy castle's Health then the tools on the right, Pass big at the bottom right */
-  #fightRailL .fr-foe{display:none;}
   #fightRailL .fr-side{padding:6px; gap:6px; border-radius:14px;} #fightRailL .fr-chip{min-width:56px; height:56px; flex-direction:column; justify-content:center; gap:0; font-size:18px; line-height:1;} #fightRailL .fr-chip i{font-size:20px;}
   html:is([data-layout="A"],[data-layout="C"]) body.bw-in-match #nav3FightBar{width:72px; top:0; bottom:0; transform:none; height:fit-content; margin:auto 0;} /* no transform: Pass is fixed to the window, not to the rail */ #nav3FightBar button:not(.n3-pass){height:56px; min-height:56px;}
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row{padding-right:170px;} /* 2026-12-19 (UIUX1-E): Pass (240 px, fixed bottom right) never sits on the last hand card */

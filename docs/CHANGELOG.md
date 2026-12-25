@@ -1,3 +1,8 @@
+## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
+- A phone fight shows only your Health / Lumber chip (the unlabelled foe chip read as yours).
+- When neither side has a card left, Pass becomes Finish: the same rounds play with no waits or effects. Auto-play on an Expedition match starts at 3x.
+- Test: `tests/battle1-2026-12-25.js`.
+
 ## 2026-12-25 Package BATTLE1: one card size in a fight, the hand stays in view
 - Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
 - Away from the hand the cards move only a few pixels (was a third of a card); unplayable cards are no longer faded; a flatter fan.
