@@ -53,7 +53,7 @@ const STATE = `(()=>{ const L = [...BramblewoodShaders._layers].filter(l=> l.foi
   // waits (up to 5 s: a busy box) for a foil, if one mounted, to draw its first frame
   const show = async(pg, id)=>{ await pg.evaluate(id=> openCardDetail(id, {codex: true}), id); await pg.waitForTimeout(300);
     await pg.waitForFunction(()=> [...BramblewoodShaders._layers].filter(l=> l.foil).every(l=> l.drawn), null, {timeout: 5000}).catch(()=>{}); return pg.evaluate(STATE.replace(', gl: L[0] ? L[0].gl : null', '')); };
-  const close = pg=> pg.evaluate(()=>{ const c = document.getElementById('cdCloseBtn'); if(c) c.click(); });
+  const close = pg=> pg.evaluate(()=>{ const c = document.getElementById('cdCloseXBtn'); if(c) c.click(); });
   try{
     const pg = await open(false); const ids = await pg.evaluate(PICK);
     ok(await pg.evaluate(()=> BramblewoodShaders.isSupported()), 'page: WebGL is there (SwiftShader)');

@@ -111,7 +111,6 @@
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains +1/+2.": "エボリュート・アルファを直接上にプレイできる幼体。そのエボリュートは+1/+2を得る。",
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains {skills}.": "エボリュート・アルファを直接上にプレイできる幼体。そのエボリュートは{skills}を得る。",
  "A Swimmer or Tide unit with Water Resist takes none. No day or night reaches down here.": "水耐性のある潮ユニットやスイマーは受けない。昼も夜もここまでは届かない。",
- "A to Z": "A から Z",
  "A torch in a bracket, lit by the fire pit. Take it": "燭台に掛かった松明が、焚き火で灯っている。取る",
  "A trail of Dragon Scales runs along the road. Each one waits in a single fight for a win at {emblem} or better.": "ドラゴンの鱗の跡が道に沿って続いている。それぞれ一つの戦いで、{emblem}以上での勝利を待っている。",
  "A turn is a round in which it acts; rounds it waits, or is Stunned, Frozen or asleep, don't count. Acting twice: its shots go twice and it swings once more.": "ターンとは行動したラウンドのこと。待機中やスタン・凍結・睡眠中のラウンドは数えない。2回行動：射撃が2回になり、攻撃をもう1回行う。",
@@ -584,7 +583,6 @@
  "Conquest Map": "征服マップ",
  "Burmese Python": "ビルマニシキヘビ",
  "Construct": "コンストラクト",
- "Contents": "目次",
  "Context skills (Tide, Diurnal, Transform …): {k} × the skills in their braces.": "状況スキル（潮汐、昼行性、変身 …）：{k} × 波かっこ内のスキル。",
  "Continue": "続ける",
  "Copied everything: paste it to Claude, or download it": "すべてコピーしました。Claudeに貼り付けるか、ダウンロードしてください",
@@ -853,7 +851,6 @@
  "Egg drop chance: {p}": "卵が出る確率：{p}",
  "Eggs": "卵",
  "Eggs and babies": "卵と赤ちゃん",
- "Eggs and babies: {n}": "卵と赤ちゃん：{n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "卵はどのリストにも載りません。戦闘で時々1つ落ち、その種類は戦闘のデッキに従います。上のリストにある幼体カードには「幼体」の印が付き、数えません。",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "どちらへも：中央寄りになる。ぶつかったユニットの隣で止まる。",
  "Elder Tortoise": "長老リクガメ",
@@ -1163,7 +1160,6 @@
  "Glowworm Cluster": "ツチボタル群",
  "Go deeper": "さらに奥へ",
  "Go to Deck": "デッキへ",
- "Go to page {n}": "{n} ページへ",
  "Go to section…": "セクションへ移動…",
  "Gold leaf": "金箔",
  "Gold Leaves": "金の葉",
@@ -7258,5 +7254,8 @@
  "Not found yet": "未発見",
  "Go": "行く",
  "{rarity} card": "{rarity}カード",
- "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。"
+ "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。",
+ "About the Nest": "ネストについて",
+ "Marsh": "湿原",
+ "Mountain": "山"
 }

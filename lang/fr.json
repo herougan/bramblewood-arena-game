@@ -111,7 +111,6 @@
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains +1/+2.": "Une Souche sur laquelle une Évolute Alpha peut être jouée directement. L'évolute gagne +1/+2.",
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains {skills}.": "Une Souche sur laquelle une Évolute Alpha peut être jouée directement. L'évolute gagne {skills}.",
  "A Swimmer or Tide unit with Water Resist takes none. No day or night reaches down here.": "Une unité Marée ou Nageuse avec la Résistance à l’eau n’en subit aucun. Ni jour ni nuit n’atteint ces profondeurs.",
- "A to Z": "De A à Z",
  "A torch in a bracket, lit by the fire pit. Take it": "Une torche dans son support, allumée par le foyer. Prenez-la",
  "A trail of Dragon Scales runs along the road. Each one waits in a single fight for a win at {emblem} or better.": "Une piste d’Écailles de dragon longe la route. Chacune attend dans un seul combat une victoire à {emblem} ou mieux.",
  "A turn is a round in which it acts; rounds it waits, or is Stunned, Frozen or asleep, don't count. Acting twice: its shots go twice and it swings once more.": "Un tour ne compte que si elle agit ; les tours où elle attend, ou est Étourdie, Gelée ou endormie, ne comptent pas. Agir deux fois : ses tirs partent deux fois et elle frappe une fois de plus.",
@@ -584,7 +583,6 @@
  "Conquest Map": "Carte de Conquête",
  "Burmese Python": "Python molure birman",
  "Construct": "Construct",
- "Contents": "Sommaire",
  "Context skills (Tide, Diurnal, Transform …): {k} × the skills in their braces.": "Compétences de contexte (Marée, Diurne, Transformation …) : {k} × les compétences entre leurs accolades.",
  "Continue": "Continuer",
  "Copied everything: paste it to Claude, or download it": "Tout est copié : collez-le à Claude, ou téléchargez-le",
@@ -853,7 +851,6 @@
  "Egg drop chance: {p}": "Chance d’œuf : {p}",
  "Eggs": "Œufs",
  "Eggs and babies": "Œufs et petits",
- "Eggs and babies: {n}": "Œufs et petits : {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Les œufs ne figurent sur aucune liste : un combat en offre un de temps en temps, et son espèce suit le deck du combat. Les cartes Bébé des listes ci-dessus portent une pastille Bébé et ne sont pas comptées.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "D’un côté ou de l’autre : elle penche vers le milieu. Elle s’arrête à côté de l’unité qu’elle heurte.",
  "Elder Tortoise": "Tortue ancestrale",
@@ -1163,7 +1160,6 @@
  "Glowworm Cluster": "Grappe de vers luisants",
  "Go deeper": "Descendre plus bas",
  "Go to Deck": "Aller au deck",
- "Go to page {n}": "Aller à la page {n}",
  "Go to section…": "Aller à la section…",
  "Gold leaf": "Feuille d’or",
  "Gold Leaves": "Feuilles d’or",
@@ -7258,5 +7254,8 @@
  "Not found yet": "Pas encore trouvée",
  "Go": "Y aller",
  "{rarity} card": "Carte {rarity}",
- "Puzzles need a connection the first time. Try again soon.": "Les énigmes demandent une connexion la première fois. Réessaie bientôt."
+ "Puzzles need a connection the first time. Try again soon.": "Les énigmes demandent une connexion la première fois. Réessaie bientôt.",
+ "About the Nest": "À propos du Nid",
+ "Marsh": "Marais",
+ "Mountain": "Montagne"
 }
