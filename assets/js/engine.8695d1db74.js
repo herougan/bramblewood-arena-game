@@ -31529,7 +31529,8 @@ const TEXT =  {
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
-  "ui.pf-logout": "Log out of this device"
+  "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-rank-you": "You"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

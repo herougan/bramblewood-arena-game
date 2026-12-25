@@ -18,8 +18,12 @@
 | Big next-tier rewards | owner 12-23 | the `arena` cosmetics exist as data only (nothing grants them; most lack art), so none are promised | left |
 | Five players around you beyond the top 50 | UIUX1-P | needs an RPC (your "apply it") | left |
 | New tiers, names, placement, season, emblems | `rank-*` boards | RANK1-5, RANK1-N, EXART1-4 are yours | not touched |
-| Laurel shelf panel | | kept: its items need the light surface | kept |
+| Laurel shelf loses its box; its items keep their tiles | owner 12-25 | my pick | built |
 
 `docs/design/ui-catalogue-2026-12-25.md` puts the new ladder's screens under RANK2 (queued); its arena row (boxy mode tiles and event panel) is built here.
+
+**Words cut from Ranking:** "Your Rank"; "Your rating goes up and down with your PvP and Ranked Live results in the Arena."; the "Tier" and "Rating" tile labels; "You're playing as a guest ... until you sign in." (now "Guest: not on the board" + Sign in); "Leaderboard (top 50 signed-in players)" (now "Top 50"); the table header "# Player Tier Rating"; the tier name on every row (a picture, its name on hover and for screen readers); "(you)" (the row is highlighted). Arena: no words cut.
+
+**Review fixes:** Play ranked opens the Ranked pane; loading and offline text readable; sign-in errors show; 44 px targets; on a phone your row and the podium come before the tier ladder; rank chip first in the status row; Laurel shelf unboxed.
 
 **Missing art:** tier emblems (EXART1-4); Starwood Crest back, the rank emotes, Starlight Crystal (PERSONAL6).
