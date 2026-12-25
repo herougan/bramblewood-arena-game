@@ -13,3 +13,4 @@ Release only when every row is met with evidence, and the owner says yes. A row 
 | G8 | Puzzles | 5 kinds playable, or the unbuilt kinds hidden | PUZZLE2-4 |
 | G9 | Feel | three passes over the main flows by a fresh critic, each pass's top items fixed before the next | POLISH1-3 |
 | G10 | Tests | no test fails that passes on main; the full suite and browser runs read on the release commit | release |
+| G11 | Story | small beat every 3 maps, big every 7, Maps 0-49; each plays once, skippable, never blocks a tap | STORY2 |
