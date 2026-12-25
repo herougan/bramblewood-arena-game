@@ -17259,6 +17259,10 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 #fightRailL, #fightRailL em{font-size:12px;} #fightRailL em{text-transform:none;}
 @media (max-width:560px){ .ux2-brambles .ux2-br-bar select{flex:1 1 auto; width:auto;} } /* 'Besitz' and the sort keep their whole word */
 #appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;} /* '0/20 cards' was squeezed into a round blob */
+/* the fight's top row: the chips that hung above the field's edge were cut off; the hand: the strip clipped the first card's fanned edge and cost pip */
+#appWrap.in-match .top-play-row .env-ribbon{top:1px !important;}
+#view-play #deckWidgetTop .enemy-hand-count{top:3px;}
+@media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-left:12px; padding-right:10px; margin-left:-12px; margin-right:-10px;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{z-index:3;} }
 /* POLISH5:END */
 </style>
 
