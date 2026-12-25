@@ -1182,7 +1182,14 @@ css('chest', `.fxv-chest{position:fixed; inset:0; z-index:12000; display:flex; a
 .fxv-chest-foot{position:relative; z-index:3; height:56px; display:grid; place-items:center;}
 .fxv-chest-hint{grid-area:1/1; font-size:13px; font-weight:600; color:rgba(255,246,220,.82);}
 .fxv-chest-go{grid-area:1/1; opacity:0; pointer-events:none;}
-.fxv-chest.is-settled .fxv-chest-go{pointer-events:auto;}`);
+.fxv-chest.is-settled .fxv-chest-go{pointer-events:auto;}
+.fxv-chest-tok[data-card]{cursor:pointer;} .fxv-chest-tok[data-card]:focus-visible{outline:3px solid #fff; outline-offset:4px;}
+.fxv-chest-cap{position:absolute; z-index:2; left:50%; top:calc(100% + 6px); translate:-50% 0; width:max-content; max-width:var(--capw); box-sizing:border-box; padding:1px 3px; border-radius:4px; background:var(--capbg); box-shadow:0 0 0 1px #1a0d05; overflow-wrap:anywhere;}
+.fxv-chest-cap b{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font:700 10px/12px 'Baloo 2',system-ui,sans-serif; text-align:center; color:var(--capink);}
+.fxv-chest-new{position:absolute; z-index:3; left:50%; bottom:-3px; translate:-50% 0; padding:0 4px; border-radius:4px; background:#c22b1f; box-shadow:0 0 0 1px #fff6d0; color:#fff; font:800 10px/13px system-ui,sans-serif; white-space:nowrap;}
+.fxv-chest-loot.has-cap{gap:40px 40px; padding-bottom:var(--cap); --capw:calc(var(--ts) + 38px);}
+.fxv-chest2 .c3-grid.has-cap{grid-template-columns:repeat(var(--cols), var(--cw)); column-gap:6px; padding-bottom:10px; --capw:calc(var(--cw) + 4px);}
+.c3-grid.has-cap .c3-cell{width:var(--cw); height:calc(var(--ts) + var(--cap));} .c3-grid.has-cap .c4-slot{margin:0 auto;}`);
 // one track: an element's property through [ms, value, easing of the segment after it] points over the whole sequence (held before and after)
 function chestTrack(el, prop, pts, total){
   const kf = [], off = t=> Math.max(0, Math.min(1, t/total)); let last = 0;
@@ -1263,10 +1270,13 @@ function c4Plan(ranks, o){
   return {start, app, climbs, s, land, moved, sortAt, sortMs, rev, streak, pitch, great, hit, settle: Math.round(rev[0] + (red ? 200 : great ? 720 : ranks[0] >= C4_FX ? 380 : 240))};
 }
 // the closed chest's pixel and a slot's size so the open chest (lid, walls, the grid inside) and Collect fit the screen, stacked
-const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, short = H < 560, tsMax = W >= 600 ? 76 : 60;
+// 2026-12-25 (CHESTNAME1): cap = the height of the name caption under each slot (0: no cards); cw = the column, wider than the slot so names fit
+const CHEST_CAP = 30;
+const chestFit = (k, px0, cap)=>{ const W = innerWidth, H = innerHeight, short = H < 560, tsMax = W >= 600 ? 76 : 60;
   const px = Math.max(3, Math.min(Math.round(px0*k.scale), Math.floor((H - 150)/24))), rim = Math.ceil(2.5*px), lid = (short ? 4 : 6)*px;
-  const ts = Math.floor(Math.min(tsMax, (Math.min(W*.94, 640) - 2*rim - 20 - (k.cols - 1)*C4_GAP[0])/k.cols, (H - lid - 2*rim - 24 - (k.rows - 1)*C4_GAP[1] - 3*px - 56 - 36)/k.rows));
-  return {px, rim, lid, ts: Math.max(short ? 26 : 36, ts)}; };
+  const ts = Math.floor(Math.min(tsMax, (Math.min(W*.94, 640) - 2*rim - 20 - (k.cols - 1)*C4_GAP[0])/k.cols, (H - lid - 2*rim - 24 - (k.rows - 1)*C4_GAP[1] - 3*px - 56 - 36)/k.rows - cap));
+  const t = Math.max(short ? 26 : 36, ts);
+  return {px, rim, lid, ts: t, cw: Math.max(t, Math.floor(Math.min(96, (Math.min(W*.94, 640) - 2*rim - 20 - (k.cols - 1)*6)/k.cols)))}; };
 SPRITES.c4gem = {pal:{k:'#1a0d05', h:'currentColor', H:'rgba(255,255,255,.75)', d:'rgba(0,0,0,.4)'}, rows:['...kkk...', '..kHHhk..', '.kHhhhhk.', 'kHhhhhhhk', 'khhhhhhdk', '.khhhhdk.', '..khhdk..', '...kdk...', '....k....']};
 Object.assign(CUES, {
   // CHEST4: a slot's rarity climbing a rung: a short tick, a semitone higher each rank
@@ -1291,7 +1301,7 @@ M.chestOpen = function(items, o){
   // slot mode: the kind's look, size and grid; a bigger kind wobbles more and burns hotter; its light is the kind's own (no rarity leaks before the climb)
   const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? ki : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
   const col = kind ? kind.ink : top.color || '#ffd04a';
-  const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), fit = kind ? chestFit(kind, px0) : null;
+  const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), cap = items.some(it=> it.card) ? CHEST_CAP : 0, fit = kind ? chestFit(kind, px0, cap) : null;
   const px = fit ? fit.px : px0, ts = fit ? fit.ts : innerWidth >= 600 ? 64 : 52;
   const ladder = Array.isArray(L.ladder) && L.ladder.length >= 14 ? C4_LADDER.map((d, i)=> [(L.ladder[i] && L.ladder[i].name) || d[0], (L.ladder[i] && L.ladder[i].color) || d[1]]) : C4_LADDER;
   const ranks = items.map(c4Rank), wear = q=> c4Wear(ladder[Math.max(0, Math.min(13, q))][1]);
@@ -1309,7 +1319,7 @@ M.chestOpen = function(items, o){
   const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id : '') + ' is-' + level; root.tabIndex = -1;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(kname || L.aria) root.setAttribute('aria-label', kname || L.aria);
   root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); root.dataset.ranks = ranks.join(','); }
-  root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--c', col);
+  root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--cap', cap + 'px'); if(fit) root.style.setProperty('--cw', fit.cw + 'px'); root.style.setProperty('--c', col);
   if(kind){ const p = kind.pal; [['--c3-tray', p.d], ['--c3-rim', p.L], ['--c3-ink', kind.ink], ['--c3-n', p.n], ['--c4-w', p.w], ['--c4-W', p.W], ['--c4-h', p.h], ['--c4-k', p.k], ['--c4-g', p.g], ['--c4-G', p.G], ['--c4-m', p.m], ['--c4-I', p.I],
     ['--c4-rim', fit.rim + 'px'], ['--c4-lid', fit.lid + 'px']].forEach(([k, v])=> root.style.setProperty(k, v)); }
   const sfx = kind ? '.' + kind.id : '';
@@ -1317,18 +1327,23 @@ M.chestOpen = function(items, o){
     e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };
   const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
   const badge = it=> it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : '';
+  // 2026-12-25 (CHESTNAME1, critic CRIT2-3): a won card is named on its rarity colour (ink: black or white, whichever reads), NEW on a first copy, a tap opens it
+  const NEW = typeof TX === 'function' ? TX('results.new') : 'NEW!';
+  const capInk = h=>{ const v = parseInt(String(h).replace('#', ''), 16), L = [v >> 16, v >> 8 & 255, v & 255].map(c=> (c /= 255) <= .04045 ? c/12.92 : Math.pow((c + .055)/1.055, 2.4)); return .2126*L[0] + .7152*L[1] + .0722*L[2] > .179 ? '#000' : '#fff'; };
+  const cardAttr = it=> it.card ? ` role="button" tabindex="0" data-card="${esc(it.card)}" aria-label="${esc(it.label + (it.isNew ? ', ' + NEW : ''))}"` : ` role="img" aria-label="${esc(it.label)}"`;
+  const capHTML = (it, i)=> it.card ? `${it.isNew ? `<b class="fxv-chest-new">${esc(NEW)}</b>` : ''}<span class="fxv-chest-cap" style="--capbg:${wear(ranks[i])}; --capink:${capInk(wear(ranks[i]))}"><b>${esc(it.label)}</b></span>` : '';
   const boxHTML = `<div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i></div>`;
   const foot = `<div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div>`;
   let body;
   if(kind){ // slot mode: the open chest (lid with its name, walls, hasp) round its grid; a cell a slot won, the rest stay empty, so the inside keeps the chest's shape
     const g = Math.max(2, Math.round(ts/18)), gem = sprite('c4gem', g);
     const cell = (it, i)=>{ const r = ranks[i], tags = r >= C4_EPIC ? ladder.slice(C4_EPIC, r + 1).map(d=> `<b>${esc(d[0])}</b>`).join('') : '';
-      return `<li class="c3-cell"><div class="fxv-chest-tok c4-slot${C4.start[i] !== i ? ' is-moving' : ''}" role="img" data-rank="${r}" aria-label="${esc(it.label)}" style="color:${wear(r)}"><i class="c2-glow" aria-hidden="true"></i><i class="c4-ring" aria-hidden="true"></i>`
+      return `<li class="c3-cell"><div class="fxv-chest-tok c4-slot${C4.start[i] !== i ? ' is-moving' : ''}" data-rank="${r}"${cardAttr(it)} style="color:${wear(r)}"><i class="c2-glow" aria-hidden="true"></i><i class="c4-ring" aria-hidden="true"></i>`
         + `<span class="c2-back" aria-hidden="true"><i class="c4-gem" style="width:${g}px; height:${g}px; box-shadow:${gem.sh}; left:calc(50% - ${gem.w/2 + g}px); top:calc(50% - ${gem.h/2 + g}px)"></i></span>`
-        + `<span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${badge(it)}</span>${tags ? `<span class="c4-tags" aria-hidden="true">${tags}</span>` : ''}</div></li>`; };
-    body = `<div class="c4-stage">${boxHTML}<div class="c4-box"><i class="c4-lid" aria-hidden="true">${kname ? `<b class="c3-name">${esc(kname)}</b>` : ''}</i><ul class="fxv-chest-loot c3-grid" role="list" style="--cols:${kind.cols}">`
+        + `<span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${badge(it)}${capHTML(it, i)}</span>${tags ? `<span class="c4-tags" aria-hidden="true">${tags}</span>` : ''}</div></li>`; };
+    body = `<div class="c4-stage">${boxHTML}<div class="c4-box"><i class="c4-lid" aria-hidden="true">${kname ? `<b class="c3-name">${esc(kname)}</b>` : ''}</i><ul class="fxv-chest-loot c3-grid${cap ? ' has-cap' : ''}" role="list" style="--cols:${kind.cols}">`
       + items.map(cell).join('') + '<li class="c3-cell is-empty" aria-hidden="true"></li>'.repeat(kind.rows*kind.cols - n) + `</ul><i class="c4-hasp" aria-hidden="true"></i></div></div><p class="c2-sr" role="status"></p>`;
-  } else body = `<div class="fxv-chest-loot">${items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${badge(it)}</div>`).join('')}</div>${boxHTML}`;
+  } else body = `<div class="fxv-chest-loot${cap ? ' has-cap' : ''}">${items.map((it, i)=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}"${cardAttr(it)} style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${badge(it)}${capHTML(it, i)}</div>`).join('')}</div>${boxHTML}`;
   root.innerHTML = `<div class="fxv-chest-col">${body}${foot}</div>` + (kind && C4.great ? `<i class="c4-wave" aria-hidden="true" style="color:${wear(ranks[0])}"></i><i class="c4-impact" aria-hidden="true"><i class="c4-sil"></i></i><i class="c4-flash" aria-hidden="true"></i>` : '');
   const col0 = root.firstElementChild, box = root.querySelector('.fxv-chest-box'), rig = root.querySelector('.fxv-chest-rig'), rays = root.querySelector('.fxv-chest-rays'), flash = root.querySelector('.fxv-chest-flash');
   const grid = root.querySelector('.c3-grid'), sr = root.querySelector('.c2-sr'), frame = root.querySelector('.c4-box');
@@ -1342,7 +1357,7 @@ M.chestOpen = function(items, o){
   // the one read: the row's slots against the chest's mouth (CHEST1); the cells and the open chest (slot mode)
   const br = box.getBoundingClientRect(), mx = br.left + 12*px, my = br.top + 7*px;
   const slot = kind ? [] : tokEls.map(t=>{ const r = t.getBoundingClientRect(); return {dx: mx - (r.left + r.width/2), dy: my - (r.top + r.height/2)}; });
-  const cellR = kind ? [...grid.children].map(c=> c.getBoundingClientRect()) : null, frR = frame ? frame.getBoundingClientRect() : null;
+  const tokR0 = kind ? tokEls[0].getBoundingClientRect() : null, cellR = kind ? [...grid.children].map(c=> c.getBoundingClientRect()) : null, frR = frame ? frame.getBoundingClientRect() : null;
   const A = [], T = (el, prop, pts)=>{ const a = chestTrack(el, prop, pts, total); if(a) A.push(a); return a; };
   const KF = (el, kf)=>{ try{ const a = el.animate(kf, {duration:total, fill:'both'}); A.push(a); }catch(e){} };
   const at = t=> Math.max(0, Math.min(1, t/total));
@@ -1438,7 +1453,7 @@ M.chestOpen = function(items, o){
       if(top0){ greatRays = document.createElement('i'); greatRays.className = 'c4-rays'; greatRays.setAttribute('aria-hidden', 'true'); t.insertBefore(greatRays, t.firstChild);
         T(greatRays, 'opacity', [[rv, 0], [rv + 220, .9]]); T(greatRays, 'scale', [[rv, '.4', 'cubic-bezier(.2,.9,.4,1)'], [rv + 500, '1']]); T(greatRays, 'rotate', [[rv, '0deg'], [total, ((total - rv)*.03).toFixed(1) + 'deg']]); } });
     // a great pull: time stops on an impact frame (black, the slot's white silhouette, speed lines), a white flash, then the shockwave
-    if(C4.great){ const r0 = cellR[0], cx0 = r0.left + r0.width/2, cy0 = r0.top + r0.height/2, t0 = C4.rev[0];
+    if(C4.great){ const r0 = tokR0, cx0 = r0.left + r0.width/2, cy0 = r0.top + r0.height/2, t0 = C4.rev[0];
       if(!lo){ impact.style.setProperty('--ix', cx0.toFixed(0) + 'px'); impact.style.setProperty('--iy', cy0.toFixed(0) + 'px');
         sil.style.cssText = `left:${(r0.left - 4).toFixed(0)}px; top:${(r0.top - 4).toFixed(0)}px; width:${(r0.width + 8).toFixed(0)}px; height:${(r0.height + 8).toFixed(0)}px;`;
         T(impact, 'opacity', [[C4.hit, 0, 'step-end'], [C4.hit + 1, 1, 'step-end'], [C4.hit + 80, 0]]); }
@@ -1474,20 +1489,32 @@ M.chestOpen = function(items, o){
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
     if(greatRays) try{ const a0 = (total - C4.rev[0])*.03; idle2 = greatRays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:12000, iterations:Infinity}); }catch(e){}
-    const dwell = o.dwell != null ? o.dwell : kind ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0) timer(dwell, ()=> close()); };
+    const dwell = o.dwell != null ? o.dwell : kind || cap ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0 && !looked) timer(dwell, ()=> close()); };
+  // 2026-12-25 (CHESTNAME1): a tap on a card opens its detail over the chest (the page is inert: the detail is woken for it); the chest then waits for Collect
+  let looked = false, unPop = null;
+  const openCard = t=>{ if(closing || unPop || !settled || performance.now() - settledAt < 250) return;
+    const show = o.onCard || (typeof openCardDetail === 'function' ? openCardDetail : null); if(!show) return;
+    show(t.dataset.card); const ov = document.getElementById('cardDetailOverlay'); if(!ov || ov.hidden) return;
+    looked = true; timers.forEach(clearTimeout); timers.clear();
+    const was = ov.inert; ov.inert = false; ov.style.zIndex = '12100'; root.inert = true;
+    const mo = new MutationObserver(()=>{ if(!ov.hidden) return; unPop(); try{ t.focus({preventScroll:true}); }catch(e){} });
+    unPop = ()=>{ mo.disconnect(); ov.style.zIndex = ''; ov.inert = was; root.inert = false; unPop = null; };
+    mo.observe(ov, {attributes:true, attributeFilter:['hidden']}); };
   const skip = ()=>{ if(settled || closing) return; const late = A.length && A[0].currentTime != null && A[0].currentTime >= settle; skipped = !late;
     timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.finish(); }catch(e){} });
     if(skipped) snd('lootPop', 3); onSettle(); };
-  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
+  const end = ()=>{ if(unPop) unPop(); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
     A.concat(idle ? [idle] : [], idle2 ? [idle2] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
   const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
     if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
     let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); };
     if(f) f.onfinish = fin; setTimeout(fin, 420); };
-  const onKey = e=>{ if(closing) return; const k = e.key;
-    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); }
-    else if(k === 'Tab'){ e.preventDefault(); try{ (settled ? go : root).focus({preventScroll:true}); }catch(err){} } };
-  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go')) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
+  const onKey = e=>{ if(closing || unPop) return; const k = e.key, onCard = k !== 'Escape' && settled && root.contains(document.activeElement) && document.activeElement.closest('[data-card]');
+    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(onCard) openCard(onCard); else if(settled) close(); else skip(); }
+    else if(k === 'Tab'){ e.preventDefault(); const f = [...root.querySelectorAll('[data-card]'), go];
+      try{ (settled ? f[(f.indexOf(document.activeElement) + (e.shiftKey ? f.length - 1 : 1)) % f.length] || go : root).focus({preventScroll:true}); }catch(err){} } };
+  root.addEventListener('click', e=>{ const t = e.target.closest('[data-card]'); if(t) openCard(t); });
+  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go') || (settled && e.target.closest('[data-card]'))) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
   go.addEventListener('click', e=>{ e.stopPropagation(); close(); });
   document.addEventListener('keydown', onKey, true);
   timer(settle, onSettle);
