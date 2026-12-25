@@ -31,6 +31,8 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CRIT1-10 (lane E): Expedition Level reuses the main game's bare 'Level N' text: two 'Level N /200 XP' bars with different numbers
 - [x] QA lead (checked 06:17): no player path to switchTab('deck') in a live match (result buttons endMatch first; nav hidden in fights); cause of the console freeze unknown -> fold the one-line guard `if(tab === 'deck' && matchState && !matchState.over) return;` into CRIT1-2
 
+- [ ] SELF2-1 PUZZLE2 (lane P) RUNNING 08:02: puzzle screens in a new bramblewood-puzzle-ui.js loaded as a lazy group, <= 10 hook lines in arena_app.js; data via setData
+
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
@@ -63,6 +65,9 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
+- [ ] SELF2-4 TESTFIX-NIGHT RUNNING 08:02: sx (4 new failures pinning 'Conquest' after CRITC1), hubdec1 (EXPASYNC5L2-1 group), ui1; triage codeai1, df3, mk, pale-desert, ux6 (fix or item each)
+- [ ] SPREAD1-PREM: PREMDENSITY-1 broken on Maps 40-49 (1.8 premier skills a map vs under 1): spread the premieres or record the exception
+- Standing (SELF2-5): every merge log line carries the app-script headroom; gd4kit's re-review must cover b1f4ca245 (a deck change made after its FIX FIRST); EXRULES1 merges only with fresh rogue tests + decisions with numbers
 - [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 

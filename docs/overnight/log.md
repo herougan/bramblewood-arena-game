@@ -54,3 +54,4 @@
 - 07:51 DoD matrix unchanged since 07:05 (no merge since).
 - 07:51 batch-1023e: 21 packages waiting for the owner's release yes; main untouched. Load ~3.8.
 - 08:01 CARDNAME1-FIX finished (names fit the scroll; I viewed 390 / 1366 shots: Codex names wrap in 2 lines, no clipping) -> package review. fieldperf2 frost check fails on the batch head -> TESTDEBT6.
+- 08:02 self-check 2: 4 of 6 merges since 05:30 broke the review / test rules (SPREAD1-RULES, EXART1, FK2FIX unreviewed; CRITC1 missed sx); matrix corrected 181 -> 173; TESTFIX-NIGHT + PUZZLE2 (lazy group, lane P) launched; CI checkpoint branch pushed. App-script headroom now ~20.9 K chars.
