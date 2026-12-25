@@ -10682,7 +10682,7 @@ function nmHTML(name, costParts, wait){ const eng = name; name = nmShown(name); 
   // .nm-long: a third line in the 43px of text a 59px tile has (4.7em); .nm-xlong: a fourth in the 63px of a phone tile (7em). The CSS hides them there.
   const words = String(name || '').split(/\s+|(?<=-)/).filter(Boolean).map(nmWidthEm);
   const lines = room=>{ let n = 0, run = room; for(const e of words){ if(run + .25 + e <= room) run += .25 + e; else { n += Math.ceil(e / room) || 1; run = e % room || room; } } return n; };
-  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"` /* typeof: ui19 runs nmHTML alone */} style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
+  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 || words.some(e=> e > 7) ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"` /* typeof: ui19 runs nmHTML alone */} style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
 // CARDSTAT2:BEGIN (2026-12-23, owner 15:02: "Green = amended value, higher; Red = amended value, lower"; Armor is shields between Attack and Health)
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
@@ -18822,7 +18822,7 @@ function deckHeroBannerHTML(){
   // to right; Cost/Wait and Attack-by-Wait mini charts; card count, deck level and castle HP moved
   // into a tooltip (a short deck still shows a visible warning).
   const info = `${total}/${DECK_SIZE} cards · Battle rating ${lvl} · ${castle ? escapeAttr(castle.name) : 'Bramble'} ${castle ? castle.health : 30} HP${leader ? ' · Leader ' + escapeAttr(leader.name) : ''}`;
-  return `<div class="deck-top" id="deckHeroBanner">
+  return `<div class="deck-top${deckStatsOn ? ' is-stats' : ''}" id="deckHeroBanner">
     <div class="dt-smear" aria-hidden="true"><div class="l">${castleTile}</div>${leader ? `<div class="r">${cardTileHTML(leader, {inPlay:true})}</div>` : ''}</div>
     <div class="dt-pair">
       <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
@@ -20175,20 +20175,13 @@ function renderPlayerSubTab(body){
     <div class="panel deckbuilder-panel">
       ${deckHeroBannerHTML()}
       ${'' /* 2026-10-15 (user: "Remove the 'Cards' pill - it's useless."): no "🃏 Cards" heading pill over the count line */}
-      <!-- 2026-09-20, per explicit request ("the 20/20 cards label and warning should be just
-           above the deck preview"): this used to sit up in the panel-sub line right under the
-           "Build your deck" heading, separated from the actual deck-preview chips below by the
-           whole Bramble-picker and leader-slot sections. Moved to sit immediately above
-           #myDeckList instead, so the count/warning reads together with the thing it's counting. -->
-      ${'' /* 2026-10-15 (user: "the Save button should be on the same row as 'Ready to play'"): the save bar (state, Discard, 💾 Save deck)
-           sits at the end of the "20/20 cards ✓ ready to play" row instead of floating in the window's corner. */}
-      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
-      <div class="deck-do"><button type="button" class="btn small primary" id="deckFindBtn">🔍 ${escapeHtml(TX('ui.deck2-add-cards'))}</button><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button></div>${'' /* 2026-12-23 (package DECK2): find new cards, and Suggest swap */}
+      <div class="de-deck">
+      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
       <div class="deck-list-mini" id="myDeckList"></div>
-      <h3 class="deck-add-head" id="deckAddHead">${escapeHtml(TX('ui.deck2-add-cards'))}</h3>
-      <p class="panel-sub deck-add-help">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
+      </div>
+      <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 Search card name…">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs) /* 2026-10-21 (package TX, owner: "every filter power in codex to be in the deck editors"): types (with the hierarchy), animal, phylum, rarity, archetype, skills and groups, sorts both ways */}
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -20196,8 +20189,10 @@ function renderPlayerSubTab(body){
         ${neShiftHintHTML() /* 2026-10-24 (package NE, owner 11:15): the Shift chip's hint (was the 🗂 finishes toggle: finishes live in the copy fan now) */}
       </div>
       <div class="pool-grid" id="myDeckPool"></div>
+      </div>
     </div>
 `;
+  { const pn = document.getElementById('dkPanel'); if(pn){ pn.prepend(document.getElementById('dkSort'), document.getElementById('dkSortDir')); pn.append(...body.querySelectorAll('#deckKindFilter, #deckLevelFilter, .ui35-view, #neShiftHint')); } } // 2026-12-25 (UISWARM1): search and Filters only, the rest in the panel
   stickyControls('camp', ['deckSearch', 'deckKindFilter', 'deckLevelFilter']); // 2026-10-16: the pool's filters are as you left them (2026-10-21, package TX: the bar keeps its own, deckCfState)
   renderMyDeckPanels();
   wireCardTileFlourish(body); // the Bramble/castle picker tiles above (myDeckPool's own pool tiles are already wired inside renderMyDeckPanels)
@@ -20215,8 +20210,7 @@ function renderPlayerSubTab(body){
   document.getElementById('deckKindFilter').addEventListener('change', renderMyDeckPanels);
   document.getElementById('deckLevelFilter').addEventListener('change', renderMyDeckPanels);
   { const sh = document.getElementById('neShiftHint'); if(sh) sh.addEventListener('click', ()=>{ neShowLimits = !neShowLimits; sh.classList.toggle('is-on', neShowLimits); sh.setAttribute('aria-pressed', neShowLimits); const pool = document.getElementById('myDeckPool'); if(pool) pool.classList.toggle('ne-show-limits', neShowLimits); }); } // 2026-10-24 (package NE)
-  { const sb = document.getElementById('deckStackFx'); if(sb) sb.addEventListener('click', ()=>{ deckStackTreatments = !deckStackTreatments; try{ localStorage.setItem('bramblewood_deck_stackfx', deckStackTreatments ? 'stacked' : 'apart'); }catch(e){} sb.textContent = deckStackTreatments ? '🗂 Finishes stacked' : '🗂 Finishes apart'; sb.setAttribute('aria-pressed', deckStackTreatments); renderMyDeckPanels(); }); }
-  document.getElementById('deckFindBtn').addEventListener('click', ()=>{ const q = document.getElementById('deckSearch'); document.getElementById('deckAddHead').scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); q.focus({preventScroll: true}); });
+  document.getElementById('deckAllBtn').addEventListener('click', e=> e.currentTarget.setAttribute('aria-pressed', document.getElementById('myDeckList').classList.toggle('is-all'))); // 2026-12-25 (UISWARM1): a phone shows the deck as one swipeable row
   document.getElementById('deckSwapBtn').addEventListener('click', ()=> openDeckSwapSheet(null));
   wireDeckTop();
   wireDeckListDrop();
@@ -27001,11 +26995,12 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    mid-fight leaves that snapshot behind, and the next launch drops you straight back in.
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */]);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */, 'raidOffline', 'coop' /* RAIDPOLISH1 (2026-12-25): a raid fight, and a solo Group Dungeon run (gdSaveRun) */]);
+const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
+  if(m.mode === 'coop') return gdSaveRun(m); // RAIDPOLISH1 (2026-12-25): its run is the seed and the list of plays
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
   try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
@@ -27022,7 +27017,7 @@ function loadResumeSnapshot(){
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16): a getter, so the text follows the language chosen after load */};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16): a getter, so the text follows the language chosen after load */, get raidOffline(){ return TX('ui.rp1-raid-fight'); }, get coop(){ return TX('ui.rp1-dungeon-run'); }}; // + RAIDPOLISH1 (2026-12-25)
 function tryResumeAbandonedMatch(){
   // 2026-10-08 (user: "Unfinished fight: makes the Play button a different colour and change the text
   // to Continue ... There is no option to discard or resume. Clicking the button continues."): no
@@ -27031,22 +27026,35 @@ function tryResumeAbandonedMatch(){
 }
 function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
+  if(snap.mode === 'coop') return gdResumeRun(snap); // RAIDPOLISH1 (2026-12-25)
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
     const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null; // ROGUE4 (2026-12-16): the run's round rng, its draws so far
-    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight(); // 2026-12-18 (STORYSAFE1): a resumed fight closes the stage and the dock's lines too
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round); // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
+    if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState); // 2026-12-24 (EXPASYNC5L): its deaths counted again (fight facts)
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
+    if(matchState.raidFull && (matchState._alliesOpening || matchState._raidAlliesDue)){ const m = matchState, first = !!m._alliesOpening; m._raidAlliesDue = false; raidAlliesTurn(m, null, first); saveResumeSnapshot(); } // RAIDPOLISH1: saved before the allies' plays of this turn
     showToast(TX('toast.picking-up-your-unfinished-match-where'));
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
+}
+// RAIDPOLISH1 (2026-12-25): a raid fight was in no resume save, so a reload (or Quit) lost the ticket, the Energy and the damage dealt. It is saved as
+// the other fights are; its engine takes the options buildRaidFullFight gives it, and what a save can't hold is wired again here: the raid's
+// own draws (raidRand: a fresh stream off the seed and the round) and the guards that shield the bramble.
+function raidResumeEngineOpts(snap){ return Object.assign({recordEvents:true, suddenDeathCastles:false, rules: snap.raidFieldRules || undefined}, snap.raidFull ? {aiAim:true, battleMode:'open', reserveRows:2, reserveActs:true} : {}); }
+function raidResumeWire(m){
+  if(!m.raidFull) return; m.raidRand = seededRng(((m.raidSeed >>> 0) ^ 0x5A1DF00D ^ Math.imul(m.round | 0, 0x9E3779B1)) >>> 0);
+  const part = ((m.raidDef || {}).parts || []).find(p=> p.id === m.raidPart), cfg = part && TrenchM ? TrenchM.trenchConfig(m.raidDef, part, null) : null;
+  if(cfg && cfg.shieldWhileEntities && (cfg.entities || []).length) m.players[2].onHqHit = ()=> m.engine.allBoardCards(m.players[2]).some(c=> c.hp > 0 && /^raid-ent-/.test(c.defId)) ? 0 : undefined;
 }
 // 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
@@ -27713,12 +27721,12 @@ const CONQUEST_MAPS = [
     ]},
   // 2026-11-30 (package MAPORDER1-B): main Map 36 (was a side map of Coral Current).
   // 2026-12-05 (BIOME2-B): a side map of Caves & Alcoves again (was Map 36); opens once the Glimmer Depths are cleared. The raid gate stays (raidgateOpen on its boss clear). Fights keep counting as Map 36 (shieldMap).
-  { id:"mjd", sub:true, parent:"m4", shieldMap:36, entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs." /* 2026-12-02 (BIOAUDIT1): its text matches its cave animals (the Underground run); was the deep-sea reef wall */, sequential:true,
+  { id:"mjd", sub:true, parent:"m4", shieldMap:22 /* 2026-12-25 (RAIDPOLISH1-3): it opens after Map 21 and gates the first raid; counting as Map 36, a Map 22 deck won 4-22% */, entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs." /* 2026-12-02 (BIOAUDIT1): its text matches its cave animals (the Underground run); was the deep-sea reef wall */, sequential:true,
     nodes: [
-      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:36, hqHp:16, deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): orca-vanguard -2 / fruit-bat-familiar +2; 400 games, A 7300 71.3 -> 63.8, B 9100 73.8 -> 67.3 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"orca-vanguard":2,"giant-clam":1,"sea-turtle-elder":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: delivery, inspiring (BALWALL1-1)): horseshoe-crab -1, reef-shark -1, giant-clam +1, sea-turtle-elder +1; 400 games, A 7300 76 -> 70.5, B 9100 77.3 -> 73.8 (target 64.0); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 75.8, B 9100 94.5 -> 73.5 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":4,"reef-shark":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 64), 14 -> 55 at 100 games on seeds 251000; blind-cave-fish -2, orca-vanguard +2; cave-swiftlet -1, reef-shark +1; fresh seeds 15 -> 47 at 100 games; deck (was {"blind-cave-fish":3,"cave-cricket":4,"cave-swiftlet":1,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53): ROAD50's bramble Health cut (hqHp 9, played at half: its search ran in the wrong scale; no Health lever past Map 1, owner 11-04 / BAL19-1) dropped */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 0.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); leader cave-centipede (was glowworm-cluster) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); deck (was {"giant-clam":4,"sea-turtle-elder":4,"dolphin-knight":3,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":1}); leader glowworm-cluster (was dolphin-knight); showcase cave-cricket (was none) */ },
-      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black (1 in 2 misses) fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 86.5 -> 80% at 200 games on 7300, target 50.3 */, crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:72, deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2} /* 2026-12-25 (GUESTDECK3, the stuck fights on the PG reference; Darkness for Pitch Black): fruit-bat-familiar -1, cave-pseudoscorpion -1 / blind-cave-fish +2 (Nocturnal: it sees in the dark; 9-B-1's first-clear card, earned the fight before (decision GUESTDECK3-3)); 400 games, A 7300 86.3 -> 81.5 (Darkness) -> 44, B 9100 87.3 -> 80.5 -> 44.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":3}) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): riptide-eel -1, reef-shark -2 / fruit-bat-familiar +3; Shield 36 -> 72 (rule 36); 400 games, A 7300 92.5 -> 86.3, B 9100 92.5 -> 87.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 78.8, B 9100 95.8 -> 77.5 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-14 (SKPREM1): SKLEAD1: the leader in its deck 3+ times (the Sturgeon's 3 Reef Sharks); leader reef-shark (was orca-vanguard) */ /* 2026-12-14 (SKPREM1): Sturgeon (the leader) to Map 22; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"old-sturgeon":3}); leader orca-vanguard (was old-sturgeon) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 30 -> 52 at 100 games on seeds 261000; cave-swiftlet -3, old-sturgeon +3; fresh seeds 38 -> 44 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"cave-swiftlet":3,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 26 -> 43 at 100 games on seeds 251000; Shield 0, orca-vanguard -1, cave-swiftlet +1; fresh seeds 14 -> 25 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":3,"cave-swiftlet":2,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 1.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): centipedes in the crushing dark; shows Venomous and Pounce (centipedes, its reward), Wave; deck (was {"orca-vanguard":4,"riptide-eel":4,"crown-of-thorns-star":4,"horseshoe-crab":1,"old-sturgeon":1}); showcase cave-centipede (was none) */ },
-      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:54, deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1} /* 2026-12-17 (BALROAD13 round 1, Maps 21-40 road, decks refilled on the lifted lists; no skill new to the fight, variety kept): blind-cave-fish -1 / electric-ray +1; 400 games, A 7300 17.8 -> 37.3, B 9100 16 -> 35.8 (target 36.6); deck (was {"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 3, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): cave-cricket -1 / cave-pseudoscorpion +1; shieldOverride 54 -> 54 (toward the rule, 54); 400 games, A 7300 51.8 -> 38.5, B 13100 52.5 -> 36.5 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -3, sea-turtle-elder -1 / cave-pseudoscorpion +3, crown-of-thorns-star +1; shieldOverride 0 -> 54 (toward the rule, 54); 400 games, A 7300 88 -> 51.8, B 9100 88 -> 47 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"orca-vanguard":3,"sea-turtle-elder":1,"blind-cave-fish":2}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x1 -> cave-cricket x1 (the nearest same-cost card of the list); deck (was {"cuttlefish-illusionist":4,"cave-cricket":3,"cave-pseudoscorpion":3,"cave-swiftlet":1,"coral-current-eel":1,"electric-ray":1,"sea-turtle-elder":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 3 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): a cuttlefish's ink wall; shows Weaken and Evasive (the ink), Venomous; deck (was {"reef-shark":4,"coral-current-eel":3,"sea-turtle-elder":4,"giant-clam":4,"electric-ray":1}); leader cuttlefish-illusionist (was coral-current-eel); showcase cuttlefish-illusionist (was none) */ },
-      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 37.5 -> 25% at 200 games on 7300, target 22.2 */, crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:216, deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":4} /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): cave-cricket -1, mantis-shrimp -1, pincushion-urchin -1 / giant-clam +1, electric-ray +1, riptide-eel +1; Shield 108 -> 216 (rule 108); 400 games, A 7300 53.5 -> 37.8, B 9100 49.8 -> 44.5 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"pincushion-urchin":1,"giant-clam":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: thorns, delivery, armor (BALWALL1-1)): orca-vanguard -2, pincushion-urchin +1, giant-clam +1; 400 games, A 7300 59.3 -> 54, B 9100 60.3 -> 51 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 7, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-cricket +1, cave-pseudoscorpion +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 47, B 17100 80.5 -> 48 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 5 review): back to its deck and Shield before round 5 (its pick broke K14, tests/bal7); deck (was {"cave-cricket":4,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +1, dolphin-knight +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 32.5, B 13100 80.3 -> 34 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 2 review): back to its deck before round 2 (that deck broke K14, tests/bal7); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":2}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -4 / cave-cricket +1, cave-pseudoscorpion +1, dolphin-knight +1, mantis-shrimp +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 78.5 -> 30.3, B 9100 79 -> 29.5 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x2 -> dolphin-knight x2 (the nearest same-cost card of the list); deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"cave-swiftlet":2}) */ /* 2026-12-04 (ROAD52, ENG1204: the stall is the owner's Absolute darkness, kept): two Cave Swiftlets (Keen Sense, the Deep Dark's own list) for the Crown-of-thorns Star and the Reef Shark, so the boss can see; Shield 21 (was the rule's 72); against the prepared player (refPreparedSight) 0-4 -> 29% at 100 games on fresh seeds 47000 (15 / 30 / 29 on seeds 43000 / 45000 / 47000), target 22; deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"reef-shark":1,"crown-of-thorns-star":1}) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Goliath's shadow in absolute dark; shows Cleave (the Goliath's tentacle), Venomous and Parasite, Wave; deck (was {"orca-vanguard":4,"mantis-shrimp":3,"reef-shark":4,"crown-of-thorns-star":4,"blind-cave-fish":1}); leader goliath-tentacle (was mantis-shrimp); showcase goliath-tentacle (was none) */ },
+      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 36, Lv 6 */ deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): orca-vanguard -2 / fruit-bat-familiar +2; 400 games, A 7300 71.3 -> 63.8, B 9100 73.8 -> 67.3 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"orca-vanguard":2,"giant-clam":1,"sea-turtle-elder":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: delivery, inspiring (BALWALL1-1)): horseshoe-crab -1, reef-shark -1, giant-clam +1, sea-turtle-elder +1; 400 games, A 7300 76 -> 70.5, B 9100 77.3 -> 73.8 (target 64.0); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 75.8, B 9100 94.5 -> 73.5 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":4,"reef-shark":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 64), 14 -> 55 at 100 games on seeds 251000; blind-cave-fish -2, orca-vanguard +2; cave-swiftlet -1, reef-shark +1; fresh seeds 15 -> 47 at 100 games; deck (was {"blind-cave-fish":3,"cave-cricket":4,"cave-swiftlet":1,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53): ROAD50's bramble Health cut (hqHp 9, played at half: its search ran in the wrong scale; no Health lever past Map 1, owner 11-04 / BAL19-1) dropped */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 0.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); leader cave-centipede (was glowworm-cluster) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); deck (was {"giant-clam":4,"sea-turtle-elder":4,"dolphin-knight":3,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":1}); leader glowworm-cluster (was dolphin-knight); showcase cave-cricket (was none) */ },
+      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black (1 in 2 misses) fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 86.5 -> 80% at 200 games on 7300, target 50.3 */, crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 72, Lv 6 */ deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2} /* 2026-12-25 (GUESTDECK3, the stuck fights on the PG reference; Darkness for Pitch Black): fruit-bat-familiar -1, cave-pseudoscorpion -1 / blind-cave-fish +2 (Nocturnal: it sees in the dark; 9-B-1's first-clear card, earned the fight before (decision GUESTDECK3-3)); 400 games, A 7300 86.3 -> 81.5 (Darkness) -> 44, B 9100 87.3 -> 80.5 -> 44.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":3}) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): riptide-eel -1, reef-shark -2 / fruit-bat-familiar +3; Shield 36 -> 72 (rule 36); 400 games, A 7300 92.5 -> 86.3, B 9100 92.5 -> 87.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 78.8, B 9100 95.8 -> 77.5 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-14 (SKPREM1): SKLEAD1: the leader in its deck 3+ times (the Sturgeon's 3 Reef Sharks); leader reef-shark (was orca-vanguard) */ /* 2026-12-14 (SKPREM1): Sturgeon (the leader) to Map 22; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"old-sturgeon":3}); leader orca-vanguard (was old-sturgeon) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 30 -> 52 at 100 games on seeds 261000; cave-swiftlet -3, old-sturgeon +3; fresh seeds 38 -> 44 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"cave-swiftlet":3,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 26 -> 43 at 100 games on seeds 251000; Shield 0, orca-vanguard -1, cave-swiftlet +1; fresh seeds 14 -> 25 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":3,"cave-swiftlet":2,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 1.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): centipedes in the crushing dark; shows Venomous and Pounce (centipedes, its reward), Wave; deck (was {"orca-vanguard":4,"riptide-eel":4,"crown-of-thorns-star":4,"horseshoe-crab":1,"old-sturgeon":1}); showcase cave-centipede (was none) */ },
+      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 54, Lv 6 */ deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1} /* 2026-12-17 (BALROAD13 round 1, Maps 21-40 road, decks refilled on the lifted lists; no skill new to the fight, variety kept): blind-cave-fish -1 / electric-ray +1; 400 games, A 7300 17.8 -> 37.3, B 9100 16 -> 35.8 (target 36.6); deck (was {"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 3, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): cave-cricket -1 / cave-pseudoscorpion +1; shieldOverride 54 -> 54 (toward the rule, 54); 400 games, A 7300 51.8 -> 38.5, B 13100 52.5 -> 36.5 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -3, sea-turtle-elder -1 / cave-pseudoscorpion +3, crown-of-thorns-star +1; shieldOverride 0 -> 54 (toward the rule, 54); 400 games, A 7300 88 -> 51.8, B 9100 88 -> 47 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"orca-vanguard":3,"sea-turtle-elder":1,"blind-cave-fish":2}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x1 -> cave-cricket x1 (the nearest same-cost card of the list); deck (was {"cuttlefish-illusionist":4,"cave-cricket":3,"cave-pseudoscorpion":3,"cave-swiftlet":1,"coral-current-eel":1,"electric-ray":1,"sea-turtle-elder":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 3 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): a cuttlefish's ink wall; shows Weaken and Evasive (the ink), Venomous; deck (was {"reef-shark":4,"coral-current-eel":3,"sea-turtle-elder":4,"giant-clam":4,"electric-ray":1}); leader cuttlefish-illusionist (was coral-current-eel); showcase cuttlefish-illusionist (was none) */ },
+      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 37.5 -> 25% at 200 games on 7300, target 22.2 */, crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:0, enemyLevel:3, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 216, Lv 6 */ deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":4} /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): cave-cricket -1, mantis-shrimp -1, pincushion-urchin -1 / giant-clam +1, electric-ray +1, riptide-eel +1; Shield 108 -> 216 (rule 108); 400 games, A 7300 53.5 -> 37.8, B 9100 49.8 -> 44.5 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"pincushion-urchin":1,"giant-clam":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: thorns, delivery, armor (BALWALL1-1)): orca-vanguard -2, pincushion-urchin +1, giant-clam +1; 400 games, A 7300 59.3 -> 54, B 9100 60.3 -> 51 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 7, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-cricket +1, cave-pseudoscorpion +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 47, B 17100 80.5 -> 48 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 5 review): back to its deck and Shield before round 5 (its pick broke K14, tests/bal7); deck (was {"cave-cricket":4,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +1, dolphin-knight +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 32.5, B 13100 80.3 -> 34 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 2 review): back to its deck before round 2 (that deck broke K14, tests/bal7); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":2}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -4 / cave-cricket +1, cave-pseudoscorpion +1, dolphin-knight +1, mantis-shrimp +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 78.5 -> 30.3, B 9100 79 -> 29.5 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x2 -> dolphin-knight x2 (the nearest same-cost card of the list); deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"cave-swiftlet":2}) */ /* 2026-12-04 (ROAD52, ENG1204: the stall is the owner's Absolute darkness, kept): two Cave Swiftlets (Keen Sense, the Deep Dark's own list) for the Crown-of-thorns Star and the Reef Shark, so the boss can see; Shield 21 (was the rule's 72); against the prepared player (refPreparedSight) 0-4 -> 29% at 100 games on fresh seeds 47000 (15 / 30 / 29 on seeds 43000 / 45000 / 47000), target 22; deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"reef-shark":1,"crown-of-thorns-star":1}) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Goliath's shadow in absolute dark; shows Cleave (the Goliath's tentacle), Venomous and Parasite, Wave; deck (was {"orca-vanguard":4,"mantis-shrimp":3,"reef-shark":4,"crown-of-thorns-star":4,"blind-cave-fish":1}); leader goliath-tentacle (was mantis-shrimp); showcase goliath-tentacle (was none) */ },
     ]},
   // 2026-12-13 (MAPS3, owner table skmap2): Map 37. A NEW map of the owner's Maps 0-40 order. Its seven fights are PLACEHOLDERS: names mine, decks / leaders copied from The Ice Hollow's fights (no Shield override, no Health override: the rules by map number); the last is a boss on every 5th map, else a miniboss. The next card package fills them from its own list (canonical/map-pools.json: empty lists, canonical/map-skills.json says what it features). Art: ART28 (art/maps/mfj.png, art/battlefields/mfj.png).
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
@@ -29958,6 +29966,13 @@ function proMapNodesHTML(map, positions){
 // path links): the map's skirmish node (N-SK, and the X-REF one) sat a fixed step from the reward node, which on some layouts is right on the road
 // between two fights, so it read as a stop on that road. Its spot is now the nearest one around the reward node that keeps clear of every road
 // (as drawn: requires links, no Ambush) and of every fight. Map %, the same units as positions; null where no clear spot is found (old step).
+// 2026-12-25 (package MAPUI1): on a phone an authored map's stops stand at least 56 px apart (w / h: the canvas in px); a straight run of them zigzags.
+function mapSpread(pos, w, h){
+  const out = pos.map((p, i)=> p && {...p, x: p.x * w / 100, y: p.y * h / 100 + (i % 2 ? 4 : -4)});
+  for(let k = 0; k < 80; k++) out.forEach((a, i)=>{ if(a) out.forEach((b, j)=>{ if(!b || j <= i) return; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if(d >= 56) return;
+    const m = (56 - d) / 2 / d; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; [a, b].forEach(q=>{ q.x = Math.min(w * .93, Math.max(w * .07, q.x)); q.y = Math.min(h * .92, Math.max(h * .08, q.y)); }); }); });
+  return out.map(p=> p && {...p, x: p.x * 100 / w, y: p.y * 100 / h});
+}
 function ui14ProSpots(map, positions, base, n){
   const out = []; if(!map || !positions || !n) return out;
   const idx = {}; map.nodes.forEach((nd, i)=> idx[nd.key] = i);
@@ -29967,8 +29982,9 @@ function ui14ProSpots(map, positions, base, n){
     reqs.forEach(k=>{ const j = idx[k]; if(j === undefined || map.nodes[j].ambush || !positions[j]) return; segs.push([positions[j], P]); }); });
   const segDist = (p, a, b)=>{ const dx = b.x - a.x, dy = b.y - a.y, L = dx*dx + dy*dy; let t = L ? ((p.x - a.x)*dx + (p.y - a.y)*dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t*dx), p.y - (a.y + t*dy)); };
   const cands = []; [11, 14, 18, 23, 29].forEach(r=>{ for(let k = 0; k < 16; k++){ const a = k * Math.PI / 8 + (r % 2 ? Math.PI / 16 : 0); cands.push({x: base.x + Math.cos(a) * r, y: base.y + Math.sin(a) * r * 1.1}); } });
+  const far = (a, b, pct)=> innerWidth < 768 ? Math.hypot((a.x - b.x) * (innerWidth - 36), (a.y - b.y) * Math.max(260, innerHeight - 340)) >= 5200 : Math.hypot(a.x - b.x, a.y - b.y) >= pct; // 2026-12-25 (MAPUI1): 52 px on a phone
   for(let i = 0; i < n; i++){
-    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> Math.hypot(c.x - p.x, c.y - p.y) >= 9) && out.every(o=> !o || Math.hypot(c.x - o.x, c.y - o.y) >= 8));
+    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> far(c, p, 9)) && out.every(o=> !o || far(c, o, 8)));
     out.push(pick ? {x: +pick.x.toFixed(2), y: +pick.y.toFixed(2)} : null);
   }
   return out;
@@ -31096,7 +31112,7 @@ function gdFillerDeck(seed, seat){
   try{
     if(!Ghosts || !Ghosts.generateGhostDeck) return null;
     const all = gdDefs(), defs = {}; Object.keys(all).forEach(id=>{ const d = all[id]; if(d && !d.token && !d.test && !CoopM.unsupportedCard(d) && !CoopM.noSlotCard(d)) defs[id] = d; });
-    return Ghosts.generateGhostDeck(defs, 2, ((seed >>> 0) + 7919 * (seat + 1)) >>> 0);
+    return Ghosts.generateGhostDeck(defs, 1 /* 2026-12-25 (RAIDPOLISH1-2): was 2 */, ((seed >>> 0) + 7919 * (seat + 1)) >>> 0);
   }catch(e){ return null; }
 }
 function gdFillCpuSeats(start){
@@ -31185,6 +31201,7 @@ function gdPrivateOpen(typeId, code, msg){
 }
 async function gdCreate(solo, typeId, custom){
   if(!CoopM) return; if(GD.s) return gdShow();
+  if(solo && expeditionGuardStart(()=> gdCreate(solo, typeId, custom))) return; // RAIDPOLISH1 (2026-12-25)
   GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow'; // DUNGEON1: the room is for this dungeon
   if(!gdDeckOk() || !gdEnergyOk()) return;
   const code = custom || CoopM.newRoomCode(), key = gdRoomKey(code); // 2026-11-28 (UIPOLISH1 #10): a private code of 4 to 6 characters; the room's channel / row is the code padded to 6
@@ -31239,18 +31256,19 @@ function gdBegin(kind, code, host, opts){
     typeId: GD.typeId || 'hollow' /* DUNGEON1 */, deps: gdDeps(), maxHumans, onEvent: gdOnEvent, apply: gdApply, batchMs: opts.batchMs, cpuDelay: opts.cpuDelay || gdCpuDelay}); // + COOP3: the CPU allies take their time
   GD.phase = host ? 'lobby' : 'connecting'; gdPrivateClose(); if(host) GD.priv = null; // 2026-11-28 (UIPOLISH1 #10): the Private window waits while a join connects (it comes back with the answer)
   if(!host){ clearTimeout(GD.joinTimer); GD.joinTimer = setTimeout(()=>{ if(GD.phase === 'connecting'){ gdClose(true); gdNote(TX('ui.ar3-not-found')); } }, 6000); }
-  gdShow();
+  if(!opts.restore) gdShow();
 }
 function gdOnEvent(kind, d){
   const S = GD.s; if(!S) return;
   if(kind === 'roster'){ if(d && d.typeId && CoopM.DUNGEONS[d.typeId]) GD.typeId = d.typeId; /* DUNGEON1: the host's dungeon */ if(GD.phase === 'connecting'){ GD.phase = 'lobby'; clearTimeout(GD.joinTimer); GD.priv = null; gdPrivateClose(); } if(GD.phase === 'lobby') gdRender(); else gdRenderCoopBar(); return; }
   if(kind === 'full'){ showToast(TX('ui.ar3-full'), 'warn'); gdClose(true); return; } // the vault seats its 2 (the live room takes 2 with no new SQL)
   if(kind === 'start'){ GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
-    if(spendEnergy(gdCost())) GD.energyPaid = gdCost();
+    gdPayEnergy(GD.startSeed);
     if(GD.kind === 'live' && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'playing', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
     return; }
   if(kind === 'floor'){ if(!d.T){ showToast(TX('ui.coop2-defs-differ'), 'warn'); gdClose(true); return; } GD.floorEnd = null; gdStartFloorMatch(d.T); return; }
-  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(GD.kind !== 'solo' && S.startMsg && !d.ended){ GD.startSeed = S.startMsg.seed >>> 0; if(!GD.energyPaid) gdPayEnergy(GD.startSeed); } /* RAIDPOLISH1 (2026-12-25): a rejoined run is the same run */ if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if((kind === 'act' || kind === 'round') && GD.kind === 'solo') setTimeout(()=>{ if(matchState && matchState.coop && GD.s === S) saveResumeSnapshot(); }, 0); // RAIDPOLISH1: once the act is in the log
   if(kind === 'act' || kind === 'pending' || kind === 'part'){ gdRenderCoopBar(); return; } // + DUNGEON1: a part won (the page drew it in resolveRoundCore)
   if(kind === 'reject'){ const by = d.by != null && d.by !== S.mySeat() ? gdSeatName(d.by) : null;
     showToast(d.why === 'taken' || d.why === 'cell' ? (by ? TX('ui.coop2-taken', {name: by}) : TX('ui.coop2-taken-anon')) : TX('ui.coop2-refused'), 'warn');
@@ -31262,6 +31280,39 @@ function gdOnEvent(kind, d){
     showToast(d.hostId === S.me.peerId ? TX('ui.ar3-you-host') : TX('ui.ar3-host-now', {name: gdNameOfPeer(d.hostId)}), 'ok'); gdRender(); gdRenderCoopBar(); return; }
   if(kind === 'hostLost'){ gdRenderCoopBar(); return; }
 }
+// RAIDPOLISH1 (2026-12-25): a solo run goes on after a reload or Quit. The save is the start message (seed, decks) and the numbered plays, the
+// same log a player who lost the connection catches up from; Continue plays it through on a new table (CoopM session.restore).
+function gdSaveRun(m){
+  const S = GD.s, T = S && S.T; if(!m || !m.coop || GD.kind !== 'solo' || !T || !S.startMsg || S.closed) return;
+  if(m.over || m.resultDecided || T.over){ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'coop') clearResumeSnapshot(); return; }
+  try{ localStorage.setItem(RESUME_KEY, JSON.stringify({savedAt: Date.now(), matchUid: matchUidOf(m), mode: 'coop', players: {}, round: Math.max(1, T.round - (T.partStart || 1) + 1),
+    gd: {typeId: T.typeId, code: GD.code, energyPaid: GD.energyPaid, start: S.startMsg, log: S.log}})); }catch(e){}
+}
+function gdResumeRun(snap){
+  const g = snap.gd; if(!CoopM || GD.s || !g || !g.start || !CoopM.DUNGEONS[g.typeId]){ clearResumeSnapshot(); return false; }
+  gdDefs();
+  if(g.start.defsHash !== GD.defsHash){ // the cards changed since: the plays no longer lead to the same board
+    clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
+  GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
+  GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+}
+// Leaving a run for good (Forfeit, or Quit in a room with others): the parts already won are paid as for a lost run, none won gives the Energy back.
+function gdLeaveRun(){
+  const S = GD.s; if(!S || GD.phase !== 'fight') return gdClose(true);
+  S.leave(); gdRunEnded('left'); const won = GD.endInfo && GD.endInfo.cleared > 0;
+  if(!won) return gdClose();
+  if(matchState && matchState.coop) endMatch({coopKeep: true}); gdShow();
+}
+async function gdLeaveAsk(){
+  const m = matchState; if(await bwConfirm({title: TX('ui.ar3-leave'), body: TX('ui.rp1-leave-run'), okLabel: TX('ui.ar3-leave'), focusCancel: true, centre: true}) && matchState === m && !m.over && !m.resultDecided) gdLeaveRun();
+}
+// One run, one pay and one Energy price, also for a player who left and came back by the code: remembered by the run's seed.
+const GD_LEDGER_KEY = 'bramblewood_gd_ledger_v1';
+function gdLedger(){ try{ const o = JSON.parse(localStorage.getItem(GD_LEDGER_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function gdLedgerSet(seed, v){ const o = gdLedger(); o[seed] = Object.assign({}, o[seed], v, {at: Date.now()}); const k = Object.keys(o).sort((a, b)=> o[b].at - o[a].at); k.slice(30).forEach(x=>{ delete o[x]; }); try{ localStorage.setItem(GD_LEDGER_KEY, JSON.stringify(o)); }catch(e){} }
+function gdPayEnergy(seed){ const was = gdLedger()[seed]; if(was && was.energy != null){ GD.energyPaid = was.energy; return; } GD.energyPaid = spendEnergy(gdCost()) ? gdCost() : 0; gdLedgerSet(seed, {energy: GD.energyPaid}); }
+function gdEnergyBack(quiet){ const n = GD.energyPaid; if(!n) return; GD.energyPaid = 0; gdLedgerSet(GD.startSeed, {energy: null}); try{ const s = settleEnergy(); s.current += n; saveEnergyState(s); refreshEnergyHud(); if(!quiet) showToast(TX('ui.ar3-energy-back', {n}), 'ok'); }catch(e){} }
 function gdNameOfPeer(id){ const r = GD.s && GD.s.room; const i = r ? r.seats.findIndex(x=> x && x.peerId === id) : -1; return i >= 0 ? gdSeatName(i) : 'Player'; }
 
 // ---- the floor's fight: a normal match (mode 'coop') on the table the room built
@@ -31464,6 +31515,7 @@ function gdPayLineHTML(){ return `<span class="mp1-gd-pay">💰 ${escapeHtml(TX(
 function gdPayFloor(d){
   const m = matchState, T = d && d.T; if(!T) return null;
   const key = GD.startSeed + ':run'; if(GD.paid.some(p=> p.key === key)) return GD.paid.find(p=> p.key === key);
+  if((gdLedger()[GD.startSeed] || {}).paid){ const p0 = {key, idx: T.floorIdx, won: false, dealt: 0, gold: 0, dust: 0, rank: null}; GD.paid.push(p0); return p0; } gdLedgerSet(GD.startSeed, {paid: 1}); // RAIDPOLISH1 (2026-12-25)
   const run = CoopM.runPay(T.typeId, T.partLog || []), last = (T.partLog || []).find(r=> r.idx === T.floorIdx) || {};
   const c = gdRoomCounts(), payMult = m && m.adminWin ? 1 : gdPayMult(run.cleared, !!(c && c.size >= 2 && c.humans === c.size)); // MP1-2
   const pay = Object.assign({key, idx: T.floorIdx, won: run.cleared, dealt: last.dealt || 0, run, payMult}, econPayAll('coopDungeon', {gold: Math.round(run.gold * payMult), dust: Math.round(run.dust * payMult)}), {rank: last.rank || null}); // ECON1: halved, ECON_INCOME_MULT.coopDungeon
@@ -31480,14 +31532,15 @@ function gdRunEnded(how){
   const S = GD.s, cleared = S ? S.results.filter(x=> x === 'won').length : 0, total = gdPartCount(S && S.T ? S.T.typeId : GD.typeId);
   GD.phase = 'end'; GD.endInfo = {how, cleared, total};
   if(S && S.T && cleared && !GD.paid.some(p=> p.key === GD.startSeed + ':run')) try{ gdPayFloor({T: S.T}); }catch(e){} // DUNGEON1: a run cut short (the host gone) still pays its parts
-  if(!cleared && GD.energyPaid){ try{ const s = settleEnergy(); s.current += GD.energyPaid; saveEnergyState(s); refreshEnergyHud(); showToast(TX('ui.ar3-energy-back', {n: GD.energyPaid}), 'ok'); }catch(e){} GD.energyPaid = 0; } // nothing cleared: the Energy comes back
+  if(!cleared) gdEnergyBack(); // nothing cleared: the Energy comes back
   if(how === 'hostLeft') showToast(TX('ui.ar3-host-left'), 'warn');
-  if(GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
+  if(how !== 'left' && GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
 }
 /* 2026-11-28 (UIPOLISH1 #15, owner: "when a multiplayer dungeon is completed, the players come out onto the Conquest map that holds that dungeon"): its map (the vault: Map 16) */
 function gdMapId(id){ try{ const d = CoopM && CoopM.DUNGEONS[id || 'hollow']; return mapIdAt(id === 'hollow' || !id ? GD_OPEN_AFTER_MAP : d && d.mapNumber); }catch(e){ return null; } }
-function gdClose(silent){
+function gdClose(silent, keepRun){
   const S = GD.s;
+  if(S && S.T && GD.phase === 'fight' && !keepRun && !S.T.over){ try{ S.leave(); }catch(e){} gdRunEnded('left'); } // RAIDPOLISH1 (2026-12-25): any other way out settles the run too
   if(S && S.isHost && GD.kind === 'local' && GD.code) gdLocalFree(gdRoomKey(GD.code)); // 2026-11-28 (UIPOLISH1 #10): the private code is free again
   // 2026-10-29 (package UI3, S9; owner 23:01: "Pressing back brings you back to the arena page, at the coop section."): leaving a run on its floors or its end screen
   // (Back, Leave) lands on the Arena page with the Co-op pane open; a silent close (an error toast, a refused join) and the lobby keep their old place
@@ -31495,7 +31548,7 @@ function gdClose(silent){
   if(S){ try{ S.leave(); }catch(e){} if(GD.kind === 'live' && GD.roomId && GD.server4p) try{ sbClient.rpc('leave_coop_room', {p_room: GD.roomId}).then(()=>{}, ()=>{}); }catch(e){} if(GD.kind === 'live' && S.isHost && GD.roomId && S.room && S.room.status === 'lobby') try{ sbClient.from('coop_rooms').update({status: 'closed', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){} }
   clearTimeout(GD.joinTimer); GD.s = null; GD.hub = null; GD.phase = 'closed'; GD.roomId = null; gdRewardsClose(); // + COOP3: its rewards window too
   gdHide(); const bar = document.getElementById('coopBar'); if(bar) bar.remove();
-  if(matchState && matchState.coop) endMatch({coopKeep: true});
+  if(matchState && matchState.coop) endMatch({coopKeep: true, keepResume: !!keepRun});
   try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
   if(toArena){ try{ const mid = gdMapId(GD.typeId); if(mid){ conquestSelectedMap = mid; conquestSelectedNodeKey = null; conquestWorldView = false; } playSubTab = 'conquest'; }catch(e){} try{ exitConquestImmersive(); }catch(e){} try{ if(currentTab !== 'play') switchTab('play'); else renderPlay(); }catch(e){} } // 2026-10-29 (UI3, S9)
 }
@@ -31588,7 +31641,8 @@ function gdListenInvites(){
   if(!CoopM || !sbClient || !isSignedIn() || GD.inviteSub) return;
   try{ GD.inviteSub = sbClient.channel('bw-coop-inv-' + cloudUserId).on('broadcast', {event: 'invite'}, ({payload})=>{
       const p = payload || {}; let friend = false; try{ friend = socialBuckets().friends.some(f=> f.other.id === p.from); }catch(e){}
-      if(!friend || !/^[A-Z0-9]{6}$/.test(String(p.code || ''))) return;
+      if(!friend || !gdCodeValid(p.code)) return; // RAIDPOLISH1 (2026-12-25): a private code is 4 to 6 characters; an invite to a shorter one was dropped
+     
       GD.invites = [p].concat((GD.invites || []).filter(i=> i.code !== p.code)).slice(0, 5);
       showToast(TX('ui.ar3-invited', {name: p.name || 'Player'}), 'ok');
       try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
@@ -31810,17 +31864,37 @@ function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 // 2026-12-24 (package NAV6, owner 02:25): the map-name pill sits under the profile icon, the map's description under it (a tap folds it for this visit);
 // the pill opens the map list over itself, scrolled so the pill's map is the first row, in the same place.
 let cqNoteFolded = null;
+// 2026-12-25 (package MAPUI1): number + symbol, and the map's controls sit with the name in the top bar (cqBarPlace), not over the map.
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
-  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '';
-  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote">${escapeHtml(note)}</button>` : ''}</div>`);
-  mainEl.classList.toggle('has-note', !!map);
-  const b = lay.querySelector('#cqMapPill'), row = b.parentElement, bar = document.querySelector('.topbar-wrap');
-  const head = ()=>{ const last = row.querySelector('.cq-note:not(.is-gone)') || b; mainEl.style.setProperty('--cq-head', Math.round(row.offsetTop + last.offsetTop + last.offsetHeight - mainEl.offsetTop + 8) + 'px'); };
-  row.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 4) + 'px';
-  head(); b.onclick = ()=> cqMapMenu(b);
-  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); head(); setTimeout(()=> n.remove(), reducedMotion() ? 0 : 350); };
+  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '', n0 = map ? mapNumberOf(map.id) : null;
+  const head0 = map ? `${n0 == null ? '' : `<b class="cq-n">${n0}</b> `}${escapeHtml(map.icon || '')} ${escapeHtml(map.name)}` : escapeHtml(label);
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: map ? `${n0 == null ? '' : n0 + ' '}${map.name}` : label}))}"><span>${head0}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote" title="${escapeAttr(note)}">${escapeHtml(note)}</button>` : ''}</div>`);
+  mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
+  const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
+  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
+}
+// PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
+function cqBarPlace(mainEl, row){
+  if(!row.isConnected) return;
+  const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
+  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
+  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
+  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  row.classList.toggle('is-tight', wide && right - left < 500);
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+}
+window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
+// 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
+function mapCentred(pos, shown){
+  const on = pos.filter((p, i)=> p && shown(i)); if(!on.length) return pos;
+  const mid = k=> (Math.min(...on.map(p=> p[k])) + Math.max(...on.map(p=> p[k]))) / 2, dx = 50 - mid('x'), dy = 50 - mid('y');
+  return pos.map(p=> p && Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x + dx)), y: Math.min(95, Math.max(5, p.y + dy))}));
 }
 function cqMapMenu(pill){
   const row = pill.parentElement, list = document.getElementById('conquestMapList'); if(!list || row.querySelector('.cq-map-menu')) return;
@@ -31831,11 +31905,17 @@ function cqMapMenu(pill){
   list.querySelectorAll('.conquest-map-item').forEach(chip=>{
     const here = chip.classList.contains('selected'), locked = chip.classList.contains('locked'), it = document.createElement('button'), q = c=> (chip.querySelector(c) || {}).textContent || '';
     it.type = 'button'; it.className = 'cq-row' + (here ? ' is-here' : '') + (locked ? ' is-locked' : ''); it.setAttribute('role', 'menuitem'); if(chip.dataset.mapid) it.dataset.mapid = chip.dataset.mapid;
-    it.textContent = here ? pill.querySelector('span').textContent + ' ▴' : `${locked ? '🔒' : q('.cmi-ico')} ${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}`.trim();
+    const num = q('.cmi-num'), ico = chip.querySelector('.cmi-ico'); // 2026-12-25 (MAPUI1): number + symbol; the emoji are images, so their nodes are copied
+    if(num) it.insertAdjacentHTML('beforeend', `<b class="cq-n">${num}</b>`);
+    if(ico) it.append(...ico.cloneNode(true).childNodes, ' ');
+    it.append(`${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}${here ? ' ▴' : ''}`);
     if(chip.title) it.title = chip.title; if(here){ it.setAttribute('aria-current', 'true'); cur = it; } if(locked) it.setAttribute('aria-disabled', 'true');
     it.onclick = ()=>{ if(locked){ denyShake(it); showToast(chip.title, 'warn'); return; } close(here); if(!here) chip.click(); };
     menu.appendChild(it);
   });
+  const nt = row.querySelector('.cq-note'); // 2026-12-25 (MAPUI1): where the bar has no room for the description (phones), it is in the list, under this map's row
+  if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'}); // over the pill
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation(); /* 2026-12-24 (NAV6): not the map's arrow travel */ const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });
   if(cur){ const tail = document.createElement('i'); tail.style.cssText = `flex:none; height:${Math.max(0, menu.clientHeight - (menu.scrollHeight - cur.offsetTop))}px`; menu.appendChild(tail); menu.scrollTop = cur.offsetTop; cur.focus({preventScroll: true}); }
@@ -32696,14 +32776,16 @@ function renderConquestSubTab(body){
     return;
   }
   const trailOn = mapTrailOn(map); // 2026-12-19 (UIUX1-D2)
-  const positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
-  const genDecor = generatedMapDecor(map, positions);
+  let positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
   // 2026-12-19 (UIUX1-D2, owner pick: board 7, fog of war): only the stop(s) to fight now and the ones they open show; the rest of the trail is under fog (the boss keeps his own mist). Not in the layout editor, Admin Mode, the tutorial phase, or the endless / tower / daily / side maps.
   const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss)); // 2026-12-25 (MAPUI1)
+  if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340)); // 2026-12-25 (MAPUI1)
+  const genDecor = generatedMapDecor(map, positions); // after the stops have moved, so no tree lands on one
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
@@ -32892,13 +32974,12 @@ ${fogHTML}
     // the name stays in the tooltip and for screen readers.
     // 2026-12-16 (package WORLDMAP1): the chips carry their map's number and the middle one the current map's, tinted by tier (Maps 0-20 / 21+)
     const edgeNum = m=> m.sub ? '' : `<em class="we-n tier-${tierNum(mapNumberOf(m.id))}" aria-hidden="true">${mapNumberOf(m.id)}</em>`;
-    const hereN = mapNumberOf(map.id), hereT = tierNum(hereN);
     const edge = (m, side)=>{ if(!m) return ''; const open = isMapUnlocked(m, progress), lbl = (map.sub ? 'Climb back out to ' : side==='left' ? 'Back to ' : 'On to ') + m.name + (open ? '' : ' (locked)');
       const editing = !!(conquestLayoutEdit || conquestLinkEdit);
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right') + (hereN == null ? '' : `<div class="world-edge-here tier-${hereT}" role="status" aria-label="${escapeAttr(TX('ui.mapsk-map', {n: hereN}) + (hereT === 3 ? '' : ' · ' + TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1')))}"><b>${escapeHtml(TX('ui.mapsk-map', {n: hereN}))}</b>${hereT === 3 ? '' : `<span>${escapeHtml(TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}</span>`}</div>`));
+      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       // Swipe to the next map (2026-10-12, user: "Pressing down moves me to the next map"): only a quick, clearly sideways
       // finger swipe on the open map counts. A mouse press, a press that starts on a node or button, a slow drag, or a press
@@ -33247,6 +33328,7 @@ function offlineRaidPanelHTML(){
   </div>`;
 }
 function startOfflineRaidMatch(){
+  if(expeditionGuardStart(startOfflineRaidMatch)) return; // RAIDPOLISH1 (2026-12-25)
   const st = currentOfflineRaid();
   if(!st || st.defeated) return;
   if(!deckSizeOkOrWarn()) return;
@@ -33354,7 +33436,7 @@ async function liveRefreshRaidParts(raidId, cycle){
       const res = await q.order('fought_at', {ascending:true}).order('id', {ascending:true}).range(from, from + RAID_LIVE_PAGE - 1);
       if(res.error){ error = res.error; break; } (res.data || []).forEach(r=> data.push(r)); if(!res.data || res.data.length < RAID_LIVE_PAGE) break;
     }
-    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; return false; }
+    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; } // failed: a claim no longer waits for it
     LiveData.available = true;
     // 2026-10-19 (package RO): "raid:part@N" is instance N's attempt ("raid:part" instance 1)
     const got = (data||[]).map(r=>{ const k = RaidM.parsePartKey(r.boss_id); return {raidId, part: k.part, instance: k.instance, cycle, owner: r.owner_id, name: r.display_name, contribution: r.damage, at: Date.parse(r.fought_at)||0, live:true, sid: r.id}; });
@@ -33363,7 +33445,7 @@ async function liveRefreshRaidParts(raidId, cycle){
     try{ await Promise.all([liveRefreshRaidRestarts(raidId, cycle), liveRaidInstance({id: raidId}, cycle, false)]); }catch(e){} // 2026-10-19: restarts and your instance
     if(myRaidInstance({id: raidId}, cycle) !== inst) liveRaidParts[key].at = 0; // 2026-10-19 (package RB): another instance: read its rows next time
     return true;
-  }catch(e){ return false; }
+  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; }
 }
 // NET1_RAID:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1): the raid bars read every attempt of your instance (up to 20,000 rows) every 3 minutes per open tab; now only the
@@ -33528,8 +33610,13 @@ window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt &
 function currentRaidAttempts(def, cycle, inst){
   inst = inst || myRaidInstance(def, cycle);
   const live = (liveRaidParts[def.id+':'+cycle] || {}).rows || [];
-  return live.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===cycle && !a.pushed)).filter(a=> (a.instance || 1) === inst);
+  return live.concat(raidOwnAttempts(def, cycle).filter(a=> !a.pushed)).filter(a=> (a.instance || 1) === inst);
 }
+// RAIDPOLISH1 (2026-12-25): this device's attempts in a cycle; those fought before you signed in are yours too (they stayed 'local-player''s, so the damage and its claim were lost).
+function raidOwnAttempts(def, cycle){ const me = myGhostOwnerId(); return loadRaidPartAttempts().filter(a=> a.raidId === def.id && a.cycle === cycle).map(a=> a.owner === 'local-player' && me !== a.owner ? Object.assign({}, a, {owner: me}) : a); }
+// Has the server's list for this cycle been read? 'wait' while it can still come (signed in, not answered yet)
+function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed >= RAID_READ_TRIES) ? 'wait' : 'no'; }
+const RAID_READ_TRIES = 3; // 2026-12-25 (RAIDPOLISH1): one dropped request is not an answer: last week's claim waits for three, a minute or more apart (it could be taken as "held" for good)
 // The raid now (2026-10-19, package RO): the current life of the raid in your instance (RaidM.raidNow: gen, genStart, killAt and
 // respawnAt, 24 h after a kill), with this cycle's restarts. opts: {cycle, extra: more attempts (the admin's damage plan)}.
 const _raidNowCache = {};
@@ -33582,7 +33669,10 @@ function raidClaimsFor(def){
   const out = [];
   [cyc, cyc-1].forEach(c=>{
     const inst = myRaidInstance(def, c), cur = currentRaidAttempts(def, c, inst);
-    const atts = cur.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===c && a.pushed && (a.instance || 1) === inst && !cur.some(x=> x.at===a.at)));
+    // RAIDPOLISH1 (2026-12-25): the server's rows hold your sent attempts already, at the server's own time, so matching on `at` counted each one twice
+    // (the tier, the total rank, the 3 fights); and last week's rows were never read, so a raid that fell paid as one that held. Now: wait for the read.
+    const read = raidRowsRead(def, c); if(c < cyc && read === 'wait') return;
+    const atts = read === 'yes' ? cur : cur.concat(raidOwnAttempts(def, c).filter(a=> a.pushed && (a.instance || 1) === inst));
     RaidM.raidGenerations(def, atts, now, {cycle: c, restarts: raidRestartsFor(def, c, inst)}).forEach(g=>{
       const key = raidClaimKey(def, c, g.gen, inst); if(claimed[key]) return;
       const st = RaidM.generationState(def, atts, g, c, now);
@@ -33641,6 +33731,7 @@ function raidFightCardDrop(def, o){
 }
 function claimRaidReward(def, claim){
   if(!claim || !claim.reward) return null;
+  try{ if((JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY) || '{}') || {})[claim.key]) return null; }catch(e){} // RAIDPOLISH1 (2026-12-25): taken already (another tab, a second tap)
   const rw = claim.reward, kill = rw.kind === 'kill';
   const all0 = Object.assign({}, rw.base);
   Object.entries(rw.extra||{}).forEach(([k,v])=>{ if(typeof v==='number') all0[k] = (all0[k]||0) + v; });
@@ -33652,6 +33743,7 @@ function claimRaidReward(def, claim){
   // 2026-10-19 (package RC): those are pack / faction cards now (grantRaidRewardCards), plus the raid's trophy shards.
   const rwc = rw.cards != null ? rw : Object.assign({}, rw, {cards: kill ? 1 + (/top1$|top10$/.test(rw.tier || '') ? 1 : 0) : 0});
   const cardsGot = grantRaidRewardCards(def, rwc);
+  { const t = rw.extra && rw.extra.title, it = t && COS.items().find(x=> x.category === 'title' && x.name === t); if(it) COS.grant(it.id, 'raid', def.id); } // RAIDPOLISH1 (2026-12-25): the claim showed the title but nothing gave it (the Wardrobe has it now)
   const shardsGot = grantRaidShards(def.id, rw.shards || 0);
   if(!screen && cardsGot.length){ const defs = getCardDefs(); setTimeout(()=>{ try{ showToast(TX('toast.rc-reward-cards', {v1: cardsGot.map(c=> (defs[c.id] || {}).name || c.id).join(', ')}), 'ok'); }catch(e){} }, 1200); }
   let claimed = {}; try{ claimed = JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY)||'{}') || {}; }catch(e){}
@@ -33790,9 +33882,12 @@ function raidHubCardHTML(def){
     </span>
     <span class="rh-go" aria-hidden="true">›</span></button>`;
 }
+// RAIDPOLISH1 (2026-12-25): last week's attempts, once, when you fought in it and its reward is still open
+function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) === 'yes' || !raidOwnAttempts(def, c).length) return Promise.resolve(false); // after a failed read too: liveRefreshRaidParts keeps its 60 s between tries
+  return liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && raidRowsRead(def, c) === 'wait') setTimeout(()=>{ if(playSubTab === 'raid' && !matchState && document.querySelector('.raid-hub, .raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }, 61000); return ch; }); }
 function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
-  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
+  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
   const claims = live.map(def=> ({def, list: raidClaimsFor(def)})).filter(x=> x.list.length);
   return `<div class="panel raid-hub">
     <div class="rh-head"><h2>🐙 ${escapeHtml(TX('ui.raid-hub-title'))}</h2>${raidTicketChipHTML(tickets, next)}</div>
@@ -33814,7 +33909,7 @@ function raidPanelHTML(){
   if(!RaidM) return '';
   const def = activeRaidDef(); if(!def) return '';
   const st = currentRaidStateFor(def);
-  liveRefreshRaidParts(def.id, st.cycle).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
+  Promise.all([liveRefreshRaidParts(def.id, st.cycle), raidLastCycle(def, st.cycle)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
   try{ ensureGuildSkillsForRaid().then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); }catch(e){} // 2026-10-19 (guild skills)
   const daysLeft = Math.max(1, Math.ceil(((st.cycle+1)*RaidM.CYCLE_MS - Date.now()) / (24*3600*1000)));
   const me = myGhostOwnerId(), mine = st.contributors[me] || 0, tier = RaidM.contributionTier(st, me);
@@ -34440,6 +34535,7 @@ function guildScaledBramble(hp, stagePct){
   return (typeof BramblewoodGuild !== 'undefined') ? BramblewoodGuild.scaleBramble(hp, stagePct, g) : RaidM.scaleCastle(hp, stagePct);
 }
 function startRaidPartMatch(def, partId){
+  if(expeditionGuardStart(()=> startRaidPartMatch(def, partId))) return; // RAIDPOLISH1 (2026-12-25): the raid keeps a save now, so it asks too
   const st = currentRaidStateFor(def);
   const f = RaidM.fightFor(def, st, partId, raidStageOpts()); // 2026-10-18 (R3-WP2): with the stage's rules (raidStageOpts resolves its field)
   if(!f || f.locked || f.defeated) return;
@@ -34518,7 +34614,7 @@ function startRaidFullBattle(def, partId, f, st){
   // 2026-10-19 (package BR, owner 08:18): both sides' raid BR (raidBossBR / raidSideBR); each ally's chip shows its own real BR
   let bossBR = null, sideBR = null; try{ bossBR = raidBossBR(def, f, b); sideBR = raidSideBR(mainDeckLevel(myDeckCounts, matchLeaderId()), allies); allies.forEach((a, i)=>{ a.level = sideBR.allies[i]; });
     m0.raidBossBR = bossBR; m0.raidSideBR = sideBR; Object.assign(me, {level: sideBR.total, brLabel: TX('ui.raid-br-side'), brTip: TX('ui.raid-br-side-tip')});
-    me.raidSide = sideBR; }catch(e){} // 2026-10-19 (package NV): the VS screen shows your part, then the side's total with each ally's
+    me.raidSide = sideBR; }catch(e){} saveResumeSnapshot(); /* RAIDPOLISH1 (2026-12-25): a reload under the VS screen keeps the paid fight */ // 2026-10-19 (package NV): the VS screen shows your part, then the side's total with each ally's
   const vsBramble = raidBrambleOf(def, f.part && f.part.id); // 2026-10-19 (package U3): the boss card names its bramble and lists its smacks
   showVsScreen(me, Object.assign({name: `${f.part.icon||''} ${f.part.name}`, deck: `${def.name}${f.stage ? ' · ' + String(f.stage).toUpperCase() : ''} · three rows a side · bramble ${cfg.castleHp} · ${f.rounds || cfg.rounds} turns`, avatar: {character:'otter', color:'night', title:'newcomer'}, art: raidBossArt(def),
     bramble: vsBramble ? {name: vsBramble.name, icon: vsBramble.icon, lines: raidBrambleAbilityLines(cfg.attacks), shield: b.raidShield && b.raidShield.shield > 0 ? TX('ui.mx-raid-shield', {n: b.raidShield.shield}) : '', shieldTip: TX('ui.mx-raid-shield-tip')} : null}, // + its Shield (2026-10-19, package MX)
@@ -35168,7 +35264,7 @@ function raidDamageCalcHTML(m){
 // Your best raid rank in one life of a raid (this device's attempts carry it): {rank, won} or null.
 function raidBestRankOf(def, cycle, g){
   let best = null, won = false; const me = myGhostOwnerId();
-  loadRaidPartAttempts().forEach(a=>{ if(!a || a.raidId !== def.id || a.cycle !== cycle || (a.owner && a.owner !== me)) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
+  raidOwnAttempts(def, cycle).forEach(a=>{ if(a.owner && a.owner !== me) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
     if(a.overwhelmed) won = true; if(a.rank && (!best || RANK_ORDER.indexOf(a.rank) > RANK_ORDER.indexOf(best))) best = a.rank; });
   return best ? {rank: best, won} : null;
 }
@@ -35182,6 +35278,7 @@ function raidReplayPart(m){
 }
 function settleRaidPartAfterMatch(m){
   const def = m.raidDef;
+  m.raidCycle = Math.max(m.raidCycle | 0, RaidM.cycleOf(Date.now())); // 2026-12-25 (RAIDPOLISH1): a fight that ends after the week turned (left open, or continued) counts for the raid of the new week; sent to the old one, its time was past that week's end and it counted nowhere
   const dealt = Math.max(0, (m.raidCastleStart||0) - Math.max(0, m.players[2].hq.hp));
   const overwhelmed = m.players[2].hq.hp <= 0 && m.endReason!=='forfeit';
   m.raidRank = m.raidFull ? raidFightRank(m) : null; // 2026-10-19 (RV2): the full raid's fights are ranked; the rank multiplies their damage
@@ -37640,8 +37737,8 @@ function expeditionAct(a, b){
 let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
 function expeditionGuardStart(go){
   let sn = null; try{ sn = matchState || expGuardSkip ? null : loadResumeSnapshot(); }catch(e){}
-  if(!sn || sn.mode !== 'rogue') return false;
-  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
+  if(!sn || !['rogue', 'raidOffline', 'coop'].includes(sn.mode)) return false; const ex = sn.mode === 'rogue'; // + RAIDPOLISH1 (2026-12-25): a paused raid fight (its ticket) or dungeon run
+  bwConfirm({title: TX(ex ? 'ui.ex-replace-title' : 'ui.rp1-replace-title'), body: TX(ex ? 'ui.ex-replace-body' : 'ui.rp1-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
@@ -42851,7 +42948,6 @@ function logRaidAttempt(boss, won, rounds, damageDealt){
 // sort the cards in the deck or the selection by cost, attack, health, wait"). Every card you own shows as a stack whose
 // depth is how many copies you have; a deck may use up to that many (and its rarity limit), whatever your other decks use.
 // Base cards are unlimited. The deck itself shows as small card stacks with ×N.
-let deckStackTreatments = (()=>{ try{ return localStorage.getItem('bramblewood_deck_stackfx') !== 'apart'; }catch(e){ return true; } })();
 // 2026-10-23 (package PG, owner items 6, 8, 10: "only 1 copy each! You only gain the remaining copies as you move forward in the game"):
 // Base and starter cards are no longer free and unlimited. Before, every basic / starter / tutorial-reward card (cardSourceOf kind 'base')
 // was "owned" by everyone and had Infinity copies, so a new account's deck builder listed ~40 cards it was never given and let any of them
@@ -43119,7 +43215,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('pointerdown', e=>{ if(neFanState && !(e.target.closest && (e.target.closest('.ne-fan') || e.target.closest('[data-ne-fan]')))) neFanClose(); }, true);
 }
 let neShowLimits = false;
-function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}"><kbd>⇧</kbd> ${escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
+function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}">${REL2_TOUCH ? escapeHtml(TX('ui.editor-show-limits')) : '<kbd>⇧</kbd> ' + escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
 // NE_DECK:END
 // UI35_DECKVIEW:START
 // 2026-11-08 (package UI35, owner 09:27 #3: "Maybe the deck editor has 2 views. Full art view and this compressed view. Each card will look like this (a circle and a label on the right
@@ -43196,7 +43292,9 @@ function renderMyDeckPanels(){
     // selector only shows cards the user literally owns"): locked cards are left out (they live in the Codex).
     (unlockedIds.map(id=>{
       return compact ? ui35PoolTileHTML(id, defs) : neDeckPoolStackHTML(id, defs); // 2026-10-24 (package NE); 2026-11-08 (package UI35): the Compact view's chip: one stack per card, the copy fan, the leader counted, greyed when full (NE_DECK)
-    }).join('') || '<p class="empty-hint">No cards match. Win fights and open packs to collect more.</p>') + (lockedIds.length && false ? '' : '');
+    }).join('') || `<p class="empty-hint">${q ? escapeHtml(TX('ui.editor-no-match', {q})) : 'No cards match. Win fights and open packs to collect more.'}${q || kind || lvlMode || cfActiveCount(deckCfState) ? ` <button type="button" class="btn small" id="deckClearBtn">${escapeHtml(TX(q ? 'ui.editor-clear-search' : 'ui.tx-clear-filters'))}</button>` : ''}</p>`);
+  { const fb = document.getElementById('dkFiltersBtn'); if(fb) fb.classList.toggle('primary', !!(kind || lvlMode)); } // 2026-12-25 (UISWARM1): the two filters the count leaves out
+  { const cb = document.getElementById('deckClearBtn'); if(cb) cb.onclick = ()=>{ [searchEl, kindEl, lvlEl].forEach(el=>{ el.value = ''; el.dispatchEvent(new Event('input')); }); const c = document.getElementById('dkClear'); if(c && !c.disabled) c.click(); else renderMyDeckPanels(); }; }
   { const after = ()=>{ saveMyDeck(); renderMyDeckPanels(); };
     // 2026-10-21 (package ED, owner #10): a plain +1 / −1 rewrites the counts in place (tentQuickCount); 0 <-> 1 and split copies redraw
     const fast = id=>{ const prev = myDeckCounts[id] | 0; return ()=>{ { const p = deckCopyPicks(id), n = myDeckCounts[id] | 0; if(p.length > n) setDeckCopyPicks(id, p.slice(0, n)); } /* NE: picks never outnumber the copies */ saveMyDeck(); if(!tentQuickCount(id, prev)) renderMyDeckPanels(); }; };
@@ -43593,12 +43691,13 @@ function startMatchInner(mode, opts, standardDeck){
 // ▶ Rejoin until you go back in, or start something else. Forfeit and finishing still clear it.
 function leaveMatchResumable(){
   const m = matchState;
+  if(m && m.coop && !m.over && !m.resultDecided && GD.kind !== 'solo') return gdLeaveAsk(); // RAIDPOLISH1 (2026-12-25): the others play on, so it can't wait for you
   // 2026-10-21 (package ED, owner #9): once the result is decided there is nothing to come back to: Quit waits for the rewards, then leaves
   if(m && m.resultDecided){ if(matchResultPending(m)){ showToast(TX('toast.ed-result-saving')); return; } endMatch(); return; }
   // Mid-round, the board is half-resolved (combat applied, round/draws not yet), so keep the
   // snapshot saved before the round began instead of saving now (2026-10-08 review).
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
-  endMatch({keepResume:true});
+  if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
@@ -43617,7 +43716,7 @@ function endMatch(opts){
   // never acknowledged comes back first thing next match, instead of skipping a match.
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip();
-  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && sn.mode === 'rogue' && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
+  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop' /* RAIDPOLISH1 */].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
   try{ pl1NoteXpForMap(matchState); }catch(e){} // 2026-10-24 (package PL1, P24-3): the fight's XP fills on the map
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
@@ -53601,15 +53700,17 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */]);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */, 'coop' /* RAIDPOLISH1 (2026-12-25): gdLeaveRun */]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return; // + decided (2026-10-21, package ED)
+  if(m.coop && GD.kind !== 'solo') return gdLeaveAsk();
   // 2026-10-08 playtest: an in-game dialog (not the browser's), and Forfeit is the cancel-focused choice
   // 2026-10-15 (user: "I want to change 'Quit instead keeps the fight so you can continue later.' to 'This counts as a loss. If you
   // Quit instead, you can continue from where you left off'"): the wording lives in bramblewood-texts.js (dialog.forfeit-body),
   // changed through docs/game-texts.xlsx like any other text.
   if(!(await bwConfirm({title:TX('dialog.forfeit-title'), body:TX('dialog.forfeit-body'), okLabel:TX('dialog.forfeit-ok'), focusCancel:true, centre:true}))) return;
   if(matchState !== m || m.over) return;
+  if(m.coop) return m.resultDecided ? undefined : gdLeaveRun();
   m.forcedWinner = 2; m.endReason = 'forfeit';
   await resolveRound();
 }
@@ -54550,6 +54651,7 @@ function cos2HintText(s, it){
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
     case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
     case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    case 'raid': return TX('ui.rp1-hint-raid'); // 2026-12-25 (RAIDPOLISH1)
     case 'laurels': return TX('ui.econ4-hint', {n: s.price}); // 2026-12-16 (package ECON4, LAUREL1)
     case 'expedition': { const what = String(s.detail || '').replace(/^[^:,]*[:,] /, ''); // 2026-12-25 (EXPASYNC5L-2)
       return s.from === 'level' ? TX('ui.ex5-lv', {n: s.level}) : TX(s.from === 'achievement' ? 'ui.ex5-hint-ach' : 'ui.ex5-hint-tree', {name: _t(what)}); }
@@ -66695,12 +66797,12 @@ function renderDeckSectionInner(){
     root.innerHTML = `<div class="play-subtabs-row deck-switch-row">
         <div class="deck-switcher" role="tablist" aria-label="Your decks">
           ${myDecks.map(d=> `<button type="button" class="deck-chip ${d.id===deckEditingId?'on':''}" data-switchdeck="${d.id}" role="tab" aria-selected="${d.id===deckEditingId}"${d.id===deckEditingId?' title="Click to rename"':''}>${d.id===mainDeckId?'<span class="dc-star" title="Main deck: the one you play with">★</span>':''}${escapeHtml(d.name)}${deckIsLegal(d)?'':'<span class="dc-warn" title="Not ready to play: needs exactly '+DECK_SIZE+' cards">!</span>'}</button>`).join('')}
-          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck">➕ New</button>
+          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck" aria-label="New deck">➕</button>
         </div>
         <div class="play-subtabs-actions">
           ${deckEditingId===mainDeckId ? `<span class="deck-main-tag ne-main-tag" title="${escapeAttr(TX('ui.ui4-main-deck-sub'))}"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></span>` /* 2026-10-24 (package NE, owner 17:34 #19: the subtitle "you play with this one") */ : '<button type="button" class="btn small" id="deckMakeMainBtn" title="Play with this deck">★ Make main deck</button>'}
-          <button type="button" class="btn small ghost" id="deckManageBtn" title="Rename, copy codes, import or delete decks">🗂 Manage decks</button>
-          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
+          <button type="button" class="btn small ghost" id="deckListBtn" title="${escapeAttr(TX('ui.deck2-my-decks'))}" aria-label="${escapeAttr(TX('ui.deck2-my-decks'))}">☰</button>
+          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
         </div>
       </div>
       <div id="deckBuilderBody"></div>`;
@@ -66709,9 +66811,9 @@ function renderDeckSectionInner(){
     document.getElementById('deckNewChip').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; /* 2026-10-23 (package UI4): deck slots */ deckLeaveGuard(()=>{ endDeckDraft(); const d = createNewDeck(); deckEditingId = d.id; renderDeckSection(); }); });
     const mm = document.getElementById('deckMakeMainBtn');
     if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
-    document.getElementById('deckManageBtn').addEventListener('click', ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; renderDeckSection(); }));
     armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); }); // 2026-11-13 (package UI51): tap twice; the only deck stays
     pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); }); // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the builder's back too (the '‹ Back' button is gone)
+    document.getElementById('deckListBtn').addEventListener('click', pageBackOverride); // 2026-12-25 (UISWARM1): layout A hides ↩ on Camp
 
     renderPlayerSubTab(document.getElementById('deckBuilderBody'));
     { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn'); // on the count row (2026-10-15)

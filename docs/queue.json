@@ -1171,9 +1171,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/mapui1.md",
    "log": "docs/design/mapui1-log-2026-12-17.md",
-   "status": "done",
-   "started": "2026-12-17T22:13:36",
-   "updated": "2026-12-17T23:39:08",
+   "status": "running",
+   "started": "2026-12-25T14:53:17",
+   "updated": "2026-12-25T14:53:18",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -3174,8 +3174,8 @@
    "brief": "",
    "log": "",
    "status": "running",
-   "started": "2026-12-25T14:33:52",
-   "updated": "2026-12-25T14:33:52",
+   "started": "2026-12-25T14:56:55",
+   "updated": "2026-12-25T14:56:55",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -3190,6 +3190,34 @@
    "status": "running",
    "started": "2026-12-25T14:34:01",
    "updated": "2026-12-25T14:34:01",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-EDITOR",
+   "kind": "package",
+   "branch": "ui-editor",
+   "worktree": "/home/claude/wt-ui-editor",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T14:53:24",
+   "updated": "2026-12-25T14:53:24",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "RAIDPOLISH1",
+   "kind": "package",
+   "branch": "raidpolish1",
+   "worktree": "/home/claude/wt-raidpolish1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:16:10",
+   "updated": "2026-12-25T16:16:10",
    "last_log_line": "",
    "review": "SHIP"
   }
