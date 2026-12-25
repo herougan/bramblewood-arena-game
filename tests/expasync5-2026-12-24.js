@@ -53,7 +53,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
       return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; the title logo and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
@@ -196,7 +196,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     await look('end-won');
     ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() > 0, w + ' px: a won run\'s end offers the week\'s card pick');
     await click('#playSubBody [data-ex="front"]'); ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() === 0, w + ' px: the home shows no card pick (only Start a run)');
-    await click('#playSubBody [data-ex="menu"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> currentTab) === 'home', w + ' px: 🏠 leads to the Main Menu');
+    await click('#playSubBody [data-ex="menu"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> currentTab) === 'home', w + ' px: the title logo leads to the Main Menu');
     ok(await pg.evaluate(()=> JSON.stringify(myCurrencies)) === wallet, w + ' px: no main-game currency moved');
     ok(await pg.evaluate(k=> PROGRESS_KEYS.includes(k) && typeof PROGRESS_MERGE_KEYS[k] === 'function', PKEY), w + ' px: the progress save rides the progress blob');
     // ---- 2026-12-25 (EXPASYNC5L-2): the Trail Tree and Unlocks pages, a badge earned, a Level item granted and worn, the Level chip on the shared profile card

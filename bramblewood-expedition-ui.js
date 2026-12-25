@@ -54,9 +54,11 @@ function expHeroHTML(k, title, sub){ const d = referenceBaseDefs()[EXP_HOST[k]];
 function expMeBtnHTML(){ const n = BramblewoodExProgress.levelOf(expProgressLoad(expeditionLoad().meta).xp).level;
   return `<button type="button" class="ex-me" data-ex="profile" aria-label="${escapeAttr(TX('ui.exs-profile') + ': ' + TX('ui.ex5-lv', {n}))}">${avatarHTML(loadAvatar(), 38)}<span>${escapeHtml(TX('ui.ex-lv', {n}))}</span></button>`; }
 const expIconBtn = (a, icon, label)=> `<button type="button" class="ex-x" data-ex="${a}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icon}</button>`;
-function expHeadHTML(scr, title){ const home = expIconBtn('menu', '🏠', TX('ui.nav4-main-menu'));
-  const left = scr === 'front' ? home + expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : expIconBtn(scr === 'card' ? 'profile' : 'front', '‹', TX('ui.ex-back'));
-  return `<div class="ex-head${scr === 'front' ? ' ex4-top' : ''}">${left}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${scr === 'profile' ? home : scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
+// The way back to the main game is the title logo, as in the main game (owner 12-25 10:38: no main-menu item or button of its own).
+function expHeadHTML(scr, title){ const front = scr === 'front', say = 'Bramblewood Arena: ' + TX('ui.nav4-main-menu');
+  const logo = `<button type="button" class="ex-logo" data-ex="menu" aria-label="${escapeAttr(say)}" title="${escapeAttr(say)}"><span aria-hidden="true">🌰</span>${front ? '<b aria-hidden="true">Bramblewood</b>' : ''}</button>`;
+  const back = front ? '' : expIconBtn(scr === 'card' ? 'profile' : 'front', '‹', TX('ui.ex-back'));
+  return `<div class="ex-head${front ? ' ex4-top' : ''}">${logo}${back}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${front ? expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : ''}${scr === 'profile' || scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
 // the next match's bramble (CRIT3-1: nine options trade its Health): the round's, plus the run's own gains, costs and a Rest
 function expBramble(run){ const R = BramblewoodRogue, p = run.pending, r = p && p.k === 'fight' ? p.r : run.round + 1;
   const cut = p && p.k === 'fight' && p.kind === 'fight' && p.foe ? R.fightMods(expV4Side(p.foe, r)).foeHp || 0 : 0; // a known foe's "bramble weaker" (the match's own sum)

@@ -31,9 +31,10 @@ function expHeroHTML(k, title, sub){ const d = referenceBaseDefs()[EXP_HOST[k]];
   return `<div class="ex-hero">${d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true"></i>` : ''}<h2>${escapeHtml(title)}</h2>${sub ? `<p>${escapeHtml(sub)}</p>` : ''}</div>`; }
 function expMeBtnHTML(){ const n = BramblewoodExProgress.levelOf(expProgressLoad(expeditionLoad().meta).xp).level;
   return `<button type="button" class="ex-me" data-ex="profile" aria-label="${escapeAttr(TX('ui.exs-profile') + ': ' + TX('ui.ex5-lv', {n}))}">${avatarHTML(loadAvatar(), 38)}<span>${escapeHtml(TX('ui.ex-lv', {n}))}</span></button>`; }
-function expHeadHTML(scr, title){ const home = expIconBtn('menu', '🏠', TX('ui.nav4-main-menu'));
-  const left = scr === 'front' ? home + expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : expIconBtn(scr === 'card' ? 'profile' : 'front', '‹', TX('ui.ex-back'));
-  return `<div class="ex-head${scr === 'front' ? ' ex4-top' : ''}">${left}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${scr === 'profile' ? home : scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
+function expHeadHTML(scr, title){ const front = scr === 'front', say = 'Bramblewood Arena: ' + TX('ui.nav4-main-menu');
+  const logo = `<button type="button" class="ex-logo" data-ex="menu" aria-label="${escapeAttr(say)}" title="${escapeAttr(say)}"><span aria-hidden="true">🌰</span>${front ? '<b aria-hidden="true">Bramblewood</b>' : ''}</button>`;
+  const back = front ? '' : expIconBtn(scr === 'card' ? 'profile' : 'front', '‹', TX('ui.ex-back'));
+  return `<div class="ex-head${front ? ' ex4-top' : ''}">${logo}${back}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${front ? expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : ''}${scr === 'profile' || scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
 function expBramble(run){ const R = BramblewoodRogue, p = run.pending, r = p && p.k === 'fight' ? p.r : run.round + 1;
   const cut = p && p.k === 'fight' && p.kind === 'fight' && p.foe ? R.fightMods(expV4Side(p.foe, r)).foeHp || 0 : 0;
   return Math.max(1, Math.round((Math.min(R.EX.RD.HP[1], R.EX.RD.HP[0] + r) + (R.fightMods(Object.assign({}, run, {round: r})).hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, cut) / 100))); }
