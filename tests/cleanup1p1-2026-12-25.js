@@ -27,12 +27,21 @@ const ID = dated.find(c=> !c.token && !c.test).id, NOTE = notes[ID].trim();
     ok(await pg.waitForSelector('#cardDetailOverlay .creator-note', {timeout: 10000}).then(()=> true, ()=> false), '2. Admin: the card detail shows the note');
     await ctx.close(); ({ctx, pg, reqs} = await open(false)); // a fresh page: the editor is the first to ask
     const v = await pg.evaluate(`(async()=>{ adminModeEnabled = true; await openCardEditor('${ID}'); for(let i = 0; i < 100 && !document.getElementById('fCreatorNote'); i++) await new Promise(r=> setTimeout(r, 100));
-      return {box: document.getElementById('fCreatorNote').value.trim(), ready: bwDataReady('card-notes'), saved: readEditorFormIntoCard().creatorNote, hash: currentCardDataHash()}; })()`);
+      return {box: document.getElementById('fCreatorNote').value.trim(), ready: bwDataReady('card-notes'), saved: readEditorFormIntoCard().creatorNote, cleared: (document.getElementById('fCreatorNote').value = '', readEditorFormIntoCard().creatorNote), hash: currentCardDataHash()}; })()`);
     ok(v.ready && v.box === NOTE && v.saved === NOTE, '2. the editor opens with the note, and reads it back whole');
+    ok(v.cleared === '', '2. clearing the box on purpose clears the note');
     ok(v.hash === hash && reqs.length === 1, '2. the card-data hash does not move; one fetch');
     await ctx.close(); ({ctx, pg} = await open(true));
     const g = await pg.evaluate(`(async()=>{ adminModeEnabled = true; await openCardEditor('${ID}'); for(let i = 0; i < 100 && !document.getElementById('fCreatorNote'); i++) await new Promise(r=> setTimeout(r, 100));
       const c = readEditorFormIntoCard(), blank = c.creatorNote; document.getElementById('fCreatorNote').value = 'typed'; return {ready: bwDataReady('card-notes'), blank: blank === undefined ? null : blank, typed: readEditorFormIntoCard().creatorNote}; })()`);
+    // case b: the form was drawn blank, then the notes arrive while it is open: a read leaves the note alone, the saved row gets it back
+    const late = await pg.evaluate(`(async()=>{ closeCardEditor(); await openCardEditor('${ID}'); const box = document.getElementById('fCreatorNote'), blank = box.value; __BW_DATA = Object.assign(window.__BW_DATA || {}, {'card-notes': ${JSON.stringify({[ID]: NOTE})}}); await bwData('card-notes');
+      editingCard.creatorNote = getCardDefs()['${ID}'].creatorNote; const kept = readEditorFormIntoCard().creatorNote; delete editingCard.creatorNote; const c = readEditorFormIntoCard(); liveCards[c.id] = JSON.parse(JSON.stringify(c)); invalidateCardDefs(); return {blank, kept, row: getCardDefs()['${ID}'].creatorNote}; })()`);
+    ok(late.blank === '' && late.kept === NOTE && late.row === NOTE, '3. notes arriving under an open blank editor are not wiped ' + JSON.stringify(late).slice(0, 200));
+    // case a: a note-less row (saved before the load) comes back from the poll; the next editor save keeps the note; a cleared row stays cleared
+    const poll = await pg.evaluate(`(async()=>{ closeCardEditor(); const r = JSON.parse(JSON.stringify(CARD_DEFS_BASELINE['${ID}'])); delete r.creatorNote; liveCards['${ID}'] = r; onCardsChanged(); await openCardEditor('${ID}');
+      const box = document.getElementById('fCreatorNote').value.trim(), saved = readEditorFormIntoCard().creatorNote; liveCards['${ID}'] = Object.assign({}, r, {creatorNote: ''}); onCardsChanged(); return {box, saved, cleared: getCardDefs()['${ID}'].creatorNote}; })()`);
+    ok(poll.box === NOTE && poll.saved === NOTE && poll.cleared === '', '3. a polled row without a note gets it back, a cleared one stays cleared ' + JSON.stringify(poll).slice(0, 200));
     ok(!g.ready && g.blank === null && g.typed === 'typed', '3. notes file missing: no empty note is written, a typed one is ' + JSON.stringify(g));
     await ctx.close();
   }catch(e){ ok(false, 'browser run failed: ' + e.message); } finally { await b.close(); S.srv.close(); }
