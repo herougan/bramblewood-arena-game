@@ -2162,8 +2162,8 @@
     #appWrap.in-match{--mc-top:250px; --mc-max:240px;} /* 2026-10-30 (CS-D): the formula above; was its own copy */
     #appWrap.in-match .card-tile{font-size:calc(var(--match-card-w) / 95 * 1em);}
   }
-  @media (min-width: 1700px) and (min-height: 950px){ #view-home > *, #view-inventory > *, #view-profile > *, #view-nest > *, #view-shop > *{zoom:1.2;} }
-  @media (min-width: 2300px) and (min-height: 1250px){ #view-home > *, #view-inventory > *, #view-profile > *, #view-nest > *, #view-shop > *{zoom:1.45;} }
+  @media (min-width: 1700px) and (min-height: 950px){ #view-home > *, #view-profile > *, #view-nest > *, #view-shop > *{zoom:1.2;} }
+  @media (min-width: 2300px) and (min-height: 1250px){ #view-home > *, #view-profile > *, #view-nest > *, #view-shop > *{zoom:1.45;} }
   /* Direct-to-battlefield drop target (2026-09-17, per explicit request: "Dragging the card
      Left right of the actual field or in the centre position should ALSO play the card") —
      the active player's own row glows the same accent color as the dedicated Left/Right
@@ -7741,22 +7741,6 @@
   .cb-stage{display:flex; align-items:center; justify-content:center; min-height:380px; border-radius:14px; background:radial-gradient(circle at 50% 40%, #3a3346, #17131d); padding:20px;}
   .cb-card .card-tile{width:120px;}
   .cb-card .holo-layer{opacity:var(--wb-foil, .38) !important;}
-  /* Inventory slots (2026-10-12) */
-  .inv-slots{display:flex; flex-wrap:wrap; gap:10px;}
-  .inv-slot{position:relative; width:64px; height:64px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(60,40,20,.12); border:2px solid rgba(120,90,50,.45); box-shadow:inset 0 2px 4px rgba(0,0,0,.18);}
-  .inv-slot:focus-visible{outline:2px solid var(--accent, #c8902a); outline-offset:2px;}
-  .inv-slot-ico{font-size:30px; line-height:1;} .inv-slot.is-empty .inv-slot-ico{opacity:.3; filter:grayscale(1);}
-  /* 2026-10-14: an item you held before and ran out of stays, greyed; a newly held one wears New! once */
-  .inv-slot.is-empty{opacity:.6;}
-  .inv-new{position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(-6deg); font:800 10px/1 'Baloo 2',system-ui,sans-serif; letter-spacing:.3px; padding:3px 6px; border-radius:999px; background:linear-gradient(135deg,#ff5a5a,#ff9d3a); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,.3); animation:invNewPop .5s cubic-bezier(.2,1.6,.4,1) both, invNewBob 1.6s .5s ease-in-out infinite; pointer-events:none; white-space:nowrap;}
-  .inv-new.is-inline{position:static; display:inline-block; transform:none; margin-left:6px; animation:invNewPop .5s cubic-bezier(.2,1.6,.4,1) both;}
-  .inv-slot.is-new{border-color:#ff9d3a; box-shadow:0 0 0 2px rgba(255,157,58,.35), inset 0 2px 4px rgba(0,0,0,.18);}
-  @keyframes invNewPop{from{opacity:0; transform:translateX(-50%) scale(.4);} to{opacity:1;}}
-  @keyframes invNewBob{50%{translate:0 -2px;}} /* 2026-12-16 (package LAG3): translate, not margin-top */
-  @media (prefers-reduced-motion: reduce){ .inv-new{animation:none;} }
-  .inv-kit-note{margin:14px 0 0 !important;}
-  .inv-none{margin:0;}
-  .inv-slot-n{position:absolute; right:3px; bottom:1px; font:800 13px/1 'Baloo 2',system-ui,sans-serif; color:#fff8e6; text-shadow:0 1px 0 #000, 0 0 3px #000;}
   .forge-castles{display:flex; flex-direction:column; gap:10px;}
   /* The Forge's Raid tab (2026-10-19, package RC): each raid's cards with their recipes; an unseen one is a face-down "?" */
   .forge-raid{display:flex; flex-direction:column; gap:14px;}
@@ -7770,7 +7754,7 @@
   .fr-body{display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0;} .fr-body .btn{white-space:normal; text-align:left;}
   .fr-rar{opacity:.8;} .fr-unseen-note{opacity:.85; font-style:italic;} .fr-cost-peek .bc-sep{display:none;} .fr-cost-peek .bc{display:inline-block; margin-right:10px; white-space:nowrap;}
   .fc-row{display:flex; gap:14px; align-items:center; padding:8px; border-radius:12px;} .fc-row.is-on{background:rgba(255,200,90,.12);}
-  .fc-tile{zoom:.62; flex-shrink:0;} .inv-grid > p.panel-sub{grid-column:1 / -1;} .fc-body{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; min-width:0;} .fc-lv{font-weight:700; opacity:.8;}
+  .fc-tile{zoom:.62; flex-shrink:0;} .fc-body{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; min-width:0;} .fc-lv{font-weight:700; opacity:.8;}
   /* Hatching (2026-10-12) */
   .hatch-ov{position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; background:rgba(10,8,14,.86); transition:opacity .3s; --glow:255,240,210;}
   .hatch-ov.out{opacity:0;}
@@ -12115,7 +12099,6 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs):not(.in-match) #view-play{pa
 @media (max-width:560px){ .community-tabs{flex-wrap:wrap; justify-content:center; row-gap:6px;} }
 #view-codex .section-divider > .st-sub{color:#e9dcc0;}
 @media (max-width:560px){ .forge-modes{max-width:calc(100vw - 24px); overflow-x:auto; scrollbar-width:none; justify-content:flex-start;} .forge-modes > *{flex-shrink:0;} }
-@media (max-width:560px){ .inv-sec h3{display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline;} .inv-sec h3 small{flex-basis:100%;} }
 /* 2026-10-13 UI audit: on small cards the skill badges sat on top of the Attack and Health numbers; they lift above the
    stat row instead and shrink a little. */
 @container (max-width: 96px){
@@ -13354,48 +13337,29 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .card-tile .eq-stats .atk, .card-tile .eq-stats .hp{opacity:.95;}
   @media (prefers-reduced-motion: reduce){ .sm-sparks i{animation:none; display:none;} }
   /* Inventory (2026-10-11) */
-  #view-inventory{max-width:960px; margin:0 auto; width:100%;}
-  .inv-page{display:flex; flex-direction:column; gap:14px; padding-top:4px;} /* 2026-10-14: a little more air between the shelves */
-  .inv-sec .inv-slots{padding-top:8px;} /* room for a New! badge under the heading */
-  .inv-head h2{margin:0;}
-  .inv-sec h3{display:flex; align-items:center; gap:10px; margin:0 0 8px;} .inv-sec h3 .btn{margin-left:auto;} .inv-sec h3 small{opacity:.7; font-weight:600;}
-  .inv-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px;}
-  .inv-cell{display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:8px; align-items:center; padding:8px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(0,0,0,.03));}
-  .inv-ico{grid-row:1 / span 2; font-size:26px; display:flex; align-items:center;} .inv-ico svg{width:24px; height:24px;}
-  .inv-n{font-size:18px; line-height:1;} .inv-label{grid-column:2; font-size:12.5px; opacity:.85; text-transform:none !important; letter-spacing:0 !important;} .inv-cell small{grid-column:2; opacity:.6; font-size:11px;}
-  /* The traveller's camp shelf (2026-10-17, user: "Any background we can use here?"): dark pixel planks, a vine of leaves and
-     berries along the top and warm lantern light from above (pixel art from tools/art/make_inventory_art.py), the page's sign
-     like the Nest's, and each shelf (panel) resting on a plank ledge. Drawn on ::before so image-rendering:pixelated stays off
-     the page's own art. */
+  /* 2026-12-25 (UISWARM1): the Chest drawer's art (tools/art/make_inventory_art.py) */
   :root{ --inv-satchel: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABnklEQVR42mNgoDFgJEaRrJT0f1xyj589ZaTIAlkp6f9mmtJY5UJdjRlKJ23CawkTKYZLJmWgGM7AwMDQneeH14eMxBh+6vpTBod0D4abx28xPL90j4GBgYFBd/0SuNrLgTE4fcFEjOEMDAwMB2buYGBgYGDw725mYGBgYHBnYIGrN9OUxukLFmyGd+f5MVg7WqCIV+04xHDz+C2GjaW1WH0MddB/dJ/gjIOj+0+g8GE+cEj3YGBgYGDYyfAHLgfzJcEgQg4amA9wWYQOTl1/ijWomAglU/SgIjujyUpJ/681lqNK7m0++wieqjAi+cHbz1QtKphoXRah+GDnt78MDJxcDOrfv2EoLF2Vz8DAwMDw+vBFBgYGBoYFkw9gqLnJyQVlvcduQYebPMPZh58ZVt+E8JEten34IkPlnFMMDAwMDO0pZlgNDlUXwki2LFgLMahCbBbhM5ionIzPIGSXI4KDhDjA5RMGBgaGc4fv4JQb0FSE1QIjWxWyaII5eV++FcP+I0+ompMZ0Qs7SosLZMOx1mj4qj9iAKFGANUBABU/mkPpvoHEAAAAAElFTkSuQmCC); --inv-planks: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABIUlEQVR42mMMstP7zzCAgOX1+y8Ygs/efWGQEuKhjwOIUfTjF4TmYKOexTAzmfAp8gh0gluMy/IfvxCGkQJgZuINgR3r9xFlECUhx0LL+CUmypgYBhgwKkuLDWw21FeWGNAQYPn2/RdVDLr97B2DqpQQyfrITgNvP/1iePvpF8VqmUgxCBkI87ExCPNhJnNbTxui1TIwMDCw4JKAuRxmALHg8PYj1CuKSbGYXDBaDrCQk3Wo6gAuTrYBs/zi3RfEpYHHL78wPH75haqWP375hUGIhwfiAGMHM7yKZcV5GGTFeajqOFlxHoZ3X75AsuHZA6fI9gkuh8EcR0gNTdsD+CweLQeGbnuA3Hp/+LUHAsKdiK4tadIeILXeH20PDNpyAACuKnH/nQHoCAAAAABJRU5ErkJggg==); --inv-garland: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAAAw0lEQVR42mNgGIkgtjH5P4zNREgBtSyCgZyl81DEmMw8bP8jY3QFxDiMGItgYEp0EuPN47cYYPYxohty8/gtrJabxSYyfLxzlGFx/VxGdIuwiTMwMDCYedhidcSpHYfhalEcwK9izTAlOokRm+9wOezUjsOMxFgEMwfdoSwwBkRiLlZLnNddYnBmYGBIuHiaEUuw/ydk0QJ90/97GRgY+FWsGdDtYCKUkGAGIVsOA/wq1ii+RBbHZg566I6CUcDAwMAAANDSZyCa/yNVAAAAAElFTkSuQmCC); }
-  #view-inventory.satchel-scene{position:relative; padding:64px clamp(14px,3vw,36px) 30px; border-radius:22px; margin-top:4px; isolation:isolate;}
-  #view-inventory.satchel-scene::before{content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; image-rendering:pixelated;
-    background:
-      var(--inv-garland) 0 4px / 128px 48px repeat-x,
-      radial-gradient(ellipse 55% 34% at 50% 0%, rgba(255,214,140,.26), transparent 75%),
-      radial-gradient(ellipse 120% 95% at 50% 40%, transparent 55%, rgba(18,10,6,.6) 100%),
-      var(--inv-planks) 0 0 / 128px 128px repeat,
-      #3d2d22;
-    box-shadow:inset 0 0 0 6px rgba(36,25,18,.92), inset 0 0 0 9px rgba(140,104,62,.42), 0 10px 30px rgba(0,0,0,.35);}
-  #view-inventory.satchel-scene::after{content:attr(data-sign); position:absolute; top:18px; left:50%; transform:translateX(-50%) rotate(-1deg); z-index:2; pointer-events:none; white-space:nowrap;
-    font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; letter-spacing:.04em; color:#2a1d10; padding:4px 16px; border-radius:6px;
-    background:linear-gradient(180deg,#efe2c4,#d5bd8c); border:2px solid #7a5a30; box-shadow:0 6px 10px rgba(0,0,0,.35);}
-  #view-inventory.satchel-scene > *{position:relative; z-index:1;}
-  .satchel-scene .inv-page{gap:24px;}
-  .satchel-scene .inv-sec{margin-bottom:0; box-shadow:0 8px 0 -1px #7a5836, 0 11px 0 -1px #3a2a1c, 0 16px 14px -6px rgba(0,0,0,.55);}
-  /* The Field kit card and its satchel (2026-10-17, user: "The field kit card itself can also have a pack.") */
-  .inv-kit{display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 18px; align-items:start; outline:2px dashed rgba(122,90,50,.38); outline-offset:-7px;
-    background:radial-gradient(ellipse 50% 90% at 0% 50%, rgba(255,214,140,.22), transparent 70%), var(--surface);}
-  .inv-kit-pack{width:96px; height:96px; margin-top:2px; background:var(--inv-satchel) center / contain no-repeat; image-rendering:pixelated; transform:rotate(-5deg); filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); transition:transform .25s cubic-bezier(.2,1.6,.4,1);}
-  .inv-kit:hover .inv-kit-pack{transform:rotate(2deg) translateY(-2px);}
-  .inv-kit-body{min-width:0;}
-  .inv-kit .inv-kit-note{margin:12px 0 0 !important;}
-  .inv-kit-src{margin:4px 0 0 !important; font-size:12.5px;}
-  .inv-kit-left{display:inline-block; padding:1px 8px; border-radius:999px; background:rgba(63,191,90,.2); font-size:11.5px; font-weight:800;} .inv-kit-left.is-done{background:rgba(127,127,127,.2); opacity:.85;}
+  .inv-ov .bw-sheet{background:linear-gradient(rgba(18,10,6,.45), rgba(18,10,6,.7)), var(--inv-planks) 0 0 / 128px 128px, var(--page-wood); image-rendering:pixelated; color:var(--page-ink);}
+  .inv-ov .bws-body{flex:1 1 auto; scrollbar-width:thin;} .inv-ov .modal-close-btn{color:var(--page-ink); background:rgba(0,0,0,.4);} .inv-ov .bws-head h2{color:var(--page-ink);}
+  .inv-bag{display:flex; flex-direction:column; gap:14px; min-height:100%; background:var(--inv-garland) 0 0 / 128px 48px repeat-x; padding-top:36px;}
+  .inv-win{flex:1 1 auto; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-height:96px;}
+  .inv-kit-pack{width:96px; height:96px; margin-bottom:auto; margin-top:auto; background:var(--inv-satchel) center / contain no-repeat; transform:rotate(-5deg); filter:drop-shadow(0 6px 5px rgba(0,0,0,.35));}
+  .inv-flap{display:flex; flex-direction:column; align-items:center; gap:4px; width:min(100%, 320px); padding:8px 18px 16px; text-align:center; background:#6b4224; color:#fff6e2; border:2px dashed #e0b25a; outline:5px solid #6b4224; border-radius:8px 8px 40% 40% / 8px 8px 26px 26px; margin-bottom:6px; animation:invUnroll .22s ease-out; transform-origin:bottom;}
+  .inv-flap h3{margin:0; font-size:19px;} .inv-flap p{margin:0; font-size:13px; line-height:1.35; image-rendering:auto;} .inv-flap .btn{margin-top:6px; min-height:44px;}
+  .inv-flap-ico{font-size:36px; line-height:1;} .inv-flap-ico svg{width:36px; height:36px;}
+  @keyframes invUnroll{from{transform:scaleY(.3); opacity:0;}}
+  .inv-belt{display:flex; flex-wrap:wrap; justify-content:center; gap:14px 8px; padding:8px 0 4px; background:linear-gradient(#4a2b16 0 0) 0 14px / 100% 18px no-repeat;}
+  .inv-slot{position:relative; width:64px; height:72px; padding:8px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; color:#fff6e2; background:linear-gradient(#b9854c 0 18px, #3a2110 18px 20px, #8a5a31 20px); border:2px solid #3a2110; border-radius:6px 6px 24px 24px; box-shadow:0 4px 8px rgba(0,0,0,.4); transition:transform .15s ease-out;}
+  .inv-slot[aria-pressed="true"]{transform:translateY(-7px); border-color:#ffd36a;}
+  .inv-slot:focus-visible{outline:2px solid #ffd36a; outline-offset:2px;}
+  .inv-slot-ico{font-size:28px; line-height:1;} .inv-slot-ico svg{width:28px; height:28px;} .inv-slot.is-empty{opacity:.5; filter:grayscale(1);}
+  .inv-slot-n{font:800 13px/1 'Baloo 2',system-ui,sans-serif; text-shadow:0 1px 0 #000;}
+  .inv-new{position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(-6deg); font:800 11px/1 'Baloo 2',system-ui,sans-serif; padding:3px 6px; border-radius:999px; background:linear-gradient(135deg,#ff5a5a,#ff9d3a); color:#fff; pointer-events:none; white-space:nowrap;}
+  .inv-new.is-inline{position:static; display:inline-block; transform:none; margin-left:6px;}
+  .inv-none{margin:0; text-align:center;}
+  .inv-coins{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; font-size:13px;} .inv-cell{display:inline-flex; align-items:center; gap:4px;} .inv-cell svg{width:16px; height:16px;}
+  @media (prefers-reduced-motion: reduce){ .inv-flap{animation:none;} .inv-slot{transition:none;} }
   .rw-kit-bag{display:inline-block; width:20px; height:20px; background:var(--inv-satchel) center / contain no-repeat; image-rendering:pixelated;}
-  @media (max-width:560px){ #view-inventory.satchel-scene{padding:58px 10px 22px; border-radius:16px;} #view-inventory.satchel-scene::after{font-size:12.5px;}
-    .inv-kit{display:block; position:relative;} .inv-kit-pack{position:absolute; right:12px; top:10px; width:52px; height:52px; margin:0;} .inv-kit h3{padding-right:58px;} }
-  @media (prefers-reduced-motion: reduce){ .inv-kit-pack{transition:none;} }
   .scale-trail{margin:0; padding:0 0 0 4px; list-style:none; display:flex; flex-direction:column; gap:6px;}
   .scale-trail li{display:flex; gap:10px; align-items:flex-start; padding:6px 8px; border-radius:8px; background:rgba(0,0,0,.03);} .scale-trail li.got{background:rgba(200,60,40,.08);}
   .st-ico{font-size:20px;}
@@ -14206,7 +14170,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .raid-results .raid-total-rank{font-size:14px; padding:4px 12px;}
 .fxf-rcs-total{display:inline-flex; align-items:center;} .fxf-rcs-total{flex-direction:column; gap:2px;} .fix3-rcs-total-lbl{font-size:11px; letter-spacing:.06em; text-transform:uppercase; opacity:.8;} /* 2026-10-25 (package FIX3, G21): the overall raid rank, captioned */ .fxf-rcs-total .raid-total-rank{font-size:16px; padding:5px 14px; margin:0;}
 .rk-tk-ico{position:relative; display:inline-block; line-height:1;} .rk-tk-ico i{position:absolute; right:-.38em; bottom:-.28em; font-size:.55em; font-style:normal;}
-.inv-sec .rk-inv-use{margin-top:10px;} .raid-hub .rk-use-row{margin:6px 0;}
+.raid-hub .rk-use-row{margin:6px 0;}
 /* 2026-10-23 (package TU2, owner RK1: "call it like Bonus Raid Ticket and it has a different outline"): the A-rank ticket wears a gold
    ring (a double gold outline and a soft glow); the bought / found Raid Ticket keeps the plain glyph */
 .rk-tk-ico.is-bonus{padding:.06em .14em; border-radius:.32em; outline:.12em solid #d99a1c; outline-offset:.06em; box-shadow:0 0 0 .22em rgba(255,236,170,.8), 0 0 .5em .16em rgba(255,190,60,.75);}
@@ -16574,8 +16538,8 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
   .topbar .pb-title{display:block;}
   .topbar .page-back-bar.has-many:not(.is-play) .pb-title, .topbar .pb-title:empty{display:none;}
   /* NAV2-2 b: the wood plaque is for wide screens; on a phone the page name is in the bar */
-  #view-shop.cart-scene::after, #view-deck.tent-scene::after, #view-nest.nest-scene::after, #view-forge.forge-scene::after, #view-stomp.stomp-scene::after, #view-inventory.satchel-scene::after, #view-codex.codex-scene:not(.is-forge)::after, #appWrap .ar3-scene::after{content:none;}
-  #view-deck.tent-scene, #view-nest.nest-scene, #view-inventory.satchel-scene{padding-top:16px;}
+  #view-shop.cart-scene::after, #view-deck.tent-scene::after, #view-nest.nest-scene::after, #view-forge.forge-scene::after, #view-stomp.stomp-scene::after, #view-codex.codex-scene:not(.is-forge)::after, #appWrap .ar3-scene::after{content:none;}
+  #view-deck.tent-scene, #view-nest.nest-scene{padding-top:16px;}
   #view-forge.forge-scene, #view-stomp.stomp-scene{padding-top:14px;}
   #view-codex.codex-scene:not(.is-forge){padding-top:10px;}
   #appWrap .ar3-scene{padding-top:14px;}
@@ -16729,7 +16693,6 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
   html[data-layout="A"] body[data-tab="achievements"] .topbar{max-width:min(880px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="friends"] .topbar{max-width:min(760px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="trail"] .topbar{max-width:min(1180px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="inventory"] .topbar{max-width:calc(min(960px, 80% - 20px) - 2 * clamp(14px, 3vw, 36px));}
   html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1080px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="play"] .topbar{max-width:min(1364px, calc(94vw - 36px), calc(100% - 16px));}
   html[data-layout="A"] body.conquest-full .topbar{max-width:calc(100% - 16px);}
