@@ -160,8 +160,8 @@ const REC = "window.__bwAllowCloud = true; window.__cspv = window.__cspv || []; 
     done.worker = await go('blob worker (simulator)', "(async()=>{ deckSubTab = 'sim'; switchTab('deck'); await new Promise(r=> setTimeout(r, 600)); simDecks.A = Object.assign({}, myDeckCounts); simDecks.B = Object.assign({}, myDeckCounts); simAnyDeckSize = true; renderSim(); document.getElementById('nInput').value = 40; await runSimulation(); for(let i = 0; i < 60 && simRunning; i++) await new Promise(r=> setTimeout(r, 250)); const e = document.getElementById('simRunError'); return !simRunning && !(e && !e.hidden) && !document.getElementById('resultsPanel').hidden; })()", 400);
     await go('raid page', "(()=>{ switchTab('home'); playSubTab='raid'; switchTab('play'); try{ BramblewoodPlaces.skip(); }catch(e){} return 1; })()", 1500);
     done.raid = await fight('raid fight', "(()=>{ const b = document.querySelector('[data-raid-part]:not(.is-blocked)'); if(b) b.click(); else startOfflineRaidMatch(); return 1; })()");
-    // the Expedition: today's run, into its first fight
-    await go('Expedition', "(()=>{ expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); playSubTab = 'expedition'; switchTab('play'); return 1; })()", 1500);
+    // the Expedition: today's run, into its first fight (2026-12-25, TESTDEBT8: its screens are a load-on-first-use group since EXSHELL1)
+    await go('Expedition', "(async()=>{ await ensureGroup('expedition'); expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); playSubTab = 'expedition'; switchTab('play'); return 1; })()", 1500);
     for(let i = 0; i < 6 && !done.expedition; i++){
       await go('Expedition', "(()=>{ const b = document.querySelector('[data-ex=\"fight\"]:not([disabled]), [data-ex=\"enter\"]:not([disabled]), [data-ex=\"choose\"]:not([disabled]), [data-ex=\"skip\"]:not([disabled])'); if(b) b.click(); return 1; })()", 1500);
       done.expedition = await go('Expedition', "!!matchState", 100);

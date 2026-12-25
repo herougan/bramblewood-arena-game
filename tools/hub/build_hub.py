@@ -405,7 +405,7 @@ open(os.path.join(OUT, 'lazy', 'live.js'), 'w', encoding='utf-8').write(_hubdir(
 
 # 14) Big blocks live beside the page and are fetched on demand (2026-11-07, HUB4): the search index -> search-index.json; every <template class="lazy">
 # over LAZY_MIN bytes -> lazy/<id>.html (stamp() fetches it). The name is the nearest id="" before the template, so a republish changes only what changed.
-LAZY_MIN = 4000   # 2026-12-25 (RELEASE1225): index.html reached 1.52 MB (limit 1.5 MB) with 8000; 6000 gave 1.51
+LAZY_MIN = 2000   # 2026-12-25 (RELEASE1225B): 4000 gave 1.51 MB; 2026-12-25 (RELEASE1225): index.html reached 1.52 MB (limit 1.5 MB) with 8000; 6000 gave 1.51
 open(os.path.join(OUT, 'search-index.json'), 'w', encoding='utf-8').write(_js(SEARCH))
 _stubs = []; _used = set()
 _leaf = re.compile(r'<template class="lazy">((?:(?!<template class="lazy").)*?)</template>', re.S)

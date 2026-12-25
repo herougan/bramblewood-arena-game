@@ -32,7 +32,7 @@ What was learned
   was read at twice its worth: Stabilise 96% -> 41%). A card's own worth fitted on 12,444 fights played worse (strong -0.58 wins, se 0.49; good -0.32, se 0.33) and was left out.
 - Making a foe at round 14 (24 foes, CPU time): mean 165 -> 155 ms, longest about the same or a little longer (327 -> 384 ms).
 
-Option probe: the same two armies fought without and with one option, win points (two rounds, 197 and 178 pairs; Temple numbers differed a little between them)
+Option probe: the same two armies fought without and with one option, win points (two rounds, 236 and 178 pairs; Temple numbers differed a little between them)
 -- first
 base won 35%/236
 tech-twinGears       +20.8 points (se 2.9, n 236), the bot thinks +10.0
