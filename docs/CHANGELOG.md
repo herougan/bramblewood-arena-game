@@ -10,6 +10,28 @@
 - **Measures:** same seeds, 360 runs each: strong 5.2 wins and 22% reach 10; good 4.1 / 8%; plain and random 1.8 / 0%. `docs/balance/rogue/exloop1-results-2026-12-25.txt`; misses for EXBAL2 in the design doc.
 - **Code:** `bramblewood-rogue.js`: `LOOP_V`, `run.loop`, `EX.L5`, `shopView`, `systemsFor`, `botAnswer(ctx, run, skill)`, `BOT.W` (fitted by `tools/rogue/setw5.js`); snapshot rules RV 5 (a run without a loop keeps RV 4). Engine and road CPU untouched. Contract: `docs/design/exloop1-2026-12-25.md`.
 - **Decisions (DONE, reversible):** EXLOOP1-1..6. **Test:** `tests/exloop1-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
+- **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
+- **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
+## 2026-12-25 Package UISWARM1-NEST: the Nest as a place
+- **Players:** the Nest is one scene on a ground you choose (Meadow, Marsh or Mountain). The nest that needs you is big, with one gold button; the others sit in a row. Nests are the painted nest art. The intro, egg count and tips are gone; help and the Nurse master's details sit behind one (i) button. Upgrades is one sheet. Eggs in the fill window show their art.
+- **Code:** the hidden card grid and its pager left (dead since TU2); app script 4,489 characters smaller before the new texts. Decisions UISWARM1-NEST-1..3; `docs/design/uiswarm1/nest.md`.
+
+## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
+- **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
+- **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
+- **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
+## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
+- **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).
+- **Admin:** the dated designer notes (991 cards) are a lazy `card-notes` data file (`bwData`). The card editor waits for it; the card detail opens at once and adds the note when it arrives. The editor writes a note only when its box was changed, and a live row saved without one gets it back, so a late or failed load never blanks a note.
+- **Card-data hash changed once** (016418801d36 -> 8b619ac4e834) with no card value changed: `creatorNote` is in `COSMETIC` (`bramblewood-integrity.js`), so notes that load later cannot move the hash. The `fold_server_overrides_*` tools read cards.json and skip `creatorNote`: unaffected.
+- **Build:** tables baked by `assemble_arena.py` are compact JSON; a dead first `raid_bosses_literal` is gone. `BW_INLINE=1` keeps the notes inline.
+- **Tests:** new `tests/cleanup1p1-2026-12-25.js`; content19, deck1 and ui24 read compact JSON.
+## 2026-12-25 Package UISWARM1 (Inventory): the Chest is a drawer, never a page
+- **Players:** the Chest opens over the page you are on: a belt of pouches, the tapped one unrolls a window with what it does (and Blacksmith, Enchant, Nest or Use). Coins are one line; the long how-to text and the boxes are gone.
+- **Code:** `openInventory` / `renderInventory` draw into `bwSheet`; `switchTab('inventory')` opens it after the satchel entrance. `.inv-*` CSS replaced; 4 texts removed, 1 added (12 packs).
+- **Doc:** `docs/design/uiswarm1/inventory.md`; shots `docs/screens/uiswarm1/inventory-*`.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
@@ -17,6 +39,15 @@
 - **Fixed:** with `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r, so a ranked pool came up empty; `botSnap` now plans the boss first.
 - **Code:** `ctx.lv10` (the page's `expeditionCtx`, `tools/rogue/sim.js` through `lib_bramble`'s `statsBeyondLevel`); `R.shown`; Drill lasts one match (`patches[id].drill`, cleared at the fight's end); the model's bot answers camp options with cards; the policy values Drill as one match. Snapshot rules RV 4. Engine and road CPU untouched; the Expedition bots' picks change (EXBAL2 measures on these rules).
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
+## 2026-12-25 Package PROFILE2: a calmer Profile
+- **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
+- **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.
+- **Shots:** `docs/screens/profile2/`.
+## 2026-12-25 Package UISWARM1 (Codex)
+- Skills: the Contents page is gone; chapter icons and A to Z sit in one strip over the book.
+- Brambles on a phone: the three filters share one row. The collection score box shows under Cards only.
+- 3 text keys removed (12 packs); app script -506 characters. Shots `docs/screens/uiswarm1/codex-*`, notes `docs/design/uiswarm1/codex.md`.
+
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).
 - **Checked, unchanged:** the Profile collection (`collectionStats`) and the Codex counts already skip the copies; no quest counts cards.

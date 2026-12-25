@@ -55,7 +55,6 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8")
 # Its "#!" line is dropped; its command-line part only runs under node.
 _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
-raid_bosses_literal = json.dumps(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8")), ensure_ascii=False)
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
@@ -69,7 +68,10 @@ _exp["items"] = [{"id": it["id"], "source": {k: it["source"][k] for k in ("from"
 app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
 # 2026-12-25 (package PUZZLE-CORE): World 1's 43 puzzles (BramblewoodPuzzle: registry, open, scoring, save + merge, reward once, Codex rows),
 # canonical/puzzles.json without its notes, the same way: the app's screens (PUZZLE2-4) call it at run time, nothing at load
-app_src += "\nvar __PUZZLES__ = " + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ";\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
+# 2026-12-25 (package PUZZLE2): the module stays in the app script (the save merge runs at boot); the data and the screens (bramblewood-puzzle-ui.js)
+# are cut out below into the lazy group `puzzle`
+app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
+app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
 app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8").read()  # 2026-12-25 (EXSHELL1): the Expedition's screens; split_groups cuts them into the 'expedition' group
@@ -223,7 +225,7 @@ import sys as _sys35
 _sys35.path.insert(0, SCRATCH + "tools")
 import skill_params as _sp35
 canonical = [_sp35.expand_def(c) for c in canonical]
-card_defs_obj = {}
+card_defs_obj, card_notes_obj = {}, {}
 # Pool cards (2026-10-19, package AN, owner 23:04: "More thematic animals ... I'll pick and choose when balancing for a map"):
 # candidates marked "pool": true are not live cards. They never enter __CARD_DEFS__ (so no pack, reward, Codex, CPU deck or card
 # list of the game can see them, and the card-data hash is unchanged); Admin's Manage Cards lists them from __POOL_CARD_DEFS__.
@@ -244,8 +246,11 @@ for c in canonical:
         _b = _ca.art_bytes(d["art"], SCRATCH)
         if _b is None: raise SystemExit("card art file missing: %s (%s)" % (d["id"], d["art"]))
         d["art"] = bytes_to_asset("cards/" + _re.sub(r"[^a-z0-9_-]", "-", d["id"].lower()), _b, "png")
+    # 2026-12-25 (CLEANUP1-P1): a dated designer note is Admin-only (openCardDetail), 1.5 M chars of the app script: it goes to the card-notes data file (bwData), loaded before the card editor / Admin card detail
+    if not INLINE and _re.search(r"\b20\d\d-\d\d-\d\d\b", d.get("creatorNote") or ""): card_notes_obj[d["id"]] = d.pop("creatorNote")
     card_defs_obj[d["id"]] = d
-card_defs_literal = json.dumps(card_defs_obj, ensure_ascii=False)
+# 2026-12-25 (CLEANUP1-P1): every table baked into the page below is compact JSON (no space after , or :), about 130 K chars of the app script
+card_defs_literal = json.dumps(card_defs_obj, ensure_ascii=False, separators=(",", ":"))
 
 characters = json.load(open(SCRATCH + "canonical/characters.json", encoding="utf-8"))
 character_defs_obj = {}
@@ -254,7 +259,7 @@ for ch in characters:
     if isinstance(cd.get("art"), str) and cd["art"].startswith("data:"):
         cd["art"] = data_uri_to_asset("castles/" + _re.sub(r"[^a-z0-9_-]", "-", cd["id"].lower()), cd["art"])
     character_defs_obj[cd["id"]] = cd
-character_defs_literal = json.dumps(character_defs_obj, ensure_ascii=False)
+character_defs_literal = json.dumps(character_defs_obj, ensure_ascii=False, separators=(",", ":"))
 
 ARCHETYPE_ICON = {
     # 2026-09-14: the four combined "X & Y" categories were split into two independent,
@@ -312,7 +317,7 @@ ARCHETYPE_ICON = {
     # The five Dragons already carried "Dragon" with no icon.
     "Dragon": "🐉", "Leviathan": "🐋", "Dragon-Turtle": "🐢", "Fiend": "👺",
 }
-archetype_icon_literal = json.dumps(ARCHETYPE_ICON, ensure_ascii=False)
+archetype_icon_literal = json.dumps(ARCHETYPE_ICON, ensure_ascii=False, separators=(",", ":"))
 
 template = open(SCRATCH + "arena_template.html", encoding="utf-8").read()
 
@@ -413,7 +418,7 @@ app_src = app_src.replace("__HOME_OTTER__", _home_sprite("otter"), 1).replace("_
 out = sub_once(out, "__ENGINE_SRC__", engine_src + "\n/*BW_ENGINE_END*/\n" + ghosts_src)
 # app_src references __CARD_DEFS__ / __ARCHETYPE_ICON__ / __CHARACTER_DEFS__ inside itself
 app_src = sub_once(app_src, "__CARD_DEFS__", card_defs_literal)
-app_src = sub_once(app_src, "__POOL_CARD_DEFS__", json.dumps(pool_defs_obj, ensure_ascii=False))  # 2026-10-19 (package AN): Admin only
+app_src = sub_once(app_src, "__POOL_CARD_DEFS__", json.dumps(pool_defs_obj, ensure_ascii=False, separators=(",", ":")))  # 2026-10-19 (package AN): Admin only
 app_src = sub_once(app_src, "__ARCHETYPE_ICON__", archetype_icon_literal)
 app_src = sub_once(app_src, "__CHARACTER_DEFS__", character_defs_literal)
 # Version + card-data check (2026-10-11, user: "a per-session card_data hash plus version check: if the client is
@@ -439,7 +444,7 @@ def _with_path_art(items):
     for it in items:
         if isinstance(it, dict) and isinstance(it.get("art"), str) and not it["art"].startswith("data:"): it["art"] = _path_art(it["art"])
     return items
-raid_bosses_literal = json.dumps(_with_path_art(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8"))), ensure_ascii=False)
+raid_bosses_literal = json.dumps(_with_path_art(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8"))), ensure_ascii=False, separators=(",", ":"))
 # 2026-10-16 (user: "Card backings -> 4 types for now…"): art/backings/<kind>.png (CARD_BACKINGS in arena_app.js) too.
 # 2026-10-16 (user: "...I meant the front card frame. To have 4 types..."): and art/frames/<kind>.png (CARD_FRAMES).
 app_src = _re.sub(r"art:'(art/(?:npc|fields|backings|frames)/[a-z0-9_-]+\.png)'", lambda m: "art:'%s'" % _path_art(m.group(1)), app_src)
@@ -452,36 +457,36 @@ app_src = _re.sub(r"art:'(art/raids/[a-z0-9_-]+\.(?:svg|png))'", lambda m: "art:
 app_src = sub_once(app_src, "__RAID_BOSSES__", raid_bosses_literal)
 # 2026-10-21 (package CX5): the canonical skill-cost table the hub folds into (tools/hub/apply_skill_costs.js), read by SkillCosts.make
 # 2026-12-07 (package AUDIT2): the shipped build keeps this table (426 KB) and REF_DECK_SETS (346 KB) out of the app script; see the data files below
-_skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False)
+_skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
 app_src = sub_once(app_src, "__SKILL_COSTS__", _skill_costs_json if os.environ.get("BW_INLINE") == "1" else "bwDataInit('skill-costs')")
 # 2026-10-23 (package HUB2): card upgrade and Forge costs (canonical/upgrade-costs.json); the hub Costs tab edits it, tools/fold_upgrade_costs.js folds the edits back
-app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False))
+app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")))
 # 2026-10-22 (package MP): which cards belong to which map (canonical/map-pools.json); the admin's live edits (card_overrides __cfg:map-pools:<id>) win over it at load, tools/fold_map_pools.js folds them back
 # 2026-12-01 (package FIELD3-B): each Maps 0-40 fight's fields and its boss's tune (canonical/map-fields.json, tools/field3_apply.py); arena_app.js fightRules
 app_src = sub_once(app_src, "__MAP_FIELDS__", json.dumps(json.load(open(SCRATCH + "canonical/map-fields.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")))
-app_src = sub_once(app_src, "__MAP_POOLS__", json.dumps(json.load(open(SCRATCH + "canonical/map-pools.json", encoding="utf-8")), ensure_ascii=False))
+app_src = sub_once(app_src, "__MAP_POOLS__", json.dumps(json.load(open(SCRATCH + "canonical/map-pools.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")))
 # 2026-12-01 (package MAPORDER1-A): the published map layouts and the owner's Map cards picks, folded from card_overrides (__cfg:map-layout:* /
 # __cfg:map-picks:*, tools/maporder1a_fold_2026_12_01.js); a live row still wins over them at load (arena_app.js mapLayoutOf, ui37Picks)
 app_src = sub_once(app_src, "__MAP_LAYOUTS__", json.dumps({"maps": json.load(open(SCRATCH + "canonical/map-layouts.json", encoding="utf-8"))["maps"]}, ensure_ascii=False, separators=(",", ":")))
 app_src = sub_once(app_src, "__MAP_PICKS__", json.dumps({"maps": json.load(open(SCRATCH + "canonical/map-picks.json", encoding="utf-8"))["maps"]}, ensure_ascii=False, separators=(",", ":")))
 # 2026-10-28 (package PACK1): the owner's pack extras (canonical/pack-extras.json); a basic pack draws from its maps' lists + these (arena_app.js packIndex)
-app_src = sub_once(app_src, "__PACK_EXTRAS__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/pack-extras.json", encoding="utf-8")).items() if not k.startswith("_")}, ensure_ascii=False))
+app_src = sub_once(app_src, "__PACK_EXTRAS__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/pack-extras.json", encoding="utf-8")).items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":")))
 # 2026-11-22 (package PACKSET1): Claude's bonus-card and tutorial suggestions for the Pack Editor's All cards panels (tools/packset1_suggest.js)
 # 2026-11-22 (package MAPSWAP1): Claude's map swaps for the Map cards window (tools/mapswap1_suggest.js)
 app_src = sub_once(app_src, "__MAP_SWAPS__", json.dumps({"maps": json.load(open(SCRATCH + "canonical/map-swap-suggestions.json", encoding="utf-8"))["maps"]}, ensure_ascii=False, separators=(",", ":")))
 app_src = sub_once(app_src, "__PACK_BONUS__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/pack-bonus-suggestions.json", encoding="utf-8")).items() if k in ("bonus", "tutorial")}, ensure_ascii=False, separators=(",", ":")))
 # 2026-10-29 (package REVIEW1): the map list review (canonical/map-review.json, filled by THEME3): chosen / cut / maybe cards per map, shown in the 🃏 Map cards overlay
-app_src = sub_once(app_src, "__MAP_REVIEW__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/map-review.json", encoding="utf-8")).items() if k in ("built", "maps")}, ensure_ascii=False))
+app_src = sub_once(app_src, "__MAP_REVIEW__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/map-review.json", encoding="utf-8")).items() if k in ("built", "maps")}, ensure_ascii=False, separators=(",", ":")))
 # 2026-11-04 (package UI22): Claude's recommended cards per map (canonical/claude-new-cards.json, built by tools/ui22_claude_new_2026_11_04.py), shown in the Map cards window and put on no list
 # 2026-11-05 (package UI21): the keyword each early map introduces (canonical/map-keywords.json), shown in the Map cards window
-app_src = sub_once(app_src, "__MAP_KEYWORDS__", json.dumps(json.load(open(SCRATCH + "canonical/map-keywords.json", encoding="utf-8"))["keywords"], ensure_ascii=False))
+app_src = sub_once(app_src, "__MAP_KEYWORDS__", json.dumps(json.load(open(SCRATCH + "canonical/map-keywords.json", encoding="utf-8"))["keywords"], ensure_ascii=False, separators=(",", ":")))
 # 2026-11-07 (package UI30, owner 09:47 #16): the skills thematic to introduce at each main map (the Map cards window's "Sugg. Intro" pills)
 # 2026-11-08 (package UI34): the canonical skill counter table (threat -> counters, status -> counters) for the Map cards window's Counters group; the notes and the noCounter list stay in the file
-app_src = sub_once(app_src, "__SKILL_COUNTER_TABLE__", json.dumps({k: json.load(open(SCRATCH + "canonical/skill-counters.json", encoding="utf-8"))[k] for k in ("counters", "applies", "statuses")}, ensure_ascii=False))
-app_src = sub_once(app_src, "__MINOR_SKILLS__", json.dumps(json.load(open(SCRATCH + "canonical/minor-skills.json", encoding="utf-8"))["skills"]))  # 2026-11-08 (UI35 #9)
-app_src = sub_once(app_src, "__CODEX_SKILL_SUGG__", json.dumps(json.load(open(SCRATCH + "canonical/codex-skill-suggestions.json", encoding="utf-8"))["maps"], ensure_ascii=False))  # 2026-11-08 (UI35 #22)
+app_src = sub_once(app_src, "__SKILL_COUNTER_TABLE__", json.dumps({k: json.load(open(SCRATCH + "canonical/skill-counters.json", encoding="utf-8"))[k] for k in ("counters", "applies", "statuses")}, ensure_ascii=False, separators=(",", ":")))
+app_src = sub_once(app_src, "__MINOR_SKILLS__", json.dumps(json.load(open(SCRATCH + "canonical/minor-skills.json", encoding="utf-8"))["skills"], separators=(",", ":")))  # 2026-11-08 (UI35 #9)
+app_src = sub_once(app_src, "__CODEX_SKILL_SUGG__", json.dumps(json.load(open(SCRATCH + "canonical/codex-skill-suggestions.json", encoding="utf-8"))["maps"], ensure_ascii=False, separators=(",", ":")))  # 2026-11-08 (UI35 #22)
 app_src = sub_once(app_src, "__SKILL_CLASSES__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "docs/design/skill-classes-2026-12-06.json", encoding="utf-8")).items() if k in ("lord", "signature", "suggestLord", "ranked")}, ensure_ascii=False, separators=(",", ":")))  # 2026-12-06 (MAPSKILL): Lord / Signature skills for the Map cards window
-app_src = sub_once(app_src, "__MAP_INTRO_SUGG__", json.dumps(json.load(open(SCRATCH + "canonical/map-intro-suggestions.json", encoding="utf-8"))["suggestions"], ensure_ascii=False))
+app_src = sub_once(app_src, "__MAP_INTRO_SUGG__", json.dumps(json.load(open(SCRATCH + "canonical/map-intro-suggestions.json", encoding="utf-8"))["suggestions"], ensure_ascii=False, separators=(",", ":")))
 # 2026-11-06 (owner 23:51 #15): SKILLREC1 skill recommendations shown as tiles in the Map cards window (map name without the "(side map ...)" note)
 # 2026-11-07 (package UI24 #7): card power for the card editor, from tools/card_balance.js's report: {date, wr: {cardId: win %}}; null when the file is absent
 _cp_path = SCRATCH + "docs/balance/card-balance.json"
@@ -549,8 +554,8 @@ if _cp is not None and os.path.exists(_cp_path):
             _fx.setdefault(_k, True)
         _fp[_id] = [_r.get("attack"), _r.get("health"), _fx, _lv, 1 if "triggers" in (_r.get("skills") or []) else 0]
     _cp["fp"] = _fp
-app_src = sub_once(app_src, "__CARD_POWER__", json.dumps(_cp, ensure_ascii=False))
-app_src = sub_once(app_src, "__SKILL_RECS__", json.dumps([{"mapName": r["mapName"].split(" (")[0], "card": r["card"], "cardName": r["cardName"], "why": r.get("why", ""), "fx": r.get("proposedEffects")} for r in json.load(open(SCRATCH + "docs/skill-recommendations-2026-11-04.json", encoding="utf-8"))["rows"] if r.get("proposedEffects")], ensure_ascii=False))
+app_src = sub_once(app_src, "__CARD_POWER__", json.dumps(_cp, ensure_ascii=False, separators=(",", ":")))
+app_src = sub_once(app_src, "__SKILL_RECS__", json.dumps([{"mapName": r["mapName"].split(" (")[0], "card": r["card"], "cardName": r["cardName"], "why": r.get("why", ""), "fx": r.get("proposedEffects")} for r in json.load(open(SCRATCH + "docs/skill-recommendations-2026-11-04.json", encoding="utf-8"))["rows"] if r.get("proposedEffects")], ensure_ascii=False, separators=(",", ":")))
 # 2026-11-07 (package UI29): CONTENT16's pack plan (canonical/pack-plan.json) for the admin Pack editor: the zones, each list's rule, counts and
 # proposal (add / remove / movedIn, the proposed zone's cards) and every card's source (a pair [today, proposed] when the proposal changes it).
 # The long notes, budgets and issue lists stay in the file. A missing file bakes in null (the editor then shows the live lists only).
@@ -580,8 +585,8 @@ def _pack_plan_for_game(path):
         src[cid] = [s.get("source"), prop] if prop and prop != s.get("source") else s.get("source")
     zones = [{k: z.get(k) for k in ("id", "maps", "pack", "name", "mapNames", "submaps")} for z in d.get("zones", [])]
     return {"built": d.get("built", ""), "zones": zones, "packs": packs, "sources": src}
-app_src = sub_once(app_src, "__PACK_PLAN__", json.dumps(_pack_plan_for_game(SCRATCH + "canonical/pack-plan.json"), ensure_ascii=False))
-app_src = sub_once(app_src, "__CLAUDE_NEW__",json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/claude-new-cards.json", encoding="utf-8")).items() if k in ("theme5", "skillrec", "content17", "list1")}, ensure_ascii=False))  # 2026-11-07 (CONTENT17): + the per-map theme groups; 2026-11-13 (LIST1): + the NEW! gap picks
+app_src = sub_once(app_src, "__PACK_PLAN__", json.dumps(_pack_plan_for_game(SCRATCH + "canonical/pack-plan.json"), ensure_ascii=False, separators=(",", ":")))
+app_src = sub_once(app_src, "__CLAUDE_NEW__",json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/claude-new-cards.json", encoding="utf-8")).items() if k in ("theme5", "skillrec", "content17", "list1")}, ensure_ascii=False, separators=(",", ":")))  # 2026-11-07 (CONTENT17): + the per-map theme groups; 2026-11-13 (LIST1): + the NEW! gap picks
 # 2026-11-09 (package UI38): the admin Map cards window's bigger Prospects pool (fit ranking, concepts, families), docs/design/map-prospects-2026-11-09.json
 def _map_prospects_for_game(p):
     d = json.load(open(p, encoding="utf-8"))
@@ -612,7 +617,7 @@ def _pro_for_game(d):
                             for e in (m.get("wpro") or [])]
     return {"updated": d.get("updated"), "rule": d.get("rule"), "maps": out}
 _pro_file = SCRATCH + "canonical/pro-skirmishes.json"
-app_src = sub_once(app_src, "__PRO_SKIRMISHES__", json.dumps(_pro_for_game(json.load(open(_pro_file, encoding="utf-8"))) if os.path.exists(_pro_file) else {"maps": {}}, ensure_ascii=False))
+app_src = sub_once(app_src, "__PRO_SKIRMISHES__", json.dumps(_pro_for_game(json.load(open(_pro_file, encoding="utf-8"))) if os.path.exists(_pro_file) else {"maps": {}}, ensure_ascii=False, separators=(",", ":")))
 # 2026-11-07 (package BAL24, owner BAL21-2 09:10 / 09:14): Admin's PRO marks. From the newest docs/balance/pro-ease-*.json (by its "generated")
 # that plays the reference ladder (refs ladder-1 .. ladder-10) and the Map reference: per map, its N-SK decks (BPRO, else PRO, as skirmDecksOf)
 # and its N-WK decks (WPRO): win = those decks' mean win rate against the ladder decks (the ladder's losses), mapRef = the Map reference's mean
@@ -654,7 +659,7 @@ def _bal24_marks(pro):
             out["marks"][key] = {"win": win, "n": sum(r["n"] for r in lad), "mapRef": mref, "flag": ("strong" if weak else "weak") if hit else None,
                                  "flagDecks": [i for i, p in hit], "flagRef": (min(p for i, p in hit) if weak else max(p for i, p in hit)) if hit else None}
     return out
-app_src = sub_once(app_src, "__BAL24_PRO_MARKS__", json.dumps(_bal24_marks(json.load(open(_pro_file, encoding="utf-8"))) if os.path.exists(_pro_file) else {"marks": {}}, ensure_ascii=False))
+app_src = sub_once(app_src, "__BAL24_PRO_MARKS__", json.dumps(_bal24_marks(json.load(open(_pro_file, encoding="utf-8"))) if os.path.exists(_pro_file) else {"marks": {}}, ensure_ascii=False, separators=(",", ":")))
 # 2026-11-11 (package REF6, owner 00:16): Admin's reference win rates on a road fight's panel, from the newest complete docs/balance/ref6/ref6-*.json
 # (by its "generated"; node tools/ref6/measure.js --tag <t>): per fight "<mapId>:<key>" -> [mean, p10, p90 (game noise taken out), Map reference, Reference-2] in %, games
 def _ref6_labels():
@@ -670,9 +675,9 @@ def _ref6_labels():
         for k, x in (m.get("fights") or {}).items(): out["fights"][mid + ":" + k] = [x.get("mean"), x.get("p10e"), x.get("p90e"), x.get("mapRef"), x.get("ref2"), x.get("games")]
     return out
 app_src = sub_once(app_src, "__REF6_LABELS__", json.dumps(_ref6_labels(), ensure_ascii=False, separators=(",", ":")))
-app_src = sub_once(app_src, "__RAIDS__", json.dumps(_with_path_art(json.load(open(SCRATCH + "canonical/raids.json", encoding="utf-8"))), ensure_ascii=False))
+app_src = sub_once(app_src, "__RAIDS__", json.dumps(_with_path_art(json.load(open(SCRATCH + "canonical/raids.json", encoding="utf-8"))), ensure_ascii=False, separators=(",", ":")))
 # 2026-10-19 (package UT): each animal's kind, for the Codex's animal filter (canonical/animal-tags.json, python3 tools/animal_tags.py)
-app_src = sub_once(app_src, "__ANIMAL_GROUPS__", json.dumps({r["animal"]: r["group"] for r in json.load(open(SCRATCH + "canonical/animal-tags.json", encoding="utf-8"))["cards"] if r.get("animal")}, ensure_ascii=False, sort_keys=True))
+app_src = sub_once(app_src, "__ANIMAL_GROUPS__", json.dumps({r["animal"]: r["group"] for r in json.load(open(SCRATCH + "canonical/animal-tags.json", encoding="utf-8"))["cards"] if r.get("animal")}, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
 # insert GSAP + Flip, then the app script (which depends on both), right before </body> --
 # GSAP must load and register its plugin BEFORE arena_app.js runs (it calls gsap.Flip.from()
 # and gsap.timeline() at module-eval-adjacent times, e.g. inside renderBoard()).
@@ -744,7 +749,8 @@ if not INLINE:
     _RS, _RE = "/*REF-DECK-SETS-START*/", "/*REF-DECK-SETS-END*/"
     _a = out.index(_RS) + len(_RS); _b = out.index(_RE, _a)
     _data_urls = {"ref-decks": _js_asset("ref-decks", '(window.__BW_DATA=window.__BW_DATA||{})["ref-decks"]=' + out[_a:_b] + ";\n"),
-                  "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n")}
+                  "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n"),
+                  "card-notes": _js_asset("card-notes", '(window.__BW_DATA=window.__BW_DATA||{})["card-notes"]=' + json.dumps(card_notes_obj, ensure_ascii=False, separators=(",", ":")) + ";\n")}  # 2026-12-25 (CLEANUP1-P1)
     out = out[:_a] + "bwDataInit('ref-decks')" + out[_b:]
     _U0, _U1 = "/*BW-DATA-URLS*/", "/*BW-DATA-URLS-END*/"
     _a = out.index(_U0) + len(_U0); _b = out.index(_U1, _a)
@@ -762,13 +768,16 @@ if not INLINE:
     # 2026-12-09 (package LOAD2): whole screens players rarely open leave the app script for assets/js/grp-<name>.<hash>.js, loaded on first use (ensureGroup); see tools/build/split_groups.js
     import subprocess as _spg, tempfile as _tf
     _app_text = out[_a + len(_AB):_b]
+    _pa, _pb = _app_text.index("/*BW-PUZZLE-START*/"), _app_text.index("/*BW-PUZZLE-END*/")
+    _pz_text = _app_text[_pa:_pb]; _app_text = _app_text[:_pa] + _app_text[_pb:]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:])
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
+    _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)

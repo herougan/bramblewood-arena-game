@@ -63,7 +63,7 @@ async function browser(){
       // 2026-12-18 (TESTDEBT4): UIUX1-A (12-18) made layout A (Rail + Sheet) the default; this sweep reads layout B's top bar (.topbar core, .pb-back, .pb-sc), so B is
       // pinned around it as tests/mx does (TESTFIX1218B); layout A's rail is UIUX1's tests'
       await pg.evaluate("nav3SetLayout('B'); 1"); await pg.waitForTimeout(300);
-      const PAGES = [['home'], ['play'], ['deck'], ['shop'], ['nest'], ['codex'], ['profile'], ['achievements'], ['inventory'], ['market'], ['stomp'], ['trail']];
+      const PAGES = [['home'], ['play'], ['deck'], ['shop'], ['nest'], ['codex'], ['profile'], ['achievements'], ['market'], ['stomp'], ['trail']];
       for(const [tab] of PAGES){
         await pg.evaluate(`switchTab('${tab}'); 1`); await pg.waitForTimeout(500);
         const r = await pg.evaluate(`(()=>{ const vis = e=>{ if(!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };

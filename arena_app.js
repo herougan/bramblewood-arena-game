@@ -4798,6 +4798,7 @@ function buildCardDefs(){
   // Owl Nightwatch, Tomcat and Sergeant Bramblefox were saved before their art existed and hid it).
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && !lc.art && b.art) lc.art = b.art; });
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.levelBonus == null && b.levelBonus) lc.levelBonus = JSON.parse(JSON.stringify(b.levelBonus)); }); // 2026-11-18 (LVL10 release): a live edit saved before LVL10 has no levelBonus; it keeps the built card's growth (was: the whole-card row dropped it and the card fell back to the old curve)
+  Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.creatorNote == null && b.creatorNote) lc.creatorNote = b.creatorNote; }); // 2026-12-25 (CLEANUP1-P1): a row saved before the card-notes file loaded (a poll brings it back) gets its note again; '' is a deliberate clear
   // 2026-10-16 (user: "All Worthy cards become Bounty."): the safety net for any way an old Worthy got into the overlay (a save, a restore).
   Object.keys(liveCards).forEach(id=>{ const m = migrateWorthyToBounty(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; });
   Object.keys(liveCards).forEach(id=>{ const m = sk1MigrateSiege(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; }); // 2026-10-19 (package SK1): Demolisher is Siege now
@@ -5226,6 +5227,7 @@ function cardWhereToGetText(d){
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)}); // CONTENT18 (2026-11-08)
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); } // 2026-10-19 (package RC, owner 09:53): crafted in the Forge's Raid tab, not dropped
+  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from'); // 2026-12-25 (package PUZZLE2): a puzzle's card says so (the group is loaded by a map past Map 0 or by the Codex Puzzles page)
   return 'Not obtainable yet';
 }
 // Map numbers and skirmish codes (2026-10-10, user: "Skirmish ID-names X-Y"; then "Pebble Beach counts as Map 3"): the
@@ -8656,13 +8658,14 @@ const animalCap = s=> String(s || '').replace(/^\w/, c=> c.toUpperCase());
 // The chips under a card's name in its detail view.
 function animalChipsHTML(d){
   const out = [];
-  if(d && d.animal){
-    out.push(`<span class="cd-chip cd-animal" title="${escapeAttr(TX('ui.codex-animal-tip', {animal: d.animal}))}">🐾 ${escapeHtml(animalCap(d.animal))}</span>`);
-    if(d.subtype) out.push(`<span class="cd-chip cd-subtype" title="${escapeAttr(TX('ui.codex-subtype-tip', {subtype: animalSubtypeLabel(d.subtype), animal: d.animal}) + (d.subtype === 'undead' ? ' ' + TX('ui.eng26-undead-rule') : ''))}">${ANIMAL_SUBTYPE_ICON[d.subtype] || '✨'} ${escapeHtml(animalSubtypeLabel(d.subtype))}</span>`);
+  if(d && d.animal){ // 2026-12-25 (CRIT2-7): one chip per fact
+    const sp = (d.species || []).map(x=> x.toLowerCase());
+    if(!/^(plant|fungus|structure)$/.test(d.subtype) && !sp.includes(d.animal) && !sp.includes('plant')) out.push(`<span class="cd-chip cd-animal" title="${escapeAttr(TX('ui.codex-animal-tip', {animal: d.animal}))}">🐾 ${escapeHtml(animalCap(d.animal))}</span>`);
+    if(d.subtype && !sp.includes(d.subtype) && d.subtype !== d.rarity) out.push(`<span class="cd-chip cd-subtype" title="${escapeAttr(TX('ui.codex-subtype-tip', {subtype: animalSubtypeLabel(d.subtype), animal: d.animal}) + (d.subtype === 'undead' ? ' ' + TX('ui.eng26-undead-rule') : ''))}">${ANIMAL_SUBTYPE_ICON[d.subtype] || '✨'} ${escapeHtml(animalSubtypeLabel(d.subtype))}</span>`);
   }
   // ENG26 (2026-11-06, owner 09:29 #4): an Undead card (species or subtype) says how heals and cures treat it
   if(d && (d.subtype === 'undead' || (d.species || []).includes('Undead') || (d.effects || {}).undead /* ENG33: the Undead skill is the status too */)) out.push(`<span class="cd-chip cd-undead-rule" title="${escapeAttr(TX('ui.eng26-undead-rule'))}">🧟 ${escapeHtml(TX('ui.eng26-undead-rule'))}</span>`);
-  if(d && d.faction === 'base') out.push(`<span class="cd-chip cd-base" title="${escapeAttr(TX('ui.codex-base-tip'))}">🌰 ${escapeHtml(TX('ui.codex-base-chip'))}</span>`);
+  if(d && d.faction === 'base' && d.kind === 'baby' && d.rarity !== 'starter') out.push(`<span class="cd-chip cd-base" title="${escapeAttr(TX('ui.codex-base-tip'))}">🌰 ${escapeHtml(TX('ui.codex-base-chip'))}</span>`);
   return out;
 }
 // 2026-11-01 (package UI13, HH1; owner 11-01 00:29: "a card kind beside rarity: Base, Baby, Faction"): only Baby is stored (kind:"baby" in
@@ -8737,6 +8740,7 @@ function codexShell(){
     ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
     ${tabOpen('mapcodex') ? cxTab('maps', '🗺️', 'Maps') : ''}
     ${cxTab('halloffame', '🏛', 'Hall of Fame')}
+    ${cxTab('puzzles', '🧩', TX('ui.pz-codex-tab'))}
     ${'' /* 2026-10-15 (user: "For non-admins, Log, Deleted, Reference shouldn't be available"): admin-only, like Deleted and Log. */}
     ${adminModeEnabled ? cxTab('reference', '📚', 'Reference') : ''}
     ${adminModeEnabled ? cxTab('deleted', '🗑', 'Deleted') + cxTab('txns', '🧾', 'Log') : ''}
@@ -8954,7 +8958,7 @@ function renderCodex(){
   const toDeckBtn = document.getElementById('codexToDeckBtn');
   if(toDeckBtn) toDeckBtn.addEventListener('click', ()=> switchTab('deck'));
   codexTurnFn = null; codexAlbumState = null; // 2026-10-18 (package C): the album / book set these again when they draw
-  { const sc = document.getElementById('codexScore'); if(sc) setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
+  { const sc = document.getElementById('codexScore'); if(sc && codexSubTab === 'browse') setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
   const body = document.getElementById('codexBody');
   body.classList.remove('nav2-railed'); // 2026-12-02 (package TESTFIX22): a class instead of :has() (perf2); browse adds it back with the rail
   if(codexSubTab==='brambles'){ body.innerHTML = bramblesTabHTML(); wireCardTileFlourish(body); wireBramblesTab(body); return; } // + the filter bar (2026-10-19, package UX2)
@@ -8966,6 +8970,7 @@ function renderCodex(){
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
   if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
+  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; } // 2026-12-25 (package PUZZLE2): the Puzzles page; offline it says so
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
     body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
@@ -11480,7 +11485,7 @@ function skillsByMapHTML(){
 // Skills book (2026-10-18, package C, owner 20:31: "codex: skills - look like pages in a book"; 20:36: "Skills and cards dont show up
 // if you havent seen them before ... Maybe some basic skills become '?' as you progress. But otherwise, skills are hidden till
 // seen"). Was skillCodexHTML, a flat list (2026-10-13: every skill you've met, what it does and what answers it; 2026-10-15: a text
-// filter). Now an open book: two facing parchment pages on a wide screen, one on a phone. Page 1 is the contents (chapters, an A to Z
+// filter). Now an open book: two facing parchment pages on a wide screen, one on a phone. A strip turns to a chapter or letter (A to Z
 // index), then the Skills chapter, then the Field effects chapter, each entry laid out like a field guide (icon, name, the Codex text,
 // what answers it). Prev / next, the arrow keys and a swipe turn the page (codexLeafTurn; still with reduced motion or Low effects).
 //   Seen: a skill is in the book once it is on a card you have seen (codexRevealedForPlayer, the album's rule) or its coach tip has
@@ -11842,7 +11847,7 @@ function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
       <div class="sk-filter bk-filter"><input data-text-filter type="search" id="skFilterInput" placeholder="${escapeAttr(TX('ui.book-filter'))}" aria-label="${escapeAttr(TX('ui.book-filter'))}" autocomplete="off" value="${escapeAttr(skillCodexQuery)}"><small id="skFilterCount" aria-live="polite"></small></div>
-      <div class="bk-pager" id="bkPager"></div></div>${adminModeEnabled ? `<button type="button" class="btn small bk-maps-toggle${skillMapsShown ? ' is-on' : ''}" id="bkMapsBtn" aria-pressed="${skillMapsShown}" title="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}" aria-label="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}">🗺️</button>` : ''}
+      <div class="bk-pager" id="bkPager"></div><div class="bk-az" id="bkAz"></div></div>${adminModeEnabled ? `<button type="button" class="btn small bk-maps-toggle${skillMapsShown ? ' is-on' : ''}" id="bkMapsBtn" aria-pressed="${skillMapsShown}" title="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}" aria-label="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}">🗺️</button>` : ''}
     ${adminModeEnabled ? `<div class="bk-skm-row"${skillMapsShown ? '' : ' hidden'}><button type="button" class="btn small" id="bkSkMapBtn" title="${escapeAttr(TX('ui.skmap1-btn'))}" aria-label="${escapeAttr(TX('ui.skmap1-btn'))}">📋</button></div>` : ''}<div class="bk-book" id="bkBook"></div></div>`; // 2026-11-15 (package SKMAP1): the Skills by map button; 2026-11-13 (package UI52, owner 11:50 #4): the page count (on a phone with its turn buttons) sits in the filter row; the Triggers lesson resets from the Profile
   const all = skillBookEntries();
   codexBookState = {all, entries:null, pages:null, items:null, L:null};
@@ -11883,22 +11888,21 @@ function bookBuild(keepPage){
   // a chapter heading never ends a page on its own: it is packed with the entry after it
   const packed = bookPaginate(heights, cap, gap, brk);
   for(let i = 0; i < packed.length - 1; i++){ const pg = packed[i], last = pg[pg.length - 1]; if(items[last] && items[last].head){ pg.pop(); packed[i + 1].unshift(last); if(!pg.length){ packed.splice(i, 1); i--; } } }
-  S.pages = [{toc:true}].concat(packed.map(idx=> ({items: idx})));
-  // where each chapter and letter starts, for the contents page
+  S.pages = packed.length ? packed.map(idx=> ({items: idx})) : [{none:true}];
+  // where each chapter and letter starts, for the strip
   S.chStart = {}; S.az = {};
   S.pages.forEach((pg, pi)=> (pg.items || []).forEach(i=>{ const it = items[i]; if(it.head && S.chStart[it.ch] == null) S.chStart[it.ch] = pi;
     if(it.e && !it.e.hint && it.ch === 'sk'){ const L = (it.e.name[0] || '').toUpperCase(); if(L && S.az[L] == null) S.az[L] = pi; } }));
-  if(!keepPage) skillBookPage = (words.length && S.L.pages === 1 && S.pages.length > 1) ? 1 : 0; // a search opens on its first match
+  if(!keepPage) skillBookPage = 0;
+  bookStrip(S);
   bookDraw();
 }
-function bookTocHTML(S){
-  const chapters = BOOK_CHAPTERS.filter(c=> S.chStart[c.ch] != null).map(c=>{ const n = S.entries.filter(e=> e.ch === c.ch && !e.hint).length;
-    return `<li><button type="button" class="bk-toc-row" data-bkgo="${S.chStart[c.ch]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.chStart[c.ch] + 1}))}"><span>${c.icon} ${escapeHtml(c.title())} <small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n}) : TX('ui.book-chapter-seen', {n}))}</small></span><i aria-hidden="true"></i><b>${S.chStart[c.ch] + 1}</b></button></li>`; }).join('');
-  const letters = Object.keys(S.az).sort();
-  const words = skillCodexQuery.trim();
-  return `<h3 class="bk-title">${escapeHtml(TX('ui.book-contents'))}</h3>
-    ${chapters ? `<ol class="bk-toc">${chapters}</ol>` : `<p class="bk-intro">${escapeHtml(words ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`}
-    ${letters.length > 1 ? `<h4 class="bk-az-h">${escapeHtml(TX('ui.book-az'))}</h4><div class="bk-az">${letters.map(L=> `<button type="button" data-bkgo="${S.az[L]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.az[L] + 1}))}">${escapeHtml(L)}</button>`).join('')}</div>` : ''}`;
+// 2026-12-25 (UISWARM1-CODEX-1): chapter icons and A to Z in one strip over the book; the contents page is gone.
+function bookStrip(S){
+  const bar = document.getElementById('bkAz'); if(!bar) return;
+  const ch = BOOK_CHAPTERS.filter(c=> S.chStart[c.ch] != null), go = (p, label, cls)=> `<button type="button" data-bkgo="${p}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${cls}</button>`;
+  bar.innerHTML = (ch.length > 1 ? ch.map(c=> go(S.chStart[c.ch], c.title(), c.icon)).join('') : '') + Object.keys(S.az).sort().map(L=> go(S.az[L], L, escapeHtml(L))).join('');
+  bar.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
 }
 // The pages from `first` (one, or two side by side): pages[i] is {toc}, {items:[...]} or {blank}.
 function bookSpreadHTML(pages, first, per, tabs){
@@ -11906,7 +11910,7 @@ function bookSpreadHTML(pages, first, per, tabs){
   const page = (pg, i, side)=>{
     if(!pg) return `<section class="bk-page pg-${side} is-blank" aria-hidden="true"></section>`;
     let head = '', inner = '';
-    if(pg.toc) inner = bookTocHTML(S);
+    if(pg.none) inner = `<p class="bk-intro">${escapeHtml(skillCodexQuery.trim() ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`;
     else if(pg.items){ const it0 = S.items[pg.items[0]], ch = BOOK_CHAPTERS.find(c=> c.ch === it0.ch); head = ch ? ch.title() : ''; inner = pg.items.map(i=> S.items[i].html).join(''); }
     return `<section class="bk-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S && S.pages ? S.pages.length : 1}))}"><header class="bk-run">${escapeHtml(head)}</header><div class="bk-body">${inner}</div><footer class="bk-foot">${pg.blank ? '' : i + 1}</footer></section>`;
   };
@@ -11921,7 +11925,6 @@ function bookDraw(){
   // 2026-10-19 (package CX, owner 14:07): the page count above, the turn tabs (‹ « › ») on the book's edges (bookSpreadHTML)
   book.innerHTML = bookSpreadHTML(S.pages, skillBookPage, per, per === 2);
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
-  book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
   book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); }; // 2026-12-24 (CODEX3): a second tap closes
     b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
@@ -12463,7 +12466,7 @@ function cardUsageStatsHTML(defId){
     // to view stats'"): the signed-out case used to be a paragraph of explanatory text; it's now
     // a real button (wired in openCardDetail) that opens the actual sign-in flow, not just a
     // pointer to go find the Profile tab yourself.
-    if(s.reason==='signedout') return `<button type="button" class="btn small" id="cdSignInStatsBtn">Sign in to view stats</button>`;
+    if(s.reason==='signedout') return document.querySelector('.fxv-chest, .fxf-rcs') ? '' /* UISWARM1 */ : `<button type="button" class="btn small" id="cdSignInStatsBtn">Sign in to view stats</button>`;
     const msg = s.reason==='loading' ? 'Loading your match history…' : 'Not played in a recorded match yet.';
     return `<p class="panel-sub cd-stat-note">${msg}</p>`;
   }
@@ -12567,7 +12570,7 @@ function cardSocketDetailHTML(defId, d, one){ // 2026-12-23 (CARD2): one = {gem}
     parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}${one ? '' : `<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small>`}</div>`;
+  return `<div class="cd-where cd-socket"${one ? '' : ` title="${escapeAttr(TX('ui.h1-detail-how'))}"`}><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}</div>`;
 }
 let cardDetailCtl = null; // 2026-10-30 (package CS-C): the open Card Detail overlay's Detail card
 let cardDetailUnbind = null; // 2026-11-13 (package AUDIT1): removes the open Card Detail's Escape and outside-click listeners
@@ -12648,7 +12651,7 @@ function openCardDetail(defId, opts){
   // columns — the card big on the left; its name, chips, stat tiles, abilities, flavour and where
   // to get it on the right. Stacks on phones.
   const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */, cardSeriesChipHTML(d) /* 2026-12-06 (PACKS4-C): the set */]
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* UI13 */, ['series0', d.kind === 'baby' ? 0 : 'factions'].includes(cardSeriesOf(d)) ? '' : cardSeriesChipHTML(d) /* PACKS4-C: the set */]
     .concat((d.species||[]).slice(0,2).map(sp=> `<span class="cd-chip cd-species" title="${escapeAttr(SPECIES_PHYLUM[sp] && SPECIES_PHYLUM[sp] !== sp ? sp + ' · ' + SPECIES_PHYLUM[sp] : sp)}">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`))
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
@@ -12661,17 +12664,12 @@ function openCardDetail(defId, opts){
     return [...new Set((txt.match(/"([a-z0-9][a-z0-9-]{2,60})"/g)||[]).map(x=> x.slice(1, -1)))].filter(x=> x !== d.id && defsAll[x] && !defsAll[x].test).slice(0, 2); })();
   const spawnHTML = spawnIds.length ? `<aside class="cd-spawns" aria-label="Cards it brings">${spawnIds.map(id=>{ const sd = getCardDefs()[id], sl = describeEffects(sd);
       return `<div class="cd-spawn"><h3>Brings</h3>${cardTileHTML(sd, {inPlay:true})}${sl.length ? `<div class="cd-spawn-ab">${abilityListHTML(sl)}</div>` : '<p class="panel-sub">A plain stat card.</p>'}</div>`; }).join('')}</aside>` : '';
-  const tiles = `<div class="cd-tiles">
-      <span class="cdt-atk"><b>${d.attack||0}</b><small>⚔ Attack</small></span>
-      <span class="cdt-hp"><b>${d.health||0}</b><small>❤ Health</small></span>
-      <span class="cdt-cost"><b>${d.cost||0}</b><small>🪵 Cost</small></span>
-      <span class="cdt-wait"><b>${d.wait||0}</b><small>⏳ Wait</small></span>
-    </div>`;
+  const usage = isUnit ? '' : cardUsageStatsHTML(baseId), record = isUnit ? '' : cardRecordHTML(baseId); // 2026-12-25 (UISWARM1)
+  const statsHTML = (usage ? `<div class="cd-stats-block">${usage}</div>` : '') + record;
   overlay.innerHTML = `<div class="modal card-detail-card ${spawnIds.length ? 'has-spawns' : ''} ${mechLine === 'devilry' || mechLine === 'grace' ? 'cd-grp-' + mechLine : ''}">
       <button type="button" class="modal-close-btn cd-x-solo" id="cdCloseXBtn" title="Close" aria-label="Close">✕</button>
       <div class="cd-grid">
-      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to turn, a tap flips it slowly, CARD2 2026-12-23) with
-           an admin's finishes, skins and ▶ Attack under it; the 🔍 Inspect button and its second overlay are gone */}
+      ${'' /* CS-C: the Detail card (tilt, drag to turn, tap flips slowly, CARD2); admin finishes, skins and ▶ Attack under it */}
       <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${foil /* 2026-12-23 (CARD2): the viewed card's own finish, not any foil copy you own */ ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
       <div class="cd-info">
       ${'' /* 2026-10-13 (user: "Don't repeat the name of the card in the card detail. Don't repeat its stats too!"): the card shows both */}
@@ -12679,21 +12677,17 @@ function openCardDetail(defId, opts){
       <div class="cd-chips">${chips}</div>
       ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
       ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null) /* 2026-10-24 (package H1): the socket */}
-      <div class="cd-abilities"><h3>Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
+      <div class="cd-abilities"><h3 class="sr-only">Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
       ${fromCodex ? neCodexCopiesHTML(defId) : '' /* 2026-10-24 (package NE, owner 17:01 #12) */}
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
       ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
-      ${isUnit ? '' : `<div class="cd-stats-block">${cardUsageStatsHTML(baseId)}</div>
-      ${cardRecordHTML(baseId)}`}
+      ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
       ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
       </div>
       ${spawnHTML}
       </div>
-      <div class="modal-actions">
-        ${adminModeEnabled && !isUnit ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
-        <button class="btn primary" id="cdCloseBtn" type="button">Close</button>
-      </div>
+      ${adminModeEnabled && !isUnit ? '<div class="modal-actions"><button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button></div>' : ''}
     </div>`;
   overlay.hidden = false;
   const onKey = e=>{ if(e.key==='Escape') close(); }, outsideClick = e=>{ if(e.target===overlay) close(); };
@@ -12705,7 +12699,6 @@ function openCardDetail(defId, opts){
     if(opts && opts.returnFocus && opts.returnFocus.isConnected && opts.returnFocus.focus) try{ opts.returnFocus.focus(); }catch(e){} };
   document.addEventListener('keydown', onKey);
   document.getElementById('cdCloseXBtn').addEventListener('click', close);
-  document.getElementById('cdCloseBtn').addEventListener('click', close);
   overlay.addEventListener('click', outsideClick);
   const editBtn = document.getElementById('cdEditBtn');
   if(editBtn) editBtn.addEventListener('click', ()=>{ close(); if(opts && opts.codex && codexNavIds.includes(defId)) ceNavSet(codexNavIds, 'codex'); /* UI27 #17: Previous / Next in the Codex's order */ openCardEditor(defId); });
@@ -12717,6 +12710,7 @@ function openCardDetail(defId, opts){
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
   if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
+  if(adminModeEnabled && !bwDataReady('card-notes')){ let typed = false; overlay.addEventListener('input', ()=>{ typed = true; }, {once: true}); bwData('card-notes').then(()=>{ if(!typed && cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }, ()=>{}); } // 2026-12-25 (CLEANUP1-P1): the dated note arrives with the card-notes file
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
   overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
@@ -12769,7 +12763,7 @@ let cardInspectStop = null;
 function neInspectDetailHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
   const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`, cardSeriesChipHTML(d) /* 2026-12-06 (PACKS4-C): the set */]
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`, cardSeriesOf(d) === 'series0' ? '' : cardSeriesChipHTML(d)]
     .concat((d.species || []).slice(0, 2).map(sp=> `<span class="cd-chip cd-species">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`)).join('');
   let where = ''; try{ where = cardWhereToGetText(d); }catch(e){}
   // 2026-10-25 (package PL2, owner 22:28 #9: "Card detail: where to get it changes to -> a square pill that says 'Pack 1' etc."; SS#2: the
@@ -13354,7 +13348,7 @@ function nodeFirstClearCardIds(mapId, nodeKey){ const own = nodeRewardCardIds(ma
 // `unattainable: true` can't come out of a pack, a reward, a find, a craft or a promotion. Base, starter and tutorial
 // cards, tokens, tests, materia and the hero stay obtainable so a new player can still play. Card editor: "Obtainable".
 // Admin grants (Admin → give a card) still work.
-const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop']); // cardDrop (2026-10-12): an enemy's card dropped after a win
+const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop', 'puzzle']); // puzzle (2026-12-25, package PUZZLE2): a puzzle's once-paid card; cardDrop (2026-10-12): an enemy's card dropped after a win
 // 2026-10-12 (09:48, user: "The Not obtainable flag seems wrong at the moment. Many of these are used in our maps. These need to
 // be dynamic. Only if they have no source are they flagged as such"): a card is unobtainable only when nothing gives it out:
 // no skirmish reward node, no pack pool, no event, not a Base card. Tokens, tests, materia and the hero don't count.
@@ -14836,7 +14830,7 @@ function readEditorFormIntoCard(){
   // clobbering it from a form field that no longer exists.
   c.tags = c.tags || [];
   c.flavor = document.getElementById('fFlavor').value.trim();
-  c.creatorNote = document.getElementById('fCreatorNote').value.trim();
+  { const el = document.getElementById('fCreatorNote'); if(el.value !== el.defaultValue) c.creatorNote = el.value.trim(); } // 2026-12-25 (CLEANUP1-P1): written only when changed since the form was drawn: a box drawn blank before the notes loaded never blanks one; clearing it on purpose does
   const bounty = Number(document.getElementById('fBounty').value)||0;
   // Stone/Metal reward (2026-09-27, item 6): same additive-only scope as Stone/Metal cost above
   // — captured in card data, not yet paid out by the engine's own bounty-payout logic.
@@ -16916,7 +16910,7 @@ function profileUpgradesHTML(){
   const rows = FACILITY_UPGRADE_PLACES.filter(f=> featureUnlockedSafe(f.place)).map(f=>{ const u = facilityUpgradeState(f.place);
     return `<button type="button" class="pf-upg-row ${u.ready ? 'is-ready' : ''}" data-facility-upgrades="${f.place}" title="${escapeAttr(TX('ui.upg-sum-open'))}"><span class="pf-upg-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(f.label)}</b><small>${escapeHtml(TX('ui.upg-sum-steps', {n: u.done, of: u.of}))}</small>${u.ready ? `<em>${escapeHtml(TX('ui.upg-sum-ready'))}</em>` : ''}<span class="pf-go" aria-hidden="true">›</span></button>`; }).join('');
   if(!rows) return '';
-  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3><p class="panel-sub">${escapeHtml(TX('ui.upg-sum-sub'))}</p>${rows}</div>`;
+  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3>${rows}</div>`;
 }
 document.addEventListener('click', e=>{ const t = e.target && e.target.closest; if(!t) return;
   const go = e.target.closest('[data-facility-upgrades]'); if(go){ e.preventDefault(); openFacilityUpgrades(go.dataset.facilityUpgrades); return; }
@@ -17508,6 +17502,7 @@ function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblew
 // happen" trigger gets built on top of it next; CARD_UNLOCK_SOURCES is deliberately a plain
 // label registry, not a trigger/condition system — no condition-checking is wired to it yet.
 const CARD_UNLOCK_SOURCES = {
+  puzzle: 'Puzzle reward', // 2026-12-25 (package PUZZLE2): the unlock log's name for it
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster', // 2026-10-23 (package RW3)
   tutorialReward: 'Tutorial series reward',
@@ -18208,7 +18203,7 @@ function setAdminMode(on){
   // 2026-10-12 (user: "When admin is turned off, remove the admin controls in the card"): redraw what's on screen so no
   // admin button (skirmish panel, card details, Codex) survives the switch.
   if(was !== adminModeEnabled){ try{ document.body.classList.toggle('is-admin', adminModeEnabled); }catch(e){}
-    try{ const cd = document.getElementById('cdCloseBtn'); if(cd) cd.click(); }catch(e){}
+    try{ const cd = document.getElementById('cdCloseXBtn'); if(cd) cd.click(); }catch(e){}
     try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
     try{ if(!matchState && typeof switchTab === 'function' && currentTab) switchTab(currentTab); }catch(e){} }
 }
@@ -20950,6 +20945,10 @@ const SYNC3_RELOAD = {
 };
 // SYNC3:END
 // ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
+// 2026-12-25 (package PUZZLE2): the puzzle save rides the progress blob; the screens and data are the lazy group `puzzle` (bramblewood-puzzle-ui.js)
+function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
+function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
+Promise.resolve().then(pzRegisterSave);
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
   const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
@@ -24120,7 +24119,9 @@ const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
-function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; if(name === 'card-notes') bwCardNotesApply(__BW_DATA[name]); else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+// 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
   if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
@@ -24146,7 +24147,7 @@ function ensureGroup(name, retry){
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> ensureGroup(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
     document.head.appendChild(s); }));
 }
-openCardEditor = bwGate(['skill-costs'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
+openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
@@ -26346,7 +26347,7 @@ function medalsGridHTML(){
       <span class="qn-medallion" style="--p:${pct}"><span>${t>=0 ? MEDAL_ICONS[t] : m.icon}</span></span>
       <span class="qn-medal-l">${escapeHtml(m.label)}</span><span class="qn-medal-v">${v.toLocaleString()}${next!=null ? `<small> / ${next.toLocaleString()}</small>` : ''}</span></div>`; }).join('');
 }
-function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals <small>lifetime stats: for bragging, not power</small></h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
+function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals</h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
 // Quests on the Notice board (2026-10-15, user: "Can we show quests in the Notice board?"): a "Your quests" list heads the board,
 // one line per quest still going (today's notices, this week's tier, errands you took, the next step of each Journey) with its
 // progress; a tap scrolls to that quest's note. Finished ones say "Claim!".
@@ -32909,6 +32910,7 @@ ${fogHTML}
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
+  if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
   mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
   mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
@@ -54075,7 +54077,7 @@ function cos2StripHTML(){
   const scOpen = COS.unlocked(((COS.catalogue.proposedSlots || [])[0] || {}).unlock, ctx), sd = scOpen && prof.showcaseCard ? defs[prof.showcaseCard] : null;
   const sc = sd && !sd.locked && !sd.test ? `<span class="cos2-show" title="${escapeAttr(TX('ui.cos2-showcase'))}">${cardTileHTML(sd, {inPlay: true})}</span>` : '';
   const isNew = COS.items().some(it=> COS.isNew(it.id, c));
-  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
+  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small pf-rivals" id="pfRivalsBtn">👁 ${escapeHtml(TX('ui.pf-others'))}</button><button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
 }
 // an achievement's cosmetics, on its row beside the Leaves and Dust
 function cos2AchvChipsHTML(achvId){
@@ -65188,6 +65190,7 @@ function renderHome(){
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   startTipTicker(document.getElementById('homeTipTicker'));
+  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
 // it's the last visited feature page. Fix this. I pressed codex and it went to Forge"): every Home button opens its own page's
@@ -65397,8 +65400,8 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   if(!useRaidTicketItem()){ denyShake(b); showToast(TX('toast.raid-ticket-none'), 'error'); return; }
   try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('toast.raid-ticket-used', {n: currentRaidPoints()}), 'ok');
-  if(b.closest('#view-inventory')) renderInventory();
-  else { const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body); }
+  const bag = b.closest('.inv-bag'); if(bag){ renderInventory(); (bag.querySelector('[data-inv="' + invSel + '"]') || document.querySelector('.inv-ov [data-x]')).focus(); } // 2026-12-25 (UISWARM1): focus stays in the drawer, so Esc works
+  const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body);
 });
 // On the Shop's shelf once the Raid tab is open; one a buy, buying stops at RAID_TICKET_ITEM_CAP held.
 // 2026-10-23 (package RW3, owner on RK2: "You can only buy if they have it. It sells out in one (1). It appearing is random."): the cart
@@ -65612,49 +65615,52 @@ function invVisible(items, seen){
     else if(it.count > 0 || st > 0) out.push(Object.assign({isNew:false}, it)); });
   return {list: out, changed};
 }
+// 2026-12-25 (UISWARM1, owner 12-23 "never be a full page"; board d3c-inv-2): the Chest is a drawer with a belt of pouches; the tapped one unrolls an item window.
+let invSel = null;
+function openInventory(){
+  if(matchState && !matchState.over) return;
+  if(!tabOpen('inventory') || tutorialGateBlocks('inventory')){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; }
+  const el = document.createElement('div'); el.className = 'inv-bag'; invSel = null;
+  bwSheet({title: TX('ui.nav4-chest'), body: el, onOpen: ov=> ov.classList.add('inv-ov')});
+  renderInventory();
+}
 function renderInventory(){
-  const root = document.getElementById('view-inventory'); if(!root) return;
+  const root = document.querySelector('.inv-bag'); if(!root) return;
   const invSeen = loadInvSeen(); let invSeenChanged = false;
   const shown = (items, sk)=>{ const r = invVisible(items.map(it=> Object.assign({}, it, {key: sk + ':' + it.key})), invSeen); if(r.changed) invSeenChanged = true; return r.list; };
-  const defs = getCardDefs(), n = nestState(), st = materiaStore(); // unopened packs left the shelf 2026-10-14 (they open at once)
-  const cell = (icon, count, label, sub)=> `<div class="inv-cell"><span class="inv-ico">${icon}</span><b class="inv-n">${count}</b><span class="inv-label">${escapeHtml(label)}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  // Materia in square slots (2026-10-12, user: "Materia should use square slots. Then its the icon, with a x4 on the btm right.
-  // Hovering over it gives you the name of the item").
-  const slot = (icon, count, name, sub, isNew)=> `<div class="inv-slot ${count ? '' : 'is-empty'} ${isNew ? 'is-new' : ''}" tabindex="0" title="${escapeAttr(name + (sub ? ' · ' + sub : '') + (count ? '' : ' · none left'))}" aria-label="${escapeAttr(name + ': ' + count + (isNew ? ', new' : ''))}"><span class="inv-slot-ico">${icon}</span>${count ? `<b class="inv-slot-n">×${count}</b>` : ''}${isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</div>`;
-  const slots = (list, none)=> list.length ? list.map(it=> slot(it.icon, it.count, it.name, it.sub, it.isNew)).join('') : `<p class="panel-sub inv-none">${none}</p>`;
-  const mat = slots(shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, sub:''})), 'mat'), 'No Materia yet. It comes from duplicates and the road.');
-  const nestCells = Object.keys(NEST_TYPES).map(t=>{ const k = n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length; return k ? cell(NEST_TYPES[t].icon, k, NEST_TYPES[t].name, 'eggs &amp; babies') : ''; }).join('');
-  const crystals = slots(shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', sub:'for Enchanting'})), 'cry'), 'No crystals yet.');
-  const wallet = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> cell(CURRENCY_META[k].glyph, myCurrencies[k]||0, CURRENCY_META[k].label, '').replace('<div class="inv-cell">', `<div class="inv-cell" data-cur-kind="${k}">`)).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
-  // 2026-10-15 (user: "The first 'explanation card' in inventory does not need to be included. Self explanatory." and "Don't show
-  // the 'Scale trail' in inventory."): the heading card is a screen-reader heading only, and the Scale Trail is off the shelf.
-  root.innerHTML = `<div class="inv-page">
-    <h2 class="sr-only">🎒 Inventory</h2>
-    ${featureUnlockedSafe('fieldkit') ? (()=>{ const ic = loadItems().counts;
-      // 2026-10-14 (user: "the field kit subtext 'in a fight against...' -> say skirmish instead, and leave some margin between it
-      // and the item slots"): skirmish wording; the note sits under the slots with its own top margin (.inv-kit-note).
-      const kit = shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, name:d.name, sub:d.desc})), 'kit');
-      // 2026-10-17 (user: "The field kit card itself can also have a pack."): the Field kit is a card with the traveller's satchel
-      // (pixel art, .inv-kit-pack) beside the slots, and it says where items come from (2026-10-23, EB: 2% per ⚡ a Conquest win, at most 3 a day).
-      const left = skirmishKitLeftToday();
-      return `<section class="panel inv-sec inv-kit"><div class="inv-kit-pack" aria-hidden="true"></div><div class="inv-kit-body"><h3>🎒 Field kit <small>${escapeHtml(TX('ui.kit-inv-head', {max: KIT_USES_PER_FIGHT, cap: ITEM_CAP})) /* 2026-10-18 (package Z): two a skirmish */}</small></h3>
-      <div class="inv-slots">${slots(kit, 'Nothing in the kit yet. Win a Conquest fight to find one.')}</div>
-      <p class="panel-sub inv-kit-note">${escapeHtml(TX('ui.kit-inv-note', {max: KIT_USES_PER_FIGHT}))}</p>
-      <p class="panel-sub inv-kit-src">${escapeHtml(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}))} <b class="inv-kit-left ${left ? '' : 'is-done'}">${escapeHtml(left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done'))}</b> · ${escapeHtml(TX('ui.eb-kit-more'))}</p></div></section>`; })() : ''}
-    ${(()=>{ const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', sub:'+' + ENERGY_CAPSULE_AMOUNT + ' Energy'}], 'en'); return cap.length ? `<section class="panel inv-sec"><h3>🔋 Energy capsules <small>tap ⚡ Energy to use one (+${ENERGY_CAPSULE_AMOUNT})</small></h3><div class="inv-slots">${slots(cap, '')}</div></section>` : ''; })()}
-    ${(()=>{ /* 2026-10-18 (guild rename): Rename Tickets, once you've held one */ const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, sub:RENAME_TICKET.desc},
-      {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), sub:TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})},
-      {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), sub:TX('ui.tu2-bonus-ticket-desc')}], 'tk'); // 2026-10-21 (package RK): + the Raid Ticket, with its Use button // 2026-10-23 (TU2): + the Bonus Raid Ticket
-      const notes = [tk.some(t=> t.key === 'tk:rename') ? TX('ui.rename-ticket-inv-note') : '', tk.some(t=> t.key === 'tk:raid' || t.key === 'tk:raidbonus') ? TX('ui.raid-ticket-inv-note') : ''].filter(Boolean).join(' · ');
-      return tk.length ? `<section class="panel inv-sec"><h3>🎫 Tickets <small>${escapeHtml(notes)}</small></h3><div class="inv-slots">${slots(tk, '')}</div>${raidTicketUseBtnHTML('rk-inv-use')}</section>` : ''; })()}
-    <section class="panel inv-sec"><h3>💠 Materia <button type="button" class="btn small" data-inv-go="smith">⚒️ Blacksmith</button></h3><div class="inv-slots">${mat}</div></section>
-    <section class="panel inv-sec"><h3>🪺 In the Nest ${featureUnlockedSafe('nest') ? '<button type="button" class="btn small" data-inv-go="nest">🪺 Nest</button>' /* 2026-10-17 (user): "🪺 Nest", like "⚒️ Blacksmith" */ : `<small>🔒 the Nest opens on Map ${(FEATURE_SPOTS.find(x=> x.key === 'nest') || {mapNumber:4}).mapNumber}</small>`}</h3>${featureUnlockedSafe('nest') || !nestCells ? '' : `<p class="panel-sub">${escapeHtml(eggNeedsNestNote())}</p>`}<div class="inv-grid">${nestCells || '<p class="panel-sub">No eggs or babies right now.</p>'}</div></section>
-    <section class="panel inv-sec"><h3>💎 Enchant crystals <button type="button" class="btn small" data-inv-go="enchant">💎 Enchant</button></h3><div class="inv-slots">${crystals}</div></section>
-    <section class="panel inv-sec"><h3>👛 Wallet</h3><div class="inv-grid">${wallet}</div></section>
-  </div>`;
+  const defs = getCardDefs(), n = nestState(), st = materiaStore();
+  const go = (key, label)=> `<button type="button" class="btn small primary" data-inv-go="${key}">${label}</button>`, line = t=> `<p>${escapeHtml(t)}</p>`;
+  const belts = [];
+  if(featureUnlockedSafe('fieldkit')){
+    const ic = loadItems().counts, left = skirmishKitLeftToday();
+    const use = line(TX('ui.uiswarm1-inv-use')) + line(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}) + ' ' + (left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done')));
+    belts.push(['🎒 Field kit', shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, of:ITEM_CAP, name:d.name, html: line(d.desc) + use})), 'kit')]);
+  }
+  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line(TX('results.eb-capsule-tip', {n: ENERGY_CAPSULE_AMOUNT}))}], 'en');
+  const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, html: line(RENAME_TICKET.desc)},
+    {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
+    {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
+  belts.push(['🎫 Tickets', cap.concat(tk)]);
+  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, html: go('smith', '⚒️ Blacksmith')})), 'mat');
+  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', html: line('for Enchanting') + go('enchant', '💎 Enchant')})), 'cry');
+  belts.push(['💠 Materia', mat.concat(cry)]);
+  const nest = featureUnlockedSafe('nest') ? go('nest', '🪺 Nest') : line(eggNeedsNestNote());
+  belts.push(['🪺 In the Nest', Object.keys(NEST_TYPES).map(t=> ({key:'egg:' + t, icon:NEST_TYPES[t].icon, count:n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length, name:NEST_TYPES[t].name, html: line('eggs & babies') + nest})).filter(it=> it.count)]);
+  const items = belts.flatMap(b=> b[1]);
+  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span><b class="inv-slot-n" aria-hidden="true">${it.count}</b>${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
+  const coins = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> `<span class="inv-cell" data-cur-kind="${k}" title="${escapeAttr(CURRENCY_META[k].label)}" aria-label="${escapeAttr(CURRENCY_META[k].label)}">${CURRENCY_META[k].glyph} <b class="inv-n">${myCurrencies[k]||0}</b></span>`).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
+  root.innerHTML = `<div class="inv-win" aria-live="polite"></div>
+    ${belts.filter(b=> b[1].length).map(b=> `<div class="inv-belt" role="group" aria-label="${escapeAttr(b[0])}">${b[1].map(pouch).join('')}</div>`).join('') || '<p class="inv-none">Nothing in the kit yet. Win a Conquest fight to find one.</p>'}
+    <div class="inv-coins">${coins}</div>`;
   if(invSeenChanged) saveInvSeen(invSeen);
-  root.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
-    if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); });
+  const win = root.querySelector('.inv-win');
+  const open = key=>{ const it = items.find(x=> x.key === key); invSel = it ? key : null;
+    root.querySelectorAll('[data-inv]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.inv === invSel)));
+    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3><b>${it.count}${it.of ? ' / ' + it.of : ''}</b>${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
+    win.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
+      if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); }); };
+  root.querySelectorAll('[data-inv]').forEach(b=> b.onclick = ()=> open(b.dataset.inv));
+  open(invSel);
 }
 // ---- Wildpaths (2026-10-11, user: "JUST for PVE - im thinking of a PASSIVE SKILL system also. for now, maybe just keep
 // that idea in mind, create the page for it, create the logo for it, and put it somewhere. It is a scrawling path, like
@@ -67262,7 +67268,7 @@ function renderShop(){
 // Eggs are stored now and shown on a shelf; they hatch after a real-time wait into a random card from their pool.
 // The Nurse master tends them (for now: shown as the egg-keeper; its bonus is a design decision still open).
 const NEST_KEY = 'bramblewood_nest_v1';
-function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined}; }catch(e){ return {nurse:null, eggs:[]}; } }
+function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined, ground: n.ground}; }catch(e){ return {nurse:null, eggs:[]}; } }
 function saveNestState(n){ try{ localStorage.setItem(NEST_KEY, JSON.stringify(n)); }catch(e){} }
 // Nursing mastery (2026-10-15, user: "The Nest's nurse master: Should using a nursing icon and number to indicate the nursing mastery of
 // that card. The nursing mastery = Rarity + Level. Natural Leaders have a hidden +1, and Nursing skill has +5. (Hero levels count for
@@ -67525,7 +67531,7 @@ function openNestPicker(slot, tab){
     ${neWalletHTML(['kibble', 'dust', 'gold'])}
     <div class="facility-tabs ne-pick-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.ne-pick-title'))}"><button type="button" role="tab" class="chip facility-tab ${tab === 'eggs' ? 'on' : ''}" data-np-tab="eggs" aria-selected="${tab === 'eggs'}">🥚 ${escapeHtml(TX('ui.ne-pick-tab-eggs'))} <small>${eggs.length}</small></button><button type="button" role="tab" class="chip facility-tab ${tab === 'young' ? 'on' : ''}" data-np-tab="young" aria-selected="${tab === 'young'}">🌱 ${escapeHtml(TX('ui.ne-pick-tab-young'))} <small>${kids.length}</small></button></div>
     <div class="ne-pick-pane" data-np-pane="eggs" ${tab === 'eggs' ? '' : 'hidden'}>${eggs.length ? `<div class="np-grid">${eggs.map(e=>{ const k = EGG_KINDS[e.kind] || EGG_KINDS.woodland, t = NEST_TYPES[k.type] || NEST_TYPES.woodland;
-      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${k.icon}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
+      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${nestPicHTML(nestPicDef(e), k.icon)}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
     <div class="ne-pick-pane" data-np-pane="young" ${tab === 'young' ? '' : 'hidden'}><p class="panel-sub">${escapeHtml(TX('ui.ne-young-help', {h: NURTURE_HOURS}))}</p>
     ${kids.length ? `<div class="np-grid np-cards">${kids.map(id=>{ const ok = canAffordNurture(id); return `<button type="button" class="np-item np-card ${ok ? '' : 'is-short'} ${nestNurturePrefill === id ? 'is-pre' : ''}" data-np-card="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name + (ok ? '' : ': not enough to train yet'))}">${cardTileHTML(defs[id], {inPlay:true, size:'full' /* 2026-10-30 (CS-A) */})}<b>${escapeHtml(defs[id].name)}</b></button>`; }).join('')}</div>
       <div class="np-confirm" hidden></div>` : `<p class="panel-sub">${escapeHtml(TX('ui.ne-young-none'))}</p>`}</div></div>`;
@@ -67626,42 +67632,46 @@ function nestKeeperHTML(){
   const n = nestState(), defs = getCardDefs();
   const nurse = n.nurse && defs[n.nurse];
   const fmt = ms=>{ const t = Math.max(1, Math.ceil(ms/60e3)), h = Math.floor(t/60), m = t%60; return h ? `${h}h ${m}m` : `${m}m`; };
-  // seven hay nests in a hexagon (one in the middle, six around it); eggs and babies take them in order, extras wait in the basket
-  const HEX = [[50,50],[50,16],[80,33],[80,67],[50,84],[20,67],[20,33]];
   const open = nestSlotsOpen(n), nx = nextNestUnlock(n);
   const lay = nestSlotLayout(n), items = lay.slots, waiting = lay.waiting, packed = nestPackedEggs(n); // 2026-10-18 (package NF): each item in its own nest
-  const nests = HEX.map(([x, y], i)=>{ const e = items[i];
+  // 2026-12-25 (UISWARM1-NEST, board Nest 2): the nest that needs you (ready, else an egg waiting for an empty one, else soonest) is big; the rest sit in a row
+  const due = i=> i >= open ? Infinity : items[i] ? Math.max(0, items[i].hatchAt - Date.now()) : packed.length ? 1 : 9e15;
+  const top = items.length ? items.map((e, i)=> i).sort((a, b)=> due(a) - due(b))[0] : 0, H = i=> i === top ? ' is-hero' : '';
+  const nests = Array.from({length: NEST_SLOTS}, (_, i)=>{ const e = items[i];
     if(i >= open){ // 2026-10-16: a nest not built yet. The next one shows its map, or its price once that map is reached; the rest wait.
       const u = NEST_UNLOCKS[i], isNext = nx && nx.i === i, mapName = (CONQUEST_MAPS.find(m=> m.id === mapIdAt(u.map)) || {}).name || '';
-      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" style="--x:${x}%; --y:${y}%" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
+      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
       // 2026-10-18 (WP4): nests 6 and 7 wait for Maps 25 (Reserved, no fights) and 30 (not built): no map number for those.
       // 2026-10-24 (package NE, owner 17:01 #10: "Don't say when the nest opens. Just say it's locked for now. When clicking the locked nests in
       // the hatchery, they should also shake then have a small label saying its locked for now - progress further"): no map number on any
       // locked nest; each is a button (data-nest-locked) that shakes and shows that label (nestLockedPing).
       void u; void mapName;
       // 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow (a dimmed silhouette), not a nest slot; it never names its map
-      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" style="--x:${x}%; --y:${y}%" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
+      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
     }
-    if(!e) return `<button type="button" class="hay-nest is-empty" style="--x:${x}%; --y:${y}%" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span></button>`;
+    if(!e) return `<button type="button" class="hay-nest is-empty${H(i)}" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span>${i === top ? `<small class="nest-time">${escapeHtml(TX('ui.ne-pick-title'))}</small>` : ''}</button>`;
     if(e.kind === 'nurture'){ const cd = defs[e.cardId] || {}, left = e.hatchAt - Date.now(), pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
+      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}${H(i)}" style="--p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
         <span class="hay"></span><span class="nest-thing">${nestPicHTML(cd, cd.icon || '🌱')}</span><span class="nest-type" title="Nurturing">🌱</span><small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : 'Lv 1!'}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }
     const t = NEST_TYPES[nestItemType(e)] || NEST_TYPES.woodland, left = e.hatchAt - Date.now(), baby = e.kind==='baby', k = EGG_KINDS[e.kind];
     const pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
+    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}${H(i)}" style="--p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
       <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
   return `<section class="hatchery" aria-label="Hatchery">
-      <div class="hatch-sky" aria-hidden="true"><i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>${Array.from({length:7}, (_, k)=> `<i class="leaf" style="--d:${(7 + k*1.3).toFixed(1)}s; --delay:${(k*1.1).toFixed(1)}s; --y:${10 + (k*13)%70}%">${['🍂','🍃','🌾'][k%3]}</i>`).join('')}</div>
       <div class="hatch-nests">${nests}</div>
       <div class="hatch-side">
-        <div class="nk-nurse"><b>🧑‍🍼 Nurse master</b>${nurse ? `<span class="nk-card">${escapeHtml(nurse.icon||'')} ${escapeHtml(nurse.name)} ${nurseChipHTML(n.nurse)}</span><button type="button" class="btn small" id="nestNurseBtn">Swap</button><small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${'' /* 2026-10-24 (package NE, owner 13:16 #26) */}` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small><button type="button" class="btn small" id="nestNurseBtn">Choose</button>`}</div>
+        <button type="button" class="nest-chip" id="nestNurseBtn" title="${nurse ? 'Swap' : 'Choose'}">🧑‍🍼 ${nurse ? `<span class="nk-card">${escapeHtml(nurse.name)}</span> ${nurseChipHTML(n.nurse)}` : '<span>Nurse master</span> ＋'}</button>
+        ${packed.length ? `<span class="nest-chip">🎒 ${packed.length}</span>` : ''}${waiting.length ? `<span class="nest-chip">🧺 ${waiting.length}</span>` : ''}
+        <details class="nest-more"><summary class="nest-chip" aria-label="${escapeAttr(TX('ui.uisw1-nest-about'))}">ⓘ</summary><div>
+        <div class="nk-nurse">${nurse ? `<small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${'' /* 2026-10-24 (package NE, owner 13:16 #26) */}` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small>`}</div>
         <p class="hatch-help">Every egg and baby shows its <b>type</b>. What it grows into is a surprise of that type, Common to Rare. Eggs come from the road; babies are rescued after fights.</p>
         <p class="hatch-help nest-count">🪺 <b>${open}</b> of ${NEST_SLOTS} nests built.${nx ? (nx.reached ? ` The next one can be built now: ${mapleLeafIconHTML()}${nx.cost.gold||0} and ✨${nx.cost.dust||0}.` : ' ' + escapeHtml(TX('ui.ui21-nest-next-discovery'))) : ''}</p>${'' /* 2026-10-24 (package NE, #10): no map number */}
         ${waiting.length ? `<p class="hatch-wait">🧺 ${waiting.length} more waiting in the basket for a free nest.</p>` : ''}
         ${packed.length ? `<p class="hatch-wait">🎒 ${packed.length} egg${packed.length===1?'':'s'} in your pack. Tap an empty nest to set ${packed.length===1?'it':'one'} down.</p>` : ''}
         <p class="hatch-help">🌱 ${escapeHtml(TX('ui.ne-young-help-side'))}</p>${'' /* 2026-10-24 (package NE, #11): Younglings; the wallet above shows the Kibble (#9) */}
         ${n.eggs.length ? '' : '<p class="hatch-wait">The nests are empty. Rumour says the third map hides an egg, and every fight might turn up a lost baby.</p>'}
+        </div></details>
       </div>
     </section>`;
 }
@@ -67674,33 +67684,8 @@ function openNursePicker(){
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-nurse]'); if(b){ const st = nestState(); st.nurse = b.dataset.nurse; saveNestState(st); ov.remove(); renderNest(); return; } if(e.target===ov || e.target.closest('[data-close]')) ov.remove(); });
 }
-// 2026-10-17 (user: "Codex & Nest slow down (Nest lists everything, it didn't do pagination)"): the Nest drew every owned card at once
-// (600 cards and ~16,000 elements for a full collection, about 3 s to open). It now shows NEST_PAGE_SIZE at a time with the Codex's
-// pager above and below, and a page turn redraws only the grid.
-const NEST_PAGE_SIZE = 60;
-let nestPage = 0;
-function nestGridHTML(ownedIds, defs){
-  const pages = Math.max(1, Math.ceil(ownedIds.length / NEST_PAGE_SIZE));
-  if(nestPage >= pages) nestPage = pages - 1; if(nestPage < 0) nestPage = 0;
-  const shown = ownedIds.slice(nestPage * NEST_PAGE_SIZE, (nestPage + 1) * NEST_PAGE_SIZE);
-  const pager = where=> pages > 1 ? `<div class="cx-pager cx-pager-${where} nest-pager" role="navigation" aria-label="Nest pages${where === 'top' ? ' (top)' : ''}"><button type="button" class="btn small" data-nestpage="${nestPage - 1}" ${nestPage === 0 ? 'disabled' : ''}>‹ Back</button>${Array.from({length: pages}, (_, i)=> `<button type="button" class="btn small ${i === nestPage ? 'primary' : 'ghost'}" data-nestpage="${i}" aria-current="${i === nestPage ? 'page' : 'false'}">${i + 1}</button>`).join('')}<button type="button" class="btn small" data-nestpage="${nestPage + 1}" ${nestPage >= pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
-  return pager('top') + shown.map(id=> nestCardHTML(id, defs[id])).join('') + pager('bottom');
-}
-function wireNestGrid(root, ownedIds, defs){
-  root.querySelectorAll('[data-nestpage]').forEach(b=> b.addEventListener('click', ()=>{
-    nestPage = +b.dataset.nestpage; const g = root.querySelector('#nestGrid'); if(!g) return;
-    g.innerHTML = nestGridHTML(ownedIds, defs); wireNestGrid(g, ownedIds, defs);
-    g.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }));
-  // 2026-10-08 (user: "Why does clicking a card in the Nest toggle foil? ... just clicking the card
-  // launches the card close-up view."): a click opens the large viewer; foil is no longer a toggle.
-  root.querySelectorAll('[data-nestcard]').forEach(wrap=>{
-    const id = wrap.getAttribute('data-nestcard');
-    wrap.tabIndex = 0; wrap.setAttribute('role', 'button');
-    const open = ()=> openCardInspector(id, {foil: (myCardCopies[id]||[]).some(c=> c && c.foil), returnFocus: wrap});
-    wrap.addEventListener('click', open);
-    wrap.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } });
-  });
-}
+// 2026-12-25 (UISWARM1-NEST): the ground the nests sit on, a free choice (owner 12-23: "the background ... change based on teh chosen nesting ground e.g. mountains")
+const NEST_GROUNDS = {meadow:['mf', 'ui.uisw1-ground-meadow'], marsh:['mm', 'ui.uisw1-ground-marsh'], mountain:['m10', 'ui.uisw1-ground-mountain']};
 function renderNest(){
   const root = document.getElementById('view-nest');
   const defs = getCardDefs();
@@ -67715,24 +67700,19 @@ function renderNest(){
   // i need to see how much i hold. e.g. in the nest"): the wallet row (neWalletHTML) under the title, on both tabs.
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ownedIds = [];
-  const eggN = nestState().eggs.filter(e=> e.kind !== 'nurture').length; // in the nests, the basket and your pack
-  // 2026-10-31 (package UI9, BB1; owner: "the Nest page gets the nav button back to the conquest map"): the Shop's own "← Back to the map" button
-  // (shop-back: small, top left of the panel), always on the Nest, whichever way you came; it goes to the Conquest map.
-  root.innerHTML = `<div class="panel"><h2>🪺 The Nest</h2>
-      <p class="panel-sub tip-ticker" id="nestTipTicker" aria-live="polite"></p>
-      <p class="panel-sub">${escapeHtml(TX('ui.tu2-nest-eggs-sub', {n: eggN}))}</p>
-      ${neWalletHTML(['gold', 'dust', 'kibble'])}
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  root.style.setProperty('--ground', art(ground));
+  root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
+      <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>
       ${facilityTabsHTML('nest', nestTab, [['eggs', '🪺 ' + TX('ui.ne-nest-tab-hatchery')], ['upgrades', '⬆️ ' + TX('ui.upgrades-tab')]]) /* 2026-10-18 (package DK, owner 00:08); 2026-10-24 (NE #11): Hatchery | Upgrades */}
       ${nestTab === 'upgrades' ? `<div class="facility-upgrades" id="nestUpgradesTab">${staminaPanelHTML('nest') /* 2026-10-15: max Energy 20 → 30 lives here now */}${nestBuildRowHTML()}</div>` : nestKeeperHTML()}
       <!-- 2026-10-12 (user: "The disenchant extras button shouldnt exist anywhere but the forge"): moved to the Forge. -->
     </div>
     <div class="grid-view" id="nestGrid" hidden></div>`;
-  { const tb = root.querySelector('#nestTrainBtn'); if(tb) tb.onclick = ()=> openNestPicker(); }
-  root.querySelectorAll('[data-nest-go]').forEach(b=> b.onclick = ()=>{ if(b.dataset.nestGo==='conquest'){ playSubTab='conquest'; switchTab('play'); } else switchTab('shop'); });
+  root.querySelectorAll('[data-ground]').forEach(b=> b.onclick = ()=>{ const s = nestState(); s.ground = b.dataset.ground; saveNestState(s); renderNest(); });
   if(nestTab === 'upgrades'){ wireStamina(root, renderNest); root.querySelectorAll('[data-nest-build]').forEach(b=> b.onclick = ()=>{ const r = buildNextNest();
     if(r === 'ok'){ try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} renderNest(); showToast(TX('toast.a-new-nest-is-built', {open: nestSlotsOpen()}), 'ok'); }
-    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS); return; } // 2026-10-18 (package DK): the Upgrades tab has no grid
+    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); return; } // 2026-10-18 (package DK): the Upgrades tab has no grid
   wireStamina(root, renderNest);
   { const nb = root.querySelector('#nestNurseBtn'); if(nb) nb.onclick = openNursePicker; }
   root.querySelectorAll('[data-nest-empty]').forEach(b=> b.onclick = ()=> openNestPicker(+b.dataset.nestEmpty)); // 2026-10-18 (package NF): into this nest
@@ -67743,28 +67723,12 @@ function renderNest(){
     else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } });
   root.querySelectorAll('[data-nurture]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const id = finishNurture(b.dataset.nurture); if(!id) return; renderNest(); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){}
-    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok');
-    metaFx('levelUp', `#view-nest [data-nestcard="${cssEsc(id)}"] .card-tile`, {text:'LEVEL 1!'}); });
+    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok'); });
   if(nestNurturePrefill) setTimeout(openNestPicker, 200);
   root.querySelectorAll('[data-egg]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const egg = nestState().eggs.find(e=> e.id === b.dataset.egg), icon = egg ? (egg.kind === 'baby' ? (NEST_TYPES[nestItemType(egg)]||{}).icon : (EGG_KINDS[egg.kind]||{}).icon) : '🥚';
     const pic = egg ? nestPicHTML(nestPicDef(egg), '') : '', id = hatchEgg(b.dataset.egg); if(id){ renderNest(); hatchRevealVfx(id, pic || escapeHtml(icon || '🥚')); } });
-  // 2026-09-28, per explicit request ("don't have the checkbox w the 1x... show a card that looks
-  // thicker, stacking upwards... the stack is such that the left & bottom boundaries look thicker"):
-  // the old per-copy chip row is gone. Clicking the stack now toggles the foil shimmer on the
-  // front-of-stack copy (index 0) — the one visual "shimmer or not" state the stack itself can show.
-  wireNestGrid(root, ownedIds, defs); // the page buttons and the cards (2026-10-17)
-  startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS);
 }
-// 2026-10-08 (user: "the tooltip '1 copy owned · foil · click to toggle…' is intrusive; rotate tips
-// here and there in the Nest instead, changing the 'Cards you've won…' line"): the per-card hover
-// title is gone; what it said now takes turns with the Nest's own description.
-const NEST_TIPS = [
-  '🥚 Eggs and babies grow in the nests. Tap an empty nest to set one, or to train a youngling.', // 2026-10-24 (package NE, #11): Younglings live in a nest's subwindow (was "Level 0 cards wait under 🌱 Level 0.")
-  '🔨 Take a card to the Forge to raise its attack and health.',
-  '👁️ Hover a card (or hold it on a phone) to see everything it does.',
-  '🦴 A nest and some Kibble train a youngling to Level 1. The Forge takes it from there.', // 2026-10-24 (package NE, #11): "Younglings" (was "a Level 0 card") 
-];
 // The Promotion page (2026-10-23, package TU2, owner E10: "it will be its own feature page!"): not built yet, so the page says so and
 // offers nothing to press (the page bar's Back is the way out). Reached from the Forge's card panel, where Promotion used to sit.
 function renderPromotionPage(){
@@ -67898,20 +67862,6 @@ function decorateHolo(root){
   }, {passive:true});
   new MutationObserver(muts=>{ if(muts.some(m=> [...m.addedNodes].some(n=> n.nodeType===1 && (n.classList.contains('is-holo') || (n.querySelector && n.querySelector('.is-holo')))))) decorateHolo(); }).observe(document.documentElement, {childList:true, subtree:true});
 })();
-function nestCardHTML(id, d){
-  const copies = myCardCopies[id] || [];
-  const n = copies.length;
-  const hasFoil = copies.some(c=>c.foil);
-  // Cap the visual stack depth at 2 backing layers (::before/::after) — a stack "reads" as a stack
-  // with just one or two peeking edges; more would just be visual noise for a ×20 pile.
-  const stackLevel = Math.min(n-1, 2);
-  // No visible count label on purpose — the stack's own thickness (see .nest-stack-* below) is
-  // what tells you "more than one," the way a real stack of cards would. The exact count is still
-  // one hover away via the title tooltip.
-  return `<div class="nest-card-wrap nest-stack-${stackLevel}" data-nestcard="${id}" aria-label="${escapeAttr(d.name || id)}, ${n} cop${n===1?'y':'ies'}${hasFoil?', foil':''}">
-    ${cardTileHTML(d, {editable:false, lazyArt:true, extraClass: bestCopyClass(id, d)})}${ownsShiny(id) ? '<span class="shiny-mark" title="Shiny">✦</span>' : ''}
-  </div>`;
-}
 // A pack's pool: every card whose From is that pack pool ({kind:'pack', tier:N}; no tier = 1).
 // Without a pool number it is every pack card. Locked or not — packs give copies.
 // 2026-10-28 (package PACK1): a basic pack's pool comes from the map lists and the pack extras (basicPackTierOf); the Factions pool (11) and
@@ -69907,9 +69857,7 @@ function guildBrowseListHTML(list){
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
   const rank = rankForRating(myRating);
-  return `<div class="panel player-preview-panel">
-    <h2>⚔️ What rivals see</h2>
-    <p class="panel-sub">This is you on the other side of the board: your name and look, and the deck you play with (your active deck${d ? `, “${escapeHtml(d.name)}”` : ''}).</p>
+  return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar()) /* UI16 (2026-11-02, note 1): your player card, as rivals see it */}>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
@@ -69920,6 +69868,9 @@ function playerPreviewHTML(){
       ${tabOpen('deck') ? '<button type="button" class="btn small" id="ppEditDeckBtn">🃏 Edit this deck</button>' : ''}
     </div>
   </div>`;
+}
+function openRivalsView(){
+  bwSheet({title: TX('ui.pf-others'), body: playerPreviewHTML(), onOpen: ov=>{ const b = ov.querySelector('#ppEditDeckBtn'); if(b) b.onclick = ()=>{ bwSheetClose(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); }; }});
 }
 // About you (2026-10-07, user: "the account page should say my email and i should be able to enter
 // other details such as hobby and name and birthday if i want... I wanted to do birthday related
@@ -69932,24 +69883,19 @@ function savePersonal(p){ try{ localStorage.setItem(PERSONAL_KEY, JSON.stringify
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function aboutYouHTML(){
   const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
-  return `<details class="panel about-you" ${p.hobby || p.birthday ? '' : 'open'}><summary><h3>🌱 About you <small>optional</small></h3></summary>
-    <p class="panel-sub">Only you can see these. ${isSignedIn() ? 'Saved privately with your account.' : 'Saved on this device.'}</p>
-    <label class="ay-row"><span>Hobby</span><input type="text" id="ayHobby" maxlength="40" placeholder="e.g. birdwatching" value="${escapeAttr(p.hobby || '')}"></label>
-    <div class="ay-row"><span>Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
-      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>
-    <p class="panel-sub ay-note">🎂 On your birthday the Bramblewood leaves you a gift. No year needed.</p>
-  </details>`;
+  return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
 }
 function wireAboutYou(){
-  const h = document.getElementById('ayHobby'), m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
-  if(!h) return;
+  const m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
+  if(!m) return;
   const save = ()=>{
-    const p = loadPersonal(); p.hobby = h.value.trim().slice(0, 40);
-    if(m.value && d.value){ const md = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`; if(md !== p.birthday){ p.birthday = md; } }
+    const p = loadPersonal();
+    if(m.value && d.value) p.birthday = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`;
     else if(!m.value && !d.value) delete p.birthday;
     savePersonal(p); checkBirthdayGift();
   };
-  h.addEventListener('change', save); m.addEventListener('change', save); d.addEventListener('change', save);
+  m.addEventListener('change', save); d.addEventListener('change', save);
 }
 // Birthday gift: once per calendar year, on (or the first visit after midnight of) your birthday.
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};
@@ -70008,7 +69954,7 @@ function profileCollectionCardHTML(){
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
     <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
-      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span><small>${escapeHtml(TX('ui.score-sub'))}</small></span>
+      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
@@ -70355,24 +70301,12 @@ function profileHeroHTML(){
     </button>
     <div class="pf-who">
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
-      <div class="pf-status">${isSignedIn() ? '<span class="pf-dot ok"></span>Synced to your account' : '<span class="pf-dot"></span>Guest · saved on this device'}${cloudCardAdmin ? ' · <span class="admin-badge">🛡 Admin</span>' : ''}</div>
-      ${'' /* RES3 (2026-10-26, R9): the level bar is the full-width track under the hero (res3LevelTrackHTML) */}
+      ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
+    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
       <span class="conquest-rank-badge">${rank.label}</span>
-      <small>Rating ${Math.round(myRating)}</small>
     </div>
     ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
-  </section>`;
-}
-function profileTilesHTML(){
-  const c = collectionStats(), L = playerLevelInfo();
-  const pct = (a, b)=> b ? Math.round(a/b*100) : 0;
-  const tile = (ico, big, label, sub, bar, tip)=> `<div class="pf-tile" title="${escapeAttr(tip)}"><span class="pf-tile-ico">${ico}</span><b>${big}</b><span class="pf-tile-k">${label}</span>${bar!=null ? `<span class="pf-tile-bar"><span style="width:${bar}%"></span></span>` : ''}<small>${sub}</small></div>`;
-  return `<section class="pf-tiles">
-    ${tile('📚', c.levelSum, 'Collection level', `the sum of every owned card's level (max ${c.levelMax})`, pct(c.levelSum, c.levelMax), 'Every card you own, added up by its Forge level')}
-    ${tile('🗂️', pct(c.owned, c.total) + '%', 'Collection', `${c.owned} of ${c.total} cards unlocked`, pct(c.owned, c.total), 'How many of the game’s cards you have unlocked')}
-    ${tile('🎨', pct(c.skins, c.skinTotal) + '%', 'Skins', `${c.skins} of ${c.skinTotal} (plain + foil per card)`, pct(c.skins, c.skinTotal), 'Each card has a plain print and a foil; more finishes are coming')}
   </section>`;
 }
 function profileAchievementsCardHTML(){
@@ -70386,18 +70320,15 @@ function profileAchievementsCardHTML(){
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
-function profileAccountHTML(){
-  if(!isSignedIn()) return `<div class="panel pf-account" id="cloudAccountPanel"><h3>🔑 Sign in</h3><p class="panel-sub">Save your progress to an account and play online. <span id="cloudSyncStatusLine"></span></p>${authFormHTML('profile')}</div>`;
-  return `<div class="panel pf-account" id="cloudAccountPanel">
-    <h3>☁️ Account</h3>
-    <dl class="pf-facts">
-      <dt>Signed in as</dt><dd><b>${escapeHtml(cloudUserLabel || 'Your account')}</b>${cloudUserEmail && cloudUserEmail !== cloudUserLabel ? `<small>${escapeHtml(cloudUserEmail)}</small>` : ''}</dd>
-      <dt>Sync</dt><dd id="cloudSyncStatusLine">Checking…</dd>
-    </dl>
+// 2026-12-25 (PROFILE2): one line (who, synced or not) that opens to the account, birthday, tutorial resets and sign out
+function profileAccountHTML(extra){
+  const on = isSignedIn();
+  const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
     ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
-      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}
-    <button type="button" class="btn small" id="cloudSignOutBtn">Sign out</button>
-  </div>`;
+      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX('ui.pf-signin'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+    ${body}${extra}
+  </details>`;
 }
 function openCharacterEditor(){
   let ov = document.getElementById('pfCharOverlay');
@@ -70572,28 +70503,22 @@ function wireTutorialReset(root){
 }
 function renderProfile(){
   const root = document.getElementById('view-profile');
+  // 2026-12-25 (PROFILE2, owner 09:50 "boxy UI"): your card on your map's art, then one calm sheet; account things fold away
+  const bg = typeof conquestSelectedMap === 'string' && TENT_BG.has(conquestSelectedMap) ? conquestSelectedMap : 'm1';
   root.innerHTML = `<div class="pf">
+    <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
     ${profileHeroHTML()}
     ${res3LevelTrackHTML() /* RES3 (2026-10-26, R9, B1) */}
-    ${profileTilesHTML()}
-    <div class="pf-grid">
-      <div class="pf-col">
-        <div class="panel pf-wallet"><h3>👛 Wallet</h3><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
-        ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
-        ${profileAchievementsCardHTML()}
-        ${profileUpgradesHTML() /* 2026-10-18 (package DK, owner 00:08): one row per place; each opens that place's ⬆️ Upgrades tab */}
-        ${profileMedalsHTML() /* 2026-10-15: Medals moved here from the Notices */}
-        ${playerPreviewHTML()}
-      </div>
-      <div class="pf-col">
-        ${profileAccountHTML()}
-        ${aboutYouHTML()}
-        ${tutorialResetHTML() /* 2026-11-13 (package UI52) */}
-        <button class="btn danger pf-logout" id="logoutBtn">🚪 Log out of this device</button>
-        ${adminProfileToolsHTML()}
-      </div>
+    <div class="pf-sheet">
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
+      ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
+      ${profileAchievementsCardHTML()}
+      ${profileUpgradesHTML() /* 2026-10-18 (package DK, owner 00:08): one row per place; each opens that place's ⬆️ Upgrades tab */}
+      ${profileMedalsHTML() /* 2026-10-15: Medals moved here from the Notices */}
+      ${loadRecentOpponents().length ? matchLogPanelHTML() /* 2026-10-21 (package AR): the match log, moved here from the Arena */ : ''}
+      ${profileAccountHTML(aboutYouHTML() + tutorialResetHTML() /* 2026-11-13 (package UI52) */ + `<button type="button" class="btn small ghost pf-logout" id="logoutBtn">🚪 ${escapeHtml(TX(isSignedIn() ? 'ui.pf-signout' : 'ui.pf-logout'))}</button>`)}
     </div>
-    ${matchLogPanelHTML() /* 2026-10-21 (package AR): the match log, moved here from the Arena */}
+    ${adminProfileToolsHTML()}
   </div>`;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
@@ -70601,18 +70526,13 @@ function renderProfile(){
   document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; } // 2026-10-18 (package C)
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
-  const ppEdit = document.getElementById('ppEditDeckBtn'); if(ppEdit) ppEdit.addEventListener('click', ()=>{ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+  document.getElementById('pfRivalsBtn').onclick = openRivalsView;
   document.getElementById('logoutBtn').addEventListener('click', async()=>{
     if(isSignedIn()){ if(!(await bwAsk(TX('dialog.log-out-your-progress-is-saved')))) return; signOutAndSwitch(); return; }
     if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
     clearMyProfile();
     matchHistoryList = null;
     showLoginScreen();
-  });
-  const signOutBtn = document.getElementById('cloudSignOutBtn');
-  if(signOutBtn) signOutBtn.addEventListener('click', async ()=>{
-    if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved')))) return;
-    await signOutAndSwitch();
   });
   const statusLine = document.getElementById('cloudSyncStatusLine');
   if(statusLine) statusLine.textContent = !sbClient ? 'Cloud sync unavailable right now.' : (isSignedIn() ? '✅ Active, your progress is backed up' : (cloudReady ? 'Playing as a guest.' : 'Connecting…'));
@@ -71372,6 +71292,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
+  if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
@@ -71439,7 +71360,6 @@ function switchTab(tab, covered){
   document.getElementById('view-ranking').hidden = tab!=='ranking';
   { const va = document.getElementById('view-achievements'); if(va) va.hidden = tab!=='achievements'; }
   { const vp = document.getElementById('view-paths'); if(vp) vp.hidden = tab!=='paths'; }
-  { const vi = document.getElementById('view-inventory'); if(vi) vi.hidden = tab!=='inventory'; }
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
@@ -71466,7 +71386,6 @@ function switchTab(tab, covered){
   if(tab==='profile') safeRender('Profile', renderProfile);
   if(tab==='ranking') safeRender('Ranking', renderRanking);
   if(tab==='achievements') safeRender('Achievements', renderAchievementsPage);
-  if(tab==='inventory') safeRender('Inventory', renderInventory);
   if(tab==='trail') safeRender('Trail', renderTrailPage); // 2026-10-26 (package RES4)
   // 2026-10-17 (user: "Stomping Grounds default: On load, load the main screen, not the last seen card."): coming in from another page
   // always opens the Stomping Grounds at its front (the top of the page, the Hero Hall), with no card close-up left open over it.
