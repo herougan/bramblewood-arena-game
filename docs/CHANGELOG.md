@@ -1,3 +1,8 @@
+## 2026-12-25 Package UISWARM1 tutorial: the tour covers nothing, a training yard
+- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window (E2E-RPG-5).
+- **Code:** `playDialogue` tip mode (`ex-tut:*` or `opts.tip`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
+- **Test:** new `tests/extour1-2026-12-25.js`.
+
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).

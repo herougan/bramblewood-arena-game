@@ -21732,9 +21732,10 @@ function openDialogueEditor(){
   };
   paint();
 }
-// 2026-12-25 (UISWARM1, CRIT1-1): a coach tip (the Expedition tour) sits in the page above the screen, so it covers nothing; it leaves with its screen, no reply bubble, no idle line
+// 2026-12-25 (UISWARM1, CRIT1-1): a coach tip (the Expedition tour) sits at the top and the screen starts under it, so it covers nothing; it leaves with its screen, no reply bubble, no idle line
 const dlgTipKey = ()=>{ const s = document.querySelector('#playSubBody [data-screen]'); return [currentTab, playSubTab, s ? s.dataset.screen : '', !!matchState && !matchState.over].join(); };
-function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'), v = document.getElementById('view-play'); if(!d || !v) return; if(on) v.before(d); else document.body.appendChild(d); d.classList.toggle('is-inline', on); }
+function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'); if(!d) return; d.classList.toggle('is-tip', on); document.body.classList.toggle('dlg-tip', on);
+  if(on && !d._ro){ d._ro = new ResizeObserver(()=> document.body.style.setProperty('--dlg-tip-h', Math.ceil(d.getBoundingClientRect().bottom) + 'px')); d._ro.observe(d); } }
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -21745,9 +21746,9 @@ function playDialogue(id, opts){
   // again"): reminders that fire every turn or every fight now speak once and then stay quiet.
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
-  const tip = opts.tip || /^ex-tut:/.test(id), at = tip ? dlgTipKey() : ''; let left = false;
+  const tip = opts.tip || /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); }); // the screen is read once this render is over
   const run0 = async ()=>{
-    if(tip && dlgTipKey() !== at){ left = true; if(opts.onDone) opts.onDone([]); return null; }
+    if(tip && dlgTipKey() !== at){ gone = true; if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     // 2026-12-18 (STORYSAFE1): 'seen' is written when the beat finishes or is skipped, not when it starts: a refresh or a closed tab mid-beat plays it once more next time
@@ -21788,7 +21789,7 @@ function playDialogue(id, opts){
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
           const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
-            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ left = true; dialogueEpoch++; }
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
             if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; } /* 2026-12-18 (STORYSAFE1): a fight or a tab change ends the question */ const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
@@ -21840,7 +21841,7 @@ function playDialogue(id, opts){
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(left && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;

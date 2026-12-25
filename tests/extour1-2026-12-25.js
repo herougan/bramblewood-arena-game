@@ -49,7 +49,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     await pg.evaluate(()=>{ document.getElementById('xtWin').remove(); startTutorialMatch(1); }); await pg.waitForTimeout(2500);
     const yard = await pg.evaluate(()=>{ const d = document.querySelector('.battlefield.bf-tutorial .battlefield-divider'); return d && {label: d.dataset.yard, fence: getComputedStyle(d.closest('.battlefield'), '::before').borderTopWidth}; });
     ok(yard && yard.label === await T('ui.tut-yard') && yard.fence === '5px', `${w}: the tutorial fight is a training yard (${JSON.stringify(yard)})`);
-    ok(await pg.locator('#dialogueDock.is-inline').count() === 0, `${w}: no tour line in a fight`);
+    ok(await pg.locator('#dialogueDock.is-tip').count() === 0, `${w}: no tour line in a fight`);
     ok(!errs.length, `${w}: no page errors ${errs.slice(0, 2)}`);
     await ctx.close();
   }
