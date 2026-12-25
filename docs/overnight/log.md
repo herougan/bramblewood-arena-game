@@ -61,3 +61,4 @@
 - 08:53 CI checkpoint (run 51690766268, batch at 08:00) vs main's last run (51569708905): 53 failures vs 73 on main; 40 fixed, 10 new (chest4, codeai1, df3, hubdec1, mk, pale-desert, sx, ui1, uiux1e, ux6) -> all 10 with TESTFIX-NIGHT as the release gate. CRIT1-2 running (release blocker).
 - 09:08 EXRULES1 finished -> package review (may ride the release if SHIP).
 - 09:27 EXRULES1 merged (smoke 4 passed 3 cached; 7 Expedition tests fresh; headroom 26,524). CRIT1-2 (release blocker) and CHESTNAME1 finished -> both in quick review. Matrix 173 -> 181.
+- 09:40 CRIT1-2 + CHESTNAME1 merged (both review SHIP); release tests running. Owner 09:35: continue.
