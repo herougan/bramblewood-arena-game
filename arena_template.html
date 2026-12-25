@@ -4967,7 +4967,7 @@
   /* 2026-10-12 (user: "Upgrade the Achievements page"): a progress ring, filters, groups and medal tiles */
   .achievements-panel{--achv-bronze-a:#e7b384; --achv-bronze-b:#8a5332; --achv-silver-a:#eef1f5; --achv-silver-b:#8c97a6; --achv-gold-a:#ffe49a; --achv-gold-b:#b8862a; --achv-dragon-a:#ffb08a; --achv-dragon-b:#9b2a18;}
   .achv-head{display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:8px;} .achv-head h2{margin:0;}
-  .achv-count{font:800 14px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); font-variant-numeric:tabular-nums;} .achv-claim-btn-all{margin-left:auto;} .achv-claim-btn-all[aria-disabled]{opacity:.6;} /* 2026-12-25 (UISWARM1): no ring box, no locked Claim all */
+  .achv-count{font:800 14px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); font-variant-numeric:tabular-nums;} .achv-claim-btn-all{margin-left:auto;} .achv-claim-btn-all[aria-disabled]{opacity:.6;} /* 2026-12-25 (UISWARM1): no ring box; Claim all is dimmed before Map 15 */
   .bramble-codex-card .card-tile{cursor:default;} /* 2026-12-25 (CRIT2-6): a bramble tile does not open, so it does not point */
   /* 2026-12-23 (OWNER1223-ACHV2): not cards: squares (two or more across) on narrow screens, two columns of rows from 820 px */
   .achv-bar-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
@@ -4988,6 +4988,7 @@
   .achv-tile .achv-reward-preview .hud-pill{background:none; border:0; box-shadow:none; padding:0; font-size:12px; gap:3px;} /* one line of icons and numbers, no pills */
   html #appWrap .achievements-panel .achv-f{min-height:40px;}
   html #appWrap .achievements-panel :is(.achv-sel, .achv-claim-btn){min-height:44px !important;} /* over the game's 40 px select rule; the state chips keep the shared chip height (uxb) */
+  html #appWrap .achievements-panel select.achv-sel{border:0 !important; border-bottom:1px solid var(--surface-border) !important; border-radius:0 !important; background-color:transparent !important; box-shadow:none !important;} /* 2026-12-25 (UISWARM1): underlined, not boxed */
   .achv-medal{width:52px; height:52px; border-radius:50%; display:grid; place-items:center; position:relative; font-size:24px;
     background:radial-gradient(circle at 35% 30%, var(--m-a), var(--m-b)); box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.18);}
   .achv-tile.tier-1{--m-a:var(--achv-bronze-a); --m-b:var(--achv-bronze-b);} .achv-tile.tier-2{--m-a:var(--achv-silver-a); --m-b:var(--achv-silver-b);}

@@ -7136,7 +7136,7 @@ const UI_SFX_BACK = '.modal-close, .close-btn, .btn-close, .back-btn, [data-clos
 const UI_SFX_TILES = '.home-tile, .hs-tile, .map-node, .conquest-node, .shop-item, .pack-tile, .codex-tile, .place-tile';
 try{ if(typeof document !== 'undefined'){
   document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(b && b.disabled) return;
-    try{ if(!b){ if(e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile), .map-node')) SoundKit.shelfPick(); return; } // 2026-12-25 (CRIT2-6): tiles that open answer too
+    try{ if(!b){ if(!document.body.classList.contains('bw-in-match') && e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile)')) SoundKit.shelfPick(); return; } // 2026-12-25 (CRIT2-6): tiles that open answer too, not in a fight (pickup plays there); openable map stops are buttons
        b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
   let hovTile = null, hovAt = 0;
   document.addEventListener('pointerover', e=>{ if(e.pointerType !== 'mouse') return; const t = e.target && e.target.closest && e.target.closest(UI_SFX_TILES); if(t === hovTile) return; hovTile = t;

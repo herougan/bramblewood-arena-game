@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '11ef585967ce', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'c953b240c923', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4794,7 +4794,7 @@ const UI_SFX_BACK = '.modal-close, .close-btn, .btn-close, .back-btn, [data-clos
 const UI_SFX_TILES = '.home-tile, .hs-tile, .map-node, .conquest-node, .shop-item, .pack-tile, .codex-tile, .place-tile';
 try{ if(typeof document !== 'undefined'){
   document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(b && b.disabled) return;
-    try{ if(!b){ if(e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile), .map-node')) SoundKit.shelfPick(); return; }
+    try{ if(!b){ if(!document.body.classList.contains('bw-in-match') && e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile)')) SoundKit.shelfPick(); return; }
        b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
   let hovTile = null, hovAt = 0;
   document.addEventListener('pointerover', e=>{ if(e.pointerType !== 'mouse') return; const t = e.target && e.target.closest && e.target.closest(UI_SFX_TILES); if(t === hovTile) return; hovTile = t;
