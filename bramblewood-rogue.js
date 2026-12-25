@@ -728,8 +728,9 @@ function checkSnap(ctx, s){
 }
 // A bot's answer to whatever its run waits on (one step), from its seed and log length: the best-ranked card, a random option it can take, the Shop's
 // cheapest card or artefact it can pay for, Rest when hurt, Endless after the 10th win. Always answers (skip, leave or rest at worst).
-function botAnswer(ctx, run){
+function botAnswer(ctx, run, skill){
   const p = run.pending; if(run.over || !p || p.k === 'fight') return false;
+  if(isLoop(run)) return loopAnswer(ctx, run, skill == null ? 3 : skill);
   const r = rngFor(run.seed, 'bot', run.log.length), pick = a=> a[Math.floor(r() * a.length)], ch = c=> choose(ctx, run, c, 0), idx = a=> shuffle(a.map((x, i)=> i), r);
   if(p.k === 'leader') return ch({pick: Math.floor(r() * p.o.length)});
   if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
@@ -747,21 +748,103 @@ function botAnswer(ctx, run){
     return buy.some(i=> ch({buy: i})) || ch({leave: true}); }
   return false;
 }
+// ---- EXLOOP1 (2026-12-25, owner 12-25 10:58 "we need AIs that can play well and make good deck building decisions"): loop 5's bots, in four skills:
+// 0 random; 1 plain (the rarest card, a system's first option it can do, the first good it can pay for); 2 good and 3 strong read every answer's worth:
+// the run's feature vector (feats: the army's average card, the bramble, the field, the artefacts) times BOT.W, fitted on fights between bot armies
+// (tools/rogue/loop5.js fit). 3 also plans: it holds and saves for a better good, rerolls spare Shells, thins and merges, and picks its way out by what
+// each system is worth. No fights inside a choice; the same (seed, log, skill) always answers the same.
+const PERKS = Object.keys(PERK_TOP), BODY = ['atk', 'hp', 'body', 'cost', 'wait'];
+const SKILLS = ['flying', 'armor', 'guardian', 'thorns', 'poison', 'bleed', 'regen', 'shield', 'evasive', 'reach', 'endurance', 'twinStrike', 'pierce', 'swarm', 'foraging', 'tide', 'nocturnal', 'diurnal',
+  'pounce', 'speed', 'ambush', 'stealth', 'strangle', 'sweep', 'arrow', 'inspiring', 'intimidate', 'keenSense', 'parasite', 'sap', 'trig', 'other'];
+const FORMS = new WeakMap();
+function form10(ctx, id){ // a card's Level 10 stats and skills, once per ctx
+  const memo = FORMS.get(ctx) || new Map(); FORMS.set(ctx, memo); if(memo.has(id)) return memo.get(id);
+  const d = ctx.defs[id] || {}, L = (ctx.lv10 && ctx.lv10(id)) || d, e = Object.assign({}, d.effects || {}), ls = d.levelSkills || {}, lb = Bud().levelBonusAt ? Bud().levelBonusAt(d, 10, 1) : null;
+  Object.keys(ls).map(Number).sort((a, b)=> a - b).forEach(k=> Object.assign(e, ls[k])); if(lb) Object.assign(e, lb.skills);
+  const f = {unit: d.attack != null || d.health != null, atk: Number(L.attack) || 0, hp: Number(L.health) || 0, cost: Number(d.cost) || 0, wait: Number(d.wait) || 0, e};
+  memo.set(id, f); return f; }
+const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : isObj(v) && typeof v.v === 'number' ? v.v : Array.isArray(v) ? v.length : 1;
+// The run as numbers: the army's mean card with every add-on, then what the bramble, the field and the artefacts bring to each fight.
+function feats(ctx, run){
+  const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run); let n = 0;
+  Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id); n += c;
+    const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp) : 0;
+    put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
+    Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
+  Object.keys(x).forEach(k=> x[k] /= Math.max(1, n));
+  const fm = fightMods(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop(), kinds = new Set(); L.forEach(f=> [].concat(f.fk || []).forEach(k=> kinds.add(k)));
+  put('n', n / 10); put('bHp', fm.hp / 10); ['arm', 'sh', 'lumber', 'draw', 'foeHand'].forEach(k=> put('b_' + k, fm[k])); put('b_foeHp', fm.foeHp / 10);
+  kinds.forEach(k=> put('fk_' + k, k === 'guards' ? x.guardian || 0 : k === 'raptors' ? x.flying || 0 : 1));
+  if(ph === 'day') put('ph_day', x.diurnal || 0); if(ph === 'night') put('ph_night', x.nocturnal || 0); if(L.some(f=> f.tide)) put('ph_tide', x.tide || 0);
+  (run.relics || []).forEach(id=>{ if(own(PERK_TOP, id)) put('p_' + id, 1); }); if(run.leader) put('l_' + run.leader, 1);
+  return x; }
+// BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
+// ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
+// RUN what a run-long effect's unit is worth, SYS a system's worth as a way out, NOISE a skill's misreading (skill 2).
+const BOT = {W: /*BOT-W*/{"atk": 0.5, "hp": 0.22, "body": 0.1, "cost": -0.3, "wait": -0.3, "flying": 0.4, "armor": 0.6, "guardian": 0.2, "poison": 0.3, "twinStrike": 0.3, "bHp": 0.3, "b_arm": 0.8, "b_sh": 0.04}/*BOT-W*/,
+  SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
+  SYS: {lab: 0.1, forge: 0.15, altar: 0.15, camp: 0.05, temple: 0.12}};
+function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
+  Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
+  if(run.rest) v -= 0.75 * (BOT.W.bHp || 0) * run.rest / 10; // a Rest is for one fight
+  return v + BOT.SH * Math.min(run.shells, BOT.SAVE) + BOT.SH2 * Math.max(0, run.shells - BOT.SAVE); }
+const lite = run=> JSON.parse(JSON.stringify(Object.assign({}, run, {log: [], opps: []})));
+// Every answer the run may give now, Merges apart (the start apart too: 3 of 6 picked one at a time).
+function answersOf(ctx, run){
+  const p = run.pending, out = [];
+  const opt = (o, key)=>{ if(!optOk(ctx, run, o)) return; const need = own(OPT, o.id) ? OPT[o.id].need : 0;
+    if(!need) out.push({pick: key}); else if(need === 1) optTargets(ctx, run, o, 0).forEach(id=> out.push({pick: key, card: id}));
+    else optTargets(ctx, run, o, 0).forEach(a=> optTargets(ctx, run, o, 1).filter(b=> b !== a).forEach(b=> out.push({pick: key, cards: [a, b]}))); };
+  if(p.k === 'leader') p.o.forEach((x, i)=> out.push({pick: i}));
+  else if(p.k === 'steps'){ p.steps[0].o.forEach((x, i)=> out.push({pick: i})); out.push({skip: true}); }
+  else if(p.k === 'camp'){ out.push({pick: 'rest'}); p.o.forEach(o=> opt(o, o.id)); }
+  else if(p.k === 'act'){ p.o.forEach(opt); out.push({leave: true}); }
+  else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else out.push({buy: i}); });
+  return out; }
+// An answer's worth: the run after it, against the run now. null: the model refuses it.
+function gainOf(ctx, run, c, v0){ const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
+function bestOf(ctx, run, list, v0, blur){ let best = null; list.forEach(c=>{ let v = gainOf(ctx, run, c, v0); if(v == null) return; if(blur) v += blur(); if(!best || v > best.v + 1e-9) best = {c, v}; }); return best; }
+function loopAnswer(ctx, run, skill){
+  const p = run.pending, r = rngFor(run.seed, 'bot5', skill, run.log.length), ch = c=> choose(ctx, run, c, 0), any = ()=> ch({skip: true}) || ch({leave: true, path: 0}) || ch({leave: true}) || ch({pick: 'rest'}) || ch({pick: 0});
+  if(p.k === 'end') return ch({pick: 'endless'});
+  if(skill < 2){
+    if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
+    const way = ()=> ch({leave: true, path: Math.floor(r() * p.path.length)});
+    if(skill < 1){ if(p.k === 'shop'){ const x = r(); if(!p.used && x < 0.5) return ch({enter: true}); if(x > 0.85 && p.rolls < 2 && ch({reroll: true})) return true; if(x > 0.6) return way(); }
+      return shuffle(answersOf(ctx, run), r).some(ch) || (p.k === 'shop' ? way() : any()); }
+    if(p.k === 'steps' && p.steps[0].t === 'card') return p.steps[0].o.map((id, i)=> i).sort((a, b)=> rk(ctx, p.steps[0].o[b]) - rk(ctx, p.steps[0].o[a])).some(i=> ch({pick: i})) || any();
+    if(p.k === 'shop') return (!p.used && ch({enter: true})) || p.stock.some((it, i)=> it.t !== 'trim' && ch({buy: i})) || way();
+    if(p.k === 'act' || p.k === 'camp') return p.o.some((o, i)=> shuffle(answersOf(ctx, run).filter(c=> c.pick === (p.k === 'camp' ? o.id : i)), r).some(ch)) || any();
+    return shuffle(answersOf(ctx, run), r).some(ch) || any();
+  }
+  const strong = skill > 2, v0 = worth(ctx, run), blur = strong ? (p.k === 'leader' ? ()=> 0.35 * r() : null) : ()=> BOT.NOISE * (p.k === 'leader' ? 3 : 1) * (r() + r() - 1); // the leaders of a day's bots stay mixed
+  if(p.k === 'start'){ const one = p.o.map(id=>{ const x = lite(run); addCard(x, id); return [id, worth(ctx, x) + (blur ? blur() : 0)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); return ch({cards: one.slice(0, EX.START.PICK).map(x=> x[0])}); }
+  if(strong && p.k !== 'leader'){ const m = bestOf(ctx, run, cardsOf(run).filter(id=> run.army[id] > 1).map(id=> ({merge: id})), v0); if(m && m.v > BOT.MERGE && ch(m.c)) return true; }
+  if(p.k !== 'shop'){ const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); return (b && ch(b.c)) || any(); }
+  if(!p.used && ch({enter: true})) return true;
+  const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); if(b && b.v > 0 && ch(b.c)) return true;
+  if(!strong) return ch({leave: true, path: Math.floor(r() * p.path.length)});
+  // what it cannot pay for yet: the good it would gain most from, held (one Shop's income away) and saved for
+  const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const v = gainOf(ctx, x0, {buy: i}, worth(ctx, x0)); return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
+  if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
+  if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
+  return ch({leave: true, path: p.path.map((s, i)=> [BOT.SYS[s] || 0, i]).sort((a, z)=> z[0] - a[0] || a[1] - z[1])[0][1]});
+}
 // A bot's fight facts, seeded by its run and fight count (a bot meets some goals and missions as a player would).
 function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
   return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
 // A bot's run up to round r's match with exactly w wins (the others draws past 2 losses, so it never falls), on the day's structure; null if no such record.
 // Bots are seeded by (day, r, w, i): every player that day meets the same fill. Remembered per ctx.
-const BOTS = new WeakMap();
-function botSnap(ctx, day, r, w, i){
+const BOTS = new WeakMap(), BOT_SKILL = [3, 2, 1, 3, 2, 2]; // EXLOOP1: the skills of a stage's bots, so a day's foes vary
+function botSnap(ctx, day, r, w, i, loop){ // EXLOOP1: loop, a loop 5 bot, of the skill its place in the pool gives it
   // EXRULES1 (2026-12-25): with BOSS.COUNTS the boss is a match, so past it a record may hold r wins at round r (the boss won); its result is planned first
   const cnt = EX.BOSS.COUNTS && r > EX.BOSS.AFTER; if(!(r >= 1) || !(w >= 0) || w > r - 1 + (cnt ? 1 : 0)) return null;
-  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|'); BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
+  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|') + (loop ? '|5' : ''), skill = loop ? BOT_SKILL[i % BOT_SKILL.length] : 0; BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
   const bw = cnt && (w > r - 1 || (w > 0 && rngFor('bot|' + key, 'boss')() < 0.45));
-  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
+  const run = newRun('bot|' + key, null, 0, loop ? LOOP_V : ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
   let lost = 0, out = null;
   for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
-    if(p.k !== 'fight'){ if(!botAnswer(ctx, run)) break; continue; }
+    if(p.k !== 'fight'){ if(!botAnswer(ctx, run, skill)) break; continue; }
     if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
     const res = p.kind === 'boss' ? (cnt ? (bw ? true : lost < 2 ? (lost++, false) : 'draw') : rngFor('bot|' + key, 'boss')() < 0.45) : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
     if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
@@ -778,13 +861,17 @@ function poolFor(ctx, run, rows, me, now, how){
     if(!newest[x.owner] || (x.at || 0) > (newest[x.owner].at || 0)) newest[x.owner] = x; });
   Object.keys(newest).sort().forEach(o=>{ const x = newest[o];
     if(x.snap.rv === rvOf(run) && x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
-  for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
+  const loop = isLoop(run), full = loop ? EX.L5.BOTS : SNAP.POOL;
+  for(let i = 0; out.length < full && i < 2 * full; i++){
+    // EXLOOP1: a loop 5 bot walks (a run of answers) only when it is the one met: its entry makes its snapshot when read
+    if(loop){ const w = run.wins, o = ['bot', run.round, w, i].join(':'); if(w <= run.round - 1 + (EX.BOSS.COUNTS ? 1 : 0) && !met.has(o)) out.push({owner: o, bot: true, w, get snap(){ return botSnap(ctx, run.day, run.round, w, i, true); }}); continue; }
+    const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
   return out;
 }
 // The pick, seeded by (seed, round), so a reload picks the same. Ranked (run.ranked): the closest record, a player before a bot in that group. Casual (owner 17:09: "pick a
 // random deck of this stage w/ bias for recency"): a player, the newest likeliest (weights RECENCY^k by age order), else a bot.
 function pickFoe(run, pool){
-  const d = x=> Math.abs(x.snap.wins - run.wins), list = (pool || []).filter(x=> isObj(x) && isObj(x.snap)), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
+  const d = x=> Math.abs((x.w == null ? x.snap.wins : x.w) - run.wins), list = (pool || []).filter(x=> isObj(x) && (x.w != null || isObj(x.snap))), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
   if(!run.ranked){ const real = list.filter(x=> !x.bot).sort((a, b)=> (b.at || 0) - (a.at || 0) || (a.owner < b.owner ? -1 : 1)), from = real.length ? real : list;
     const w = from.map((x, k)=> Math.pow(SNAP.RECENCY, k)); let t = r() * w.reduce((a, b)=> a + b, 0); return from.find((x, k)=> (t -= w[k]) < 0) || from[from.length - 1]; }
   const best = Math.min(...list.map(d)), group = list.filter(x=> d(x) === best), real = group.filter(x=> !x.bot), from = real.length ? real : group;
@@ -966,6 +1053,6 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
-Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, missionOf}); // EXLOOP1 (2026-12-25)
+Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, missionOf, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

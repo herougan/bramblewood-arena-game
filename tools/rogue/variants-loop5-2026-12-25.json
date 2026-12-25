@@ -1,0 +1,4 @@
+[
+ {"id": "fit", "mode": "fit", "off": true},
+ {"id": "skill", "mode": "league", "off": true, "runs": 6, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}, {"n": "random", "skill": 0}]}
+]
