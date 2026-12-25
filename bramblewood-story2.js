@@ -1,7 +1,7 @@
 // 2026-12-25 (package STORY2, owner 12-25 11:16: "Implement a story that doesnt perturb too much. Maybe small ones scattered every 3, bug ones every 7"):
 // "Where did the river go?", 21 beats along Maps 3-49 (docs/design/story2-2026-12-25.md). Loaded on first use (assemble_arena.py writes assets/js/grp-story2.<hash>.js,
 // ensureGroup('story2')); when a beat is due is decided in arena_app.js (STORY2 block). who: [speaker, text key, mood?] per line;
-// short: the two lines the Short setting keeps; bg: the map's own battle picture behind the big scenes.
+// short: the two lines the Short setting keeps; bg: the picture behind the big scenes, the map's own battle picture (Map 49: the river at dusk; a river running uphill toward a desert light is missing art).
 (function(root){
 'use strict';
 const BEATS = {
@@ -25,7 +25,7 @@ const BEATS = {
   42: {who:[['swiftpaw','ui.s2-42a'], ['aurelia','ui.s2-42b'], ['shieldback','ui.s2-42c','sad'], ['aurelia','ui.s2-42d','sad'], ['shieldback','ui.s2-42e'], ['wandering-mage','ui.s2-42f']], short:[0, 4], bg:artUrl('battlefields/m24')},
   45: {who:[['wandering-mage','ui.s2-45a','whisper']]},
   48: {who:[['mole','ui.s2-48a'], ['traveller','ui.s2-48b']]},
-  49: {who:[['traveller','ui.s2-49a'], ['wandering-mage','ui.s2-49b'], ['swiftpaw','ui.s2-49c'], ['vesper','ui.s2-49d'], ['wandering-mage','ui.s2-49e','whisper'], ['traveller','ui.s2-49f']], short:[2, 5], bg:artUrl('battlefields/mo')},
+  49: {who:[['traveller','ui.s2-49a'], ['wandering-mage','ui.s2-49b'], ['swiftpaw','ui.s2-49c'], ['vesper','ui.s2-49d'], ['wandering-mage','ui.s2-49e','whisper'], ['traveller','ui.s2-49f']], short:[2, 5], bg:artUrl('scenes/river-bg')},
 };
 function lines(n, short){
   const b = BEATS[n], all = b.who.map(([who, k, mood])=> ({who, mood, text: TX(k)}));
@@ -43,8 +43,7 @@ async function stage(n, short, ok){
 async function play(n, ok){
   if(storyTwoKind(n) === 'big'){ const r = await stage(n, storyScenesMode() === 'short', ok); return !!(r && r.shown && !r.dismissed); }
   const id = 's2:' + n, ls = lines(n); if(!ls.length || !ok()) return false;
-  let hid = 0; const iv = setInterval(()=>{ if(storyWindowUp()) hid += 250; }, 250); // the dock hides under a window: a line covered for a second is not seen, it comes again
-  DIALOGUES[id] = {lines: ls}; const r = await playDialogue(id, {force:true}).finally(()=> clearInterval(iv)); return !!(r && !r.interrupted && hid < 1000);
+  DIALOGUES[id] = {lines: ls}; const r = await playDialogue(id, {force:true}); return !!(r && !r.interrupted); // the dock holds its clock under a window
 }
 // "Story so far" under the Map Codex: every beat behind you, a tap plays it again
 function shelf(body){

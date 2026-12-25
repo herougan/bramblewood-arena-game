@@ -78,10 +78,11 @@ async function browser(){
     ok(await pg.waitForFunction("/lily pad/.test((document.querySelector('.dlg-line .dlg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 6: Croaker's line is in the dock after the second win ` + await why());
     ok(await pg.evaluate("!StoryUI.staging() && !document.querySelector('.sty-stage')"), `@${width} a small beat takes no screen`); await pg.waitForTimeout(1500); await shot('small');
     await pg.waitForFunction("loadDialogueFlags()['s2:6'] === true", null, {timeout: 15000}).then(()=> ok(true), ()=> ok(false, `@${width} its flag is set when it ends`));
-    // the player leaves while the pictures load: no scene over the next screen, and the beat still waits
-    await pg.evaluate("window.__pf = StoryUI.prefetch; StoryUI.prefetch = ()=>{ window.__loading = 1; return new Promise(r=> setTimeout(r, 1200)); }; 1"); await at(28, 99);
-    await pg.waitForFunction('window.__loading', null, {timeout: 25000}); await pg.evaluate("switchTab('codex')"); await pg.waitForFunction('!s1lRun', null, {timeout: 5000}).catch(()=>{});
-    ok(await pg.evaluate("!StoryUI.staging() && !loadDialogueFlags()['s2:28']"), `@${width} a tab change while the pictures load: no scene, not counted`);
+    // the player leaves while the pictures load (the Codex, then the Expedition): no scene over the next screen, and the beat still waits
+    await pg.evaluate("window.__pf = StoryUI.prefetch; StoryUI.prefetch = ()=>{ window.__loading = 1; return new Promise(r=> setTimeout(r, 1200)); }; 1");
+    for(const [name, go] of [['the Codex', "switchTab('codex')"], ['the Expedition', "playSubTab = 'expedition'; switchTab('play')"]]){
+      await pg.evaluate('window.__loading = 0; 1'); await at(28, 99); await pg.waitForFunction('window.__loading', null, {timeout: 25000}); await pg.evaluate(go + '; 1'); await pg.waitForFunction('!s1lRun', null, {timeout: 5000}).catch(()=>{});
+      ok(await pg.evaluate("!s1lRun && !StoryUI.staging() && !loadDialogueFlags()['s2:28']"), `@${width} to ${name} while the pictures load: no scene, not counted`); }
     await pg.evaluate("StoryUI.prefetch = window.__pf; 1");
     await at(28, 99);
     ok(await pg.waitForFunction("StoryUI.staging() && /Old paint/.test((document.querySelector('.sty-stg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 28: the big beat is on the stage after the last fight ` + await why());
@@ -94,10 +95,12 @@ async function browser(){
     await pg.evaluate("document.getElementById('s2Shelf').scrollIntoView({block: 'center'})"); await pg.waitForTimeout(400); await shot('list');
     await pg.evaluate("document.querySelector('[data-s2=\"6\"]').click()"); ok(await pg.waitForFunction('StoryUI.staging()', null, {timeout: 8000}).then(()=> true, ()=> false), `@${width} a tap plays it again`);
     await pg.keyboard.press('Escape'); await pg.waitForFunction('!StoryUI.staging()'); await pg.waitForTimeout(400);
-    // a window over the dock: the small beat is not counted
-    await pg.evaluate("setDialogueFlag('s2:6', false); document.body.insertAdjacentHTML('beforeend', '<div class=\"modal-overlay\" id=\"__w\"><div class=\"modal\">x</div></div>'); window.__p = null; BramblewoodStory2.play(6, ()=> true).then(r=> window.__p = [r]); 1");
-    ok(await pg.waitForFunction('window.__p', null, {timeout: 25000}).then(()=> pg.evaluate('window.__p[0] === false'), ()=> false) && await pg.evaluate("BramblewoodStory2.play(6, ()=> !storyWindowUp()).then(r=> r === false)"), `@${width} under a window a small beat does not start, nor count`);
-    await pg.evaluate("document.getElementById('__w').remove(); switchTab('play'); BramblewoodStory2.stage(49, false, ()=> true); 1"); await pg.waitForFunction("(document.querySelector('.sty-stg-text') || {}).textContent", null, {timeout: 8000}); await pg.waitForTimeout(1200); await shot('map49'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+    // a window over the dock: the small beat waits, and counts once the window closes
+    await pg.evaluate("switchTab('play'); document.body.insertAdjacentHTML('beforeend', '<div class=\\"modal-overlay\\" id=\\"__w\\"><div class=\\"modal\\">x</div></div>'); window.__p = null; BramblewoodStory2.play(6, ()=> true).then(r=> window.__p = [r]); 1");
+    await pg.waitForTimeout(12000); ok(await pg.evaluate("window.__p === null && !!document.querySelector('.dlg-line')"), `@${width} under a window a small beat waits`);
+    ok(await pg.evaluate("BramblewoodStory2.play(6, ()=> !storyWindowUp()).then(r=> r === false)"), `@${width} none starts there`);
+    await pg.evaluate("document.getElementById('__w').remove(); 1"); ok(await pg.waitForFunction('window.__p && window.__p[0] === true', null, {timeout: 20000}).then(()=> true, ()=> false), `@${width} it counts once the window closes`);
+    await pg.evaluate("BramblewoodStory2.stage(49, false, ()=> true); 1"); await pg.waitForFunction("(document.querySelector('.sty-stg-text') || {}).textContent", null, {timeout: 8000}); await pg.waitForTimeout(1200); await shot('map49'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
     // the beats file fails: the map's own arrival line plays
     await pg.evaluate("window.__eg = ensureGroup; ensureGroup = n=> n === 'story2' ? Promise.reject(new Error('x')) : window.__eg(n); window.__g = []; { const f = s1lPlay; s1lPlay = (m, r)=>{ window.__g.push(r.map(x=> x[0]).join()); }; } 1");
     await at(7, 99); await pg.evaluate("s1lRun = false; setDialogueFlag('s1l:m7a', false); setDialogueFlag('s2:7', false); storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === mapIdAt(7))); 1");
