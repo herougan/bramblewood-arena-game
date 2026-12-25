@@ -73,7 +73,7 @@ let expDid = ''; // CRIT3-2: what the last activity choice did, shown once on th
 function expProfileHTML(st, scr){
   const av = loadAvatar(), name = myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'), p = expProgressLoad(st.meta);
   const card = `<div class="ex6-card">${ui16PlayerCardHTML(av, name, {size: 60, cls: 'cos2-pcard'})}</div>`;
-  const onCard = ['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet'], cats = COS2_CAT_ORDER.filter(c=> c !== 'profile' /* the main game's stat lines and locks */ && onCard.includes(c) === (scr === 'card'));
+  const onCard = ['profile', 'avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet'], cats = COS2_CAT_ORDER.filter(c=> onCard.includes(c) === (scr === 'card'));
   const looks = `<div id="cos2Inline" class="cos2-inline" data-cats="${cats.join(' ')}"></div>`;
   if(scr === 'card') return expHeadHTML('card', TX('ui.exs-edit')) + card + `<div class="panel">${looks}</div>`;
   const ach = BramblewoodExProgress.achievementsView(p, {}), got = ach.filter(a=> a.done).length;

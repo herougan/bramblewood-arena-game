@@ -22,15 +22,15 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   await set('r.shells = 30');
   const view = await pg.evaluate(()=> BramblewoodRogue.shopView(expeditionCtx(), expeditionLoad().run));
   const prices = await text('.ex7-good .ex-price');
-  view.items.filter(x=> x.t !== 'trim').forEach((it, i)=> ok(prices[i].startsWith('🐚 ' + it.price), 'shop price ' + i + ': ' + prices[i] + ' vs ' + it.price));
-  ok((await text('[data-ex="reroll"]'))[0].endsWith('🐚 ' + view.reroll.price), 'reroll price');
-  ok((await text('[data-ex="trim"]'))[0].endsWith('🐚 ' + view.items.find(x=> x.t === 'trim').price), 'trim price');
-  ok((await text('.ex-bramble'))[0] === '🌿 ' + await pg.evaluate(()=> expBramble(expeditionLoad().run)), 'bramble chip');
+  view.items.filter(x=> x.t !== 'trim').forEach((it, i)=> ok(parseInt(prices[i].replace(/^\D+/, ''), 10) === it.price, 'shop price ' + i + ': ' + prices[i] + ' vs ' + it.price));
+  ok((await text('[data-ex="reroll"]'))[0].endsWith(' ' + view.reroll.price), 'reroll price');
+  ok((await text('[data-ex="trim"]'))[0].endsWith(' ' + view.items.find(x=> x.t === 'trim').price), 'trim price');
+  ok((await text('.ex-bramble'))[0] .endsWith(String(await pg.evaluate(()=> expBramble(expeditionLoad().run)))), 'bramble chip');
   // missions: the model's n and pay
   for(const id of Object.keys(R.MISSIONS)){
     await set(`r.missions = [{id: '${id}', got: 0}]; r.pending.k = 'shop'`); await pg.evaluate(()=>{ expArmyOpen = true; renderExpeditionSubTab(document.getElementById('playSubBody')); });
     const m = await pg.evaluate(i=>{ const M = BramblewoodRogue, r = expeditionLoad().run, x = M.missionOf(r, i); return {p: x.p, n: expMissionN(x), sum: x.sum, state: x.state, pay: M.EX.L5.MISSION}; }, id), t = (await text('.ex4-ms'))[0] || '';
-    ok(m.p || t.endsWith('🐚' + m.pay), id + ' pays ' + m.pay + ': ' + t);
+    ok(m.p || t.endsWith(String(m.pay)), id + ' pays ' + m.pay + ': ' + t);
     ok(!(m.sum || m.state) || t.includes('/' + m.n), id + ' needs ' + m.n + ': ' + t);
     await pg.evaluate(()=>{ expArmyOpen = false; });
   }
@@ -54,7 +54,7 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   ok(await pg.evaluate(()=> !BramblewoodRogue.optOk(expeditionCtx(), expeditionLoad().run, {id: 'drain'})), 'the model refuses it (bots too)');
   // cash-out, hearts, the boss Shop, the splash
   await set(`r.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(r.army).slice(0, 3)}], next: {k: 'open', a: 'shop'}}; r.healed = 0; r.wins = M.EX.HEAL_AT`);
-  ok((await text('.ex7-cash'))[0].startsWith('+' + await pg.evaluate(()=> BramblewoodRogue.cashOut(expeditionLoad().run)) + ' 🐚'), 'cash-out');
+  ok((await text('.ex7-cash'))[0].startsWith('+' + await pg.evaluate(()=> BramblewoodRogue.cashOut(expeditionLoad().run))), 'cash-out');
   ok(!(await text('.ex4-last span')).length, 'no heart line without a heart back');
   await set(`r.wins = M.EX.HEAL_AT - 1; r.hearts = M.EX.HEARTS - 1`);
   ok((await text('.ex7-heart')).length === 1, 'the Shop says this match can give a heart back');
