@@ -3,11 +3,6 @@
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
 - Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
 - **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
-## 2026-12-25 Package MAPACT1: the small stops on the road
-- **Players:** every small stop on the road map has its own picture standing on the ground (52 new ones, cut from the game's art) and opens in one painted scene of the map you are on: who you met, one line, one bright button, the reward right there. Riddles, finds, the well, the small cave, the note, the kit, merchants, the courier, favours, the Ambush and places that open. Each has one small moment (the owl's stone lights up, the merchant rolls in, the raider leaps out). A finished stop turns small and grey.
-- **Players:** someone with a favour to ask now stands by your pawn on the map; they no longer talk over the results.
-- **No** reward, chance, price or fight changed. Decisions MAPACT1-1..3 (DONE, reversible). Catalogue: `docs/design/mapact1-2026-12-25.md`.
-- **Code:** `bramblewood-wayside-ui.js` (lazy group `puzzle`), `tools/art/wayside_cut.py`, `art/wayside/`. Test: `tests/mapact1-2026-12-25.js`.
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
@@ -38,8 +33,6 @@
 - **Tests** re-pointed to changes made on purpose: mx and bal3 (RAIDPOLISH1-1, -3), conq1 and nav6 (MAPUI1), nav3 (UISWARM1-HOME, BATCHFIX2), lvl11 (UISWARM1 card detail), tutorial (UISWARM1 tutorial), keywords (BATTLE1's Finish), cspenf1 (EXSHELL1's load group), ui1 (PROFILE2-1), uiux1e (a full phone hand sits in the middle; new check for the leftover round).
 - **Not reproduced:** uiux1e's board 9 px off centre at 1920; cause unknown.
 
-- **No** reward, chance, price or fight changed; three quests are still the most, and nobody asks for a fourth. Decisions MAPACT1-1..3 (DONE, reversible). Catalogue: `docs/design/mapact1-2026-12-25.md`.
-- **Code:** `bramblewood-wayside-ui.js` (lazy group `puzzle`), `tools/art/wayside_cut.py`, `art/wayside/`. The translation tools read this script too (`SOURCES` in `tools/i18n_ui.py`). Test: `tests/mapact1-2026-12-25.js`; runs: the design note, section 6.
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
 - **Not in it:** MAPACT1, STORY2, EXBAL2 (the Expedition boss is still too easy for good players), RAIDBAL2, RANK2, POLISHBAR1.

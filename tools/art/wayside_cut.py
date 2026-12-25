@@ -4,8 +4,8 @@
 python3 tools/art/wayside_cut.py [--sheet out.png] [--models dir] [names...]
   models: u2net.onnx and isnet-general-use.onnx (rembg's GitHub release files, as tools/art/cutout.py), default ~/.u2net
 
-Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop, 'p' the crop is a traced outline, 'c' the grey water inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
-extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, glare / path = drop the bright scrap beside or behind it, glass = pale tint, pale = no colour of its own (the game tints it). Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
+Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop, 'p' the crop is a traced outline, 'c' the grey water inside the crop, 'd' the black inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
+extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, glare / path = drop the bright scrap beside or behind it, glass = pale tint, pale = no colour of its own, (r, g, b) = clay of that colour on the body, eyes and spikes left alone. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
 """
 import argparse, os
 import numpy as np
@@ -25,7 +25,8 @@ T = {
  'wolfsbane': ('wolfsbane-harrier', 'u'), 'glassrose': ('rafflesia', 'u', None, 'big', 'glass'), 'kettle': ('teatime-toad', 'u', None, 'big'), 'payroll': ('magnate-duck', 'u'), 'coin': ('golden-magpie', 'u'),
  # 2026-12-25 (MAPS2238): the discoveries of Maps 22-38, each named after the card it is cut from
  'harp-seal-pup': ('harp-seal-pup', 'u', None, 'big'), 'open-ocean-hermit-crab': ('open-ocean-hermit-crab', 'u', None, 'big'), 'salvager-hermit-crab': ('salvager-hermit-crab', 'u', None, 'big'), 'smoke-raccoon': ('smoke-raccoon', 'u', None, 'big'),
- 'electric-ray': ('electric-ray', 'u', None, 'big'), 'prospector-mole': ('prospector-mole', 'u', None, 'big'), 'courier-pigeon': ('courier-pigeon', 'u', None, 'big'), 'horned-lizard': ('horned-lizard', 'u', None, 'big', 'pale'), 'pool': ('spring-rain', 'c', (15, 87, 108, 112), 'big'),
+ 'electric-ray': ('electric-ray', 'u', None, 'big'), 'prospector-mole': ('prospector-mole', 'u', None, 'big'), 'courier-pigeon': ('courier-pigeon', 'u', None, 'big'), 'horned-lizard': ('horned-lizard', 'u', None, 'big', 'pale'), **{'lizard-' + k: ('horned-lizard', 'u', None, 'big', 'pale', v) for k, v in {'red': (214, 72, 44), 'yellow': (236, 188, 52), 'blue': (84, 138, 206)}.items()},
+ 'boulder': ('trebuchet-crew', 'p', [(162 + 22 * np.cos(t), 56 + 22 * np.sin(t)) for t in np.linspace(0, 6.28, 40)]), 'tar': ('art/maps/mtr.png', 'd', (198, 0, 252, 30), 'big'), 'pool': ('spring-rain', 'c', (15, 87, 108, 112), 'big'),
  'pale-oryx': ('pale-oryx', 'u', None, 'big'), 'carrion-beetle': ('carrion-beetle', 'u', None, 'big'), 'ammonite-fossil': ('ammonite-fossil', 'u', None, 'big'), 'snow-owl-sentinel': ('snow-owl-sentinel', 'i', None, 'big'), 'octopus-tactician': ('octopus-tactician', 'u', None, 'big'),
  'glimmer-spider': ('glimmer-spider', 'i', None, 'big'), 'garden-tiger-moth': ('garden-tiger-moth', 'i', None, 'big'), 'slow-loris': ('slow-loris', 'u', None, 'big'), 'trebuchet-crew': ('trebuchet-crew', 'i', None, 'big'), 'snow-ermine': ('snow-ermine', 'u', None, 'big'), 'snow-leopard': ('snow-leopard', 'i', None, 'big'),
  # the well, the small cave, the courier, the riddle, the wandering merchants, the Ambush
@@ -61,7 +62,7 @@ def cut(name, d):
     elif how == 'g':
         im = im.crop(crop); m = grab(im)
     else:
-        q = np.asarray(im).astype(int); m = net(im, how, d) if how in 'ui' else q[..., 3] > 127 if how == 'a' else (np.ptp(q[..., :3], 2) < 44) & (q[..., 2] >= q[..., 0] - 2) & (q[..., :3].mean(2) > 96)
+        q = np.asarray(im).astype(int); m = net(im, how, d) if how in 'ui' else q[..., 3] > 127 if how == 'a' else q[..., :3].max(2) < 62 if how == 'd' else (np.ptp(q[..., :3], 2) < 44) & (q[..., 2] >= q[..., 0] - 2) & (q[..., :3].mean(2) > 96)
         if crop: k = np.zeros_like(m); k[crop[1]:crop[3], crop[0]:crop[2]] = True; m = m & k
     lab, n = ndi.label(m, np.ones((3, 3))); size = ndi.sum(m, lab, range(1, n + 1))
     m = np.isin(lab, [int(np.argmax(size)) + 1] if 'big' in ex else [i + 1 for i, s in enumerate(size) if s >= .006 * size.max()])
@@ -79,7 +80,11 @@ def cut(name, d):
         L = a[..., :3].mean(2) / 255; a[..., :3] = np.clip(np.stack([120 + 150 * L, 150 + 170 * L, 190 + 120 * L], -1), 0, 255)
     a[..., 3] = m * 255
     p = np.pad(a, ((1, 1), (1, 1), (0, 0))); m = np.pad(m, 1); p[ndi.binary_dilation(m) & ~m] = (30, 24, 20, 255); p[~ndi.binary_dilation(m)] = 0
-    o = Image.fromarray(p); return o.crop(o.getbbox())
+    o = Image.fromarray(p); o = o.crop(o.getbbox()); clay = [e for e in ex if isinstance(e, tuple)]
+    if clay: # the lizard: below the spikes, round the eyes
+        q = np.asarray(o).copy(); yy, xx = np.mgrid[:q.shape[0], :q.shape[1]]; on = (yy > 46) & (np.hypot(xx - 80, yy - 62) > 13) & (np.hypot(xx - 143, yy - 62) > 13); L = q[..., :3].mean(2, keepdims=True) / 235
+        q[..., :3] = np.where(on[..., None], np.clip(L * np.array(clay[0]) * .85 + q[..., :3] * .15, 0, 255), q[..., :3]); o = Image.fromarray(q)
+    return o
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('names', nargs='*'); ap.add_argument('--sheet'); ap.add_argument('--models', default=os.path.expanduser('~/.u2net')); a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     done = []

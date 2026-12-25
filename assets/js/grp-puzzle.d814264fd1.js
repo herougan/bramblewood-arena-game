@@ -254,7 +254,7 @@ var WAY_MOVES = {
 };
 var WAY_CURIO = {signpost:'sidle', scarecrow:'sway', beehive:'sway', crab:'sidle', lantern:'glow', ashcairn:'glow', peddler:'roll', echo:'glow', glowpool:'glow', baobab:'sway', icefish:'splash', shell:'glow', wreck:'sway', wisp:'glow',
   anvil:'drop', eyrie:'sway', banner:'sway', kelpknot:'splash', thread:'drop', cartwheel:'roll', wolfsbane:'sidle', glassrose:'glow',
-  'open-ocean-hermit-crab':'sidle', 'electric-ray':'glow', 'courier-pigeon':'flutter', pool:'glow', 'ammonite-fossil':'glow', 'snow-owl-sentinel':'flutter', 'octopus-tactician':'peek', 'glimmer-spider':'drop', 'slow-loris':'peek', 'trebuchet-crew':'sway', 'snow-ermine':'sidle', 'snow-leopard':'glow'};
+  'open-ocean-hermit-crab':'sidle', 'electric-ray':'glow', 'courier-pigeon':'flutter', pool:'glow', 'ammonite-fossil':'glow', 'snow-owl-sentinel':'flutter', 'octopus-tactician':'peek', 'garden-tiger-moth':'wave', 'slow-loris':'peek', 'trebuchet-crew':'sway', 'snow-ermine':'sidle', 'snow-leopard':'glow'};
 var WAY_SPOT = {backpack:'flutter', fieldkit:'drop', shop:'roll', shop2:'roll', shop3:'roll', shop4:'roll', shop5:'roll', hamper:'roll', wanderer:'sidle', market:'drop', codex:'flutter', gauntlet:'drop', raid:'sway', nest:'sway', forge:'glow'};
 var WAY_SMALL = ['lantern', 'shell', 'beehive', 'wisp', 'thread', 'bottle'];
 var wayOpenNow = null;
@@ -298,6 +298,7 @@ function wayStyle(){
 .way-even{min-height:48px; padding:8px 18px; border:0; border-radius:16px; background:rgba(255,233,189,.17); color:#ffe9bd; font:800 17px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;} /* 2026-12-25 (MAPS2238): choices of equal weight, none lit */
 .way-even:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
 .way-stage > .way-strew{bottom:-10px; width:min(94vw, 460px); transform:translateX(-50%); display:flex; justify-content:space-between;} .way-strew svg{display:block; width:34px; height:34px;} .way-strew span:nth-child(odd){transform:translateY(7px) rotate(38deg);} .way-strew span:nth-child(even){transform:rotate(-24deg);}
+.way-stage > .way-prop{position:absolute; bottom:0; max-width:none; image-rendering:pixelated;}
 .way-scene.is-dim .way-hero{filter:brightness(.42);} .way-scene.is-dim .way-light{opacity:0;}
 @media (min-width:900px){ .way-stage{height:min(40vh, 380px);} .way-foot{padding-bottom:40px;} .way-scene::after{content:''; position:absolute; inset:auto 0 0; height:46%; pointer-events:none; background:radial-gradient(ellipse 46% 100% at 50% 100%, rgba(14,9,5,.55), rgba(14,9,5,0));} }
 @media (max-height:640px){ .way-stage{height:26vh;} .way-foot{gap:8px; padding-top:12px;} .way-say{min-height:72px;} }
@@ -387,7 +388,10 @@ async function wayTalk(S, id, last, onReply, c){
   return {replies, act, left:false, stay, declined:offered && !act};
 }
 function wayKeep(c, v){ if(c && v) setDialogueFlag('cur:' + c.key, v.replace(/wins\+(\d+)/, (m, n)=> 'wins=' + ((loadLifetimeStats().wins || 0) + +n))); }
-function wayLook(S, c, l){ const f = c.tint && c.tint[loadDialogueFlags()['cur:' + c.key]], h = S.scr.querySelector('.way-hero'); if(h) h.style.cssText = (pzCalm() ? '' : 'transition:clip-path .5s ease-out, opacity .4s, transform .4s;') + (f ? `filter:${f};` : '') + (l && l.look || ''); return h; }
+function wayLook(S, c, l){ const p = c.paint && c.paint[loadDialogueFlags()['cur:' + c.key]], stage = S.scr.querySelector('.way-stage'), old = stage.querySelector('.way-prop'); let h = S.scr.querySelector('.way-hero');
+  if(p && h && !String(h.src).includes(p)){ h.outerHTML = wayHero(p, c.icon); h = S.scr.querySelector('.way-hero'); } if(old) old.remove();
+  const pr = c.prop && !(c.prop.gone && curioIf(c.prop.gone)) && c.prop; if(pr) stage.insertAdjacentHTML('beforeend', `<img class="way-prop" src="${escapeAttr(wayArtUrl(pr.art))}" alt="" style="${pr.css}">`);
+  if(h) h.style.cssText = (pzCalm() ? '' : 'transition:clip-path .5s ease-out, opacity .4s, transform .4s;') + (pr && pr.hero || '') + (l && l.look || ''); return h; }
 function wayCost(S, cost){ const ks = Object.keys(cost); if(ks.some(k=> (myCurrencies[k] || 0) < cost[k])) return false; ks.forEach(k=> myCurrencies[k] -= cost[k]); saveCurrencies(); S.gift(ks.map(k=> `${CURRENCY_META[k].glyph} −${cost[k]}`)); return true; }
 function wayLine(S, l, c){
   if(l.hero) S.hero(l.hero, l.move || 'hop'); else if(l.move) S.move(l.move);
@@ -401,10 +405,10 @@ function wayLine(S, l, c){
     return ()=>{ clearTimeout(t); clearInterval(t); S.scr.classList.remove('is-dim'); if(h) h.getAnimations().forEach(a=> a.cancel()); return dark; }; };
 }
 async function wayCurio(c, el){
-  const flag = k=> loadDialogueFlags()[k + c[k === 'seen:' ? 'dialogue' : 'key']], isSeen = ()=> !!flag('seen:'), seen = isSeen(), was = flag('cur:'), S = wayScene({map:c.map, art:seen && c.then || c.key, word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]}); wayLook(S, c);
+  const flag = k=> loadDialogueFlags()[k + c[k === 'seen:' ? 'dialogue' : 'key']], isSeen = ()=> !!flag('seen:'), seen = isSeen(), was = flag('cur:'), S = wayScene({map:c.map, art:curioArt(c), word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]}); wayLook(S, c);
   if(seen){ const own = (dialogueScript(c.dialogue) || {lines:[]}).lines.find(l=> l.label === '@done' && curioIf(l.when)); if(own) wayLine(S, own, c);
     await S.ask(own || {text:_t(CURIO_AFTER[Math.floor(Math.random() * CURIO_AFTER.length)])}, [TX('ui.way-back')]); return S.close(); }
-  const r = await wayTalk(S, c.dialogue, TX('ui.way-back'), null, c); S.close(); if((c.then || c.at || c.tint || r.stay) && (isSeen() || flag('cur:') !== was) && currentTab === 'play' && !(matchState && !matchState.over)) renderPlay();
+  const r = await wayTalk(S, c.dialogue, TX('ui.way-back'), null, c); S.close(); if((c.then || c.at || c.paint || r.stay) && (isSeen() || flag('cur:') !== was) && currentTab === 'play' && !(matchState && !matchState.over)) renderPlay();
   if(!isSeen() && (r.left || r.stay)) return;
   setDialogueFlag('seen:' + c.dialogue, true); if(el && el.isConnected){ fadeNewBang(el); el.classList.add('is-done'); }
   if(r.act) return performDialogueAct(r.act);

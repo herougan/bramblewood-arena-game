@@ -18,7 +18,7 @@ const no = c=> G.mapNumberOf(c.map), NEW = CUR.filter(c=> no(c) >= 22 && no(c) <
 ok(NEW.length === 17 && new Set(NEW.map(no)).size === 17, 'one discovery on each of Maps 22-38 (' + NEW.map(no) + ')');
 const packs = CODES.map(c=> [c, Object.assign({}, J(`lang/ui/${c}.json`), J(`lang/${c}.json`))]), BAND = {gold: 25, dust: 40, kibble: 3}, texts = new Set();
 for(const c of NEW){ const id = c.dialogue, ls = (DLG[id] || {lines: []}).lines, labels = new Set(ls.map(l=> l.label).filter(Boolean)); texts.add(c.name);
-  [c.key, c.then].filter(Boolean).forEach(k=> ok(fs.existsSync(path.join(ROOT, 'art/wayside', k + '.png')), `${id}: picture ${k}`));
+  [c.key, c.then].concat(Object.values(c.paint || {}), c.prop && c.prop.art !== 'quests' ? [c.prop.art] : []).filter(Boolean).forEach(k=> ok(fs.existsSync(path.join(ROOT, 'art/wayside', k + '.png')), `${id}: picture ${k}`));
   ok(ls.some(l=> l.label === '@done'), `${id}: it answers a second visit in its own words`);
   ls.forEach((l, i)=>{ texts.add(l.text); if(l.dark) texts.add(l.dark); const words = l.text.split(/\s+/).length, lead = [l.goto, l.wait && l.wait[1]].concat((l.options || []).flatMap(o=> [o.goto, o.poor, o.dark])).filter(x=> x && x !== '__end');
     (l.options || []).forEach(o=> texts.add(o.label)); ok(lead.every(x=> labels.has(x)), `${id} line ${i}: every reply leads somewhere (${lead})`);
@@ -39,9 +39,12 @@ const TALK = {
   'horned-lizard': [['Red clay', ''], {}], pool: [['Walk to it', ''], {}, ['Walk to it', ''], {}, ['Stand still', '', ''], {kibble: 2}],
   'carrion-beetle': [['', 'Lay down 10 Leaves', ''], {gold: -10}, [''], {}, 'win3', [''], {dust: 30, kibble: 1}], 'ammonite-fossil': [['Brush the stone', 'Brush the stone', 'Brush the stone', ''], {dust: 25}],
   'snow-owl-sentinel': [['', 'Gate Tower', '', 'Drum Tower', ''], {gold: 25}], 'octopus-tactician': [['', '', 'You bow', '', '', 'You wave', 'You bow', '', '', '', 'You wave', 'You spin', ''], {gold: 15}],
-  'glimmer-spider': [['Free the moth', ''], {dust: 20}], 'slow-loris': [['', 'A sunbeam', '', 'The strangler fig', ''], {kibble: 3}],
-  'trebuchet-crew': [['', 'Let it fly.', '', ''], {}], 'snow-ermine': [['', 'A small push', '', 'With all your strength', ''], {kibble: 2}], 'snow-leopard': [['Sit down', '', '', '', '', '', '', ''], {}],
+  'garden-tiger-moth': [['Free the moth', ''], {dust: 20}], 'slow-loris': [['', 'A sunbeam', '', 'The strangler fig', ''], {kibble: 3}],
+  'trebuchet-crew': [['', 'Let it fly.', '', ''], {}], 'snow-ermine': [['', 'With all your strength', ''], {kibble: 2}], 'snow-leopard': [['Sit down', '', '', '', '', '', '', ''], {}],
 };
+// the second run takes the other way at every choice: the broken seal (less pay on Map 32), the spider, home for the beavers, a small push, the roof
+const OTHER = {'courier-pigeon': [['', 'I will take it.', 'Break the seal', ''], {}], 'snow-owl-sentinel': [['', 'Drum Tower', ''], {gold: 10}], 'garden-tiger-moth': [['Leave it to the spider', ''], {gold: 15}],
+  'trebuchet-crew': [['', 'It is over. Go home.', ''], {gold: 10}], 'snow-ermine': [['A small push', ''], {kibble: 2}], 'prospector-mole': [['Tap the wall', 'Tap again', 'Tap again', 'Tap again', ''], {dust: 5}], 'snow-leopard': [['Sit down', '', '', '', '', ''], {}]};
 ok(NEW.every(c=> TALK[c.key]), 'every discovery has its talk in this test');
 (async()=>{
   const S = await L.serve(), b = await L.launch(), url = 'http://127.0.0.1:' + S.port + '/index.html';
@@ -58,7 +61,7 @@ ok(NEW.every(c=> TALK[c.key]), 'every discovery has its talk in this test');
     await pg.addStyleTag({content: '#packOpenOverlay, #deckSwapOverlay, .cine-overlay, .bw-sheet-wrap, [class*="fxv-dp"], #signInBanner, .toast-host{display:none !important}'});
     const go = id=> pg.evaluate(id=>{ playSubTab = 'conquest'; conquestWorldView = false; conquestSelectedMap = id; conquestSelectedNodeKey = null; switchTab('play'); }, id).then(()=> pg.waitForTimeout(2700)).then(()=> pg.evaluate(()=>{ dialogueEpoch++; dialoguesPending.clear(); }));
     const open = ()=> pg.evaluate(()=> !!document.querySelector('.way-scene')), money = ()=> pg.evaluate(()=> ({gold: myCurrencies.gold | 0, dust: myCurrencies.dust | 0, kibble: myCurrencies.kibble | 0})), flag = k=> pg.evaluate(k=> loadDialogueFlags()[k], k);
-    const stop = key=> pg.evaluate(key=>{ const e = document.querySelector(`[data-curio="${key}"]`); return e && {cls: e.className, bang: !!e.querySelector('.map-spot-new'), x: e.style.left, img: (e.querySelector('img') || {src: ''}).src.replace(/.*\/|\.png.*/g, ''), tint: e.querySelector('.mcu-ico').style.filter}; }, key);
+    const stop = key=> pg.evaluate(key=>{ const e = document.querySelector(`[data-curio="${key}"]`); return e && {cls: e.className, bang: !!e.querySelector('.map-spot-new'), x: e.style.left, img: (e.querySelector('img') || {src: ''}).src.replace(/.*\/|\.png.*/g, '')}; }, key);
     const tap = async key=>{ await pg.evaluate(key=>{ dialogueEpoch++; dialoguesPending.clear(); document.querySelector(`[data-curio="${key}"]`)._tapUntil = 0; }, key); await pg.locator(`[data-curio="${key}"]`).dispatchEvent('click'); await pg.waitForSelector('.way-scene .way-acts button'); };
     let shotNo = 0; const shot = async name=>{ if(!SHOTS) return; await pg.waitForTimeout(760); await pg.screenshot({path: path.join(SHOTS, `${name}-${String(shotNo++).padStart(3, '0')}-${tag}.png`)}); };
     const fits = ()=> pg.evaluate(()=>{ const bad = [...document.querySelectorAll('.way-scene button')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width < 44 || r.height < 44 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth; }).map(e=> e.textContent), f = document.querySelector('.way-foot'), h = document.querySelector('.way-hero');
@@ -88,14 +91,15 @@ ok(NEW.every(c=> TALK[c.key]), 'every discovery has its talk in this test');
       if(key === 'harp-seal-pup'){ await tap(key); await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); ok(!(await open()) && await pg.evaluate(()=> currentTab === 'play'), tag + ': the phone\'s Back leaves and stays on the map');
         await walk(key, ['', 'Step closer', '']); ok(!(await flag('seen:' + c.dialogue)), tag + ': the pup scared off comes back another time'); }
       ok(JSON.stringify(await money()) === JSON.stringify(m0) && !(await flag('seen:' + c.dialogue)), `${tag} ${key}: leaving early pays and marks nothing`);
-      const T = TALK[key]; let x0 = s0.x;
+      const T = calm && OTHER[key] || TALK[key]; let x0 = s0.x;
+      if(key === 'carrion-beetle'){ const g = m0.gold; await pg.evaluate(()=>{ myCurrencies.gold = 9; saveCurrencies(); }); await tap(key); await pg.locator('.way-acts button').click(); await pg.waitForTimeout(140); await pg.locator('.way-acts button', {hasText: 'Lay down'}).click(); await pg.waitForTimeout(140);
+        ok(/less than ten/.test(await pg.evaluate(()=> document.querySelector('.way-say').textContent)) && (await money()).gold === 9 && !(await flag('cur:' + key)), tag + ': nine Leaves are not enough: nothing taken, nothing begun'); await pg.locator('.way-acts button').click(); await pg.evaluate(g=>{ myCurrencies.gold = g; saveCurrencies(); }, g); await pg.waitForTimeout(300); }
       for(let i = 0; i < T.length; i++){
         if(T[i] === 'win3'){ ok(!(await stop(key)).bang, tag + ': nothing new at the tar before the wins'); await pg.evaluate(()=>{ const s = loadLifetimeStats(); s.wins = (s.wins || 0) + 3; localStorage.setItem(STATS_KEY, JSON.stringify(s)); }); await go(c.map); ok((await stop(key)).bang, tag + ': three wins later the beetle has something'); continue; }
         if(!Array.isArray(T[i])) continue; const a = await money(); await walk(key, T[i]); const z = await money(), want = T[i + 1] || {};
         ok(['gold', 'dust', 'kibble'].every(k=> z[k] - a[k] === (want[k] || 0)), `${tag} ${key}: pays ${JSON.stringify(want)} (${JSON.stringify(a)} -> ${JSON.stringify(z)})`); await pg.waitForTimeout(500);
         if(key === 'pool' && i < 4){ await pg.waitForTimeout(2300); const s = await stop(key); ok(s.x !== x0 && s.bang, tag + ': the water has moved ' + x0 + ' -> ' + s.x); x0 = s.x; } }
-      await pg.waitForTimeout(600); const s1 = await stop(key); ok(await flag('seen:' + c.dialogue) && s1 && /is-done/.test(s1.cls) && !s1.bang && s1.img === (c.then || key), `${tag} ${key}: done, wearing ${s1 && s1.img}`);
-      if(c.tint) ok(/hue-rotate/.test(s1.tint), tag + ': the lizard stays red on the map');
+      await pg.waitForTimeout(600); const s1 = await stop(key); ok(await flag('seen:' + c.dialogue) && s1 && /is-done/.test(s1.cls) && !s1.bang && s1.img === (c.paint ? 'lizard-red' : c.then || key), `${tag} ${key}: done, wearing ${s1 && s1.img}`);
       const m1 = await money(); await tap(key); const again = await pg.evaluate(()=> document.querySelector('.way-say p > span').textContent); await shot(key + '-after'); await pg.locator('.way-acts button').click(); await pg.waitForTimeout(140);
       ok(DLG[c.dialogue].lines.some(l=> l.label === '@done' && l.text === again) && !(await open()) && JSON.stringify(await money()) === JSON.stringify(m1), `${tag} ${key}: a second visit answers in its own words and pays nothing ("${again}")`);
     }
