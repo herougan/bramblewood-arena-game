@@ -43,7 +43,7 @@ const DUNGEONS = {
     healthScale: [1, 1.7, 2.3, 2.8],
     // 2026-11-23 (package MP1, decision MP1-1 a: "about 50% full clear"): every part's bramble x2 (was 24 / 26 / 21 / 25 / 28). Map 16 decks
     // on Auto cleared all 5 parts 73% of the time, parts 1-4 95-100%; x2 measured 49% (docs/design/mp1-2026-11-23.md).
-    // 2026-12-25 (RAIDPOLISH1-2): x2.85 (was 48 / 52 / 42 / 50 / 56): Auto cleared all five in 97-98% of 200 runs again; now 57% solo, 48% as two.
+    // 2026-12-25 (RAIDPOLISH1-2): x2.85 (was 48 / 52 / 42 / 50 / 56): Auto cleared all five in 97-98% of 200 runs again; now about 62% solo, 46% as two.
     floors: [
       {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 137,
         deck: {'baby-bat': 4, 'cave-swiftlet': 3, 'vampire-bat': 3, 'cave-flitter': 3, 'upside-down-bat': 3, 'voltwing-bat': 2, 'fruit-bat-familiar': 2}},
