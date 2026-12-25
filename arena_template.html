@@ -10845,9 +10845,9 @@
   .map-spot.is-unknown .map-spot-ico{background:none !important; box-shadow:none !important; color:rgba(255,248,230,.75); text-shadow:0 2px 4px rgba(0,0,0,.7);}
   /* 2026-12-25 (package MAPACT1): every small stop is its own picture standing on the ground (waySpriteHTML), 52 px tall on a soft shadow, a 48 px tap; once done it settles back, paler and smaller */
   .way-sprite{display:block; width:auto; height:auto; max-width:60px; max-height:54px; object-fit:contain; pointer-events:none;}
-  .map-curio, .map-well, #mapCave, .map-courier, .map-wanderer{width:56px; height:56px; display:flex; align-items:flex-end; justify-content:center; animation:none; border-radius:0;}
+  .map-curio, .map-well, #mapCave, .map-courier, .map-wanderer{width:52px; height:54px; display:flex; align-items:flex-end; justify-content:center; animation:none; border-radius:0;}
   .map-curio::before, .map-well::before, #mapCave::before, .map-courier::before, .map-wanderer::before, .map-spot .map-spot-ico:has(.way-sprite)::before{content:''; position:absolute; left:50%; bottom:-5px; width:46px; height:12px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0));}
-  .map-spot .map-spot-ico:has(.way-sprite){position:relative; width:56px; height:56px; align-items:flex-end; filter:none !important;}
+  .map-spot .map-spot-ico:has(.way-sprite){position:relative; width:46px; height:46px; align-items:flex-end; filter:none !important;} .map-spot .way-sprite{max-width:52px; max-height:50px; flex:none;} /* the box keeps its old 46 px (nav6: neighbours stay clear), the picture stands a little taller */
   .map-curio .mcu-ico, .map-wanderer .mwd-ico, .map-courier .mco-who{position:relative; line-height:1; filter:none;}
   .map-well .way-sprite, #mapCave .way-sprite{position:relative;}
   .map-curio.is-new .mcu-ico, .map-well.is-new .way-sprite, #mapCave.is-new .way-sprite, .map-wanderer:not(.is-found) .mwd-ico, .map-courier .mco-who, .map-spot.is-new .map-spot-ico .way-sprite{animation:wayStir 3.6s ease-in-out infinite; transform-origin:50% 100%;}
