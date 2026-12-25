@@ -21792,7 +21792,7 @@ function playDialogue(id, opts){
       const b = document.createElement('div');
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
-      while(epoch0 === dialogueEpoch && stackBusy()) await sleep(250); // 2026-12-25: added once it can be seen, so a screen reader hears it
+      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250); // 2026-12-25: added once it can be seen, so a screen reader hears it
       if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();

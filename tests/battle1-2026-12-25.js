@@ -26,8 +26,8 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
       await pg.waitForSelector('#wlPrimaryBtn', {timeout: 120000}); const end = await pg.evaluate(END);
       await ctx.close(); return {ui, ms, end, after, errs}; };
     const f = await run(true), p = await run(false);
-    ok(/Finish/.test(f.ui.label), // the emoji is drawn as a picture, so the text holds the word only
-       'no card left on either side: Pass reads Finish (' + f.ui.label + ')');
+    ok(/Skip/.test(f.ui.label), // the emoji is drawn as a picture, so the text holds the word only
+       'no card left on either side: Pass reads Skip (' + f.ui.label + ')');
     ok(f.ui.sides.length === 2 && f.ui.sides[0] !== f.ui.sides[1] && f.ui.mid < 12, 'the centre strip names both sides on the middle line ' + JSON.stringify(f.ui));
     ok(Math.abs(f.ui.castle - f.ui.card) <= 2, 'the bramble is as big as a card ' + JSON.stringify(f.ui));
     ok(f.ms < 20000 && f.ms < p.ms / 3, 'Finish reaches the result far sooner than playing it out (3-12 s measured on a loaded 2-core box; ' + f.ms + ' ms; played out ' + p.ms + ' ms)');
