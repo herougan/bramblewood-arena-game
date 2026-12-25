@@ -189,9 +189,9 @@ function pzRiddle(p, onClose){
   let solved = !!pzLoad().s[p.id], won = false;
   const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.tabIndex = -1; wayStyle(); scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
   const back = document.activeElement;
-  const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
-  const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
-  document.addEventListener('keydown', onKey);
+  const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey, true); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
+  const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage, #packOpenOverlay:not([hidden])')){ e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', onKey, true); // 2026-12-25 (MAPACT1): capture, as the wayside scene: another window's handler cannot swallow Escape or the phone's Back
   const lens = (d, cr, out)=> `<div class="pz-lens${out ? ' is-out' : ''}" role="img" aria-label="${escapeAttr(TX('ui.pz-clue-closeup'))}" style="background-image:url('${escapeAttr(d.art || '')}'); background-size:${cr.zoom}% auto; background-position:${cr.x}% ${cr.y}%;"></div>`;
   const lenses = out=>{ const real = lens(answer, c.crop, out), m = c.mimic && defs[c.mimic.card]; return `<div class="pz-lenses${m ? ' is-two' : ''}">${m ? lens(m, c.mimic.crop, false) : ''}${real}</div>`; };
   const clueText = k=>{
