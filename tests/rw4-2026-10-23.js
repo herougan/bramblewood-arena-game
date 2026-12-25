@@ -40,7 +40,7 @@ ok(/body\.pg-has-ds2 #cardPop\{z-index:9100 !important;\}/ /* 2026-11-12 (PERF3)
 ok(!/\.ds2-thumb \.card-tile\{[^}]*pointer-events:none/.test(tpl) && !/\.ds3-row \.ds2-old \.card-tile, \.ds3-row \.ds2-new \.card-tile\{[^}]*pointer-events:none/.test(tpl), '3. the tiles take the pointer so hovering reaches the details');
 
 // ---- 5. the map banner first
-ok(/function mapTitleHold\(\)/.test(app) && /mapTitleHold\(\)\)\{ setTimeout\(maybeOfferDeckSwap, 400\); return; \}/.test(app), '5. a waiting swap holds while the map banner is due or playing');
+ok(/function mapTitleHold\(\)/.test(app) && /\(mapTitleHold\(\) \|\| document\.querySelector\('\.way-scene, \.pz-screen'\)[^\n]*\)\)\{ setTimeout\(maybeOfferDeckSwap, 400\); return; \}/.test(app) /* 2026-12-25 (MAPACT1): and while a stop's scene is open */, '5. a waiting swap holds while the map banner is due or playing');
 ok(/mapTitleHoldUntil = Date\.now\(\) \+ \(\(document\.querySelector\('\.map-veil'\) \|\| tutZoomOut\) \? 2100 : 300\) \+ 700;/.test(app), '5. the hold starts when the banner is scheduled, with the banner\'s own delay');
 ok(/Date\.now\(\) - mapTitleHoldSince > 9000/.test(app), '5. the hold gives up after 9 s');
 
