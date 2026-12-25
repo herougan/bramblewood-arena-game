@@ -15,6 +15,8 @@ cd "$ROOT"
 COMMON="$(git rev-parse --git-common-dir 2>/dev/null || echo "$ROOT/.git")"
 case "$COMMON" in /*) ;; *) COMMON="$ROOT/$COMMON" ;; esac
 LOCK="${PIPELINE_LOCK:-$COMMON/bramble-pipeline.lock}"
+# 2026-12-25 (coordinator): simulations wait on their own lock and run niced, beside one browser: 11 browser jobs had queued behind one balance run
+if [[ "$CLASS" == sim && -z "${PIPELINE_LOCK:-}" ]]; then LOCK="$COMMON/bramble-sim.lock"; renice -n 10 -p $$ >/dev/null 2>&1; fi
 exec 9>>"$LOCK"
 echo "locked.sh: waiting for the lock ($(tr '\n' ' ' < "$LOCK" | tail -c 120))..." >&2
 flock 9
