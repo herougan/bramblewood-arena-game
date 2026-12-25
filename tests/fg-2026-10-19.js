@@ -189,7 +189,7 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   ok(/fuse:\s+\{icon:'🧩', get label\(\)\{ return TX\('ui\.fg-fuse-tab'\)/.test(modes) && /forgeMode==='fuse' \? fuseAnvilHTML/.test(rf), '2. Fuse is its own Forge tab with its own anvil');
   ok(/forgeCopyPickerHTML\(id\)/.test(anvil) && /fgFuseOneBtn/.test(anvil) && /fgFuseAllBtn/.test(anvil) && /ui\.fg-fuse-result/.test(anvil), '2. it shows the copies window, the result and Fuse / Fuse all');
   ok(/forgeCentreStage\(\(\)=> fuseStageAnimation/.test(fnSrc('forgeFuse')), '2. fusing plays on the centre stage');
-  ok(/id="forgeFuseAllBtn"/.test(rf) && /forgeMode==='fuse' \? \(\(\)=>\{ const n = spareDuplicatesTotal\(\)/.test(rf), '2. the global Fuse all extras moved to the Fuse tab');
+  ok(/forgeMode==='fuse' \? `<button type="button" class="btn small" id="forgeFuseAllBtn"/.test(fnSrc('forgeToolbarHTML')) && /forgeToolbarHTML\(/.test(rf), /* 2026-12-25 (UISWARM1-FORGE): the toolbar is its own function */ '2. the global Fuse all extras moved to the Fuse tab');
   ok(!/forgeFeedDupBtn/.test(src) && /forgeGoFuseBtn/.test(fnSrc('forgeDupMeltHTML')), '2. the Upgrade anvil sends you to Fuse instead of feeding there'); }
 
 // ======================= 3. Reinforce =======================
