@@ -6,7 +6,7 @@
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.03986666666666667,
+   "min": 0.041933333333333336,
    "taps": 1,
    "nothing": 0,
    "dead": 0,
@@ -14,7 +14,7 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.3892,
+   "min": 0.40973333333333334,
    "taps": 3,
    "nothing": 0,
    "dead": 1,
@@ -22,7 +22,7 @@
    "lost": 0
   },
   "tutorial 1": {
-   "min": 0.8098000000000001,
+   "min": 0.8126,
    "taps": 6,
    "nothing": 0,
    "dead": 0,
@@ -30,7 +30,7 @@
    "lost": 0
   },
   "after tutorial 1": {
-   "min": 0.03813333333333333,
+   "min": 0.04133333333333333,
    "taps": 1,
    "nothing": 0,
    "dead": 0,
@@ -38,12 +38,28 @@
    "lost": 0
   },
   "map 0": {
-   "min": 34.45693333333344,
-   "taps": 241,
+   "min": 12.949533333333346,
+   "taps": 74,
    "nothing": 0,
-   "dead": 73,
-   "fights": 14,
-   "lost": 0
+   "dead": 5,
+   "fights": 6,
+   "lost": 2
+  },
+  "map 1": {
+   "min": 20.12400000000002,
+   "taps": 94,
+   "nothing": 0,
+   "dead": 7,
+   "fights": 9,
+   "lost": 4
+  },
+  "map 2": {
+   "min": 5.268199999999993,
+   "taps": 29,
+   "nothing": 0,
+   "dead": 1,
+   "fights": 3,
+   "lost": 1
   }
  },
  "fights": [
@@ -64,227 +80,297 @@
   },
   {
    "n": 2,
-   "node": "tutorial 1",
+   "node": "tutorial 2",
    "step": "map 0",
    "res": "won",
    "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "min": 1.5,
+   "taps": 10,
+   "me": "5/9",
+   "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Duckling 8",
+    "Minnow 6"
    ]
   },
   {
    "n": 3,
-   "node": "tutorial 1",
+   "node": "m1:0-1:Pond Patrol",
    "step": "map 0",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
+   "rounds": 5,
+   "min": 1.25,
+   "taps": 7,
+   "me": "15/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Rock Pigeon 8",
+    "Chipmunk 4"
    ]
   },
   {
    "n": 4,
-   "node": "tutorial 1",
+   "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "res": "lost",
+   "rounds": 8,
+   "min": 2.43,
+   "taps": 10,
+   "me": "0/15",
+   "foe": "2/6",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
-   ]
+    "Honey Bee 46",
+    "Ant Scout 18"
+   ],
+   "why": "most damage: Honey Bee 46, Ant Scout 18"
   },
   {
    "n": 5,
-   "node": "tutorial 1",
+   "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "won",
    "rounds": 4,
-   "min": 0.82,
+   "min": 0.91,
    "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "me": "10/15",
+   "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Honey Bee 10",
+    "House Cat 6"
    ]
   },
   {
    "n": 6,
-   "node": "tutorial 1",
+   "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "rounds": 5,
+   "min": 1.27,
+   "taps": 7,
+   "me": "5/15",
+   "foe": "0/12",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Farm Dog 20",
+    "House Cat 8"
    ]
   },
   {
    "n": 7,
-   "node": "tutorial 1",
+   "node": "m1:0-4:Shrike's Vanguard",
    "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.66,
+   "taps": 8,
+   "me": "0/15",
+   "foe": "5/5",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
-   ]
+    "Rock Pigeon 52",
+    "Minnow 14"
+   ],
+   "why": "most damage: Rock Pigeon 52, Minnow 14"
   },
   {
    "n": 8,
-   "node": "tutorial 1",
+   "node": "m1:0-4:Shrike's Vanguard",
    "step": "map 0",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
+   "rounds": 6,
+   "min": 1.49,
+   "taps": -66,
+   "me": "5/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Duck Paddler 20",
+    "Thorn Shrike 12"
    ]
   },
   {
    "n": 9,
-   "node": "tutorial 1",
-   "step": "map 0",
+   "node": "mf:1-1:Hedgerow Scouts",
+   "step": "map 1",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
+   "rounds": 5,
+   "min": 1.69,
+   "taps": 9,
+   "me": "14/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Common Shrew 14",
+    "Field Cricket 2"
    ]
   },
   {
    "n": 10,
-   "node": "tutorial 1",
-   "step": "map 0",
+   "node": "mf:1-2:Cricket Chorus",
+   "step": "map 1",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "rounds": 5,
+   "min": 1.18,
+   "taps": 6,
+   "me": "7/7",
+   "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Slow-worm 9",
+    "Field Cricket 6"
    ]
   },
   {
    "n": 11,
-   "node": "tutorial 1",
-   "step": "map 0",
+   "node": "mf:1-4:Sapper Hedge",
+   "step": "map 1",
    "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "rounds": 8,
+   "min": 2.32,
+   "taps": 9,
+   "me": "7/7",
+   "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Soldier Ant 18",
+    "Common Shrew 10"
    ]
   },
   {
    "n": 12,
-   "node": "tutorial 1",
-   "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "node": "mf:1-5:The Thistle Baron",
+   "step": "map 1",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.86,
+   "taps": 9,
+   "me": "0/16",
+   "foe": "11/12",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
-   ]
+    "The Thistle Baron 35",
+    "Honey Bee 15"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 17 against 38); most damage: The Thistle Baron 35, Honey Bee 15"
   },
   {
    "n": 13,
-   "node": "tutorial 1",
-   "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "node": "mf:1-5:The Thistle Baron",
+   "step": "map 1",
+   "res": "lost",
+   "rounds": 5,
+   "min": 1.25,
+   "taps": 5,
+   "me": "0/16",
+   "foe": "11/12",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
-   ]
+    "The Thistle Baron 45",
+    "Virginia Opossum 8"
+   ],
+   "why": "outmatched on the board by round 3 (Attack + Health 19 against 31); most damage: The Thistle Baron 45, Virginia Opossum 8"
   },
   {
    "n": 14,
-   "node": "tutorial 1",
-   "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "node": "mf:1-5:The Thistle Baron",
+   "step": "map 1",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.62,
+   "taps": 6,
+   "me": "0/16",
+   "foe": "7/12",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
-   ]
+    "Hazel Coppice 48",
+    "Virginia Opossum 10"
+   ],
+   "why": "most damage: Hazel Coppice 48, Virginia Opossum 10"
   },
   {
    "n": 15,
-   "node": "tutorial 1",
-   "step": "map 0",
-   "res": "won",
-   "rounds": 4,
-   "min": 0.82,
-   "taps": 4,
-   "me": "8/8",
-   "foe": "0/5",
+   "node": "mf:1-5:The Thistle Baron",
+   "step": "map 1",
+   "res": "lost",
+   "rounds": 7,
+   "min": 2.18,
+   "taps": 8,
+   "me": "0/16",
+   "foe": "12/12",
    "noPlay": 0,
    "top": [
-    "Duckling 6",
-    "Harvest Mouse 2"
+    "Virginia Opossum 40",
+    "Virginia Opossum 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 13 against 32); most damage: Virginia Opossum 40, Virginia Opossum 8"
+  },
+  {
+   "n": 16,
+   "node": "mf:1-3:Burrow Line",
+   "step": "map 1",
+   "res": "won",
+   "rounds": 10,
+   "min": 3.3,
+   "taps": 10,
+   "me": "3/8",
+   "foe": "0/7",
+   "noPlay": 0,
+   "top": [
+    "Honey Bee 27",
+    "Honey Bee 25"
    ]
+  },
+  {
+   "n": 17,
+   "node": "mf:1-5:The Thistle Baron",
+   "step": "map 1",
+   "res": "won",
+   "rounds": 6,
+   "min": 1.61,
+   "taps": -88,
+   "me": "16/16",
+   "foe": "0/12",
+   "noPlay": 0,
+   "top": [
+    "Honey Bee 10",
+    "Hazel Coppice 3"
+   ]
+  },
+  {
+   "n": 18,
+   "node": "mb:2-1:Rock Pool Raiders",
+   "step": "map 2",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.16,
+   "taps": 6,
+   "me": "15/15",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "Song Thrush 3"
+   ]
+  },
+  {
+   "n": 19,
+   "node": "mb:2-2:Gull Gang",
+   "step": "map 2",
+   "res": "lost",
+   "rounds": 9,
+   "min": 2.63,
+   "taps": 11,
+   "me": "0/15",
+   "foe": "11/15",
+   "noPlay": 0,
+   "top": [
+    "Shell-drop Gull 25",
+    "Oystercatcher 16"
+   ],
+   "why": "most damage: Shell-drop Gull 25, Oystercatcher 16"
   }
  ],
  "events": [
@@ -308,108 +394,213 @@
   },
   {
    "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "card \"1\" on fight (90 Tabs); a helper clicked it",
+   "shot": "keys-03-no-keyboard-way-map-0.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "slot \"slot 0\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "keys tap: card Pond Duck to slot 0",
+   "shot": "keys-04-card-did-not-land.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "the leader has no Tab stop",
+   "shot": null,
+   "n": 7
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "card \"leader\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 7
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "card \"2\" on fight (90 Tabs); a helper clicked it",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "slot \"slot 1\" on fight (90 Tabs); a helper clicked it",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "keys tap: card Pond Duck to slot 1",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on play:conquest (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on #skipLink \"Skip to content\"",
+   "shot": null,
+   "n": 5
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "#mapDockFight \"Fight · 1⚡\" on play:conquest (90 Tabs); a helper clicked it",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on versus (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "no keyboard way",
+   "what": "btn:Got it \"Got it\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on play:conquest (90 Tabs); a helper clicked it",
+   "shot": "keys-05-no-keyboard-way-map-1.jpg",
+   "n": 5
+  },
+  {
+   "step": "map 1",
+   "kind": "nothing for 8 s",
+   "what": "tap on #skipLink \"Skip to content\"",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "the leader has no Tab stop",
+   "shot": null,
+   "n": 9
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "card \"leader\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 9
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "btn:Got it \"Got it\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 1",
+   "kind": "nothing for 8 s",
+   "what": "tap on btn:Got it \"Got it\"",
+   "shot": "keys-06-dead-btn-Got.jpg",
+   "n": 2
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on versus (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 1",
+   "kind": "no keyboard way",
+   "what": "sty-stg-skip:Skip \"Skip\" on story (90 Tabs); a helper clicked it",
+   "shot": null
+  },
+  {
+   "step": "map 1",
+   "kind": "card did not land",
+   "what": "keys tap: card Farm Dog to slot -1",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 1",
+   "kind": "out of Energy",
+   "what": "0 of 2 needed after 15 fights",
+   "shot": "keys-07-energy.jpg"
+  },
+  {
+   "step": "map 1",
+   "kind": "left",
+   "what": "out of Energy: away 100 min"
+  },
+  {
+   "step": "map 1",
    "kind": "nothing for 8 s",
    "what": "tap on n3=road \"Map\"",
-   "shot": "keys-03-dead-n3-road.jpg",
-   "n": 28
+   "shot": "keys-08-dead-n3-road.jpg"
   },
   {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on pbsc=road \"Road\"",
-   "shot": "keys-04-dead-pbsc-road.jpg",
-   "n": 15
+   "step": "map 1",
+   "kind": "deck not changed",
+   "what": "Camp after 4 losses, 20 cards",
+   "shot": "keys-09-camp-no-change.jpg"
   },
   {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on ep=tick \"Next refill now\"",
-   "shot": "keys-05-dead-ep-tick.jpg",
-   "n": 17
+   "step": "map 2",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on play:conquest (90 Tabs); a helper clicked it",
+   "shot": "keys-10-no-keyboard-way-map-2.jpg",
+   "n": 2
   },
   {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"31/20\"",
-   "shot": "keys-06-dead-energyPill.jpg"
+   "step": "map 2",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on versus (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 2
   },
   {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"33/20\"",
-   "shot": null
+   "step": "map 2",
+   "kind": "no keyboard way",
+   "what": "the leader has no Tab stop",
+   "shot": null,
+   "n": 3
   },
   {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"35/20\"",
-   "shot": null
+   "step": "map 2",
+   "kind": "no keyboard way",
+   "what": "card \"leader\" on fight (90 Tabs); a helper clicked it",
+   "shot": null,
+   "n": 3
   },
   {
-   "step": "map 0",
+   "step": "map 2",
    "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"37/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"39/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"41/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"43/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"45/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"47/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"49/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"51/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"53/20\"",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on #energyPill \"55/20\"",
+   "what": "tap on #skipLink \"Skip to content\"",
    "shot": null
   }
  ],
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 2.4,
+   "sec": 2.6,
    "words": 6,
    "step": "tutorial 1"
   },
@@ -421,7 +612,7 @@
   },
   "tip|⏭ Done? Press Pass to end your turn.": {
    "n": 1,
-   "sec": 7.3,
+   "sec": 2.1,
    "words": 8,
    "step": "tutorial 1"
   },
@@ -433,40 +624,251 @@
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 24,
+   "sec": 24.2,
    "words": 87,
    "step": "map 0"
   },
-  "tip|Tap T-#, then press Fight. Okay": {
-   "n": 15,
-   "sec": 27.3,
+  "tip|Press Fight.": {
+   "n": 1,
+   "sec": 2.1,
+   "words": 2,
+   "step": "map 0"
+  },
+  "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
+   "n": 1,
+   "sec": 8.2,
+   "words": 25,
+   "step": "map 0"
+  },
+  "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
+   "n": 1,
+   "sec": 4.2,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Watch it go down by # next round.": {
+   "n": 1,
+   "sec": 7.5,
+   "words": 8,
+   "step": "map 0"
+  },
+  "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
+   "n": 1,
+   "sec": 4.2,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Wait: rounds until this card can attack. It goes down by # e": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 16,
+   "step": "map 0"
+  },
+  "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
+   "n": 1,
+   "sec": 10.9,
+   "words": 27,
+   "step": "map 0"
+  },
+  "toast|Win #-# and #-# to open your Camp. Each fight costs Energy.": {
+   "n": 1,
+   "sec": 7.3,
+   "words": 12,
+   "step": "map 0"
+  },
+  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+   "n": 1,
+   "sec": 3.6,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 2,
+   "sec": 11.7,
+   "words": 20,
+   "step": "map 0"
+  },
+  "toast|# card added to your collection.": {
+   "n": 3,
+   "sec": 27.2,
    "words": 6,
    "step": "map 0"
   },
-  "toast|+# Energy. Come back tomorrow for more.": {
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
    "n": 1,
-   "sec": 5.8,
-   "words": 7,
+   "sec": 4.7,
+   "words": 14,
    "step": "map 0"
   },
-  "tip|Tap T-#, then press Fight.": {
-   "n": 14,
-   "sec": 178.1,
-   "words": 5,
+  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
+   "n": 1,
+   "sec": 5.8,
+   "words": 15,
    "step": "map 0"
+  },
+  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
+   "n": 2,
+   "sec": 8,
+   "words": 16,
+   "step": "map 0"
+  },
+  "toast|Level #: Common Shrew is in your collection": {
+   "n": 1,
+   "sec": 17.2,
+   "words": 8,
+   "step": "map 0"
+  },
+  "toast|Level #: Great Crested Grebe is in your collection": {
+   "n": 1,
+   "sec": 17.2,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|Their bramble has a passive of its own. Rest your pointer on": {
+   "n": 1,
+   "sec": 7.2,
+   "words": 24,
+   "step": "map 0"
+  },
+  "tip|Frozen: this card can’t act and its Wait doesn’t tick down u": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 16,
+   "step": "map 0"
+  },
+  "tip|Flying: Dodges half of all attacks from units without Flying": {
+   "n": 1,
+   "sec": 4.3,
+   "words": 12,
+   "step": "map 0"
+  },
+  "toast|✦ Shiny! Your new Great Crested Grebe came out Shiny.": {
+   "n": 1,
+   "sec": 7,
+   "words": 10,
+   "step": "map 1"
+  },
+  "toast|# cards added to your collection.": {
+   "n": 2,
+   "sec": 11.5,
+   "words": 6,
+   "step": "map 1"
+  },
+  "toast|The world opens up: every map you can reach is on the left, ": {
+   "n": 1,
+   "sec": 17.2,
+   "words": 18,
+   "step": "map 1"
+  },
+  "tip|This bramble has a Shield: the blue number. Hits break the S": {
+   "n": 1,
+   "sec": 5.6,
+   "words": 18,
+   "step": "map 1"
+  },
+  "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
+   "n": 1,
+   "sec": 4.3,
+   "words": 12,
+   "step": "map 1"
+  },
+  "tip|Diurnal: By day: +N/+#. Got it": {
+   "n": 1,
+   "sec": 3.4,
+   "words": 6,
+   "step": "map 1"
+  },
+  "tip|Inspiring: Attacking gives adjacent allies N Inspiration: +#": {
+   "n": 2,
+   "sec": 25.1,
+   "words": 19,
+   "step": "map 1"
+  },
+  "tip|Thorns: Melee attackers take N damage. Got it": {
+   "n": 1,
+   "sec": 3.6,
+   "words": 8,
+   "step": "map 1"
+  },
+  "sty-stg-box|The Thistle Baron Four hundred and twelve stalks, and you're": {
+   "n": 1,
+   "sec": 7.1,
+   "words": 16,
+   "step": "map 1"
+  },
+  "sty-stg-box|The Thistle Baron Every third round my thistles take rent fr": {
+   "n": 1,
+   "sec": 7.5,
+   "words": 19,
+   "step": "map 1"
+  },
+  "tip|That one looks tough. Rest your pointer on it (or press and ": {
+   "n": 1,
+   "sec": 21.9,
+   "words": 21,
+   "step": "map 1"
+  },
+  "tip|Pounce: When played: N damage to the foe facing it, else one": {
+   "n": 1,
+   "sec": 18.6,
+   "words": 19,
+   "step": "map 1"
+  },
+  "toast|Camp — unlocked!": {
+   "n": 1,
+   "sec": 38.2,
+   "words": 3,
+   "step": "map 1"
+  },
+  "dialogueLines|HIGH MARSHAL SHIELDBACK Choose who marches with you. Twenty ": {
+   "n": 1,
+   "sec": 6.9,
+   "words": 25,
+   "step": "map 1"
+  },
+  "toast|You found an Energy capsule. Tap Energy to use it (+#).": {
+   "n": 2,
+   "sec": 10.2,
+   "words": 11,
+   "step": "map 1"
+  },
+  "tip|Armor: Takes N less damage from every swing, arrow and spit.": {
+   "n": 1,
+   "sec": 6.4,
+   "words": 17,
+   "step": "map 2"
+  },
+  "tip|Crab Claws: Pinches a random enemy to its left or right, nev": {
+   "n": 1,
+   "sec": 6.8,
+   "words": 22,
+   "step": "map 2"
+  },
+  "tip|Arrow: While Ready, shoot the enemy facing it (or the neares": {
+   "n": 1,
+   "sec": 5.7,
+   "words": 18,
+   "step": "map 2"
   }
  },
  "errors": [],
  "english": [],
  "places": {
   "page title": 1,
-  "tabs": 4052,
-  "page home": 1,
+  "tabs": 4066,
+  "page home": 2,
   "page faction": 1,
-  "page fight": 3,
-  "page play:conquest": 167,
-  "page results": 15,
-  "page starter": 1
+  "page fight": 27,
+  "page play:conquest": 15,
+  "page results": 19,
+  "page starter": 3,
+  "page npc": 1,
+  "page versus": 16,
+  "page story": 1,
+  "page pack": 2,
+  "energy": 1,
+  "camp": 1,
+  "camp taps": 1
  },
  "shots": [
   {
@@ -480,30 +882,50 @@
    "step": "faction"
   },
   {
+   "kind": "no keyboard way map 0",
+   "f": "keys-03-no-keyboard-way-map-0.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "card did not land",
+   "f": "keys-04-card-did-not-land.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "no keyboard way map 1",
+   "f": "keys-05-no-keyboard-way-map-1.jpg",
+   "step": "map 1"
+  },
+  {
+   "kind": "dead btn:Got",
+   "f": "keys-06-dead-btn-Got.jpg",
+   "step": "map 1"
+  },
+  {
+   "kind": "energy",
+   "f": "keys-07-energy.jpg",
+   "step": "map 1"
+  },
+  {
    "kind": "dead n3=road",
-   "f": "keys-03-dead-n3-road.jpg",
-   "step": "map 0"
+   "f": "keys-08-dead-n3-road.jpg",
+   "step": "map 1"
   },
   {
-   "kind": "dead pbsc=road",
-   "f": "keys-04-dead-pbsc-road.jpg",
-   "step": "map 0"
+   "kind": "camp no change",
+   "f": "keys-09-camp-no-change.jpg",
+   "step": "map 1"
   },
   {
-   "kind": "dead ep=tick",
-   "f": "keys-05-dead-ep-tick.jpg",
-   "step": "map 0"
+   "kind": "no keyboard way map 2",
+   "f": "keys-10-no-keyboard-way-map-2.jpg",
+   "step": "map 2"
   },
   {
-   "kind": "dead #energyPill",
-   "f": "keys-06-dead-energyPill.jpg",
-   "step": "map 0"
-  },
-  {
-   "kind": "end map 0",
-   "f": "keys-07-end-map-0.jpg",
-   "step": "map 0"
+   "kind": "end map 2",
+   "f": "keys-11-end-map-2.jpg",
+   "step": "map 2"
   }
  ],
- "real": 540
+ "real": 601
 }

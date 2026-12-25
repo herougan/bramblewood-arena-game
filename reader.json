@@ -1,0 +1,431 @@
+{
+ "persona": "reader",
+ "who": "reads everything, opens every new place (desktop)",
+ "simulated": true,
+ "speed": 4,
+ "end": "out of time",
+ "steps": {
+  "title": {
+   "min": 0.4036666666666667,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "faction": {
+   "min": 0.5108666666666667,
+   "taps": 2,
+   "nothing": 1,
+   "dead": 0,
+   "fights": 1,
+   "lost": 0,
+   "scrolls": 12
+  },
+  "tutorial 1": {
+   "min": 1.3453999999999995,
+   "taps": 6,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "after tutorial 1": {
+   "min": 0.16240000000000002,
+   "taps": 1,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "map 0": {
+   "min": 35.15300000000013,
+   "taps": 143,
+   "nothing": 1,
+   "dead": 2,
+   "fights": 6,
+   "lost": 3,
+   "scrolls": 108
+  }
+ },
+ "fights": [
+  {
+   "n": 1,
+   "node": "tutorial 1",
+   "step": "tutorial 1",
+   "res": "won",
+   "rounds": 3,
+   "min": 1.35,
+   "taps": 2,
+   "me": "8/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 2,
+   "node": "tutorial 2",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 2.9,
+   "taps": 11,
+   "me": "7/9",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Minnow 6"
+   ]
+  },
+  {
+   "n": 3,
+   "node": "m1:0-1:Pond Patrol",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 7,
+   "min": 2.14,
+   "taps": 7,
+   "me": "15/15",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Minnow 12",
+    "Rock Pigeon 8"
+   ]
+  },
+  {
+   "n": 4,
+   "node": "m1:0-2:Thicket Swarm",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 8,
+   "min": 4.01,
+   "taps": 18,
+   "me": "10/15",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "House Cat 20",
+    "Ant Scout 18"
+   ]
+  },
+  {
+   "n": 5,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 13,
+   "min": 9.42,
+   "taps": 38,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 64",
+    "Ant Scout 37"
+   ],
+   "why": "most damage: Farm Dog 64, Ant Scout 37"
+  },
+  {
+   "n": 6,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 6.65,
+   "taps": 27,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 33",
+    "Farm Dog 30"
+   ],
+   "why": "most damage: Ant Scout 33, Farm Dog 30"
+  },
+  {
+   "n": 7,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 7.36,
+   "taps": 24,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 36",
+    "Chipmunk 30"
+   ],
+   "why": "most damage: Farm Dog 36, Chipmunk 30"
+  }
+ ],
+ "events": [
+  {
+   "step": "faction",
+   "kind": "hit nothing",
+   "what": "aimed at #startBtn \"▶ Start\""
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 0",
+   "shot": "reader-01-dead-card.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Pond Duck to slot 0",
+   "shot": "reader-02-card-did-not-land.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 1",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Pond Duck to slot 1",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Shell-Cracker to slot -5",
+   "shot": null,
+   "n": 12
+  },
+  {
+   "step": "map 0",
+   "kind": "hit nothing",
+   "what": "aimed at #n3fPass \"PASS\""
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Chipmunk to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Otter Ferryman to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Otter Kit to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Minnow to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Common Carp to slot -5",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Farm Dog to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Rivergate Recruit to slot -5",
+   "shot": null,
+   "n": 9
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Burrow Rabbit to slot -5",
+   "shot": null,
+   "n": 3
+  }
+ ],
+ "dialogs": {
+  "toast|The river chose the Otters.": {
+   "n": 1,
+   "sec": 13.8,
+   "words": 5,
+   "step": "tutorial 1"
+  },
+  "tip|These are your cards. Next ▶": {
+   "n": 1,
+   "sec": 12.3,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|The enemy Bramble. Break it to win. Next ▶": {
+   "n": 1,
+   "sec": 4,
+   "words": 9,
+   "step": "tutorial 1"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 1,
+   "sec": 14.6,
+   "words": 5,
+   "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 6.4,
+   "words": 18,
+   "step": "tutorial 1"
+  },
+  "tip|Your Deck. You draw # card each turn.": {
+   "n": 1,
+   "sec": 10.3,
+   "words": 8,
+   "step": "tutorial 1"
+  },
+  "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
+   "n": 1,
+   "sec": 29.2,
+   "words": 87,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight.": {
+   "n": 1,
+   "sec": 2.7,
+   "words": 5,
+   "step": "map 0"
+  },
+  "tip|Press Fight.": {
+   "n": 1,
+   "sec": 2.1,
+   "words": 2,
+   "step": "map 0"
+  },
+  "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
+   "n": 1,
+   "sec": 17,
+   "words": 25,
+   "step": "map 0"
+  },
+  "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
+   "n": 1,
+   "sec": 4.8,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Watch it go down by # next round.": {
+   "n": 1,
+   "sec": 10.4,
+   "words": 8,
+   "step": "map 0"
+  },
+  "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
+   "n": 1,
+   "sec": 4.9,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Wait: rounds until this card can attack. It goes down by # e": {
+   "n": 1,
+   "sec": 5.8,
+   "words": 16,
+   "step": "map 0"
+  },
+  "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
+   "n": 1,
+   "sec": 21.3,
+   "words": 27,
+   "step": "map 0"
+  },
+  "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
+   "n": 1,
+   "sec": 6.5,
+   "words": 14,
+   "step": "map 0"
+  },
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+   "n": 1,
+   "sec": 5.5,
+   "words": 14,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 1,
+   "sec": 7,
+   "words": 20,
+   "step": "map 0"
+  },
+  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+   "n": 1,
+   "sec": 3.7,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
+   "n": 1,
+   "sec": 4.6,
+   "words": 12,
+   "step": "map 0"
+  },
+  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
+   "n": 1,
+   "sec": 5.8,
+   "words": 16,
+   "step": "map 0"
+  },
+  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
+   "n": 1,
+   "sec": 5.5,
+   "words": 15,
+   "step": "map 0"
+  }
+ },
+ "errors": [],
+ "english": [],
+ "places": {
+  "page title": 2,
+  "page home": 1,
+  "page faction": 1,
+  "page fight": 12,
+  "page play:conquest": 8,
+  "page results": 7,
+  "page starter": 3,
+  "page npc": 1,
+  "page versus": 6
+ },
+ "shots": [
+  {
+   "kind": "dead card",
+   "f": "reader-01-dead-card.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "card did not land",
+   "f": "reader-02-card-did-not-land.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "end map 0",
+   "f": "reader-03-end-map-0.jpg",
+   "step": "map 0"
+  }
+ ],
+ "real": 600
+}

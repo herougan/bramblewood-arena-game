@@ -1,0 +1,1259 @@
+{
+ "persona": "chinese",
+ "who": "plays in Simplified Chinese (desktop)",
+ "simulated": true,
+ "speed": 4,
+ "end": "out of time",
+ "steps": {
+  "title": {
+   "min": 0.5696666666666667,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "faction": {
+   "min": 2.3108,
+   "taps": 1,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 1,
+   "lost": 0,
+   "scrolls": 12
+  },
+  "tutorial 1": {
+   "min": 2.0834666666666664,
+   "taps": 7,
+   "nothing": 0,
+   "dead": 1,
+   "fights": 0,
+   "lost": 0
+  },
+  "after tutorial 1": {
+   "min": 0.24453333333333332,
+   "taps": 1,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "map 0": {
+   "min": 31.028933333333377,
+   "taps": 143,
+   "nothing": 1,
+   "dead": 2,
+   "fights": 7,
+   "lost": 4,
+   "scrolls": 144
+  }
+ },
+ "fights": [
+  {
+   "n": 1,
+   "node": "tutorial 1",
+   "step": "tutorial 1",
+   "res": "won",
+   "rounds": 3,
+   "min": 2.08,
+   "taps": 1,
+   "me": "8/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 2,
+   "node": "tutorial 2",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 3.27,
+   "taps": 11,
+   "me": "7/9",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Minnow 6"
+   ]
+  },
+  {
+   "n": 3,
+   "node": "m1:0-1:Pond Patrol",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.82,
+   "taps": 5,
+   "me": "15/15",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Minnow 10",
+    "Chipmunk 2"
+   ]
+  },
+  {
+   "n": 4,
+   "node": "m1:0-2:Thicket Swarm",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 6,
+   "min": 1.57,
+   "taps": 9,
+   "me": "11/15",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "House Cat 10",
+    "Brown Trout 8"
+   ]
+  },
+  {
+   "n": 5,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 9,
+   "min": 5.04,
+   "taps": 28,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 37",
+    "Chipmunk 26"
+   ],
+   "why": "most damage: Ant Scout 37, Chipmunk 26"
+  },
+  {
+   "n": 6,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 9,
+   "min": 4.77,
+   "taps": 25,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 22",
+    "Ant Scout 18"
+   ],
+   "why": "most damage: Farm Dog 22, Ant Scout 18"
+  },
+  {
+   "n": 7,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 5.63,
+   "taps": 30,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 32",
+    "Ant Scout 30"
+   ],
+   "why": "most damage: Farm Dog 32, Ant Scout 30"
+  },
+  {
+   "n": 8,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.59,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "6/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 48",
+    "Ant Scout 47"
+   ],
+   "why": "most damage: Farm Dog 48, Ant Scout 47"
+  }
+ ],
+ "events": [
+  {
+   "step": "title",
+   "kind": "no language choice",
+   "what": "the title offers no language (browser zh-CN); controls: Fernwick | Enter the Grove | Sign in | Skip to content",
+   "shot": "chinese-02-title-language.jpg"
+  },
+  {
+   "step": "tutorial 1",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 0",
+   "shot": "chinese-05-dead-card.jpg"
+  },
+  {
+   "step": "tutorial 1",
+   "kind": "card did not land",
+   "what": "mouse drag: card Pond Duck to slot 0",
+   "shot": "chinese-06-card-did-not-land.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 0",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Pond Duck to slot 0",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 1",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Pond Duck to slot 1",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "hit nothing",
+   "what": "aimed at #n3fPass \"PASS\""
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Sunthroat Courier to slot -5",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Meadow Frog to slot -5",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Harvest Mouse to slot -5",
+   "shot": null,
+   "n": 12
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Rock Pigeon to slot -5",
+   "shot": null,
+   "n": 18
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Brown Trout to slot -5",
+   "shot": null,
+   "n": 3
+  }
+ ],
+ "dialogs": {
+  "toast|The river chose the Hummingbirds.": {
+   "n": 1,
+   "sec": 32,
+   "words": 5,
+   "step": "tutorial 1"
+  },
+  "tip|These are your cards. Next ▶": {
+   "n": 1,
+   "sec": 9.5,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|The enemy Bramble. Break it to win. Next ▶": {
+   "n": 1,
+   "sec": 3.8,
+   "words": 9,
+   "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 6.2,
+   "words": 18,
+   "step": "tutorial 1"
+  },
+  "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
+   "n": 1,
+   "sec": 56.4,
+   "words": 89,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight. Okay": {
+   "n": 1,
+   "sec": 7.6,
+   "words": 6,
+   "step": "map 0"
+  },
+  "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
+   "n": 1,
+   "sec": 17.9,
+   "words": 25,
+   "step": "map 0"
+  },
+  "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
+   "n": 1,
+   "sec": 4.4,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Watch it go down by # next round.": {
+   "n": 1,
+   "sec": 1.6,
+   "words": 8,
+   "step": "map 0"
+  },
+  "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
+   "n": 1,
+   "sec": 4.8,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Wait: rounds until this card can attack. It goes down by # e": {
+   "n": 1,
+   "sec": 5.8,
+   "words": 16,
+   "step": "map 0"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 2,
+   "sec": 25.2,
+   "words": 5,
+   "step": "map 0"
+  },
+  "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
+   "n": 1,
+   "sec": 33.6,
+   "words": 29,
+   "step": "map 0"
+  },
+  "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
+   "n": 6,
+   "sec": 46.7,
+   "words": 14,
+   "step": "map 0"
+  },
+  "toast|# card added to your collection.": {
+   "n": 1,
+   "sec": 7.3,
+   "words": 6,
+   "step": "map 0"
+  },
+  "dialogueLines|THE WANDERING TRAVELLER That's everything I can teach you on": {
+   "n": 6,
+   "sec": 176.9,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 1,
+   "sec": 6,
+   "words": 20,
+   "step": "map 0"
+  },
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+   "n": 1,
+   "sec": 4.5,
+   "words": 14,
+   "step": "map 0"
+  },
+  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+   "n": 1,
+   "sec": 3.3,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
+   "n": 1,
+   "sec": 5.1,
+   "words": 16,
+   "step": "map 0"
+  },
+  "tip|Flying: Dodges half of all attacks from units without Flying": {
+   "n": 1,
+   "sec": 4.1,
+   "words": 12,
+   "step": "map 0"
+  },
+  "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
+   "n": 1,
+   "sec": 4,
+   "words": 12,
+   "step": "map 0"
+  }
+ },
+ "errors": [],
+ "english": [
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Bramblewood Arena"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Otters"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Hummingbirds"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Draft a woodland warband. Outwit your foe, lane by lane. Burn their bramble to the ground."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "What should we call you?"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Enter the Grove"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Sign in"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to syn"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Free to play · No install · Runs right in your browser"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Moonlit Hare"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Otter Centurion"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Fungus Gnat"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Sunfeather Nestguard"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Nest"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Tip"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "More opens up as you cross the map: look for ! icons."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Skip to content"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Level 0"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Exploration"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Expedition"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Codex"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Camp"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Shop"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Arena"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Dungeons"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "More"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Build your own Hero card in Deck → Hero, all the way to level 100."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Goliath Tentacle"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Rootworm"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Do you support..."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "One river-kingdom, one sky-court, one war neither side wanted. Pick a side before you take the field."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Rivergate"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Sunfeather Tribes"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Random"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Let the river decide"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Rivergate Otters"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "They fight in shield walls: tough, armoured units that hold a lane and win the long fight."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Story"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Rivergate was raised dam by dam by otters who never forget a flood, and never forgive one."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Shield walls, slick armour and stubborn river pride."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Rivergate Drummer"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Otter Ferryman"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Oathsworn Legionary"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Drop a card on the Graveyard for +1 Lumber, once per turn."
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Enemy"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Rivergate Otter Scout"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Deck"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "vs Enemy"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "You"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Bramble"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Pond Duck"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Duckling"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Minnow"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Graveyard"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Pass"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Harvest Mouse"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Brown Trout"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Earthworm"
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Acorn Chipmunk"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Turn 3"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Tutorial Complete!"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Your first deck is ready. Part 2 is on the map, on the"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "marker."
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Cards won"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Nectar Sipper"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "NEW!"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "GET!"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Sunfeather Scout"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "New cards seen"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Unlocked"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Tutorial Part 2"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "dealt"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "taken"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "best hit"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Damage you dealt, damage you took, your biggest hit in one round."
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Claim Rewards"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Bramblewood"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Road"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Trek"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Tutorial"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Where every road starts. Come back later: the last three fights here are not gentle."
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Map"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Profile"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Settings"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Tutorial complete"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Your first deck"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "These 17 go with you"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Burrow Rabbit"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Chipmunk"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Cobalt Talon Skirmisher"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Common Carp"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Crimson Wing Duelist Cadet"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Duck Paddler"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Farm Dog"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Honey Bee"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Meadow Frog"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Rock Pigeon"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Violet Vane Fletcher"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Level 2!"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "XP raises your Level. You earn it in fights."
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Take my deck"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Tap T-2, then press"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Fight."
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Okay"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Fight"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Tutorial II"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "First Clear"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Tutorial ·"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Your leader joins you. Clear it to open the Outskirts."
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Duckling ×3,"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Earthworm ×3,"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Otter Kit ×1,"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Pond Duck ×1,"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Meadow Rabbit ×1,"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Minnow ×2"
+  },
+  {
+   "screen": "npc",
+   "step": "map 0",
+   "text": "Wandering Traveller"
+  },
+  {
+   "screen": "npc",
+   "step": "map 0",
+   "text": "Good first fight. The road ahead is tougher, and safer walked by two. Call me onto the field when you need me."
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Turn 5"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "That's everything. The training wheels are off now: from here, fights don't stop to explain."
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Tutorial reward"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "3 more cards!"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "They join your deck and your collection."
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Sunthroat Courier"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Add to deck"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Pond Patrol"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Thicket Swarm"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Clear Pond Patrol to reveal more"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Bramblewood Outskirts"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "The first tree-line past the castle walls — mostly scouts and stragglers."
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Fight 1 of 4 ·"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "A river patrol that wandered too far from the water."
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "Details"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "High Marshal Shieldback"
+  },
+  {
+   "screen": "play:conquest",
+   "step": "map 0",
+   "text": "I'm ready."
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "vs Pond Patrol"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "Mist"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Victory!"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Elder Willow"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "“Skirmisher” title"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Rewards"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Maple Leaves"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Magic Dust"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "1 Kibble"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Next: Thicket Swarm"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "↻ Play again"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Back to the map"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "Spring Rain"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "Field"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "Environment"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "vs Thicket Swarm"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "The Wandering Traveller"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Turn 6"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "House Cat"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Sunfeather Pack"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Next: Farm Raid"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "Farm Raid"
+  },
+  {
+   "screen": "versus",
+   "step": "map 0",
+   "text": "vs Farm Raid"
+  }
+ ],
+ "places": {
+  "page title": 2,
+  "lang": "set",
+  "page faction": 1,
+  "page fight": 12,
+  "page play:conquest": 8,
+  "page results": 8,
+  "page starter": 4,
+  "page npc": 1,
+  "page versus": 7
+ },
+ "shots": [
+  {
+   "kind": "english title",
+   "f": "chinese-01-english-title.jpg",
+   "step": "title"
+  },
+  {
+   "kind": "title language",
+   "f": "chinese-02-title-language.jpg",
+   "step": "title"
+  },
+  {
+   "kind": "english faction",
+   "f": "chinese-03-english-faction.jpg",
+   "step": "faction"
+  },
+  {
+   "kind": "english fight",
+   "f": "chinese-04-english-fight.jpg",
+   "step": "tutorial 1"
+  },
+  {
+   "kind": "dead card",
+   "f": "chinese-05-dead-card.jpg",
+   "step": "tutorial 1"
+  },
+  {
+   "kind": "card did not land",
+   "f": "chinese-06-card-did-not-land.jpg",
+   "step": "tutorial 1"
+  },
+  {
+   "kind": "english results",
+   "f": "chinese-07-english-results.jpg",
+   "step": "after tutorial 1"
+  },
+  {
+   "kind": "english starter",
+   "f": "chinese-08-english-starter.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "english play:conquest",
+   "f": "chinese-09-english-play-conquest.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "end map 0",
+   "f": "chinese-10-end-map-0.jpg",
+   "step": "map 0"
+  }
+ ],
+ "real": 600
+}

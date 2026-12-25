@@ -1,346 +1,256 @@
-11:12:40 [title] title: #loginNameInput "Clover Scout"
-11:12:55 [title] title: #loginSubmitBtn "Enter the Grove"
-11:12:57 [faction] home: #startBtn "▶ Start"
-11:12:59 [faction] faction: #factionOtterBtn "Otters Rivergate"
-11:13:02 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:13:05 [tutorial 1] fight: card Pond Duck to slot 0
-11:13:05 [tutorial 1] fight: card Pond Duck to slot 0 (the slot)
-11:13:15 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:13:23 [tutorial 1] fight: card Minnow to slot 1
-11:13:23 [tutorial 1] fight: card Minnow to slot 1 (the slot)
-11:13:34 [tutorial 1] fight: card Brown Trout to slot 2
-11:13:34 [tutorial 1] fight: card Brown Trout to slot 2 (the slot)
-11:13:39 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:14:01 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
-11:14:04 [map 0] starter: #ssAdd "Take my deck"
-11:14:25 [map 0] play:conquest: n3=road "Map"
-11:14:38 [map 0] play:conquest: btn:Okay "Okay"
-11:14:41 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:14:43 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:14:45 [map 0] play:conquest: #energyPill "20/20"
-11:14:46 [map 0] play:conquest: ep=tick "Next refill now"
-11:15:00 [map 0] play:conquest: ep=tick "Next refill now"
-11:15:13 [map 0] play:conquest: #epFree "+5 free Energy"
-11:15:14 [map 0] play:conquest: pbsc=road "Road"
-11:15:19 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:15:21 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:15:24 [map 0] fight: card Minnow to slot 0
-11:15:24 [map 0] fight: card Minnow to slot 0 (the slot)
-11:15:37 [map 0] fight: card Brown Trout to slot 1
-11:15:37 [map 0] fight: card Brown Trout to slot 1 (the slot)
-11:15:49 [map 0] fight: card Acorn Chipmunk to slot -1
-11:15:49 [map 0] fight: card Acorn Chipmunk to slot -1 (the slot)
-11:16:02 [map 0] fight: card Pond Duck to slot 1
-11:16:02 [map 0] fight: card Pond Duck to slot 1 (the slot)
-11:16:23 [map 0] results: #wlTutMapBtn "Back to the map"
-11:16:25 [map 0] play:conquest: n3=road "Map"
-11:16:38 [map 0] play:conquest: btn:Okay "Okay"
-11:16:40 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:16:41 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:16:43 [map 0] play:conquest: #energyPill "27/20"
-11:16:45 [map 0] play:conquest: ep=tick "Next refill now"
-11:16:58 [map 0] play:conquest: ep=tick "Next refill now"
-11:17:11 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:17:13 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:17:15 [map 0] fight: card Pond Duck to slot 0
-11:17:15 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:17:28 [map 0] fight: card Minnow to slot -1
-11:17:28 [map 0] fight: card Minnow to slot -1 (the slot)
-11:17:39 [map 0] fight: card Brown Trout to slot 1
-11:17:39 [map 0] fight: card Brown Trout to slot 1 (the slot)
-11:17:51 [map 0] fight: card Acorn Chipmunk to slot 0
-11:17:51 [map 0] fight: card Acorn Chipmunk to slot 0 (the slot)
-11:18:02 [map 0] fight: card Cottontail to slot 2
-11:18:02 [map 0] fight: card Cottontail to slot 2 (the slot)
-11:18:16 [map 0] fight: card Duckling to slot 0
-11:18:16 [map 0] fight: card Duckling to slot 0 (the slot)
-11:18:31 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:18:33 [map 0] play:conquest: n3=road "Map"
-11:18:46 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:18:48 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:18:50 [map 0] play:conquest: #energyPill "29/20"
-11:18:52 [map 0] play:conquest: ep=tick "Next refill now"
-11:19:05 [map 0] play:conquest: ep=tick "Next refill now"
-11:19:17 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:19:19 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:19:22 [map 0] fight: card Minnow to slot 0
-11:19:22 [map 0] fight: card Minnow to slot 0 (the slot)
-11:19:34 [map 0] fight: card Duckling to slot 1
-11:19:34 [map 0] fight: card Duckling to slot 1 (the slot)
-11:19:46 [map 0] fight: card Brown Trout to slot 2
-11:19:46 [map 0] fight: card Brown Trout to slot 2 (the slot)
-11:19:58 [map 0] fight: card Acorn Chipmunk to slot 3
-11:19:58 [map 0] fight: card Acorn Chipmunk to slot 3 (the slot)
-11:20:16 [map 0] fight: card Cottontail to slot 3
-11:20:16 [map 0] fight: card Cottontail to slot 3 (the slot)
-11:20:33 [map 0] fight: card Acorn Chipmunk to slot 1
-11:20:33 [map 0] fight: card Acorn Chipmunk to slot 1 (the slot)
-11:20:45 [map 0] fight: card Pond Duck to slot 3
-11:20:45 [map 0] fight: card Pond Duck to slot 3 (the slot)
-11:20:52 [map 0] fight: card Pond Duck to slot -1
-11:20:52 [map 0] fight: card Pond Duck to slot -1 (the slot)
-11:21:09 [map 0] fight: card Pond Duck to slot -1
-11:21:09 [map 0] fight: card Pond Duck to slot -1 (the slot)
-11:21:20 [map 0] results: #wlTutMapBtn "Back to the map"
-11:21:22 [map 0] play:conquest: n3=road "Map"
-11:21:35 [map 0] play:conquest: btn:Okay "Okay"
-11:21:36 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:21:38 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:21:40 [map 0] play:conquest: #energyPill "31/20"
-11:21:42 [map 0] play:conquest: ep=tick "Next refill now"
-11:21:55 [map 0] play:conquest: ep=tick "Next refill now"
-11:22:07 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:22:10 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:22:12 [map 0] fight: card Pond Duck to slot 0
-11:22:12 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:22:25 [map 0] fight: card Minnow to slot 1
-11:22:25 [map 0] fight: card Minnow to slot 1 (the slot)
-11:22:36 [map 0] fight: card Duckling to slot 2
-11:22:36 [map 0] fight: card Duckling to slot 2 (the slot)
-11:22:49 [map 0] fight: card Cottontail to slot -1
-11:22:49 [map 0] fight: card Cottontail to slot -1 (the slot)
-11:23:11 [map 0] results: #wlTutMapBtn "Back to the map"
-11:23:13 [map 0] play:conquest: n3=road "Map"
-11:23:26 [map 0] play:conquest: btn:Okay "Okay"
-11:23:28 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:23:30 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:23:32 [map 0] play:conquest: #energyPill "33/20"
-11:23:34 [map 0] play:conquest: ep=tick "Next refill now"
-11:23:47 [map 0] play:conquest: ep=tick "Next refill now"
-11:23:59 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:24:01 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:24:03 [map 0] fight: card Minnow to slot 0
-11:24:03 [map 0] fight: card Minnow to slot 0 (the slot)
-11:24:16 [map 0] fight: card Duckling to slot -1
-11:24:16 [map 0] fight: card Duckling to slot -1 (the slot)
-11:24:27 [map 0] fight: card Pond Duck to slot 1
-11:24:27 [map 0] fight: card Pond Duck to slot 1 (the slot)
-11:24:39 [map 0] fight: card Cottontail to slot 2
-11:24:39 [map 0] fight: card Cottontail to slot 2 (the slot)
-11:24:51 [map 0] fight: card Brown Trout to slot 3
-11:24:51 [map 0] fight: card Brown Trout to slot 3 (the slot)
-11:25:02 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:25:04 [map 0] play:conquest: n3=road "Map"
-11:25:17 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:25:18 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:25:20 [map 0] play:conquest: #energyPill "35/20"
-11:25:22 [map 0] play:conquest: ep=tick "Next refill now"
-11:25:35 [map 0] play:conquest: ep=tick "Next refill now"
-11:25:48 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:25:50 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:25:52 [map 0] fight: card Pond Duck to slot 0
-11:25:52 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:26:05 [map 0] fight: card Minnow to slot 1
-11:26:05 [map 0] fight: card Minnow to slot 1 (the slot)
-11:26:16 [map 0] fight: card Acorn Chipmunk to slot 2
-11:26:16 [map 0] fight: card Acorn Chipmunk to slot 2 (the slot)
-11:26:28 [map 0] fight: card Brown Trout to slot 1
-11:26:28 [map 0] fight: card Brown Trout to slot 1 (the slot)
-11:26:40 [map 0] fight: card Chipmunk to slot -1
-11:26:40 [map 0] fight: card Chipmunk to slot -1 (the slot)
-11:27:01 [map 0] results: #wlTutMapBtn "Back to the map"
-11:27:04 [map 0] play:conquest: n3=road "Map"
-11:27:16 [map 0] play:conquest: btn:Okay "Okay"
-11:27:18 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:27:20 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:27:22 [map 0] play:conquest: #energyPill "37/20"
-11:27:24 [map 0] play:conquest: ep=tick "Next refill now"
-11:27:36 [map 0] play:conquest: ep=tick "Next refill now"
-11:27:49 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:27:51 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:27:54 [map 0] fight: card Duckling to slot 0
-11:27:54 [map 0] fight: card Duckling to slot 0 (the slot)
-11:28:06 [map 0] fight: card Minnow to slot 1
-11:28:06 [map 0] fight: card Minnow to slot 1 (the slot)
-11:28:18 [map 0] fight: card Pond Duck to slot 2
-11:28:18 [map 0] fight: card Pond Duck to slot 2 (the slot)
-11:28:31 [map 0] fight: card Brown Trout to slot -1
-11:28:31 [map 0] fight: card Brown Trout to slot -1 (the slot)
-11:28:52 [map 0] results: #wlTutMapBtn "Back to the map"
-11:28:54 [map 0] play:conquest: n3=road "Map"
-11:29:07 [map 0] play:conquest: btn:Okay "Okay"
-11:29:09 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:29:11 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:29:13 [map 0] play:conquest: #energyPill "39/20"
-11:29:15 [map 0] play:conquest: ep=tick "Next refill now"
-11:29:28 [map 0] play:conquest: ep=tick "Next refill now"
-11:29:41 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:29:43 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:29:45 [map 0] fight: card Pond Duck to slot 0
-11:29:45 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:29:58 [map 0] fight: card Duckling to slot 1
-11:29:58 [map 0] fight: card Duckling to slot 1 (the slot)
-11:30:09 [map 0] fight: card Minnow to slot -1
-11:30:09 [map 0] fight: card Minnow to slot -1 (the slot)
-11:30:22 [map 0] fight: card Acorn Chipmunk to slot 1
-11:30:22 [map 0] fight: card Acorn Chipmunk to slot 1 (the slot)
-11:30:43 [map 0] results: #wlTutMapBtn "Back to the map"
-11:30:45 [map 0] play:conquest: n3=road "Map"
-11:30:58 [map 0] play:conquest: btn:Okay "Okay"
-11:31:00 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:31:01 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:31:03 [map 0] play:conquest: #energyPill "41/20"
-11:31:05 [map 0] play:conquest: ep=tick "Next refill now"
-11:31:18 [map 0] play:conquest: ep=tick "Next refill now"
-11:31:31 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:31:33 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:31:35 [map 0] fight: card Minnow to slot 0
-11:31:35 [map 0] fight: card Minnow to slot 0 (the slot)
-11:31:48 [map 0] fight: card Brown Trout to slot -1
-11:31:48 [map 0] fight: card Brown Trout to slot -1 (the slot)
-11:31:59 [map 0] fight: card Pond Duck to slot 1
-11:31:59 [map 0] fight: card Pond Duck to slot 1 (the slot)
-11:32:11 [map 0] fight: card Acorn Chipmunk to slot 2
-11:32:11 [map 0] fight: card Acorn Chipmunk to slot 2 (the slot)
-11:32:23 [map 0] fight: card Chipmunk to slot 3
-11:32:23 [map 0] fight: card Chipmunk to slot 3 (the slot)
-11:32:40 [map 0] fight: card Chipmunk to slot 3
-11:32:40 [map 0] fight: card Chipmunk to slot 3 (the slot)
-11:32:57 [map 0] fight: card Duckling to slot 3
-11:32:57 [map 0] fight: card Duckling to slot 3 (the slot)
-11:33:08 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:33:10 [map 0] play:conquest: n3=road "Map"
-11:33:23 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:33:25 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:33:27 [map 0] play:conquest: #energyPill "43/20"
-11:33:28 [map 0] play:conquest: ep=tick "Next refill now"
-11:33:41 [map 0] play:conquest: ep=tick "Next refill now"
-11:33:54 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:33:56 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:33:58 [map 0] fight: card Duckling to slot 0
-11:33:58 [map 0] fight: card Duckling to slot 0 (the slot)
-11:34:11 [map 0] fight: card Brown Trout to slot 1
-11:34:11 [map 0] fight: card Brown Trout to slot 1 (the slot)
-11:34:23 [map 0] fight: card Pond Duck to slot 2
-11:34:23 [map 0] fight: card Pond Duck to slot 2 (the slot)
-11:34:35 [map 0] fight: card Minnow to slot 1
-11:34:35 [map 0] fight: card Minnow to slot 1 (the slot)
-11:34:47 [map 0] fight: card Chipmunk to slot 3
-11:34:47 [map 0] fight: card Chipmunk to slot 3 (the slot)
-11:34:54 [map 0] fight: card Acorn Chipmunk to slot 3
-11:34:54 [map 0] fight: card Acorn Chipmunk to slot 3 (the slot)
-11:35:11 [map 0] fight: card Chipmunk to slot 3
-11:35:11 [map 0] fight: card Chipmunk to slot 3 (the slot)
-11:35:29 [map 0] fight: #n3fPass "PASS"
-11:35:49 [map 0] results: #wlTutMapBtn "Back to the map"
-11:35:51 [map 0] play:conquest: n3=road "Map"
-11:36:04 [map 0] play:conquest: btn:Okay "Okay"
-11:36:06 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:36:08 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:36:09 [map 0] play:conquest: #energyPill "45/20"
-11:36:11 [map 0] play:conquest: ep=tick "Next refill now"
-11:36:24 [map 0] play:conquest: ep=tick "Next refill now"
-11:36:37 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:36:39 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:36:41 [map 0] fight: card Pond Duck to slot 0
-11:36:41 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:36:54 [map 0] fight: card Minnow to slot 1
-11:36:54 [map 0] fight: card Minnow to slot 1 (the slot)
-11:37:06 [map 0] fight: card Brown Trout to slot 2
-11:37:06 [map 0] fight: card Brown Trout to slot 2 (the slot)
-11:37:18 [map 0] fight: card Acorn Chipmunk to slot 1
-11:37:18 [map 0] fight: card Acorn Chipmunk to slot 1 (the slot)
-11:37:29 [map 0] fight: card Chipmunk to slot -1
-11:37:29 [map 0] fight: card Chipmunk to slot -1 (the slot)
-11:37:40 [map 0] results: #wlTutMapBtn "Back to the map"
-11:37:43 [map 0] play:conquest: n3=road "Map"
-11:37:55 [map 0] play:conquest: btn:Okay "Okay"
-11:37:57 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:37:59 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:38:01 [map 0] play:conquest: #energyPill "47/20"
-11:38:03 [map 0] play:conquest: ep=tick "Next refill now"
-11:38:15 [map 0] play:conquest: ep=tick "Next refill now"
-11:38:28 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:38:30 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:38:32 [map 0] fight: card Duckling to slot 0
-11:38:32 [map 0] fight: card Duckling to slot 0 (the slot)
-11:38:45 [map 0] fight: card Minnow to slot -1
-11:38:45 [map 0] fight: card Minnow to slot -1 (the slot)
-11:38:56 [map 0] fight: card Pond Duck to slot 1
-11:38:56 [map 0] fight: card Pond Duck to slot 1 (the slot)
-11:39:08 [map 0] fight: card Acorn Chipmunk to slot 0
-11:39:08 [map 0] fight: card Acorn Chipmunk to slot 0 (the slot)
-11:39:20 [map 0] fight: card Chipmunk to slot 2
-11:39:20 [map 0] fight: card Chipmunk to slot 2 (the slot)
-11:39:33 [map 0] fight: card Cottontail to slot 3
-11:39:33 [map 0] fight: card Cottontail to slot 3 (the slot)
-11:39:51 [map 0] fight: card Cottontail to slot 3
-11:39:51 [map 0] fight: card Cottontail to slot 3 (the slot)
-11:40:08 [map 0] fight: card Cottontail to slot 0
-11:40:08 [map 0] fight: card Cottontail to slot 0 (the slot)
-11:40:23 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:40:25 [map 0] play:conquest: n3=road "Map"
-11:40:38 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:40:40 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:40:42 [map 0] play:conquest: #energyPill "49/20"
-11:40:43 [map 0] play:conquest: ep=tick "Next refill now"
-11:40:56 [map 0] play:conquest: ep=tick "Next refill now"
-11:41:09 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:41:11 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:41:14 [map 0] fight: card Minnow to slot 0
-11:41:14 [map 0] fight: card Minnow to slot 0 (the slot)
-11:41:26 [map 0] fight: card Duckling to slot -1
-11:41:26 [map 0] fight: card Duckling to slot -1 (the slot)
-11:41:37 [map 0] fight: card Acorn Chipmunk to slot -2
-11:41:37 [map 0] fight: card Acorn Chipmunk to slot -2 (the slot)
-11:41:49 [map 0] fight: card Cottontail to slot -3
-11:41:49 [map 0] fight: card Cottontail to slot -3 (the slot)
-11:42:06 [map 0] fight: card Brown Trout to slot 0
-11:42:06 [map 0] fight: card Brown Trout to slot 0 (the slot)
-11:42:18 [map 0] fight: card Chipmunk to slot -1
-11:42:18 [map 0] fight: card Chipmunk to slot -1 (the slot)
-11:42:31 [map 0] fight: card Cottontail to slot 0
-11:42:31 [map 0] fight: card Cottontail to slot 0 (the slot)
-11:42:44 [map 0] fight: card Pond Duck to slot -1
-11:42:44 [map 0] fight: card Pond Duck to slot -1 (the slot)
-11:43:05 [map 0] fight: #n3fPass "PASS"
-11:43:22 [map 0] results: #wlTutMapBtn "Back to the map"
-11:43:24 [map 0] play:conquest: n3=road "Map"
-11:43:37 [map 0] play:conquest: btn:Okay "Okay"
-11:43:39 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:43:40 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:43:42 [map 0] play:conquest: #energyPill "51/20"
-11:43:44 [map 0] play:conquest: ep=tick "Next refill now"
-11:43:57 [map 0] play:conquest: ep=tick "Next refill now"
-11:44:10 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:44:12 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:44:14 [map 0] fight: card Minnow to slot 0
-11:44:14 [map 0] fight: card Minnow to slot 0 (the slot)
-11:44:27 [map 0] fight: card Duckling to slot -1
-11:44:27 [map 0] fight: card Duckling to slot -1 (the slot)
-11:44:38 [map 0] fight: card Brown Trout to slot 1
-11:44:38 [map 0] fight: card Brown Trout to slot 1 (the slot)
-11:44:50 [map 0] fight: card Cottontail to slot 0
-11:44:50 [map 0] fight: card Cottontail to slot 0 (the slot)
-11:45:02 [map 0] fight: card Chipmunk to slot -1
-11:45:02 [map 0] fight: card Chipmunk to slot -1 (the slot)
-11:45:16 [map 0] fight: card Pond Duck to slot 2
-11:45:16 [map 0] fight: card Pond Duck to slot 2 (the slot)
-11:45:26 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:45:29 [map 0] play:conquest: n3=road "Map"
-11:45:42 [map 0] play:conquest: #cqMapPill "Choose a map (now: 0 Tutorial)"
-11:45:43 [map 0] play:conquest: mapid=m1 "0 Bramblewood Outskirts ▴"
-11:45:45 [map 0] play:conquest: #energyPill "53/20"
-11:45:47 [map 0] play:conquest: ep=tick "Next refill now"
-11:46:00 [map 0] play:conquest: ep=tick "Next refill now"
-11:46:13 [map 0] play:conquest: lkey=tutorial,nodekey=tutorial "Tutorial, cleared"
-11:46:15 [map 0] play:conquest: #cnpFightBtn "Fight again"
-11:46:17 [map 0] fight: card Minnow to slot 0
-11:46:17 [map 0] fight: card Minnow to slot 0 (the slot)
-11:46:30 [map 0] fight: card Brown Trout to slot -1
-11:46:30 [map 0] fight: card Brown Trout to slot -1 (the slot)
-11:46:41 [map 0] fight: card Duckling to slot -2
-11:46:41 [map 0] fight: card Duckling to slot -2 (the slot)
-11:46:52 [map 0] fight: card Cottontail to slot -3
-11:46:52 [map 0] fight: card Cottontail to slot -3 (the slot)
-11:47:10 [map 0] fight: card Cottontail to slot -3
-11:47:10 [map 0] fight: card Cottontail to slot -3 (the slot)
-11:47:27 [map 0] fight: card Acorn Chipmunk to slot -3
-11:47:27 [map 0] fight: card Acorn Chipmunk to slot -3 (the slot)
-11:47:44 [map 0] fight: #n3fPass "PASS"
-11:47:54 [map 0] fight: card Chipmunk to slot -1
-11:47:54 [map 0] fight: card Chipmunk to slot -1 (the slot)
-11:48:07 [map 0] fight: card Pond Duck to slot 0
-11:48:07 [map 0] fight: card Pond Duck to slot 0 (the slot)
-11:48:17 [map 0] results: #wlSkipTutBtn "Skip the tutorial"
-11:48:19 [map 0] play:conquest: n3=road "Map"
+11:26:47 [title] title: #loginNameInput "Wren Hollow"
+11:27:03 [title] title: #loginSubmitBtn "Enter the Grove"
+11:27:05 [faction] home: #startBtn "▶ Start"
+11:27:08 [faction] faction: #factionOtterBtn "Otters Rivergate"
+11:27:13 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:27:15 [tutorial 1] fight: card Pond Duck to slot 0
+11:27:15 [tutorial 1] fight: card Pond Duck to slot 0 (the slot)
+11:27:26 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:27:35 [tutorial 1] fight: card Minnow to slot 1
+11:27:35 [tutorial 1] fight: card Minnow to slot 1 (the slot)
+11:27:46 [tutorial 1] fight: card Brown Trout to slot 2
+11:27:46 [tutorial 1] fight: card Brown Trout to slot 2 (the slot)
+11:27:51 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:28:14 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
+11:28:16 [map 0] starter: #ssAdd "Take my deck"
+11:28:39 [map 0] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
+11:28:42 [map 0] play:conquest: #cnpFightBtn "Fight"
+11:28:44 [map 0] fight: card Acorn Chipmunk to slot 0
+11:28:44 [map 0] fight: card Acorn Chipmunk to slot 0 (the slot)
+11:29:17 [map 0] npc: #npcPromptOk "Okay"
+11:29:23 [map 0] fight: card Pond Duck to slot 0
+11:29:23 [map 0] fight: card Pond Duck to slot 0 (the slot)
+11:29:36 [map 0] fight: card Pond Duck to slot 1
+11:29:36 [map 0] fight: card Pond Duck to slot 1 (the slot)
+11:29:48 [map 0] fight: card Chipmunk to slot -1
+11:29:48 [map 0] fight: card Chipmunk to slot -1 (the slot)
+11:30:00 [map 0] fight: card Minnow to slot -2
+11:30:00 [map 0] fight: card Minnow to slot -2 (the slot)
+11:30:13 [map 0] fight: card leader to slot 0
+11:30:13 [map 0] fight: card leader to slot 0 (the slot)
+11:30:30 [map 0] fight: btn:Next ▶ "Next ▶"
+11:30:42 [map 0] fight: card Chipmunk to slot -1
+11:30:42 [map 0] fight: card Chipmunk to slot -1 (the slot)
+11:30:57 [map 0] results: #wlPrimaryBtn "Try Again"
+11:30:59 [map 0] npc: #npcPromptOk "Okay"
+11:31:01 [map 0] fight: card Pond Duck to slot 0
+11:31:01 [map 0] fight: card Pond Duck to slot 0 (the slot)
+11:31:14 [map 0] fight: card Minnow to slot -1
+11:31:14 [map 0] fight: card Minnow to slot -1 (the slot)
+11:31:43 [map 0] fight: btn:Next ▶ "Next ▶"
+11:31:47 [map 0] fight: card Pond Duck to slot -1
+11:31:47 [map 0] fight: card Pond Duck to slot -1 (the slot)
+11:31:59 [map 0] fight: card leader to slot -2
+11:31:59 [map 0] fight: card leader to slot -2 (the slot)
+11:32:05 [map 0] fight: btn:Got it "Got it"
+11:32:10 [map 0] fight: card Chipmunk to slot 0
+11:32:10 [map 0] fight: card Chipmunk to slot 0 (the slot)
+11:32:23 [map 0] fight: card Chipmunk to slot 2
+11:32:23 [map 0] fight: card Chipmunk to slot 2 (the slot)
+11:32:38 [map 0] fight: card Acorn Chipmunk to slot 0
+11:32:38 [map 0] fight: card Acorn Chipmunk to slot 0 (the slot)
+11:32:53 [map 0] fight: card Minnow to slot 3
+11:32:53 [map 0] fight: card Minnow to slot 3 (the slot)
+11:33:11 [map 0] fight: card Minnow to slot 3
+11:33:11 [map 0] fight: card Minnow to slot 3 (the slot)
+11:33:29 [map 0] fight: card Minnow to slot 3
+11:33:29 [map 0] fight: card Minnow to slot 3 (the slot)
+11:33:46 [map 0] fight: #n3fPass "PASS"
+11:33:58 [map 0] results: #wlPrimaryBtn "Claim Rewards"
+11:34:01 [map 0] starter: #ssAdd "Add to deck"
+11:34:19 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
+11:34:35 [map 0] fight: card leader to slot 0
+11:34:35 [map 0] fight: card leader to slot 0 (the slot)
+11:34:46 [map 0] fight: card Minnow to slot 1
+11:34:46 [map 0] fight: card Minnow to slot 1 (the slot)
+11:34:57 [map 0] fight: card Shell-Cracker to slot 2
+11:34:57 [map 0] fight: card Shell-Cracker to slot 2 (the slot)
+11:35:10 [map 0] fight: card Chipmunk to slot 3
+11:35:10 [map 0] fight: card Chipmunk to slot 3 (the slot)
+11:35:27 [map 0] fight: card Rivergate Recruit to slot 3
+11:35:27 [map 0] fight: card Rivergate Recruit to slot 3 (the slot)
+11:35:45 [map 0] fight: card Shell-Cracker to slot 1
+11:35:45 [map 0] fight: card Shell-Cracker to slot 1 (the slot)
+11:35:57 [map 0] fight: card Rivergate Recruit to slot -1
+11:35:57 [map 0] fight: card Rivergate Recruit to slot -1 (the slot)
+11:36:10 [map 0] fight: card Chipmunk to slot -2
+11:36:10 [map 0] fight: card Chipmunk to slot -2 (the slot)
+11:36:25 [map 0] fight: #n3fPass "PASS"
+11:36:40 [map 0] play:conquest: #n3fPass "PASS"
+11:36:54 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
+11:37:08 [map 0] fight: card leader to slot 0
+11:37:08 [map 0] fight: card leader to slot 0 (the slot)
+11:37:21 [map 0] fight: btn:Got it "Got it"
+11:37:24 [map 0] fight: card Shell-Cracker to slot 1
+11:37:24 [map 0] fight: card Shell-Cracker to slot 1 (the slot)
+11:37:30 [map 0] fight: btn:Got it "Got it"
+13:37:49 [map 0] home: #homeExploreBtn "Exploration Continue Thicket Swarm · round 2"
+13:37:52 [map 0] fight: card Sheep to slot 1
+13:37:52 [map 0] fight: card Sheep to slot 1 (the slot)
+13:38:06 [map 0] fight: card Shell-Cracker to slot 2
+13:38:06 [map 0] fight: card Shell-Cracker to slot 2 (the slot)
+13:38:21 [map 0] fight: card Otter Kit to slot -1
+13:38:21 [map 0] fight: card Otter Kit to slot -1 (the slot)
+13:38:38 [map 0] fight: card Fleetfoot'd to slot -2
+13:38:38 [map 0] fight: card Fleetfoot'd to slot -2 (the slot)
+13:38:44 [map 0] fight: btn:Got it "Got it"
+13:38:56 [map 0] fight: card Meadow Frog to slot 1
+13:38:56 [map 0] fight: card Meadow Frog to slot 1 (the slot)
+13:39:02 [map 0] fight: btn:Got it "Got it"
+13:39:17 [map 0] fight: card Brown Trout to slot 3
+13:39:17 [map 0] fight: card Brown Trout to slot 3 (the slot)
+13:39:42 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:39:55 [map 0] fight: card Brown Trout to slot 0
+13:39:55 [map 0] fight: card Brown Trout to slot 0 (the slot)
+13:40:09 [map 0] fight: card Otter Kit to slot 1
+13:40:09 [map 0] fight: card Otter Kit to slot 1 (the slot)
+13:40:21 [map 0] fight: card Rivergate Recruit to slot -1
+13:40:21 [map 0] fight: card Rivergate Recruit to slot -1 (the slot)
+13:40:35 [map 0] fight: card leader to slot -2
+13:40:35 [map 0] fight: card leader to slot -2 (the slot)
+13:40:51 [map 0] fight: card Duck Paddler to slot -2
+13:40:51 [map 0] fight: card Duck Paddler to slot -2 (the slot)
+13:40:57 [map 0] fight: btn:Got it "Got it"
+13:41:09 [map 0] fight: #n3fPass "PASS"
+13:41:28 [map 0] fight: card Harvest Mouse to slot -3
+13:41:28 [map 0] fight: card Harvest Mouse to slot -3 (the slot)
+13:41:34 [map 0] fight: btn:Got it "Got it"
+13:41:50 [map 0] fight: card Farm Dog to slot 3
+13:41:50 [map 0] fight: card Farm Dog to slot 3 (the slot)
+13:42:12 [map 0] fight: #n3fPass "PASS"
+13:42:34 [map 0] fight: #n3fPass "PASS"
+13:42:57 [map 0] fight: card Rivergate Recruit to slot 4
+13:42:57 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:43:21 [map 0] fight: card Shell-Cracker to slot -2
+13:43:21 [map 0] fight: card Shell-Cracker to slot -2 (the slot)
+13:43:46 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:44:00 [map 0] fight: card Meadow Frog to slot 0
+13:44:00 [map 0] fight: card Meadow Frog to slot 0 (the slot)
+13:44:14 [map 0] fight: card Rivergate Recruit to slot 1
+13:44:14 [map 0] fight: card Rivergate Recruit to slot 1 (the slot)
+13:44:26 [map 0] fight: card leader to slot -1
+13:44:26 [map 0] fight: card leader to slot -1 (the slot)
+13:44:40 [map 0] fight: card Shell-Cracker to slot 2
+13:44:40 [map 0] fight: card Shell-Cracker to slot 2 (the slot)
+13:44:56 [map 0] fight: card Rock Pigeon to slot -2
+13:44:56 [map 0] fight: card Rock Pigeon to slot -2 (the slot)
+13:45:14 [map 0] fight: #n3fPass "PASS"
+13:45:31 [map 0] fight: #n3fPass "PASS"
+13:45:49 [map 0] fight: card Chipmunk to slot -3
+13:45:49 [map 0] fight: card Chipmunk to slot -3 (the slot)
+13:46:20 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
+13:46:34 [map 0] fight: card leader to slot 0
+13:46:34 [map 0] fight: card leader to slot 0 (the slot)
+13:46:47 [map 0] fight: card Shell-Cracker to slot 1
+13:46:47 [map 0] fight: card Shell-Cracker to slot 1 (the slot)
+13:47:00 [map 0] fight: card Rock Pigeon to slot 2
+13:47:00 [map 0] fight: card Rock Pigeon to slot 2 (the slot)
+13:47:15 [map 0] fight: card Fleetfoot'd to slot 3
+13:47:15 [map 0] fight: card Fleetfoot'd to slot 3 (the slot)
+13:47:33 [map 0] fight: card Rivergate Recruit to slot 4
+13:47:33 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:47:51 [map 0] fight: card Rivergate Recruit to slot 4
+13:47:51 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:48:08 [map 0] fight: card Common Carp to slot 4
+13:48:08 [map 0] fight: card Common Carp to slot 4 (the slot)
+13:48:26 [map 0] fight: #n3fPass "PASS"
+13:48:42 [map 0] fight: card Rivergate Recruit to slot 4
+13:48:42 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:49:00 [map 0] fight: card Common Carp to slot 4
+13:49:00 [map 0] fight: card Common Carp to slot 4 (the slot)
+13:49:18 [map 0] fight: card Common Carp to slot 4
+13:49:18 [map 0] fight: card Common Carp to slot 4 (the slot)
+13:49:36 [map 0] fight: #n3fPass "PASS"
+13:49:54 [map 0] fight: card Harvest Mouse to slot -1
+13:49:54 [map 0] fight: card Harvest Mouse to slot -1 (the slot)
+13:50:16 [map 0] fight: card Common Carp to slot 4
+13:50:16 [map 0] fight: card Common Carp to slot 4 (the slot)
+13:50:34 [map 0] fight: card Rivergate Recruit to slot 4
+13:50:34 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:50:52 [map 0] fight: card Common Carp to slot -2
+13:50:52 [map 0] fight: card Common Carp to slot -2 (the slot)
+13:51:16 [map 0] fight: card Rivergate Recruit to slot 4
+13:51:16 [map 0] fight: card Rivergate Recruit to slot 4 (the slot)
+13:51:51 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:52:05 [map 0] fight: card Shell-Cracker to slot 0
+13:52:05 [map 0] fight: card Shell-Cracker to slot 0 (the slot)
+13:52:19 [map 0] fight: card leader to slot 1
+13:52:19 [map 0] fight: card leader to slot 1 (the slot)
+13:52:30 [map 0] fight: card Otter Ferryman to slot -1
+13:52:30 [map 0] fight: card Otter Ferryman to slot -1 (the slot)
+13:52:44 [map 0] fight: card Fleetfoot'd to slot 2
+13:52:44 [map 0] fight: card Fleetfoot'd to slot 2 (the slot)
+13:53:02 [map 0] fight: card Rivergate Recruit to slot -2
+13:53:02 [map 0] fight: card Rivergate Recruit to slot -2 (the slot)
+13:53:21 [map 0] fight: #n3fPass "PASS"
+13:53:40 [map 0] fight: card Meadow Frog to slot -3
+13:53:40 [map 0] fight: card Meadow Frog to slot -3 (the slot)
+13:54:03 [map 0] fight: card Burrow Rabbit to slot 3
+13:54:03 [map 0] fight: card Burrow Rabbit to slot 3 (the slot)
+13:54:28 [map 0] fight: card Farm Dog to slot -4
+13:54:28 [map 0] fight: card Farm Dog to slot -4 (the slot)
+13:54:56 [map 0] fight: card Shell-Cracker to slot -5
+13:54:56 [map 0] fight: card Shell-Cracker to slot -5 (the slot)
+13:55:14 [map 0] fight: card Sheep to slot -5
+13:55:14 [map 0] fight: card Sheep to slot -5 (the slot)
+13:55:33 [map 0] fight: card Chipmunk to slot -5
+13:55:33 [map 0] fight: card Chipmunk to slot -5 (the slot)
+13:55:50 [map 0] fight: #n3fPass "PASS"
+13:56:17 [map 0] fight: card Honey Bee to slot 4
+13:56:17 [map 0] fight: card Honey Bee to slot 4 (the slot)
+13:56:32 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:56:46 [map 0] fight: card Otter Ferryman to slot 0
+13:56:46 [map 0] fight: card Otter Ferryman to slot 0 (the slot)
+13:57:00 [map 0] fight: card leader to slot 1
+13:57:00 [map 0] fight: card leader to slot 1 (the slot)
+13:57:12 [map 0] fight: card Burrow Rabbit to slot 2
+13:57:12 [map 0] fight: card Burrow Rabbit to slot 2 (the slot)
+13:57:26 [map 0] fight: card Farm Dog to slot 3
+13:57:26 [map 0] fight: card Farm Dog to slot 3 (the slot)
+13:57:45 [map 0] fight: card Minnow to slot -1
+13:57:45 [map 0] fight: card Minnow to slot -1 (the slot)
+13:58:02 [map 0] fight: card Farm Dog to slot -2
+13:58:02 [map 0] fight: card Farm Dog to slot -2 (the slot)
+13:58:21 [map 0] fight: #n3fPass "PASS"
+13:58:40 [map 0] fight: card Shell-Cracker to slot -3
+13:58:40 [map 0] fight: card Shell-Cracker to slot -3 (the slot)
+13:59:02 [map 0] fight: card Meadow Frog to slot 3
+13:59:02 [map 0] fight: card Meadow Frog to slot 3 (the slot)
+13:59:27 [map 0] fight: card Harvest Mouse to slot -4
+13:59:27 [map 0] fight: card Harvest Mouse to slot -4 (the slot)
+13:59:53 [map 0] fight: card Shell-Cracker to slot 4
+13:59:53 [map 0] fight: card Shell-Cracker to slot 4 (the slot)
+14:00:23 [map 0] fight: #n3fPass "PASS"
+14:00:50 [map 0] fight: #n3fPass "PASS"
+14:01:32 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:01:46 [map 0] fight: card Rivergate Recruit to slot 0
+14:01:46 [map 0] fight: card Rivergate Recruit to slot 0 (the slot)
+14:02:00 [map 0] fight: card leader to slot -1
+14:02:00 [map 0] fight: card leader to slot -1 (the slot)
+14:02:12 [map 0] fight: card Fleetfoot'd to slot -1
+14:02:12 [map 0] fight: card Fleetfoot'd to slot -1 (the slot)
+14:02:27 [map 0] fight: card Brown Trout to slot 2
+14:02:27 [map 0] fight: card Brown Trout to slot 2 (the slot)
+14:02:44 [map 0] fight: card Minnow to slot -2
+14:02:44 [map 0] fight: card Minnow to slot -2 (the slot)
+14:03:02 [map 0] fight: #n3fPass "PASS"
+14:03:22 [map 0] fight: card Farm Dog to slot 2
+14:03:22 [map 0] fight: card Farm Dog to slot 2 (the slot)
+14:03:42 [map 0] fight: card Honey Bee to slot 3
+14:03:42 [map 0] fight: card Honey Bee to slot 3 (the slot)
+14:04:04 [map 0] fight: card Duck Paddler to slot -2
+14:04:04 [map 0] fight: card Duck Paddler to slot -2 (the slot)
+14:04:38 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:04:52 [map 0] fight: card Rivergate Recruit to slot 0
+14:04:52 [map 0] fight: card Rivergate Recruit to slot 0 (the slot)
+14:05:03 [map 0] fight: card Sheep to slot -1
+14:05:03 [map 0] fight: card Sheep to slot -1 (the slot)
+16:05:28 [map 0] home: #homeExploreBtn "Exploration Continue Farm Raid · round 2"
+16:05:31 [map 0] fight: card Sheep to slot 1
+16:05:31 [map 0] fight: card Sheep to slot 1 (the slot)
+16:05:45 [map 0] fight: card leader to slot 2
+16:05:45 [map 0] fight: card leader to slot 2 (the slot)
+16:06:00 [map 0] fight: card Shell-Cracker to slot 2
+16:06:00 [map 0] fight: card Shell-Cracker to slot 2 (the slot)
+16:06:18 [map 0] fight: card Shell-Cracker to slot -2
+16:06:18 [map 0] fight: card Shell-Cracker to slot -2 (the slot)
