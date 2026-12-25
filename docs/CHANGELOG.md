@@ -32,6 +32,10 @@
 - **Fight:** the field card's label and the enemy hand count are no longer cut off at the top; on a phone the first hand card and its cost pip are no longer clipped; the free '0' cost is full strength.
 - **Deck editor:** 'Wandering Traveller' shows in full, the card count no longer squeezes into a blob. **Codex:** skill names wrap instead of 'Swar...'; the German bramble filters show whole words.
 - **Toast:** placed with room for its 10 px slide-in, so a slow frame no longer leaves it over a card (extour1).
+## 2026-12-25 Package PLAYTEST1: ten simulated players (tools only)
+- **Players:** nothing changes.
+- **Tools:** `tools/playtest/play.js` plays the built page as one of ten scripted players (`personas.json`) with real taps, drags or keys; `.github/workflows/playtest.yml` runs all ten when `tools/playtest/run.json` changes on the branch `playtest1`. A simulation, not real feedback.
+- **Report:** `docs/design/playtest1-2026-12-25.md`; fixes PT1-1 to PT1-10 in the action items. Known script faults: it hardly edits decks after a loss, and its German / Chinese players stayed in English.
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
