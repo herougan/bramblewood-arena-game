@@ -6041,7 +6041,7 @@
  "Hits on your bramble deal {n} less": "உன் முட்புதர் மீதான அடிகள் {n} குறைவு",
  "Your bramble starts each fight with {n} Shield": "உன் முட்புதர் ஒவ்வொரு போரையும் {n} கேடயத்துடன் தொடங்கும்",
  "+{n} starting Lumber": "+{n} தொடக்க மரம்",
- "+{n} card in your opening hand": "தொடக்கக் கையில் +{n} அட்டை",
+ "Opening hand +{n}": "தொடக்கக் கை +{n}",
  "Enemy brambles start {n}% weaker": "எதிரி முட்புதர்கள் {n}% பலவீனமாகத் தொடங்கும்",
  "Enemies start with {n} card fewer": "எதிரிகள் {n} அட்டை குறைவாகத் தொடங்குவர்",
  "Every fight is Day": "ஒவ்வொரு போரும் பகலில்",

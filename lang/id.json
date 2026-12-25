@@ -6040,7 +6040,7 @@
  "Hits on your bramble deal {n} less": "Serangan ke semakmu berkurang {n}",
  "Your bramble starts each fight with {n} Shield": "Semakmu mulai tiap duel dengan {n} Perisai",
  "+{n} starting Lumber": "+{n} Kayu awal",
- "+{n} card in your opening hand": "+{n} kartu di tangan awal",
+ "Opening hand +{n}": "Tangan awal +{n}",
  "Enemy brambles start {n}% weaker": "Semak musuh mulai {n}% lebih lemah",
  "Enemies start with {n} card fewer": "Musuh mulai dengan {n} kartu lebih sedikit",
  "Every fight is Day": "Setiap duel saat Siang",

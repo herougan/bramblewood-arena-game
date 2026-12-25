@@ -6038,7 +6038,7 @@
  "Hits on your bramble deal {n} less": "Treffer auf deine Dornenhecke machen {n} weniger",
  "Your bramble starts each fight with {n} Shield": "Deine Dornenhecke beginnt jeden Kampf mit {n} Schild",
  "+{n} starting Lumber": "+{n} Start-Holz",
- "+{n} card in your opening hand": "+{n} Karte auf der Starthand",
+ "Opening hand +{n}": "Starthand +{n}",
  "Enemy brambles start {n}% weaker": "Feindliche Dornenhecken starten {n} % schwächer",
  "Enemies start with {n} card fewer": "Gegner starten mit {n} Karte weniger",
  "Every fight is Day": "Jeder Kampf ist bei Tag",

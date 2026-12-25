@@ -4847,7 +4847,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-fx-arm": "Hits on your bramble deal {n} less",
   "ui.ex-fx-sh": "Your bramble starts each fight with {n} Shield",
   "ui.ex-fx-lumber": "+{n} starting Lumber",
-  "ui.ex-fx-draw": "+{n} card in your opening hand",
+  "ui.ex-fx-draw": "Opening hand +{n}",
   "ui.ex-fx-foeHp": "Enemy brambles start {n}% weaker",
   "ui.ex-fx-foeHand": "Enemies start with {n} card fewer",
   "ui.ex-fx-day": "Every fight is Day",

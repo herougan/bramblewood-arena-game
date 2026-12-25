@@ -7,7 +7,8 @@
 //   the result; sum fits BOT.W (ridge logistic) and prints it.
 //   {id, mode: 'league', who: [{n: name, skill, bot: {BOT patch}}], runs: 24, ex: {EX patch}} games = days; every player type walks the same seeds and they meet each other
 //   (then bots); rows: a run a line with its matches, purchases and offers. ex patches R.EX.
-// 2026-12-25 (package EXBAL2): coin: true on a league: no fights, results by COIN's chances a skill (the picks alone, in seconds); {id, mode: 'boss', skills, sets: [{n, ex}]}:
+// 2026-12-25 (package EXBAL2): solo: true on a league: as live play today, a casual run against stage bots only (the number that counts); without it the types meet each other.
+//   coin: true on a league: no fights, results by COIN's chances a skill (the picks alone, in seconds); {id, mode: 'boss', skills, sets: [{n, ex}]}:
 //   {mode: 'probe'}: each Forge, Temple and Altar option's true worth in a fight beside the bot's; boss:
 //   bot armies walked to the day's boss, the same armies against every set. run --secs S stops handing out days after S seconds and a day already in --out is skipped,
 //   so a long measure goes in short turns on the shared machine.
@@ -53,7 +54,7 @@ function leagueJob(v, day){
     const ok = patched(w, ()=> R.botAnswer(c, run, w.skill)); if(ok && run.log.length > k) note(run, was, run.log[k]); return ok; };
   const flip = run=>{ const w = Gh.mulberry32(Gh.hashStr('coin|' + run.seed + '|' + run.fights))() < COIN[who[runs.indexOf(run) % T].skill]; return {res: w, facts: R.botFacts(run, w), rounds: 7}; }, runs = [];
   const fight = (run, x)=>{ if(!runs.includes(run)) runs.push(run); const o = v.coin ? flip(run) : F.fight(cx, run), boss = !!(x && x.boss); (fights.get(run) || fights.set(run, []).get(run)).push([run.round, boss ? 'boss' : x.bot ? 'bot' : who[+x.owner.slice(1) % T].n, o.res === true ? 1 : o.res === false ? 0 : 0.5, o.rounds, FACT.map(k=> o.facts[k] | 0)]); return o; };
-  const L = S.league(cx, day, n * T, fight, {v: R.LOOP_V, seed: i=> 'l5|' + day + '|' + Math.floor(i / T), answer, lead: v.even ? i=> Object.keys(R.LEADERS).sort()[Math.floor(i / T) % 6] : undefined}); // even: each leader as often
+  const L = S.league(cx, day, n * T, fight, {v: R.LOOP_V, solo: !!v.solo, ranked: !v.solo, seed: i=> 'l5|' + day + '|' + Math.floor(i / T), answer, lead: v.even ? i=> Object.keys(R.LEADERS).sort()[Math.floor(i / T) % 6] : undefined}); // even: each leader as often
   return L.runs.map((run, i)=> ({m: 'league', who: who[i % T].n, day, i: Math.floor(i / T), wins: run.wins, losses: run.losses, draws: run.draws, rounds: run.round, boss: run.boss, leader: run.leader, army: run.army, n: R.armySize(run), relics: run.relics, field: run.field, shells: run.shells, mdone: run.mdone,
     f: fights.get(run) || [], o: seen.get(run) || [], log: JSON.stringify(run.log).length})); }
 

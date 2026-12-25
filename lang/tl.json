@@ -6039,7 +6039,7 @@
  "Hits on your bramble deal {n} less": "{n} bawas sa tama sa iyong dawag",
  "Your bramble starts each fight with {n} Shield": "May {n} Kalasag ang iyong dawag sa simula ng laban",
  "+{n} starting Lumber": "+{n} panimulang Kahoy",
- "+{n} card in your opening hand": "+{n} baraha sa panimulang kamay",
+ "Opening hand +{n}": "Panimulang kamay +{n}",
  "Enemy brambles start {n}% weaker": "{n}% mas mahina ang dawag ng kalaban sa simula",
  "Enemies start with {n} card fewer": "{n} baraha ang kulang ng kalaban sa simula",
  "Every fight is Day": "Araw sa bawat laban",

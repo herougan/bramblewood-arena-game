@@ -6039,7 +6039,7 @@
  "Hits on your bramble deal {n} less": "Les coups sur votre roncier infligent {n} de moins",
  "Your bramble starts each fight with {n} Shield": "Votre roncier commence chaque combat avec {n} de bouclier",
  "+{n} starting Lumber": "+{n} bois de départ",
- "+{n} card in your opening hand": "+{n} carte dans la main de départ",
+ "Opening hand +{n}": "Main de départ +{n}",
  "Enemy brambles start {n}% weaker": "Les ronciers ennemis commencent {n} % plus faibles",
  "Enemies start with {n} card fewer": "Les ennemis commencent avec {n} carte de moins",
  "Every fight is Day": "Chaque combat a lieu de jour",

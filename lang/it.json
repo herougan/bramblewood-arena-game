@@ -6040,7 +6040,7 @@
  "Hits on your bramble deal {n} less": "I colpi al tuo rovo fanno {n} in meno",
  "Your bramble starts each fight with {n} Shield": "Il tuo rovo inizia ogni scontro con {n} di scudo",
  "+{n} starting Lumber": "+{n} legname iniziale",
- "+{n} card in your opening hand": "+{n} carta nella mano iniziale",
+ "Opening hand +{n}": "Mano iniziale +{n}",
  "Enemy brambles start {n}% weaker": "I rovi nemici partono più deboli del {n}%",
  "Enemies start with {n} card fewer": "I nemici iniziano con {n} carta in meno",
  "Every fight is Day": "Ogni scontro è di giorno",

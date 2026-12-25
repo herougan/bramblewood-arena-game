@@ -6039,7 +6039,7 @@
  "Hits on your bramble deal {n} less": "对你荆棘丛的攻击伤害 −{n}",
  "Your bramble starts each fight with {n} Shield": "你的荆棘丛每场战斗开始时有 {n} 护盾",
  "+{n} starting Lumber": "初始木材 +{n}",
- "+{n} card in your opening hand": "起手 +{n} 张卡",
+ "Opening hand +{n}": "起手 +{n} 张卡",
  "Enemy brambles start {n}% weaker": "敌方荆棘丛开局弱 {n}%",
  "Enemies start with {n} card fewer": "敌人起手少 {n} 张卡",
  "Every fight is Day": "每场战斗都是白天",

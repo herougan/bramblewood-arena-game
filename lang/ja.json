@@ -6039,7 +6039,7 @@
  "Hits on your bramble deal {n} less": "いばらへの攻撃ダメージ−{n}",
  "Your bramble starts each fight with {n} Shield": "いばらは毎戦シールド{n}で始まる",
  "+{n} starting Lumber": "開始時の木材+{n}",
- "+{n} card in your opening hand": "初期手札+{n}枚",
+ "Opening hand +{n}": "初期手札+{n}枚",
  "Enemy brambles start {n}% weaker": "敵のいばらは{n}%弱い状態で始まる",
  "Enemies start with {n} card fewer": "敵の初期手札−{n}枚",
  "Every fight is Day": "全ての戦いが昼",
