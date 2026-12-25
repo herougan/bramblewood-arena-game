@@ -67290,7 +67290,10 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'}, // 2026-12-06 (NAV4): the deck page's own My Decks | Simulator row is this row's now
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
+  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
 ];
+// 2026-12-25 (UISWARM1-VILLAGE): 0 until Map 11 (the estate) is cleared, then a step each at Maps 13, 15 and 20
+function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
 function nav1InCamp(tab){ return PAGE_SHORTCUTS.some(x=> x.here(tab)); }
 // 2026-10-15 (user: "the back button is not centered (in Nest etc.)"): a drawn return arrow, centred on its own 24×24 box.
@@ -67305,7 +67308,7 @@ function nav4Of(tab){
   if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex'; // the Forge is drawn in the Codex view but belongs to the Camp Grounds
   if(tab === 'trail') return 'map';
-  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion'].includes(tab)) return 'camp';
+  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
   if(['shop', 'market'].includes(tab)) return 'shops';
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;
@@ -71787,6 +71790,7 @@ function switchTab(tab, covered){
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
+  document.getElementById('view-village').hidden = tab!=='village'; // 2026-12-25 (UISWARM1-VILLAGE)
   { const vf = document.getElementById('view-friends'); if(vf) vf.hidden = tab!=='friends'; }
   document.getElementById('view-admin').hidden = tab!=='admin';
   // Reliability hardening (2026-09-24, same pass as the entrance-screen fix): each tab's
@@ -71817,6 +71821,7 @@ function switchTab(tab, covered){
   if(tab==='paths') safeRender('Wildpaths', ()=>{ renderWildpaths.drawn = false; renderWildpaths(); });
   if(tab==='guild') safeRender('Guild', renderGuild);
   if(tab==='friends') safeRender('Friends', renderFriends);
+  if(tab==='village') safeRender('Village', renderVillage);
   if(tab==='admin') safeRender('Admin', renderAdmin);
   safeRender('CommunityTabs', ()=> syncCommunityTabs(tab));
   try{ window.BramblewoodPlaces && BramblewoodPlaces.enter(tab, document.getElementById('view-' + tab), {from: currentTabBeforeSwitch, covered: covered === true}); }catch(e){} // 2026-11-13 (package UIFX1): the place's entrance and ambience

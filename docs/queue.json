@@ -3108,6 +3108,34 @@
    "updated": "2026-12-25T14:17:17",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-ACHIEVEMENTS",
+   "kind": "package",
+   "branch": "ui-achievements",
+   "worktree": "/home/claude/wt-ui-achievements",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T14:22:57",
+   "updated": "2026-12-25T14:22:57",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-VILLAGE",
+   "kind": "package",
+   "branch": "ui-village",
+   "worktree": "/home/claude/wt-ui-village",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T14:23:19",
+   "updated": "2026-12-25T14:23:19",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

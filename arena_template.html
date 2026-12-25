@@ -12570,11 +12570,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #forgePool.pool-grid, #codexGrid.grid-view:not(.full-art){--cs-gap:10px; grid-template-columns:repeat(auto-fill, var(--card-full-col)); justify-content:center; column-gap:var(--cs-gap);}
 /* On a phone the browsing screens use the whole width (the content column is 80% wide everywhere, 312 of 390px, which left room for
    4 cards of only 68px). */
-@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market):not([hidden])){max-width:none;}
+@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village):not([hidden])){max-width:none;}
   /* and the frames around their grids are thinner, so a phone's 4 Full cards come out at about 80px (the 86px of CS-3 needs the grid to
      run edge to edge) */
-  :is(#view-codex, #view-deck, #view-nest, #view-market){padding-left:0; padding-right:0;}
-  :is(#view-codex, #view-deck, #view-nest, #view-market) .panel{padding-left:10px; padding-right:10px;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village){padding-left:0; padding-right:0;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village) .panel{padding-left:10px; padding-right:10px;}
   #myDeckPool{padding-right:4px;} #forgePool.pool-grid{padding-left:2px; padding-right:2px;}
   .modal-overlay:has(> :is(.deck-popup, .nest-picker, .ro-deck-modal)){padding-left:6px; padding-right:6px;}
   .modal:is(.deck-popup, .nest-picker, .ro-deck-modal){padding-left:10px; padding-right:10px; width:100%; max-width:none;}
@@ -13326,6 +13326,19 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .card-tile .eq-stats .atk, .card-tile .eq-stats .hp{opacity:.95;}
   @media (prefers-reduced-motion: reduce){ .sm-sparks i{animation:none; display:none;} }
   /* Inventory (2026-10-11) */
+  /* 2026-12-25 (UISWARM1-VILLAGE): the Village is its picture: no panel; the view scrolls by finger once the map outgrows it */
+  .vl{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:62vh; padding-top:8px;}
+  .vl-view{overflow:auto; overscroll-behavior:contain; scrollbar-width:none; /* the picture's edges fade into the page */
+    --vl-x:linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); --vl-y:linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    -webkit-mask:var(--vl-x), var(--vl-y); -webkit-mask-composite:source-in; mask:var(--vl-x), var(--vl-y); mask-composite:intersect;}
+  .vl-map{position:relative; overflow:hidden;}
+  .vl-map img{position:absolute; max-width:none;}
+  .vl .vl-b{position:absolute; display:block; margin:0; padding:0; border:0; min-width:0; min-height:0; box-shadow:none; background-color:transparent; background-repeat:no-repeat; font-style:normal;}
+  .vl .vl-door{cursor:pointer;}
+  .vl-door span{position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); white-space:nowrap; padding:1px 8px; border-radius:999px; background:var(--surface); color:var(--ink); font-size:.75rem; font-weight:800;}
+  .vl-door:hover span, .vl-door:focus-visible span{background:var(--accent); color:var(--accent-ink);}
+  .vl-line{margin:0; color:var(--page-ink); font-weight:700;}
+  .vl i.vl-b{pointer-events:none;}
   /* 2026-12-25 (UISWARM1): the Chest drawer's art (tools/art/make_inventory_art.py) */
   :root{ --inv-satchel: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABnklEQVR42mNgoDFgJEaRrJT0f1xyj589ZaTIAlkp6f9mmtJY5UJdjRlKJ23CawkTKYZLJmWgGM7AwMDQneeH14eMxBh+6vpTBod0D4abx28xPL90j4GBgYFBd/0SuNrLgTE4fcFEjOEMDAwMB2buYGBgYGDw725mYGBgYHBnYIGrN9OUxukLFmyGd+f5MVg7WqCIV+04xHDz+C2GjaW1WH0MddB/dJ/gjIOj+0+g8GE+cEj3YGBgYGDYyfAHLgfzJcEgQg4amA9wWYQOTl1/ijWomAglU/SgIjujyUpJ/681lqNK7m0++wieqjAi+cHbz1QtKphoXRah+GDnt78MDJxcDOrfv2EoLF2Vz8DAwMDw+vBFBgYGBoYFkw9gqLnJyQVlvcduQYebPMPZh58ZVt+E8JEten34IkPlnFMMDAwMDO0pZlgNDlUXwki2LFgLMahCbBbhM5ionIzPIGSXI4KDhDjA5RMGBgaGc4fv4JQb0FSE1QIjWxWyaII5eV++FcP+I0+ompMZ0Qs7SosLZMOx1mj4qj9iAKFGANUBABU/mkPpvoHEAAAAAElFTkSuQmCC); --inv-planks: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABIUlEQVR42mMMstP7zzCAgOX1+y8Ygs/efWGQEuKhjwOIUfTjF4TmYKOexTAzmfAp8gh0gluMy/IfvxCGkQJgZuINgR3r9xFlECUhx0LL+CUmypgYBhgwKkuLDWw21FeWGNAQYPn2/RdVDLr97B2DqpQQyfrITgNvP/1iePvpF8VqmUgxCBkI87ExCPNhJnNbTxui1TIwMDCw4JKAuRxmALHg8PYj1CuKSbGYXDBaDrCQk3Wo6gAuTrYBs/zi3RfEpYHHL78wPH75haqWP375hUGIhwfiAGMHM7yKZcV5GGTFeajqOFlxHoZ3X75AsuHZA6fI9gkuh8EcR0gNTdsD+CweLQeGbnuA3Hp/+LUHAsKdiK4tadIeILXeH20PDNpyAACuKnH/nQHoCAAAAABJRU5ErkJggg==); --inv-garland: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAAAw0lEQVR42mNgGIkgtjH5P4zNREgBtSyCgZyl81DEmMw8bP8jY3QFxDiMGItgYEp0EuPN47cYYPYxohty8/gtrJabxSYyfLxzlGFx/VxGdIuwiTMwMDCYedhidcSpHYfhalEcwK9izTAlOokRm+9wOezUjsOMxFgEMwfdoSwwBkRiLlZLnNddYnBmYGBIuHiaEUuw/ydk0QJ90/97GRgY+FWsGdDtYCKUkGAGIVsOA/wq1ii+RBbHZg566I6CUcDAwMAAANDSZyCa/yNVAAAAAElFTkSuQmCC); }
   .inv-ov .bw-sheet{background:linear-gradient(rgba(18,10,6,.45), rgba(18,10,6,.7)), var(--inv-planks) 0 0 / 128px 128px, var(--page-wood); image-rendering:pixelated; color:var(--page-ink);}
@@ -17583,6 +17596,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
   <div id="view-trail" hidden></div>
   <div id="view-stomp" hidden></div>
   <div id="view-guild" hidden></div>
+  <div id="view-village" hidden></div>
   <div id="view-admin" hidden></div>
   </div>
 </div>

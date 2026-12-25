@@ -5730,6 +5730,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.vl-next": "Win Map {n} to grow",
   "ui.uisw1-nest-about": "About the Nest",
   "ui.uisw1-ground-meadow": "Meadow",
   "ui.uisw1-ground-marsh": "Marsh",
