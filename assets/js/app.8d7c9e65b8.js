@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2f31f92d5db7', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '195baccb0ab5', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7321,7 +7321,7 @@ function loadBattlefieldBgOverride(){ try{ return localStorage.getItem(BATTLEFIE
 function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_KEY, v); }catch(e){} }
 const SCENE_OF_MAP = {mtg:'meadow', mdd:'canopy', msf:'canopy', msn:'canopy'  , m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy',   m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
-const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","areas/tiles/arena":"c9e76f1b83","areas/tiles/daily":"66b6a70be3","areas/tiles/dungeon":"6d53379c1e","areas/tiles/forge":"20f8c6dd3f","areas/tiles/gate":"a1c1a5d868","areas/tiles/market":"9790a3383e","areas/tiles/nest":"57386bd8b4","areas/tiles/raid":"fe56ce6468","areas/tiles/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d"};
+const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","areas/tiles/arena":"c9e76f1b83","areas/tiles/daily":"66b6a70be3","areas/tiles/dungeon":"6d53379c1e","areas/tiles/forge":"20f8c6dd3f","areas/tiles/gate":"a1c1a5d868","areas/tiles/market":"9790a3383e","areas/tiles/nest":"57386bd8b4","areas/tiles/raid":"fe56ce6468","areas/tiles/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d","wayside/antler":"76ff346bdd","wayside/anvil":"4a5b2faf0a","wayside/ashcairn":"43e8d3545e","wayside/backpack":"98bc070d5c","wayside/baobab":"58db2aad92","wayside/beehive":"bc8ea519c9","wayside/bones":"7d4cf2d0fe","wayside/bottle":"1fdab3cbeb","wayside/bristle":"bcb8bdeec3","wayside/cartwheel":"ba422b666a","wayside/codex":"27b0d7d234","wayside/coin":"c046c0e4e2","wayside/courier":"53bddb97eb","wayside/crab":"c10cd3ebe5","wayside/deck":"02bd7c5cb3","wayside/drum":"188b93e9d6","wayside/dweller":"c40b331ab0","wayside/echo":"c4a86efc6f","wayside/fieldkit":"58598c9267","wayside/forge":"ddbe7c26f3","wayside/gauntlet":"4094ddd6b7","wayside/glassrose":"b3fce58c90","wayside/glowpool":"1595877027","wayside/hamper":"51b210cee0","wayside/heron":"d9c139c635","wayside/icefish":"03b75e5969","wayside/juniper":"b7e32ce6f5","wayside/kelpknot":"0927ef52c9","wayside/kettle":"721e866aea","wayside/lantern":"0a55ce4708","wayside/mapcodex":"4038713cdd","wayside/marrow":"6f121f5ce1","wayside/mole":"d5231fab3a","wayside/owl":"a145b4bf3d","wayside/payroll":"2bcbc69524","wayside/peddler":"4805d81193","wayside/raider-bird":"caadf22c3a","wayside/raider-otter":"d577e9c9e8","wayside/scarecrow":"c1957bc880","wayside/shell":"4a7392018c","wayside/shop":"85a8af6fbc","wayside/shop3":"cdb09d5ae2","wayside/shop5":"be93b491a1","wayside/signpost":"47e8a9ec53","wayside/skillcodex":"eed02ab71c","wayside/stomp":"febb0b1e43","wayside/tavern":"56c19c32de","wayside/testlab":"8f5842cb7c","wayside/thread":"29c07efb10","wayside/wanderer":"75ff0219ea","wayside/well":"b7364011d0","wayside/wisp":"004c5f15b1","wayside/wolfsbane":"4765c6b189","wayside/wreck":"e1fd5278de"};
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj'  ,'mtg','mcm','mrf','mdd','msf','msn'  ,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg'  ]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
@@ -14808,7 +14808,7 @@ const FEATURE_SPOTS = [
   {key:'deck', icon:'⛺', name:'Camp', mapNumber:0, get map(){ return mapIdAt(0); }, get after(){ return [nthFightKey(this.map, 1), nthFightKey(this.map, 2)].filter(Boolean); }, dialogue:'unlock_deck', tabs:['deck'], go:()=> switchTab('deck')},
   {key:'fieldkit', icon:'🧰', name:'The traveller\'s kit', mapNumber:12, get map(){ return mapIdAt(12); }, after:null, dialogue:'unlock_fieldkit', tabs:['inventory'], go:()=> switchTab('inventory')},
   {key:'backpack', icon:'🎒', name:'A note in your pack', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_backpack', tabs:['inventory'], vanish:true,
-    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); try{ showToast(TX('toast.in-the-pack-3-kibble-and'), 'ok'); }catch(e){} },
+    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); return ['kibble', 'dust'].map(k=> `${(CURRENCY_META[k] || {}).glyph || ''} +${k === 'dust' ? 40 : 3}`); },
     go:()=> switchTab('inventory')},
   {key:'nest', icon:'🪺', name:'Nest', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, pos:{x:12, y:68}  , dialogue:'unlock_nest', tabs:['nest'], go:()=> switchTab('nest')},
   {key:'quests', icon:'📜', name:'Notices', mapNumber:4, get map(){ return mapIdAt(4); }, after:null, dialogue:'unlock_quests', tabs:['quests'], go:()=> openQuestsModal()},
@@ -14877,15 +14877,12 @@ function tabOpen(tab){ const sp = FEATURE_SPOTS.find(x=> x.tabs.includes(tab)); 
 function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled)); }
 function ui6SpotOffMap(sp){ if(!sp || !sp.mapHidden) return false; try{ return !decorEditing(); }catch(e){ return true; } }
 function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); }
-function activateSpot(spot){
+function activateSpot(spot, gifts){
   if(spot.needs && !featureUnlocked(spot.needs)) return;
   const first = !featureUnlocked(spot.key);
-  if(first) fxHook('mapSpotUnlock', document.querySelector(`[data-spot="${spot.key}"]`), spot.key);
-  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){} showToast(`${spot.icon} ${spot.name} — unlocked!`, 'ok');
+  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){}
     if(spot.key === 'deck') setTimeout(()=>{ try{ const n = releaseHeldPacks(); if(n) fxHook('heldPacks', n); }catch(e){} }, 1200);
-    const script = DIALOGUES[spot.dialogue];
-    if(script && script.lines.some(l=> l.act || (l.options||[]).some(o=> o.act))){ playDialogue(spot.dialogue, {once:true, expand:true}); return; }
-    if(spot.dialogue) playDialogue(spot.dialogue, {once:true, expand:true}); }
+    pzCall('waySpot', spot, gifts); return; }
   spot.go();
 }
 function raidgateOpen(tries){
@@ -14971,6 +14968,11 @@ function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
+const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
+  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};
+function wayArtUrl(key){ const p = /^coop/.test(key) ? 'wayside/gauntlet' : WAY_ART[key] || 'wayside/' + key; return p.startsWith('wayside/') && !ART_V[p] ? '' : artUrl(p); }
+function waySpriteHTML(key, fallback){ const u = wayArtUrl(key);
+  return u ? `<img class="way-sprite" src="${u}" alt="" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback; }
 function spreadMapSpots(canvas){
   if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
   const box = e=>{ const n = e.querySelector('.map-spot-name'), ra = e.getBoundingClientRect()  , rn = n ? n.getBoundingClientRect() : ra;
@@ -14987,7 +14989,7 @@ function spreadMapSpots(canvas){
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect()), one = e=>{ const r = k(e), m = (f, p)=> f(...r.map(x=> x[p])); return [{left: m(Math.min, 'left') - 2, right: m(Math.max, 'right') + 2, top: m(Math.min, 'top') - 2, bottom: m(Math.max, 'bottom') + 2}]; };
   const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
-  cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{
+  [...cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden):not(.pz-stop)'), ...cv.querySelectorAll('.map-curio, .map-well, #mapCave, .map-courier, .map-wanderer')]  .forEach(e=>{
     const mine = one(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
     for(let y = 8; y <= 92; y += 7) for(let x = 8; x <= 92; x += 7) at.push({x, y, dx: (x - x0) * C.width / 100, dy: (y - y0) * C.height / 100});
@@ -15018,7 +15020,7 @@ function mapSpotsHTML(map, positions, progress){
     const open = featureUnlocked(sp.key), waits = !!(sp.needs && !featureUnlocked(sp.needs));
     const spr = areaSpriteOf(sp.key);
     return `<button type="button" class="map-spot ${waits ? 'is-waiting' : open?'is-open':'is-new'}${spr ? ' has-area-sprite' : ''}${sp.mapHidden ? ' ui6-map-hidden'   : ''}" ${waits ? `data-needs="${escapeAttr(sp.needs)}" aria-disabled="true" ` : ''}data-spot="${sp.key}" data-lkey="~spot:${sp.key}" style="left:${x}%; top:${y}%; --shk:-${((sp.key||"").length*0.7)%5}s;" title="${escapeAttr(sp.name + (waits ? ' — ' + TX('ui.map-locked-for-now') : open ? '' : ' — something new!'))}" aria-label="${escapeAttr(sp.name)}">
-      <span class="map-spot-ico">${areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
+      <span class="map-spot-ico">${wayArtUrl(sp.key) ? waySpriteHTML(sp.key, sp.icon) : areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
   }).join('');
   return (links.length ? `<svg class="map-spot-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>` : '') + html;
 }
@@ -15027,8 +15029,8 @@ function mapWellHTML(){
   const seen = !!loadDialogueFlags()['seen:well_m1'];
   const p = decorPos('m1', '~well', {x:67, y:79});
   const gated = !decorRevealed('m1', '~well', '0-1'), m1 = CONQUEST_MAPS.find(m=> m.id==='m1');
-  return `<button type="button" class="map-well ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
-    <span class="mw-roof" aria-hidden="true"></span><span class="mw-posts" aria-hidden="true"></span><span class="mw-bucket" aria-hidden="true"></span><span class="mw-ring" aria-hidden="true"></span>
+  return `<button type="button" class="map-well ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
+    ${waySpriteHTML('well', '🪣')}
     ${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 const CAVE_M2_LINES = [
@@ -15242,7 +15244,7 @@ function mapCuriositiesHTML(map){
   const gate = c=> c.after !== undefined ? c.after : firstFightKey(map);
   return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const p = decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
     const gated = !decorRevealed(map.id, '~cur:' + c.key, gate(c));
-    return `<button type="button" class="map-curio ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${c.icon}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
+    return `<button type="button" class="map-curio ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(c.key, c.icon)}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
 }
 function fix3MapZeroQuiet(mapId){ try{ return mapId === 'm1' && mapsPassed() >= 10; }catch(e){ return false; } }
 function fix3QuietTip(el, icon, name, flag){ try{ if(flag) setDialogueFlag(flag, true); }catch(e){} if(el) el.classList.remove('is-new'); try{ fadeNewBang(el); }catch(e){}
@@ -15251,12 +15253,7 @@ function visitCuriosity(key, el){
   const c = MAP_CURIOSITIES.find(x=> x.key === key); if(!c) return;
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet(c.map)){ try{ fxHook('curioBubble', el); }catch(e){} fix3QuietTip(el, c.icon, c.name, 'seen:' + c.dialogue); return; }
-  if(loadDialogueFlags()['seen:' + c.dialogue]) try{ fxHook('curioBubble', el); }catch(e){}
-  if(loadDialogueFlags()['seen:' + c.dialogue]){ showSpeechBubble(el, `${c.icon} ${CURIO_AFTER[Math.floor(Math.random()*CURIO_AFTER.length)]}`); return; }
-  fadeNewBang(el);
-  fxHook('mapCurioVisit', el, key);
-  try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-  playDialogue(c.dialogue, {once:true, expand:true, onAfk: ()=>{ if(el && el.isConnected){ el.classList.add('is-new'); } }});
+  pzCall('wayCurio', c, el);
 }
 function freePackCourierHTML(map, positions){
   const idx = mainConquestMaps().findIndex(m=> m.id === map.id); if(idx < 0) return '';
@@ -15266,7 +15263,7 @@ function freePackCourierHTML(map, positions){
   const pack = getShopPacks().find(p=> p.id === pid); if(!pack) return '';
   const ni = map.nodes.findIndex(n=> n.key === key), base = (positions && positions[ni]) || {x:50, y:50};
   const p = decorPos(map.id, '~courier', {x: Math.max(6, Math.min(94, base.x + 7)), y: Math.max(10, Math.min(90, base.y + 12))});
-  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">🐭</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
+  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">${waySpriteHTML('courier', '🐭')}</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
 }
 function mapCaveHTML(){
   const m2 = CONQUEST_MAPS.find(m=> m.id==='m2'), gate = firstFightKey(m2);
@@ -15274,7 +15271,7 @@ function mapCaveHTML(){
   const n = Number(loadDialogueFlags()['cave_m2_talks']||0), done = n >= CAVE_M2_LINES.length;
   const p = decorPos('m2', '~cave', {x:22, y:30}), gated = !decorRevealed('m2', '~cave', gate);
   return `<button type="button" class="map-cave ${done ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapCave" data-lkey="~cave" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('A small cave' + (m2 ? decorGateNote(m2, '~cave', gate) : ''))}" aria-label="A small cave">
-    <span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth" aria-hidden="true"></span>${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    ${waySpriteHTML(done ? 'dweller' : 'cave', '🕳️')}${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 const WANDERERS = [
   {id:'pip', name:'Pip the Pedlar', icon:'🦔', line:'Fresh off the road! Well — fresh-ish.'},
@@ -15309,7 +15306,7 @@ function wandererMapHTML(map, positions){
   }
   const found = !!wandererState().found;
   return `<button type="button" class="map-wanderer ${found ? 'is-found' : ''}" id="mapWanderer" style="left:${best.x.toFixed(1)}%; top:${best.y.toFixed(1)}%;" title="${escapeAttr(found ? w.name + ' — open their stall' : 'Someone with a barrow…')}" aria-label="${escapeAttr(found ? w.name : 'A wandering merchant')}">
-    <span class="mwd-ico" aria-hidden="true">${w.icon}</span><span class="mwd-pack" aria-hidden="true">🎒</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    <span class="mwd-ico" aria-hidden="true">${waySpriteHTML(w.id, w.icon)}</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 function visitWanderer(el){
   const w = wanderingMerchantToday(); if(!w) return;
@@ -15318,18 +15315,18 @@ function visitWanderer(el){
   const bang = el && el.querySelector('.map-spot-new'); if(bang) bang.remove();
   if(el) el.classList.add('is-found');
   showSpeechBubble(el, `${w.icon} ${w.line}`);
-  setTimeout(()=> openWandererDeal(w), first ? 1100 : 300);
+  setTimeout(()=> openWandererDeal(w), first ? 700 : 200);
 }
 function openWandererDeal(w){
   w = w || wanderingMerchantToday(); if(!w) return;
   const st = wandererState(), p = wandererDealPack(), mp = wandererMysteryPack();
   let ov = document.getElementById('npcPromptOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id = 'npcPromptOverlay'; ov.className = 'modal-overlay npc-prompt-overlay'; document.body.appendChild(ov); }
-  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; ov.classList.remove('way-scene'); };
   const rows = [];
   if(p) rows.push({pack:p, cost:wandererDealCost(p), name:`${p.icon} <b>${escapeHtml(p.name)}</b>`, was:packCostHTML(p), sold:!!st.bought, soldText:'Bought today', buy:()=> buyPack(p.id, null, 1, {wanderer:true})});
   if(mp) rows.push({pack:mp, cost:mp.cost, name:wandererMysteryLineHTML(), sold:!mysteryPacksLeft(), soldText:'Sold out', buy:()=> buyPack(mp.id, null, 1)});
-  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; return; }
+  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; pzCall('wayBarrow', ov, w); return; }
   const priceOf = c=> [c.gold ? `${mapleLeafIconHTML()} ${c.gold}` : '', c.gems ? `🍂 ${c.gems}` : ''].filter(Boolean).join(' · ');
   const canPay = r=> canAffordPacks(Object.assign({}, r.pack, {cost:r.cost}), 1), live = rows.filter(r=> !r.sold);
   const have = `${mapleLeafIconHTML()} ${myCurrencies.gold||0}${(live.some(r=> r.cost.gems) ? ` · 🍂 ${myCurrencies.gems||0}` : '')}`;
@@ -15347,7 +15344,7 @@ function openWandererDeal(w){
   ov.querySelectorAll('[data-wd-close]').forEach(b=> b.onclick = close);
   ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } requireSignIn('to buy packs', ()=>{ close(); rows[+b.dataset.wdBuy].buy(); }); });
   setTimeout(()=>{ try{ (ov.querySelector('[data-wd-buy]') || ov.querySelector('[data-wd-close]')).focus(); }catch(e){} }, 40);
-  try{ fxHook('wandererDeal', ov.querySelector('.npc-prompt')); }catch(e){}
+  pzCall('wayBarrow', ov, w);
 }
 function wandererMysteryPack(){ const mp = getShopPacks().find(x=> x.id === MYSTERY_PACK_ID); return mp && !mp.anytime && (mysteryPacksLeft() || (wandererState().mystery||0)) ? mp : null; }
 function wandererMysteryLineHTML(){ return `❓ Mystery Boosters: <b>${mysteryPacksLeft()} of ${MYSTERY_PER_VISIT}</b> left this visit`; }
@@ -15379,34 +15376,12 @@ function wireWanderingMerchantShop(root){
 }
 function visitSmallCave(el){
   if(!mapTapGate(el, 2600)) return;
-  const flags = loadDialogueFlags(), n = Number(flags['cave_m2_talks']||0);
-  try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-  fadeNewBang(el);
-  if(n >= CAVE_M2_LINES.length){ showSpeechBubble(el, '🐚 The cave dweller waves its little shell at you.'); return; }
-  showSpeechBubble(el, CAVE_M2_LINES[n]);
-  setDialogueFlag('cave_m2_talks', n + 1);
-  if(n + 1 === CAVE_M2_LINES.length){
-    setTimeout(()=>{ unlockCardForPlayer('tiny-cave-dweller', 'secret'); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-      showToast(TX('toast.tiny-cave-dweller-joined-your-nest'), 'ok'); if(el){ el.classList.remove('is-new'); el.classList.add('is-done'); } }, 1600);
-  }
+  pzCall('waySmallCave', el);
 }
 function visitOldWell(el){
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet('m1')){ fix3QuietTip(el, '🪣', TX('ui.fix3-old-well'), 'seen:well_m1'); return; }
-  if(loadDialogueFlags()['seen:well_m1']){
-    try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-    if(el){ el.classList.remove('is-rippling'); void el.offsetWidth; el.classList.add('is-rippling'); }
-    showToast(TX('toast.the-water-is-still-something-down'));
-    return;
-  }
-  fadeNewBang(el);
-  playDialogue('well_m1', {once:true, expand:true, onDone: replies=>{
-    if(replies.includes('Toss in a leaf.')){
-      grantCurrency('gold', 25); saveCurrencies();
-      setTimeout(()=> showToast(TX('toast.a-leaf-floats-back-up-with'), 'ok'), 400);
-    }
-    if(el){ el.classList.add('is-rippling'); }
-  }});
+  pzCall('wayWell', el);
 }
 function leavesRevealToMap(){
   playSubTab = 'conquest'; conquestSelectedMap = 'm1'; conquestSelectedNodeKey = null;
@@ -16272,7 +16247,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.3e573cec1b.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js", "vfxreel": "assets/js/grp-vfxreel.05beb9ee23.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.3e573cec1b.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.0dab089c45.js", "vfxreel": "assets/js/grp-vfxreel.05beb9ee23.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -17299,19 +17274,18 @@ function claimErrand(id){
   return {dust: rw.dust, gold: rw.gold};
 }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
-function maybeOfferErrand(force){
-  if(!errandsOpen()) return null;
-  const e = loadErrands(); if(!force && (e.active.length >= ERRANDS_MAX || e.offers.length >= 2 || Math.random() >= ERRAND_OFFER_CHANCE)) return null;
-  const t = pickErrandTemplate(e); if(!t) return null;
-  e.offers.push({tid:t.id, at:Date.now()}); saveErrands(e);
+function errandScript(t){
   DIALOGUES['errand:' + t.id] = {lines:[
     {who:t.who, text:t.ask, options:[{label:'I’ll do it.', goto:'yes'}, {label:'Not now.', goto:'no'}], silent:'no'},
     {label:'yes', who:t.who, text:'Thank you! I’ll pin it on the Notices so you don’t forget.', goto:'__end'},
     {label:'no', who:t.who, text:'I’ll leave a note on the Quest Board, in case you change your mind.'},
   ]};
-  const p = playDialogue('errand:' + t.id);
-  try{ fxHook('errandOffer', t.id); }catch(e){}
-  p.then(r=>{ try{ if(r && r.replies && r.replies[0] === 'I’ll do it.'){ if(acceptErrand(t.id)) showToast(TX('toast.errand-taken', {label: t.label}), 'ok'); } }catch(_){} });
+}
+function maybeOfferErrand(force){
+  if(!errandsOpen()) return null;
+  const e = loadErrands(); if(!force && (e.active.length >= ERRANDS_MAX || e.offers.length >= 2 || Math.random() >= ERRAND_OFFER_CHANCE)) return null;
+  const t = pickErrandTemplate(e); if(!t) return null;
+  e.offers.push({tid:t.id, at:Date.now()}); saveErrands(e);
   return t.id;
 }
 const QUEST_SEEN_KEY = 'bramblewood_quest_seen_v1';
@@ -19144,7 +19118,7 @@ function ambushShouldTrigger(map, node){
 function ambushTheftCap(){ let n = 0; try{ n = Math.max(0, furthestMapReached()); }catch(e){} return Math.min(100, 15 + 5*n); }
 function ambushTheftRoll(){ const cap = ambushTheftCap(), lo = Math.min(10, cap); return lo + Math.floor(Math.random() * (cap - lo + 1)); }
 function ambushPopHTML(hb){ return `<div class="ambush-pop-card"><div class="ambush-pop-ico" aria-hidden="true">${hb ? '🐦' : '🦦'}⚔️</div><h3>Ambush!</h3><p>${hb ? 'A Sunfeather war-band drops out of the canopy.' : 'A Rivergate shield-line rises out of the shallows.'}</p><small>Lose, and they run off with some of your Maple Leaves.</small></div>`; }
-function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); return el; }
+function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); pzCall('wayAmbush', el, hb, conquestSelectedMap);   return el; }
 function runAmbush(map, nodeKey){
   const foe = ambushFoe(), hb = foe === 'hummingbirds', positions = mapNodePositions(map), i = map.nodes.findIndex(n=> n.key === nodeKey), at = positions[i] || {x:50, y:50};
   const pos = {x: Math.max(6, Math.min(94, at.x + 7)), y: Math.max(8, Math.min(92, at.y + 15))};
@@ -22466,10 +22440,10 @@ ${fogHTML}
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){}
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body);
-  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
+  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); let gifts = null; if(first && sp.gift) try{ gifts = sp.gift(); }catch(e){} activateSpot(sp, gifts); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
-  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
-    showSpeechBubble(b, `🐭 Delivery! One ${pack.name || 'pack'}, with the compliments of the road.`); setTimeout(()=>{ if(openFreePack(b.dataset.courier)) b.remove(); }, 900); }));
+  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return;
+pzCall('wayCourier', b.dataset.courier, map.id, b); }));
   mainEl.querySelectorAll('[data-curio]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; visitCuriosity(b.dataset.curio, b); }));
   { const fit = ()=>{ const cv = mainEl.querySelector('#conquestCanvas'); if(!cv || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), k = r.width / cv.offsetWidth || 1, lo = (4 - r.left) / k, hi = (innerWidth - 4 - r.left) / k;
       const L = [...cv.querySelectorAll('.map-spot, .map-subcave')].map(b=>({n: b.querySelector('.map-spot-name, .msc-name'), c: b.offsetLeft, y: b.offsetTop})).filter(o=> o.n); L.forEach(o=>{ o.n.style.translate = ''; o.n.classList.remove('map-spot-name-wrap'); });
@@ -46467,7 +46441,7 @@ function deckLeaveGuard(then){
 try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefault(); e.returnValue = ''; } }); }catch(e){}
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen'  )].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; }
     const ov = ui51Back.topPanel(), ae = document.activeElement;
@@ -51562,7 +51536,7 @@ function bubbleFollowRead(f){
 }
 function bubbleFollowWrite(f){
   const r = f.r; if(!r) return;
-  const l = Math.round(r.left + r.width/2 - f.bw/2), t = Math.round(Math.max(4, r.top - f.bh - 6));
+  const l = Math.round(Math.max(4, Math.min(innerWidth - f.bw - 4, r.left + r.width/2 - f.bw/2)))  , t = Math.round(Math.max(4, r.top - f.bh - 6));
   if(l !== f.l){ f.l = l; f.b.style.left = l + 'px'; }
   if(t !== f.t){ f.t = t; f.b.style.top = t + 'px'; }
 }

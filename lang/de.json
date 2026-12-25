@@ -7230,12 +7230,8 @@
  "Something glints here": "Hier glitzert etwas",
  "{name}: not that one.": "{name}: das nicht.",
  "Close-up": "Nahaufnahme",
- "Its words": "Seine Worte",
- "Its skills": "Seine Fähigkeiten",
  "No skills.": "Keine Fähigkeiten.",
- "Answer now:": "Jetzt antworten:",
  "Next clue": "Nächster Hinweis",
- "Name it right": "Nenne es richtig",
  "Not {name}.": "Nicht {name}.",
  "Solved!": "Gelöst!",
  "A {rarity} card": "Eine Karte ({rarity})",
@@ -7302,5 +7298,11 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Endlose Aufstiege. Eine Etage kostet einen Schlüssel, den sich alle Dailies teilen. Niederlage: zurück zu Etage 1.",
  "Refill in {h}h · +1 on Mondays": "Auffüllung in {h} Std. · +1 montags",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} Teile und ein Boss · je ⚡{energy}",
- "Training yard": "Übungsplatz"
+ "Training yard": "Übungsplatz",
+ "Back to the road": "Zurück auf den Weg",
+ "Lean closer": "Näher heran",
+ "Open it": "Auspacken",
+ "Let’s go": "Gehen wir",
+ "Take it": "Nehmen",
+ "Delivery! With the compliments of the road.": "Lieferung! Mit besten Grüßen von der Straße."
 }

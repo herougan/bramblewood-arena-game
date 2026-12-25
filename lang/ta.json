@@ -7232,12 +7232,8 @@
  "Something glints here": "இங்கே ஏதோ மின்னுகிறது",
  "{name}: not that one.": "{name}: அது இல்லை.",
  "Close-up": "நெருக்கப் பார்வை",
- "Its words": "அதன் சொற்கள்",
- "Its skills": "அதன் திறன்கள்",
  "No skills.": "திறன்கள் இல்லை.",
- "Answer now:": "இப்போதே பதில்:",
  "Next clue": "அடுத்த குறிப்பு",
- "Name it right": "பெயரைச் சரியாகச் சொல்",
  "Not {name}.": "{name} இல்லை.",
  "Solved!": "தீர்ந்தது!",
  "A {rarity} card": "ஒரு {rarity} அட்டை",
@@ -7304,5 +7300,11 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "முடிவில்லா ஏற்றங்கள். ஒரு தளத்திற்கு ஒரு சாவி; எல்லா தினசரிகளும் அதைப் பகிர்கின்றன. தோற்றால் தளம் 1க்குத் திரும்பும்.",
  "Refill in {h}h · +1 on Mondays": "{h} மணியில் நிரம்பும் · திங்களில் +1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} பகுதிகள், ஒரு பாஸ் · ஒவ்வொன்றும் ⚡{energy}",
- "Training yard": "பயிற்சிக் களம்"
+ "Training yard": "பயிற்சிக் களம்",
+ "Back to the road": "பாதைக்குத் திரும்பு",
+ "Lean closer": "அருகில் சாய்",
+ "Open it": "திற",
+ "Let’s go": "போகலாம்",
+ "Take it": "எடுத்துக்கொள்",
+ "Delivery! With the compliments of the road.": "பொதி வந்துவிட்டது! பாதையின் அன்பளிப்பு."
 }

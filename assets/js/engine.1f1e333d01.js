@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0a4de15a11", "es": "assets/lang/es.js?v=b74c77717e", "fr": "assets/lang/fr.js?v=5dd3880a2a", "id": "assets/lang/id.js?v=90094e24c8", "it": "assets/lang/it.js?v=fb6342a65e", "ja": "assets/lang/ja.js?v=17bfb0cf1c", "ko": "assets/lang/ko.js?v=7f73b86bb9", "pt": "assets/lang/pt.js?v=86499a3285", "ta": "assets/lang/ta.js?v=382700858b", "tl": "assets/lang/tl.js?v=3069b8be4f", "zh-Hans": "assets/lang/zh-Hans.js?v=3018a86efc", "zh-Hant": "assets/lang/zh-Hant.js?v=9add7eb70a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=483a59df18", "es": "assets/lang/es.js?v=d34c8ecaaa", "fr": "assets/lang/fr.js?v=ffc2bbbed3", "id": "assets/lang/id.js?v=23b2476981", "it": "assets/lang/it.js?v=469d6196c6", "ja": "assets/lang/ja.js?v=e09a61d7bd", "ko": "assets/lang/ko.js?v=f745ffbf37", "pt": "assets/lang/pt.js?v=3c83395566", "ta": "assets/lang/ta.js?v=1c3119303a", "tl": "assets/lang/tl.js?v=a5fb53d7ac", "zh-Hans": "assets/lang/zh-Hans.js?v=2bfa70b920", "zh-Hant": "assets/lang/zh-Hant.js?v=a597b4ac63"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26402,10 +26402,8 @@ const TEXT =  {
   "toast.your-main-deck-has-cards-it-2": "Your main deck has {v1} cards. It needs exactly {DECK_SIZE} before queueing. Open Deck from Home to adjust it.",
   "dialog.your-opponent-left-the-match": "Your opponent left the match.",
   "toast.this-browser": "(this browser)",
-  "toast.in-the-pack-3-kibble-and": "🎒 In the pack: 🦴 3 Kibble and ✨ 40 Dust.",
   "toast.tiny-cave-dweller-joined-your-nest": "🐚 Tiny Cave Dweller joined your Nest, gold shell and all.",
   "toast.the-water-is-still-something-down": "💧 The water is still. Something down there remembers you.",
-  "toast.a-leaf-floats-back-up-with": "🍁 A leaf floats back up… with friends. +25 Maple Leaves.",
   "toast.level": "⭐ Level {after}!{v2}",
   "toast.xp": "✨ +{total} XP — {v2}",
   "toast.field-kit": "🎒 Field kit: {v1}",
@@ -26478,7 +26476,6 @@ const TEXT =  {
   "results.tower-refunded": "⚡ {n} Energy refunded: a lost Spire floor costs nothing.",
   "results.tower-replay": "A cleared Spire floor: free to fight again, no reward.",
   "toast.dust-maple-leaves": "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}",
-  "toast.errand-taken": "📌 Quest taken: {label}",
   "dialog.abandon-this-run-you-keep-the": "Abandon this run? You keep the rewards for the wins so far.",
   "results.vs": "VS",
   "results.rounds": "{rounds} rounds{v2}{v3}",
@@ -31484,12 +31481,8 @@ const TEXT =  {
   "ui.pz-glint": "Something glints here",
   "ui.pz-decoy": "{name}: not that one.",
   "ui.pz-clue-closeup": "Close-up",
-  "ui.pz-clue-words": "Its words",
-  "ui.pz-clue-skills": "Its skills",
   "ui.pz-no-skills": "No skills.",
-  "ui.pz-answer-now": "Answer now:",
   "ui.pz-next-clue": "Next clue",
-  "ui.pz-name-it": "Name it right",
   "ui.pz-wrong": "Not {name}.",
   "ui.pz-solved": "Solved!",
   "ui.pz-got": "{name} joins your collection.",
@@ -31571,6 +31564,12 @@ const TEXT =  {
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.way-back": "Back to the road",
+  "ui.way-closer": "Lean closer",
+  "ui.way-open": "Open it",
+  "ui.way-in": "Let’s go",
+  "ui.way-take": "Take it",
+  "ui.way-delivery": "Delivery! With the compliments of the road.",
   "ui.exs-hp": "Not enough Health",
   "ui.exs-sold": "Sold",
   "ui.exs-dear": "Not enough Shells",

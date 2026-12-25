@@ -7231,12 +7231,8 @@
  "Something glints here": "Ada yang berkilau di sini",
  "{name}: not that one.": "{name}: bukan itu.",
  "Close-up": "Dari dekat",
- "Its words": "Kata-katanya",
- "Its skills": "Kemampuannya",
  "No skills.": "Tanpa kemampuan.",
- "Answer now:": "Jawab sekarang:",
  "Next clue": "Petunjuk berikutnya",
- "Name it right": "Tebak namanya",
  "Not {name}.": "Bukan {name}.",
  "Solved!": "Terpecahkan!",
  "A {rarity} card": "Kartu {rarity}",
@@ -7303,5 +7299,11 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Pendakian tanpa akhir. Satu lantai memakai satu kunci, dipakai bersama semua Harian. Kalah: kembali ke lantai 1.",
  "Refill in {h}h · +1 on Mondays": "Terisi lagi dalam {h} jam · +1 tiap Senin",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} bagian dan satu bos · ⚡{energy} per bagian",
- "Training yard": "Halaman latihan"
+ "Training yard": "Halaman latihan",
+ "Back to the road": "Kembali ke jalan",
+ "Lean closer": "Mendekat",
+ "Open it": "Buka",
+ "Let’s go": "Ayo",
+ "Take it": "Ambil",
+ "Delivery! With the compliments of the road.": "Kiriman! Salam dari jalan."
 }

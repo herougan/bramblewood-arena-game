@@ -7231,12 +7231,8 @@
  "Something glints here": "這裡有東西在閃",
  "{name}: not that one.": "{name}：不是這個。",
  "Close-up": "特寫",
- "Its words": "牠的話",
- "Its skills": "牠的技能",
  "No skills.": "沒有技能。",
- "Answer now:": "現在回答：",
  "Next clue": "下一條線索",
- "Name it right": "說對名字",
  "Not {name}.": "不是{name}。",
  "Solved!": "解開了！",
  "A {rarity} card": "一張{rarity}卡牌",
@@ -7303,5 +7299,11 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "無盡攀登。每層消耗一把鑰匙，所有每日副本共用。落敗則回到第1層。",
  "Refill in {h}h · +1 on Mondays": "{h}小時後補滿 · 週一+1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}個部分和一個首領 · 每個⚡{energy}",
- "Training yard": "練習場"
+ "Training yard": "練習場",
+ "Back to the road": "回到路上",
+ "Lean closer": "再靠近些",
+ "Open it": "打開",
+ "Let’s go": "走吧",
+ "Take it": "收下",
+ "Delivery! With the compliments of the road.": "送貨啦！大路送你的禮物。"
 }

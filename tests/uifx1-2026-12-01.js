@@ -81,10 +81,10 @@ async function browser(){
       // the map: Map 11's Arena and Forge, Map 5's Nest as painted sprites
       const map = await pg.evaluate(`(async()=>{ const wait = ms=> new Promise(r=> setTimeout(r, ms)); const pr = loadConquestProgress(); mainConquestMaps().slice(0, 14).forEach(m=> m.nodes.forEach(n=> pr.completed.push(conquestNodeId(m.id, n.key)))); saveConquestProgress(pr);
         const out = {}; for(const [n, keys] of [[11, ['arena', 'forge']], [5, ['nest']]]){ conquestSelectedMap = mapIdAt(n); switchTab('play'); await wait(1500);
-          for(const k of keys){ const im = document.querySelector('.map-spot[data-spot="' + k + '"] img.area-sprite'); if(im && !im.complete) await new Promise(r=> im.addEventListener('load', r, {once: true})); out[k] = !!im && im.naturalWidth > 0 && /art\\/areas\\//.test(im.src); } }
-        out.codexEmoji = !document.querySelector('.map-spot[data-spot="codex"] img'); return out; })()`);
+          for(const k of keys){ const im = document.querySelector('.map-spot[data-spot="' + k + '"] img'); if(im && !im.complete) await new Promise(r=> im.addEventListener('load', r, {once: true})); out[k] = !!im && im.naturalWidth > 0 && /art\\/(areas|wayside)\\//.test(im.src); } }
+        out.codexArt = /art\\/wayside\\/codex/.test((document.querySelector('.map-spot[data-spot="codex"] img') || {}).src || (conquestSelectedMap = mapIdAt(7), switchTab('play'), await wait(1500), (document.querySelector('.map-spot[data-spot="codex"] img') || {}).src || '')); return out; })()`);
       ['arena', 'forge', 'nest'].forEach(k=> ok(map[k], `${t} the ${k} spot shows its painted sprite (${map[k]})`));
-      ok(map.codexEmoji, `${t} the Codex spot keeps its emoji`);
+      ok(map.codexArt, `${t} the Codex spot has its own picture`); // 2026-12-25 (MAPACT1): was the emoji until it had art
       // fights: Map 0 (floor; its wood frame went off 2026-12-06, UIFIX5), Sunken Hollow m2 (floor, no frame)
       for(const [mapId, frame] of [['m1', null], ['m2', null]]){
         const r = await pg.evaluate(`(async()=>{ if(matchState){ try{ quitMatch && quitMatch(); }catch(e){} matchState = null; } switchTab('play'); const m = CONQUEST_MAPS.find(x=> x.id === '${mapId}'); startConquestMatch('${mapId}', m.nodes.find(n=> n.kind !== 'tutorial').key, {skipEnergyCost: true});

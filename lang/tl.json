@@ -7230,12 +7230,8 @@
  "Something glints here": "May kumikinang dito",
  "{name}: not that one.": "{name}: hindi iyan.",
  "Close-up": "Malapitan",
- "Its words": "Mga salita nito",
- "Its skills": "Mga kakayahan nito",
  "No skills.": "Walang kakayahan.",
- "Answer now:": "Sumagot na:",
  "Next clue": "Susunod na pahiwatig",
- "Name it right": "Pangalanan nang tama",
  "Not {name}.": "Hindi {name}.",
  "Solved!": "Nalutas!",
  "A {rarity} card": "Isang {rarity} na baraha",
@@ -7302,5 +7298,11 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Walang katapusang pag-akyat. Isang susi bawat palapag, hati ng lahat ng Daily. Talo: balik sa palapag 1.",
  "Refill in {h}h · +1 on Mondays": "Mapupuno sa {h}h · +1 tuwing Lunes",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} bahagi at isang boss · ⚡{energy} bawat isa",
- "Training yard": "Sanayan"
+ "Training yard": "Sanayan",
+ "Back to the road": "Balik sa daan",
+ "Lean closer": "Lumapit pa",
+ "Open it": "Buksan",
+ "Let’s go": "Tara na",
+ "Take it": "Kunin",
+ "Delivery! With the compliments of the road.": "Delivery! Handog ng daan."
 }
