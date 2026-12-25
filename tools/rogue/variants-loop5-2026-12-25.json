@@ -1,4 +1,5 @@
 [
- {"id": "fit", "mode": "fit", "off": true},
- {"id": "skill", "mode": "league", "off": true, "runs": 6, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}, {"n": "random", "skill": 0}]}
+ {"id": "fit", "mode": "fit"},
+ {"id": "skill", "mode": "league", "runs": 6, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}, {"n": "random", "skill": 0}]},
+ {"id": "tune1", "mode": "league", "runs": 4, "who": [{"n": "base", "skill": 3}, {"n": "good", "skill": 2}, {"n": "sh03", "skill": 3, "bot": {"SH": 0.03, "SH2": 0.015}}, {"n": "sh10", "skill": 3, "bot": {"SH": 0.10, "SH2": 0.05}}, {"n": "noroll", "skill": 3, "bot": {"ROLL": 0}}, {"n": "roll4", "skill": 3, "bot": {"ROLL": 4, "KEEP": 0}}, {"n": "nohold", "skill": 3, "bot": {"HOLD": 99}}, {"n": "merge0", "skill": 3, "bot": {"MERGE": 0.0001}}]}
 ]

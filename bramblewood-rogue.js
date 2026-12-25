@@ -267,12 +267,12 @@ function applyOnce(ctx, run, f, r){
 }
 // A card's run add-ons beyond its boons (which stay in patches.atk / hp / add): army-wide fx, the Forge's enhancements (enh), its Tech, gained triggers.
 function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
-function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
-  return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
-function cardMods(defs, run, id){
+function fits(defs, run, id, f){ const d = defs[id] || {}, cost = Number(d.cost) || 0; if(f === 'all') return true; if(f === 'cheap') return cost <= 0; if(f === 'big') return cost >= 2; const e = effOf(defs, run, id); // EXLOOP1: the skills are read only when asked
+  return (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
+function cardMods(defs, run, id, L){ // L: the run's fxList, when the caller has it
   const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
   const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
-  fxList(run).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
+  (L || fxList(run)).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
   out.atk += p.drill | 0; out.hp += p.drill | 0; // EXRULES1 (2026-12-25): a Campfire's Drill, for the next match only (roundDone clears it)
   put(isObj(p.enh) ? p.enh : null); if(own(TECH, p.tech)) put(TECH[p.tech]);
   if(Array.isArray(p.trig)) out.trig = p.trig.filter(isObj);
@@ -578,7 +578,7 @@ function pathFor(run){ const b = run.fights + 1, n = EX.L5.WAYS + (fxSum(run, 's
   return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> x !== run.sys && !pair.includes(x))).slice(0, n); }
 // A card taken or bought may take another's place (out: one copy leaves), so an army can grow better without growing (EXLOOP1-2: 40,000 bot fights, a new card
 // added to 12 is worth 0.00 log odds on average, in the worst one's place 0.13-0.5; adding alone made passing right 97% of the time).
-function swapTargets(ctx, run, id){ return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
+function swapTargets(ctx, run, id){ if(canAdd(ctx, run, id)) return cardsOf(run).filter(out=> out !== id); /* one leaving never closes a cap */ return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
 function takeCard(ctx, run, id, out){ if(out == null){ if(!canAdd(ctx, run, id)) return false; } else if(!swapTargets(ctx, run, id).includes(out)) return false; else dropOne(run, out); addCard(run, id); return true; }
 const canTake = (ctx, run, id)=> canAdd(ctx, run, id) || swapTargets(ctx, run, id).length > 0;
 const artTier = id=> own(ARTS, id) ? ARTS[id].t : 1;
@@ -768,11 +768,12 @@ function form10(ctx, id){ // a card's Level 10 stats and skills, once per ctx
   Object.keys(ls).map(Number).sort((a, b)=> a - b).forEach(k=> Object.assign(e, ls[k])); if(lb) Object.assign(e, lb.skills);
   const f = {unit: d.attack != null || d.health != null, atk: Number(L.attack) || 0, hp: Number(L.health) || 0, cost: Number(d.cost) || 0, wait: Number(d.wait) || 0, e};
   memo.set(id, f); return f; }
+const clone = o=> JSON.parse(JSON.stringify(o));
 const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : isObj(v) && typeof v.v === 'number' ? v.v : Array.isArray(v) ? v.length : 1;
 // The run as numbers: the army's mean card with every add-on, then what the bramble, the field and the artefacts bring to each fight.
 function feats(ctx, run){
-  const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run); let n = 0;
-  Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id); n += c;
+  const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run), LA = L.filter(f=> f.army); let n = 0;
+  Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id, LA); n += c;
     const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp) : 0;
     put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
     Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
@@ -794,7 +795,10 @@ function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0;
   Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
   if(run.rest) v -= 0.75 * (BOT.W.bHp || 0) * run.rest / 10; // a Rest is for one fight
   return v + BOT.SH * Math.min(run.shells, BOT.SAVE) + BOT.SH2 * Math.max(0, run.shells - BOT.SAVE); }
-const lite = run=> JSON.parse(JSON.stringify(Object.assign({}, run, {log: [], opps: []})));
+// A copy an answer may be tried on: what choose() writes is copied, the rest (rolled options, the goods, a kept Shop) shared.
+function lite(run){ const p = run.pending, P = {}; Object.keys(run.patches).forEach(id=> P[id] = clone(run.patches[id]));
+  return Object.assign({}, run, {log: [], opps: [], army: Object.assign({}, run.army), levels: Object.assign({}, run.levels), patches: P, relics: run.relics.slice(), boons: run.boons.slice(), field: run.field.slice(), fx: run.fx.slice(), missions: run.missions.map(m=> Object.assign({}, m)),
+    pending: p && Object.assign({}, p, p.steps ? {steps: p.steps.slice()} : p.stock ? {stock: p.stock.slice(), sold: p.sold.slice()} : {})}); }
 // Every answer the run may give now, Merges apart (the start apart too: 3 of 6 picked one at a time).
 function answersOf(ctx, run){
   const p = run.pending, out = [];

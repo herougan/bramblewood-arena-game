@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js')), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
+globalThis.BramblewoodBudget = globalThis.BramblewoodBudget || require(path.join(ROOT, 'bramblewood-budget.js')); // 2026-12-25 (EXLOOP1): the page's global too: ghosts' require on every rank check was a fifth of a bot's walk
 globalThis.BramblewoodRogue = R; globalThis.BramblewoodGhosts = Gh; // the page's globals, read by expeditionFightSetup inside lib_bramble
 if(typeof globalThis.TX !== 'function') globalThis.TX = require(path.join(ROOT, 'bramblewood-texts.js')).TX; // 2026-12-23 (OWNER1223-ROGUE2): a rival's node names itself with TX (expeditionFoeNode); lib_bramble has none
 const B = require(path.join(ROOT, 'tools/lib_bramble.js')), G = B.G, E = B.E;
