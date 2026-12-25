@@ -5,6 +5,12 @@
 - **Fixed:** with `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r, so a ranked pool came up empty; `botSnap` now plans the boss first.
 - **Code:** `ctx.lv10` (the page's `expeditionCtx`, `tools/rogue/sim.js` through `lib_bramble`'s `statsBeyondLevel`); `R.shown`; Drill lasts one match (`patches[id].drill`, cleared at the fight's end); the model's bot answers camp options with cards; the policy values Drill as one match. Snapshot rules RV 4. Engine and road CPU untouched; the Expedition bots' picks change (EXBAL2 measures on these rules).
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
+## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
+- **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).
+- **Checked, unchanged:** the Profile collection (`collectionStats`) and the Codex counts already skip the copies; no quest counts cards.
+- **Code:** `ownedCardIds()` (unlocked ids + held copies; no `~` id, `derivedFrom`, Materia, token, test or hero card) in `achievementContext` and `cos2ProfileTabHTML`; a guard at the top of `switchTab`.
+- **Test:** new `tests/exleak2-2026-12-25.js` (E4 "0 leaks").
+
 ## 2026-12-25 Tools: tools/shot.py serves the page from a threaded server
 - **Tools:** the screenshot tool's local server answers requests in parallel; the single-threaded one left 2 of 5 fresh-guest loads stuck on "Waking the woods…" (critic 2, 12-25).
 
