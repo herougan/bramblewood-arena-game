@@ -23,11 +23,11 @@ async function browser(){
     await c.route(/supabase|googleapis|accounts\.google/, r=> r.abort());
     const pg = await c.newPage(); pg.on('pageerror', e=> errs.push(String(e))); pg.setDefaultTimeout(120000);
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 180000}); await pg.waitForTimeout(2500);
-    await pg.evaluate("(()=>{ getDraftableIds().slice(0, 30).forEach(id=>{ try{ grantCardCopy(id); }catch(e){} }); switchTab('deck'); deckShowList = false; deckEditingId = activeDeckId; renderDeckSection(); })()"); await pg.waitForTimeout(1500);
+    await pg.evaluate("(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} getDraftableIds().slice(0, 30).forEach(id=>{ try{ grantCardCopy(id); }catch(e){} }); switchTab('deck'); deckShowList = false; deckEditingId = activeDeckId; renderDeckSection(); })()"); await pg.waitForTimeout(1500);
     const at = await pg.evaluate("(()=>{ scrollTo(0, 0); const r = document.querySelector('#myDeckPool .card-tile').getBoundingClientRect(), l = document.getElementById('myDeckList'); return {top: Math.round(r.top), vh: innerHeight, row: l.scrollWidth > l.clientWidth, h: Math.round(l.getBoundingClientRect().height), shown: ['deckSearch','dkFiltersBtn','dkSort','deckKindFilter','neShiftHint'].filter(i=> document.getElementById(i).getClientRects().length)}; })()");
     ok(at.top < at.vh - 100, `the first pool card starts on the first screen ${JSON.stringify(at)}`);
     ok(at.row && at.h < 180 && at.shown.join() === 'deckSearch,dkFiltersBtn', `one deck row; search and Filters only ${JSON.stringify(at)}`);
-    await pg.click('#deckAllBtn'); ok(await pg.evaluate("document.getElementById('myDeckList').getBoundingClientRect().height") > 250, 'the whole deck unfolds');
+    await pg.click('#deckAllBtn'); ok(await pg.evaluate("(()=>{ const l = document.getElementById('myDeckList'); return l.getBoundingClientRect().height; })()") > at.h * 1.5 && await pg.evaluate("document.getElementById('myDeckList').scrollWidth <= document.getElementById('myDeckList').clientWidth + 8"), 'the whole deck unfolds');
     await pg.click('#dkFiltersBtn');
     ok(await pg.evaluate("['dkSort','deckKindFilter','deckLevelFilter','neShiftHint'].every(i=> document.getElementById(i).getClientRects().length) && !/Shift/.test(document.getElementById('neShiftHint').textContent)"), 'Filters holds sort, kind, level and copy limits, with no Shift on touch');
     await pg.fill('#deckSearch', 'zzzz'); await pg.click('#deckClearBtn'); await pg.waitForTimeout(300);
