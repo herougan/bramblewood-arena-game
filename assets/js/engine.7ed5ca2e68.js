@@ -10906,7 +10906,7 @@ if(root) root.BramblewoodCoop = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 (function(root){
 'use strict';
-const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks']);
+const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks', 'creatorNote']);
 function stableStringify(v){
   if(v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
   if(Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9280554c21", "es": "assets/lang/es.js?v=34e6e25c04", "fr": "assets/lang/fr.js?v=111b5a06c0", "id": "assets/lang/id.js?v=75744f483e", "it": "assets/lang/it.js?v=9d4bf6b84d", "ja": "assets/lang/ja.js?v=c85f9b7655", "ko": "assets/lang/ko.js?v=416e977a7b", "pt": "assets/lang/pt.js?v=2ed5ebba36", "ta": "assets/lang/ta.js?v=3ab48d95d6", "tl": "assets/lang/tl.js?v=fe47399335", "zh-Hans": "assets/lang/zh-Hans.js?v=cd98215dbb", "zh-Hant": "assets/lang/zh-Hant.js?v=c715a14d0d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=86d2d1b3e7", "es": "assets/lang/es.js?v=39dd3b5e8a", "fr": "assets/lang/fr.js?v=446a6ac556", "id": "assets/lang/id.js?v=3540bd0d84", "it": "assets/lang/it.js?v=4bdfdb2ded", "ja": "assets/lang/ja.js?v=a976df4fa3", "ko": "assets/lang/ko.js?v=4867ce0eba", "pt": "assets/lang/pt.js?v=c8c3d4917b", "ta": "assets/lang/ta.js?v=f5a3567e7f", "tl": "assets/lang/tl.js?v=97e70c3f13", "zh-Hans": "assets/lang/zh-Hans.js?v=0d00c82b1a", "zh-Hant": "assets/lang/zh-Hant.js?v=90d562610a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26438,7 +26438,6 @@ const TEXT =  {
   "ui.nest-upg-btn": "🔨 Build the next nest",
   "ui.nest-upg-all": "All nests are built.",
   "ui.upg-sum-title": "⬆️ Upgrades",
-  "ui.upg-sum-sub": "Each place keeps its upgrades in its own Upgrades tab.",
   "ui.upg-sum-steps": "{n}/{of} upgrades",
   "ui.upg-sum-ready": "one is ready",
   "ui.upg-sum-open": "Open its Upgrades tab",
@@ -31480,6 +31479,30 @@ const TEXT =  {
   "ui.cos2-cat-ex-tally": "Win tallies",
   "ui.cos2-cat-ex-stamp": "Run stamps",
   "ui.cos2-cat-ex-badge-frame": "Level frames",
+  "ui.pz-codex-tab": "Puzzles",
+  "ui.pz-home": "A new puzzle on {map}.",
+  "ui.pz-found": "{what}! {n} of {m}.",
+  "ui.pz-chip-aria": "{n} of {m} found",
+  "ui.pz-glint": "Something glints here",
+  "ui.pz-decoy": "{name}: not that one.",
+  "ui.pz-clue-closeup": "Close-up",
+  "ui.pz-clue-words": "Its words",
+  "ui.pz-clue-skills": "Its skills",
+  "ui.pz-no-skills": "No skills.",
+  "ui.pz-answer-now": "Answer now:",
+  "ui.pz-next-clue": "Next clue",
+  "ui.pz-name-it": "Name it right",
+  "ui.pz-wrong": "Not {name}.",
+  "ui.pz-solved": "Solved!",
+  "ui.pz-got": "{name} joins your collection.",
+  "ui.pz-reward": "{rarity} card",
+  "ui.pz-from": "A puzzle reward",
+  "ui.pz-stars": "{n} of 3 stars",
+  "ui.pz-count": "Solved {n} of {m}",
+  "ui.pz-map-head": "Map {n} · {name}",
+  "ui.pz-locked": "Not found yet",
+  "ui.pz-go": "Go",
+  "ui.pz-close": "Close",
   "ui.ex-op-drill": "Drill",
   "ui.ex-op-drill-d": "A card gets +{n}/+{n} next match.",
   "ui.ex-op-tales": "Tales",
@@ -31491,7 +31514,12 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
-  "ui.uiswarm1-raid-later": "In a later update"
+  "ui.uiswarm1-raid-later": "In a later update",
+  "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
+  "ui.pf-others": "How others see you",
+  "ui.pf-signin": "Sign in to save your progress",
+  "ui.pf-signout": "Sign out",
+  "ui.pf-logout": "Log out of this device"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
