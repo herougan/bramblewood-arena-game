@@ -30,7 +30,7 @@ ok(/sub_once\(app_src, "__CARD_POWER__"/.test(asm) && /const CARD_POWER = __CARD
 ok(/^## 2026-11-07[^\n]*UI24/m.test(read('docs/CHANGELOG.md')), 'CHANGELOG entry');
 ok(/tests\/ui24-2026-11-07\.js/.test(read('tests/run-all.sh')), 'in run-all.sh');
 ok(/^## 11-07: Package UI24 \(on its branch, not released\)/m.test(read('docs/action-items.md')), 'action-items section');
-{ const html = read('index.html'); ok(!html.includes('__CARD_POWER__') && /const CARD_POWER = \{"date": "\d{4}-\d\d-\d\d", "wr": \{/.test(html), '#7 index.html carries the card power table'); }
+{ const html = read('index.html'); ok(!html.includes('__CARD_POWER__') && /const CARD_POWER = \{"date": ?"\d{4}-\d\d-\d\d", ?"wr": ?\{/.test(html), '#7 index.html carries the card power table'); }
 
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }

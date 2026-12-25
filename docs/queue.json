@@ -2982,6 +2982,62 @@
    "updated": "2026-12-25T10:34:52",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PUZZLE2",
+   "kind": "package",
+   "branch": "puzzle2",
+   "worktree": "/home/claude/wt-puzzle2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T11:44:32",
+   "updated": "2026-12-25T13:01:32",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "CLEANUP1-P1",
+   "kind": "package",
+   "branch": "cleanup1p1",
+   "worktree": "/home/claude/wt-cleanup1p1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T11:56:49",
+   "updated": "2026-12-25T13:01:33",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "PROFILE2",
+   "kind": "package",
+   "branch": "profile2",
+   "worktree": "/home/claude/wt-profile2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T11:58:24",
+   "updated": "2026-12-25T13:01:33",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UI-INVENTORY",
+   "kind": "package",
+   "branch": "ui-inventory",
+   "worktree": "/home/claude/wt-ui-inventory",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T12:43:58",
+   "updated": "2026-12-25T13:01:32",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
