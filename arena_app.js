@@ -22771,7 +22771,7 @@ const MAP_CURIOSITIES = [
   {key:'electric-ray', map:'msr', icon:'⚡', name:'A ray on a purse', x:12, y:30, dialogue:'cur_msr_ray'},
   {key:'prospector-mole', map:'mcq', icon:'⛏️', name:'A loose seam', x:64, y:52, dialogue:'cur_mcq_seam'},
   {key:'courier-pigeon', map:'mbs', icon:'✉️', name:'A pigeon with a letter', x:44, y:52, dialogue:'cur_mbs_pigeon'},
-  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', tint:{red:'brightness(.62) sepia(1) saturate(7) hue-rotate(-52deg)', yellow:'brightness(.85) sepia(1) saturate(5) hue-rotate(4deg)', blue:'brightness(.62) sepia(1) saturate(6) hue-rotate(172deg)'}},
+  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', tint:{red:'brightness(.5) sepia(1) saturate(5) hue-rotate(-34deg) brightness(.85)', yellow:'brightness(.75) sepia(1) saturate(4) hue-rotate(6deg)', blue:'brightness(.6) sepia(1) saturate(3) hue-rotate(175deg)'}},
   {key:'pool', map:'mdv', icon:'💧', name:'Water, far off', x:62, y:52, dialogue:'cur_mdv_water', then:'pale-oryx', at:[{x:12, y:36}, {x:38, y:54}]},
   {key:'carrion-beetle', map:'mtr', icon:'🪲', name:'A beetle in the tar', x:12, y:32, dialogue:'cur_mtr_beetle'},
   {key:'ammonite-fossil', map:'mbc', icon:'🐚', name:'A curve in the rock', x:66, y:52, dialogue:'cur_mbc_shell'},
