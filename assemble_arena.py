@@ -72,6 +72,7 @@ app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, sepa
 app_src += "\nvar __PUZZLES__ = " + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ";\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
+app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8").read()  # 2026-12-25 (EXSHELL1): the Expedition's screens; split_groups cuts them into the 'expedition' group
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
@@ -397,6 +398,7 @@ for _sl in ("cave", "kelp", "reef", "swamp", "tundra", "desert", "volcano", "can
         if os.path.exists(_fp): _vars += "%s:url(%s);" % (_v, asset_url("scenes/%s-%s.webp" % (_sl, _k), _scene_webp(_fp), "image/webp"))
     if _vars: _map_css.append(".battlefield.scene-%s{%s}" % (_sl, _vars))
 out = out.replace("/*__MAP_ART_CSS__*/", "\n".join(_map_css), 1)
+out = sub_once(out, "/*__EXPEDITION_CSS__*/", open(SCRATCH + "bramblewood-expedition-ui.css", encoding="utf-8").read())  # 2026-12-25 (EXSHELL1)
 # Arrow projectiles (2026-10-04, Arrow / Fire Arrow skills): small pixel-art PNGs from art/fx/.
 for _ph, _fn in (("__ARROW_PNG__", "art/fx/arrow.png"), ("__FIRE_ARROW_PNG__", "art/fx/fire_arrow.png")):
     _fp = SCRATCH + _fn

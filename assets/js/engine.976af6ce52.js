@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=44de8d93eb", "es": "assets/lang/es.js?v=934e1619f4", "fr": "assets/lang/fr.js?v=f45aeef9d9", "id": "assets/lang/id.js?v=b4fac56224", "it": "assets/lang/it.js?v=496373c9c7", "ja": "assets/lang/ja.js?v=00952c6777", "ko": "assets/lang/ko.js?v=f2d9272624", "pt": "assets/lang/pt.js?v=b889f78d00", "ta": "assets/lang/ta.js?v=62ca5fd2f9", "tl": "assets/lang/tl.js?v=18cba70553", "zh-Hans": "assets/lang/zh-Hans.js?v=b1060ea00d", "zh-Hant": "assets/lang/zh-Hant.js?v=2123289780"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e208716db0", "es": "assets/lang/es.js?v=40274f29ab", "fr": "assets/lang/fr.js?v=c25caf03b9", "id": "assets/lang/id.js?v=4cf06b6c0e", "it": "assets/lang/it.js?v=04089ed147", "ja": "assets/lang/ja.js?v=f71e332eaa", "ko": "assets/lang/ko.js?v=10b58f5ee1", "pt": "assets/lang/pt.js?v=71dca333d9", "ta": "assets/lang/ta.js?v=18d4d5ed68", "tl": "assets/lang/tl.js?v=5086a51438", "zh-Hans": "assets/lang/zh-Hans.js?v=a3b1b46deb", "zh-Hant": "assets/lang/zh-Hant.js?v=475b8657c6"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31493,7 +31493,16 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.exs-profile": "Profile",
+  "ui.exs-edit": "Edit card",
+  "ui.exs-looks": "Looks",
+  "ui.exs-bramble": "Bramble Health next match: {n}",
+  "ui.exs-ten-d": "The clear is yours. Endless can’t lose it.",
+  "ui.exs-res-w": "+1 win · {n}/{max}",
+  "ui.exs-res-l": "−1 heart · {n}/{max} wins",
+  "ui.exs-res-d": "No heart lost · {n}/{max} wins",
+  "ui.exs-tip": "Merge twins in your army for +1/+1."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

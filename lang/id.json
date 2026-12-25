@@ -7242,5 +7242,12 @@
  "The Temple blesses the ground of every match to come.": "Kuil memberkati medan setiap laga berikutnya.",
  "Tap your Level to open the Trail Tree.": "Ketuk Level-mu untuk membuka Pohon Jalur.",
  "Meet {n} boss goals": "Capai {n} target bos",
- "Complete {n} missions": "Selesaikan {n} misi"
+ "Complete {n} missions": "Selesaikan {n} misi",
+ "Looks": "Tampilan",
+ "Bramble Health next match: {n}": "Health Bramble di pertandingan berikut: {n}",
+ "The clear is yours. Endless can’t lose it.": "Kemenangan sudah milikmu. Mode Tanpa Akhir tak bisa menghapusnya.",
+ "+1 win · {n}/{max}": "+1 kemenangan · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "−1 hati · {n}/{max} kemenangan",
+ "No heart lost · {n}/{max} wins": "Tak ada hati hilang · {n}/{max} kemenangan",
+ "Merge twins in your army for +1/+1.": "Gabungkan kartu kembar di pasukanmu untuk +1/+1."
 }

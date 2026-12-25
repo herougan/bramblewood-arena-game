@@ -7243,5 +7243,12 @@
  "The Temple blesses the ground of every match to come.": "கோயில் வரும் ஒவ்வொரு போட்டியின் நிலத்தையும் ஆசீர்வதிக்கும்.",
  "Tap your Level to open the Trail Tree.": "பாதை மரத்தைத் திறக்க உன் நிலையைத் தட்டு.",
  "Meet {n} boss goals": "{n} தலைவன் இலக்குகளை எட்டு",
- "Complete {n} missions": "{n} பணிகளை முடி"
+ "Complete {n} missions": "{n} பணிகளை முடி",
+ "Looks": "தோற்றங்கள்",
+ "Bramble Health next match: {n}": "அடுத்த போரில் முட்புதர் ஆரோக்கியம்: {n}",
+ "The clear is yours. Endless can’t lose it.": "வெற்றி உங்களுடையது. முடிவிலாப் பயணத்தில் அது இழக்கப்படாது.",
+ "+1 win · {n}/{max}": "+1 வெற்றி · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "−1 இதயம் · {n}/{max} வெற்றிகள்",
+ "No heart lost · {n}/{max} wins": "இதயம் இழக்கவில்லை · {n}/{max} வெற்றிகள்",
+ "Merge twins in your army for +1/+1.": "உங்கள் படையில் இரட்டையர்களை இணைத்தால் +1/+1."
 }

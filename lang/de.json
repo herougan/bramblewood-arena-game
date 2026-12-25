@@ -7241,5 +7241,12 @@
  "The Temple blesses the ground of every match to come.": "Der Tempel segnet den Boden jedes kommenden Matches.",
  "Tap your Level to open the Trail Tree.": "Tippe auf deine Stufe, um den Pfadbaum zu öffnen.",
  "Meet {n} boss goals": "Erfülle {n} Bossziele",
- "Complete {n} missions": "Schließe {n} Missionen ab"
+ "Complete {n} missions": "Schließe {n} Missionen ab",
+ "Looks": "Looks",
+ "Bramble Health next match: {n}": "Dornbusch-Leben im nächsten Kampf: {n}",
+ "The clear is yours. Endless can’t lose it.": "Der Sieg ist dir sicher. Endlos kann ihn nicht nehmen.",
+ "+1 win · {n}/{max}": "+1 Sieg · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "−1 Herz · {n}/{max} Siege",
+ "No heart lost · {n}/{max} wins": "Kein Herz verloren · {n}/{max} Siege",
+ "Merge twins in your army for +1/+1.": "Verschmelze Zwillinge in deiner Armee für +1/+1."
 }

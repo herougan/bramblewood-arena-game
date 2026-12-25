@@ -15,7 +15,10 @@
    "openTutorialEditor",
    "renderStatBudget"
   ],
-  "pack": [
+  "expedition": [
+      "renderExpeditionSubTab"
+    ],
+    "pack": [
    "openPackAnimation"
   ]
  },

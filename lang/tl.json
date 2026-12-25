@@ -7241,5 +7241,12 @@
  "The Temple blesses the ground of every match to come.": "Binabasbasan ng Templo ang lupa ng bawat susunod na laban.",
  "Tap your Level to open the Trail Tree.": "I-tap ang Antas mo para buksan ang Puno ng Landas.",
  "Meet {n} boss goals": "Abutin ang {n} layunin ng boss",
- "Complete {n} missions": "Tapusin ang {n} misyon"
+ "Complete {n} missions": "Tapusin ang {n} misyon",
+ "Looks": "Mga itsura",
+ "Bramble Health next match: {n}": "Health ng Bramble sa susunod na laban: {n}",
+ "The clear is yours. Endless can’t lose it.": "Sa iyo na ang panalo. Hindi ito mawawala sa Endless.",
+ "+1 win · {n}/{max}": "+1 panalo · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "−1 puso · {n}/{max} panalo",
+ "No heart lost · {n}/{max} wins": "Walang nawalang puso · {n}/{max} panalo",
+ "Merge twins in your army for +1/+1.": "Pagsamahin ang kambal sa hukbo mo para sa +1/+1."
 }

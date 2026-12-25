@@ -7242,5 +7242,12 @@
  "The Temple blesses the ground of every match to come.": "神殿为之后的每场对局祝福战场。",
  "Tap your Level to open the Trail Tree.": "点你的等级,打开足迹之树。",
  "Meet {n} boss goals": "达成{n}个首领目标",
- "Complete {n} missions": "完成{n}个任务"
+ "Complete {n} missions": "完成{n}个任务",
+ "Looks": "外观",
+ "Bramble Health next match: {n}": "下一场对战荆棘生命：{n}",
+ "The clear is yours. Endless can’t lose it.": "通关已到手，无尽模式不会让你失去它。",
+ "+1 win · {n}/{max}": "胜场 +1 · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "失去 1 颗心 · {n}/{max} 胜",
+ "No heart lost · {n}/{max} wins": "未失去心 · {n}/{max} 胜",
+ "Merge twins in your army for +1/+1.": "合并军队中的相同卡牌可获得 +1/+1。"
 }

@@ -38,6 +38,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const look = async name=>{ if(shots.has(name)) return; shots.add(name); const o = await pg.evaluate(OVERLAPS);
       ok(o.bad.length === 0 && !o.wide, w + ' px ' + name + ': no overlapping controls, no sideways scroll ' + JSON.stringify(o.bad.slice(0, 3)) + (o.wide ? ' wide' : ''));
       ok(await pg.evaluate(()=> [...document.querySelectorAll('#playSubBody .levelbadge, #playSubBody .eng28-later-row')].filter(e=> e.offsetParent).length) === 0, w + ' px ' + name + ': no card level shown');
+      ok(await pg.evaluate(()=> [...document.querySelectorAll('#playSubBody .ex-th')].filter(e=> e.offsetParent && !e.closest('.ex5-cell, .ex4-rec')).every(e=>{ const u = e.querySelector('u'); return u && u.textContent && u.getBoundingClientRect().height > 8; })), w + ' px ' + name + ': every card thumbnail is named');
       if(shot) await pg.screenshot({path: path.join(shot, name + '-' + w + '.png')}); };
     const wallet = await pg.evaluate(()=> JSON.stringify(myCurrencies));
     // ---- the main menu's box opens the Expedition home
@@ -50,9 +51,9 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(/Changes in \d+h \d+m/.test(home) && /double XP/i.test(home) && /Level 1/.test(home) && /Start a run/.test(home), w + ' px: home: the twist and when it changes, the first-play x2, the Level, Start a run');
     ok(await pg.locator('#playSubBody [data-ex="new"]').count() === 1 && await pg.locator('#playSubBody [data-ex="daily"], #playSubBody .ex-thumbs').count() === 0, w + ' px: home: one Start, no deck list, no daily');
     const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
-      return {nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
+      return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; 🏠 and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
@@ -88,8 +89,9 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const seen = new Set(['leader', 'start']); let probed = false;
     // one match: start it, check its setup (first time), settle it as asked (w / l / d, or real: Auto-play), back to the run
     const play = async (res, check)=>{
-      const before = await save(); await click('[data-ex="fight"]');
+      const before = await save(), chipHp = Number((await pg.locator('#playSubBody .ex-bramble').innerText()).replace(/\D/g, '')); await click('[data-ex="fight"]');
       await pg.waitForFunction(()=> !!matchState && matchState.mode === 'rogue', null, {timeout: 20000});
+      if(before.run.pending.kind !== 'boss'){ const q = await pg.evaluate(()=> ({hp: matchState.players[1].hq.maxHp || matchState.players[1].hq.hp, cut: matchState.players[1].hq.hp})); ok(Math.abs(chipHp - q.cut) <= 1 || Math.abs(chipHp - q.hp) <= 1, w + ' px: the HUD\'s bramble (' + chipHp + ') is the match\'s (' + q.cut + ')'); }
       if(check){ const c = await pg.evaluate(()=>{ const m = matchState, R = BramblewoodRogue, run = expeditionLoad().run, p = run.pending, ids = pl=> pl.deck.concat(pl.hand.map(h=> h.defId)).map(x=> x.defId || x);
           const fm = R.fightMods(expV4Side(run, run.round)), ff = p.foe && p.kind === 'fight' ? R.fightMods(expV4Side(p.foe, run.round)) : null;
           return {v4: !!m.rogue.v4, lead: m.leaderDefId, want: run.leader + '~rg10', mine: ids(m.players[1]), theirs: ids(m.players[2]), hp1: m.players[1].hq.hp, hp2: m.players[2].hq.hp, want1: p.hp + fm.hp, want2: ff ? p.hp + ff.hp : null,
@@ -122,6 +124,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         ok(F.lost <= st.A && F.kills <= st.B && (st.A + st.B === 0 || F.lost + F.kills > 0), w + ' px: the real match\'s facts count its deaths (' + F.lost + '/' + st.A + ' lost, ' + F.kills + '/' + st.B + ' kills)'); }
       if(res === 'real'){ const r = typeof real === 'string' ? real : real.fight, turns = real.facts ? real.facts.turns : 0; console.log('  real match (Auto-play, Fast, reduced motion): ' + turns + ' turns in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + (turns ? ((Date.now() - t0) / 1000 / turns).toFixed(1) : '-') + ' s a turn'); ok(['w', 'l', 'd'].includes(r) && real.facts && real.facts.turns >= 1, w + ' px: the real match settled into the run with its fight facts (' + JSON.stringify(real).slice(0, 160) + ')'); }
       if(shot && !shots.has('match')){ shots.add('match'); await pg.screenshot({path: path.join(shot, 'match-' + w + '.png')}); }
+      if(before.run.pending.kind !== 'boss'){ const res = await pg.evaluate(()=> ({line: (document.querySelector('.ex4-res') || {}).textContent || '', deck: !!document.querySelector('#wlReworkDeckBtn, .loss-tip')}));
+        ok(/\/10/.test(res.line) && !res.deck, w + ' px: the result says hearts and wins of 10, no deck advice (' + res.line + ')'); }
       await click('#wlPrimaryBtn'); await pg.waitForTimeout(500);
       return {before, after};
     };
@@ -169,7 +173,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(seen.has('camp') || seen.has('shop') || seen.has('act'), w + ' px: run 1 met activities (' + [...seen].join(' ') + ')');
     // ---- home again: x2 spent, the last run; the history
     await click('#playSubBody [data-ex="front"]'); ok(await scr() === 'front', w + ' px: Home');
-    const home2 = await pg.locator('#playSubBody').innerText(); ok(/Double XP used today/.test(home2) && /Last run/.test(home2) && /Fell at \d+ wins/.test(home2), w + ' px: home: the x2 spent, the last run');
+    const home2 = await pg.locator('#playSubBody').innerText(); ok(!/double XP/i.test(home2) && /Fell at \d+ wins/.test(home2), w + ' px: home: the x2 spent, the last run');
     await look('home2');
     await click('[data-ex="history"]'); ok(await scr() === 'history' && await pg.locator('.ex4-hist .ex4-rec').count() === 1, w + ' px: the history lists the run'); await look('history');
     await click('[data-ex="front"]');
@@ -200,15 +204,23 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     await click('#playSubBody [data-ex="tree"]');
     ok(await scr() === 'tree' && await pg.locator('#playSubBody .ex5-row').count() >= 16 && /Trail Tree/.test(await pg.locator('#playSubBody').innerText()), w + ' px: the Trail Tree: the trunk, the month\'s tasks and the crown');
     await look('tree'); await click('#playSubBody [data-ex="unlocks"]');
-    ok(await scr() === 'unlocks' && await pg.locator('#playSubBody .ex5-row.badge').count() === 31 && await pg.locator('#playSubBody .ex5-row.badge.done').count() >= 1, w + ' px: Unlocks: 31 badges, the earned ones ticked');
+    ok(await scr() === 'unlocks' && await pg.locator('#playSubBody .ex5-grid').count() === 2 && await pg.locator('#playSubBody .ex6-badge').count() === 0, w + ' px: Unlocks: the leaders and the card bundles (badges are on the profile)');
     await look('unlocks');
     const worn = await pg.evaluate(k=>{ const P = BramblewoodExProgress, p = P.parse(localStorage.getItem(k)); p.xp = 1e6; localStorage.setItem(k, JSON.stringify(p)); renderExpeditionSubTab(document.getElementById('playSubBody'));
       const it = P.DATA.items.find(x=> x.source.from === 'level' && x.id.startsWith('ex-heart:')), own = COS.isOwned(it.id); const wore = COS.wear('ex-heart', it.id); return {id: it.id, own, wore, now: COS.worn('ex-heart'), glyph: expLook('ex-heart'), hearts: expHearts(3).includes(COS.item(it.id).glyph)}; }, PKEY);
     ok(worn.own && worn.now === worn.id && worn.hearts, w + ' px: a Level item is granted, worn, and drawn as the hearts ' + JSON.stringify(worn));
-    await click('#playSubBody [data-ex="wardrobe"]'); ok(await pg.locator('#cos2Overlay:not([hidden])').count() === 1, w + ' px: Unlocks opens the Wardrobe');
-    await pg.evaluate(()=> cos2CloseWardrobe());
-    ok(await scr() === 'unlocks', w + ' px: closing the Wardrobe stays on Unlocks');
-    ok(await pg.evaluate(()=>{ switchTab('profile'); cos2OpenWardrobe('title'); cos2CloseWardrobe(); switchTab('play'); playSubTab = 'conquest'; renderPlay(); cos2OpenWardrobe('title'); cos2CloseWardrobe(); return !document.querySelector('#playSubBody .ex5-tabs'); }), w + ' px: the Wardrobe never paints Unlocks over another Play tab');
+    // 2026-12-25 (EXSHELL1): profile and wardrobe are one page; the card editor is its sub-page
+    await click('#playSubBody [data-ex="front"]'); await click('#playSubBody [data-ex="profile"]');
+    const prf = await pg.evaluate(()=> ({card: !!document.querySelector('.ex6-card .ui16-name'), badges: document.querySelectorAll('.ex6-badge').length, lit: document.querySelectorAll('.ex6-badge:not(.off)').length,
+      tabs: [...document.querySelectorAll('#cos2Inline [data-cos2-tab]')].map(t=> t.dataset.cos2Tab), dialog: !!document.querySelector('#cos2Inline [role="dialog"]'), level: (document.querySelector('.ex4-lv b') || {}).textContent}));
+    ok(await scr() === 'profile' && prf.card && prf.badges === 31 && prf.lit >= 1 && !prf.dialog && prf.tabs.includes('ex-heart') && !prf.tabs.includes('title') && /Expedition Level/.test(prf.level), w + ' px: the profile: your card, the Expedition Level, 31 badges, the looks to wear ' + JSON.stringify(prf));
+    await look('profile-page');
+    await click('#cos2Inline [data-cos2-tab="ex-heart"]'); await click('#cos2Inline .cos2-tile:not(.is-locked)');
+    ok(await pg.locator('#cos2Inline .cos2-tile.is-on').count() === 1 && await scr() === 'profile', w + ' px: a look is worn in place');
+    await click('#playSubBody [data-ex="card"]');
+    ok(await scr() === 'card' && await pg.locator('#cos2Inline [data-cos2-tab="title"]').count() === 1 && await pg.locator('#cos2Inline [data-cos2-badge]').count() >= 1, w + ' px: Edit card: the card\'s title, banner, badges and stat lines');
+    await look('card'); await click('#playSubBody [data-ex="profile"]'); ok(await scr() === 'profile', w + ' px: back from the card editor to the profile');
+    ok(await pg.evaluate(()=>{ switchTab('profile'); cos2OpenWardrobe('title'); cos2CloseWardrobe(); switchTab('play'); playSubTab = 'conquest'; renderPlay(); cos2OpenWardrobe('title'); cos2CloseWardrobe(); return !document.querySelector('#playSubBody .ex'); }), w + ' px: the Wardrobe never paints the Expedition over another Play tab');
     const card = await pg.evaluate(()=>{ COS.setProfile({badges: ['ex:ex-first-steps']}); switchTab('profile'); const s = document.querySelector('.cos2-strip'); return s && {chip: (s.querySelector('.ex5-lvchip') || {}).title || '', badge: s.querySelectorAll('.cos2-badge').length}; });
     ok(card && card.chip === 'Expedition Level 100' && card.badge === 1, w + ' px: the shared profile card wears the Level chip and the pinned Expedition badge ' + JSON.stringify(card));
     await pg.waitForTimeout(300); if(shot) await pg.locator('.cos2-strip').screenshot({path: path.join(shot, 'profile-' + w + '.png')});

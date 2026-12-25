@@ -7241,5 +7241,12 @@
  "The Temple blesses the ground of every match to come.": "El Templo bendice el terreno de cada duelo futuro.",
  "Tap your Level to open the Trail Tree.": "Toca tu Nivel para abrir el Árbol de la senda.",
  "Meet {n} boss goals": "Cumple {n} objetivos de jefe",
- "Complete {n} missions": "Completa {n} misiones"
+ "Complete {n} missions": "Completa {n} misiones",
+ "Looks": "Aspectos",
+ "Bramble Health next match: {n}": "Salud de la Zarza en el próximo combate: {n}",
+ "The clear is yours. Endless can’t lose it.": "La victoria es tuya. El modo sin fin no puede quitártela.",
+ "+1 win · {n}/{max}": "+1 victoria · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "−1 corazón · {n}/{max} victorias",
+ "No heart lost · {n}/{max} wins": "Sin perder corazones · {n}/{max} victorias",
+ "Merge twins in your army for +1/+1.": "Fusiona gemelos de tu ejército para +1/+1."
 }

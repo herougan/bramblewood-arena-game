@@ -7243,5 +7243,12 @@
  "The Temple blesses the ground of every match to come.": "신전은 앞으로의 모든 대전의 땅을 축복해요.",
  "Tap your Level to open the Trail Tree.": "레벨을 누르면 여정 나무가 열려요.",
  "Meet {n} boss goals": "보스 목표 {n}개 달성",
- "Complete {n} missions": "임무 {n}개 완수"
+ "Complete {n} missions": "임무 {n}개 완수",
+ "Looks": "꾸미기",
+ "Bramble Health next match: {n}": "다음 대전의 덤불 체력: {n}",
+ "The clear is yours. Endless can’t lose it.": "클리어는 확정입니다. 무한 모드에서 잃지 않습니다.",
+ "+1 win · {n}/{max}": "+1승 · {n}/{max}",
+ "−1 heart · {n}/{max} wins": "하트 −1 · {n}/{max}승",
+ "No heart lost · {n}/{max} wins": "하트 유지 · {n}/{max}승",
+ "Merge twins in your army for +1/+1.": "부대의 같은 카드를 합치면 +1/+1."
 }
