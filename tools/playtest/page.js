@@ -37,7 +37,9 @@ module.exports = (S, V0, R0)=>{
     return {tut: loadTutorialDone() ? 2 : loadTutorialStage() - 1, passed: mapsPassed() + 1, won: p.completed.length, next: nf && {map: nf.map.id, no: mainConquestMaps().indexOf(nf.map), name: nf.map.name, node: nf.node.key, title: nf.node.name, kind: nf.node.kind || 'skirmish', cost: fightEnergyCost(nf.map.id, nf.node)},
       energy: en, gold: myCurrencies.gold | 0, deck: JSON.stringify(myDeckCounts), deckN: deckTotal(myDeckCounts), cards: Object.keys(myCardCopies || {}).length, open: ['deck', 'codex', 'shop', 'nest', 'arena', 'quests', 'forge'].filter(t=> tabOpen(t))}; });
   window.__pt = {now, shown, one, txt, key,
-    at: k=>{ const e = one('[data-pti="' + k.i + '"]') || all(SEL).find(e=> shown(e) && key(e) === k.key), r = e && shown(e); return r && {x: (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, y: (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2}; }, // where a control is now (a tip moves, a row re-renders) owner: (x, y)=>{ const o = owner(x, y); return o ? key(o) : null; },
+    // at: where a control is now (a tip moves, a row re-renders)
+    at: k=>{ const e = one('[data-pti="' + k.i + '"]') || all(SEL).find(e=> shown(e) && key(e) === k.key), r = e && shown(e); return r && {x: (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, y: (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2}; },
+    owner: (x, y)=>{ const o = owner(x, y); return o ? key(o) : null; },
     read(){ const W = innerWidth, H = innerHeight, cs = []; all('[data-pti]').forEach(e=> delete e.dataset.pti);
       all(SEL).forEach((e, i)=>{ const r = shown(e); if(!r || e.closest('[aria-hidden=true]')) return; const x = (Math.max(r.left, 0) + Math.min(r.right, W)) / 2, y = (Math.max(r.top, 0) + Math.min(r.bottom, H)) / 2, off = r.bottom < 8 || r.top > H - 8 || r.right < 4 || r.left > W - 4;
         const o = off ? null : owner(x, y); if(!off && o !== e && !(o && e.contains(o))) return; e.dataset.pti = i;
