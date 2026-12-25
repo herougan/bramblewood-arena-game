@@ -3024,6 +3024,20 @@
    "updated": "2026-12-25T11:58:25",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UI-INVENTORY",
+   "kind": "package",
+   "branch": "ui-inventory",
+   "worktree": "/home/claude/wt-ui-inventory",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T12:43:58",
+   "updated": "2026-12-25T12:43:58",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

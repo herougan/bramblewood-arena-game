@@ -58,7 +58,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
         await go(pg, "switchTab('profile')"); await pg.evaluate(`document.querySelector(${JSON.stringify('#nav4Tier1 ' + id)}).click()`); await pg.waitForTimeout(1600);
         ok(await pg.evaluate(()=> nav4Of(currentTab)) === sec, tag + id + ' opens ' + sec); }
       // the Tier 2 rows: every screen has exactly one home and its button is marked
-      const rows = await pg.evaluate(()=>{ const out = {}; for(const [sec, items] of Object.entries(NAV4_T2)) for(const it of items.filter(x=> { try{ return x.open(); }catch(e){ return false; } })){ try{ it.go(); }catch(e){ out[sec + '.' + it.key] = 'throws'; continue; }
+      const rows = await pg.evaluate(()=>{ const out = {}; for(const [sec, items] of Object.entries(NAV4_T2)) for(const it of items.filter(x=> { try{ return x.key !== 'inventory' /* a drawer, checked below */ && x.open(); }catch(e){ return false; } })){ try{ it.go(); }catch(e){ out[sec + '.' + it.key] = 'throws'; continue; }
         const here = Object.entries(NAV4_T2).flatMap(([s2, l])=> l.filter(x=> x.here(currentTab)).map(x=> s2 + '.' + x.key)); out[sec + '.' + it.key] = {sec: nav4Of(currentTab), here}; } return out; });
       for(const [k, v] of Object.entries(rows)){ const sec = k.split('.')[0]; ok(v !== 'throws' && v.sec === sec, tag + k + ' opens a page of its own Tier 1 page'); ok(v !== 'throws' && v.here.length === 1 && v.here[0] === k, tag + k + ' is the one Tier 2 button that is marked (' + JSON.stringify(v.here) + ')'); }
       // the Forge: drawn in the Codex view, titled and filed under the Camp Grounds
@@ -67,7 +67,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       ok(await pg.evaluate(visJS) <= 1, tag + 'the Forge: no second sub-nav');
       ok((await pg.evaluate(()=> [...document.querySelectorAll('#pageBackBar .pb-sc')].map(b=> b.getAttribute('aria-label')).join('|'))).includes('Chest') && !(await pg.evaluate(()=> document.getElementById('pageBackBar').textContent.includes('Inventory'))), tag + 'Inventory is Chest in the nav');
       // old routes still open the right pages
-      await go(pg, "switchTab('inventory')"); ok(await pg.evaluate(()=> currentTab === 'inventory' && !document.getElementById('view-inventory').hidden), tag + 'the old inventory route opens the Chest');
+      await go(pg, "switchTab('deck'); switchTab('inventory')"); await pg.waitForTimeout(1200); ok(await pg.evaluate(()=> currentTab === 'deck' && !!document.querySelector('.inv-ov .inv-bag .inv-coins')), tag + 'the inventory route opens the Chest drawer over the page (UISWARM1)');
+      ok(await pg.evaluate(()=>{ saveItems({counts:{draught:2}, day:'starter'}); renderInventory(); const p = document.querySelector('[data-inv="kit:draught"]'); if(!p) return false; p.click(); return document.querySelector('.inv-flap h3').textContent === ITEM_DEFS.draught.name && p.getAttribute('aria-pressed') === 'true'; }), tag + 'a tapped pouch opens its item window');
       await go(pg, "switchTab('shop'); shopMode='premium'; switchTab('shop')"); ok(await pg.evaluate(()=> currentTab === 'shop' && !!document.querySelector('#pageBackBar .pb-sc.is-here[data-pbsc="premium"]')), tag + 'Premium is marked in the Shoppes row');
       await pg.close();
     }
