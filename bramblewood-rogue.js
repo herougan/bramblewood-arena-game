@@ -52,12 +52,15 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3, reinforce:5, anoint:2, tales:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, START_SPAN:2, FLOOR:[10, 8], BOTS:6,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3], START_SPAN:2, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
+// EXBAL2 (2026-12-25): never dealt in a loop 5 run: cards strong and good bots took under 2-3% of at least 60 offers each (a card
+// 12,444 bot fights say they may underrate, or one in an unlock bundle, stays). They were half of what a reward showed. The cards themselves are untouched.
+const CARD_OUT = new Set('anvil-thrush archerfish baby-horned-capybara badger-lumberjack banded-sea-krait beachcomber-sanderling beaver-builder bee-sentry bison-bulldozer bog-behemoth bog-leech briarback-hedgehog cave-cricket cave-flitter common-wasp corpse-flower-beetle cottontail courier-pigeon cunning-vixen dormouse duck-paddler electric-catfish electric-ray fire-salamander fox-kit fruit-bat gallery-orb-weaver glow-worm green-shield-bug guano-beetle honey-bee jay-pilferer ladybird-guard lamprey lodge-engineer mangrove-monitor mole-cricket-megaphone monarch-wingblade myxozoan otter-ferryman otter-netmender peat-cutter-vole purple-sea-urchin quarry-mole quillguard red-backed-salamander riverworks-bastion rodent-king roe-deer rot-swollen-carcass sawfish seed-cache-squirrel sergeant-bramblefox skylark sleepless-shrew spitfire-sawfly-grubs venomlord-serpent water-shrew'.split(' '));
 const isLoop = run=> !!run && run.loop === LOOP_V;
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.
@@ -165,7 +168,7 @@ const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // 20
 const BR_UP = {hp:6, sh:4, arm:1, mend:2}; // Temper: one Bramble stat at random
 const WHET = '{"army":{"f":"cheap","atk":1}}'; // the Whetstone's gift in run.fx (LABDOD1-SIM: counted for EX.ACT.whet)
 // Boons (BOON1): run-only patches on a card id (all its copies). Hardened adds on top of what the card has. Awakening comes in stage 6.
-const BOONS = {hearty:{atk:2, hp:2}, armor:{key:'armor', v:2}, thorns:{key:'thorns', v:2}, flying:{key:'flying', v:true}, poison:{key:'poison', v:1}};
+const BOONS = {hearty:{atk:2, hp:2}, armor:{key:'armor', v:2}, thorns:{key:'thorns', v:2}, flying:{key:'flying', v:true}, poison:{key:'poison', v:2}}; // EXBAL2 (2026-12-25): Poison was 1 (every run), taken 0-3% of the time
 // Events, two choices each: placeholders for every outcome kind the model runs; stage 6 writes the 8-10 with their speakers.
 const EVENTS = [{id:'toll', a:{shells:-30}, b:{hp:-6}}, {id:'rival', a:{fight:'rival'}, b:{}}, {id:'spring', a:{hp:8}, b:{shells:25}}];
 
@@ -198,7 +201,7 @@ const POOLS_OF = new WeakMap(); // EXBAL2 (2026-12-25): an act's whole list once
 function cardPool(ctx, act, run){
   const a = Math.min(act, EX.ACT_MAPS.length), memo = POOLS_OF.get(ctx) || {}, U = run && run.unlocked && run.unlocked.cards; POOLS_OF.set(ctx, memo); // a round run's act 4 deals from Maps 14-20 (plan 1a)
   if(!memo[a]){ const [lo, hi] = EX.ACT_MAPS[a - 1], out = new Set(); for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); }); memo[a] = [...out].sort(); }
-  return U ? memo[a].filter(id=> U.includes(id)) : memo[a].slice(); // EXPASYNC2B: only unlocked cards
+  const loop = isLoop(run); return U || loop ? memo[a].filter(id=> (!U || U.includes(id)) && !(loop && CARD_OUT.has(id))) : memo[a].slice(); // EXPASYNC2B: only unlocked cards
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
 // Rarity by stop (spec 4a): fights Common / Uncommon, 10% a slot Rare; elites Rare+; bosses Rare to Epic; else the nearest rarity.
@@ -261,7 +264,7 @@ function artRoll(run, r, src, skip, tier){
   return null;
 }
 function artOffers(run, n, src, tag, skip){ const r = rngFor(run.seed, ...here(run), tag || 'art:' + src), out = [];
-  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, (skip || []).concat(out)); if(!id) break; out.push(id); } return out; }
+  for(let i = 0; i < n; i++){ const id = artRoll(run, r, src, (skip || []).concat(out), isLoop(run) && i ? ARTS[out[0]].t : undefined); if(!id) break; out.push(id); } return out; }
 const relicOffers = (run, n, tag)=> artOffers(run, n, 'boss', tag); // the boss's pick (ROGUE3's name)
 function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id].t : 1) - 1]); }
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
@@ -662,6 +665,7 @@ function giveMission(run, primary){
 }
 const stateOf = (run, k)=> k === 'arts' ? run.relics.length : k === 'army' ? armySize(run) : k === 'shells' ? run.shells : 0;
 // An artefact pick of 3 into steps, never one already offered there.
+// EXBAL2 (2026-12-25): a loop 5 run's three are of one tier (rolled once), so the choice is between equals; mixed, the lowest tier was hardly ever taken.
 function relicStep(run, steps, src, tag){ const o = artOffers(run, 3, src, tag, [].concat(...steps.filter(s=> s.t === 'relic').map(s=> s.o))); if(o.length) steps.push({t:'relic', o}); }
 // Each fight's end: tallies grow; a mission met leaves and pays (a primary: an artefact pick; a secondary: Shells) and is replaced as the next fight starts
 // (run.owed, owedIn); every EVERY fights a top-up fills a slot neither held nor owed, up to MAX. A new one is a primary when none is held.
@@ -677,6 +681,8 @@ function missionsAfter(run, F, facts, steps){
 }
 // A fight's end (res: true won, 'draw', else lost; facts: fightFacts). Logged with its facts, so the replay meets the same goals.
 const RES = {w: true, l: false, d: 'draw'};
+const healsAt = (run, w)=> isLoop(run) ? EX.L5.HEAL.includes(w) : EX.HEAL_EVERY ? w % EX.HEAL_EVERY === 0 : w === EX.HEAL_AT; // the match win that gives a heart back
+const healsNext = run=> healsAt(run, run.wins + 1) && run.hearts < EX.HEARTS; // for the screens: the match ahead is one (EXBAL2)
 function roundDone(ctx, run, res, now, facts){
   const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
@@ -687,7 +693,7 @@ function roundDone(ctx, run, res, now, facts){
   if(boss) bossDone(ctx, run, won, F, facts, steps);
   const hearts = run.hearts; // healed: a heart came back with this match (the screens say so)
   if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
-    if(won && (EX.HEAL_EVERY ? run.wins % EX.HEAL_EVERY === 0 : run.wins === EX.HEAL_AT)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1); }
+    if(won && healsAt(run, run.wins)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1); }
   run.healed = run.hearts > hearts ? 1 : 0;
   if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
   missionsAfter(run, F, facts, steps);
@@ -736,9 +742,10 @@ function replay(ctx, seed, day, log, unlocked, v){ // v: ROUND_V (none given) or
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 5, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
+const RV = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 // RV 4 (EXRULES1, 2026-12-25): Devour halves the card as its tile shows it (Level 10); the Campfire's Drill and Tales (EXA-CAMP)
 // RV 5 (EXLOOP1, 2026-12-25): loop 5. A v 4 run without a loop still makes and reads RV 4 rows (its rules did not change), a loop 5 run RV 5.
+// RV 6 (EXBAL2, 2026-12-25): loop 5's numbers (the boss list, the floor, options, artefacts, starting cards)
 const rvOf = run=> isLoop(run) ? RV : 4;
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
@@ -1110,6 +1117,6 @@ if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
 Object.assign(api, {fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
-Object.assign(api, {bossFight, meets}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
+Object.assign(api, {bossFight, meets, healsNext}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

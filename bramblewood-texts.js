@@ -4438,7 +4438,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-b-armor": "Armor +2",
   "ui.ex-b-flying": "Flying",
   "ui.ex-b-hearty": "Hearty +2/+2",
-  "ui.ex-b-poison": "Poison +1",
+  "ui.ex-b-poison": "Poison +2",
   "ui.ex-b-thorns": "Thorns +2",
   "ui.ex-back": "Back",
   "ui.ex-cancel": "Cancel",
