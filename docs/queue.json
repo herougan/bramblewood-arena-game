@@ -2884,6 +2884,20 @@
    "updated": "2026-12-25T07:05:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FACTIONKIT1",
+   "kind": "package",
+   "branch": "gd4kit",
+   "worktree": "/home/claude/wt-gd4kit",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T08:06:06",
+   "updated": "2026-12-25T08:06:06",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
