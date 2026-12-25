@@ -30,8 +30,8 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
   ok(/two breakpoints/i.test(guide) && /560/.test(guide) && /900/.test(guide), 'docs/style-guideline.md section 7 names the two breakpoints'); }
 
 // ---- static: one Home, one back, one bar
-ok(!/id="homeNavBtnPlay"|id="brandHomeBtn"|class="brand"/.test(tpl + app), 'no second Home (the Play 🌰 copy) and no acorn brand tile');
-ok((tpl.match(/id="homeNavBtn"/g) || []).length === 1 && /id="homeNavBtn"[^>]*><span class="tab-emoji" aria-hidden="true">🏠</.test(tpl) && !/id="homeNavBtn"[^>]*hidden/.test(tpl), 'Home is the 🏠 house, never hidden');
+ok(!/id="homeNavBtnPlay"|id="homeNavBtn"/.test(tpl + app), 'no Home item in any bar'); // 2026-12-25 (UISWARM1-HOME, owner 10:38: the title logo is the way to the main menu)
+ok((tpl.match(/id="brandHomeBtn"/g) || []).length === 1 && /id="brandHomeBtn" title="Main Menu" aria-label="Main Menu"/.test(tpl), 'the title logo is one labelled button');
 ok(!/class="[^"]*feedback-btn/.test(tpl) && /<button type="button" class="btn ghost small" id="feedbackBtn">/.test(tpl.slice(tpl.indexOf('id="settingsPanel"'), tpl.indexOf('id="settingsLinks"'))), 'Feedback is a row of the Settings panel, not a button in the bar');
 ok(!/id="settingsPanelPlaySub"|id="settingsBtnPlaySub"|id="energyPillPlay"/.test(app), 'the Play page has no Settings / Energy copies');
 ok(!/class="btn small shop-back/.test(app) && !/nestMapBackBtn|achvBackBtn|guildBackBtn|rankingBackBtn|deckBackBtn/.test(app), 'no text back buttons left (Shop, Nest, Achievements, Community, deck builder)');
@@ -68,11 +68,11 @@ async function browser(){
         await pg.evaluate(`switchTab('${tab}'); 1`); await pg.waitForTimeout(500);
         const r = await pg.evaluate(`(()=>{ const vis = e=>{ if(!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
           const bars = [...document.querySelectorAll('.topbar')].filter(vis), bar = bars[0];
-          const core = ['homeNavBtn', 'ui14MapNavBtn', 'energyPill', 'accountChip', 'settingsBtn'].map /* 2026-12-04 (NAV3): energy, profile, settings at the right */(id=>{ const e = document.getElementById(id); const r = e && e.getBoundingClientRect(); return {id, vis: vis(e), inBar: !!(bar && e && bar.contains(e)), l: r ? r.left : -1, t: r ? r.top : -1, w: r ? r.width : 0, h: r ? r.height : 0}; });
+          const core = [...(currentTab === 'home' ? [] : ['brandHomeBtn']), 'ui14MapNavBtn', 'energyPill', 'accountChip', 'settingsBtn'].map /* 2026-12-04 (NAV3): energy, profile, settings at the right */(id=>{ const e = document.getElementById(id); const r = e && e.getBoundingClientRect(); return {id, vis: vis(e), inBar: !!(bar && e && bar.contains(e)), l: r ? r.left : -1, t: r ? r.top : -1, w: r ? r.width : 0, h: r ? r.height : 0}; });
           const backs = [...document.querySelectorAll('.pb-back, .page-back-btn, .shop-back, .deck-back-btn, #statsBackBtn')].filter(vis);
-          const homes = [...document.querySelectorAll('button')].filter(e=> vis(e) && /(^|\\s)Home$/i.test((e.getAttribute('aria-label') || '').trim()));
+          const homes = [...document.querySelectorAll('button')].filter(e=> vis(e) && /(^|\\s)(Home|Main Menu)$/i.test((e.getAttribute('aria-label') || '').trim()));
           const textBack = [...document.querySelectorAll('button')].filter(e=> vis(e) && /^(←|‹)\\s/.test((e.textContent || '').trim()));
-          const hb = document.getElementById('homeNavBtn'), mb = document.getElementById('ui14MapNavBtn'), mapAfterHome = !!(hb && mb && (hb.compareDocumentPosition(mb) & Node.DOCUMENT_POSITION_FOLLOWING));
+          const hb = document.getElementById('brandHomeBtn'), mb = document.getElementById('ui14MapNavBtn'), mapAfterHome = !!(hb && mb && (hb.compareDocumentPosition(mb) & Node.DOCUMENT_POSITION_FOLLOWING));
           return {tab: currentTab, bars: bars.length, core, mapAfterHome, backs: backs.map(e=> e.id || e.className), homes: homes.length, textBack: textBack.length, slots: bar ? [...bar.querySelectorAll('.pb-sc')].filter(vis).map(e=> e.getBoundingClientRect().height) : []}; })()`);
         const t = `${w} ${tab}`;
         ok(r.tab === tab && r.bars === 1, `${t}: one top bar (${r.bars})`);
@@ -81,9 +81,9 @@ async function browser(){
         // 2026-12-08 (TESTFIX39): NAV4 (owner 12-06 13:32): on a phone the Tier 1 row scrolls and keeps 🏠 pinned at its start (TESTFIX33), bringing the page's own button in beside it,
         // so the 🗺️ can sit scrolled under the 🏠: there it is checked by row order (after Home, ending before Energy); Home, Energy, Account, Settings keep their screen order
         const ls = r.core.map(c=> c.l), inOrder = a=> a.every((l, i)=> i === 0 || l > a[i - 1]);
-        ok(w > 700 ? inOrder(ls) : inOrder([ls[0], ls[2], ls[3], ls[4]]) && r.mapAfterHome && r.core[1].l + r.core[1].w <= r.core[2].l + 1, `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)}${w > 700 ? '' : '; Map after Home in the scrolling row: ' + r.mapAfterHome})`);
+        ok(w > 700 ? inOrder(ls) : inOrder(ls.slice(-3)) && r.mapAfterHome, `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)}${w > 700 ? '' : '; Map after Home in the scrolling row: ' + r.mapAfterHome})`);
         ok(r.core.every(c=> c.h >= 30), `${t}: every core control is at least 30 px tall (${r.core.map(c=> Math.round(c.h))})`);
-        ok(r.homes === 1, `${t}: one Home (${r.homes})`);
+        ok(r.homes === (tab === 'home' ? 0 : 1), `${t}: one Home (${r.homes})`);
         ok(r.backs.length === (['home', 'play', 'trail'].includes(tab) ? r.backs.length : 1) && r.backs.length <= 1 && r.textBack === 0, `${t}: at most one back, an icon, no text back (${r.backs}, text ${r.textBack})`);
         if(!['home', 'play'].includes(tab)) ok(r.backs.length === 1, `${t}: the back is there (${r.backs})`);
         ok(r.slots.every(h=> h >= 26), `${t}: slot buttons keep a tap height (${r.slots})`);
@@ -94,7 +94,6 @@ async function browser(){
       // Home on Home is filled (aria-current); the 🗺️ is filled on the map
       ok(await pg.evaluate("document.getElementById('ui14MapNavBtn').classList.contains('is-here')"), `${w}: the Map button is the filled one on the map`);
       await pg.evaluate("switchTab('home'); 1"); await pg.waitForTimeout(300);
-      ok(await pg.evaluate("document.getElementById('homeNavBtn').classList.contains('is-here') && document.getElementById('homeNavBtn').hasAttribute('aria-current')"), `${w}: Home is the filled one on Home`);
       // Feedback and Settings: one panel
       await pg.click('#settingsBtn'); await pg.waitForTimeout(250);
       ok(await pg.evaluate("document.querySelectorAll('.settings-panel').length >= 1 && !!document.querySelector('#settingsPanel #feedbackBtn') && !document.getElementById('settingsPanel').hidden"), `${w}: Feedback is inside the Settings panel (the fight HUD keeps its own)`);

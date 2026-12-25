@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '63fd656c7480', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'ad51c15c3009', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21596,12 +21596,6 @@ function conquestPanTo(mapId, body, progress){
     setTimeout(go, outMs);
   } else go();
 }
-(function wireBrandHome(){
-  const go = ()=>{ if(matchState && !matchState.over) return; if(typeof exitConquestImmersive==='function') exitConquestImmersive(); switchTab('home'); };
-  const bind = ()=>{ const b = document.getElementById('brandHomeBtn'); if(!b || b.dataset.wired) return; b.dataset.wired = '1';
-    b.addEventListener('click', go); b.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else setTimeout(bind, 0);
-})();
 const REL2_TOUCH = (()=>{ try{ return !!(window.matchMedia && window.matchMedia('(hover: none)').matches); }catch(e){ return false; } })();
 const GAME_TIPS = [
   TX('tutorial.drop-a-card-on-the-graveyard'),
@@ -46050,7 +46044,7 @@ function nav5MenuHTML(o){
   const sub = o.locked ? homeLockHTML() : o.rejoin ? `<span class="n5-sub">${escapeHtml(_t('Continue'))} ▶️</span><span>${escapeHtml(o.rejoin)}</span>`
     : nf ? `<span class="n5-sub">${escapeHtml(nf.map.name || '')}</span><span>${escapeHtml(nf.node.icon || '⚔️')} ${escapeHtml(nf.node.name || '')}</span>` : '';
   const explore = `<button type="button" class="n5-box n5-explore" id="homeExploreBtn"${id && MAP_ART_IDS.has(id) ? ` style="background-image:url('${escapeAttr(artUrl('maps/' + id))}')"` : ''}><span class="n5-h">${escapeHtml(TX('ui.nav5-explore'))}</span>${sub}</button>`;
-  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
+  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = ['codex', 'camp', 'shop', 'arena', 'dungeons'].map(k=> NAV3_TABS.find(t=> t.k === k)).map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}">${t.k === 'codex' ? '<span aria-hidden="true">📖</span>' : areaSpriteHTML({camp: 'nest', shop: 'market', arena: 'arena', dungeons: 'dungeon'}[t.k], t.ico)}<b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
     ${explore}
     <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.ex-title'))}</span><span>${shut ? '🔒' : escapeHtml(expMenuLine())}</span></button>
@@ -47480,7 +47474,7 @@ function nav4Tier1Sync(tab){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
     let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
   if(key) key.classList.toggle('is-here', sec === 'dungeons');
-  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} });
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2; });
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs')], on = bars.map(e=> e.scrollWidth - e.clientWidth - e.scrollLeft > 6); bars.forEach((e, i)=>{ if(e.classList.contains('has-more') !== on[i]) e.classList.toggle('has-more', on[i]); }); }
@@ -47512,7 +47506,6 @@ function nav3Layout(){ try{ const v = localStorage.getItem(NAV3_KEY); return v =
 function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} nav3Apply(); try{ if(currentTab === 'home') renderHome(); refreshPageBar(); }catch(e){} }
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home')  , go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
@@ -47543,7 +47536,7 @@ function nav3Mount(){
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
   const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.k === 'home' ? ' id="nav3Home"' : ''}${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
@@ -50782,8 +50775,7 @@ function switchTab(tab, covered){
   const wrap = document.getElementById('appWrap');
   if(wrap) wrap.classList.toggle('in-match', tab==='play' && !!matchState);
   document.body.classList.toggle('bw-in-match', tab==='play' && !!matchState);
-  const homeBtn = document.getElementById('homeNavBtn');
-  if(homeBtn){ homeBtn.classList.toggle('is-here', tab==='home'); homeBtn.toggleAttribute('aria-current', tab==='home'); }
+  { const b = document.getElementById('brandHomeBtn'), t = TX('ui.nav4-main-menu'); if(b){ b.title = t; b.setAttribute('aria-label', t); } }
   try{ refreshTopbarDungeonKey(tab); }catch(e){}
   try{ ui14SyncMapNav(tab); }catch(e){}
   if(wrap){
@@ -50792,7 +50784,7 @@ function switchTab(tab, covered){
   }
   nav3Sync();
 }
-document.getElementById('homeNavBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} switchTab('home'); });
+document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); });
 function ui14SyncMapNav(tab){
   const b = document.getElementById('ui14MapNavBtn'); if(!b) return;
   let open = true; try{ open = !!loadTutorialDone(); }catch(e){}

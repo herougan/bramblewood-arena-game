@@ -498,7 +498,7 @@
     animation:overdrawGain 1.2s ease-out forwards;}
   @keyframes overdrawGain{0%{opacity:0; transform:translate(-50%,-30%) scale(.7);} 20%{opacity:1; transform:translate(-50%,-60%) scale(1.1);} 100%{opacity:0; transform:translate(-50%,-160%) scale(1);}}
   /* Sign-in reminder banner (2026-10-02): slim strip at the top, non-blocking, two choices. */
-  .signin-banner{position:fixed; top:10px; left:50%; transform:translate(-50%,-140%); z-index:1050; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;
+  .signin-banner{position:fixed; top:10px; left:50%; transform:translate(-50%,-140%); z-index:590; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;
     max-width:min(96vw,760px); width:max-content; padding:8px 10px 8px 14px; border-radius:14px; background:#20281b; color:#f4efdc; border:1px solid #4a3f2c; box-shadow:0 8px 28px rgba(0,0,0,.4);
     font-size:13.5px; font-weight:700; transition:transform .35s cubic-bezier(.2,.9,.25,1);}
   .signin-banner.show{transform:translate(-50%,0);}
@@ -4882,7 +4882,6 @@
      removes space-between's room to spread anything AFTER it too — so Home, Settings, and the
      user/db pills now pack together, flush against the right edge, while the brand mark stays
      pinned left. */
-  #homeNavBtn{margin-left:auto;}
 
   /* ---- Deck menu (2026-09-20) ---- */
   .deck-menu-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 380px),1fr)); gap:14px; margin:14px 0;}
@@ -6571,7 +6570,6 @@
   .conquest-main{position:relative;}
   /* D13 world atlas: every map as a compass diamond on one winding trail (lazy-filled cards). */
   /* Conquest HUD in the map (2026-10-08, see placeConquestHud). */
-  .brand#brandHomeBtn{cursor:pointer;} .brand#brandHomeBtn:hover .mark{transform:rotate(-12deg) scale(1.08);} .brand#brandHomeBtn .mark{display:inline-block; transition:transform .2s;}
   #appWrap.cq-hud:not(.in-match) #view-play{position:relative;}
   #appWrap.cq-hud:not(.in-match) #view-play .play-subtabs-actions{position:absolute; z-index:20; top:calc(var(--cq-top, 0px) + 12px); right:104px; display:flex; align-items:center; gap:6px; margin:0;}
   #appWrap.cq-hud:not(.in-match) #view-play .play-subtabs-actions .home-nav-btn{font-size:0; width:38px; height:38px; padding:0; display:flex; align-items:center; justify-content:center; gap:0;} /* gap:0 (2026-10-10): the hidden label's gap pushed the house off centre */ /* icon only, beside the compass */
@@ -16655,7 +16653,7 @@ html[data-layout] .topbar{pointer-events:auto; max-width:1220px; margin:6px auto
 html[data-layout] .topbar .page-back-bar, html[data-layout] #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents !important;}
 html[data-layout] .topbar::after{display:none !important;}
 html[data-layout] .topbar .pb-title{display:block !important; order:5; flex:1 1 0; min-width:0;}
-html[data-layout] .topbar .pb-back{order:1; margin:0 !important;} html[data-layout] #homeNavBtn{order:2} html[data-layout] #ui14MapNavBtn{order:3} html[data-layout] #dungeonKeyBtnTop{order:4}
+html[data-layout] .topbar .pb-back{order:1; margin:0 !important;} html[data-layout] #ui14MapNavBtn{order:3} html[data-layout] #dungeonKeyBtnTop{order:4}
 html[data-layout] .topbar .energy-pill{order:6} html[data-layout] #nav3Coins{order:7} html[data-layout] .topbar .account-chip{order:8} html[data-layout] .topbar .settings-wrap{order:9}
 html[data-layout] .topbar .user-pill, html[data-layout] .topbar .db-pill{order:10}
 html[data-layout] #appWrap .topbar .pb-shortcuts{order:20; flex:0 1 100%; justify-content:flex-start; margin:0; max-width:100%;}
@@ -16669,7 +16667,7 @@ html[data-layout] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play
 html[data-layout="B"] #appWrap:not(.in-match) .codex-sub-tabs{position:sticky; top:calc(var(--nav2-bar-h, 52px) + env(safe-area-inset-top, 0px) + 12px); z-index:60;}
 /* C: a back button in the same corner on every page, no tab bar; the hub's tiles are bigger */
 html[data-layout="C"] #appWrap:not(.tab-home) #nav3Back{display:inline-flex; order:1; align-items:center; justify-content:center; width:44px; height:44px; font-size:28px; line-height:1; padding:0 0 3px; border-radius:50%; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); cursor:pointer;}
-html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #homeNavBtn, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
+html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
 html[data-layout="C"] #appWrap.tab-home .home-grid .home-tile{min-height:132px;}
 /* A: no top bar (NAV5, owner 2026-12-23: "Just the controls hanging at the top is okay"): the controls float at the top right, the page's title and sub-nav scroll with the page; a bottom tab bar on a phone, a side rail from 768 px */
 html[data-layout="A"] .topbar-wrap{position:absolute !important; padding-left:max(10px, env(safe-area-inset-left, 0px)) !important; padding-right:max(10px, env(safe-area-inset-right, 0px)) !important;}
@@ -16680,12 +16678,12 @@ html[data-layout="A"] .topbar::before{display:none;}
 html[data-layout="A"] .topbar::after{display:none !important;}
 html[data-layout="A"] #n5Ctrls{position:fixed; z-index:2; top:calc(4px + env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); display:flex; align-items:center; gap:6px; min-height:44px;}
 html[data-layout="A"] #n5Ctrls > :not(#nav3Avatar){box-shadow:0 3px 10px rgba(0,0,0,.3);}
-html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 214px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
+html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 264px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
 html[data-layout="A"] body[data-tab="home"]{--n3-rail:0px;}
 html[data-layout="A"] body[data-tab="home"] #nav3Tabs{display:none;}
 html[data-layout="A"] body[data-tab="home"] .wrap{padding-bottom:34px;}
 html[data-layout="A"] body[data-tab="home"] .signin-banner{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important;}
-html[data-layout="A"] #homeNavBtn, html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
+html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
 html[data-layout="A"] .topbar .settings-wrap{position:static; order:9; width:0; height:0;}
 html[data-layout="A"] #nav3Coins{display:inline-flex; height:34px;} html[data-layout="A"] #nav3Coins svg{width:16px; height:16px;}
 html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
@@ -16765,7 +16763,7 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
 }
 @media (min-width:1200px){
   html[data-layout="A"]{--n3-rail:224px;}
-  html[data-layout="A"] #nav3Tabs::before{content:'Bramblewood'; display:block; position:absolute; top:12px; left:20px; font:800 20px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
+  html[data-layout="A"] body #brandHomeBtn{flex-direction:row; justify-content:flex-start; gap:8px; top:2px; left:8px; width:calc(var(--n3-rail) - 16px); padding:0 12px; font-size:21px;} /* 2026-12-25 (UISWARM1-HOME): the rail's wordmark is the button (was text) */
   html[data-layout="A"] #nav3Tabs button{flex-direction:row; justify-content:flex-start; gap:14px; padding:0 18px; min-height:52px; font-size:15px;}
 }
 /* 2026-12-18 (UIUX1-A): phone bar = Home, Map, Camp, Shop, More; the rail (768 px up) = the Tier 1 places, Profile and Settings at the foot */
@@ -16925,9 +16923,16 @@ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{
 html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;}
 @media (min-width:768px){ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:12px; left:calc(var(--n3-rail) + 12px);} html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:24px !important; left:calc(50% + var(--n3-rail) / 2);} }
 @media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
-/* Tier 2 (UIFILTER1-1 rule 5): icons, the active one labelled; the full name stays in aria-label and title */
-html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc:not(.is-here) b{display:none;}
+/* 2026-12-25 (UISWARM1-HOME, CRIT2-10): every sub-tab is named: beside its icon from 900 px, under it below that */
+@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-shortcuts{flex:0 1 auto; justify-content:center;} html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 0; flex-direction:column; gap:1px; min-width:44px; max-width:76px; padding:4px 1px; border-radius:14px; white-space:normal; text-align:center;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:10px; line-height:1.1;} }
 html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc{min-width:44px; justify-content:center;}
+/* 2026-12-25 (UISWARM1-HOME): the title logo, top left (the head of the rail on a wide layout A) */
+.brand-home{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:none; box-sizing:border-box; min-width:44px; height:44px; padding:0; border:1px solid var(--surface-border); border-radius:999px; background:var(--surface); color:var(--ink); font:18px 'MedievalSharp', serif; cursor:pointer; pointer-events:auto;}
+.brand-home span{font-size:22px; line-height:1;} .brand-home b{display:none; font-weight:400;}
+.brand-home:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
+html[data-layout] #brandHomeBtn{order:0;} body[data-tab="home"] #brandHomeBtn{display:none;}
+@media (min-width:900px){ .brand-home{padding:0 14px 0 10px;} .brand-home b{display:inline;} }
+@media (min-width:768px){ html[data-layout="A"] .topbar-wrap{z-index:97 !important;} html[data-layout="A"] #brandHomeBtn{position:fixed; top:4px; left:4px; width:calc(var(--n3-rail) - 8px); height:56px; flex-direction:column; gap:0; padding:0; border:0; border-radius:12px; background:none; font-size:12.5px;} html[data-layout="A"] #brandHomeBtn b{display:block;} }
 /* A and C in fights: the HUD's quick actions move to one bottom bar (the real buttons stay, hidden, and get clicked) */
 html[data-layout="B"] #appWrap.in-match .top-row-controls > .btn, html[data-layout="B"] #appWrap.in-match .top-row-controls .settings-btn{min-width:40px; height:40px;}
 html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-end; gap:6px;}
@@ -16962,14 +16967,13 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 .nav4-tier1{display:flex; align-items:center; gap:6px; flex:1 1 0; min-width:72px; order:2; overflow-x:auto; scrollbar-width:none; padding:2px 0;}
 .nav4-tier1::-webkit-scrollbar{display:none;} .nav4-tier1 > *{flex:0 0 auto; order:0 !important;}
 .nav4-tier1 .home-nav-btn.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
-.nav4-tier1 > #homeNavBtn{position:sticky; left:0; z-index:1;} /* 2026-12-07 (TESTFIX33): on a phone the row scrolled the 🏠 off screen (Map at 360 px, Arena / Raid at 390); it stays pinned at the row's start */
 .nav4-tier1 .nav4-t1[hidden]{display:none !important;}
 @media (max-width:560px){ html[data-layout="B"] .topbar .pb-title{display:none !important;} .nav4-tier1{gap:4px;} } /* the current page's name rides on its button (aria-label); the row scrolls */
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
 /* 2026-12-23 (FIXB-UI1, B41): layout B on a phone: the Tier 1 places shared a ~115 px scroller with the core, so the 🗺️ scrolled off the left edge. The core is one row (back, 🏠, 🗺️, Energy, 👤, ⚙️); the places wrap to their own row under it */
 @media (max-width:560px){
   html[data-layout="B"] .topbar .nav4-tier1{display:contents;}
-  html[data-layout="B"] .topbar #homeNavBtn{order:2 !important;} html[data-layout="B"] .topbar #ui14MapNavBtn{order:3 !important;}
+  html[data-layout="B"] .topbar #ui14MapNavBtn{order:3 !important;}
   html[data-layout="B"] .topbar .nav4-tier1 > .nav4-t1, html[data-layout="B"] .topbar #dungeonKeyBtnTop{order:13 !important;}
   html[data-layout="B"] #appWrap .topbar::after{content:''; display:block !important; order:12; flex:0 0 100%; height:0;} /* the line break between them (#appWrap: over the has-many break at order 8) */
 }
@@ -16986,13 +16990,13 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
 .n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.8);}
 .n5-sub{font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;}
 .n5-box .home-tutorial-lock{margin:0; color:inherit;}
-.n5-dest{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;}
-.n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 2px; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); box-shadow:0 3px 0 var(--surface-border); cursor:pointer;}
-.n5-go span{font-size:28px; line-height:1;} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 13px/1.15 'Baloo 2', system-ui, sans-serif;}
+.n5-dest{display:grid; grid-template-columns:repeat(5, minmax(0, auto)); justify-content:space-between; gap:2px;}
+.n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:6px 0; border:0; border-radius:14px; background:none; color:var(--page-ink); text-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer;}
+.n5-go span{font-size:36px; line-height:48px;} .n5-go .area-sprite{width:52px; height:52px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 12px/1.15 'Baloo 2', system-ui, sans-serif;}
 .n5-go.is-locked{opacity:.5;}
 .n5-ascend.is-locked{box-shadow:inset 0 0 0 600px rgba(0,0,0,.55);} /* 2026-12-23 (POLISH1223): the Expedition is still closed */
 .n5-go:focus-visible, .n5-box:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
-@media (hover:hover){ .n5-go:hover{background:var(--surface-2);} .n5-box:not(.is-locked):hover{transform:translateY(-4px); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 10px 24px -4px var(--accent);} }
+@media (hover:hover){ .n5-go:hover{background:rgba(255,255,255,.14);} .n5-box:not(.is-locked):hover{transform:translateY(-4px); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 10px 24px -4px var(--accent);} }
 .n5-box:not(.is-locked):active{transform:translateY(-1px) scale(.99); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 4px 14px -2px var(--accent);}
 @media (prefers-reduced-motion:reduce){ .n5-box{transition:none;} .n5-box:not(.is-locked):hover, .n5-box:not(.is-locked):active{transform:none;} }
 .n5-foot{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;} .n5-foot .hv2-chips{display:contents;}
@@ -17000,14 +17004,14 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
   .n5-menu{grid-template-columns:minmax(0, 2.6fr) minmax(220px, 1fr); column-gap:16px;}
   .n5-box{min-height:300px;}
   .n5-dest, .n5-foot{grid-column:1 / -1;}
-  .n5-dest{grid-template-columns:repeat(8, minmax(0, 1fr));}
-  .n5-go{min-height:96px;} .n5-go span{font-size:34px;}
+  .n5-dest{justify-self:center; width:min(640px, 100%); grid-template-columns:repeat(5, minmax(0, 1fr));}
+  .n5-go{min-height:96px;} .n5-go .area-sprite{width:64px; height:64px;} .n5-go span{font-size:44px; line-height:60px;}
 }
 @media (max-width:560px){ /* the whole menu on one phone screen: the title is for screen readers, the flavour line waits on the map, Ascend is a slim row */
   #view-home .home-menu.is-hv2.is-n5{margin-top:0;} #view-home .home-menu.is-n5 .home-menu-title{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
   .n5-menu{gap:8px;} .n5-h{font-size:22px;}
   .n5-box.n5-ascend{min-height:120px;}
-  .n5-go{min-height:64px;} .n5-go span{font-size:24px;}
+  .n5-go{min-height:64px;} .n5-go span{font-size:30px;}
 }
 /* NAV5:END */
 /* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
@@ -17463,6 +17467,8 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
   <div class="topbar-wrap">
   <div class="topbar">
     <!-- 2026-11-27 (UISWEEP3, UISWEEP-1): one bar on every page: back first, the page's own buttons (#pageBackBar, filled by refreshPageBar), then the fixed core Home, Map, Settings, Energy, Account. The acorn brand tile and the 💬 button left the bar (Feedback is a row in Settings). -->
+    <!-- 2026-12-25 (UISWARM1-HOME, owner 10:38): the title logo opens the main menu; no Main Menu / Home item in any nav -->
+    <button type="button" class="brand-home" id="brandHomeBtn" title="Main Menu" aria-label="Main Menu"><span aria-hidden="true">🌰</span><b aria-hidden="true">Bramblewood</b></button>
     <div class="page-back-bar dock-left" id="pageBackBar" hidden></div>
     <!-- 2026-09-20, per explicit request ("Have a 'Home' landing page... contains the Play,
          Deck, Codex"): navigation between sections now happens from the Home menu itself (see
@@ -17470,7 +17476,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
          strip is gone — this single Home button is the one persistent way back to that menu from
          anywhere else in the app. Hidden while already on Home (see switchTab()). -->
     <!-- 2026-10-24 (package NE, owner 17:34 #21: "Home is reduced to just an icon as well"): the 🏠 alone; its name stays in title / aria-label. -->
-    <nav class="nav4-tier1" id="nav4Tier1" aria-label="Main"><button class="home-nav-btn ne-home-icon" id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠</span></button>
+    <nav class="nav4-tier1" id="nav4Tier1" aria-label="Main">
     <!-- 2026-11-02 (package UI14, owner JJ16: "feature pages (Codex etc.): a top-right nav button straight to the conquest map"): 🗺️ beside 🏠; ui14SyncMapNav() in arena_app.js. -->
     <button class="home-nav-btn ne-home-icon ui14-map-nav" id="ui14MapNavBtn" type="button" title="Conquest map" aria-label="Conquest map" hidden><span class="tab-emoji" aria-hidden="true">🗺️</span></button>
     <!-- 2026-10-16 (user: "the daily dungeon key logo visible in small beside HOME and ARENA ... (same throughout)"): the 🗝️ Dungeons key
