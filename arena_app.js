@@ -12718,7 +12718,7 @@ function openCardDetail(defId, opts){
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
   if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
-  if(adminModeEnabled && !bwDataReady('card-notes')) bwData('card-notes').then(()=>{ if(cardDetailOpenId === defId && !overlay.hidden && ![...overlay.querySelectorAll('input,textarea,select')].some(el=> el === document.activeElement || (el.defaultValue != null && el.value !== el.defaultValue))) openCardDetail(defId, opts); }, ()=>{}); // 2026-12-25 (CLEANUP1-P1): the dated note arrives with the card-notes file
+  if(adminModeEnabled && !bwDataReady('card-notes')){ let typed = false; overlay.addEventListener('input', ()=>{ typed = true; }, {once: true}); bwData('card-notes').then(()=>{ if(!typed && cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }, ()=>{}); } // 2026-12-25 (CLEANUP1-P1): the dated note arrives with the card-notes file
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
   overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
