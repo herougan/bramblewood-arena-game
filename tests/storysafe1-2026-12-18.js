@@ -77,6 +77,7 @@ async function browser(){
       const routes = {pvp:"(()=>{ const d = window.__bwMainDeck(); return startLiveRankedMatch({myDeck:d, oppDeck:d, mySeat:1, myCharacter:'castle', oppCharacter:'castle', oppName:'Stub'}); })()",
         expedition:"(()=>{ expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); expeditionUpdate(s=>{ s.run.pending = {k:'fight', foe:{ghost:1}, seed:5}; return true; }); return startExpeditionFight(); })()",
         raid:"(()=>{ isSignedIn = ()=> true; myCurrencies.raidPoints = 10; deckSizeOkOrWarn = ()=> true; cloudRaidBosses = [{id:'bx', name:'Bx', stats:{hqHp:60, deck:window.__bwMainDeck()}}]; return startRaidMatch('bx'); })()"};
+      await pg.evaluate("ensureGroup('expedition')"); // 2026-12-25: the Expedition's code loads on first use (EXSHELL1); a player opens its page first
       await pg.evaluate("window.dialogueReadMs = ()=> 600000; DIALOGUES.ss_d = {lines:[{who:'shieldback', text:'Dock one.'}, {who:'swiftpaw', text:'Dock two.'}]};");
       for(const [k, code] of Object.entries(routes)){
         await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});

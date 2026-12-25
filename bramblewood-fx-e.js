@@ -118,7 +118,8 @@ let ambRaf = 0, ambLast = 0;
 function ambLoop(now){
   ambRaf = 0; if(!AMB_LIVE.size) return;
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
-  if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
+  if(document.body.classList.contains('sty-staging')) ambLast = now; // 2026-12-25 (STORY2): the map's fog and fireflies hold still under a story scene (5-6 ms of its opening frames, tests/story1stage)
+  else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
   if(AMB_LIVE.size) ambRaf = requestAnimationFrame(ambLoop);
 }
 const SPR = new Map();
