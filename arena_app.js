@@ -67279,7 +67279,7 @@ function renderShopShelves(grid, signedIn){
     if(!opts.includes(shopQty[it.pack.id])) shopQty[it.pack.id] = 1;
     const st = shelfStatus(it.pack), qty = consolidated ? shopQty[it.pack.id] : it.qty, afford = canAffordPacks(it.pack, qty);
     const short = ()=>{ const c = shelfPrice(it.pack, qty); const g = Math.max(0, c.gold-(myCurrencies.gold||0)), m = Math.max(0, c.gems-(myCurrencies.gems||0)); return 'Need ' + [g?`${g} more 🍁`:'', m?`${m} more 🍂`:''].filter(Boolean).join(' + '); };
-    const label = (qty > 1 ? `Open ${qty} packs` : 'Open') + ` · <span class="btn-price">${shelfPriceHTML(shelfPrice(it.pack, qty))}</span>`; // 2026-12-25 (UISWARM1-SHOP): the price on the button
+    const label = `<span>${qty > 1 ? `Open ${qty} packs` : 'Open'}</span> <span class="btn-price">${shelfPriceHTML(shelfPrice(it.pack, qty))}</span>`; // 2026-12-25 (UISWARM1-SHOP): the price on the button
     el.innerHTML = `<div class="counter-goods">${shelfGoodsHTML(it.pack, qty)}</div>
       <div class="counter-info">${shelfDetailHTML(it.pack, qty)}</div>
       <div class="counter-act">${!st && opts.length > 1 ? `<div class="pack-qty" role="group" aria-label="How many packs">${opts.map(q=> `<button type="button" class="pq-opt${q===qty?' is-on':''}" data-pq="${q}" aria-pressed="${q===qty}">×${q}</button>`).join('')}</div>` : ''}${st ? '' : `<button class="btn primary" data-buypack="${it.pack.id}" ${qty>1?`data-qty="${qty}"`:''} ${(signedIn && !afford)?'disabled':''}>${signedIn ? (afford ? label : short()) : '🔒 Sign in to open'}</button>`}</div>`;
