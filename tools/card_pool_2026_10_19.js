@@ -12,6 +12,7 @@
 //   node tools/card_pool_2026_10_19.js write             write the tuned cards (with their creatorNotes) into canonical/cards.json
 //   node tools/card_pool_2026_10_19.js check             budget + win rate of the pool cards as written (no tuning)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const GAMES = 120;

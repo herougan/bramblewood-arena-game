@@ -6,6 +6,7 @@
 // falling short); the swap whose stat score (skirmishCardScore x copies) moves least wins. Blend fights first, the boss last.
 //   node tools/skir3/mix_2026_11_12.js [--apply]   -> arena_app.js, docs/balance/skir3/mix-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;

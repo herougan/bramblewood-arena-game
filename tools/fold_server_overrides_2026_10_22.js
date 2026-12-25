@@ -13,6 +13,7 @@
 //   - a card the file does not have (Ember Tetra) is added with the row's fields, no source (none is given) and no art.
 //   node tools/fold_server_overrides_2026_10_22.js plan|apply     plan -> docs/balance/server-overrides/fold-plan-2026-10-22.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs', 'balance', 'server-overrides');
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), PLAN_FILE = path.join(DIR, 'fold-plan-2026-10-22.json');

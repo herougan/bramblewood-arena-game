@@ -1,4 +1,5 @@
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // SPEED1 (2026-10-31): the `bake` step: the PRO re-bake and the BPRO rebuild, after the cards changed.
 //   run.sh bake [--dry] [--no-bpro] [--bpro-all] [--maps 0-20] [--minutes M] [--budget G]
 // 1. tools/opt/skill2_pro_rebake_2026_10_31.js: every stored average field and every PRO / BPRO showcase leader re-computed under the current

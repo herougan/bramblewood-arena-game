@@ -14,6 +14,7 @@
 // ladder (roadRarityCap) and the deck rank caps (BramblewoodBudget.deckRankOver, the leader counted). A fight's own reward card stays on its deck.
 // The deck keeps its total copies and its battle rating (enemyDeckLevel, the leader counted from Map 2) within 10% of what it was.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G, MAPS = G.CONQUEST_MAPS;

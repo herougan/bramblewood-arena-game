@@ -327,7 +327,7 @@ async def to_map(f):
         await f.clear()
         st = await f.ev("({tab: currentTab, sub: playSubTab, match: !!matchState})")
         if st['tab'] == 'play' and st['sub'] == 'conquest' and not st['match']: return True
-        if st['tab'] == 'home': await f.tap('.n5-go[data-n5="road"]', 'the main menu\'s Map', secs=8, must=False)
+        if st['tab'] == 'home': await f.tap('#homeExploreBtn', 'the main menu\'s Exploration box', secs=8, must=False)
         else: await f.tap('#nav3Tabs [data-n3="road"]', 'Map in the nav', secs=8, must=False)
         await f.pg.wait_for_timeout(1200)
     return False
@@ -364,7 +364,7 @@ async def road_intro(f):
     # ---- 5. the main menu: the Exploration box, open
     await f.begin('main menu')
     await f.clear()
-    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav')
+    if await f.ev("currentTab") != 'home': await f.tap('#brandHomeBtn', 'the title logo')
     if not await f.wait("currentTab === 'home' && !!document.getElementById('homeExploreBtn')", 15): f.fail('the main menu did not open')
     await pg.wait_for_timeout(1200); await f.clear(); await f.overflow('main menu'); await f.shot('main menu')
     if await f.ev("!!document.querySelector('#homeExploreBtn .home-tutorial-lock')"): f.fail('the Exploration box still says "Finish the tutorial"')
@@ -458,7 +458,7 @@ async def shop(f):
         await to_map(f)
         if not await f.wait("!!document.querySelector('.map-spot[data-spot=\"shop\"]')", 6):
             log(f.w, f'the Cart is not on this map ({await f.ev("conquestSelectedMap")}): the main menu\'s Exploration box, to the next stop\'s map')
-            await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8)
+            await f.tap('#brandHomeBtn', 'the title logo', secs=8)
             await f.tap('#homeExploreBtn', 'the Exploration box'); await pg.wait_for_timeout(1800); await f.clear()
         await f.shot('cart spot')
         await f.tap('.map-spot[data-spot="shop"]', 'the Traveller\'s Cart')
@@ -501,7 +501,7 @@ async def shop(f):
 async def menu_place(f, key, label, expect_js, locked_ok=True):
     """A main-menu place: open (the screen expect_js says) or locked (a toast, nothing else moves)."""
     pg = f.pg
-    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8)
+    if await f.ev("currentTab") != 'home': await f.tap('#brandHomeBtn', 'the title logo', secs=8)
     if not await f.wait("currentTab === 'home' && !!document.querySelector('.n5-go')", 10): f.fail('the main menu did not open'); return None
     await f.clear()
     locked = await f.ev(f"!!document.querySelector('.n5-go[data-n5=\"{key}\"].is-locked')")
@@ -547,8 +547,8 @@ async def places(f):
             await f.ev(f"(()=>{{ conquestSelectedMap = '{main}'; conquestSelectedNodeKey = null; renderPlay(); }})()"); await pg.wait_for_timeout(1200)
     await f.begin('settings / profile')
     await menu_place(f, 'profile', 'Profile', "currentTab === 'profile'")
-    if await f.ev("currentTab") != 'home': await f.tap('#nav3Tabs [data-n3="home"]', 'Main Menu in the nav', secs=8); await pg.wait_for_timeout(1000)
-    await f.tap('.n5-go[data-n5="settings"]', 'the main menu\'s Settings')
+    if await f.ev("currentTab") != 'home': await f.tap('#brandHomeBtn', 'the title logo', secs=8); await pg.wait_for_timeout(1000)
+    await f.tap('#nav3Avatar', 'the avatar'); await f.tap('#nav3Menu [data-i="2"]', 'the avatar menu\'s Settings')
     if not await f.wait("!!(typeof SETTINGS_OPEN !== 'undefined' && SETTINGS_OPEN && SETTINGS_OPEN.size)", 8): f.fail('Settings did not open'); await f.shot('no settings')
     else:
         await pg.wait_for_timeout(1000); await f.overflow('settings'); await f.shot('settings')

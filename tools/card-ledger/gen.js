@@ -1,3 +1,4 @@
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // Card Ledger data (2026-10-11): node tools/card-ledger/gen.js out.json, then swap __DATA__ in template.html for it.
 const fs=require('fs'), R=require('path').join(__dirname,'..','..')+'/';
 const src=fs.readFileSync(R+'arena_app.js','utf8');

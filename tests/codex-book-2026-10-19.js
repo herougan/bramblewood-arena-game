@@ -69,7 +69,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   pg = R.bookPaginate([500, 50], 300, 10, null);
   ok(JSON.stringify(pg) === '[[0],[1]]', '2. an entry taller than a page still gets one (it scrolls inside)');
   ok(/heights = \[\.\.\.meas\.children\]\.map\(c=> c\.offsetHeight \+ 1\)/.test(src) && /I\.translateTextNode\(n\)/.test(fnSrc('bookBuild')), '2. entries are measured at the page\'s width, as they will read (translated)');
-  ok(/S\.pages = \[\{toc:true\}\]\.concat/.test(src) && /bk-az/.test(fnSrc('bookTocHTML')), '2. page 1 is the contents, with an A to Z index');
+  ok(!/toc:true/.test(src) && /S\.az/.test(fnSrc('bookStrip')), '2. no contents page: the A to Z strip turns to a letter');
 }
 
 // ---- 3. reveal gating
@@ -134,7 +134,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   const bar = R.collectionScoreBarHTML();
   ok(/<b>42<\/b> \/ 100/.test(bar) && bar.includes('5 of 10 cards') && bar.includes('2 of 3 brambles') && bar.includes('1 of 3 achievements') && bar.includes('1 ready to claim') && /width:42%/.test(bar), '5. the Codex bar shows the score, its bar and the counts');
   ok(/const c = collectionStats\(\);/.test(fnSrc('collectionScoreInfo')) && /owned = ids\.filter\(id=> \(!defs\[id\]\.locked && !isCardHiddenForPlayer\(defs\[id\]\)\) \|\| \(myCardCopies\[id\]\|\|\[\]\)\.length\)/.test(fnSrc('collectionStats')), '5. it counts only owned cards (collectionStats)');
-  ok(/<div id="codexScore" class="cx-score-wrap"><\/div>/.test(fnSrc('codexShell')) && /sc\.innerHTML = collectionScoreBarHTML\(\)/.test(fnSrc('renderCodex')), '5. the bar is at the bottom of every Codex tab');
+  ok(/<div id="codexScore" class="cx-score-wrap"><\/div>/.test(fnSrc('codexShell')) && /sc\.innerHTML = collectionScoreBarHTML\(\)/.test(fnSrc('renderCodex')), '5. the bar is at the bottom of the Cards tab');
   // ---- 6. the Profile
   const card = R.profileCollectionCardHTML();
   ok(card.includes('Collection score: 42 / 100') && card.includes('id="pfScoreBtn"'), '6. the Profile card shows the score');
@@ -154,7 +154,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
     const miss = keys.filter(k=> !pack[TEXT[k]]); ok(!miss.length, `7. ${code} has them all (missing: ${miss.join(', ')})`); }
   // no inline English in the new templates (admin-only buttons excepted, as before)
   const ADMIN = ['Edit rewards', 'Get all', 'Admin: add one copy of every card in this section to your collection'];
-  for(const f of ['albumPageHTML', 'albumDraw', 'codexPagerNavHTML', 'codexEdgeTabsHTML', 'renderSkillBook', 'bookBuild', 'bookTocHTML', 'bookSpreadHTML', 'bookEntryHTML', 'collectionScoreBarHTML', 'profileCollectionCardHTML']){
+  for(const f of ['albumPageHTML', 'albumDraw', 'codexPagerNavHTML', 'codexEdgeTabsHTML', 'renderSkillBook', 'bookBuild', 'bookStrip', 'bookSpreadHTML', 'bookEntryHTML', 'collectionScoreBarHTML', 'profileCollectionCardHTML']){
     let s = fnSrc(f); ok(s, `7. ${f} exists`);
     s = s.replace(/\/\*[\s\S]*?\*\//g, '');
     const words = templateTexts(s).map(t=> t.replace(/<[^>]*>/g, ' ')).join(' ');

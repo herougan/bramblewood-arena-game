@@ -3,6 +3,7 @@
 // of the target / beyond 20, of all, and the worst maps (mean gap). Rows carry their band from measure time (skirmish_pass bandOf).
 //   node tools/road50/status.js <tag> [<tag> ...] [--maxmap=50] [--list]   later tags win per fight (a round's re-measure over the full measure)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), tags = argv.filter(a=> !a.startsWith('--')), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const MAXMAP = +opt('maxmap', 50), rows = {};

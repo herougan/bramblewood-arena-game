@@ -6,6 +6,7 @@
 // cards and foes (19% of its cards heal; 31% of its fight-deck copies, the road's most healer-dense map), nothing added.
 //   node tools/price3b/pools_2026_12_05.js        writes docs/balance/price3b/pool-<name>.json and prints each pool's enabler share
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), ROOT = path.join(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'bench', 'lib.js')), LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
 const gm = L.O.loadGame(ROOT), G = gm.G, D = gm.D;

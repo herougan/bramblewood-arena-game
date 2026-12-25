@@ -17,6 +17,7 @@
 // Evasive: priced by missMult on the stats, a budget constant), the time-of-day skills (zeit: priced by the 4-round rule at their uptime, in
 // 3A + H already), the context and threshold skills (braces x a measured share).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'balance', 'skill2-measures-2026-10-31.json');

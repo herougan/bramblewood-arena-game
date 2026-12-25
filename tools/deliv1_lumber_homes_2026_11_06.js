@@ -6,6 +6,7 @@
 // Delivery, the carriers on no BAL12 row (Beaver Lumberjack, Otter Angler ...) had no home value, and the table's existing rows were not read.
 //   node tools/deliv1_lumber_homes_2026_11_06.js [--write]   -> docs/balance/deliv1-lumber-homes-2026-11-06.json (+ the table with --write)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('./bench/lib.js'), BB = require('../bramblewood-budget.js');
 const ROOT = L.ROOT, gm = L.O.loadGame(ROOT), r3 = v => Math.round(v * 1000) / 1000;

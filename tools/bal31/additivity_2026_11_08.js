@@ -27,6 +27,7 @@
 //   - rate: the stat yardstick on the three bodies at this level (no anchors file at Level 9), held fixed; the ladder's L1 / L5 rates beside it.
 // Nothing is written to canonical/: prices stay the owner's call.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os');
 const C = require('./common.js'), ROOT = C.ROOT, OUT = path.join(ROOT, 'docs', 'balance', 'bal31');
 const VERSION = '1.0.0 (2026-11-08, BAL31)', SPEED = 60;

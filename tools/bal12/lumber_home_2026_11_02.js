@@ -11,6 +11,7 @@
 // points, +1 Health 1). 95% intervals: a bootstrap over fights. Each context's pool mean Lumber cost is the mean `cost` of its pool's cards
 // (deck draws are uniform over the pool's cards, so this is what a random deck pays on average).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('../bench/lib.js'), CANON = require('../skill_canon_2026_10_31.js');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };

@@ -48,6 +48,7 @@
 // The 2026-10-18 pass: docs/skirmish-pass-2026-10-18.md; its rounds are in docs/balance/skirmish-pass-tune-log.jsonl.
 // Babel Spire floors are not covered (their decks are rated, levelled to 11-20 and rebuilt at load; tune them with TOWER_* instead).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));

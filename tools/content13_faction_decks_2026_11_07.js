@@ -14,6 +14,7 @@
 //   node tools/content13_faction_decks_2026_11_07.js check              every deck in arena_app.js's Drill Grounds is legal and faction-pure (exit 1 if not)
 //   node tools/content13_faction_decks_2026_11_07.js measure [--games 200]  the Map reference (as the game deals it there) against each deck
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'balance', 'content13');

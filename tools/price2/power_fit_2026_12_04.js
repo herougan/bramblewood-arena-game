@@ -13,6 +13,7 @@
 // Skills: the same model plus one 0/1 term a skill (the PRICE2 list); its coefficient / b is what the card plays above its filled budget, in
 // x1 points; for a half-miss skill the multiplier that would close it (the carriers' median), for a priced one the price shift.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), L = require('../budget3/lib_2026_12_03.js');
 const ROOT = L.ROOT, ctx = L.load(), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
 const P3 = L.J('docs/balance/cardpow3/cardpow3-2026-12-04.json'), D = ctx.BB.DEFAULTS, B = ctx.table.budget || {};

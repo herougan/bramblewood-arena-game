@@ -4,6 +4,7 @@
 // map and in all, plus each fight's row in every tag.
 //   node tools/skir2/totals_2026_11_11.js bal46w400 skir1w400 skir2w400   -> docs/balance/skir2/road-totals-<last tag>.json (+ a table on stdout)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const rowsOf = tag => { const by = {}, f = path.join(ROOT, 'docs', 'balance', `skirmish-pass-${tag}.jsonl`); if (!fs.existsSync(f)) throw new Error('no ' + f);

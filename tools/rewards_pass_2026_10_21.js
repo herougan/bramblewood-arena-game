@@ -10,6 +10,7 @@
 // reward ({kind:'pack', tier:11, side}: in no pack, handed out by the faction reward track), or a raid / smith / nest / base / quest /
 // secret / Easter egg / materia card, or awaitingSource (no source yet: the owner places it).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'balance', 'rewards-pass-2026-10-21.json');

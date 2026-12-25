@@ -5,6 +5,7 @@
 // Writes SKIR1's fit format to docs/balance/skir3/<dir>/<code>.json for tools/skir3/decks_2026_11_12.js fitapply --dir <dir>.
 //   node tools/skir3/jump_2026_11_12.js --codes 7-6,2-2 [--walks 160] [--dir jump] [--slack 1] [--seed 7]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const file = path.resolve(__dirname, '..', 'listfix3', 'jump_2026_11_11.js');
 let src = fs.readFileSync(file, 'utf8');

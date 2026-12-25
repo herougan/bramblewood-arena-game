@@ -13,6 +13,7 @@
 // Skirmish decks are not touched. Writes docs/balance/bal7-shield-refit-2026-10-28.json with every move.
 //   node tools/bal7_shield_refit_2026_10_28.js [apply]     (apply also writes the two prices into canonical/skill-costs.json)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js');
 const SCF = path.join(ROOT, 'canonical', 'skill-costs.json');

@@ -4,6 +4,7 @@
 //   node tools/content12_budget_2026_11_06.js id [id ...]      node tools/content12_budget_2026_11_06.js --all [--out]
 //   node tools/content12_budget_2026_11_06.js --try '<json card patch>' id    (a what-if line: {"attack":2,"health":9,"effects":{...}})
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SC = require(path.join(ROOT, 'tools', 'skill_costs.js'));
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));

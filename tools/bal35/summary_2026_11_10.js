@@ -4,6 +4,7 @@
 // arena_app.js after the apply).
 //   node tools/bal35/summary_2026_11_10.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance', 'bal35');
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');

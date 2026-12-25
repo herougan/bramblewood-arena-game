@@ -4,6 +4,7 @@
 // slot k's fight in slot 1, 200 games each on the road seeds (9100 + 37g), the Map reference, BAL28-1 a in force (the CPU's Bower muted).
 //   node tools/bal33/swap_options_2026_11_09.js [games=200] -> docs/balance/bal33/swap-options-2026-11-09.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = L.G;

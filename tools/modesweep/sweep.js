@@ -152,7 +152,7 @@ async function stressCases(b, url){
       if(st.ms){ // back in a fight asks "forfeit?" on the page (ui51Back); a second back asks again; Cancel plays on
         for(let k = 0; k < 2; k++){ const dlg = await pg.evaluate(()=> !!document.querySelector('.bw-text-dialog')); if(!dlg) add(c, w, 'dead', 'back ' + (k + 1) + ' in a fight asked nothing and did not leave'); else { await pg.keyboard.press('Escape'); await pg.waitForTimeout(500); if(await pg.evaluate(()=> !!document.querySelector('.bw-text-dialog'))) add(c, w, 'stuck', 'Escape does not close the forfeit question'); }
           if(k === 0){ await pg.mouse.click(w / 2, 40); await pg.waitForTimeout(200); await pg.evaluate(()=>{ history.back(); }); await pg.waitForTimeout(1200); } }
-        await humanPassWorks(pg, c, w, 'after back'); } else { const home = await pg.evaluate(()=> !!document.getElementById('homeNavBtn') && document.getElementById('homeNavBtn').offsetParent !== null); if(!home) add(c, w, 'stuck', 'back left the fight with no way Home on screen'); }
+        await humanPassWorks(pg, c, w, 'after back'); } else { const home = await pg.evaluate(()=> !!document.getElementById('brandHomeBtn') && document.getElementById('brandHomeBtn').offsetParent !== null); if(!home) add(c, w, 'stuck', 'back left the fight with no way Home on screen'); }
       // a swipe on the board must not scroll the page or reload it
       await pg.evaluate(()=> window.__navs = 0); await pg.mouse.move(100, 300); await pg.mouse.down(); await pg.mouse.move(300, 300, {steps: 6}); await pg.mouse.up(); await pg.waitForTimeout(500); });
   }

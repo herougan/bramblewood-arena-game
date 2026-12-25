@@ -5,6 +5,7 @@
 //   b) Fen Mink 1/8 (SET in tools/refit3/gh_2026_11_17.sh) with REFIT2's 5-6 / 5-4 lane decks (refit2-fixes.jsonl), plus a)'s 5-2, 4-3, 4-5.
 // Writes docs/balance/refit3/whatif/opt-a.jsonl and opt-b.jsonl.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
 const hp1 = rd('docs/balance/refit2/hp/health-fresh.jsonl'), hp2 = rd('docs/balance/refit2/hp/health-fresh2.jsonl'), r2 = rd('docs/balance/refit2/refit2-fixes.jsonl');

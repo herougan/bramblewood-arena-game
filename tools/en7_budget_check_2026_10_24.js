@@ -3,6 +3,7 @@
 // whether any card's budget check flips. Old = the table and tools at a given git ref (default HEAD), new = the working tree.
 //   node tools/en7_budget_check_2026_10_24.js [--ref HEAD] [--json docs/balance/en7-prices-2026-10-24.json]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), args = process.argv.slice(2), arg = k=>{ const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const ref = arg('--ref') || 'HEAD', out = arg('--json');

@@ -3,6 +3,7 @@
 // (state/pool-low.json, ctx poollo) or only from Rare and up (state/pool-high.json, ctx poolhi), against the full pool (the shared measure), bramble 15.
 // Usage: node tools/pipeline/pool_report.js   writes docs/balance/pipeline/pool-2026-11-22.json, prints counts and the movers.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..', '..', 'docs/balance/pipeline'), J = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 const R = J('measures.json').results, keys = J('state/carrier-keys.json'), r2 = v => Math.round(v * 100) / 100, rows = [], n = {};
 const w = k => R[k] && R[k].test ? R[k].test.worthRuler : null, inc = x => { n[x] = (n[x] || 0) + 1; };

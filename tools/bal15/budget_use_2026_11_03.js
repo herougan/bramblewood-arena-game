@@ -7,6 +7,7 @@
 // before-price snapshot holds the last price step's input, which was BAL15's first price run).
 //   node tools/bal15/budget_use_2026_11_03.js [--before <{table, constants} snapshot>]   -> docs/balance/bal15/budget-use-2026-11-03.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 process.env.SKILL2_MISSMULT = process.env.SKILL2_MISSMULT || '1';
 process.env.SKILL2_NO_NAMED = '1';
 { const i = process.argv.indexOf('--before'); process.env.SKILL2_OLD_TABLE = i >= 0 ? process.argv[i + 1] : require('path').join(__dirname, '..', '..', 'docs', 'balance', 'pipeline', 'state', 'skill-costs.before-price.json'); } // a {table, constants} snapshot

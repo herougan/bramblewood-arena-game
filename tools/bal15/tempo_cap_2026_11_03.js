@@ -8,6 +8,7 @@
 //   cap 1 at N x (1 - f) (the term moved to cap 1): which cards it puts over (cap-1 use over 1 - f).
 //   node tools/bal15/tempo_cap_2026_11_03.js <bench-contrib json>   -> docs/balance/bal15/tempo-cap-2026-11-03.json (+ .md)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 process.env.SKILL2_MISSMULT = process.env.SKILL2_MISSMULT || '1';
 process.env.SKILL2_NO_NAMED = '1';
 const fs = require('fs'), path = require('path');

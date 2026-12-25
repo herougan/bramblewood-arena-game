@@ -16,6 +16,7 @@
 // beside the enemy's and marked. Reading: a card with a large step effect in a fight is what the fight hangs on; a fight no card moves much is
 // carried by its bramble, level or field (the step effect column says so).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };

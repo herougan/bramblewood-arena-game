@@ -6,6 +6,7 @@
 // (8 games an opponent) for gauntletWin. fieldWin stays the 11-06 round robin's (marked). Then: node tools/pvp1/pvp1.js apply
 //   node tools/listfix3/pvp_2026_11_11.js [--apply] [--workers 2]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('../pvp1/lib.js'), P = require('../pvp1/pvp1.js');
 const ROOT = L.ROOT, FILE = path.join(ROOT, 'canonical', 'pvp-test-decks.json'), RAW = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'pvp1-2026-11-06.json'), 'utf8'));

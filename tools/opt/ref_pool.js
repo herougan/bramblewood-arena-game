@@ -25,6 +25,7 @@
 // ref_vs_optimum.js and skirmish_pass.js measure --ref=ref-pool hand the map's deck in as opts.deck, which plays at referencePlayerLevel).
 // Dealing it in the game (Admin's reference picker, X-REF) needs refSetFor to read "decks": a small code change, left to a later package.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const POOLS = 'docs/balance/ref/ref-pool-pools.json', SET = 'docs/balance/ref/ref-pool.json';

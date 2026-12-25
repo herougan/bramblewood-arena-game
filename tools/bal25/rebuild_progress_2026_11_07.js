@@ -3,6 +3,7 @@
 // rateAll and byPhase for both passes), so `node tools/card_balance.js --v3 --resume --report-only` can re-fit the report without playing.
 // Used once: the first v3 run deleted its progress file on finishing (the tool keeps it now).   node tools/bal25/rebuild_progress_2026_11_07.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '..', '..', 'docs', 'balance', 'bal25');
 const rep = JSON.parse(fs.readFileSync(path.join(DIR, 'card-power.json'), 'utf8'));

@@ -66,7 +66,7 @@ async def hh1(b, url, w):
     await pg.evaluate("document.getElementById('pk1McClose').click()")
     # the card detail's kind chip, and the editor's Kind field
     r = await pg.evaluate("""(async()=>{ const W = ms=> new Promise(r=> setTimeout(r, ms)), out = {};
-      for(const id of ['caiman-hatchling', 'otter-paddler', 'grass-viper']){ openCardDetail(id); await W(250); const c = document.querySelector('#cardDetailOverlay .cd-kind'); out[id] = c ? c.textContent.trim() : null; document.getElementById('cdCloseBtn').click(); await W(100); }
+      for(const id of ['caiman-hatchling', 'otter-paddler', 'grass-viper']){ openCardDetail(id); await W(250); const c = document.querySelector('#cardDetailOverlay .cd-kind'); out[id] = c ? c.textContent.trim() : null; document.getElementById('cdCloseXBtn').click(); await W(100); }
       openCardEditor('caiman-hatchling'); await W(300); const k = document.getElementById('fKind'); out.editor = k ? {v: k.value, opts: [...k.options].map(o=> o.textContent.trim())} : null; closeCardEditor();
       openCardEditor('otter-paddler'); await W(300); const k2 = document.getElementById('fKind'); out.editor2 = k2 ? [...k2.options].map(o=> o.textContent.trim()) : null; closeCardEditor();
       return out; })()""")

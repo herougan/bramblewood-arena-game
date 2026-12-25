@@ -10,6 +10,7 @@
 // map numbers, canonical/upgrade-costs.json (Forge steps, tiers). Expected values, not dice: a fight won with chance p costs 1/p tries.
 // The ASSUMPTIONS block below is what a reader should argue with; every other number is the game's.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

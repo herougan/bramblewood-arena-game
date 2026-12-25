@@ -78,10 +78,10 @@ const cq = n=> JSON.stringify({completed: Array.from({length: n}, (_, i)=> 'm1:0
   ok(/\$\{codexSeparateAllowed\(\) \? `<button type="button" class="btn small \$\{codexGrouped\(\)/.test(src), '1. the Separated / All together button shows for admins too');
   ok(/const view = !\(codexGrouped\(\) && codexSeparateAllowed\(\)\) \? 'all' : adminModeEnabled \? \(codexFilter\.groupBy \|\| 'advance'\) : 'bands';/.test(src), '1. All together draws one list in the chosen sort');
 
-  // ======================================================================= 2. Achievements: Claim all (Map 15), every card shown
+  // ======================================================================= 2. Achievements: Claim all, every card shown
   { const f = src.slice(src.indexOf('function achievementsPanelHTML'), src.indexOf('function wireAchievementsPanel'));
     ok(/const ACHV_CLAIM_ALL_MAP = 15;/.test(src) && /const claimAllOpen = adminModeEnabled \|\| playerMapReach\(\) >= ACHV_CLAIM_ALL_MAP;/.test(f), '2. Claim all opens on Map 15 (admins always)');
-    ok(/id="achvClaimAll" \$\{claimAllOpen && ready \? '' : 'disabled'\}/.test(f) && /TX\('ui\.pg-map-n', \{n: ACHV_CLAIM_ALL_MAP\}\)/.test(f), '2. locked or nothing ready: disabled; locked names Map 15');
+    ok(/ready > 1 \? `<button[^`]*id="achvClaimAll"\$\{claimAllOpen \? '' : ' aria-disabled="true"'\}/.test(f) && /TX\('ui\.pg-map-n', \{n: ACHV_CLAIM_ALL_MAP\}\)/.test(f), '2. from 2 ready; locked before Map 15, naming it');
     ok((f.match(/achvClaimAll/g) || []).length === 1 && !/Claim all \$\{ready\}/.test(f), '2. one Claim all button (the header copy is gone)');
     const spots = src.slice(src.indexOf('const FEATURE_SPOTS = ['), src.indexOf('\n];', src.indexOf('const FEATURE_SPOTS = [')));
     ok(!/mapNumber:15\b/.test(spots), '2. Map 15 is quiet: no other feature opens there');

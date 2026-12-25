@@ -8,6 +8,7 @@
 // gainStone; Metal: Smelter, gain metal), the decks a Bedrock / Forged card would be built into.
 //   node tools/en5_state_uptime_2026_10_24.js [--games 2000] [--seed 1]      writes docs/balance/en5-state-uptime-2026-10-24.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

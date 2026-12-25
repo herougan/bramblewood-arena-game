@@ -17,6 +17,7 @@ if (!fs.__gzfs) {
   wrap('statSync', (o, g, p, r) => o(g, ...r)); // a gz-only file reports the compressed size
   wrap('lstatSync', (o, g, p, r) => o(g, ...r));
   wrap('accessSync', (o, g, p, r) => o(g, ...r));
+  wrap('copyFileSync', (o, g, p, r) => fs.writeFileSync(r[0], zlib.gunzipSync(fs.readFileSync(g)))); // 2026-12-25 (TESTDEBT7): skill-combos copies its setups
   const rf = fs.readFile; fs.readFile = function (p, ...r) { const g = gz(p), cb = r.pop(); if (!g) return rf.call(this, p, ...r, cb);
     fs.readFile(g, (e, b) => { if (e) return cb(e); try { const u = zlib.gunzipSync(b); cb(null, enc(r) ? u.toString(enc(r)) : u); } catch (x) { cb(x); } }); };
   fs.existsSync = p => ex(p) || !!gz(p);

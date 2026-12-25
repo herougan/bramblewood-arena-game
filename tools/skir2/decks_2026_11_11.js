@@ -13,6 +13,7 @@
 //                     Lumber, Wait, 2A+H, rarity; PRO decks keep the 6/4 rule; a challenge deck keeps its boon); not re-searched
 //   fitapply --dir D  the kept picks of tools/skir1/fit_2026_11_11.js runs in docs/balance/skir2/<D> written with a SKIR2 comment
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js'), OUT = path.join(ROOT, 'docs', 'balance', 'skir2');
 const a = process.argv.slice(2), CMD = a[0], arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

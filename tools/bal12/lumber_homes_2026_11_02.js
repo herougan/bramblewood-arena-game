@@ -8,6 +8,7 @@
 // pool tools/bal12/lumber_home_2026_11_02.js measured in), and the card's value is the mean over its homes. A maker on no list gets none
 // (the multiplier is 1).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('../bench/lib.js'), BB = require('../../bramblewood-budget.js');
 const ROOT = L.ROOT, gm = L.O.loadGame(ROOT), r3 = v => Math.round(v * 1000) / 1000;

@@ -50,7 +50,7 @@ const apart = a=> a.every((x, i)=> a.every((y, j)=> j <= i || x.box[2] <= y.box[
           for(const theme of ['light', 'dark']){ await pg.evaluate(x=> document.documentElement.dataset.theme = x, theme); await pg.screenshot({path: path.join(OUT, `chest-${slots ? 'slots' : 'row'}-${w}-${theme}.png`)}); } }
         // tap a card: its detail over the chest; closing it gives the chest back, which then waits for Collect
         await pg.locator(`.fxv-chest [data-card="${want[2].id}"] .fxv-chest-art`).click({force: true}); await pg.waitForTimeout(500);
-        const pop = await pg.evaluate(()=>{ const ov = document.getElementById('cardDetailOverlay'), x = document.getElementById('cdCloseBtn'), r = x && x.getBoundingClientRect();
+        const pop = await pg.evaluate(()=>{ const ov = document.getElementById('cardDetailOverlay'), x = document.getElementById('cdCloseXBtn'), r = x && x.getBoundingClientRect();
           return {open: !ov.hidden, name: (ov.querySelector('.cd-name') || {}).textContent, top: !!r && ov.contains(document.elementFromPoint(innerWidth/2, innerHeight/2)), chest: !!document.querySelector('.fxv-chest')}; });
         ok(pop.open && pop.name === want[2].name && pop.top && pop.chest, `${t}: a tapped card opens its detail on top of the chest (${JSON.stringify(pop)})`);
         if(SHOTS && slots && !reduce) await pg.screenshot({path: path.join(OUT, `chest-pop-${w}.png`)});
@@ -61,8 +61,10 @@ const apart = a=> a.every((x, i)=> a.every((y, j)=> j <= i || x.box[2] <= y.box[
         await pg.keyboard.press('Tab'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
         ok(await pg.evaluate(()=> !document.getElementById('cardDetailOverlay').hidden), `${t}: Tab and Enter open a card too`);
         await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-        await pg.locator('.fxv-chest-go').click(); await pg.waitForTimeout(600);
-        ok(await pg.evaluate(()=> !document.querySelector('.fxv-chest') && ![...document.body.children].some(e=> e.inert)), `${t}: Collect closes the chest, nothing left inert`);
+        // 2026-12-25 (TESTDEBT7): the close is a 180 ms fade with a 420 ms fallback timer; a busy runner overran the old fixed 600 ms. Wait for the state.
+        await pg.locator('.fxv-chest-go').click();
+        const gone = await pg.waitForFunction(()=> !document.querySelector('.fxv-chest') && ![...document.body.children].some(e=> e.inert), null, {timeout: 10000}).then(()=> true, ()=> false);
+        ok(gone, `${t}: Collect closes the chest, nothing left inert (${gone ? '' : await pg.evaluate(()=> JSON.stringify([!!document.querySelector('.fxv-chest'), [...document.body.children].filter(e=> e.inert).map(e=> e.id || e.className)]))})`);
       }
       await pg.close();
     }

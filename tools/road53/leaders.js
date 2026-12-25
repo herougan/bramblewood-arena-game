@@ -7,6 +7,7 @@
 // Trials: --games games on --seed (screen --sgames); the pick is re-played on --fresh seeds.
 //   node tools/road53/leaders.js --from=<tag> --codes=6-4,13-1 [--games=100] [--seed=231000] [--fresh=236000] [--sgames=40] [--fixes=road53-lead-fixes]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, SK1 = require('../road50/skir1_rules.js'), NL = require('../road50/no_levels.js');

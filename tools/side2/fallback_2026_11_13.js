@@ -6,6 +6,7 @@
 // its deck and is reported (The Canopy: K14 leaves 10 own copies + 1 copy each of up to 4 carried cards for decks of 14-20).
 //   node tools/side2/fallback_2026_11_13.js          rewrites docs/balance/side2/build-plan-2026-11-13.json's unbuilt fights (apply with the builder)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), PLAN = path.join(ROOT, 'docs', 'balance', 'side2', 'build-plan-2026-11-13.json');
 process.argv[2] = 'fallback'; // the builder runs its own command line on load (default 'plan'): give it none of its commands

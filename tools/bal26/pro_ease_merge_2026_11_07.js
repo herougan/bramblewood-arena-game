@@ -8,6 +8,7 @@
 //   node tools/opt/pro_ease.js --maps 0-9 --kind all --ref ladder --games 12 --tag bal24-ladder-a      (and 10-20, tag bal24-ladder-b)
 //   node tools/bal24/pro_ease_merge_2026_11_07.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
 const PARTS = (process.argv[2] || 'bal26-map,bal26-ladder-a,bal26-ladder-b').split(',');
