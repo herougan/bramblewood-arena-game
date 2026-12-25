@@ -25,7 +25,7 @@ ok(/\.endless-map \.map-node-hidden\{background:rgba\(150,200,130/.test(tpl), '3
 // 2026-11-30 (MAPORDER1-B): REL1-3 a "opens after Map 10": Map 10 is The Briar Maze (mh) in the MAPORDER2 order (was Coral Current, m7)
 ok(/const MURGLE_RELEASED = true, MURGLE_OPENS_AFTER_MAP = 'mh';/.test(app), '3. the unlock point is unchanged: after Map 10 (owner call REL1-3)');
 // 4. P2s
-ok(app.includes('REL2_TOUCH ? TX(\'ui.rel2-tap-tip\')') && app.includes("REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch'))"), '4. touch wording for the hover tip and the deck help');
+ok(app.includes('REL2_TOUCH ? TX(\'ui.rel2-tap-tip\')'), '4. touch wording for the hover tip');
 ok(app.includes('<details class="dt-charts-fold"') && app.includes('<details class="vis4-map-cards"'), '4. deck charts and the node panel map cards fold');
 ok(app.includes("if(window.innerWidth < 700) return; // 2026-11-19 (package REL2)"), '4. the side-pick lean is off on a phone');
 ok(app.includes("Number(ra.mapNum) > 20 ? TX('ui.rel2-gate-later')"), '4. no Map 41 tease');

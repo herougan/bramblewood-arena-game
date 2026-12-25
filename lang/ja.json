@@ -4588,7 +4588,6 @@
  "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Murgle Mayhem が開きました！Sable Swampmire（マップ{m}）の 🐸 を探そう。今日のカギ：{n}。",
  "{n} keys today": "今日のカギ {n}",
  "Touch and hold a card on the board to see where it will strike.": "盤面のカードを長押しすると、どこを攻撃するか分かります。",
- "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "カードをタップすると1枚追加、その − の角をタップすると1枚外せます。変更を残すには 💾 デッキを保存 を押してね。",
  "Charts": "グラフ",
  "You will learn more about this later.": "これについては後で分かります。",
  "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.": "0-1 と 0-2 に勝つとキャンプが開きます。戦いごとに ⚡ エネルギーを使います。",
@@ -7238,5 +7237,9 @@
  "The Temple blesses the ground of every match to come.": "神殿はこれからの全ての対戦の地を祝福する。",
  "Tap your Level to open the Trail Tree.": "レベルをタップすると旅路の木が開く。",
  "Meet {n} boss goals": "ボス目標を{n}個達成",
- "Complete {n} missions": "ミッションを{n}個達成"
+ "Complete {n} missions": "ミッションを{n}個達成",
+ "Show the whole deck": "デッキ全体を表示",
+ "No card matches “{q}”": "「{q}」に合うカードはありません",
+ "Clear search": "検索を消す",
+ "Show copy limits": "枚数の上限を表示"
 }

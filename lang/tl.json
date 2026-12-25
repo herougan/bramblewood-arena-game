@@ -4588,7 +4588,6 @@
  "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Bukas na ang Murgle Mayhem! Hanapin ang 🐸 sa Sable Swampmire (Mapa {m}). Mga susi ngayon: {n}.",
  "{n} keys today": "{n} susi ngayon",
  "Touch and hold a card on the board to see where it will strike.": "Pindutin at hawakan ang isang card sa board para makita kung saan ito tatama.",
- "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "Pindutin ang isang card para magdagdag ng kopya; pindutin ang − na sulok nito para mag-alis ng isa. Pindutin ang 💾 I-save ang deck para itago ang mga pagbabago.",
  "Charts": "Mga tsart",
  "You will learn more about this later.": "Malalaman mo pa ito sa susunod.",
  "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.": "Talunin ang 0-1 at 0-2 para mabuksan ang iyong Kampo. Bawat laban ay may gastos na ⚡ Enerhiya.",
@@ -7237,5 +7236,9 @@
  "The Temple blesses the ground of every match to come.": "Binabasbasan ng Templo ang lupa ng bawat susunod na laban.",
  "Tap your Level to open the Trail Tree.": "I-tap ang Antas mo para buksan ang Puno ng Landas.",
  "Meet {n} boss goals": "Abutin ang {n} layunin ng boss",
- "Complete {n} missions": "Tapusin ang {n} misyon"
+ "Complete {n} missions": "Tapusin ang {n} misyon",
+ "Show the whole deck": "Ipakita ang buong deck",
+ "No card matches “{q}”": "Walang kartang tugma sa “{q}”",
+ "Clear search": "Burahin ang hanap",
+ "Show copy limits": "Ipakita ang limit ng kopya"
 }

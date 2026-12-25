@@ -4587,7 +4587,6 @@
  "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "¡Murgle Mayhem está abierto! Busca la 🐸 en Sable Swampmire (Mapa {m}). Llaves de hoy: {n}.",
  "{n} keys today": "{n} llaves hoy",
  "Touch and hold a card on the board to see where it will strike.": "Mantén pulsada una carta del tablero para ver dónde golpeará.",
- "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "Toca una carta para añadir una copia; toca su esquina − para quitar una. Pulsa 💾 Guardar mazo para conservar tus cambios.",
  "Charts": "Gráficos",
  "You will learn more about this later.": "Aprenderás más sobre esto más adelante.",
  "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.": "Gana 0-1 y 0-2 para abrir tu Campamento. Cada combate cuesta ⚡ Energía.",
@@ -7237,5 +7236,9 @@
  "The Temple blesses the ground of every match to come.": "El Templo bendice el terreno de cada duelo futuro.",
  "Tap your Level to open the Trail Tree.": "Toca tu Nivel para abrir el Árbol de la senda.",
  "Meet {n} boss goals": "Cumple {n} objetivos de jefe",
- "Complete {n} missions": "Completa {n} misiones"
+ "Complete {n} missions": "Completa {n} misiones",
+ "Show the whole deck": "Ver todo el mazo",
+ "No card matches “{q}”": "Ninguna carta coincide con «{q}»",
+ "Clear search": "Borrar búsqueda",
+ "Show copy limits": "Ver límites de copias"
 }

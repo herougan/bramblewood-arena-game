@@ -4588,7 +4588,6 @@
  "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Murgle Mayhem 已開啟！到 Sable Swampmire（地圖 {m}）找 🐸。今日鑰匙：{n}。",
  "{n} keys today": "今日鑰匙 {n}",
  "Touch and hold a card on the board to see where it will strike.": "長按場上的卡牌，可以看到它會攻擊哪裡。",
- "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "點按卡牌可加入一張；點按它的 − 角可移除一張。按 💾 儲存牌組以保留變更。",
  "Charts": "圖表",
  "You will learn more about this later.": "之後你會了解更多。",
  "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.": "贏下 0-1 和 0-2 即可開啟你的營地。每場戰鬥消耗 ⚡ 能量。",
@@ -7238,5 +7237,9 @@
  "The Temple blesses the ground of every match to come.": "神殿為之後的每場對局祝福戰場。",
  "Tap your Level to open the Trail Tree.": "點你的等級,打開足跡之樹。",
  "Meet {n} boss goals": "達成{n}個首領目標",
- "Complete {n} missions": "完成{n}個任務"
+ "Complete {n} missions": "完成{n}個任務",
+ "Show the whole deck": "顯示整個牌組",
+ "No card matches “{q}”": "沒有符合「{q}」的卡牌",
+ "Clear search": "清除搜尋",
+ "Show copy limits": "顯示張數上限"
 }

@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7e7ca4ca5a", "es": "assets/lang/es.js?v=9303ff35c2", "fr": "assets/lang/fr.js?v=fcc13f456a", "id": "assets/lang/id.js?v=63ee52befb", "it": "assets/lang/it.js?v=c77083a9ca", "ja": "assets/lang/ja.js?v=354e60097f", "ko": "assets/lang/ko.js?v=39e9f3c3a5", "pt": "assets/lang/pt.js?v=e0a01c1f4b", "ta": "assets/lang/ta.js?v=a8513db81f", "tl": "assets/lang/tl.js?v=26b49e66b2", "zh-Hans": "assets/lang/zh-Hans.js?v=8cd7b1e407", "zh-Hant": "assets/lang/zh-Hant.js?v=861e186981"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e74e78a00f", "es": "assets/lang/es.js?v=c385816ff5", "fr": "assets/lang/fr.js?v=67606a1453", "id": "assets/lang/id.js?v=5920191a52", "it": "assets/lang/it.js?v=ef45ab2ed0", "ja": "assets/lang/ja.js?v=869e6b7bba", "ko": "assets/lang/ko.js?v=1adeeaf1e1", "pt": "assets/lang/pt.js?v=af12582187", "ta": "assets/lang/ta.js?v=c61934c7e8", "tl": "assets/lang/tl.js?v=fe2308ec64", "zh-Hans": "assets/lang/zh-Hans.js?v=cf7051386d", "zh-Hant": "assets/lang/zh-Hant.js?v=325f6f9f9e"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29579,7 +29579,6 @@ const TEXT =  {
   "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
   "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
-  "ui.rel2-deck-help-touch": "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.",
   "ui.rel2-charts": "Charts",
   "ui.rel2-gate-later": "You will learn more about this later.",
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
@@ -31493,7 +31492,11 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.editor-whole-deck": "Show the whole deck",
+  "ui.editor-no-match": "No card matches “{q}”",
+  "ui.editor-clear-search": "Clear search",
+  "ui.editor-show-limits": "Show copy limits"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

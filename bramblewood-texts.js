@@ -3802,7 +3802,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
   "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
-  "ui.rel2-deck-help-touch": "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.",
   "ui.rel2-charts": "Charts",
   "ui.rel2-gate-later": "You will learn more about this later.",
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
@@ -5716,7 +5715,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.editor-whole-deck": "Show the whole deck",
+  "ui.editor-no-match": "No card matches “{q}”",
+  "ui.editor-clear-search": "Clear search",
+  "ui.editor-show-limits": "Show copy limits"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
