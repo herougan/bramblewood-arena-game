@@ -1327,18 +1327,6 @@
      hover away via the tile's own title tooltip. Clicking the stack toggles the front card's own
      foil shimmer (see toggleCardCopyFoil's "individual for now" comment) — the one foil state a
      stack can visibly show without a whole separate per-copy picker UI. */
-  .nest-card-wrap{position:relative; width:100%;}
-  .nest-view-btn{position:absolute; right:4px; bottom:4px; z-index:9; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(30,20,10,.55); color:#fff; font-size:14px; cursor:pointer; opacity:0; transition:opacity .15s; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);}
-  .nest-card-wrap:hover .nest-view-btn, .nest-view-btn:focus-visible{opacity:1;}
-  @media (hover:none){ .nest-view-btn{opacity:.9;} } /* was fit-content: since card tiles became size containers (2026-10-03) fit-content collapsed them to ~18px */
-  .nest-card-wrap > .card-tile{width:100%;}
-  .nest-card-wrap::before, .nest-card-wrap::after{content:''; position:absolute; inset:0; z-index:-1; border-radius:12px; background:var(--surface-2); border:1px solid var(--surface-border);}
-  .nest-card-wrap::before{display:none;}
-  .nest-card-wrap::after{display:none;}
-  .nest-card-wrap.nest-stack-1::before{display:block; transform:translate(-4px,4px);}
-  .nest-card-wrap.nest-stack-2::before{display:block; transform:translate(-4px,4px);}
-  .nest-card-wrap.nest-stack-2::after{display:block; transform:translate(-7px,7px); z-index:-2;}
-  .nest-card-wrap .card-tile{cursor:pointer;}
   /* 2026-09-20, per explicit request ("a button view-by: Compressed or Full Art"): same tiles,
      just rendered bigger — the art itself is the point of this view, not the compact grid
      density the default Compressed view is tuned for.
@@ -1438,7 +1426,7 @@
      sit at the same height as the top of the card itself rather than in its own bar above it. */
   .card-detail-card .cd-x-solo{position:absolute; top:16px; right:16px; z-index:2;}
   .card-detail-card .card-pop-visual{display:flex; justify-content:center; margin-bottom:12px;}
-  .cd-stats-block{margin-top:14px;}
+  .cd-stats-block{margin-top:4px;}
   .cd-stat-row{display:flex; gap:8px;}
   .cd-stat{flex:1; background:var(--bg); border:1px solid var(--surface-border); border-radius:10px; padding:10px 6px; text-align:center;}
   .cd-stat-n{font-family:'Baloo 2'; font-weight:800; font-size:19px; color:var(--accent);}
@@ -7655,7 +7643,7 @@
   .h1-remove{width:100%; margin:4px 0;}
   .h1-cost-line{display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:8px;}
   .cd-socket .h1-cd-gem{display:inline-flex; align-items:center; gap:4px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--gem, #f59e0b) 22%, var(--surface-2)); border:1px solid color-mix(in srgb, var(--gem, #f59e0b) 55%, transparent);}
-  .cd-socket .h1-cd-gem small{color:var(--ink-muted);} .cd-socket .h1-cd-empty{color:var(--ink-muted); font-style:italic;} .cd-socket .h1-cd-how{display:block; color:var(--ink-muted); font-size:11px; margin-top:2px;}
+  .cd-socket .h1-cd-gem small{color:var(--ink-muted);} .cd-socket .h1-cd-empty{color:var(--ink-muted); font-style:italic;}
   /* Lively splash (2026-10-08, bramblewood-splash.js): dancing otters in three depth bands, a camera
      push-in while the crowd parts, then an otter-vs-hummingbird standoff in the gap. */
   .splash-stage{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
@@ -8972,15 +8960,12 @@
   @media (max-width:1499px){ .ms-stall{display:none;} }
   @media (min-width:1500px){ .ms-folk.is-door{display:none;} }
   @media (prefers-reduced-motion: reduce){ .ms-lantern, .cd-lantern, .ms-sign, .ms-folk, .cd-folk, .ms-win, .ms-door.is-ajar, .ms-chimney b{animation:none !important;} }
-  /* The Old Nest — a woven twig hollow with soft down drifting in the warm light. */
-  #view-nest.nest-scene{position:relative; padding:70px clamp(14px,3vw,40px) 26px; border-radius:28px; margin-top:4px; isolation:isolate;
-    background:
-      radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255,226,170,.30), transparent 70%),
-      radial-gradient(ellipse 110% 90% at 50% 45%, transparent 50%, rgba(30,18,8,.6) 100%),
-      repeating-linear-gradient(35deg, rgba(120,84,48,.55) 0 3px, transparent 3px 11px),
-      repeating-linear-gradient(-30deg, rgba(90,62,34,.55) 0 2px, transparent 2px 13px),
-      linear-gradient(180deg, #6b4c2e, #4a3320);
-    box-shadow:inset 0 0 0 10px rgba(74,51,32,.85), inset 0 0 0 14px rgba(140,104,62,.6), 0 10px 30px rgba(0,0,0,.35);}
+  /* 2026-12-25 (UISWARM1-NEST): the chosen nesting ground (--ground, renderNest) under a scrim; --nd dims it more in dark mode */
+  #view-nest.nest-scene{position:relative; padding:70px clamp(14px,3vw,40px) 26px; border-radius:24px; margin-top:4px; isolation:isolate; min-height:calc(100dvh - 240px); image-rendering:pixelated;
+    background:linear-gradient(rgba(0,0,0,var(--nd,0)), rgba(0,0,0,var(--nd,0))), linear-gradient(rgba(20,12,6,.45), rgba(20,12,6,.2) 30%, rgba(20,12,6,.35) 60%, rgba(20,12,6,.8)), var(--ground) center bottom/cover, #3b2a18;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #view-nest.nest-scene{--nd:.35;} }
+  :root[data-theme="dark"] #view-nest.nest-scene{--nd:.35;}
   #view-nest.nest-scene::after{content:attr(data-sign); position:absolute; top:18px; left:50%; transform:translateX(-50%) rotate(-1deg); z-index:2; pointer-events:none; white-space:nowrap;
     font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; letter-spacing:.04em; color:#2a1d10; padding:4px 16px; border-radius:6px;
     background:linear-gradient(180deg,#efe2c4,#d5bd8c); border:2px solid #7a5a30; box-shadow:0 6px 10px rgba(0,0,0,.35);}
@@ -9720,12 +9705,6 @@
   .cd-chip.cd-rar{text-transform:capitalize; background:rgba(60,40,20,.85); color:#ffe2a0; border-color:#c9a46a;}
   .cd-chip.cd-rar.rar-legendary, .cd-chip.cd-rar.rar-mythic, .cd-chip.cd-rar.rar-ancient{background:linear-gradient(90deg,#7a4b08,#c48a1b); color:#fff6d8;}
   .cd-chip.cd-hero{background:rgba(255,215,110,.4);}
-  .cd-tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px;}
-  .cd-tiles span{display:flex; flex-direction:column; align-items:center; padding:9px 4px 8px; border-radius:12px; background:var(--surface-2); border:1px solid var(--surface-border); box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);} /* theme tokens (2026-10-10, user: 'the grey doesn't look nice') */
-  .cd-tiles b{font-size:24px; line-height:1; font-variant-numeric:tabular-nums;}
-  .cd-tiles small{font-size:11px; opacity:.75; margin-top:4px; white-space:nowrap;}
-  .cd-tiles .cdt-atk b{color:var(--attack);} .cd-tiles .cdt-hp b{color:var(--health);} .cd-tiles .cdt-cost b{color:var(--lumber);} .cd-tiles .cdt-wait b{color:var(--wait);}
-  .cd-tiles .cdt-atk{box-shadow:inset 0 -3px 0 var(--attack) !important;} .cd-tiles .cdt-hp{box-shadow:inset 0 -3px 0 var(--health) !important;} .cd-tiles .cdt-cost{box-shadow:inset 0 -3px 0 var(--lumber) !important;} .cd-tiles .cdt-wait{box-shadow:inset 0 -3px 0 var(--wait) !important;}
   .cd-abilities{padding:10px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border);}
   .cd-abilities h3{margin:0 0 6px; font-size:15px;}
   .cd-abilities ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;}
@@ -9735,7 +9714,7 @@
   .cd-abilities .panel-sub{margin:0;}
   .cd-info .flavor{margin:0; font-style:italic; padding-left:12px; border-left:3px solid rgba(201,164,106,.7);}
   @media (max-width:560px){ .cd-grid{grid-template-columns:1fr; gap:12px;} .card-detail-card .card-pop-visual{position:static; justify-content:center;}
-    .cd-name{text-align:center; padding-right:0;} .cd-chips{justify-content:center;} .cd-tiles b{font-size:20px;} }
+    .cd-name{text-align:center; padding-right:0;} .cd-chips{justify-content:center;} }
 
   /* Polish pass (2026-10-05, after the first real-font audit) */
   /* Sign-in reminder: bottom of the screen, so it never sits on the header's Home/Settings pills. */
@@ -12540,16 +12519,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .bk-body{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:12px; scrollbar-width:thin; touch-action:pan-y; /* 2026-10-19 (package CX): a page that scrolls inside used to take a sideways swipe as its own pan (pointercancel), so the swipe didn't turn */}
 .bk-measure{position:absolute; visibility:hidden; pointer-events:none; left:0; top:0; height:auto; overflow:visible; flex:none;}
 .bk-foot{width:fit-content; margin:0 auto; padding-left:12px; padding-right:12px; background:var(--surface); border-radius:999px; /* 2026-12-16 (package A11Y2): the page number sat on the wood at 2.3:1; now on a pill */ text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); padding:4px 12px; margin-top:8px; min-height:20px;}
-.bk-title{margin:4px 0 6px; font:400 30px/1.1 'MedievalSharp','Baloo 2',serif; text-align:center; color:var(--ink);}
 .bk-intro{margin:0 0 6px; font-size:14px; color:var(--ink-muted); text-align:center;}
-.bk-toc{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:4px;}
-.bk-toc-row{display:flex; align-items:baseline; gap:8px; width:100%; padding:8px 6px; border:0; border-radius:8px; background:transparent; color:var(--ink); font:700 16px/1.3 'Baloo 2',system-ui,sans-serif; text-align:left; cursor:pointer;}
-.bk-toc-row:hover, .bk-toc-row:focus-visible{background:color-mix(in srgb, var(--surface-border) 30%, transparent);}
-.bk-toc-row small{font-weight:600; color:var(--ink-muted); font-size:12.5px;}
-.bk-toc-row i{flex:1 1 auto; border-bottom:2px dotted color-mix(in srgb, var(--ink-soft) 60%, transparent); transform:translateY(-4px);}
-.bk-az-h{margin:14px 0 6px; font:400 16px/1.2 'MedievalSharp','Baloo 2',serif; text-align:center; color:var(--ink-muted);}
-.bk-az{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
-.bk-az button{min-width:36px; min-height:36px; border-radius:8px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:800 14px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+/* 2026-12-25 (UISWARM1-CODEX-1): the strip scrolls sideways, never wraps */
+.bk-az{flex:0 1 auto; max-width:100%; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;}
+.bk-az:empty{display:none;}
+.bk-az button{flex:none; min-width:36px; min-height:36px; border-radius:8px; border:0; background:var(--surface-2); color:var(--ink); font:800 14px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .bk-az button:hover, .bk-az button:focus-visible{background:var(--surface-3);}
 .bk-ch{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0; padding-bottom:4px; font:400 21px/1.2 'MedievalSharp','Baloo 2',serif; color:var(--accent-strong); border-bottom:2px solid color-mix(in srgb, var(--accent) 40%, transparent);}
 .bk-ch small{font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted);}
@@ -12755,7 +12729,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .card-detail-card .cd-abilities{padding:0; background:none; border:0;}
 .card-detail-card .cd-abilities li{background:none; border:0; border-left:3px solid var(--accent); border-radius:0; padding:2px 0 2px 10px;}
 .card-detail-card .cd-where{padding:0; background:none; border:0; margin:0;}
-.card-detail-card .cd-chips{gap:2px 10px;}
+.card-detail-card .cd-chips{gap:2px 6px;}
+/* 2026-12-25 (UISWARM1 detail, board d3b-detail-1): the facts read as one line with dots; the text sits level with the card; stats open on a tap */
+.card-detail-card .cd-chip:not(:last-child)::after{content:" ·"; color:var(--ink-muted);}
+.card-detail-card .cd-info{align-self:center;}
+.cd-stats-more > summary{cursor:pointer; min-height:32px; line-height:32px; font-weight:800; font-size:13px; color:var(--ink-muted);}
 .card-detail-card .cd-chips .cd-chip.cd-chip{background:none; border:0; border-radius:0; padding:0; color:var(--ink);} /* plain text, no pills (rarity and kind included) */
 .card-detail-card :is(.cd-stat, .cd-rec){background:none; border:0; padding:2px 0;}
 .c2-levels{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; max-width:100%; font-size:12px; font-weight:800;}
@@ -12978,9 +12956,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
 .conquest-map-item[style*="--band-fg"].selected .cmi-name, .conquest-map-item[style*="--band-fg"].selected small{color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.45);}
 .conquest-map-item[style*="--band"]:not([style*="--band-fg"]).selected .cmi-name{color:#150d05 !important;} .conquest-map-item[style*="--band"]:not([style*="--band-fg"]).selected .cmi-sub, .conquest-map-item[style*="--band"]:not([style*="--band-fg"]).selected small{color:#3a2a14 !important;}
 #forgePickReady.is-fading{transition:opacity .35s ease, transform .35s ease; opacity:0; transform:scale(.92);}
-.hay-nest.is-empty{cursor:pointer; font:inherit; color:inherit;} button.hay-nest.is-empty{background:none; border:0; padding:0;}
-.hay-nest .nest-plus{position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); font-size:22px; opacity:.45; transition:opacity .2s;}
-.hay-nest.is-empty:hover .nest-plus, .hay-nest.is-empty:focus-visible .nest-plus{opacity:.95;}
 .nest-picker{max-width:min(720px, 94vw);} .np-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap:8px; margin-bottom:12px;}
 .np-item{display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px; border-radius:12px; border:1px solid var(--surface-border); background:var(--surface-2); color:inherit; font:inherit; cursor:pointer; text-align:center;}
 .np-item:hover, .np-item:focus-visible{border-color:var(--accent-strong);} .np-item.is-pre{box-shadow:0 0 0 2px var(--accent-strong);} .np-item[aria-disabled="true"]{opacity:.5;}
@@ -13402,51 +13377,58 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   @keyframes scaleGlint{0%,70%,100%{opacity:.2; transform:scale(.7);} 80%{opacity:1; transform:scale(1.3);}}
   @media (prefers-reduced-motion: reduce){ .map-node-scale{animation:none; opacity:.8;} }
   /* Hatchery (Nest, 2026-10-11): hay nests in a hexagon under a windy sky */
-  .hatchery{position:relative; display:grid; grid-template-columns:minmax(260px, 420px) 1fr; gap:16px; align-items:center; margin:10px 0 12px; padding:16px; border-radius:18px; overflow:hidden;
-    background:linear-gradient(180deg, #bfe0f0 0%, #e8f2dc 48%, #d9c78f 100%); color:#3a2a14; box-shadow:inset 0 0 0 1px rgba(120,90,40,.25);}
-  @media (max-width:899px){ .hatchery{grid-template-columns:1fr;} }
-  .hatch-sky{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .hatch-sky .wind{position:absolute; left:-40%; height:2px; width:38%; border-radius:2px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); animation:windGust 6s linear infinite;}
-  .hatch-sky .w1{top:14%;} .hatch-sky .w2{top:30%; animation-delay:2.2s; animation-duration:7.5s;} .hatch-sky .w3{top:62%; animation-delay:4.1s; animation-duration:5.5s;}
-  @keyframes windGust{from{transform:translateX(0);} to{transform:translateX(380%);}}
-  .hatch-sky .leaf{position:absolute; left:-6%; top:var(--y); font-style:normal; font-size:16px; opacity:.8; animation:leafDrift var(--d) linear var(--delay) infinite;}
-  @keyframes leafDrift{0%{transform:translate(0,0) rotate(0);} 50%{transform:translate(60vw, 30px) rotate(200deg);} 100%{transform:translate(120vw, -10px) rotate(420deg);}}
-  .hatch-nests{position:relative; aspect-ratio:1/0.9; width:100%;}
-  .hay-nest{position:absolute; left:var(--x); top:var(--y); width:27%; aspect-ratio:1/0.72; transform:translate(-50%,-50%); border:none; padding:0; background:none; cursor:default; display:flex; align-items:center; justify-content:center;}
-  .hay-nest .hay{position:absolute; inset:0; border-radius:50%;
-    background:radial-gradient(ellipse at 50% 40%, #6b4a22 0 30%, transparent 31%), repeating-conic-gradient(from 10deg, #d9b25a 0 6deg, #b8893a 6deg 11deg, #e6c878 11deg 15deg);
-    box-shadow:0 6px 0 -2px #8a6428, 0 10px 14px rgba(60,40,10,.35), inset 0 -6px 10px rgba(80,50,10,.35);}
-  .hay-nest.is-empty .hay{filter:saturate(.75) brightness(.95);}
-  .hay-nest .nest-thing{position:relative; font-size:clamp(22px, 5vw, 34px); margin-top:-12%; animation:eggWobble 3.2s ease-in-out infinite; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));}
-  .nest-pic{width:1.7em; height:1.7em; object-fit:cover; image-rendering:pixelated; border-radius:24%; vertical-align:middle; box-shadow:0 0 0 2px rgba(255,248,225,.9); background:#fff7de;} /* BGROLL1: tentative art 2026-12-15 */
+  /* 2026-12-25 (UISWARM1-NEST, boards Nest v2 1 "Nest scene" + D3 "Nest 2"): the chosen ground is the page; one big nest, the rest in a row */
+  #view-nest .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fff3d6;}
+  .nest-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;}
+  #view-nest .ne-wallet{margin:0; gap:4px; flex-wrap:nowrap;} #view-nest .ne-wallet-k{display:none;} #view-nest .ne-wallet .cur-pill{color:var(--ink); padding:3px 7px;}
+  .nest-grounds{display:flex; gap:4px; margin-left:auto;}
+  .nest-grounds button{width:44px; height:44px; border-radius:50%; border:3px solid rgba(255,243,214,.5); background-size:cover; image-rendering:pixelated; box-shadow:0 4px 10px rgba(0,0,0,.4); padding:0; cursor:pointer;}
+  .nest-grounds button[aria-pressed="true"]{border-color:#e9b44c; box-shadow:0 0 0 3px #e9b44c;}
+  .hatch-nests{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 4px; padding:0 0 30px;}
+  .hay-nest{position:relative; width:64px; height:62px; border:0; padding:0; background:none; font:inherit; color:inherit; cursor:default; display:flex; align-items:center; justify-content:center;}
+  .hay-nest .hay{position:absolute; inset:0; background:url(art/areas/nest.png) center/contain no-repeat; image-rendering:pixelated; filter:drop-shadow(0 8px 8px rgba(0,0,0,.55));}
+  .hay-nest.is-hero{order:-1; flex:0 0 100%; height:clamp(190px, 30vh, 300px); margin-bottom:20px;}
+  .hay-nest .nest-thing{position:relative; font-size:22px; animation:eggWobble 3.2s ease-in-out infinite;}
+  .hay-nest.is-hero .nest-thing{font-size:clamp(56px, 10vh, 80px);}
+  .nest-pic{width:1.7em; height:1.7em; object-fit:cover; image-rendering:pixelated; border-radius:50%; vertical-align:middle; box-shadow:0 0 0 2px rgba(255,248,225,.9); background:#fff7de;} /* BGROLL1: tentative art 2026-12-15 */
   .hay-nest.is-baby .nest-thing{animation:babyBob 2.4s ease-in-out infinite;}
   @keyframes babyBob{50%{transform:translateY(-4px) rotate(-4deg);}}
-  .hay-nest .nest-type{position:absolute; left:4%; top:-6%; font-size:14px; padding:1px 5px; border-radius:999px; background:rgba(255,250,235,.95); box-shadow:0 1px 3px rgba(0,0,0,.25);}
-  .hay-nest .nest-time{position:absolute; bottom:-22%; font-weight:800; font-size:11px; padding:1px 7px; border-radius:999px; background:rgba(58,42,20,.85); color:#fff3d6; white-space:nowrap;}
-  .hay-nest .nest-ring{position:absolute; inset:-6%; border-radius:50%; background:conic-gradient(rgba(233,180,76,.9) calc(var(--p) * 1%), transparent 0); -webkit-mask:radial-gradient(circle, transparent 62%, #000 64%); mask:radial-gradient(circle, transparent 62%, #000 64%); opacity:.85; pointer-events:none;}
-  /* 2026-10-16: nests not built yet (NEST_UNLOCKS): greyed hay with a lock; the next one shows its map, or a hammer and its price */
-  .hay-nest.is-locked .hay{filter:grayscale(.85) brightness(.8); opacity:.55;}
-  .hay-nest.is-locked .nest-lock{position:relative; font-size:clamp(16px, 3.6vw, 22px); margin-top:-10%; opacity:.75;}
-  .hay-nest.is-locked:not(.is-next):not(.is-buildable) .nest-lock{opacity:.4;}
-  .hay-nest.is-locked .nest-time{background:rgba(58,42,20,.7);}
-  /* 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow, not a hay slot */
-  .hay-nest.is-shadow{cursor:pointer; font:inherit; color:inherit;} button.hay-nest.is-shadow{background:none; border:0; padding:0;}
-  .hay-nest.is-shadow .hay{filter:brightness(0) !important; opacity:.22 !important;}
-  .hay-nest.is-shadow.is-next .hay{opacity:.34 !important;}
-  button.hay-nest.is-buildable{cursor:pointer; font:inherit; color:inherit;}
-  .hay-nest.is-buildable .hay{filter:saturate(.6); opacity:.85;}
-  .hay-nest.is-buildable .nest-lock{opacity:1; animation:readyHop 1.4s ease-in-out infinite;}
+  .hay-nest .nest-type{position:absolute; left:0; top:0; font-size:12px; padding:1px 5px; border-radius:999px; background:rgba(255,250,235,.95);}
+  .hay-nest.is-hero .nest-type{left:calc(50% - 110px); top:16%; font-size:20px; padding:3px 8px;}
+  .hay-nest .nest-time{position:absolute; bottom:-18px; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:999px; background:rgba(40,28,14,.88); color:#fff3d6; white-space:nowrap;}
+  .hay-nest.is-hero .nest-time{bottom:-26px; min-width:220px; font:800 20px/1.2 'Baloo 2',system-ui,sans-serif; padding:10px 24px; border-radius:14px;}
+  .hay-nest .nest-ring{position:absolute; top:0; bottom:0; left:50%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:conic-gradient(rgba(233,180,76,.95) calc(var(--p) * 1%), transparent 0); -webkit-mask:radial-gradient(circle closest-side, transparent 92%, #000 93%); mask:radial-gradient(circle closest-side, transparent 92%, #000 93%); pointer-events:none;}
+  .hay-nest.is-ready .nest-ring{display:none;}
+  .hay-nest.is-empty{cursor:pointer;}
+  .hay-nest.is-empty .hay{filter:brightness(.6) saturate(.5);}
+  .hay-nest .nest-plus{position:absolute; display:grid; place-items:center; width:46%; aspect-ratio:1; max-width:110px; border-radius:50%; background:rgba(30,20,10,.92); font-size:22px;}
+  .hay-nest.is-hero .nest-plus{font-size:52px;}
+  .hay-nest.is-hero.is-empty .nest-time, .hay-nest.is-ready .nest-time{background:#e9b44c; color:#3a2a14;}
+  /* 2026-10-16: nests not built yet (NEST_UNLOCKS); 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow */
+  .hay-nest.is-locked{width:44px; height:44px; cursor:pointer;}
+  .hay-nest.is-shadow .hay{filter:brightness(0) !important; opacity:.55 !important;}
+  .hay-nest.is-shadow.is-next .hay{opacity:.75 !important;}
+  .hay-nest.is-buildable{width:64px; height:62px;}
+  .hay-nest.is-buildable .hay{filter:brightness(.45) saturate(.5);}
+  .hay-nest.is-buildable .nest-lock{position:relative; font-size:22px; animation:readyHop 1.4s ease-in-out infinite;}
   .hay-nest.is-buildable .nest-cost{background:#e9b44c; color:#3a2a14; display:inline-flex; align-items:center; gap:3px;}
   .hay-nest.is-buildable .nest-cost img, .hay-nest.is-buildable .nest-cost svg{width:12px; height:12px;}
-  .hay-nest.is-buildable.is-poor .nest-cost{background:rgba(58,42,20,.85); color:#f3d9a8;}
+  .hay-nest.is-buildable.is-poor .nest-cost{background:rgba(40,28,14,.9); color:#f3d9a8;}
   .hay-nest.is-buildable.is-poor .nest-lock{animation:none; opacity:.7;}
-  .hay-nest.is-ready{cursor:pointer;} .hay-nest.is-ready .nest-thing{animation:readyHop 1.1s ease-in-out infinite;} .hay-nest.is-ready .nest-time{background:#e9b44c; color:#3a2a14;}
+  .hay-nest.is-ready{cursor:pointer;} .hay-nest.is-ready .nest-thing{animation:readyHop 1.1s ease-in-out infinite;}
   @keyframes readyHop{0%,100%{transform:translateY(0);} 40%{transform:translateY(-8px) rotate(6deg);} 60%{transform:translateY(-6px) rotate(-6deg);}}
-  .hay-nest:focus-visible{outline:3px solid #e9b44c; outline-offset:4px; border-radius:50%;}
-  .hatch-side{position:relative; display:flex; flex-direction:column; gap:8px;}
-  .hatch-side .nk-nurse{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
-  .hatch-help, .hatch-wait{margin:0; font-size:13.5px; line-height:1.45;}
-  @media (prefers-reduced-motion: reduce){ .hatch-sky .wind, .hatch-sky .leaf, .hay-nest .nest-thing{animation:none !important;} }
+  .hay-nest:focus-visible{outline:3px solid #e9b44c; outline-offset:4px; border-radius:16px;}
+  .hatch-side{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;}
+  .nest-chip{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px; padding:0 14px; border:0; border-radius:22px; background:rgba(30,20,10,.82); color:#fff3d6; font:800 14px 'Nunito',system-ui,sans-serif; cursor:pointer; list-style:none;}
+  span.nest-chip{cursor:default;} summary.nest-chip::-webkit-details-marker{display:none;}
+  .nest-chip .nurse-chip{position:static;}
+  .nest-more[open]{flex-basis:100%; text-align:center;} .nest-more > div{margin-top:8px; padding:12px 16px; border-radius:16px; background:rgba(30,20,10,.9); text-align:left;}
+  .nest-more small, .hatch-help, .hatch-wait{display:block; margin:0 0 8px; font-size:13.5px; line-height:1.45;}
+  #nestUpgradesTab{background:var(--surface); color:var(--ink); border-radius:18px; padding:4px 14px; max-width:640px; margin:12px auto;}
+  #nestUpgradesTab > *{background:none; border:0; box-shadow:none; color:inherit; padding-left:0; padding-right:0;} #nestUpgradesTab > * + *{border-top:1px solid var(--surface-border); border-radius:0;}
+  #nestUpgradesTab .nest-build-row{background:none !important; color:inherit !important;} #nestUpgradesTab .forge-upgrade b{color:inherit;} #nestUpgradesTab .nest-build-row :is(small,span){color:var(--ink-muted); text-shadow:none; opacity:1;}
+  .nest-picker .np-item{border-color:transparent; background:none;} .nest-picker .np-ico .nest-pic{width:3em; height:3em;}
+  @media (prefers-reduced-motion: reduce){ .hay-nest .nest-thing, .hay-nest .nest-lock{animation:none !important;} }
   /* 2026-10-14 (fifth pass): board sweeps for Tornado / Avalanche / Tsunami, red Dragon Lightning, Wither smoke, egg cracks. */
   .bw-sweep{position:fixed; pointer-events:none; z-index:9985; overflow:hidden;}
   .bw-sweep-band{position:absolute; inset:0;}
@@ -14866,7 +14848,7 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .ux2-brambles .u3-bramble-abs{margin:6px 0 4px; padding-left:0; list-style:none; font-size:12px; text-align:left;}
 .ux2-br-empty{flex:1 1 100%; text-align:center; padding:28px 12px; color:var(--ink-muted); border:1.5px dashed var(--surface-border); border-radius:14px;}
 .ux2-br-empty p{margin:0 0 10px;}
-@media (max-width:560px){ .ux2-brambles .ux2-br-bar input[type="search"]{flex:1 1 100%;} .ux2-brambles .ux2-br-bar select{flex:1 1 45%; min-width:0;} .ux2-brambles .bramble-codex-card{min-width:140px;} }
+@media (max-width:560px){ .ux2-brambles .ux2-br-bar input[type="search"]{flex:1 1 100%;} .ux2-brambles .ux2-br-bar select{flex:1 1 28%; min-width:0; padding-left:6px; padding-right:2px; font-size:12px;} /* 2026-12-25 (UISWARM1-CODEX-3): three filters in one row */ .ux2-brambles .bramble-codex-card{min-width:140px;} }
 </style>
 <style id="u4Styles">
 /* Package U4 (2026-10-19, owner 23:20: "The show unseen and all by ID, -> should show a tick or not if enabled or not - can't tell.").
