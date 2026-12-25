@@ -105,9 +105,11 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(await pg.evaluate(()=>{ const held = pendingDeckSwap.length === 1 && !document.getElementById('deckSwapOverlay'); pendingDeckSwap = []; return held; }), tag + ': a card swap offer waits while the riddle is open');
     await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); // 2026-12-25 (MAPACT1)
     ok(await pg.evaluate(()=> !document.getElementById('pzScreen') && currentTab === 'play'), tag + ': the phone\'s Back closes the riddle and stays on the map'); await tap('.pz-stop', 'the riddle stop after Back'); await pg.waitForSelector('#pzScreen');
-    await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
+    await pg.evaluate(()=>{ window.__gooseToast = 0; new MutationObserver(()=>{ if([...document.querySelectorAll('.toast')].some(x=> /Abbey Goose/.test(x.textContent))) window.__gooseToast++; }).observe(document.body, {childList: true, subtree: true, characterData: true}); });
+    await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(2000); await shot('who-reveal'); await pg.mouse.click(5, 300);
+    await pg.waitForFunction(()=> !document.querySelector('.rr-stage') && /joins/.test((document.querySelector('.pz-won') || {}).textContent || ''), null, {timeout: 20000}).catch(()=>{}); // 2026-12-25 (MAPACT1): the page is redrawn once the reveal has gone, about 1 s later on a slow machine
     await shot('who-solved');
-    ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.locator('.toast').filter({hasText: 'Abbey Goose'}).count() === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)
+    ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.evaluate(()=> window.__gooseToast) === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)
     ok(await has(pg, 'abbey-goose') && await copies(pg, 'abbey-goose') === 1 && (await save(pg)).s['w1-mq-who'].stars === 1, tag + ': Abbey Goose once, one star after a wrong name and three clues');
     await pg.locator('.pz-x').click(); await pg.waitForTimeout(1500);
     ok(await pg.locator('.pz-stop.is-solved').count() === 1, tag + ': the stop stays, ticked');
