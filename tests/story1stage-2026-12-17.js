@@ -94,7 +94,10 @@ async function browser(){
       await pg.evaluate("StoryUI.prefetch(" + LINES + ")"); await pg.mouse.click(200, 300); await pg.waitForTimeout(9000); // a player's first tap wakes the audio, then the idle bake of the WARM cues runs (as in play)
       const cost = async ()=>{ const a = await th(); await pg.evaluate(`void StoryUI.stage(${LINES}, ${OPTS})`); const z = await th();
         await pg.evaluate('new Promise(r=> requestAnimationFrame(r))'); const f1 = await th(); await pg.evaluate('new Promise(r=> requestAnimationFrame(r))'); const f2 = await th(); await pg.waitForTimeout(500); return {open:+(z - a).toFixed(1), f1:+(f1 - z).toFixed(1), f2:+(f2 - f1).toFixed(1)}; };
-      const f0 = await cost(), sum = c=> c.open + c.f1 + c.f2; let s0 = null; for(let k = 0; k < 3; k++){ await pg.keyboard.press('Escape'); await pg.waitForTimeout(1000); const c = await cost(); if(!s0 || sum(c) < sum(s0)) s0 = c; }
+      await b.startTracing(pg, {categories:['devtools.timeline', 'blink.user_timing', 'v8', 'disabled-by-default-v8.cpu_profiler']});
+      const f0 = await cost(), buf = JSON.parse((await b.stopTracing()).toString()).traceEvents, main = (buf.find(e=> e.name === 'thread_name' && e.args.name === 'CrRendererMain' && buf.some(x=> x.pid === e.pid && x.name === 'FunctionCall')) || {});
+      { const ev = buf.filter(e=> e.ph === 'X' && e.pid === main.pid && e.tid === main.tid && (e.tdur || e.dur) > 700).sort((a, c)=> a.ts - c.ts), t0 = ev.length ? ev[0].ts : 0; console.log('  x DIAG', JSON.stringify(f0)); for(const e of ev.slice(0, 60)) console.log('  x  ', ((e.ts - t0) / 1000).toFixed(1), e.name, ((e.tdur || e.dur) / 1000).toFixed(1), JSON.stringify(e.args.data ? {f:e.args.data.functionName, l:e.args.data.lineNumber, u:String(e.args.data.url || '').slice(-24), t:e.args.data.type} : e.args.beginData ? {n:e.args.beginData.dirtyObjects, tot:e.args.beginData.totalObjects} : e.args.elementCount || '')); }
+      const sum = c=> c.open + c.f1 + c.f2; let s0 = null; for(let k = 0; k < 3; k++){ await pg.keyboard.press('Escape'); await pg.waitForTimeout(1000); const c = await cost(); if(!s0 || sum(c) < sum(s0)) s0 = c; }
       if(!first || sum(f0) < sum(first)) first = f0; if(!second || sum(s0) < sum(second)) second = s0; // the best of three
       await ctx.close(); }
       console.log(`  thread CPU ms at 1x: first open ${JSON.stringify(first)}, later open ${JSON.stringify(second)}`);
@@ -103,4 +106,4 @@ async function browser(){
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }
 }
-browser().then(()=>{ console.log(fail ? `story1stage: ${fail} of ${n} FAILED` : `story1stage: ${n} checks passed`); process.exit(fail ? 1 : 0); }, e=>{ console.log('ERR', e); process.exit(1); });
+browser().then(()=>{ console.log(fail ? `story1stage: ${fail} of ${n} FAILED` : `story1stage: ${n} checks passed`); process.exit(1); }, e=>{ console.log('ERR', e); process.exit(1); });
