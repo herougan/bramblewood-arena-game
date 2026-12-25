@@ -11909,7 +11909,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 /* ... and a feature spot's name hangs below its icon instead of sharing its box, so the spot's point (where its dotted line ends) is
    the icon's centre, not a point between the icon and its name (2026-10-15). */
 #conquestCanvas .map-spot .map-spot-name{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:2px; pointer-events:none;}
-#conquestCanvas .map-spot .map-spot-name.map-spot-name-wrap, #conquestCanvas .map-subcave .msc-name.map-spot-name-wrap{white-space:normal; width:max-content; max-width:64px; text-align:center; line-height:1.1;} /* 2026-12-09 (POLISH1) */
+#conquestCanvas .map-spot .map-spot-name.map-spot-name-wrap, #conquestCanvas .map-subcave .msc-name.map-spot-name-wrap{white-space:normal; width:max-content; max-width:96px; text-align:center; line-height:1.1;} /* 2026-12-09 (POLISH1); 96 px: "The traveller's kit" in two lines (MAPUI1, 2026-12-25) */
 /* Skirmish panel v3 (2026-10-12, user: "The Skirmish detail UI is skuffed. Make the left and right elements on the same row ... The
    Cleared can be reduced to a tick on the top right corner ... Put the Battle Rating UI under the [name] UI cell"): one row,
    showcase | name, castle line and rating | first-clear rewards; Cleared is a tick in the corner. */
@@ -16868,9 +16868,11 @@ html[data-fx="none"] .cx-side, html[data-fx="none"] #appWrap{transition:none;}
 /* 2026-12-25 (MAPUI1): the map's name, description and buttons are one row in the top bar (cqBarPlace sets left / top / width); no panel behind it */
 .cq-pill-row{position:fixed; z-index:11; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; pointer-events:none;}
 .cq-pill-row > .cq-pill{flex:1 1 0; min-width:0; order:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note){order:1; pointer-events:auto; position:static !important; flex:none; width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
-.cq-pill-row > .cq-note{order:2; flex:1 0 100%;}
+.cq-pill-row > .cq-note{display:none;} .cq-row-note{margin:0; padding:2px 16px 8px; color:var(--ink-muted); font:600 13px/1.4 'Nunito', system-ui, sans-serif;}
 .cq-pill-row > .conquest-admin-btn.is-on{outline:3px solid var(--attack);}
-@media (min-width:900px){ .cq-pill-row > .cq-pill{flex:0 1 auto; max-width:300px;} .cq-pill-row > .cq-note{order:1; flex:1 1 0; min-width:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note){order:2;} .cq-pill-row > .cq-pill + :not(.cq-note){margin-left:auto;} .cq-pill-row.is-tight > .cq-note{display:none;} .cq-pill-row.is-tight > .cq-pill + .cq-note + *{margin-left:auto;} }
+@media (min-width:900px){ .cq-pill-row > .cq-pill{flex:0 1 auto; max-width:300px;} .cq-pill-row > .cq-note{display:-webkit-box; order:1; flex:1 1 0; min-width:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note){order:2;} .cq-pill-row > .cq-pill + :not(.cq-note){margin-left:auto;} .cq-pill-row.is-tight > .cq-note{display:none;} .cq-pill-row.is-tight > .cq-pill + .cq-note + *{margin-left:auto;} }
+@media (max-width:899px){ body.conquest-full #conquestMapList.conquest-maps{display:none !important;} /* 2026-12-25 (MAPUI1): the name in the top bar is the map picker */
+  body.conquest-full .conquest-main > .map-layout-bar{flex-wrap:nowrap; overflow-x:auto;} body.conquest-full .conquest-main > .map-layout-bar > *{flex:none;} }
 .cq-n{display:inline-block; min-width:1.4em; margin-right:4px; text-align:center; opacity:.7;}
 .conquest-main.has-note > .conquest-headline{display:none !important;}
 body.conquest-full .topbar-wrap, body.conquest-full .topbar{pointer-events:none;} body.conquest-full .topbar > *, body.conquest-full #n5Ctrls{pointer-events:auto;}

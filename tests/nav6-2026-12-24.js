@@ -107,9 +107,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       await pg.click('#cqMapPill'); await pg.click('.cq-map-menu .cq-row.is-here'); await pg.waitForTimeout(150);
       ok(await pg.evaluate(()=> !document.querySelector('.cq-map-menu')), tag + 'a second tap on the pill row closes it');
       // 5: a tap folds the description; it stays folded on this map and returns on the next
-      await pg.click('#cqMapNote'); await pg.waitForTimeout(600);
+      if(await pg.isVisible('#cqMapNote')){ await pg.click('#cqMapNote'); await pg.waitForTimeout(600);
       ok(!(await pg.$('#cqMapNote')), tag + 'a tap folds the description away');
-      await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map');
+      await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map'); }
       await pg.click('#cqMapPill'); await pg.waitForTimeout(200); await pg.click('.cq-map-menu .cq-row[data-mapid="mc"]'); await pg.waitForTimeout(1500);
       ok(await pg.evaluate(()=> conquestSelectedMap === 'mc' && !!document.getElementById('cqMapNote')), tag + 'a row opens its map, which shows its own description');
       // a first visit (the description open): the canvas starts under it, not under the pill
