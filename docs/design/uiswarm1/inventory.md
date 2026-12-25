@@ -13,3 +13,5 @@ Boards on the table: `d3c-inv-1..4-{m,pc}.dc.html` and `inventory-notes.dc.html`
 | Drawn item and pouch art | boards | no art exists: emoji icons, CSS pouches | missing art |
 
 Missing art: 7 kit items, Energy capsule, 3 tickets, 7 Materia, 4 crystals, 6 egg types, one leather pouch and flap.
+
+Shots: `docs/screens/uiswarm1/inventory-{before,after}-{390,1366}.webp`, `-after-*-dark`, `inventory-item-after-*` (a pouch tapped). The drawer is wood in both themes.
