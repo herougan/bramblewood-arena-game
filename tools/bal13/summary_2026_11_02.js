@@ -20,6 +20,7 @@
 // Cost at the defaults: (a) 10 decks x (WPRO + BPRO decks, 3-6) x 12 games, (b) 2 decks x the map's fights x 20 games: about 600-900 games a map,
 // 36 maps, plus the road measure (241 fights x 40 games); about 15 minutes on 2 free cores.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('../opt/deckopt.js'), PE = require('../opt/pro_ease.js');

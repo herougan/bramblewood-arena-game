@@ -13,6 +13,7 @@
 // starting level; from fromMap on every map gives perMap different copies +1 (arena_app.js refSetCopyLevels). A file without an "id" is
 // skipped (notes, lists to be built). The id "map" is the built-in map reference and cannot be used.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const APP = path.join(ROOT, 'arena_app.js'), DIR = path.join(ROOT, 'docs', 'balance', 'ref');

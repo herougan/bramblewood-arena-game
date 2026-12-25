@@ -14,6 +14,7 @@
 // Prints, per deck x part x stage: average damage dealt to the part's bramble, the share of attempts reaching the raid's minDamage
 // (the first paying tier; below it an attempt pays a pittance), the overwhelm share, and the average turns your bramble survived.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const B = require('./lib_bramble.js');
 const {E, G, CARD_DEFS_BASELINE, CHARACTER_DEFS} = B;

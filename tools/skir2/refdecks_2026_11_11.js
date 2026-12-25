@@ -5,6 +5,7 @@
 // their history entry and note name SKIR2. Same commands as SKIR1's:
 //   node tools/skir2/refdecks_2026_11_11.js plan|run --kind bpro|pro|wpro|apply [--dry]|check  --maps mr,mu,...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const FILE = path.join(__dirname, '..', 'skir1', 'refdecks_2026_11_11.js');
 let src = fs.readFileSync(FILE, 'utf8');

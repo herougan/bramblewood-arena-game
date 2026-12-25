@@ -5,6 +5,7 @@
 //   node tools/price3/plan_2026_12_04.js --ids a,b,c [--skip <regex on the plan key>] [--out docs/balance/price3/price-plan.json]
 // --skip: a measure of the same effect key that another table entry prices (Rend {when: play} is rendPlay, not Rend's N curve)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), args = process.argv.slice(2), opt = k => args.includes(k) ? args[args.indexOf(k) + 1] : null;
 const skip = opt('--skip') ? new RegExp(opt('--skip')) : null, ids = new Set(String(opt('--ids') || '').split(',').filter(Boolean)), out = opt('--out') || path.join(ROOT, 'docs/balance/price3/price-plan.json');

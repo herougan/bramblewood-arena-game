@@ -17,6 +17,7 @@
 //     TT2's eased tutorial), so they are owner calls (docs/decisions.json OVR-1, OVR-2). Map layouts stay alone (BF4, BF5).
 //   node tools/fold_server_overrides_2026_10_26.js plan|apply     plan -> docs/balance/server-overrides/fold-plan-2026-10-26.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs', 'balance', 'server-overrides');
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), PLAN_FILE = path.join(DIR, 'fold-plan-2026-10-26.json');

@@ -25,6 +25,7 @@
 //   - check: each anchor measured from the others (leave one out) against its canon price; R² of the anchors' line.
 // A price change stays the owner's call: the tool writes nothing to canonical/skill-costs.json.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const L = require('./bench/lib.js');
 // 1.1.0 (2026-10-31, package SKILL2, BUDGET2-2): each anchor also read by the stat yardstick (worthStat); the canon prices are set in 3A + H

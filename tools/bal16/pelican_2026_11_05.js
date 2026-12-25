@@ -5,6 +5,7 @@
 //   deck variants from the fight's own list (Pebble Beach's MAP + SPECIAL, the deck's size 20 kept, the leader Conch Herald kept).
 // Read-only. node tools/bal16/pelican_2026_11_05.js [games=200] -> docs/balance/bal16/pelican-point-2026-11-05.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

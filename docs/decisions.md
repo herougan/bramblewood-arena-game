@@ -4,6 +4,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25
+- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
+  - a) From 2 ready at any map
+  - b) Keep it on Map 15
+- **Default:** a) From 2 ready at any map
+
 **CRITC1-2. The home tip says S is the rarest Rank** · Choose · Texts · asked 2026-12-25
 - The home tip reads "Your best clear on each fight earns a Rank. S is the rarest." Elite and boss fights also give SS and SSS (conquestRankFor), so the tip is wrong. It reads as rules wording, so it waits for you.
   - a) "... earns a Rank, up to SSS on elite and boss fights."
@@ -198,12 +204,36 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
+- Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.
+  - a) Unboxed
+  - b) The boxed tiles
+- **Default:** a) Unboxed
+
+**UISWARM1-ACHIEVEMENTS-3. Notices: fewer words** · Decide · UI · asked 2026-12-25 · decided a
+- The two intro lines and the 'Medals are on your Profile' line are removed; 'Click to claim' is 'Claim'.
+  - a) Shorter
+  - b) As before
+- **Default:** a) Shorter
+
 **TESTFIX-1. No Rare in Map 5's fight 3** · Decide · Balance · asked 2026-12-25 · decided a
 - df3's rule (no Rare before Map 10) caught a Rare in 5-3's deck. Swap: -1 Cottonmouth Matriarch, -2 Planarian, +2 Nutria Reedcutter, +1 Constrictor (all in the map's pool; still 17 cards; Cottonmouth still leads off-deck per SKLEAD1). 400 games: 71.3 / 70.5 (seeds 7300 / 9100) vs target 68.
   - a) The swap
   - b) Another deck
 - **Default:** a) The swap
 - **Outcome:** a, 2026-12-25
+
+**UISWARM1-INVENTORY-1. Chest: a drawer with a belt of pouches** · Decide · UI · asked 2026-12-25 · decided a
+- Owner 12-23: never a full page, tap an item for details. Built board Inventory 2 (the one the notes suggest) as a drawer over the current page. Reversible: the other three boards stay on the canvas.
+  - a) Pouch belt
+
+**UISWARM1-INVENTORY-2. Chest: currencies as one line** · Decide · UI · asked 2026-12-25 · decided a
+- The wallet is one line of glyphs and numbers at the foot of the drawer, not a grid of boxes; Profile keeps the named wallet. Reversible.
+  - a) One line
+
+**UISWARM1-INVENTORY-3. Chest: no 'Pack it' button** · Decide · UI · asked 2026-12-25 · decided a
+- The boards show loading an item for the next fight. That is a new mechanic, so it is not built: items are still used from the 🎒 pill in a fight.
+  - a) Not built
 
 **CRITC1-1. One word for the main mode: road** · Decide · UI · asked 2026-12-25 · decided a
 - Its fights and map are the "road"; "Exploration" only titles the home box; "skirmish" only means a map's side fight (N-SK). Reason: five names for one mode. December 2026's Trail Tree reuses December 2027's Hearth and Holly set (no other four Expedition items are free), so whoever earns it in 2026 gets nothing new in December 2027.
@@ -2059,6 +2089,13 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Remove the unused frames; keep the 5 maps as references
   - c) Wire the frames into their maps again
 - **Default:** a) Keep them; use mfr and mj1-mj4 as style references for the map redo
+
+**PROFILE2-1. What the Profile page no longer shows** · Decide · UI · asked 2026-12-25 · decided a
+- Cut: the three tiles (Collection level said the same as Collection score; Skins %), their captions, Rating number (in the rank's tooltip), the sync line under the name, Wallet names (tooltips keep them), Hobby (nothing read it), 'optional', the Medals and Upgrades captions, the second Sign out button, an empty match log. 'What rivals see' is now the 'How others see you' button. Account, birthday, tutorial resets and sign out fold into one line.
+  - a) As built
+  - b) Bring some back (say which)
+- **Default:** a
+- **Outcome:** Built (PROFILE2); shots docs/screens/profile2/.
 
 **PROFILE-1. Which profile cards take the map's art?** · Decide · UI · asked 2026-12-14 · decided a
 - Today the fight's opener puts the battlefield art behind both cards, yours and the rival's. You suggested only the enemy's.
@@ -11777,6 +11814,18 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - The artefacts and activities made Acts 2-3 easy: 1,350 runs gave Act 1 67%, a full clear 33% (Act 3 boss won 90%), against ROGUE4-1's 66% and 26%. Foes now bring: fights 80/80/84% of road strength by act, elites 72/77/80%, bosses 78/74/78%, rivals 75%; Health 50, activities unchanged. On fresh seeds (2 x 450 runs): Act 1 69% and 66%, clear 26% and 26%; 7 fights and 21.5 min for a clear.
   - a) The shares above
   - b) Keep ROGUE4-1's shares and weaken the strongest activities
+- **Default:** a
+
+**PUZZLE2-1. Puzzle screens follow the game's light and dark theme** · Decide · UI · asked 2026-12-25 · decided a
+- The mockups drew a dark stage. Built: the riddle screen and Codex page use the theme colours; glints are larger on Maps 1-10 (30 px, then 22 px); only the built kinds show.
+  - a) As built
+  - b) Always dark, as the mockups
+- **Default:** a
+
+**PUZZLE2-2. Look closer: the first tip is a speech bubble** · Decide · UI · asked 2026-12-25 · decided a
+- The design had a dock tip on Map 1's first find. Built: a short bubble over the glint, so the tip sits by the thing found and no conversation has to be written or skipped.
+  - a) Bubble
+  - b) A dock line from the Wandering Traveller
 - **Default:** a
 
 ## Stated rules · 2026-10-21

@@ -7,6 +7,7 @@
 // a full price step would also rewrite 100+ entries later packages priced by other measures.
 //   node tools/rd10/prices_2026_12_11.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), FILE = path.join(ROOT, 'canonical', 'skill-costs.json');
 const A = require(path.join(ROOT, 'tools', 'skill2_apply_2026_10_31.js'));

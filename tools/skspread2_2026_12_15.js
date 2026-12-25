@@ -8,6 +8,7 @@
 // stat distance from the pool, inside tests/skir1's deck rules) and keeps the plan with the fewest changed copies.
 //   node tools/skspread2_2026_12_15.js [--map N] [--write]     (--write: the lines of arena_app.js, dated, with "deck (was ...)")
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const S = require('./skspread1_2026_12_06.js'), L = require('./skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const ROOT = path.join(__dirname, '..'), APP = path.join(ROOT, 'arena_app.js');

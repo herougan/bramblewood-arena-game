@@ -4,6 +4,7 @@
 // fix (the deck as measured before). Writes the merged state for the next round (the before rows, the kept after rows over them).
 //   node tools/maporder1f/keep_2026_12_01.js --state=<tag before> --after=<tag> --fixes=<fixes> --out=<state tag> --revert=<fixes name>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..'), D = path.join(ROOT, 'docs', 'balance');
 const argv = process.argv.slice(2), opt = k=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const rd = f=>{ try{ return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };

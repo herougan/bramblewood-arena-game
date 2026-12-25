@@ -19,6 +19,7 @@
 //   node tools/bal7_k14_decks_2026_10_28.js apply   writes the decks into arena_app.js (rebuild after)
 //   node tools/bal7_k14_decks_2026_10_28.js check   lists fights that break the rule (exit 1 if any)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE;

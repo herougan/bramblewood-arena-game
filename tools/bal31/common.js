@@ -4,6 +4,7 @@
 // every variant on the same fights (paired, common random numbers), the placebo once a key, worth = paired gain / one rate. Measurement
 // only: nothing here writes a card, a price or the cost table.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..');
 const LAD = require(path.join(ROOT, 'tools', 'skill_ladder_2026_11_07.js'));

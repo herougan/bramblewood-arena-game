@@ -4,6 +4,7 @@
 // Output docs/balance/bal39/baseline-2026-11-10.json.
 //   node tools/bal39/baseline_2026_11_10.js --codes 20-A-1,5-A-2,...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), T = require('../bal35/road_tune_2026_11_10.js'), SP = require('../bal35/road_space_2026_11_10.js');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

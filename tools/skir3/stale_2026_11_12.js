@@ -3,6 +3,7 @@
 // they were read, so `node tools/skirmish_pass.js measure 400 ... --tag=<tag>` (resumable) reads only those again. The dropped rows are kept in
 // docs/balance/skir3/stale-<tag>.jsonl (the before of each re-read).   node tools/skir3/stale_2026_11_12.js skir3w400
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), tag = process.argv[2];
 const B = require('../lib_bramble.js'), cur = {}; B.MAPS.forEach(m => (m.nodes || []).forEach(n => { if (n.deck) cur[m.id + ':' + n.key] = n; }));

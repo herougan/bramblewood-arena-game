@@ -8,6 +8,7 @@
 // card's first map before the 11-12 lists (git b6162b29, the batch tip before SKIR3) with its budget reading then; the skills of every map's NEW! cards.
 //   node tools/side1/power_2026_11_12.js      -> docs/balance/card-power-2026-11-12.json and .md
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const L = require('./lib_side1_2026_11_12.js'), { ROOT, J, C } = L;
 const BASE = 'b6162b29';

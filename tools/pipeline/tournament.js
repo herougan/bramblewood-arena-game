@@ -1,4 +1,5 @@
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // SPEED1 (2026-10-31): the `tournament` step: the reference and progression decks (REF5's "prog" 1-5 and the Map reference) played against
 // every road fight of the chosen maps (tools/opt/ref5_prog.js measure road, the game's simulateReferenceFight, seeds 9100 + 37g).
 //   run.sh tournament [--games 24] [--maps 0-20] [--minutes 8] [--side] [--tag T]

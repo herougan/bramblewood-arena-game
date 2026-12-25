@@ -10,6 +10,7 @@
 //                                               and docs/balance/human-pass-1-flagged-2026-10-21.json is merged (old ids kept), not overwritten.
 //   node tools/bl_bloom_2026_10_23.js check     prints each card's budget line
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), ROOT = path.join(__dirname, '..');
 const CARDS = path.join(ROOT, 'canonical', 'cards.json'), FLAGGED = path.join(ROOT, 'docs', 'balance', 'human-pass-1-flagged-2026-10-21.json');
 const HELD = path.join(ROOT, 'docs', 'balance', 'bl-held-2026-10-23.json');

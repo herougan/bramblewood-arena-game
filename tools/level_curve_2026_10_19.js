@@ -15,6 +15,7 @@
 //        writes docs/balance/<out>.json: D per fight, R per yardstick, R_ref per map, the per-map trend and the fights off it
 //   node tools/level_curve_2026_10_19.js econ   the Forge economy: the card level a player can afford for their reference deck by map
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUTDIR = path.join(ROOT, 'docs', 'balance');
 const argv = process.argv.slice(2), CMD = argv[0] || 'abs';

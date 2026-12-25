@@ -4,6 +4,7 @@
 // lib_bramble's CARD_DEFS_BASELINE entries, nothing on disk changes. --cards all = every card FOLD5 changed.
 //   node tools/refit1/swap_2026_11_16.js --pre <prefold cards.json> --cards a,b|all|none --fights 6-5,6-6 [--games 400] [--seed 7300] [--out f.jsonl]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

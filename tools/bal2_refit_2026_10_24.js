@@ -11,6 +11,7 @@
 // overwritten) and written to docs/balance/bal2-refit-2026-10-24.json with every move.
 //   node tools/bal2_refit_2026_10_24.js <old-obtain-maps.json> [apply]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const SC = require('./card_retune_2026_10_19.js').SC;

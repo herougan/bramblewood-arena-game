@@ -5,6 +5,7 @@
 // fight's target than the fight as it was (CONTENT12's rule); otherwise --revert puts the fight's line back.
 //   node tools/bal19/confirm_2026_11_06.js [--base HEAD] [--revert] [--shard 0 --shards 2]  -> docs/balance/bal19/confirm-2026-11-06[-<shard>].json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

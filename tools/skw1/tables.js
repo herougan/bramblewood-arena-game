@@ -10,6 +10,7 @@
 // - Each effect key of those cards classed: "pair" (expands into exactly one trigger x action), "multi-pair" (two or more), "passive" (no
 //   trigger: a combat, aura, stat or field rule the engine applies elsewhere), "context" (braces: a skill set that switches on with a condition).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..');
 const O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js'));

@@ -7,6 +7,7 @@
 // Writes docs/balance/bal34/card-power-adv20-2026-11-10.json and adds the full-run row to docs/balance/bal25/adv-calibration-2026-11-07.json.
 //   node tools/bal34/card_power_adv20_2026_11_10.js [rev]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), REV = process.argv[2] || 'e958d6b8';
 const NOW = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/bal25/card-power.json'), 'utf8'));

@@ -13,6 +13,7 @@
 //        name comes from BAL13's deckName (a "II" / "III" when the name is taken in the map).
 // Then: node tools/opt/ref_decks.js --apply, and rebuild.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto'), Module = require('module');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('../opt/deckopt.js'), LL = require('../bal13/lib_leader_2026_11_02.js'), DK = require('../bal13/decks_2026_11_02.js');

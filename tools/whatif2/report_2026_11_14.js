@@ -3,6 +3,7 @@
 // tools/whatif1/report_2026_11_14.js: the 77 fights on the curve), per map, the fights whose band status moved vs today, and named fights.
 //   node tools/whatif2/report_2026_11_14.js [--codes 0-B-3,...]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const BAL = path.join(__dirname, '..', '..', 'docs', 'balance');
 const read = (dir, t) => { const f = path.join(BAL, dir, `measure-${t}-2026-11-14.jsonl`); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : null; };

@@ -17,6 +17,7 @@
 // Formats are kept: cards.json as json.dumps(indent=2, ASCII), map-pools.json as tools/fold_map_pools.js writes it.
 //   node tools/rw5_pack_tiers_2026_10_23.js [--dry]     then: node tools/forge_curve_2026_10_19.js maps
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

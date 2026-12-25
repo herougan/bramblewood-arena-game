@@ -19,6 +19,7 @@
 //   default: only cards without levelBonus (owner edits kept; a re-run changes nothing); --force: every card; --dry: writes nothing.
 // Report: docs/balance/lvl10-2026-11-18.json (styles, realized shares, fill by level, unlocks, movers against today's curve).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const BB = require(path.join(ROOT, 'bramblewood-budget.js')), SPL = BB.SPL;

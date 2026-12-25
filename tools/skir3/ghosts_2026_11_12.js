@@ -5,6 +5,7 @@
 // first, then the closest stat score (skirmishCardScore); within the rarity's copy cap (a lower cap gives its spare copies to the deck's own cards).
 // Deck size and stage kept; not re-measured.   node tools/skir3/ghosts_2026_11_12.js [--apply]   -> bramblewood-ghosts.js, docs/balance/skir3/ghosts-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), FILE = path.join(ROOT, 'bramblewood-ghosts.js');
 const LB = require('../lib_bramble.js'), G = LB.G, D = LB.CARD_DEFS_BASELINE, LP = require('../lib_map_pools.js'), GH = require(FILE);

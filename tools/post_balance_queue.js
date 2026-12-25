@@ -10,6 +10,7 @@
 // Caldera Wyrm, over on purpose by the creature-ranks rule). "Before" is the same card under the table with every applied
 // entry put back to its prevValue.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SC = require(path.join(__dirname, 'skill_costs.js'));

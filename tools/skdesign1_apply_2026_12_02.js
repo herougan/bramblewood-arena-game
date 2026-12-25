@@ -19,6 +19,7 @@
 //     level step); a named unit out of play (on no list) leads from reserve only;
 //   - the boss unit (the map's boss fight's leader) is in none of the map's other fights (owner 12-01 00:13).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const L = require('./skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;

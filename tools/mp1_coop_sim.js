@@ -10,6 +10,7 @@
 //   node tools/mp1_coop_sim.js [--n 24] [--decks mt:10,mt:50,mt:90,m11:50,ref16] [--modes solo,duo] [--fresh] [--seed0 7100] [--set JSON] [--json out.json]
 //   --fresh: each part also played alone from a fresh board (floorIdx k), so a part's own difficulty shows without the carry-over.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), C = require(path.join(ROOT, 'bramblewood-coop.js')), Ghosts = require(path.join(ROOT, 'bramblewood-ghosts.js'));

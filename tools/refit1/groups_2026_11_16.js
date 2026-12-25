@@ -4,6 +4,7 @@
 // group (the post-fold file with the group's cards put back at their pre-fold definition) for a scratch branch.
 //   node tools/refit1/groups_2026_11_16.js --attr attr.json --pre <prefold cards.json> --outdir <dir>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

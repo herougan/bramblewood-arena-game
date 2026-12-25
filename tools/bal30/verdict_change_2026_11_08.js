@@ -4,6 +4,7 @@
 // live canonical/skill-costs.json. Report only; no card is touched. Same machinery as tools/bal29/reprice_2026_11_08.js (half-miss swap).
 //   node tools/bal30/verdict_change_2026_11_08.js [oldRev] -> docs/balance/bal30/verdict-change-2026-11-08.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), OUTD = path.join(ROOT, 'docs', 'balance', 'bal30');
 const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G;

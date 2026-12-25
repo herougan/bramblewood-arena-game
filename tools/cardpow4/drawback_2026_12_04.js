@@ -10,6 +10,7 @@
 //   node tools/cardpow4/drawback_2026_12_04.js [--games 400] [--level 1] [--only heavy|all]   -> docs/balance/cardpow4/drawback-L<L>-<M>.json
 // Resumable: games are cached in docs/balance/cardpow4/bench-cache (re-run the same command).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), BL = require('../bench/lib.js'), L3 = require('../budget3/lib_2026_12_03.js');
 const args = process.argv.slice(2), opt = (k, d)=> args.includes(k) ? args[args.indexOf(k) + 1] : d;
 const M = +opt('--games', 400), LEVEL = +opt('--level', 1), ROOT = BL.ROOT, OUT = path.join(ROOT, 'docs/balance/cardpow4');
