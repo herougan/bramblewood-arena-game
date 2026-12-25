@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '5e2e45917713', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '7788d0c98942', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -6041,7 +6041,7 @@ function fxLevelSetting(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
-function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function fxLevelShown(){ if(typeof matchState !== 'undefined' && matchState && matchState.finishing) return 'none';   const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); }
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
@@ -7436,7 +7436,7 @@ function nmHTML(name, costParts, wait){ const eng = name; name = nmShown(name); 
   const st = `--nm-lw:${Math.round(lw * 100) / 100};--nm-w:${Math.round(nmWidthEm(name) * 100) / 100};` + (ce ? `--nm-cem:${ce};` : '') + (we ? `--nm-wem:${we};` : '');
   const words = String(name || '').split(/\s+|(?<=-)/).filter(Boolean).map(nmWidthEm);
   const lines = room=>{ let n = 0, run = room; for(const e of words){ if(run + .25 + e <= room) run += .25 + e; else { n += Math.ceil(e / room) || 1; run = e % room || room; } } return n; };
-  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 || words.some(e=> e > 7) ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"`  } style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
+  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(6.9) > 3 ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"`  } style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
 function ownDefOf(d){ return d && d.derivedFrom && (d.granted || String(d.id).includes('~dv')) ? getCardDefs()[d.derivedFrom] || d : d; }
@@ -10109,7 +10109,8 @@ function refreshAccountUI(){
     nameInput.value = cloudUserLabel.split(' ')[0].slice(0,24);
   }
 }
-function showToast(message, kind){
+function showToast(message, kind, held){
+  if(!/error|warn/.test(kind || '') && (held || 0) < 8 && document.querySelector('.coach-tip')){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; }
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
   host.classList.toggle('at-top', !!document.querySelector('.winloss-overlay'));
@@ -10122,8 +10123,8 @@ function showToast(message, kind){
   while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){}
-  requestAnimationFrame(()=> t.classList.add('show'));
-  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=> t.remove(), 400); }, 4500);
+  requestAnimationFrame(()=> t.classList.add('show')); stackSync();
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); }, 400); }, 4500);
 }
 let cloudSessionUser = null;
 let cloudOwnProfileRead = null;
@@ -10910,7 +10911,7 @@ function showSignInBanner(){
     </span>`;
   document.body.appendChild(bar);
   document.body.classList.add('has-signin-banner'); document.body.style.setProperty('--signin-h', (bar.offsetHeight + 90) + 'px');
-  requestAnimationFrame(()=> bar.classList.add('show'));
+  requestAnimationFrame(()=> bar.classList.add('show')); stackSync();
   try{ fxHook('banner', bar); }catch(e){}
   document.getElementById('signInBannerLater').addEventListener('click', ()=>{ try{ sessionStorage.setItem('bw_signin_later', '1'); }catch(e){} hideSignInBanner(); });
   document.getElementById('signInBannerGoogle').addEventListener('click', async ()=>{
@@ -10918,7 +10919,7 @@ function showSignInBanner(){
     catch(err){ showToast((err && err.message) || TX('toast.google-sign-in-failed-try-again'), 'error'); }
   });
 }
-function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); }
+function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); stackLater(); }
 const RANK_TIERS = ['Sprout','Sapling','Thicket','Heartwood','Elderwood','Starwood'];
 const RANK_MEAN = 1500, RANK_SD = 300;
 const RANK_Z_EDGES = [-1.5, -0.75, 0, 0.75, 1.5];
@@ -13400,7 +13401,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="search" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs)  }
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -14468,7 +14469,31 @@ function rel3CloseOnTabChange(){
 function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
 let dialogueAdvance = null;
-function dialogueWait(ms){ return new Promise(res=>{ let t = 0; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); }; t = setTimeout(()=> done(false), ms); dialogueAdvance = done; }); }
+function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
+  const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); }
+function stackFree(el, b){
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
+  for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
+  return null;
+}
+function stackPlace(el, inner){
+  el.style.removeProperty('top'); el.style.removeProperty('bottom');
+  const n = inner || el; if(!n.offsetHeight) return true;
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect())  , off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  if(y === null) return false;
+  if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
+  return true;
+}
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length); }
+function stackSync(){ try{
+  const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
+  if(host && host.firstElementChild) stackPlace(host);
+  if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
+  if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
+}catch(e){} }
+function dlgHeld(){ stackSync(); return stackBusy(); }
+var stackQueued = 0; function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
+if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));
 function loadDialogueFlags(){ try{ return JSON.parse(localStorage.getItem(DIALOGUE_FLAGS_KEY)||'{}') || {}; }catch(e){ return {}; } }
 function setDialogueFlag(k, v){ const f = loadDialogueFlags(); f[k] = v; try{ localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){} }
 let dialogueQueue = Promise.resolve();
@@ -14490,6 +14515,7 @@ function dialogueDock(){
     dock.classList.toggle('is-collapsed', dialogueDockCollapsed);
     const lines = dock.querySelector('.dlg-lines');
     new MutationObserver(muts=>{
+      stackLater();
       dock.classList.toggle('has-lines', lines.children.length > 0);
       const max = dialogueMaxLines(); while(lines.children.length > max) lines.firstElementChild.remove();
       const chipB = dock.querySelector('.dlg-chip b');
@@ -14560,6 +14586,9 @@ function dialogueScript(id){
 function saveNodeShowcase(){ return ensureGroup("admin").then(()=> saveNodeShowcase.apply(this, arguments)); }
 let showcasePickerMapId = null;
 function openShowcasePicker(){ return ensureGroup("admin").then(()=> openShowcasePicker.apply(this, arguments)); }
+const dlgTipKey = ()=>{ const s = document.querySelector('#playSubBody [data-screen]'); return [currentTab, playSubTab, s ? s.dataset.screen : '', !!matchState && !matchState.over].join(); };
+function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'); if(!d) return; d.classList.toggle('is-tip', on); if(on){ d.style.removeProperty('top'); d.style.removeProperty('bottom'); } document.body.classList.toggle('dlg-tip', on);
+  if(on && !d._ro){ d._ro = new ResizeObserver(()=> document.body.style.setProperty('--dlg-tip-h', Math.ceil(d.getBoundingClientRect().bottom) + 'px')); d._ro.observe(d); } }
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -14568,7 +14597,9 @@ function playDialogue(id, opts){
   if(dialoguesPending.has(id)) return Promise.resolve(null);
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
+  const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); });
   const run0 = async ()=>{
+    if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7));   if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     const staged = opts.stage ? await storyStagePlay(script, id) : 0;
@@ -14576,6 +14607,7 @@ function playDialogue(id, opts){
     if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
+    if(tip) dlgTipPlace(true);
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
     const replies = [];
     const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
@@ -14588,6 +14620,8 @@ function playDialogue(id, opts){
       const b = document.createElement('div');
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
+      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
       const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
@@ -14603,11 +14637,16 @@ function playDialogue(id, opts){
           const ring = row.querySelector('circle'), num = row.querySelector('.dlg-timer b');
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
-          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement) || dlgHeld(); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
             if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
         if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
+        if(tip){
+          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
+          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
+        }
         if(!choice){
           b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
           const bye = document.createElement('div'); bye.className = 'dlg-line';
@@ -14615,7 +14654,7 @@ function playDialogue(id, opts){
           dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
           try{ fxHook('dialogueAfk', bye); }catch(e){}
           while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          await sleep(2600);
+          await dialogueWait(2600);
           Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
           if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
           return {replies, afk:true};
@@ -14643,12 +14682,12 @@ function playDialogue(id, opts){
       i = next;
     }
     const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
-    if(whole) await sleep(1800 * dialogueSpeedMul());
+    if(whole && !tip) await dialogueWait(1800 * dialogueSpeedMul());
     Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } };
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } };
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -16233,7 +16272,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.455733d366.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.f8ab68a478.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js", "vfxreel": "assets/js/grp-vfxreel.05beb9ee23.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -17887,6 +17926,7 @@ function saveResumeSnapshot(){
   try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; });
+    if(m.finishing) snap.speedMult = m._finishSpeed;
     localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
@@ -20904,14 +20944,13 @@ function groupDungeonCardHTML(id){
   const last = dg.floors[dg.floors.length - 1];
   const inv = (GD.invites || []).slice(0, 3).map(i=> `<p class="dg-sub gd-invite-line">✉️ ${escapeHtml(TX('ui.ar3-invited', {name: i.name || 'Player'}))} <button type="button" class="btn small primary" data-gd-open="join" data-code="${escapeAttr(i.code)}">${escapeHtml(TX('ui.ar3-join'))}</button></p>`).join('');
   return `<div class="dg-card dg-group dg1-card" data-gd-type="${escapeAttr(id)}">${dg.preview ? `<span class="dg-admin-tag">🛠️ ${escapeHtml(TX('ui.dungeon1-preview'))}</span>` : ''}<div class="dg-diamond map-theme-marena">${compassDiamondSVG('dg-group-' + id, false)}<span class="wd-ico">${dg.icon}</span></div>
-    <div class="dg-body"><b class="dg-name">${dg.icon} ${escapeHtml(gdThemedName(dg.id))}</b><small class="res3-gd-where">${escapeHtml(TX(last.nameKey))}</small>
+    <div class="dg-body"><b class="dg-name">${escapeHtml(gdThemedName(dg.id))}</b><small class="res3-gd-where">${escapeHtml(TX(last.nameKey))}</small>
       <p class="dg-sub">${escapeHtml(TX(dg.blurbKey || 'ui.coop2-group-sub'))}</p>
-      <p class="dg-sub gd-facts">${escapeHtml(TX('ui.coop2-group-facts', {floors: dg.floors.length, n: dg.players, energy: gdCost()}))}</p><p class="dg-sub">${gdPayLineHTML()}</p>
+      <p class="dg-sub gd-facts">${escapeHtml(TX('ui.coop2-group-facts', {floors: dg.floors.length, energy: gdCost()}))}</p><p class="dg-sub">${gdPayLineHTML()}</p>
       <p class="dg-sub gd-people-line">${(()=>{ const c = mine ? gdRoomCounts() : null; return c ? gdPeopleHTML(c) : gdPeopleHTML({fixed: true, size: dg.players}); })()}</p>${GD.s && !mine ? '' : inv}
       ${GD.s ? (mine ? `<div class="dg-acts"><button type="button" class="btn primary" data-gd-open="show">👥 ${escapeHtml(TX('ui.ar3-room-title', {code: GD.code}))}</button></div>` : '') : `<div class="dg-acts gd-acts">
         <button type="button" class="btn primary" data-gd-open="solo" data-gd-type="${escapeAttr(id)}">▶ ${escapeHtml(TX('ui.up1-play'))}</button>
         <button type="button" class="btn" data-gd-open="private" data-gd-type="${escapeAttr(id)}">🔒 ${escapeHtml(TX('ui.up1-private'))}</button>
-         /* 2026-11-28 (UIPOLISH1 #10): Play and Private (the room code, Host or Join, is in the Private window) */
         ${signed ? `<label class="gd-local-opt"><input type="checkbox" id="gdLocalOpt"> ${escapeHtml(TX('ui.ar3-local-opt'))}</label>` : ''}</div>`}</div></div>`;
 }
 document.addEventListener('click', e=>{
@@ -21443,7 +21482,6 @@ function renderDungeonsSubTab(body){
     const parent = CONQUEST_MAPS.find(m=> m.id === map.parent);
     return `<div class="dg-card ${open ? '' : 'is-locked'} ${preview ? 'is-preview' : ''}">${preview ? '<span class="dg-admin-tag" title="Players see a &quot;Coming soon&quot; slot here until it is released">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-${map.id}">${compassDiamondSVG('dg-' + map.id, !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
       <div class="dg-body"><b class="dg-name">${escapeHtml(map.name)}</b><span class="dg-where">Map ${dd.mapNumber}${parent ? ' · ' + escapeHtml(parent.name) : ''}</span>
-        <p class="dg-sub">${escapeHtml(map.blurb || '')}</p>
         ${open ? `<div class="dg-floor"><span class="wc-bar"><span style="width:${f.total ? Math.round(100 * f.done / f.total) : 0}%"></span></span><span><b>Floor ${Math.min(f.total, f.done + 1)}</b> / ${f.total}${best ? ` · best: floor ${best}` : ''}</span></div>
           <div class="dg-acts"><button type="button" class="btn primary" data-dungeon-go="${map.id}">${preview ? '🛠️ Open (admin)' : s.n > 0 ? (run ? '🗝️ Keep climbing' : '🗝️ Enter') : '🗺️ Look at the map'}</button>${dungeonSweepBtnHTML(map)  }${run ? `<span class="dg-run">${f.done} cleared this climb</span>` : ''}</div>
           ${s.n > 0 ? '' : `<p class="dg-sub dg-nokeys" role="note">🗝️ ${escapeHtml(dungeonNoKeysText())  }</p>`}`
@@ -21453,8 +21491,8 @@ function renderDungeonsSubTab(body){
   body.innerHTML = `<div class="panel dungeons-panel">
     <div class="dg-head"><h2>🗝️ ${escapeHtml(dungeonTabLabel(progress))  }</h2><p class="panel-sub">${escapeHtml(daily ? TX('ui.dungeons-sub') : TX('ui.coop2-tab-sub'))  }</p></div>
     ${daily ? `<div class="dg-tickets" title="${escapeAttr(dungeonKeyRuleText())}">
-      <span class="dg-tix">${Array.from({length: Math.max(dungeonKeyCap(), s.n)}, (_, i)=> `<i class="${i < s.n ? 'on' : ''}">🗝️</i>`).join('')}</span>
-      <span>${escapeHtml(TX('ui.dungeon-keys-row', {n: s.n, cap: dungeonKeyCap(), h}))}</span></div>` : ''}
+      <span class="dg-tix" role="img" aria-label="${s.n}/${dungeonKeyCap()} 🗝️">${Array.from({length: Math.max(dungeonKeyCap(), s.n)}, (_, i)=> `<i class="${i < s.n ? 'on' : ''}">🗝️</i>`).join('')}</span>
+      <span>${escapeHtml(TX('ui.dungeon-keys-row', {h}))}</span></div>` : ''}
     <div class="dg-list">${daily ? cards : ''}${groupDungeonCardsHTML()  }</div>
     ${towerCardHTML(progress)}
   </div>`;
@@ -21493,10 +21531,9 @@ function towerCardHTML(progress){
             <button type="button" class="btn primary" data-tower-replay title="${escapeAttr(TX('ui.tower-cost-free'))}">🔁 Fight it again</button><span class="dg-tower-cost is-free">${escapeHtml(TX('ui.tower-free-tag'))}</span></div>`
     : `<div class="dg-floor"><span class="wc-bar"><span style="width:${Math.round(100 * f.done / f.total)}%"></span></span><span><b>Floor ${Math.min(f.total, f.done + 1)}</b> / ${f.total} · ⚔ ${br}</span></div>
           <div class="dg-acts"><button type="button" class="btn primary" data-dungeon-go="tw">${unlocked ? (f.done ? '▶ Keep climbing' : '🗼 Enter') : '🛠️ Open (admin)'}</button>${next ? `<span class="dg-tower-cost">${escapeHtml(TX('ui.tower-cost-refund', {n: nodeEnergyCost(map, next) || 1}))}</span>` : ''  }</div>`;
-  return `<div class="dg-tower-head"><h3>${map.icon} ${escapeHtml(map.name)}</h3><p class="panel-sub">No tickets. It starts at a battle rating of ${TOWER_BR_START} and every floor is ${TOWER_BR_STEP} higher; its cards go past Level 10, up to ${TOWER_LEVEL_CAP}.</p><p class="panel-sub dg-tower-rule">${escapeHtml(TX('ui.tower-rule'))  }</p></div>
-    <div class="dg-list"><div class="dg-card dg-tower ${open ? '' : 'is-locked'}">${!unlocked && admin ? '<span class="dg-admin-tag" title="Players open it by clearing Map 20">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-tw">${compassDiamondSVG('dg-tw', !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
+  return `<div class="dg-list"><div class="dg-card dg-tower ${open ? '' : 'is-locked'}">${!unlocked && admin ? '<span class="dg-admin-tag" title="Players open it by clearing Map 20">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-tw">${compassDiamondSVG('dg-tw', !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
       <div class="dg-body"><b class="dg-name">${escapeHtml(map.name)}</b><span class="dg-where">Map 20 · The Sundered Peak</span>
-        <p class="dg-sub">${escapeHtml(map.blurb)}</p>
+        <p class="dg-sub dg-tower-rule">${escapeHtml(TX('ui.tower-rule'))  }</p>
         ${open ? climb
         : `<p class="dg-sub">🔒 Clear the Sundered Peak (Map 20) to open it.</p>`}</div></div></div>`;
 }
@@ -21528,7 +21565,7 @@ function cqMapPillMount(mainEl, label, map){
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
   mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
-  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500)  ; b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
 function cqBarPlace(mainEl, row){
@@ -21537,10 +21574,11 @@ function cqBarPlace(mainEl, row){
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
   const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0;
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top, barB) + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 function mapCentred(pos, shown){
@@ -22391,7 +22429,7 @@ ${fogHTML}
   }
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } }
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ spreadMapSpots(cv); mapLandmarksOffStops(cv); } }, t)); }catch(e){}
+  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ cv.classList.add('spots-still'); spreadMapSpots(cv); mapLandmarksOffStops(cv); void cv.offsetWidth; cv.classList.remove('spots-still'); } }, t)); }catch(e){}
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){}
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
@@ -23028,17 +23066,17 @@ function raidHubCardHTML(def){
   const pct = st.total ? Math.ceil(st.remaining / st.total * 100) : 0;
   const status = st.defeated ? raidRespawnHTML(def, st, null, 'rh-status')
     : `<span class="rh-status"><span class="rh-hp" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, st.fraction * 100)).toFixed(1)}%"></span></span><b>${pct}%</b> ${escapeHtml(TX('ui.raid-hub-hp-left'))}</span>`;
-  const mine = p.fights ? raidParticipationText(p) : TX('ui.raid-hub-not-yet');
-  return `<button type="button" class="rh-card${st.defeated ? ' is-down' : ''}${p.participant ? ' is-in' : ''}" data-raid-open="${escapeAttr(def.id)}" aria-label="${escapeAttr(TX('ui.raid-hub-open', {name: def.name || def.id}))}">
+  const costs = (def.parts || []).map(x=> RaidM.attemptCost(def, x.id, st.stage)), en = costs.map(c=> c.energy), lo = Math.min(...en), hi = Math.max(...en);
+  return `<button type="button" class="rh-card${st.defeated ? ' is-down' : ''}${p.participant ? ' is-in' : ''} map-theme-${escapeAttr(raidGroundOf({raidDef: def}))}" data-raid-open="${escapeAttr(def.id)}" aria-label="${escapeAttr(TX('ui.raid-hub-open', {name: def.name || def.id}))}">
     <span class="rh-art">${raidBossIconHTML(def, def.icon || '🐙')}</span>
     <span class="rh-body">
       <span class="rh-name"><b>${escapeHtml(def.name || def.id)}</b>${st.stage && !st.defeated ? ` <span class="r2-stage">${escapeHtml(st.stage.name)}</span>` : ''}</span>
       ${status}
-      <span class="rh-me"><small>${escapeHtml(TX('ui.raid-taking-part'))}</small> ${escapeHtml(mine)}</span>
+      ${p.fights ? `<span class="rh-me"><small>${escapeHtml(TX('ui.raid-taking-part'))}</small> ${escapeHtml(raidParticipationText(p))}</span>` : ''}
       ${p.fights ? `<span class="rh-rank">${raidTotalRankBadgeHTML(p.damage, {none: true})}${(()=>{ const nx = RaidM.raidTotalRankNext(p.damage); return nx ? ` <small>${escapeHtml(TX('ui.raid-total-rank-next', {n: Math.round(nx.need).toLocaleString(raidLocale()), nextRank: nx.rank}))}</small>` : ''; })()}</span>` : ''  }
       <span class="rh-tags">${st.instance > 1 ? `<span class="rh-tag">${escapeHtml(TX('ui.raid-instance', {n: st.instance}))}</span>` : ''}${raidAutoOpen(def) ? `<span class="rh-tag is-auto">🤖 ${escapeHtml(TX('ui.raid-auto-open'))}</span>` : ''}</span>
     </span>
-    <span class="rh-go" aria-hidden="true">›</span></button>`;
+    ${st.defeated ? '' : `<span class="rh-go" aria-hidden="true">⚔️ ${escapeHtml(TX('ui.raid2-fight'))} · ${costs[0].tickets} 🎫 ${lo === hi ? lo : lo + '–' + hi} ⚡</span>`}</button>`;
 }
 function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) === 'yes' || !raidOwnAttempts(def, c).length) return Promise.resolve(false);
   return liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && raidRowsRead(def, c) === 'wait') setTimeout(()=>{ if(playSubTab === 'raid' && !matchState && document.querySelector('.raid-hub, .raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }, 61000); return ch; }); }
@@ -23046,9 +23084,8 @@ function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
   live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
   const claims = live.map(def=> ({def, list: raidClaimsFor(def)})).filter(x=> x.list.length);
-  return `<div class="panel raid-hub">
+  return `<div class="raid-hub">
     <div class="rh-head"><h2>🐙 ${escapeHtml(TX('ui.raid-hub-title'))}</h2>${raidTicketChipHTML(tickets, next)}</div>
-    <p class="panel-sub">${escapeHtml(TX('ui.raid-hub-sub', {cap: RAID_POINTS_MAX}))}</p>
     ${tickets <= 0 ? `<p class="r3-hint r3-no-tickets" role="status">${escapeHtml(raidNoTicketsText())}</p>` : ''}
     ${raidTicketsHeld()   ? `<p class="r3-hint rk-use-row">${raidTicketUseBtnHTML()}</p>` : ''  }
     ${adminModeEnabled ? adminRaidTicketsHTML('hub') : ''  }
@@ -23074,8 +23111,7 @@ function raidPanelHTML(){
   const myTries = currentRaidAttempts(def, st.cycle).filter(a=> a.owner === me).length;
   const claims = raidClaimsFor(def);
   const tickets = currentRaidPoints(), tkNext = msUntilNextRaidPointTick(), part = RaidM.participationOf(def, st, me), pr = part.rules;
-  const costOf = id=> RaidM.attemptCost(def, id, st.stage), openCosts = st.parts.filter(ps=> !ps.locked && !ps.defeated).map(ps=> costOf(ps.id).energy);
-  const enLo = openCosts.length ? Math.min(...openCosts) : 0, enHi = openCosts.length ? Math.max(...openCosts) : 0, tkCost = costOf((st.parts[0] || {}).id).tickets;
+  const costOf = id=> RaidM.attemptCost(def, id, st.stage), tkCost = costOf((st.parts[0] || {}).id).tickets;
   const noTickets = tkCost > 0 && tickets < tkCost;
   const cost = def.cost || {}, sc = def.scoring || {}, rw = def.rewards || {}, G = CURRENCY_META.gold.glyph;
   const pct = st.total ? Math.ceil(st.remaining / st.total * 100) : 0, ground = raidGroundOf({raidDef: def});
@@ -23102,14 +23138,13 @@ function raidPanelHTML(){
           <div class="r2-total"><div class="raid-boss-hp-bar r3-hp"><div class="raid-boss-hp-bar-fill" style="width:${Math.round(st.fraction*100)}%"></div></div>
             <span class="r2-total-line"><span>🐙 <b>${Math.ceil(st.remaining).toLocaleString(raidLocale())}</b> / ${st.total.toLocaleString(raidLocale())}</span>${st.defeated ? raidRespawnHTML(def, st)   : `<span class="r2-days">⏳ ${daysLeft}d</span>`}</span></div>
           <div class="r3-mine" role="group" title="${escapeAttr(TX('ui.raid-total-rank-tip', {n: Math.round(mine).toLocaleString(raidLocale()), next: raidRankNext}))}">${myRaidRank ? `<span class="rank-hex rank-${escapeAttr(myRaidRank)}" aria-label="${escapeAttr(TX('ui.raid-total-rank', {raidRank: myRaidRank}))}"><i></i><b>${escapeHtml(myRaidRank)}</b></span>` : ''}<span class="r3-mine-dmg"><b>${Math.round(mine).toLocaleString(raidLocale())}</b><small>${escapeHtml(TX('ui.raid2-damage'))}</small></span></div>
+          ${raidTicketChipHTML(tickets, tkNext)}
         </div>
       </div>
       ${adminModeEnabled ? `<div class="r3-admin"><button type="button" class="btn small" id="raidEditBtn">✏️ Edit raid</button><button type="button" class="btn small" data-raid-admin-dmg="0.1" title="Admin: take 10% of the boss's total Health off its open parts">💥 Deal 10%</button><button type="button" class="btn small" data-raid-admin-dmg="0.5" title="Admin: take 50% of the boss's total Health off its open parts">💥 Deal 50%</button><button type="button" class="btn small" data-raid-restart title="${escapeAttr(TX('ui.raid-restart-tip'))}">${escapeHtml(TX('ui.raid-restart'))}</button></div>` : ''}
     </div>
     ${claims.map((c,i)=> raidClaimRowHTML(c, i)).join('')}
     <div class="r3-me" role="group">
-      ${raidTicketChipHTML(tickets, tkNext)}
-      <span class="r3-chip"><small>${escapeHtml(TX('ui.raid-fight-costs'))}</small><b>${tkCost} 🎫 + ${enLo === enHi ? enLo : enLo + '–' + enHi} ⚡</b></span>
       ${st.instance > 1 ? `<span class="r3-chip r3-inst" title="${escapeAttr(TX('ui.raid-instance-tip'))}"><small>${escapeHtml(TX('ui.raid-instance-label'))}</small><b>${st.instance}</b></span>` : ''}
       ${raidAutoOpen(def) ? `<span class="r3-chip r3-auto"><small>🤖</small><b>${escapeHtml(TX('ui.raid-auto-open'))}</b></span>` : ''}
       ${(()=>{   let t = ''; try{ t = guildRaidBonusText(); }catch(e){} return t ? `<span class="r3-chip gsk-raid" title="${escapeAttr(t)}"><small>🌳</small><b>${escapeHtml(t)}</b></span>` : ''; })()}
@@ -23891,20 +23926,12 @@ function renderRaidSubTab(body){
   try{ if(loadDialogueFlags()['raidgate_note']) setDialogueFlag('raidgate_note', false); }catch(e){}
   const wrapEl = document.getElementById('appWrap');
   if(wrapEl) wrapEl.classList.remove('wide-map');
-  const liveRaids = RaidM ? liveRaidDefs() : [];
   body.innerHTML = `
     ${(RaidM && activeRaidDef()) ? (raidView === 'raid' ? raidPanelHTML() : raidHubHTML()) : offlineRaidPanelHTML()  }
     ${ONLINE_RAID_VISIBLE ? `<details class="online-raid-details"><summary>🌐 Online Raid (needs sign-in)</summary><div id="onlineRaidBody"></div></details>` : ''}
-    <div class="panel raid-preview-panel"><h2>🔮 Coming Up</h2><p class="panel-sub">More Raid Bosses are waiting further out in Conquest. Beat their map to unlock the real fight.</p>
-      <div class="conquest-nodes">${RAID_PREVIEWS.map(p=>`
-        <div class="conquest-node raid-preview-card" title="Unlock this by pushing further in Conquest">
-          <div class="cn-ico">${p.icon}</div>
-          <div class="cn-kind">👑 Raid Boss</div>
-          <div class="cn-name">${p.name}</div>
-          <div class="rp-blurb">${p.blurb}</div>
-          <div class="rp-lock">🔒 Coming Soon</div>
-        </div>`).join('')}</div>
-    </div>`;
+    <section class="rh-later"><h3>${escapeHtml(TX('ui.uiswarm1-raid-later'))}</h3>
+      <ul>${RAID_PREVIEWS.map(p=> `<li title="${escapeAttr(p.blurb)}"><i aria-hidden="true">${p.icon}</i><span>${p.name}</span></li>`).join('')}</ul>
+    </section>`; 
   const onlineBody = document.getElementById('onlineRaidBody');
   if(onlineBody) renderOnlineRaidPanel(onlineBody);
   const orBtn = document.getElementById('offlineRaidFightBtn');
@@ -30246,7 +30273,7 @@ function renderMatchUI(){
       <div class="battlefield-inner" id="battlefieldInner" style="${(()=>{ const t = battlefieldTransformCSS(); return t ? `transform:${t}` : ''; })()}">
         ${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resEnemy2" data-respid="2" data-resrow="2"></div>` : ''}${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows'   : ''}" id="resEnemy1" data-respid="2" data-resrow="1"></div>` : ''}
         <div class="board-row enemy" id="rowEnemy"></div>
-        <div class="battlefield-divider">${bfPillsHTML(m)  }</div>
+        <div class="battlefield-divider"${isTutorial ? ` data-yard="${escapeAttr(TX('ui.tut-yard'))}"` : ''}>${bfPillsHTML(m)  }</div>
         <div class="board-row mine" id="rowMine"></div>
         ${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine1" data-respid="1" data-resrow="1"></div>` : ''}${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine2" data-respid="1" data-resrow="2"></div>` : ''}
       </div>
@@ -30588,7 +30615,7 @@ function maybeAutoSkip(){
     const curMe = cur.players[viewerHandPid(cur)];
     if(curMe.playedThisTurn || hasAnyMeaningfulAction(cur, curMe)) return;
     skipTurn();
-  }, 500);
+  }, m.finishing ? 0 : 500);
 }
 function reserveRowsOf(m){ try{ return (m && m.engine && m.engine.reserveRows) || 0; }catch(e){ return 0; } }
 document.addEventListener('click', e=>{
@@ -30687,7 +30714,7 @@ function wireDropZones(){
     discardZone.addEventListener('mouseleave', ()=> hideResourceTip());
   }
   const skipZone = document.getElementById('skipZone');
-  if(skipZone) skipZone.addEventListener('click', skipTurn);
+  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)) battle1Finishing(m2, true); skipTurn(); });
   wireFacingHover();
   try{ mountBattleWeather(matchState); }catch(e){}
   if(!lightningTimer) try{ scheduleLightning(matchState); }catch(e){}
@@ -30845,7 +30872,9 @@ function updateControlsDisabled(){
   const me = m.players[viewerHandPid(m)];
   const discardEl = document.getElementById('dropDiscard'); if(discardEl){ discardEl.classList.toggle('disabled', me.discardUsedThisTurn || m.resolving || !pitchAllowedIn(m)); if(!pitchAllowedIn(m)) discardEl.removeAttribute('title'); }
   document.body.classList.toggle('pitch-locked', !pitchAllowedIn(m));
-  const skipEl = document.getElementById('skipZone'); if(skipEl) skipEl.classList.toggle('disabled', m.resolving || !!(m.coop && gdMyDone(m)));
+  const skipEl = document.getElementById('skipZone'), fin = battle1CanFinish(m); if(skipEl) skipEl.classList.toggle('disabled', !fin && (m.resolving || !!(m.coop && gdMyDone(m))));
+  if(m.finishing && !fin && !m.over) battle1Finishing(m, false);
+  if(skipEl && fin && !skipEl.dataset.finish){ skipEl.dataset.finish = '1'; skipEl.textContent = '⏩ ' + TX('ui.battle1-finish'); skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} }
   const ownRowId = viewerHandPid(m)===1 ? 'rowMine' : 'rowEnemy';
   const ownRowEl = document.getElementById(ownRowId);
   if(ownRowEl) ownRowEl.classList.toggle('row-play-disabled', (me.playedThisTurn && !bloom2TinyLeft(m, me)) || m.resolving);
@@ -30898,7 +30927,7 @@ function speedLockedHints(){
   return SPEED_GATES.filter(g=> !have.includes(g.speed) && (typeof mapIsCharted !== 'function' || mapIsCharted(g.map)))
     .map(g=> TX('ui.speed-locked', {speed: g.speed, n: g.map}));
 }
-function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(m && m.finishing ? 20 : 1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true;   try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function speedFallback(keep, steps){ return steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); }
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
@@ -33605,6 +33634,7 @@ function ui16PitchToGrave(m, tile, ev){
 }
 async function autoplayStep(){
   const m = matchState; if(!m || !m.autoplay || m.over || m.resolving || m._autoBusy || m.awaitingPass || m._alliesOpening) return;
+  if(m.mode === 'rogue' && !m._auto3){ m._auto3 = true; m.speedMult = Math.max(3, m.speedMult || 1); }
   if(m.coop) return gdAutoStep(m);
   if(document.querySelector('.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])')) return;
   m._autoBusy = true;
@@ -33779,7 +33809,7 @@ function centreFieldInFs(){
     let bottom = 0; for(const ch of wrap.children){ const cr = ch.getBoundingClientRect(); if(cr.height > 0) bottom = Math.max(bottom, cr.bottom); }
     const contentH = (bottom - wr.top) - pad;
     if(desk && window.innerWidth >= 1200 && !gm){
-      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 28) / Math.max(1, contentH)));
+      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 44  ) / Math.max(1, contentH)));
       if(Math.abs(s1 - s0) > 0.015 && (centreFieldInFs._fitN = (centreFieldInFs._fitN || 0) + 1) < 12){ wrap.style.setProperty('--res3-fit', s1.toFixed(3)); requestAnimationFrame(()=> centreFieldInFs()); return; }
       centreFieldInFs._fitN = 0;
     }
@@ -33791,6 +33821,9 @@ function centreFieldInFs(){
 }
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); });
+function battle1Finishing(m, on){ if(!!m.finishing === on) return; if(on){ m._finishSpeed = m.speedMult; m.speedMult = 20; } else m.speedMult = m._finishSpeed; m.finishing = on; syncFightTimeScale(m); }
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+  && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; }
@@ -35480,6 +35513,7 @@ async function resolveRoundCore(opts){
   }
   if(m._rrGen !== gen) return;
   SoundKit.stopAll({graceMs: 450});
+  if(m.over) battle1Finishing(m, false);
   if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; }
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } }
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn');
@@ -35536,7 +35570,7 @@ async function roundEndSettle(m){
   try{ roundEndClear(); }catch(e){}
   const pause = roundEndPauseMs(m); if(pause > 0 && matchState === m) await sleep(pause);
 }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function sleep(ms){ return new Promise(r=>setTimeout(r, typeof matchState !== 'undefined' && matchState && matchState.finishing ? 0 : ms)); }
 var handDragGhost = (function(){
   let ghost = null, offX = 0, offY = 0, src = null, returning = false;
   const allow = e=>{ if(ghost){ e.preventDefault(); if(e.dataTransfer && !e.defaultPrevented) try{ e.dataTransfer.dropEffect = 'move'; }catch(_){} } };
@@ -36519,7 +36553,7 @@ function showCoachTip(tip, anchorEl){
     coachShield.addEventListener('click', ()=>{ b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
     document.body.appendChild(coachShield);
   }
-  document.body.appendChild(b);
+  document.body.appendChild(b); stackLater();
   if(tip.id === 'pl-need'){ const z = document.getElementById('dropDiscard'); if(z && !z.querySelector('.pitch-nudge')){ const t = document.createElement('span'); t.className = 'pitch-nudge'; t.setAttribute('aria-hidden', 'true'); t.textContent = TX('ui.onboard3-pitch'); z.appendChild(t); } }
   let spot = null, pointer = null;
   if((GUIDED_STEPS.includes(tip) || tip.gate) && !tip.fadeMs){
@@ -36664,7 +36698,7 @@ function hideCoachTip(){
   document.querySelectorAll('.coach-also').forEach(e=> e.classList.remove('coach-anchor', 'coach-also'));
   if(coachOpen.fadeT) clearTimeout(coachOpen.fadeT);
   document.querySelectorAll('.pitch-nudge').forEach(e=> e.remove());
-  coachOpen = null;
+  coachOpen = null; stackLater();
   coachLastClosedAt = Date.now();
   try{ if(matchState && matchState.mode === 'tutorial'){ const m = matchState; setTimeout(()=>{ if(matchState === m && !m.over && !coachOpen) maybeShowCoachTip(); }, COACH_TIMED_GAP_MS + 60); } }catch(e){}
 }
@@ -45721,6 +45755,15 @@ function nav5Wire(root){
     if(!matchState && loadTutorialDone() && loadResumeSnapshot()){ if(!resumeAbandonedMatchNow()) renderHome(); return; }
     const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); });
 }
+function adminReelBtn(root){
+  const host = adminModeEnabled && (root.querySelector('.n5-foot') || root.querySelector('.home-menu')); if(!host) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hv2-chip'; b.id = 'adminReelBtn'; b.translate = false;
+  b.innerHTML = '<span aria-hidden="true">🎬</span><b>Effects reel</b>'; b.addEventListener('click', adminReelOpen); host.appendChild(b);
+}
+function adminReelOpen(){
+  if(!adminModeEnabled) return Promise.resolve();
+  return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
+}
 function renderHome(){
   const root = document.getElementById('view-home');
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
@@ -45738,7 +45781,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel})   : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  nav5Wire(root);
+  nav5Wire(root); adminReelBtn(root);
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
@@ -47065,7 +47108,7 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'},
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'},
+  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'},
 ];
 function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
@@ -47211,25 +47254,23 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'};
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
 function fightRailSync(){
-  let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
-  if(!on){ if(r) r.hidden = true; return; }
-  if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', _t('Castle')); document.body.appendChild(r); }
-  const me = viewerHandPid(m), foe = me === 1 ? 2 : 1, hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
-  const chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
-    return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
-  const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0;
-  r.hidden = false; handCentre();
+  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
+  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
+  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
+  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
+    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
+  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
+  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
+  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  handCentre();
+  const bf = document.getElementById('battlefieldEl');
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); }
-  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); }
-  if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; }
-  r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
+  { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; document.documentElement.style.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px'); }; mk(); requestAnimationFrame(mk); }
 }
 function handBox(){
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
-  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 7.5;
+  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4;
   const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; });
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
@@ -47241,7 +47282,8 @@ function handCentre(again){
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
-  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px';
+  const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0,
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px';
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); }
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
@@ -47251,7 +47293,7 @@ function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
   const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
-  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0);
+  const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0);
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
 if(typeof document !== 'undefined'){
@@ -47284,7 +47326,7 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); }
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
-try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){}
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); }).observe(tb); } }catch(e){}
 const SHOP_FOLK_PIX = {
   mouse: {pal:{E:'#8d7f74', p:'#e8a5a5', F:'#b3a597', f:'#968779', K:'#1d140c', w:'#ffffff', n:'#e07a8a', A:'#a8432f', a:'#7a2f22', B:'#5a3a1e'}, rows:[
     '..EE........EE..',
@@ -47734,7 +47776,7 @@ function renderNest(){
   const defs = getCardDefs();
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(${artUrl('battlefields/' + NEST_GROUNDS[g][0])})`;
   root.style.setProperty('--ground', art(ground));
   root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
       <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>
@@ -52079,15 +52121,15 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   FOE:{fight:[0.8, 0.8, 0.84], elite:[0.72, 0.77, 0.8], boss:[0.78, 0.74, 0.78], rival:0.75},
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:6, drain:9, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:6, drain:9, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1, reinforce:3, anoint:3, tales:0},
   RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
     BAG:true},
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   BOSS:{AFTER:5, MAPS:[8, 13], GOALS:3, COUNTS:false},
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3, reinforce:5, anoint:2, tales:3}, REST:20,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, START_SPAN:2, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
@@ -52155,7 +52197,7 @@ const RELICS = ART_ROWS.map(a=> a[0]);
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const V4_OUT = ['coldWelcome', 'fletch'];
-const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit', 'compress'  ];
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit', 'compress', 'vow'  ];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
   guards:{me:1, on:'aura', match:{keyword:['guardian']}, armor:1}, raptors:{me:1, on:'aura', match:{keyword:['flying']}, atk:1},
@@ -52339,7 +52381,7 @@ const OPT = {
   stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
   temper:{need:0, roll:(ctx, run, r)=> ({s: pickOf(Object.keys(BR_UP).filter(k=> (k !== 'arm' || brOf(run).arm < EX.ARM_CAP - 1) && (k !== 'mend' || run.v !== ROUND_V)), r)}),
     go:(ctx, run, o)=>{ if(!BR_UP[o.s]) return false; if(o.s === 'hp'){ run.maxHp += BR_UP.hp; run.hp += BR_UP.hp; } else { const br = run.br = brOf(run); br[o.s] += BR_UP[o.s]; } return true; }},
-  hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:statUp(0, 3)}, sharpen:{need:1, go:statUp(2, 0)},
+  hone:{need:1, go:statUp(1, 1)}, reinforce:{need:1, go:(ctx, run, o, ids)=> statUp(0, actNum(run, 'reinforce'))(ctx, run, o, ids)}, sharpen:{need:1, go:statUp(2, 0)},
   tech:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), can:(ctx, run, o, id)=> !(run.patches[id] || {}).tech, go:(ctx, run, o, [id])=>{ patchOf(run, id).tech = o.t; return true; }},
   refit:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), ok:(ctx, run, o)=> cardsOf(run).some(id=> OPT.refit.can(ctx, run, o, id)),
     can:(ctx, run, o, id)=>{ const t = (run.patches[id] || {}).tech; return !!t && t !== o.t; }, go:(ctx, run, o, [id])=>{ run.patches[id].tech = o.t; return true; }},
@@ -52351,7 +52393,7 @@ const OPT = {
   fletch:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'reach'), go:(ctx, run, o, [id])=> gives('reach', true)(run, id)},
   whet:{need:0, ok:(ctx, run)=> run.v !== ROUND_V || (run.fx || []).filter(f=> JSON.stringify(f) === WHET).length < EX.ACT.whet, go:(ctx, run)=>{ run.fx = (run.fx || []).concat([JSON.parse(WHET)]); return true; }},
   blessing:{c:'bestow', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art), go:(ctx, run, o)=> gainArt(ctx, run, o.art)},
-  anoint:{c:'bestow', need:1, go:(ctx, run, o, [id])=> gives('shield', 3)(run, id)},
+  anoint:{c:'bestow', need:1, go:(ctx, run, o, [id])=> gives('shield', actNum(run, 'anoint'))(run, id)},
   vigil:{c:'bestow', need:1, can:(ctx, run, o, id)=> !((run.patches[id] || {}).trig || []).some(t=> t.on === 'onKill' && t.do === 'buff'),
     go:(ctx, run, o, [id])=>{ const p = patchOf(run, id); p.trig = (p.trig || []).concat([{on:'onKill', do:'buff', amount:1, amount2:1, who:'self'}]); return true; }},
   grace:{c:'bestow', need:0, ok:(ctx, run)=> run.hp < run.maxHp, go:(ctx, run)=>{ run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.ACT.grace)); return true; }},
@@ -52378,7 +52420,7 @@ const OPT = {
     go:(ctx, run)=>{ const old = run.missions.filter(m=> !MISSIONS[m.id].p).map(m=> m.id); run.missions = run.missions.filter(m=> MISSIONS[m.id].p);
       old.forEach(()=>{ const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !MISSIONS[id].p && !held.includes(id) && !old.includes(id));
         if(ids.length) run.missions.push({id: pickOf(ids, rngFor(run.seed, 'mission', run.given++)), got: 0}); });
-      return true; }},
+      run.shells += actNum(run, 'tales'); return true; }},
 };
 function shown(ctx, run, id){ const b = ctx.defs[id] || {}, L = (ctx.lv10 && ctx.lv10(id)) || b, p = run.patches[id] || {}, m = cardMods(ctx.defs, run, id);
   return {attack: b.attack == null ? null : Math.max(0, (Number(L.attack) || 0) + (p.atk || 0) + m.atk), health: b.health == null ? null : Math.max(1, (Number(L.health) || 0) + (p.hp || 0) + m.hp)}; }
@@ -52569,6 +52611,8 @@ function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Ob
   return out; }
 function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader), deck = starterArmy(run.starter), common = id=> rk(ctx, id) === 1 && canAdd(ctx, run, id);
   const mine = shuffle(Object.keys(deck).filter(id=> deck[id] > (run.army[id] || 0) && common(id)).sort(), r).slice(0, EX.START.OWN);
+  if(isLoop(run)){ const w = {}, all = [...new Set(mine.concat(cardPool(ctx, 1, run)))].filter(common); all.forEach(id=>{ const x = lite(run); addCard(x, id); w[id] = worth(ctx, x); }); all.sort((a, b)=> w[b] - w[a] || (a < b ? -1 : 1));
+    const n = Math.min(all.length, EX.START.OFFER + EX.L5.START_SPAN), from = Math.floor(r() * (all.length - n + 1)); return shuffle(all.slice(from, from + n), r).slice(0, EX.START.OFFER); }
   return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && !mine.includes(id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
 function chooseLeader(ctx, run, p, c){
   const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
@@ -52738,7 +52782,7 @@ function answersOf(ctx, run){
   else if(p.k === 'act'){ p.o.forEach(opt); out.push({leave: true}); }
   else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else if(it.t === 'card') card(it.id, {buy: i}); else out.push({buy: i}); });
   return out; }
-function gainOf(ctx, run, c, v0){ if(c.pick === 'tales') return misOf(run, true) - misOf(run); const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
+function gainOf(ctx, run, c, v0){ if(c.pick === 'tales') return misOf(run, true) - misOf(run) + BOT.SH * actNum(run, 'tales'); const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
 function bestOf(ctx, run, list, v0, blur){ let best = null; list.forEach(c=>{ let v = gainOf(ctx, run, c, v0); if(v == null) return; if(blur) v += blur(); if(!best || v > best.v + 1e-9) best = {c, v}; }); return best; }
 function loopAnswer(ctx, run, skill){
   const p = run.pending, r = rngFor(run.seed, 'bot5', skill, run.log.length), ch = c=> choose(ctx, run, c, 0), any = ()=> ch({skip: true}) || ch({leave: true, path: 0}) || ch({leave: true}) || ch({pick: 'rest'}) || ch({pick: 0});
@@ -53291,7 +53335,7 @@ function expFxLines(fx){
   ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
   if(n('off')) out.push(TX('ui.exs-off', {n: n('off')}));
   ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
-  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
+  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX(live && !live.over && !BramblewoodRogue.isLoop(live) ? 'ui.ex-r-oldmap-d' : 'ui.exs-scout'));
   if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
   [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
   const m = fx.army; if(m){ const who = expWhoText(m.f);

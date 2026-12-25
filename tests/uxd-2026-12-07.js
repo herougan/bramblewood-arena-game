@@ -37,8 +37,8 @@ const R = s=> `(()=>{ const e = document.querySelector(${JSON.stringify(s)}); if
       await go("switchTab('profile')"); ok(await pg.evaluate("document.body.innerText.match(/Level 1/g).length === 1"), tag + 'profile: the level shows once');
       await go("switchTab('stomp')"); ok(await pg.evaluate(`(()=>{ const row = document.querySelector('.pb-shortcuts'), c = row && row.querySelector('.pb-sc.is-here'); if(!c) return false; const a = row.getBoundingClientRect(), r = c.getBoundingClientRect(); return r.left >= a.left - 1 && r.right <= a.right + 1; })()`), tag + 'camp: the open sub-nav tab is scrolled into view');
       ok(await pg.evaluate("getComputedStyle(document.querySelector('.pb-shortcuts')).scrollSnapType.startsWith('x')"), tag + 'sub-nav rows scroll-snap');
-      await go("playSubTab='conquest'; switchTab('play')"); r = await pg.evaluate(R('.conquest-headline')); ok(r && r.h <= 60, tag + 'map: the title card is one chip line (' + (r && r.h) + ' px)');
-      r = await pg.evaluate(R('.cqh-chip')); ok(r && r.h >= 39.5, tag + 'map: the title chip is a 40 px target');
+      await go("playSubTab='conquest'; switchTab('play')"); r = await pg.evaluate(R('#cqMapPill')); ok(r && r.h <= 60, tag + 'map: the title card is one chip line (' + (r && r.h) + ' px)'); // 2026-12-25 (BATCHFIX2): MAPUI1 put the map's name in the top bar as #cqMapPill
+      r = await pg.evaluate(R('#cqMapPill')); ok(r && r.h >= 39.5, tag + 'map: the title chip is a 40 px target');
       await pg.close();
     }
   } finally { await b.close(); srv.close(); }

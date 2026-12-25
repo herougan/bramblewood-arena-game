@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b15111179a", "es": "assets/lang/es.js?v=e445059c39", "fr": "assets/lang/fr.js?v=4fe5e45ffe", "id": "assets/lang/id.js?v=ab034beab4", "it": "assets/lang/it.js?v=2f88361fdf", "ja": "assets/lang/ja.js?v=b5f8f90d0a", "ko": "assets/lang/ko.js?v=c750794745", "pt": "assets/lang/pt.js?v=2999ab3649", "ta": "assets/lang/ta.js?v=608a187bd4", "tl": "assets/lang/tl.js?v=35559e8bbc", "zh-Hans": "assets/lang/zh-Hans.js?v=c627dba159", "zh-Hant": "assets/lang/zh-Hant.js?v=e76d48ad75"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7695edc366", "es": "assets/lang/es.js?v=919172ea3d", "fr": "assets/lang/fr.js?v=eb8370c910", "id": "assets/lang/id.js?v=20b97c25a9", "it": "assets/lang/it.js?v=6a11272c11", "ja": "assets/lang/ja.js?v=12a6ac45e2", "ko": "assets/lang/ko.js?v=de439afce7", "pt": "assets/lang/pt.js?v=0b3d395286", "ta": "assets/lang/ta.js?v=1dee75e2fb", "tl": "assets/lang/tl.js?v=619943f310", "zh-Hans": "assets/lang/zh-Hans.js?v=e5f375ef5d", "zh-Hant": "assets/lang/zh-Hant.js?v=1af8d67d19"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26172,7 +26172,6 @@ const TEXT =  {
   "ui.swap-teach-lumber": "It costs 🪵 Lumber: pitch a card you don't need to the Graveyard for Lumber, then play it.",
   "ui.reveal-gate-mapnum": "Win a fight on Map {n} or further on to learn this.",
   "ui.reveal-gate-map": "Clear Map {n} to learn this.",
-  "ui.rating-moves-with-pvp-ranked": "Your rating goes up and down with your PvP and Ranked Live results in the Arena.",
   "ui.no-ranked-players-yet": "No ranked players yet. Be the first! Win PvP or Ranked Live fights in the Arena to get on the board.",
   "ui.guild-sign-in-syncs": "Sign in to create or join a guild. Membership syncs across devices, like your progress and the Shop.",
   "ui.creative-desc": "While Ready, every upkeep it gives {n} Creativity counter(s) to a random other unit on your side. Creativity has no effect yet.",
@@ -26234,9 +26233,7 @@ const TEXT =  {
   "ui.raid-respawn-title": "It returns on {when} (your local time)",
   "ui.raid-all-raids": "← All raids",
   "ui.raid-hub-title": "Raids",
-  "ui.raid-hub-sub": "Pick a raid. A fight takes a raid ticket and some Energy; you hold up to {cap} tickets, +1 a day, and each week starts full.",
   "ui.raid-hub-hp-left": "Health left",
-  "ui.raid-hub-not-yet": "Not yet",
   "ui.raid-hub-open": "Open {name}",
   "ui.raid-instance": "Instance {n}",
   "ui.raid-instance-label": "Instance",
@@ -26256,7 +26253,6 @@ const TEXT =  {
   "ui.raid-ticket-item-desc": "Use one for an extra raid fight, even past {cap} tickets.",
   "ui.raid-ticket-shop-line": "🎫 One extra raid fight. Use it from the Inventory or the Raid screen, even when you already hold {cap} tickets.",
   "ui.raid-ticket-use": "Use a Raid Ticket ({n} left)",
-  "ui.raid-fight-costs": "A fight costs",
   "ui.raid-taking-part": "Taking part",
   "ui.raid-in": "✓ Taking part",
   "ui.raid-strong": "★ Competent participant",
@@ -26467,8 +26463,8 @@ const TEXT =  {
   "ui.dungeon-best-floor": "best: floor {floor}",
   "ui.dungeon-refill-in": "keys refill in {h}h",
   "ui.dungeon-key-rule": "Each floor you fight uses a key and its Energy, win or lose, and so does each Sweep run. All the Dailies share the same keys. Lose or forfeit a floor and the climb starts again from floor 1. Your keys fill up to {cap} each day, and a bonus one comes every Monday.",
-  "ui.dungeons-sub": "Endless climbs, a little harder every floor. Each floor uses a key (all the Dailies share them), win or lose; lose and the climb starts again from floor 1.",
-  "ui.dungeon-keys-row": "Keys: {n}/{cap} · they fill up again in {h}h · a bonus one every Monday",
+  "ui.dungeons-sub": "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.",
+  "ui.dungeon-keys-row": "Refill in {h}h · +1 on Mondays",
   "ui.dungeon-keys-left": "🗝️ {n} left",
   "ui.dungeon-fight-uses-key": "each fight here uses a key, win or lose",
   "toast.dungeon-key-used": "🗝️ A key used: {n} left.",
@@ -28154,7 +28150,7 @@ const TEXT =  {
   "ui.ar3-floors-cleared": "Parts won: {n}/{total}",
   "ui.coop2-tab-sub": "Dungeons you climb with friends, side by side on one board. Each run uses Energy.",
   "ui.coop2-group-sub": "A normal fight with a friend: each of you holds a row on one board, and you may also play into your ally's row, adjacent to one of your units.",
-  "ui.coop2-group-facts": "{floors} parts and a boss · {n} players · ⚡{energy} each",
+  "ui.coop2-group-facts": "{floors} parts and a boss · ⚡{energy} each",
   "ui.coop2-players-n": "{n} players",
   "ui.coop2-seat-0": "Front row",
   "ui.coop2-seat-1": "Middle row",
@@ -30204,8 +30200,6 @@ const TEXT =  {
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
   "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
   "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it.",
-  "ui.wm1-region1": "The Bramblewood",
-  "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
@@ -30720,7 +30714,7 @@ const TEXT =  {
   "ui.ex-op-hone": "Hone",
   "ui.ex-op-hone-d": "A card gets +1/+1.",
   "ui.ex-op-reinforce": "Reinforce",
-  "ui.ex-op-reinforce-d": "A card gets +3 Health.",
+  "ui.ex-op-reinforce-d": "A card gets +{n} Health.",
   "ui.ex-op-sharpen": "Sharpen",
   "ui.ex-op-sharpen-d": "A card gets +2 Attack.",
   "ui.ex-op-tech": "Fit Tech",
@@ -31518,6 +31512,9 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.battle1-finish": "Skip",
+  "ui.tut-yard": "Training yard",
+  "ui.uiswarm1-raid-later": "In a later update",
   "ui.exs-profile": "Profile",
   "ui.exs-edit": "Edit card",
   "ui.exs-looks": "Looks",
@@ -31543,6 +31540,7 @@ const TEXT =  {
   "ui.exs-none": "No card can take this now",
   "ui.exs-heart-back": "+1 heart",
   "ui.exs-heart-next": "Win this one for a heart back.",
+  "ui.exs-scout": "One more way out of every Shop.",
   "ui.rp1-raid-fight": "Raid fight",
   "ui.rp1-dungeon-run": "Dungeon run",
   "ui.rp1-replace-title": "Leave your paused fight?",
