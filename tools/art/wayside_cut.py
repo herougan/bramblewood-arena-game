@@ -5,7 +5,7 @@ python3 tools/art/wayside_cut.py [--sheet out.png] [--models dir] [names...]
   models: u2net.onnx and isnet-general-use.onnx (rembg's GitHub release files, as tools/art/cutout.py), default ~/.u2net
 
 Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
-extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, glass = pale tint. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
+extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, corner / glare = drop the bright scrap beside it, glass = pale tint. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
 """
 import argparse, os
 import numpy as np
@@ -16,13 +16,13 @@ SCENE, BLD = 'art/village/scene.webp', 'art/village/buildings.webp'
 T = {
  # map curiosities (MAP_CURIOSITIES)
  'signpost': ('sergeant-bramblefox', 'i'), 'scarecrow': ('straw-training-dummy', 'u', (78, 0, 128, 128), 'big'), 'beehive': ('nest', 'u', (50, 0, 128, 54), 'big'),
- 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'i', (39, 72, 55, 93), 'big'), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
+ 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'i', (39, 72, 55, 93), 'big', 'corner'), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
  'peddler': ('ore-smelter-mole', 'u'), 'echo': ('torch', 'u', None, 'big'), 'glowpool': ('glowworm-cluster', 'u'), 'baobab': ('old-willow-of-the-ford', 'u'), 'drum': ('rivergate-drummer', 'u'),
  'icefish': ('ice-fish', 'u', None, 'big'), 'shell': ('moonshell-snail', 'u', None, 'big'), 'wreck': ('barnacle-fortress', 'u', None, 'big'), 'wisp': ('marsh-wisp', 'u', None, 'big'), 'anvil': ('tempering-stone', 'u', None, 'big'),
  'bones': ('bone-diviner', 'u'), 'kelpknot': ('kelpborn-otter', 'u'), 'thread': ('gallery-orb-weaver', 'u', None, 'big'), 'cartwheel': ('pack-mule', 'i', None, 'big'), 'antler': ('ur-elk', 'u', None, 'big', 'sky'),
  'wolfsbane': ('wolfsbane-harrier', 'u'), 'glassrose': ('rafflesia', 'u', None, 'big', 'glass'), 'kettle': ('teatime-toad', 'u', None, 'big'), 'payroll': ('magnate-duck', 'u'), 'coin': ('golden-magpie', 'u'),
  # the well, the small cave, the courier, the riddle, the wandering merchants, the Ambush
- 'well': (SCENE, 'g', (808, 590, 892, 708), 'big'), 'dweller': ('tiny-cave-dweller', 'u'), 'courier': ('art/npc/mouse.png', 'g', (26, 18, 102, 122), 'big'), 'owl': ('vigil-owl', 'i', None, 'big'),
+ 'well': (SCENE, 'g', (808, 590, 892, 708), 'big'), 'dweller': ('tiny-cave-dweller', 'u'), 'courier': ('art/npc/mouse.png', 'g', (26, 18, 102, 122), 'big', 'glare'), 'owl': ('vigil-owl', 'i', None, 'big'),
  'marrow': ('elder-tortoise', 'u'), 'juniper': ('cunning-vixen', 'u'), 'bristle': ('parish-sergeant', 'i'), 'raider-bird': ('crimson-wing-duelist-cadet', 'u'), 'raider-otter': ('otter-centurion', 'u'),
  # places that open on the road (FEATURE_SPOTS); arena, nest, market, raid keep their art/areas sprite
  'deck': (BLD, 'a', (440, 632, 560, 752), 'big'), 'forge': (BLD, 'a', (100, 572, 248, 706), 'big'), 'fieldkit': ('sworn-shieldbearer', 'u'), 'backpack': ('daily-post', 'u'), 'shop': ('millipede-hauler', 'u'),
@@ -61,6 +61,8 @@ def cut(name, d):
         if s <= 6: m |= hole == i + 1
     a = np.asarray(im).copy()
     if 'sky' in ex: m &= ~((a[..., 2] > 150) & (np.arange(a.shape[0])[:, None] < .4 * a.shape[0]))
+    if 'corner' in ex: h, w = m.shape; yy, xx = np.nonzero(m); m[yy.min():yy.min() + round(.28 * np.ptp(yy)), xx.max() - round(.12 * np.ptp(xx)):] = False
+    if 'glare' in ex: m &= ~((a[..., 0] > 205) & (a[..., 1] > 185) & (np.arange(a.shape[0])[:, None] < .4 * a.shape[0])); m = ndi.binary_opening(m) | (m & (np.arange(a.shape[0])[:, None] > .4 * a.shape[0]))
     if 'fill' in ex: m = ndi.binary_fill_holes(m)
     if 'glass' in ex:
         L = a[..., :3].mean(2) / 255; a[..., :3] = np.clip(np.stack([120 + 150 * L, 150 + 170 * L, 190 + 120 * L], -1), 0, 255)

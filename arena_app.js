@@ -73441,7 +73441,7 @@ function bubbleFollowRead(f){
 }
 function bubbleFollowWrite(f){
   const r = f.r; if(!r) return;
-  const l = Math.round(r.left + r.width/2 - f.bw/2), t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
+  const l = Math.round(Math.max(4, Math.min(innerWidth - f.bw - 4, r.left + r.width/2 - f.bw/2))) /* 2026-12-25 (MAPACT1): nor off its sides */, t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
   if(l !== f.l){ f.l = l; f.b.style.left = l + 'px'; }
   if(t !== f.t){ f.t = t; f.b.style.top = t + 'px'; }
 }

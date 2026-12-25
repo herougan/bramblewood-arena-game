@@ -34,17 +34,20 @@ function pzStyle(){
 @keyframes pzShake{0%,100%{translate:0;} 25%{translate:-5px;} 75%{translate:5px;}}
 .pz-chip{pointer-events:auto; align-self:flex-end; display:flex; align-items:center; gap:6px; min-height:36px; padding:4px 14px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
 .pz-chip b{letter-spacing:2px; color:var(--accent);}
-.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; overscroll-behavior:contain; background:#140f0a; color:#fff4dc; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:10px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing:border-box;}
-.pz-screen > .way-bg, .pz-screen > .way-shade{position:fixed;}
+.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; overscroll-behavior:contain; background:#140f0a; color:#fff4dc; display:flex; flex-direction:column; align-items:center; justify-content:safe flex-end; gap:12px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing:border-box;}
+.pz-screen:focus{outline:none;}
+.pz-screen > .way-bg, .pz-screen > .way-shade{position:fixed;} .pz-screen > .way-shade{background:linear-gradient(180deg, rgba(14,9,5,.5) 0, rgba(14,9,5,.3) 40%, rgba(14,9,5,.86) 66%, rgba(14,9,5,.95) 100%);}
+.pz-text ul{margin:0; padding:0; list-style:none;} .pz-text .kw-gloss{color:#e9dcc0; font-size:13px;}
+.pz-names.is-one{display:block;} .pz-names.is-one .pz-name{width:100%; background:none; color:#ffd56e; font-size:30px; box-shadow:none;}
 .pz-screen > :not(i){position:relative; z-index:1; width:100%; max-width:460px; flex:none;}
 .pz-screen > .pz-x{position:fixed; z-index:3; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; width:44px;}
 .pz-x{height:44px; padding:0; border-radius:50%; border:0; background:rgba(20,14,9,.78); color:#fff4dc; font:800 18px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .pz-screen h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .pz-watch{position:relative; display:flex; justify-content:center; align-items:flex-end;}
-.pz-watch .way-hero{position:absolute; left:max(0px, calc(50% - 205px)); bottom:-6px; height:132px; width:auto; z-index:2;}
+.pz-watch .way-hero{position:absolute; left:max(-8px, calc(50% - 215px)); bottom:-6px; height:132px; width:auto; z-index:2;}
 .pz-watch .way-light{position:absolute; left:50%; bottom:-60px; pointer-events:none;}
 .pz-lenses{display:flex; justify-content:center; gap:12px;}
-.pz-lens{width:min(230px, 58vw, 30vh); aspect-ratio:1; border-radius:50%; border:5px solid #f0b93f; background-color:#2a2118; background-repeat:no-repeat; image-rendering:pixelated; box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.5);}
+.pz-lens{width:min(290px, 64vw, 36vh); aspect-ratio:1; border-radius:50%; border:5px solid #f0b93f; background-color:#2a2118; background-repeat:no-repeat; image-rendering:pixelated; box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.5);}
 .pz-lenses.is-two .pz-lens{width:min(170px, 40vw, 26vh);}
 .pz-lens.is-out{transition:background-size .65s ease-out, background-position .65s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
 .pz-text{text-align:center; font-size:15px; line-height:1.45; text-shadow:0 1px 3px rgba(0,0,0,.8);}
@@ -53,7 +56,7 @@ function pzStyle(){
 .pz-stars i{font-style:normal; color:rgba(255,244,220,.28); font-size:22px;}
 .pz-stars i.on{color:#ffd56e;}
 .pz-book .pz-stars i{color:var(--surface-border); font-size:17px;} .pz-book .pz-stars i.on{color:var(--accent);}
-.pz-screen .pz-more{min-height:44px; padding:6px 16px; border:0; border-radius:14px; background:#f0b93f; color:#2b1a08; box-shadow:0 3px 0 #a06e16;}
+.pz-screen .pz-more{min-height:44px; padding:6px 16px; border:0; border-radius:14px; background:#f0b93f; color:#2b1a08; font:800 16px/1.2 'Baloo 2',system-ui,sans-serif; box-shadow:0 3px 0 #a06e16; cursor:pointer;}
 .pz-names{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
 .pz-name{min-height:54px; padding:6px 10px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:14px; border:0; background:rgba(255,244,220,.94); color:#2b1a08; font:800 15px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .pz-name:disabled{opacity:.4; cursor:default; text-decoration:line-through;}
@@ -184,7 +187,7 @@ function pzRiddle(p, onClose){
   const c = p.content, defs = getCardDefs(), answer = defs[c.answer]; if(!answer) return;
   const t = PZ_TRY[p.id] || (PZ_TRY[p.id] = {}); t.clues = t.clues || 1; t.wrong = t.wrong || [];
   let solved = !!pzLoad().s[p.id];
-  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; wayStyle(); scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
+  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.tabIndex = -1; wayStyle(); scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
   const back = document.activeElement;
   const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
   const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
@@ -196,17 +199,18 @@ function pzRiddle(p, onClose){
     let lines = []; try{ lines = describeEffects(answer, null, {terse: true}); }catch(e){}
     return `<div class="pz-text">${lines.length ? abilityListHTML(lines) : escapeHtml(TX('ui.pz-no-skills'))}</div>`;
   };
-  const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
+  const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.way-go') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
   const draw = ()=>{
     const left = Math.max(1, 4 - t.clues - t.wrong.length), saved = pzLoad(), entry = saved.s[p.id];
     scr.innerHTML = `${wayBackHTML(p.mapId)}<button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>
-      <h2>${escapeHtml(TX('ui.pz-kind-who'))}</h2>
+      <h2>${escapeHtml(solved ? TX('ui.pz-solved') : TX('ui.pz-kind-who'))}</h2>
       <div class="pz-watch"><i class="way-light" aria-hidden="true"></i>${wayHero('owl', '')}${lenses(solved)}</div>
       ${t.clues < 2 && !solved ? `<p class="pz-text">${escapeHtml(TX(p.line))}</p>` : ''}
       ${c.clues.slice(1, solved ? c.clues.length : t.clues).map(clueText).join('')}
       <div class="pz-bar">${pzStars(solved ? (entry ? entry.stars : 1) : left)}${!solved && t.clues < c.clues.length ? `<button type="button" class="pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}</div>
-      <div class="pz-names">${c.names.map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
+      <div class="pz-names${solved ? ' is-one' : ''}">${c.names.filter(id=> !solved || id === c.answer).map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
         return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}>${escapeHtml(_t(d.name))}</button>`; }).join('')}</div>`;
+    if(solved){ scr.insertAdjacentHTML('beforeend', `<button type="button" class="way-go">${escapeHtml(TX('ui.way-back'))}</button>`); scr.querySelector('.way-go').onclick = close; }
     scr.querySelector('.pz-x').onclick = close;
     const more = scr.querySelector('.pz-more'); if(more) more.onclick = ()=>{ t.clues++; draw(); };
     scr.querySelectorAll('[data-name]').forEach(b=> b.onclick = ()=>{

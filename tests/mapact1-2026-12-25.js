@@ -20,7 +20,7 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(1500);
     await pg.evaluate(()=>{ const f = loadDialogueFlags(); S1L.forEach(r=> f['s1l:' + r[0]] = true); f['seen:outskirts_reveal'] = f['seen:training_wheels_off'] = true; localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f));
       const p = loadConquestProgress(), done = new Set(p.completed); p.clearedAt = {}; mainConquestMaps().slice(0, 15).forEach(m=> m.nodes.forEach(k=> done.add(m.id + ':' + k.key))); p.completed = [...done]; p.completed.forEach(x=> p.clearedAt[x] = 1); saveConquestProgress(p);
-      FEATURE_SPOTS.forEach(sp=>{ if(sp.key !== 'backpack' && sp.key !== 'fieldkit') unlockFeature(sp.key); }); fix3MapZeroQuiet = ()=> false; localStorage.setItem(FREE_PACKS_KEY, '{}');
+      FEATURE_SPOTS.forEach(sp=>{ if(sp.key !== 'backpack' && sp.key !== 'fieldkit') unlockFeature(sp.key); }); const u = loadUnlocks(); u.pack1012 = 1; delete u.unlocked.backpack; saveUnlocks(u); fix3MapZeroQuiet = ()=> false; openInventory = ()=>{ window.__inv = (window.__inv || 0) + 1; }; /* a drawer: the call is enough here */ localStorage.setItem(FREE_PACKS_KEY, '{}');
       setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.documentElement.classList.remove('po2-open'); document.body.classList.remove('pg-pack-open'); [...document.body.children].forEach(x=> x.inert = false); }), 150); });
     if(reducedMotion === 'reduce'){ const miss = await pg.evaluate(async()=>{ const urls = [...new Set([...MAP_CURIOSITIES.map(c=> c.key), ...FEATURE_SPOTS.filter(s=> !s.mapHidden).map(s=> s.key), ...WANDERERS.map(x=> x.id), ...ERRAND_TEMPLATES.map(t=> t.who), 'well', 'cave', 'dweller', 'courier', 'owl', 'raider-bird', 'raider-otter'])].map(k=> [k, wayArtUrl(k)]);
         const out = []; for(const [k, u] of urls) if(!u || !(await fetch(u)).ok) out.push(k); return out; }); ok(!miss.length, 'every stop has a picture: missing ' + miss); }
@@ -33,7 +33,7 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
     await go('mf'); await tap('[data-curio="scarecrow"]');
     const box = await pg.evaluate(()=>({small: [...document.querySelectorAll('.way-scene button')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width < 44 || r.height < 44 || r.bottom > innerHeight || r.left < 0; }).length, hero: (document.querySelector('.way-hero') || {}).naturalWidth, dock: document.querySelectorAll('#dialogueDock .dlg-line').length, over: document.querySelector('.way-foot').scrollWidth > innerWidth}));
     ok(!box.small && box.hero > 0 && !box.dock && !box.over, tag + ': the scarecrow opens the scene, picture up, 44 px buttons, no dock ' + JSON.stringify(box));
-    await pg.keyboard.press('Escape'); ok(!(await open()) && !(await flag('seen:cur_mf_scarecrow')), tag + ': Escape leaves, and it was not seen');
+    await pg.keyboard.press('Escape'); { const o = await open(), f = await flag('seen:cur_mf_scarecrow'); ok(!o && !f, tag + ': Escape leaves, and it was not seen (open ' + o + ', seen ' + f + ')'); if(o) await pg.evaluate(()=> wayOpenNow.close()); }
     await tap('[data-curio="scarecrow"]'); await finish(); ok(await flag('seen:cur_mf_scarecrow') === true, tag + ': the whole talk marks it seen');
     await pg.waitForTimeout(300); ok(await pg.evaluate(()=> document.querySelector('[data-curio="scarecrow"]').classList.contains('is-done')), tag + ': the stop looks done');
     await tap('[data-curio="scarecrow"]'); ok(await pg.locator('.way-acts button').count() === 1 && await pg.locator('.toast').filter({hasText: 'curious'}).count() === 0, tag + ': a second look is one line in the scene');
@@ -45,7 +45,7 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
 
     const k0 = await cur('kibble'), d0 = await cur('dust'), note = await pg.evaluate(()=> mapIdAt(5)); await go(note); await tap('[data-spot="backpack"]');
     ok(await cur('kibble') === k0 + 3 && await cur('dust') === d0 + 40 && /3.*40/s.test(await pg.locator('.way-gift').textContent()), tag + ': the note gives 3 Kibble and 40 Dust'); await finish(); await pg.waitForTimeout(400);
-    ok(await pg.evaluate(()=> currentTab === 'inventory' && featureUnlocked('backpack')), tag + ': the note leads to the Inventory');
+    ok(await pg.evaluate(()=> window.__inv === 1 && featureUnlocked('backpack')), tag + ': the note leads to the Inventory');
 
     await go('m2'); await tap('#mapCave'); await next(); await next(); await next(0);
     ok(await pg.evaluate(()=> myUnlockedCardIds.has('tiny-cave-dweller') && loadDialogueFlags().cave_m2_talks === 4), tag + ': the fourth look brings the Tiny Cave Dweller'); await finish();

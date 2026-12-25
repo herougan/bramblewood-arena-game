@@ -80,12 +80,12 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await goMap(pg, 'm1'); await pg.waitForTimeout(1500); await goMap(pg, 'mf'); await pg.waitForSelector('.pz-glint.is-found'); await pg.waitForTimeout(1500);
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
     await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
-    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved');
+    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds are shown in the wayside scene
     // Map 5: the eggs pay the Pigeon Peon
     ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
-    await pg.waitForTimeout(1500); await shot('look-reward'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1000);
+    await pg.locator('.way-scene .way-go').click(); await pg.waitForTimeout(1500); await shot('look-reward'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1000);
     ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
