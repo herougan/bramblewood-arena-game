@@ -47,20 +47,18 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
-  // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-58% of the time (every road boss
-  // measured, 40 bot armies each; Maps 9-23 were won 70-98%, Map 8 and one of Map 40 80-89% in the league); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
+  // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 18-74% of the time, about half on
+  // average (every road boss measured; Maps 9-23 were won 70-98%, Maps 8, 35 and one of 40 80-89% in the leagues); HEAL the match wins that give a heart back;
+  // START_SPAN how much wider than the six offered the window of alike starting cards is; BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
   // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3, reinforce:5, anoint:2, tales:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3], START_SPAN:2, FLOOR:[10, 8], BOTS:6,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3, 6], START_SPAN:2, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
-      worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
-    ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
+      worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:4}, copperBell:{hp:5}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
+    ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
-// EXBAL2 (2026-12-25): never dealt in a loop 5 run: cards strong and good bots took under 2-3% of at least 60 offers each (a card
-// 12,444 bot fights say they may underrate, or one in an unlock bundle, stays). They were half of what a reward showed. The cards themselves are untouched.
-const CARD_OUT = new Set('anvil-thrush archerfish baby-horned-capybara badger-lumberjack banded-sea-krait beachcomber-sanderling beaver-builder bee-sentry bison-bulldozer bog-behemoth bog-leech briarback-hedgehog cave-cricket cave-flitter common-wasp corpse-flower-beetle cottontail courier-pigeon cunning-vixen dormouse duck-paddler electric-catfish electric-ray fire-salamander fox-kit fruit-bat gallery-orb-weaver glow-worm green-shield-bug guano-beetle honey-bee jay-pilferer ladybird-guard lamprey lodge-engineer mangrove-monitor mole-cricket-megaphone monarch-wingblade myxozoan otter-ferryman otter-netmender peat-cutter-vole purple-sea-urchin quarry-mole quillguard red-backed-salamander riverworks-bastion rodent-king roe-deer rot-swollen-carcass sawfish seed-cache-squirrel sergeant-bramblefox skylark sleepless-shrew spitfire-sawfly-grubs venomlord-serpent water-shrew'.split(' '));
 const isLoop = run=> !!run && run.loop === LOOP_V;
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.
@@ -115,10 +113,10 @@ const ART_ROWS = [
   ['t4', 2, 'superrare', 'cards', null, {}], ['b2', 2, 'superrare', 'player', null, {}], ['drumskin', 2, 'superrare', 'cards', '🥁', {army:{f:'all', hp:1}}],
   ['thornMail', 3, 'epic', 'cards', '🌹', {army:{f:'all', add:{thorns:1}}}], ['rainStick', 2, 'superrare', 'field', '🌧️', {fk:'mend'}], ['bountyLedger', 3, 'epic', 'player', '📜', {winShells:12}],
   ['briarMoat', 2, 'superrare', 'field', '🏰', {foeHp:10}], ['twinFigurine', 2, 'superrare', 'deck', '🪆', {twin:2}],
-  ['t1', 3, 'epic', 'cards', null, {}], ['b6', 3, 'epic', 'cards', null, {}], ['stoneSkin', 3, 'epic', 'bramble', '🗿', {arm:1}],
+  ['t1', 4, 'legendary', 'cards', null, {}], ['b6', 3, 'epic', 'cards', null, {}], ['stoneSkin', 3, 'epic', 'bramble', '🗿', {arm:1}],
   ['mudBoots', 3, 'epic', 'cards', '🥾', {army:{f:'ground', add:{armor:1}}}], ['elderBark', 3, 'epic', 'bramble', '🪓', {hp:15, sh:3}], ['heraldHorn', 3, 'epic', 'field', '📯', {fk:'tithe'}],
   ['frostCharm', 4, 'legendary', 'field', '❄️', {fk:'chill'}], ['alchemistKit', 3, 'epic', 'cards', '⚗️', {lvAll:1}],
-  ['b1', 3, 'heroic', 'player', null, {}], ['serpentFang', 3, 'heroic', 'cards', '🧪', {army:{f:'all', add:{poison:1}}}], ['huntersMark', 3, 'heroic', 'field', '🎯', {foeHand:1}],
+  ['b1', 2, 'superrare', 'player', null, {}], ['serpentFang', 3, 'heroic', 'cards', '🧪', {army:{f:'all', add:{poison:1}}}], ['huntersMark', 3, 'heroic', 'field', '🎯', {foeHand:1}],
   ['ravenQuill', 3, 'heroic', 'deck', '✒️', {picks:1, skip:15}], ['hearthstone', 3, 'heroic', 'bramble', '🏮', {winHeal:6}], ['royalCharter', 3, 'heroic', 'player', '📃', {price:30, shells:50}],
   ['guardianIdol', 3, 'heroic', 'field', '⛩️', {fk:'guards', army:{f:'skill:guardian', hp:2}}],
   ['mirrorShard', 3, 'unique', 'deck', '🪞', {twin:2, lvRand:2}], ['stormGlass', 3, 'unique', 'field', '⛈️', {fk:'sting'}], ['antlerCrown', 3, 'unique', 'cards', '🦌', {army:{f:'big', atk:3, hp:2}}],
@@ -201,7 +199,7 @@ const POOLS_OF = new WeakMap(); // EXBAL2 (2026-12-25): an act's whole list once
 function cardPool(ctx, act, run){
   const a = Math.min(act, EX.ACT_MAPS.length), memo = POOLS_OF.get(ctx) || {}, U = run && run.unlocked && run.unlocked.cards; POOLS_OF.set(ctx, memo); // a round run's act 4 deals from Maps 14-20 (plan 1a)
   if(!memo[a]){ const [lo, hi] = EX.ACT_MAPS[a - 1], out = new Set(); for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); }); memo[a] = [...out].sort(); }
-  const loop = isLoop(run); return U || loop ? memo[a].filter(id=> (!U || U.includes(id)) && !(loop && CARD_OUT.has(id))) : memo[a].slice(); // EXPASYNC2B: only unlocked cards
+  return U ? memo[a].filter(id=> U.includes(id)) : memo[a].slice(); // EXPASYNC2B: only unlocked cards
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
 // Rarity by stop (spec 4a): fights Common / Uncommon, 10% a slot Rare; elites Rare+; bosses Rare to Epic; else the nearest rarity.
