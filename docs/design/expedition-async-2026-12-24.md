@@ -296,3 +296,18 @@ Owner 12-25 03:12: "what is DoD for lab? ... Balance testing. AI". The Rules, AI
 **A lift measured, not adopted** (EXA-47): a heart back on every 3rd win gave 19% reach 10 and mean wins 3.60 (days 740-749), but it is a silent rule and touches the owner's open call EXA-CAMP.
 
 **Still open (EXBAL2):** E3 in the policy world (13%, band 20-30%) at CPU 2:2; with sensible picks the boss is won 67-72% (E3: 35-55%; EXPASYNC4's 45-52% was with random picks); the game's bot ghosts still pick at random (`R.botAnswer`): moving them to the policy needs a DOM-free Level 10 reader and makes the bot fill harder.
+
+### 6f. EXRULES1: the Campfire's choices, the open rules, Devour at Level 10 (2026-12-25)
+**Campfire (EXA-CAMP a):** Rest (+10 Health for your bramble next match) and 2 of Cook (+3 max Health), Kindle (a card leaves), Drill (a card +1/+1 for the next match) and Tales (every secondary mission for a new one, the primary kept). Was always Cook and Kindle (Train is level-only); now 6 different pairs in 50 seeds. Next match against Rest (`labdod.js probe --acts camp`, 271 visits, points of a match): Drill -0.9 (best of its visit 44%), Cook -4.8, Tales -8.0, Kindle -10.8; Drill on two cards read +4.6 (325 visits) and pushed Rest out. Scout (DESIGN5) is left out: v 4 already shows the next foe's army and the boss's goals before each fight.
+
+**Open rules (policy world, `async.js --policy`, days 840-851, the same 288 seeds each):**
+
+| World | 10 wins | Mean wins | Under 5 | Boss won |
+|---|---|---|---|---|
+| As shipped (boss goals only, 3 hearts) | 17% | 3.66 | 73% | 58% |
+| The boss counts as a match (EXA-BOSS a) | 14% | 3.55 | 68% | 58% |
+| 2 hearts from the start (a heart's worth, EXA-ALTAR6) | 10% | 2.50 | 84% | 57% |
+
+EXA-BOSS b (goals only) and EXA-ALTAR6 b (no heart for a Tier 3 artefact: a heart is worth about one win, an artefact a few points of a match). With `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r (a ranked pool came up empty: "no foe waits"); `botSnap` now plans the boss's result first, so a stays a one-line switch.
+
+**Devour** halves the given-up card as its tile shows it (its Level 10 form with its add-ons; the model reads `ctx.lv10`, which the page's `expeditionCtx` and `tools/rogue/sim.js` give). Forced Altar visits, days 810-811: Devour +22.8 (se 4.0, best of its visit 80%, 29 visits) against +14.0 at Level 1. The owner's "half" stays; its strength goes to EXBAL2. Rules version RV 4.
