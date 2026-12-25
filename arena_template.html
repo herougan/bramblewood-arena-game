@@ -2141,7 +2141,7 @@
     /* 2026-10-17 (user: "In Mobile and iPad, the field can be 15% more zoomed in."): the battlefield's own cards are 15% bigger than
        the hand's (the same size rule x 1.15). A row still never runs wider than the field: .board-row > .board-card shrinks a crowded
        row to fit, and fitBattlefieldZoom() zooms out past that. */
-    #appWrap.in-match, #appWrap.in-match .battlefield{--mc-k:1.15;} /* 2026-12-25 (BATTLE1): the hand and piles too (the larger size fits a tablet) */ /* 2026-10-30 (CS-D): the formula above x 1.15; was its own copy */
+    /* 2026-12-25 (BATTLE1): no x1.15 for the board alone: 115% cards push a tablet's hand under Pass, so board and hand share the plain size */ /* 2026-10-30 (CS-D): the formula above x 1.15; was its own copy */
   }
   /* RWD large pass (2026-10-12, 10:57 list: "Put Responsive web design (RWD) large pass"): on big screens the match grows into
      the space instead of sitting small in the middle (cards up to 1.6x), and the menu pages scale up as a whole. */
@@ -17204,7 +17204,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #fightRailL{position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:28px; pointer-events:none; white-space:nowrap; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
 #fightRailL .fr-side{display:flex; align-items:center; gap:6px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--health);}
 #fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-chip i{font-style:normal; margin-right:1px;} #fightRailL em{font-style:normal; color:var(--ink-muted); font-size:10px; text-transform:uppercase;}
-@media (max-width:560px){ #fightRailL{left:calc(50% + 18px); gap:4px; font-size:11px;} #fightRailL .fr-side{gap:3px; padding:1px 4px;} #fightRailL em{font-size:8px;} } /* right of centre: clear of the day pill, with Energy chips */
+@media (max-width:560px){ #fightRailL{left:calc(50% + 22px); gap:4px; font-size:11px;} #fightRailL .fr-side{gap:3px; padding:1px 4px;} #fightRailL em{font-size:8px;} } /* right of centre: clear of the day pill, with Energy chips */
 #nav3FightBar{gap:6px;}
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}

@@ -2,6 +2,7 @@
 - Both brambles are card-sized tiles in the Deck rows (were 64 px images in the side rails). Board basis: `d2a-battle-01`, `d3b-battle-1` (card-sized brambles, strip between the rows); the bramble stays in the row, not centred above and below the board.
 - The left rail's chips moved to the board's middle line: You (deck, hand, Lumber) left of centre, Enemy right.
 - At 1366x768 board cards are about 11% smaller (114x142, was 128x160): the shared size is the smaller one because four rows of 160 px cards need about 70 px more than the window has.
+- Tablets (561-899 px): the board's extra 15% is gone, so board and hand match (the larger size put the hand under Pass).
 - A full hand goes off centre rather than into the piles. Shots: `docs/screens/battle1/`, `docs/screens/uiswarm1/battle-*`.
 
 ## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
