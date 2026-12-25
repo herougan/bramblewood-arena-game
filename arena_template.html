@@ -11851,7 +11851,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 @keyframes counterSlide{from{translate:0 -24px; opacity:0} to{translate:0 0; opacity:1}}
 @media (max-width:560px){ .shop-counter{grid-template-columns:auto 1fr;} .shop-counter .counter-act{grid-column:1 / -1;} .shop-counter .counter-act .btn{width:100%;} .shelf-row.is-stepped{grid-template-columns:1fr;} .shelf-step.is-high{transform:none;} }
 @media (prefers-reduced-motion: reduce){ .shelf-item, .booster::before{transition:none;} .shop-counter.is-new .counter-goods{animation:none;} }
-#conquestCanvas .map-spot{transition:left .3s ease;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
+#conquestCanvas .map-spot{transition:left .3s ease;} #conquestCanvas.spots-still .map-spot{transition:none !important;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
 #conquestCanvas .map-node, #conquestCanvas .map-spot{scale:var(--icon-scale, 1);}
 /* 2026-10-15 (user: "The lines linking items on the conquest map are offset."): the `scale` property is applied around the box's centre
    *after* the translate(-50%,-50%) that puts that centre on the map point, so every shrunk marker drifted (1 - scale) × half its size
@@ -17039,7 +17039,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (max-width:560px){
   #view-shop .shelf-items{gap:4px;} #view-shop .shelf-tape{max-width:100px; font-size:13px;}
   #view-shop .shop-stall{bottom:calc(62px + env(safe-area-inset-bottom));}
-  #view-shop.cart-scene .shop-counter{box-shadow:0 0 0 2px #1a110a, 0 -6px 18px rgba(0,0,0,.45);} /* 2026-12-25 (BATCHFIX2): a bottom sheet casts upward; downward it darkened the goods' tags to 1.4:1 */
+  #view-shop.cart-scene .shop-counter{box-shadow:0 -6px 18px rgba(0,0,0,.45);} /* 2026-12-25 (BATCHFIX2): a bottom sheet casts upward; downward it darkened the goods' tags to 1.4:1 */
   #view-shop.cart-scene .shop-counter{grid-template-columns:1fr; gap:6px; padding:8px 10px;}
   #view-shop .panel:has(.shop-guest-cta) .forge-currency-row{display:none;} #view-shop .panel > .shop-guest-cta{flex:1 1 0;} /* a guest's top is one line, so row 2 still shows */
   #view-shop .shelf-row{margin-bottom:8px;} #view-shop .shop-stall{padding-top:0;} #view-shop .shop-keeper{left:18px; top:auto; bottom:13px; width:32px; z-index:1;} #view-shop .shop-counter .counter-act{padding-left:44px;}
