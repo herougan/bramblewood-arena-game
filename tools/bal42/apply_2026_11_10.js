@@ -6,6 +6,7 @@
 // retuned keeps its older BAL35 comment further on, so BAL36's lastIndexOf would re-date that one).
 //   node tools/bal42/apply_2026_11_10.js [--dir exhaust] [--codes 3-4,...]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

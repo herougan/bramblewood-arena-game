@@ -6,6 +6,7 @@
 //   Maps 0-20 curve fight, an accepted fight at the mean of its fresh reads.
 //   node tools/refit1/table_2026_11_16.js [--seeds 33100,34100] [--fixes docs/balance/refit1/refit1-fixes.jsonl] [--accept]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const X = require('../legal1/lib_legal_2026_11_15.js'), L = X.L, G = X.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

@@ -11,6 +11,7 @@
 //   node tools/bal9/road_fix_2026_11_02.js filter --fixes=<name>   (docs/balance/<name>.jsonl, rewritten in place)
 //   node tools/bal9/road_fix_2026_11_02.js apply --fixes=<name> [--note="..."]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const argv = process.argv.slice(2), CMD = argv[0];

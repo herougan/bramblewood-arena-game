@@ -16,6 +16,7 @@
 // Shard by days (2 cores shared: nice -n 10, a block under ~10 minutes; one sim at a time, under bash tools/pipeline/locked.sh --class sim).
 // The 2026-12-25 measures (EXA-40 to EXA-47): docs/balance/rogue/labdod1-results-2026-12-25.txt.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js'));

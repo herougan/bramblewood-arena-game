@@ -10,6 +10,7 @@
 // tuner's format, so `node tools/bal28/road_tune_2026_11_08.js apply --dir space` writes the kept picks.
 //   node tools/bal28/canopy_space_2026_11_08.js --codes 14-A-1,... [--sample 160] [--seed0 11300]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

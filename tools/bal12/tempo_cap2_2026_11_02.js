@@ -12,6 +12,7 @@
 // The excess in budget points: E / b (b = the fair line's slope a point of N), as a share of the group's mean N: f. A tighter cap 2 by t on
 // A·H takes the share f off a body that keeps its shape when 1 - t = (1 - f)² (both stats x (1 - f)).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const BB = require(path.join(ROOT, 'bramblewood-budget.js'));

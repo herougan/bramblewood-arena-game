@@ -7,6 +7,7 @@
 // --low keeps fights whose CPU deck has at most that share of zero-Lumber cards (the owner's 5-3: 4 of 20).
 // Output: docs/balance/en8-cpu-pitch-<tag>.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G, E = B.E;

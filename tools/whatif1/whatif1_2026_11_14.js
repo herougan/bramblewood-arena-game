@@ -11,6 +11,7 @@
 //        Shield as the fight plays it, Enemy level), on the road seeds (9100 + 37g); rows -> docs/balance/whatif1/sweep-2026-11-14.jsonl; --seed0 5100: fresh seeds
 //   smallest --code X --param hp|shield|level --from V --to W --step S     sweep from V toward W, stopping at the first value inside the band
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.join(ROOT, 'docs', 'balance', 'whatif1'), APP = path.join(ROOT, 'arena_app.js');
 require('../side2/holds_2026_11_13.js').patch();

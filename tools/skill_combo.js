@@ -23,6 +23,7 @@
 //                                                  --apply writes the scenario results as measuredS into canonical/skill-costs.json
 //                                                  (measured fields only, never `value`)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SW = require(path.join(__dirname, 'skill_worth.js'));

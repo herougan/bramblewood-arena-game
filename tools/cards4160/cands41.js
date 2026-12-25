@@ -4,6 +4,7 @@
 // starter configs, PRO 0-40) and in no series reference deck (a lift there lifts the reference player too).
 //   node cands41.js <root> <before rows.jsonl> [minGap=20]  -> cands41.json + a table
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = process.argv[2], F = process.argv[3], MIN = +(process.argv[4] || 20);
 const L = require(ROOT + '/tools/budget3/lib_2026_12_03.js'), ctx = L.load(), G = ctx.G, B = require(ROOT + '/tools/lib_bramble.js');

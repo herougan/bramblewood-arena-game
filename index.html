@@ -11962,7 +11962,7 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 @container (max-width: 54px){ .card-tile > .nm.nm-long{display:none !important;} }
 @container (max-width: 66px){ .card-tile > .nm.nm-xlong{display:none !important;} }
 html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars:10 4 4;}
-.card-tile > .nm .nmt{min-width:0; overflow-wrap:break-word; word-break:normal;
+.card-tile > .nm .nmt{text-rendering:geometricPrecision; min-width:0; overflow-wrap:break-word; word-break:normal;
   font-size:max(9px, min(calc(1em * var(--nm-s, 1)), calc(max(var(--nm-room), min(var(--nm-over), var(--cw) - 2 * var(--nm-padx))) / var(--nm-lw, 6))));}
 .card-tile.locked > .nm{filter:none;}
 #editorOverlay .modal{padding-top:16px; padding-bottom:12px;}

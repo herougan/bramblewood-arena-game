@@ -9,6 +9,7 @@
 // Decks whose leader can still lead are not touched. Then: node tools/opt/ref_decks.js --apply, rebuild.
 //   node tools/lead1/relead_refs_2026_12_17.js [--apply]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..'), APPLY = process.argv.includes('--apply');
 const R5 = require(path.join(ROOT, 'tools', 'opt', 'ref5_prog.js')), O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js')), LL = require(path.join(ROOT, 'tools', 'bal13', 'lib_leader_2026_11_02.js'));

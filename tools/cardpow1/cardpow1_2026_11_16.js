@@ -12,6 +12,7 @@
 //   node tools/cardpow1/cardpow1_2026_11_16.js [--xlsx]   -> docs/balance/cardpow1/cardpow1-2026-11-16.{json,csv,md}
 //   --xlsx also writes the owner workbook (/home/claude/out/CardPower - Bramblewood.xlsx) through tools/cardpow1/workbook_2026_11_16.py.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const LB = require('../lib_bramble.js'), G = LB.G, S1 = require('../side1/lib_side1_2026_11_12.js');

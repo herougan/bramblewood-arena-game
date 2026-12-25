@@ -13,6 +13,7 @@
 //   node tools/road_gaps_2026_10_19.js          writes the JSON and prints a summary
 //   node tools/road_gaps_2026_10_19.js --check  exits 1 if the JSON is not what the measures say
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), BAL = path.join(ROOT, 'docs', 'balance'), OUT = path.join(BAL, 'road-gaps-2026-10-19.json');
 const rd = tag=>{ try{ return fs.readFileSync(path.join(BAL, 'skirmish-pass-' + tag + '.jsonl'), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };

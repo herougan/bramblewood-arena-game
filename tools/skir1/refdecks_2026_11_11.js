@@ -30,6 +30,7 @@
 //     search keeps the LOWER half (wpro_2026_11_02.js's descent turned round), 1,600 games a plan.
 //   - Maps 21-24 get entries (their field is the map's average field, pro_skirmishes.js averageField).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('../opt/deckopt.js'), P = require('../opt/pro_skirmishes.js'), T3 = require('../bench/deck.js'), D1 = require('../opt/deck1_2026_10_30.js'), B2 = require('../opt/bpro2_2026_10_31.js');

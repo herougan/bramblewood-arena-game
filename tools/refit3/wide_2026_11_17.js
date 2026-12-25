@@ -11,6 +11,7 @@
 // The result line goes to --accept in the fixes format (REFIT1's search polishes it with --from-accepted). Targets from --bands.
 //   node tools/refit3/wide_2026_11_17.js --code 4-5 [--fx acc.jsonl] [--accept acc.jsonl] [--bands f.jsonl] [--n 240] [--gs 16] ...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const X = require('../legal1/lib_legal_2026_11_15.js'), L = X.L, G = X.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

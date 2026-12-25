@@ -3,6 +3,7 @@
 // .is-focus-remove) of every main map, with the cards carrying each skill and where each card sits. Needs a fresh index.html.
 //   node tools/maprm2_list_2026_12_24.js [out.json]   default docs/balance/maprm2/to-remove.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = process.argv[2] || path.join(ROOT, 'docs', 'balance', 'maprm2', 'to-remove.json');
 (async () => {

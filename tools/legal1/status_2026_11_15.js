@@ -3,6 +3,7 @@
 // saved 400-game read of that exact deck and bramble (any docs/balance jsonl row with the same key, deck, Health and Shield).
 //   node tools/legal1/status_2026_11_15.js [CODE...]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 require('../side2/holds_2026_11_13.js').patch();
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G;

@@ -4,6 +4,7 @@
 // when 2+ points nearer the target at 200 games on the road seeds), then re-dates the comment it writes on those lines to BAL36.
 //   node tools/bal36/apply_2026_11_10.js [--dir exhaust] [--codes 2-B-2,...]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

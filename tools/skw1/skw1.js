@@ -20,6 +20,7 @@
 //   - price: the budget's cap-1 left side of the variant less the carrier's, mean over carriers (tools/skill_costs.js on bramblewood-budget.js).
 // Single thread (in-process games, no workers): the box is shared (owner rule: one worker).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const L = require(path.join(__dirname, '..', 'bench', 'lib.js'));
 const VERSION = '1.0.0 (2026-11-14, SKW1)';

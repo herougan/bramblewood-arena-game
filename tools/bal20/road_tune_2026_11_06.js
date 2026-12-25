@@ -19,6 +19,7 @@
 //   node tools/bal19/road_tune_2026_11_06.js apply [--codes ...]   writes the kept picks into arena_app.js with a dated comment (rebuild after)
 //   node tools/bal19/road_tune_2026_11_06.js report               -> docs/balance/bal19/tune-2026-11-06.json (every fight: before, after, levers)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const B = require('../lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, LP = require('../lib_map_pools.js'), K = require('../bal7_k14_decks_2026_10_28.js');

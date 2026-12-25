@@ -13,6 +13,7 @@
 // today's. Live: tools/skill_costs.js measured, Health set, not a pool candidate, in play (tools/lib_map_pools.js isOutOfPlay). Over = a cap
 // broken at the card's start level or at Level 1 (the BUDGET2 refit's verdict).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const LB = require('../lib_bramble.js'), G = LB.G, D = LB.CARD_DEFS_BASELINE;

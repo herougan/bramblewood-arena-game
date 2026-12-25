@@ -20,6 +20,7 @@
 // (the deck's showcase pick) moves with the deck, as it did in BAL9. PRO / BPRO / WPRO decks: DECK1's 6/4 rule (at most 4 copies, 6
 // different cards) inside the deck's own rarity cap; they are not re-searched (their h2h scores are from before the swap).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('../bal9/lib_bal9.js'), ROOT = L.ROOT;
 const { G, D, LP, pools } = L.game();

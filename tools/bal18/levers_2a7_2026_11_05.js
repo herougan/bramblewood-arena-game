@@ -3,6 +3,7 @@
 // fight's rules (K14 broken, other fights' reward cards from the list) and a Shield. 200 games, road measure seeds (9100 + 37g).
 //   node tools/bal18/levers_2a7_2026_11_05.js  -> docs/balance/bal18/levers-2a7-2026-11-05.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const B = require('../lib_bramble.js'), G = B.G, MAP = 'mp', KEY = '2-A-7';
 const node0 = G.CONQUEST_MAPS.find(x => x.id === MAP).nodes.find(n => n.key === KEY);

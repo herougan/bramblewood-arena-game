@@ -2,6 +2,7 @@
 // snapshot (all cores: shards or the tool's --workers), and saves one record in the store. One run at a time; queue.json survives a restart
 // (a road measure resumes from its tag file).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const P = require('./pull.js'), S = require('./store.js'), I = require('./importer.js');
 const HOOK = path.join(__dirname, 'hook.js'), KIT = path.join(__dirname, 'kit.js');

@@ -7,6 +7,7 @@
 // decks play at (referencePlayerLevel, rounded: BAL9's "map's average").
 //   node tools/bal9/econ_2026_11_02.js [--to 20]   -> docs/balance/bal9/econ-2026-11-02.json + .md
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R5 = require(path.join(ROOT, 'tools', 'opt', 'ref5_prog.js'));

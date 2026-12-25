@@ -23,6 +23,7 @@
 // steps: per map, its top 3 cards by mean "moves" get one 3A + H step weaker (-1 Attack; -3 Health on a card with 1 Attack or less) on every
 // copy in every walled fight of the map that holds them: the win-rate change one step buys, for the suggested re-tune line.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const argv = process.argv.slice(2), CMD = argv[0] || 'help', arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };

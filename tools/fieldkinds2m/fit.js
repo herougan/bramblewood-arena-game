@@ -5,6 +5,7 @@
 // Tide card in either deck). Static: it plays no game. Reads the placement file, not map-fields.json.
 //   node tools/fieldkinds2m/fit.js [--placement=<file>] [--json=<out>]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), arg = (k, d) => { const a = process.argv.find(x => x.startsWith(k + '=')); return a ? a.slice(k.length + 1) : d; };
 const B = require('../lib_bramble.js'), G = B.G, E = B.E, F = require('../eval2/fave_decks.js');

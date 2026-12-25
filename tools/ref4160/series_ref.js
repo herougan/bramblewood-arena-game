@@ -23,6 +23,7 @@
 //   node tools/ref4160/series_ref.js pick --rows rank.jsonl [--k 8] [--apart 6] [--series 41-60] -> docs/balance/ref4160/series-ref-<prev>.json
 //   node tools/ref4160/series_ref.js tally <rows.jsonl> [--maps 41-49] [--retarget]               a road measure per map
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance', 'ref4160');
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };

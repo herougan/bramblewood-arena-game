@@ -12,6 +12,7 @@
 // standard faction-reward pattern placed on the road (tools/faction_track_sim_2026_10_21.js --json gives where hand-outs happen).
 //   node tools/progression_plan_2026_10_23.js [--out <file>] [--quiet]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, D = B.CARD_DEFS_BASELINE;

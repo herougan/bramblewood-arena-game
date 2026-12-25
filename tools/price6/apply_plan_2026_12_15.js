@@ -4,6 +4,7 @@
 // line each, as tools/pipeline/price.js writes them). Each changed entry keeps what it was (price6Was) and the readings (price6).
 //   node tools/price6/apply_plan_2026_12_15.js <plan.json> [--skip id,id] [--conf]   (--conf: only fill a missing confidence, TESTFIX1215B)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), A = require('../skill2_apply_2026_10_31.js');
 const TABLE = path.join(__dirname, '..', '..', 'canonical', 'skill-costs.json'), i = process.argv.indexOf('--skip'), skip = i > 0 ? process.argv[i + 1].split(',') : [];
 const plan = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).filter(r => r.verdict === 'set' && !skip.includes(r.id));

@@ -11,6 +11,7 @@
 //   --before plays the deck as it was before BAL21's fix (the entry's last history deck)
 //   node tools/bal21/eng28_ablate_2026_11_07.js [--id 17-PRO-2] [--ref ref2] [--games 200] [--variants now,fire,...]  -> docs/balance/bal21/eng28-ablate-<id>-<ref>.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const ROOT = path.resolve(__dirname, '..', '..'), ENGF = path.join(ROOT, 'bramblewood-engine.js');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

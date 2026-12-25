@@ -16,6 +16,7 @@
 // (DECK1 used 12,000 over a pool of up to 25 cards; a list is 10-20), 24 games an entry for the score, seed 'bpro2', Level 1. Kept: decks
 // at or above max(50%, the map's best - 15 points), at least 2, at most 4 (DECK1's rule).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), T3 = require('../bench/deck.js'), D1 = require('./deck1_2026_10_30.js');

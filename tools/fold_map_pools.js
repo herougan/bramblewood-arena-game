@@ -16,6 +16,7 @@
 // A deleted row (the editor's "back to the file") changes nothing. Card ids not in canonical/cards.json are dropped and listed;
 // a map id not in the file is an error.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const {normalizeEntry, uniq} = require('./lib_map_pools.js');
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'canonical', 'map-pools.json'), CARDS = path.join(ROOT, 'canonical', 'cards.json');

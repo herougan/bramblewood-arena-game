@@ -14,6 +14,7 @@
 // 28-34, Pack 6 35-41 (owner call N221-1). Only tier 4 exists in the game (BASIC_PACK_TIERS; no shop pack sells it yet), so the applied
 // placements use tier 4 and tiers 5 / 6 stay in the proposal.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const G = require('./lib_bramble.js').G;

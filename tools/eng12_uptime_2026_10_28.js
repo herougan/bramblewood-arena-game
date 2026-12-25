@@ -11,6 +11,7 @@
 //     damage the Shocked hits carried (a third of each Shocked hit: it lands at 1.5x) per Shock that landed, for each Shock card.
 //   node tools/eng12_uptime_2026_10_28.js [--per 4] [--seed 1]   writes docs/balance/eng12-uptime-2026-10-28.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

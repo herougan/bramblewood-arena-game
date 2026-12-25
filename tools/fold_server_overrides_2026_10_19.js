@@ -28,6 +28,7 @@
 //   node tools/fold_server_overrides_2026_10_19.js doc     -> docs/balance/server-overrides-fold-2026-10-19.md and
 //                                                            supabase/migrations/20261019_clear_folded_overrides.sql (NOT applied)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs', 'balance', 'server-overrides');
 const R = require('./card_retune_2026_10_19.js');

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.." || exit 1
 end=$(( $(date +%s) + $1 * 60 )); shift
 for m in "$@"; do
   left=$(( (end - $(date +%s)) / 60 )); [ "$left" -lt 5 ] && { echo "mapctx: out of time before map $m"; break; }
-  f=$(printf "docs/balance/pipeline/state/${MAPCTX_SET:-mapctx}-%02d.json" "$m"); [ -f "$f" ] || continue
+  f=$(printf "docs/balance/pipeline/state/${MAPCTX_SET:-mapctx}-%02d.json" "$m"); [ -f "$f" ] || [ -f "$f.gz" ] || continue  # 2026-12-25 (TESTDEBT7): run.js reads the .gz through gzfs
   echo "== map $m ($left min left)"
   bash tools/pipeline/run.sh measure --map "$m" --only-file "$f" --carriers soldier-ant,glass-golem,blessed-avatar,stable-colt,rivergate-recruit,lucky-hopper --minutes "$left" $MAPCTX_ARGS --wait 2>&1 | grep -E '^pipeline|^counts|over-priced|under-priced|no reading'
 done

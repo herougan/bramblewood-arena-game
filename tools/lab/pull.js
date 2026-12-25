@@ -2,6 +2,7 @@
 // raw.githubusercontent.com for the files), only the files the sims read, stored once per git blob and copied into one folder per
 // commit. --local DIR (or LAB_LOCAL) copies the same files from a checkout instead.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), cp = require('child_process');
 const OWNER = 'herougan', REPO = 'bramblewood-arena-game';
 const UA = { 'user-agent': 'bramblewood-lab', accept: 'application/vnd.github+json' };

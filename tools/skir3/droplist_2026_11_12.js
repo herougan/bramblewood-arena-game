@@ -3,6 +3,7 @@
 // the first-clear swaps (rewards-2026-11-12.json): per map, his picks taken off (and why), Claude's adds removed, the final NEW! / Carried counts; the
 // cards that left play.   node tools/skir3/droplist_2026_11_12.js   -> docs/balance/skir3/drop-list-2026-11-12.md
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const R = J('docs/balance/skir3/lists-2026-11-12.json'), RW = J('docs/balance/skir3/rewards-2026-11-12.json');

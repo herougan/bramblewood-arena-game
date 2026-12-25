@@ -15967,7 +15967,9 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 @container (max-width: 54px){ .card-tile > .nm.nm-long{display:none !important;} }
 @container (max-width: 66px){ .card-tile > .nm.nm-xlong{display:none !important;} }
 html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars:10 4 4;} /* a word wider than the card breaks at a hyphen point where the browser knows the language */
-.card-tile > .nm .nmt{min-width:0; overflow-wrap:break-word; word-break:normal;
+/* 2026-12-25 (TESTDEBT7): Chromium 141 on Linux rounds glyph advances to whole px ("Alley" 9.3px drew 22px in a 21px scroll and broke mid-word; CI, not Chromium 159).
+   geometricPrecision lays the name out at its true widths, which the fit measures. */
+.card-tile > .nm .nmt{text-rendering:geometricPrecision; min-width:0; overflow-wrap:break-word; word-break:normal;
   font-size:max(9px, min(calc(1em * var(--nm-s, 1)), calc(max(var(--nm-room), min(var(--nm-over), var(--cw) - 2 * var(--nm-padx))) / var(--nm-lw, 6))));}
 .card-tile.locked > .nm{filter:none;}
 /* ===== 2026-11-04 (package UI19): the Card editor, compacted (owner 23:01: "Compactify as much as you can", less margin under section titles) ===== */

@@ -11,6 +11,7 @@
 //        prints the summary, writes docs/balance/bench-cpu2/<first tag>-summary.json
 // Run 2026-11-28: run 100 --tag=p100 (shards 0/1 of 2), then run 400 --g0=100 --pick=p100 --sig=2 --tag=p400, report --tags=p400,p100 --first
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const ROOT = path.join(__dirname, '..', '..');
 const ENG = path.join(ROOT, 'bramblewood-engine.js');

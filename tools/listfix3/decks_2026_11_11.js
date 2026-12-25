@@ -6,6 +6,7 @@
 //                         deck cards and up to two new pool cards nearest their stat score (skirmishCardScore), the deck and the map kept legal
 //   fitapply [--dir fit]  the kept deck-only picks of a fit run (tools/skir1/fit_2026_11_11.js or fit_decks_only_2026_11_11.js --dir ../listfix3/<dir>), with a LISTFIX3 comment
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js'), OUT = path.join(ROOT, 'docs', 'balance', 'listfix3');
 const a = process.argv.slice(2), CMD = a[0], arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

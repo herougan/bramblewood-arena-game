@@ -18,6 +18,7 @@
 // with the counter cards the player holds, newest first, dropping the lowest-scored other copies; the off variant plays the fight with that
 // group's rules taken out. Bite = off - as built (decks under half); counterplay = (prepared - as built) - (prepared off - off).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'docs', 'balance', 'eval2', 'fave-decks.json');
