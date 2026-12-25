@@ -8773,7 +8773,7 @@ function fxLevelSetting(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
-function fxLevelShown(){ if(typeof matchState !== 'undefined' && matchState && matchState.finishing) return 'none'; /* CRIT3-4: Finish draws no effects */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function fxLevelShown(){ try{ if(matchState && matchState.finishing) return 'none'; }catch(e){} /* CRIT3-4: Finish draws no effects. 2026-12-25 (TESTDEBT8): caught, because the call at load runs above "let matchState", where even typeof throws; html[data-fx] was then never set and the Low / None styles were off until the setting was changed */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
