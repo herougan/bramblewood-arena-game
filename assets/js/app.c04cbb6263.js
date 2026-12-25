@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3c1183e7e780', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5c5ab44e1d6c', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14484,21 +14484,20 @@ function stackFree(el, b){
 }
 function stackPlace(el, inner){
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
-  const n = inner || el; if(!n.offsetHeight || (matchState && !matchState.over)) return true;
+  const n = inner || el; if(!n.offsetHeight) return true;
   const r = n.getBoundingClientRect(), off = inner ? inner.offsetTop : 0, b = {left: r.left, right: r.right, top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
 }
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length); }
 function stackSync(){ try{
-  const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner');
-  const toast = !!(host && host.firstElementChild), coach = !!document.querySelector('.coach-tip'), modal = [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length);
-  const busy = toast || coach || modal;
-  if(toast) stackPlace(host);
-  if(dock) dock.classList.toggle('is-under', busy || (!dock.classList.contains('is-tip') && !stackPlace(dock, dock.querySelector('.dlg-lines'))));
+  const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
+  if(host && host.firstElementChild) stackPlace(host);
+  if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
-function dlgHeld(){ stackSync(); const d = document.getElementById('dialogueDock'); return !!d && d.classList.contains('is-under'); }
+function dlgHeld(){ stackSync(); return stackBusy(); }
 var stackQueued = 0; function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
 if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));
 function loadDialogueFlags(){ try{ return JSON.parse(localStorage.getItem(DIALOGUE_FLAGS_KEY)||'{}') || {}; }catch(e){ return {}; } }
@@ -14627,6 +14626,8 @@ function playDialogue(id, opts){
       const b = document.createElement('div');
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
+      while(epoch0 === dialogueEpoch && stackBusy()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
       const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
@@ -14659,7 +14660,7 @@ function playDialogue(id, opts){
           dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
           try{ fxHook('dialogueAfk', bye); }catch(e){}
           while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          await sleep(2600);
+          await dialogueWait(2600);
           Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
           if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
           return {replies, afk:true};
