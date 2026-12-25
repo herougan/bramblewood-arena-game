@@ -18,7 +18,7 @@ Evidence: **B** = browser run, `tests/e2e/raidpolish1_2026_12_25.js <group>`; **
 | Old weekly boss (Ghosts), the 3-row trench minigame, the Arena's old 3-fight dungeon | unreachable for players: shown only when no raid is live, to Admin, or from an old save | H `trench`, `async-raid` | H | H | not tested | not tested | not tested |
 | Online Raid | hidden (`ONLINE_RAID_VISIBLE` false) | - | - | - | - | - | - |
 
-## Fixed, each with a check that fails on the old code
+## Fixed (items 2, 3 and 4 reproduced on the old code: 2 fights counted 1,200 for 600 damage, a fallen raid paid the held share, a guest's fights gave no claim)
 1. **A raid fight or a solo dungeon run was lost by a reload or Quit** (ticket or Energy, damage, parts won), while the dialog promised "you can continue". Both now wait under Continue. Another fight asks before it replaces them.
 2. **A raid's claim counted your sent fights twice** (once from the server, once from the device): tier, total rank and the 3-fight bar were too high.
 3. **A raid that fell last week paid as one that held**: last week's list was never read. The claim now waits for it; if the server does not answer, this device's own fights decide.
