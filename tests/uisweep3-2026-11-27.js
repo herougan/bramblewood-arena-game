@@ -81,7 +81,7 @@ async function browser(){
         // 2026-12-08 (TESTFIX39): NAV4 (owner 12-06 13:32): on a phone the Tier 1 row scrolls and keeps 🏠 pinned at its start (TESTFIX33), bringing the page's own button in beside it,
         // so the 🗺️ can sit scrolled under the 🏠: there it is checked by row order (after Home, ending before Energy); Home, Energy, Account, Settings keep their screen order
         const ls = r.core.map(c=> c.l), inOrder = a=> a.every((l, i)=> i === 0 || l > a[i - 1]);
-        ok(w > 700 ? inOrder(ls) : inOrder(ls.slice(-3)) && r.mapAfterHome, `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)}${w > 700 ? '' : '; Map after Home in the scrolling row: ' + r.mapAfterHome})`);
+        ok(w > 700 ? inOrder(ls) : inOrder([...ls.slice(0, -4), ...ls.slice(-3)]) && r.mapAfterHome, `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)}${w > 700 ? '' : '; Map after Home in the scrolling row: ' + r.mapAfterHome})`);
         ok(r.core.every(c=> c.h >= 30), `${t}: every core control is at least 30 px tall (${r.core.map(c=> Math.round(c.h))})`);
         ok(r.homes === (tab === 'home' ? 0 : 1), `${t}: one Home (${r.homes})`);
         ok(r.backs.length === (['home', 'play', 'trail'].includes(tab) ? r.backs.length : 1) && r.backs.length <= 1 && r.textBack === 0, `${t}: at most one back, an icon, no text back (${r.backs}, text ${r.textBack})`);
@@ -143,7 +143,7 @@ async function browser(){
       const l = await pg.evaluate("(async()=>{ switchTab('home'); await new Promise(r=> setTimeout(r, 100)); switchTab('codex'); await new Promise(r=> setTimeout(r, 20)); switchTab('deck'); await new Promise(r=> setTimeout(r, 1500)); return {tab: currentTab, layers: document.querySelectorAll('.bwp-layer').length}; })()");
       ok(l.tab === 'deck' && l.layers === 0, `latest wins and the layer is gone within 1.5 s (${JSON.stringify(l)})`);
       // the bar stays above the curtain: Home works during a cover
-      const h = await pg.evaluate("(async()=>{ switchTab('stomp'); await new Promise(r=> setTimeout(r, 40)); const z = +getComputedStyle(document.querySelector('.bwp-layer')).zIndex, bz = +getComputedStyle(document.querySelector('.topbar-wrap')).zIndex; document.getElementById('homeNavBtn').click(); await new Promise(r=> setTimeout(r, 1400)); return {z, bz, tab: currentTab, layers: document.querySelectorAll('.bwp-layer').length}; })()");
+      const h = await pg.evaluate("(async()=>{ switchTab('stomp'); await new Promise(r=> setTimeout(r, 40)); const z = +getComputedStyle(document.querySelector('.bwp-layer')).zIndex, bz = +getComputedStyle(document.querySelector('.topbar-wrap')).zIndex; document.getElementById('brandHomeBtn').click(); await new Promise(r=> setTimeout(r, 1400)); return {z, bz, tab: currentTab, layers: document.querySelectorAll('.bwp-layer').length}; })()");
       ok(h.z < h.bz && h.tab === 'home' && h.layers === 0, `Home works while a curtain is up (layer ${h.z} < bar ${h.bz}; ${h.tab}, ${h.layers} layers)`);
       // the fade-through and the pop-ups
       const f = await pg.evaluate("(async()=>{ switchTab('profile'); const v = document.getElementById('view-profile'); const cs = getComputedStyle(v); const r = {cls: v.classList.contains('view-fade'), dur: cs.animationDuration, tab: currentTab}; return r; })()");

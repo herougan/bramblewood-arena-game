@@ -10513,7 +10513,7 @@
   body.ex4-fight .levelbadge, body.ex4-fight .c2-lv, body.ex4-fight .c2-levels, body.ex4-fight .eng28-later-row,
   body.play-ex .levelbadge, body.play-ex .c2-lv, body.play-ex .c2-levels, body.play-ex .eng28-later-row{display:none;}
   /* owner 12-24 17:09: the Expedition is its own tree: no Play tabs, bar or rail, Energy or gems on its screens (🏠 on its home leads back) */
-  body.play-ex #pageBackBar > *, body.play-ex #nav3Tabs, body.play-ex #energyPill, body.play-ex #nav3Coins{display:none !important;} body.play-ex{--n3-rail:0px;}
+  body.play-ex #pageBackBar > *, body.play-ex #nav3Tabs, body.play-ex #energyPill, body.play-ex #nav3Coins, body.play-ex #brandHomeBtn{display:none !important;} body.play-ex{--n3-rail:0px;}
   .ex4-top{justify-content:space-between;}
   /* owner 12-24 16:08: the four leaders side by side on a phone, dragged left to right */
   @media (max-width:560px){ .ex4-leads{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px;} .ex4-lead{flex:0 0 42%; scroll-snap-align:start;} .ex4-big{font-size:60px;} }
@@ -16994,9 +16994,9 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
 .n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.8);}
 .n5-sub{font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;}
 .n5-box .home-tutorial-lock{margin:0; color:inherit;}
-.n5-dest{display:grid; grid-template-columns:repeat(5, minmax(0, auto)); justify-content:space-between; gap:2px;}
+.n5-dest{display:grid; grid-template-columns:repeat(5, auto); justify-content:space-between; gap:3px;} /* 2026-12-25 (UISWARM1-HOME): a column is as wide as its name, so no name breaks */
 .n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:6px 0; border:0; border-radius:14px; background:none; color:var(--page-ink); text-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer;}
-.n5-go span{font-size:36px; line-height:48px;} .n5-go .area-sprite{width:52px; height:52px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 12px/1.15 'Baloo 2', system-ui, sans-serif;}
+.n5-go .area-sprite{width:clamp(44px, 13.5vw, 56px); height:clamp(44px, 13.5vw, 56px); object-fit:cover; image-rendering:pixelated; border-radius:12px;} .n5-go > span{font-size:36px; line-height:56px;} .n5-go b{white-space:nowrap; font:800 clamp(10px, 2.7vw, 14px)/1.15 'Baloo 2', system-ui, sans-serif;}
 .n5-go.is-locked{opacity:.5;}
 .n5-ascend.is-locked{box-shadow:inset 0 0 0 600px rgba(0,0,0,.55);} /* 2026-12-23 (POLISH1223): the Expedition is still closed */
 .n5-go:focus-visible, .n5-box:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
@@ -17008,14 +17008,14 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
   .n5-menu{grid-template-columns:minmax(0, 2.6fr) minmax(220px, 1fr); column-gap:16px;}
   .n5-box{min-height:300px;}
   .n5-dest, .n5-foot{grid-column:1 / -1;}
-  .n5-dest{justify-self:center; width:min(640px, 100%); grid-template-columns:repeat(5, minmax(0, 1fr));}
-  .n5-go{min-height:96px;} .n5-go .area-sprite{width:64px; height:64px;} .n5-go span{font-size:44px; line-height:60px;}
+  .n5-dest{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:16px;}
+  .n5-go{padding:0;} .n5-go .area-sprite{width:100%; height:132px; border-radius:16px;}
 }
 @media (max-width:560px){ /* the whole menu on one phone screen: the title is for screen readers, the flavour line waits on the map, Ascend is a slim row */
   #view-home .home-menu.is-hv2.is-n5{margin-top:0;} #view-home .home-menu.is-n5 .home-menu-title{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
   .n5-menu{gap:8px;} .n5-h{font-size:22px;}
   .n5-box.n5-ascend{min-height:120px;}
-  .n5-go{min-height:64px;} .n5-go span{font-size:30px;}
+  .n5-go{min-height:64px; padding:0;}
 }
 /* NAV5:END */
 /* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
