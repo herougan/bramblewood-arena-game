@@ -19,6 +19,7 @@
 //   6. rewards: the raid's arithmetic (rank on the bramble, damage x perInFightHp, overwhelm, rank multiplier, RAID_ATTEMPT_PAY);
 //   7. what was removed is gone (the plan timer, the shared centre, cave-ins / curse / marked column, the pick of three).
 'use strict';
+require('./lib/built-page.js'); // RAIDBAL2 (2026-12-25): the page's scripts live in assets/js now; run on its own, the test reads them as run.js does
 const fs = require('fs'), path = require('path');
 const H = require('./lib/harness.js');
 const ROOT = H.ROOT, C = require(path.join(ROOT, 'bramblewood-coop.js'));

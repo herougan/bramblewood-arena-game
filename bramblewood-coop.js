@@ -185,7 +185,7 @@ function advancePart(T){
   E.draw(P2, 3, 'B', T.stats, []);
   const recycled = []; [...Array(T.n).keys()].sort((a, b)=> ecclesiaDeck(T, a) - ecclesiaDeck(T, b)).forEach(s=>{ recycled[s] = recycleSeat(T, s, rnd); }); // DUNGEON2: the third beat; an Ecclesia seat's exiled cards land after the others took theirs
   // the part's own clock and its bookkeeping
-  T.cap = T.round + t.roundCap; T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
+  T.cap = T.round + (f.turns || t.roundCap); /* turns: a part's own limit (RAIDBAL2, 2026-12-25) */ T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
   T.lastAdvance = {idx, freeTurns, arrivals, prev, cleared, recycled};
   return T.lastAdvance;
 }
@@ -265,17 +265,17 @@ function createTable(opts){
   // leader in its own row, as a raid's CPU allies do (raidAllyLeaderOf); a CPU seat given its own deck keeps its own leader (or none).
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
     seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {}) /* SECREV2 (2026-12-16): a friend's deck as sent: known cards, 20 copies at most (1e9 froze every tab) */, leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
-  const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
+  const aiLevel = opts.aiLevel != null ? opts.aiLevel : t.aiLevel != null ? t.aiLevel : 1, seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs)); // DUNGEON1: every part's boss (one engine a run)
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
-  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
+  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel, battleMode: 'open',
     reserveRows: Math.max(1, n - 1) /* DUNGEON1 (note 21): the enemy side has at least 2 rows */, reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: t.roundCap, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
+    over: null, reason: null, cap: f.turns || t.roundCap, aiLevel,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null}; // DUNGEON1: what advancePart needs
   // each seat's deck (shuffled by the floor's engine, in seat order), then its opening hand of 3
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
