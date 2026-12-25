@@ -25,7 +25,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); local
         hint: skillBookEntries().filter(e=> e.hint).map(e=> bookEntryHTML(e)).join('').includes('data-bkopen')}; })()`);
     ok(rows.n > 0 && !rows.intro, `${t} rows carry no intro, answers or buttons`);
     ok(!rows.unmetCards.length && !rows.unmetSkills.length && !rows.hint, `${t} CODEXDISC1: the details name no unmet skill or card; a ? row does not open (${JSON.stringify(rows)})`);
-    await pg.evaluate("bookGo(1)"); await pg.waitForTimeout(900);
+    await pg.evaluate("bookGo(0)"); await pg.waitForTimeout(900);
     const h = await pg.evaluate("(()=>{ const r = document.querySelector('#bkBook .bk-entry[data-bkopen] p'); return r ? r.getBoundingClientRect().height : 0; })()");
     ok(h > 0 && h < (w < 500 ? 50 : 30), `${t} the effect is clamped (${h}px)`);
     ok(await pg.evaluate("!!document.querySelector('#bkBook .bk-entry.has-az .bk-letter:not(:empty)')"), `${t} the A to Z letter column`);

@@ -209,7 +209,7 @@ async def main():
     left = await pg.evaluate("[Object.values(loadFreePacks()).reduce((t,k)=> t + (k|0), 0), Object.values(loadFactionPacks()).reduce((t,k)=> t + k, 0)]")
     if left != [0, 0]: bad(f'packs: something went to the unopened stash {left}')
     await pg.evaluate("switchTab('inventory'); 1"); await pg.wait_for_timeout(400)
-    if await pg.evaluate("/Unopened packs/.test(document.getElementById('view-inventory').textContent)"): bad('packs: the Inventory still has an Unopened packs shelf')
+    if await pg.evaluate("/Unopened packs/.test(document.querySelector('.inv-bag').textContent)"): bad('packs: the Inventory still has an Unopened packs shelf')
     if errs: bad(f'packs open at once: page errors {errs[:2]}')
     await pg.close()
     # 2b. win screen buttons: Back to board, Play again, Next battle, Quit
