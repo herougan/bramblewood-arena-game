@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4052070b08fe', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'eb03a6fdf43d', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -46257,8 +46257,8 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   if(!useRaidTicketItem()){ denyShake(b); showToast(TX('toast.raid-ticket-none'), 'error'); return; }
   try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('toast.raid-ticket-used', {n: currentRaidPoints()}), 'ok');
-  if(b.closest('.inv-bag')) renderInventory();
-  else { const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body); }
+  const bag = b.closest('.inv-bag'); if(bag){ renderInventory(); (bag.querySelector('[data-inv="' + invSel + '"]') || document.querySelector('.inv-ov [data-x]')).focus(); }
+  const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body);
 });
 const RAID_TICKET_SHOP_CHANCE = 0.25, RAID_TICKET_SHOP_KEY = 'bramblewood_shop_raidticket_v1';
 PROGRESS_KEYS.push(RAID_TICKET_SHOP_KEY);
@@ -46435,6 +46435,7 @@ function invVisible(items, seen){
 }
 let invSel = null;
 function openInventory(){
+  if(matchState && !matchState.over) return;
   if(!tabOpen('inventory') || tutorialGateBlocks('inventory')){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; }
   const el = document.createElement('div'); el.className = 'inv-bag'; invSel = null;
   bwSheet({title: TX('ui.nav4-chest'), body: el, onOpen: ov=> ov.classList.add('inv-ov')});
@@ -46452,7 +46453,7 @@ function renderInventory(){
     const use = line(TX('ui.uiswarm1-inv-use')) + line(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}) + ' ' + (left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done')));
     belts.push(['🎒 Field kit', shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, of:ITEM_CAP, name:d.name, html: line(d.desc) + use})), 'kit')]);
   }
-  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line('+' + ENERGY_CAPSULE_AMOUNT + ' Energy') + line('tap ⚡ Energy to use one')}], 'en');
+  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line(TX('results.eb-capsule-tip', {n: ENERGY_CAPSULE_AMOUNT}))}], 'en');
   const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, html: line(RENAME_TICKET.desc)},
     {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
     {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
