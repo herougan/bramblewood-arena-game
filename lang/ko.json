@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "알이 나올 확률: {p}",
  "Eggs": "알",
  "Eggs and babies": "알과 새끼",
- "Eggs and babies: {n}": "알과 새끼: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "알은 어떤 목록에도 없어요. 전투에서 가끔 하나씩 나오고, 종류는 그 전투의 덱을 따라요. 위 목록의 새끼 카드에는 새끼 표시가 붙으며 세지 않아요.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "어느 쪽이든: 가운데 쪽으로 기운다. 부딪힌 유닛 옆에서 멈춘다.",
  "Elder Tortoise": "장로 거북",
@@ -7239,5 +7238,8 @@
  "The Temple blesses the ground of every match to come.": "신전은 앞으로의 모든 대전의 땅을 축복해요.",
  "Tap your Level to open the Trail Tree.": "레벨을 누르면 여정 나무가 열려요.",
  "Meet {n} boss goals": "보스 목표 {n}개 달성",
- "Complete {n} missions": "임무 {n}개 완수"
+ "Complete {n} missions": "임무 {n}개 완수",
+ "About the Nest": "둥지 안내",
+ "Marsh": "습지",
+ "Mountain": "산"
 }

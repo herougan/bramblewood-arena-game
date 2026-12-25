@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '63fd656c7480', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = 'dea269cf3168', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -47772,7 +47772,7 @@ function renderShop(){
   wireWanderingMerchantShop(root);
 }
 const NEST_KEY = 'bramblewood_nest_v1';
-function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined}; }catch(e){ return {nurse:null, eggs:[]}; } }
+function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined, ground: n.ground}; }catch(e){ return {nurse:null, eggs:[]}; } }
 function saveNestState(n){ try{ localStorage.setItem(NEST_KEY, JSON.stringify(n)); }catch(e){} }
 const NURSE_ICON = '🍼', NURSE_SPEED_PER_POINT = 0.025, NURSE_SPEED_CAP = 0.5;
 function nurseMasteryParts(id){
@@ -47959,7 +47959,7 @@ function openNestPicker(slot, tab){
     ${neWalletHTML(['kibble', 'dust', 'gold'])}
     <div class="facility-tabs ne-pick-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.ne-pick-title'))}"><button type="button" role="tab" class="chip facility-tab ${tab === 'eggs' ? 'on' : ''}" data-np-tab="eggs" aria-selected="${tab === 'eggs'}">🥚 ${escapeHtml(TX('ui.ne-pick-tab-eggs'))} <small>${eggs.length}</small></button><button type="button" role="tab" class="chip facility-tab ${tab === 'young' ? 'on' : ''}" data-np-tab="young" aria-selected="${tab === 'young'}">🌱 ${escapeHtml(TX('ui.ne-pick-tab-young'))} <small>${kids.length}</small></button></div>
     <div class="ne-pick-pane" data-np-pane="eggs" ${tab === 'eggs' ? '' : 'hidden'}>${eggs.length ? `<div class="np-grid">${eggs.map(e=>{ const k = EGG_KINDS[e.kind] || EGG_KINDS.woodland, t = NEST_TYPES[k.type] || NEST_TYPES.woodland;
-      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${k.icon}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
+      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${nestPicHTML(nestPicDef(e), k.icon)}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
     <div class="ne-pick-pane" data-np-pane="young" ${tab === 'young' ? '' : 'hidden'}><p class="panel-sub">${escapeHtml(TX('ui.ne-young-help', {h: NURTURE_HOURS}))}</p>
     ${kids.length ? `<div class="np-grid np-cards">${kids.map(id=>{ const ok = canAffordNurture(id); return `<button type="button" class="np-item np-card ${ok ? '' : 'is-short'} ${nestNurturePrefill === id ? 'is-pre' : ''}" data-np-card="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name + (ok ? '' : ': not enough to train yet'))}">${cardTileHTML(defs[id], {inPlay:true, size:'full'  })}<b>${escapeHtml(defs[id].name)}</b></button>`; }).join('')}</div>
       <div class="np-confirm" hidden></div>` : `<p class="panel-sub">${escapeHtml(TX('ui.ne-young-none'))}</p>`}</div></div>`;
@@ -48050,36 +48050,40 @@ function nestKeeperHTML(){
   const n = nestState(), defs = getCardDefs();
   const nurse = n.nurse && defs[n.nurse];
   const fmt = ms=>{ const t = Math.max(1, Math.ceil(ms/60e3)), h = Math.floor(t/60), m = t%60; return h ? `${h}h ${m}m` : `${m}m`; };
-  const HEX = [[50,50],[50,16],[80,33],[80,67],[50,84],[20,67],[20,33]];
   const open = nestSlotsOpen(n), nx = nextNestUnlock(n);
   const lay = nestSlotLayout(n), items = lay.slots, waiting = lay.waiting, packed = nestPackedEggs(n);
-  const nests = HEX.map(([x, y], i)=>{ const e = items[i];
+  const due = i=> i >= open ? Infinity : items[i] ? Math.max(0, items[i].hatchAt - Date.now()) : packed.length ? 1 : 9e15;
+  const top = items.length ? items.map((e, i)=> i).sort((a, b)=> due(a) - due(b))[0] : 0, H = i=> i === top ? ' is-hero' : '';
+  const nests = Array.from({length: NEST_SLOTS}, (_, i)=>{ const e = items[i];
     if(i >= open){
       const u = NEST_UNLOCKS[i], isNext = nx && nx.i === i, mapName = (CONQUEST_MAPS.find(m=> m.id === mapIdAt(u.map)) || {}).name || '';
-      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" style="--x:${x}%; --y:${y}%" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
+      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
       void u; void mapName;
-      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" style="--x:${x}%; --y:${y}%" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
+      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
     }
-    if(!e) return `<button type="button" class="hay-nest is-empty" style="--x:${x}%; --y:${y}%" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span></button>`;
+    if(!e) return `<button type="button" class="hay-nest is-empty${H(i)}" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span>${i === top ? `<small class="nest-time">${escapeHtml(TX('ui.ne-pick-title'))}</small>` : ''}</button>`;
     if(e.kind === 'nurture'){ const cd = defs[e.cardId] || {}, left = e.hatchAt - Date.now(), pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
+      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}${H(i)}" style="--p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
         <span class="hay"></span><span class="nest-thing">${nestPicHTML(cd, cd.icon || '🌱')}</span><span class="nest-type" title="Nurturing">🌱</span><small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : 'Lv 1!'}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }
     const t = NEST_TYPES[nestItemType(e)] || NEST_TYPES.woodland, left = e.hatchAt - Date.now(), baby = e.kind==='baby', k = EGG_KINDS[e.kind];
     const pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
+    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}${H(i)}" style="--p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
       <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
   return `<section class="hatchery" aria-label="Hatchery">
-      <div class="hatch-sky" aria-hidden="true"><i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>${Array.from({length:7}, (_, k)=> `<i class="leaf" style="--d:${(7 + k*1.3).toFixed(1)}s; --delay:${(k*1.1).toFixed(1)}s; --y:${10 + (k*13)%70}%">${['🍂','🍃','🌾'][k%3]}</i>`).join('')}</div>
       <div class="hatch-nests">${nests}</div>
       <div class="hatch-side">
-        <div class="nk-nurse"><b>🧑‍🍼 Nurse master</b>${nurse ? `<span class="nk-card">${escapeHtml(nurse.icon||'')} ${escapeHtml(nurse.name)} ${nurseChipHTML(n.nurse)}</span><button type="button" class="btn small" id="nestNurseBtn">Swap</button><small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${''  }` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small><button type="button" class="btn small" id="nestNurseBtn">Choose</button>`}</div>
+        <button type="button" class="nest-chip" id="nestNurseBtn" title="${nurse ? 'Swap' : 'Choose'}">🧑‍🍼 ${nurse ? `<span class="nk-card">${escapeHtml(nurse.name)}</span> ${nurseChipHTML(n.nurse)}` : '<span>Nurse master</span> ＋'}</button>
+        ${packed.length ? `<span class="nest-chip">🎒 ${packed.length}</span>` : ''}${waiting.length ? `<span class="nest-chip">🧺 ${waiting.length}</span>` : ''}
+        <details class="nest-more"><summary class="nest-chip" aria-label="${escapeAttr(TX('ui.uisw1-nest-about'))}">ⓘ</summary><div>
+        <div class="nk-nurse">${nurse ? `<small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${''  }` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small>`}</div>
         <p class="hatch-help">Every egg and baby shows its <b>type</b>. What it grows into is a surprise of that type, Common to Rare. Eggs come from the road; babies are rescued after fights.</p>
         <p class="hatch-help nest-count">🪺 <b>${open}</b> of ${NEST_SLOTS} nests built.${nx ? (nx.reached ? ` The next one can be built now: ${mapleLeafIconHTML()}${nx.cost.gold||0} and ✨${nx.cost.dust||0}.` : ' ' + escapeHtml(TX('ui.ui21-nest-next-discovery'))) : ''}</p>${''  }
         ${waiting.length ? `<p class="hatch-wait">🧺 ${waiting.length} more waiting in the basket for a free nest.</p>` : ''}
         ${packed.length ? `<p class="hatch-wait">🎒 ${packed.length} egg${packed.length===1?'':'s'} in your pack. Tap an empty nest to set ${packed.length===1?'it':'one'} down.</p>` : ''}
         <p class="hatch-help">🌱 ${escapeHtml(TX('ui.ne-young-help-side'))}</p>${''  }
         ${n.eggs.length ? '' : '<p class="hatch-wait">The nests are empty. Rumour says the third map hides an egg, and every fight might turn up a lost baby.</p>'}
+        </div></details>
       </div>
     </section>`;
 }
@@ -48092,49 +48096,25 @@ function openNursePicker(){
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-nurse]'); if(b){ const st = nestState(); st.nurse = b.dataset.nurse; saveNestState(st); ov.remove(); renderNest(); return; } if(e.target===ov || e.target.closest('[data-close]')) ov.remove(); });
 }
-const NEST_PAGE_SIZE = 60;
-let nestPage = 0;
-function nestGridHTML(ownedIds, defs){
-  const pages = Math.max(1, Math.ceil(ownedIds.length / NEST_PAGE_SIZE));
-  if(nestPage >= pages) nestPage = pages - 1; if(nestPage < 0) nestPage = 0;
-  const shown = ownedIds.slice(nestPage * NEST_PAGE_SIZE, (nestPage + 1) * NEST_PAGE_SIZE);
-  const pager = where=> pages > 1 ? `<div class="cx-pager cx-pager-${where} nest-pager" role="navigation" aria-label="Nest pages${where === 'top' ? ' (top)' : ''}"><button type="button" class="btn small" data-nestpage="${nestPage - 1}" ${nestPage === 0 ? 'disabled' : ''}>‹ Back</button>${Array.from({length: pages}, (_, i)=> `<button type="button" class="btn small ${i === nestPage ? 'primary' : 'ghost'}" data-nestpage="${i}" aria-current="${i === nestPage ? 'page' : 'false'}">${i + 1}</button>`).join('')}<button type="button" class="btn small" data-nestpage="${nestPage + 1}" ${nestPage >= pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
-  return pager('top') + shown.map(id=> nestCardHTML(id, defs[id])).join('') + pager('bottom');
-}
-function wireNestGrid(root, ownedIds, defs){
-  root.querySelectorAll('[data-nestpage]').forEach(b=> b.addEventListener('click', ()=>{
-    nestPage = +b.dataset.nestpage; const g = root.querySelector('#nestGrid'); if(!g) return;
-    g.innerHTML = nestGridHTML(ownedIds, defs); wireNestGrid(g, ownedIds, defs);
-    g.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }));
-  root.querySelectorAll('[data-nestcard]').forEach(wrap=>{
-    const id = wrap.getAttribute('data-nestcard');
-    wrap.tabIndex = 0; wrap.setAttribute('role', 'button');
-    const open = ()=> openCardInspector(id, {foil: (myCardCopies[id]||[]).some(c=> c && c.foil), returnFocus: wrap});
-    wrap.addEventListener('click', open);
-    wrap.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } });
-  });
-}
+const NEST_GROUNDS = {meadow:['mf', 'ui.uisw1-ground-meadow'], marsh:['mm', 'ui.uisw1-ground-marsh'], mountain:['m10', 'ui.uisw1-ground-mountain']};
 function renderNest(){
   const root = document.getElementById('view-nest');
   const defs = getCardDefs();
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ownedIds = [];
-  const eggN = nestState().eggs.filter(e=> e.kind !== 'nurture').length;
-  root.innerHTML = `<div class="panel"><h2>🪺 The Nest</h2>
-      <p class="panel-sub tip-ticker" id="nestTipTicker" aria-live="polite"></p>
-      <p class="panel-sub">${escapeHtml(TX('ui.tu2-nest-eggs-sub', {n: eggN}))}</p>
-      ${neWalletHTML(['gold', 'dust', 'kibble'])}
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  root.style.setProperty('--ground', art(ground));
+  root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
+      <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>
       ${facilityTabsHTML('nest', nestTab, [['eggs', '🪺 ' + TX('ui.ne-nest-tab-hatchery')], ['upgrades', '⬆️ ' + TX('ui.upgrades-tab')]])  }
       ${nestTab === 'upgrades' ? `<div class="facility-upgrades" id="nestUpgradesTab">${staminaPanelHTML('nest')  }${nestBuildRowHTML()}</div>` : nestKeeperHTML()}
       <!-- 2026-10-12 (user: "The disenchant extras button shouldnt exist anywhere but the forge"): moved to the Forge. -->
     </div>
     <div class="grid-view" id="nestGrid" hidden></div>`;
-  { const tb = root.querySelector('#nestTrainBtn'); if(tb) tb.onclick = ()=> openNestPicker(); }
-  root.querySelectorAll('[data-nest-go]').forEach(b=> b.onclick = ()=>{ if(b.dataset.nestGo==='conquest'){ playSubTab='conquest'; switchTab('play'); } else switchTab('shop'); });
+  root.querySelectorAll('[data-ground]').forEach(b=> b.onclick = ()=>{ const s = nestState(); s.ground = b.dataset.ground; saveNestState(s); renderNest(); });
   if(nestTab === 'upgrades'){ wireStamina(root, renderNest); root.querySelectorAll('[data-nest-build]').forEach(b=> b.onclick = ()=>{ const r = buildNextNest();
     if(r === 'ok'){ try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} renderNest(); showToast(TX('toast.a-new-nest-is-built', {open: nestSlotsOpen()}), 'ok'); }
-    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS); return; }
+    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); return; }
   wireStamina(root, renderNest);
   { const nb = root.querySelector('#nestNurseBtn'); if(nb) nb.onclick = openNursePicker; }
   root.querySelectorAll('[data-nest-empty]').forEach(b=> b.onclick = ()=> openNestPicker(+b.dataset.nestEmpty));
@@ -48146,20 +48126,12 @@ function renderNest(){
   root.querySelectorAll('[data-nurture]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const id = finishNurture(b.dataset.nurture); if(!id) return; renderNest(); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){}
     const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok');
-    metaFx('levelUp', `#view-nest [data-nestcard="${cssEsc(id)}"] .card-tile`, {text:'LEVEL 1!'}); });
+    metaFx('levelUp', '#view-nest .hay-nest.is-hero', {text:'LEVEL 1!'}); });
   if(nestNurturePrefill) setTimeout(openNestPicker, 200);
   root.querySelectorAll('[data-egg]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const egg = nestState().eggs.find(e=> e.id === b.dataset.egg), icon = egg ? (egg.kind === 'baby' ? (NEST_TYPES[nestItemType(egg)]||{}).icon : (EGG_KINDS[egg.kind]||{}).icon) : '🥚';
     const pic = egg ? nestPicHTML(nestPicDef(egg), '') : '', id = hatchEgg(b.dataset.egg); if(id){ renderNest(); hatchRevealVfx(id, pic || escapeHtml(icon || '🥚')); } });
-  wireNestGrid(root, ownedIds, defs);
-  startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS);
 }
-const NEST_TIPS = [
-  '🥚 Eggs and babies grow in the nests. Tap an empty nest to set one, or to train a youngling.',
-  '🔨 Take a card to the Forge to raise its attack and health.',
-  '👁️ Hover a card (or hold it on a phone) to see everything it does.',
-  '🦴 A nest and some Kibble train a youngling to Level 1. The Forge takes it from there.',
-];
 function renderPromotionPage(){
   const root = document.getElementById('view-promotion'); if(!root) return;
   root.innerHTML = `<div class="panel tu2-promo-page"><h2>⬆ ${escapeHtml(TX('ui.tu2-promo-title'))} <span class="tu2-soon-chip">${escapeHtml(TX('ui.tu2-coming-soon'))}</span></h2>
@@ -48232,15 +48204,6 @@ function decorateHolo(root){
   }, {passive:true});
   new MutationObserver(muts=>{ if(muts.some(m=> [...m.addedNodes].some(n=> n.nodeType===1 && (n.classList.contains('is-holo') || (n.querySelector && n.querySelector('.is-holo')))))) decorateHolo(); }).observe(document.documentElement, {childList:true, subtree:true});
 })();
-function nestCardHTML(id, d){
-  const copies = myCardCopies[id] || [];
-  const n = copies.length;
-  const hasFoil = copies.some(c=>c.foil);
-  const stackLevel = Math.min(n-1, 2);
-  return `<div class="nest-card-wrap nest-stack-${stackLevel}" data-nestcard="${id}" aria-label="${escapeAttr(d.name || id)}, ${n} cop${n===1?'y':'ies'}${hasFoil?', foil':''}">
-    ${cardTileHTML(d, {editable:false, lazyArt:true, extraClass: bestCopyClass(id, d)})}${ownsShiny(id) ? '<span class="shiny-mark" title="Shiny">✦</span>' : ''}
-  </div>`;
-}
 function packPoolOf(d){ const src = cardSourceOf(d); if(src.kind==='pack' && !isBasicPackSource(src)) return parseInt(src.tier, 10) || 1; return basicPackTierOf(d); }
 const BASIC_PACK_POOLS = [1];
 const BASIC_PACK_TIERS = [1, 2, 3, 4, 5];

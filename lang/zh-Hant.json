@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "獲得蛋的機率：{p}",
  "Eggs": "蛋",
  "Eggs and babies": "蛋與幼崽",
- "Eggs and babies: {n}": "蛋和幼崽：{n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "蛋不在任何清單中：戰鬥偶爾會掉落一枚，種類取決於該戰鬥的牌組。上方清單中的幼崽卡牌帶有「幼崽」標籤，不計入統計。",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "任一方向時：會偏向中間。它停在所撞單位的旁邊。",
  "Elder Tortoise": "長老陸龜",
@@ -7238,5 +7237,8 @@
  "The Temple blesses the ground of every match to come.": "神殿為之後的每場對局祝福戰場。",
  "Tap your Level to open the Trail Tree.": "點你的等級,打開足跡之樹。",
  "Meet {n} boss goals": "達成{n}個首領目標",
- "Complete {n} missions": "完成{n}個任務"
+ "Complete {n} missions": "完成{n}個任務",
+ "About the Nest": "關於巢穴",
+ "Marsh": "沼澤",
+ "Mountain": "高山"
 }

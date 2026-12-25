@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "Probabilidade de ovo: {p}",
  "Eggs": "Ovos",
  "Eggs and babies": "Ovos e crias",
- "Eggs and babies: {n}": "Ovos e crias: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Os ovos não estão em nenhuma lista: um combate larga um de vez em quando, e o seu tipo segue o baralho do combate. As cartas Filhote nas listas acima têm uma etiqueta Filhote e não são contadas.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "Para qualquer lado: tende para o meio. Para junto da unidade com que choca.",
  "Elder Tortoise": "Tartaruga Anciã",
@@ -7238,5 +7237,8 @@
  "The Temple blesses the ground of every match to come.": "O Templo abençoa o terreno de cada partida futura.",
  "Tap your Level to open the Trail Tree.": "Toque no seu Nível para abrir a Árvore da trilha.",
  "Meet {n} boss goals": "Cumpra {n} metas de chefe",
- "Complete {n} missions": "Complete {n} missões"
+ "Complete {n} missions": "Complete {n} missões",
+ "About the Nest": "Sobre o Ninho",
+ "Marsh": "Brejo",
+ "Mountain": "Montanha"
 }

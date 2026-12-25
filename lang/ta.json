@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "முட்டை கிடைக்கும் வாய்ப்பு: {p}",
  "Eggs": "முட்டைகள்",
  "Eggs and babies": "முட்டைகளும் குட்டிகளும்",
- "Eggs and babies: {n}": "முட்டைகளும் குட்டிகளும்: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "முட்டைகள் எந்தப் பட்டியலிலும் இல்லை: ஒரு போர் அவ்வப்போது ஒன்றைத் தரும், அதன் வகை போரின் டெக்கைப் பின்பற்றும். மேலே உள்ள பட்டியல்களில் உள்ள குஞ்சு அட்டைகளுக்கு குஞ்சு குறி இருக்கும்; அவை கணக்கிடப்படாது.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "எந்தப் பக்கமானாலும்: நடுவை நோக்கிச் சாயும். மோதும் அலகின் அருகே நிற்கும்.",
  "Elder Tortoise": "மூத்த ஆமை",
@@ -7239,5 +7238,8 @@
  "The Temple blesses the ground of every match to come.": "கோயில் வரும் ஒவ்வொரு போட்டியின் நிலத்தையும் ஆசீர்வதிக்கும்.",
  "Tap your Level to open the Trail Tree.": "பாதை மரத்தைத் திறக்க உன் நிலையைத் தட்டு.",
  "Meet {n} boss goals": "{n} தலைவன் இலக்குகளை எட்டு",
- "Complete {n} missions": "{n} பணிகளை முடி"
+ "Complete {n} missions": "{n} பணிகளை முடி",
+ "About the Nest": "கூடு பற்றி",
+ "Marsh": "சதுப்புநிலம்",
+ "Mountain": "மலை"
 }

@@ -2220,7 +2220,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.tu2-tut-rw-side-hummingbirds": "Picked Hummingbirds",
   "ui.tu2-tut-rw-side-both": "Picked both",
   "ui.tu2-tut-rw-none": "No reward cards yet.",
-  "ui.tu2-nest-eggs-sub": "Eggs and babies: {n}",
   "ui.tu2-coming-soon": "Coming soon",
   "ui.tu2-promo-title": "Promotion",
   "ui.tu2-promo-forge-note": "Turning a card into a different card will have its own page. It isn't built yet.",
@@ -5716,7 +5715,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.uisw1-nest-about": "About the Nest",
+  "ui.uisw1-ground-meadow": "Meadow",
+  "ui.uisw1-ground-marsh": "Marsh",
+  "ui.uisw1-ground-mountain": "Mountain"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

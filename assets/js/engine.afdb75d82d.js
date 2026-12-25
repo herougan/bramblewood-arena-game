@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7e7ca4ca5a", "es": "assets/lang/es.js?v=9303ff35c2", "fr": "assets/lang/fr.js?v=fcc13f456a", "id": "assets/lang/id.js?v=63ee52befb", "it": "assets/lang/it.js?v=c77083a9ca", "ja": "assets/lang/ja.js?v=354e60097f", "ko": "assets/lang/ko.js?v=39e9f3c3a5", "pt": "assets/lang/pt.js?v=e0a01c1f4b", "ta": "assets/lang/ta.js?v=a8513db81f", "tl": "assets/lang/tl.js?v=26b49e66b2", "zh-Hans": "assets/lang/zh-Hans.js?v=8cd7b1e407", "zh-Hant": "assets/lang/zh-Hant.js?v=861e186981"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=09ac14c2bf", "es": "assets/lang/es.js?v=f45ca204e1", "fr": "assets/lang/fr.js?v=0499a33eb2", "id": "assets/lang/id.js?v=dbd8c6cf2e", "it": "assets/lang/it.js?v=09c79bd2fe", "ja": "assets/lang/ja.js?v=a3c020b9c4", "ko": "assets/lang/ko.js?v=6050ca5e9a", "pt": "assets/lang/pt.js?v=18aeabf2b7", "ta": "assets/lang/ta.js?v=d9c3245f14", "tl": "assets/lang/tl.js?v=6958ff98f8", "zh-Hans": "assets/lang/zh-Hans.js?v=6efadfee00", "zh-Hant": "assets/lang/zh-Hant.js?v=8237431e37"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -27997,7 +27997,6 @@ const TEXT =  {
   "ui.tu2-tut-rw-side-hummingbirds": "Picked Hummingbirds",
   "ui.tu2-tut-rw-side-both": "Picked both",
   "ui.tu2-tut-rw-none": "No reward cards yet.",
-  "ui.tu2-nest-eggs-sub": "Eggs and babies: {n}",
   "ui.tu2-coming-soon": "Coming soon",
   "ui.tu2-promo-title": "Promotion",
   "ui.tu2-promo-forge-note": "Turning a card into a different card will have its own page. It isn't built yet.",
@@ -31493,7 +31492,11 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.uisw1-nest-about": "About the Nest",
+  "ui.uisw1-ground-meadow": "Meadow",
+  "ui.uisw1-ground-marsh": "Marsh",
+  "ui.uisw1-ground-mountain": "Mountain"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

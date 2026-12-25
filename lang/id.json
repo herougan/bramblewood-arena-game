@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "Peluang telur: {p}",
  "Eggs": "Telur",
  "Eggs and babies": "Telur dan bayi",
- "Eggs and babies: {n}": "Telur dan anak: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Telur tidak ada di daftar mana pun: sebuah pertarungan sesekali menjatuhkan satu, dan jenisnya mengikuti dek pertarungan itu. Kartu Anak di daftar di atas diberi label Anak dan tidak dihitung.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "Ke arah mana pun: condong ke tengah. Ia berhenti di samping unit yang ditabraknya.",
  "Elder Tortoise": "Kura-Kura Tetua",
@@ -7238,5 +7237,8 @@
  "The Temple blesses the ground of every match to come.": "Kuil memberkati medan setiap laga berikutnya.",
  "Tap your Level to open the Trail Tree.": "Ketuk Level-mu untuk membuka Pohon Jalur.",
  "Meet {n} boss goals": "Capai {n} target bos",
- "Complete {n} missions": "Selesaikan {n} misi"
+ "Complete {n} missions": "Selesaikan {n} misi",
+ "About the Nest": "Tentang Sarang",
+ "Marsh": "Rawa",
+ "Mountain": "Gunung"
 }

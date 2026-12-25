@@ -855,7 +855,6 @@
  "Egg drop chance: {p}": "卵が出る確率：{p}",
  "Eggs": "卵",
  "Eggs and babies": "卵と赤ちゃん",
- "Eggs and babies: {n}": "卵と赤ちゃん：{n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "卵はどのリストにも載りません。戦闘で時々1つ落ち、その種類は戦闘のデッキに従います。上のリストにある幼体カードには「幼体」の印が付き、数えません。",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "どちらへも：中央寄りになる。ぶつかったユニットの隣で止まる。",
  "Elder Tortoise": "長老リクガメ",
@@ -7238,5 +7237,8 @@
  "The Temple blesses the ground of every match to come.": "神殿はこれからの全ての対戦の地を祝福する。",
  "Tap your Level to open the Trail Tree.": "レベルをタップすると旅路の木が開く。",
  "Meet {n} boss goals": "ボス目標を{n}個達成",
- "Complete {n} missions": "ミッションを{n}個達成"
+ "Complete {n} missions": "ミッションを{n}個達成",
+ "About the Nest": "ネストについて",
+ "Marsh": "湿原",
+ "Mountain": "山"
 }
