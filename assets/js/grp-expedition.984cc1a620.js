@@ -73,8 +73,8 @@ function expShopViewHTML(run){
     ${drop && v.sys && !v.used ? `<button type="button" class="ex7-splash" data-ex="splash" style="--ex7-art:${escapeAttr(expSysArt(v.sys))}" aria-label="${escapeAttr(sys)}">${expHostIcon(v.sys)}<h2>${escapeHtml(sys)}</h2></button>` : ''}</div>`;
 }
 function expRewardHTML(run){
-  const R = BramblewoodRogue, st = run.pending.steps[0], defs = referenceBaseDefs();
-  return `<div class="panel ex-center ex7-reward"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${st.o.map((id, i)=> `<button type="button" class="ex-offer" data-ex="take" data-v="${i}" aria-label="${escapeAttr((defs[id] || {}).name || id)}">${cardTileHTML(expV4Def(id, run), {inPlay: true})}</button>`).join('')}</div>
+  const R = BramblewoodRogue, st = run.pending.steps[0];
+  return `<div class="panel ex-center ex7-reward"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${st.o.map((id, i)=>{ const d = expV4Def(id, run); return !d ? '' : `<button type="button" class="ex-offer" data-ex="take" data-v="${i}" aria-label="${escapeAttr(d.name || id)}">${cardTileHTML(d, {inPlay: true})}</button>`; }).join('')}</div>
     <button type="button" class="btn ex7-cash" data-ex="choose" ${expC({skip: true})}>+${R.cashOut(run)} 🐚 ${escapeHtml(TX('ui.exs-cash'))}</button></div>`;
 }
 function expSwapHTML(run){
