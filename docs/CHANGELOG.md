@@ -2,7 +2,7 @@
 - **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
 - **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
 - **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
-- **Code:** removed the hidden "Your packs" shelf and the old Shop back button (app script about 4,300 characters smaller).
+- **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js about 4,000 characters smaller).
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
