@@ -6054,7 +6054,7 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(document.body.classList.contains('sty-staging')) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
+    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
     idle(mk);
     return b;
   }
