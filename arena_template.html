@@ -17164,7 +17164,6 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -8px;}
 #handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
 @media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
-#handStrip .card-tile .costbadge.is-free{opacity:.8;}
 @media (max-width:560px){
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
   /* the hand and leader keep their names at that size, under the cost pip, on two lines; room below for the skill chips */
@@ -17244,6 +17243,23 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
 .battlefield > .battlefield-inner:has(.coach-anchor, .tk-subject), body.tk-picking .battlefield > .battlefield-inner, body.bw-holding .battlefield > .battlefield-inner:has(.bounty-bubble), body.bounty-peek .battlefield > .battlefield-inner:has(.bounty-bubble){z-index:7;} /* an outlined or bubbled card rises over the bars */
 .field-fog span{background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.46), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.38), transparent 55%);}
 /* BATTLE2:END */
+/* POLISH5:BEGIN 2026-12-25 (level 2 of docs/polish-bar.md): the shared floors, one rule per element: text 12 px, taps 44 px */
+body:not(.bw-in-match) :is(.btn.small, button.chip, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .tk-speed-btn, .deck-chip, #deckNewChip, .cx-score-achv, input:not([type=range], [type=checkbox], [type=radio]), select){min-height:44px !important;}
+body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .deck-chip, #deckNewChip){min-width:44px !important;}
+#appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn{min-height:44px; min-width:44px;}
+/* small pills keep their look and get a 44 px hit area */
+.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn{position:relative;}
+:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
+/* page shortcuts: each tab is as wide as its word ('Achievements', 'Stampfplatz' ran into the next) */
+@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 auto; max-width:none; padding:4px 3px;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:12px;} }
+#appWrap :is(.dt-change, .deck-size-warn-pill, .deck-size-ok-pill, .section-divider > .st-sub, .cx-rn, .pool-stack:not(.dbp-stack) .ps-count, .dt-cap b), .dialogue-dock .dlg-name{font-size:12px;}
+#appWrap .deck-top .dt-cap b{white-space:normal; line-height:1.1;}
+#appWrap .cx-lvlsk i{font-size:12px; white-space:normal; text-align:center; border-radius:8px;} /* 'Swarm [Lvl 1]' wraps under its small card instead of 'Swar...' */
+#view-play :is(.castle-label, #enemyHandCount, #dropDiscard > span, #hudPackBtn .hud-pack-n, .bf-pill small, .hud-ref-tag), #battlefieldEl #bfPills .bf-pill small{font-size:12px !important;}
+#fightRailL, #fightRailL em{font-size:12px;} #fightRailL em{text-transform:none;}
+@media (max-width:560px){ .ux2-brambles .ux2-br-bar select{flex:1 1 auto; width:auto;} } /* 'Besitz' and the sort keep their whole word */
+#appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;} /* '0/20 cards' was squeezed into a round blob */
+/* POLISH5:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
