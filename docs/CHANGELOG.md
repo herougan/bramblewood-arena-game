@@ -1,3 +1,8 @@
+## 2026-12-25 Package POLISHBAR1: the polish bar and its checker
+- `docs/polish-bar.md`: levels 0-3 and ten level-2 questions; a page needs a passing check before review.
+- `tools/ui/polish_check.py`: every screen at 390 and 1366, English and German; names small taps, cut or tiny text, covered buttons, sideways scroll, low contrast, stale pictures. Test `tests/polishbar1-2026-12-25.js`.
+- First scores: `docs/release/polish-scores-2026-12-25.md`. No screen changed.
+
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
