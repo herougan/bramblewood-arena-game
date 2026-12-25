@@ -25,5 +25,5 @@ const L = require('../tools/modesweep/lib.js'), A = require('../tools/ui/a11y.js
   // BUG5: 360 x 640, Admin on
   pg = await L.open(b, url, 360, 640, {}); await pg.evaluate(()=>{ adminModeEnabled = true; playSubTab = 'conquest'; switchTab('play'); }); await pg.waitForTimeout(3000);
   const m = await pg.evaluate(()=>{ const f = i=>{ const e = document.getElementById(i); if(!e) return null; const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom}; }; return {w: f('conquestWorldBtn'), fs: f('conquestFsBtn'), a: f('conquestAdminBtn')}; });
-  ok(m.w && m.fs && m.a && Math.abs(m.w.t - m.fs.t) < 2 && m.w.r <= m.fs.l + 1 && Math.abs(m.a.l - m.fs.l) < 2 && m.a.t >= m.fs.b - 1, '360 x 640, Admin on: 🧭 and ⛶ on one row, 🚨 under ⛶ ' + JSON.stringify(m));
+  ok(m.w && m.fs && m.a && Math.abs(m.w.t - m.fs.t) < 2 && Math.abs(m.a.t - m.fs.t) < 2 && m.w.r <= m.a.l + 1 && m.a.r <= m.fs.l + 1 && m.fs.r <= 360, /* 2026-12-25 (BATCHFIX2): MAPUI1 put the map's buttons, 🚨 too, on the name's row in the top bar */ '360 x 640, Admin on: 🧭 🚨 ⛶ on one row, apart, on screen ' + JSON.stringify(m));
   await b.close(); s.close(); console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0); })();

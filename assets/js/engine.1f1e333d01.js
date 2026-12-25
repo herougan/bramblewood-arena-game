@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=66ab33b9cb", "es": "assets/lang/es.js?v=efc82f5b53", "fr": "assets/lang/fr.js?v=9400268025", "id": "assets/lang/id.js?v=fc7953ddbd", "it": "assets/lang/it.js?v=772d1d416c", "ja": "assets/lang/ja.js?v=51597a2844", "ko": "assets/lang/ko.js?v=dc4617fbf0", "pt": "assets/lang/pt.js?v=2c28d746e5", "ta": "assets/lang/ta.js?v=3748e96b99", "tl": "assets/lang/tl.js?v=bd88bfcddf", "zh-Hans": "assets/lang/zh-Hans.js?v=27dbd9324f", "zh-Hant": "assets/lang/zh-Hant.js?v=11d0d31884"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=483a59df18", "es": "assets/lang/es.js?v=d34c8ecaaa", "fr": "assets/lang/fr.js?v=ffc2bbbed3", "id": "assets/lang/id.js?v=23b2476981", "it": "assets/lang/it.js?v=469d6196c6", "ja": "assets/lang/ja.js?v=e09a61d7bd", "ko": "assets/lang/ko.js?v=f745ffbf37", "pt": "assets/lang/pt.js?v=3c83395566", "ta": "assets/lang/ta.js?v=1c3119303a", "tl": "assets/lang/tl.js?v=a5fb53d7ac", "zh-Hans": "assets/lang/zh-Hans.js?v=2bfa70b920", "zh-Hant": "assets/lang/zh-Hant.js?v=a597b4ac63"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26172,7 +26172,6 @@ const TEXT =  {
   "ui.swap-teach-lumber": "It costs 🪵 Lumber: pitch a card you don't need to the Graveyard for Lumber, then play it.",
   "ui.reveal-gate-mapnum": "Win a fight on Map {n} or further on to learn this.",
   "ui.reveal-gate-map": "Clear Map {n} to learn this.",
-  "ui.rating-moves-with-pvp-ranked": "Your rating goes up and down with your PvP and Ranked Live results in the Arena.",
   "ui.no-ranked-players-yet": "No ranked players yet. Be the first! Win PvP or Ranked Live fights in the Arena to get on the board.",
   "ui.guild-sign-in-syncs": "Sign in to create or join a guild. Membership syncs across devices, like your progress and the Shop.",
   "ui.creative-desc": "While Ready, every upkeep it gives {n} Creativity counter(s) to a random other unit on your side. Creativity has no effect yet.",
@@ -26254,8 +26253,6 @@ const TEXT =  {
   "ui.raid-ticket-item-desc": "Use one for an extra raid fight, even past {cap} tickets.",
   "ui.raid-ticket-shop-line": "🎫 One extra raid fight. Use it from the Inventory or the Raid screen, even when you already hold {cap} tickets.",
   "ui.raid-ticket-use": "Use a Raid Ticket ({n} left)",
-  "ui.raid-ticket-inv-note": "use one for an extra raid fight",
-  "ui.raid-fight-costs": "A fight costs",
   "ui.raid-taking-part": "Taking part",
   "ui.raid-in": "✓ Taking part",
   "ui.raid-strong": "★ Competent participant",
@@ -30200,8 +30197,6 @@ const TEXT =  {
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
   "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
   "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it.",
-  "ui.wm1-region1": "The Bramblewood",
-  "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
@@ -31510,7 +31505,34 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.battle1-finish": "Skip",
+  "ui.tut-yard": "Training yard",
   "ui.uiswarm1-raid-later": "In a later update",
+  "ui.exs-profile": "Profile",
+  "ui.exs-edit": "Edit card",
+  "ui.exs-looks": "Looks",
+  "ui.exs-bramble": "Bramble Health next match: {n}",
+  "ui.exs-ten-d": "The clear is yours. Endless can’t lose it.",
+  "ui.exs-res-w": "+1 win · {n}/{max}",
+  "ui.exs-res-l": "−1 heart · {n}/{max} wins",
+  "ui.exs-res-d": "No heart lost · {n}/{max} wins",
+  "ui.exs-tip": "Merge twins in your army for +1/+1.",
+  "ui.exs-off": "{n} Shells off at every Shop",
+  "ui.exs-cash": "instead",
+  "ui.exs-reroll": "Reroll",
+  "ui.exs-hold": "Hold for the next Shop",
+  "ui.exs-held": "Held",
+  "ui.exs-enter": "Enter",
+  "ui.exs-done": "Done",
+  "ui.exs-then": "then {name}",
+  "ui.exs-swap": "Tap a card to swap it out, or keep all.",
+  "ui.exs-keep": "Keep all",
+  "ui.exs-run": "For the rest of the run",
+  "ui.exs-next": "Next match only",
+  "ui.exs-floor": "Your army is at its minimum of {n} cards",
+  "ui.exs-none": "No card can take this now",
+  "ui.exs-heart-back": "+1 heart",
+  "ui.exs-heart-next": "Win this one for a heart back.",
   "ui.rp1-raid-fight": "Raid fight",
   "ui.rp1-dungeon-run": "Dungeon run",
   "ui.rp1-replace-title": "Leave your paused fight?",
@@ -31547,7 +31569,12 @@ const TEXT =  {
   "ui.way-open": "Open it",
   "ui.way-in": "Let’s go",
   "ui.way-take": "Take it",
-  "ui.way-delivery": "Delivery! With the compliments of the road."
+  "ui.way-delivery": "Delivery! With the compliments of the road.",
+  "ui.exs-hp": "Not enough Health",
+  "ui.exs-sold": "Sold",
+  "ui.exs-dear": "Not enough Shells",
+  "ui.exs-cant": "No room for it",
+  "ui.exs-back-shop": "Back to the Shop"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

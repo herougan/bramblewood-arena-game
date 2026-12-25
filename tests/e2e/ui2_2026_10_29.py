@@ -195,7 +195,7 @@ async def test_zoom(b, url):
         for n in (5, 7, 9, 12):
             await pg.evaluate(STAGE, n); await pg.evaluate('fitBattlefieldZoomNow(true)'); await pg.wait_for_timeout(800); r = await pg.evaluate(ZPROBE)
             if full is None: full = r['cw']
-            need = n * full + (n - 1) * r['gap']
+            need = min(n, 9) * full + (min(n, 9) - 1) * r['gap']  # 2026-12-25 (BATTLE1): past 9 units the outer ones are covered (BATTLE2), so 9 columns decide
             fits = need <= r['rowW'] + 1
             tag = f'{w}x{h} {n} units (card {r["cw"]}px, full {full}px, row {round(r["rowW"])}px, scale {r["scale"]})'
             nU = min(9, n if n % 2 else n + 1)  # the units' columns, centred on the middle one; BATTLE2 (owner 12-23): the zoom-out stops at 9 and the outer ones are covered
