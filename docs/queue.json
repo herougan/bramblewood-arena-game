@@ -2954,6 +2954,20 @@
    "updated": "2026-12-25T09:55:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CLEANUP1-AUDIT",
+   "kind": "package",
+   "branch": "cleanup1",
+   "worktree": "/home/claude/wt-cleanup1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T10:09:53",
+   "updated": "2026-12-25T10:09:53",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
