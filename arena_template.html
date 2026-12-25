@@ -16834,10 +16834,11 @@ html[data-fx="none"] .cx-side, html[data-fx="none"] #appWrap{transition:none;}
 .conquest-layout{--cq-col:240px;}
 /* 2026-12-25 (MAPUI1): the map's name, description and buttons are one row in the top bar (cqBarPlace sets left / top / width); no panel behind it */
 .cq-pill-row{position:fixed; z-index:11; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; pointer-events:none;}
-.cq-pill-row > .cq-pill{flex:1 1 0; min-width:0; order:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note){order:1; pointer-events:auto; position:static !important; flex:none; width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
+.cq-pill-row > .cq-pill{flex:1 1 0; min-width:170px; order:0;} .cq-pill-row > .pz-chip{order:2; pointer-events:auto; flex:none; height:40px; margin:0;}
+.cq-pill-row > button:not(.cq-pill):not(.cq-note):not(.pz-chip){order:1; pointer-events:auto; position:static !important; flex:none; width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
 .cq-pill-row > .cq-note{display:none;} .cq-row-note{margin:0; padding:2px 16px 8px; color:var(--ink-muted); font:600 13px/1.4 'Nunito', system-ui, sans-serif;}
 .cq-pill-row > .conquest-admin-btn.is-on{outline:3px solid var(--attack);}
-@media (min-width:900px){ .cq-pill-row > .cq-pill{flex:0 1 240px;} .cq-pill-row > .cq-note{display:-webkit-box; order:1; flex:1 1 0; min-width:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note){order:2;} .cq-pill-row > .cq-pill + :not(.cq-note){margin-left:auto;} .cq-pill-row.is-tight > .cq-note{display:none;} .cq-pill-row.is-tight > .cq-pill + .cq-note + *{margin-left:auto;} }
+@media (min-width:900px){ .cq-pill-row > .cq-pill{flex:0 1 240px;} .cq-pill-row > .cq-note{display:-webkit-box; order:1; flex:1 1 0; min-width:0;} .cq-pill-row > button:not(.cq-pill):not(.cq-note):not(.pz-chip){order:2;} .cq-pill-row > .cq-pill + :not(.cq-note){margin-left:auto;} .cq-pill-row.is-tight > .cq-note{display:none;} .cq-pill-row.is-tight > .cq-pill + .cq-note + *{margin-left:auto;} }
 @media (max-width:899px){ body.conquest-full #conquestMapList.conquest-maps{display:none !important;} /* 2026-12-25 (MAPUI1): the name in the top bar is the map picker */
   body.conquest-full .conquest-main > .map-layout-bar{flex-wrap:nowrap; overflow-x:auto;} body.conquest-full .conquest-main > .map-layout-bar > *{flex:none;} }
 .cq-n{display:inline-block; min-width:1.4em; margin-right:4px; text-align:center; opacity:.7;}
