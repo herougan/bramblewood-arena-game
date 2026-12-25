@@ -2893,9 +2893,23 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T08:06:06",
-   "updated": "2026-12-25T08:06:06",
+   "updated": "2026-12-25T08:21:23",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "CARDNAME1-FIX",
+   "kind": "package",
+   "branch": "cardname1fix",
+   "worktree": "/home/claude/wt-cardname1fix",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T08:21:23",
+   "updated": "2026-12-25T08:21:24",
    "last_log_line": "",
    "review": "SHIP"
   }
