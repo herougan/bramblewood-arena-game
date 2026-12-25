@@ -33,7 +33,7 @@ function stateAt(def, share){
 ok(R.RAID_SHIELD_DEFAULT === 50 && goliath.shield === 50, 'the Goliath\'s Shield is 50 (the default too)');
 // 2026-12-17 (BALROAD13, RAIDRETUNE1): each Goliath part now sets its own Shield (left 250, right 80, tail 190, core 700: the parts at their
 // 60% / 40% targets again at the Map 21 gate). The raid-wide rule below is checked on the Goliath without those part Shields (`bare`).
-ok(['left', 'right', 'tail', 'core'].map(id=> R.raidShieldMax(goliath, id)).join(' / ') === '250 / 80 / 190 / 700', 'RAIDRETUNE1: the parts\' own Shields 250 / 80 / 190 / 700');
+ok(['left', 'right', 'tail', 'core'].map(id=> R.raidShieldMax(goliath, id)).join(' / ') === '555 / 400 / 580 / 700', 'RAIDPOLISH1 (2026-12-25; was RAIDRETUNE1\'s 250 / 80 / 190 / 700): the parts\' own Shields 555 / 400 / 580 / 700');
 const shipped = goliath; { const bare = Object.assign({}, goliath, {parts: goliath.parts.map(p=>{ const q = Object.assign({}, p); delete q.shield; delete q.shieldNote; return q; })}); goliath = bare; }
 { const at = s=> R.raidShield(goliath, stateAt(goliath, s), 'left').shield;
   ok(at(1) === 50 && at(0.5) === 25 && at(0.1) === 5 && at(0) === 0, `50 fresh, 25 at half, 5 at 10%, 0 at the end (${[1, 0.5, 0.1, 0].map(at).join(' / ')})`);
@@ -56,7 +56,7 @@ const shipped = goliath; { const bare = Object.assign({}, goliath, {parts: golia
   ok(/pl\.hq\.shield > 0 && toHp > 0\)\{ const soak = Math\.min\(pl\.hq\.shield, toHp\)/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8')), 'the engine spends a bramble\'s Shield before its Health');
   ok(b.players[2].hq.hp === 470 && b.players[2].hq.shield === 25, 'fresh: 940 Health behind 50 Shield (BF5: halved, 470 behind 25)'); // 2026-11-25 (TESTFIX11): MP1 #5's Left 940
   const st2 = stateAt(shipped, 1), b2 = A.buildRaidFullFight(shipped, 'left', R.fightFor(shipped, st2, 'left', {}), st2, {rng: A.seededRng(1), rand: A.seededRng(2), allies: [], myDeck: {}, recordEvents: false});
-  ok(b2.players[2].hq.hp === 470 && b2.players[2].hq.shield === 125, `the shipped Left Tentacle: 470 behind its own Shield 250, halved to 125 (got ${b2.players[2].hq.shield})`); } // 2026-12-17 (BALROAD13)
+  ok(b2.players[2].hq.hp === 470 && b2.players[2].hq.shield === 278, `the shipped Left Tentacle: 470 behind its own Shield 555, halved to 278 (got ${b2.players[2].hq.shield})`); } // 2026-12-17 (BALROAD13)
 ok(/\{ const r = \(RaidM && RaidM\.raidShield\) \? RaidM\.raidShield\(raidDefScaled\(def\), st, partId\) : null; if\(r\)\{ const q = players\[2\]\.hq; q\.shield = r\.shield;/.test(src), 'the one-row raid fight (startRaidPartMatch) gets the Shield too');
 // the editor: "Shield" beside "Energy", raid and part, saved
 ok(/value="\$\{draft\.cost\.energy\|\|4\}"><\/label>\n\s*<label title="[^"]*">Shield<input id="reShield" type="number" min="0" max="999"/.test(src), 'the raid editor: a Shield field right after "Energy per fight"');
@@ -202,7 +202,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       await pg.waitForFunction("typeof matchState !== 'undefined' && matchState && matchState.raidFull && document.querySelector('#appWrap.in-match')", null, {timeout: 20000}).catch(()=>{});
       await pg.waitForTimeout(2500);
       const hq = await pg.evaluate("(()=>{ const m = matchState; if(!m) return null; const badges = [...document.querySelectorAll('.castle-shield')].filter(e=> /^\\D*125$/.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0).map(e=> e.className + ':' + e.textContent.trim()); return {shield: m.players[2].hq.shield, max: m.players[2].hq.maxShield, hp: m.players[2].hq.hp, badges}; })()");
-      ok(hq && hq.shield === 125 && hq.max === 125 && hq.hp === 470 /* 2026-12-17 (BALROAD13): Shield 250 halved */ /* 2026-11-25 (TESTFIX11): MP1 #5's Left 940, halved */, `${tag} 1. in the fight: the boss bramble 470 Health + 125 Shield (BF5: 940 + the left part's 250, halved) (${JSON.stringify(hq && {shield: hq.shield, max: hq.max, hp: hq.hp})})`);
+      ok(hq && hq.shield === 278 && hq.max === 278 && hq.hp === 470 /* 2026-12-17 (BALROAD13): Shield 250 halved */ /* 2026-11-25 (TESTFIX11): MP1 #5's Left 940, halved */, `${tag} 1. in the fight: the boss bramble 470 Health + 125 Shield (BF5: 940 + the left part's 250, halved) (${JSON.stringify(hq && {shield: hq.shield, max: hq.max, hp: hq.hp})})`);
       ok(hq && hq.badges.length > 0, `${tag} 1. the board shows 🔷125 on the boss bramble (${hq && hq.badges.join(' | ')})`);
       // the Shield badge and the Health number both readable on the boss's bramble tile (they overlapped on phones at 🔷50 / 350)
       const lap = await pg.evaluate("(()=>{ const s = [...document.querySelectorAll('.castle-shield')].find(e=> e.getBoundingClientRect().width > 0 && /125$/.test(e.textContent.trim())); /* BF5; BALROAD13: 125 */ if(!s) return null; const t = s.closest('.card-tile'), hp = t && t.querySelector('.hp'); if(!hp) return {noHp: true}; const a = s.getBoundingClientRect(), b = hp.getBoundingClientRect(); return {tile: Math.round(t.getBoundingClientRect().width), overlap: !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top), hp: hp.textContent.trim()}; })()");
