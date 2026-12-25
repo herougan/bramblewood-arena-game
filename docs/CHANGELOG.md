@@ -3,6 +3,13 @@
 - **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
 - **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
 - **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js 2,260 characters smaller).
+## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
+- **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
+- **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
+## 2026-12-25 Package UISWARM1-NEST: the Nest as a place
+- **Players:** the Nest is one scene on a ground you choose (Meadow, Marsh or Mountain). The nest that needs you is big, with one gold button; the others sit in a row. Nests are the painted nest art. The intro, egg count and tips are gone; help and the Nurse master's details sit behind one (i) button. Upgrades is one sheet. Eggs in the fill window show their art.
+- **Code:** the hidden card grid and its pager left (dead since TU2); app script 4,489 characters smaller before the new texts. Decisions UISWARM1-NEST-1..3; `docs/design/uiswarm1/nest.md`.
+
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
@@ -29,6 +36,10 @@
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
 - **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.
 - **Shots:** `docs/screens/profile2/`.
+## 2026-12-25 Package UISWARM1 (Codex)
+- Skills: the Contents page is gone; chapter icons and A to Z sit in one strip over the book.
+- Brambles on a phone: the three filters share one row. The collection score box shows under Cards only.
+- 3 text keys removed (12 packs); app script -506 characters. Shots `docs/screens/uiswarm1/codex-*`, notes `docs/design/uiswarm1/codex.md`.
 
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).

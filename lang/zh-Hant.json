@@ -111,7 +111,6 @@
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains +1/+2.": "可讓進化體·阿爾法直接打在其上的幼苗。該進化體獲得+1/+2。",
  "A Stem an Evolute Alpha can be played straight onto. The evolute gains {skills}.": "可讓進化體·阿爾法直接打在其上的幼苗。該進化體獲得{skills}。",
  "A Swimmer or Tide unit with Water Resist takes none. No day or night reaches down here.": "有水抗性的潮汐單位和游泳者不受傷害。白天和黑夜都照不到這裡。",
- "A to Z": "A 到 Z",
  "A torch in a bracket, lit by the fire pit. Take it": "支架上的一支火把，被火坑點燃。拿走它",
  "A trail of Dragon Scales runs along the road. Each one waits in a single fight for a win at {emblem} or better.": "一串龍鱗沿著道路散落。每一片都在某一場戰鬥中等待以 {emblem} 或更高評級獲勝的人。",
  "A turn is a round in which it acts; rounds it waits, or is Stunned, Frozen or asleep, don't count. Acting twice: its shots go twice and it swings once more.": "回合指它行動的輪次；等待、眩暈、冰凍或睡眠的輪次不計。行動兩次：射擊發動兩次，並多揮擊一次。",
@@ -584,7 +583,6 @@
  "Conquest Map": "征服地圖",
  "Burmese Python": "緬甸蟒",
  "Construct": "構裝體",
- "Contents": "目錄",
  "Context skills (Tide, Diurnal, Transform …): {k} × the skills in their braces.": "情境技能（潮汐、晝行、變身 …）：{k} × 花括號內的技能。",
  "Continue": "繼續",
  "Copied everything: paste it to Claude, or download it": "已全部複製：貼給 Claude，或下載",
@@ -853,7 +851,6 @@
  "Egg drop chance: {p}": "獲得蛋的機率：{p}",
  "Eggs": "蛋",
  "Eggs and babies": "蛋與幼崽",
- "Eggs and babies: {n}": "蛋和幼崽：{n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "蛋不在任何清單中：戰鬥偶爾會掉落一枚，種類取決於該戰鬥的牌組。上方清單中的幼崽卡牌帶有「幼崽」標籤，不計入統計。",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "任一方向時：會偏向中間。它停在所撞單位的旁邊。",
  "Elder Tortoise": "長老陸龜",
@@ -1163,7 +1160,6 @@
  "Glowworm Cluster": "螢蟲團",
  "Go deeper": "繼續深入",
  "Go to Deck": "前往牌組",
- "Go to page {n}": "前往第 {n} 頁",
  "Go to section…": "前往分區…",
  "Gold leaf": "金箔",
  "Gold Leaves": "金葉",
@@ -7259,5 +7255,8 @@
  "Not found yet": "尚未發現",
  "Go": "前往",
  "{rarity} card": "{rarity}卡牌",
- "Puzzles need a connection the first time. Try again soon.": "首次開啟謎題需要連線。請稍後再試。"
+ "Puzzles need a connection the first time. Try again soon.": "首次開啟謎題需要連線。請稍後再試。",
+ "About the Nest": "關於巢穴",
+ "Marsh": "沼澤",
+ "Mountain": "高山"
 }
