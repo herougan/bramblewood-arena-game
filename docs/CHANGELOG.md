@@ -1,6 +1,11 @@
 ## 2026-12-25 Tools: tools/shot.py serves the page from a threaded server
 - **Tools:** the screenshot tool's local server answers requests in parallel; the single-threaded one left 2 of 5 fresh-guest loads stuck on "Waking the woods…" (critic 2, 12-25).
 
+## 2026-12-25 (package SELF2-4 TESTFIX-NIGHT: the batch's rule checks with no fix item)
+
+- **Players see:** the match quests read as before again in 12 languages (EXPASYNC5L-2's "Win {n} matches" had overwritten them); two Expedition names drop "Errand" (O8): Mission Runner, Mission Season; Cypress Roots (5-3) holds no Rare before Map 10 (Cottonmouth Matriarch -1, Planarian -2, Nutria Reedcutter +2, Constrictor +1, the Venom Glands boon still on; 400 games 71.3 / 70.5, target 68).
+- Tests: sx (CRITC1's "road" templates; 48 numbered pack rows folded), hubdec1 (EXPASYNC5L2-1 group "game"), ux6 (re-pin), codeai1 (deps.js PAGE lists exprogress and puzzle), pale-desert (re-measured, 120 games), ui1, df3.
+
 ## 2026-12-25 Package CRITC1 (CRIT1-7, CRIT1-9): one word for the road, and a December Trail Tree
 - **Players:** 38 texts say "road" or plain "fight" instead of "Conquest" / "skirmish" (12 languages); "skirmish" is left for a map's side fight. The rank tip says "fight" but still "S is the rarest" (rules wording, left for the owner: elites and bosses also have SS and SSS). The Trail Tree has a theme and 4 items in December 2026 (Hearth and Holly, the same set as December 2027), and a month with no set reuses that month of the latest year.
 - **Not changed:** the "Skirmish Leader" label (owner's wording), admin texts, and the text still written directly in `arena_app.js` (e.g. a card's "(Conquest)" source tip, "Conquest maps", the "Fully clear a Conquest map" achievement), which this package could not edit.
