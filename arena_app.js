@@ -21865,7 +21865,7 @@ function playDialogue(id, opts){
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } } }; // 2026-11-13 (UIFX3): the scene ends with its conversation; 2026-12-25 (TESTDEBT8): before the tip's redraw, so an error there never leaves it up
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
