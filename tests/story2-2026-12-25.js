@@ -99,7 +99,7 @@ async function browser(){
     await pg.keyboard.press('Escape'); await pg.waitForFunction('!StoryUI.staging()'); await pg.waitForTimeout(400);
     // a window over the dock: the small beat waits, and counts once the window closes
     await pg.evaluate(`switchTab('play'); document.body.insertAdjacentHTML('beforeend', '<div class="modal-overlay" id="__w"><div class="modal">x</div></div>'); window.__p = null; BramblewoodStory2.play(${S}, ()=> true).then(r=> window.__p = [r]); 1`);
-    await pg.waitForTimeout(12000); ok(await pg.evaluate("window.__p === null && !!document.querySelector('.dlg-line')"), `@${width} under a window a small beat waits`);
+    await pg.waitForTimeout(12000); ok(await pg.evaluate("window.__p === null && !document.querySelector('.dlg-line') && [...dialoguesPending].some(k=> k.startsWith('s2:'))"), `@${width} under a window a small beat waits`);
     ok(await pg.evaluate(`BramblewoodStory2.play(${S}, ()=> !storyWindowUp()).then(r=> r === false)`), `@${width} none starts there`);
     await pg.evaluate("document.getElementById('__w').remove(); 1"); ok(await pg.waitForFunction('window.__p && window.__p[0] === true', null, {timeout: 20000}).then(()=> true, ()=> false), `@${width} it counts once the window closes`);
     await pg.evaluate(`BramblewoodStory2.stage(${F}, false, ()=> true); 1`); await pg.waitForFunction("(document.querySelector('.sty-stg-text') || {}).textContent", null, {timeout: 8000}); await pg.waitForTimeout(1200); await shot('map49'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
