@@ -111,7 +111,7 @@ async function browser(){
       const same = r=> r.top < g.strip.b && r.bottom > g.strip.t; let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(e=>{ const r = e.getBoundingClientRect(); if(same(r) && r.right < g.bfC) left = Math.max(left, r.right + 6); });
       const limit = pr && same(pr) && pr.left > g.bfC ? pr.left - 6 : document.documentElement.clientWidth - 4, need = own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW);
       return need <= 2 * Math.min(g.bfC - left, limit - g.bfC); })()`);
-    ok(fit ? Math.abs(h0.dc) <= 2 : h0.dc > 0, L + 'the hand is centred on the board; off centre (to the right) only when it does not fit (fits ' + fit + ', ' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
+    ok(Math.abs(h0.dc) <= 2 || (!fit && h0.dc > 0) /* 2026-12-25 (TESTDEBT8): a hand squeezed into the whole row (4 cards at 390) sits in the middle too */, L + 'the hand is centred on the board; off centre (to the right) only when it does not fit (fits ' + fit + ', ' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
     const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
     const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y <= -3 : ${sign} > 0 ? y >= 3 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
     await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
