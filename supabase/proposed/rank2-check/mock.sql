@@ -15,8 +15,8 @@ begin
     on conflict (user_key, bucket, window_start) do update set amount = b.amount + excluded.amount returning amount into n;
   if n > p_max then raise exception 'hourly % limit reached', p_bucket using errcode = 'P0001'; end if;
 end $f$;
-create table public.cheat_flags (user_id uuid, kind text);
-create function public.cheat2_server_flag(p_user uuid, p_kind text, p_detail jsonb) returns void language sql security definer set search_path = '' as $f$ insert into public.cheat_flags values (p_user, p_kind) $f$;
+create table public.cheat_flags (user_id uuid, kind text, detail jsonb);
+create function public.cheat2_server_flag(p_user uuid, p_kind text, p_detail jsonb) returns void language sql security definer set search_path = '' as $f$ insert into public.cheat_flags values (p_user, p_kind, p_detail) $f$;
 create table public.profiles (id uuid primary key references auth.users(id) on delete cascade, display_name text not null default 'Woodland Warrior', rating numeric not null default 1500, updated_at timestamptz not null default now());
 create table public.ghost_decks (owner_id uuid not null, mode text not null, stage int not null default 0);
 create table public.live_matches (id uuid primary key default gen_random_uuid(), player1_id uuid not null, player2_id uuid not null, ranked boolean not null default true, status text not null default 'active', winner_id uuid);

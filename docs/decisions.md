@@ -4,12 +4,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25
-- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
-  - a) From 2 ready at any map
-  - b) Keep it on Map 15
-- **Default:** a) From 2 ready at any map
-
 **CRITC1-2. The home tip says S is the rarest Rank** · Choose · Texts · asked 2026-12-25
 - The home tip reads "Your best clear on each fight earns a Rank. S is the rarest." Elite and boss fights also give SS and SSS (conquestRankFor), so the tip is wrong. It reads as rules wording, so it waits for you.
   - a) "... earns a Rank, up to SSS on elite and boss fights."
@@ -204,124 +198,10 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
-**UISWARM1-NEST-1. Which nesting grounds, and at what cost** · Decide · UI · asked 2026-12-25 · decided a
-- Your 12-23 note: the Nest's background follows the chosen ground. Built: Meadow, Marsh and Mountain (existing battle art), free to switch, cosmetic only, kept on the device.
-  - a) As built
-  - b) Grounds unlock with their maps
-  - c) Follow your current map
-- **Default:** a
-
-**UISWARM1-NEST-2. How the Nest grows from 1 to 7** · Decide · UI · asked 2026-12-25 · decided a
-- Built board D3 Nest 2: the nest that needs you is big (ready, else an egg waiting, else the soonest timer); the others sit in a row below.
-  - a) As built
-  - b) Nest 1, ledges
-  - c) Nest 3, field from above
-- **Default:** a
-
-**UISWARM1-NEST-3. What left the Nest page** · Decide · UI · asked 2026-12-25 · decided a
-- Intro, egg count and rotating tips removed. Help and Nurse details moved behind one (i). Hatchery and Upgrades tabs kept.
-  - a) As built
-  - b) Also move Upgrades behind (i)
-- **Default:** a
-
-**UISWARM1-FORGE-1. Forge: how materia is shown** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
-- Materia in the Forge are paper tags: band = rarity, count written on it (board Materia 4, the designer's pick). Only the Forge changes; loot and chests keep cards.
-- **Outcome:** Claude's pick, reversible.
-
-**UISWARM1-FORGE-2. Forge: crafting layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
-- Blacksmith takes board Crafting 1: recipes ready first, each showing what it lacks. No Craft tab, unlock or drop change (MATDROP-1 stays open). 'First Steps in the Forge' now needs a card above its starting level.
-- **Outcome:** Claude's pick, reversible.
-
-**UISWARM1-DECKLIST-1. Deck list: no panel round the tiles** · Decide · UI · asked 2026-12-25 · decided a
-- The deck tiles sit straight on the Camp tent, three to a row on a wide screen, level with the title.
-  - a) As built
-  - b) Put it back as before
-
-**UISWARM1-DECKLIST-2. Deck list: new and buy are tiles** · Decide · UI · asked 2026-12-25 · decided a
-- The New Deck button is gone. An empty slot starts a deck; the next slot to buy is the last tile. Import sits beside the title.
-  - a) As built
-  - b) Put it back as before
-
-**UISWARM1-DECKLIST-3. Camp's Tavern door is one link** · Decide · UI · asked 2026-12-25 · decided a
-- The brown box with a sentence and a button is now 'The Tavern ›'.
-  - a) As built
-  - b) Put it back as before
-
-**UISWARM1-DECKLIST-4. First deck window shows all of it** · Decide · UI · asked 2026-12-25 · decided a
-- Every card with its name and copies. The line counts what you take now (17), not 20; Tutorial II adds the last 3.
-  - a) As built
-  - b) Put it back as before
-
-**UISWARM1-SHOP-1. Shop layout: the stall front** · Decide · Shop · asked 2026-12-25 · decided a
-- Of the three Shop boards I built 2: packs hang from rails; one dark window with the shopkeeper stays above the tab bar. 1 needs a large shopkeeper drawing; 3 adds singles, which means new prices.
-  - a) Stall front (built)
-  - b) Talk to the shopkeeper
-  - c) Command shop with singles
-- **Default:** a
-
-**UISWARM1-SHOP-2. Shop top: no panel** · Decide · Shop · asked 2026-12-25 · decided a
-- Removed the cream panel. 'Pick a pack to open' is hidden (the info button stays) and Maple Leaves show once, in the top bar.
-  - a) As built
-  - b) Bring the panel back
-- **Default:** a
-
-**UISWARM1-VILLAGE-1. Village picture: which design?** · Decide · UI · asked 2026-12-25 · decided a
-- None of the five D3 boards was picked. Built on your words: our earlier painted village, tiny after Map 11, a finger-scroll map later. Look only: no Koin or costs yet.
-  - a) The painted scene
-  - b) Rebuild as one of boards D3 1-5
-- **Default:** a
-- **Outcome:** Claude's pick; reversible.
-
-**UISWARM1-VILLAGE-2. Show the Village before Step 8's rules?** · Decide · UI · asked 2026-12-25 · decided a
-- The page is in the Camp row after Map 11, with doors to Nest, Forge and Shop. Nothing is bought or earned there yet.
-  - a) Show it now
-  - b) Hide until Step 8 is built
-- **Default:** a
-- **Outcome:** Claude's pick; hiding it is one line.
-
-**UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
-- Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.
-  - a) Unboxed
-  - b) The boxed tiles
-- **Default:** a) Unboxed
-
-**UISWARM1-ACHIEVEMENTS-3. Notices: fewer words** · Decide · UI · asked 2026-12-25 · decided a
-- The two intro lines and the 'Medals are on your Profile' line are removed; 'Click to claim' is 'Claim'.
-  - a) Shorter
-  - b) As before
-- **Default:** a) Shorter
-
-**UISWARM1-RANKING-1. Ranking: podium plus a painted tier ladder** · Decide · UI · asked 2026-12-25 · decided a
-- Your 12-23 pick (podium + tier ladder) on today's data: your tier and the points to the next, six tiers as painted maps, the top 3 on a podium, then the list. No monthly groups or rewards yet: they need the new ladder.
-  - a) As built
-  - b) Round-3 board 2, 3 or 4
-- **Default:** a
-- **Outcome:** Built.
-
-**UISWARM1-RANKING-2. Arena landing without boxed panels** · Decide · UI · asked 2026-12-25 · decided a
-- PvP buttons, Ranked Live and today's fields stand on the arena sand. The rank chip opens Ranking. The Laurel shelf loses its panel too; its items keep their tiles.
-  - a) As built
-  - b) Keep the two panels
-- **Default:** a
-- **Outcome:** Built.
-
-**UISWARM1-HOME-1. Main menu: five places, art and names, no boxes** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
-- Under Exploration and Expedition: Codex, Camp, Shop, Arena, Dungeons. Map is the Exploration box; Profile and Settings are in the avatar's menu.
-  - a) Five places
-  - b) The eight boxed tiles
-- **Default:** a
-
-**UISWARM1-HOME-2. Sub-tabs: every tab named** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
-- Amends UIFILTER1-1 rule 5: names beside icons from 900 px, under them (10 px) on a phone.
-  - a) All named
-  - b) Active only
-- **Default:** a
-
-**UISWARM1-HOME-3. Sign-in banner sits under dialogs** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
-- It covered an open card detail; dialogs now open over it.
-  - a) Under dialogs
-  - b) Move it to the top
-- **Default:** a
+**EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
+- Your bramble never fights below 14 Health, so Drain or Blood Price could cost nothing. New runs close them until the whole price fits; bots follow the same rule. Saved older runs keep the old rule.
+  - a: close it
+  - b: allow the free price
 
 **EXSHELL1-1. Expedition look: one night-trail style** · Decide · UI · asked 2026-12-25 · decided a
 - Each screen sits on its own painting from the game's art, text on the ground, rows with hairlines, one gold button. The same in light and dark, as the round-4 activity boards. The title logo leads back to the main game (your 12-25 10:38).
@@ -381,6 +261,198 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - c) All plain
 - **Default:** a) Mixed skills
 - **Outcome:** Built (BOT_SKILL).
+
+**UISWARM1-RAID-1. Raid hub: the boss is the page** · Choose · UI · asked 2026-12-25 · decided a
+- Your 12-23 words: one raid at a time is best, not a carousel. Built as round 3 board Raid 1: each live raid is one large scene (its ground, the boss, Health, Fight), stacked. No panel, no intro paragraph.
+  - a) The boss scene
+  - b) The old compact row
+- **Default:** a) The boss scene
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-2. Raids still to come** · Choose · UI · asked 2026-12-25 · decided a
+- The four blurred black boxes read as failed images (CRIT2-9). Now four dim silhouettes under one heading, "In a later update". No map opens them yet, so the old "beat their map" line is gone.
+  - a) Silhouettes
+  - b) Parchment cards with teasers
+- **Default:** a) Silhouettes
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-3. Dungeons and raid screen: fewer boxes and words** · Choose · UI · asked 2026-12-25 · decided a
+- One sheet with rows instead of boxes inside it. Dropped: daily and Spire flavour text, the Spire's second heading and level note, the raid's "A fight costs" box (the Fight buttons show it). Shorter keys and dungeon intro lines.
+  - a) As built
+  - b) Restore the flavour text
+- **Default:** a) As built
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**RAIDPOLISH1-1. Goliath parts back to 60 / 40** · Decide · Balance · asked 2026-12-25 · decided a
+- Targets: 60% an outer part, 40% the Core (RAIDBAL1-1). At the Map 21 deck the outer parts had drifted to 90-96%; the Core held at 40%. New part Shields: left 555 (was 250), right 400 (80), tail 580 (190), Core 700 unchanged. 240 fresh fights a part: 60 / 59 / 62 / 41%.
+  - a) The new Shields
+  - b) Keep the old ones
+- **Default:** a) The new Shields
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-2. Tidelock Vault back to about half cleared** · Decide · Balance · asked 2026-12-25 · decided a
+- MP1-1 set a full clear at about 50% on Auto. Card changes since took it to 97-98% (200 runs each, Map 16 deck). Every part's bramble is x2.85 (137 / 148 / 120 / 142 / 160) and the CPU ally's deck is stage 1 (was 2): about 62% solo and 46% as two (640 runs each). A run lasts about 50 rounds (was 30).
+  - a) x2.85 and a stage-1 ally
+  - b) Keep it easy
+- **Default:** a) x2.85 and a stage-1 ally
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-3. The Deep Dark at the strength of the map that opens it** · Decide · Balance · asked 2026-12-25 · decided a
+- The raid's gate opens after Map 21 (OWN-1119-1: Map 21 strength), but its four fights still counted as Map 36, so a Map 22 deck won 22 / 4 / 4 / 5% and the raid was shut until about Map 36. They count as Map 22 now: no Shield, enemy Level 1 (the boss 3); decks, fields and bramble Health unchanged (Health is not a lever past Map 1, BAL19-1). 200 fights each: 49 / 42 / 29 / 39%.
+  - a) Map 22 strength (OWN-1119-1)
+  - b) Keep Map 36 and open the raid later
+- **Default:** a) Map 22 strength (OWN-1119-1)
+- **Outcome:** a, 2026-12-25
+
+**UISWARM1-EDITOR-1. Deck editor layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- On a phone the deck is one swipeable row (▾ shows all 20) and the bramble, leader and name sit side by side, so cards to add show on the first screen. On PC the deck is left, cards right. No tabs: they would hide the pool. Full-art cards stay the default (your 12-23 words), not Compact.
+- **Default:** built
+
+**UISWARM1-EDITOR-2. Deck editor filters and search** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Only Search and Filters show; sort, kind, level, art size and copy limits are in the Filters panel. Touch screens say 'Show copy limits', not 'Hold Shift'. An empty search offers Clear search. The − button moved to the card's lower left.
+- **Default:** built
+
+**UISWARM1-EDITOR-3. Deck editor duplicates removed** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Removed: the Add cards button and heading (the search says it) and the how-to paragraph. Manage decks is now a ☰ list icon (the back arrow is hidden on Camp). Delete and New deck are icons with labels for screen readers.
+- **Default:** built
+
+**UISWARM1-TUTORIAL-1. The tutorial field** · Decide · UI · asked 2026-12-25 · decided a
+- Board "Tutorial field 1": a fenced training yard with straw targets and a "Training yard" sign, drawn in CSS. Reversible.
+  - a) Training yard
+  - b) Sand table
+  - c) Chalk meadow
+- **Default:** a) Training yard
+
+**UISWARM1-TUTORIAL-2. Where tips and windows sit** · Decide · UI · asked 2026-12-25 · decided a
+- Expedition tour lines sit at the top, the screen starting under them, and leave with it. Any NPC line hides while a window is open. Reversible.
+  - a) As built
+  - b) Float as before
+- **Default:** a) As built
+
+**UISWARM1-FORGE-1. Forge: how materia is shown** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Materia in the Forge are paper tags: band = rarity, count written on it (board Materia 4, the designer's pick). Only the Forge changes; loot and chests keep cards.
+- **Outcome:** Claude's pick, reversible.
+
+**UISWARM1-FORGE-2. Forge: crafting layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Blacksmith takes board Crafting 1: recipes ready first, each showing what it lacks. No Craft tab, unlock or drop change (MATDROP-1 stays open). 'First Steps in the Forge' now needs a card above its starting level.
+- **Outcome:** Claude's pick, reversible.
+
+**UISWARM1-DECKLIST-1. Deck list: no panel round the tiles** · Decide · UI · asked 2026-12-25 · decided a
+- The deck tiles sit straight on the Camp tent, three to a row on a wide screen, level with the title.
+  - a) As built
+  - b) Put it back as before
+
+**UISWARM1-DECKLIST-2. Deck list: new and buy are tiles** · Decide · UI · asked 2026-12-25 · decided a
+- The New Deck button is gone. An empty slot starts a deck; the next slot to buy is the last tile. Import sits beside the title.
+  - a) As built
+  - b) Put it back as before
+
+**UISWARM1-DECKLIST-3. Camp's Tavern door is one link** · Decide · UI · asked 2026-12-25 · decided a
+- The brown box with a sentence and a button is now 'The Tavern ›'.
+  - a) As built
+  - b) Put it back as before
+
+**UISWARM1-DECKLIST-4. First deck window shows all of it** · Decide · UI · asked 2026-12-25 · decided a
+- Every card with its name and copies. The line counts what you take now (17), not 20; Tutorial II adds the last 3.
+  - a) As built
+  - b) Put it back as before
+
+**UISWARM1-SHOP-1. Shop layout: the stall front** · Decide · Shop · asked 2026-12-25 · decided a
+- Of the three Shop boards I built 2: packs hang from rails; one dark window with the shopkeeper stays above the tab bar. 1 needs a large shopkeeper drawing; 3 adds singles, which means new prices.
+  - a) Stall front (built)
+  - b) Talk to the shopkeeper
+  - c) Command shop with singles
+- **Default:** a
+
+**UISWARM1-SHOP-2. Shop top: no panel** · Decide · Shop · asked 2026-12-25 · decided a
+- Removed the cream panel. 'Pick a pack to open' is hidden (the info button stays) and Maple Leaves show once, in the top bar.
+  - a) As built
+  - b) Bring the panel back
+- **Default:** a
+
+**UISWARM1-VILLAGE-1. Village picture: which design?** · Decide · UI · asked 2026-12-25 · decided a
+- None of the five D3 boards was picked. Built on your words: our earlier painted village, tiny after Map 11, a finger-scroll map later. Look only: no Koin or costs yet.
+  - a) The painted scene
+  - b) Rebuild as one of boards D3 1-5
+- **Default:** a
+- **Outcome:** Claude's pick; reversible.
+
+**UISWARM1-VILLAGE-2. Show the Village before Step 8's rules?** · Decide · UI · asked 2026-12-25 · decided a
+- The page is in the Camp row after Map 11, with doors to Nest, Forge and Shop. Nothing is bought or earned there yet.
+  - a) Show it now
+  - b) Hide until Step 8 is built
+- **Default:** a
+- **Outcome:** Claude's pick; hiding it is one line.
+
+**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25 · decided b
+- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
+  - a) From 2 ready at any map
+  - b) Keep it on Map 15
+- **Default:** a) From 2 ready at any map
+
+**UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
+- Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.
+  - a) Unboxed
+  - b) The boxed tiles
+- **Default:** a) Unboxed
+
+**UISWARM1-ACHIEVEMENTS-3. Notices: fewer words** · Decide · UI · asked 2026-12-25 · decided a
+- The two intro lines and the 'Medals are on your Profile' line are removed; 'Click to claim' is 'Claim'.
+  - a) Shorter
+  - b) As before
+- **Default:** a) Shorter
+
+**UISWARM1-RANKING-1. Ranking: podium plus a painted tier ladder** · Decide · UI · asked 2026-12-25 · decided a
+- Your 12-23 pick (podium + tier ladder) on today's data: your tier and the points to the next, six tiers as painted maps, the top 3 on a podium, then the list. No monthly groups or rewards yet: they need the new ladder.
+  - a) As built
+  - b) Round-3 board 2, 3 or 4
+- **Default:** a
+- **Outcome:** Built.
+
+**UISWARM1-RANKING-2. Arena landing without boxed panels** · Decide · UI · asked 2026-12-25 · decided a
+- PvP buttons, Ranked Live and today's fields stand on the arena sand. The rank chip opens Ranking. The Laurel shelf loses its panel too; its items keep their tiles.
+  - a) As built
+  - b) Keep the two panels
+- **Default:** a
+- **Outcome:** Built.
+
+**UISWARM1-HOME-1. Main menu: five places, art and names, no boxes** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Under Exploration and Expedition: Codex, Camp, Shop, Arena, Dungeons. Map is the Exploration box; Profile and Settings are in the avatar's menu.
+  - a) Five places
+  - b) The eight boxed tiles
+- **Default:** a
+
+**UISWARM1-HOME-2. Sub-tabs: every tab named** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Amends UIFILTER1-1 rule 5: names beside icons from 900 px, under them (10 px) on a phone.
+  - a) All named
+  - b) Active only
+- **Default:** a
+
+**UISWARM1-HOME-3. Sign-in banner sits under dialogs** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- It covered an open card detail; dialogs now open over it.
+  - a) Under dialogs
+  - b) Move it to the top
+- **Default:** a
+
+**UISWARM1-NEST-1. Which nesting grounds, and at what cost** · Decide · UI · asked 2026-12-25 · decided a
+- Your 12-23 note: the Nest's background follows the chosen ground. Built: Meadow, Marsh and Mountain (existing battle art), free to switch, cosmetic only, kept on the device.
+  - a) As built
+  - b) Grounds unlock with their maps
+  - c) Follow your current map
+- **Default:** a
+
+**UISWARM1-NEST-2. How the Nest grows from 1 to 7** · Decide · UI · asked 2026-12-25 · decided a
+- Built board D3 Nest 2: the nest that needs you is big (ready, else an egg waiting, else the soonest timer); the others sit in a row below.
+  - a) As built
+  - b) Nest 1, ledges
+  - c) Nest 3, field from above
+- **Default:** a
+
+**UISWARM1-NEST-3. What left the Nest page** · Decide · UI · asked 2026-12-25 · decided a
+- Intro, egg count and rotating tips removed. Help and Nurse details moved behind one (i). Hatchery and Upgrades tabs kept.
+  - a) As built
+  - b) Also move Upgrades behind (i)
+- **Default:** a
 
 **UISWARM1-DETAIL-4. Card detail: no separate quick look** · Decide · UI · asked 2026-12-25 · decided a
 - Board 2 adds a small view that grows into the full card. Not built: it is a second view of the same card, and the full one now fits a phone screen for most plain cards.
@@ -11966,6 +12038,13 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - d) your own idea
 - **Default:** a
 
+**STORY2-1. The road gets one story: "Where did the river go?"** · Decide · Content · asked 2026-12-25 · decided a
+- An EXAMPLE story, to be changed freely (you, 12-25 15:29: "Ok for now. Modification WILL happen."): all in bramblewood-story2.js. Replaces BIGITEMS1-8. Each army thinks the other stole the border river. Swiftpaw and Vesper follow it, the war ends on Map 42, and on Map 49 the river runs uphill to a light in the desert. Small beats every 3 maps, big every 7, 60 lines. The boss banter goes quiet where a guide or a story beat speaks, and the guide's forecast line before the last fight goes silent on story maps (the panel still shows the forecast).
+  - a) as built
+  - b) another plot, same slots
+  - c) off
+- **Default:** a
+
 **LEAD1-1. Natural leaders on Maps 0-40: which 3-4 stay?** · Decide · Cards · asked 2026-12-17 · decided a
 - Your 12-17 08:22: "lower the amount of natural leaders from Map0-40 to about 3-4". 12 could be had by Map 40. Kept: Wandering Traveller (start), Legate of Rivergate / Gold-throat Elder (Map 14, one per faction: your LEAD-NAT-1 pair, the factions' Loyal cards lean on them), Yeti Chieftain (Map 40, The Sundered Peak). Wandering Mage keeps it for the story (no source yet). Old Shell, Old Snapjaw, Heron Hag, Echo Matriarch, Drowned Matriarch, Reef Admiral, Pride Queen and Alpha Howler lose the passive and stay on their maps; any card may still lead a CPU fight.
   - a) Traveller, the faction pair, Yeti Chieftain
@@ -12036,6 +12115,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - The score box shows under Cards only, not under every Codex page. The Profile has it too.
   - a) Cards only
   - b) Every Codex page
+- **Default:** a
+
+**VFXREEL1-1. The Admin effects reel: what plays first** · Decide · UI · asked 2026-12-25 · decided a
+- The Effects reel button on Home (Admin only) opens on a short tour: 14 items of each chapter, then nine at once. A chapter chip plays that whole chapter, and search finds any effect. It plays the Effects Lab's own list, so a new effect appears by itself. It always shows the full look, whatever this device's Effects level is.
+  - a) A short tour first, whole chapters by chip
+  - b) Everything in order (over half an hour)
 - **Default:** a
 
 ## Stated rules · 2026-10-21

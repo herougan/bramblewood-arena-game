@@ -1,0 +1,66 @@
+RAIDBAL2 accept numbers, 2026-12-25 (tools/raidbal2/sim_2026_12_25.js)
+
+Tidelock Vault, local run, 250 runs each, seeds 3000-3249, brambles 62/68/55/65/73, turns 12/8/7/7/8, CPU ally stage 1 (ref16 / ref21: the Map 16 / 21 reference deck)
+duo-Nref16: 112/250 (44.8%), parts 3.18, rounds 27, a clear 33  (200s)
+solo-Nref16: 157/250 (62.8%), parts 3.78, rounds 28, a clear 31  (110s)
+duo-Nref21: 170/250 (68.0%), parts 4.04, rounds 28, a clear 30  (96s)
+solo-Nref21: 177/250 (70.8%), parts 4.09, rounds 28, a clear 30  (125s)
+
+Babel Spire, Map 50 reference deck, 200 games a floor (GitHub run 51777069635), shipped Shields
+f1: 136/200 (68.0%), won in 8.2 rounds, Lv 9.3, bramble 15+0
+f2: 145/200 (72.5%), won in 8.5 rounds, Lv 9.3, bramble 15+5
+f3: 126/200 (63.0%), won in 9.8 rounds, Lv 9.3, bramble 15+15
+f4: 135/200 (67.5%), won in 10.7 rounds, Lv 9.3, bramble 15+65
+f5: 121/200 (60.5%), won in 8.8 rounds, Lv 9.3, bramble 15+5
+f6: 113/200 (56.5%), won in 10.4 rounds, Lv 9.3, bramble 15+35
+f7: 116/200 (58.0%), won in 12.9 rounds, Lv 9.3, bramble 15+65
+f8: 120/200 (60.0%), won in 13.2 rounds, Lv 9.3, bramble 15+70
+f9: 141/200 (70.5%), won in 9.6 rounds, Lv 9.3, bramble 15+40
+f10: 58/200 (29.0%), won in 10.4 rounds, Lv 9.3, bramble 15+25
+f11: 118/200 (59.0%), won in 8.4 rounds, Lv 9.3, bramble 15+10
+f12: 120/200 (60.0%), won in 8.2 rounds, Lv 9.3, bramble 15+10
+f13: 127/200 (63.5%), won in 10.1 rounds, Lv 9.3, bramble 15+55
+f14: 134/200 (67.0%), won in 7.8 rounds, Lv 9.3, bramble 15+10
+f15: 113/200 (56.5%), won in 14.4 rounds, Lv 9.3, bramble 15+140
+f16: 111/200 (55.5%), won in 12.7 rounds, Lv 9.3, bramble 15+100
+f17: 110/200 (55.0%), won in 14.3 rounds, Lv 9.3, bramble 15+150
+f18: 122/200 (61.0%), won in 13.2 rounds, Lv 9.3, bramble 15+115
+f19: 102/200 (51.0%), won in 14.0 rounds, Lv 9.3, bramble 15+135
+f20: 61/200 (30.5%), won in 11.6 rounds, Lv 9.3, bramble 15+90
+f21: 118/200 (59.0%), won in 11.5 rounds, Lv 9.3, bramble 15+75
+f22: 114/200 (57.0%), won in 7.9 rounds, Lv 9.3, bramble 15+30
+f23: 123/200 (61.5%), won in 13.5 rounds, Lv 9.3, bramble 15+130
+f24: 101/200 (50.5%), won in 12.1 rounds, Lv 9.3, bramble 15+90
+f25: 104/200 (52.0%), won in 11.9 rounds, Lv 9.3, bramble 15+90
+f26: 119/200 (59.5%), won in 11.6 rounds, Lv 9.3, bramble 15+85
+f27: 104/200 (52.0%), won in 12.9 rounds, Lv 9.3, bramble 15+125
+f28: 99/200 (49.5%), won in 11.7 rounds, Lv 9.3, bramble 15+90
+f29: 109/200 (54.5%), won in 11.8 rounds, Lv 9.3, bramble 15+95
+f30: 79/200 (39.5%), won in 11.7 rounds, Lv 9.3, bramble 15+115
+f31: 103/200 (51.5%), won in 10.8 rounds, Lv 9.3, bramble 15+75
+f32: 113/200 (56.5%), won in 12.0 rounds, Lv 9.3, bramble 15+100
+f33: 103/200 (51.5%), won in 11.1 rounds, Lv 9.3, bramble 15+80
+f34: 119/200 (59.5%), won in 11.3 rounds, Lv 9.3, bramble 15+90
+f35: 110/200 (55.0%), won in 12.4 rounds, Lv 9.3, bramble 15+115
+f36: 126/200 (63.0%), won in 9.7 rounds, Lv 9.3, bramble 15+40
+f37: 112/200 (56.0%), won in 8.3 rounds, Lv 9.3, bramble 15+45
+f38: 116/200 (58.0%), won in 10.1 rounds, Lv 9.3, bramble 15+50
+f39: 119/200 (59.5%), won in 7.2 rounds, Lv 9.3, bramble 15+25
+f40: 84/200 (42.0%), won in 9.2 rounds, Lv 9.3, bramble 15+40
+f41: 108/200 (54.0%), won in 8.0 rounds, Lv 9.3, bramble 15+40
+f42: 125/200 (62.5%), won in 7.3 rounds, Lv 9.3, bramble 15+25
+f43: 121/200 (60.5%), won in 9.5 rounds, Lv 9.3, bramble 15+40
+f44: 110/200 (55.0%), won in 9.8 rounds, Lv 9.3, bramble 15+50
+f45: 112/200 (56.0%), won in 10.1 rounds, Lv 9.3, bramble 15+55
+f46: 127/200 (63.5%), won in 6.7 rounds, Lv 9.3, bramble 15+20
+f47: 104/200 (52.0%), won in 9.8 rounds, Lv 9.3, bramble 15+45
+f48: 119/200 (59.5%), won in 6.9 rounds, Lv 9.3, bramble 15+20
+f49: 111/200 (55.5%), won in 8.0 rounds, Lv 9.3, bramble 15+15
+f50: 73/200 (36.5%), won in 6.9 rounds, Lv 9.3, bramble 15+15
+
+Deep Dark, Map 22 reference deck, 500 games a fight (GitHub run 51778808295); shipped decks: 1-g, 2-l, 3-j, 4-o
+1-g: 427/500 (85.4%), won in 9.4 rounds, Lv 4.3, bramble 8+0
+2-l: 364/500 (72.8%), won in 8.8 rounds, Lv 4.3, bramble 11+0
+2-m: 401/500 (80.2%), won in 8.6 rounds, Lv 4.3, bramble 11+0
+3-j: 300/500 (60.0%), won in 10.7 rounds, Lv 4.3, bramble 13+0
+4-o: 190/500 (38.0%), won in 9.2 rounds, Lv 4.3, bramble 15+0

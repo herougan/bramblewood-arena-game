@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2001, `escapeAttr` 1463, `getCardDefs` 676, `numOr` 436, `boardCardEl` 395, `showToast` 334, `reducedMotion` 299, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 117, `fightSafe` 105, `sk1Patch` 95, `denyShake` 88, `loadConquestProgress` 87, `conquestNodeId` 84, `isSignedIn` 80, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `mainConquestMaps` 62, `grantText` 61, `grantCurrency` 60, `fxLevel` 60, `tabOpen` 58, `loadTutorialDone` 55, `renderPlay` 54, `loadDialogueFlags` 53, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `unlockCardForPlayer` 49, `saveCurrencies` 49, `mapIdAt` 48, `skillDefOf` 45, `deckTotal` 45, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 39, `setDialogueFlag` 38, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
+`escapeHtml` 2004, `escapeAttr` 1463, `getCardDefs` 676, `numOr` 436, `boardCardEl` 395, `showToast` 330, `reducedMotion` 299, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 118, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 88, `denyShake` 88, `conquestNodeId` 85, `isSignedIn` 80, `sleep` 79, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 72, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `mainConquestMaps` 62, `grantText` 61, `fxLevel` 60, `grantCurrency` 59, `tabOpen` 58, `loadTutorialDone` 55, `renderPlay` 54, `updateCardStatusDisplay` 52, `loadDialogueFlags` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 45, `deckTotal` 45, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `setDialogueFlag` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 39, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -56,6 +56,7 @@
 - `SAVEFAST1_PROGRESS`: savefast1-2026-12-16.js, sync3-2026-12-16.js
 - `STORY1STAGE`: no test names it
 - `STORY1LINES`: story1lines-2026-12-17.js
+- `STORY2`: story2-2026-12-25.js
 - `DOPA1`: dopa1-2026-12-23.js
 - `DOPA2`: dopa2-2026-12-24.js
 - `PALE_DESERT`: no test names it

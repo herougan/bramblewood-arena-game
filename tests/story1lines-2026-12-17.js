@@ -75,14 +75,14 @@ async function browser(){
       await pg.evaluate("window.__p"); await pg.waitForTimeout(100);
       await pg.evaluate("storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === 'mf'), {now:true}); 1"); await pg.waitForTimeout(300);
       d = await pg.evaluate("Object.keys(DIALOGUES).filter(k=> k.startsWith('s1l:')).length"); ok(d === 1, `@${w} a second arrival plays nothing (once per line)`);
-      // the ender line: only on the ender's panel, only until it is beaten
+      // the ender line: only on the ender's panel, only until it is beaten (Map 8: Map 6 is a story map since STORY2 2026-12-25, its forecast line stays silent)
       await pg.evaluate("localStorage.removeItem('bramblewood_dialogue_flags_v1'); s1lRun = false; dialoguesPending.clear(); 1");
-      const m6 = "CONQUEST_MAPS.find(m=> m.id === 'mw')", e6 = `mapEnderNodeOf('mw')`;
-      await here(pg, 'mw');
+      const m6 = "CONQUEST_MAPS.find(m=> m.id === 'mu')", e6 = `mapEnderNodeOf('mu')`;
+      await here(pg, 'mu');
       await pg.evaluate(`storyGuideEnder(${m6}, ${m6}.nodes[0]); 1`); await pg.waitForTimeout(300);
-      ok(await pg.evaluate("!Object.keys(DIALOGUES).some(k=> k === 's1l:m6e')"), `@${w} a map's first fight does not play the ender line`);
-      await pg.evaluate(`storyGuideEnder(${m6}, ${e6}); 1`); await pg.waitForFunction("s1lSeen('m6e')", null, {timeout:20000}).catch(()=>{});
-      ok(await pg.evaluate("Object.keys(DIALOGUES).includes('s1l:m6e') && s1lSeen('m6e')"), `@${w} the ender's panel plays the ender line`);
+      ok(await pg.evaluate("!Object.keys(DIALOGUES).some(k=> k === 's1l:m8e')"), `@${w} a map's first fight does not play the ender line`);
+      await pg.evaluate(`storyGuideEnder(${m6}, ${e6}); 1`); await pg.waitForFunction("s1lSeen('m8e')", null, {timeout:20000}).catch(()=>{});
+      ok(await pg.evaluate("Object.keys(DIALOGUES).includes('s1l:m8e') && s1lSeen('m8e')"), `@${w} the ender's panel plays the ender line`);
       // one at a time
       await pg.evaluate("s1lRun = true; 1"); await pg.evaluate(`storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === 'mb'), {now:true}); 1`); await pg.waitForTimeout(200);
       ok(await pg.evaluate("!Object.keys(DIALOGUES).some(k=> k.startsWith('s1l:m3a'))"), `@${w} while one runs, another waits (never two at a time)`);

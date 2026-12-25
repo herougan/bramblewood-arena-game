@@ -87,6 +87,21 @@ const flushMs = ms=> new Promise(r=> setTimeout(r, ms));
     for(let i = 0; i < 8000 && !T.s.ended; i++) await flushMs(2);
     ok(T.s.ended && !T.s.desyncs, `3 seed ${seed}: it plays on to its end (${T.s.ended}, ${T.s.results.join(' ')})`); T.s.close(); }
 
+  // ---- 3b. RAIDBAL2 (2026-12-25): a run begun on other cards or dungeon numbers is refused and its Energy comes back
+  { const ids = Object.keys(DEFS), now = C.defsHash(DEFS, ids), f0 = C.DUNGEONS.hollow.floors[0], was = f0.turns; f0.turns = 20; const old = C.defsHash(DEFS, ids); f0.turns = was;
+    ok(now !== old && now === C.defsHash(DEFS, ids), '3b the fingerprint reads the dungeon\'s numbers');
+    const seats = [{name: 'Me', deck: deckOf(3), castleHp: 60}, {cpu: true}], start = h=>({seed: 5, typeId: 'hollow', seats, defsHash: h}), log = [{seq: 1, kind: 'floor', idx: 0}];
+    const room = {code: 'AAAA22', typeId: 'hollow', hostId: 'h', status: 'playing', seats: [{peerId: 'h', connected: true}, {peerId: 'g', connected: true}]};
+    for(const h of [old, now]){ const hub = C.createHub(), ev = [], wire = hub.connect('h'), g = C.createSession({transport: hub.connect('g'), me: {peerId: 'g', name: 'G', deck: deckOf(4), castleHp: 60}, host: false, code: 'AAAA22', typeId: 'hollow', deps: Object.assign({}, deps, {defsHash: now}), onEvent: (k, d)=> ev.push([k, d])});
+      wire.send({t: 'state', from: 'h', to: 'g', start: start(h), room, log}); await flushMs(5);
+      const c = (ev.find(e=> e[0] === 'caughtUp') || [])[1]; ok(c && (h === old ? c.refused && !g.T : !c.refused && g.T), `3b a returning player ${h === old ? 'with other numbers is refused' : 'with the same numbers catches up'}`); g.close(); }
+    const mk = (led)=>{ const L = {back: [], toast: [], closed: 0, cleared: 0, ledger: led}, GD = {s: null, defsHash: now};
+      const F = new Function('GD', 'CoopM', 'L', `const TX = k=> k, gdDefs = ()=>{}, showToast = t=> L.toast.push(t), clearResumeSnapshot = ()=>{ L.cleared++; }, gdClose = ()=>{ L.closed++; }, gdLedger = ()=> L.ledger, gdEnergyBack = ()=>{ L.back.push(GD.energyPaid); GD.energyPaid = 0; };
+        ${B.grab('gdResumeRun')}; ${B.grab('gdDefsDiffer')}; return {gdResumeRun, gdDefsDiffer};`)(GD, C, L); return {L, GD, F}; };
+    { const {L, F} = mk({}); ok(F.gdResumeRun({gd: {typeId: 'hollow', code: 'X', energyPaid: 5, start: start(old), log}}) === false && L.cleared === 1 && L.back[0] === 5 && L.toast[0] === 'ui.rp1-run-stale', '3b a save with another fingerprint is refused and its Energy refunded'); }
+    { const {L, GD, F} = mk({5: {energy: 5}}); GD.s = {startMsg: start(old)}; F.gdDefsDiffer(); ok(L.back[0] === 5 && L.closed === 1, '3b a room joined again: refused, the Energy back'); }
+    { const {L, GD, F} = mk({5: {energy: 5, paid: 1}}); GD.s = {startMsg: start(old)}; F.gdDefsDiffer(); ok(!L.back.length && L.closed === 1, '3b a run already paid out gives none back'); } }
+
   // ---- 4. the wiring
   const line = s=>{ const i = src.indexOf(s); return src.slice(i, src.indexOf('\n', i)); };
   ok(/'raidOffline', 'coop'/.test(line('const RESUMABLE_MODES')) && ["'dungeon'", "'raidFull'", "'raidDef'", "'raidAllies'", "'raidCastleStart'", "'raidRoundCap'"].every(k=> line('const RESUME_FIELDS').includes(k)), '4 a raid fight, a run and a wave fight\'s brambles are saved');
