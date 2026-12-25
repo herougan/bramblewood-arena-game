@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=475ce46ffe", "es": "assets/lang/es.js?v=5fa3714ad6", "fr": "assets/lang/fr.js?v=86700e973d", "id": "assets/lang/id.js?v=75195c83cc", "it": "assets/lang/it.js?v=f235d33c87", "ja": "assets/lang/ja.js?v=8c6fb45cc1", "ko": "assets/lang/ko.js?v=d39187da80", "pt": "assets/lang/pt.js?v=a1402184f1", "ta": "assets/lang/ta.js?v=510424cc32", "tl": "assets/lang/tl.js?v=8028bc07da", "zh-Hans": "assets/lang/zh-Hans.js?v=a13ebc9cd5", "zh-Hant": "assets/lang/zh-Hant.js?v=42b6353875"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=634e37c227", "es": "assets/lang/es.js?v=8fd72601e9", "fr": "assets/lang/fr.js?v=ecbf85b5c6", "id": "assets/lang/id.js?v=047ceb2f4c", "it": "assets/lang/it.js?v=0284424ebf", "ja": "assets/lang/ja.js?v=bf355b6a99", "ko": "assets/lang/ko.js?v=492c17bb27", "pt": "assets/lang/pt.js?v=fb92bf67f2", "ta": "assets/lang/ta.js?v=07e8ebd210", "tl": "assets/lang/tl.js?v=d0fa659007", "zh-Hans": "assets/lang/zh-Hans.js?v=3cca485967", "zh-Hant": "assets/lang/zh-Hant.js?v=e5b644794e"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31578,7 +31578,36 @@ const TEXT =  {
   "ui.exs-sold": "Sold",
   "ui.exs-dear": "Not enough Shells",
   "ui.exs-cant": "No room for it",
-  "ui.exs-back-shop": "Back to the Shop"
+  "ui.exs-back-shop": "Back to the Shop",
+  "ui.rank2-place": "Placement {n}/{max}",
+  "ui.rank2-place-d": "Win or lose, {n} fights find your rank.",
+  "ui.rank2-place-d-ex": "Win or lose, {n} runs find your rank.",
+  "ui.rank2-final": "One final fight decides",
+  "ui.rank2-final-ex": "One final run decides",
+  "ui.rank2-pts": "{n} points",
+  "ui.rank2-days": "{n} days left this month",
+  "ui.rank2-no-reward": "No rank rewards yet",
+  "ui.rank2-win": "Win",
+  "ui.rank2-loss": "Loss",
+  "ui.rank2-run": "Run",
+  "ui.rank2-climb": "Climb help",
+  "ui.rank2-high": "High tier",
+  "ui.rank2-bonus": "Bonus",
+  "ui.rank2-guard": "Protected",
+  "ui.rank2-draw": "Draw: rank unchanged",
+  "ui.rank2-offline": "Played offline: rank unchanged",
+  "ui.rank2-wait": "Saved: it counts once you are online",
+  "ui.rank2-counting": "Counting the points…",
+  "ui.rank2-fast": "Over too quickly to count for rank",
+  "ui.rank2-lapsed": "Finished too late to count for rank",
+  "ui.rank2-group": "My group",
+  "ui.rank2-world": "World",
+  "ui.rank2-g-place": "Finish placement to join a group.",
+  "ui.rank2-g-soft": "Your next ranked fight puts you in a group.",
+  "ui.rank2-soon": "The boards are not open yet. Your rank is kept on this device.",
+  "ui.rank2-empty": "No one is ranked yet this month. Be the first!",
+  "ui.rank2-loading": "Loading the board…",
+  "ui.rank2-ex": "Expedition rank"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

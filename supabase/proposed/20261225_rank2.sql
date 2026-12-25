@@ -260,7 +260,7 @@ begin
   end if;
   update public.player_ranks set state = s, pts = (s ->> 'pts')::float8, listed = on_board, group_id = g, last_at = now(),
     reached_at = case when pts is distinct from (s ->> 'pts')::float8 then now() else reached_at end where profile_id = p_uid and kind = p_kind;
-  return o - 'state';
+  return o;
 end $$;
 -- An event left unfinished: the first few a month cost nothing (a crash, a lost phone), then each is a loss / a run without a win.
 create or replace function public.rank_lapse(p_id bigint) returns void language plpgsql security definer set search_path = '' as $$
@@ -271,7 +271,7 @@ begin
   select count(*) into n from public.rank_events where profile_id = e.profile_id and kind = e.kind and status = 'lapsed' and closed_at >= date_trunc('month', now() at time zone 'utc') at time zone 'utc';
   if n <= (select (limits ->> 'free')::int from public.rank_config where id = 1) then return; end if;
   o := public.rank_write(e.profile_id, e.kind, jsonb_build_object('s', 0, 'wins', 0, 'opp', e.opp_pts));
-  update public.rank_events set result = o || '{"lapsed":true}'::jsonb where id = p_id;
+  update public.rank_events set result = (o - 'state') || '{"lapsed":true}'::jsonb where id = p_id;
 end $$;
 
 -- 4. What a player may call ---------------------------------------------------------------------------------------------------------------------------
@@ -322,7 +322,7 @@ begin
     o := '{"refused":"fast"}'::jsonb;
   elsif p_kind = 'collection' and p_outcome = 0 then o := '{"draw":true}'::jsonb;   -- a draw moves nothing
   else o := public.rank_write(u, p_kind, case when p_kind = 'collection' then jsonb_build_object('s', greatest(0, p_outcome), 'opp', e.opp_pts) else jsonb_build_object('wins', p_outcome, 'opp', e.opp_pts) end); end if;
-  update public.rank_events set status = 'done', closed_at = now(), result = o where id = e.id;
+  update public.rank_events set status = 'done', closed_at = now(), result = o - 'state' where id = e.id;
   return jsonb_build_object('status', 'done') || o;
 end $$;
 
@@ -369,7 +369,7 @@ begin
     insert into public.rank_events (profile_id, kind, ref, opp_pts, status, closed_at) values (u, 'live', new.id::text, case when u = a.profile_id then pb else pa end, 'done', now()) on conflict do nothing;
     if found then
       o := public.rank_write(u, 'live', jsonb_build_object('s', case when new.winner_id = u then 1 else 0 end, 'opp', case when u = a.profile_id then pb else pa end));
-      update public.rank_events set result = o where profile_id = u and kind = 'live' and ref = new.id::text;
+      update public.rank_events set result = o - 'state' where profile_id = u and kind = 'live' and ref = new.id::text;
     end if;
   end loop;
   return new;

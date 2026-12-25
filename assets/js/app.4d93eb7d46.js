@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9706c9e7d148', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '9347da3710a6', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -10946,7 +10946,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} }
+function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
   try{
@@ -16233,7 +16233,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.455733d366.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.d651de73f5.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -16716,7 +16716,6 @@ function checkXpMilestones(){
   awardXp(total, fresh.length===1 ? fresh[0].label : `${fresh.length} milestones`);
   if(!(fresh.length === 1 && fresh[0].id === 'tutorial') && !rel3MomentOn() && !rewardXpBarUp()) showToast(TX('toast.xp', {total, v2: fresh.length===1 ? fresh[0].label : fresh.length + ' milestones'}), 'ok');
 }
-const DOPA_RANK_KEY = 'bramblewood_rank_best_v1';
 const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';
 const DOPA_SOFT = '.rr-ico, .qf-ribbon';
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';
@@ -16752,17 +16751,10 @@ function dopaPump(){
   const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
   const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
 }
-function dopaRankNote(before, after){
-  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
-  if(m.dopaRank) return; m.dopaRank = 1;
-  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
-  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
-  if(!isFinite(best)) best = a.tierIndex;
-  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
-  if(step <= 0) return;
+function dopaRankNote(a, b, big){
   const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
   if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
-  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: !!big, level, labels}));
 }
 function dopaAchvCheck(){
   if(!loadTutorialDone() || document.body.classList.contains('bw-in-match')) return;
@@ -17806,21 +17798,21 @@ function pvpCandidates(std){
 function pickPvpStranger(seed, std){
   let recent = []; try{ recent = JSON.parse(localStorage.getItem(PVP_RECENT_KEY)||'[]'); }catch(e){}
   const lvl = std ? (deckPowerLevel(std, null) || 1) : myPvpDeckLevel();
-  const res = Ghosts.matchPvp({rating: myRating, deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
+  const res = Ghosts.matchPvp({rating: rankPoolRating()  , deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
   if(res.opponent){ recent = [res.opponent.owner].concat(recent.filter(o=> o!==res.opponent.owner)).slice(0, 5); try{ localStorage.setItem(PVP_RECENT_KEY, JSON.stringify(recent)); }catch(e){} }
   return res;
 }
 function pvpOpponentPool(){ return {decks: pvpCandidates()}; }
 function recordMyPvpDeck(stdDeck){
   if(!Ghosts) return;
-  const tier = Ghosts.tierIndexForRating(myRating);
+  const mine = rankPoolRating(), tier = Ghosts.tierIndexForRating(mine);
   if(stdDeck){
-    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: Math.round(myRating), deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
+    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: mine, deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
     try{ localStorage.setItem(PVP_STD_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpStdDecks(), se, 200))); }catch(e){}
     livePushGhost('pvp', PVP_STD_STAGE + tier, {deck: se.deck, rating: se.rating, deckLevel: se.deckLevel, format:'standard'});
     return;
   }
-  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: Math.round(myRating), deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
+  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: mine, deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
   try{ localStorage.setItem(PVP_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpDecks(), entry, 200))); }catch(e){}
   livePushGhost('pvp', tier, {deck: entry.deck, rating: entry.rating, deckLevel: entry.deckLevel});
 }
@@ -17831,16 +17823,17 @@ function pvpTileHTML(){
     ${pvpPortentHTML()}
     <span class="amb-ico">⚔️</span><span class="amb-lbl">PvP</span>
     <span class="amb-sub">A stranger's deck from your tier</span>
-    <span class="async-run-line">🏅 ${escapeHtml(rankForRating(myRating).label)} · rating ${Math.round(myRating)} · your deck Lv ${myPvpDeckLevel()}</span>
+    <span class="async-run-line">🏅 ${escapeHtml(rankLabel('collection'))} · your deck Lv ${myPvpDeckLevel()}</span>
     <span class="async-run-line"><b>${left}/${PVP_TICKETS_PER_DAY}</b>🎟️${nx==null ? '' : ` ${clockText(nx)}`}</span>
   </button>`;
 }
 function settlePvpAfterMatch(m){
   const won = m.winner===1;
   const oppRating = (m.pvpGhost && m.pvpGhost.rating) || Ghosts.tierMidRating(Ghosts.tierIndexForRating(myRating));
-  const { newRating, delta } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
+  const { newRating } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
   myRating = newRating; saveRatingLocal(); cloudPushRating();
-  m.pvpRatingDelta = delta;
+  m.rankOut = rankFinish('collection', matchUidOf(m), won ? 1 : m.winner === 0 ? 0 : -1, rankFromRating(oppRating), out=>{ m.rankOut = out; m.pvpRatingDelta = out.d || 0; if(matchState === m) document.querySelectorAll('.winloss-card .rank2-res').forEach(e=>{ e.innerHTML = rankOutHTML(out); }); });
+  m.pvpRatingDelta = m.rankOut.d || 0;
   const g = econPay('arena', 'gold', won ? 4 : m.winner===0 ? 2 : 1), d = econPay('arena', 'dust', (won && Math.random() < 0.25) ? 1 : 0), l = won ? 3 : m.winner===0 ? 2 : 1;
   grantCurrency('gold', g); if(d) grantCurrency('dust', d); grantCurrency('laurels', l);
   m.pvpRewardEarned = {gold:g, dust:d, laurels:l};
@@ -17976,7 +17969,7 @@ function wireArenaFieldShowcase(root){
   if(!root._ar3Outside){ root._ar3Outside = true; document.addEventListener('pointerdown', e=>{ if(!root.isConnected) return; if(!(e.target.closest && e.target.closest('[data-ar3-field]'))) root.querySelectorAll('[data-ar3-field].is-open').forEach(el=>{ el.classList.remove('is-open'); el.setAttribute('aria-expanded', 'false'); }); }, true); }
 }
 function arenaPvpPairHTML(){
-  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), rk = rankForRating(myRating), sd = loadStandardDeck(), sdN = deckTotal(sd);
+  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), sd = loadStandardDeck(), sdN = deckTotal(sd);
   const tk = `<span class="ar3-tk" title="${escapeAttr(TX('ui.ar-tickets-tip', {cap: PVP_TICKETS_PER_DAY}))}"><b>${left}/${PVP_TICKETS_PER_DAY}</b> 🎟️${nx == null ? '' : ` <small>+1 ${clockText(nx)}</small>`}</span>`;
   return `<div class="ar3-pvp" role="group" aria-label="PvP">
     <div class="ar3-pvp-row">
@@ -17985,7 +17978,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="${escapeAttr(_t('Ranking'))}">🏅 <b>${escapeHtml(rankLabel('collection'))}</b></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -25181,6 +25174,7 @@ function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta);
   const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
+  rankRunDone(s.run);
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
   expCosSync(p);
@@ -25348,6 +25342,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
+  rankOpen('expedition', run.id);
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -29487,7 +29482,7 @@ function startMatchInner(mode, opts, standardDeck){
   if(mode==='pvp'){
     if(!Ghosts) return;
     if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; }
-    asyncStage = pvpStageForRating(myRating);
+    asyncStage = pvpStageForRating(rankPoolRating());
     try{ fxHook('pvpTicketUsed'); }catch(e){}
     try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){}
     setDialogueFlag('rel2_pvp_seen', true);
@@ -29530,6 +29525,7 @@ function startMatchInner(mode, opts, standardDeck){
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, arenaRuleset, caged, battleMode: arenaMode,
     mode: mode==='pc' ? 'pc' : (mode==='async' ? 'async' : (mode==='pvp' ? 'pvp' : (mode==='gauntlet' ? 'gauntlet' : 'ai'))), active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
+  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null);
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
@@ -29539,7 +29535,7 @@ function startMatchInner(mode, opts, standardDeck){
     const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
     const opp = mode==='pc'
       ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
-      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankForRating(asyncGhost.rating).label} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
+      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
       : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
     if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
     matchState.opponentName = opp.name;
@@ -36806,7 +36802,7 @@ function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
   const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
-    rankAtLeast: r=> tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    rankAtLeast: r=> rankAtLeastName(r)   || tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 function cos2SyncAvatar(){
@@ -37889,7 +37885,6 @@ function liveResultHTML(m){
   if(m.mode!=='liveRanked') return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
-      <span class="conquest-rank-badge" title="${escapeAttr(TX('results.your-ranked-tier-after-this-match'))}">${m.liveRankAfter.label}</span>
       <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
       ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}` : note ? `
       <span class="hud-pill" role="status">${TX(note)}</span>` : `
@@ -37931,7 +37926,7 @@ function matchStatsHTML(m){
     </div>` : '';
   const pReward = m.pvpRewardEarned;
   const pvpHTML = (m.mode==='pvp' && pReward) ? `<div class="winloss-conquest-rewards">
-      <span class="hud-pill ${m.pvpRatingDelta>=0?'raid-rating-up':'raid-rating-down'}">${TX('results.rating-2', {v1: m.pvpRatingDelta>=0?'▲':'▼', pvpRatingDelta: Math.abs(m.pvpRatingDelta)})}</span>
+      <div class="rank2-res">${rankOutHTML(m.rankOut)}</div>
       <span class="hud-pill forge-cur-gold">${TX('results.maple-leaves', {mapleLeafIconHTML: mapleLeafIconHTML(), v2: rewardCountSpan(pReward.gold)})}</span>
       ${pReward.laurels ? `<span class="hud-pill cur-laurels" title="${escapeAttr(TX('results.laurels-earned-only-in-arena-fights'))}">${TX('results.laurels', {v1: rewardCountSpan(pReward.laurels)})}</span>` : ''}
       ${pReward.dust ? `<span class="hud-pill forge-cur-dust">${TX('results.dust', {v1: rewardCountSpan(pReward.dust)})}</span>` : ''}
@@ -48503,51 +48498,6 @@ function netErrorHTML(what, retryName, retryFn){
   return `<div class="empty-hint net-error" role="alert"><div>⚠️ ${escapeHtml(what)}</div>${retryName ? `<button type="button" class="btn small" data-net-retry="${escapeAttr(retryName)}" style="margin-top:8px">${escapeHtml(TX('net.retry'))}</button>` : ''}</div>`;
 }
 function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
-let cloudLeaderboard = null;
-let cloudLeaderboardError = false;
-async function loadLeaderboard(){
-  if(!sbClient){ setTimeout(()=>{ if(sbClient) loadLeaderboard(); }, 1500); return; }
-  try{
-    const { data, error } = await sbClient.from('profiles').select('id, display_name, rating').order('rating', {ascending:false}).limit(50);
-    if(error) throw error;
-    cloudLeaderboard = data || []; cloudLeaderboardError = false;
-  }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
-  if(currentTab==='ranking') renderRanking();
-}
-const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
-function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; }
-function renderRanking(){
-  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
-  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
-  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
-  root.innerHTML = `<div class="uwr">
-    <div class="uwr-side">
-      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
-        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
-        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
-        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
-        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
-      </section>
-      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
-      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
-    </div>
-    <section class="uwr-board">
-      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
-      <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
-        : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
-        : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </section>
-  </div>`;
-  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
-  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
-  if(cloudLeaderboard===null) loadLeaderboard();
-}
-function leaderboardTableHTML(rows){
-  if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
-    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
-  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
-}
 let myGuild = null;
 let myGuildMembers = null;
 let guildBrowseList = null;
@@ -48953,13 +48903,12 @@ function guildBrowseListHTML(list){
 }
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
-  const rank = rankForRating(myRating);
   return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar())  }>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
         <div class="pp-who"><div class="pp-name ui16-name">${ui16NameHTML(loadAvatar(), myProfile ? myProfile.name : 'Guest')}</div><div class="pp-title">${escapeHtml(avatarTitleLabel(loadAvatar()))}</div></div>
-        <span class="conquest-rank-badge pp-rank">${rank.label}</span>
+        <span class="conquest-rank-badge pp-rank">${escapeHtml(rankLabel('collection'))}</span>
       </div>
       ${d ? deckShowcaseHTML(d) : '<p class="panel-sub">No deck yet.</p>'}
       ${tabOpen('deck') ? '<button type="button" class="btn small" id="ppEditDeckBtn">🃏 Edit this deck</button>' : ''}
@@ -49321,7 +49270,7 @@ function renderTrailPage(){
 }
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500);
 function profileHeroHTML(){
-  const av = loadAvatar(), L = playerLevelInfo(), rank = rankForRating(myRating);
+  const av = loadAvatar(), L = playerLevelInfo();
   const name = myProfile ? myProfile.name : 'Guest';
   return `<section class="pf-hero" ${ui16LookAttrs(av)  }>${cos2DecoHTML(av)  }
     <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
@@ -49333,8 +49282,8 @@ function profileHeroHTML(){
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
       ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
-      <span class="conquest-rank-badge">${rank.label}</span>
+    <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
+      <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>
     </div>
     ${cos2StripHTML()  }
   </section>`;
@@ -53248,6 +53197,350 @@ const api = {KEY, KINDS, get DATA(){ return D; }, setData, list, byId, forMap, i
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+window.BRAMBLEWOOD_RANKS = {"version":1,"ladder":{"tiers":10,"steps":10,"stepPts":10,"names":["Acorn","Sprout","Sapling","Thicket","Grove","Heartwood","Elderwood","Ironbark","Moonwood","Starwood"],"top":{"name":"Evergreen","minPts":1000,"size":100,"share":0.01}},"climb":{"unitK":20,"theta":[-10,-8,-5,-2,0,1,1,1,2,2]},"kinds":{"collection":{"K":25,"W":1200,"edge":0.043,"tau":0.5,"softBelow":415,"resets":true,"streak":true},"live":{"K":25,"W":1200,"edge":0,"tau":0.5,"softBelow":422,"resets":true,"streak":true},"expedition":{"K":60,"W":1200,"p0":0.696,"tau":0.5,"softBelow":366,"thetaScale":1.5,"resets":false,"streak":false,"run":{"hearts":3,"winTo":10,"healAtWin":3,"heal":1},"scoreGamma":1,"lossCap":20}},"placement":{"games":3,"finalGames":4,"finalSpread":5,"prior":{"mu":400,"sd":250},"returnSd":150,"grid":{"lo":0,"hi":1200,"step":10},"cap":499,"softBelow":415,"oppLo":50,"oppHi":600},"guards":{"floors":[100,200,300],"shieldGames":3,"holdMargin":50,"streak":{"from":3,"bonusK":0.5,"belowTier":8},"resetBonus":{"mult":2,"behindTiers":1}},"reset":{"map":[0,0,1,2,3,4,4,5,5,5],"maxMonths":4},"match":{"expRamp":[[2,-2],[4,-1],[9,0]],"own":0.75,"near":0.25,"widenSec":[15,30,45],"ghostAfterSec":45,"minPool":12},"casual":{"K":24,"start":1500,"halfLifeDays":3}};
+(function(root){
+'use strict';
+let CFG = null;
+try{ if(typeof require === 'function') CFG = require('./canonical/ranks.json'); }catch(e){ CFG = null; }
+if(!CFG && root && root.BRAMBLEWOOD_RANKS) CFG = root.BRAMBLEWOOD_RANKS;
+const cache = {dist: new Map(), exp: new Map()};
+function configure(cfg){ CFG = cfg; cache.dist.clear(); cache.exp.clear(); return api; }
+function config(){ return CFG; }
+const LN10 = Math.log(10), sig = x=> 1 / (1 + Math.exp(-x)), logit = p=> Math.log(p / (1 - p));
+const clamp = (x, a, b)=> Math.max(a, Math.min(b, x));
+const kindOf = kind=>{ const k = CFG.kinds[kind]; if(!k) throw new Error('unknown rank kind: ' + kind); return k; };
+const stepPts = ()=> CFG.ladder.stepPts, tierPts = ()=> CFG.ladder.steps * CFG.ladder.stepPts, topPts = ()=> CFG.ladder.tiers * tierPts();
+function rankOf(pts){
+  const p = Math.max(0, Number(pts) || 0);
+  if(p >= topPts()) return {tier: CFG.ladder.tiers, step: CFG.ladder.steps, top: true};
+  return {tier: Math.floor(p / tierPts()) + 1, step: Math.floor((p % tierPts()) / stepPts()) + 1, top: false};
+}
+const tierOf = pts=> rankOf(pts).tier;
+const stepIndex = pts=> Math.floor(clamp(Number(pts) || 0, 0, topPts() - 1) / stepPts());
+const tierFloor = tier=> (tier - 1) * tierPts();
+function ptsOf(r){ if(r && Number.isFinite(r.pts)) return r.pts; if(!r || !Number.isFinite(r.tier) || !Number.isFinite(r.step)) return NaN;
+  return tierFloor(r.tier) + (r.step - 1) * stepPts() + stepPts() / 2; }
+function oppMean(opps, fallback){ const xs = (opps || []).filter(Boolean).map(ptsOf).filter(Number.isFinite); return xs.length ? xs.reduce((a, b)=> a + b, 0) / xs.length : fallback; }
+function theta(kind, tier){ const k = kindOf(kind); return CFG.climb.theta[clamp(tier, 1, CFG.ladder.tiers) - 1] * (k.thetaScale != null ? k.thetaScale : k.K / CFG.climb.unitK); }
+function expect1v1(kind, me, opp){ const k = kindOf(kind); return sig(LN10 * (me - opp) / k.W + (k.edge || 0)); }
+function runDist(p0){
+  const key = Math.round(clamp(p0, 0, 1) * 1e4); if(cache.dist.has(key)) return cache.dist.get(key);
+  const p = key / 1e4;
+  const R = CFG.kinds.expedition.run, H = R.hearts, N = R.winTo, out = new Array(N + 1).fill(0);
+  let cur = [{w: 0, h: H, pr: 1}];
+  while(cur.length){
+    const nxt = new Map();
+    const add = (w, h, pr)=>{ const k = w * 16 + h; nxt.set(k, (nxt.get(k) || 0) + pr); };
+    cur.forEach(s=>{
+      const w2 = s.w + 1, h2 = w2 === R.healAtWin ? Math.min(H, s.h + R.heal) : s.h;
+      if(w2 >= N) out[N] += s.pr * p; else add(w2, h2, s.pr * p);
+      if(s.h - 1 <= 0) out[s.w] += s.pr * (1 - p); else add(s.w, s.h - 1, s.pr * (1 - p));
+    });
+    cur = [...nxt.keys()].sort((a, b)=> a - b).map(k=> ({w: k >> 4, h: k & 15, pr: nxt.get(k)}));
+  }
+  cache.dist.set(key, out); return out;
+}
+function runScore(wins){ const X = CFG.kinds.expedition, N = X.run.winTo, w = clamp(Math.round(Number(wins) || 0), 0, N);
+  return Array.isArray(X.score) ? X.score[w] : Math.pow(w / N, X.scoreGamma || 1); }
+function fightChance(me, opp){ const X = CFG.kinds.expedition; return sig(logit(X.p0) + LN10 * (me - opp) / X.W); }
+function expectRun(me, opp){
+  const d = Math.round(me - opp); if(cache.exp.has(d)) return cache.exp.get(d);
+  const dist = runDist(fightChance(d, 0)); let e = 0; dist.forEach((pr, w)=> e += pr * runScore(w));
+  cache.exp.set(d, e); return e;
+}
+function resultDelta(kind, myPts, rec){
+  const k = kindOf(kind), opp = oppMean(rec.opponents, myPts);
+  if(kind === 'expedition'){
+    const wins = Number.isFinite(rec.wentOutAt) ? rec.wentOutAt : rec.wins, S = runScore(wins), E = expectRun(myPts, opp);
+    return {elo: k.K * (S - E) - k.tau, S, E};
+  }
+  if(!(rec.wins > 0) && !(rec.losses > 0)) return null;
+  const S = rec.wins > 0 ? 1 : 0, E = expect1v1(kind, myPts, opp);
+  return {elo: k.K * (S - E) - k.tau, S, E};
+}
+function newState(kind, season){ kindOf(kind);
+  return {v: 1, kind, season: season || null, pts: null, placement: {games: [], prior: Object.assign({}, CFG.placement.prior)},
+    soft: null, held: 1, floor: 0, shield: 0, streak: 0, bonusUntil: 0, games: 0, peak: 0, best: 0}; }
+const copy = st=> Object.assign({}, st, {placement: st.placement ? {games: st.placement.games.slice(), prior: Object.assign({}, st.placement.prior)} : null,
+  soft: st.soft ? Object.assign({}, st.soft) : null});
+function posterior(kind, pl){
+  const G = CFG.placement.grid, pr = pl.prior, xs = [], lp = [];
+  for(let x = G.lo; x <= G.hi; x += G.step){
+    let l = -0.5 * Math.pow((x - pr.mu) / pr.sd, 2);
+    pl.games.forEach(g=>{
+      if(kind === 'expedition') l += Math.log(Math.max(1e-12, runDist(fightChance(x, g.opp))[clamp(g.wins, 0, CFG.kinds.expedition.run.winTo)]));
+      else { const p = expect1v1(kind, x, g.opp); l += Math.log(Math.max(1e-12, g.s ? p : 1 - p)); }
+    });
+    xs.push(x); lp.push(l);
+  }
+  const m = Math.max(...lp), w = lp.map(l=> Math.exp(l - m)), z = w.reduce((a, b)=> a + b, 0);
+  const mean = xs.reduce((a, x, i)=> a + x * w[i], 0) / z, sd = Math.sqrt(xs.reduce((a, x, i)=> a + (x - mean) * (x - mean) * w[i], 0) / z);
+  return {mean, sd};
+}
+function disagree(kind, games){
+  const g = games.slice(0, CFG.placement.games); if(g.length < CFG.placement.games) return false;
+  if(kind === 'expedition'){ const w = g.map(x=> x.wins); return Math.max(...w) - Math.min(...w) >= CFG.placement.finalSpread; }
+  return g[g.length - 1].s !== g[g.length - 2].s;
+}
+function placementStatus(st){
+  if(st.pts != null || !st.placement) return {done: true, count: 0, need: 0};
+  const P = CFG.placement, n = st.placement.games.length, post = posterior(st.kind, st.placement);
+  const need = disagree(st.kind, st.placement.games) ? P.finalGames : P.games;
+  return {done: false, count: n, need, final: n >= P.games && need > n, mean: post.mean, sd: post.sd};
+}
+function placementNext(st){
+  const P = CFG.placement, s = placementStatus(st); if(s.done) return null;
+  const x = clamp(Math.floor(s.mean / stepPts()) * stepPts() + stepPts() / 2, P.oppLo, P.oppHi);
+  return Object.assign({pts: x}, rankOf(x));
+}
+function place(st){
+  const P = CFG.placement, post = posterior(st.kind, st.placement), pts = clamp(Math.round(post.mean), 0, P.cap);
+  st.pts = pts; st.placement = null; st.est = Math.round(post.mean); st.estSd = Math.round(post.sd);
+  const cut = kindOf(st.kind).softBelow != null ? kindOf(st.kind).softBelow : P.softBelow;
+  st.soft = post.mean < cut ? {step: stepIndex(pts)} : null;
+  st.held = tierOf(pts); st.floor = reachedFloor(0, pts); st.shield = 0; st.streak = 0;
+  return st;
+}
+const reachedFloor = (floor, pts)=> CFG.guards.floors.reduce((f, x)=> pts >= x ? Math.max(f, x) : f, floor);
+function shown(st, opts){
+  const names = CFG.ladder.names;
+  if(st.pts == null){ const s = placementStatus(st); return {placement: true, count: s.count, need: s.need, final: !!s.final, label: '?'}; }
+  if(st.soft && stepIndex(st.pts) === st.soft.step) return {tier: 1, step: null, soft: true, name: names[0], label: names[0]};
+  const r = rankOf(st.pts), tier = Math.max(r.tier, st.held || 1), step = tier > r.tier ? 1 : r.step;
+  if(r.top){ const T = CFG.ladder.top, place = opts && opts.place; return {tier, step, top: true, place: place || null, name: T.name, label: place ? `${T.name} #${place}` : T.name}; }
+  return {tier, step, name: names[tier - 1], label: `${names[tier - 1]} ${step}`};
+}
+const shownLevel = sh=> sh.placement ? 0 : sh.top ? CFG.ladder.tiers + 1 : sh.tier;
+function applyResult(st0, rec){
+  const st = copy(st0), kind = st.kind, k = kindOf(kind), before = shown(st0), out = {elo: 0, drift: 0, bonus: 0, delta: 0, reveal: false, placed: false, promoted: false, demoted: false};
+  if(st.pts == null){
+    const next = placementNext(st), opp = oppMean(rec.opponents, next.pts);
+    if(kind === 'expedition') st.placement.games.push({opp, wins: Number.isFinite(rec.wentOutAt) ? rec.wentOutAt : rec.wins || 0});
+    else if(rec.wins > 0 || rec.losses > 0) st.placement.games.push({opp, s: rec.wins > 0 ? 1 : 0});
+    const s = placementStatus(st);
+    if(s.count >= s.need){ place(st); out.placed = true; }
+    return Object.assign(out, {state: st, before, after: shown(st)});
+  }
+  const res = resultDelta(kind, st.pts, rec);
+  if(!res) return Object.assign(out, {state: st, before, after: before, draw: true});
+  const G = CFG.guards, t0 = tierOf(st.pts), won = kind === 'expedition' ? res.S >= runScore(k.run.winTo) * 0.5 : res.S === 1;
+  let gain = res.elo - theta(kind, t0), bonus = 0;
+  if(kind !== 'expedition' && res.S === 1){
+    st.streak++;
+    if(k.streak && st.streak >= G.streak.from && t0 < G.streak.belowTier) bonus += G.streak.bonusK * k.K;
+  } else if(kind !== 'expedition') st.streak = 0;
+  if(st.bonusUntil && st.pts < st.bonusUntil && gain > 0 && won) { bonus += gain * (G.resetBonus.mult - 1); }
+  if(k.lossCap > 0) gain = Math.max(gain, -k.lossCap);
+  let pts = st.pts + gain + bonus;
+  if(st.shield > 0){ pts = Math.max(pts, tierFloor(t0)); st.shield--; }
+  pts = Math.max(0, st.floor, pts);
+  const t1 = tierOf(pts);
+  if(t1 > t0) st.shield = G.shieldGames;
+  st.floor = reachedFloor(st.floor, pts);
+  if(st.soft && stepIndex(pts) !== st.soft.step){ st.soft = null; out.reveal = true; }
+  if(t1 >= st.held) st.held = t1; else if(pts < tierFloor(st.held) - G.holdMargin) st.held = t1;
+  if(st.bonusUntil && pts >= st.bonusUntil) st.bonusUntil = 0;
+  out.elo = res.elo; out.drift = -theta(kind, t0); out.bonus = bonus; out.delta = pts - st.pts; out.S = res.S; out.E = res.E;
+  st.pts = pts; st.games++;
+  const after = shown(st), lv0 = shownLevel(before), lv1 = shownLevel(after);
+  out.promoted = !before.soft && lv1 > lv0 || before.soft && out.reveal && lv1 > 1; out.demoted = !before.soft && lv1 < lv0;
+  st.peak = Math.max(st.peak, lv1); st.best = Math.max(st.best, lv1);
+  return Object.assign(out, {state: st, before, after});
+}
+const monthIndex = key=>{ const m = /^(\d{4})-(\d{2})$/.exec(String(key || '')); return m ? Number(m[1]) * 12 + Number(m[2]) - 1 : null; };
+function resetOnce(st){
+  if(st.pts == null) return st;
+  const map = CFG.reset.map, r = rankOf(st.pts), to = map[r.tier - 1], old = st.pts;
+  if(!to){
+    return Object.assign(st, {pts: null, placement: {games: [], prior: {mu: old, sd: CFG.placement.returnSd}}, soft: null, held: 1, floor: 0, shield: 0, streak: 0, bonusUntil: 0, peak: 0});
+  }
+  const band = []; map.forEach((m, i)=> { if(m === to) band.push(i + 1); });
+  const idx = r.top ? band.length * CFG.ladder.steps - 1 : (r.tier - band[0]) * CFG.ladder.steps + (r.step - 1);
+  const step = Math.floor(idx * CFG.ladder.steps / (band.length * CFG.ladder.steps)) + 1;
+  const pts = tierFloor(to) + (step - 1) * stepPts() + stepPts() / 2, behind = old - CFG.guards.resetBonus.behindTiers * tierPts();
+  return Object.assign(st, {pts, soft: null, held: to, floor: reachedFloor(0, pts), shield: 0, streak: 0, bonusUntil: behind > pts ? behind : 0, peak: to});
+}
+function softReset(st0){ const st = copy(st0); return kindOf(st.kind).resets ? resetOnce(st) : st; }
+function ensureSeason(st0, season){
+  const st = copy(st0), a = monthIndex(st.season), b = monthIndex(season);
+  if(a == null || b == null || b <= a){ if(a == null) st.season = season; return st; }
+  st.lastPeak = {season: st.season, peak: st.peak};
+  if(kindOf(st.kind).resets) for(let i = 0; i < Math.min(b - a, CFG.reset.maxMonths); i++) resetOnce(st);
+  else st.peak = st.pts == null ? 0 : shownLevel(shown(st));
+  st.season = season; return st;
+}
+function rampShift(wins){ const r = (CFG.match.expRamp || []).find(x=> wins <= x[0]); return r ? r[1] : 0; }
+function matchBand(st, opts){
+  const M = CFG.match, o = opts || {}, pts = st.pts != null ? st.pts : (placementNext(st) || {pts: 0}).pts;
+  const t = clamp(tierOf(pts) + (st.kind === 'expedition' ? rampShift(o.wins || 0) : 0), 1, CFG.ladder.tiers);
+  const widen = st.kind === 'live' ? M.widenSec.filter(s=> (o.waitSec || 0) >= s).length : 1 + (o.widen || 0);
+  return {tier: t, pts, lo: Math.max(1, t - widen), hi: Math.min(CFG.ladder.tiers, t + widen), own: M.own, near: M.near,
+    ghost: st.kind === 'live' && (o.waitSec || 0) >= M.ghostAfterSec};
+}
+function casualUpdate(rating, oppRating, s){ const C = CFG.casual, r = Number.isFinite(rating) ? rating : C.start;
+  return r + C.K * (s - 1 / (1 + Math.pow(10, ((Number.isFinite(oppRating) ? oppRating : C.start) - r) / 400))); }
+function casualPick(pool, stage, rnd, now){
+  const list = (pool || []).filter(e=> e && Number.isFinite(e.stage)); if(!list.length) return null;
+  const best = Math.min(...list.map(e=> Math.abs(e.stage - stage))), cands = list.filter(e=> Math.abs(e.stage - stage) === best);
+  const hl = CFG.casual.halfLifeDays * 864e5, w = cands.map(e=> Math.pow(0.5, Math.max(0, (now - (e.at || 0))) / hl)), z = w.reduce((a, b)=> a + b, 0);
+  let x = rnd() * z; for(let i = 0; i < cands.length; i++){ x -= w[i]; if(x < 0) return cands[i]; }
+  return cands[cands.length - 1];
+}
+const api = {configure, config, disagree, rankOf, tierOf, stepIndex, ptsOf, theta, expect1v1, runDist, runScore, fightChance, expectRun, resultDelta,
+  newState, placementStatus, placementNext, applyResult, shown, softReset, ensureSeason, rampShift, matchBand, casualUpdate, casualPick};
+if(typeof module !== 'undefined' && module.exports) module.exports = api;
+if(root) root.BramblewoodRank = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+const RANK_KEY = 'bramblewood_rank_v1', RANK_KINDS = ['collection', 'expedition'];
+const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'mr', 'mdd', 'mfj', 'mo', 'mj3', 'mz'];
+const rankNum = v=> Number.isFinite(Number(v)) && v != null ? Number(v) : null;
+const rankMonth = ()=> new Date().toISOString().slice(0, 7);
+function rankParse(raw){
+  let o = null; try{ o = JSON.parse(raw || 'null'); }catch(e){} const isO = x=> !!x && typeof x === 'object' && !Array.isArray(x), out = {last: {}, open: {}, wait: {}, srv: isO(o) && o.srv ? 1 : 0};
+  if(!isO(o)) return out;
+  RANK_KINDS.forEach(k=>{ const st = o[k];
+    if(isO(st) && st.kind === k && /^\d{4}-\d{2}$/.test(st.season || '') && (rankNum(st.pts) != null ? st.pts >= 0 : isO(st.placement) && Array.isArray(st.placement.games) && st.placement.games.length < 5 && st.placement.games.every(isO) && isO(st.placement.prior))) out[k] = st;
+    if(isO(o.last) && isO(o.last[k])) out.last[k] = o.last[k]; ['open', 'wait'].forEach(f=>{ if(isO(o[f]) && isO(o[f][k])) out[f][k] = o[f][k]; }); });
+  return out;
+}
+function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }
+function rankSave(s){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(s)); }catch(e){} }
+function rankMerge(a, b){
+  const A = rankParse(a), B = rankParse(b), n = st=> !st ? -1 : (st.games | 0) + (st.pts != null ? 9 : st.placement.games.length);
+  RANK_KINDS.forEach(k=>{ const x = A[k], y = B[k]; if(y && (!x || y.season > x.season || y.season === x.season && n(y) > n(x))){ A[k] = y; if(B.last[k]) A.last[k] = B.last[k]; } });
+  A.srv = A.srv || B.srv; return JSON.stringify(A);
+}
+PROGRESS_KEYS.push(RANK_KEY); PROGRESS_MERGE_KEYS[RANK_KEY] = rankMerge;
+const rankFromRating = r=> (r - 1050) / .9, rankToRating = p=> Math.round(1050 + p * .9);
+function rankState(kind, s){
+  s = s || rankLoad(); const RK = BramblewoodRank; if(s[kind]) return RK.ensureSeason(s[kind], rankMonth());
+  const st = RK.newState(kind, rankMonth()); if(kind === 'collection' && myRating !== RANK_MEAN) st.placement.prior = {mu: Math.max(50, Math.min(600, rankFromRating(myRating))), sd: RK.config().placement.returnSd};
+  return st;
+}
+function rankText(sh, place){
+  const L = BramblewoodRank.config().ladder;
+  if(!sh || sh.placement || sh.lv === 0) return '?';
+  if(sh.top) return _t(L.top.name) + (place ? ' #' + place : '');
+  return _t(L.names[sh.tier - 1]) + (sh.step ? ' ' + sh.step : '');
+}
+const rankLv = sh=> !sh || sh.placement ? 0 : sh.lv != null ? sh.lv : sh.top ? 11 : sh.tier;
+function rankLabel(kind){ return rankText(BramblewoodRank.shown(rankState(kind))); }
+function rankPtsLabel(pts){ return rankText(BramblewoodRank.rankOf(Math.max(0, pts))); }
+function rankSeek(kind){ const st = rankState(kind); return st.pts != null ? st.pts : BramblewoodRank.placementNext(st).pts; }
+function rankPoolRating(){ return rankToRating(rankSeek('collection')); }
+function rankAtLeastName(r){ const i = BramblewoodRank.config().ladder.names.findIndex(n=> n.toLowerCase() === String(r || '').toLowerCase()), st = rankState('collection'); return i >= 0 && Math.max(st.best | 0, rankLv(BramblewoodRank.shown(st))) > i; }
+let rankMissing = false, rankHome = {}, rankHomeAt = {}, rankHomeErr = {};
+const rankRef = id=> String(id || '').replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 64);
+const rankOnline = ()=> !rankMissing && !!sbClient && isSignedIn();
+async function rankCall(fn, args){
+  try{ const {data, error} = await sbClient.rpc(fn, args); if(!error) return data || {}; if(rpcMissing(error)) rankMissing = true; return {err: error}; }
+  catch(e){ return {err: e}; }
+}
+async function rankFlush(kind){
+  const w = rankLoad().wait[kind]; if(!w || !rankOnline()) return; const d = await rankCall('rank_report', {p_kind: kind, p_ref: w.ref, p_outcome: w.outcome});
+  if(!d.err){ const s = rankLoad(); delete s.wait[kind]; rankTake(kind, s, d); rankSave(s); }
+}
+function rankTake(kind, s, d){
+  const out = d.state ? rankOut(kind, rankState(kind, s), d.state, d) : d.already && d.after ? {a: d.after, d: d.delta == null ? null : Math.round(d.delta)} : {note: d.draw ? 'draw' : d.refused ? 'fast' : 'lapsed'};
+  if(d.state) s[kind] = d.state; s.last[kind] = out; delete rankHomeAt[kind]; return out;
+}
+async function rankOpen(kind, id, opponent){
+  const ref = rankRef(id), s = rankLoad(), was = s.open[kind]; if(!ref || was && was.ref === ref && was.how === 'open') return;
+  const put = how=>{ const s2 = rankLoad(); s2.open[kind] = {ref, how}; if(how === 'open') s2.srv = 1; rankSave(s2); };
+  put(s.srv && isSignedIn() && !rankMissing ? 'fail' : 'local'); if(!rankOnline()) return;
+  await rankFlush(kind);
+  const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null});
+  if(!d.err) put('open'); else if(rankMissing) put('local');
+}
+function rankFinish(kind, id, outcome, oppPts, done){
+  const ref = rankRef(id), s = rankLoad(), st = rankState(kind, s), o = s.open[kind], how = o && o.ref === ref ? o.how : 'local', say = note=>{ const out = {note}; s.last[kind] = out; rankSave(s); return out; };
+  delete s.open[kind];
+  if(how === 'open'){
+    s.wait[kind] = {ref, outcome}; if(!rankOnline()) return say('wait');
+    const out = say('counting');
+    rankCall('rank_report', {p_kind: kind, p_ref: ref, p_outcome: outcome}).then(d=>{ const s2 = rankLoad(); let a = {note: 'wait'}; if(d.err) s2.last[kind] = a; else { delete s2.wait[kind]; a = rankTake(kind, s2, d); } rankSave(s2); if(a.a) rankMoment(a); done(a); });
+    return out;
+  }
+  if(how === 'fail') return say('offline'); if(kind === 'collection' && !outcome) return say('draw');
+  const me = rankSeek(kind), opp = Math.max(me - 200, Math.min(me + 200, oppPts == null ? me : oppPts));
+  const r = BramblewoodRank.applyResult(st, kind === 'expedition' ? {wentOutAt: outcome, opponents: [{pts: opp}]} : {wins: outcome > 0 ? 1 : 0, losses: outcome < 0 ? 1 : 0, opponents: [{pts: opp}]});
+  const out = rankOut(kind, st, r.state, r); s[kind] = r.state; s.last[kind] = out; rankSave(s); rankMoment(out); return out;
+}
+function rankOut(kind, st0, st1, r){
+  const RK = BramblewoodRank, small = sh=>{ const lv = rankLv(sh); return lv ? {lv, tier: sh.tier, step: sh.step || null, soft: !!sh.soft, top: !!sh.top} : {lv: 0, n: sh.count, max: sh.need, final: !!sh.final}; };
+  const out = {b: small(RK.shown(st0)), a: small(RK.shown(st1)), best: st0.best | 0}; if(r.delta == null || out.b.lv === 0) return out;
+  const n = v=> Math.round(Number(v) || 0), d = n(st1.pts) - n(st0.pts), climb = n(r.drift), bonus = n(r.bonus), guard = n(r.delta - (r.elo + r.drift + r.bonus)), res = d - climb - bonus - guard;
+  out.d = d; out.why = [[kind === 'expedition' ? 'run' : r.elo >= 0 ? 'win' : 'loss', res], [climb >= 0 ? 'climb' : 'high', climb], ['bonus', bonus], ['guard', guard]].filter((x, i)=> i === 0 || x[1]);
+  return out;
+}
+const RANK_WHY = {win: 'ui.rank2-win', loss: 'ui.rank2-loss', run: 'ui.rank2-run', climb: 'ui.rank2-climb', high: 'ui.rank2-high', bonus: 'ui.rank2-bonus', guard: 'ui.rank2-guard'};
+const RANK_NOTE = {wait: 'ui.rank2-wait', counting: 'ui.rank2-counting', offline: 'ui.rank2-offline', draw: 'ui.rank2-draw', fast: 'ui.rank2-fast', lapsed: 'ui.rank2-lapsed'};
+const rankPips = (n, max)=> `<span class="rank2-pips" aria-hidden="true">${Array.from({length: max || 3}, (_, i)=> `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+const rankDot = tier=> `<i class="uwr-dot map-theme-${RANK_PLACES[Math.max(0, Math.min(9, (tier || 1) - 1))]}" aria-hidden="true"></i>`;
+function rankOutHTML(o){
+  if(!o) return ''; if(RANK_NOTE[o.note]) return `<span class="rank2-out" role="status">${escapeHtml(TX(RANK_NOTE[o.note]))}</span>`;
+  const a = o.a; if(!a) return '';
+  if(!a.lv) return `<span class="rank2-out"><b>${escapeHtml(TX(a.final ? 'ui.rank2-final' : 'ui.rank2-place', {n: a.n | 0, max: a.max | 0}))}</b>${rankPips(a.n, a.max)}</span>`;
+  const d = rankNum(o.d), sg = v=> (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  return `<span class="rank2-out">${rankDot(a.tier)}<b>${escapeHtml(rankText(a))}</b>${d == null ? '' : `<span class="rank2-d ${d >= 0 ? 'raid-rating-up' : 'raid-rating-down'}" aria-label="${escapeAttr(TX('ui.rank2-pts', {n: sg(d)}))}">${d >= 0 ? '▲' : '▼'} <b>${Math.abs(d)}</b></span>`}</span>${
+    Array.isArray(o.why) && o.why.length ? `<span class="rank2-why">${o.why.filter(w=> RANK_WHY[w[0]]).map(w=> `<span>${escapeHtml(TX(RANK_WHY[w[0]]))} ${sg(Number(w[1]) || 0)}</span>`).join('')}</span>` : ''}`;
+}
+function rankMoment(o){
+  const a = o && o.a, b = o && o.b; if(!a || !a.lv) return; const step = x=> x.lv * 20 + (x.step || 0); if(b.lv && step(a) <= step(b)) return;
+  const as = x=> ({tierIndex: Math.max(0, x.lv - 1), sub: x.step || 0, subs: 10, tier: x.lv ? rankText(x).replace(/ \d+$/, '') : '?', label: rankText(x)});
+  dopaRankNote(as(b), as(a), a.lv > Math.max(o.best, b.lv));
+}
+let rankTab = 'group';
+async function rankHomeLoad(kind){
+  if(!sbClient || rankHomeAt[kind] === 'busy') return; rankHomeAt[kind] = 'busy'; if(isSignedIn()) await rankFlush(kind); const d = await rankCall('rank_home', {p_kind: kind}); rankHomeAt[kind] = Date.now(); rankHomeErr[kind] = !!d.err && !rankMissing;
+  if(!d.err){ rankHome[kind] = d; const s = rankLoad(); s.srv = 1; if(d.me && d.me.state && isSignedIn()) s[kind] = d.me.state; rankSave(s); }
+  if(currentTab === 'ranking') renderRanking();
+}
+function rankRowsHTML(rows){
+  if(!rows.length) return `<div class="empty-hint">${escapeHtml(TX('ui.rank2-empty'))}</div>`;
+  const li = p=>{ const sh = p.shown || {}, t = rankText(sh, sh.top ? p.n : 0); return `<li class="${p.me ? 'is-me' : ''}"><em>${p.n <= 3 ? ['🥇','🥈','🥉'][p.n - 1] : p.n}</em><i class="uwr-dot map-theme-${RANK_PLACES[(sh.tier || 1) - 1]}" role="img" title="${escapeAttr(t)}" aria-label="${escapeAttr(t)}"></i><span translate="no">${escapeHtml(p.name || 'Woodland Warrior')}</span><b>${Number(p.pts) || 0}</b></li>`; };
+  return `<ol class="uwr-podium">${rows.slice(0, 3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map(li).join('')}</ol>`;
+}
+function rankBoardHTML(kind, sh){
+  const h = rankHome[kind], say = k=> `<div class="empty-hint">${escapeHtml(TX(k))}</div>`;
+  if(rankMissing) return say('ui.rank2-soon');
+  if(rankHomeErr[kind] || (!h && typeof navigator !== 'undefined' && navigator.onLine === false)) return netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ rankHomeErr[kind] = false; delete rankHomeAt[kind]; renderRanking(); });
+  if(!h) return say('ui.rank2-loading');
+  if(rankTab === 'world') return rankRowsHTML(h.world || []);
+  if(!isSignedIn()) return say('ui.uiswarm1-rank-guest');
+  return h.group ? rankRowsHTML(h.group.rows || []) : say(sh.placement ? 'ui.rank2-g-place' : 'ui.rank2-g-soft');
+}
+function renderRanking(){
+  const kind = 'collection', RK = BramblewoodRank, L = RK.config().ladder, root = document.getElementById('view-ranking'), save = rankLoad(), st = rankState(kind, save), h = rankMissing ? null : rankHome[kind];
+  const place = h && h.me && h.me.place, sh = RK.shown(st, {place: h && place <= h.top ? place : 0}), lv = rankLv(sh), tier = lv ? sh.tier : 0, pts = lv && !sh.soft ? Math.floor(st.pts) : null;
+  const nextAt = lv && !sh.soft && !sh.top ? tier * 100 : null, next = nextAt == null ? '' : tier < 10 ? L.names[tier] : L.top.name, now = new Date();
+  const days = Math.ceil((Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1) - now) / 864e5), last = save.last[kind];
+  const you = !lv ? `<h2>?</h2><b>${escapeHtml(TX(sh.final ? 'ui.rank2-final' : 'ui.rank2-place', {n: sh.count, max: sh.need}))}</b>${rankPips(sh.count, sh.need)}<span>${escapeHtml(TX('ui.rank2-place-d', {n: sh.need}))}</span>`
+    : `<h2>${escapeHtml(rankText(sh, sh.place))}</h2>${pts == null ? '' : `<b>${escapeHtml(TX('ui.rank2-pts', {n: pts}))}</b>`}${next ? `<span class="uwr-bar" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, pts - (tier - 1) * 100))}%"></i></span><span>${escapeHtml(TX('ui.uiswarm1-rank-next', {n: Math.max(1, Math.ceil(nextAt - st.pts)), tier: _t(next)}))}</span>` : ''}`;
+  root.innerHTML = `<div class="uwr">
+    <div class="uwr-side">
+      <section class="uwr-you map-theme-${RANK_PLACES[lv ? tier - 1 : 0]}">${you}
+        ${last ? `<div class="rank2-last">${rankOutHTML(last.a && !last.a.lv ? null : last)}</div>` : ''}
+        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
+        <small>⏳ ${escapeHtml(TX('ui.rank2-days', {n: days}))} · ${escapeHtml(TX('ui.rank2-no-reward'))}</small>
+      </section>
+      <div class="uwr-me"><p><em>${place ? '#' + place : '–'}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${pts == null ? '' : pts}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
+      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${L.names.concat(L.top.name).map((t, k)=>{ const me = lv === k + 1; return `<li class="map-theme-${RANK_PLACES[Math.min(9, k)]}${me ? ' is-me' : k + 1 < lv ? ' is-past' : ''}"${me ? ' aria-current="true"' : ''}><b>${escapeHtml(_t(t))}</b><small>${k * 100}+</small></li>`; }).reverse().join('')}</ol>
+    </div>
+    <section class="uwr-board">
+      <div class="rank2-tabs" role="group" aria-label="${escapeAttr(_t('Ranking'))}">${[['group', '👥', 'ui.rank2-group'], ['world', '🌍', 'ui.rank2-world']].map(([k, i, t])=> `<button type="button" class="btn${rankTab === k ? ' primary' : ''}" data-rank2-tab="${k}" aria-pressed="${rankTab === k}">${i} ${escapeHtml(TX(t))}</button>`).join('')}</div>
+      <div id="leaderboardBody">${rankBoardHTML(kind, sh)}</div>
+    </section>
+  </div>`;
+  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
+  root.querySelectorAll('[data-rank2-tab]').forEach(b=> b.onclick = ()=>{ rankTab = b.dataset.rank2Tab; renderRanking(); const f = root.querySelector(`[data-rank2-tab="${rankTab}"]`); if(f) f.focus({preventScroll: true}); });
+  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'warn'); } };
+  if(!rankMissing && !rankHomeErr[kind] && (!rankHomeAt[kind] || rankHomeAt[kind] !== 'busy' && Date.now() - rankHomeAt[kind] > 30000)){ if(sbClient) rankHomeLoad(kind); else setTimeout(()=>{ if(currentTab === 'ranking' && !rankHome[kind]) renderRanking(); }, 1500); }
+}
+function rankRunDone(run){
+  if(!run || !(run.fights > 0) || run.rank) return; const id = run.id;
+  run.rank = rankFinish('expedition', id, Math.max(0, Math.min(10, run.wins | 0)), null, out=>{ expeditionUpdate(s=>{ if(!s.run || s.run.id !== id) return false; s.run.rank = out; return true; }); try{ expeditionOnSaveChanged(); }catch(e){} });
+}
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'};
 const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
 function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
@@ -55590,8 +55883,9 @@ M.chestOpen = function(items, o){
 M.chestSlots = function(items, o){ return M.chestOpen(items, Object.assign({}, o, {slots:true})); };
 M.chestStop = function(){ if(chestCur) chestCur.close(true); };
 M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
-const DOPA_TIERS = [{icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
-  {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}];
+const DOPA_TIERS = [{icon:'🌰', c:'#d8b07a', d:'#6a4420'}, {icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
+  {icon:'🌳', c:'#ffb27a', d:'#8a3a1a'}, {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🛡️', c:'#c4ccd4', d:'#4a525c'},
+  {icon:'🌙', c:'#c8c4ff', d:'#3a3a86'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}, {icon:'👑', c:'#8affc0', d:'#0f6a48'}];
 const DOPA_METAL = ['#e0a06a', '#e0a06a', '#dfe6ee', '#ffd56e', '#b9f3ff'];
 const dopaEsc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, ch=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
 const dopaLevel = o=> (o && (CHEST_LEVELS.includes(o.level) || o.level === 'none')) ? o.level : (RM() ? 'reduced' : 'high');
@@ -55684,7 +55978,7 @@ function dopaRoot(cls, html, sr, modal){
   return r;
 }
 const dopaCrest = (t, W, cls)=> `<div class="fxv-dp-crest${cls ? ' ' + cls : ''}" style="--W:${W}px; --c:${t.c}; --d:${t.d}"><i class="o"></i><i class="i"><b></b></i><span>${t.icon}</span></div>`;
-const dopaPips = (on, c)=> `<span class="fxv-dp-pips" style="--c:${c}">${[1, 2, 3, 4, 5].map(k=> `<span class="fxv-dp-pip${k < on ? ' on' : ''}" data-k="${k}"><i></i></span>`).join('')}</span>`;
+const dopaPips = (on, c, n)=> `<span class="fxv-dp-pips" style="--c:${c}">${Array.from({length: n || 5}, (_, i)=> i + 1).map(k=> `<span class="fxv-dp-pip${k < on ? ' on' : ''}" data-k="${k}"><i></i></span>`).join('')}</span>`;
 function dopaBits(T, host, n, cols, t0, reach, sz){
   for(let k = 0; k < n; k++){ const e = document.createElement('i'), a = (k/n)*Math.PI*2 + Math.random()*.5, d = reach*(.55 + Math.random()*.6), s = Math.max(3, Math.round(sz*(k % 3 ? .7 : 1.2))), d0 = t0 + Math.random()*60, dur = 520 + Math.random()*380;
     e.className = 'fxv-dp-bit'; e.style.cssText = `width:${s}px; height:${s}px; margin:${-s/2}px 0 0 ${-s/2}px; background:${cols[k % cols.length]};`; host.appendChild(e);
@@ -55694,10 +55988,10 @@ function dopaBits(T, host, n, cols, t0, reach, sz){
 M.rankUp = function(o){
   o = o || {}; const level = dopaLevel(o), L = o.labels || {};
   if(level === 'none' || !o.to || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
-  const to = o.to, from = o.from || to, tt = DOPA_TIERS[Math.max(0, Math.min(5, to.tierIndex | 0))], ft = DOPA_TIERS[Math.max(0, Math.min(5, from.tierIndex | 0))];
+  const to = o.to, from = o.from || to, tt = DOPA_TIERS[Math.max(0, Math.min(10, to.tierIndex | 0))], ft = DOPA_TIERS[Math.max(0, Math.min(10, from.tierIndex | 0))];
   const red = level === 'reduced', lo = level === 'low', hi = level === 'high', sr = (L.title || 'Rank up') + ': ' + (to.label || '');
   if(!o.big){
-    const W = 46, html = `<div class="fxv-dp-card" style="--c:${tt.c}">${dopaCrest(tt, W)}<span class="t"><b>${dopaEsc(L.title || 'Rank up!')}</b><span class="sw"><em>${dopaEsc(from.label || '')}</em><em>${dopaEsc(to.label || '')}</em></span>${dopaPips(to.sub, tt.c)}</span></div>`;
+    const W = 46, html = `<div class="fxv-dp-card" style="--c:${tt.c}">${dopaCrest(tt, W)}<span class="t"><b>${dopaEsc(L.title || 'Rank up!')}</b><span class="sw"><em>${dopaEsc(from.label || '')}</em><em>${dopaEsc(to.label || '')}</em></span>${dopaPips(to.sub, tt.c, to.subs)}</span></div>`;
     const root = dopaRoot('fxv-dp-rank is-small', html, sr, false), total = red ? 2600 : 2900, P = red ? 120 : 520;
     return dopaRun('rankUp', root, total, red ? 300 : 900, {tapEl: null}, (T, S)=>{
       const card = root.querySelector('.fxv-dp-card'), crest = card.querySelector('.fxv-dp-crest'), ems = card.querySelectorAll('.sw > em'), pip = card.querySelector(`.fxv-dp-pip[data-k="${to.sub}"]`);
@@ -55717,7 +56011,7 @@ M.rankUp = function(o){
   const html = `<div class="fxv-dp-dim"></div><div class="fxv-dp-at" style="--W:${W}px; --R:${R}px; --c:${tt.c}; --d:${tt.d}"><i class="fxv-dp-rays"></i>
     <div class="fxv-dp-shake"><div class="fxv-dp-old"><div class="fxv-dp-half l" style="--W:${W}px">${dopaCrest(ft, W)}</div><div class="fxv-dp-half r" style="--W:${W}px">${dopaCrest(ft, W)}</div></div>
     ${dopaCrest(tt, W, 'is-new')}<i class="fxv-dp-flash"></i><i class="fxv-dp-sparks"></i>
-    <div class="fxv-dp-txt fxv-dp-head">${dopaEsc(L.tierUp || 'New tier!')}</div><div class="fxv-dp-txt fxv-dp-name">${dopaEsc(to.tier || to.label || '')}</div>${dopaPips(to.sub, tt.c)}</div></div>
+    <div class="fxv-dp-txt fxv-dp-head">${dopaEsc(L.tierUp || 'New tier!')}</div><div class="fxv-dp-txt fxv-dp-name">${dopaEsc(to.tier || to.label || '')}</div>${dopaPips(to.sub, tt.c, to.subs)}</div></div>
     <div class="fxv-dp-hint">${dopaEsc(L.skip || 'Tap to skip')}</div>`;
   const root = dopaRoot('fxv-dp-rank is-big', html, sr, true), C = red ? 0 : 1100, settle = red ? 520 : C + 1300, total = settle;
   return dopaRun('rankUp', root, total, settle, {modal:true, dwell:o.dwell != null ? o.dwell : (red ? 2400 : 2600)}, (T, S)=>{

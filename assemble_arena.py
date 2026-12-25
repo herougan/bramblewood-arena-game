@@ -74,6 +74,8 @@ app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read
 app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
+# 2026-12-25 (package RANK2): the rank rules (BramblewoodRank, canonical/ranks.json without its note) and their page
+app_src += "\nwindow.BRAMBLEWOOD_RANKS = " + _page_json("canonical/ranks.json", ("note",)) + ";\n" + open(SCRATCH + "bramblewood-rank.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-rank-ui.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8").read()  # 2026-12-25 (EXSHELL1): the Expedition's screens; split_groups cuts them into the 'expedition' group
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)

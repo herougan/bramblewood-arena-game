@@ -1541,15 +1541,16 @@ M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.pla
 //    M.rankUp(o)        a ranked tier reached for the first time (o.big): the dim, the old crest trembles and cracks in two, the new one slams in
 //                       with rays and sparks, its name and its five pips; a tap / Enter / Space / Esc skips to the end, a second (or the dwell)
 //                       closes. Else the small one: a card drops from the top, the label turns over and the new pip pops. o.from / o.to:
-//                       rankForRating's {tierIndex, sub, label}.
+//                       {tierIndex 0-10, sub, subs (pips, 5 if left out), label}.
 //    M.achvPop(list, o) achievements became ready outside a fight: a card drops from the top, its medal (the achievement's icon, metal by its
 //                       tier) swings in on a ribbon and shines; a tap calls o.onOpen (the game opens Achievements).
 //    M.itemGet(items, o) field-kit items found: a pack pops up at o.at, wobbles, each item springs out with its name, then drops back in. Never
 //                       blocks: any tap ends it (the tap goes through).
 //    M.dopaStop() closes the one showing; M.dopaState() its plan and tracks (tests, tools/dopa1_frames_2026_12_23.js). Lab: manifest/dopa1.js.
 // =====================================================================================================================
-const DOPA_TIERS = [{icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
-  {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}];
+const DOPA_TIERS = [{icon:'🌰', c:'#d8b07a', d:'#6a4420'}, {icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
+  {icon:'🌳', c:'#ffb27a', d:'#8a3a1a'}, {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🛡️', c:'#c4ccd4', d:'#4a525c'},
+  {icon:'🌙', c:'#c8c4ff', d:'#3a3a86'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}, {icon:'👑', c:'#8affc0', d:'#0f6a48'}]; // 2026-12-25 (RANK2): the ten tiers and the top band
 const DOPA_METAL = ['#e0a06a', '#e0a06a', '#dfe6ee', '#ffd56e', '#b9f3ff']; // an achievement's medal by its tier (1 bronze ... 4 crystal)
 const dopaEsc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, ch=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
 const dopaLevel = o=> (o && (CHEST_LEVELS.includes(o.level) || o.level === 'none')) ? o.level : (RM() ? 'reduced' : 'high');
@@ -1647,7 +1648,7 @@ function dopaRoot(cls, html, sr, modal){
   return r;
 }
 const dopaCrest = (t, W, cls)=> `<div class="fxv-dp-crest${cls ? ' ' + cls : ''}" style="--W:${W}px; --c:${t.c}; --d:${t.d}"><i class="o"></i><i class="i"><b></b></i><span>${t.icon}</span></div>`;
-const dopaPips = (on, c)=> `<span class="fxv-dp-pips" style="--c:${c}">${[1, 2, 3, 4, 5].map(k=> `<span class="fxv-dp-pip${k < on ? ' on' : ''}" data-k="${k}"><i></i></span>`).join('')}</span>`;
+const dopaPips = (on, c, n)=> `<span class="fxv-dp-pips" style="--c:${c}">${Array.from({length: n || 5}, (_, i)=> i + 1).map(k=> `<span class="fxv-dp-pip${k < on ? ' on' : ''}" data-k="${k}"><i></i></span>`).join('')}</span>`;
 // small square sparks out of (x, y) in a parent, from t0 (ms), over a total
 function dopaBits(T, host, n, cols, t0, reach, sz){
   for(let k = 0; k < n; k++){ const e = document.createElement('i'), a = (k/n)*Math.PI*2 + Math.random()*.5, d = reach*(.55 + Math.random()*.6), s = Math.max(3, Math.round(sz*(k % 3 ? .7 : 1.2))), d0 = t0 + Math.random()*60, dur = 520 + Math.random()*380;
@@ -1658,10 +1659,10 @@ function dopaBits(T, host, n, cols, t0, reach, sz){
 M.rankUp = function(o){
   o = o || {}; const level = dopaLevel(o), L = o.labels || {};
   if(level === 'none' || !o.to || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
-  const to = o.to, from = o.from || to, tt = DOPA_TIERS[Math.max(0, Math.min(5, to.tierIndex | 0))], ft = DOPA_TIERS[Math.max(0, Math.min(5, from.tierIndex | 0))];
+  const to = o.to, from = o.from || to, tt = DOPA_TIERS[Math.max(0, Math.min(10, to.tierIndex | 0))], ft = DOPA_TIERS[Math.max(0, Math.min(10, from.tierIndex | 0))];
   const red = level === 'reduced', lo = level === 'low', hi = level === 'high', sr = (L.title || 'Rank up') + ': ' + (to.label || '');
   if(!o.big){ // the small one: a card from the top, the label turns over, the new pip pops
-    const W = 46, html = `<div class="fxv-dp-card" style="--c:${tt.c}">${dopaCrest(tt, W)}<span class="t"><b>${dopaEsc(L.title || 'Rank up!')}</b><span class="sw"><em>${dopaEsc(from.label || '')}</em><em>${dopaEsc(to.label || '')}</em></span>${dopaPips(to.sub, tt.c)}</span></div>`;
+    const W = 46, html = `<div class="fxv-dp-card" style="--c:${tt.c}">${dopaCrest(tt, W)}<span class="t"><b>${dopaEsc(L.title || 'Rank up!')}</b><span class="sw"><em>${dopaEsc(from.label || '')}</em><em>${dopaEsc(to.label || '')}</em></span>${dopaPips(to.sub, tt.c, to.subs)}</span></div>`;
     const root = dopaRoot('fxv-dp-rank is-small', html, sr, false), total = red ? 2600 : 2900, P = red ? 120 : 520;
     return dopaRun('rankUp', root, total, red ? 300 : 900, {tapEl: null}, (T, S)=>{
       const card = root.querySelector('.fxv-dp-card'), crest = card.querySelector('.fxv-dp-crest'), ems = card.querySelectorAll('.sw > em'), pip = card.querySelector(`.fxv-dp-pip[data-k="${to.sub}"]`);
@@ -1682,7 +1683,7 @@ M.rankUp = function(o){
   const html = `<div class="fxv-dp-dim"></div><div class="fxv-dp-at" style="--W:${W}px; --R:${R}px; --c:${tt.c}; --d:${tt.d}"><i class="fxv-dp-rays"></i>
     <div class="fxv-dp-shake"><div class="fxv-dp-old"><div class="fxv-dp-half l" style="--W:${W}px">${dopaCrest(ft, W)}</div><div class="fxv-dp-half r" style="--W:${W}px">${dopaCrest(ft, W)}</div></div>
     ${dopaCrest(tt, W, 'is-new')}<i class="fxv-dp-flash"></i><i class="fxv-dp-sparks"></i>
-    <div class="fxv-dp-txt fxv-dp-head">${dopaEsc(L.tierUp || 'New tier!')}</div><div class="fxv-dp-txt fxv-dp-name">${dopaEsc(to.tier || to.label || '')}</div>${dopaPips(to.sub, tt.c)}</div></div>
+    <div class="fxv-dp-txt fxv-dp-head">${dopaEsc(L.tierUp || 'New tier!')}</div><div class="fxv-dp-txt fxv-dp-name">${dopaEsc(to.tier || to.label || '')}</div>${dopaPips(to.sub, tt.c, to.subs)}</div></div>
     <div class="fxv-dp-hint">${dopaEsc(L.skip || 'Tap to skip')}</div>`;
   const root = dopaRoot('fxv-dp-rank is-big', html, sr, true), C = red ? 0 : 1100, settle = red ? 520 : C + 1300, total = settle;
   return dopaRun('rankUp', root, total, settle, {modal:true, dwell:o.dwell != null ? o.dwell : (red ? 2400 : 2600)}, (T, S)=>{
