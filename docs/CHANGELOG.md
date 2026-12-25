@@ -27,6 +27,11 @@
 - **Code:** `fxLevelShown` (a read above `let matchState`), `mapBossWire`, `afterPlayerActionCore` (a fight left mid-turn never plays the next one's Turn 1), `playDialogue` (the scene ends before the tip's redraw); five unused Expedition texts removed (12 packs).
 - **Tests** re-pointed to changes made on purpose: mx and bal3 (RAIDPOLISH1-1, -3), conq1 and nav6 (MAPUI1), nav3 (UISWARM1-HOME, BATCHFIX2), lvl11 (UISWARM1 card detail), tutorial (UISWARM1 tutorial), keywords (BATTLE1's Finish), cspenf1 (EXSHELL1's load group), ui1 (PROFILE2-1), uiux1e (a full phone hand sits in the middle; new check for the leftover round).
 - **Not reproduced:** uiux1e's board 9 px off centre at 1920; cause unknown.
+## 2026-12-25 Package POLISH5: the five worst screens (deck editor, fight, Forge, Codex cards and Brambles)
+- **Everywhere:** small text is 12 px, buttons and fields are 44 px tall, the small pills (Energy, weather, field kit) have a 44 px tap area. Page tabs are as wide as their word ('Achievements', 'Stampfplatz' no longer run into the next).
+- **Fight:** the field card's label and the enemy hand count are no longer cut off at the top; on a phone the first hand card and its cost pip are no longer clipped; the free '0' cost is full strength.
+- **Deck editor:** 'Wandering Traveller' shows in full, the card count no longer squeezes into a blob. **Codex:** skill names wrap instead of 'Swar...'; the German bramble filters show whole words.
+- **Toast:** placed with room for its 10 px slide-in, so a slow frame no longer leaves it over a card (extour1).
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.

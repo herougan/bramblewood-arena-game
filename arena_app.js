@@ -21530,7 +21530,7 @@ function stackFree(el, b){ // the top at which box b crosses no control, or null
 function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b);
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
@@ -67180,10 +67180,10 @@ function handBox(){ // the hand's resting box in window px: offsets, so the pose
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
   const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4; // the stylesheet's angle (a card's computed one is mid-transition after a render)
-  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
+  const s = at(strip), sc = getComputedStyle(strip), pad = parseFloat(sc.paddingLeft) + parseFloat(sc.paddingRight), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
-  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
+  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, pad /* 2026-12-25 (POLISH5): the phone strip's clip margin is not room for cards */, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
 }
 let handBoxC = null; // 2026-12-23 (BATTLE2 lagscan): the hand's box, measured when the hand is laid out (handCentre), not on every pointer move
 function handCentre(again){
@@ -67192,7 +67192,7 @@ function handCentre(again){
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
   const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
-    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l - g.pad) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);

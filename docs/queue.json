@@ -3430,6 +3430,20 @@
    "updated": "2026-12-25T22:21:34",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "POLISH5",
+   "kind": "package",
+   "branch": "polish5",
+   "worktree": "/home/claude/wt-polish5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T22:37:55",
+   "updated": "2026-12-25T22:37:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
