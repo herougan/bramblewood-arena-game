@@ -484,7 +484,10 @@ S.bubble = function(b, holdS){
 const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
 S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
 const decoded = new Map();
-S.prefetch = lines=>{ ensureCss(); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
+// 2026-12-25 (STORY2): the first line ever typed paid for the letter splitter and a cold typing pass inside the opening's second frame (18 ms on a busy box, limit 12.5):
+// one dry run ahead of the stage, in a task of its own, once
+let warmed = false; function warm(l){ if(warmed || !l) return; warmed = true; setTimeout(()=>{ try{ const r = runsOf(String(l.text || ''), true); render(r, timeline(r, stepFor(moodOf(String(l.text || '')), 1), CAP_MS)); }catch(e){} }, 0); }
+S.prefetch = lines=>{ ensureCss(); warm((lines || [])[0]); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
   return [a.src, a.dim].filter(Boolean).map(u=>{ if(!decoded.has(u)){ const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(()=>{})); } return decoded.get(u); }); })); }; // the style sheet goes in with the pictures, a moment before the stage, so opening it adds no style pass
 let stg = null;
 S.staging = ()=> !!stg;
