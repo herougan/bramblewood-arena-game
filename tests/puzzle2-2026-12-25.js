@@ -85,7 +85,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
-    await pg.waitForTimeout(1500); await shot('look-reward'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1000);
+    await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(1500); await shot('look-reward');
+    await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
     ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);

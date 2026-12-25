@@ -3,6 +3,10 @@
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
 - **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
 
+## 2026-12-25 Package BATCHFIX1: the batch's CI failures, PROFILE2 follow-ups
+- **Players:** Sign out asks in its own words; the profile's account fold stays open on a redraw and its buttons are 44 px; the page's pill row lines up with the narrower Profile; the medal "Conquest fights cleared" reads "Map fights" (12 packs).
+- **Tests:** fin2 loads card-notes and the admin group first (CLEANUP1-P1); game-texts counts built keys in every script; modesweep1 follows the one sign-out button; puzzle2 waits for the reward reveal; pl2 reads the app script file.
+
 ## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
 - **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).
 - **Admin:** the dated designer notes (991 cards) are a lazy `card-notes` data file (`bwData`). The card editor waits for it; the card detail opens at once and adds the note when it arrives. The editor writes a note only when its box was changed, and a live row saved without one gets it back, so a late or failed load never blanks a note.
