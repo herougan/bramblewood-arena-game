@@ -21536,6 +21536,7 @@ css('curio', `
 @keyframes fxeFeath{0%{opacity:0; transform:translate(0,-26px) rotate(0);} 15%{opacity:1;} 50%{transform:translate(10px,-6px) rotate(40deg);} 90%{opacity:.8;} 100%{opacity:0; transform:translate(-4px,14px) rotate(-20deg);}}
 .fxe-cp.leafc{font-size:9px; animation:fxeFeath 7s ease-in-out infinite; opacity:0;}
 .fxe-cp.pearl{width:8px; height:8px; margin:-8px 0 0 2px; background:#fff; clip-path:polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation:fxeGlint 3.6s ease-in-out infinite; opacity:0;}
+.map-curio.is-done.fxe-cu .mcu-ico{animation:none !important;} .map-curio.is-done .fxe-cp{display:none;} /* 2026-12-25 (MAPACT1): a finished stop rests */
 @media (prefers-reduced-motion: reduce){ .map-curio.fxe-cu .mcu-ico, .fxe-cu .fxe-cp{animation:none !important;} .fxe-cu .fxe-cp{display:none;} }
 `);
 const CURIO_KIDS = {
@@ -21787,8 +21788,6 @@ M.hooks.mapWorldShown = function(mainEl, env){
   const fresh = open.filter(id=> !prev.includes(id)); if(!fresh.length || fresh.length > 2) return;
   later(()=> fresh.forEach(id=>{ const s = mainEl.querySelector('.world-stop.map-theme-' + id); if(s && s.isConnected) M.worldFogPeel(s); }), 500);
 };
-M.hooks.mapSpotUnlock = function(el, key, env){ M.spotUnlock(key, el); };
-M.hooks.mapCurioVisit = function(el, key, env){ M.curioFound(el, key); };
 M.hooks.mapPawnWalk = function(pawn, legs, env){ if(env.fxAtLeast('med')) M.pawnTrail(pawn, legs); };
 M.hooks.dragonScaleFound = function(sc, env){ later(()=> M.scaleFound(sc || {}), 1500); };
 M.hooks.questBoardOpen = function(modal, opening, env){ M.questBoardIdle(modal, opening); };
@@ -23434,9 +23433,7 @@ H.dialogueLine = (lineEl, line, id, env)=>{ if(!lineEl || !medOK(env)) return; l
 H.dialogueAfk = (lineEl, env)=>{ if(lineEl && medOK(env)) M.afkLine(lineEl); };
 H.dialogueAct = (act, env)=>{ if(medOK(env)) M.dialogueAct(document.getElementById('dialogueDock')); };
 H.curioBubble = (el, env)=>{ if(el && lowOK(env)) M.curioBubble(el); };
-H.errandOffer = (tid, env)=>{ if(medOK(env)) later(()=> M.errandOffer(document.querySelector('#dialogueDock .dlg-line:last-child') || document.getElementById('dialogueDock')), 500); };
 H.noticeSwap = (rect, env)=>{ if(rect && medOK(env)) M.noticeSwap(rect); };
-H.wandererDeal = (el, env)=>{ if(el && medOK(env)) M.wandererDeal(el); };
 H.questProgress = (counter, n, env)=>{ const b = document.getElementById('homeQuestsBtn'); if(visible(b) && medOK(env)) M.questProgress(b); };
 H.heldPacks = (n, env)=>{ if(n > 0 && medOK(env)) later(()=> M.heldPacks($('.map-spot[data-spot="deck"]'), {count:n}), 200); };
 H.pvpTicketUsed = (env)=>{ if(medOK(env)) M.pvpTicket(null, {at:{x:VW()/2, y:VH()*.22}}); };
@@ -25685,7 +25682,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=483a59df18", "es": "assets/lang/es.js?v=d34c8ecaaa", "fr": "assets/lang/fr.js?v=ffc2bbbed3", "id": "assets/lang/id.js?v=23b2476981", "it": "assets/lang/it.js?v=469d6196c6", "ja": "assets/lang/ja.js?v=e09a61d7bd", "ko": "assets/lang/ko.js?v=f745ffbf37", "pt": "assets/lang/pt.js?v=3c83395566", "ta": "assets/lang/ta.js?v=1c3119303a", "tl": "assets/lang/tl.js?v=a5fb53d7ac", "zh-Hans": "assets/lang/zh-Hans.js?v=2bfa70b920", "zh-Hant": "assets/lang/zh-Hant.js?v=a597b4ac63"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8270a633df", "es": "assets/lang/es.js?v=94ec95845e", "fr": "assets/lang/fr.js?v=e84a718ff0", "id": "assets/lang/id.js?v=a36dcba075", "it": "assets/lang/it.js?v=6a84dd57b4", "ja": "assets/lang/ja.js?v=b5188db263", "ko": "assets/lang/ko.js?v=592db86dab", "pt": "assets/lang/pt.js?v=1eceb02413", "ta": "assets/lang/ta.js?v=d09acaaa37", "tl": "assets/lang/tl.js?v=94e9a22973", "zh-Hans": "assets/lang/zh-Hans.js?v=d656c89982", "zh-Hant": "assets/lang/zh-Hant.js?v=849a6f5733"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();

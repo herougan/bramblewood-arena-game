@@ -8784,7 +8784,7 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
-function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
+function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, .way-scene, .pz-screen'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
 function setFxLevel(l){
   try{ localStorage.setItem(FX_KEY, l); }catch(e){}
@@ -22734,7 +22734,7 @@ function openWandererDeal(w){
     </div></div>`;
   ov.hidden = false;
   ov.querySelectorAll('[data-wd-close]').forEach(b=> b.onclick = close);
-  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } requireSignIn('to buy packs', ()=>{ close(); rows[+b.dataset.wdBuy].buy(); }); });
+  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } close(); requireSignIn('to buy packs', ()=> rows[+b.dataset.wdBuy].buy()); }); // 2026-12-25 (MAPACT1): closed first, a guest's sign-in window opens under the scene otherwise
   setTimeout(()=>{ try{ (ov.querySelector('[data-wd-buy]') || ov.querySelector('[data-wd-close]')).focus(); }catch(e){} }, 40);
   pzCall('wayBarrow', ov, w); // 2026-12-25 (package MAPACT1): he rolls up on the map's own ground
 }

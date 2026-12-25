@@ -28,7 +28,7 @@ function wayStyle(){
 .way-scene{position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; overflow:hidden; background:#140f0a; color:#fff4dc; padding:0;}
 .way-scene[hidden]{display:none;} .way-scene:focus{outline:none;}
 .way-scene, .pz-screen{--ink:#fff4dc; --ink-muted:#e9dcc0; --ink-soft:#e9dcc0;} /* always a dark ground: shared pieces (skill lines) read the light inks in both themes */
-.way-bg{position:absolute; inset:0; background:var(--way-bg) center 40% / cover no-repeat #2a2118; image-rendering:pixelated;}
+.way-bg{position:absolute; inset:-6%; /* the pictures carry a border of up to 12 of their 256 px: it stays outside the screen */ background:var(--way-bg) center 40% / cover no-repeat #2a2118; image-rendering:pixelated;}
 .way-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,9,5,.42) 0, rgba(14,9,5,0) 16%, rgba(14,9,5,0) 40%, rgba(14,9,5,.8) 66%, rgba(14,9,5,.95) 100%);}
 :root[data-theme="dark"] .way-bg{filter:brightness(.72);}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .way-bg{filter:brightness(.72);} }
@@ -187,7 +187,7 @@ async function waySpot(sp, gifts){
 }
 // somebody with a favour to ask stands by your pawn until you answer (the offer itself is on the Quest Board either way)
 function wayGiver(map, canvas){
-  if(!errandsOpen()) return; const e = loadErrands(), o = e.offers.find(x=> !x.met), t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
+  if(!errandsOpen()) return; const e = loadErrands(), o = e.active.length < ERRANDS_MAX && e.offers.find(x=> !x.met) /* full: nobody asks, the offer waits on the Quest Board */, t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
   const pawn = canvas.querySelector('.map-pawn'), sp = speakerFor(t.who), b = document.createElement('button');
   b.type = 'button'; b.className = 'map-spot pz-stop way-giver is-new'; b.setAttribute('aria-label', _t(sp.name));
   b.style.left = Math.max(10, Math.min(90, (pawn ? parseFloat(pawn.style.left) || 50 : 50) + 12)) + '%'; b.style.top = Math.max(12, Math.min(88, pawn ? parseFloat(pawn.style.top) || 50 : 50)) + '%';
@@ -198,6 +198,7 @@ function wayGiver(map, canvas){
 async function wayErrand(t, mapId){
   errandScript(t);
   const S = wayScene({map:mapId, art:t.who, word:speakerFor(t.who).icon, name:_t(t.title), move:'sidle'}), rw = errandReward(t);
+  if(loadErrands().active.length >= ERRANDS_MAX){ await S.ask({text:`You have ${ERRANDS_MAX} quests already`}, [TX('ui.way-back')]); S.close(); return true; } // filled up on the Quest Board while they stood here
   S.gift([`✨ ${rw.dust}`, `${mapleLeafIconHTML()} ${rw.gold}`].concat(t.shard ? [escapeHtml(_t((getCardDefs()['iron-shard'] || {}).name || ''))] : []));
   const r = await wayTalk(S, 'errand:' + t.id, TX('ui.way-back'), label=>{ if(label === 'I’ll do it.' && acceptErrand(t.id)) wayMove(S.scr, 'hop'); });
   S.close(); if(!r.replies.length) return false;
