@@ -69,7 +69,10 @@ _exp["items"] = [{"id": it["id"], "source": {k: it["source"][k] for k in ("from"
 app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
 # 2026-12-25 (package PUZZLE-CORE): World 1's 43 puzzles (BramblewoodPuzzle: registry, open, scoring, save + merge, reward once, Codex rows),
 # canonical/puzzles.json without its notes, the same way: the app's screens (PUZZLE2-4) call it at run time, nothing at load
-app_src += "\nvar __PUZZLES__ = " + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ";\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
+# 2026-12-25 (package PUZZLE2): the module stays in the app script (the save merge runs at boot); the data and the screens (bramblewood-puzzle-ui.js)
+# are cut out below into the lazy group `puzzle`
+app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
+app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
@@ -760,13 +763,16 @@ if not INLINE:
     # 2026-12-09 (package LOAD2): whole screens players rarely open leave the app script for assets/js/grp-<name>.<hash>.js, loaded on first use (ensureGroup); see tools/build/split_groups.js
     import subprocess as _spg, tempfile as _tf
     _app_text = out[_a + len(_AB):_b]
+    _pa, _pb = _app_text.index("/*BW-PUZZLE-START*/"), _app_text.index("/*BW-PUZZLE-END*/")
+    _pz_text = _app_text[_pa:_pb]; _app_text = _app_text[:_pa] + _app_text[_pb:]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:])
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
+    _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
