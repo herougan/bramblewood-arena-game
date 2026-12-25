@@ -5226,6 +5226,7 @@ function cardWhereToGetText(d){
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)}); // CONTENT18 (2026-11-08)
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); } // 2026-10-19 (package RC, owner 09:53): crafted in the Forge's Raid tab, not dropped
+  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from'); // PUZZLE2 (the group is loaded after any map or Home visit)
   return 'Not obtainable yet';
 }
 // Map numbers and skirmish codes (2026-10-10, user: "Skirmish ID-names X-Y"; then "Pebble Beach counts as Map 3"): the
@@ -8737,6 +8738,7 @@ function codexShell(){
     ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
     ${tabOpen('mapcodex') ? cxTab('maps', '🗺️', 'Maps') : ''}
     ${cxTab('halloffame', '🏛', 'Hall of Fame')}
+    ${cxTab('puzzles', '🧩', TX('ui.pz-codex-tab'))}
     ${'' /* 2026-10-15 (user: "For non-admins, Log, Deleted, Reference shouldn't be available"): admin-only, like Deleted and Log. */}
     ${adminModeEnabled ? cxTab('reference', '📚', 'Reference') : ''}
     ${adminModeEnabled ? cxTab('deleted', '🗑', 'Deleted') + cxTab('txns', '🧾', 'Log') : ''}
@@ -8966,6 +8968,7 @@ function renderCodex(){
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
   if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
+  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body); return; } // PUZZLE2
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
     body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
@@ -13349,7 +13352,7 @@ function nodeFirstClearCardIds(mapId, nodeKey){ const own = nodeRewardCardIds(ma
 // `unattainable: true` can't come out of a pack, a reward, a find, a craft or a promotion. Base, starter and tutorial
 // cards, tokens, tests, materia and the hero stay obtainable so a new player can still play. Card editor: "Obtainable".
 // Admin grants (Admin → give a card) still work.
-const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop']); // cardDrop (2026-10-12): an enemy's card dropped after a win
+const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop', 'puzzle']); // puzzle (2026-12-25, PUZZLE2): a puzzle's once-paid card; cardDrop (2026-10-12): an enemy's card dropped after a win
 // 2026-10-12 (09:48, user: "The Not obtainable flag seems wrong at the moment. Many of these are used in our maps. These need to
 // be dynamic. Only if they have no source are they flagged as such"): a card is unobtainable only when nothing gives it out:
 // no skirmish reward node, no pack pool, no event, not a Base card. Tokens, tests, materia and the hero don't count.
@@ -17499,6 +17502,7 @@ function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblew
 // happen" trigger gets built on top of it next; CARD_UNLOCK_SOURCES is deliberately a plain
 // label registry, not a trigger/condition system — no condition-checking is wired to it yet.
 const CARD_UNLOCK_SOURCES = {
+  puzzle: 'Puzzle reward', // PUZZLE2
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster', // 2026-10-23 (package RW3)
   tutorialReward: 'Tutorial series reward',
@@ -20941,6 +20945,10 @@ const SYNC3_RELOAD = {
 };
 // SYNC3:END
 // ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
+// 2026-12-25 (package PUZZLE2): the puzzle save rides the progress blob; the screens and data are the lazy group `puzzle` (bramblewood-puzzle-ui.js)
+function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
+function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
+Promise.resolve().then(pzRegisterSave);
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
   const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
@@ -32900,6 +32908,7 @@ ${fogHTML}
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
+  if(!tutPhase && !conquestLayoutEdit) pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // PUZZLE2
   mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
   mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
@@ -65621,6 +65630,7 @@ function renderHome(){
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   startTipTicker(document.getElementById('homeTipTicker'));
+  setTimeout(()=> pzCall('pzHome'), 1500); // PUZZLE2
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
 // it's the last visited feature page. Fix this. I pressed codex and it went to Forge"): every Home button opens its own page's
