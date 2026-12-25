@@ -26,7 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/lab
+          sparse-checkout: |
+            tools/lab
+            tools/lib
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -51,7 +53,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/lab
+          sparse-checkout: |
+            tools/lab
+            tools/lib
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
