@@ -28,6 +28,8 @@ def bundle():
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     out = ['window.FXLAB_INVENTORY=' + js(inv) + ';', 'window.FXLAB_FIXTURES=' + js(json.loads(_read(LAB, 'fixtures.json'))) + ';',
            'window.BWREEL_CSS=' + js(stage_css()) + ';', _read(LAB, 'fxlab-core.js')]
+    # the story stage's speakers: the lab page inlines them, the game has the files
+    out.append('window.STORY_STAGE_ART=' + js({**{k: {'cut': True, 'src': f'art/portraits/{k}.png', 'dim': f'art/portraits/{k}-dim.png'} for k in ('shieldback', 'traveller')}, 'heron': {'cut': False, 'src': 'art/npc/heron.png'}}) + ';')
     # The demos were written for the lab page: some keep a stand-in wallet or switch the Effects level in storage. Here those two names are
     # private copies, so no demo can reach the admin's own Leaves or settings.
     out.append('(function(localStorage, myCurrencies){')

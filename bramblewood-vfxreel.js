@@ -234,7 +234,7 @@ function dress(ctx, id){
 function place(ctx, rec){
   const app = ctx.board.app, st = ctx.root, fr = $('#vrFrame'), W0 = fr.clientWidth, H0 = fr.clientHeight, z0 = parseFloat(app.style.zoom) || 1, close = !WIDE.test(rec.variants.map(v=> v.raw).join(' '));
   st.classList.toggle('is-close', close); if(close){ const z = z0*(W0 < 760 ? 1.42 : Math.max(1, Math.min(1.8, (H0 - 24)/ctx.board.el.getBoundingClientRect().height))); app.style.zoom = z.toFixed(4); app.style.setProperty('margin-left', (-(app.offsetWidth*z - W0)/2/z).toFixed(1) + 'px', 'important'); }
-  const top = st.getBoundingClientRect().top, bf = ctx.board.el.getBoundingClientRect(), box = close ? bf : app.getBoundingClientRect(), a = box.top, h = box.height;
+  const rows = close ? [ctx.board.el] : [ctx.board.el, ...$$('.top-play-row, .bottom-play-row', app)], box = rows.map(x=> x.getBoundingClientRect()).filter(x=> x.height), top = st.getBoundingClientRect().top, a = Math.min(...box.map(x=> x.top)), h = Math.max(...box.map(x=> x.bottom)) - a;
   st.style.marginTop = ((H0 - h)/2 - (a - top)).toFixed(1) + 'px';
 }
 const WIDE = /castle|hand\b|hud|leader|pills|hqTile|\.field|deck|grave|LabGame\.pill|raid|screen/i;
@@ -298,8 +298,10 @@ function wireHit(){ const el = $('#vrHit'); let p = null; el.addEventListener('p
   el.addEventListener('pointerup', e=>{ if(!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p = null; if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); else if(Math.abs(dx) < 12 && Math.abs(dy) < 12){ S.on = false; S.loop = false; paint(); show(); } }); }
 
 let ready = false;
+const kept = []; // the stage's pictures, asked for as the reel opens, so a card is never an empty frame for its one second
+function preload(){ if(kept.length) return; pool.concat(pick(stars, 24)).map(d=> d.art).concat(CHAPTERS.flatMap(c=> c.floors.map(f=> artUrl('battlefields/' + f)))).forEach(u=>{ const i = new Image(); i.src = u; kept.push(i); }); }
 function prepare(){ if(ready) return; ready = true;
-  const all = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !isEasterEgg(d) && !d.isCastle).sort((a, b)=> hashStr(a.id) - hashStr(b.id)); pool = all.slice(0, 60);
+  const all = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !isEasterEgg(d) && !d.isCastle).sort((a, b)=> hashStr(a.id) - hashStr(b.id)); pool = all.slice(0, 40);
   stars = all.filter(d=> ['epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine'].includes(d.rarity)); if(!stars.length) stars = pool;
   if(W.LabGame){ const m0 = LabGame.match; LabGame.match = (ctx, x)=>{ const m = m0(ctx, Object.assign({}, x || {}, {fxLib:true})); if(S) matchState = m; return m; }; } // the game's own `matchState`, for the functions that read it
   buildOwn();
@@ -310,7 +312,7 @@ function open(){
   const reduce = reducedMotion(); prepare(); L.setSpeed(1);
   S = {h:hold(), n:0, tok:0, i:0, list:[], run:'best', on:!reduce, reduce, loop:false, sound:true, look:null};
   draw(); L.setFrame($('#vrFrame')); $('#vfxReelUi').addEventListener('click', onClick); wireHit(); W.addEventListener('keydown', onKey, true); W.addEventListener('error', onErr); W.addEventListener('unhandledrejection', onErr);
-  paint(); run('best'); $('#vrPlay').focus({preventScroll:true});
+  preload(); paint(); run('best'); $('#vrPlay').focus({preventScroll:true});
 }
 function close(){ if(!S) return; const h = S.h; clearTimeout(S.t); if(S.bar) S.bar.cancel(); S.tok++; S.playing = null; release(h); sound(true); S = null; L.setSpeed(1); gsap.globalTimeline.timeScale(1);
   W.removeEventListener('keydown', onKey, true); W.removeEventListener('error', onErr); W.removeEventListener('unhandledrejection', onErr);
