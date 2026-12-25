@@ -47,6 +47,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     pg.setDefaultTimeout(20000);
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
+    await pg.evaluate(()=>{ queuePackReveal = ()=>{}; }); // 2026-12-25 (MAPACT1): never opened; removed from the page below, a pack window leaves its key handler behind, which eats Escape and the phone's Back
     await pg.addStyleTag({content: '#packOpenOverlay, body:not(.pz-test-dock) #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
     await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open');
       [...document.body.children].forEach(x=> x.inert = false); /* the pack window leaves the rest of the page inert */ }), 200));
