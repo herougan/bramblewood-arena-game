@@ -1,3 +1,7 @@
+## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
+- **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
+- **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
+
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
