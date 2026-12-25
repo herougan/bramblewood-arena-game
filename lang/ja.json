@@ -7269,5 +7269,13 @@
  "Top 50": "トップ50",
  "Guest: not on the board": "ゲスト：ランキング対象外",
  "Win Map {n} to grow": "マップ{n}に勝つと広がる",
- "Village": "村"
+ "Village": "村",
+ "Raid fight": "レイドバトル",
+ "Dungeon run": "ダンジョン攻略",
+ "Leave your paused fight?": "中断中の戦いをやめますか？",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "別の戦いを始めると、中断中のレイドやダンジョンには戻れません。",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "この攻略から完全に抜けます。勝った区間の報酬は今受け取り、ほかの人は続けます。",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "ゲームが更新されたため、中断中のダンジョンは続けられません。エネルギーは戻りました。",
+ "Finish in the top 1% of a raid that falls": "倒したレイドで上位1%に入る",
+ "Goliath-Slayer": "ゴリアテ殺し"
 }

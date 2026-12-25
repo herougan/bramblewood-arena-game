@@ -7268,5 +7268,13 @@
  "Top 50": "Top 50",
  "Guest: not on the board": "Invitado: fuera de la tabla",
  "Win Map {n} to grow": "Gana el mapa {n} para crecer",
- "Village": "Aldea"
+ "Village": "Aldea",
+ "Raid fight": "Combate de incursión",
+ "Dungeon run": "Recorrido de mazmorra",
+ "Leave your paused fight?": "¿Dejar tu combate en pausa?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "Otro combate reemplaza tu incursión o mazmorra en pausa. No podrás volver a ella.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "Dejas este recorrido para siempre. Las partes ganadas se pagan ahora; los demás siguen jugando.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "El juego se actualizó y tu mazmorra en pausa no puede continuar. Recuperas tu energía.",
+ "Finish in the top 1% of a raid that falls": "Termina en el 1 % mejor de una incursión vencida",
+ "Goliath-Slayer": "Mata-Goliat"
 }

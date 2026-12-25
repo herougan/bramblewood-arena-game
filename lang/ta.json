@@ -7270,5 +7270,13 @@
  "Top 50": "முதல் 50",
  "Guest: not on the board": "விருந்தினர்: பட்டியலில் இல்லை",
  "Win Map {n} to grow": "வளர வரைபடம் {n}-ஐ வெல்",
- "Village": "கிராமம்"
+ "Village": "கிராமம்",
+ "Raid fight": "ரெய்டு சண்டை",
+ "Dungeon run": "நிலவறை ஓட்டம்",
+ "Leave your paused fight?": "நிறுத்திய சண்டையை விடவா?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "வேறொரு சண்டை நீங்கள் நிறுத்திய ரெய்டு அல்லது நிலவறையை மாற்றும். மீண்டும் அதற்குத் திரும்ப முடியாது.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "இந்த ஓட்டத்தை முழுமையாக விட்டுச் செல்கிறீர்கள். வென்ற பகுதிகளுக்கு இப்போதே பரிசு; மற்றவர்கள் தொடர்ந்து ஆடுவார்கள்.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "விளையாட்டு புதுப்பிக்கப்பட்டதால், நிறுத்திய நிலவறை ஓட்டத்தைத் தொடர முடியாது. உங்கள் ஆற்றல் திரும்பியது.",
+ "Finish in the top 1% of a raid that falls": "வீழ்ந்த ரெய்டில் முதல் 1% இல் முடிக்கவும்",
+ "Goliath-Slayer": "கோலியாத் கொன்றவர்"
 }

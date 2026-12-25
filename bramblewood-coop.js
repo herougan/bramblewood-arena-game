@@ -43,16 +43,17 @@ const DUNGEONS = {
     healthScale: [1, 1.7, 2.3, 2.8],
     // 2026-11-23 (package MP1, decision MP1-1 a: "about 50% full clear"): every part's bramble x2 (was 24 / 26 / 21 / 25 / 28). Map 16 decks
     // on Auto cleared all 5 parts 73% of the time, parts 1-4 95-100%; x2 measured 49% (docs/design/mp1-2026-11-23.md).
+    // 2026-12-25 (RAIDPOLISH1-2): x2.85 (was 48 / 52 / 42 / 50 / 56): Auto cleared all five in 97-98% of 200 runs again; now about 62% solo, 46% as two.
     floors: [
-      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 48,
+      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 137,
         deck: {'baby-bat': 4, 'cave-swiftlet': 3, 'vampire-bat': 3, 'cave-flitter': 3, 'upside-down-bat': 3, 'voltwing-bat': 2, 'fruit-bat-familiar': 2}},
-      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 52,
+      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 148,
         deck: {'quarry-mole': 4, 'star-nosed-mole': 3, 'ore-smelter-mole': 3, 'cave-cricket': 3, 'cave-centipede': 3, 'tiny-cave-dweller': 2, 'deep-cave-troll': 2}},
-      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 42,
+      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 120,
         deck: {'cave-olm': 3, 'alpine-salamander': 3, 'fire-salamander': 3, 'glimmer-spider': 3, 'glowworm-cluster': 2, 'whip-spider': 2, 'velvet-worm': 2, 'magma-salamander': 2}},
-      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 50, // DUNGEON1: the fifth part (eels and lungfish on the way down)
+      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 142, // DUNGEON1: the fifth part (eels and lungfish on the way down)
         deck: {'conger-eel': 3, 'riptide-eel': 3, 'bog-lungfish': 3, 'cave-olm': 3, 'glimmer-spider': 2, 'whip-spider': 2, 'coral-current-eel': 2, 'voltaic-eel': 2}},
-      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 56, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
+      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 160, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
         deck: {'giant-cave-huntsman': 2, 'wolf-spider-mother': 2, 'trapdoor-spider': 2, 'deep-cave-troll': 2, 'glowing-gecko': 3, 'hollow-oath-keeper': 3, 'cave-bat-swarm': 2, 'arc-bat': 2, 'irradiated-glow-wyrm': 2}},
     ],
     // the raid's scoring (RaidM.contributionFor): bramble damage x perInFightHp, capped; a fallen bramble scores overwhelmCap; the rank
@@ -645,6 +646,12 @@ function createSession(opts){
     if(m.seat !== mySeat() || !S.pending[m.cid]) return; const p = S.pending[m.cid]; delete S.pending[m.cid];
     S.rejected.push({cid: m.cid, why: m.why, by: m.by}); emit('reject', {cid: m.cid, why: m.why, by: m.by, act: p || null}); maybeAutoPlay(); // + COOP3 (2026-10-30): auto-play tries again after a refused claim
   }
+  // 2026-12-25 (RAIDPOLISH1): the host of a run with no other player picks it up from its save (the start message and the act log)
+  function restore(start, log){
+    if(!S.isHost || !start) return;
+    S.room.status = 'playing'; S.room.seats = start.seats.map((x, i)=> i === 0 ? Object.assign(seatOf(me, true), {ready: true}) : {peerId: 'cpu-' + i, name: '', cpu: true, ready: true, connected: true});
+    catchUp(start, (log || []).slice()); S.cpuKey = null; scheduleCpu(); maybeAutoPlay(); maybeRound();
+  }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
   // A client that fell out of step (a missed act, a rejoin): it rebuilds the floor from the start message and the host's act log.
   function catchUp(start, log){
@@ -758,7 +765,7 @@ function createSession(opts){
   function leave(){ if(S.closed) return; send('leave', {host: S.isHost}); close(); }
   function close(){ S.closed = true; clearBatch(); clearCpu(); if(S.timers.ping) clock.clearInterval(S.timers.ping); try{ T0.close(); }catch(e){} }
   function rejoinHello(){ S.lastSeen = {}; send('hello', {peer: {name: me.name, deck: me.deck, leader: me.leader, castle: me.castle, castleHp: me.castleHp, avatar: me.avatar || null}}); }
-  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType /* DUNGEON1 */, leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
+  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType /* DUNGEON1 */, restore /* RAIDPOLISH1 */, leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
     myAutoPlay: maybeAutoPlay, seatDone: i=> S.T ? seatDone(S.T, i) : false});
   return S;
 }

@@ -7270,5 +7270,13 @@
  "Top 50": "상위 50명",
  "Guest: not on the board": "게스트: 순위표 제외",
  "Win Map {n} to grow": "지도 {n}에서 이기면 커져요",
- "Village": "마을"
+ "Village": "마을",
+ "Raid fight": "레이드 전투",
+ "Dungeon run": "던전 도전",
+ "Leave your paused fight?": "멈춰 둔 전투를 그만둘까요?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "다른 전투를 시작하면 멈춰 둔 레이드나 던전으로 돌아갈 수 없습니다.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "이번 도전에서 완전히 나갑니다. 이긴 구간의 보상은 지금 받고, 다른 사람은 계속합니다.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "게임이 업데이트되어 멈춰 둔 던전을 이어 할 수 없습니다. 에너지는 돌려드렸습니다.",
+ "Finish in the top 1% of a raid that falls": "쓰러뜨린 레이드에서 상위 1%에 들기",
+ "Goliath-Slayer": "골리앗 사냥꾼"
 }

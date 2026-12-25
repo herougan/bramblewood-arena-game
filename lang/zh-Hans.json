@@ -7269,5 +7269,13 @@
  "Top 50": "前 50 名",
  "Guest: not on the board": "游客：不上榜",
  "Win Map {n} to grow": "赢下地图 {n} 即可扩建",
- "Village": "村庄"
+ "Village": "村庄",
+ "Raid fight": "团队战斗",
+ "Dungeon run": "地下城之行",
+ "Leave your paused fight?": "放弃暂停中的战斗？",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "另一场战斗会取代你暂停的团队战或地下城之行，之后无法返回。",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "你将彻底离开这次行程。已赢得的部分现在结算；其他人继续游戏。",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "游戏已更新，暂停的地下城之行无法继续。能量已退还。",
+ "Finish in the top 1% of a raid that falls": "在被击败的团队战中进入前 1%",
+ "Goliath-Slayer": "歌利亚屠戮者"
 }

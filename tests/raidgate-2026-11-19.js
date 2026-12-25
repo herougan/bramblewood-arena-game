@@ -18,12 +18,12 @@ const pools = JSON.parse(rd('canonical/map-pools.json')).maps;
 const dd = byId('mjd'), m21 = byId('m21');
 // 2026-12-05 (BIOME2-B, owner BIOME2-1 a): the Deep Dark is a side map of Caves & Alcoves (Map 33) again; it counts as Map 36 (shieldMap), Map 36 is the Jungle River
 // 2026-12-16 (TESTDEBT2): MAPS2 (owner 12-12 order) moved Caves & Alcoves from Map 33 to Map 9; the Deep Dark still counts as Map 36
-ok(dd && dd.sub && dd.parent === 'm4' && dd.shieldMap === 36 && G.mapNumberOf('m4') === 9, '1. The Deep Dark is a side map of Caves & Alcoves (Map 9) that counts as Map 36');
+ok(dd && dd.sub && dd.parent === 'm4' && dd.shieldMap === 22 /* RAIDPOLISH1-3 (2026-12-25): was 36 */ && G.mapNumberOf('m4') === 9, '1. The Deep Dark is a side map of Caves & Alcoves (Map 9) that counts as Map 22');
 ok(dd && dd.entry && dd.entry.afterMapCleared === 'mn' && byId('mn').sub && byId('mn').parent === 'm4', '1. it opens once The Glimmer Depths (the other side map of Caves & Alcoves) is cleared');
 const fights = dd ? dd.nodes : [];
 ok(fights.length >= 3 && fights.length <= 4 && /boss/.test(fights[fights.length - 1].kind), '1. 3-4 fights, the last a boss');
 ok(fights.every((f, i)=> f.key === `10-B-${i + 1}`), '1. keys stay 10-B-1 ... (saves)');
-ok(fights.every(f=>{ try{ if(G.NODE_MAP_HINT) G.NODE_MAP_HINT.set(f, 'mjd'); }catch(e){} return G.nodeMapNumber(f) === 36; }), '1. its fights count as Map 36 (level and Shield)');
+ok(fights.every(f=>{ try{ if(G.NODE_MAP_HINT) G.NODE_MAP_HINT.set(f, 'mjd'); }catch(e){} return G.nodeMapNumber(f) === 22; }), '1. its fights count as Map 22 (level and Shield)');
 // 2. decks: existing cards only, all on the map's own list, Map 21-sized
 const list = new Set((((pools.m4 || {}).submaps || {}).mjd) || []); // 2026-12-05 (BIOME2-B): its list is Caves & Alcoves' submap list
 ok(list.size >= 8, '2. its list is in canonical/map-pools.json (m4.submaps.mjd)');

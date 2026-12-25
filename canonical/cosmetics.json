@@ -33,7 +33,8 @@
   "level": "Level track",
   "pack": "Cosmetic pack / skirmish drop",
   "laurels": "Laurel shelf (earned in the Arena)",
-  "expedition": "earned in the Expedition: its Level, achievements and monthly Trail Tree (EXPASYNC5L-2)"
+  "expedition": "earned in the Expedition: its Level, achievements and monthly Trail Tree (EXPASYNC5L-2)",
+  "raid": "A raid that falls"
  },
  "slots": [
   {
@@ -3450,6 +3451,21 @@
       "detail": "Trail Tree, Hearth and Holly"
      },
      "legacy": "keeper-of-the-hearth"
+    },
+    {
+     "id": "title:goliath-slayer",
+     "name": "Goliath-Slayer",
+     "rarity": "superrare",
+     "source": {
+      "kind": "raid",
+      "detail": "top 1% of a Goliath that falls"
+     },
+     "map": 21,
+     "mapName": "",
+     "era": "21-40",
+     "look": "title chip",
+     "glyph": "🏷️",
+     "legacy": "goliath-slayer"
     }
    ]
   },
