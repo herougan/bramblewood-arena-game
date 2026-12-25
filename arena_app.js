@@ -8773,7 +8773,7 @@ function fxLevelSetting(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
-function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function fxLevelShown(){ if(typeof matchState !== 'undefined' && matchState && matchState.finishing) return 'none'; /* CRIT3-4: Finish draws no effects */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
@@ -26935,6 +26935,7 @@ function saveResumeSnapshot(){
     // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
+    if(m.finishing) snap.speedMult = m._finishSpeed; // 2026-12-25 (BATTLE1): Finish's 20x is never saved
     localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
@@ -44645,7 +44646,7 @@ function maybeAutoSkip(){
     // in the vs-PC pass-and-play handoff window) may have done something in the meantime.
     if(curMe.playedThisTurn || hasAnyMeaningfulAction(cur, curMe)) return;
     skipTurn();
-  }, 500);
+  }, m.finishing ? 0 : 500);
 }
 // Drag-and-drop turn actions (2026-09-13): drag a hand card onto Left/Right/Discard,
 // or tap a card to "arm" it (m.selectedUid) then tap a zone — same fallback pattern
@@ -44812,7 +44813,7 @@ function wireDropZones(){
     discardZone.addEventListener('mouseleave', ()=> hideResourceTip());
   }
   const skipZone = document.getElementById('skipZone');
-  if(skipZone) skipZone.addEventListener('click', skipTurn);
+  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)) battle1Finishing(m2, true); skipTurn(); });
   // Battle Log collapse toggle (2026-09-25) — direct classList/text flip, deliberately NOT a
   // renderPlay()/renderMatchUI() call: a full re-render rebuilds this whole template from scratch,
   // including a fresh empty #battleLog div, which would wipe whatever log lines renderLogLine has
@@ -45063,7 +45064,9 @@ function updateControlsDisabled(){
   // (2026-10-18, WP4: the Left/Right drop buttons #dropLeft/#dropRight are no longer drawn; their toggle went.)
   const discardEl = document.getElementById('dropDiscard'); if(discardEl){ discardEl.classList.toggle('disabled', me.discardUsedThisTurn || m.resolving || !pitchAllowedIn(m)); if(!pitchAllowedIn(m)) discardEl.removeAttribute('title'); }
   document.body.classList.toggle('pitch-locked', !pitchAllowedIn(m));
-  const skipEl = document.getElementById('skipZone'); if(skipEl) skipEl.classList.toggle('disabled', m.resolving || !!(m.coop && gdMyDone(m))); // + COOP2: my seat is done this turn
+  const skipEl = document.getElementById('skipZone'), fin = battle1CanFinish(m); if(skipEl) skipEl.classList.toggle('disabled', !fin && (m.resolving || !!(m.coop && gdMyDone(m)))); // + COOP2: my seat is done this turn
+  if(m.finishing && !fin && !m.over) battle1Finishing(m, false);
+  if(skipEl && fin && !skipEl.dataset.finish){ skipEl.dataset.finish = '1'; skipEl.textContent = '⏩ ' + TX('ui.battle1-finish'); skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} }
   // Keep the direct-to-battlefield drop target (wired in wireDropZones above) gated the same
   // way as the dedicated Left/Right buttons — same underlying rule (already played this turn,
   // or the round is mid-resolve), just applied to whichever row is currently this player's own.
@@ -45149,7 +45152,7 @@ function speedLockedHints(){
 // itself came last with nothing left to hit (just the squash). The speed is now applied once, through the durations, so GSAP stays at 1.
 // GSAP's lag smoothing is also off while a round plays, so a long frame (a phone, a heavy shader) can't leave the lunges behind the
 // timer-driven numbers and deaths either.
-function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(m && m.finishing ? 20 : 1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true; /* RW5 */ try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function speedFallback(keep, steps){ return steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); } // 2026-12-19 (UIUX1-E): a kept speed that left the cycle (4x once 5x opens) falls back to the nearest slower one; unit-tested
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
@@ -49455,6 +49458,7 @@ function ui16PitchToGrave(m, tile, ev){
 }
 async function autoplayStep(){
   const m = matchState; if(!m || !m.autoplay || m.over || m.resolving || m._autoBusy || m.awaitingPass || m._alliesOpening) return; // ENG51: never before a raid's allies open
+  if(m.mode === 'rogue' && !m._auto3){ m._auto3 = true; m.speedMult = Math.max(3, m.speedMult || 1); } // 2026-12-25 (CRIT3-4): an Expedition match on Auto runs at 3x
   if(m.coop) return gdAutoStep(m); // COOP2 had no Auto in a group dungeon; 2026-10-30 (package COOP3, W6): my seat's turn, as a claim
   if(document.querySelector('.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])')) return;
   m._autoBusy = true;
@@ -49666,7 +49670,7 @@ function centreFieldInFs(){
     // RES3_FIT_MAX) until the match fills the window's height. Each pass moves the scale by target / height (the height grows a little less
     // than the cards, so it settles from either side) and asks for one more pass until the change is under 1.5%.
     if(desk && window.innerWidth >= 1200 && !gm){ // + COOP3: a group dungeon fits by --gd-k above
-      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 28) / Math.max(1, contentH)));
+      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 44 /* 2026-12-25 (BATTLE1): the hand no longer sinks, its badges need the room */) / Math.max(1, contentH)));
       if(Math.abs(s1 - s0) > 0.015 && (centreFieldInFs._fitN = (centreFieldInFs._fitN || 0) + 1) < 12){ wrap.style.setProperty('--res3-fit', s1.toFixed(3)); requestAnimationFrame(()=> centreFieldInFs()); return; }
       centreFieldInFs._fitN = 0;
     }
@@ -49678,6 +49682,11 @@ function centreFieldInFs(){
 }
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); }); // RES3 (2026-10-26, G10): a resize fits the match again (+ COOP3's --gd-k)
+// 2026-12-25 (CRIT3-4): neither side has a card left, so the rest is only the replay: Finish passes on with no waits or effects (same rounds, same result)
+// finishing runs the rest at 20x with no waits or effects; it ends before the drops and rewards (and if a card turns up), and never reaches the resume save
+function battle1Finishing(m, on){ if(!!m.finishing === on) return; if(on){ m._finishSpeed = m.speedMult; m.speedMult = 20; } else m.speedMult = m._finishSpeed; m.finishing = on; syncFightTimeScale(m); }
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+  && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
@@ -52177,6 +52186,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
+  if(m.over) battle1Finishing(m, false);
   if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost; a Quit during it ends here
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1
@@ -52249,7 +52259,7 @@ async function roundEndSettle(m){
   try{ roundEndClear(); }catch(e){}
   const pause = roundEndPauseMs(m); if(pause > 0 && matchState === m) await sleep(pause);
 }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function sleep(ms){ return new Promise(r=>setTimeout(r, typeof matchState !== 'undefined' && matchState && matchState.finishing ? 0 : ms)); }
 // Card drag trail (2026-10-06, effects "Coming next"): a faint sparkle trail follows a hand card
 // while it's dragged. Throttled to one sparkle per 40 ms and at most 14 alive; none with reduced motion.
 // 2026-10-08 (user: "dragging a card over your hand then releasing it makes the card hang. It
@@ -67088,28 +67098,27 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-19 (UIUX1-E, E2): the left rail: Lumber / Energy chips (a phone: both castles' Health too; from 900 px the castles are images in the rails, see the UIUX1E2 CSS) and the rails' board-edge offsets; read-only, so it never blocks a drag
+// 2026-12-25 (BATTLE1, board "Brambles as big as cards, centre strip with pips"): the brambles are card tiles in the Deck rows; hand, deck and Lumber sit on the
+// board's middle line, yours left of centre and the enemy's right, justified outwards (was a left rail). Also keeps the tools' rail at the board's edge.
 function fightRailSync(){
-  let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
-  if(!on){ if(r) r.hidden = true; return; }
-  if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', _t('Castle')); document.body.appendChild(r); }
-  const me = viewerHandPid(m), foe = me === 1 ? 2 : 1, hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
-  const chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
-    return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
-  const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
-  r.hidden = false; handCentre();
-  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the rails, castles and hand follow the frame when the fit widens it
-  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); } // 2026-12-19 (UIUX1-E2): the rails and castles sit beside the board, never further than the window allows
-  if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
-  r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
+  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
+  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
+  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
+  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
+    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
+  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
+  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
+  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  handCentre();
+  const bf = document.getElementById('battlefieldEl');
+  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the tools and hand follow the frame when the fit widens it
+  { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; document.documentElement.style.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px'); }; mk(); requestAnimationFrame(mk); }
 }
-// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; risen over the hand or while touched, retreated over the board; CSS retreats it in the battle
+// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; a few px up over the hand or while touched, a few px down over the board and in the battle (BATTLE1, 2026-12-25)
 function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
-  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 7.5; // the stylesheet's angle (a card's computed one is mid-transition after a render)
+  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4; // the stylesheet's angle (a card's computed one is mid-transition after a render)
   const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
@@ -67121,7 +67130,8 @@ function handCentre(again){
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
-  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
+  const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
@@ -67131,7 +67141,7 @@ function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
   const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
-  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
+  const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
 if(typeof document !== 'undefined'){

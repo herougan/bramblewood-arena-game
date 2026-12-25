@@ -3,6 +3,22 @@
 - **Controls:** play, next and previous (also swipe and arrow keys), loop, 0.5x / 1x / 2x, sound, search, and a flag for keep / change / kill with a Copy button (kept on the device). Tap the stage to hold an effect and replay it.
 - **Players:** nothing. No button, and the script is not fetched.
 - **Code:** `bramblewood-vfxreel.js` and `tools/build/vfxreel.py` (load group "vfxreel": the Effects Lab's list and demos, so a new lab effect is in the reel at the next build). Test: `tests/vfxreel1-2026-12-25.js`. Decision VFXREEL1-1.
+## 2026-12-25 Package BATTLE1 (3): brambles as big as cards, centre strip
+- Both brambles are card-sized tiles in the Deck rows (were 64 px images in the side rails). Board basis: `d2a-battle-01`, `d3b-battle-1` (card-sized brambles, strip between the rows); the bramble stays in the row, not centred above and below the board.
+- The left rail's chips moved to the board's middle line: You (deck, hand, Lumber) left of centre, Enemy right.
+- At 1366x768 board cards are about 11% smaller (114x142, was 128x160): the shared size is the smaller one because four rows of 160 px cards need about 70 px more than the window has.
+- Tablets (561-899 px): the board's extra 15% is gone, so board and hand match (the larger size put the hand under Pass).
+- A full hand goes off centre rather than into the piles. Shots: `docs/screens/battle1/`, `docs/screens/uiswarm1/battle-*`.
+
+## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
+- (The phone's unlabelled foe chip: replaced by the labelled centre strip, below in (3).)
+- When neither side has a card left, Pass becomes Finish: the same rounds play with no waits or effects. Auto-play on an Expedition match starts at 3x.
+- Test: `tests/battle1-2026-12-25.js`.
+
+## 2026-12-25 Package BATTLE1: one card size in a fight, the hand stays in view
+- Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
+- Away from the hand the cards move only a few pixels (was a third of a card); a flatter fan.
+- Shots: `docs/screens/battle1/`.
 ## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
 - **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
 - Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
