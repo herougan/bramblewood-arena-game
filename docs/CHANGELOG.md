@@ -1,3 +1,7 @@
+## 2026-12-25 Package UISWARM1 achievements (CRIT2-8, CRIT2-6)
+- **Players:** Claim all appears whenever 2 or more achievements are ready, from the start (was locked to Map 15), and claims them in one ceremony. Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
+- **Docs:** `docs/design/uiswarm1/achievements.md`; decisions UISWARM1-ACHIEVEMENTS-1..3.
+
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
