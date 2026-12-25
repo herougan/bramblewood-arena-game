@@ -65,19 +65,21 @@ async function browser(){
     const pg = await ctx.newPage(), shot = k=> pg.screenshot({path: path.join(ROOT, 'tests/out', `story2-${k}-${width}.png`)}); pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
     await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 180000}); await pg.waitForTimeout(2500);
+    // the made-up save skips 28 maps of rewards at once: their packs, level-ups and milestones stay out of the pictures (the wait for an open window is story1lines' check)
+    await pg.evaluate("mapsk3PayOwed = releaseHeldPacks = soonCheckMilestones = openPackAnimation = ()=>{}; 1");
     // the map with its fights up to k won, everything else on it already said; the real map render brings the beat
     const at = (m, k)=> pg.evaluate(([m, k])=>{ FEATURE_SPOTS.forEach(s=> unlockFeature(s.key)); const id = mapIdAt(m), p = loadConquestProgress(); p.completed = [];
       for(let i = 0; i <= m; i++){ const mp = CONQUEST_MAPS.find(x=> x.id === mapIdAt(i)); mp.nodes.forEach((x, j)=>{ if(i < m || j < k) p.completed.push(conquestNodeId(mp.id, x.key)); }); }
       saveConquestProgress(p); S1L.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); ['seen:outskirts_reveal', 'seen:training_wheels_off', 's2:on'].forEach(f=> setDialogueFlag(f, true));
       for(let i = 3; i < m; i++) if(storyTwoKind(i)) setDialogueFlag('s2:' + i, true);
       conquestSelectedMap = id; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }, [m, k]);
-    const clear = ()=> pg.evaluate("document.querySelectorAll('.modal-overlay .modal-close, .fxg-title-stage').forEach(e=> e.click())");
-    await at(6, 2); await clear();
-    ok(await pg.waitForFunction("/lily pad/.test((document.querySelector('.dlg-line .dlg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 6: Croaker's line is in the dock after the second win`);
+    const why = ()=> pg.evaluate("JSON.stringify([s1lRun, s1lBusy(), currentTab, conquestSelectedMap, [...dialoguesPending], [...document.querySelectorAll('.map-veil, .fxg-title-stage, .modal-overlay, #packOpenOverlay, [role=dialog]')].filter(e=> e.getClientRects().length).map(e=> e.id + '.' + e.className)])");
+    await at(6, 2);
+    ok(await pg.waitForFunction("/lily pad/.test((document.querySelector('.dlg-line .dlg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 6: Croaker's line is in the dock after the second win ` + await why());
     ok(await pg.evaluate("!StoryUI.staging() && !document.querySelector('.sty-stage')"), `@${width} a small beat takes no screen`); await pg.waitForTimeout(1500); await shot('small');
     await pg.waitForFunction("loadDialogueFlags()['s2:6'] === true", null, {timeout: 15000}).then(()=> ok(true), ()=> ok(false, `@${width} its flag is set when it ends`));
-    await at(28, 99); await clear();
-    ok(await pg.waitForFunction("StoryUI.staging() && /Old paint/.test((document.querySelector('.sty-stg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 28: the big beat is on the stage after the last fight`);
+    await at(28, 99);
+    ok(await pg.waitForFunction("StoryUI.staging() && /Old paint/.test((document.querySelector('.sty-stg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 28: the big beat is on the stage after the last fight ` + await why());
     const tap = ()=> pg.evaluate("document.querySelector('.sty-stage').click()"); await tap(); await tap(); await pg.waitForTimeout(200); await tap(); await pg.waitForTimeout(900); await shot('big');
     const s = await pg.evaluate("(()=>{ const g = document.querySelector('.sty-stg-bg'), x = document.querySelector('.sty-stg-box').getBoundingClientRect(); return {bg: g && /bg-mpc/.test(getComputedStyle(g).backgroundImage), l: x.left, r: x.right, figs: document.querySelectorAll('.sty-stg-fig').length}; })()");
     ok(s.bg && s.l >= 0 && s.r <= width && s.figs === 2, `@${width} the canyon behind two speakers, the box on the screen ` + JSON.stringify(s));
