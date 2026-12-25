@@ -89,10 +89,10 @@ const expHostIcon = k=>{ const d = referenceBaseDefs()[EXP_HOST[k]]; return d &&
 function expGoodHTML(run, it){
   const defs = referenceBaseDefs(), price = `<span class="ex-s ex-price">${it.sold ? '✓' : '🐚 ' + it.price}${it.full > it.price && !it.sold ? ` <s>${it.full}</s>` : ''}</span>`, attrs = `type="button" data-ex="buy" data-v="${it.i}" ${it.ok && !it.sold ? '' : 'disabled'}`;
   let body = '';
-  if(it.t === 'card') body = `<button ${attrs} class="ex-offer" aria-label="${escapeAttr(((defs[it.id] || {}).name || it.id) + ', ' + it.price)}">${cardTileHTML(expV4Def(it.id, run), {inPlay: true})}${price}</button>`;
-  else if(it.t === 'relic'){ const r = expRelicInfo(it.id); body = `<button ${attrs} class="ex-offer ex-text ex-art" ${expRarityStyle(r.r)}><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}${price}</button>`; }
-  else body = `<button ${attrs} class="ex-offer ex-text">${expThumb(it.o.card, defs, {pop: expV4Id(it.o.card, run)})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
-  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.sold ? ' sold' : ''}">${body}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div>`;
+  if(it.t === 'card') body = `<button ${attrs} class="ex-offer" aria-label="${escapeAttr(((defs[it.id] || {}).name || it.id) + ', ' + it.price)}">${cardTileHTML(expV4Def(it.id, run), {inPlay: true})}</button>`;
+  else if(it.t === 'relic'){ const r = expRelicInfo(it.id); body = `<button ${attrs} class="ex-offer ex-text ex-art" ${expRarityStyle(r.r)}><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}</button>`; }
+  else body = `<button ${attrs} class="ex-offer ex-text">${expThumb(it.o.card, defs, {pop: expV4Id(it.o.card, run)})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span></button>`;
+  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.sold ? ' sold' : ''}">${body}<div class="ex7-under">${price}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div></div>`;
 }
 function expShopViewHTML(run){
   const R = BramblewoodRogue, v = R.shopView(expeditionCtx(), run); if(!v) return '';
@@ -225,12 +225,12 @@ function expOptText(run, o){
 }
 function expOptLine(run, o, v){
   const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
-  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${can ? '' : `<span class="ex-s ex7-why">${escapeHtml(R.OPT[o.id] && R.OPT[o.id].need && R.armySize(run) <= run.floor ? TX('ui.exs-floor', {n: run.floor}) : TX('ui.exs-none'))}</span>`}${expIsV4(run) && !R.TEMPLE[o.id] ? `<span class="ex-s ex7-span">${escapeHtml(TX(o.id === 'drill' || o.id === 'rest' ? 'ui.exs-next' : 'ui.exs-run'))}</span>` : ''}${expArtLines(t.lines.concat(expIsV4(run) && can && !(R.OPT[o.id] || {}).need && o.id !== 'temper' /* its stat is a surprise */ ? expBrambleAfter(run, v) || [] : []))}</span></button>`;
+  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${can ? '' : `<span class="ex-s ex7-why">${escapeHtml(R.OPT[o.id] && R.OPT[o.id].need && R.armySize(run) <= run.floor ? TX('ui.exs-floor', {n: run.floor}) : TX('ui.exs-none'))}</span>`}${o.id === 'drill' ? `<span class="ex-s ex7-span">${escapeHtml(TX('ui.exs-next'))}</span>` : ''}${expArtLines(t.lines.concat(expIsV4(run) && can && !(R.OPT[o.id] || {}).need && o.id !== 'temper' /* its stat is a surprise */ ? expBrambleAfter(run, v) || [] : []))}</span></button>`;
 }
 // ROGUE7 (2026-12-23): the Laboratory, Forge, Altar and Temple: the visit's options, or walk on
 function expActHTML(run){
   const p = run.pending;
-  return `<div class="panel ex-center">${expHeroHTML(p.a, expKindText(p.a), TX('ui.ex-' + p.a + '-d'))}
+  return `<div class="panel ex-center">${expHeroHTML(p.a, expKindText(p.a), TX('ui.ex-' + p.a + '-d') + (p.a === 'temple' ? '' : ' ' + TX('ui.exs-run') + '.'))}
     <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
     <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
 }
