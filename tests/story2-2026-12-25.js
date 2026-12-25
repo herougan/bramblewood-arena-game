@@ -96,7 +96,7 @@ async function browser(){
     await pg.evaluate("document.querySelector('[data-s2=\"6\"]').click()"); ok(await pg.waitForFunction('StoryUI.staging()', null, {timeout: 8000}).then(()=> true, ()=> false), `@${width} a tap plays it again`);
     await pg.keyboard.press('Escape'); await pg.waitForFunction('!StoryUI.staging()'); await pg.waitForTimeout(400);
     // a window over the dock: the small beat waits, and counts once the window closes
-    await pg.evaluate("switchTab('play'); document.body.insertAdjacentHTML('beforeend', '<div class=\\"modal-overlay\\" id=\\"__w\\"><div class=\\"modal\\">x</div></div>'); window.__p = null; BramblewoodStory2.play(6, ()=> true).then(r=> window.__p = [r]); 1");
+    await pg.evaluate("switchTab('play'); document.body.insertAdjacentHTML('beforeend', '<div class=\"modal-overlay\" id=\"__w\"><div class=\"modal\">x</div></div>'); window.__p = null; BramblewoodStory2.play(6, ()=> true).then(r=> window.__p = [r]); 1");
     await pg.waitForTimeout(12000); ok(await pg.evaluate("window.__p === null && !!document.querySelector('.dlg-line')"), `@${width} under a window a small beat waits`);
     ok(await pg.evaluate("BramblewoodStory2.play(6, ()=> !storyWindowUp()).then(r=> r === false)"), `@${width} none starts there`);
     await pg.evaluate("document.getElementById('__w').remove(); 1"); ok(await pg.waitForFunction('window.__p && window.__p[0] === true', null, {timeout: 20000}).then(()=> true, ()=> false), `@${width} it counts once the window closes`);
