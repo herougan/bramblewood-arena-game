@@ -74,7 +74,7 @@ const boardUids = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right].filte
     ok(a.arrivals.every(x=> x.wait >= C.ARRIVAL_WAIT_MIN && Object.keys(f1.deck).includes(x.defId)), 'arrivals: from the next part\'s deck, each with Wait');
     ok(a.arrivals.some(x=> x.row === 1) && a.arrivals.some(x=> x.row === 0), `arrivals: in both enemy rows (${a.arrivals.map(x=> x.row + ':' + x.slot).join(' ')})`);
     ok(a.arrivals.filter(x=> x.row === 1).every(x=> P[2].reserve[0][x.slot] && P[2].reserve[0][x.slot].uid === x.uid && P[2].reserve[0][x.slot]._rowArrived), 'arrivals: the middle row\'s are on the board (no second On Spawn)');
-    ok(T.cap === 9 + C.DUNGEONS.hollow.roundCap && T.partStart === 10, 'the part\'s own clock: 20 more rounds');
+    ok(T.cap === 9 + C.partTurns('hollow', 1) && T.partStart === 10 && C.partTurns('hollow', 1) === 8 && C.partTurns('mire', 1) === 20, 'the part\'s own clock: its own turns more (RAIDBAL2, 2026-12-25), a type\'s 20 without');
     ok(a.prev && a.prev.idx === 0 && a.prev.won && a.prev.rank, `the part just won is on the log (rank ${a.prev && a.prev.rank})`);
     const T2 = mk(7); E.debugSpawnCard; const P2 = T2.players; T2.E.debugSpawnCard(P2, id=> id === 1 ? 'A' : 'B', 1, 'deep-cave-troll', 0, T2.stats, []); T2.E.debugSpawnCard(P2, id=> id === 1 ? 'A' : 'B', 1, 'quarry-mole', 1, T2.stats, []);
     P2[1].hq.hp -= 7; P2[2].hq.hp = 0; T2.round = 9; const b = C.advancePart(T2);

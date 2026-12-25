@@ -3603,7 +3603,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dungeon1-mire-boss": "The Mire Matriarch",
   "ui.dungeon1-blurb-hollow": "A flooded vault under the lake. The Tidewarden waits in the last hall.",
   "ui.dungeon1-blurb-mire": "Rat tunnels under the swamp, ruled by the Mire Matriarch.",
-  "ui.dungeon1-part": "Part {n}",
   "ui.dungeon1-part-title": "Part {n}: {name}",
   "ui.dungeon1-rules": "Win every part in a row on one board. Rewards come at the end.",
   "ui.dungeon1-more": "How it works",
@@ -5772,6 +5771,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.exs-dear": "Not enough Shells",
   "ui.exs-cant": "No room for it",
   "ui.exs-back-shop": "Back to the Shop",
+  "ui.rb2-turns": "{n} turns",
+  "ui.rb2-last-turn": "Last turn: break their bramble now, or the run ends.",
   "ui.rank2-place": "Placement {n}/{max}",
   "ui.rank2-place-d": "Win or lose, {n} fights find your rank.",
   "ui.rank2-place-d-ex": "Win or lose, {n} runs find your rank.",
@@ -5806,7 +5807,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-gone": "An unfinished game counted as a loss: {n} points",
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
-  "ui.rank2-live": "Ranked Live does not change your rank yet"
+  "ui.rank2-live": "Ranked Live does not change your rank yet",
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

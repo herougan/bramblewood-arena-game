@@ -19,6 +19,7 @@
 //   6. rewards: the raid's arithmetic (rank on the bramble, damage x perInFightHp, overwhelm, rank multiplier, RAID_ATTEMPT_PAY);
 //   7. what was removed is gone (the plan timer, the shared centre, cave-ins / curse / marked column, the pick of three).
 'use strict';
+require('./lib/built-page.js'); // RAIDBAL2 (2026-12-25): the page's scripts live in assets/js now; run on its own, the test reads them as run.js does
 const fs = require('fs'), path = require('path');
 const H = require('./lib/harness.js');
 const ROOT = H.ROOT, C = require(path.join(ROOT, 'bramblewood-coop.js'));
@@ -174,7 +175,8 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
   console.log(`  solo seed 7: ${solo.peers[0].ended} ${JSON.stringify(solo.peers[0].results)} · 2p seed 11: ${duo.peers[0].ended} ${JSON.stringify(duo.peers[0].results)}, ${duo.peers[0].log.length} acts`);
   [solo, duo, duo2].forEach(x=> x.peers.forEach(p=> p.close()));
 
-  // ---- 5. a drop, a return, the host leaving
+  // ---- 5. a drop, a return, the host leaving (2026-12-25, RAIDBAL2: on the 20-turn limit; the vault's own short ones end this unattended run before the host drops)
+  const shortTurns = C.DUNGEONS.hollow.floors.map(f=>{ const t = f.turns; delete f.turns; return t; });
   {
     const hub = C.createHub({defer: fn=> setImmediate(fn)}), clock = fakeClock();
     const host = C.createSession({transport: hub.connect('h'), me: {peerId: 'h', name: 'H', deck: deckFrom(31), castleHp: 15}, host: true, code: 'DROP01', typeId: 'hollow', deps, clock, seed: 99, autoPlay: 10});
@@ -197,6 +199,7 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
     ok(guest.T.round > r1 || guest.T.over, 'host gone: the new host runs the rounds (the CPU plays the old host\'s seat)');
     host.close(); guest.close();
   }
+  C.DUNGEONS.hollow.floors.forEach((f, i)=>{ f.turns = shortTurns[i]; });
 
   // ---- 5b. out of step: a client whose table drifted stops at the next round's hash and rebuilds the floor from the host's act log
   {
