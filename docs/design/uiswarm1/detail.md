@@ -15,7 +15,10 @@ Boards on the table: `d3b-detail-1-pc.dc.html` / `d3b-detail-1-m.dc.html` ("The 
 | Unboxed sheet, slow tap flip, level toggle, your copy / base card | owner 12-23 | decided | already built (CARD2) |
 | "Tap the card to flip" hint | board 1 | left out: fewer words, CARD2 removed hints | not built |
 | Visible card name heading | board 1 | left out: owner 10-13 "Don't repeat the name" | not built |
+| Quick look that grows into the full card | board 2, UI catalogue (lean: build) | my pick: not built (-4), one view | not built |
 | Sign-in banner over the detail | CRIT2-5 | ui-home's | not mine |
 | Name look on the card | CARDNAME1-1 | YET | not touched |
 
 Missing art: none.
+
+Shots: `docs/screens/uiswarm1/detail-{before,after}-{390,1366}.webp` (Old Willow), `-copy-` (an owned card), `-spawn-` (The Thistle Baron, the spawn pick found none), `-long` (the whole sheet on a phone), `-dark` (after).
