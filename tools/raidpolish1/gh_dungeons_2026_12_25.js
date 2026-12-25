@@ -11,7 +11,8 @@ if(a[0] === 'run'){
   const N = +opt('games', 60), g0 = Number(opt('seed', 0)) || 0, sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl'), G = require(path.join(ROOT, 'tools/lib_bramble.js')).G, jobs = [];
   let coop = null; V.forEach(v=>{ for(let g = 0; g < N; g++) jobs.push([v, g0 + g]); }); fs.writeFileSync(out, '');
   jobs.forEach(([v, g], i)=>{ if(i % of !== sh) return; const row = {v: v.id, g};
-    if(v.coop){ coop = coop || require(path.join(ROOT, 'tools/mp1_coop_sim.js')); const seed = (7100 + 7919 * g) >>> 0, r = coop.playRun(coop.seatsFor(v.coop, coop.decksFor(v.deck), seed), seed); row.win = r.cleared ? 1 : 0; row.parts = r.parts.filter(p=> p.won).length; }
+    if(v.coop){ coop = coop || require(path.join(ROOT, 'tools/mp1_coop_sim.js')); const h = coop.C.DUNGEONS.hollow; h.orig = h.orig || h.floors.map(f=> f.castle); h.floors.forEach((f, k)=>{ f.castle = Math.round(h.orig[k] * (v.castleMult || 1)); }); // castleMult: every part's bramble, a trial
+      const seed = (7100 + 7919 * g) >>> 0, r = coop.playRun(coop.seatsFor(v.coop, coop.decksFor(v.deck), seed), seed); row.win = r.cleared ? 1 : 0; row.parts = r.parts.filter(p=> p.won).length; }
     else { const m = G.CONQUEST_MAPS.find(x=> x.id === v.map), n = m.nodes.find(x=> v.key ? x.key === v.key : x.floor === v.floor), roads = Object.keys(G.WINRATE_REF_DECKS.road).map(Number).filter(k=> k <= v.deck); G.NODE_MAP_HINT.set(n, v.map);
       const r = G.simulateReferenceFight(v.map, n, 1, {seed0: 9100 + 37 * g, deck: G.WINRATE_REF_DECKS.road[Math.max(...roads)], level: G.referencePlayerLevel(v.deck)}); row.win = r.win; }
     fs.appendFileSync(out, JSON.stringify(row) + '\n'); });
