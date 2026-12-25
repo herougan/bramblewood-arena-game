@@ -1,6 +1,7 @@
 // 2026-12-06 (BIOME2-C): the Glowworm Cluster stays unplaced. It carries the Grace mechanic (an archetype card), and tests/content10 holds Maps 20+ lists free of
 // archetype cards, so the design's Map 33 placement does not stand (owner call: place it anyway, or drop the Grace line).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), STAMP = '2026-12-06 (BIOME2-C)';
 let t = fs.readFileSync('canonical/map-pools.json', 'utf8'); const n = t.split('"glowworm-cluster", ').length - 1 + t.split(', "glowworm-cluster"').length - 1;
 t = t.replace(', "glowworm-cluster"', ''); fs.writeFileSync('canonical/map-pools.json', t);

@@ -5,6 +5,7 @@
 // The Map reference, road seeds (9100 + 37g), no leader for your seat.
 //   node tools/bal20/diag_2026_11_06.js [--games 100] [--codes 14-A-1,...]  -> docs/balance/bal20/diag-2026-11-06.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

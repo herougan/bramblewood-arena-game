@@ -13,6 +13,7 @@
 //   node tools/skworth3/skworth3.js run --games 800 --shard 0/2      # resumable; progress saved every minute
 //   node tools/skworth3/skworth3.js report                           # -> docs/balance/skworth3/skworth3-<date>.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js'));

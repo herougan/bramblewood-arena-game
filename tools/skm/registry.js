@@ -4,6 +4,7 @@
 // Sim methods share games: every estimator of one design reads the same cached paired fights; only the design's primary method plays new
 // games (stages until the 95% half-width is under 10% of the estimate, or the design's cap), the others read what the primary played.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const S = require('./lib.js');
 const { L, meanSE, ratio } = S;

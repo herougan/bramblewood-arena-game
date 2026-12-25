@@ -3,6 +3,7 @@
 // PVP1's fill measure, legal, gauntletWin re-measured) on the owner's 11-12 lists, with SKIR3's record and note. Then: node tools/pvp1/pvp1.js apply
 //   node tools/skir3/pvp_2026_11_12.js [--apply] [--workers 2]   -> canonical/pvp-test-decks.json, docs/balance/skir3/pvp-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const file = path.resolve(__dirname, '..', 'listfix3', 'pvp_2026_11_11.js');
 let src = fs.readFileSync(file, 'utf8');

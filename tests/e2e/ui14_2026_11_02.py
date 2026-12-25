@@ -225,10 +225,10 @@ async def jj16(b, url, w):
     print(f'-- JJ16: the topbar map button and even gaps ({w})')
     pg = await W.fresh(b, url, w)
     r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ switchTab('codex'); await W(900); const tb = document.querySelector('.topbar');
-      const items = [...tb.children].filter(e=> e.id !== 'brandHomeBtn' && !e.hidden && getComputedStyle(e).display !== 'none').map(e=>{ const r = e.getBoundingClientRect(); return {id: e.id || e.className.split(' ')[0], l: r.left, r: r.right, t: r.top, h: r.height}; });
+      const items = [...tb.children].filter(e=> !e.hidden && getComputedStyle(e).display !== 'none').map(e=>{ const r = e.getBoundingClientRect(); return {id: e.id || e.className.split(' ')[0], l: r.left, r: r.right, t: r.top, h: r.height}; });
       const gaps = items.slice(1).map((x, i)=> Math.round(x.l - items[i].r)), hs = [...new Set(items.map(x=> Math.round(x.h)))], mids = [...new Set(items.map(x=> Math.round(x.t + x.h/2)))];
       return {ids: items.map(x=> x.id), gaps, hs, mids, map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden}; })()""")
-    ok(r['map'] and 'ui14MapNavBtn' in r['ids'] and r['ids'].index('ui14MapNavBtn') == r['ids'].index('homeNavBtn') + 1, f'a 🗺️ beside 🏠 on the Codex {r["ids"]}')
+    ok(r['map'] and 'ui14MapNavBtn' in r['ids'] and r['ids'].index('ui14MapNavBtn') == r['ids'].index('brandHomeBtn') + 1, f'a 🗺️ beside 🏠 on the Codex {r["ids"]}')
     ok(max(r['gaps']) - min(r['gaps']) <= 1 and len(r['hs']) == 1 and max(r['mids']) - min(r['mids']) <= 1, f'one gap, one height, one centre line {r}')
     await pg.add_style_tag(content=NOTOAST)
     await pg.screenshot(path=shot('jj16-topbar', w), clip={'x': max(0, w - 520), 'y': 0, 'width': min(520, w), 'height': 80})

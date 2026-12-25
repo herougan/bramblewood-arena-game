@@ -5,6 +5,7 @@
 // map's BPRO decks (o.avoid); its decks are appended to the map's PRO result file (marked `extra`), then `refdecks apply --maps <map>` re-picks.
 //   node tools/side2/pro_extra_2026_11_13.js <map id> [budget=6000]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance', 'side2', 'refdecks');
 const mid = process.argv[2], budget = +process.argv[3] || 6000;

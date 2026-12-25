@@ -89,17 +89,17 @@ async def run(b, url, w):
     # 5. Camp: a new player's single slot; a grandfathered save; the Tavern's slot row
     pg = await fresh(b, url, w, "localStorage.removeItem('bramblewood_deck_slots_v1');")
     r = await pg.evaluate("""(async()=>{ deckEditingId = null; deckShowList = true; switchTab('deck'); await new Promise(r=> setTimeout(r, 600));
-      const nb = document.getElementById('newDeckBtn'); const n0 = myDecks.length; nb.click(); await new Promise(r=> setTimeout(r, 300));
+      const n0 = myDecks.length + document.querySelectorAll('#deckMenuGrid [data-ne-slot]').length;
       return {slots: deckSlotsOwned(), decks0: n0, decks1: myDecks.length, ribbon: !!document.querySelector('.dl-star[aria-pressed="true"]'), panel: !!document.getElementById('campDeckSlots')}; })()""")
-    ok(r['slots'] == 1 and r['decks1'] == r['decks0'] == 1, f'5. a new player has 1 deck slot and New Deck is held back {r}')
+    ok(r['slots'] == 1 and r['decks1'] == r['decks0'] == 1, f'5. a new player has 1 deck slot and no empty one to build in {r}')
     ok(r['ribbon'] and r['panel'], '5. the main deck has its ribbon, the Camp shows the deck slots')
     await pg.wait_for_timeout(600); await shot(pg, 'camp-new', w)
     r = await pg.evaluate("""(async()=>{ myCurrencies.dust = 5000; myCurrencies.gold = 5000; saveCurrencies(); renderDeckSection(); await new Promise(r=> setTimeout(r, 300));
       document.querySelector('[data-deck-slot-buy]').click(); await new Promise(r=> setTimeout(r, 300));
-      const n = deckSlotsOwned(), d = myCurrencies.dust; document.getElementById('newDeckBtn').click(); await new Promise(r=> setTimeout(r, 300));
+      const n = deckSlotsOwned(), d = myCurrencies.dust; document.querySelector('[data-ne-slot]').click(); await new Promise(r=> setTimeout(r, 300));
       return {n, dust: d, decks: myDecks.length}; })()""")
-    ok(r['n'] == 2 and r['dust'] == 5000 - 150 and r['decks'] == 2, f'5. slot 2 costs 150 Dust (and 150 Leaves) and then New Deck works {r}')
-    r = await pg.evaluate("(async()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); await new Promise(r=> setTimeout(r, 300)); const el = document.querySelector('.dmp-btn'); return el && el.classList.contains('is-main'); })()")
+    ok(r['n'] == 2 and r['dust'] == 5000 - 150 and r['decks'] == 2, f'5. slot 2 costs 150 Dust (and 150 Leaves) and then the empty slot builds a deck {r}')
+    r = await pg.evaluate("(async()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); await new Promise(r=> setTimeout(r, 300)); const el = document.querySelector('.dl-row'); return el && el.classList.contains('is-main'); })()")
     ok(r, '5. the main deck comes first in the list')
     await shot(pg, 'camp-two', w)
     await pg.evaluate("(async()=>{ tavernTab = 'upgrades'; openTavern(); })()"); await pg.wait_for_timeout(700)

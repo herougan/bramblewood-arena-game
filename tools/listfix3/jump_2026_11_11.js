@@ -7,6 +7,7 @@
 // docs/balance/listfix3/<dir>/<code>.json for tools/listfix3/decks_2026_11_11.js fitapply.
 //   node tools/listfix3/jump_2026_11_11.js --codes 16-7,16-6 [--walks 120] [--dir fit3] [--seed 7]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M, F = require('../skir1/fit_2026_11_11.js');

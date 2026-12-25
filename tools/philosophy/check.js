@@ -8,6 +8,7 @@
 // set (account and optimised sets judged, the reference ladder reported), P4 premieres a map (1 to 4, the game's plan). Side maps are not covered
 // (PREMIER2 covers their premieres).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..');
 const BB = require(path.join(ROOT, 'bramblewood-budget.js'));

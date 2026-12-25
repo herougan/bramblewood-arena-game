@@ -69,7 +69,7 @@ SCREENS = [
     ('Scrim', 'dimmed area, tap to close', '.sd-ov', 0)]},
   {'key': 'deck', 'code': 'DECK', 'title': 'Camp: deck list', 'go': ["homeGo('deck')"], 'parts': NAV + PILLS + [
     ('Deck tile', 'deck row', '.dl-row', 0), ('Deck face', 'leader, cards, Bramble', '.dl-four', 0), ('Main deck star', '', '.dl-star', 0), ('Deck menu', 'three dots', '.dl-more', 0), ('Deck meta', 'card count, power', '.dl-meta', 0),
-    ('Leader line', '', '.dl-lead', 0), ('New deck', '', '#newDeckBtn', 0), ('Import code', '', '#importDeckCodeBtn', 0), ('Deck slots panel', '', '#campDeckSlots', 0), ('Tavern door', '', '.camp-tavern-door', 0)]},
+    ('Leader line', '', '.dl-lead', 0), ('Empty deck slot', '', '.dl-list .ne-slot', 0), ('Import code', '', '#importDeckCodeBtn', 0), ('Deck slots panel', '', '#campDeckSlots', 0), ('Tavern door', '', '.camp-tavern-door', 0)]},
   {'key': 'editor', 'code': 'EDIT', 'title': 'Deck editor', 'go': ["switchTab('deck'); deckSubTab='list'; deckShowList=false; renderDeckSection()"], 'parts': NAV + [
     ('Deck switcher', 'deck chips', '.deck-switcher', 0), ('Main deck tag', '', '.deck-main-tag', 0), ('Manage decks', 'back to the list', '#deckManageBtn', 0), ('Delete', '', '#deckDeleteBtn', 0),
     ('Hero banner', 'deck top', '#deckHeroBanner', 0), ('Bramble slot', 'castle pick', '.dt-slot', 0), ('Leader slot', '', '.dt-slot', 1), ('Deck name', '', '.dt-info h2', 0), ('Stats button', '', '.dt-stats-btn', 0),

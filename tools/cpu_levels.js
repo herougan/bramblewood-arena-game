@@ -7,6 +7,7 @@
 //   node tools/cpu_levels.js [games=40] [shard nshards]     appends one JSON line per fight to docs/balance/cpu-levels.jsonl
 //   (resumable: fights already in the file are skipped; delete it for a fresh run)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const args = process.argv.slice(2).filter(a=> /^\d+$/.test(a));

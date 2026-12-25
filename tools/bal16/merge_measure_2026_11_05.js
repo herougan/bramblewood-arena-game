@@ -3,6 +3,7 @@
 // played the fight's current deck (arena_app.js); prints the fights whose current deck no measure played (to measure again).
 //   node tools/bal16/merge_measure_2026_11_05.js <out-tag> <base-tag> <later-tag> [<later-tag> ...]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), B = require(path.join(ROOT, 'tools', 'lib_bramble.js'));
 const [out, ...tags] = process.argv.slice(2), file = t => path.join(ROOT, 'docs', 'balance', `skirmish-pass-${t}.jsonl`);

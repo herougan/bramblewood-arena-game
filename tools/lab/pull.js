@@ -2,6 +2,7 @@
 // raw.githubusercontent.com for the files), only the files the sims read, stored once per git blob and copied into one folder per
 // commit. --local DIR (or LAB_LOCAL) copies the same files from a checkout instead.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), cp = require('child_process');
 const OWNER = 'herougan', REPO = 'bramblewood-arena-game';
 const UA = { 'user-agent': 'bramblewood-lab', accept: 'application/vnd.github+json' };
@@ -18,7 +19,8 @@ const writeJ = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); f
 // What the sims read (traced from skirmish_pass, deckopt, ref5_prog, ref6 ladder, econ2; hook.js fetches anything else listed in the tree).
 const NEED = [/^arena_app\.js$/, /^bramblewood-[\w-]+\.js$/, /^canonical\/[^/]+\.json$/, /^tools\/(?!emoji\/|effects-lab\/|lab\/).+\.(js|json|sh)$/, /^tests\/lib\/[^/]+\.js$/,
   /^docs\/balance\/[^/]+\.json$/, /^docs\/balance\/(ref|ref6|server-overrides)\/[^/]+\.json$/, /^docs\/balance\/bal16\/decks-plan[^/]*\.json$/, /^docs\/balance\/pipeline\/measures\.json$/];
-const needed = p => NEED.some(r => r.test(p));
+// 2026-12-25 (TESTDEBT7): most docs/balance measures are .gz in the repo; the snapshot gets them unzipped (the sims run without gzfs)
+const needed = p => NEED.some(r => r.test(p.replace(/^(docs\/balance\/.*\.json)\.gz$/, '$1')));
 // The inputs that change a result. arena_app.js counts only through its fights (CONQUEST_MAPS) and the reference decks, so a UI commit keeps the hash.
 const HASH_FILES = ['canonical/cards.json', 'canonical/map-pools.json', 'canonical/pack-extras.json', 'canonical/skill-costs.json', 'canonical/upgrade-costs.json', 'bramblewood-engine.js', 'bramblewood-budget.js'];
 function appBlocks(src) {
@@ -74,7 +76,9 @@ async function tree(sha) {
   writeJ(f, out); return out;
 }
 async function pool(list, n, fn) { let i = 0; const err = []; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; try { await fn(x); } catch (e) { err.push(e); } } })); if (err.length) throw err[0]; }
-const clone = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b, fs.constants.COPYFILE_FICLONE); };
+const clone = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true });
+  if (!b.endsWith('.json.gz')) return fs.copyFileSync(a, b, fs.constants.COPYFILE_FICLONE);
+  const plain = b.slice(0, -3); if (!fs.existsSync(plain)) fs.writeFileSync(plain, require('zlib').gunzipSync(fs.readFileSync(a))); };
 
 function walkFiles(root, rel, out) {
   for (const e of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
@@ -111,7 +115,7 @@ async function pull(opts) {
   const want = t.filter(x => needed(x.path)); let fetched = 0, done = 0;
   await pool(want, 8, async x => {
     if (x.sha) { const had = fs.existsSync(path.join(dir('blobs'), x.sha)); const f = await blob(head.sha, x); if (!had) fetched++; clone(f, path.join(root, x.path)); }
-    else { const b = await raw(head.sha, x.path); if (b) { fs.mkdirSync(path.dirname(path.join(root, x.path)), { recursive: true }); fs.writeFileSync(path.join(root, x.path), b); fetched++; } }
+    else { const b = await raw(head.sha, x.path); if (b) { const gz = x.path.endsWith('.gz'), to = path.join(root, gz ? x.path.slice(0, -3) : x.path); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, gz ? require('zlib').gunzipSync(b) : b); fetched++; } }
     if (++done % 100 === 0) log(`pull ${done}/${want.length} files`);
   });
   if (!fs.existsSync(path.join(dir('trees'), head.sha + '.json'))) writeJ(path.join(dir('trees'), head.sha + '.json'), t);

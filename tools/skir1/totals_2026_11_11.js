@@ -4,6 +4,7 @@
 // and side maps apart. Writes docs/balance/skir1/road-totals-<after>.json.
 //   node tools/skir1/totals_2026_11_11.js bal46w400 skir1w400
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const rowsOf = tag => { const by = {}; const f = path.join(ROOT, 'docs', 'balance', `skirmish-pass-${tag}.jsonl`); if (!fs.existsSync(f)) return [];

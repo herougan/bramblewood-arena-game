@@ -1,6 +1,0 @@
-Map 0 Bramblewood Outskirts: collection 20 copies / 17 cards; deck 1x fleetfootd, 2x rivergate-recruit, 1x otter-ferryman, 1x farm-dog, 1x burrow-rabbit, 1x duck-paddler, 1x river-carp, 3x shell-cracker, 1x meadow-frog, 1x chipmunk-forager, 1x crossed-eyes, 1x harvest-mouse, 1x otter-kit, 1x pond-trout, 1x silver-minnow, 1x honey-bee, 1x sheep
-  0-1 Pond Patrol (skirmish): best 100%  ref 93%    target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":3}
-  0-2 Thicket Swarm (skirmish): best 82%  ref 63%    target {"curve":true,"t":0.75,"lo":0.67,"hi":0.83,"role":"skirmish","pos":2,"of":3}
-  0-3 Farm Raid (skirmish): best 65%  ref 56%    target {"curve":true,"t":0.6,"lo":0.52,"hi":0.6799999999999999,"role":"skirmish","pos":3,"of":3}
-  0-4 Shrike's Vanguard (skirmish): best 22%  ref 31%    target {"curve":true,"t":0.45,"lo":0.3,"hi":0.49,"role":"boss"}
-  search 5s, total 92s

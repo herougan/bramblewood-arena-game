@@ -10,6 +10,7 @@
 //   node tools/opt/ref5_prog.js measure report                                   docs/balance/ref5-2026-10-30.json and .md (the economy, the decks,
 //        how different they are, the win rates, the decisions)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R5 = require('./ref5_prog.js');

@@ -9,6 +9,7 @@
 //   node tools/en3_refit_2026_10_23.js <skill-costs-before.json>          dry run
 //   node tools/en3_refit_2026_10_23.js <skill-costs-before.json> apply    writes canonical/cards.json (raises only)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js');

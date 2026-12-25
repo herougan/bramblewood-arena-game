@@ -9,6 +9,7 @@
 // (apply: node tools/bal35/road_tune_2026_11_10.js apply --dir exhaust).
 //   node tools/bal35/road_exhaust_2026_11_10.js --codes 19-A-3,... [--g1 60] [--top 8] [--sample 400]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

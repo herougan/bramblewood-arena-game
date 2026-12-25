@@ -6,6 +6,7 @@
 //     family rule and the mix minimums. Only a NEW or WORSE map line counts against a deck (a line the live decks already break is not this fit's).
 // No app logic here: the rules come from lib_fight; the map lines are the test's own reading.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 require('../side2/holds_2026_11_13.js').patch();
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;

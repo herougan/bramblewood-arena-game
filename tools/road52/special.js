@@ -11,6 +11,7 @@
 // `node tools/skirmish_pass.js apply --fixes=<fixes>` when it closes the gap by 2+ points (then tools/road51/verify.js on fresh seeds).
 //   node tools/road52/special.js grow 2-3,2-4 --from=road52-before --size=15 [--games=100] [--seed=33000] [--sgames=40] [--confirm=3] [--fixes=road52-s2-fixes]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;

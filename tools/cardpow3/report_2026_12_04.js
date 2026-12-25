@@ -5,6 +5,7 @@
 // this package). No card changes. Writes docs/balance/cardpow3/cardpow3-2026-12-04.json and docs/balance/cardpow3-2026-12-04.md (tables).
 //   node tools/cardpow3/report_2026_12_04.js [--old <card-power.json before the re-rate>]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.isAbsolute(f) ? f : path.join(ROOT, f), 'utf8'));
 const args = process.argv.slice(2), oi = args.indexOf('--old'), OLD = oi >= 0 ? J(args[oi + 1]) : null;

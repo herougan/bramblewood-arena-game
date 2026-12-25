@@ -9,6 +9,7 @@
 //   2-5 "The Old Shell" is led by the Green Sea Turtle (an old turtle of the same beach, on its list) in its place.
 // Idempotent. node tools/mapsk3/owner_cards_2026_12_24.js   (then rebuild, tools/forge_curve_2026_10_19.js maps, rebuild)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), at = f => path.join(ROOT, f), read = f => fs.readFileSync(at(f), 'utf8'), J = f => JSON.parse(read(f));
 const S = '2026-12-24 (MAPSK3 review)';

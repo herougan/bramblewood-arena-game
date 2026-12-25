@@ -9,6 +9,7 @@
 //   node tools/road50/skir1_rules.js fix [--out=road50-skir1-fixes]   a swap per break (the closest card by stat score, no new break) ->
 //        docs/balance/<out>.jsonl for `node tools/skirmish_pass.js apply --fixes=<out>`
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f=> JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;

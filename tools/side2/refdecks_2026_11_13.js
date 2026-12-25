@@ -5,6 +5,7 @@
 // decks' source.run / history name SIDE2. Same commands:
 //   node tools/side2/refdecks_2026_11_13.js plan|run --kind bpro|pro|wpro|apply [--dry]|check  --maps mo,mq,...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const FILE = path.join(__dirname, '..', 'skir3', 'refdecks_2026_11_12.js');
 let src = fs.readFileSync(FILE, 'utf8');

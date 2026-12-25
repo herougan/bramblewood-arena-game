@@ -4,6 +4,7 @@
 // hold yet, within the rarity's copy cap and the road's rarity cap. Leaders, showcase and size kept.
 //   node tools/skir3/m21_2026_11_12.js [--apply]   -> arena_app.js, docs/balance/skir3/m21-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js');
 const LB = require('../lib_bramble.js'), G = LB.G, D = LB.CARD_DEFS_BASELINE, LP = require('../lib_map_pools.js');

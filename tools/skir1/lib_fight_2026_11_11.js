@@ -7,6 +7,7 @@
 // cards and leader cards it held, its showcase, a skirmish's Auto showcase leader (nodeShowcaseId stays the same card), a challenge deck's
 // selfish boon on (DF3), the content tests' copy floors (2-2 / 2-5 Rock Pool Starfish x2).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-11-15 (BALREL1, owner SIDE2-2 e applied 11-15 23:00): on side maps a Carried card (not unique to the map) may hold up to 2 copies (still 6 Carried copies in all)
 const CARRIED_SIDE = 2;
 const fs = require('fs'), path = require('path');

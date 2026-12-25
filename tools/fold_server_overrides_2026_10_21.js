@@ -14,6 +14,7 @@
 //     the raid (__cfg:raid:goliath) into canonical/raids.json where it differs (RB2's brambles and elders are the server's too).
 //   node tools/fold_server_overrides_2026_10_21.js plan|apply|doc
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs', 'balance', 'server-overrides');
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), APP = path.join(ROOT, 'arena_app.js'), RAIDS_FILE = path.join(ROOT, 'canonical', 'raids.json');

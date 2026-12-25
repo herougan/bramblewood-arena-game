@@ -12,6 +12,7 @@
 // spread over the v2 range, run with them in this session. Mountain Hare (Map 32) is outside v3's Maps 0-20 scope; Blowfly Maggots (3 Lumber)
 // is unplayable in v2 (played 2 of 100 games in the full run), so each has one test.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), CARDS = path.join(ROOT, 'canonical', 'cards.json'), DRY = process.argv.includes('--dry');
 const asciiJson = o=> JSON.stringify(o, null, 2).replace(/[\u0080-￿]/g, c=> '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';

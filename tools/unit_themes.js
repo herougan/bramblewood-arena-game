@@ -16,6 +16,7 @@
 //   node tools/unit_themes.js --review   also print every unit's tags and where each came from (for hand-checking)
 //   node tools/unit_themes.js --check    exit 1 when the file on disk is not what the tool would write now
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'canonical', 'unit-themes.json');

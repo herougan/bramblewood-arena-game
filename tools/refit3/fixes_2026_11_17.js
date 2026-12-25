@@ -4,6 +4,7 @@
 // (in band on both sets, 2+ points nearer than live), else apply:false with its reads. Moves are against the live deck. Same format as REFIT2.
 //   node tools/refit3/fixes_2026_11_17.js [seeds=93100,94100]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), V = path.join(ROOT, 'docs', 'balance', 'refit3', 'verify');
 const X = require('../legal1/lib_legal_2026_11_15.js');
 const S = (process.argv[2] || '93100,94100').split(',');

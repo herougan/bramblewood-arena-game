@@ -7,6 +7,7 @@
 // Writes docs/balance/bal25/summary-2026-11-07.json and prints a short table. Reads only; changes no card.
 //   node tools/bal25/summary_2026_11_07.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const J = f=> JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));

@@ -15,6 +15,7 @@
 // CPU skill, its showcase leader from Map 2). Seeds: fnv(seed | map id | ref | deck key), games seed0 + 37g, so a pairing repeats exactly.
 // Output: docs/balance/hub7-ref-vs-optimum-<date>.json (--out to change).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), E = require('./pro_ease.js');
 const VERSION = '1.0.0 (2026-10-27, HUB7)';

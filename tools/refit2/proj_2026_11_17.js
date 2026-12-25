@@ -4,6 +4,7 @@
 // reads. Counts in band / within 10 / beyond 20, main and side, before and after.
 //   node tools/refit2/proj_2026_11_17.js [--fixes docs/balance/refit2/refit2-fixes.jsonl]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const B = p => path.join(ROOT, 'docs', 'balance', p), rd = p => fs.readFileSync(p, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);

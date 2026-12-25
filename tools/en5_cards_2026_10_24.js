@@ -10,6 +10,7 @@
 //       slightly over (owner 03:12: "Balance if overbudget, err on slightly overbudget (14.6>14.5)"): both caps up to BLOOM_OVER (+1%).
 //       Writes docs/balance/en5-refit-2026-10-24.json.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js'), BB = require('../bramblewood-budget.js');

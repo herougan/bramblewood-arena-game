@@ -14,6 +14,7 @@
 //                                                                   a deck with no legal repair goes to `replaced`, ids renumbered)
 //   node tools/opt/prolist_2026_11_22.js check                      every Maps 0-20 deck: no card off its map's list rule (exit 1 on a problem)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), D1 = require('./deck1_2026_10_30.js'), T3 = require('../bench/deck.js');

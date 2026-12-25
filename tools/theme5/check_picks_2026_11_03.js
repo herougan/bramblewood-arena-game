@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-11-03 (package THEME5): READ-ONLY check of docs/balance/theme5/carried-picks-2026-11-03.json against
 // docs/balance/theme5/carried-data-2026-11-03.json (run tools/theme5/carried_data_2026_11_03.js first). Per pick: the candidate is a legal
 // carried candidate for its map (on an earlier list, within the cap, not Baby, obtainable, in play, not owner-cut there), the plan's cards are

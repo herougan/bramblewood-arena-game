@@ -33,6 +33,7 @@
 //                                                  from docs/balance/skill-worth-2026-10-19.json; --apply writes measuredS into
 //                                                  canonical/skill-costs.json (never `value`: the owner applies it in the hub)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));

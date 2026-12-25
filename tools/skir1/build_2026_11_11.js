@@ -16,6 +16,7 @@
 //   node tools/skir1/build_2026_11_11.js plan [--maps m1,mf]   -> docs/balance/skir1/build-plan-2026-11-11.json
 //   node tools/skir1/build_2026_11_11.js apply                 writes the planned decks into arena_app.js (rebuild after)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('./lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;

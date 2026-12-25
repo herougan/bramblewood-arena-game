@@ -18,6 +18,7 @@
 //        (the same seeds, 9100 + 37g): docs/balance/df3-boons-2026-10-24.json
 // The challenge target: the fight's road-curve target minus CHALLENGE_DROP (10 points), band +/- 8 (owner call DF3-1).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G, E = B.E, D = B.CARD_DEFS_BASELINE, MAPS = G.CONQUEST_MAPS;

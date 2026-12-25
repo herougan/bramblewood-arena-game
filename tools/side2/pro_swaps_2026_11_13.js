@@ -5,6 +5,7 @@
 // unchanged but for the mark (x.side2) and the record (docs/balance/side2/pro-swaps-2026-11-13.json).
 //   node tools/side2/pro_swaps_2026_11_13.js pro [--apply]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const FILE = path.join(__dirname, '..', 'listfix3', 'decks_2026_11_11.js');
 let src = fs.readFileSync(FILE, 'utf8');

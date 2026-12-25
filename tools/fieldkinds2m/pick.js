@@ -11,6 +11,7 @@
 //   one-sided kind is an option only where the Fave set, measured with that very list on that fight (mean of the seeds), ends within GENTLE points of its line.
 //   node tools/fieldkinds2m/pick.js --before=a,b --v1=a,b --v1-placement=<file> --trials=<tag>:<placement>,... [--palette=<file>] --out=<file>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
 const arg = k => { const a = process.argv.find(x => x.startsWith(k + '=')); return a ? a.slice(k.length + 1) : null; };

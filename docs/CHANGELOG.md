@@ -2,12 +2,46 @@
 - **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window (E2E-RPG-5).
 - **Code:** `playDialogue` tip mode (`ex-tut:*` or `opts.tip`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
 - **Test:** new `tests/extour1-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
+- **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
+- **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
+- **Code:** `bramblewood-village.js` (load group "village"), `villageStage()`, `art/village/`. Test: `tests/uiswarm1-village-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1-SHOP: the Shop as a stall front; a readable pack summary
+- **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
+- **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
+- **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
+- **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js 2,260 characters smaller).
+## 2026-12-25 UISWARM1 deck list
+- Camp: deck tiles sit on the tent (no panel), three to a row on PC; an empty slot starts a deck, the next slot is the last tile; Import beside the title; the Tavern door is one link.
+- First deck window (CRIT1-4): every card named with its copies; the line counts the deck as saved; above the sign-in strip.
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
 ## 2026-12-25 Package UISWARM1-NEST: the Nest as a place
 - **Players:** the Nest is one scene on a ground you choose (Meadow, Marsh or Mountain). The nest that needs you is big, with one gold button; the others sit in a row. Nests are the painted nest art. The intro, egg count and tips are gone; help and the Nurse master's details sit behind one (i) button. Upgrades is one sheet. Eggs in the fill window show their art.
 - **Code:** the hidden card grid and its pager left (dead since TU2); app script 4,489 characters smaller before the new texts. Decisions UISWARM1-NEST-1..3; `docs/design/uiswarm1/nest.md`.
+## 2026-12-25 Package UISWARM1-HOME: the title logo is the way to the main menu
+- **Players:** no Main Menu / Home item in any nav. The Bramblewood logo (top left; head of the rail on a wide screen) opens the main menu.
+- **Main menu:** five places as painted tiles and a name (Codex, Camp, Shop, Arena, Dungeons); Map is the Exploration box, Profile and Settings are in the avatar's menu.
+- **Sub-tabs (CRIT2-10):** every one is named, under its icon on a phone. **Sign-in banner (CRIT2-5):** dialogs open over it.
+
+## 2026-12-25 Package UISWARM1-RANKING: Ranking and the Arena landing
+- **Players:** Ranking shows your tier on its painted map, the points to the next tier and Play ranked; the six tiers as a ladder; the top 3 on a podium, then the rest. The Arena's buttons and today's fields stand on the sand without boxes; the rank chip opens Ranking.
+- **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 9 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
+- **Doc:** `docs/design/uiswarm1/ranking.md`; decisions UISWARM1-RANKING-1, -2.
+## 2026-12-25 Package UISWARM1 achievements (CRIT2-8, CRIT2-6)
+- **Players:** Claim all appears when 2 or more achievements are ready, claims them in one ceremony, and still opens on Map 15 (a tap before then says so). Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
+- **Docs:** `docs/design/uiswarm1/achievements.md`; decisions UISWARM1-ACHIEVEMENTS-1..3.
+
+## 2026-12-25 Package UISWARM1-FORGE: the Forge without boxes
+- **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled and Max sit behind icons and Disenchant sits under the cards; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
+- **Doc:** `docs/design/uiswarm1/forge.md`; decisions UISWARM1-FORGE-1, -2.
+- **Tests:** new `tests/uiswarm1-forge-2026-12-25.js`; `uxd` re-pointed to the icon bar.
+## 2026-12-25 TESTDEBT7: the CI fails after RELEASE1225
+- **Card names on a slow connection**: a name drawn before the card font arrived kept a too-small width estimate and could break mid-word; it is now sized again when the font is in.
+- Repo 500 -> 437 MB: old balance rows gzipped (read as before), 25 uncited screenshot folders removed.
+- chestname1 waits for the chest to be gone; perf1205c takes the best of 3 tint steps (same 60 limit).
+
 
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.

@@ -1,9 +1,0 @@
-Map 4 Lilypad Reach: collection 90 copies / 64 cards; deck 1x fleetfootd, 4x rivergate-recruit, 2x otter-ferryman, 3x hedgerow-shrew, 1x duck-paddler, 1x river-carp, 3x great-crested-grebe, 1x crossed-eyes, 2x farm-dog, 1x terrier-pup, 1x salvager-hermit-crab
-  2-A-1 Lily Hop (skirmish): best 91.7%  ref 93.3%    target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":6}
-  2-A-2 Duck Row (skirmish): best 63.3%  ref 93.3%    target {"curve":true,"t":0.84,"lo":0.76,"hi":0.9199999999999999,"role":"skirmish","pos":2,"of":6}
-  2-A-3 Beaver Dam (skirmish): best 53.3%  ref 80%    target {"curve":true,"t":0.78,"lo":0.7000000000000001,"hi":0.86,"role":"skirmish","pos":3,"of":6}
-  2-A-4 Pike Shallows (skirmish): best 55%  ref 80%    target {"curve":true,"t":0.72,"lo":0.64,"hi":0.7999999999999999,"role":"skirmish","pos":4,"of":6}
-  2-A-5 Croaker Chorus (elite): best 30%  ref 68.3%    target {"curve":true,"t":0.66,"lo":0.5800000000000001,"hi":0.74,"role":"elite","pos":5,"of":6}
-  2-A-6 The Lodge (elite): best 53.3%  ref 55%    target {"curve":true,"t":0.6,"lo":0.52,"hi":0.6799999999999999,"role":"elite","pos":6,"of":6}
-  2-A-7 The Lodge Matriarch (elite): best 20%  ref 40%    target {"curve":true,"t":0.4,"lo":0.3,"hi":0.49,"role":"boss"}
-  search 222s, total 385s

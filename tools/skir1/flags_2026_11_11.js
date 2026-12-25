@@ -4,6 +4,7 @@
 // isOutOfPlay) gets it. Only that field changes; the game never reads it (isUnattainable works from the lists and sources).
 //   node tools/skir1/flags_2026_11_11.js [--dry]   -> canonical/cards.json, docs/balance/skir1/flags-2026-11-11.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), F = path.join(ROOT, 'canonical', 'cards.json');
 const cards = JSON.parse(fs.readFileSync(F, 'utf8'));
