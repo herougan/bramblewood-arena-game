@@ -1,5 +1,5 @@
 # 2026-11-16 (package INFRA1, owner 11-09: "Testing should always happen off-claude"): the unit suite on GitHub's free runners.
-# On every push to main or a batch-* branch, and by hand (Actions tab -> "Tests" -> Run workflow): smoke first, then every unit test of
+# On every push to main (a release; owner 12-25 19:51: "Git tests only when necessary like release", so no longer on batch-* pushes), and by hand (Actions tab -> "Tests" -> Run workflow): smoke first, then every unit test of
 # tests/run-all.sh split over 8 jobs (tests/run.js --shard i/8, no cache), then a summary. It tests the committed build (index.html is
 # what Vercel serves); no rebuild, no browser (e2e) tests. Each shard's failing names (tests/.last-failures.txt) and log are its artifact
 # "tests-shard-<i>". A newer push to the same branch cancels the older run.
@@ -8,7 +8,6 @@ on:
   push:
     branches:
       - main
-      - 'batch-*'
     paths-ignore: # 2026-11-16 (coordinator): a data-only push (balance results, docs) must not cancel a running test run
       - 'docs/**'
   workflow_dispatch:

@@ -46,7 +46,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] SPREAD1-APP (arena_app.js lane; SPREAD1-1 as re-measured 12-25): FEATURE_SPOTS `stomp` mapNumber 21 -> 23, `testlab` 21 -> 28 (their `after` / default positions on the new maps; saves keep what they opened); delete the SPREAD1_APP entries in tests/spread1-2026-12-25.js (the test fails until then); then `node tools/spread1/spread_2026_12_25.js --write` and the PNG.
 - [ ] SPREAD1-SKS (balance): SKSPREAD2-1 breaks: first fight shows 2 new skills on Maps 4 and 27, none on Maps 22, 23, 25, 33 (card rarity caps / thin lists; tests/skspread2-2026-12-15.js lists why); fix by whole-card swaps or new cards, road check.
 - [ ] SPREAD1-EX (for LABDOD1-SIM, proposal with model numbers in docs/design/spread1-2026-12-25.md section 4): the activity after each round from a shuffled bag of 7 (six + the featured), never twice in a row: every activity met by ~76% of runs (Temple 38.5 -> 75.9), 3.54 -> 4.54 different a run, back-to-back 56% -> 2%; Shop by round 3 56 -> 47%. Second: card lists grow a map a round (round r: Maps 1 to 5 + r) instead of +24 skill families at round 6. Both need the league check.
-- [ ] TESTDEBT8 (12-25 18:30, running, branch testdebt8): the 15 tests that fail on RELEASE1225B and did not on the version before (raid boss Shield badge, Codex level skills, boss reveal, map list under the bar at 1366, Map 10 skirmish levels, 2 emojis, 5 unused texts, ...). 20 older failures are gone; 49 fail in all (was 54).
+- [x] TESTDEBT8 (12-25, merged 19:50): the 15 tests that fail on RELEASE1225B and did not on the version before (raid boss Shield badge, Codex level skills, boss reveal, map list under the bar at 1366, Map 10 skirmish levels, 2 emojis, 5 unused texts, ...). 20 older failures are gone; 49 fail in all (was 54).
 - [ ] MAPS2238 (12-25 18:30, running, branch maps2238; proposal 2 of 16:53): SPREAD1-CUR + SPREAD1-PACK on MAPACT1's scene.
 - [ ] PLAYTEST1 (12-25 18:30, running, branch playtest1; proposal 1 of 16:53): ten simulated new players, tutorial to Map 10 (a simulation, not real people).
 - [ ] EXFEEL1 (proposal 3 of 16:53): Expedition sound and feel; starts when EXBAL2 lands (same files).
@@ -56,6 +56,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] MATDROP1 (MATDROP-1 a): from Map 45 one common materia per biome on 35% of skirmish wins; currency-flow check first.
 - [ ] CODES1 (TESTDEBT5-1 a): dungeon floors read 9-LB-n and 46-UC-n; saves keep their keys.
 - [ ] TIP1 (CRITC1-2 a): the Rank tip says "up to SSS on elite and boss fights" (12 languages).
+- [x] Owner 12-25 19:51 (verbatim): "You can change the agent check to every hour. Git tests only when necessary like release" -> hourly checks (was 15 minutes); tests.yml no longer runs on batch pushes; agents told.
 - [ ] SPREAD1-CUR (content lane): one map curiosity for each of Maps 22-38 (none today; dialogue + 12 packs).
 - [x] CARDNAME1-FIX (12-25, branch cardname1fix): no card name under 9 px, at most 3 lines, in today's scroll (full width under the pips when needed); test tests/cardname1fix-2026-12-25.js. CARDNAME2 (the chosen look, CARDNAME1-1) builds on it.
 - [ ] SPREAD1-PACK (economy): first-clear free packs stop at Map 20 (MAP_FREE_PACKS); decide boss-map packs on 25 / 30 / 35 / 40 with the ECON currency-flow measures.
