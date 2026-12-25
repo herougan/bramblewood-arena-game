@@ -456,6 +456,7 @@ def _path_art_any(rel):
     return asset_url(rel[len("art/"):], open(fp, "rb").read(), "image/svg+xml" if rel.endswith(".svg") else "image/png")
 app_src = _re.sub(r"art:'(art/raids/[a-z0-9_-]+\.(?:svg|png))'", lambda m: "art:'%s'" % _path_art_any(m.group(1)), app_src)
 app_src = sub_once(app_src, "__RAID_BOSSES__", raid_bosses_literal)
+app_src = sub_once(app_src, "__STORY2_SIZES__", json.dumps({n: z for n, z in _re.findall(r"(?m)^  (\d+): \{size:'(small|big)'", _story2_src)}))  # 2026-12-25 (STORY2): which maps have a beat
 # 2026-10-21 (package CX5): the canonical skill-cost table the hub folds into (tools/hub/apply_skill_costs.js), read by SkillCosts.make
 # 2026-12-07 (package AUDIT2): the shipped build keeps this table (426 KB) and REF_DECK_SETS (346 KB) out of the app script; see the data files below
 _skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))

@@ -11921,7 +11921,7 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Default:** a
 
 **STORY2-1. The road gets one story: "Where did the river go?"** · Decide · Content · asked 2026-12-25 · decided a
-- Your 12-25 11:16. Replaces BIGITEMS1-8's "no named plot yet". Each army thinks the other stole the border river. Swiftpaw and Vesper follow it, the war ends on Map 42, and on Map 49 the river runs uphill to a light in the desert. Small beats every 3 maps, big every 7, 60 lines. The repeated boss banter goes quiet where a guide or a story beat speaks, and the guide's forecast line before the last fight goes silent on story maps (the panel still shows the forecast).
+- An EXAMPLE story, to be changed freely (you, 12-25 15:29: "Ok for now. Modification WILL happen."): all in bramblewood-story2.js. Replaces BIGITEMS1-8. Each army thinks the other stole the border river. Swiftpaw and Vesper follow it, the war ends on Map 42, and on Map 49 the river runs uphill to a light in the desert. Small beats every 3 maps, big every 7, 60 lines. The boss banter goes quiet where a guide or a story beat speaks, and the guide's forecast line before the last fight goes silent on story maps (the panel still shows the forecast).
   - a) as built
   - b) another plot, same slots
   - c) off

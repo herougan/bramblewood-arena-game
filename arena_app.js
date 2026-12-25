@@ -22006,8 +22006,9 @@ function storyResultsHTML(m){
 // STORY1LINES:END
 // STORY2:BEGIN (2026-12-25, package STORY2, owner 12-25 11:16): "Where did the river go?" (docs/design/story2-2026-12-25.md). A small beat every 3 maps (a line or two in the
 // dock, after the map's second win), a big one every 7 (the stage, after its last fight is first cleared); Maps 21 and 42 have only the big one. The beats and their
-// lines: bramblewood-story2.js, loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
-function storyTwoKind(n){ return !(n >= 3 && n <= 49) ? '' : n % 7 === 0 ? 'big' : n % 3 === 0 ? 'small' : ''; }
+// lines: bramblewood-story2.js (edit the story there), loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
+const STORY2_SIZES = __STORY2_SIZES__; // map number -> 'small' | 'big', copied from bramblewood-story2.js by the build
+function storyTwoKind(n){ return STORY2_SIZES[n] || ''; }
 // the beat this map will show (or has shown) at the current setting, none when it was already behind the player ('old'): its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
 let storyTwoDown = false; // the beats file did not load: this visit goes on without the story, and the guides speak
 function storyTwoHere(mapId){ if(storyTwoDown) return ''; const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && !m.sub ? mapNumberOf(mapId) : 0, k = loadDialogueFlags()['s2:' + n] === 'old' ? '' : storyTwoKind(n), mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
@@ -22017,7 +22018,7 @@ function storyBanterHere(mapId, node){ const m = CONQUEST_MAPS.find(x=> x.id ===
 function storyTwoDue(){
   const fl = loadDialogueFlags(), done = new Set(loadConquestProgress().completed || []), mode = storyScenesMode();
   const won = (id, k)=> done.has(conquestNodeId(id, k)), at = [];
-  for(let n = 3; n <= 49; n++){ const k = storyTwoKind(n); if(!k || fl['s2:' + n]) continue; const id = mapIdAt(n), e = mapEnderNodeOf(id); if(!e) continue;
+  for(const n of Object.keys(STORY2_SIZES).map(Number)){ const k = storyTwoKind(n); if(fl['s2:' + n]) continue; const id = mapIdAt(n), e = mapEnderNodeOf(id); if(!e) continue;
     if(won(id, e.key) || (k === 'small' && CONQUEST_MAPS.find(x=> x.id === id).nodes.filter(x=> won(id, x.key)).length >= 2)) at.push(n); }
   const n = !fl['s2:on'] || mode === 'off' ? 0 : at.filter(x=> mode === 'full' || storyTwoKind(x) === 'big').pop() || 0;
   if(!fl['s2:on']) setDialogueFlag('s2:on', true);
