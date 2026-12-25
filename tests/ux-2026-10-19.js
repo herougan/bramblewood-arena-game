@@ -275,7 +275,7 @@ async function browser(){
       await shot('codex-detail-best');
       await pg.evaluate("localStorage.setItem('bramblewood_codex_level_v1', 'base'); 1");
       // UX2: the Brambles page's filters
-      await pg.evaluate("document.getElementById('cdCloseBtn') && document.getElementById('cdCloseBtn').click(); brambleFilter = {q:'', origin:'', fx:'', own:'', sort:''}; codexSubTab = 'brambles'; renderCodex(); scrollTo(0, 0); 1"); await pg.waitForTimeout(900);
+      await pg.evaluate("document.getElementById('cdCloseXBtn') && document.getElementById('cdCloseXBtn').click(); brambleFilter = {q:'', origin:'', fx:'', own:'', sort:''}; codexSubTab = 'brambles'; renderCodex(); scrollTo(0, 0); 1"); await pg.waitForTimeout(900);
       const br0 = await pg.evaluate(`(()=>({count: (document.getElementById('brCount') || {}).textContent || '', cards: document.querySelectorAll('#brGrid .bramble-codex-card').length,
         chips: [...document.querySelectorAll('[data-brorigin]')].map(b=> (b.dataset.brorigin || 'all') + ':' + b.querySelector('.ux-kind-n').textContent),
         names: [...document.querySelectorAll('#brGrid .bramble-codex-card')].map(c=> (c.querySelector('.card-tile') || {}).getAttribute ? c.querySelector('.card-tile').textContent : '').join('|')}))()`);

@@ -3038,6 +3038,48 @@
    "updated": "2026-12-25T13:01:32",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-DETAIL",
+   "kind": "package",
+   "branch": "ui-detail",
+   "worktree": "/home/claude/wt-ui-detail",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T13:31:26",
+   "updated": "2026-12-25T13:31:26",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-CODEX",
+   "kind": "package",
+   "branch": "ui-codex",
+   "worktree": "/home/claude/wt-ui-codex",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T13:33:37",
+   "updated": "2026-12-25T13:33:37",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-NEST",
+   "kind": "package",
+   "branch": "ui-nest",
+   "worktree": "/home/claude/wt-ui-nest",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T13:49:14",
+   "updated": "2026-12-25T13:49:15",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
