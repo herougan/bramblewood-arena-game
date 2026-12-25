@@ -7233,5 +7233,15 @@
  "In {n} road-fight decks": "로드 전투 덱 {n}개에 사용",
  "Win a Map {n} fight": "맵 {n} 전투 승리",
  "Ore, from defeating road leaders": "광석, 로드의 지도자를 물리쳐 얻음",
- "Your best clear on each fight earns a Rank. S is the rarest.": "전투마다 최고 기록으로 등급을 받아요. S가 가장 드물어요."
+ "Your best clear on each fight earns a Rank. S is the rarest.": "전투마다 최고 기록으로 등급을 받아요. S가 가장 드물어요.",
+ "A card gets +{n}/+{n} next match.": "다음 대전에서 카드 한 장 +{n}/+{n}.",
+ "Tales": "이야기",
+ "Swap your 🐚 missions for new ones.": "임무를 새 임무로 바꿉니다.",
+ "The Laboratory bends a card: a new skill, a copy, or a rarer card.": "연구소는 카드를 바꿔요. 새 스킬, 복제, 더 희귀한 카드.",
+ "The Forge toughens your cards and your bramble for the whole run.": "대장간은 도전 내내 카드와 덤불을 튼튼하게 해요.",
+ "The Altar trades: give something up for something better.": "제단은 거래해요. 무언가를 내주고 더 좋은 것을 받으세요.",
+ "The Temple blesses the ground of every match to come.": "신전은 앞으로의 모든 대전의 땅을 축복해요.",
+ "Tap your Level to open the Trail Tree.": "레벨을 누르면 여정 나무가 열려요.",
+ "Meet {n} boss goals": "보스 목표 {n}개 달성",
+ "Complete {n} missions": "임무 {n}개 완수"
 }

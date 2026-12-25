@@ -29,7 +29,7 @@ function cmdRun(a){
   const shard = +arg('--shard', 0), of = +arg('--of', 1), out = arg('--out', null), file = arg('--variants', null), only = arg('--only', '');
   let vs = file ? JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8')) : [{id: 'base'}]; if(only) vs = vs.filter(v=> only.split(',').includes(v.id));
   let job = 0;
-  vs.forEach(v=> A.withVariant(v, ()=>{ const cx = {defs: S.ctx.defs, road: S.ctx.road}, runs = {};
+  vs.forEach(v=> A.withVariant(v, ()=>{ const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, runs = {};
     rounds.forEach(r=>{ for(let k = 0; k < K; k++) LEADS.forEach(L1=> LEADS.forEach(L2=>{ if(job++ % of !== shard) return;
       if(v.focus && !v.focus.includes(L1) && !v.focus.includes(L2)) return; // a variant's focus: only its leaders' fights
       const key = L=> L + '|' + r + '|' + k, get = L=> key(L) in runs ? runs[key(L)] : (runs[key(L)] = grow(cx, L, day, r, k));

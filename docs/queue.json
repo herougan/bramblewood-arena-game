@@ -2907,9 +2907,23 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T08:21:23",
-   "updated": "2026-12-25T08:21:24",
+   "updated": "2026-12-25T08:52:26",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXRULES1",
+   "kind": "package",
+   "branch": "exrules1",
+   "worktree": "/home/claude/wt-exrules1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T09:14:19",
+   "updated": "2026-12-25T09:14:19",
    "last_log_line": "",
    "review": "SHIP"
   }

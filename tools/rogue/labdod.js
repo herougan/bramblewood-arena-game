@@ -45,7 +45,7 @@ function arm(spec){ if(!spec || spec === 'random') return (c, run)=> R.botAnswer
   return (c, run)=>{ const keep = Object.assign({}, P.W); Object.assign(P.W, w); try{ return P.answer(c, run); } finally { Object.assign(P.W, keep); } }; }
 function aiDay(d, n, ranked, v, arms){
   const rows = [], [fa, fb] = (arms || ['policy', 'random']).map(arm);
-  [0, 1].forEach(swap=>{ const cx = {defs: S.ctx.defs, road: S.ctx.road}, pol = i=> (i + swap) % 2 === 0, meets = [];
+  [0, 1].forEach(swap=>{ const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, pol = i=> (i + swap) % 2 === 0, meets = [];
     const ans = counted((c, run, i)=> pol(i) ? fa(c, run) : fb(c, run)), idx = new Map();
     const fight = (run, x)=>{ const o = F.fight(cx, run, {aiA: 2, aiB: 2}); if(!(x && x.boss)){ const j = x && !x.bot ? +String(x.owner).slice(1) : null;
         meets.push({me: pol(idx.get(run)), foe: j == null ? 'bot' : pol(j), res: resOf(o), r: run.round}); } return o; };
@@ -104,11 +104,11 @@ function probeAt(cx, run, kinds, h, k, d, i, foes){
 function probeDay(d, n, kinds, every, h, k, v){
   // pass 1: the day's policy league, keeping every match's snapshot (the stage's pool each run meets); pass 2: the same league (same seeds, so the same
   // runs), probed at its activities against the next round's snapshots of the others
-  const snaps = [], cx1 = {defs: S.ctx.defs, road: S.ctx.road};
+  const snaps = [], cx1 = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10};
   S.league(cx1, d, n, (run, x)=>{ if(!(x && x.boss)){ const s = R.snapshotOf(run); if(s) snaps.push({seed: run.seed, snap: s}); } return F.fight(cx1, run, {aiA: 2, aiB: 2}); }, {answer: (c, run)=> P.answer(c, run), ranked: false});
   const foes = c=> snaps.filter(x=> x.seed !== c.seed && x.snap.round === c.round).sort((a, b)=> Math.abs(a.snap.wins - c.wins) - Math.abs(b.snap.wins - c.wins) || (a.seed < b.seed ? -1 : 1))
     .map(x=> ({owner: x.seed, snap: x.snap}));
-  const cx = {defs: S.ctx.defs, road: S.ctx.road}, rows = [], done = new Set();
+  const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, rows = [], done = new Set();
   const ans = (c, run, i)=>{ const p = run.pending, key = i + '|' + run.round;
     if((p.k === 'act' || p.k === 'camp' || p.k === 'shop') && !done.has(key) && run.round % every === (i % every)){ done.add(key); rows.push(...probeAt(c, run, kinds, h, k, d, i, foes).map(r=> Object.assign({v: v.id}, r))); }
     return P.answer(c, run); };

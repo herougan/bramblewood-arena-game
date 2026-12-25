@@ -7232,5 +7232,15 @@
  "In {n} road-fight decks": "用於 {n} 個征途戰鬥牌組",
  "Win a Map {n} fight": "贏下地圖 {n} 的一場戰鬥",
  "Ore, from defeating road leaders": "礦石，來自擊敗征途首領",
- "Your best clear on each fight earns a Rank. S is the rarest.": "每場戰鬥的最佳通關會獲得評級，S 最難得。"
+ "Your best clear on each fight earns a Rank. S is the rarest.": "每場戰鬥的最佳通關會獲得評級，S 最難得。",
+ "A card gets +{n}/+{n} next match.": "下一場對局一張卡 +{n}/+{n}。",
+ "Tales": "故事",
+ "Swap your 🐚 missions for new ones.": "把你的 🐚 任務換成新的。",
+ "The Laboratory bends a card: a new skill, a copy, or a rarer card.": "實驗室能改造一張卡：新技能、一份複製,或更稀有的卡。",
+ "The Forge toughens your cards and your bramble for the whole run.": "鍛造讓你的卡和荊棘叢整局都更強。",
+ "The Altar trades: give something up for something better.": "祭壇做交換：捨棄一樣,換來更好的。",
+ "The Temple blesses the ground of every match to come.": "神殿為之後的每場對局祝福戰場。",
+ "Tap your Level to open the Trail Tree.": "點你的等級,打開足跡之樹。",
+ "Meet {n} boss goals": "達成{n}個首領目標",
+ "Complete {n} missions": "完成{n}個任務"
 }

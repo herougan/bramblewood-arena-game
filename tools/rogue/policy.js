@@ -56,12 +56,15 @@ const PERKV = {r1: ()=> W.HW * 6, r2: ()=> 1.3, r3: ()=> 1.5, r4: run=> W.D * 0.
   t1: ()=> 4, t2: ()=> 1, t3: run=> 1 + 4 * share(run, 'bleed'), t4: ()=> 3, t5: run=> 1 + 4 * share(run, 'arrow'), t6: ()=> 0.5, t7: ()=> 3,
   b1: ()=> 6, b2: ()=> 2.5, b4: ()=> 1, b5: ()=> 0.5, b6: ()=> 1.5, b7: ()=> 2};
 const shellVal = n=> W.SW * Math.min(n, W.SHELLS) + W.SW / 3 * Math.max(0, n - W.SHELLS); // a hoard past what a Shop visit spends is worth less
+const noDrill = P=>{ const out = {}; Object.keys(P).forEach(id=>{ out[id] = Object.assign({}, P[id]); delete out[id].drill; }); return out; };
 // The run's value now (higher is better).
 function val(run){
   const r = (run.round || 1) + W.AHEAD, low = R.EX.RD.HP[0] - fightHp(r), off = Math.max(low, run.hp - R.EX.HP), rest = Math.max(low, run.hp - R.EX.HP + (run.rest | 0)) - off;
   const L = R.fxList(run), sum = k=> L.reduce((a, f)=> a + (Number(f[k]) || 0), 0), fm = R.fightMods(run), br = R.brOf(run), kinds = new Set();
   L.forEach(f=> [].concat(f.fk || []).forEach(k=>{ if(FKV[k]) kinds.add(k); }));
-  let v = deckVal(run) + W.HW * off + W.HW * rest / W.REM + shellVal(run.shells) - W.FLOOR * (run.floor - R.EX.MIN_FLOOR);
+  // 2026-12-25 (EXRULES1): a Campfire's Drill lasts one match, so its share of the army counts as Rest's does (over REM fights)
+  const dv = deckVal(run), drilled = Object.keys(run.patches || {}).some(id=> run.patches[id].drill), dr = drilled ? dv - deckVal(Object.assign({}, run, {patches: noDrill(run.patches)})) : 0;
+  let v = dv - dr + dr / W.REM + W.HW * off + W.HW * rest / W.REM + shellVal(run.shells) - W.FLOOR * (run.floor - R.EX.MIN_FLOOR);
   v += 4 * fm.arm + W.HW * fm.sh + 3 * fm.lumber + 2.5 * fm.draw + 2.5 * fm.foeHand + W.HW * fightHp(r) * fm.foeHp / 100;
   v += 1.5 * sum('picks') + 0.05 * Math.min(R.EX.PRICE_CAP, sum('price')) + 3 * W.SW * sum('winShells') + 2 * W.SW * sum('skip') + 0.05 * (sum('winHeal') + br.mend)
     + W.HW * sum('rest') / W.REM / 2 + 1.2 * sum('options') + 0.1 * sum('scout');
