@@ -24,6 +24,7 @@ Almost every animal in Bramblewood can talk, but talking doesn't make it civilis
 | 77 | | Ecclesia |
 | 80+ | an Ecclesia cabal appears | |
 
+- **The story on Maps 3-49** (2026-12-25, STORY2-1): "Where did the river go?" Both armies blame each other for the lost border river; the war ends on Map 42; on Map 49 the river runs uphill toward the desert. Beats and lines: `docs/design/story2-2026-12-25.md`.
 - "Death Valley" for 40-45 is the owner's phrase for the walk. Map 29 already carries that name; the two are not yet told apart.
 - **Maleficia** is the devils' side, the counterpart of Ecclesia (owner 12-23 15:02: "Considering Maleficia as the counterpart name to Ecclesia, instead of devilry"; LORE0100-1).
 - **Cults** (owner 12-23 15:02): a cult of each side, roughly Maps 70+ (Maleficia's, working name "Cult of Diablo") and 80+ (Ecclesia's, working name "Cabal"). Words to use for them: threnody, flagellant, hierophant. Note: "Diablo" is also the name of Blizzard's game series, so the final name may want another word (Diabolist Cult, Cult of the Diabolus).

@@ -20552,7 +20552,8 @@ let ambRaf = 0, ambLast = 0;
 function ambLoop(now){
   ambRaf = 0; if(!AMB_LIVE.size) return;
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
-  if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
+  if(document.body.classList.contains('sty-staging')) ambLast = now;
+  else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
   if(AMB_LIVE.size) ambRaf = requestAnimationFrame(ambLoop);
 }
 const SPR = new Map();
@@ -25682,7 +25683,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=88ee69a7de", "es": "assets/lang/es.js?v=29d906b213", "fr": "assets/lang/fr.js?v=44fb3857c2", "id": "assets/lang/id.js?v=fc7bf9597b", "it": "assets/lang/it.js?v=bb51e531b3", "ja": "assets/lang/ja.js?v=58a04cee67", "ko": "assets/lang/ko.js?v=a450de3256", "pt": "assets/lang/pt.js?v=0c9cbade4e", "ta": "assets/lang/ta.js?v=1cb2245962", "tl": "assets/lang/tl.js?v=545843b53e", "zh-Hans": "assets/lang/zh-Hans.js?v=6a362dce4f", "zh-Hant": "assets/lang/zh-Hant.js?v=631ba99b44"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d03a30c3d3", "es": "assets/lang/es.js?v=2e7664c428", "fr": "assets/lang/fr.js?v=4232576586", "id": "assets/lang/id.js?v=c77ea47e51", "it": "assets/lang/it.js?v=7584c27630", "ja": "assets/lang/ja.js?v=261fc3d558", "ko": "assets/lang/ko.js?v=9cb685bca2", "pt": "assets/lang/pt.js?v=7de362a39a", "ta": "assets/lang/ta.js?v=2744b5289c", "tl": "assets/lang/tl.js?v=480458efa7", "zh-Hans": "assets/lang/zh-Hans.js?v=f8805bcb78", "zh-Hant": "assets/lang/zh-Hant.js?v=3bc2e6c9b3"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30336,7 +30337,7 @@ const TEXT =  {
   "ui.story1stage-label": "Story scene",
   "ui.story1stage-skip": "Skip",
   "ui.story1stage-full": "All lines",
-  "ui.story1stage-short": "First line",
+  "ui.story1stage-short": "Short scenes",
   "ui.story1stage-off": "Off",
   "toast.story1stage-set": "🎭 Story scenes: {v}",
   "ui.s1l-m0a1": "Small ones come in numbers here. Each fights harder beside its own kind.",
@@ -31489,6 +31490,8 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.s2-sofar": "Story so far",
+  "ui.s2-tip": "Tap a moment to see it again.",
   "ui.battle1-finish": "Skip",
   "ui.tut-yard": "Training yard",
   "ui.uiswarm1-raid-later": "In a later update",

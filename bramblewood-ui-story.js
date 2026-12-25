@@ -175,6 +175,7 @@ const CSS = () => `
 .sty-stage.is-hosted{position:absolute; z-index:7; overflow:hidden;}
 .sty-stage.is-leaving{opacity:0;}
 .sty-stage.is-still, .sty-stage.is-still *{transition:none !important; animation:none !important;}
+.sty-stg-bg{position:absolute; inset:-5%; background:center/cover no-repeat; image-rendering:pixelated;} /* 2026-12-25 (STORY2): it fades in with the scene; 5% over the edge hides a picture's own frame */
 .sty-staging .dialogue-dock{visibility:hidden;}
 .sty-stg-foot{position:absolute; left:0; right:0; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); z-index:60;}
 .sty-stg-figs{position:relative; height:var(--sty-s); pointer-events:none;}
@@ -474,7 +475,7 @@ S.bubble = function(b, holdS){
 
 // ---- the stage (2026-12-17, package STORY1-STAGE): a scene's lines with big portraits over the live screen, one line at a time ----
 //   StoryUI.stage(lines, opts) → Promise<{shown, skipped, refused?}>   lines [{who, name, text, mood?, people?, card?, src?, art?}], src: the speaker's own art (the framed window)
-//     opts {kind:'story'|'boss', mul, readMs(text), label, skipLabel, host (Lab: inside this element), scale 1|2|3}
+//     opts {kind:'story'|'boss', bg (a picture behind the speakers, 2026-12-25 STORY2), mul, readMs(text), label, skipLabel, host (Lab: inside this element), scale 1|2|3}
 //   StoryUI.staging() → true while a stage is up;   StoryUI.prefetch(lines) → decodes the portraits;   StoryUI.portrait(who, src) → {cut, src, dim, drop}
 // A tap completes a typing line, the next tap goes on; Skip or Esc ends it; a line also goes on after its reading time (the clock stops while the tab is hidden).
 // Never in a live fight. Transform and opacity only, nothing loops; Effects None or reduced motion: no movement, each line whole at once.
@@ -503,7 +504,7 @@ S.stage = function(lines, opts){
   const el = document.createElement('div');
   el.className = 'sty-stage' + (host ? ' is-hosted' : '') + (anim ? '' : ' is-still') + (opts.scale ? ' is-x' + opts.scale : '');
   el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', opts.label || 'Story');
-  el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true"><div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
+  el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true">${opts.bg ? `<div class="sty-stg-bg" style="background-image:url('${esc(opts.bg)}')"></div>` : ''}<div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
     + `<div class="sty-stg-foot"><div class="sty-stg-figs" aria-hidden="true"></div><div class="sty-stg-box"><div class="sty-stg-line"><b class="sty-stg-name"></b><div class="sty-stg-text" aria-live="polite"></div></div>`
     + `<button type="button" class="sty-stg-skip" aria-label="${esc(opts.skipLabel || 'Skip')}">${esc(opts.skipLabel || 'Skip')}${SKIP_SVG}</button><i class="sty-stg-next" aria-hidden="true" hidden></i></div></div>`;
   const q = s=> el.querySelector(s), scene = q('.sty-scene'), figs = q('.sty-stg-figs'), box = q('.sty-stg-box'), lineEl = q('.sty-stg-line'), nameEl = q('.sty-stg-name'), tEl = q('.sty-stg-text'), nextEl = q('.sty-stg-next');

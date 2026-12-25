@@ -1,3 +1,11 @@
+## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
+- **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
+- **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
+- **Smoother scenes:** the map's fog and fireflies hold still under a scene, and the sounds baked while idle wait until it ends (one bake took up to 25 ms of a scene's opening frames).
+- **Quieter:** the two-line boss banter, the same on 40 bosses, plays only where no guide or story speaks; on story maps the guide's line before the last fight is silent (at most 2 story moments a map).
+- **An example story** (owner 15:29: "Modification WILL happen"): every beat's map, size, speakers and lines are in `bramblewood-story2.js`, how-to at the top; the test names any line without a translation.
+- **Code:** `bramblewood-story2.js` (lazy, `ensureGroup('story2')`), the STORY2 block in `arena_app.js`, `bg` for `StoryUI.stage`. No rewards, rules or balance touched. Decision STORY2-1 (DONE, reversible).
+- **Test:** new `tests/story2-2026-12-25.js`; story1lines' ender check moved from Map 6 (a story map now) to Map 8.
 ## 2026-12-25 Package MAPACT1: the small stops on the road
 - **Players:** every small stop on the road map has its own picture standing on the ground (52 new ones, cut from the game's art) and opens in one painted scene of the map you are on: who you met, one line, one bright button, the reward right there. Riddles, finds, the well, the small cave, the note, the kit, merchants, the courier, favours, the Ambush and places that open. Each has one small moment (the owl's stone lights up, the merchant rolls in, the raider leaps out). A finished stop turns small and grey.
 - **Players:** someone with a favour to ask now stands by your pawn on the map; they no longer talk over the results.
