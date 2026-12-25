@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '374336247c28', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'ee3352250190', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13400,7 +13400,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="search" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs)  }
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -21493,10 +21493,11 @@ function cqBarPlace(mainEl, row){
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
   const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const barB = wide ? (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom : 0;
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 function mapCentred(pos, shown){
@@ -47422,7 +47423,7 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'},
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'},
+  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'},
 ];
 function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
@@ -47641,7 +47642,7 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); }
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
-try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){}
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); } }).observe(tb); } }catch(e){}
 const SHOP_FOLK_PIX = {
   mouse: {pal:{E:'#8d7f74', p:'#e8a5a5', F:'#b3a597', f:'#968779', K:'#1d140c', w:'#ffffff', n:'#e07a8a', A:'#a8432f', a:'#7a2f22', B:'#5a3a1e'}, rows:[
     '..EE........EE..',

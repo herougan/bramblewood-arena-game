@@ -12,17 +12,22 @@ on:
     paths-ignore: # 2026-11-16 (coordinator): a data-only push (balance results, docs) must not cancel a running test run
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      only: # 2026-12-25 (coordinator): a package's own browser tests, off the shared machine: gh workflow run tests.yml --ref <branch> -f only='uxc|uiux1e'
+        description: 'Run only the tests matching this regex, in one job (empty = everything)'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 env:
   SHARDS: 8
 jobs:
   smoke:
     runs-on: ubuntu-24.04 # 2026-11-16 (coordinator): ubuntu-latest is Ubuntu 26, which Playwright 1.56 refuses
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,9 +42,12 @@ jobs:
         run: bash tools/ci/setup_tests.sh
       - name: Smoke
         shell: bash
+        env:
+          ONLY: ${{ inputs.only }}
         run: |
           mkdir -p tests/out
-          node tests/run.js --smoke 2>&1 | tee tests/out/ci.log
+          set -o pipefail
+          if [ -n "$ONLY" ]; then node tests/run.js --full --only "$ONLY" 2>&1 | tee tests/out/ci.log; else node tests/run.js --smoke 2>&1 | tee tests/out/ci.log; fi
       - if: always()
         run: cp tests/.last-failures.txt tests/out/failures.txt 2>/dev/null || true
       - if: always()
@@ -52,6 +60,7 @@ jobs:
           if-no-files-found: ignore
   unit:
     needs: smoke
+    if: ${{ !inputs.only }}
     runs-on: ubuntu-24.04 # 2026-11-16 (coordinator): ubuntu-latest is Ubuntu 26, which Playwright 1.56 refuses
     timeout-minutes: 90
     strategy:
@@ -87,7 +96,7 @@ jobs:
           if-no-files-found: ignore
   summary:
     needs: [smoke, unit]
-    if: always()
+    if: ${{ always() && !inputs.only }}
     runs-on: ubuntu-24.04 # 2026-11-16 (coordinator): ubuntu-latest is Ubuntu 26, which Playwright 1.56 refuses
     steps:
       - uses: actions/download-artifact@v4
