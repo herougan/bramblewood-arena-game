@@ -1,5 +1,5 @@
 {
- "note": "BALROAD17: tools/balroad17/crossref.js, the best held deck on the map's own fights (Maps 23-36)",
+ "note": "BALROAD17: tools/balroad17/crossref.js, the best held deck on the map's own fights (Maps 23-40)",
  "road": {
   "23": {
    "score": 60.5,
@@ -859,6 +859,308 @@
    "score": 58.8,
    "level": 6.78,
    "pool": 480,
+   "generated": "2026-12-25",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    }
+   ]
+  },
+  "37": {
+   "score": 56.9,
+   "level": 6.96,
+   "pool": 491,
+   "generated": "2026-12-25",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    }
+   ]
+  },
+  "38": {
+   "score": 60,
+   "level": 7.14,
+   "pool": 498,
+   "generated": "2026-12-25",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    },
+    {
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
+     "n": 1
+    }
+   ]
+  },
+  "39": {
+   "score": 46,
+   "level": 7.32,
+   "pool": 511,
+   "generated": "2026-12-25",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    },
+    {
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
+     "n": 1
+    }
+   ]
+  },
+  "40": {
+   "score": 48.5,
+   "level": 7.5,
+   "pool": 519,
    "generated": "2026-12-25",
    "cards": [
     {

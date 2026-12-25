@@ -1,0 +1,25 @@
+locked.sh: waiting for the lock (locked [sim] 'bash /tmp/br17/xr.sh 23-24 28-28' pid 10256 since 20:10:19 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+Map 25 (7 fights, 21 decks): now 80 -> 74.8 | map 31 92.9 -> 74.5 | map 26 88.6 -> 76.9 | map 30 88.6 -> 77.4  => now
+Map 27 (7 fights, 23 decks): now 58.6 -> 66.7 | map 30 85.7 -> 74.5 | map 31 75.7 -> 73.1 | map 30 74.3 -> 71.7  => map 30
+Map 26 (7 fights, 21 decks): now 54.3 -> 53.6 | map 30 81.4 -> 62.6 | map 30 77.1 -> 67.6 | map 31 68.6 -> 65  => map 30
+locked.sh: waiting for the lock (locked [sim] 'bash /tmp/br17/xr.sh 25-26 27-27' pid 15701 since 20:17:47 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+Map 31 (7 fights, 25 decks): now 70 -> 65.5 | map 25 71.4 -> 57.6 | map 29 70 -> 72.6 | map 38 70 -> 67.1  => map 29
+Map 29 (7 fights, 25 decks): now 72.9 -> 68.6 | map 30 77.1 -> 66.7 | map 30 67.1 -> 66.7 | map 31 62.9 -> 62.6  => now
+Map 32 (7 fights, 25 decks): now 51.4 -> 51.7 | map 30 77.1 -> 74.3 | map 30 71.4 -> 70.5 | map 31 70 -> 68.3  => map 30
+Map 30 (7 fights, 25 decks): now 78.6 -> 71.4 | map 30 71.4 -> 71.4 | map 33 68.6 -> 56.2 | map 37 67.1 -> 63.3  => now
+locked.sh: waiting for the lock (uestdeck3/probe.js /tmp/br17/probe1.json --games 200 --seed 7300' pid 20817 since 20:37:51 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+locked.sh: waiting for the lock (locked [sim] 'bash /tmp/br17/t1.sh' pid 28975 since 21:03:36 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+Map 35 (7 fights, 27 decks): now 41.4 -> 43.6 | map 30 54.3 -> 56.9 | map 31 52.9 -> 47.6 | map 26 51.4 -> 42.6  => map 30
+Map 33 (7 fights, 25 decks): now 47.1 -> 48.3 | map 31 70 -> 62.1 | map 30 67.1 -> 59.5 | map 30 62.9 -> 58.3  => map 31
+Map 36 (7 fights, 27 decks): now 32.9 -> 34.8 | map 30 57.1 -> 53.8 | map 30 54.3 -> 58.8 | map 29 50 -> 47.1  => map 30
+Map 34 (7 fights, 27 decks): now 31.4 -> 47.1 | map 29 51.4 -> 54 | map 31 48.6 -> 53.6 | map 30 45.7 -> 50.7  => map 29
+locked.sh: waiting for the lock (locked [sim] 'timeout 1500 bash /tmp/br17/pair.sh' pid 7871 since 21:23:39 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+Map 39 (7 fights, 27 decks): now 42.9 -> 33.8 | map 31 57.1 -> 35 | map 30 55.7 -> 46 | map 30 54.3 -> 42.6  => map 30
+Map 37 (7 fights, 27 decks): now 54.3 -> 49.3 | map 24 65.7 -> 50.5 | map 31 64.3 -> 53.1 | map 30 61.4 -> 56.9  => map 30
+Map 40 (10 fights, 27 decks): now 47 -> 40.8 | map 29 51 -> 40 | map 31 51 -> 40.8 | map 30 49 -> 48.5  => map 30
+Map 38 (6 fights, 27 decks): now 23.3 -> 34.4 | map 29 63.3 -> 50.6 | map 31 58.3 -> 57.5 | map 30 56.7 -> 60  => map 30

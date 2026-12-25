@@ -2421,8 +2421,10 @@
    "from": "docs/balance/balroad17/ref-decks-crossref.json"
   },
   "37": {
-   "pool": 488,
-   "score": 56,
+   "score": 56.9,
+   "level": 6.96,
+   "pool": 491,
+   "generated": "2026-12-25",
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -2430,19 +2432,128 @@
      "n": 3
     },
     {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
      "id": "dune-packrat",
      "name": "Dune Packrat",
      "n": 1
     },
     {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
      "n": 1
     },
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 5
+     "n": 3
+    }
+   ],
+   "from": "docs/balance/balroad17/ref-decks-crossref.json"
+  },
+  "38": {
+   "score": 60,
+   "level": 7.14,
+   "pool": 498,
+   "generated": "2026-12-25",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
     },
     {
      "id": "apollo-butterfly",
@@ -2450,48 +2561,43 @@
      "n": 1
     },
     {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "ember-centipede",
-     "name": "Giant Centipede",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 1
     },
     {
-     "id": "cave-swiftlet",
-     "name": "Cave Swiftlet",
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
      "n": 1
-    },
-    {
-     "id": "baby-bat",
-     "name": "Baby Bat",
-     "n": 1
-    },
-    {
-     "id": "night-monkey-lookout",
-     "name": "Night Monkey Lookout",
-     "n": 1
-    },
-    {
-     "id": "cinder-gecko",
-     "name": "Tokay Gecko",
-     "n": 2
     }
    ],
-   "level": 6.96,
-   "generated": "2026-12-25",
-   "from": "docs/balance/balroad17/ref-decks-2340.json"
+   "from": "docs/balance/balroad17/ref-decks-crossref.json"
   },
-  "38": {
-   "pool": 495,
-   "score": 44.4,
+  "39": {
+   "score": 46,
+   "level": 7.32,
+   "pool": 511,
+   "generated": "2026-12-25",
    "cards": [
     {
      "id": "cave-bat-swarm",
      "name": "Cave Bat Swarm",
      "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
     },
     {
      "id": "dune-packrat",
@@ -2499,152 +2605,93 @@
      "n": 1
     },
     {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
-     "n": 1
-    },
-    {
-     "id": "snowshoe-hare",
-     "name": "Snowshoe Hare",
-     "n": 1
-    },
-    {
-     "id": "blobfish",
-     "name": "Pressure Blobfish",
-     "n": 1
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 1
-    },
-    {
-     "id": "night-monkey-lookout",
-     "name": "Night Monkey Lookout",
-     "n": 1
-    },
-    {
-     "id": "plains-zebra",
-     "name": "Plains Zebra",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 2
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 1
-    },
-    {
      "id": "riverstone-slinger",
      "name": "Riverstone Slinger",
-     "n": 2
-    },
-    {
-     "id": "ice-crawler",
-     "name": "Ice Crawler",
      "n": 1
     },
     {
-     "id": "aye-aye-prowler",
-     "name": "Aye-aye Prowler",
-     "n": 1
-    }
-   ],
-   "level": 7.14,
-   "generated": "2026-12-25",
-   "from": "docs/balance/balroad17/ref-decks-2340.json"
-  },
-  "39": {
-   "pool": 508,
-   "score": 53.6,
-   "cards": [
-    {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
+     "id": "ice-fish",
+     "name": "Ice Fish",
      "n": 1
     },
     {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 3
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "n": 1
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
+     "n": 1
     },
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 5
+     "n": 3
     },
     {
-     "id": "aye-aye-prowler",
-     "name": "Aye-aye Prowler",
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
      "n": 1
     },
     {
-     "id": "blobfish",
-     "name": "Pressure Blobfish",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 1
     },
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
      "n": 1
-    },
-    {
-     "id": "plains-zebra",
-     "name": "Plains Zebra",
-     "n": 1
-    },
-    {
-     "id": "fruit-bat",
-     "name": "Fruit Bat",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 2
-    },
-    {
-     "id": "pike-lancer",
-     "name": "Pike Lancer",
-     "n": 1
-    },
-    {
-     "id": "mountain-goat-climber",
-     "name": "Mountain Goat Climber",
-     "n": 1
-    },
-    {
-     "id": "alpine-marmot",
-     "name": "Alpine Marmot",
-     "n": 1
-    },
+    }
+   ],
+   "from": "docs/balance/balroad17/ref-decks-crossref.json"
+  },
+  "40": {
+   "score": 48.5,
+   "level": 7.5,
+   "pool": 519,
+   "generated": "2026-12-25",
+   "cards": [
     {
      "id": "cave-bat-swarm",
      "name": "Cave Bat Swarm",
-     "n": 1
-    }
-   ],
-   "level": 7.32,
-   "generated": "2026-12-25",
-   "from": "docs/balance/balroad17/ref-decks-2340.json"
-  },
-  "40": {
-   "pool": 516,
-   "score": 53.3,
-   "cards": [
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
      "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 2
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
     },
     {
      "id": "snowshoe-hare",
@@ -2652,74 +2699,32 @@
      "n": 1
     },
     {
-     "id": "gravel-mole",
-     "name": "Gravel Mole",
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
      "n": 1
     },
     {
-     "id": "aye-aye-prowler",
-     "name": "Aye-aye Prowler",
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
      "n": 1
     },
     {
-     "id": "ice-crawler",
-     "name": "Ice Crawler",
-     "n": 1
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
     },
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 1
-    },
-    {
-     "id": "ember-centipede",
-     "name": "Giant Centipede",
-     "n": 1
-    },
-    {
-     "id": "alpine-marmot",
-     "name": "Alpine Marmot",
-     "n": 1
-    },
-    {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
      "n": 1
     },
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
      "n": 3
-    },
-    {
-     "id": "prospector-mole",
-     "name": "Prospector Mole",
-     "n": 1
-    },
-    {
-     "id": "pike-lancer",
-     "name": "Pike Lancer",
-     "n": 2
-    },
-    {
-     "id": "mountain-goat-climber",
-     "name": "Mountain Goat Climber",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 1
-    },
-    {
-     "id": "blobfish",
-     "name": "Pressure Blobfish",
-     "n": 1
     }
    ],
-   "level": 7.5,
-   "generated": "2026-12-25",
-   "from": "docs/balance/balroad17/ref-decks-2340.json"
+   "from": "docs/balance/balroad17/ref-decks-crossref.json"
   },
   "41": {
    "pool": 535,
