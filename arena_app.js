@@ -64060,12 +64060,6 @@ function forgeStatsAt(id, level){
   return {attack: b.attack!=null ? st.attack : null, health: b.health!=null ? st.health : null};
 }
 function forgeReady(id){ const L = getCardLevel(id); if(PROMOTION_PAGE_LIVE && promotionTargets(id).length && L >= Math.max(1, Number((getCardDefs()[id]||{}).promoteAt)||3) && myCurrencies.gold >= PROMOTE_COST.gold && myCurrencies.dust >= PROMOTE_COST.dust) return true; if(L < 10 && L >= playerLevelCap(id)) return false; /* BAL2: a Base card at Lv 4 */ return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false)); }
-function forgeCostChipsHTML(cost){
-  const chip = (glyph, need, have, label)=> `<span class="forge-cost ${have>=need?'ok':'short'}" title="${escapeAttr(label)}: need ${need}, you have ${have}">${glyph} ${need}${have<need?` <small>(${have})</small>`:''}</span>`;
-  const defs = getCardDefs();
-  return chip('✨', cost.dust, myCurrencies.dust||0, 'Magic Dust') + chip(mapleLeafIconHTML(), cost.gold, myCurrencies.gold||0, 'Maple Leaves')
-    + Object.entries(cost.mats||{}).map(([id, n])=> defs[id] ? chip(defs[id].icon, n, ownedCount(id), defs[id].name) : '').join('');
-}
 // The Forge as a place (immersion #4): soot brick, hearth glow from below, sparks rising, its own
 // sound (hearth roar, bellows, the odd hammer ring). Entering it plays the ember burst once.
 let forgeEnteredAt = 0;
@@ -64186,7 +64180,7 @@ function renderForge(){
       </div>
       <div class="forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
         <div class="forge-anvil-empty">
-          <div class="anvil-art" aria-hidden="true"><span class="anvil-top"></span><span class="anvil-waist"></span><span class="anvil-foot"></span></div>
+          <div class="anvil-art" aria-hidden="true"></div>
           <p>${forgeMode==='fuse' ? escapeHtml(TX('ui.fg-fuse-pick')) : 'Pick a card to bring it to the anvil.'}</p>
           ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small primary" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
         </div>`}
@@ -64795,10 +64789,6 @@ function btnCostHTML(cost, extra){
   (extra||[]).forEach(x=> part(x.icon, x.need, x.have, x.label));
   return parts.length ? `<span class="btn-cost"><span class="bc-sep" aria-hidden="true">·</span>${parts.join('')}</span>` : '';
 }
-function costChipsHTML(cost){
-  const chip = (glyph, need, have, label)=> need ? `<span class="forge-cost ${have>=need?'ok':'short'}" title="${escapeAttr(label)}: need ${need}, you have ${have}">${glyph} ${need}${have<need?` <small>(${have})</small>`:''}</span>` : '';
-  return chip('✨', cost.dust, myCurrencies.dust||0, 'Magic Dust') + chip(mapleLeafIconHTML(), cost.gold, myCurrencies.gold||0, 'Maple Leaves') + chip('🍂', cost.gems, myCurrencies.gems||0, 'Gold Leaves');
-}
 function forgeRefineIdx(id){ const uid = forgeUid(id); return uid ? copyIndexByUid(id, uid) : bestCopyIndex(id); } // 2026-10-18 (package NF): the picked copy, else your finest
 function refineAnvilHTML(id, sel){
   const i = forgeRefineIdx(id), copy = (myCardCopies[id]||[])[i], r = copyRefineRank(copy), next = REFINE_LADDER[r+1];
@@ -64914,7 +64904,7 @@ function forgeAnvilHTML(id, sel, L, maxed){
     <div class="anvil-stage" id="anvilStage">
       <div class="forge-glow" aria-hidden="true"></div>
       <div class="forge-preview-wrap">${cardTileHTML(sel, {size:'full', extraClass:'forge-preview'})}</div>
-      <div class="anvil-art" aria-hidden="true"><span class="anvil-top"></span><span class="anvil-waist"></span><span class="anvil-foot"></span></div>
+      <div class="anvil-art" aria-hidden="true"></div>
       <span class="forge-hammer" aria-hidden="true">🔨</span>
     </div>
     <h3 class="forge-name">${escapeHtml(sel.name)}${sel.prestigeLabel?` <span class="forge-prestige-tag">${sel.prestigeIcon} ${escapeHtml(sel.prestigeLabel)}</span>`:''}</h3>

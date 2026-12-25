@@ -9019,7 +9019,6 @@
       var(--forge-art, none) center top/max(100%, 1000px) auto no-repeat, #2b2320; image-rendering:pixelated;}
   #view-forge.forge-scene > *{image-rendering:auto;}
   .anvil-art{width:192px; height:120px; justify-content:flex-end; background:var(--anvil-art, none) center bottom/contain no-repeat; image-rendering:pixelated; filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));}
-  .anvil-art span{display:none !important;}
   #view-forge.forge-scene::after{content:attr(data-sign); position:absolute; top:16px; left:50%; transform:translateX(-50%) rotate(-1deg); z-index:2; pointer-events:none; white-space:nowrap;
     font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; letter-spacing:.04em; color:#f6e3c0; padding:4px 16px; border-radius:6px;
     background:linear-gradient(180deg,#5a5a60,#3a3a40); border:2px solid #222; box-shadow:0 6px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2);}
@@ -9139,11 +9138,9 @@
   @keyframes heroRing{0%{transform:scale(.6) rotate(0); opacity:0;} 25%{opacity:1;} 100%{transform:scale(1.25) rotate(200deg); opacity:0;}}
   @keyframes heroLift{0%{transform:none;} 30%{transform:translateY(-10px) scale(1.05); filter:brightness(1.35);} 100%{transform:none; filter:none;}}
   .forge-materia-bench{display:flex; align-items:center; gap:12px; margin:10px 0 14px; padding:10px 14px; border-radius:14px; background:linear-gradient(90deg,rgba(120,70,160,.28),rgba(60,30,20,.25)); border:1px solid rgba(200,160,255,.35); color:#f6e7cf;}
-  .forge-materia-bench .hero-materia span{color:#f6e7cf; border-color:rgba(255,255,255,.25);}
   .fmb-icon{font-size:28px; filter:drop-shadow(0 0 6px rgba(190,140,255,.8));}
   .fmb-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
   .fmb-text small{opacity:.85;}
-  .fmb-text .hero-materia span{padding:2px 8px; font-size:12px; background:rgba(255,255,255,.18);}
   @media (max-width:560px){ .forge-materia-bench{flex-wrap:wrap;} }
   @media (max-width:899px){ .hero-cols{grid-template-columns:1fr;} }
   @media (max-width:560px){
@@ -9449,10 +9446,6 @@
   .anvil-stage .card-tile.forge-preview, .anvil-stage .flip3d-stage{width:var(--card-full-w);} /* 2026-10-30 (CS-B): the anvil's card is Full (was 140px) */
   .forge-glow{position:absolute; left:50%; bottom:18px; width:220px; height:120px; transform:translateX(-50%); background:radial-gradient(ellipse at 50% 80%, rgba(255,140,50,.35), transparent 70%); pointer-events:none; transition:opacity .3s; opacity:.6;}
   .anvil-art{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; margin:0 auto; width:180px;}
-  .anvil-art span{display:block; background:linear-gradient(180deg,#6b6f78,#3a3d44 70%,#2a2c31); box-shadow:inset 0 2px 0 rgba(255,255,255,.25);}
-  .anvil-top{width:180px; height:22px; border-radius:6px 30px 8px 8px;}
-  .anvil-waist{width:70px; height:22px;}
-  .anvil-foot{width:130px; height:14px; border-radius:4px 4px 8px 8px;}
   .forge-anvil-empty{padding:12px 4px 4px;} .forge-anvil-empty p{color:var(--ink-muted); margin:12px 0 10px;}
   .forge-hammer{position:absolute; top:6px; left:50%; font-size:46px; z-index:4; opacity:0; transform-origin:85% 85%; pointer-events:none; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));}
   .anvil-stage.is-hot .card-tile{filter:sepia(.6) saturate(2.2) hue-rotate(-18deg) brightness(1.15); box-shadow:0 0 0 3px rgba(255,140,40,.9), 0 0 28px 6px rgba(255,110,30,.7); transition:filter .35s, box-shadow .35s;}
@@ -9499,10 +9492,6 @@
   .forge-stat.atk{color:var(--attack);} .forge-stat.hp{color:var(--health);}
   .forge-stat .fs-arrow{opacity:.5; font-size:14px;}
   .forge-stat .fs-next.up{color:#3f9b4c;} .forge-stat .fs-next small{font-size:11px; margin-left:2px;}
-  .forge-cost-row{display:flex; justify-content:center; gap:8px; margin:6px 0 10px;}
-  .forge-cost{padding:4px 10px; border-radius:999px; font:800 13px 'Baloo 2',system-ui,sans-serif; border:1px solid var(--surface-border); background:var(--surface-2); display:inline-flex; align-items:center; gap:4px;}
-  .forge-cost.short{border-color:var(--danger); color:var(--danger);}
-  .forge-cost small{font-weight:600; opacity:.8;}
   .forge-act{width:100%; font-size:15px;}
   .forge-act[aria-disabled="true"]{opacity:.55;}
   .forge-note{font-size:12.5px; color:var(--ink-muted); margin:6px 0;}
