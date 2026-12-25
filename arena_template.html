@@ -17176,7 +17176,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 @media (max-width:560px){
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
   /* the hand and leader keep their names at that size, under the cost pip, on two lines; room below for the skill chips */
-  #appWrap.in-match:not(.mb2-raid) :is(#handStrip, #leaderWidgetWrap) .card-tile .nm{display:block !important; margin-top:10px; white-space:normal; overflow:visible; font-size:8px; line-height:1.1; min-height:0; text-align:center;}
+  #appWrap.in-match:not(.mb2-raid) :is(#handStrip, #leaderWidgetWrap) .card-tile .nm{display:block !important; margin-top:10px !important; /* 2026-12-25 (TESTDEBT8): the base .nm rule's !important won (3 px), so the cost pip hid the first letters */ white-space:normal; overflow:visible; font-size:8px; line-height:1.1; min-height:0; text-align:center;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-bottom:14px !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* no top padding, the board gets the height */
   #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important;} #handStrip .card-tile .costbadge{left:-4px !important;} /* 2026-12-23 (BATTLE2): a left on the Wait badge stretched it across the card */

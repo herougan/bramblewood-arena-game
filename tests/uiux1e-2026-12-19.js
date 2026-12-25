@@ -111,7 +111,7 @@ async function browser(){
       const same = r=> r.top < g.strip.b && r.bottom > g.strip.t; let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(e=>{ const r = e.getBoundingClientRect(); if(same(r) && r.right < g.bfC) left = Math.max(left, r.right + 6); });
       const limit = pr && same(pr) && pr.left > g.bfC ? pr.left - 6 : document.documentElement.clientWidth - 4, need = own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW);
       return need <= 2 * Math.min(g.bfC - left, limit - g.bfC); })()`);
-    ok(fit ? Math.abs(h0.dc) <= 2 : h0.dc > 0, L + 'the hand is centred on the board; off centre (to the right) only when it does not fit (fits ' + fit + ', ' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
+    ok(Math.abs(h0.dc) <= 2 || (!fit && h0.dc > 0) /* 2026-12-25 (TESTDEBT8): a hand squeezed into the whole row (4 cards at 390) sits in the middle too */, L + 'the hand is centred on the board; off centre (to the right) only when it does not fit (fits ' + fit + ', ' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
     const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
     const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y <= -3 : ${sign} > 0 ? y >= 3 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
     await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
@@ -142,6 +142,17 @@ async function browser(){
       await pg.evaluate("nav3SetLayout('" + lay + "'); renderMatchUI()"); await pg.waitForTimeout(1500);
       const r = await tools(lay).catch(e=> ({threw: String(e).slice(0, 160)}));
       ok(Object.values(r).every(v=> v === true), L + 'layout ' + lay + ': every tool opens or acts ' + JSON.stringify(r)); }
+    // 2026-12-25 (TESTDEBT8): a fight left while its last play was still landing never plays the next fight's Turn 1
+    if(w === 1366){
+      const ready = "matchState && matchState !== window.__old && document.querySelectorAll('#handStrip > .card-tile').length >= 3 && !document.querySelector('.vs-intro, .match-intro') && !matchState.resolving && !matchState._upkeep";
+      const fresh = async ()=>{ await pg.evaluate("window.__old = matchState; startConquestMatch('m11', '20-7'); 1"); await pg.waitForFunction(ready, null, {timeout: 60000}); await pg.waitForTimeout(3000); };
+      await fresh();
+      await pg.evaluate("window.__wbe = waitForBoardEntrances; window.__land = null; waitForBoardEntrances = ()=> window.__land ? Promise.resolve() : new Promise(r=>{ window.__land = r; }); void afterPlayerAction(1, {pass: true}); 1");
+      await pg.waitForFunction('window.__land', null, {timeout: 15000}); await fresh();
+      const at = "({old: matchState === window.__old, round: matchState.round, res: !!matchState.resolving})", was = await pg.evaluate(at);
+      await pg.evaluate("waitForBoardEntrances = window.__wbe; window.__land(); 1"); await pg.waitForTimeout(1500); const now = await pg.evaluate(at);
+      ok(!was.old && was.round === 1 && !was.res && now.round === 1 && !now.res, L + 'the fight before does not play this one\'s Turn 1 ' + JSON.stringify([was, now]));
+    }
     ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 600));
     await pg.close(); }
   await b.close(); srv.close();
