@@ -47,7 +47,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     pg.setDefaultTimeout(20000);
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
-    await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important}'});
+    await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
+    await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); }), 200));
     const tag = w + (dark ? '-dark' : '');
     const shot = async name=>{ if(!SHOTS) return; await pg.waitForTimeout(500); await pg.screenshot({path: path.join(SHOTS, name + '-' + tag + '.png'), animations: 'disabled', timeout: 120000}); };
     ok(!reqs.some(u=> /grp-puzzle/.test(u)), tag + ': cold boot fetches no puzzle group');

@@ -1,3 +1,8 @@
+## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
+- **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
+- **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
+- **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
 ## 2026-12-25 Tools: tools/shot.py serves the page from a threaded server
 - **Tools:** the screenshot tool's local server answers requests in parallel; the single-threaded one left 2 of 5 fresh-guest loads stuck on "Waking the woods…" (critic 2, 12-25).
 

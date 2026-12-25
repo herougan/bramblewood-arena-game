@@ -218,10 +218,10 @@ function pzRiddle(p, onClose){
 function pzHome(){
   if(!loadTutorialDone() || currentTab !== 'home') return;
   const done = pzDone(), save = pzLoad();
-  let seen = []; try{ seen = JSON.parse(localStorage.getItem('bramblewood_puzzle_noted') || '[]'); }catch(e){}
-  const fresh = BramblewoodPuzzle.list().filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen.includes(p.id) && BramblewoodPuzzle.isOpen(p, done));
+  const seen = loadDialogueFlags(); // the synced dialogue flags: once on any device
+  const fresh = BramblewoodPuzzle.list().filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
   if(!fresh.length) return;
-  try{ localStorage.setItem('bramblewood_puzzle_noted', JSON.stringify(seen.concat(fresh.map(p=> p.id)))); }catch(e){}
+  fresh.forEach(p=> setDialogueFlag('pz:' + p.id, true));
   showToast(TX('ui.pz-home', {map: pzMapName(fresh[fresh.length - 1].mapId)}), 'info');
 }
 
