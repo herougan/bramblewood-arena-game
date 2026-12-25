@@ -7264,5 +7264,6 @@
  "Solved {n} of {m}": "已解開 {n}/{m}",
  "Not found yet": "尚未發現",
  "Go": "前往",
- "{rarity} card": "{rarity}卡牌"
+ "{rarity} card": "{rarity}卡牌",
+ "Puzzles need a connection the first time. Try again soon.": "首次開啟謎題需要連線。請稍後再試。"
 }

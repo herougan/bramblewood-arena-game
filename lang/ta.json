@@ -7265,5 +7265,6 @@
  "Solved {n} of {m}": "{m} இல் {n} தீர்ந்தன",
  "Not found yet": "இன்னும் கண்டுபிடிக்கவில்லை",
  "Go": "செல்",
- "{rarity} card": "{rarity} அட்டை"
+ "{rarity} card": "{rarity} அட்டை",
+ "Puzzles need a connection the first time. Try again soon.": "முதல் முறை புதிர்களுக்கு இணைய இணைப்பு தேவை. சிறிது நேரத்தில் மீண்டும் முயலவும்."
 }

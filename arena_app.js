@@ -5226,7 +5226,7 @@ function cardWhereToGetText(d){
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)}); // CONTENT18 (2026-11-08)
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); } // 2026-10-19 (package RC, owner 09:53): crafted in the Forge's Raid tab, not dropped
-  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from'); // PUZZLE2 (the group is loaded after any map or Home visit)
+  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from'); // 2026-12-25 (package PUZZLE2): a puzzle's card says so (the group is loaded by a map past Map 0 or by the Codex Puzzles page)
   return 'Not obtainable yet';
 }
 // Map numbers and skirmish codes (2026-10-10, user: "Skirmish ID-names X-Y"; then "Pebble Beach counts as Map 3"): the
@@ -8968,7 +8968,7 @@ function renderCodex(){
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
   if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
-  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body); return; } // PUZZLE2
+  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; } // 2026-12-25 (package PUZZLE2): the Puzzles page; offline it says so
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
     body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
@@ -13357,7 +13357,7 @@ function nodeFirstClearCardIds(mapId, nodeKey){ const own = nodeRewardCardIds(ma
 // `unattainable: true` can't come out of a pack, a reward, a find, a craft or a promotion. Base, starter and tutorial
 // cards, tokens, tests, materia and the hero stay obtainable so a new player can still play. Card editor: "Obtainable".
 // Admin grants (Admin → give a card) still work.
-const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop', 'puzzle']); // puzzle (2026-12-25, PUZZLE2): a puzzle's once-paid card; cardDrop (2026-10-12): an enemy's card dropped after a win
+const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop', 'puzzle']); // puzzle (2026-12-25, package PUZZLE2): a puzzle's once-paid card; cardDrop (2026-10-12): an enemy's card dropped after a win
 // 2026-10-12 (09:48, user: "The Not obtainable flag seems wrong at the moment. Many of these are used in our maps. These need to
 // be dynamic. Only if they have no source are they flagged as such"): a card is unobtainable only when nothing gives it out:
 // no skirmish reward node, no pack pool, no event, not a Base card. Tokens, tests, materia and the hero don't count.
@@ -17511,7 +17511,7 @@ function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblew
 // happen" trigger gets built on top of it next; CARD_UNLOCK_SOURCES is deliberately a plain
 // label registry, not a trigger/condition system — no condition-checking is wired to it yet.
 const CARD_UNLOCK_SOURCES = {
-  puzzle: 'Puzzle reward', // PUZZLE2
+  puzzle: 'Puzzle reward', // 2026-12-25 (package PUZZLE2): the unlock log's name for it
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster', // 2026-10-23 (package RW3)
   tutorialReward: 'Tutorial series reward',
@@ -32917,7 +32917,7 @@ ${fogHTML}
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
-  if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // PUZZLE2
+  if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
   mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
   mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
@@ -65639,7 +65639,7 @@ function renderHome(){
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   startTipTicker(document.getElementById('homeTipTicker'));
-  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500); // PUZZLE2: a new player fetches nothing
+  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
 // it's the last visited feature page. Fix this. I pressed codex and it went to Forge"): every Home button opens its own page's

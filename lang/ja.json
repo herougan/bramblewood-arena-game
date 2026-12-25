@@ -7264,5 +7264,6 @@
  "Solved {n} of {m}": "クリア {n}/{m}",
  "Not found yet": "未発見",
  "Go": "行く",
- "{rarity} card": "{rarity}カード"
+ "{rarity} card": "{rarity}カード",
+ "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。"
 }

@@ -47,7 +47,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     pg.setDefaultTimeout(20000);
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
-    await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
+    await pg.addStyleTag({content: '#packOpenOverlay, body:not(.pz-test-dock) #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
     await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open');
       [...document.body.children].forEach(x=> x.inert = false); /* the pack window leaves the rest of the page inert */ }), 200));
     const tag = w + (dark ? '-dark' : '');
@@ -68,6 +68,11 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(fit.every(f=> f.w >= 43 && f.hit), tag + ': each glint is a 44 px target nothing covers ' + JSON.stringify(fit));
     ok(/0\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the chip reads 0/3');
     await shot('look-map');
+    // while somebody talks in the dock, a glint does not take the tap (the map's own rule)
+    await pg.evaluate(()=>{ document.body.classList.add('pz-test-dock'); playDialogue('unlock_codex', {force: true, expand: true}); });
+    await pg.waitForSelector('#dialogueDock .dlg-line'); await pg.locator('.pz-glint').first().dispatchEvent('click'); await pg.waitForTimeout(600);
+    ok(/0\/3/.test(await pg.locator('.pz-chip').textContent()) && !(await save(pg)).found['w1-mf-look'], tag + ': a glint is blocked during a line');
+    await pg.evaluate(()=>{ dialogueEpoch++; dialoguesPending.clear(); document.getElementById('dialogueDock')?.remove(); document.body.classList.remove('pz-test-dock'); });
     await tap('.pz-glint', 'a glint'); await shot('look-found1');
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the chip reads 1/3');
     await goMap(pg, 'm1'); await pg.waitForTimeout(1500); await goMap(pg, 'mf'); await pg.waitForSelector('.pz-glint.is-found'); await pg.waitForTimeout(1500);
@@ -83,7 +88,9 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
     await shot('who-stop'); await tap('.pz-stop', 'the riddle stop'); await pg.waitForSelector('#pzScreen');
-    ok(await pg.locator('.pz-name').count() === 4, tag + ': four names'); await shot('who-clue1');
+    ok(await pg.locator('.pz-name').count() === 4, tag + ': four names');
+    ok(!/Common|Uncommon|Rare/.test(await pg.locator('#pzScreen').textContent()), tag + ': no rarity on the riddle before it is solved');
+    ok(await pg.evaluate(()=> document.activeElement.classList.contains('pz-more')), tag + ': focus starts on Next clue'); await shot('who-clue1');
     await pg.locator('.pz-name[data-name="old-shell"]').click(); await pg.locator('.pz-more').click(); await pg.locator('.pz-more').click();
     ok(await pg.locator('.pz-text').count() === 2 && await pg.locator('.pz-name:disabled').count() === 1, tag + ': words and skills shown, the wrong name is out');
     await shot('who-clue3');

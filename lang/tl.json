@@ -7263,5 +7263,6 @@
  "Solved {n} of {m}": "Nalutas: {n} sa {m}",
  "Not found yet": "Hindi pa natutuklasan",
  "Go": "Puntahan",
- "{rarity} card": "{rarity} na baraha"
+ "{rarity} card": "{rarity} na baraha",
+ "Puzzles need a connection the first time. Try again soon.": "Kailangan ng koneksiyon ng mga palaisipan sa unang beses. Subukan muli mamaya."
 }

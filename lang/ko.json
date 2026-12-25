@@ -7265,5 +7265,6 @@
  "Solved {n} of {m}": "해결 {n}/{m}",
  "Not found yet": "아직 못 찾음",
  "Go": "가기",
- "{rarity} card": "{rarity} 카드"
+ "{rarity} card": "{rarity} 카드",
+ "Puzzles need a connection the first time. Try again soon.": "퍼즐은 처음 한 번 연결이 필요해요. 잠시 후 다시 해 보세요."
 }

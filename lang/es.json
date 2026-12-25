@@ -7263,5 +7263,6 @@
  "Solved {n} of {m}": "Resueltos: {n} de {m}",
  "Not found yet": "Aún sin descubrir",
  "Go": "Ir",
- "{rarity} card": "Carta {rarity}"
+ "{rarity} card": "Carta {rarity}",
+ "Puzzles need a connection the first time. Try again soon.": "Los acertijos necesitan conexión la primera vez. Vuelve a intentarlo pronto."
 }

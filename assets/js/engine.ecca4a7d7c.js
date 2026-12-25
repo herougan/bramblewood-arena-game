@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=754ff00629", "es": "assets/lang/es.js?v=5738d93050", "fr": "assets/lang/fr.js?v=ae8fece85a", "id": "assets/lang/id.js?v=ef123727c3", "it": "assets/lang/it.js?v=3b252ff11b", "ja": "assets/lang/ja.js?v=2f7fd3f293", "ko": "assets/lang/ko.js?v=a5e9c08d50", "pt": "assets/lang/pt.js?v=f640975431", "ta": "assets/lang/ta.js?v=eb68b069c5", "tl": "assets/lang/tl.js?v=9cc0ee85f9", "zh-Hans": "assets/lang/zh-Hans.js?v=f47634adcf", "zh-Hant": "assets/lang/zh-Hant.js?v=2ebd68b634"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=76bda59460", "es": "assets/lang/es.js?v=2de9c3a9ba", "fr": "assets/lang/fr.js?v=08ac486001", "id": "assets/lang/id.js?v=514c9cc48f", "it": "assets/lang/it.js?v=5acc3c208e", "ja": "assets/lang/ja.js?v=73149fe770", "ko": "assets/lang/ko.js?v=978a0b237f", "pt": "assets/lang/pt.js?v=43d6f20688", "ta": "assets/lang/ta.js?v=4267dd1a71", "tl": "assets/lang/tl.js?v=0781148029", "zh-Hans": "assets/lang/zh-Hans.js?v=440100aef4", "zh-Hant": "assets/lang/zh-Hant.js?v=116cdb0082"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31517,7 +31517,8 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.pz-offline": "Puzzles need a connection the first time. Try again soon."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

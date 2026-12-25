@@ -13,7 +13,7 @@ function pzStars(n){ return `<span class="pz-stars" role="img" aria-label="${esc
 function pzRarity(r){ return _t(rarityDef(r || 'common').label); }
 function pzMapName(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId); return m ? _t(m.name) : ''; }
 function pzCalm(){ return reducedMotion() || !fxAtLeast('low'); }
-function pzRewardOf(cardId){ return BramblewoodPuzzle.list().some(p=> p.reward === cardId); }
+function pzRewardOf(cardId){ return BramblewoodPuzzle.list().some(p=> PZ_BUILT.includes(p.kind) && p.reward === cardId); }
 
 function pzStyle(){
   if(document.getElementById('pzStyle')) return;
@@ -56,7 +56,6 @@ function pzStyle(){
 .pz-stars i.on{color:var(--accent);}
 .pz-names{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
 .pz-name{min-height:54px; padding:6px 8px; display:flex; flex-direction:column; justify-content:center; text-align:left; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
-.pz-name small{font-weight:600; font-size:12px; color:var(--ink-muted);}
 .pz-name:disabled{opacity:.4; cursor:default; text-decoration:line-through;}
 .pz-name.is-right{opacity:1; text-decoration:none; box-shadow:0 0 0 3px var(--accent);}
 .pz-pay{display:flex; align-items:center; gap:10px; font-size:14px;}
@@ -69,6 +68,10 @@ function pzStyle(){
 .pz-row > i{font-style:normal; font-size:22px;}
 .pz-row > span{flex:1; min-width:0;} .pz-row b{display:block;} .pz-row small{color:var(--ink-muted);}
 .pz-row.is-locked{opacity:.6;}
+.pz-more{min-height:44px;}
+body.pz-open .toast-host{z-index:1210;}
+@media (prefers-reduced-motion: reduce){ .pz-glint::before, .pz-glint.is-pop, .pz-glint.is-shake{animation:none;} .pz-lens.is-out{transition:none;} }
+html[data-fx="none"] .pz-glint::before, html[data-fx="none"] .pz-glint.is-pop, html[data-fx="none"] .pz-glint.is-shake{animation:none;} html[data-fx="none"] .pz-lens.is-out{transition:none;}
 `;
   document.head.appendChild(s);
 }
@@ -78,6 +81,7 @@ function pzSolve(p, result){
   const save = pzLoad(), out = BramblewoodPuzzle.record(save, p.id, result, Date.now());
   if(!out.solved) return Promise.resolve(out);
   pzStore(save);
+  try{ livePushProgress(false); }catch(e){}
   if(!out.reward){ showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
   try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
   return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); return out; });
@@ -102,7 +106,7 @@ function pzStop(p, canvas, save, body){
   b.style.left = Math.max(8, Math.min(92, x0 + (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - 12)) + '%';
   b.dataset.pz = p.id; b.setAttribute('aria-label', TX(p.title) + ' · ' + TX('ui.pz-kind-' + p.kind));
   b.innerHTML = `<span class="map-spot-ico">${PZ_ICON[p.kind]}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
-  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
+  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
   canvas.appendChild(b);
 }
 // a glint or stop never lies under a fight, another stop, the map pill or the fight sheet: it moves to the nearest free place
@@ -151,7 +155,7 @@ function pzGlints(p, canvas, save){
     b.dataset.glint = i; b.setAttribute('aria-label', TX('ui.pz-glint'));
     b.innerHTML = pzGlintArt(g);
     b.addEventListener('click', e=>{
-      e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return;
+      e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return;
       if(g.decoy){ (PZ_TRY[p.id] || (PZ_TRY[p.id] = {})).decoys = decoys() + 1; if(!pzCalm()){ b.classList.remove('is-shake'); void b.offsetWidth; b.classList.add('is-shake'); }
         showToast(TX('ui.pz-decoy', {name: g.label ? TX(g.label) : ''}), 'info'); return; }
       const first = !found().length, save2 = pzLoad(); BramblewoodPuzzle.find(save2, p.id, i); pzStore(save2);
@@ -178,7 +182,7 @@ function pzRiddle(p, onClose){
   let solved = !!pzLoad().s[p.id];
   const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
   const back = document.activeElement;
-  const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
+  const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
   const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
   document.addEventListener('keydown', onKey);
   const lens = (d, cr, out)=> `<div class="pz-lens${out ? ' is-out' : ''}" role="img" aria-label="${escapeAttr(TX('ui.pz-clue-closeup'))}" style="background-image:url('${escapeAttr(d.art || '')}'); background-size:${cr.zoom}% auto; background-position:${cr.x}% ${cr.y}%;"></div>`;
@@ -188,6 +192,7 @@ function pzRiddle(p, onClose){
     let lines = []; try{ lines = describeEffects(answer, null, {terse: true}); }catch(e){}
     return `<div class="pz-text">${lines.length ? abilityListHTML(lines) : escapeHtml(TX('ui.pz-no-skills'))}</div>`;
   };
+  const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
   const draw = ()=>{
     const left = Math.max(1, 4 - t.clues - t.wrong.length), saved = pzLoad(), entry = saved.s[p.id];
     scr.innerHTML = `<div class="pz-head"><button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button><span class="pz-where">${escapeHtml(pzMapName(p.mapId))}</span></div>
@@ -198,8 +203,8 @@ function pzRiddle(p, onClose){
       ${c.clues.slice(1, solved ? c.clues.length : t.clues).map(clueText).join('')}
       <div class="pz-bar">${solved ? `<span>${escapeHtml(TX('ui.pz-solved'))} ${pzStars(entry ? entry.stars : 1)}</span>` : `<span>${escapeHtml(TX('ui.pz-answer-now'))} ${pzStars(left)}</span>${t.clues < c.clues.length ? `<button type="button" class="btn small pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}`}</div>
       <div class="pz-names">${c.names.map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
-        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}><span><span aria-hidden="true">${escapeHtml(d.icon || '')}</span> ${escapeHtml(_t(d.name))}</span><small>${escapeHtml(pzRarity(d.rarity))}</small></button>`; }).join('')}</div>
-      ${solved || !p.reward ? '' : `<div class="pz-pay"><span class="pz-back" style="--rim:${rarityStops(p.rewardRarity || 'common')[0]}" aria-hidden="true">?</span><span><b>${escapeHtml(TX('ui.pz-name-it'))}</b><small>${escapeHtml(TX('ui.pz-reward', {rarity: pzRarity(p.rewardRarity)}))}</small></span></div>`}`;
+        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}><span><span aria-hidden="true">${escapeHtml(d.icon || '')}</span> ${escapeHtml(_t(d.name))}</span></button>`; }).join('')}</div>
+      ${solved || !p.reward ? '' : `<div class="pz-pay"><span class="pz-back" aria-hidden="true">?</span><span><b>${escapeHtml(TX('ui.pz-name-it'))}</b></span></div>`}`;
     scr.querySelector('.pz-x').onclick = close;
     const more = scr.querySelector('.pz-more'); if(more) more.onclick = ()=>{ t.clues++; draw(); };
     scr.querySelectorAll('[data-name]').forEach(b=> b.onclick = ()=>{
@@ -210,8 +215,9 @@ function pzRiddle(p, onClose){
       const out = scr.querySelectorAll('.pz-lens.is-out'); out.forEach(el=> el.classList.remove('is-out')); void scr.offsetWidth; out.forEach(el=> el.classList.add('is-out'));
       setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 950);
     });
+    focusNext();
   };
-  draw(); document.body.appendChild(scr); scr.querySelector('.pz-x').focus({preventScroll: true});
+  draw(); document.body.appendChild(scr); document.body.classList.add('pz-open'); focusNext();
 }
 
 // ---- Home: one note for each newly opened puzzle, once
@@ -234,7 +240,7 @@ function pzCodex(body){
   body.innerHTML = `<div class="pz-book"><p class="pz-count">${escapeHtml(TX('ui.pz-count', {n: rows.filter(r=> r.state === 'solved').length, m: rows.length}))}</p>${rows.map(r=>{
     const head = r.mapId !== last ? `<h3>${escapeHtml(TX('ui.pz-map-head', {n: r.map, name: pzMapName(r.mapId)}))}</h3>` : ''; last = r.mapId;
     const kind = TX('ui.pz-kind-' + r.kind), card = r.reward && defs[r.reward];
-    const sub = r.state === 'locked' ? TX('ui.pz-locked') : [kind, r.left && r.state === 'open' ? TX('ui.pz-chip-aria', {n: r.left.found, m: r.left.of}) : '', card ? _t(card.name) : r.rarity ? TX('ui.pz-reward', {rarity: pzRarity(r.rarity)}) : ''].filter(Boolean).join(' · ');
+    const sub = r.state === 'locked' ? TX('ui.pz-locked') : [kind, r.left && r.state === 'open' ? TX('ui.pz-chip-aria', {n: r.left.found, m: r.left.of}) : '', card ? _t(card.name) : r.rarity && r.kind !== 'who' ? TX('ui.pz-reward', {rarity: pzRarity(r.rarity)}) : ''].filter(Boolean).join(' · ');
     return `${head}<div class="pz-row is-${r.state}" data-row="${escapeAttr(r.id)}"><i aria-hidden="true">${r.state === 'locked' ? '🔒' : PZ_ICON[r.kind]}</i><span><b>${escapeHtml(r.title ? TX(r.title) : kind)}</b><small>${escapeHtml(sub)}</small></span>${r.state === 'solved' ? pzStars(r.stars) : r.state === 'open' ? `<button type="button" class="btn small" data-go="${escapeAttr(r.mapId)}">${escapeHtml(TX('ui.pz-go'))}</button>` : ''}</div>`;
   }).join('')}</div>`;
   body.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = 'conquest'; conquestWorldView = false; conquestSelectedMap = b.dataset.go; conquestSelectedNodeKey = null; switchTab('play'); }));
