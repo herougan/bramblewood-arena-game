@@ -22701,7 +22701,7 @@ function wandererMysteryLineHTML(){ return `❓ Mystery Boosters: <b>${mysteryPa
 function wanderingMerchantShopHTML(){
   const w = wanderingMerchantToday(); if(!w) return '';
   const st = wandererState();
-  if(!st.found) return `<div class="wander-card is-unknown" id="wanderCard"><span class="wc-ico" aria-hidden="true">🧭</span><div class="wc-body"><b>A wandering merchant is out on the map today.</b><span>Find their barrow for a deal they only offer once.</span></div></div>`;
+  if(!st.found) return `<div class="wander-card is-unknown" id="wanderCard"><span class="wc-ico" aria-hidden="true">🧭</span><div class="wc-body"><b>A wandering merchant is out on the map today.</b></div></div>`;
   const p = wandererDealPack();
   const left = `<span class="wc-timer" data-wander-timer>leaves in ${fmtCountdown(msToLocalMidnight())}</span>`;
   if(!p) return `<div class="wander-card" id="wanderCard"><span class="wc-ico" aria-hidden="true">${w.icon}</span><div class="wc-body"><b>${escapeHtml(w.name)}</b><span>At ${escapeHtml(w.mapName)}, ${left}.</span></div></div>`;
@@ -67146,7 +67146,7 @@ function shelfRows(){
   const chunk = (items, n, kinds)=>{ const out = []; for(let i = 0; i < items.length; i += n) out.push({kind:kinds[(i/n) % kinds.length], items:items.slice(i, i + n)}); return out; };
   const narrow = window.matchMedia && matchMedia('(max-width:560px)').matches;
   return [
-    ...chunk([...(prem ? [] : packs.map(p=> ({pack:p, qty:1}))), ...(!prem && shopKitToday() ? [{kit:shopKitToday(), qty:1}] : []), ...(prem && shopTicketOnShelf() ? [{ticket:true, qty:1}] : []) /* 2026-10-18: 🎫 Rename Ticket */, ...(prem && shopRaidTicketOnShelf() ? [{raidTicket:true, qty:1}] : []) /* 2026-10-21 (package RK): 🎫 Raid Ticket */, ...(prem ? [] : [{bread:true, qty:1}])], narrow ? 2 : 5, ['straight', 'crooked-r']),
+    ...chunk([...(prem ? [] : packs.map(p=> ({pack:p, qty:1}))), ...(!prem && shopKitToday() ? [{kit:shopKitToday(), qty:1}] : []), ...(prem && shopTicketOnShelf() ? [{ticket:true, qty:1}] : []) /* 2026-10-18: 🎫 Rename Ticket */, ...(prem && shopRaidTicketOnShelf() ? [{raidTicket:true, qty:1}] : []) /* 2026-10-21 (package RK): 🎫 Raid Ticket */, ...(prem ? [] : [{bread:true, qty:1}])], narrow ? 3 : 5, ['straight', 'crooked-r']),
     ...(!prem && onSale.length === 1 ? [
       ...chunk(onSale.flatMap(p=> [10, 25].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, ['crooked', 'straight']),
       ...chunk(onSale.flatMap(p=> [50, 100].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, narrow ? ['straight', 'crooked-r'] : ['stepped'])] : []),
@@ -67213,7 +67213,7 @@ function renderShopShelves(grid, signedIn){
   };
   grid.className = 'shop-pack-grid shelf-shop';
   grid.innerHTML = `<div class="shelf-wall" tabindex="-1">${rows.map(rowHTML).join('')}<div class="shelf-hover" role="tooltip" hidden></div></div>
-    <div class="shop-counter" id="shopCounter" aria-live="polite"></div>`;
+    <div class="shop-stall"><span class="shop-keeper" aria-hidden="true">${pixelSpriteSVG('mouse')}</span><div class="shop-counter" id="shopCounter" aria-live="polite"></div></div>`; // 2026-12-25 (UISWARM1-SHOP): the shopkeeper stands at the window
   const wall = grid.querySelector('.shelf-wall'), hover = grid.querySelector('.shelf-hover');
   const find = k=> all.find(it=> keyOf(it)===k);
   const breadHTML = ()=> `<b class="sd-name">Bread</b><span class="sd-line">A warm loaf from the baker next door. It does nothing at all.</span><span class="sd-price">${shelfPriceHTML({gold:1, gems:0})}</span>${shopBreadSold() ? '<span class="sd-why">Sold out. The baker only makes one.</span>' : ''}`;
@@ -67253,7 +67253,7 @@ function renderShopShelves(grid, signedIn){
     if(!opts.includes(shopQty[it.pack.id])) shopQty[it.pack.id] = 1;
     const st = shelfStatus(it.pack), qty = consolidated ? shopQty[it.pack.id] : it.qty, afford = canAffordPacks(it.pack, qty);
     const short = ()=>{ const c = shelfPrice(it.pack, qty); const g = Math.max(0, c.gold-(myCurrencies.gold||0)), m = Math.max(0, c.gems-(myCurrencies.gems||0)); return 'Need ' + [g?`${g} more 🍁`:'', m?`${m} more 🍂`:''].filter(Boolean).join(' + '); };
-    const label = qty > 1 ? `Open ${qty} packs` : 'Open';
+    const label = `<span>${qty > 1 ? `Open ${qty} packs` : 'Open'}</span> <span class="btn-price">${shelfPriceHTML(shelfPrice(it.pack, qty))}</span>`; // 2026-12-25 (UISWARM1-SHOP): the price on the button
     el.innerHTML = `<div class="counter-goods">${shelfGoodsHTML(it.pack, qty)}</div>
       <div class="counter-info">${shelfDetailHTML(it.pack, qty)}</div>
       <div class="counter-act">${!st && opts.length > 1 ? `<div class="pack-qty" role="group" aria-label="How many packs">${opts.map(q=> `<button type="button" class="pq-opt${q===qty?' is-on':''}" data-pq="${q}" aria-pressed="${q===qty}">×${q}</button>`).join('')}</div>` : ''}${st ? '' : `<button class="btn primary" data-buypack="${it.pack.id}" ${qty>1?`data-qty="${qty}"`:''} ${(signedIn && !afford)?'disabled':''}>${signedIn ? (afford ? label : short()) : '🔒 Sign in to open'}</button>`}</div>`;
@@ -67278,8 +67278,7 @@ function renderShopShelves(grid, signedIn){
   wall.addEventListener('scroll', hideHover, {passive:true});
   renderCounter();
 }
-let shopTab = 'packs';
-let shopCameFrom = null, pageCameFrom = null;
+let pageCameFrom = null;
 // 2026-11-17 (package NAV1, owner OWN-1117-3 23:41 / 23:43): this strip is the Camp's nav bar: the Camp and its subpages, shown only on them.
 // Conquest (the corner's round 🗺️), the Codex and the Shop (Shop | Premium tabs inside it) are pages of their own and left it.
 const PAGE_SHORTCUTS = [
@@ -67536,7 +67535,6 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   t.textContent = nav4Title(currentTab); }); } // 2026-12-06 (NAV4): the title is the Tier 1 page's name on every page (the Forge read "Codex": it is drawn in the Codex view)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
 try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
-function shopBackHTML(){ return ''; } // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the one back (the Shop's text button is gone)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
 //  - The street (#marketStreet, a fixed layer behind the page, shown only on the Shop): timber shopfronts with arched doors (one ajar
@@ -67629,18 +67627,14 @@ function renderShop(){
   try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){} // 2026-12-16 (PERF2, B3): the opener's script group loads while the shelves are looked at; the first Open used to wait for it (a network fetch)
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){} // 2026-12-06 (NAV4): the Shop | Premium mark in the bar follows the mode
   try{ ensureMarketStreet(); }catch(e){}
-  // The Market moved out to its own page, the Flea Market (2026-10-10); the Shop is packs only.
-  const tabsHTML = '';
-  shopTab = 'packs';
   const signedInShop = isSignedIn();
   const prem = shopMode === 'premium'; // 2026-11-12 (package SHOP1): the Premium shop (picked on the places strip, UI52)
   const merchants = merchantsUnlocked();
-  root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
+  root.innerHTML = `${cartDoodadsHTML()}<div class="panel"><h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
       <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
       ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
-      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
+      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
     </div>
-    ${prem ? '' : factionPackShelfHTML()}
     <div class="shop-pack-grid" id="shopPackGrid"></div>
     ${prem ? '' : wanderingMerchantShopHTML() /* 2026-12-07 (UXD): the wandering merchant card sits under the packs, not before them */}
     <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
@@ -67660,11 +67654,8 @@ function renderShop(){
     const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
     if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, isSignedIn());
     const sib2 = document.getElementById('shopSignInBtn'); if(sib2) sib2.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
-    { const bb = document.getElementById('shopBackBtn'); if(bb) bb.onclick = ()=>{ const c = shopCameFrom; shopCameFrom = null; switchTab(c ? c.tab : 'home'); }; }
     return;
   }
-  wireFactionPackShelf();
-  root.querySelectorAll('[data-shoptab]').forEach(b=> b.onclick = ()=>{ shopTab = b.dataset.shoptab; renderShop(); });
   const grid = document.getElementById('shopPackGrid');
   // 2026-09-24: pack purchases are one of the three features this batch gates behind a real
   // sign-in. Deliberately NOT disabled outright when unaffordable-or-guest at the same time —
@@ -67677,7 +67668,6 @@ function renderShop(){
   renderShopShelves(grid, signedIn);
   try{ if(typeof ui29WireShop === 'function') ui29WireShop(root); }catch(e){} // 2026-11-07 (package UI29): 📦 Edit and the Starter · Base · Factions button
   const sib = document.getElementById('shopSignInBtn'); if(sib) sib.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
-  { const bb = document.getElementById('shopBackBtn'); if(bb) bb.onclick = ()=>{ const c = shopCameFrom; shopCameFrom = null; if(c && c.tab === 'play'){ if(c.sub) playSubTab = c.sub; if(c.map) conquestSelectedMap = c.map; } switchTab(c ? c.tab : 'home'); }; }
   wireWanderingMerchantShop(root);
 }
 // The Nest (2026-09-27, item 10, per explicit request: "now we need to build the Nest or Repo —
@@ -69161,13 +69151,6 @@ function openFreePack(id){
   queuePackReveal(c.pack, c.o);
   return true;
 }
-function freePackRowsHTML(){
-  const inv = loadFreePacks(), packs = getShopPacks();
-  return Object.entries(inv).filter(([, n])=> (n|0) > 0).map(([id, n])=>{ const p = packs.find(x=> x.id === id); if(!p) return '';
-    return `<div class="fp-row fp-free" data-freepack="${escapeAttr(id)}"><span class="fp-pack" style="--tint:#6b8f3a" aria-hidden="true"><span class="fp-ico">${p.icon||'🎁'}</span>${n > 1 ? `<b class="fp-n">×${n}</b>` : ''}</span>
-      <span class="fp-text"><b>Free ${escapeHtml(p.name)}</b><small>${p.cards||PACK_DEFAULT_CARDS} cards, on the house. Found on the road.</small></span>
-      <span class="fp-acts"><button type="button" class="btn primary" data-freeopen="${escapeAttr(id)}">Open${n > 1 ? ` (${n})` : ''}</button></span></div>`; }).join('');
-}
 // Base cards grow on the road (2026-10-12, user: "Base cards, duplicates are naturally given throughout your journey, and
 // they are upgraded as we destroy bosses. Specifically, selected base cards will be upgraded with exp. If you don't have a
 // viable card anymore, or it's at max, then you get the equivalent materia."). A boss's first clear raises up to two Base
@@ -69197,22 +69180,6 @@ function baseCardBossGrowth(node, isFirstClear){
   } else return null;
   if(out.dust) grantCurrency('dust', out.dust);
   return (out.levels.length || out.copies.length || out.dust) ? out : null;
-}
-function factionPackShelfHTML(){
-  return ''; // 2026-10-14: packs open the moment you get them, so there is no "Your packs" shelf of unopened ones any more
-  const inv = loadFactionPacks(), subs = loadSubfactions(), mine = (typeof loadFactionChoice==='function' && loadFactionChoice()==='hummingbirds') ? 'hummingbird' : 'otter';
-  const show = Object.values(FACTION_PACKS).filter(fp=> (inv[fp.id]||0) > 0 || fp.id === mine || (fp.kind==='sub' && subs.has(fp.id)));
-  const row = fp=>{ const n = inv[fp.id]||0;
-    return `<div class="fp-row" data-fp="${fp.id}"><span class="fp-pack" style="--tint:${fp.tint}" aria-hidden="true"><span class="fp-ico">${fp.icon}</span>${n > 1 ? `<b class="fp-n">×${n}</b>` : ''}</span>
-      <span class="fp-text"><b>${escapeHtml(fp.name)}</b><small>${escapeHtml(fp.blurb)} ${FACTION_PACK_OWN} ${fp.kind==='faction' ? 'faction' : 'of their'} cards and ${FACTION_PACK_GENERAL} general card.</small><small class="fp-how">${fp.kind==='faction' ? 'Earned from bosses on the road. Your side’s cards also turn up in every basic pack.' : 'Earned from their elites on the road.'}</small></span>
-      <span class="fp-acts">${n > 0 ? `<button type="button" class="btn primary" data-fpopen="${fp.id}">Open${n > 1 ? ` (${n})` : ''}</button>` : `<span class="fp-none">None waiting</span>`}</span></div>`; };
-  const subChips = Object.values(FACTION_PACKS).filter(fp=> fp.kind==='sub').map(fp=> `<span class="fp-sub ${subs.has(fp.id)?'got':''}" title="${subs.has(fp.id) ? escapeAttr(fp.name + ': collected') : 'Not met yet'}">${subs.has(fp.id) ? fp.icon : '❔'}</span>`).join('');
-  return `<section class="panel fp-shelf" id="factionPackShelf" aria-label="Your packs"><h3>🎁 ${_t('Your packs')} <span class="fp-subs" title="Subfactions collected on the road">${subChips} <small>${subs.size}/${Object.values(FACTION_PACKS).filter(fp=> fp.kind==='sub').length} ${_t('subfactions')}</small></span></h3>${freePackRowsHTML()}${show.map(row).join('')}</section>`;
-}
-function wireFactionPackShelf(){
-  const sec = document.getElementById('factionPackShelf'); if(!sec) return;
-  sec.querySelectorAll('[data-fpopen]').forEach(b=> b.onclick = ()=>{ if(!openFactionPack(b.dataset.fpopen)) denyShake(b); });
-  sec.querySelectorAll('[data-freeopen]').forEach(b=> b.onclick = ()=>{ if(!openFreePack(b.dataset.freeopen)) denyShake(b); });
 }
 // 2026-12-16 (package PERF2, B3): what the pack shows the moment you tap Open: the pack itself, pressed, before anything is rolled (openPackAnimation replaces it).
 function packPressFeedback(pack, faceK){
@@ -69595,7 +69562,7 @@ function openPackAnimation(pack, opened, opts){
   // (.po2-fly, ~0.6 s), but the summary replaces the stage 0.38 s later, pile and all; the copy flew on to where the pile had been and
   // hung there, a small lit card well off to the side of the three, until its own timer removed it. The summary (and Open all) now
   // clear any flight still in the air, and the last card no longer flies (it goes straight into the summary).
-  const poClearFlights = ()=>{ try{ document.querySelectorAll('.po2-fly').forEach(g=>{ try{ g.getAnimations().forEach(a=> a.cancel()); }catch(e){} g.remove(); }); }catch(e){} };
+  const poClearFlights = ()=>{ try{ document.querySelectorAll('.firework-particle').forEach(e=> e.remove()); document.querySelectorAll('.po2-fly').forEach(g=>{ try{ g.getAnimations().forEach(a=> a.cancel()); }catch(e){} g.remove(); }); }catch(e){} };
   let showSummary = ()=>{
     phase = 'summary';
     const o = opened[packIdx];
@@ -71738,7 +71705,6 @@ function switchTab(tab, covered){
   if(currentTabBeforeSwitch === 'codex' && tab !== 'codex' && codexSubTab === 'forge'){ codexSubTab = 'browse'; leftForge = true; }
   // Shop's back button (2026-10-12, user: "Shop should have a back button - to go back to the conquest map if that's where you
   // were before"): remember where the Shop was opened from.
-  if(tab === 'shop' && currentTabBeforeSwitch && currentTabBeforeSwitch !== 'shop') shopCameFrom = {tab:currentTabBeforeSwitch, sub: (typeof playSubTab!=='undefined' ? playSubTab : null), map: (typeof conquestSelectedMap!=='undefined' ? conquestSelectedMap : null)};
   if(tutorialGateBlocks(tab)){ showToast(TX('toast.finish-the-tutorial-first-it-only')); tab = 'home'; }
   if(tab!=='play') exitConquestImmersive();
   if(tab!=='home' && tab!=='play' && !tabOpen(tab)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); tab = 'play'; playSubTab = 'conquest'; }

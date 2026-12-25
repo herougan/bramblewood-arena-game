@@ -2,6 +2,11 @@
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
 - **Code:** `bramblewood-village.js` (load group "village"), `villageStage()`, `art/village/`. Test: `tests/uiswarm1-village-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1-SHOP: the Shop as a stall front; a readable pack summary
+- **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
+- **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
+- **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
+- **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js 2,260 characters smaller).
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
