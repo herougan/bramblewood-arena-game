@@ -16,13 +16,15 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
     const run = async finish=>{ const ctx = await b.newContext({viewport: {width: 390, height: 844}}), pg = await ctx.newPage(), errs = []; pg.on('pageerror', e=> errs.push(String(e).slice(0, 120)));
       await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
       await pg.evaluate("window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); switchTab('play'); startConquestMatch('m11', '20-7'); 1"); await pg.waitForFunction("matchState && matchState.engine && document.querySelectorAll('#handStrip > .card-tile').length", null, {timeout: 90000}); await pg.waitForTimeout(3000);
-      await pg.evaluate("Math.random = ()=> 0.5; 1"); await pg.evaluate(SET); await pg.waitForTimeout(150); // one fixed roll: the page's effects draw from Math.random too
+      await pg.evaluate("Math.random = ()=> 0.5; 1"); await pg.evaluate(SET); await pg.evaluate("const o = playRewardReveal; playRewardReveal = function(m){ window.__rw = true; return o.apply(this, arguments); }; 1"); await pg.waitForTimeout(150); // one fixed roll: the page's effects draw from Math.random too
       const ui = await pg.evaluate("({label: document.getElementById('skipZone').textContent.trim(), sides: [...document.querySelectorAll('#fightRailL .fr-side > em')].map(e=> e.textContent), mid: Math.abs(document.getElementById('fightRailL').getBoundingClientRect().top + 8 - document.querySelector('.battlefield-divider').getBoundingClientRect().top), castle: document.querySelector('[data-hq=A]').offsetWidth, card: document.querySelector('.board-card').offsetWidth})");
       const t0 = Date.now();
       if(finish) await pg.evaluate("fightPassEl().click()");
       else await pg.evaluate("setInterval(()=>{ if(matchState && !matchState.over && !matchState.resolving) skipTurn(); }, 300); 1"); // played out, Pass by Pass
-      await pg.waitForSelector('#wlPrimaryBtn', {timeout: 120000}); const ms = Date.now() - t0, end = await pg.evaluate(END);
-      await ctx.close(); return {ui, ms, end, errs}; };
+      await pg.waitForFunction("window.__rw || document.getElementById('wlPrimaryBtn')", null, {timeout: 120000}); const ms = Date.now() - t0;
+      const after = await pg.evaluate("({fin: !!matchState.finishing, speed: matchState.speedMult, ts: gsap.globalTimeline.timeScale(), reveal: !!window.__rw})");
+      await pg.waitForSelector('#wlPrimaryBtn', {timeout: 120000}); const end = await pg.evaluate(END);
+      await ctx.close(); return {ui, ms, end, after, errs}; };
     const f = await run(true), p = await run(false);
     ok(/Finish/.test(f.ui.label), // the emoji is drawn as a picture, so the text holds the word only
        'no card left on either side: Pass reads Finish (' + f.ui.label + ')');
@@ -30,6 +32,8 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
     ok(Math.abs(f.ui.castle - f.ui.card) <= 2, 'the bramble is as big as a card ' + JSON.stringify(f.ui));
     ok(f.ms < 20000 && f.ms < p.ms / 3, 'Finish reaches the result far sooner than playing it out (3-12 s measured on a loaded 2-core box; ' + f.ms + ' ms; played out ' + p.ms + ' ms)');
     ok(JSON.stringify(f.end) === JSON.stringify(p.end), 'the same result as playing it out ' + JSON.stringify([f.end, p.end]));
+    ok(!f.after.fin && f.after.speed < 20 && f.after.ts === 1, 'Finish is over before the results ' + JSON.stringify(f.after));
+    ok(f.after.reveal, 'a first clear still reveals its card after Finish ' + JSON.stringify(f.after));
     ok(!f.errs.length && !p.errs.length, 'no page error ' + f.errs.concat(p.errs).join('; '));
     const src = require('fs').readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
     ok(/m\.mode === 'rogue' && !m\._auto3\)\{ m\._auto3 = true; m\.speedMult = Math\.max\(3,/.test(src), 'Auto on an Expedition match runs at 3x');

@@ -26930,6 +26930,7 @@ function saveResumeSnapshot(){
     // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
+    if(m.finishing) snap.speedMult = m._finishSpeed; // 2026-12-25 (BATTLE1): Finish's 20x is never saved
     localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
@@ -45168,7 +45169,7 @@ function wireDropZones(){
     discardZone.addEventListener('mouseleave', ()=> hideResourceTip());
   }
   const skipZone = document.getElementById('skipZone');
-  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)){ m2.finishing = true; m2.speedMult = 20; } skipTurn(); });
+  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)) battle1Finishing(m2, true); skipTurn(); });
   // Battle Log collapse toggle (2026-09-25) — direct classList/text flip, deliberately NOT a
   // renderPlay()/renderMatchUI() call: a full re-render rebuilds this whole template from scratch,
   // including a fresh empty #battleLog div, which would wipe whatever log lines renderLogLine has
@@ -45420,7 +45421,8 @@ function updateControlsDisabled(){
   const discardEl = document.getElementById('dropDiscard'); if(discardEl){ discardEl.classList.toggle('disabled', me.discardUsedThisTurn || m.resolving || !pitchAllowedIn(m)); if(!pitchAllowedIn(m)) discardEl.removeAttribute('title'); }
   document.body.classList.toggle('pitch-locked', !pitchAllowedIn(m));
   const skipEl = document.getElementById('skipZone'), fin = battle1CanFinish(m); if(skipEl) skipEl.classList.toggle('disabled', !fin && (m.resolving || !!(m.coop && gdMyDone(m)))); // + COOP2: my seat is done this turn
-  if(skipEl && fin){ const h = '⏩ ' + escapeHtml(TX('ui.battle1-finish')); if(skipEl.innerHTML !== h){ skipEl.innerHTML = h; skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} } }
+  if(m.finishing && !fin && !m.over) battle1Finishing(m, false);
+  if(skipEl && fin && !skipEl.dataset.finish){ skipEl.dataset.finish = '1'; skipEl.textContent = '⏩ ' + TX('ui.battle1-finish'); skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} }
   // Keep the direct-to-battlefield drop target (wired in wireDropZones above) gated the same
   // way as the dedicated Left/Right buttons — same underlying rule (already played this turn,
   // or the round is mid-resolve), just applied to whichever row is currently this player's own.
@@ -50037,6 +50039,8 @@ function centreFieldInFs(){
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); }); // RES3 (2026-10-26, G10): a resize fits the match again (+ COOP3's --gd-k)
 // 2026-12-25 (CRIT3-4): neither side has a card left, so the rest is only the replay: Finish passes on with no waits or effects (same rounds, same result)
+// finishing runs the rest at 20x with no waits or effects; it ends before the drops and rewards (and if a card turns up), and never reaches the resume save
+function battle1Finishing(m, on){ if(!!m.finishing === on) return; if(on){ m._finishSpeed = m.speedMult; m.speedMult = 20; } else m.speedMult = m._finishSpeed; m.finishing = on; syncFightTimeScale(m); }
 function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
   && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
@@ -52538,6 +52542,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
+  if(m.over) battle1Finishing(m, false);
   if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost; a Quit during it ends here
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1

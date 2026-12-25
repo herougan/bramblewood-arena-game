@@ -3198,6 +3198,7 @@
      it never fights with the .no-art treatment above. */
   .hand-strip .card-tile.armed{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);}
   .hand-strip .card-tile.draggable-card{cursor:grab;}
+  .hand-strip .card-tile.unplayable{opacity:.62; filter:grayscale(.6) brightness(.78);}
   .hand-strip .card-tile.dragging{opacity:.35;}
 
   /* Drag-and-drop turn actions (2026-09-13, replacing the old Play Left/Right/Discard/
@@ -17130,7 +17131,7 @@ body.settings-open .dialogue-dock{display:none;}
   .board-card .card-tile .atk, .board-card .card-tile .hp{font-size:11.5px !important;}
 }
 .hand-strip .card-tile.playable:not(.armed){box-shadow:0 0 0 2px color-mix(in srgb, var(--health) 55%, transparent), 0 0 10px color-mix(in srgb, var(--health) 45%, transparent);}
-/* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, readable status chips and bramble health, a "acts this round" marker, the landing preview */
+/* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, unplayable cards dimmed (no per-card filter), readable status chips and bramble health, a "acts this round" marker, the landing preview */
 @media (max-width:560px){
   .winloss-card:has(.rw-panel) .winloss-stats, .winloss-card .winloss-stats{display:flex !important; flex-direction:column;}
   .winloss-card .winloss-stats > .rw-panel{order:5; margin-top:8px !important; padding:10px !important;}
@@ -17148,6 +17149,7 @@ body.settings-open .dialogue-dock{display:none;}
   #appWrap:not(.mb2-raid) .board-card .card-tile > .waitbadge ~ .status-chips > .sc-more::after{content:attr(data-m2);}
   #appWrap:not(.mb2-raid) .card-tile.is-castle .stats .hp, #appWrap:not(.mb2-raid) .hq-tile .hp{font-size:15px !important;}
 }
+.hand-strip .card-tile.unplayable{opacity:.45; filter:none;}
 /* 2026-12-08 (owner 08:51 "What is the arrow (brown background) above each card. Remove that"): the acts-now ▶ mark is gone */
 .board-card.slot-target{position:relative;} .board-card.slot-target .slot-faces{position:absolute; left:2px; right:2px; bottom:3px; font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006;}
 /* UXC:END */
@@ -17190,7 +17192,9 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #handStrip .card-tile .costbadge.is-free{opacity:.8;}
 @media (max-width:560px){
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
-  #appWrap.in-match #handStrip .card-tile .nm{display:flex;} /* the hand keeps its names at that size */
+  /* the hand and leader keep their names at that size, under the cost pip, on two lines; room below for the skill chips */
+  #appWrap.in-match:not(.mb2-raid) :is(#handStrip, #leaderWidgetWrap) .card-tile .nm{display:block !important; margin-top:10px; white-space:normal; overflow:visible; font-size:8px; line-height:1.1; min-height:0; text-align:center;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-bottom:14px !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* no top padding, the board gets the height */
   #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important;} #handStrip .card-tile .costbadge{left:-4px !important;} /* 2026-12-23 (BATTLE2): a left on the Wait badge stretched it across the card */
 }

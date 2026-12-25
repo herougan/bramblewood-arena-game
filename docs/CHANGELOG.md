@@ -1,16 +1,17 @@
 ## 2026-12-25 Package BATTLE1 (3): brambles as big as cards, centre strip
 - Both brambles are card-sized tiles in the Deck rows (were 64 px images in the side rails). Board basis: `d2a-battle-01`, `d3b-battle-1` (card-sized brambles, strip between the rows); the bramble stays in the row, not centred above and below the board.
 - The left rail's chips moved to the board's middle line: You (deck, hand, Lumber) left of centre, Enemy right.
+- At 1366x768 board cards are about 11% smaller (114x142, was 128x160): the shared size is the smaller one because four rows of 160 px cards need about 70 px more than the window has.
 - A full hand goes off centre rather than into the piles. Shots: `docs/screens/battle1/`, `docs/screens/uiswarm1/battle-*`.
 
 ## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
-- A phone fight shows only your Health / Lumber chip (the unlabelled foe chip read as yours).
+- (The phone's unlabelled foe chip: replaced by the labelled centre strip, below in (3).)
 - When neither side has a card left, Pass becomes Finish: the same rounds play with no waits or effects. Auto-play on an Expedition match starts at 3x.
 - Test: `tests/battle1-2026-12-25.js`.
 
 ## 2026-12-25 Package BATTLE1: one card size in a fight, the hand stays in view
 - Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
-- Away from the hand the cards move only a few pixels (was a third of a card); unplayable cards are no longer faded; a flatter fan.
+- Away from the hand the cards move only a few pixels (was a third of a card); a flatter fan.
 - Shots: `docs/screens/battle1/`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).

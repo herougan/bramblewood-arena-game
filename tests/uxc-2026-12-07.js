@@ -55,7 +55,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(r.nBadge > 0 && !r.badge.length, 'board stat numbers are at least 11 px at 390 (' + r.nBadge + ' seen, small: ' + r.badge.join(',') + ')');
     ok(r.over <= 0, 'no sideways overflow at 390 (' + r.over + ')');
     ok(r.ring && r.ring !== 'none', 'a playable hand card has a ring');
-    ok(r.dim === null || r.dim === 1, 'no hand card is faded (BATTLE1, owner 12-25: playable ones carry the ring) (' + r.dim + ')');
+    ok(r.dim === null || r.dim < 1, 'an unplayable hand card is dimmed (' + r.dim + ')');
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 2).join(' | '));
     // the first-fight coach tip never sits over the HUD row on a phone
     { const pc = await b.newPage({viewport: {width: 390, height: 844}}); await pc.addInitScript(SKIP.replace(/localStorage\.setItem\('bramblewood_coach_seen'[^;]*;/, '')); await pc.goto(`http://127.0.0.1:${port}/`);
