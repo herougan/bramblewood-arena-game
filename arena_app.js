@@ -65615,6 +65615,17 @@ function nav5Wire(root){
     const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); });
 }
 // NAV5:END
+// 2026-12-25 (package VFXREEL1, owner 15:54: "For admins only ... a rapid vfx feature of our foil treatments, rarity treatments, all our effects ...
+// accessible from the main menu"): one Admin button on Home; the reel is its own script (bramblewood-vfxreel.js, tools/build/vfxreel.py), fetched on the tap.
+function adminReelBtn(root){
+  const host = adminModeEnabled && (root.querySelector('.n5-foot') || root.querySelector('.home-menu')); if(!host) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hv2-chip'; b.id = 'adminReelBtn'; b.translate = false;
+  b.innerHTML = '<span aria-hidden="true">🎬</span><b>Effects reel</b>'; b.addEventListener('click', adminReelOpen); host.appendChild(b);
+}
+function adminReelOpen(){
+  if(!adminModeEnabled) return Promise.resolve();
+  return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
+}
 function renderHome(){
   const root = document.getElementById('view-home');
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
@@ -65632,7 +65643,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  nav5Wire(root);
+  nav5Wire(root); adminReelBtn(root);
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
