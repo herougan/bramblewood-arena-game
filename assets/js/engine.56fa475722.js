@@ -994,6 +994,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function setCastle(pl, defId){ pl.castle = makeBoardCard(defId); return pl.castle; }
   let uidCounter = 1;
+  function resumeAt(players, round){
+    (JSON.stringify(players || {}).match(/"uid":\d+/g) || []).forEach(x=>{ uidCounter = Math.max(uidCounter, Number(x.slice(6)) + 1); });
+    if(!(round > 1)) return;
+    turnNo = Math.max(turnNo, round - 1); curPlayers = players;
+    if(dayNight && !phaseFixed && !phaseOff) phase = phaseAt(round - 1, players);
+  }
   const MAX_HAND = 5;
   function draw(player, n, side, stats, events){
     const opening = !player._openingDealt && !(player.drawnTotal > 0) && n > 0; if(n > 0) player._openingDealt = true;
@@ -1510,6 +1516,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         for(let k = 0; k < (sp.count||1); k++){ if(!debugSpawnCard(players, sideOf, pid, sp.defId, rnd() < .5 ? 'left' : 'right', stats, events)) break; }
         if(recordEvents && events) events.push({type:'statusFx', kind:'castleSpawn', side, targetSide:side, targetDefId:sp.defId, amount:sp.count||1}); } }
   }
+  function phaseAt(rr, pls){
+    if(twilightOn(pls)){ const k = Math.floor(rr / Math.max(1, Number(rules.phaseLen)||3)) % 5; return k === 4 ? 'twilight' : ((k % 2 === 0) !== (phaseMode==='nightFirst')) ? 'day' : 'night'; }
+    return cycleStep(rr).first !== (phaseMode==='nightFirst') ? 'day' : 'night'; }
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
     settleFalls(players, sideOf, stats, events);
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
@@ -1543,8 +1552,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'lumber', side:sideOf(pid), defId:null, amount:1, rule:true}); });
     }
     if(dayNight && round > 1 && ((!phaseFixed && !phaseOff) || (zeitStart !== null && round > zeitStart))){
-      const before = phase, PL = Math.max(1, Number(rules.phaseLen)||3), rr = zeitStart !== null ? round - zeitStart : round - 1; const first = cycleStep(rr).first;   phase = phaseMode==='nightFirst' ? (first ? 'night' : 'day') : (first ? 'day' : 'night');
-      if(twilightOn(curPlayers)){ const k = Math.floor(rr / PL) % 5; phase = k === 4 ? 'twilight' : ((k % 2 === 0) !== (phaseMode==='nightFirst')) ? 'day' : 'night'; }
+      const before = phase, rr = zeitStart !== null ? round - zeitStart : round - 1;   phase = phaseAt(rr, curPlayers);
       if(phase === 'night' && before !== 'night'){ lunar = (lunar + 1) % 8; if(recordEvents && events && anyMoonborn(players)) events.push({type:'moon', phase: lunar, round}); }
       if(phase !== before && recordEvents && events) events.push({type:'phase', phase, round});
       if(phase === 'day' && before === 'night'){
@@ -9093,7 +9101,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
-  return { ...EQ_API  , swingTargets  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
+  return { ...EQ_API  , resumeAt  , swingTargets  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
       armorNow: (card, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ const u = [1,2].flatMap(p=> rowsUnitsOf(curPlayers[p])).find(x=> x && String(x.uid) === String(card.uid)) || card;
       return {armor: nominalArmorOf(card, u)  , magic: magicArmorOf(card)}; }finally{ curPlayers = prev; } }, darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = aiLevelOf(n); }  , aiSimParams: p=> Object.assign(AI_SIM, p || {})  , aiSimLoad  , aiSimState, aiSimPlayOut  , aiSimProjectOn: (P, aiId, H)=>{ curPlayers = P; return aiSimProject(P, aiId, H); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, pipProgress  , en6DryRun: ()=> en6DryRun  , fieldActive, fireOnBoard, resourceInFight  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN  , isTinyDef, aiHugeLoss  , isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig   };
 }
@@ -10791,6 +10799,11 @@ function createSession(opts){
     if(m.seat !== mySeat() || !S.pending[m.cid]) return; const p = S.pending[m.cid]; delete S.pending[m.cid];
     S.rejected.push({cid: m.cid, why: m.why, by: m.by}); emit('reject', {cid: m.cid, why: m.why, by: m.by, act: p || null}); maybeAutoPlay();
   }
+  function restore(start, log){
+    if(!S.isHost || !start) return;
+    S.room.status = 'playing'; S.room.seats = start.seats.map((x, i)=> i === 0 ? Object.assign(seatOf(me, true), {ready: true}) : {peerId: 'cpu-' + i, name: '', cpu: true, ready: true, connected: true});
+    catchUp(start, (log || []).slice()); S.cpuKey = null; scheduleCpu(); maybeAutoPlay(); maybeRound();
+  }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
   function catchUp(start, log){
     S.startMsg = start; S.queue = []; S.log = []; S.T = null;
@@ -10889,7 +10902,7 @@ function createSession(opts){
   function leave(){ if(S.closed) return; send('leave', {host: S.isHost}); close(); }
   function close(){ S.closed = true; clearBatch(); clearCpu(); if(S.timers.ping) clock.clearInterval(S.timers.ping); try{ T0.close(); }catch(e){} }
   function rejoinHello(){ S.lastSeen = {}; send('hello', {peer: {name: me.name, deck: me.deck, leader: me.leader, castle: me.castle, castleHp: me.castleHp, avatar: me.avatar || null}}); }
-  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType  , leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
+  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType  , restore  , leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
     myAutoPlay: maybeAutoPlay, seatDone: i=> S.T ? seatDone(S.T, i) : false});
   return S;
 }
@@ -25672,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7e7ca4ca5a", "es": "assets/lang/es.js?v=9303ff35c2", "fr": "assets/lang/fr.js?v=fcc13f456a", "id": "assets/lang/id.js?v=63ee52befb", "it": "assets/lang/it.js?v=c77083a9ca", "ja": "assets/lang/ja.js?v=354e60097f", "ko": "assets/lang/ko.js?v=39e9f3c3a5", "pt": "assets/lang/pt.js?v=e0a01c1f4b", "ta": "assets/lang/ta.js?v=a8513db81f", "tl": "assets/lang/tl.js?v=26b49e66b2", "zh-Hans": "assets/lang/zh-Hans.js?v=8cd7b1e407", "zh-Hant": "assets/lang/zh-Hant.js?v=861e186981"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=69c9574633", "es": "assets/lang/es.js?v=3484d69cb3", "fr": "assets/lang/fr.js?v=82e5d301bd", "id": "assets/lang/id.js?v=eacc5cf2ff", "it": "assets/lang/it.js?v=8c1305db07", "ja": "assets/lang/ja.js?v=cb6687344b", "ko": "assets/lang/ko.js?v=e4243cf30d", "pt": "assets/lang/pt.js?v=5ee922da92", "ta": "assets/lang/ta.js?v=ffe305ff23", "tl": "assets/lang/tl.js?v=654dc487a5", "zh-Hans": "assets/lang/zh-Hans.js?v=78aea3c15d", "zh-Hant": "assets/lang/zh-Hant.js?v=89c6aa8fc1"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31493,7 +31506,13 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.rp1-raid-fight": "Raid fight",
+  "ui.rp1-dungeon-run": "Dungeon run",
+  "ui.rp1-replace-title": "Leave your paused fight?",
+  "ui.rp1-replace-body": "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.",
+  "ui.rp1-leave-run": "You leave this run for good. The parts you won are paid now; the others play on.",
+  "ui.rp1-run-stale": "The game was updated, so your paused dungeon run can't go on. Your Energy came back."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

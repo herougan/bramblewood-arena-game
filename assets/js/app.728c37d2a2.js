@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '63fd656c7480', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '0087caaba289', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17885,11 +17885,12 @@ function resumeAsyncMatch(){
 }
 function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(TX('toast.ed-result-saving')); return; } if(matchState && matchState.resultDecided && !matchState.over){ endMatch(); return; }   SoundKit.stopAll(); saveAsyncMatchState(); matchState = null; renderPlay(); }
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue'  ]);
-const RESUME_FIELDS = ['matchUid'  , 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue'  ,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck'  ];
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue'  , 'raidOffline', 'coop'  ]);
+const RESUME_FIELDS = ['matchUid'  , 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue'  ,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck'  , 'dungeon'  , 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue'];
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
+  if(m.mode === 'coop') return gdSaveRun(m);
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; }
   matchUidOf(m);
   try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
@@ -17903,28 +17904,38 @@ function loadResumeSnapshot(){
     if(matchAlreadyResolved(snap.matchUid)){ clearResumeSnapshot(); return null; }
     if(Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
 }
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); }  };
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); }  , get raidOffline(){ return TX('ui.rp1-raid-fight'); }, get coop(){ return TX('ui.rp1-dungeon-run'); }};
 function tryResumeAbandonedMatch(){
   return false;
 }
 function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
+  if(snap.mode === 'coop') return gdResumeRun(snap);
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap);
     const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null;
-    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight();
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round);
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
+    if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState);
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2));
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true;
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
+    if(matchState.raidFull && (matchState._alliesOpening || matchState._raidAlliesDue)){ const m = matchState, first = !!m._alliesOpening; m._raidAlliesDue = false; raidAlliesTurn(m, null, first); saveResumeSnapshot(); }
     showToast(TX('toast.picking-up-your-unfinished-match-where'));
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
+}
+function raidResumeEngineOpts(snap){ return Object.assign({recordEvents:true, suddenDeathCastles:false, rules: snap.raidFieldRules || undefined}, snap.raidFull ? {aiAim:true, battleMode:'open', reserveRows:2, reserveActs:true} : {}); }
+function raidResumeWire(m){
+  if(!m.raidFull) return; m.raidRand = seededRng(((m.raidSeed >>> 0) ^ 0x5A1DF00D ^ Math.imul(m.round | 0, 0x9E3779B1)) >>> 0);
+  const part = ((m.raidDef || {}).parts || []).find(p=> p.id === m.raidPart), cfg = part && TrenchM ? TrenchM.trenchConfig(m.raidDef, part, null) : null;
+  if(cfg && cfg.shieldWhileEntities && (cfg.entities || []).length) m.players[2].onHqHit = ()=> m.engine.allBoardCards(m.players[2]).some(c=> c.hp > 0 && /^raid-ent-/.test(c.defId)) ? 0 : undefined;
 }
 function resumeDerivedDefs(snap){
   matchDefsOverlay = Object.assign({}, snap.defsOverlay);
@@ -20951,6 +20962,7 @@ function gdPrivateOpen(typeId, code, msg){
 }
 async function gdCreate(solo, typeId, custom){
   if(!CoopM) return; if(GD.s) return gdShow();
+  if(solo && expeditionGuardStart(()=> gdCreate(solo, typeId, custom))) return;
   GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
   if(!gdDeckOk() || !gdEnergyOk()) return;
   const code = custom || CoopM.newRoomCode(), key = gdRoomKey(code);
@@ -20997,18 +21009,19 @@ function gdBegin(kind, code, host, opts){
     typeId: GD.typeId || 'hollow'  , deps: gdDeps(), maxHumans, onEvent: gdOnEvent, apply: gdApply, batchMs: opts.batchMs, cpuDelay: opts.cpuDelay || gdCpuDelay});
   GD.phase = host ? 'lobby' : 'connecting'; gdPrivateClose(); if(host) GD.priv = null;
   if(!host){ clearTimeout(GD.joinTimer); GD.joinTimer = setTimeout(()=>{ if(GD.phase === 'connecting'){ gdClose(true); gdNote(TX('ui.ar3-not-found')); } }, 6000); }
-  gdShow();
+  if(!opts.restore) gdShow();
 }
 function gdOnEvent(kind, d){
   const S = GD.s; if(!S) return;
   if(kind === 'roster'){ if(d && d.typeId && CoopM.DUNGEONS[d.typeId]) GD.typeId = d.typeId;   if(GD.phase === 'connecting'){ GD.phase = 'lobby'; clearTimeout(GD.joinTimer); GD.priv = null; gdPrivateClose(); } if(GD.phase === 'lobby') gdRender(); else gdRenderCoopBar(); return; }
   if(kind === 'full'){ showToast(TX('ui.ar3-full'), 'warn'); gdClose(true); return; }
   if(kind === 'start'){ GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d);
-    if(spendEnergy(gdCost())) GD.energyPaid = gdCost();
+    gdPayEnergy(GD.startSeed);
     if(GD.kind === 'live' && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'playing', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
     return; }
   if(kind === 'floor'){ if(!d.T){ showToast(TX('ui.coop2-defs-differ'), 'warn'); gdClose(true); return; } GD.floorEnd = null; gdStartFloorMatch(d.T); return; }
-  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(GD.kind !== 'solo' && S.startMsg && !d.ended){ GD.startSeed = S.startMsg.seed >>> 0; if(!GD.energyPaid) gdPayEnergy(GD.startSeed); }   if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if((kind === 'act' || kind === 'round') && GD.kind === 'solo') setTimeout(()=>{ if(matchState && matchState.coop && GD.s === S) saveResumeSnapshot(); }, 0);
   if(kind === 'act' || kind === 'pending' || kind === 'part'){ gdRenderCoopBar(); return; }
   if(kind === 'reject'){ const by = d.by != null && d.by !== S.mySeat() ? gdSeatName(d.by) : null;
     showToast(d.why === 'taken' || d.why === 'cell' ? (by ? TX('ui.coop2-taken', {name: by}) : TX('ui.coop2-taken-anon')) : TX('ui.coop2-refused'), 'warn');
@@ -21020,6 +21033,35 @@ function gdOnEvent(kind, d){
     showToast(d.hostId === S.me.peerId ? TX('ui.ar3-you-host') : TX('ui.ar3-host-now', {name: gdNameOfPeer(d.hostId)}), 'ok'); gdRender(); gdRenderCoopBar(); return; }
   if(kind === 'hostLost'){ gdRenderCoopBar(); return; }
 }
+function gdSaveRun(m){
+  const S = GD.s, T = S && S.T; if(!m || !m.coop || GD.kind !== 'solo' || !T || !S.startMsg || S.closed) return;
+  if(m.over || m.resultDecided || T.over){ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'coop') clearResumeSnapshot(); return; }
+  try{ localStorage.setItem(RESUME_KEY, JSON.stringify({savedAt: Date.now(), matchUid: matchUidOf(m), mode: 'coop', players: {}, round: Math.max(1, T.round - (T.partStart || 1) + 1),
+    gd: {typeId: T.typeId, code: GD.code, energyPaid: GD.energyPaid, start: S.startMsg, log: S.log}})); }catch(e){}
+}
+function gdResumeRun(snap){
+  const g = snap.gd; if(!CoopM || GD.s || !g || !g.start || !CoopM.DUNGEONS[g.typeId]){ clearResumeSnapshot(); return false; }
+  gdDefs();
+  if(g.start.defsHash !== GD.defsHash){
+    clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
+  GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
+  GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+}
+function gdLeaveRun(){
+  const S = GD.s; if(!S || GD.phase !== 'fight') return gdClose(true);
+  S.leave(); gdRunEnded('left'); const won = GD.endInfo && GD.endInfo.cleared > 0;
+  if(!won) return gdClose();
+  if(matchState && matchState.coop) endMatch({coopKeep: true}); gdShow();
+}
+async function gdLeaveAsk(){
+  const m = matchState; if(await bwConfirm({title: TX('ui.ar3-leave'), body: TX('ui.rp1-leave-run'), okLabel: TX('ui.ar3-leave'), focusCancel: true, centre: true}) && matchState === m && !m.over && !m.resultDecided) gdLeaveRun();
+}
+const GD_LEDGER_KEY = 'bramblewood_gd_ledger_v1';
+function gdLedger(){ try{ const o = JSON.parse(localStorage.getItem(GD_LEDGER_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function gdLedgerSet(seed, v){ const o = gdLedger(); o[seed] = Object.assign({}, o[seed], v, {at: Date.now()}); const k = Object.keys(o).sort((a, b)=> o[b].at - o[a].at); k.slice(30).forEach(x=>{ delete o[x]; }); try{ localStorage.setItem(GD_LEDGER_KEY, JSON.stringify(o)); }catch(e){} }
+function gdPayEnergy(seed){ const was = gdLedger()[seed]; if(was && was.energy != null){ GD.energyPaid = was.energy; return; } GD.energyPaid = spendEnergy(gdCost()) ? gdCost() : 0; gdLedgerSet(seed, {energy: GD.energyPaid}); }
+function gdEnergyBack(quiet){ const n = GD.energyPaid; if(!n) return; GD.energyPaid = 0; gdLedgerSet(GD.startSeed, {energy: null}); try{ const s = settleEnergy(); s.current += n; saveEnergyState(s); refreshEnergyHud(); if(!quiet) showToast(TX('ui.ar3-energy-back', {n}), 'ok'); }catch(e){} }
 function gdNameOfPeer(id){ const r = GD.s && GD.s.room; const i = r ? r.seats.findIndex(x=> x && x.peerId === id) : -1; return i >= 0 ? gdSeatName(i) : 'Player'; }
 function gdStartFloorMatch(T){
   const S = GD.s; if(!S || !T) return;
@@ -21180,6 +21222,7 @@ function gdPayLineHTML(){ return `<span class="mp1-gd-pay">💰 ${escapeHtml(TX(
 function gdPayFloor(d){
   const m = matchState, T = d && d.T; if(!T) return null;
   const key = GD.startSeed + ':run'; if(GD.paid.some(p=> p.key === key)) return GD.paid.find(p=> p.key === key);
+  if((gdLedger()[GD.startSeed] || {}).paid){ const p0 = {key, idx: T.floorIdx, won: false, dealt: 0, gold: 0, dust: 0, rank: null}; GD.paid.push(p0); return p0; } gdLedgerSet(GD.startSeed, {paid: 1});
   const run = CoopM.runPay(T.typeId, T.partLog || []), last = (T.partLog || []).find(r=> r.idx === T.floorIdx) || {};
   const c = gdRoomCounts(), payMult = m && m.adminWin ? 1 : gdPayMult(run.cleared, !!(c && c.size >= 2 && c.humans === c.size));
   const pay = Object.assign({key, idx: T.floorIdx, won: run.cleared, dealt: last.dealt || 0, run, payMult}, econPayAll('coopDungeon', {gold: Math.round(run.gold * payMult), dust: Math.round(run.dust * payMult)}), {rank: last.rank || null});
@@ -21196,19 +21239,20 @@ function gdRunEnded(how){
   const S = GD.s, cleared = S ? S.results.filter(x=> x === 'won').length : 0, total = gdPartCount(S && S.T ? S.T.typeId : GD.typeId);
   GD.phase = 'end'; GD.endInfo = {how, cleared, total};
   if(S && S.T && cleared && !GD.paid.some(p=> p.key === GD.startSeed + ':run')) try{ gdPayFloor({T: S.T}); }catch(e){}
-  if(!cleared && GD.energyPaid){ try{ const s = settleEnergy(); s.current += GD.energyPaid; saveEnergyState(s); refreshEnergyHud(); showToast(TX('ui.ar3-energy-back', {n: GD.energyPaid}), 'ok'); }catch(e){} GD.energyPaid = 0; }
+  if(!cleared) gdEnergyBack();
   if(how === 'hostLeft') showToast(TX('ui.ar3-host-left'), 'warn');
-  if(GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
+  if(how !== 'left' && GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
 }
 function gdMapId(id){ try{ const d = CoopM && CoopM.DUNGEONS[id || 'hollow']; return mapIdAt(id === 'hollow' || !id ? GD_OPEN_AFTER_MAP : d && d.mapNumber); }catch(e){ return null; } }
-function gdClose(silent){
+function gdClose(silent, keepRun){
   const S = GD.s;
+  if(S && S.T && GD.phase === 'fight' && !keepRun && !S.T.over){ try{ S.leave(); }catch(e){} gdRunEnded('left'); }
   if(S && S.isHost && GD.kind === 'local' && GD.code) gdLocalFree(gdRoomKey(GD.code));
   const toArena = !silent && !!S && (GD.phase === 'end' || GD.phase === 'floorEnd' || GD.phase === 'fight');
   if(S){ try{ S.leave(); }catch(e){} if(GD.kind === 'live' && GD.roomId && GD.server4p) try{ sbClient.rpc('leave_coop_room', {p_room: GD.roomId}).then(()=>{}, ()=>{}); }catch(e){} if(GD.kind === 'live' && S.isHost && GD.roomId && S.room && S.room.status === 'lobby') try{ sbClient.from('coop_rooms').update({status: 'closed', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){} }
   clearTimeout(GD.joinTimer); GD.s = null; GD.hub = null; GD.phase = 'closed'; GD.roomId = null; gdRewardsClose();
   gdHide(); const bar = document.getElementById('coopBar'); if(bar) bar.remove();
-  if(matchState && matchState.coop) endMatch({coopKeep: true});
+  if(matchState && matchState.coop) endMatch({coopKeep: true, keepResume: !!keepRun});
   try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
   if(toArena){ try{ const mid = gdMapId(GD.typeId); if(mid){ conquestSelectedMap = mid; conquestSelectedNodeKey = null; conquestWorldView = false; } playSubTab = 'conquest'; }catch(e){} try{ exitConquestImmersive(); }catch(e){} try{ if(currentTab !== 'play') switchTab('play'); else renderPlay(); }catch(e){} }
 }
@@ -21293,7 +21337,7 @@ function gdListenInvites(){
   if(!CoopM || !sbClient || !isSignedIn() || GD.inviteSub) return;
   try{ GD.inviteSub = sbClient.channel('bw-coop-inv-' + cloudUserId).on('broadcast', {event: 'invite'}, ({payload})=>{
       const p = payload || {}; let friend = false; try{ friend = socialBuckets().friends.some(f=> f.other.id === p.from); }catch(e){}
-      if(!friend || !/^[A-Z0-9]{6}$/.test(String(p.code || ''))) return;
+      if(!friend || !gdCodeValid(p.code)) return;
       GD.invites = [p].concat((GD.invites || []).filter(i=> i.code !== p.code)).slice(0, 5);
       showToast(TX('ui.ar3-invited', {name: p.name || 'Player'}), 'ok');
       try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
@@ -22557,6 +22601,7 @@ function offlineRaidPanelHTML(){
   </div>`;
 }
 function startOfflineRaidMatch(){
+  if(expeditionGuardStart(startOfflineRaidMatch)) return;
   const st = currentOfflineRaid();
   if(!st || st.defeated) return;
   if(!deckSizeOkOrWarn()) return;
@@ -22643,7 +22688,7 @@ async function liveRefreshRaidParts(raidId, cycle){
       const res = await q.order('fought_at', {ascending:true}).order('id', {ascending:true}).range(from, from + RAID_LIVE_PAGE - 1);
       if(res.error){ error = res.error; break; } (res.data || []).forEach(r=> data.push(r)); if(!res.data || res.data.length < RAID_LIVE_PAGE) break;
     }
-    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; return false; }
+    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; }
     LiveData.available = true;
     const got = (data||[]).map(r=>{ const k = RaidM.parsePartKey(r.boss_id); return {raidId, part: k.part, instance: k.instance, cycle, owner: r.owner_id, name: r.display_name, contribution: r.damage, at: Date.parse(r.fought_at)||0, live:true, sid: r.id}; });
     const rows = since ? net1RaidMerge(cur.rows, got) : got;
@@ -22651,7 +22696,7 @@ async function liveRefreshRaidParts(raidId, cycle){
     try{ await Promise.all([liveRefreshRaidRestarts(raidId, cycle), liveRaidInstance({id: raidId}, cycle, false)]); }catch(e){}
     if(myRaidInstance({id: raidId}, cycle) !== inst) liveRaidParts[key].at = 0;
     return true;
-  }catch(e){ return false; }
+  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; }
 }
 const NET1_RAID_FULL_MS = 60 * 60e3, NET1_RAID_OVERLAP_MS = 2 * 60e3;
 function net1RaidSince(cur, inst, now){
@@ -22775,8 +22820,10 @@ window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt &
 function currentRaidAttempts(def, cycle, inst){
   inst = inst || myRaidInstance(def, cycle);
   const live = (liveRaidParts[def.id+':'+cycle] || {}).rows || [];
-  return live.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===cycle && !a.pushed)).filter(a=> (a.instance || 1) === inst);
+  return live.concat(raidOwnAttempts(def, cycle).filter(a=> !a.pushed)).filter(a=> (a.instance || 1) === inst);
 }
+function raidOwnAttempts(def, cycle){ const me = myGhostOwnerId(); return loadRaidPartAttempts().filter(a=> a.raidId === def.id && a.cycle === cycle).map(a=> a.owner === 'local-player' && me !== a.owner ? Object.assign({}, a, {owner: me}) : a); }
+function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed) ? 'wait' : 'no'; }
 const _raidNowCache = {};
 function currentRaidStateFor(def, now, opts){
   now = now || Date.now(); opts = opts || {};
@@ -22814,7 +22861,8 @@ function raidClaimsFor(def){
   const out = [];
   [cyc, cyc-1].forEach(c=>{
     const inst = myRaidInstance(def, c), cur = currentRaidAttempts(def, c, inst);
-    const atts = cur.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===c && a.pushed && (a.instance || 1) === inst && !cur.some(x=> x.at===a.at)));
+    const read = raidRowsRead(def, c); if(c < cyc && read === 'wait') return;
+    const atts = read === 'yes' ? cur : cur.concat(raidOwnAttempts(def, c).filter(a=> a.pushed && (a.instance || 1) === inst));
     RaidM.raidGenerations(def, atts, now, {cycle: c, restarts: raidRestartsFor(def, c, inst)}).forEach(g=>{
       const key = raidClaimKey(def, c, g.gen, inst); if(claimed[key]) return;
       const st = RaidM.generationState(def, atts, g, c, now);
@@ -22858,6 +22906,7 @@ function raidFightCardDrop(def, o){
 }
 function claimRaidReward(def, claim){
   if(!claim || !claim.reward) return null;
+  try{ if((JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY) || '{}') || {})[claim.key]) return null; }catch(e){}
   const rw = claim.reward, kill = rw.kind === 'kill';
   const all0 = Object.assign({}, rw.base);
   Object.entries(rw.extra||{}).forEach(([k,v])=>{ if(typeof v==='number') all0[k] = (all0[k]||0) + v; });
@@ -22971,9 +23020,10 @@ function raidHubCardHTML(def){
     </span>
     <span class="rh-go" aria-hidden="true">›</span></button>`;
 }
+function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) !== 'wait' || !raidOwnAttempts(def, c).length) return Promise.resolve(false); return liveRefreshRaidParts(def.id, c); }
 function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
-  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
+  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
   const claims = live.map(def=> ({def, list: raidClaimsFor(def)})).filter(x=> x.list.length);
   return `<div class="panel raid-hub">
     <div class="rh-head"><h2>🐙 ${escapeHtml(TX('ui.raid-hub-title'))}</h2>${raidTicketChipHTML(tickets, next)}</div>
@@ -22995,7 +23045,7 @@ function raidPanelHTML(){
   if(!RaidM) return '';
   const def = activeRaidDef(); if(!def) return '';
   const st = currentRaidStateFor(def);
-  liveRefreshRaidParts(def.id, st.cycle).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
+  Promise.all([liveRefreshRaidParts(def.id, st.cycle), raidLastCycle(def, st.cycle)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
   try{ ensureGuildSkillsForRaid().then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); }catch(e){}
   const daysLeft = Math.max(1, Math.ceil(((st.cycle+1)*RaidM.CYCLE_MS - Date.now()) / (24*3600*1000)));
   const me = myGhostOwnerId(), mine = st.contributors[me] || 0, tier = RaidM.contributionTier(st, me);
@@ -23258,6 +23308,7 @@ function guildScaledBramble(hp, stagePct){
   return (typeof BramblewoodGuild !== 'undefined') ? BramblewoodGuild.scaleBramble(hp, stagePct, g) : RaidM.scaleCastle(hp, stagePct);
 }
 function startRaidPartMatch(def, partId){
+  if(expeditionGuardStart(()=> startRaidPartMatch(def, partId))) return;
   const st = currentRaidStateFor(def);
   const f = RaidM.fightFor(def, st, partId, raidStageOpts());
   if(!f || f.locked || f.defeated) return;
@@ -23318,7 +23369,7 @@ function startRaidFullBattle(def, partId, f, st){
   const m0 = matchState;
   let bossBR = null, sideBR = null; try{ bossBR = raidBossBR(def, f, b); sideBR = raidSideBR(mainDeckLevel(myDeckCounts, matchLeaderId()), allies); allies.forEach((a, i)=>{ a.level = sideBR.allies[i]; });
     m0.raidBossBR = bossBR; m0.raidSideBR = sideBR; Object.assign(me, {level: sideBR.total, brLabel: TX('ui.raid-br-side'), brTip: TX('ui.raid-br-side-tip')});
-    me.raidSide = sideBR; }catch(e){}
+    me.raidSide = sideBR; }catch(e){} saveResumeSnapshot();
   const vsBramble = raidBrambleOf(def, f.part && f.part.id);
   showVsScreen(me, Object.assign({name: `${f.part.icon||''} ${f.part.name}`, deck: `${def.name}${f.stage ? ' · ' + String(f.stage).toUpperCase() : ''} · three rows a side · bramble ${cfg.castleHp} · ${f.rounds || cfg.rounds} turns`, avatar: {character:'otter', color:'night', title:'newcomer'}, art: raidBossArt(def),
     bramble: vsBramble ? {name: vsBramble.name, icon: vsBramble.icon, lines: raidBrambleAbilityLines(cfg.attacks), shield: b.raidShield && b.raidShield.shield > 0 ? TX('ui.mx-raid-shield', {n: b.raidShield.shield}) : '', shieldTip: TX('ui.mx-raid-shield-tip')} : null},
@@ -23764,7 +23815,7 @@ function raidDamageCalcHTML(m){
 }
 function raidBestRankOf(def, cycle, g){
   let best = null, won = false; const me = myGhostOwnerId();
-  loadRaidPartAttempts().forEach(a=>{ if(!a || a.raidId !== def.id || a.cycle !== cycle || (a.owner && a.owner !== me)) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
+  raidOwnAttempts(def, cycle).forEach(a=>{ if(a.owner && a.owner !== me) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
     if(a.overwhelmed) won = true; if(a.rank && (!best || RANK_ORDER.indexOf(a.rank) > RANK_ORDER.indexOf(best))) best = a.rank; });
   return best ? {rank: best, won} : null;
 }
@@ -25556,8 +25607,8 @@ function expeditionAct(a, b){
 let expGuardSkip = false;
 function expeditionGuardStart(go){
   let sn = null; try{ sn = matchState || expGuardSkip ? null : loadResumeSnapshot(); }catch(e){}
-  if(!sn || sn.mode !== 'rogue') return false;
-  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
+  if(!sn || !['rogue', 'raidOffline', 'coop'].includes(sn.mode)) return false; const ex = sn.mode === 'rogue';
+  bwConfirm({title: TX(ex ? 'ui.ex-replace-title' : 'ui.rp1-replace-title'), body: TX(ex ? 'ui.ex-replace-body' : 'ui.rp1-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); });
   return true;
 }
@@ -29911,9 +29962,10 @@ function startMatchInner(mode, opts, standardDeck){
 }
 function leaveMatchResumable(){
   const m = matchState;
+  if(m && m.coop && !m.over && !m.resultDecided && GD.kind !== 'solo') return gdLeaveAsk();
   if(m && m.resultDecided){ if(matchResultPending(m)){ showToast(TX('toast.ed-result-saving')); return; } endMatch(); return; }
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
-  endMatch({keepResume:true});
+  if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
@@ -29930,7 +29982,7 @@ function endMatch(opts){
   document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip();
-  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && sn.mode === 'rogue' && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
+  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop'  ].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
   try{ pl1NoteXpForMap(matchState); }catch(e){}
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
@@ -36538,11 +36590,13 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue'  ]);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue'  , 'coop'  ]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return;
+  if(m.coop && GD.kind !== 'solo') return gdLeaveAsk();
   if(!(await bwConfirm({title:TX('dialog.forfeit-title'), body:TX('dialog.forfeit-body'), okLabel:TX('dialog.forfeit-ok'), focusCancel:true, centre:true}))) return;
   if(matchState !== m || m.over) return;
+  if(m.coop) return m.resultDecided ? undefined : gdLeaveRun();
   m.forcedWinner = 2; m.endReason = 'forfeit';
   await resolveRound();
 }
