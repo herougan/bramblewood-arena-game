@@ -221,7 +221,7 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
 **EXBAL2-4. Temple fields evened** · Decide · Balance · asked 2026-12-25 · decided a
-- Weak fields bring a little more: Sunlit +10 Shield, Moonlit +11, High Water +8, Bulwarks +5, Vanguard 2 cards and +9, Supply Cache 2 Lumber and +3, War Chest +2 Lumber, Moat 30% and +2. Mending Ground, Nettles, Hardy Ground, Raptor Roost and Ambush Ground are unchanged.
+- Weak fields bring a little more: Sunlit +10 Shield, Moonlit +11, High Water +8, Bulwarks +5, Vanguard 2 cards and +9, Supply Cache 2 Lumber and +3, War Chest +2 Lumber, Moat 30% and +3. Mending Ground, Nettles, Hardy Ground, Raptor Roost and Ambush Ground are unchanged.
   - a) Raise the weak ones
   - b) As before
 - **Default:** a) Raise the weak ones
