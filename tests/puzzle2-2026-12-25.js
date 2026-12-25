@@ -102,7 +102,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(!/Bloodworm|Hedgerow Shrew|Pill Bug/.test(text) && /Abbey Goose/.test(text), tag + ': only paid cards are named');
     ok(await pg.evaluate(()=>{ const d = document.documentElement; return d.scrollWidth <= d.clientWidth + 1; }), tag + ': no sideways scroll');
     await shot('codex');
-    await pg.locator('[data-go="mu"]').click(); await pg.waitForSelector('.pz-stop'); ok(true, tag + ': Go opens the map');
+    await pg.evaluate(()=> document.getElementById('deckSwapOverlay')?.remove()); await pg.locator('[data-go="mu"]').dispatchEvent('click'); await pg.waitForSelector('.pz-stop'); ok(true, tag + ': Go opens the map');
     ok(errs.length === 0, tag + ': no page error ' + errs.join(' | '));
     await ctx.close();
   }

@@ -63,8 +63,8 @@ function pzStyle(){
 .pz-back{flex:none; width:34px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--ink-muted); background:var(--surface-2); border:3px solid var(--rim, var(--surface-border));}
 .pz-pay b{display:block;} .pz-pay small{color:var(--ink-muted);}
 .pz-book{display:flex; flex-direction:column; gap:6px; max-width:760px; margin:0 auto;}
-.pz-book h3{margin:12px 0 0; font-size:14px; color:var(--ink-muted);}
-.pz-count{text-align:center; font-weight:800; margin:0;}
+.pz-book h3{margin:12px 0 0; font-size:14px; color:var(--page-ink);}
+.pz-count{text-align:center; font-weight:800; margin:0; color:var(--page-ink);}
 .pz-row{display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
 .pz-row > i{font-style:normal; font-size:22px;}
 .pz-row > span{flex:1; min-width:0;} .pz-row b{display:block;} .pz-row small{color:var(--ink-muted);}
