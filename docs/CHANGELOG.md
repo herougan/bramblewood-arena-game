@@ -1,3 +1,8 @@
+## 2026-12-25 Package BATTLE1 (3): brambles as big as cards, centre strip
+- Both brambles are card-sized tiles in the Deck rows (were 64 px images in the side rails). Board basis: `d2a-battle-01`, `d3b-battle-1` (card-sized brambles, strip between the rows); the bramble stays in the row, not centred above and below the board.
+- The left rail's chips moved to the board's middle line: You (deck, hand, Lumber) left of centre, Enemy right.
+- A full hand goes off centre rather than into the piles. Shots: `docs/screens/battle1/`, `docs/screens/uiswarm1/battle-*`.
+
 ## 2026-12-25 Package BATTLE1 (2): CRIT1-8 and CRIT3-4
 - A phone fight shows only your Health / Lumber chip (the unlabelled foe chip read as yours).
 - When neither side has a card left, Pass becomes Finish: the same rounds play with no waits or effects. Auto-play on an Expedition match starts at 3x.
