@@ -3,6 +3,21 @@
 - **Code:** `cqBarPlace` places the row; `mapCentred` moves the shown stops as one (the layout editor keeps the real spots). Tests: worldmap1 (no bottom label).
 - **Not done:** the cave maps layout (path round the rim, boss as the sky).
 
+## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
+- **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
+- **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
+## 2026-12-25 Package UISWARM1-NEST: the Nest as a place
+- **Players:** the Nest is one scene on a ground you choose (Meadow, Marsh or Mountain). The nest that needs you is big, with one gold button; the others sit in a row. Nests are the painted nest art. The intro, egg count and tips are gone; help and the Nurse master's details sit behind one (i) button. Upgrades is one sheet. Eggs in the fill window show their art.
+- **Code:** the hidden card grid and its pager left (dead since TU2); app script 4,489 characters smaller before the new texts. Decisions UISWARM1-NEST-1..3; `docs/design/uiswarm1/nest.md`.
+## 2026-12-25 Package UISWARM1-HOME: the title logo is the way to the main menu
+- **Players:** no Main Menu / Home item in any nav. The Bramblewood logo (top left; head of the rail on a wide screen) opens the main menu.
+- **Main menu:** five places as painted tiles and a name (Codex, Camp, Shop, Arena, Dungeons); Map is the Exploration box, Profile and Settings are in the avatar's menu.
+- **Sub-tabs (CRIT2-10):** every one is named, under its icon on a phone. **Sign-in banner (CRIT2-5):** dialogs open over it.
+
+## 2026-12-25 Package UISWARM1-RANKING: Ranking and the Arena landing
+- **Players:** Ranking shows your tier on its painted map, the points to the next tier and Play ranked; the six tiers as a ladder; the top 3 on a podium, then the rest. The Arena's buttons and today's fields stand on the sand without boxes; the rank chip opens Ranking.
+- **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 9 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
+- **Doc:** `docs/design/uiswarm1/ranking.md`; decisions UISWARM1-RANKING-1, -2.
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
@@ -29,6 +44,10 @@
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
 - **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.
 - **Shots:** `docs/screens/profile2/`.
+## 2026-12-25 Package UISWARM1 (Codex)
+- Skills: the Contents page is gone; chapter icons and A to Z sit in one strip over the book.
+- Brambles on a phone: the three filters share one row. The collection score box shows under Cards only.
+- 3 text keys removed (12 packs); app script -506 characters. Shots `docs/screens/uiswarm1/codex-*`, notes `docs/design/uiswarm1/codex.md`.
 
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).

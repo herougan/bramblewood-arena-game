@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=11c0778564", "es": "assets/lang/es.js?v=fdaf3fc965", "fr": "assets/lang/fr.js?v=7cb3a75c88", "id": "assets/lang/id.js?v=b193bc7170", "it": "assets/lang/it.js?v=1e871aafd1", "ja": "assets/lang/ja.js?v=3bf48fd71a", "ko": "assets/lang/ko.js?v=91fb058250", "pt": "assets/lang/pt.js?v=8aaadb1059", "ta": "assets/lang/ta.js?v=a1deda8e77", "tl": "assets/lang/tl.js?v=edda4f084c", "zh-Hans": "assets/lang/zh-Hans.js?v=71dac5fb9c", "zh-Hant": "assets/lang/zh-Hant.js?v=7e11506939"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=320b08cbd6", "es": "assets/lang/es.js?v=daac56b39e", "fr": "assets/lang/fr.js?v=e49877f99e", "id": "assets/lang/id.js?v=e224e08b14", "it": "assets/lang/it.js?v=6a7ffdfcd3", "ja": "assets/lang/ja.js?v=9af71e3d3d", "ko": "assets/lang/ko.js?v=2a329ac1ed", "pt": "assets/lang/pt.js?v=ed962b9bd4", "ta": "assets/lang/ta.js?v=a873e4e047", "tl": "assets/lang/tl.js?v=1c9a4c794a", "zh-Hans": "assets/lang/zh-Hans.js?v=f2b9bc29de", "zh-Hant": "assets/lang/zh-Hant.js?v=6d9a0fe6b8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26133,15 +26133,12 @@ const TEXT =  {
   "ui.log-position-beam-edge": "🌈 {name} fires its beam flat along the row ({n}).",
   "ui.book-skills": "Skills",
   "ui.book-field-effects": "Field effects",
-  "ui.book-contents": "Contents",
-  "ui.book-az": "A to Z",
   "ui.book-chapter-seen": "{n} seen",
   "ui.book-filter": "Filter skills…",
   "ui.book-matches": "{n} of {total} match",
   "ui.book-no-match": "No skill matches that.",
   "ui.book-empty": "Nothing here yet. Skills and field effects appear once you've seen them.",
   "ui.book-hint-q": "You'll meet this one on the road soon.",
-  "ui.book-go-page": "Go to page {n}",
   "ui.score-title": "Collection score",
   "ui.score-sub": "Every card you own, added up by its level",
   "ui.score-cards": "{n} of {total} cards",
@@ -27992,7 +27989,6 @@ const TEXT =  {
   "ui.tu2-tut-rw-side-hummingbirds": "Picked Hummingbirds",
   "ui.tu2-tut-rw-side-both": "Picked both",
   "ui.tu2-tut-rw-none": "No reward cards yet.",
-  "ui.tu2-nest-eggs-sub": "Eggs and babies: {n}",
   "ui.tu2-coming-soon": "Coming soon",
   "ui.tu2-promo-title": "Promotion",
   "ui.tu2-promo-forge-note": "Turning a card into a different card will have its own page. It isn't built yet.",
@@ -31512,11 +31508,24 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.uisw1-nest-about": "About the Nest",
+  "ui.uisw1-ground-meadow": "Meadow",
+  "ui.uisw1-ground-marsh": "Marsh",
+  "ui.uisw1-ground-mountain": "Mountain",
+  "ui.uiswarm1-rank-rating": "Rating {n}",
+  "ui.uiswarm1-rank-next": "{n} to {tier}",
+  "ui.uiswarm1-rank-top": "Top tier",
+  "ui.uiswarm1-rank-play": "Play ranked",
+  "ui.uiswarm1-rank-ladder": "Rank tiers",
+  "ui.uiswarm1-rank-top50": "Top 50",
+  "ui.uiswarm1-rank-guest": "Guest: not on the board",
+  "ui.uiswarm1-rank-signin": "Sign in",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
