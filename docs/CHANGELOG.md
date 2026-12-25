@@ -9,6 +9,12 @@
 - **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window and wait there (E2E-RPG-5). Toasts, NPC bubbles and the sign-in banner show one at a time and move clear of the buttons where there is room (CRIT2-5).
 - **Code:** `playDialogue` tip mode (`ex-tut:*`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
 - **Test:** new `tests/extour1-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
+- **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
+- Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
+## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
+- **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
+- **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 69 / 54 / 45 / 37% at the map that opens it (was 22 / 4 / 4 / 5%). The road check will show the Deep Dark's rows moved.
 ## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
 - **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell (a dropped request is asked again), a fight that ends after the week turned counts for the new week, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
 - **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 49 / 42 / 29 / 39% at the map that opens it (was 22 / 4 / 4 / 5%), by Shield and enemy Level, bramble Health unchanged. The road check will show the Deep Dark's rows moved.
@@ -64,6 +70,10 @@
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
 - **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
+## 2026-12-25 Package BATCHFIX1: the batch's CI failures, PROFILE2 follow-ups
+- **Players:** Sign out asks in its own words; the profile's account fold stays open on a redraw and its buttons are 44 px; the page's pill row lines up with the narrower Profile; the medal "Conquest fights cleared" reads "Map fights" (12 packs).
+- **Tests:** fin2 loads card-notes and the admin group first (CLEANUP1-P1); game-texts counts built keys in every script; modesweep1 follows the one sign-out button; puzzle2 waits for the reward reveal; pl2 reads the app script file.
 
 ## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
 - **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).

@@ -81,7 +81,7 @@ ok(/function dungeonsTabOpen\(\)\{ try\{ return dungeonsAdminView\(\) \|\| gdPla
   ok(re.test('3-PRO-1') && re.test('12-BPRO-4') && !re.test('3-XPRO-1') && !re.test('PRO-1'), 'B PRO-UI: the keys N-PRO-k and N-BPRO-k');
   ok(/out\[mid\]\["bpro"\] = /.test(asm) && /function proEntriesOf\(ent\)/.test(app) && /if\(b\.dataset\.proStart\)\{ pl2ProPreview\(b\.dataset\.proStart\); return; \}/.test(app), 'B PRO-UI: BPRO baked and listed; a click opens the preview');
   ok(/selectedNode\.pro \? startProFight\(selectedNode\.key\)/.test(app) && /\|\| pl2ProNodeOn\(map, conquestSelectedNodeKey\)/.test(app), 'B PRO-UI: the fight panel shows a PRO fight; its Fight button starts it free');
-  if(fs.existsSync(path.join(ROOT, 'index.html'))){ const idx = rd('index.html'); ok(/"0-BPRO-1"/.test(idx), 'B PRO-UI: the built page holds the BPRO fights'); } }
+  if(fs.existsSync(path.join(ROOT, 'index.html'))){ const idx = rd('index.html') + (rd('index.html').match(/assets\/js\/app\.\w+\.js/g) || []).map(rd).join(''); /* 2026-12-25 (BATCHFIX1): the app script is a file */ ok(/"0-BPRO-1"/.test(idx), 'B PRO-UI: the built page holds the BPRO fights'); } }
 // i18n templates
 ok(!('ui.pl1-boon-card' in T.TEXT) && packs.every(p=> !('{have}/{total} {theme}' in p)) && /row\.short = row\.selfish \? boonTheme\(row\.selfish\)/.test(app) /* 2026-10-30 (UI6, X23): the theme only, no count */, 'B i18n-templates: the word-less "{have}/{total} {theme}" key is gone (built in place)');
 
