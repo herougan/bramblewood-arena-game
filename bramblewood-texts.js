@@ -5725,6 +5725,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
   "ui.battle1-finish": "Finish",
+  "ui.tut-yard": "Training yard",
   "ui.uiswarm1-raid-later": "In a later update",
   "ui.exs-profile": "Profile",
   "ui.exs-edit": "Edit card",

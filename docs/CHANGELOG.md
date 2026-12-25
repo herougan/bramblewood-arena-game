@@ -19,6 +19,10 @@
 - Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
 - Away from the hand the cards move only a few pixels (was a third of a card); a flatter fan.
 - Shots: `docs/screens/battle1/`.
+## 2026-12-25 Package UISWARM1 tutorial: the tour covers nothing, a training yard
+- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window and wait there (E2E-RPG-5). Toasts, NPC bubbles and the sign-in banner show one at a time and move clear of the buttons where there is room (CRIT2-5).
+- **Code:** `playDialogue` tip mode (`ex-tut:*`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
+- **Test:** new `tests/extour1-2026-12-25.js`.
 ## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
 - **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
 - Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
