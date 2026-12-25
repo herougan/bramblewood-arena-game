@@ -31,7 +31,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - CRIT1-2's test must also cover: Card Collector fires for a brand-new guest right after Tutorial I with 2 cards owned (g390d-06-node-picked.png)
 
 ## Critic 04:50 (brief /home/claude/briefs/critic-0450.md), ranked by player impact
-- [ ] CRIT1-2 (lane A, NEXT after CARDNAME1-FIX, small): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
+- [ ] CRIT1-2 RUNNING 08:52 (lane A; release blocker: the owner said 'release when ready' 08:51): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
 - [ ] CRIT1-1 (lane A, with E2E-RPG-5): the Expedition tour's dialogue dock covers Start a run and every choice; stale bubbles reappear (boss match, end screen); tests run with the tour off
 - [ ] CRIT1-3 (card names, lane E after LANESPLIT): Expedition small card pictures have no names (leaders, army + Merge, Choose 1, foe army)
 - [ ] CRIT1-4 (card names, lane A): first-deck window says 'These 20 go with you' but shows 10 nameless tiles
@@ -49,7 +49,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP (+ lower spread1's Map 21 cap from 12 to 10): move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [~] CARDNAME1-FIX MERGED 08:35, tests running (review SHIP; headroom 28,499; nit: stale 'words never break' comments -> CARDNAME2)
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
@@ -89,6 +88,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- CARDNAME1-FIX (08:52, merged; review SHIP; smoke 4 passed 3 cached; cardname1fix fresh pass on the batch, perf1205d / cardstat2 cached; headroom 28,499)
 - FACTIONKIT1+GUESTDECK4 (08:35, merged after re-review SHIP; smoke 4 passed 3 cached; ref5 / ref6 / fieldkinds2 / card-pass / budget2 / tutorial / perf1205d / decisions / fave / prog 8 passed 1 cached; headroom 28,921 chars): honest PG-walk references, 26 + 1 fight-deck fixes, Hummingbird Base slots; FACTIONKIT1-2 YET (apply it)
 - CRITC1 (07:05, merged after re-review SHIP; smoke 2 passed 5 cached; glossary1 / codex-book / z / expunlock1 / game-texts / perf1205d 3 passed 3 cached): 'road' in 38 texts x 12 packs; December tree reuses 2027-12's set; CRITC1-2 (rank tip) YET; arena_app.js literals -> lane A follow-up CRIT1-7B
 - LABDOD1-SIM (06:54, merged after re-review SHIP; smoke 2 passed 5 cached; labdod1 / expasync2b / 3 / 4 / rogue2 / expunlock1 / spread1 / perf1205d 9 passed fresh): sim bot policy, activity options measured + retuned, the bag (RV 3), EXA-40..47; the heart rule not adopted -> EXBAL2; expasync5 e2e still to run
