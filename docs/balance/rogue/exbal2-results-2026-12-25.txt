@@ -30,7 +30,7 @@ What was learned
 - Hearts, 120 runs a skill on the same seeds, 10 wins strong / good: back at win 3: 23 / 7%; at 3 and 6: 27 / 10%; at 3, 6 and 9: 32 / 13%.
 - Taught to the bots: a one-match effect by hearts left and matches ahead, missions at their measured rates, a third way out, and skill worth from the option probe below (Endurance
   was read at twice its worth: Stabilise 96% -> 41%). A card's own worth fitted on 12,444 fights played worse (strong -0.58 wins, se 0.49; good -0.32, se 0.33) and was left out.
-- Making a foe at round 14 (24 foes, CPU time): mean 165 -> 155 ms, longest about the same or a little longer (327 -> 384 ms).
+- Making a foe at round 14 (24 foes, CPU time, two rounds beside other work): mean 211 and 183 ms before, 181 and 197 ms after; longest 524 and 404 before, 446 and 453 after: no slower.
 
 Option probe: the same two armies fought without and with one option, win points (two rounds, 236 and 178 pairs; Temple numbers differed a little between them)
 -- first
