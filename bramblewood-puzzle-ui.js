@@ -1,0 +1,247 @@
+// 2026-12-25 (package PUZZLE2, owner 12-25 03:12: "Finish the puzzles too."): the puzzle screens (frame, Look closer, Who goes there?).
+// NOT part of the app script: assemble_arena.py ships this file with canonical/puzzles.json as the lazy group `puzzle`
+// (assets/js/grp-puzzle.<hash>.js), loaded by ensureGroup on the first map, Home or Codex visit. Entry points: pzMapMount, pzHome, pzCodex.
+// The rules, scores, save and reward-once are bramblewood-puzzle.js (BramblewoodPuzzle); this file only draws.
+var PZ_BUILT = ['look', 'who']; // Paths, Next round and Drill stay hidden until PUZZLE3 / PUZZLE4 build their screens
+var PZ_ICON = {look: '🔍', who: '🦉', paths: '🧩', next: '🔮', drill: '🎖️'};
+var PZ_TRY = {}; // Who goes there?: clues shown and wrong names this visit, so closing and reopening does not give the stars back
+
+function pzLoad(){ try{ return BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); }catch(e){ return BramblewoodPuzzle.newSave(); } }
+function pzStore(save){ try{ localStorage.setItem(BramblewoodPuzzle.KEY, JSON.stringify(save)); }catch(e){} }
+function pzDone(){ return loadConquestProgress().completed || []; }
+function pzStars(n){ return `<span class="pz-stars" role="img" aria-label="${escapeAttr(TX('ui.pz-stars', {n}))}">${[1, 2, 3].map(i=> `<i class="${i <= n ? 'on' : ''}" aria-hidden="true">★</i>`).join('')}</span>`; }
+function pzRarity(r){ return _t(rarityDef(r || 'common').label); }
+function pzMapName(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId); return m ? _t(m.name) : ''; }
+function pzCalm(){ return reducedMotion() || !fxAtLeast('low'); }
+function pzRewardOf(cardId){ return BramblewoodPuzzle.list().some(p=> PZ_BUILT.includes(p.kind) && p.reward === cardId); }
+
+function pzStyle(){
+  if(document.getElementById('pzStyle')) return;
+  const s = document.createElement('style'); s.id = 'pzStyle';
+  s.textContent = `
+.pz-glint{position:absolute; transform:translate(-50%,-50%); z-index:7; width:44px; height:44px; padding:0; border:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.pz-glint::before{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,244,190,.85), rgba(255,215,110,0) 70%); animation:pzTwinkle 2.8s ease-in-out infinite; animation-delay:var(--d, 0s);}
+.pz-glint img, .pz-glint span{position:relative; width:30px; height:30px; border-radius:50%; object-fit:cover; font-size:22px; line-height:30px; text-align:center;}
+.pz-glint img{box-shadow:0 0 0 2px rgba(255,236,180,.85);}
+.pz-glint.is-small img, .pz-glint.is-small span{width:22px; height:22px; font-size:16px; line-height:22px; opacity:.85;}
+.pz-glint.is-found{pointer-events:none;}
+.pz-glint.is-found::before{animation:none; background:none; box-shadow:0 0 0 2px var(--accent); inset:6px;}
+.pz-glint.is-found img, .pz-glint.is-found span{width:32px; height:32px; line-height:32px; font-size:23px; opacity:1;}
+.pz-glint.is-pop{animation:pzPop .5s ease-out;}
+.pz-glint.is-shake{animation:pzShake .35s;}
+@keyframes pzTwinkle{0%,100%{opacity:.25; transform:scale(.7);} 50%{opacity:1; transform:scale(1.15);}}
+@keyframes pzPop{0%{scale:1;} 45%{scale:1.55;} 100%{scale:1;}}
+@keyframes pzShake{0%,100%{translate:0;} 25%{translate:-5px;} 75%{translate:5px;}}
+.pz-chip{pointer-events:auto; align-self:flex-end; display:flex; align-items:center; gap:6px; min-height:36px; padding:4px 14px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
+.pz-chip b{letter-spacing:2px; color:var(--accent);}
+.map-spot.pz-stop.is-solved .map-spot-ico{opacity:.75; box-shadow:0 4px 10px rgba(0,0,0,.4);}
+.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));}
+.pz-screen > *{width:100%; max-width:460px; flex:none;}
+.pz-head{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+.pz-x{width:44px; height:44px; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-size:18px; cursor:pointer;}
+.pz-where{font-size:13px; font-weight:800; color:var(--ink-muted);}
+.pz-screen h2{margin:0; text-align:center; font-size:22px;}
+.pz-line{margin:0; text-align:center; color:var(--ink-muted);}
+.pz-lenses{display:flex; justify-content:center; gap:12px;}
+.pz-lens{width:min(240px, 62vw); aspect-ratio:1; border-radius:50%; border:6px solid var(--accent); background-color:var(--surface-2); background-repeat:no-repeat; box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 0 30px rgba(0,0,0,.5);}
+.pz-lenses.is-two .pz-lens{width:min(180px, 42vw);}
+.pz-lens.is-out{transition:background-size .9s ease-out, background-position .9s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
+.pz-clues{display:flex; justify-content:center; gap:6px; flex-wrap:wrap;}
+.pz-clue{padding:5px 12px; border-radius:999px; border:1px solid var(--surface-border); font-size:13px; font-weight:800; color:var(--ink-muted);}
+.pz-clue.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.pz-text{background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:8px 12px; font-size:14px;}
+.pz-text q{font-style:italic;}
+.pz-bar{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:14px;}
+.pz-stars i{font-style:normal; color:var(--surface-border); font-size:17px;}
+.pz-stars i.on{color:var(--accent);}
+.pz-names{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.pz-name{min-height:54px; padding:6px 8px; display:flex; flex-direction:column; justify-content:center; text-align:left; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
+.pz-name:disabled{opacity:.4; cursor:default; text-decoration:line-through;}
+.pz-name.is-right{opacity:1; text-decoration:none; box-shadow:0 0 0 3px var(--accent);}
+.pz-pay{display:flex; align-items:center; gap:10px; font-size:14px;}
+.pz-back{flex:none; width:34px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--ink-muted); background:var(--surface-2); border:3px solid var(--rim, var(--surface-border));}
+.pz-pay b{display:block;} .pz-pay small{color:var(--ink-muted);}
+.pz-book{display:flex; flex-direction:column; gap:6px; max-width:760px; margin:0 auto;}
+.pz-book h3{margin:12px 0 0; font-size:14px; color:var(--page-ink);}
+.pz-count{text-align:center; font-weight:800; margin:0; color:var(--page-ink);}
+.pz-row{display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
+.pz-row > i{font-style:normal; font-size:22px;}
+.pz-row > span{flex:1; min-width:0;} .pz-row b{display:block;} .pz-row small{color:var(--ink-muted);}
+.pz-row.is-locked{opacity:.6;}
+.pz-more{min-height:44px;}
+body.pz-open .toast-host{z-index:1210;}
+@media (prefers-reduced-motion: reduce){ .pz-glint::before, .pz-glint.is-pop, .pz-glint.is-shake{animation:none;} .pz-lens.is-out{transition:none;} }
+html[data-fx="none"] .pz-glint::before, html[data-fx="none"] .pz-glint.is-pop, html[data-fx="none"] .pz-glint.is-shake{animation:none;} html[data-fx="none"] .pz-lens.is-out{transition:none;}
+`;
+  document.head.appendChild(s);
+}
+
+// ---- solve: score, save, pay once, reveal
+function pzSolve(p, result){
+  const save = pzLoad(), out = BramblewoodPuzzle.record(save, p.id, result, Date.now());
+  if(!out.solved) return Promise.resolve(out);
+  pzStore(save);
+  try{ livePushProgress(false); }catch(e){}
+  if(!out.reward){ showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
+  try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
+  return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); return out; });
+}
+
+// ---- the map: a stop for a riddle, glints for a Look closer
+function pzMapMount(map, canvas, body){
+  if(!map || !canvas || !canvas.isConnected) return;
+  pzStyle();
+  canvas.querySelectorAll('.pz-glint, .pz-stop').forEach(e=> e.remove());
+  const row = canvas.closest('#conquestLayout') || document; row.querySelectorAll('.pz-chip').forEach(e=> e.remove());
+  const done = pzDone(), save = pzLoad();
+  const here = BramblewoodPuzzle.forMap(map.id).filter(p=> PZ_BUILT.includes(p.kind) && BramblewoodPuzzle.isOpen(p, done));
+  here.forEach(p=> p.kind === 'look' ? pzGlints(p, canvas, save) : pzStop(p, canvas, save, body));
+  if(here.length) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms)); // after the map's own stops have settled, and again for a late sign-in banner
+}
+function pzStop(p, canvas, save, body){
+  const at = canvas.querySelector(`.map-node[data-lkey="${CSS.escape(p.after || '')}"]`);
+  const x0 = at ? parseFloat(at.style.left) || 50 : 50, y0 = at ? parseFloat(at.style.top) || 50 : 50;
+  const solved = !!save.s[p.id], b = document.createElement('button');
+  b.type = 'button'; b.className = 'map-spot pz-stop ' + (solved ? 'is-open is-solved' : 'is-new');
+  b.style.left = Math.max(8, Math.min(92, x0 + (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - 12)) + '%';
+  b.dataset.pz = p.id; b.setAttribute('aria-label', TX(p.title) + ' · ' + TX('ui.pz-kind-' + p.kind));
+  b.innerHTML = `<span class="map-spot-ico">${PZ_ICON[p.kind]}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
+  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
+  canvas.appendChild(b);
+}
+// a glint or stop never lies under a fight, another stop, the map pill or the fight sheet: it moves to the nearest free place
+function pzClear(canvas){
+  const C = canvas.getBoundingClientRect(); if(!C.width) return;
+  const layout = canvas.closest('#conquestLayout') || document;
+  const rect = e=> e.getBoundingClientRect();
+  const taken = [...canvas.querySelectorAll('.map-node, .map-node-code, .map-spot:not(.pz-stop):not(.ui6-map-hidden), .map-subcave, .map-fog-tag'), ...layout.querySelectorAll('.map-dock, .cq-pill, .cq-note, .pz-chip'), ...document.querySelectorAll('.topbar-wrap, #dialogueDock .dlg-line, #signInBanner, .tabbar')]
+    .filter(e=> e.offsetParent || getComputedStyle(e).position === 'fixed').map(rect).filter(r=> r.width);
+  const bottom = Math.min(C.bottom, innerHeight);
+  canvas.querySelectorAll('.pz-stop, .pz-glint').forEach(e=>{
+    const r = rect(e), w = r.width / 2, h = r.height / 2, cx = r.left + w, cy = r.top + h;
+    const free = (x, y)=> x - w >= C.left && x + w <= C.right && y - h >= C.top && y + h <= bottom && !taken.some(t=> x - w < t.right - 3 && x + w > t.left + 3 && y - h < t.bottom - 3 && y + h > t.top + 3);
+    let to = free(cx, cy) ? [cx, cy] : null;
+    for(let d = 16; !to && d < 420; d += 16) for(let k = 0; k < 16 && !to; k++){ const x = cx + d * Math.cos(k * Math.PI / 8), y = cy + d * Math.sin(k * Math.PI / 8); if(free(x, y)) to = [x, y]; }
+    if(to && (to[0] !== cx || to[1] !== cy)){ e.style.left = (parseFloat(e.style.left) + (to[0] - cx) / C.width * 100) + '%'; e.style.top = (parseFloat(e.style.top) + (to[1] - cy) / C.height * 100) + '%'; }
+    const now = rect(e); taken.push(now);
+  });
+}
+function pzGlintArt(g){
+  const d = g.card && getCardDefs()[g.card];
+  return d && d.art ? `<img src="${escapeAttr(d.art)}" alt="" loading="lazy" data-fb="${escapeAttr(d.icon || '✨')}" onerror="this.outerHTML='<span>'+this.dataset.fb+'</span>'">` : `<span>${escapeHtml(g.icon || (d && d.icon) || '✨')}</span>`;
+}
+function pzGlints(p, canvas, save){
+  if(save.s[p.id]) return;
+  const glints = p.content.glints, finds = glints.filter(g=> !g.decoy).length;
+  const found = ()=> (pzLoad().found[p.id] || []).filter(i=> !(glints[i] || {}).decoy);
+  const decoys = ()=> (PZ_TRY[p.id] || (PZ_TRY[p.id] = {})).decoys || 0;
+  const layout = canvas.closest('#conquestLayout');
+  let chip = null;
+  const paintChip = ()=>{ const n = found().length; if(!chip) return; chip.setAttribute('aria-label', TX('ui.pz-chip-aria', {n, m: finds}));
+    chip.innerHTML = `🔍 ${n}/${finds} <b aria-hidden="true">${Array.from({length: finds}, (x, i)=> i < n ? '●' : '○').join('')}</b>`; };
+  if(layout){
+    let row = layout.querySelector('.cq-pill-row');
+    chip = document.createElement('button'); chip.type = 'button'; chip.className = 'pz-chip';
+    chip.addEventListener('click', ()=> showToast(TX(p.line) + ' ' + TX(p.tip), 'info'));
+    if(row && getComputedStyle(row).display !== 'none') row.appendChild(chip);
+    else{ chip.style.cssText = 'position:absolute; z-index:11; right:10px; top:' + (canvas.getBoundingClientRect().top - layout.getBoundingClientRect().top + 8) + 'px'; layout.appendChild(chip); }
+    paintChip();
+  }
+  glints.forEach((g, i)=>{
+    const have = (save.found[p.id] || []).includes(i);
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'pz-glint' + (p.map >= 11 ? ' is-small' : '') + (have ? ' is-found' : '');
+    b.style.left = g.x + '%'; b.style.top = g.y + '%'; b.style.setProperty('--d', -(i * .7) + 's');
+    b.dataset.glint = i; b.setAttribute('aria-label', TX('ui.pz-glint'));
+    b.innerHTML = pzGlintArt(g);
+    b.addEventListener('click', e=>{
+      e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return;
+      if(g.decoy){ (PZ_TRY[p.id] || (PZ_TRY[p.id] = {})).decoys = decoys() + 1; if(!pzCalm()){ b.classList.remove('is-shake'); void b.offsetWidth; b.classList.add('is-shake'); }
+        showToast(TX('ui.pz-decoy', {name: g.label ? TX(g.label) : ''}), 'info'); return; }
+      const first = !found().length, save2 = pzLoad(); BramblewoodPuzzle.find(save2, p.id, i); pzStore(save2);
+      b.classList.add('is-found'); if(!pzCalm()) b.classList.add('is-pop');
+      try{ SoundKit.unlock && SoundKit.unlock(); }catch(err){}
+      paintChip();
+      const n = found().length, card = g.card && getCardDefs()[g.card], what = g.label ? TX(g.label) : card ? _t(card.name) : '';
+      if(n < finds){
+        showSpeechBubble(b, TX('ui.pz-found', {what, n, m: finds}) + (first && p.content.tipFirst ? ' ' + TX(p.tip) : ''), '', {hold: first && p.content.tipFirst ? 4 : 1.6});
+        return;
+      }
+      canvas.querySelectorAll('.pz-glint:not(.is-found)').forEach(x=> x.remove()); // the decoys go out
+      pzSolve(p, {found: pzLoad().found[p.id], decoys: decoys()}).then(()=>{ canvas.querySelectorAll('.pz-glint').forEach(x=> x.remove()); if(chip) chip.remove(); });
+    });
+    canvas.appendChild(b);
+  });
+}
+
+// ---- Who goes there?
+function pzRiddle(p, onClose){
+  pzStyle(); document.getElementById('pzScreen')?.remove();
+  const c = p.content, defs = getCardDefs(), answer = defs[c.answer]; if(!answer) return;
+  const t = PZ_TRY[p.id] || (PZ_TRY[p.id] = {}); t.clues = t.clues || 1; t.wrong = t.wrong || [];
+  let solved = !!pzLoad().s[p.id];
+  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
+  const back = document.activeElement;
+  const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
+  const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
+  document.addEventListener('keydown', onKey);
+  const lens = (d, cr, out)=> `<div class="pz-lens${out ? ' is-out' : ''}" role="img" aria-label="${escapeAttr(TX('ui.pz-clue-closeup'))}" style="background-image:url('${escapeAttr(d.art || '')}'); background-size:${cr.zoom}% auto; background-position:${cr.x}% ${cr.y}%;"></div>`;
+  const lenses = out=>{ const real = lens(answer, c.crop, out), m = c.mimic && defs[c.mimic.card]; return `<div class="pz-lenses${m ? ' is-two' : ''}">${m ? lens(m, c.mimic.crop, false) : ''}${real}</div>`; };
+  const clueText = k=>{
+    if(k === 'words') return answer.flavor ? `<div class="pz-text"><q>${escapeHtml(_t(answer.flavor))}</q></div>` : '';
+    let lines = []; try{ lines = describeEffects(answer, null, {terse: true}); }catch(e){}
+    return `<div class="pz-text">${lines.length ? abilityListHTML(lines) : escapeHtml(TX('ui.pz-no-skills'))}</div>`;
+  };
+  const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
+  const draw = ()=>{
+    const left = Math.max(1, 4 - t.clues - t.wrong.length), saved = pzLoad(), entry = saved.s[p.id];
+    scr.innerHTML = `<div class="pz-head"><button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button><span class="pz-where">${escapeHtml(pzMapName(p.mapId))}</span></div>
+      <h2>${PZ_ICON.who} ${escapeHtml(TX('ui.pz-kind-who'))}</h2>
+      <p class="pz-line">${escapeHtml(TX(p.line))}</p>
+      ${lenses(solved)}
+      <div class="pz-clues">${c.clues.map((k, i)=> `<span class="pz-clue${i < t.clues || solved ? ' on' : ''}">${escapeHtml(TX('ui.pz-clue-' + k))}</span>`).join('')}</div>
+      ${c.clues.slice(1, solved ? c.clues.length : t.clues).map(clueText).join('')}
+      <div class="pz-bar">${solved ? `<span>${escapeHtml(TX('ui.pz-solved'))} ${pzStars(entry ? entry.stars : 1)}</span>` : `<span>${escapeHtml(TX('ui.pz-answer-now'))} ${pzStars(left)}</span>${t.clues < c.clues.length ? `<button type="button" class="btn small pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}`}</div>
+      <div class="pz-names">${c.names.map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
+        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}><span><span aria-hidden="true">${escapeHtml(d.icon || '')}</span> ${escapeHtml(_t(d.name))}</span></button>`; }).join('')}</div>
+      ${solved || !p.reward ? '' : `<div class="pz-pay"><span class="pz-back" aria-hidden="true">?</span><span><b>${escapeHtml(TX('ui.pz-name-it'))}</b></span></div>`}`;
+    scr.querySelector('.pz-x').onclick = close;
+    const more = scr.querySelector('.pz-more'); if(more) more.onclick = ()=>{ t.clues++; draw(); };
+    scr.querySelectorAll('[data-name]').forEach(b=> b.onclick = ()=>{
+      const id = b.dataset.name;
+      if(id !== c.answer){ t.wrong.push(id); draw(); showToast(TX('ui.pz-wrong', {name: _t(defs[id].name)}), 'info'); return; }
+      solved = true; const clues = t.clues, wrong = t.wrong.length; draw();
+      // the zoom-out: draw() starts it zoomed out already, so set the crop back for one frame and let it travel
+      const out = scr.querySelectorAll('.pz-lens.is-out'); out.forEach(el=> el.classList.remove('is-out')); void scr.offsetWidth; out.forEach(el=> el.classList.add('is-out'));
+      setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 950);
+    });
+    focusNext();
+  };
+  draw(); document.body.appendChild(scr); document.body.classList.add('pz-open'); focusNext();
+}
+
+// ---- Home: one note for each newly opened puzzle, once
+function pzHome(){
+  if(!loadTutorialDone() || currentTab !== 'home') return;
+  const done = pzDone(), save = pzLoad();
+  const seen = loadDialogueFlags(); // the synced dialogue flags: once on any device
+  const fresh = BramblewoodPuzzle.list().filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
+  if(!fresh.length) return;
+  fresh.forEach(p=> setDialogueFlag('pz:' + p.id, true));
+  showToast(TX('ui.pz-home', {map: pzMapName(fresh[fresh.length - 1].mapId)}), 'info');
+}
+
+// ---- Codex: the Puzzles page. BramblewoodPuzzle.codex() gives no spoilers: no answer, no glint place, no card before it is paid.
+function pzCodex(body){
+  if(!body || !body.isConnected) return;
+  pzStyle();
+  const done = pzDone(), rows = BramblewoodPuzzle.codex(pzLoad(), done).filter(r=> PZ_BUILT.includes(r.kind)), defs = getCardDefs();
+  let last = null;
+  body.innerHTML = `<div class="pz-book"><p class="pz-count">${escapeHtml(TX('ui.pz-count', {n: rows.filter(r=> r.state === 'solved').length, m: rows.length}))}</p>${rows.map(r=>{
+    const head = r.mapId !== last ? `<h3>${escapeHtml(TX('ui.pz-map-head', {n: r.map, name: pzMapName(r.mapId)}))}</h3>` : ''; last = r.mapId;
+    const kind = TX('ui.pz-kind-' + r.kind), card = r.reward && defs[r.reward];
+    const sub = r.state === 'locked' ? TX('ui.pz-locked') : [kind, r.left && r.state === 'open' ? TX('ui.pz-chip-aria', {n: r.left.found, m: r.left.of}) : '', card ? _t(card.name) : r.rarity && r.kind !== 'who' ? TX('ui.pz-reward', {rarity: pzRarity(r.rarity)}) : ''].filter(Boolean).join(' · ');
+    return `${head}<div class="pz-row is-${r.state}" data-row="${escapeAttr(r.id)}"><i aria-hidden="true">${r.state === 'locked' ? '🔒' : PZ_ICON[r.kind]}</i><span><b>${escapeHtml(r.title ? TX(r.title) : kind)}</b><small>${escapeHtml(sub)}</small></span>${r.state === 'solved' ? pzStars(r.stars) : r.state === 'open' ? `<button type="button" class="btn small" data-go="${escapeAttr(r.mapId)}">${escapeHtml(TX('ui.pz-go'))}</button>` : ''}</div>`;
+  }).join('')}</div>`;
+  body.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = 'conquest'; conquestWorldView = false; conquestSelectedMap = b.dataset.go; conquestSelectedNodeKey = null; switchTab('play'); }));
+}
