@@ -43357,7 +43357,6 @@ async function afterPlayerActionCore(m, actingPid, opts){
     // just long enough for the just-played card's own landing-impact flourish to register
     // before combat starts, not a second full pacing delay layered on top of it.
     await sleep(180);
-    if(matchState !== m) return; // 2026-12-25 (TESTDEBT8): another fight began during these waits; its first round must not play by itself
     await resolveRound();
     return;
   }
