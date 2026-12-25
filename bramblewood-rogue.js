@@ -772,6 +772,7 @@ function feats(ctx, run){
     put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
     Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
   Object.keys(x).forEach(k=> x[k] /= Math.max(1, n));
+  ['atk', 'hp', 'cost', 'wait'].forEach(k=> put(k + '2', x[k] ? x[k] * x[k] / (k === 'hp' ? 10 : 1) : 0)); put('n2', n * n / 100); // the curve: what one more point is worth falls or rises with how much there is
   const fm = fightMods(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop(), kinds = new Set(); L.forEach(f=> [].concat(f.fk || []).forEach(k=> kinds.add(k)));
   put('n', n / 10); put('bHp', fm.hp / 10); ['arm', 'sh', 'lumber', 'draw', 'foeHand'].forEach(k=> put('b_' + k, fm[k])); put('b_foeHp', fm.foeHp / 10);
   kinds.forEach(k=> put('fk_' + k, k === 'guards' ? x.guardian || 0 : k === 'raptors' ? x.flying || 0 : 1));
@@ -781,7 +782,7 @@ function feats(ctx, run){
 // BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
 // RUN what a run-long effect's unit is worth, SYS a system's worth as a way out, NOISE a skill's misreading (skill 2).
-const BOT = {W: /*BOT-W*/{"atk": 0.5, "hp": 0.22, "body": 0.1, "cost": -0.3, "wait": -0.3, "flying": 0.4, "armor": 0.6, "guardian": 0.2, "poison": 0.3, "twinStrike": 0.3, "bHp": 0.3, "b_arm": 0.8, "b_sh": 0.04}/*BOT-W*/,
+const BOT = {W: /*BOT-W*/{"atk":0.72,"wait":-1.09,"cost":-1.67,"armor":0.46,"bHp":0.29,"hp":0.08,"poison":0.63,"flying":1.22,"b_arm":0.37,"fk_mend":0.67,"fk_sting":0.58,"fk_chill":1.19,"l_wolfsbane-alpha":0.46,"fk_tithe":0.51,"thorns":0.6,"pierce":-0.27,"b_foeHand":0.43,"other":0.56,"p_t1":1.01,"twinStrike":0.32,"l_wandering-traveller":-0.23,"b_lumber":0.34,"fk_raptors":1.25,"speed":0.97,"l_gold-throat-elder":-0.22,"p_b1":0.75,"body":0.04,"l_yeti-chieftain":0.24,"b_sh":0.04,"l_legate-of-rivergate":0.21,"b_draw":0.28,"fk_hardy":0.26,"inspiring":0.39,"pounce":0.59,"evasive":1.86,"parasite":0.77,"l_wandering-mage":-0.16,"b_foeHp":0.09,"fk_guards":0.68,"strangle":0.49,"regen":0.6,"bleed":0.82,"ambush":0.4,"p_r1":0.31,"trig":0.59,"stealth":2.75,"shield":0.34,"fk_armour":0.57,"p_r2":0.28,"p_r5":0.27,"p_t4":0.25,"diurnal":-0.27,"tide":0.14,"ph_tide":0.21,"p_b7":0.46,"endurance":1.1,"ph_day":0.6,"p_b2":0.19,"swarm":-0.33,"p_r7":0.35,"guardian":0.21,"p_r6":0.15,"sweep":1.08,"arrow":0.14,"p_r4":0.15,"intimidate":1.77,"sap":-1.42,"p_t3":0.11,"p_b5":0.1,"p_b4":-0.1}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
   SYS: {lab: 0.1, forge: 0.15, altar: 0.15, camp: 0.05, temple: 0.12}};
 function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });

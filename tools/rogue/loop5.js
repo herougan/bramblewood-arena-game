@@ -107,4 +107,4 @@ if(require.main === module){ const a = process.argv.slice(2);
   else if(a[0] === 'run') cmdRun(a).catch(e=>{ console.error(e); process.exit(1); });
   else if(a[0] === 'sum') console.log(summary(a.slice(1).filter((x, i, l)=> !x.startsWith('--') && l[i - 1] !== '--fit').flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))), arg(a, '--fit', null)));
   else console.log('usage: loop5.js run|sum (see the header)'); }
-module.exports = {fitJob, leagueJob, summary};
+module.exports = {fitJob, leagueJob, summary, fit, score};
