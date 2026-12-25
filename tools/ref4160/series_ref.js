@@ -60,7 +60,7 @@ function play(G, ctx, games) { let w = 0, l = 0, wr = 0, lost = 0; for (let g = 
 const playable = c => c && !c.token && !c.test && !c.hallOfFame && !c.hero && c.cardType !== 'materia' && c.cardType !== 'equipment' && c.id !== 'wandering-traveller' && c.id !== 'missingno' && !(c.effects || {}).leader && !(c.archetypes || []).includes('Leader') && !(c.source && c.source.kind === 'secret'); // skirmish_pass playableCard
 function cmdPool() {
   const B = lib(), G = B.G, R5 = require(path.join(ROOT, 'tools', 'opt', 'ref5_prog.js')), copies = {};
-  for (let k = 1; k <= WALK_K; k++) { const st = R5.walk('bal24-' + k, FROM, () => null); Object.keys(st.owned).forEach(id => (copies[id] = copies[id] || []).push(st.unlimited.has(id) ? 99 : st.owned[id])); }
+  for (let k = 1; k <= WALK_K; k++) { const st = R5.walk('bal24-' + k, FROM, () => null, { pg: true /* 2026-12-25 (GUESTDECK4): the PG walk, the cards a player really holds (GUESTDECK1-1) */ }); Object.keys(st.owned).forEach(id => (copies[id] = copies[id] || []).push(st.unlimited.has(id) ? 99 : st.owned[id])); }
   const held = {}; Object.keys(copies).filter(id => copies[id].length * 2 > WALK_K).forEach(id => { const c = copies[id].concat(Array(WALK_K - copies[id].length).fill(0)).sort((a, b) => a - b); held[id] = c[WALK_K / 2 - 1]; });
   G.resetOverlay(); const defs = G.getCardDefs(), gm = R5.game();
   const leader = R5.chooseLeader(gm, Object.keys(held), LEVEL_AT, {});

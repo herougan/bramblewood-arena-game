@@ -31,10 +31,12 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CRIT1-10 (lane E): Expedition Level reuses the main game's bare 'Level N' text: two 'Level N /200 XP' bars with different numbers
 - [x] QA lead (checked 06:17): no player path to switchTab('deck') in a live match (result buttons endMatch first; nav hidden in fights); cause of the console freeze unknown -> fold the one-line guard `if(tab === 'deck' && matchState && !matchState.over) return;` into CRIT1-2
 
+- [ ] SELF2-1 PUZZLE2 (lane P) RUNNING 08:02: puzzle screens in a new bramblewood-puzzle-ui.js loaded as a lazy group, <= 10 hook lines in arena_app.js; data via setData
+
 ## Lane A: arena_app.js (one at a time)
 
 - [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [~] CARDNAME1-FIX FIXING 05:50 (beec47832: 9 px floor met 96/96; names clipped at the sides in the 79px Codex and 200px hover -> overflow check + wrap; 59px tile head rule): 308 card names fall under 8 px at 390; a 9 px floor; the pips' squeeze
+- [~] CARDNAME1-FIX IN REVIEW 08:01 (00a1f1572: names fit inside the scroll; 59 px desktop tile hides names needing a 3rd line; new test 177/177 fresh)
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
@@ -53,7 +55,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 ## Lane B: cards.json / decks
 - [~] FACTIONKIT1+GUESTDECK4 FIXING 06:54 (review FIX FIRST: ref6 floor n>200 vs 161 fights; bal24 pin 36 -> 37 + mtg pro_ease rows; FACTIONKIT1-2 must state the gap; GUESTDECK4-1 / protocol say REF6 not re-run but it was)
-- [ ] TESTDEBT6 (after gd4kit merges): pref + bal24 (PRO-ease marks) fail on the batch head; ref6's index.html label check stale (labels live in asset files); winrate-panel 5 failures (Maps 51-56 report); road-rarity 49 (TESTDEBT4-B29, also on main)
+- [ ] TESTDEBT6 (after gd4kit merges; + fieldperf2 frost check failing on the batch head): pref + bal24 (PRO-ease marks) fail on the batch head; ref6's index.html label check stale (labels live in asset files); winrate-panel 5 failures (Maps 51-56 report); road-rarity 49 (TESTDEBT4-B29, also on main)
 - [ ] FACTIONKIT2: Hummingbirds at Map 0 need a 3-Attack card at Map 0's budget (card-stat change; owner cards: numbers only)
 - [ ] GUESTDECK5: 14 fights 20+ too easy on the honest yardstick (30-4, 28-5, 28-7, 27-4, 25-7, 38-5, 41-5, 46-4, 46-10, 45-2, 45-3 + bosses 30-7, 37-7, 36-3); full curve pass
 - [ ] SPREAD1-CUR: curiosities for Maps 22-38
@@ -63,6 +65,9 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] SKMEASURE4 (AI level 3)
 
 ## C / D (alongside)
+- [ ] SELF2-4 TESTFIX-NIGHT RUNNING 08:02: sx (4 new failures pinning 'Conquest' after CRITC1), hubdec1 (EXPASYNC5L2-1 group), ui1; triage codeai1, df3, mk, pale-desert, ux6 (fix or item each)
+- [ ] SPREAD1-PREM: PREMDENSITY-1 broken on Maps 40-49 (1.8 premier skills a map vs under 1): spread the premieres or record the exception
+- Standing (SELF2-5): every merge log line carries the app-script headroom; gd4kit's re-review must cover b1f4ca245 (a deck change made after its FIX FIRST); EXRULES1 merges only with fresh rogue tests + decisions with numbers
 - [ ] PZFOLLOW (lane P with PUZZLE4): drop the unused 'shocked' ask, setData ignores non-objects, run-all comment, PUZZLE4 lets the player tap only the enemy row (or reword ui.pz-mp-next-q)
 - Standing (SELF1-2 / -5 / -6): perf1205d in every app-touching merge check + headroom in the log line; re-review after FIX FIRST; LABDOD1-SIM merges only with EXA-40..45 in decisions.json + CHANGELOG + RV check + fresh rogue tests; FACTIONKIT1 merges with a YET 'apply it' item for its tutorial SQL and the Maps 0-4 gap stated
 
