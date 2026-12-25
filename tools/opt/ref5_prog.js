@@ -155,7 +155,7 @@ function walk(seed, upTo, decks, opts) {
   // the tutorial's 3 + 3 faction cards (RW5 tutTopUp), a reward card only at the rank a mid player clears with (PG_RANK: the Map reference's
   // median win leaves 73-80% of its bramble's Health in a skirmish, rank A, and 65-74% in an elite or boss, rank B: Maps 0-24 of the
   // BAL1224 400-game measure), 0-1's one card and 0-2's faction pack instead of its card (firstOneCard / firstFactionPack), and a boss's free
-  // Base copy (the 0-Lumber Base card held fewest, D59). Without opts.pg the walk is the pre-PG one the BAL24 / REF6 / prog / Fave sets used.
+  // Base copy (the 0-Lumber Base card held fewest, D59). Without opts.pg the walk is the pre-PG one the BAL24 / REF6 / prog / Fave sets used (they pass pg: true since GUESTDECK4, 2026-12-25).
   const PG = !!opts.pg, side = opts.side || SIDE;
   if (!PG) Object.keys(D).filter(id => G.cardSourceOf(D[id]).kind === 'base' && fieldable(gm, id)).forEach(id => { st.unlimited.add(id); own(id, 1, 'Base'); });
   // 2026-12-17 (BALROAD12): a starter-deck card the game now gives later is not held from the start: the Otter Centurion left the starting
@@ -283,7 +283,7 @@ function cmdPools(argv) {
   const f = path.join(ROOT, POOLS), cur = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { about: '', maps: {} };
   const entry = { mapId: mains[mapNo].id, name: mains[mapNo].name, seeds: {} };
   for (const s of SEEDS) {
-    const st = walk(s, mapNo, n => chosenDeck(set, n, s));
+    const st = walk(s, mapNo, n => chosenDeck(set, n, s), { pg: true }); // 2026-12-25 (GUESTDECK4): the PG walk
     const sum = stateSummary(gm, st, mapNo);
     entry.seeds[s] = Object.assign(sum, { prev: chosenDeck(set, mapNo - 1, s) /* --seed-ref starts the search from it */, size: sum.pool.length, bought: st.arrival.bought, packBank: { gold: Math.round(st.packBank.gold), gems: Math.round(st.packBank.gems) } });
     console.log(`Map ${mapNo} seed ${s}: pool ${sum.pool.length}, levelled ${Object.keys(sum.levels).length}, bought ${JSON.stringify(st.arrival.bought)}`);
@@ -305,7 +305,7 @@ function cmdCollect(argv) {
     const d = JSON.parse(fs.readFileSync(fp, 'utf8')), best = (d.optima || [])[0] || d[d.optimum].best, counts = best.deck;
     const p = pools.seeds[s], bad = Object.keys(counts).filter(id => !p.pool.includes(id) || (p.copies[id] != null && counts[id] > p.copies[id]));
     if (bad.length) throw new Error(`Map ${mapNo} seed ${s}: the optimum breaks the collection: ${bad.join(', ')}`);
-    const st = walk(s, mapNo, n => n === mapNo ? counts : chosenDeck(set, n, s), { finish: true });
+    const st = walk(s, mapNo, n => n === mapNo ? counts : chosenDeck(set, n, s), { finish: true, pg: true }); // GUESTDECK4
     const parts = Object.keys(counts).sort().map(id => [id, counts[id], levelOf(gm, st, id, mapNo)]);
     list.push({ seed: s, counts, parts, leader: chooseLeader(gm, p.pool, mapNo, counts), bramble: chooseBramble(gm, mapNo) }); /* BAL9 (JJ7): + leader, bramble */ runs.push({ seed: s, file: rel, score: best.score, ci: best.ci, pool: p.size, forgeTier: st.tier, forgeBank: { gold: Math.round(st.forgeBank.gold), dust: Math.round(st.forgeBank.dust) } });
   }
@@ -350,7 +350,7 @@ function cmdAuto(argv) {
 function cmdEcon(argv) {
   const gm = game(), set = loadSetFile(), upTo = +arg(argv, '--to', MAX_MAP), out = { pace: TRAIL_PACE, mult: MULT, maps: {} };
   for (const s of SEEDS) {
-    const st = walk(s, upTo, n => chosenDeck(set, n, s), { finish: true });
+    const st = walk(s, upTo, n => chosenDeck(set, n, s), { finish: true, pg: true }); // GUESTDECK4
     st.log.concat([st.arrival]).forEach(r => { const o = out.maps[r.map] = out.maps[r.map] || { seeds: {} };
       o.seeds[s] = { earned: r.earned, src: r.src, bought: r.bought, packs: r.packs, newCards: r.cards.length, forgeLevels: r.forgeLevels || 0, forgeTier: r.forgeTier || null, freeLevels: r.freeLevels || 0, leftOutFactionPacks: r.left || 0 }; });
   }

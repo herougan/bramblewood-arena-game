@@ -56,7 +56,7 @@ function report(argv) {
   // 1. the economy (seed by seed, the Forge with the chosen decks)
   const econ = { maps: {} };
   for (const s of R5.SEEDS) {
-    const st = R5.walk(s, 20, n => { const l = set.decks[n]; const e = l && l.find(x => x.seed === s); return e ? e.counts : null; }, { finish: true });
+    const st = R5.walk(s, 20, n => { const l = set.decks[n]; const e = l && l.find(x => x.seed === s); return e ? e.counts : null; }, { finish: true, pg: true }); // 2026-12-25 (GUESTDECK4): the PG walk
     st.log.concat([st.arrival]).forEach(r => { const o = econ.maps[r.map] = econ.maps[r.map] || { seeds: {} };
       o.seeds[s] = { earned: r.earned, src: r.src, bought: r.bought, packs: r.packs, newCards: r.cards.length, forgeLevels: r.forgeLevels || 0, forgeTier: r.forgeTier || null, freeLevels: r.freeLevels || 0, leftOutFactionPacks: r.left || 0 }; });
   }

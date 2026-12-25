@@ -19,7 +19,7 @@ let fail = 0, pass = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 // ---- 1. the ladder ----
 const LA = require(path.join(ROOT, 'tools', 'ref6', 'ladder.js')), gm = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js')).loadGame(ROOT);
 const L = J('docs/balance/ref6/ladder-100.json'), ids = LA.entries(null).map(e => e.id);
-ok(ids.length === 36, 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries');
+ok(ids.length === 25, 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries'); // 2026-12-25 (GUESTDECK4): 25 since MAPORDER moved 11 of REF6's 36 maps past Map 20 (the test read 36; the ladder now holds today's 25)
 ok(L.players === 100 && /ref6-1 \.\. ref6-100/.test(L.seeds), 'ladder-100.json: 100 players, seeds ref6-1 .. ref6-100');
 ids.forEach(id => ok(L.maps[id] && L.maps[id].decks.length === 100, id + ': 100 decks'));
 const probs = LA.problems(gm, L); ok(probs.length === 0, 'every deck legal (no faction, copy caps, owned copies, 20 cards, leader): ' + (probs.slice(0, 5).join('; ') || 'ok'));
@@ -52,7 +52,8 @@ ok(!!mm, 'index.html carries the baked labels');
 if (mm && best) { const B = JSON.parse(mm[1]); ok(B.file === 'docs/balance/ref6/' + best.f && B.players === 100, 'the labels come from ' + best.f);
   let n = 0, same = 0; Object.keys(best.d.maps).forEach(id => Object.keys(best.d.maps[id].fights).forEach(k => { const x = best.d.maps[id].fights[k], b = B.fights[id + ':' + k]; n++;
     if (b && b[0] === x.mean && b[1] === x.p10e && b[2] === x.p90e && b[3] === x.mapRef && b[4] === x.ref2 && b[5] === x.games) same++; }));
-  ok(n > 200 && same === n, `every road fight's label matches the measure (${same}/${n})`); }
+  // 2026-12-25 (GUESTDECK4): floor 200 -> 150: the ladder holds today's 25 maps (161 road fights) since MAPORDER moved 11 of REF6's 36 past Map 20
+  ok(n > 150 && same === n, `every road fight's label matches the measure (${same}/${n})`); }
 { const Bl = require(path.join(ROOT, 'tools', 'lib_bramble.js')), tx = require(path.join(ROOT, 'bramblewood-texts.js'));
   const T = (k, o) => String(tx.TEXT[k] || k).replace(/\{(\w+)\}/g, (a, b) => o && o[b] != null ? o[b] : a), esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const fx = new Function('REF6_LABELS', 'TX', 'escapeAttr', 'escapeHtml', 'let adminModeEnabled = false;\n' + Bl.grab('ref6LabelHTML') + '\nreturn {set: v => { adminModeEnabled = v; }, ref6LabelHTML};');
