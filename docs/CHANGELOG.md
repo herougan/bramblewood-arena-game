@@ -4,11 +4,16 @@
 - **Measures:** `docs/balance/rogue/exbal2-results-2026-12-25.txt` (before / after, and what still misses).
 - **Code:** `EX.L5` (BOSS list, BOON, FLOOR, FX, ACT_N, ART_OUT), `BOT.LEFT / ONE / MIS / PLAIN`; `tools/rogue/loop5.js` gains coin leagues, a boss probe, a paired option probe and resumable runs (`--secs`). Merged with origin/exshell1 (Health prices close when they cannot be paid).
 - **Decisions (DONE, reversible):** EXBAL2-1..6.
+## 2026-12-25 Package EXLOOP1-UI: the screens of the new Expedition loop
+- **Players:** after every fight one screen: a card or 1 Shell, then the Shop drops over the scene, the round's system splashed across it (tap to enter), and two ways out that start the next fight. One top row (hearts, wins, Shells, bramble, army); missions and profile in the army drawer. Every Health option and Rest shows the bramble before and after; an option that cannot be paid in full is closed. Sold, held and too-dear goods say so.
+- **Code:** `bramblewood-expedition-ui.js`; `bramblewood-rogue.js` gains `fightRound`, `run.healed` and the payable rule (loop 5 runs only; bots read the same). The card editor shows the Expedition's badges and only looks you own or the Expedition unlocks.
+- **Next batch (cosmetic):** a closed Tales gives the card reason; reward / level-up / unlock moments; new art (laboratory, altar, campfire, shop cart).
+- **Tests:** `exnumbers` (every shown number against the model; an old v 4 run draws and finishes), `expasync5`.
 
 ## 2026-12-25 Package EXSHELL1: the Expedition is its own game
 - **Players:** the Expedition has its own header (title logo back to the main game, your Expedition profile), a painting behind every screen with a host on each activity, rows in place of boxes, one gold button. Profile and wardrobe are one page with a card editor under it. Card thumbnails are named; the HUD shows your bramble's Health; options that change it show "a to b"; after a choice a line says what happened; a run's match result shows hearts and wins (no deck advice); the run's end links to the Trail Tree, Unlocks and profile.
 - **Code:** screens moved from `arena_app.js` to `bramblewood-expedition-ui.js` (+ `.css`), cut into a load-on-first-use group; `arena_app.js` keeps the hooks. App script about 49 K under its 9 MB ceiling (was about 22 K).
-- **Not yet:** CRIT3-5 (who / how long on option lines, why an option is greyed), reward / level-up / unlock moments; both wait for EXLOOP1-UI. New art needed: a laboratory interior, an altar with standing stones, a campfire clearing, a shop cart.
+- **Not yet:** CRIT3-5 (who / how long on option lines, why an option is greyed), reward / level-up / unlock moments; see EXLOOP1-UI above. New art needed: a laboratory interior, an altar with standing stones, a campfire clearing, a shop cart.
 - **Tests:** `expasync5` covers the shell, profile, card editor, names, bramble chip and result line.
 
 ## 2026-12-25 Package EXLOOP1: the Expedition's new loop, and bots that build decks

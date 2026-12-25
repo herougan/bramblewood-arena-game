@@ -145,8 +145,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
           continue; }
         if(sc === 'steps'){ const t = run.pending.steps[0].t; await look('steps-' + t);
           if(t === 'card'){ const n0 = Object.values(run.army).reduce((x, y)=> x + y, 0);
-            if(run.round % 2){ await click('#playSubBody [data-ex="take"]'); if(await pg.locator('#playSubBody [data-ex="swap"]').count()){ await look('swap'); await click('#playSubBody [data-ex="swap"][data-v=""]'); }
-              const a = (await save()).run; ok(Object.values(a.army).reduce((x, y)=> x + y, 0) === n0 + 1 && a.pending.k !== 'steps', w + ' px: a card taken, Keep all, then on'); }
+            if(run.round % 2){ await click('#playSubBody [data-ex="take"]'); let grow = 1; if(await pg.locator('#playSubBody [data-ex="swap"]').count()){ await look('swap'); if(await pg.locator('#playSubBody [data-ex="swap"][data-v=""]').count()) await click('#playSubBody [data-ex="swap"][data-v=""]'); else { grow = 0; await click('#playSubBody .ex-thumbs [data-ex="swap"]'); } } // a full army only swaps
+              const a = (await save()).run, q = a.pending; ok(Object.values(a.army).reduce((x, y)=> x + y, 0) === n0 + grow && !(q.k === 'steps' && q.steps[0].t === 'card'), w + ' px: a card taken (kept or swapped in), then on (a met mission\'s artefact may follow)'); }
             else { const sh = run.shells; await click('#playSubBody .ex7-cash'); const a = (await save()).run; ok(a.shells > sh, w + ' px: cash out pays Shells (' + sh + ' -> ' + a.shells + ')'); } }
           else if(t === 'relic') await click('#playSubBody .ex-line[data-ex="choose"]'); else await click('#playSubBody .ex-offer'); continue; }
         if(['camp', 'shop', 'act'].includes(sc)){ await look(sc + (sc === 'act' ? '-' + run.pending.a : ''));
