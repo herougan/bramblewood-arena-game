@@ -48,7 +48,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2}, BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:8}, REST:20, BOTS:6,
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -373,7 +373,7 @@ const OPT = {
     ok:(ctx, run, o)=> !!o.lose && has(run, o.lose) && !!o.art && !has(run, o.art), go:(ctx, run, o)=>{ run.relics = run.relics.filter(x=> x !== o.lose); return gainArt(ctx, run, o.art); }},
   // Campfire: Rest always, and 2 of these (a v 2 run: Train, Cook, Kindle; a v 4 run: Cook, Kindle, Drill, Tales)
   train:{need:2, go:(ctx, run, o, ids)=>{ ids.forEach(id=> run.levels[id]++); return true; }},
-  cook:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.cook; run.hp += EX.ACT.cook; return true; }},
+  cook:{need:0, go:(ctx, run)=>{ const n = actNum(run, 'cook'); run.maxHp += n; run.hp += n; return true; }},
   kindle:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=> removeCard(run, id)},
   // EXRULES1 (2026-12-25, EXA-CAMP; DESIGN5 Campfire boards): Drill, a unit +drill/+drill for the next match (labdod.js probe, 271 visits: -0.9 against Rest;
   // two cards were +4.6 and pushed Rest out); Tales, every secondary mission for a new one (never the one it was; the primary stays)
@@ -774,7 +774,7 @@ const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : is
 function feats(ctx, run){
   const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run), LA = L.filter(f=> f.army); let n = 0;
   Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id, LA); n += c;
-    const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp) : 0;
+    const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), dr = 0.75 * (p.drill | 0) /* one match only */, atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk - dr) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp - dr) : 0;
     put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
     Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
   Object.keys(x).forEach(k=> x[k] /= Math.max(1, n));
@@ -787,10 +787,10 @@ function feats(ctx, run){
   return x; }
 // BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
-// RUN what a run-long effect's unit is worth, SYS a system's worth as a way out, NOISE a skill's misreading (skill 2).
-const BOT = {W: /*BOT-W*/{"atk":1.24,"atk2":-0.08,"wait":-1.46,"bHp":0.35,"fk_chill":1.31,"hp":0.19,"cost":-1.07,"l_wandering-traveller":-0.57,"thorns":0.53,"poison":0.51,"flying":0.98,"speed":1.73,"body":0.25,"fk_mend":0.53,"fk_raptors":1.13,"cost2":-1.22,"armor":0.52,"fk_sting":0.53,"evasive":1.24,"b_arm":0.4,"parasite":-1.78,"l_wolfsbane-alpha":0.44,"p_t1":0.67,"n":-0.18,"endurance":2.05,"inspiring":0.8,"l_yeti-chieftain":0.34,"n2":0.03,"b_foeHand":0.29,"pierce":-0.23,"twinStrike":0.29,"fk_hardy":0.35,"b_sh":0.04,"l_legate-of-rivergate":0.26,"bleed":0.58,"other":0.4,"swarm":0.85,"l_wandering-mage":-0.23,"fk_tithe":0.21,"b_draw":0.21,"shield":0.25,"ambush":0.6,"b_lumber":0.16,"arrow":0.46,"p_r1":0.22,"p_b2":0.29,"fk_armour":0.39,"b_foeHp":0.09,"strangle":0.53,"p_r4":0.23,"p_t4":0.18,"p_r6":0.22,"fk_guards":0.74,"diurnal":-0.27,"trig":0.4,"ph_day":0.61,"sweep":1.58,"ph_tide":0.25,"p_r5":0.14,"tide":0.14,"pounce":0.28,"guardian":0.34,"p_b1":0.13,"regen":0.18,"stealth":1.35,"p_t3":0.11,"fk_wetFoe":-0.1,"hp2":-0.01,"p_b5":0.1,"p_r2":0.05,"nocturnal":0.31,"p_t6":0.1,"reach":0.81,"keenSense":-0.48}/*BOT-W*/,
+// RUN what a run-long effect's unit is worth, LEAD the spread that keeps leaders mixed, LOOK the visits it imagines of each way out, NOISE a skill's misreading (skill 2).
+const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.56,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.55,"armor":0.54,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":2.01,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.32,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.34,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.04,"p_r1":0.26,"b_lumber":0.19,"arrow":0.48,"bleed":0.49,"fk_tithe":0.21,"b_foeHp":0.11,"b_draw":0.19,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.25,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
-  SYS: {lab: 0.1, forge: 0.15, altar: 0.15, camp: 0.05, temple: 0.12}};
+  LEAD: 0.35, LOOK: 2};
 function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
   Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
   if(run.rest) v -= 0.75 * (BOT.W.bHp || 0) * run.rest / 10; // a Rest is for one fight
@@ -830,7 +830,7 @@ function loopAnswer(ctx, run, skill){
     if(p.k === 'act' || p.k === 'camp') return p.o.some((o, i)=> shuffle(answersOf(ctx, run).filter(c=> c.pick === (p.k === 'camp' ? o.id : i)), r).some(ch)) || any();
     return shuffle(answersOf(ctx, run), r).some(ch) || any();
   }
-  const strong = skill > 2, v0 = worth(ctx, run), blur = strong ? (p.k === 'leader' ? ()=> 0.35 * r() : null) : ()=> BOT.NOISE * (p.k === 'leader' ? 3 : 1) * (r() + r() - 1); // the leaders of a day's bots stay mixed
+  const strong = skill > 2, v0 = worth(ctx, run), blur = strong ? (p.k === 'leader' ? ()=> BOT.LEAD * r() : null) : ()=> BOT.NOISE * (p.k === 'leader' ? 3 : 1) * (r() + r() - 1); // the leaders of a day's bots stay mixed
   if(p.k === 'start'){ const one = p.o.map(id=>{ const x = lite(run); addCard(x, id); return [id, worth(ctx, x) + (blur ? blur() : 0)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); return ch({cards: one.slice(0, EX.START.PICK).map(x=> x[0])}); }
   if(strong && p.k !== 'leader'){ const m = bestOf(ctx, run, cardsOf(run).filter(id=> run.army[id] > 1).map(id=> ({merge: id})), v0); if(m && m.v > BOT.MERGE && ch(m.c)) return true; }
   if(p.k !== 'shop'){ const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); return (b && ch(b.c)) || any(); }
@@ -841,7 +841,10 @@ function loopAnswer(ctx, run, skill){
   const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const w0 = worth(ctx, x0), vs = (it.t === 'card' ? answersOf(ctx, x0).filter(c=> c.buy === i) : [{buy: i}]).map(c=> gainOf(ctx, x0, c, w0)).filter(v=> v != null); const v = vs.length ? Math.max(...vs) : null; return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
   if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
   if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
-  return ch({leave: true, path: p.path.map((s, i)=> [BOT.SYS[s] || 0, i]).sort((a, z)=> z[0] - a[0] || a[1] - z[1])[0][1]});
+  // the way out: LOOK visits imagined of each system (rolls of its own, never the run's), the better one on average
+  const looks = p.path.map((s, i)=>{ let t = 0; for(let k = 0; k < BOT.LOOK; k++){ const y = lite(run); y.seed = run.seed + '|look' + k; y.pending = s === 'camp' ? {k:'camp', o: actOffers(ctx, y, s)} : {k:'act', a: s, o: actOffers(ctx, y, s)};
+      const l = bestOf(ctx, y, answersOf(ctx, y), worth(ctx, y)); t += l ? Math.max(0, l.v) : 0; } return [t, i]; }).sort((a, z)=> z[0] - a[0] || a[1] - z[1]);
+  return ch({leave: true, path: looks[0][1]});
 }
 // A bot's fight facts, seeded by its run and fight count (a bot meets some goals and missions as a player would).
 function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
@@ -947,7 +950,7 @@ function chooseStep(ctx, run, p, c){
 // ROGUE7 (owner v0.2 Campfire): Rest is always there (heals 30%, more with the run's `rest`); the other two come from Train, Cook and Kindle
 // (a camp saved before offers Train, as it did). EXRULES1 (2026-12-25, EXA-CAMP): a v 4 Campfire's two come from Cook, Kindle, Drill and Tales.
 function chooseCamp(ctx, run, p, c){
-  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = EX.RD.REST + fxSum(run, 'rest'); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); } // v 4: the next fight's bramble
+  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = (isLoop(run) ? EX.L5.REST : EX.RD.REST) + fxSum(run, 'rest'); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); } // v 4: the next fight's bramble
   else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id)); // a one-card army trains its one card

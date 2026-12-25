@@ -47,7 +47,7 @@ function leagueJob(v, day){
   const answer = (c, run, i)=>{ const w = who[i % T], was = clone(Object.assign({}, run, {log: [], opps: []})), k = run.log.length; if(run.pending.k === 'end') return R.choose(c, run, {pick: 'rest'}, 0);
     const ok = patched(w, ()=> R.botAnswer(c, run, w.skill)); if(ok && run.log.length > k) note(run, was, run.log[k]); return ok; };
   const fight = (run, x)=>{ const o = F.fight(cx, run), boss = !!(x && x.boss); (fights.get(run) || fights.set(run, []).get(run)).push([run.round, boss ? 'boss' : x.bot ? 'bot' : who[+x.owner.slice(1) % T].n, o.res === true ? 1 : o.res === false ? 0 : 0.5, o.rounds]); return o; };
-  const L = S.league(cx, day, n * T, fight, {v: R.LOOP_V, seed: i=> 'l5|' + day + '|' + Math.floor(i / T), answer});
+  const L = S.league(cx, day, n * T, fight, {v: R.LOOP_V, seed: i=> 'l5|' + day + '|' + Math.floor(i / T), answer, lead: v.even ? i=> Object.keys(R.LEADERS).sort()[Math.floor(i / T) % 6] : undefined}); // even: each leader as often
   return L.runs.map((run, i)=> ({m: 'league', who: who[i % T].n, day, i: Math.floor(i / T), wins: run.wins, losses: run.losses, draws: run.draws, rounds: run.round, boss: run.boss, leader: run.leader, army: run.army, n: R.armySize(run), relics: run.relics, field: run.field, shells: run.shells, mdone: run.mdone,
     f: fights.get(run) || [], o: seen.get(run) || [], log: JSON.stringify(run.log).length})); }
 
