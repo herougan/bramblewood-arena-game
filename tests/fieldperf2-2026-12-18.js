@@ -44,7 +44,7 @@ const COUNT = "(()=>{ const bf = document.getElementById('battlefieldEl'), shown
       ok(errs.length === 0, `Effects ${lvl}, ${f}: no page error (${errs.join('; ')})`); await ctx.close();
     }
     // the sandstorm / ash columns still draw where no CSS sheet exists (Frigid's pixel layer only steps aside for its own sheet)
-    { const {ctx, pg} = await open('high'); await pg.evaluate(FIGHT(null)); await pg.evaluate("window.matchFieldRules = ()=>({freezing: true}); renderMatchUI(); 1"); await pg.waitForTimeout(300);
+    { const {ctx, pg} = await open('high'); await pg.evaluate(FIGHT(null)); await pg.evaluate("window.matchFieldRules = ()=>({freezing: true}); renderMatchUI(); 1"); await pg.waitForTimeout(300); await pg.waitForFunction(COUNT.trim().replace(/;$/, '') + '.cols > 0', null, {timeout: 10000}).catch(()=>{}); // 2026-12-25 (BATCHFIX2): a slow runner had not drawn the first column yet
       const s = await pg.evaluate(COUNT); ok(s.cols > 0 && s.snow === 0, 'freezing without the Frigid field still draws the pixel frost (' + JSON.stringify(s) + ')'); await ctx.close(); }
     { const {ctx, pg} = await open('high'); await pg.evaluate(FIGHT('frozen')); await pg.evaluate("window.matchFieldRules = ()=>({thunderstorm: true}); renderMatchUI(); 1"); await pg.waitForTimeout(300);
       const s = await pg.evaluate(COUNT); ok(s.cols > 0, 'a thunderstorm on Frigid ground keeps the storm columns (' + JSON.stringify(s) + ')'); await ctx.close(); }

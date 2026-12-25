@@ -198,6 +198,91 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
+- Your bramble never fights below 14 Health, so Drain or Blood Price could cost nothing. New runs close them until the whole price fits; bots follow the same rule. Saved older runs keep the old rule.
+  - a: close it
+  - b: allow the free price
+
+**EXSHELL1-1. Expedition look: one night-trail style** · Decide · UI · asked 2026-12-25 · decided a
+- Each screen sits on its own painting from the game's art, text on the ground, rows with hairlines, one gold button. The same in light and dark, as the round-4 activity boards. The title logo leads back to the main game (your 12-25 10:38).
+  - a) As built
+  - b) A light version too
+- **Default:** a
+- **Outcome:** Built.
+
+**EXSHELL1-2. Expedition profile: one page, the card editor under it** · Decide · UI · asked 2026-12-25 · decided a
+- Profile shows your card, Expedition Level, badges and the looks to wear (card skins, foils, hearts, tallies...). Edit card holds what shows on the card: avatar, title, name effect, banner, border, decor, pet, pinned badges.
+  - a) As built
+  - b) Every look on one page
+- **Default:** a
+- **Outcome:** Built.
+
+**EXLOOP1-1. The Expedition loop: fight, card or 1 Shell, Shop, system, two ways out** · Decide · Modes · asked 2026-12-25 · decided a
+- A fight comes before everything. The Shop opens after every fight; the round's system (Lab, Forge, Altar, Campfire, Temple) is entered from it once, or skipped. You leave by one of two ways, each naming the system after the next fight. A day's routes are the same for everyone and no system comes twice in a row. The boss fight has its own Shop.
+  - a) Path chosen on the way out of the Shop
+  - b) A separate path page before each fight
+  - c) No choice, the day deals the system
+- **Default:** a) Path chosen on the way out of the Shop
+- **Outcome:** Built (run.loop 5). Choosing the way well is worth 0.39 wins a run (640 seeds, se 0.12).
+
+**EXLOOP1-2. A new card may take an old one's place** · Decide · Modes · asked 2026-12-25 · decided a
+- Bots fought 40,000 matches: adding an average card to an army of 12 is worth nothing, and in 4 of 5 rewards even the best of the 3 cards added nothing, so card picks did not matter. Now a card you take or buy may replace one you have (or join as one more). Strong bots now take a card in 52% of rewards and cash out in 48%.
+  - a) Swap or add, your choice
+  - b) Add only, as before
+  - c) Always a swap
+- **Default:** a) Swap or add, your choice
+- **Outcome:** Built; works for rewards and the Shop.
+
+**EXLOOP1-3. Run money in small whole numbers** · Decide · Modes · asked 2026-12-25 · decided a
+- 3-4 Shells a fight, won or lost; a cash-out 1; cards 2-5; boons 3; artefacts 3-12; Trim 2; a reroll 1; holding one item is free. Money artefacts scale down; price cuts become "n Shells off at every Shop". The Shell name and icon stay. In bot leagues rerolling is worth 0.71 wins a run and saving with a hold 0.43.
+  - a) These numbers
+  - b) The old prices (40-260)
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5); EXBAL2 tunes.
+
+**EXLOOP1-4. Leaders evened for the new loop** · Decide · Modes · asked 2026-12-25 · decided a
+- The Wandering Traveller won 5.5 matches a run, the Mage 2.1. Bramble Health now: Traveller -4, Yeti -3, Wolfsbane -6, Mage +7, Legate +4, Elder +4. After: 3.0-4.3 wins (80 runs each, se 0.4). Card stats unchanged; old runs keep the old numbers.
+  - a) Even them by bramble Health
+  - b) Change their starting cards
+- **Default:** a) Even them by bramble Health
+- **Outcome:** Built (EX.L5.HP).
+
+**EXLOOP1-5. Options nobody should take leave the pool** · Decide · Modes · asked 2026-12-25 · decided a
+- Strong bots took Clear Sky, Still Air, Sea Spray, Culture and Strip 0-2% of the time, and Kindle never (the swap does it better); the Forge's free Whetstone always. New runs no longer offer them; the Whetstone stays an artefact. The Campfire's Rest is +20 and Cook +6. The boss comes from Maps 14-20.
+  - a) Take them out
+  - b) Keep and strengthen them
+- **Default:** a) Take them out
+- **Outcome:** Built (LOOP_OUT, EX.L5).
+
+**EXLOOP1-6. The foes you meet are bots of three skills** · Decide · Modes · asked 2026-12-25 · decided a
+- A stage's bots are strong, good and plain (2 : 3 : 1), so foes vary. Same seeds, 360 runs each: strong bots win 5.2 matches (10 wins in 22% of runs), good 4.1 (8%), plain 1.8, random 1.8 (0%). At the same record strong beats plain in 73% of matches and good 53%.
+  - a) Mixed skills
+  - b) All strong
+  - c) All plain
+- **Default:** a) Mixed skills
+- **Outcome:** Built (BOT_SKILL).
+
+**UISWARM1-RAID-1. Raid hub: the boss is the page** · Choose · UI · asked 2026-12-25 · decided a
+- Your 12-23 words: one raid at a time is best, not a carousel. Built as round 3 board Raid 1: each live raid is one large scene (its ground, the boss, Health, Fight), stacked. No panel, no intro paragraph.
+  - a) The boss scene
+  - b) The old compact row
+- **Default:** a) The boss scene
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-2. Raids still to come** · Choose · UI · asked 2026-12-25 · decided a
+- The four blurred black boxes read as failed images (CRIT2-9). Now four dim silhouettes under one heading, "In a later update". No map opens them yet, so the old "beat their map" line is gone.
+  - a) Silhouettes
+  - b) Parchment cards with teasers
+- **Default:** a) Silhouettes
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-3. Dungeons and raid screen: fewer boxes and words** · Choose · UI · asked 2026-12-25 · decided a
+- One sheet with rows instead of boxes inside it. Dropped: daily and Spire flavour text, the Spire's second heading and level note, the raid's "A fight costs" box (the Fight buttons show it). Shorter keys and dungeon intro lines.
+  - a) As built
+  - b) Restore the flavour text
+- **Default:** a) As built
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
 **RAIDPOLISH1-1. Goliath parts back to 60 / 40** · Decide · Balance · asked 2026-12-25 · decided a
 - Targets: 60% an outer part, 40% the Core (RAIDBAL1-1). At the Map 21 deck the outer parts had drifted to 90-96%; the Core held at 40%. New part Shields: left 555 (was 250), right 400 (80), tail 580 (190), Core 700 unchanged. 240 fresh fights a part: 60 / 59 / 62 / 41%.
   - a) The new Shields
@@ -12030,6 +12115,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - The score box shows under Cards only, not under every Codex page. The Profile has it too.
   - a) Cards only
   - b) Every Codex page
+- **Default:** a
+
+**VFXREEL1-1. The Admin effects reel: what plays first** · Decide · UI · asked 2026-12-25 · decided a
+- The Effects reel button on Home (Admin only) opens on a short tour: 14 items of each chapter, then nine at once. A chapter chip plays that whole chapter, and search finds any effect. It plays the Effects Lab's own list, so a new effect appears by itself. It always shows the full look, whatever this device's Effects level is.
+  - a) A short tour first, whole chapters by chip
+  - b) Everything in order (over half an hour)
 - **Default:** a
 
 ## Stated rules · 2026-10-21

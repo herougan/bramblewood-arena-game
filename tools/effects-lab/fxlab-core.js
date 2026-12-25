@@ -261,7 +261,10 @@ async function play(id, key){
 // 2026-10-16: stopping also clears what the play left on <body> (the phone's mini stage hides the frame, so overlays would float over the list)
 function stop(){ playToken++; clearOverlays(); emit('end', {}); }
 
-window.FXLAB = {register, registerGroup, play, stop, setFrame, setSpeed, on, build,
+// 2026-12-25 (VFXREEL1): the reel opens and closes inside the running game, so "what was already on the page" is taken again at each opening
+function rebase(){ baseline = new Set(document.body.children); }
+
+window.FXLAB = {register, registerGroup, play, stop, rebase, setFrame, setSpeed, on, build,
   get speed(){ return speed; }, inventory:INV, byId:BY_ID, registry:REG, problems:PROBLEMS, stages:STAGES, areaStage:AREA_STAGE,
   get:id=> REG.get(id), list:()=> [...REG.values()]};
 })();

@@ -3262,6 +3262,76 @@
    "updated": "2026-12-25T16:42:11",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VFXREEL1",
+   "kind": "package",
+   "branch": "vfxreel1",
+   "worktree": "/home/claude/wt-vfxreel1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:26:04",
+   "updated": "2026-12-25T17:26:04",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXSHELL1",
+   "kind": "package",
+   "branch": "exshell1",
+   "worktree": "/home/claude/wt-exshell1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:31:04",
+   "updated": "2026-12-25T17:31:04",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "BATCHFIX2",
+   "kind": "package",
+   "branch": "batchfix2",
+   "worktree": "/home/claude/wt-batchfix2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:37:31",
+   "updated": "2026-12-25T17:37:31",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "BATTLE1",
+   "kind": "package",
+   "branch": "battle1",
+   "worktree": "/home/claude/wt-battle1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:37:39",
+   "updated": "2026-12-25T17:37:39",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-TUTORIAL",
+   "kind": "package",
+   "branch": "ui-tutorial",
+   "worktree": "/home/claude/wt-ui-tutorial",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:38:23",
+   "updated": "2026-12-25T17:38:23",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

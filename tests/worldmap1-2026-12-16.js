@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 ok(!/wc-mini|wc-dot/.test(app) && !fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8').includes('.wc-mini'), 'no skirmish-positions plot (wc-mini / wc-dot) in the world map code or CSS');
-for(const k of ['ui.mapsk-map', 'ui.wm1-tier1', 'ui.wm1-region1', 'ui.wm1-region2']) ok(app.includes("'" + k + "'"), k + ' used');
+for(const k of ['ui.mapsk-map', 'ui.wm1-tier1']) ok(app.includes("'" + k + "'"), k + ' used'); // 2026-12-25 (BATCHFIX2): MAPUI1 removed the 'Map #, region' label, so its two region names went too
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
