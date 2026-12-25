@@ -748,3 +748,4 @@ run node tests/exleak2-2026-12-25.js   # 2026-12-25 (package CRIT1-2 EXLEAK2; pl
 run node tests/uiswarm1-village-2026-12-25.js   # 2026-12-25 (package UISWARM1-VILLAGE): the Village page: stages at Maps 11 / 13 / 15 / 20, the Camp row entry after Map 11, its view, load group and art
 run node tests/uiswarm1-shop-2026-12-25.js   # 2026-12-25 (UISWARM1-SHOP, CRIT2-4; playwright): pack summary at 390: tiles 100+ px, names 9+ px, no badge over a name, Done hit-tests itself
 run node tests/cleanup1p1-2026-12-25.js   # 2026-12-25 (package CLEANUP1-P1; playwright): dated notes are the lazy card-notes file; the Admin detail and editor show them; a failed load blanks nothing
+run node tests/uiswarm1-forge-2026-12-25.js   # 2026-12-25 (package UISWARM1-FORGE): "First Steps in the Forge" needs a card above its starting level (a stored Level 1 on a Level 1 card does not count)
