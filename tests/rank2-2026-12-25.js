@@ -106,7 +106,15 @@ async function browser(){
       expeditionUpdate(s=>{ Object.assign(s.run, {wins: 8, losses: 3, fights: 11, hearts: 0, over: 'fell', leader: 'wandering-traveller', pending: null}); return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); await new Promise(r=> setTimeout(r, 400));
       const e = document.querySelector('.rank2-res'); return {t: e ? e.innerText : '', rank: expeditionLoad().run.rank, pts: rankState('expedition').pts}; });
     ok(/Grove/.test(end.t) && end.rank && end.rank.d > 0 && Math.abs(end.pts - 455 - end.rank.d) <= 1, `a run's end shows the change (${end.t.replace(/\n/g, ' ')})`); await shot('expedition-end');
-    if(shots) await pg.evaluate(()=>{ homeGo('play', 'arena'); }), await pg.waitForTimeout(1200), await shot('arena');
+    // a real stranger fight, forced to a win at the end of its round: its results name the change, one placement fight is spent
+    await pg.evaluate(async()=>{ window.isSignedIn = ()=> false; const s = rankLoad(), st = BramblewoodRank.newState('collection', new Date().toISOString().slice(0, 7)); s.collection = Object.assign(st, {pts: 388, placement: null, held: 4, floor: 300, streak: 2}); s.last = {}; rankSave(s); rankMissing = true;
+      startMatch('pvp'); for(let i = 0; i < 80 && !(matchState && matchState.mode === 'pvp' && document.querySelector('#view-play .hq, .battlefield')); i++) await new Promise(r=> setTimeout(r, 150)); await new Promise(r=> setTimeout(r, 3500)); });
+    const open = await pg.evaluate(()=>{ const o = rankLoad().open.collection; return {mode: matchState && matchState.mode, same: !!o && !!matchState && o.ref === matchState.matchUid, how: o && o.how}; });
+    ok(open.mode === 'pvp' && open.same && open.how === 'local', 'a stranger fight opens its event ' + JSON.stringify(open));
+    await pg.evaluate(async()=>{ const m = matchState; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; const w = await resolveRoundCore(m, []); m.over = true; m.winner = w == null ? 1 : w; renderPlay(); });
+    await pg.waitForSelector('.winloss-card .rank2-res', {timeout: 20000}); await pg.waitForTimeout(1200); const res = await pg.evaluate(()=>({t: document.querySelector('.winloss-card .rank2-res').innerText, pts: rankState('collection').pts, big: null})); ok(/Grove 1|Grove 2/.test(res.t) && /Win \+/.test(res.t) && /Bonus \+/.test(res.t) && res.pts > 400, `its results: ${res.t.replace(/\n/g, ' ')}`);
+    if(shots) await pg.screenshot({path: path.join(shots, `results-${w}.png`)}); await pg.waitForFunction(()=> FX.V.dopaState().open, null, {timeout: 12000}).catch(()=>{}); ok(await pg.evaluate(()=> FX.V.dopaState().kind) === 'rankUp', 'the promotion\'s moment plays over the results'); await pg.waitForTimeout(2600); if(shots) await pg.screenshot({path: path.join(shots, `rankup-${w}.png`)});
+    if(shots) await pg.evaluate(()=>{ FX.V.dopaStop(); endMatch(); homeGo('play', 'arena'); }), await pg.waitForTimeout(1200), await shot('arena');
     ok(!errs.length, 'no page error ' + errs.slice(0, 2).join(' | ')); await pg.close();
   } } finally { await b.close(); }
 }
