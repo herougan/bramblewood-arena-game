@@ -1,3 +1,7 @@
+## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
+- **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
+- **Not in it:** MAPACT1, STORY2, EXBAL2 (the Expedition boss is still too easy for good players), RAIDBAL2, RANK2, POLISHBAR1.
+
 ## 2026-12-25 Package VFXREEL1: the Admin effects reel
 - **Admins:** Home has an "Effects reel" button. It opens a dark stage that plays the game's own effects by itself, 1.5 seconds each: foils, rarities, skills, fields and weather, big moments, skins and units, text. It starts with a short tour, nine at once at the end of each chapter; a chapter chip plays the whole chapter.
 - **Controls:** play, next and previous (also swipe and arrow keys), loop, 0.5x / 1x / 2x, sound, search, and a flag for keep / change / kill with a Copy button (kept on the device). Tap the stage to hold an effect and replay it.
