@@ -4798,6 +4798,7 @@ function buildCardDefs(){
   // Owl Nightwatch, Tomcat and Sergeant Bramblefox were saved before their art existed and hid it).
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && !lc.art && b.art) lc.art = b.art; });
   Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.levelBonus == null && b.levelBonus) lc.levelBonus = JSON.parse(JSON.stringify(b.levelBonus)); }); // 2026-11-18 (LVL10 release): a live edit saved before LVL10 has no levelBonus; it keeps the built card's growth (was: the whole-card row dropped it and the card fell back to the old curve)
+  Object.keys(liveCards).forEach(id=>{ const lc = liveCards[id], b = CARD_DEFS_BASELINE[id]; if(lc && b && lc.creatorNote == null && b.creatorNote) lc.creatorNote = b.creatorNote; }); // 2026-12-25 (CLEANUP1-P1): a row saved before the card-notes file loaded (a poll brings it back) gets its note again; '' is a deliberate clear
   // 2026-10-16 (user: "All Worthy cards become Bounty."): the safety net for any way an old Worthy got into the overlay (a save, a restore).
   Object.keys(liveCards).forEach(id=>{ const m = migrateWorthyToBounty(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; });
   Object.keys(liveCards).forEach(id=>{ const m = sk1MigrateSiege(liveCards[id]); if(m !== liveCards[id]) liveCards[id] = m; }); // 2026-10-19 (package SK1): Demolisher is Siege now
@@ -5226,6 +5227,7 @@ function cardWhereToGetText(d){
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)}); // CONTENT18 (2026-11-08)
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); } // 2026-10-19 (package RC, owner 09:53): crafted in the Forge's Raid tab, not dropped
+  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from'); // 2026-12-25 (package PUZZLE2): a puzzle's card says so (the group is loaded by a map past Map 0 or by the Codex Puzzles page)
   return 'Not obtainable yet';
 }
 // Map numbers and skirmish codes (2026-10-10, user: "Skirmish ID-names X-Y"; then "Pebble Beach counts as Map 3"): the
@@ -8737,6 +8739,7 @@ function codexShell(){
     ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
     ${tabOpen('mapcodex') ? cxTab('maps', '🗺️', 'Maps') : ''}
     ${cxTab('halloffame', '🏛', 'Hall of Fame')}
+    ${cxTab('puzzles', '🧩', TX('ui.pz-codex-tab'))}
     ${'' /* 2026-10-15 (user: "For non-admins, Log, Deleted, Reference shouldn't be available"): admin-only, like Deleted and Log. */}
     ${adminModeEnabled ? cxTab('reference', '📚', 'Reference') : ''}
     ${adminModeEnabled ? cxTab('deleted', '🗑', 'Deleted') + cxTab('txns', '🧾', 'Log') : ''}
@@ -8966,6 +8969,7 @@ function renderCodex(){
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
   if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
+  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; } // 2026-12-25 (package PUZZLE2): the Puzzles page; offline it says so
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
     body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
@@ -12717,6 +12721,7 @@ function openCardDetail(defId, opts){
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
   if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
+  if(adminModeEnabled && !bwDataReady('card-notes')){ let typed = false; overlay.addEventListener('input', ()=>{ typed = true; }, {once: true}); bwData('card-notes').then(()=>{ if(!typed && cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }, ()=>{}); } // 2026-12-25 (CLEANUP1-P1): the dated note arrives with the card-notes file
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
   overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
@@ -13354,7 +13359,7 @@ function nodeFirstClearCardIds(mapId, nodeKey){ const own = nodeRewardCardIds(ma
 // `unattainable: true` can't come out of a pack, a reward, a find, a craft or a promotion. Base, starter and tutorial
 // cards, tokens, tests, materia and the hero stay obtainable so a new player can still play. Card editor: "Obtainable".
 // Admin grants (Admin → give a card) still work.
-const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop']); // cardDrop (2026-10-12): an enemy's card dropped after a win
+const UNATTAINABLE_ADMIN_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialBonus', 'cardDrop', 'puzzle']); // puzzle (2026-12-25, package PUZZLE2): a puzzle's once-paid card; cardDrop (2026-10-12): an enemy's card dropped after a win
 // 2026-10-12 (09:48, user: "The Not obtainable flag seems wrong at the moment. Many of these are used in our maps. These need to
 // be dynamic. Only if they have no source are they flagged as such"): a card is unobtainable only when nothing gives it out:
 // no skirmish reward node, no pack pool, no event, not a Base card. Tokens, tests, materia and the hero don't count.
@@ -14836,7 +14841,7 @@ function readEditorFormIntoCard(){
   // clobbering it from a form field that no longer exists.
   c.tags = c.tags || [];
   c.flavor = document.getElementById('fFlavor').value.trim();
-  c.creatorNote = document.getElementById('fCreatorNote').value.trim();
+  { const el = document.getElementById('fCreatorNote'); if(el.value !== el.defaultValue) c.creatorNote = el.value.trim(); } // 2026-12-25 (CLEANUP1-P1): written only when changed since the form was drawn: a box drawn blank before the notes loaded never blanks one; clearing it on purpose does
   const bounty = Number(document.getElementById('fBounty').value)||0;
   // Stone/Metal reward (2026-09-27, item 6): same additive-only scope as Stone/Metal cost above
   // — captured in card data, not yet paid out by the engine's own bounty-payout logic.
@@ -16916,7 +16921,7 @@ function profileUpgradesHTML(){
   const rows = FACILITY_UPGRADE_PLACES.filter(f=> featureUnlockedSafe(f.place)).map(f=>{ const u = facilityUpgradeState(f.place);
     return `<button type="button" class="pf-upg-row ${u.ready ? 'is-ready' : ''}" data-facility-upgrades="${f.place}" title="${escapeAttr(TX('ui.upg-sum-open'))}"><span class="pf-upg-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(f.label)}</b><small>${escapeHtml(TX('ui.upg-sum-steps', {n: u.done, of: u.of}))}</small>${u.ready ? `<em>${escapeHtml(TX('ui.upg-sum-ready'))}</em>` : ''}<span class="pf-go" aria-hidden="true">›</span></button>`; }).join('');
   if(!rows) return '';
-  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3><p class="panel-sub">${escapeHtml(TX('ui.upg-sum-sub'))}</p>${rows}</div>`;
+  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3>${rows}</div>`;
 }
 document.addEventListener('click', e=>{ const t = e.target && e.target.closest; if(!t) return;
   const go = e.target.closest('[data-facility-upgrades]'); if(go){ e.preventDefault(); openFacilityUpgrades(go.dataset.facilityUpgrades); return; }
@@ -17508,6 +17513,7 @@ function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblew
 // happen" trigger gets built on top of it next; CARD_UNLOCK_SOURCES is deliberately a plain
 // label registry, not a trigger/condition system — no condition-checking is wired to it yet.
 const CARD_UNLOCK_SOURCES = {
+  puzzle: 'Puzzle reward', // 2026-12-25 (package PUZZLE2): the unlock log's name for it
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster', // 2026-10-23 (package RW3)
   tutorialReward: 'Tutorial series reward',
@@ -20950,6 +20956,10 @@ const SYNC3_RELOAD = {
 };
 // SYNC3:END
 // ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
+// 2026-12-25 (package PUZZLE2): the puzzle save rides the progress blob; the screens and data are the lazy group `puzzle` (bramblewood-puzzle-ui.js)
+function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
+function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
+Promise.resolve().then(pzRegisterSave);
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
   const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
@@ -24120,7 +24130,9 @@ const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
-function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; if(name === 'card-notes') bwCardNotesApply(__BW_DATA[name]); else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+// 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
   if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
@@ -24146,7 +24158,7 @@ function ensureGroup(name, retry){
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> ensureGroup(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
     document.head.appendChild(s); }));
 }
-openCardEditor = bwGate(['skill-costs'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
+openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
@@ -26346,7 +26358,7 @@ function medalsGridHTML(){
       <span class="qn-medallion" style="--p:${pct}"><span>${t>=0 ? MEDAL_ICONS[t] : m.icon}</span></span>
       <span class="qn-medal-l">${escapeHtml(m.label)}</span><span class="qn-medal-v">${v.toLocaleString()}${next!=null ? `<small> / ${next.toLocaleString()}</small>` : ''}</span></div>`; }).join('');
 }
-function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals <small>lifetime stats: for bragging, not power</small></h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
+function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals</h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
 // Quests on the Notice board (2026-10-15, user: "Can we show quests in the Notice board?"): a "Your quests" list heads the board,
 // one line per quest still going (today's notices, this week's tier, errands you took, the next step of each Journey) with its
 // progress; a tap scrolls to that quest's note. Finished ones say "Claim!".
@@ -32943,6 +32955,7 @@ ${fogHTML}
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
+  if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
   mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
   mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
@@ -54555,7 +54568,7 @@ function cos2StripHTML(){
   const scOpen = COS.unlocked(((COS.catalogue.proposedSlots || [])[0] || {}).unlock, ctx), sd = scOpen && prof.showcaseCard ? defs[prof.showcaseCard] : null;
   const sc = sd && !sd.locked && !sd.test ? `<span class="cos2-show" title="${escapeAttr(TX('ui.cos2-showcase'))}">${cardTileHTML(sd, {inPlay: true})}</span>` : '';
   const isNew = COS.items().some(it=> COS.isNew(it.id, c));
-  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
+  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small pf-rivals" id="pfRivalsBtn">👁 ${escapeHtml(TX('ui.pf-others'))}</button><button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
 }
 // an achievement's cosmetics, on its row beside the Leaves and Dust
 function cos2AchvChipsHTML(achvId){
@@ -65664,6 +65677,7 @@ function renderHome(){
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   startTipTicker(document.getElementById('homeTipTicker'));
+  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
 // it's the last visited feature page. Fix this. I pressed codex and it went to Forge"): every Home button opens its own page's
@@ -65873,8 +65887,8 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   if(!useRaidTicketItem()){ denyShake(b); showToast(TX('toast.raid-ticket-none'), 'error'); return; }
   try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('toast.raid-ticket-used', {n: currentRaidPoints()}), 'ok');
-  if(b.closest('#view-inventory')) renderInventory();
-  else { const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body); }
+  const bag = b.closest('.inv-bag'); if(bag){ renderInventory(); (bag.querySelector('[data-inv="' + invSel + '"]') || document.querySelector('.inv-ov [data-x]')).focus(); } // 2026-12-25 (UISWARM1): focus stays in the drawer, so Esc works
+  const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body);
 });
 // On the Shop's shelf once the Raid tab is open; one a buy, buying stops at RAID_TICKET_ITEM_CAP held.
 // 2026-10-23 (package RW3, owner on RK2: "You can only buy if they have it. It sells out in one (1). It appearing is random."): the cart
@@ -66088,49 +66102,52 @@ function invVisible(items, seen){
     else if(it.count > 0 || st > 0) out.push(Object.assign({isNew:false}, it)); });
   return {list: out, changed};
 }
+// 2026-12-25 (UISWARM1, owner 12-23 "never be a full page"; board d3c-inv-2): the Chest is a drawer with a belt of pouches; the tapped one unrolls an item window.
+let invSel = null;
+function openInventory(){
+  if(matchState && !matchState.over) return;
+  if(!tabOpen('inventory') || tutorialGateBlocks('inventory')){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; }
+  const el = document.createElement('div'); el.className = 'inv-bag'; invSel = null;
+  bwSheet({title: TX('ui.nav4-chest'), body: el, onOpen: ov=> ov.classList.add('inv-ov')});
+  renderInventory();
+}
 function renderInventory(){
-  const root = document.getElementById('view-inventory'); if(!root) return;
+  const root = document.querySelector('.inv-bag'); if(!root) return;
   const invSeen = loadInvSeen(); let invSeenChanged = false;
   const shown = (items, sk)=>{ const r = invVisible(items.map(it=> Object.assign({}, it, {key: sk + ':' + it.key})), invSeen); if(r.changed) invSeenChanged = true; return r.list; };
-  const defs = getCardDefs(), n = nestState(), st = materiaStore(); // unopened packs left the shelf 2026-10-14 (they open at once)
-  const cell = (icon, count, label, sub)=> `<div class="inv-cell"><span class="inv-ico">${icon}</span><b class="inv-n">${count}</b><span class="inv-label">${escapeHtml(label)}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  // Materia in square slots (2026-10-12, user: "Materia should use square slots. Then its the icon, with a x4 on the btm right.
-  // Hovering over it gives you the name of the item").
-  const slot = (icon, count, name, sub, isNew)=> `<div class="inv-slot ${count ? '' : 'is-empty'} ${isNew ? 'is-new' : ''}" tabindex="0" title="${escapeAttr(name + (sub ? ' · ' + sub : '') + (count ? '' : ' · none left'))}" aria-label="${escapeAttr(name + ': ' + count + (isNew ? ', new' : ''))}"><span class="inv-slot-ico">${icon}</span>${count ? `<b class="inv-slot-n">×${count}</b>` : ''}${isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</div>`;
-  const slots = (list, none)=> list.length ? list.map(it=> slot(it.icon, it.count, it.name, it.sub, it.isNew)).join('') : `<p class="panel-sub inv-none">${none}</p>`;
-  const mat = slots(shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, sub:''})), 'mat'), 'No Materia yet. It comes from duplicates and the road.');
-  const nestCells = Object.keys(NEST_TYPES).map(t=>{ const k = n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length; return k ? cell(NEST_TYPES[t].icon, k, NEST_TYPES[t].name, 'eggs &amp; babies') : ''; }).join('');
-  const crystals = slots(shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', sub:'for Enchanting'})), 'cry'), 'No crystals yet.');
-  const wallet = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> cell(CURRENCY_META[k].glyph, myCurrencies[k]||0, CURRENCY_META[k].label, '').replace('<div class="inv-cell">', `<div class="inv-cell" data-cur-kind="${k}">`)).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
-  // 2026-10-15 (user: "The first 'explanation card' in inventory does not need to be included. Self explanatory." and "Don't show
-  // the 'Scale trail' in inventory."): the heading card is a screen-reader heading only, and the Scale Trail is off the shelf.
-  root.innerHTML = `<div class="inv-page">
-    <h2 class="sr-only">🎒 Inventory</h2>
-    ${featureUnlockedSafe('fieldkit') ? (()=>{ const ic = loadItems().counts;
-      // 2026-10-14 (user: "the field kit subtext 'in a fight against...' -> say skirmish instead, and leave some margin between it
-      // and the item slots"): skirmish wording; the note sits under the slots with its own top margin (.inv-kit-note).
-      const kit = shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, name:d.name, sub:d.desc})), 'kit');
-      // 2026-10-17 (user: "The field kit card itself can also have a pack."): the Field kit is a card with the traveller's satchel
-      // (pixel art, .inv-kit-pack) beside the slots, and it says where items come from (2026-10-23, EB: 2% per ⚡ a Conquest win, at most 3 a day).
-      const left = skirmishKitLeftToday();
-      return `<section class="panel inv-sec inv-kit"><div class="inv-kit-pack" aria-hidden="true"></div><div class="inv-kit-body"><h3>🎒 Field kit <small>${escapeHtml(TX('ui.kit-inv-head', {max: KIT_USES_PER_FIGHT, cap: ITEM_CAP})) /* 2026-10-18 (package Z): two a skirmish */}</small></h3>
-      <div class="inv-slots">${slots(kit, 'Nothing in the kit yet. Win a Conquest fight to find one.')}</div>
-      <p class="panel-sub inv-kit-note">${escapeHtml(TX('ui.kit-inv-note', {max: KIT_USES_PER_FIGHT}))}</p>
-      <p class="panel-sub inv-kit-src">${escapeHtml(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}))} <b class="inv-kit-left ${left ? '' : 'is-done'}">${escapeHtml(left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done'))}</b> · ${escapeHtml(TX('ui.eb-kit-more'))}</p></div></section>`; })() : ''}
-    ${(()=>{ const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', sub:'+' + ENERGY_CAPSULE_AMOUNT + ' Energy'}], 'en'); return cap.length ? `<section class="panel inv-sec"><h3>🔋 Energy capsules <small>tap ⚡ Energy to use one (+${ENERGY_CAPSULE_AMOUNT})</small></h3><div class="inv-slots">${slots(cap, '')}</div></section>` : ''; })()}
-    ${(()=>{ /* 2026-10-18 (guild rename): Rename Tickets, once you've held one */ const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, sub:RENAME_TICKET.desc},
-      {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), sub:TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})},
-      {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), sub:TX('ui.tu2-bonus-ticket-desc')}], 'tk'); // 2026-10-21 (package RK): + the Raid Ticket, with its Use button // 2026-10-23 (TU2): + the Bonus Raid Ticket
-      const notes = [tk.some(t=> t.key === 'tk:rename') ? TX('ui.rename-ticket-inv-note') : '', tk.some(t=> t.key === 'tk:raid' || t.key === 'tk:raidbonus') ? TX('ui.raid-ticket-inv-note') : ''].filter(Boolean).join(' · ');
-      return tk.length ? `<section class="panel inv-sec"><h3>🎫 Tickets <small>${escapeHtml(notes)}</small></h3><div class="inv-slots">${slots(tk, '')}</div>${raidTicketUseBtnHTML('rk-inv-use')}</section>` : ''; })()}
-    <section class="panel inv-sec"><h3>💠 Materia <button type="button" class="btn small" data-inv-go="smith">⚒️ Blacksmith</button></h3><div class="inv-slots">${mat}</div></section>
-    <section class="panel inv-sec"><h3>🪺 In the Nest ${featureUnlockedSafe('nest') ? '<button type="button" class="btn small" data-inv-go="nest">🪺 Nest</button>' /* 2026-10-17 (user): "🪺 Nest", like "⚒️ Blacksmith" */ : `<small>🔒 the Nest opens on Map ${(FEATURE_SPOTS.find(x=> x.key === 'nest') || {mapNumber:4}).mapNumber}</small>`}</h3>${featureUnlockedSafe('nest') || !nestCells ? '' : `<p class="panel-sub">${escapeHtml(eggNeedsNestNote())}</p>`}<div class="inv-grid">${nestCells || '<p class="panel-sub">No eggs or babies right now.</p>'}</div></section>
-    <section class="panel inv-sec"><h3>💎 Enchant crystals <button type="button" class="btn small" data-inv-go="enchant">💎 Enchant</button></h3><div class="inv-slots">${crystals}</div></section>
-    <section class="panel inv-sec"><h3>👛 Wallet</h3><div class="inv-grid">${wallet}</div></section>
-  </div>`;
+  const defs = getCardDefs(), n = nestState(), st = materiaStore();
+  const go = (key, label)=> `<button type="button" class="btn small primary" data-inv-go="${key}">${label}</button>`, line = t=> `<p>${escapeHtml(t)}</p>`;
+  const belts = [];
+  if(featureUnlockedSafe('fieldkit')){
+    const ic = loadItems().counts, left = skirmishKitLeftToday();
+    const use = line(TX('ui.uiswarm1-inv-use')) + line(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}) + ' ' + (left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done')));
+    belts.push(['🎒 Field kit', shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, of:ITEM_CAP, name:d.name, html: line(d.desc) + use})), 'kit')]);
+  }
+  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line(TX('results.eb-capsule-tip', {n: ENERGY_CAPSULE_AMOUNT}))}], 'en');
+  const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, html: line(RENAME_TICKET.desc)},
+    {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
+    {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
+  belts.push(['🎫 Tickets', cap.concat(tk)]);
+  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, html: go('smith', '⚒️ Blacksmith')})), 'mat');
+  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', html: line('for Enchanting') + go('enchant', '💎 Enchant')})), 'cry');
+  belts.push(['💠 Materia', mat.concat(cry)]);
+  const nest = featureUnlockedSafe('nest') ? go('nest', '🪺 Nest') : line(eggNeedsNestNote());
+  belts.push(['🪺 In the Nest', Object.keys(NEST_TYPES).map(t=> ({key:'egg:' + t, icon:NEST_TYPES[t].icon, count:n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length, name:NEST_TYPES[t].name, html: line('eggs & babies') + nest})).filter(it=> it.count)]);
+  const items = belts.flatMap(b=> b[1]);
+  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span><b class="inv-slot-n" aria-hidden="true">${it.count}</b>${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
+  const coins = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> `<span class="inv-cell" data-cur-kind="${k}" title="${escapeAttr(CURRENCY_META[k].label)}" aria-label="${escapeAttr(CURRENCY_META[k].label)}">${CURRENCY_META[k].glyph} <b class="inv-n">${myCurrencies[k]||0}</b></span>`).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
+  root.innerHTML = `<div class="inv-win" aria-live="polite"></div>
+    ${belts.filter(b=> b[1].length).map(b=> `<div class="inv-belt" role="group" aria-label="${escapeAttr(b[0])}">${b[1].map(pouch).join('')}</div>`).join('') || '<p class="inv-none">Nothing in the kit yet. Win a Conquest fight to find one.</p>'}
+    <div class="inv-coins">${coins}</div>`;
   if(invSeenChanged) saveInvSeen(invSeen);
-  root.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
-    if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); });
+  const win = root.querySelector('.inv-win');
+  const open = key=>{ const it = items.find(x=> x.key === key); invSel = it ? key : null;
+    root.querySelectorAll('[data-inv]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.inv === invSel)));
+    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3><b>${it.count}${it.of ? ' / ' + it.of : ''}</b>${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
+    win.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
+      if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); }); };
+  root.querySelectorAll('[data-inv]').forEach(b=> b.onclick = ()=> open(b.dataset.inv));
+  open(invSel);
 }
 // ---- Wildpaths (2026-10-11, user: "JUST for PVE - im thinking of a PASSIVE SKILL system also. for now, maybe just keep
 // that idea in mind, create the page for it, create the logo for it, and put it somewhere. It is a scrawling path, like
@@ -70383,9 +70400,7 @@ function guildBrowseListHTML(list){
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
   const rank = rankForRating(myRating);
-  return `<div class="panel player-preview-panel">
-    <h2>⚔️ What rivals see</h2>
-    <p class="panel-sub">This is you on the other side of the board: your name and look, and the deck you play with (your active deck${d ? `, “${escapeHtml(d.name)}”` : ''}).</p>
+  return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar()) /* UI16 (2026-11-02, note 1): your player card, as rivals see it */}>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
@@ -70396,6 +70411,9 @@ function playerPreviewHTML(){
       ${tabOpen('deck') ? '<button type="button" class="btn small" id="ppEditDeckBtn">🃏 Edit this deck</button>' : ''}
     </div>
   </div>`;
+}
+function openRivalsView(){
+  bwSheet({title: TX('ui.pf-others'), body: playerPreviewHTML(), onOpen: ov=>{ const b = ov.querySelector('#ppEditDeckBtn'); if(b) b.onclick = ()=>{ bwSheetClose(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); }; }});
 }
 // About you (2026-10-07, user: "the account page should say my email and i should be able to enter
 // other details such as hobby and name and birthday if i want... I wanted to do birthday related
@@ -70408,24 +70426,19 @@ function savePersonal(p){ try{ localStorage.setItem(PERSONAL_KEY, JSON.stringify
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function aboutYouHTML(){
   const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
-  return `<details class="panel about-you" ${p.hobby || p.birthday ? '' : 'open'}><summary><h3>🌱 About you <small>optional</small></h3></summary>
-    <p class="panel-sub">Only you can see these. ${isSignedIn() ? 'Saved privately with your account.' : 'Saved on this device.'}</p>
-    <label class="ay-row"><span>Hobby</span><input type="text" id="ayHobby" maxlength="40" placeholder="e.g. birdwatching" value="${escapeAttr(p.hobby || '')}"></label>
-    <div class="ay-row"><span>Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
-      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>
-    <p class="panel-sub ay-note">🎂 On your birthday the Bramblewood leaves you a gift. No year needed.</p>
-  </details>`;
+  return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
 }
 function wireAboutYou(){
-  const h = document.getElementById('ayHobby'), m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
-  if(!h) return;
+  const m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
+  if(!m) return;
   const save = ()=>{
-    const p = loadPersonal(); p.hobby = h.value.trim().slice(0, 40);
-    if(m.value && d.value){ const md = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`; if(md !== p.birthday){ p.birthday = md; } }
+    const p = loadPersonal();
+    if(m.value && d.value) p.birthday = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`;
     else if(!m.value && !d.value) delete p.birthday;
     savePersonal(p); checkBirthdayGift();
   };
-  h.addEventListener('change', save); m.addEventListener('change', save); d.addEventListener('change', save);
+  m.addEventListener('change', save); d.addEventListener('change', save);
 }
 // Birthday gift: once per calendar year, on (or the first visit after midnight of) your birthday.
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};
@@ -70484,7 +70497,7 @@ function profileCollectionCardHTML(){
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
     <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
-      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span><small>${escapeHtml(TX('ui.score-sub'))}</small></span>
+      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
@@ -70831,24 +70844,12 @@ function profileHeroHTML(){
     </button>
     <div class="pf-who">
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
-      <div class="pf-status">${isSignedIn() ? '<span class="pf-dot ok"></span>Synced to your account' : '<span class="pf-dot"></span>Guest · saved on this device'}${cloudCardAdmin ? ' · <span class="admin-badge">🛡 Admin</span>' : ''}</div>
-      ${'' /* RES3 (2026-10-26, R9): the level bar is the full-width track under the hero (res3LevelTrackHTML) */}
+      ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
+    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
       <span class="conquest-rank-badge">${rank.label}</span>
-      <small>Rating ${Math.round(myRating)}</small>
     </div>
     ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
-  </section>`;
-}
-function profileTilesHTML(){
-  const c = collectionStats(), L = playerLevelInfo();
-  const pct = (a, b)=> b ? Math.round(a/b*100) : 0;
-  const tile = (ico, big, label, sub, bar, tip)=> `<div class="pf-tile" title="${escapeAttr(tip)}"><span class="pf-tile-ico">${ico}</span><b>${big}</b><span class="pf-tile-k">${label}</span>${bar!=null ? `<span class="pf-tile-bar"><span style="width:${bar}%"></span></span>` : ''}<small>${sub}</small></div>`;
-  return `<section class="pf-tiles">
-    ${tile('📚', c.levelSum, 'Collection level', `the sum of every owned card's level (max ${c.levelMax})`, pct(c.levelSum, c.levelMax), 'Every card you own, added up by its Forge level')}
-    ${tile('🗂️', pct(c.owned, c.total) + '%', 'Collection', `${c.owned} of ${c.total} cards unlocked`, pct(c.owned, c.total), 'How many of the game’s cards you have unlocked')}
-    ${tile('🎨', pct(c.skins, c.skinTotal) + '%', 'Skins', `${c.skins} of ${c.skinTotal} (plain + foil per card)`, pct(c.skins, c.skinTotal), 'Each card has a plain print and a foil; more finishes are coming')}
   </section>`;
 }
 function profileAchievementsCardHTML(){
@@ -70862,18 +70863,15 @@ function profileAchievementsCardHTML(){
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
-function profileAccountHTML(){
-  if(!isSignedIn()) return `<div class="panel pf-account" id="cloudAccountPanel"><h3>🔑 Sign in</h3><p class="panel-sub">Save your progress to an account and play online. <span id="cloudSyncStatusLine"></span></p>${authFormHTML('profile')}</div>`;
-  return `<div class="panel pf-account" id="cloudAccountPanel">
-    <h3>☁️ Account</h3>
-    <dl class="pf-facts">
-      <dt>Signed in as</dt><dd><b>${escapeHtml(cloudUserLabel || 'Your account')}</b>${cloudUserEmail && cloudUserEmail !== cloudUserLabel ? `<small>${escapeHtml(cloudUserEmail)}</small>` : ''}</dd>
-      <dt>Sync</dt><dd id="cloudSyncStatusLine">Checking…</dd>
-    </dl>
+// 2026-12-25 (PROFILE2): one line (who, synced or not) that opens to the account, birthday, tutorial resets and sign out
+function profileAccountHTML(extra){
+  const on = isSignedIn();
+  const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
     ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
-      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}
-    <button type="button" class="btn small" id="cloudSignOutBtn">Sign out</button>
-  </div>`;
+      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX('ui.pf-signin'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+    ${body}${extra}
+  </details>`;
 }
 function openCharacterEditor(){
   let ov = document.getElementById('pfCharOverlay');
@@ -71048,28 +71046,22 @@ function wireTutorialReset(root){
 }
 function renderProfile(){
   const root = document.getElementById('view-profile');
+  // 2026-12-25 (PROFILE2, owner 09:50 "boxy UI"): your card on your map's art, then one calm sheet; account things fold away
+  const bg = typeof conquestSelectedMap === 'string' && TENT_BG.has(conquestSelectedMap) ? conquestSelectedMap : 'm1';
   root.innerHTML = `<div class="pf">
+    <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
     ${profileHeroHTML()}
     ${res3LevelTrackHTML() /* RES3 (2026-10-26, R9, B1) */}
-    ${profileTilesHTML()}
-    <div class="pf-grid">
-      <div class="pf-col">
-        <div class="panel pf-wallet"><h3>👛 Wallet</h3><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
-        ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
-        ${profileAchievementsCardHTML()}
-        ${profileUpgradesHTML() /* 2026-10-18 (package DK, owner 00:08): one row per place; each opens that place's ⬆️ Upgrades tab */}
-        ${profileMedalsHTML() /* 2026-10-15: Medals moved here from the Notices */}
-        ${playerPreviewHTML()}
-      </div>
-      <div class="pf-col">
-        ${profileAccountHTML()}
-        ${aboutYouHTML()}
-        ${tutorialResetHTML() /* 2026-11-13 (package UI52) */}
-        <button class="btn danger pf-logout" id="logoutBtn">🚪 Log out of this device</button>
-        ${adminProfileToolsHTML()}
-      </div>
+    <div class="pf-sheet">
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
+      ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
+      ${profileAchievementsCardHTML()}
+      ${profileUpgradesHTML() /* 2026-10-18 (package DK, owner 00:08): one row per place; each opens that place's ⬆️ Upgrades tab */}
+      ${profileMedalsHTML() /* 2026-10-15: Medals moved here from the Notices */}
+      ${loadRecentOpponents().length ? matchLogPanelHTML() /* 2026-10-21 (package AR): the match log, moved here from the Arena */ : ''}
+      ${profileAccountHTML(aboutYouHTML() + tutorialResetHTML() /* 2026-11-13 (package UI52) */ + `<button type="button" class="btn small ghost pf-logout" id="logoutBtn">🚪 ${escapeHtml(TX(isSignedIn() ? 'ui.pf-signout' : 'ui.pf-logout'))}</button>`)}
     </div>
-    ${matchLogPanelHTML() /* 2026-10-21 (package AR): the match log, moved here from the Arena */}
+    ${adminProfileToolsHTML()}
   </div>`;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
@@ -71077,18 +71069,13 @@ function renderProfile(){
   document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; } // 2026-10-18 (package C)
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
-  const ppEdit = document.getElementById('ppEditDeckBtn'); if(ppEdit) ppEdit.addEventListener('click', ()=>{ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+  document.getElementById('pfRivalsBtn').onclick = openRivalsView;
   document.getElementById('logoutBtn').addEventListener('click', async()=>{
     if(isSignedIn()){ if(!(await bwAsk(TX('dialog.log-out-your-progress-is-saved')))) return; signOutAndSwitch(); return; }
     if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
     clearMyProfile();
     matchHistoryList = null;
     showLoginScreen();
-  });
-  const signOutBtn = document.getElementById('cloudSignOutBtn');
-  if(signOutBtn) signOutBtn.addEventListener('click', async ()=>{
-    if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved')))) return;
-    await signOutAndSwitch();
   });
   const statusLine = document.getElementById('cloudSyncStatusLine');
   if(statusLine) statusLine.textContent = !sbClient ? 'Cloud sync unavailable right now.' : (isSignedIn() ? '✅ Active, your progress is backed up' : (cloudReady ? 'Playing as a guest.' : 'Connecting…'));
@@ -71848,6 +71835,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
+  if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
@@ -71915,7 +71903,6 @@ function switchTab(tab, covered){
   document.getElementById('view-ranking').hidden = tab!=='ranking';
   { const va = document.getElementById('view-achievements'); if(va) va.hidden = tab!=='achievements'; }
   { const vp = document.getElementById('view-paths'); if(vp) vp.hidden = tab!=='paths'; }
-  { const vi = document.getElementById('view-inventory'); if(vi) vi.hidden = tab!=='inventory'; }
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
@@ -71942,7 +71929,6 @@ function switchTab(tab, covered){
   if(tab==='profile') safeRender('Profile', renderProfile);
   if(tab==='ranking') safeRender('Ranking', renderRanking);
   if(tab==='achievements') safeRender('Achievements', renderAchievementsPage);
-  if(tab==='inventory') safeRender('Inventory', renderInventory);
   if(tab==='trail') safeRender('Trail', renderTrailPage); // 2026-10-26 (package RES4)
   // 2026-10-17 (user: "Stomping Grounds default: On load, load the main screen, not the last seen card."): coming in from another page
   // always opens the Stomping Grounds at its front (the top of the page, the Hero Hall), with no card close-up left open over it.

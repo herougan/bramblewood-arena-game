@@ -123,7 +123,7 @@ const byMap = id=> G.CONQUEST_MAPS.find(m=> m.id === id), node = (mid, k)=> byMa
 }
 
 // --- 7. texts
-{ const keys = ['ui.eb-kit-src', 'ui.eb-kit-left', 'ui.eb-kit-done', 'ui.eb-kit-more', 'results.eb-capsule', 'results.eb-capsule-tip', 'results.eb-ticket-tip'];
+{ const keys = ['ui.eb-kit-src', 'ui.eb-kit-left', 'ui.eb-kit-done', 'results.eb-capsule', 'results.eb-capsule-tip', 'results.eb-ticket-tip'];
   keys.forEach(k=> ok(TEXT[k], '7. TX key ' + k));
   for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
     keys.forEach(k=> ok(pack[TEXT[k]], `7. ${code} translates "${TEXT[k]}"`)); }
