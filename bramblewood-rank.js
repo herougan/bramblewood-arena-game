@@ -169,6 +169,7 @@ function applyResult(st0, rec){
   if(st.bonusUntil && st.pts < st.bonusUntil && gain > 0 && won) { bonus += gain * (G.resetBonus.mult - 1); }
   if(k.lossCap > 0) gain = Math.max(gain, -k.lossCap); // a run never moves you down more than lossCap, drift included
   let pts = st.pts + gain + bonus;
+  if(rec.room != null) pts = Math.min(pts, st.pts + Math.max(0, rec.room)); // RANK2 (2026-12-25): the server's day cap: what may still be gained today
   if(st.shield > 0){ pts = Math.max(pts, tierFloor(t0)); st.shield--; }
   pts = Math.max(0, st.floor, pts);
   const t1 = tierOf(pts);
@@ -204,7 +205,7 @@ function softReset(st0){ const st = copy(st0); return kindOf(st.kind).resets ? r
 function ensureSeason(st0, season){
   const st = copy(st0), a = monthIndex(st.season), b = monthIndex(season);
   if(a == null || b == null || b <= a){ if(a == null) st.season = season; return st; }
-  st.lastPeak = {season: st.season, peak: st.peak}; // the month-end payout reads this (the reset below starts a new peak)
+  st.lastPeak = {season: st.season, peak: st.peak, end: shownLevel(shown(st))}; // end: the tier the month closed on (RANK2: "New month: Heartwood to Thicket") // the month-end payout reads this (the reset below starts a new peak)
   if(kindOf(st.kind).resets) for(let i = 0; i < Math.min(b - a, CFG.reset.maxMonths); i++) resetOnce(st);
   else st.peak = st.pts == null ? 0 : shownLevel(shown(st));
   st.season = season; return st;

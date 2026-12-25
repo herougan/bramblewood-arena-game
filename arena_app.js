@@ -6054,7 +6054,7 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; idle(()=>{ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); };
+    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
     idle(mk);
     return b;
   }
@@ -7126,8 +7126,8 @@ const SoundKit = (()=>{
   // 2026-12-15 (package LAG1): the pack opener's cues are baked in idle slices too (each is a few ms, the legendary shimmer's 0.9 s of noise 10+ ms at 1x), not inside the tear / reveal frames;
   // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
-    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); },
-    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
+  WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1); 2026-12-25 (STORY2): first in line, a scene can come before any fight ends
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -8969,7 +8969,7 @@ function renderCodex(){
   if(codexSubTab==='skills' && !tabOpen('skillcodex')) codexSubTab = 'browse';
   if(codexSubTab==='maps' && !tabOpen('mapcodex')) codexSubTab = 'browse';
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
-  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
+  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); storyTwoShelf(body); /* 2026-12-25 (STORY2) */ return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; } // 2026-12-25 (package PUZZLE2): the Puzzles page; offline it says so
   if(codexSubTab==='halloffame'){
@@ -16703,7 +16703,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} } // 2026-12-23 (package DOPA1): a climb's moment
+function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); } // 2026-12-25 (RANK2): the climb's moment follows the rank (rankMoment), not this Elo
 // A raid trophy shard map, cleaned (2026-10-19, package RC): {raidId: whole n >= 0}; anything else is dropped.
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
@@ -21689,7 +21689,7 @@ function stackPlace(el, inner){ // moves el only when its own place crosses a co
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
 }
-function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length); }
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
@@ -22101,7 +22101,7 @@ function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (lo
 // a window is up only when it is shown: the page keeps #splashScreen, #factionScreen and #tutorialDeckPickerScreen as hidden role=dialog (a [hidden] or display:none one is no window)
 function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
 function s1lBusy(){ try{ return !!(storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
-async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
+async function s1lWhenFree(map, hold){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || playSubTab !== 'conquest' || conquestSelectedMap !== map.id) return false; if(hold && hold()) i--; else if(!s1lBusy()) return true; await sleep(400); } return false; } // hold(): a wait outside the 30 s (STORY2: the map-clear packs)
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
   try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
@@ -22119,17 +22119,18 @@ function storyGuideArrive(map, o){
     { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
         s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
-    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    if(!(o && o.now) && storyTwoArrive(map)) return; // 2026-12-25 (STORY2): a story beat just reached goes first; the map's own lines come with the next visit
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map) && !storyTwoHere(map.id))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
 }
 // the ender's panel opens: its forecast line, until the ender is beaten
 function storyGuideEnder(map, node){
-  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map)) return;
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map) || storyTwoHere(map.id)) return;
     const fl = loadDialogueFlags(), rows = S1L.filter(r=> r[2] === 'end' && s1lAt(r, map) && !fl['s1l:' + r[0]]); if(rows.length) s1lPlay(map, rows); }catch(err){}
 }
 // The Thistle Baron (1-5): two lines on the stage before the first fight (a boss scene), a bark the round before each prick, and results lines
 function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
-function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
+function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') && storyBanterHere(mapId, node) ? bossBanterId() : null; }
 function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; } // the engine pricks in round r when r > 1 and r % every === 0 (bossGimmickTick): the bark is in the round before
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
@@ -22152,6 +22153,39 @@ function storyResultsHTML(m){
     return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
 }
 // STORY1LINES:END
+// STORY2:BEGIN (2026-12-25, package STORY2, owner 12-25 11:16): "Where did the river go?" (docs/design/story2-2026-12-25.md). A small beat every 3 maps (a line or two in the
+// dock, after the map's second win), a big one every 7 (the stage, after its last fight is first cleared); Maps 21 and 42 have only the big one. The beats and their
+// lines: bramblewood-story2.js (edit the story there), loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
+const STORY2_SIZES = __STORY2_SIZES__; // map number -> 'small' | 'big', copied from bramblewood-story2.js by the build
+function storyTwoKind(n){ return STORY2_SIZES[n] || ''; }
+// the beat this map will show (or has shown) at the current setting, none when it was already behind the player ('old'): its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
+let storyTwoDown = false; // the beats file did not load: this visit goes on without the story, and the guides speak
+function storyTwoHere(mapId){ if(storyTwoDown) return ''; const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && !m.sub ? mapNumberOf(mapId) : 0, k = loadDialogueFlags()['s2:' + n] === 'old' ? '' : storyTwoKind(n), mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
+function storyBanterHere(mapId, node){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), e = m && mapEnderNodeOf(mapId); return !!e && e.key === node.key && !storyTwoHere(mapId) && !S1L.some(r=> r[2] === 'end' && s1lAt(r, m)); }
+// the beat to play now, 0 for none. The first look on a save marks everything already behind the player, and of several reached at once only the furthest plays:
+// the others go straight to the "Story so far" list, so nobody gets a flood.
+function storyTwoDue(){
+  const fl = loadDialogueFlags(), done = new Set(loadConquestProgress().completed || []), mode = storyScenesMode();
+  const won = (id, k)=> done.has(conquestNodeId(id, k)), at = [];
+  for(const n of Object.keys(STORY2_SIZES).map(Number)){ const k = storyTwoKind(n); if(fl['s2:' + n]) continue; const id = mapIdAt(n), e = mapEnderNodeOf(id); if(!e) continue;
+    if(won(id, e.key) || (k === 'small' && CONQUEST_MAPS.find(x=> x.id === id).nodes.filter(x=> won(id, x.key)).length >= 2)) at.push(n); }
+  const n = !fl['s2:on'] || mode === 'off' ? 0 : at.filter(x=> mode === 'full' || storyTwoKind(x) === 'big').pop() || 0;
+  if(!fl['s2:on']) setDialogueFlag('s2:on', true);
+  at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, 'old'); });
+  return n;
+}
+// 2026-12-25 (STORY2 review): the XP bar, the "Level N!", its gifts and the packs of a map clear come first, however long the player takes over them. The packs wait for the title and the XP bar
+// (packRevealReady), so a scene that looked at the title alone started under the opener. An XP bar owed for over 15 s no longer holds, as for the packs.
+function storyTwoHold(){ try{ return packRevealBusy() || !!(pl1XpPending && Date.now() - pl1XpPending.at < 15000) || dopaQ.length > 0 || !!(window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) /* the level's gift banner */ || !!document.querySelector('.pl1-xp-float, .fxf-lvlh, #deckSwapOverlay') /* + the swap offer the new cards bring */; }catch(e){ return false; } }
+function storyTwoArrive(map){
+  const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
+  const ok = ()=> currentTab === 'play' && playSubTab === 'conquest' && conquestSelectedMap === map.id && !s1lBusy() && !storyTwoHold(); // asked again once the pictures are in
+  (async ()=>{ try{ await ensureGroup('story2').catch(()=>{ storyTwoDown = true; }); if(storyTwoDown) return; await sleep(1200); // the map settles first; then storyTwoHold (XP, level-up, packs) and s1lBusy (title, windows, a running talk)
+      if(await s1lWhenFree(map, storyTwoHold) && await BramblewoodStory2.play(n, ok)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; if(storyTwoDown) storyGuideArrive(map); } })();
+  return true;
+}
+function storyTwoShelf(body){ if(Object.keys(loadDialogueFlags()).some(k=> /^s2:\d/.test(k))) ensureGroup('story2').then(()=> BramblewoodStory2.shelf(body)).catch(()=>{}); }
+// STORY2:END
 // ---- Conquest-first onboarding (2026-10-03, explicit: "When you finish the tutorial, the leaves
 // push apart, and your map is revealed. At the start, there isn't even the map tab, just this small
 // map and possibility. No shop, no deck edit. But as you conquer, you spot 'game interactibles' as
@@ -25727,7 +25761,8 @@ function xpMilestones(){
   if(loadTutorialDone()) out.push({id:'tutorial', xp:100, label:'Finished the tutorial'});
   const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length;
   [[10,150],[25,300],[50,600],[100,1000],[200,2000]].forEach(([n,xp])=>{ if(owned>=n) out.push({id:'col:'+n, xp, label:`Collected ${n} cards`}); });
-  [[1550,300],[1650,600],[1800,1000],[2000,2000],[2200,3000]].forEach(([r,xp])=>{ if(myRating>=r) out.push({id:'rank:'+r, xp, label:`Reached rating ${r}`}); });
+  // 2026-12-25 (RANK2): five tiers in place of five old ratings (their ids kept, so nothing is paid twice)
+  [[1550,300,'Heartwood'],[1650,600,'Elderwood'],[1800,1000,'Ironbark'],[2000,2000,'Moonwood'],[2200,3000,'Starwood']].forEach(([r,xp,t])=>{ if(rankAtLeastName(t)) out.push({id:'rank:'+r, xp, label:`Reached ${t}`}); });
   const st = loadLifetimeStats();
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
@@ -25761,7 +25796,6 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
 const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
@@ -25799,18 +25833,11 @@ function dopaPump(){
   const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
   const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
 }
-// a rating change (saveRatingLocal): a climb at the end of a fight, not a rating a sign-in brought
-function dopaRankNote(before, after){
-  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
-  if(m.dopaRank) return; m.dopaRank = 1; // 2026-12-23 (DOPA1 review): each fight saves its rating once; a later save (a sign-in's cloud pull) is not its climb
-  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
-  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
-  if(!isFinite(best)) best = a.tierIndex;
-  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
-  if(step <= 0) return;
+// a climb at the end of a fight or a run. 2026-12-25 (RANK2): from rankMoment (a, b = {tierIndex, sub, subs, tier, label}); big = a tier's first reach
+function dopaRankNote(a, b, big){
   const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
   if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
-  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: !!big, level, labels}));
 }
 // achievements ready to claim that nobody announced yet (the milestone check after a save)
 function dopaAchvCheck(){
@@ -27032,21 +27059,21 @@ function pvpCandidates(std){
 function pickPvpStranger(seed, std){
   let recent = []; try{ recent = JSON.parse(localStorage.getItem(PVP_RECENT_KEY)||'[]'); }catch(e){}
   const lvl = std ? (deckPowerLevel(std, null) || 1) : myPvpDeckLevel();
-  const res = Ghosts.matchPvp({rating: myRating, deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
+  const res = Ghosts.matchPvp({rating: rankPoolRating() /* RANK2 (2026-12-25): near your rank; in placement near its next guess */, deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
   if(res.opponent){ recent = [res.opponent.owner].concat(recent.filter(o=> o!==res.opponent.owner)).slice(0, 5); try{ localStorage.setItem(PVP_RECENT_KEY, JSON.stringify(recent)); }catch(e){} }
   return res;
 }
 function pvpOpponentPool(){ return {decks: pvpCandidates()}; } // kept for older callers/tests
 function recordMyPvpDeck(stdDeck){
   if(!Ghosts) return;
-  const tier = Ghosts.tierIndexForRating(myRating);
+  const mine = rankPoolRating(), tier = Ghosts.tierIndexForRating(mine); // RANK2
   if(stdDeck){ // 2026-10-23 (package RW3, AR-1): your Standard deck joins the Standard pool only
-    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: Math.round(myRating), deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
+    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: mine, deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
     try{ localStorage.setItem(PVP_STD_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpStdDecks(), se, 200))); }catch(e){}
     livePushGhost('pvp', PVP_STD_STAGE + tier, {deck: se.deck, rating: se.rating, deckLevel: se.deckLevel, format:'standard'});
     return;
   }
-  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: Math.round(myRating), deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
+  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: mine, deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
   try{ localStorage.setItem(PVP_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpDecks(), entry, 200))); }catch(e){}
   livePushGhost('pvp', tier, {deck: entry.deck, rating: entry.rating, deckLevel: entry.deckLevel});
 }
@@ -27057,7 +27084,7 @@ function pvpTileHTML(){
     ${pvpPortentHTML()}
     <span class="amb-ico">⚔️</span><span class="amb-lbl">PvP</span>
     <span class="amb-sub">A stranger's deck from your tier</span>
-    <span class="async-run-line">🏅 ${escapeHtml(rankForRating(myRating).label)} · rating ${Math.round(myRating)} · your deck Lv ${myPvpDeckLevel()}</span>
+    <span class="async-run-line">🏅 ${escapeHtml(rankLabel('collection'))} · your deck Lv ${myPvpDeckLevel()}</span>
     <span class="async-run-line"><b>${left}/${PVP_TICKETS_PER_DAY}</b>🎟️${nx==null ? '' : ` ${clockText(nx)}`}</span>
   </button>`;
 }
@@ -27065,9 +27092,11 @@ function settlePvpAfterMatch(m){
   const won = m.winner===1;
   // Elo against the stranger's own rating (async: only your rating moves).
   const oppRating = (m.pvpGhost && m.pvpGhost.rating) || Ghosts.tierMidRating(Ghosts.tierIndexForRating(myRating));
-  const { newRating, delta } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
+  const { newRating } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
   myRating = newRating; saveRatingLocal(); cloudPushRating();
-  m.pvpRatingDelta = delta;
+  // 2026-12-25 (RANK2): the rank is worked out apart from this Elo (which still sorts old decks and earns the rating milestones)
+  try{ m.rankOut = rankFinish('collection', matchUidOf(m), won ? 1 : m.winner === 0 ? 0 : -1, rankFromRating(oppRating), out=>{ m.rankOut = out; m.pvpRatingDelta = out.d || 0; if(matchState === m) document.querySelectorAll('.winloss-card .rank2-res').forEach(e=>{ e.innerHTML = rankOutHTML(out); }); }); }catch(e){ m.rankOut = null; console.warn('rank', e); } // the rewards below are paid whatever happens here
+  m.pvpRatingDelta = (m.rankOut || {}).d || 0;
   // Deliberately low raw rewards (MASTER item 10): the big rewards come from quests.
   // 2026-10-10 (user: "a new material gained from arena fights (PVP). Dust and leaves gained should be minimal. Dust
   // should be 0-1, most of the time 0. Leaves should be <5"): Laurels are the Arena's own reward.
@@ -27239,7 +27268,7 @@ function wireArenaFieldShowcase(root){
   if(!root._ar3Outside){ root._ar3Outside = true; document.addEventListener('pointerdown', e=>{ if(!root.isConnected) return; if(!(e.target.closest && e.target.closest('[data-ar3-field]'))) root.querySelectorAll('[data-ar3-field].is-open').forEach(el=>{ el.classList.remove('is-open'); el.setAttribute('aria-expanded', 'false'); }); }, true); }
 }
 function arenaPvpPairHTML(){
-  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), rk = rankForRating(myRating), sd = loadStandardDeck(), sdN = deckTotal(sd);
+  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), sd = loadStandardDeck(), sdN = deckTotal(sd);
   const tk = `<span class="ar3-tk" title="${escapeAttr(TX('ui.ar-tickets-tip', {cap: PVP_TICKETS_PER_DAY}))}"><b>${left}/${PVP_TICKETS_PER_DAY}</b> 🎟️${nx == null ? '' : ` <small>+1 ${clockText(nx)}</small>`}</span>`;
   return `<div class="ar3-pvp" role="group" aria-label="PvP">
     <div class="ar3-pvp-row">
@@ -27248,7 +27277,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="${escapeAttr(_t('Ranking'))}">🏅 <b>${escapeHtml(rankLabel('collection'))}</b></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -32581,7 +32610,7 @@ function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); loc
 function pl1SwapNeverOffer(k, defs){ const d = (defs || getCardDefs())[k]; if(!d) return true;
   return pl1SwappedOut().has(k) || starterDeckCardIds().has(k) || d.rarity === 'starter' || d.rarity === 'basic' || !!d.basic || !!d.tutorial || (d.attack||0) + (d.health||0) <= 3; }
 function maybeOfferDeckSwap(){
-  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && mapTitleHold()){ setTimeout(maybeOfferDeckSwap, 400); return; }
+  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen') /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
   if(!pendingDeckSwap || !pendingDeckSwap.length || (typeof matchState !== 'undefined' && matchState) || document.getElementById('deckSwapOverlay') || document.querySelector('.starter-step') || tutorialRewardPopPending) return;
   // not over a pack being opened, nor with one still waiting to be shown (2026-10-15); the opener calls back when it closes
   // 2026-10-18: ...nor while a won pack is floating up into the opener (packRevealBusy covers the queue, the flight and the opener)
@@ -32735,7 +32764,7 @@ function mapBossWire(map, body, fresh){
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
-    if(mapBossBusy()){ if(dialoguesPending.size || ++tries < 60) return setTimeout(go, 400); return; } // 2026-12-25 (TESTDEBT8): NPC lines are not counted (their clocks hold under a window since UISWARM1 tutorial, so three lines can outlast 24 s and the reveal was lost); they always end, and leaving the map ends this wait. // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
+    if(mapBossBusy()){ if(dialoguesPending.size || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || ++tries < 60) return setTimeout(go, 400); return; } // 2026-12-25 (TESTDEBT8): NPC lines are not counted, nor a story scene (STORY2) (their clocks hold under a window since UISWARM1 tutorial, so three lines can outlast 24 s and the reveal was lost); they always end, and leaving the map ends this wait. // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the seen-write is its own function (lagscan reviewed: once for each map)
   setTimeout(go, 700);
 }
@@ -37364,6 +37393,7 @@ function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta); // the runs before this one (finishRun counts it next)
   const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
+  rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
   expCosSync(p); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
@@ -37552,6 +37582,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
+  rankOpen('expedition', run.id); // 2026-12-25 (RANK2)
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -43262,7 +43293,7 @@ function startMatchInner(mode, opts, standardDeck){
   if(mode==='pvp'){
     if(!Ghosts) return;
     if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; } // 2026-10-21 (package AR): a refused Standard PvP leaves the format off
-    asyncStage = pvpStageForRating(myRating);
+    asyncStage = pvpStageForRating(rankPoolRating());
     try{ fxHook('pvpTicketUsed'); }catch(e){} // 2026-10-15 batch F: the ticket tears
     try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){} // 2026-11-19 (package REL2): no NPC bubble over the first PvP board
     setDialogueFlag('rel2_pvp_seen', true);
@@ -43325,6 +43356,7 @@ function startMatchInner(mode, opts, standardDeck){
     // never retroactively changes an in-progress match. leaderUid is set once the leader is
     // actually summoned onto the board; null before that and if no leader was ever chosen.
     standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
+  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null); // 2026-12-25 (RANK2)
   lastBoardSig = {1:null, 2:null}; // fresh match, fresh board — never let a stale signature from a previous match skip a real render
   knownBoardUids = new Set(); // fresh match — uids reset with it, so no carried-over "already seen" state either
   if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
@@ -43334,7 +43366,7 @@ function startMatchInner(mode, opts, standardDeck){
     const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
     const opp = mode==='pc'
       ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
-      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankForRating(asyncGhost.rating).label} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
+      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
       : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
     if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
     matchState.opponentName = opp.name;
@@ -54033,7 +54065,7 @@ const AVATAR_TITLES = [
   {id:'skirmisher', label:'Skirmisher', hint:'Win your first Conquest fight', unlocked:()=> (loadConquestProgress().completed||[]).some(id=> !/tutorial/.test(id))},
   {id:'trailblazer', label:'Trailblazer', hint:'Clear the Bramblewood Outskirts', unlocked:()=> conquestMapCleared('m1')},
   {id:'collector', label:'Collector', hint:'Own 50 different cards', unlocked:()=> Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length>=50},
-  {id:'raider', label:'Raider', hint:'Reach Rating 1600', unlocked:()=> myRating>=1600},
+  {id:'raider', label:'Raider', hint:'Reach the Elderwood rank', unlocked:()=> rankAtLeastName('Elderwood') || myRating>=1600 /* earned under the old rating: kept */},
   {id:'warden', label:'Warden of the Grove', hint:'Clear Caves & Alcoves', unlocked:()=> conquestMapCleared('m4')},
   {id:'champion', label:'Champion of Bramblewood', hint:'Win the whole campaign', unlocked:()=> conquestMapCleared('m11')},
 ];
@@ -54181,9 +54213,8 @@ function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{
 // what the unlock checks read from the game (one progress read per call)
 function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
-  const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
-    rankAtLeast: r=> tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    rankAtLeast: rankAtLeastName, // 2026-12-25 (RANK2): a new player's old 1500 read as Heartwood
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
@@ -54303,7 +54334,7 @@ function cos2StatValue(id){
     case 'highestMap': { const n = cos2HighestMap(); return n >= 0 ? _t('Map {n}', {n}) : '-'; }
     case 'favouriteCard': { const c = COS.topOf(st.cardUse); return c && defs[c] ? _t(defs[c].name) : '-'; }
     case 'favouriteTribe': { const t = COS.topOf(st.tribeWins); return t ? t.charAt(0).toUpperCase() + t.slice(1) : '-'; }
-    case 'arenaRating': return num(myRating);
+    case 'arenaRating': return rankLabel('collection'); // 2026-12-25 (RANK2): the rank, not the old rating
     case 'bestStreak': return num(Math.max(ms.bestWinStreak || 0, st.bestStreak));
     default: return num(st[id]);
   }
@@ -55579,11 +55610,10 @@ function liveResultHTML(m){
   if(m.mode!=='liveRanked') return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
-      <span class="conquest-rank-badge" title="${escapeAttr(TX('results.your-ranked-tier-after-this-match'))}">${m.liveRankAfter.label}</span>
-      <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>
       ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}` : note ? `
       <span class="hud-pill" role="status">${TX(note)}</span>` : `
-      <span class="hud-pill" title="${escapeAttr(TX('results.your-rating-was-updated-server-side'))}">${TX('results.rating-updated-check-ranking-for-your')}</span>`}
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>`}
     </div>`;
 }
 function matchStatsHTML(m){
@@ -55635,7 +55665,7 @@ function matchStatsHTML(m){
   // own gauntlet branch above).
   const pReward = m.pvpRewardEarned;
   const pvpHTML = (m.mode==='pvp' && pReward) ? `<div class="winloss-conquest-rewards">
-      <span class="hud-pill ${m.pvpRatingDelta>=0?'raid-rating-up':'raid-rating-down'}">${TX('results.rating-2', {v1: m.pvpRatingDelta>=0?'▲':'▼', pvpRatingDelta: Math.abs(m.pvpRatingDelta)})}</span>
+      <div class="rank2-res">${rankOutHTML(m.rankOut)}</div>
       <span class="hud-pill forge-cur-gold">${TX('results.maple-leaves', {mapleLeafIconHTML: mapleLeafIconHTML(), v2: rewardCountSpan(pReward.gold)})}</span>
       ${pReward.laurels ? `<span class="hud-pill cur-laurels" title="${escapeAttr(TX('results.laurels-earned-only-in-arena-fights'))}">${TX('results.laurels', {v1: rewardCountSpan(pReward.laurels)})}</span>` : ''}
       ${pReward.dust ? `<span class="hud-pill forge-cur-dust">${TX('results.dust', {v1: rewardCountSpan(pReward.dust)})}</span>` : ''}
@@ -69583,53 +69613,7 @@ function netErrorHTML(what, retryName, retryFn){
 }
 // The message an error carries, for the toast after a failed write the player asked for (else a plain "try again").
 function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
-let cloudLeaderboard = null; // top 50 profiles by rating, newest fetch wins; null = not loaded yet
-let cloudLeaderboardError = false; // 2026-10-18 (R3-WP3): the last load failed: shown as an error + Retry, not "no players yet"
-async function loadLeaderboard(){
-  if(!sbClient){ setTimeout(()=>{ if(sbClient) loadLeaderboard(); }, 1500); return; } // initCloudSync() may not have finished yet
-  try{
-    const { data, error } = await sbClient.from('profiles').select('id, display_name, rating').order('rating', {ascending:false}).limit(50);
-    if(error) throw error;
-    cloudLeaderboard = data || []; cloudLeaderboardError = false;
-  }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
-  if(currentTab==='ranking') renderRanking();
-}
-// 2026-12-25 (package UISWARM1-RANKING): the owner's mix of "podium" and "tier ladder" (12-23); each tier is a painted map, no boxed panels
-const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
-function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; } // the lowest rating of tier i (rankForRating's own edges)
-function renderRanking(){
-  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
-  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
-  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
-  root.innerHTML = `<div class="uwr">
-    <div class="uwr-side">
-      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
-        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
-        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
-        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
-        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
-      </section>
-      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
-      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
-    </div>
-    <section class="uwr-board">
-      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
-      <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
-        : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
-        : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </section>
-  </div>`;
-  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
-  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
-  if(cloudLeaderboard===null) loadLeaderboard();
-}
-function leaderboardTableHTML(rows){
-  // 2026-10-18 (R3-WP3): Online Raid is hidden (ONLINE_RAID_VISIBLE), so point at the rated fights that exist: Arena PvP and Ranked Live.
-  if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
-    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
-  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
-}
+// 2026-12-25 (package RANK2): the page (renderRanking), its boards and the ranks' own save are in bramblewood-rank-ui.js
 
 /* ============================================================
    Guilds (#278). Minimal v1: create a guild (name/tag/icon), browse and join an existing one,
@@ -70093,13 +70077,12 @@ function guildBrowseListHTML(list){
 // the banner a rival gets for you — avatar, name, title, rank — over your active deck's showcase.
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
-  const rank = rankForRating(myRating);
   return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar()) /* UI16 (2026-11-02, note 1): your player card, as rivals see it */}>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
         <div class="pp-who"><div class="pp-name ui16-name">${ui16NameHTML(loadAvatar(), myProfile ? myProfile.name : 'Guest')}</div><div class="pp-title">${escapeHtml(avatarTitleLabel(loadAvatar()))}</div></div>
-        <span class="conquest-rank-badge pp-rank">${rank.label}</span>
+        <span class="conquest-rank-badge pp-rank">${escapeHtml(rankLabel('collection'))}</span>
       </div>
       ${d ? deckShowcaseHTML(d) : '<p class="panel-sub">No deck yet.</p>'}
       ${tabOpen('deck') ? '<button type="button" class="btn small" id="ppEditDeckBtn">🃏 Edit this deck</button>' : ''}
@@ -70528,7 +70511,7 @@ function renderTrailPage(){
 }
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500); // a new month's leftovers are paid soon after start-up
 function profileHeroHTML(){
-  const av = loadAvatar(), L = playerLevelInfo(), rank = rankForRating(myRating);
+  const av = loadAvatar(), L = playerLevelInfo();
   const name = myProfile ? myProfile.name : 'Guest';
   return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2) */}
     <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
@@ -70540,8 +70523,8 @@ function profileHeroHTML(){
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
       ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
-      <span class="conquest-rank-badge">${rank.label}</span>
+    <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
+      <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>
     </div>
     ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
   </section>`;

@@ -5562,24 +5562,32 @@
   .uwr-you .btn{margin-top:8px; min-height:44px; text-shadow:none;}
   .uwr ol{list-style:none; margin:0; padding:0;}
   .uwr-ladder{display:flex; flex-direction:column; gap:3px;}
-  .uwr-ladder li{display:flex; justify-content:space-between; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.5)), var(--map-art) center / cover;}
+  .uwr-ladder li b{flex:1;} .uwr-ladder li{display:flex; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.5)), var(--map-art) center / cover;}
   .uwr-ladder li.is-me{box-shadow:inset 0 0 0 3px #f4b73c; height:56px; font-size:18px;} .uwr-ladder li.is-me b::before{content:'▶ '; color:#f4b73c;}
-  .uwr h3{margin:0 0 8px; font:800 18px 'Baloo 2',system-ui,sans-serif; color:inherit;}
   .uwr-guest{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; font-size:13px;}
   .uwr ol.uwr-podium{display:flex; align-items:flex-end; gap:6px; margin-bottom:8px;}
   .uwr-podium li{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; line-height:1.2; min-height:128px; padding:6px 4px; border-radius:12px 12px 0 0; background:rgba(255,226,170,.14); border-top:3px solid #c9a25e;}
   .uwr-podium li:first-child{order:2; min-height:148px; border-top-color:#f4b73c;} .uwr-podium li:nth-child(3){order:3; min-height:116px;}
-  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
-  .uwr-list li{display:grid; grid-template-columns:28px 22px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
-  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .uwr-dot{display:block; width:22px; height:22px; border-radius:6px; background:var(--map-art) center / cover;}
+  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium li > span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
+  .uwr-list li{display:grid; grid-template-columns:28px 24px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
+  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list li > span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .uwr li.is-me{background:rgba(244,183,60,.24);}
-  .uwr-me p:first-child{display:flex; gap:10px; align-items:center; margin:0; min-height:40px; padding:0 12px; border-radius:10px; background:rgba(244,183,60,.24);} .uwr-me em{font-style:normal;} .uwr-me span{flex:1; font-weight:800;} .uwr-me .uwr-guest{margin:8px 0 0;} .uwr-guest .btn{min-height:44px;}
+  .uwr-me > p{display:flex; gap:10px; align-items:center; margin:0; min-height:40px; padding:0 12px; border-radius:10px; background:rgba(244,183,60,.24);} .uwr-me em{font-style:normal;} .uwr-me span{flex:1; font-weight:800;} .uwr-me .uwr-guest{margin:8px 0 0;} .uwr .uwr-guest .btn{min-height:44px; height:44px;}
   .uwr .empty-hint{color:var(--page-ink);}
+  /* 2026-12-25 (package RANK2): placement pips, a result's line and why, the board's two tabs, the Expedition's rank */
+  .rank2-pips{display:inline-flex; gap:6px; vertical-align:middle;} .rank2-pips i{width:14px; height:16px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:rgba(140,120,90,.55);} .rank2-pips i.on{background:#f4b73c;}
+  .rank2-out{display:inline-flex; align-items:center; gap:8px; font-weight:800;} .rank2-why{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 12px; font-size:13px; font-weight:600; opacity:.9;}
+  .rank2-res{display:flex; flex-direction:column; align-items:center; gap:4px; flex-basis:100%; min-height:24px;} .rank2-last{margin-top:6px;} .rank2-last .rank2-out > b, .rank2-last .rank2-out > .rank2-hex{display:none;}
+  .rank2-d.raid-rating-up, .rank2-last .raid-rating-up, .rank2-res .raid-rating-up{color:#8ee79a;} .rank2-d.raid-rating-down, .rank2-last .raid-rating-down, .rank2-res .raid-rating-down{color:#ffab9d;}
+  .rank2-hex{--w:24px; position:relative; flex:none; display:inline-grid; place-items:center; width:var(--w); height:calc(var(--w)*1.12); font-style:normal; text-shadow:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:#2b1709;}
+  .rank2-hex::before{content:''; position:absolute; inset:calc(var(--w)*.06); clip-path:inherit; background:radial-gradient(circle at 50% 30%, #fffbe8 0, var(--c) 38%, var(--d) 100%);} .rank2-hex > span{position:relative; font-size:calc(var(--w)*.52); line-height:1;}
+  .uwr-ladder .rank2-hex{--w:32px;} .uwr-podium .rank2-hex{--w:36px;} .uwr-you h2{display:flex; align-items:center; justify-content:center; gap:10px;} .uwr-you h2 .rank2-hex{--w:44px;} .rank2-foot{margin:2px 0 0; text-align:center; font-size:13px; opacity:.85;}
+  .rank2-tabs{display:flex; gap:8px; margin-bottom:10px;} .rank2-tabs .btn{flex:1 1 auto; min-height:44px; padding-inline:8px; white-space:nowrap;} .uwr-you small{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; opacity:.95; margin-top:4px;}
+  .rank2-ex{display:flex; align-items:center; justify-content:center; gap:12px; padding:4px 0; text-shadow:0 1px 4px #000;} .rank2-ex .rank2-hex{--w:44px;} .rank2-ex > span:not(.rank2-pips){display:flex; flex-direction:column; align-items:flex-start;} .rank2-ex b{font:800 19px 'Baloo 2',system-ui,sans-serif;} .rank2-ex small{font-size:13px;}
   .uwr-ladder small{padding:1px 7px; border-radius:8px; background:rgba(14,10,6,.8); text-shadow:none;} .uwr-ladder small:empty{display:none;}
   /* phone: one column, you and the podium before the tier ladder */
   @media (max-width:899px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
-    .uwr-you{order:1;} .uwr-me{order:2;} .uwr h3{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr-ladder{order:5;} .uwr ol.uwr-list{order:6;} }
+    .uwr-you{order:1;} .uwr-me{order:2;} .rank2-tabs{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr ol.uwr-list{order:5;} .uwr-ladder{order:6;} .rank2-foot{order:7;} }
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
   .rank-row.rank-row-head{font-weight:700; color:var(--ink-muted); font-size:11px; text-transform:uppercase; letter-spacing:.03em; background:none;}
@@ -14152,6 +14160,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .pro-editor .pro-row{padding:4px 0;}
 .wl-pro-note{margin:6px 0 0; font-size:13px; font-weight:700; color:#e7c66a;}
 /* 2026-12-17 (STORY1-LINES): the Thistle Baron's (and the hedgehog's) first results lines: a portrait chip, no stage */
+.s2-row{display:flex; flex-wrap:wrap; gap:8px;} /* 2026-12-25 (STORY2): the "Story so far" list */
 .s1l-res{display:flex; flex-direction:column; gap:6px; margin:8px auto 0; max-width:420px; text-align:left;}
 .s1l-chip{display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:12px; background:rgba(0,0,0,.28); color:inherit;}
 .s1l-chip .dlg-portrait{width:56px; height:56px;} .s1l-chip .dlg-portrait-ico{font-size:32px;}

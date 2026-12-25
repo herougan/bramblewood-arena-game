@@ -18,13 +18,13 @@
 
 ## Screens
 
-`switchTab(tab)` (renders through `safeRender`): home → `renderHome`, codex → `renderCodex`, play → `renderPlay`, deck → `renderDeckSection`, shop → `renderShop`, nest → `renderNest`, promotion → `renderPromotionPage`, market → `renderFleaMarket`, profile → `renderProfile`, ranking → `renderRanking`, achievements → `renderAchievementsPage`, inventory → `renderInventory`, trail → `renderTrailPage`, stomp → `renderStomp`, paths → `renderWildpaths`, guild → `renderGuild`, friends → `renderFriends`, admin → `renderAdmin`
+`switchTab(tab)` (renders through `safeRender`): home → `renderHome`, codex → `renderCodex`, play → `renderPlay`, deck → `renderDeckSection`, shop → `renderShop`, nest → `renderNest`, promotion → `renderPromotionPage`, market → `renderFleaMarket`, profile → `renderProfile`, ranking → `renderRanking`, achievements → `renderAchievementsPage`, trail → `renderTrailPage`, stomp → `renderStomp`, paths → `renderWildpaths`, guild → `renderGuild`, friends → `renderFriends`, village → `renderVillage`, admin → `renderAdmin`
 `renderPlay` by `playSubTab`: dungeons → `renderDungeonsSubTab`, arena → `renderArenaSubTab`, practice → `renderPracticeSubTab`, raid → `renderRaidSubTab`, autobattle → `renderAutobattleSubTab`, expedition → `renderExpeditionSubTab`, sandbox → `renderSandboxSubTab`, conquest → `renderConquestSubTab`
-`renderCodex` by `codexSubTab`: brambles → `bramblesTabHTML`, skills → `renderSkillBook`, maps → `mapCodexHTML`, reference → `referenceHTML`, halloffame → `hallOfFameTabHTML`, deleted → `renderDeletedTab`, txns → `renderTxnsTab`
+`renderCodex` by `codexSubTab`: brambles → `bramblesTabHTML`, skills → `renderSkillBook`, maps → `mapCodexHTML`, reference → `referenceHTML`, puzzles → `pzCall`, halloffame → `hallOfFameTabHTML`, deleted → `renderDeletedTab`, txns → `renderTxnsTab`
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2164, `escapeAttr` 1494, `getCardDefs` 678, `numOr` 436, `boardCardEl` 395, `showToast` 335, `reducedMotion` 301, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 147, `switchTab` 136, `mapNumberOf` 117, `fightSafe` 105, `sk1Patch` 95, `denyShake` 89, `loadConquestProgress` 86, `conquestNodeId` 84, `isSignedIn` 81, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 75, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `mainConquestMaps` 61, `grantText` 61, `grantCurrency` 60, `fxLevel` 60, `tabOpen` 57, `renderPlay` 55, `loadTutorialDone` 55, `loadDialogueFlags` 53, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `unlockCardForPlayer` 49, `saveCurrencies` 49, `mapIdAt` 48, `skillDefOf` 45, `isMapUnlocked` 44, `dnFloat` 44, `deckTotal` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `setDialogueFlag` 38, `loadTutorial2Done` 38, `loadFactionChoice` 36, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `copyLevel` 35, `referenceBaseDefs` 34, `copyModelOn` 34
+`escapeHtml` 2004, `escapeAttr` 1463, `getCardDefs` 676, `numOr` 436, `boardCardEl` 395, `showToast` 330, `reducedMotion` 299, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 118, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 88, `denyShake` 88, `conquestNodeId` 85, `isSignedIn` 80, `sleep` 79, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 72, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `mainConquestMaps` 62, `grantText` 61, `fxLevel` 60, `grantCurrency` 59, `tabOpen` 58, `loadTutorialDone` 55, `renderPlay` 54, `updateCardStatusDisplay` 52, `loadDialogueFlags` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 45, `deckTotal` 45, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `setDialogueFlag` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 39, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -56,6 +56,7 @@
 - `SAVEFAST1_PROGRESS`: savefast1-2026-12-16.js, sync3-2026-12-16.js
 - `STORY1STAGE`: no test names it
 - `STORY1LINES`: story1lines-2026-12-17.js
+- `STORY2`: story2-2026-12-25.js
 - `DOPA1`: dopa1-2026-12-23.js
 - `DOPA2`: dopa2-2026-12-24.js
 - `PALE_DESERT`: no test names it
@@ -64,8 +65,6 @@
 - `TUTORIAL_LEVEL0_UT`: animal-tags-2026-10-19.js
 - `ROGUE2_FIGHT`: no test names it
 - `EXPASYNC4`: no test names it
-- `ROGUE2_UI`: no test names it
-- `EXPASYNC5L`: no test names it
 - `CD1_BOSS`: cd1-2026-12-14.js
 - `UI19_MC_SKILLS`: no test names it
 - `UI17_OVERVIEW`: ui17-2026-11-03.js

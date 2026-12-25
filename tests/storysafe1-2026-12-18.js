@@ -77,13 +77,16 @@ async function browser(){
       const routes = {pvp:"(()=>{ const d = window.__bwMainDeck(); return startLiveRankedMatch({myDeck:d, oppDeck:d, mySeat:1, myCharacter:'castle', oppCharacter:'castle', oppName:'Stub'}); })()",
         expedition:"(()=>{ expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); expeditionUpdate(s=>{ s.run.pending = {k:'fight', foe:{ghost:1}, seed:5}; return true; }); return startExpeditionFight(); })()",
         raid:"(()=>{ isSignedIn = ()=> true; myCurrencies.raidPoints = 10; deckSizeOkOrWarn = ()=> true; cloudRaidBosses = [{id:'bx', name:'Bx', stats:{hqHp:60, deck:window.__bwMainDeck()}}]; return startRaidMatch('bx'); })()"};
+      await pg.evaluate("ensureGroup('expedition')"); // 2026-12-25: the Expedition's code loads on first use (EXSHELL1); a player opens its page first
       await pg.evaluate("window.dialogueReadMs = ()=> 600000; DIALOGUES.ss_d = {lines:[{who:'shieldback', text:'Dock one.'}, {who:'swiftpaw', text:'Dock two.'}]};");
+      await pg.evaluate("ensureGroup('expedition')"); await pg.waitForFunction("typeof expeditionStartRun === 'function'", null, {timeout: 20000}); // 2026-12-25 (RANK2): EXSHELL1 moved the Expedition's screens into a file loaded on first use
       for(const [k, code] of Object.entries(routes)){
         await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
         await stage(pg); await pg.evaluate(code); const s = await up(pg), m = await pg.evaluate('!!matchState');
         ok(m && s.el === 0 && !s.staging && s.dock === 0, `${k}: the fight runs, the stage and the dock's lines are gone ` + JSON.stringify([m, s])); }
+      // (the paused Expedition's question is closed first: since UISWARM1 2026-12-25 a line waits while a window is up)
       // the resume path (the map's rejoin, Home's Continue, the Expedition resume): a saved fight comes back with no stage or dock line over it
-      await pg.evaluate("switchTab('home'); matchState = null; startMatch('ai', {}); saveResumeSnapshot(); matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
+      await pg.evaluate("switchTab('home'); matchState = null; startMatch('ai', {}); saveResumeSnapshot(); matchState = null; document.querySelectorAll('.bw-text-dialog').forEach(d=> d.remove()); switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
       await stage(pg); const rr = await pg.evaluate("resumeAbandonedMatchNow()"), s2 = await up(pg), m2 = await pg.evaluate('!!matchState');
       ok(m2 && s2.el === 0 && !s2.staging && s2.dock === 0, 'resume: the fight is back, the stage and the dock\'s lines are gone ' + JSON.stringify([rr, m2, s2]));
       await ctx.close(); }

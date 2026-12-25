@@ -7,6 +7,7 @@ name: Lab build
 on:
   workflow_dispatch:
   push:
+    branches: [main] # owner 12-25 19:51: GitHub runs only for a release
     paths:
       - 'tools/lab/**'
       - '.github/workflows/lab-build.yml'
