@@ -125,7 +125,7 @@ function bestOf(){ return CHAPTERS.flatMap(c=>{ const l = ITEMS.filter(i=> i.cha
 let S = null; // the open reel, null when closed
 const NOOPS = ['renderBoard', 'renderHand', 'renderMatchUI', 'renderHUD', 'saveResumeSnapshot', 'clearResumeSnapshot', 'updateHqHpDisplay', 'displayHqDamage', 'updateCardHpDisplay', 'updateCardStatusDisplay', 'updateCardAtkDisplay', 'updateCardWaitDisplay', 'markFieldRow'];
 function hold(){
-  const h = {match:matchState, fns:{}, html:D.documentElement.className, body:D.body.className, bodyStyle:D.body.getAttribute('style'), htmlStyle:D.documentElement.getAttribute('style'), fx:D.documentElement.dataset.fx, st:W.setTimeout, si:W.setInterval, raf:W.requestAnimationFrame, tweens:new Set(gsap.globalTimeline.getChildren(true, true, true)), scale:gsap.globalTimeline.timeScale(), timers:new Set(), ivs:new Set(), rafs:new Set(), zone:0, focus:D.activeElement, scroll:W.scrollY};
+  const h = {match:matchState, fns:{}, html:D.documentElement.className, body:D.body.className, bodyStyle:D.body.getAttribute('style'), htmlStyle:D.documentElement.getAttribute('style'), fx:D.documentElement.dataset.fx, st:W.setTimeout, si:W.setInterval, ears:[], tweens:new Set(gsap.globalTimeline.getChildren(true, true, true)), scale:gsap.globalTimeline.timeScale(), timers:new Set(), ivs:new Set(), zone:0, focus:D.activeElement, scroll:W.scrollY};
   matchState = null;
   NOOPS.concat('fxLevel').forEach(k=>{ if(typeof W[k] === 'function'){ h.fns[k] = W[k]; W[k] = ()=> undefined; } });
   W.fxLevel = ()=> 'high'; D.documentElement.dataset.fx = 'high'; // the reel shows the full look whatever this device's Effects level is
@@ -133,19 +133,21 @@ function hold(){
   const zoned = (fn, set, box)=> function(){ if(set && box.id != null) set.delete(box.id); h.zone++; try{ return fn.apply(this, arguments); }finally{ h.zone--; } };
   W.setTimeout = function(fn, ms, ...a){ if(!(h.zone || h.gs) || typeof fn !== 'function') return h.st.call(W, fn, ms, ...a); const b = {}; b.id = h.st.call(W, zoned(fn, h.timers, b), (ms || 0)/L.speed, ...a); h.timers.add(b.id); return b.id; };
   W.setInterval = function(fn, ms, ...a){ if(!(h.zone || h.gs) || typeof fn !== 'function') return h.si.call(W, fn, ms, ...a); const id = h.si.call(W, zoned(fn), (ms || 0)/L.speed, ...a); h.ivs.add(id); return id; };
-  W.requestAnimationFrame = function(fn){ if(!(h.zone || h.gs)) return h.raf.call(W, fn); const b = {}; b.id = h.raf.call(W, zoned(fn, h.rafs, b)); h.rafs.add(b.id); return b.id; };
+  // key and pointer listeners a modal effect (a chest, a boss scene) puts on the page: gone with it
+  [D, W].forEach(t=>{ t.addEventListener = function(type, fn, o){ if(h.zone || h.gs) h.ears.push([t, type, fn, o]); return EventTarget.prototype.addEventListener.call(t, type, fn, o); }; });
   h.t0 = ()=>{ h.gs = 1; }; h.t1 = ()=>{ h.gs = 0; }; gsap.ticker.add(h.t0, false, true); gsap.ticker.add(h.t1);
   try{ W.BramblewoodShaders.destroyAll(); }catch(e){} // Home's scene canvas: the reel's own weather is the one canvas while it is open
   return h;
 }
-function sweep(h){ // between two items and at the end: every timer, frame, tween, overlay and canvas the last effect left
-  h.timers.forEach(clearTimeout); h.ivs.forEach(clearInterval); h.rafs.forEach(cancelAnimationFrame); [h.timers, h.ivs, h.rafs].forEach(s=> s.clear());
+function sweep(h){ // between two items and at the end: every timer, listener, tween, overlay and canvas the last effect left (frame loops end by themselves: they check that their element is on the page, and the shared ones must not be cut)
+  try{ W.FX.V.chestStop(); }catch(e){}
+  h.timers.forEach(clearTimeout); h.ivs.forEach(clearInterval); h.timers.clear(); h.ivs.clear(); h.ears.splice(0).forEach(([t, k, f, o])=> t.removeEventListener(k, f, o));
   gsap.globalTimeline.getChildren(true, true, true).forEach(t=>{ if(!h.tweens.has(t)) t.kill(); }); gsap.globalTimeline.timeScale(L.speed);
   L.stop(); $('#vrFrame').innerHTML = ''; try{ W.BramblewoodShaders.destroyAll(); }catch(e){} try{ W.BramblewoodPlaces && BramblewoodPlaces.stop(); }catch(e){}
   matchState = null; D.documentElement.className = h.html; D.body.className = h.body + ' vfxreel-on'; h.bodyStyle == null ? D.body.removeAttribute('style') : D.body.setAttribute('style', h.bodyStyle);
 }
 function release(h){
-  sweep(h); gsap.ticker.remove(h.t0); gsap.ticker.remove(h.t1); W.setTimeout = h.st; W.setInterval = h.si; W.requestAnimationFrame = h.raf;
+  sweep(h); gsap.ticker.remove(h.t0); gsap.ticker.remove(h.t1); W.setTimeout = h.st; W.setInterval = h.si; delete D.addEventListener; delete W.addEventListener;
   Object.keys(h.fns).forEach(k=>{ W[k] = h.fns[k]; }); matchState = h.match; gsap.globalTimeline.timeScale(h.scale || 1);
   D.body.className = h.body; D.documentElement.dataset.fx = h.fx || ''; h.htmlStyle == null ? D.documentElement.removeAttribute('style') : D.documentElement.setAttribute('style', h.htmlStyle);
 }
