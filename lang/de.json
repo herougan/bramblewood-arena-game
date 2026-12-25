@@ -851,7 +851,6 @@
  "Egg drop chance: {p}": "Ei-Chance: {p}",
  "Eggs": "Eier",
  "Eggs and babies": "Eier und Junge",
- "Eggs and babies: {n}": "Eier und Junge: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Eier stehen auf keiner Liste: Ein Kampf lässt hin und wieder eines fallen, und seine Art richtet sich nach dem Deck des Kampfes. Baby-Karten auf den Listen oben tragen eine Baby-Plakette und werden nicht gezählt.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "In beliebige Richtung: sie neigt zur Mitte. Sie hält neben der Einheit an, auf die sie prallt.",
  "Elder Tortoise": "Alte Landschildkröte",
@@ -7255,5 +7254,8 @@
  "Not found yet": "Noch nicht entdeckt",
  "Go": "Hin",
  "{rarity} card": "Karte ({rarity})",
- "Puzzles need a connection the first time. Try again soon.": "Rätsel brauchen beim ersten Mal eine Verbindung. Versuch es bald wieder."
+ "Puzzles need a connection the first time. Try again soon.": "Rätsel brauchen beim ersten Mal eine Verbindung. Versuch es bald wieder.",
+ "About the Nest": "Über das Nest",
+ "Marsh": "Sumpf",
+ "Mountain": "Berg"
 }

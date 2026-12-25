@@ -851,7 +851,6 @@
  "Egg drop chance: {p}": "卵が出る確率：{p}",
  "Eggs": "卵",
  "Eggs and babies": "卵と赤ちゃん",
- "Eggs and babies: {n}": "卵と赤ちゃん：{n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "卵はどのリストにも載りません。戦闘で時々1つ落ち、その種類は戦闘のデッキに従います。上のリストにある幼体カードには「幼体」の印が付き、数えません。",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "どちらへも：中央寄りになる。ぶつかったユニットの隣で止まる。",
  "Elder Tortoise": "長老リクガメ",
@@ -7256,5 +7255,8 @@
  "Not found yet": "未発見",
  "Go": "行く",
  "{rarity} card": "{rarity}カード",
- "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。"
+ "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。",
+ "About the Nest": "ネストについて",
+ "Marsh": "湿原",
+ "Mountain": "山"
 }

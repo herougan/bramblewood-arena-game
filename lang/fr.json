@@ -851,7 +851,6 @@
  "Egg drop chance: {p}": "Chance d’œuf : {p}",
  "Eggs": "Œufs",
  "Eggs and babies": "Œufs et petits",
- "Eggs and babies: {n}": "Œufs et petits : {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Les œufs ne figurent sur aucune liste : un combat en offre un de temps en temps, et son espèce suit le deck du combat. Les cartes Bébé des listes ci-dessus portent une pastille Bébé et ne sont pas comptées.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "D’un côté ou de l’autre : elle penche vers le milieu. Elle s’arrête à côté de l’unité qu’elle heurte.",
  "Elder Tortoise": "Tortue ancestrale",
@@ -7256,5 +7255,8 @@
  "Not found yet": "Pas encore trouvée",
  "Go": "Y aller",
  "{rarity} card": "Carte {rarity}",
- "Puzzles need a connection the first time. Try again soon.": "Les énigmes demandent une connexion la première fois. Réessaie bientôt."
+ "Puzzles need a connection the first time. Try again soon.": "Les énigmes demandent une connexion la première fois. Réessaie bientôt.",
+ "About the Nest": "À propos du Nid",
+ "Marsh": "Marais",
+ "Mountain": "Montagne"
 }

@@ -1,6 +1,9 @@
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
+## 2026-12-25 Package UISWARM1-NEST: the Nest as a place
+- **Players:** the Nest is one scene on a ground you choose (Meadow, Marsh or Mountain). The nest that needs you is big, with one gold button; the others sit in a row. Nests are the painted nest art. The intro, egg count and tips are gone; help and the Nurse master's details sit behind one (i) button. Upgrades is one sheet. Eggs in the fill window show their art.
+- **Code:** the hidden card grid and its pager left (dead since TU2); app script 4,489 characters smaller before the new texts. Decisions UISWARM1-NEST-1..3; `docs/design/uiswarm1/nest.md`.
 
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.

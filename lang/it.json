@@ -851,7 +851,6 @@
  "Egg drop chance: {p}": "Probabilità di uovo: {p}",
  "Eggs": "Uova",
  "Eggs and babies": "Uova e cuccioli",
- "Eggs and babies: {n}": "Uova e cuccioli: {n}",
  "Eggs are on no list: a fight drops one now and then, and its kind follows the fight's deck. Baby cards on the lists above carry a Baby pill and are not counted.": "Le uova non sono in nessuna lista: uno scontro ne lascia una ogni tanto, e il suo tipo segue il mazzo dello scontro. Le carte Cucciolo nelle liste qui sopra hanno un'etichetta Cucciolo e non vengono contate.",
  "Either way: it leans toward the middle. It stops beside the unit it crashes into.": "Da un lato o dall’altro: tende verso il centro. Si ferma accanto all’unità che urta.",
  "Elder Tortoise": "Testuggine Anziana",
@@ -7256,5 +7255,8 @@
  "Not found yet": "Non ancora scoperto",
  "Go": "Vai",
  "{rarity} card": "Carta {rarity}",
- "Puzzles need a connection the first time. Try again soon.": "La prima volta gli enigmi richiedono una connessione. Riprova presto."
+ "Puzzles need a connection the first time. Try again soon.": "La prima volta gli enigmi richiedono una connessione. Riprova presto.",
+ "About the Nest": "Info sul Nido",
+ "Marsh": "Palude",
+ "Mountain": "Montagna"
 }
