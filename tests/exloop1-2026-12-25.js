@@ -37,12 +37,12 @@ const atShop = (seed, day)=> walk(seed, day || 700, 1, (r, p)=> p.k === 'shop');
   ok(R.botAnswer(ctx, a, 2) && a.pending.k === 'shop' && a.pending.used, 'and gives the Shop back'); ok(!R.choose(ctx, a, {enter: true}, 1), 'once a Shop'); const way = a.pending.path[1], held = a.pending.stock[1];
   ok(R.choose(ctx, a, {leave: true, path: 1}, 1) && a.pending.k === 'fight' && a.sys === way && a.round === 2, 'out by the second way'); R.fightDone(ctx, a, true, 0, 1, null); R.choose(ctx, a, {skip: true}, 1); while(a.pending.k === 'steps') R.choose(ctx, a, {skip: true}, 1);
   eq([a.pending.sys, a.pending.stock[0], a.pending.held], [way, held, 0], 'the chosen system, and the held card first in the next Shop');
-  ok(R.choose(ctx, a, {hold: 0}, 1) && a.pending.held === null, 'let go'); const big = clone(a); big.army = {'water-vole': EX.MIN_FLOOR}; big.shells = 9; ok(!R.choose(ctx, big, {buy: 5, card: 'water-vole'}, 1), 'Trim keeps the army floor'); }
+  ok(R.choose(ctx, a, {hold: 0}, 1) && a.pending.held === null, 'let go'); const big = clone(a); big.army = {'water-vole': big.floor}; big.shells = 9; ok(!R.choose(ctx, big, {buy: 5, card: 'water-vole'}, 1), 'Trim keeps the army floor'); }
 
 // 4. Shells: the income, the cash-out, artefacts in small numbers
 { const run = R.newRun('cash', null, 1, V, 703); while(run.pending.k !== 'fight') R.botAnswer(ctx, run, 1); run.twist = 'sunlit'; run.relics = []; const s0 = run.shells; R.fightDone(ctx, run, false, 0, 1, null); eq(run.shells - s0, EX.L5.INCOME[0], 'a lost fight pays the same'); eq(run.hearts, EX.HEARTS - 1, 'a loss costs a heart');
   eq(R.cashOut(run), 1, 'cash out for 1'); const s1 = run.shells, n = R.armySize(run); ok(R.choose(ctx, run, {skip: true}, 1) && run.shells === s1 + 1 && R.armySize(run) === n, 'the cash-out');
-  const f = x=> R.fxOf(run, R.ARTS[x].fx); eq([f('purse').winShells, f('acorn').shells, f('pebble').skip, f('shellNecklace').off, f('royalCharter').off, f('kingsRansom').shells], [1, 4, 1, 1, 3, 20], 'artefacts in small Shells'); ok(f('shellNecklace').price === undefined && R.ARTS.purse.fx.winShells === 5, 'the shared data is untouched');
+  const f = x=> R.fxOf(run, R.ARTS[x].fx); eq([f('purse').winShells, f('acorn').shells, f('pebble').skip, f('shellNecklace').off, f('royalCharter').off, f('kingsRansom').shells], [1, 2, 1, 1, 3, 20], 'artefacts in small Shells (EXBAL2: the Acorn 2 and Health)'); ok(f('shellNecklace').price === undefined && R.ARTS.purse.fx.winShells === 5, 'the shared data is untouched');
   eq(R.missionOf(run, 'hoard').n, EX.L5.HOARD, 'Hoard\'s own target'); run.relics = ['tradersScale']; const shop = R.openStop(ctx, run, 'shop'); run.pending = shop; run.shells = 30; const v = R.shopView(ctx, run).items; eq([shop.off, v[3].price], [2, Math.max(1, v[3].full - 2)], '2 Shells off'); R.choose(ctx, run, {buy: 3}, 1); eq(R.shopView(ctx, run).items[4].price, v[4].full, 'spent on the first good'); }
 
 // 5. replay, snapshots, saves
