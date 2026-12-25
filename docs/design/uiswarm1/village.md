@@ -6,7 +6,7 @@ Boards on the table (d4canvas/project): village-notes.dc.html, d3a-village-1..5-
 |---|---|---|---|
 | A Village page: the painted scene, no panels, one line of text | owner 12-23 "recall our village map exploration" | decided direction; scene is my pick over boards D3 1-5 (UISWARM1-VILLAGE-1) | built |
 | Starts tiny, nothing to drag | owner 12-23 | decided | built (Map 11 cleared) |
-| Ends big, drag with a finger | owner 12-23 | decided | built (scrolls at 390 from Map 13; at 1366 the whole map fits) |
+| Ends big, drag with a finger | owner 12-23 | decided | built (at 390 it starts on the three doors and drags right from Map 13; at 1366 the whole map fits) |
 | Grows with the road: Maps 11, 13, 15, 20 | steps7-8 "Unlocks by map" | my pick of which picture at which map | built |
 | Door: a Village entry in the Camp row once Map 11 is cleared | Step 8 "the village grows out of the Nest" | my pick (UISWARM1-VILLAGE-2) | built |
 | The Nest, Forge and Shop buildings open those pages | few words, no duplicate menus | my pick | built |

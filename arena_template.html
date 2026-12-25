@@ -12615,11 +12615,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #forgePool.pool-grid, #codexGrid.grid-view:not(.full-art){--cs-gap:10px; grid-template-columns:repeat(auto-fill, var(--card-full-col)); justify-content:center; column-gap:var(--cs-gap);}
 /* On a phone the browsing screens use the whole width (the content column is 80% wide everywhere, 312 of 390px, which left room for
    4 cards of only 68px). */
-@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market):not([hidden])){max-width:none;}
+@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village):not([hidden])){max-width:none;}
   /* and the frames around their grids are thinner, so a phone's 4 Full cards come out at about 80px (the 86px of CS-3 needs the grid to
      run edge to edge) */
-  :is(#view-codex, #view-deck, #view-nest, #view-market){padding-left:0; padding-right:0;}
-  :is(#view-codex, #view-deck, #view-nest, #view-market) .panel{padding-left:10px; padding-right:10px;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village){padding-left:0; padding-right:0;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village) .panel{padding-left:10px; padding-right:10px;}
   #myDeckPool{padding-right:4px;} #forgePool.pool-grid{padding-left:2px; padding-right:2px;}
   .modal-overlay:has(> :is(.deck-popup, .nest-picker, .ro-deck-modal)){padding-left:6px; padding-right:6px;}
   .modal:is(.deck-popup, .nest-picker, .ro-deck-modal){padding-left:10px; padding-right:10px; width:100%; max-width:none;}
@@ -13373,7 +13373,9 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   #view-inventory{max-width:960px; margin:0 auto; width:100%;}
   /* 2026-12-25 (UISWARM1-VILLAGE): the Village is its picture: no panel; the view scrolls by finger once the map outgrows it */
   .vl{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:62vh; padding-top:8px;}
-  .vl-view{overflow:auto; overscroll-behavior:contain; border-radius:14px; scrollbar-width:none;}
+  .vl-view{overflow:auto; overscroll-behavior:contain; scrollbar-width:none; /* the picture's edges fade into the page */
+    --vl-x:linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); --vl-y:linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    -webkit-mask:var(--vl-x), var(--vl-y); -webkit-mask-composite:source-in; mask:var(--vl-x), var(--vl-y); mask-composite:intersect;}
   .vl-map{position:relative; overflow:hidden;}
   .vl-map img{position:absolute; max-width:none;}
   .vl .vl-b{position:absolute; display:block; margin:0; padding:0; border:0; min-width:0; min-height:0; box-shadow:none; background-color:transparent; background-repeat:no-repeat; font-style:normal;}
