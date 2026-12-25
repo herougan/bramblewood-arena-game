@@ -20180,7 +20180,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="search" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs) /* 2026-10-21 (package TX, owner: "every filter power in codex to be in the deck editors"): types (with the hierarchy), animal, phylum, rarity, archetype, skills and groups, sorts both ways */}
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -31799,7 +31799,7 @@ function cqMapPillMount(mainEl, label, map){
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
   mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
-  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500) /* 2026-12-25 (BATCHFIX2): the Road tabs join the top bar after this */; b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
 // PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
@@ -31809,10 +31809,12 @@ function cqBarPlace(mainEl, row){
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
   const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0; // 2026-12-25 (BATCHFIX2): never above the top bar with its Road tabs (68 px), which may not be filled yet here
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+  // 2026-12-25 (BATCHFIX2): at 900 px+ the pane is the whole screen, so the floor ignores its top, which an entrance animation can move
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top, barB) + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 // 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
@@ -32930,7 +32932,7 @@ ${fogHTML}
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ spreadMapSpots(cv); mapLandmarksOffStops(cv); } }, t)); }catch(e){} // 2026-12-24 (NAV6): after the label fit, stops that share a corner stand apart and landmarks keep off fights and the fog note; twice, both settle late
+  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ cv.classList.add('spots-still'); spreadMapSpots(cv); mapLandmarksOffStops(cv); void cv.offsetWidth; cv.classList.remove('spots-still'); } }, t)); }catch(e){} // 2026-12-25 (BATCHFIX2): no slide while placing, or the second pass measures a stop where it no longer is // 2026-12-24 (NAV6): after the label fit, stops that share a corner stand apart and landmarks keep off fights and the fog note; twice, both settle late
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
@@ -66920,7 +66922,7 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'}, // 2026-12-06 (NAV4): the deck page's own My Decks | Simulator row is this row's now
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
+  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
 ];
 // 2026-12-25 (UISWARM1-VILLAGE): 0 until Map 11 (the estate) is cleared, then a step each at Maps 13, 15 and 20
 function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
@@ -67165,7 +67167,7 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); } // 2026-12-06 (NAV4): the title is the Tier 1 page's name on every page (the Forge read "Codex": it is drawn in the Codex view)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
-try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
 //  - The street (#marketStreet, a fixed layer behind the page, shown only on the Shop): timber shopfronts with arched doors (one ajar
@@ -67750,7 +67752,7 @@ function renderNest(){
   // i need to see how much i hold. e.g. in the nest"): the wallet row (neWalletHTML) under the title, on both tabs.
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(${artUrl('battlefields/' + NEST_GROUNDS[g][0])})`; // 2026-12-25 (BATCHFIX2): through artUrl, as every run-time art/ URL
   root.style.setProperty('--ground', art(ground));
   root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
       <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>

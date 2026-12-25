@@ -5566,7 +5566,7 @@
   .uwr .empty-hint{color:var(--page-ink);}
   .uwr-ladder small{padding:1px 7px; border-radius:8px; background:rgba(14,10,6,.8); text-shadow:none;} .uwr-ladder small:empty{display:none;}
   /* phone: one column, you and the podium before the tier ladder */
-  @media (max-width:820px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
+  @media (max-width:899px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
     .uwr-you{order:1;} .uwr-me{order:2;} .uwr h3{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr-ladder{order:5;} .uwr ol.uwr-list{order:6;} }
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
@@ -9387,6 +9387,7 @@
   #view-forge .forge-toolbar{display:block;} #view-forge .forge-toolbar .ib-primary{flex:1 1 auto; order:0;} #view-forge .forge-toolbar .ib-search-open .ib-primary{display:none;}
   #view-forge .forge-chip{min-height:44px;} #view-forge .forge-toolbar .forge-chips{gap:3px;} #view-forge .forge-toolbar .ib-icons{gap:0;}
   #view-forge .forge-chip.on{color:var(--accent-ink);}
+  #view-forge .forge-toolbar .ib-btn{width:40px; height:40px;} /* 2026-12-25 (BATCHFIX2): one height with the All / Ready chips */
   #view-forge .stamina-panel{background:none; border:0; box-shadow:none; color:var(--ink);}
   .fg-tags{display:flex; flex-wrap:wrap; gap:6px 8px; justify-content:center; align-items:center;}
   .fg-tag{display:inline-flex; align-items:center; gap:4px; padding:3px 9px 3px 16px; min-height:26px; background:#efe2bd; color:#2a1c08; border-right:6px solid var(--band); border-radius:2px 5px 5px 2px; clip-path:polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); font:800 14px 'Baloo 2',system-ui,sans-serif; position:relative;}
@@ -11770,7 +11771,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 @keyframes counterSlide{from{translate:0 -24px; opacity:0} to{translate:0 0; opacity:1}}
 @media (max-width:560px){ .shop-counter{grid-template-columns:auto 1fr;} .shop-counter .counter-act{grid-column:1 / -1;} .shop-counter .counter-act .btn{width:100%;} .shelf-row.is-stepped{grid-template-columns:1fr;} .shelf-step.is-high{transform:none;} }
 @media (prefers-reduced-motion: reduce){ .shelf-item, .booster::before{transition:none;} .shop-counter.is-new .counter-goods{animation:none;} }
-#conquestCanvas .map-spot{transition:left .3s ease;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
+#conquestCanvas .map-spot{transition:left .3s ease;} #conquestCanvas.spots-still .map-spot{transition:none !important;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
 #conquestCanvas .map-node, #conquestCanvas .map-spot{scale:var(--icon-scale, 1);}
 /* 2026-10-15 (user: "The lines linking items on the conquest map are offset."): the `scale` property is applied around the box's centre
    *after* the translate(-50%,-50%) that puts that centre on the map point, so every shrunk marker drifted (1 - scale) × half its size
@@ -14970,11 +14971,13 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 .de-deck, .de-pool{min-width:0;}
 @media (min-width:900px){ .deckbuilder-panel{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; align-items:start;} .deck-top{grid-column:1/-1;} }
 @media (max-width:560px){
-  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:10px; margin-bottom:8px;}
+  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:4px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
   .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
   #view-deck .deck-switch-row{margin-bottom:8px;}
   .deck-switch-row .play-subtabs-actions{width:auto; margin-left:auto;} .deck-switch-row .play-subtabs-actions .btn{flex:0 0 auto; min-width:44px;}
   .deck-count-row .deck-size-ok-pill{display:none;}
+  /* 2026-12-25 (BATCHFIX2): a warning goes under the count and its buttons, not between them: the first pool card stays on the first screen */
+  .deck-count-row :is(.deck-count-line, #myDeckSizeBadge){display:contents;} .deck-count-row .deck-size-warn-pill{order:2; flex:0 1 auto;}
   .deck-switch-row .ne-main-tag{max-width:106px; text-align:center;}
   #deckAllBtn{display:inline-flex; min-width:44px; justify-content:center;} .deck-count-row #deckSwapBtn{padding-left:9px; padding-right:9px; font-size:12px;}
   .deck-toolbar{margin-bottom:4px;} #view-deck .deck-toolbar #deckSearch{flex:1 1 150px; min-width:0;}
@@ -16568,6 +16571,7 @@ html[data-layout="A"] .topbar, html[data-layout="A"] #appWrap.tab-play:not(.in-m
 html[data-layout="A"] .topbar :is(button, a, [role="button"], .settings-panel, .pb-shortcuts){pointer-events:auto;}
 html[data-layout="A"] .topbar::before{display:none;}
 html[data-layout="A"] .topbar::after{display:none !important;}
+html[data-layout="A"] #n5Ctrls > *{pointer-events:auto;} /* 2026-12-25 (BATCHFIX2): an opaque pill is not clicked (or read) through */
 html[data-layout="A"] #n5Ctrls{position:fixed; z-index:2; top:calc(4px + env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); display:flex; align-items:center; gap:6px; min-height:44px;}
 html[data-layout="A"] #n5Ctrls > :not(#nav3Avatar){box-shadow:0 3px 10px rgba(0,0,0,.3);}
 html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 264px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
@@ -16759,7 +16763,7 @@ html[data-fx="none"] .cx-side, html[data-fx="none"] #appWrap{transition:none;}
 .conquest-layout{--cq-col:240px;}
 /* 2026-12-25 (MAPUI1): the map's name, description and buttons are one row in the top bar (cqBarPlace sets left / top / width); no panel behind it */
 .cq-pill-row{position:fixed; z-index:11; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; pointer-events:none;}
-.cq-pill-row > .cq-pill{flex:1 1 0; min-width:170px; order:0;} .cq-pill-row > .pz-chip{order:2; pointer-events:auto; flex:none; height:40px; margin:0;}
+.cq-pill-row > .cq-pill{flex:1 1 0; min-width:130px; order:0;} .cq-pill-row > .pz-chip{order:2; pointer-events:auto; flex:none; height:40px; margin:0;}
 .cq-pill-row > button:not(.cq-pill):not(.cq-note):not(.pz-chip){order:1; pointer-events:auto; position:static !important; flex:none; width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink);}
 .cq-pill-row > .cq-note{display:none;} .cq-row-note{margin:0; padding:2px 16px 8px; color:var(--ink-muted); font:600 13px/1.4 'Nunito', system-ui, sans-serif;}
 .cq-pill-row > .conquest-admin-btn.is-on{outline:3px solid var(--attack);}
@@ -16823,7 +16827,7 @@ html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:cal
 @media (min-width:768px){ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:12px; left:calc(var(--n3-rail) + 12px);} html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:24px !important; left:calc(50% + var(--n3-rail) / 2);} }
 @media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
 /* 2026-12-25 (UISWARM1-HOME, CRIT2-10): every sub-tab is named: beside its icon from 900 px, under it below that */
-@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-shortcuts{flex:0 1 auto; justify-content:center;} html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 0; flex-direction:column; gap:1px; min-width:44px; max-width:76px; padding:4px 1px; border-radius:14px; white-space:normal; text-align:center;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:10px; line-height:1.1;} }
+@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-shortcuts{flex:0 1 auto; justify-content:center;} html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 0; flex-direction:column; gap:1px; min-width:44px; max-width:76px; padding:4px 1px; border-radius:14px; white-space:normal; text-align:center;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:11px; line-height:1.1;} }
 html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc{min-width:44px; justify-content:center;}
 /* 2026-12-25 (UISWARM1-HOME): the title logo, top left (the head of the rail on a wide layout A) */
 .brand-home{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:none; box-sizing:border-box; min-width:44px; height:44px; padding:0; border:1px solid var(--surface-border); border-radius:999px; background:var(--surface); color:var(--ink); font:18px 'MedievalSharp', serif; cursor:pointer; pointer-events:auto;}
@@ -16891,7 +16895,7 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
 .n5-box .home-tutorial-lock{margin:0; color:inherit;}
 .n5-dest{display:grid; grid-template-columns:repeat(5, auto); justify-content:space-between; gap:3px;} /* 2026-12-25 (UISWARM1-HOME): a column is as wide as its name, so no name breaks */
 .n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:6px 0; border:0; border-radius:14px; background:none; color:var(--page-ink); text-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer;}
-.n5-go .area-sprite{width:clamp(44px, 13.5vw, 56px); height:clamp(44px, 13.5vw, 56px); object-fit:cover; image-rendering:pixelated; border-radius:12px;} .n5-go > span{font-size:36px; line-height:56px;} .n5-go b{white-space:nowrap; font:800 clamp(10px, 2.7vw, 14px)/1.15 'Baloo 2', system-ui, sans-serif;}
+.n5-go .area-sprite{width:clamp(44px, 13.5vw, 56px); height:clamp(44px, 13.5vw, 56px); object-fit:cover; image-rendering:pixelated; border-radius:12px;} .n5-go > span{font-size:36px; line-height:56px;} .n5-go b{white-space:nowrap; font:800 clamp(11px, 2.9vw, 14px)/1.15 'Baloo 2', system-ui, sans-serif;}
 .n5-go.is-locked{opacity:.5;}
 .n5-ascend.is-locked{box-shadow:inset 0 0 0 600px rgba(0,0,0,.55);} /* 2026-12-23 (POLISH1223): the Expedition is still closed */
 .n5-go:focus-visible, .n5-box:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
@@ -16930,6 +16934,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 #view-shop.cart-scene > .panel:not(.shop-reveal-panel), #view-shop .shop-pack-grid > .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fbf0d5;}
 #view-shop.cart-scene > .panel{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 10px;}
 #view-shop .panel > .shop-guest-cta, #view-shop .panel > .ui29-shop-bar{flex:1 0 100%; justify-content:center; background:none; border:0; padding:4px 0; margin:0; color:#fbf0d5;}
+#view-shop .panel > .shop-guest-cta > span{background:rgba(20,12,6,.55); border-radius:999px; padding:4px 10px;} /* 2026-12-25 (BATCHFIX2): 3.7:1 on the stall */
 #view-shop .uxd-info{margin:0; order:2;} #view-shop .uxd-info > summary{color:#fbf0d5;} #view-shop .uxd-info > summary span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);} #view-shop .uxd-info[open]{flex:1 0 100%;} #view-shop .uxd-info .panel-sub{color:#fbf0d5;}
 #view-shop .forge-currency-row{margin:0;} #view-shop .forge-currency-row > .forge-cur-gold{display:none;} /* the bar above shows Maple Leaves */
 #view-shop .shelf-row{display:flex; flex-direction:column; margin-bottom:18px;} #view-shop .shelf-row.is-stepped{display:grid;}
@@ -16954,6 +16959,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (max-width:560px){
   #view-shop .shelf-items{gap:4px;} #view-shop .shelf-tape{max-width:100px; font-size:13px;}
   #view-shop .shop-stall{bottom:calc(62px + env(safe-area-inset-bottom));}
+  #view-shop.cart-scene .shop-counter{box-shadow:0 -6px 18px rgba(0,0,0,.45);} /* 2026-12-25 (BATCHFIX2): a bottom sheet casts upward; downward it darkened the goods' tags to 1.4:1 */
   #view-shop.cart-scene .shop-counter{grid-template-columns:1fr; gap:6px; padding:8px 10px;}
   #view-shop .panel:has(.shop-guest-cta) .forge-currency-row{display:none;} #view-shop .panel > .shop-guest-cta{flex:1 1 0;} /* a guest's top is one line, so row 2 still shows */
   #view-shop .shelf-row{margin-bottom:8px;} #view-shop .shop-stall{padding-top:0;} #view-shop .shop-keeper{left:18px; top:auto; bottom:13px; width:32px; z-index:1;} #view-shop .shop-counter .counter-act{padding-left:44px;}

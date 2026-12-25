@@ -36,6 +36,10 @@
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
 - **Code:** `bramblewood-village.js` (load group "village"), `villageStage()`, `art/village/`. Test: `tests/uiswarm1-village-2026-12-25.js`.
+## 2026-12-25 Package BATCHFIX2: the batch's new test failures
+- **Players:** the map's admin buttons no longer sit under the top bar on a wide screen. Full screen on a small phone keeps the map's buttons on one row. Sub-tab and main-menu names are at least 11 px. The guest line in the Shop and the player level on Home are readable. A deck warning goes under the count, so the first card stays on a phone's first screen.
+- **Code:** `cqBarPlace` re-places when the top bar changes; Nest grounds go through `artUrl`; three unused texts removed. Tests re-pointed to the MAPUI1 / UISWARM1 looks: mobile-nav, a11y2 (admin button row), uiux1c (five places), uxd (map name pill), uxb (Forge's one control and dark room), ui13, worldmap1; hb copies `tools/lib/gzfs.js`. The sweep lets goods sit under the shop's sticky counter only when scrolling uncovers them.
+
 ## 2026-12-25 Package UISWARM1-SHOP: the Shop as a stall front; a readable pack summary
 - **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
 - **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
