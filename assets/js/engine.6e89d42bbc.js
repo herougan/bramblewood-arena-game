@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=595486f616", "es": "assets/lang/es.js?v=05226dc323", "fr": "assets/lang/fr.js?v=468aaf2a7b", "id": "assets/lang/id.js?v=f5b5ac9d82", "it": "assets/lang/it.js?v=87469acd9b", "ja": "assets/lang/ja.js?v=a0249f139f", "ko": "assets/lang/ko.js?v=3a64ee2cfe", "pt": "assets/lang/pt.js?v=652181cd4f", "ta": "assets/lang/ta.js?v=6a0166510c", "tl": "assets/lang/tl.js?v=39621dabac", "zh-Hans": "assets/lang/zh-Hans.js?v=3900fedc55", "zh-Hant": "assets/lang/zh-Hant.js?v=1eeed6b25c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7281f74cdc", "es": "assets/lang/es.js?v=4e25e2f07d", "fr": "assets/lang/fr.js?v=09c5a2d271", "id": "assets/lang/id.js?v=fe5c410145", "it": "assets/lang/it.js?v=0e9fd187d9", "ja": "assets/lang/ja.js?v=72c09287d7", "ko": "assets/lang/ko.js?v=9f3b02a287", "pt": "assets/lang/pt.js?v=319ac80606", "ta": "assets/lang/ta.js?v=191a2332f9", "tl": "assets/lang/tl.js?v=cf58fe42bc", "zh-Hans": "assets/lang/zh-Hans.js?v=84d0383043", "zh-Hant": "assets/lang/zh-Hant.js?v=17b08d18d8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26872,7 +26872,6 @@ const TEXT =  {
   "dialog.leave-you-can-rejoin-or-found": "Leave {name}? You can rejoin or found a new one anytime.",
   "toast.happy-birthday-the-bramblewood-left-you": "🎂 Happy birthday{v1}! The Bramblewood left you {gold} Gold and {gems} Gold Leaves.",
   "toast.set-to-the-start-of-map": "🗺️ Set to the start of Map {n}: {length} map{s} cleared, {cards} card{s2} from their rewards.",
-  "dialog.log-out-your-progress-is-saved": "Log out? Your progress is saved to your account. This device starts fresh, so someone else can sign in or play.",
   "dialog.log-out-your-decks-currencies-and": "Log out? Your decks, currencies, and cards all stay saved on this device — logging back in (even under a different name) won't lose any of it.",
   "dialog.sign-out-your-progress-is-saved": "Sign out? Your progress is saved to your account. This device starts fresh, so someone else can sign in or play.",
   "toast.account-created-everything-you-ve-done": "✅ Account created — everything you’ve done so far is now synced.",

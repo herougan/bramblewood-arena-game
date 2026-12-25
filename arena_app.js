@@ -25756,7 +25756,7 @@ const STAT_MEDALS = [
   {counter:'unitsDefeated', label:'Units defeated', icon:'⚔️', steps:[100, 1000, 5000, 20000]},
   {counter:'wins', label:'Matches won', icon:'🏆', steps:[10, 100, 500, 2000]},
   {counter:'pvpWins', label:'PvP wins', icon:'🎟️', steps:[10, 100, 500, 2000]},
-  {counter:'conquestWins', label:'Conquest fights cleared', icon:'🗺️', steps:[10, 100, 400, 1500]},
+  {counter:'conquestWins', label:'Map fights' /* 2026-12-25 (BATCHFIX1): the nav calls it Map; two words like the other medals */, icon:'🗺️', steps:[10, 100, 400, 1500]},
   {counter:'raidDamage', label:'Raid damage dealt', icon:'🐲', steps:[2000, 20000, 100000, 500000]}, // 2026-10-19 (package RB): /5 with the raid's new scale (was 10,000 .. 2,500,000)
   {counter:'energyConquest', label:'Energy spent', icon:'⚡', steps:[200, 2000, 10000, 50000]},
 ];
@@ -70978,6 +70978,7 @@ function wireTutorialReset(root){
 }
 function renderProfile(){
   const root = document.getElementById('view-profile');
+  const acctOpen = !!root.querySelector('#cloudAccountPanel[open]'); // 2026-12-25 (BATCHFIX1): a re-render keeps the account fold open
   // 2026-12-25 (PROFILE2, owner 09:50 "boxy UI"): your card on your map's art, then one calm sheet; account things fold away
   const bg = typeof conquestSelectedMap === 'string' && TENT_BG.has(conquestSelectedMap) ? conquestSelectedMap : 'm1';
   root.innerHTML = `<div class="pf">
@@ -70995,6 +70996,7 @@ function renderProfile(){
     </div>
     ${adminProfileToolsHTML()}
   </div>`;
+  if(acctOpen) document.getElementById('cloudAccountPanel').open = true;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
   root.querySelectorAll('[data-cos2-open]').forEach(b=> b.onclick = ()=> cos2OpenWardrobe(b.dataset.cos2Open)); // 2026-12-02 (package PERSONAL2)
@@ -71003,7 +71005,7 @@ function renderProfile(){
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
   document.getElementById('pfRivalsBtn').onclick = openRivalsView;
   document.getElementById('logoutBtn').addEventListener('click', async()=>{
-    if(isSignedIn()){ if(!(await bwAsk(TX('dialog.log-out-your-progress-is-saved')))) return; signOutAndSwitch(); return; }
+    if(isSignedIn()){ if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved') /* 2026-12-25 (BATCHFIX1): asks in the button's words */))) return; signOutAndSwitch(); return; }
     if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
     clearMyProfile();
     matchHistoryList = null;

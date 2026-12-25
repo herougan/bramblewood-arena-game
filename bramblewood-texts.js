@@ -1082,7 +1082,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "dialog.leave-you-can-rejoin-or-found": "Leave {name}? You can rejoin or found a new one anytime.",
   "toast.happy-birthday-the-bramblewood-left-you": "🎂 Happy birthday{v1}! The Bramblewood left you {gold} Gold and {gems} Gold Leaves.",
   "toast.set-to-the-start-of-map": "🗺️ Set to the start of Map {n}: {length} map{s} cleared, {cards} card{s2} from their rewards.",
-  "dialog.log-out-your-progress-is-saved": "Log out? Your progress is saved to your account. This device starts fresh, so someone else can sign in or play.",
   "dialog.log-out-your-decks-currencies-and": "Log out? Your decks, currencies, and cards all stay saved on this device — logging back in (even under a different name) won't lose any of it.",
   "dialog.sign-out-your-progress-is-saved": "Sign out? Your progress is saved to your account. This device starts fresh, so someone else can sign in or play.",
   "toast.account-created-everything-you-ve-done": "✅ Account created — everything you’ve done so far is now synced.",

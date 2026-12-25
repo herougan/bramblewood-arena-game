@@ -7189,6 +7189,7 @@
   .pf-account > summary{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; list-style:none;} .pf-account > summary::-webkit-details-marker{display:none;}
   .pf-account > summary .pf-go{margin-left:auto;} .pf-account[open] > summary .pf-go{transform:rotate(90deg);}
   .pf-account > .pf-logout{margin-top:12px;}
+  .pf-account :is(.btn,select){min-height:44px;} /* 2026-12-25 (BATCHFIX1) */
   .pf-account .ay-row{gap:6px;} .pf-account .ay-row > span{min-width:0;} .pf > .pf-admin{margin-top:16px !important;}
   .pf-acct-line{margin:6px 0 10px; font-size:14px; color:var(--ink-muted);}
   .pf-account .pf-tutorials{border-top:0 !important; padding:8px 0 0 !important;}
@@ -16708,14 +16709,14 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
   html[data-layout="A"] body[data-tab="achievements"] .topbar{max-width:min(880px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="friends"] .topbar{max-width:min(760px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="trail"] .topbar{max-width:min(1180px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1080px, calc(80% - 20px));}
+  html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(760px, calc(80% - 20px));}
   html[data-layout="A"] body[data-tab="play"] .topbar{max-width:min(1364px, calc(94vw - 36px), calc(100% - 16px));}
   html[data-layout="A"] body.conquest-full .topbar{max-width:calc(100% - 16px);}
   html[data-layout="A"] body.play-full .topbar{max-width:min(1100px, calc(100% - 12px));}
   html[data-layout="A"] body.play-ex .topbar{max-width:min(560px, calc(100% - 12px));}
 }
-@media (min-width:1700px) and (min-height:950px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1296px, calc(80% - 20px));} } /* the wide-screen zoom of the profile (1.2, 1.45) */
-@media (min-width:2300px) and (min-height:1250px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1566px, calc(80% - 20px));} }
+@media (min-width:1700px) and (min-height:950px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(912px, calc(80% - 20px));} } /* the wide-screen zoom of the profile (1.2, 1.45) */
+@media (min-width:2300px) and (min-height:1250px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1102px, calc(80% - 20px));} }
 @media (min-width:768px){
   html[data-layout="A"] #appWrap{padding-left:var(--n3-rail);}
   /* 2026-12-18 (TESTFIX1218B): the rail is hidden in a fight, so its gutter goes too (the board kept its old width) */

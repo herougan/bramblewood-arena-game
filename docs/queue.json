@@ -3220,6 +3220,20 @@
    "updated": "2026-12-25T16:16:10",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BATCHFIX1",
+   "kind": "package",
+   "branch": "origin/batchfix1",
+   "worktree": "/home/claude/wt-origin/batchfix1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:30:23",
+   "updated": "2026-12-25T16:30:23",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
