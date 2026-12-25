@@ -1,3 +1,9 @@
+## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
+- **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).
+- **Admin:** the dated designer notes (991 cards) are a lazy `card-notes` data file (`bwData`). The card editor waits for it; the card detail opens at once and adds the note when it arrives. If the file fails to load, a save never writes an empty note.
+- **Card-data hash changed once** (016418801d36 -> 8b619ac4e834) with no card value changed: `creatorNote` is in `COSMETIC` (`bramblewood-integrity.js`), so notes that load later cannot move the hash. The `fold_server_overrides_*` tools read cards.json and skip `creatorNote`: unaffected.
+- **Build:** tables baked by `assemble_arena.py` are compact JSON; a dead first `raid_bosses_literal` is gone. `BW_INLINE=1` keeps the notes inline.
+- **Tests:** new `tests/cleanup1p1-2026-12-25.js`; content19, deck1 and ui24 read compact JSON.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
