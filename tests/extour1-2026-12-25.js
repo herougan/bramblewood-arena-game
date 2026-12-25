@@ -46,7 +46,35 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     // a window goes over the dock
     await pg.evaluate(()=>{ const o = document.createElement('div'); o.className = 'modal-overlay'; o.id = 'xtWin'; document.body.appendChild(o); playDialogue('ex-tut:replay'); expTutReplay(); o.click(); });
     await pg.waitForTimeout(500); ok(await pg.evaluate(()=>{ const d = document.getElementById('dialogueDock'); return !!d && getComputedStyle(d).visibility === 'hidden'; }), `${w}: the dock hides under a window`);
-    await pg.evaluate(()=>{ document.getElementById('xtWin').remove(); startTutorialMatch(1); }); await pg.waitForTimeout(2500);
+    // a hidden line's clocks hold: a once-script under a window is not played out, nor marked seen
+    await pg.evaluate(()=>{ document.getElementById('xtWin').remove(); storyClearDock(); }); await pg.waitForTimeout(600);
+    await pg.evaluate(()=>{ const o = document.createElement('div'); o.className = 'modal-overlay'; o.id = 'xtWin'; o.textContent = 'x'; document.body.appendChild(o); localStorage.setItem('bramblewood_dialogue_speed_v1', 'fast');
+      DIALOGUES.xtHold = {lines: [{who: 'traveller', text: 'Hold.'}]}; DIALOGUES.xtAsk = {lines: [{who: 'traveller', text: 'Well?', options: [{label: 'Yes'}]}]}; playDialogue('xtHold', {once: true, force: true}); });
+    await pg.waitForTimeout(5000);
+    const held = await pg.evaluate(()=>({line: document.querySelectorAll('#dialogueDock .dlg-line').length, seen: !!loadDialogueFlags()['seen:xtHold']}));
+    ok(held.line === 1 && !held.seen, `${w}: a line under a window waits, unseen (${JSON.stringify(held)})`);
+    await pg.evaluate(()=> document.getElementById('xtWin').remove()); await pg.waitForTimeout(5000);
+    ok(await pg.evaluate(()=> !!loadDialogueFlags()['seen:xtHold']), `${w}: uncovered, it plays out and is seen`);
+    await pg.evaluate(()=>{ const o = document.createElement('div'); o.className = 'modal-overlay'; o.id = 'xtWin'; o.textContent = 'x'; document.body.appendChild(o); playDialogue('xtAsk', {force: true}); });
+    await pg.waitForTimeout(500); const left = ()=> pg.evaluate(()=> (document.querySelector('#dialogueDock .dlg-timer b') || {}).textContent); const t0 = await left(); await pg.waitForTimeout(2500);
+    ok(!!t0 && await left() === t0, `${w}: the reply countdown holds under a window`);
+    await pg.evaluate(()=>{ document.getElementById('xtWin').remove(); storyClearDock(); }); await pg.waitForTimeout(600);
+    // a queued tip whose screen left before it showed is asked again
+    ok(await pg.evaluate(async ()=>{ expTutSave({seen: {}, off: 0}); expTutAsked.clear(); expTutOpen = null; playDialogue('xtAsk', {force: true}); expTutPlay('1'); playSubTab = 'conquest'; storyClearDock(); await new Promise(r=> setTimeout(r, 1500)); const again = !expTutAsked.has('1') && !expTutOpen; playSubTab = 'expedition'; return again; }), `${w}: a tip dropped before it showed is not counted as asked`);
+    // one stack: toast, bubble, sign-in banner one at a time, none over a button (CRIT2-5)
+    for(const tab of ['achievements', 'deck']){
+      await pg.evaluate(t=>{ storyClearDock(); switchTab(t); }, tab); await pg.waitForTimeout(900);
+      const look = ()=> pg.evaluate(()=>{ const vis = [['toast', '#toastHost .toast'], ['bubble', '#dialogueDock .dlg-line'], ['banner', '#signInBanner']].map(([k, q])=> [k, document.querySelector(q)]).filter(([, e])=> e && getComputedStyle(e).visibility !== 'hidden' && e.offsetHeight);
+        const ctl = [...document.querySelectorAll('button, a[href], input, select, .card-tile')].filter(c=> c.offsetParent && !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height);
+        return {shown: vis.map(v=> v[0]), over: vis.filter(([, e])=>{ const a = e.getBoundingClientRect(); return ctl.some(r=> r.left < a.right && r.right > a.left && r.top < a.bottom - 1 && r.bottom > a.top + 1); }).map(v=> v[0])}; });
+      await pg.evaluate(()=>{ showSignInBanner(); playDialogue('xtAsk', {force: true}); showToast('One toast'); }); await pg.waitForTimeout(800);
+      let s = await look(); ok(s.shown.join() === 'toast' && !s.over.length, `${w} ${tab}: the toast alone, over no button (${JSON.stringify(s)})`);
+      await pg.waitForTimeout(5000); s = await look(); ok(s.shown.length <= 1 && !s.shown.includes('banner') && !s.over.length, `${w} ${tab}: then the bubble alone (${JSON.stringify(s)})`);
+      await pg.evaluate(()=> storyClearDock()); await pg.waitForTimeout(900); await pg.evaluate(()=> stackSync()); await pg.waitForTimeout(500);
+      s = await look(); ok(s.shown.length <= 1 && !s.over.length, `${w} ${tab}: then the banner, or nothing where there is no room (${JSON.stringify(s)})`);
+      await pg.evaluate(()=> hideSignInBanner());
+    }
+    await pg.evaluate(()=>{ startTutorialMatch(1); }); await pg.waitForTimeout(2500);
     const yard = await pg.evaluate(()=>{ const d = document.querySelector('.battlefield.bf-tutorial .battlefield-divider'); return d && {label: d.dataset.yard, fence: getComputedStyle(d.closest('.battlefield'), '::before').borderTopWidth}; });
     ok(yard && yard.label === await T('ui.tut-yard') && yard.fence === '5px', `${w}: the tutorial fight is a training yard (${JSON.stringify(yard)})`);
     ok(await pg.locator('#dialogueDock.is-tip').count() === 0, `${w}: no tour line in a fight`);

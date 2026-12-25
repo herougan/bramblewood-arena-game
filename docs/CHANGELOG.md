@@ -1,5 +1,5 @@
 ## 2026-12-25 Package UISWARM1 tutorial: the tour covers nothing, a training yard
-- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window (E2E-RPG-5).
+- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window and wait there (E2E-RPG-5). Toasts, NPC bubbles and the sign-in banner show one at a time, clear of the buttons (CRIT2-5).
 - **Code:** `playDialogue` tip mode (`ex-tut:*` or `opts.tip`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
 - **Test:** new `tests/extour1-2026-12-25.js`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page

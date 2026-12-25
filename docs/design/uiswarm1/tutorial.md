@@ -13,7 +13,7 @@ Owner 12-23: "tutorial can stay as is, but make the field less boring - but some
 | A line leaves with its screen; the next screen speaks its own (boss, end, one screen late) | CRIT1-1, critic-0750 | decided | built |
 | No tour line during a match | CRIT1-1 | decided | built |
 | The dock hides under an open window | E2E-RPG-5 | my pick (UISWARM1-TUTORIAL-2) | built |
-| Cobble's bubble and the guest sign-in banner stack | CRIT2-5 | the banner's owner | not built |
+| Toasts, guide bubbles and the sign-in banner: one at a time, none over a button; a hidden line's clocks hold | CRIT2-5, review | decided | built |
 | Other NPC lines (map, Forge, Shop) still float over the page | critic-0620 | outside CRIT1-1 | not built |
 
 Where: `playDialogue` / `dialogueDock` (a script `ex-tut:*`, or `opts.tip`); no Expedition screen code changed, so EXSHELL1's `bramblewood-expedition-ui.js` needs no edit.
