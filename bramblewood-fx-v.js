@@ -1548,9 +1548,10 @@ M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.pla
 //                       blocks: any tap ends it (the tap goes through).
 //    M.dopaStop() closes the one showing; M.dopaState() its plan and tracks (tests, tools/dopa1_frames_2026_12_23.js). Lab: manifest/dopa1.js.
 // =====================================================================================================================
-const DOPA_TIERS = [{icon:'🌰', c:'#d8b07a', d:'#6a4420'}, {icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🌿', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌳', c:'#b48ae6', d:'#4f2a86'},
-  {icon:'🌳', c:'#ffb27a', d:'#8a3a1a'}, {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🛡️', c:'#c4ccd4', d:'#4a525c'},
-  {icon:'🌙', c:'#c8c4ff', d:'#3a3a86'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}, {icon:'👑', c:'#8affc0', d:'#0f6a48'}]; // 2026-12-25 (RANK2): the ten tiers and the top band
+const DOPA_TIERS = [{icon:'🌰', c:'#d8b07a', d:'#6a4420'}, {icon:'🌱', c:'#a6e07a', d:'#3f7a2a'}, {icon:'🪴', c:'#58d0a8', d:'#1f6a55'}, {icon:'🌿', c:'#b48ae6', d:'#4f2a86'},
+  {icon:'🌳', c:'#ff9d7a', d:'#8a2f1a'}, {icon:'🪵', c:'#f0b25a', d:'#8a4a12'}, {icon:'🌲', c:'#9ccbf4', d:'#2a5288'}, {icon:'🛡️', c:'#c4ccd4', d:'#4a525c'},
+  {icon:'🌙', c:'#c8c4ff', d:'#3a3a86'}, {icon:'🌟', c:'#ffe27a', d:'#b07a10'}, {icon:'👑', c:'#8affc0', d:'#0f6a48'}]; // 2026-12-25 (RANK2): the ten tiers and the top band; the Ranking page's hexes read this table too
+M.rankTiers = DOPA_TIERS;
 const DOPA_METAL = ['#e0a06a', '#e0a06a', '#dfe6ee', '#ffd56e', '#b9f3ff']; // an achievement's medal by its tier (1 bronze ... 4 crystal)
 const dopaEsc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, ch=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
 const dopaLevel = o=> (o && (CHEST_LEVELS.includes(o.level) || o.level === 'none')) ? o.level : (RM() ? 'reduced' : 'high');

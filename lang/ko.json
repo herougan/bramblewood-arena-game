@@ -7340,5 +7340,13 @@
  "Ironbark": "철갑나무",
  "Moonwood": "달숲",
  "Starwood": "별숲",
- "Evergreen": "상록수"
+ "Evergreen": "상록수",
+ "Day's limit": "하루 한도",
+ "An unfinished game was not counted ({n} of {max} free this month)": "끝내지 않은 한 판은 반영되지 않았습니다 (이번 달 무료 {n}/{max})",
+ "An unfinished game counted as a loss": "끝내지 않은 한 판은 패배로 처리되었습니다",
+ "An unfinished game counted as a loss: {n} points": "끝내지 않은 한 판은 패배로 처리되었습니다: {n}점",
+ "New month: {a} to {b}": "새로운 달: {a}에서 {b}(으)로",
+ "New month: {a} to new placement": "새로운 달: {a}, 다시 배치",
+ "Ranked Live does not change your rank yet": "실시간 랭크전은 아직 랭크에 반영되지 않습니다",
+ "Arena rank": "아레나 랭크"
 }

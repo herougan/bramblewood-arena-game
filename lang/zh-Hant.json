@@ -7339,5 +7339,13 @@
  "Ironbark": "鐵皮木",
  "Moonwood": "月木",
  "Starwood": "星木",
- "Evergreen": "常青"
+ "Evergreen": "常青",
+ "Day's limit": "今日上限",
+ "An unfinished game was not counted ({n} of {max} free this month)": "一場未完成的對局未計入（本月免費 {n}/{max}）",
+ "An unfinished game counted as a loss": "一場未完成的對局按失敗計算",
+ "An unfinished game counted as a loss: {n} points": "一場未完成的對局按失敗計算：{n} 分",
+ "New month: {a} to {b}": "新的一月：{a} 到 {b}",
+ "New month: {a} to new placement": "新的一月：{a}，重新定級",
+ "Ranked Live does not change your rank yet": "即時排位暫不影響你的段位",
+ "Arena rank": "競技場段位"
 }

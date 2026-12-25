@@ -4857,5 +4857,7 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1}が{v2}を持ち上げたが、挟まれていてその場で揺れるだけ。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1}が{v2}を{v3}へ隣のユニットに叩きつけた！",
  "＋ Add": "＋ 追加",
- "＋ Befriend": "＋ 友だちになる"
+ "＋ Befriend": "＋ 友だちになる",
+ "Reach the Elderwood rank": "古木ランクに到達する",
+ "Reached {v1}": "{v1}に到達"
 }

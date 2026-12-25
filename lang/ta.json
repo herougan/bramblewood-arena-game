@@ -7340,5 +7340,13 @@
  "Ironbark": "இரும்புப் பட்டை",
  "Moonwood": "நிலா வனம்",
  "Starwood": "நட்சத்திர வனம்",
- "Evergreen": "என்றும் பசுமை"
+ "Evergreen": "என்றும் பசுமை",
+ "Day's limit": "நாள் வரம்பு",
+ "An unfinished game was not counted ({n} of {max} free this month)": "முடிக்காத ஆட்டம் கணக்கில் சேரவில்லை (இம்மாதம் {max} இல் {n} இலவசம்)",
+ "An unfinished game counted as a loss": "முடிக்காத ஆட்டம் தோல்வியாகக் கணக்கிடப்பட்டது",
+ "An unfinished game counted as a loss: {n} points": "முடிக்காத ஆட்டம் தோல்வியாகக் கணக்கிடப்பட்டது: {n} புள்ளிகள்",
+ "New month: {a} to {b}": "புதிய மாதம்: {a} முதல் {b}",
+ "New month: {a} to new placement": "புதிய மாதம்: {a}, மீண்டும் தரநிர்ணயம்",
+ "Ranked Live does not change your rank yet": "Ranked Live இன்னும் உங்கள் தரநிலையை மாற்றாது",
+ "Arena rank": "அரங்கத் தரநிலை"
 }

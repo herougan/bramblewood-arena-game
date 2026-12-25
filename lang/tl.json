@@ -7338,5 +7338,13 @@
  "Ironbark": "Balat-Bakal",
  "Moonwood": "Gubat ng Buwan",
  "Starwood": "Gubat ng Bituin",
- "Evergreen": "Laging Luntian"
+ "Evergreen": "Laging Luntian",
+ "Day's limit": "Limit sa araw",
+ "An unfinished game was not counted ({n} of {max} free this month)": "Hindi binilang ang isang hindi natapos na laro ({n} sa {max} libre ngayong buwan)",
+ "An unfinished game counted as a loss": "Binilang na talo ang isang hindi natapos na laro",
+ "An unfinished game counted as a loss: {n} points": "Binilang na talo ang isang hindi natapos na laro: {n} puntos",
+ "New month: {a} to {b}": "Bagong buwan: {a} tungo sa {b}",
+ "New month: {a} to new placement": "Bagong buwan: {a}, panibagong placement",
+ "Ranked Live does not change your rank yet": "Hindi pa binabago ng Ranked Live ang ranggo mo",
+ "Arena rank": "Ranggo sa Arena"
 }

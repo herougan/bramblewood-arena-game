@@ -7338,5 +7338,13 @@
  "Ironbark": "Eisenrinde",
  "Moonwood": "Mondholz",
  "Starwood": "Sternenholz",
- "Evergreen": "Immergrün"
+ "Evergreen": "Immergrün",
+ "Day's limit": "Tageslimit",
+ "An unfinished game was not counted ({n} of {max} free this month)": "Ein unfertiges Spiel wurde nicht gezählt ({n} von {max} frei diesen Monat)",
+ "An unfinished game counted as a loss": "Ein unfertiges Spiel zählte als Niederlage",
+ "An unfinished game counted as a loss: {n} points": "Ein unfertiges Spiel zählte als Niederlage: {n} Punkte",
+ "New month: {a} to {b}": "Neuer Monat: {a} zu {b}",
+ "New month: {a} to new placement": "Neuer Monat: {a}, neue Platzierung",
+ "Ranked Live does not change your rank yet": "Ranked Live ändert deinen Rang noch nicht",
+ "Arena rank": "Arenarang"
 }

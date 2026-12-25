@@ -7,7 +7,7 @@ function expeditionClaimPick(i){
 }
 function rankExpHTML(){
   const st = rankState('expedition'), sh = BramblewoodRank.shown(st), lv = rankLv(sh);
-  return `<div class="rank2-ex" aria-label="${escapeAttr(TX('ui.rank2-ex'))}">${lv ? rankDot(sh.tier) : ''}<span><b>${escapeHtml(lv ? rankText(sh) : TX(sh.final ? 'ui.rank2-final-ex' : 'ui.rank2-place', {n: sh.count, max: sh.need}))}</b><small>${escapeHtml(lv ? (sh.soft ? TX('ui.rank2-ex') : TX('ui.rank2-ex') + ' · ' + TX('ui.rank2-pts', {n: Math.floor(st.pts)})) : TX('ui.rank2-place-d-ex', {n: sh.need}))}</small></span>${lv ? '' : rankPips(sh.count, sh.need)}</div>`;
+  return `<div class="rank2-ex" aria-label="${escapeAttr(TX('ui.rank2-ex'))}">${lv ? rankHex(lv) : ''}<span><b>${escapeHtml(lv ? rankText(sh) : TX(sh.final ? 'ui.rank2-final-ex' : 'ui.rank2-place', {n: sh.count, max: sh.need}))}</b><small>${escapeHtml(lv ? (sh.soft ? TX('ui.rank2-ex') : TX('ui.rank2-ex') + ' · ' + TX('ui.rank2-pts', {n: Math.floor(st.pts)})) : TX('ui.rank2-place-d-ex', {n: sh.need}))}</small></span>${lv ? '' : rankPips(sh.count, sh.need)}</div>`;
 }
 function rankRunOut(run){ const o = run && run.rank; return o && (o.note === 'counting' || o.note === 'wait') ? rankLoad().last.expedition || o : o; }
 function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')

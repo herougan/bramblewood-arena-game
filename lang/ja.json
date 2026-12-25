@@ -7339,5 +7339,13 @@
  "Ironbark": "鉄樹皮",
  "Moonwood": "月の森",
  "Starwood": "星の森",
- "Evergreen": "常緑"
+ "Evergreen": "常緑",
+ "Day's limit": "1日の上限",
+ "An unfinished game was not counted ({n} of {max} free this month)": "未完了の1戦は数えませんでした（今月の無料枠 {n}/{max}）",
+ "An unfinished game counted as a loss": "未完了の1戦は敗北になりました",
+ "An unfinished game counted as a loss: {n} points": "未完了の1戦は敗北になりました：{n}ポイント",
+ "New month: {a} to {b}": "新しい月：{a}から{b}へ",
+ "New month: {a} to new placement": "新しい月：{a}からランク決定戦へ",
+ "Ranked Live does not change your rank yet": "ライブランク戦はまだランクに影響しません",
+ "Arena rank": "アリーナランク"
 }

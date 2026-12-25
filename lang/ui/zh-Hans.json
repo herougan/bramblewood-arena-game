@@ -4857,5 +4857,7 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} 托起了 {v2}，但它被卡住了：只能在原地晃动。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} 把 {v2} 向{v3}猛撞到旁边的单位上！",
  "＋ Add": "＋ 添加",
- "＋ Befriend": "＋ 交个朋友"
+ "＋ Befriend": "＋ 交个朋友",
+ "Reach the Elderwood rank": "达到古木段位",
+ "Reached {v1}": "达到 {v1}"
 }

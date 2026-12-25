@@ -25576,7 +25576,8 @@ function xpMilestones(){
   if(loadTutorialDone()) out.push({id:'tutorial', xp:100, label:'Finished the tutorial'});
   const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length;
   [[10,150],[25,300],[50,600],[100,1000],[200,2000]].forEach(([n,xp])=>{ if(owned>=n) out.push({id:'col:'+n, xp, label:`Collected ${n} cards`}); });
-  [[1550,300],[1650,600],[1800,1000],[2000,2000],[2200,3000]].forEach(([r,xp])=>{ if(myRating>=r) out.push({id:'rank:'+r, xp, label:`Reached rating ${r}`}); });
+  // 2026-12-25 (RANK2): five tiers in place of five old ratings (their ids kept, so nothing is paid twice)
+  [[1550,300,'Heartwood'],[1650,600,'Elderwood'],[1800,1000,'Ironbark'],[2000,2000,'Moonwood'],[2200,3000,'Starwood']].forEach(([r,xp,t])=>{ if(rankAtLeastName(t)) out.push({id:'rank:'+r, xp, label:`Reached ${t}`}); });
   const st = loadLifetimeStats();
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
@@ -26909,8 +26910,8 @@ function settlePvpAfterMatch(m){
   const { newRating } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
   myRating = newRating; saveRatingLocal(); cloudPushRating();
   // 2026-12-25 (RANK2): the rank is worked out apart from this Elo (which still sorts old decks and earns the rating milestones)
-  m.rankOut = rankFinish('collection', matchUidOf(m), won ? 1 : m.winner === 0 ? 0 : -1, rankFromRating(oppRating), out=>{ m.rankOut = out; m.pvpRatingDelta = out.d || 0; if(matchState === m) document.querySelectorAll('.winloss-card .rank2-res').forEach(e=>{ e.innerHTML = rankOutHTML(out); }); });
-  m.pvpRatingDelta = m.rankOut.d || 0;
+  try{ m.rankOut = rankFinish('collection', matchUidOf(m), won ? 1 : m.winner === 0 ? 0 : -1, rankFromRating(oppRating), out=>{ m.rankOut = out; m.pvpRatingDelta = out.d || 0; if(matchState === m) document.querySelectorAll('.winloss-card .rank2-res').forEach(e=>{ e.innerHTML = rankOutHTML(out); }); }); }catch(e){ m.rankOut = null; console.warn('rank', e); } // the rewards below are paid whatever happens here
+  m.pvpRatingDelta = (m.rankOut || {}).d || 0;
   // Deliberately low raw rewards (MASTER item 10): the big rewards come from quests.
   // 2026-10-10 (user: "a new material gained from arena fights (PVP). Dust and leaves gained should be minimal. Dust
   // should be 0-1, most of the time 0. Leaves should be <5"): Laurels are the Arena's own reward.
@@ -53877,7 +53878,7 @@ const AVATAR_TITLES = [
   {id:'skirmisher', label:'Skirmisher', hint:'Win your first Conquest fight', unlocked:()=> (loadConquestProgress().completed||[]).some(id=> !/tutorial/.test(id))},
   {id:'trailblazer', label:'Trailblazer', hint:'Clear the Bramblewood Outskirts', unlocked:()=> conquestMapCleared('m1')},
   {id:'collector', label:'Collector', hint:'Own 50 different cards', unlocked:()=> Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length>=50},
-  {id:'raider', label:'Raider', hint:'Reach Rating 1600', unlocked:()=> myRating>=1600},
+  {id:'raider', label:'Raider', hint:'Reach the Elderwood rank', unlocked:()=> rankAtLeastName('Elderwood') || myRating>=1600 /* earned under the old rating: kept */},
   {id:'warden', label:'Warden of the Grove', hint:'Clear Caves & Alcoves', unlocked:()=> conquestMapCleared('m4')},
   {id:'champion', label:'Champion of Bramblewood', hint:'Win the whole campaign', unlocked:()=> conquestMapCleared('m11')},
 ];
@@ -54025,9 +54026,8 @@ function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{
 // what the unlock checks read from the game (one progress read per call)
 function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
-  const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
-    rankAtLeast: r=> rankAtLeastName(r) /* RANK2 */ || tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    rankAtLeast: rankAtLeastName, // 2026-12-25 (RANK2): a new player's old 1500 read as Heartwood
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
@@ -54147,7 +54147,7 @@ function cos2StatValue(id){
     case 'highestMap': { const n = cos2HighestMap(); return n >= 0 ? _t('Map {n}', {n}) : '-'; }
     case 'favouriteCard': { const c = COS.topOf(st.cardUse); return c && defs[c] ? _t(defs[c].name) : '-'; }
     case 'favouriteTribe': { const t = COS.topOf(st.tribeWins); return t ? t.charAt(0).toUpperCase() + t.slice(1) : '-'; }
-    case 'arenaRating': return num(myRating);
+    case 'arenaRating': return rankLabel('collection'); // 2026-12-25 (RANK2): the rank, not the old rating
     case 'bestStreak': return num(Math.max(ms.bestWinStreak || 0, st.bestStreak));
     default: return num(st[id]);
   }
@@ -55423,10 +55423,10 @@ function liveResultHTML(m){
   if(m.mode!=='liveRanked') return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
-      <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>
       ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}` : note ? `
       <span class="hud-pill" role="status">${TX(note)}</span>` : `
-      <span class="hud-pill" title="${escapeAttr(TX('results.your-rating-was-updated-server-side'))}">${TX('results.rating-updated-check-ranking-for-your')}</span>`}
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>`}
     </div>`;
 }
 function matchStatsHTML(m){

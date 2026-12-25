@@ -7339,5 +7339,13 @@
  "Ironbark": "Kulit Besi",
  "Moonwood": "Hutan Bulan",
  "Starwood": "Hutan Bintang",
- "Evergreen": "Hijau Abadi"
+ "Evergreen": "Hijau Abadi",
+ "Day's limit": "Batas harian",
+ "An unfinished game was not counted ({n} of {max} free this month)": "Satu permainan yang belum selesai tidak dihitung ({n} dari {max} gratis bulan ini)",
+ "An unfinished game counted as a loss": "Satu permainan yang belum selesai dihitung kalah",
+ "An unfinished game counted as a loss: {n} points": "Satu permainan yang belum selesai dihitung kalah: {n} poin",
+ "New month: {a} to {b}": "Bulan baru: {a} ke {b}",
+ "New month: {a} to new placement": "Bulan baru: {a}, penempatan ulang",
+ "Ranked Live does not change your rank yet": "Ranked Live belum mengubah peringkatmu",
+ "Arena rank": "Peringkat arena"
 }

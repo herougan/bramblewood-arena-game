@@ -4857,5 +4857,7 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} hebt {v2} an, aber sie ist eingekeilt: Sie schaukelt auf der Stelle.",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} schleudert {v2} {v3} gegen die Einheit daneben!",
  "＋ Add": "＋ Hinzufügen",
- "＋ Befriend": "＋ Anfreunden"
+ "＋ Befriend": "＋ Anfreunden",
+ "Reach the Elderwood rank": "Erreiche den Rang Altholz",
+ "Reached {v1}": "{v1} erreicht"
 }

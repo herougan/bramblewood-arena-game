@@ -999,12 +999,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.streak": "🔥 Streak: {gauntletStreakAfter}/{GAUNTLET_GOAL}",
   "results.gauntlet-win-payout": "Gauntlet win payout",
   "results.run-complete-bonus": "Run Complete bonus",
-  "results.rating-change-from-this-match": "Rating change from this match",
-  "results.rating-3": "{v1} {liveRatingDelta} rating",
   "results.who-you-played": "Who you played",
   "results.vs-2": "vs {liveOpponentName}",
-  "results.your-rating-was-updated-server-side": "Your rating was updated server-side by the match host",
-  "results.rating-updated-check-ranking-for-your": "Rating updated — check Ranking for your new tier",
   "results.you-cleared-all-dungeon-fights": "You cleared all {DUNGEON_STAGE_COUNT} Dungeon fights!",
   "results.dungeon-cleared": "🗝️ Dungeon Cleared!",
   "results.the-run-ends-here": "The run ends here",
@@ -4017,7 +4013,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-stat-favouriteCard": "Favourite card",
   "ui.cos2-stat-damageDone": "Damage done",
   "ui.cos2-stat-damageTaken": "Damage taken",
-  "ui.cos2-stat-arenaRating": "Arena rating",
+  "ui.cos2-stat-arenaRating": "Arena rank",
   "ui.cos2-stat-bestStreak": "Best win streak",
   "ui.cos2-stat-favouriteTribe": "Favourite tribe",
   "ui.cos2-stat-biggestHit": "Biggest hit",
@@ -5807,7 +5803,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-soon": "The boards are not open yet. Your rank is kept on this device.",
   "ui.rank2-empty": "No one is ranked yet this month. Be the first!",
   "ui.rank2-loading": "Loading the board…",
-  "ui.rank2-ex": "Expedition rank"
+  "ui.rank2-ex": "Expedition rank",
+  "ui.rank2-cap": "Day's limit",
+  "ui.rank2-gone-free": "An unfinished game was not counted ({n} of {max} free this month)",
+  "ui.rank2-gone-place": "An unfinished game counted as a loss",
+  "ui.rank2-gone": "An unfinished game counted as a loss: {n} points",
+  "ui.rank2-month": "New month: {a} to {b}",
+  "ui.rank2-month-place": "New month: {a} to new placement",
+  "ui.rank2-live": "Ranked Live does not change your rank yet"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
