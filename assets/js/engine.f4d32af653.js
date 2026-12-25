@@ -29405,7 +29405,6 @@ const TEXT =  {
   "ui.dungeon1-mire-boss": "The Mire Matriarch",
   "ui.dungeon1-blurb-hollow": "A flooded vault under the lake. The Tidewarden waits in the last hall.",
   "ui.dungeon1-blurb-mire": "Rat tunnels under the swamp, ruled by the Mire Matriarch.",
-  "ui.dungeon1-part": "Part {n}",
   "ui.dungeon1-part-title": "Part {n}: {name}",
   "ui.dungeon1-rules": "Win every part in a row on one board. Rewards come at the end.",
   "ui.dungeon1-more": "How it works",

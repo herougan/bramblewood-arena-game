@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c0b92f0d465c', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '23fc259c7f15', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18508,10 +18508,10 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mjd", sub:true, parent:"m4", shieldMap:22  , entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs."  , sequential:true,
     nodes: [
-      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16,   deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2}                 },
-      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1,   deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2}                   },
-      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1,   deck:{"cave-cricket":3,"cave-pseudoscorpion":4,"pincushion-urchin":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1}               },
-      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:0, enemyLevel:3,   deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":3,"blind-cave-fish":1}                       },
+      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16,   deck:{"blind-cave-fish":1,"cave-cricket":4,"pincushion-urchin":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2}                   },
+      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1,   deck:{"cave-centipede":4,"cave-pseudoscorpion":2,"pincushion-urchin":4,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":1}                     },
+      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1,   deck:{"cave-cricket":5,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":3}               },
+      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:0, enemyLevel:3,   deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":4}                     },
     ]},
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
     nodes: [
@@ -18832,11 +18832,11 @@ const TOWER_POOLS = {
 };
 const TOWER_RESEED = {3: 'c', 8: 'c', 40: 'b', 43: 'c', 45: 'd'};
 const TOWER_SHIELDS = [
-  0, 10, 40, 130, 10, 70, 150, 160, 70, 50,
-  10, 10, 100, 30, 300, 210, 310, 210, 300, 190,
-  150, 50, 290, 200, 190, 180, 270, 200, 180, 230,
-  140, 210, 170, 190, 250, 80, 100, 110, 40, 80,
-  80, 40, 110, 110, 90, 30, 100, 40, 20, 30,
+  0, 10, 30, 130, 10, 70, 130, 140, 80, 50,
+  20, 20, 110, 20, 280, 200, 300, 230, 270, 180,
+  150, 60, 260, 180, 180, 170, 250, 180, 190, 230,
+  150, 200, 160, 180, 230, 80, 90, 100, 50, 80,
+  80, 50, 80, 100, 110, 40, 90, 40, 30, 30,
 ];
 const TOWER_LUMBER_POOL = ['nautilus-drifter', 'gilded-swan-knight'];
 function isLumberSource(d){ const e = (d && d.effects) || {}; if(e.onSpawnGold || e.onReadyGold || e.bounty || e.stockpile) return true;
