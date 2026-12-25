@@ -1,0 +1,64 @@
+{
+"variants": [
+{
+"id": "vault-solo-ref16-x1.5",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 1.5
+},
+{
+"id": "vault-duo-ref16-x1.5",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 1.5
+},
+{
+"id": "vault-solo-ref16-x2",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 2
+},
+{
+"id": "vault-duo-ref16-x2",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 2
+},
+{
+"id": "vault-solo-ref16-x2.5",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 2.5
+},
+{
+"id": "vault-duo-ref16-x2.5",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 2.5
+},
+{
+"id": "vault-solo-ref16-x3",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 3
+},
+{
+"id": "vault-duo-ref16-x3",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 3
+},
+{
+"id": "vault-solo-ref16-x4",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 4
+},
+{
+"id": "vault-duo-ref16-x4",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 4
+}
+]
+}

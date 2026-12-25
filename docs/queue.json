@@ -3206,6 +3206,62 @@
    "updated": "2026-12-25T14:53:24",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RAIDPOLISH1",
+   "kind": "package",
+   "branch": "raidpolish1",
+   "worktree": "/home/claude/wt-raidpolish1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:16:10",
+   "updated": "2026-12-25T16:16:10",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "BATCHFIX1",
+   "kind": "package",
+   "branch": "origin/batchfix1",
+   "worktree": "/home/claude/wt-origin/batchfix1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:30:23",
+   "updated": "2026-12-25T16:30:23",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT7B",
+   "kind": "package",
+   "branch": "testdebt7",
+   "worktree": "/home/claude/wt-testdebt7",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:42:06",
+   "updated": "2026-12-25T16:42:06",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-RAID",
+   "kind": "package",
+   "branch": "ui-raid",
+   "worktree": "/home/claude/wt-ui-raid",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T16:42:11",
+   "updated": "2026-12-25T16:42:11",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
