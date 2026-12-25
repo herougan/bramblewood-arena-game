@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js')), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
+globalThis.BramblewoodBudget = globalThis.BramblewoodBudget || require(path.join(ROOT, 'bramblewood-budget.js')); // 2026-12-25 (EXLOOP1): the page's global too: ghosts' require on every rank check was a fifth of a bot's walk
 globalThis.BramblewoodRogue = R; globalThis.BramblewoodGhosts = Gh; // the page's globals, read by expeditionFightSetup inside lib_bramble
 if(typeof globalThis.TX !== 'function') globalThis.TX = require(path.join(ROOT, 'bramblewood-texts.js')).TX; // 2026-12-23 (OWNER1223-ROGUE2): a rival's node names itself with TX (expeditionFoeNode); lib_bramble has none
 const B = require(path.join(ROOT, 'tools/lib_bramble.js')), G = B.G, E = B.E;
@@ -166,8 +167,9 @@ function league(cx, day, n, fight, opts){
   const runs = [], rows = [], meets = [], ranked = !(opts && opts.ranked === false);
   // 2026-12-25 (LABDOD1-SIM): opts.answer(cx, run, i) answers run i's picks (tools/rogue/policy.js), else the model's bot (R.botAnswer)
   const ans = (run, i)=> opts && opts.answer ? opts.answer(cx, run, i) : R.botAnswer(cx, run);
+  // 2026-12-25 (EXLOOP1): opts.v the run version (R.LOOP_V), opts.seed(i) run i's seed
   // 2026-12-24 (EXPLEAD1): opts.lead(i) gives run i that leader (as if only it were unlocked), for even leader counts
-  for(let i = 0; i < n; i++){ const run = R.newRun('league|' + day + '|' + i, null, 0, R.ROUND_V, day, {ranked, unlocked: opts && opts.lead ? {leaders: [opts.lead(i)]} : undefined}); while(run.pending && run.pending.k !== 'fight' && ans(run, i)); runs.push(run); }
+  for(let i = 0; i < n; i++){ const run = R.newRun(opts && opts.seed ? opts.seed(i) : 'league|' + day + '|' + i, null, 0, (opts && opts.v) || R.ROUND_V, day, {ranked, unlocked: opts && opts.lead ? {leaders: [opts.lead(i)]} : undefined}); while(run.pending && run.pending.k !== 'fight' && ans(run, i)); runs.push(run); }
   const walk = (run, i)=>{ for(let g = 0; g < 500 && !run.over && run.pending && run.pending.k !== 'fight'; g++) if(run.pending.k === 'end' ? !R.choose(cx, run, {pick: 'rest'}, 0) : !ans(run, i)) break; };
   for(let round = 1; round <= R.EX.RD.STOP && runs.some(r=> !r.over); round++){
     runs.forEach((run, i)=>{ if(!run.over && run.round === round){ const s = R.snapshotOf(run); if(s) rows.push({owner: 'p' + i, at: round, snap: s}); } });

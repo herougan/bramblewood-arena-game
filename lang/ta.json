@@ -7246,5 +7246,20 @@
  "+1 win · {n}/{max}": "+1 வெற்றி · {n}/{max}",
  "−1 heart · {n}/{max} wins": "−1 இதயம் · {n}/{max} வெற்றிகள்",
  "No heart lost · {n}/{max} wins": "இதயம் இழக்கவில்லை · {n}/{max} வெற்றிகள்",
- "Merge twins in your army for +1/+1.": "உங்கள் படையில் இரட்டையர்களை இணைத்தால் +1/+1."
+ "Merge twins in your army for +1/+1.": "உங்கள் படையில் இரட்டையர்களை இணைத்தால் +1/+1.",
+ "{n} Shells off at every Shop": "ஒவ்வொரு கடையிலும் {n} சங்குகள் தள்ளுபடி",
+ "instead": "பதிலாக",
+ "Reroll": "மீண்டும் குலுக்கு",
+ "Hold for the next Shop": "அடுத்த கடைக்கு வைத்திரு",
+ "Held": "வைக்கப்பட்டது",
+ "Enter": "நுழை",
+ "then {name}": "பிறகு {name}",
+ "Tap a card to swap it out, or keep all.": "மாற்ற ஒரு அட்டையைத் தட்டவும், அல்லது அனைத்தையும் வைத்திருக்கவும்.",
+ "Keep all": "அனைத்தையும் வைத்திரு",
+ "For the rest of the run": "பயணம் முடியும் வரை",
+ "Next match only": "அடுத்த போருக்கு மட்டும்",
+ "Your army is at its minimum of {n} cards": "உங்கள் படை குறைந்தபட்ச {n} அட்டைகளில் உள்ளது",
+ "No card can take this now": "இப்போது எந்த அட்டையும் இதைப் பெற முடியாது",
+ "+1 heart": "+1 இதயம்",
+ "Win this one for a heart back.": "இதில் வென்றால் ஒரு இதயம் திரும்பும்."
 }

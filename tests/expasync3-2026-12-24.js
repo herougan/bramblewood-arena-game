@@ -40,7 +40,7 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
 {
   const run = R.newRun('snap', null, 1, V, 500); ok(R.snapshotOf(run) === null, 'no snapshot before the first match');
   const at6 = walkTo('snap', 500, 6, r=> r % 3 !== 0), s = R.snapshotOf(at6);
-  ok(s && s.rv === R.RV && s.seed === 'snap' && s.day === 500 && s.round === 6 && Array.isArray(s.log) && s.log.length === at6.log.length, 'a snapshot at round 6\'s match');
+  ok(s && s.rv === R.rvOf(at6) && s.seed === 'snap' && s.day === 500 && s.round === 6 && Array.isArray(s.log) && s.log.length === at6.log.length, 'a snapshot at round 6\'s match');
   eq(Object.keys(s).sort(), ['rv', 'seed', 'day', 'unlocked', 'log'].concat(R.SNAP_KEYS).sort(), 'it carries the replay inputs (seed, day, unlocked, log) and the fighting state only');
   ok(!('pending' in s) && !('levels' in s) && !('shells' in s), 'no pending stop, levels or Shells');
   const at5 = walkTo('snap', 500, 5, ()=> true); R.fightDone(ctx, at5, true, 0, 2, R.botFacts(at5, true)); while(at5.pending.k !== 'fight') R.botAnswer(ctx, at5);
@@ -63,7 +63,7 @@ function walkTo(seed, day, r, res){ const run = R.newRun(seed, null, 1, V, day);
     'one more copy': s=> s.army[army[0]]++, 'a card swapped': s=>{ delete s.army[army[0]]; s.army['water-vole'] = (s.army['water-vole'] || 0) + 1; }, 'a win more': s=> s.wins++,
     'a heart more': s=> s.hearts = s.hearts % 3 + 1, 'an artefact added': s=> s.relics.push('kingsRansom'), 'stats on a card': s=> s.patches[army[1]] = {atk: 9, hp: 9, add: {}},
     'a log answer changed': s=>{ const i = s.log.findIndex((e, k)=> k > 1 && e && Number.isInteger(e.pick)); s.log[i].pick = 9; }, 'a loss turned to a win': s=>{ const i = s.log.findIndex(e=> e === 'l' || (e && e.fight === 'l')); s.log[i] = typeof s.log[i] === 'string' ? 'w' : Object.assign(s.log[i], {fight: 'w'}); },
-    'a log cut short': s=> s.log.pop(), 'another seed': s=> s.seed = 'forge2', 'another day': s=> s.day = 521, 'old rules': s=> s.rv = R.RV - 1, 'new rules': s=> s.rv = R.RV + 1,
+    'a log cut short': s=> s.log.pop(), 'another seed': s=> s.seed = 'forge2', 'another day': s=> s.day = 521, 'old rules': s=> s.rv--, 'new rules': s=> s.rv++,
     'oversized': s=> s.pad = 'x'.repeat(R.SNAP.MAX), 'an unknown card': s=> s.army['no-such-card'] = 1, 'no log': s=> delete s.log, 'a string day': s=> s.day = '520',
     'a bad leader': s=> s.leader = 'triumvirate', 'more Health': s=>{ s.maxHp += 20; s.hp += 20; }, 'another round': s=> s.round = 10, 'a log entry of junk': s=> s.log.splice(3, 0, {pick: {x: 1}}),
   };

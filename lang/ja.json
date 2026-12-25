@@ -7245,5 +7245,20 @@
  "+1 win · {n}/{max}": "+1勝 · {n}/{max}",
  "−1 heart · {n}/{max} wins": "ハート−1 · {n}/{max}勝",
  "No heart lost · {n}/{max} wins": "ハートは減らない · {n}/{max}勝",
- "Merge twins in your army for +1/+1.": "部隊の同じカードを合体すると+1/+1。"
+ "Merge twins in your army for +1/+1.": "部隊の同じカードを合体すると+1/+1。",
+ "{n} Shells off at every Shop": "どの店でも貝殻{n}引き",
+ "instead": "かわりに",
+ "Reroll": "入れ替え",
+ "Hold for the next Shop": "次の店まで取り置き",
+ "Held": "取り置き中",
+ "Enter": "入る",
+ "then {name}": "次は{name}",
+ "Tap a card to swap it out, or keep all.": "入れ替えるカードをタップ、または全部残す。",
+ "Keep all": "全部残す",
+ "For the rest of the run": "この遠征の間ずっと",
+ "Next match only": "次の試合だけ",
+ "Your army is at its minimum of {n} cards": "部隊は最小の{n}枚です",
+ "No card can take this now": "今は使えるカードがありません",
+ "+1 heart": "ハート+1",
+ "Win this one for a heart back.": "この試合に勝つとハートが1つ戻る。"
 }

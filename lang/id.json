@@ -7245,5 +7245,20 @@
  "+1 win · {n}/{max}": "+1 kemenangan · {n}/{max}",
  "−1 heart · {n}/{max} wins": "−1 hati · {n}/{max} kemenangan",
  "No heart lost · {n}/{max} wins": "Tak ada hati hilang · {n}/{max} kemenangan",
- "Merge twins in your army for +1/+1.": "Gabungkan kartu kembar di pasukanmu untuk +1/+1."
+ "Merge twins in your army for +1/+1.": "Gabungkan kartu kembar di pasukanmu untuk +1/+1.",
+ "{n} Shells off at every Shop": "Potongan {n} Shell di setiap toko",
+ "instead": "sebagai ganti",
+ "Reroll": "Acak ulang",
+ "Hold for the next Shop": "Simpan untuk toko berikutnya",
+ "Held": "Disimpan",
+ "Enter": "Masuk",
+ "then {name}": "lalu {name}",
+ "Tap a card to swap it out, or keep all.": "Ketuk kartu untuk menukarnya, atau simpan semua.",
+ "Keep all": "Simpan semua",
+ "For the rest of the run": "Sampai akhir perjalanan",
+ "Next match only": "Hanya pertandingan berikut",
+ "Your army is at its minimum of {n} cards": "Pasukanmu sudah di batas minimum {n} kartu",
+ "No card can take this now": "Belum ada kartu yang bisa memakainya",
+ "+1 heart": "+1 hati",
+ "Win this one for a heart back.": "Menangkan ini untuk memulihkan satu hati."
 }

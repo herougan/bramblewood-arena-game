@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0d96b0586570', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '9f820444cb9a', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16238,7 +16238,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "expedition": "assets/js/grp-expedition.f959e71e1d.js", "pack": "assets/js/grp-pack.8e3654fdad.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "expedition": "assets/js/grp-expedition.5b680d57f1.js", "pack": "assets/js/grp-pack.8e3654fdad.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -52130,8 +52130,12 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
   BOSS:{AFTER:5, MAPS:[8, 13], GOALS:3, COUNTS:false},
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
-  START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3}};
-const ROUND_V = 4;
+  START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:6, drill:4}, REST:20,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[14, 20], BOTS:6,
+    BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
+const ROUND_V = 4, LOOP_V = 5;
+const isLoop = run=> !!run && run.loop === LOOP_V;
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
 const SLOTS = ['event', 'lab', 'forge', 'altar', 'temple'];
 function makeMap(seed, v){ return [1, 2, 3].map(act=>{ const rows = ROW_STOPS.map((stops, i)=> shuffle(stops, rngFor(seed, act, i + 1, 'map')));
@@ -52193,6 +52197,7 @@ const RELICS = ART_ROWS.map(a=> a[0]);
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const V4_OUT = ['coldWelcome', 'fletch'];
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
   guards:{me:1, on:'aura', match:{keyword:['guardian']}, armor:1}, raptors:{me:1, on:'aura', match:{keyword:['flying']}, atk:1},
@@ -52215,7 +52220,7 @@ function rngFor(...parts){ return Gh().mulberry32(Gh().hashStr(parts.join('|')))
 function shuffle(a, r){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const own = (o, k)=> !!o && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const item = (list, i)=> Number.isInteger(i) && i >= 0 && i < list.length ? list[i] : undefined;
-const here = run=> run.v === ROUND_V ? ['r', run.round] : [run.act, run.row, run.lane];
+const here = run=> isLoop(run) ? ['b', run.fights] : run.v === ROUND_V ? ['r', run.round] : [run.act, run.row, run.lane];
 const has = (run, relic)=> run.relics.includes(relic);
 const rk = (ctx, id)=> Bud().rankOf((ctx.defs[id] && ctx.defs[id].rarity) || 'common');
 const KIND_OF = {skirmish:'fight', elite:'elite', boss:'boss', miniboss:'boss', subboss:'boss', finalboss:'boss', worldboss:'boss'};
@@ -52239,10 +52244,10 @@ function cardPool(ctx, act, run){
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
 const BAND = {fight:[0,2], rival:[0,2], shop:[0,2], elite:[3,99], boss:[3,6], lose:[0,2], win:[2,3]};
-function cardOffers(ctx, run, kind, n){
-  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act, run).filter(id=> canAdd(ctx, run, id)), out = [];
+function cardOffers(ctx, run, kind, n, bands, skip){
+  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act, run).filter(id=> canAdd(ctx, run, id) && !(skip && skip.includes(id))), out = [];
   for(let i = 0; i < n; i++){
-    let [lo, hi] = BAND[kind]; if(hi === 2 && r() < 0.1) lo = hi = 3;
+    let [lo, hi] = bands ? bands[i % bands.length] : BAND[kind]; if(hi === 2 && r() < 0.1) lo = hi = 3;
     const left = ids.filter(id=> !out.includes(id)); if(!left.length) break;
     const gap = id=> Math.max(0, lo - rk(ctx, id), rk(ctx, id) - hi), best = Math.min(...left.map(gap)), band = left.filter(id=> gap(id) === best);
     out.push(band[Math.floor(r() * band.length)]);
@@ -52270,7 +52275,16 @@ function fxList(run){ const out = [];
   (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]);
-  return out; }
+  return isLoop(run) ? out.map(f=> fxOf(run, f)) : out; }
+function fxOf(run, f){ if(!isLoop(run) || !(f.shells || f.winShells || f.skip || f.price)) return f;
+  const o = Object.assign({}, f), few = (v, by)=> Math.max(1, Math.round(v / by));
+  if(f.shells) o.shells = few(f.shells, 10); if(f.winShells) o.winShells = few(f.winShells, 6); if(f.skip) o.skip = few(f.skip, 10);
+  if(f.price){ o.off = few(f.price, 10); delete o.price; } return o; }
+const actNum = (run, k)=> isLoop(run) && own(EX.L5.ACT, k) ? EX.L5.ACT[k] : EX.ACT[k];
+const shellsFor = run=> isLoop(run) ? EX.L5.INCOME[Math.min(EX.L5.INCOME.length, run.act) - 1] : EX.RD.SHELLS + run.round;
+const restFor = run=> (isLoop(run) ? EX.L5.REST : EX.RD.REST) + fxSum(run, 'rest');
+const cashOut = run=> (isLoop(run) ? EX.L5.CASH : EX.SKIP_SHELLS) + fxSum(run, 'skip');
+const missionOf = (run, id)=> !own(MISSIONS, id) ? null : isLoop(run) && MISSIONS[id].state === 'shells' ? Object.assign({}, MISSIONS[id], {n: EX.L5.HOARD}) : MISSIONS[id];
 function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
 const brOf = run=> Object.assign({arm:0, sh:0, mend:0}, isObj(run.br) ? run.br : {});
 function artRoll(run, r, src, skip, tier){
@@ -52286,7 +52300,7 @@ function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
 function gainArt(ctx, run, id){
   if(!own(ARTS, id) || has(run, id)) return false;
-  run.relics.push(id); applyOnce(ctx, run, ARTS[id].fx, rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
+  run.relics.push(id); applyOnce(ctx, run, fxOf(run, ARTS[id].fx), rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
 }
 function applyOnce(ctx, run, f, r){
   if(f.hp){ run.maxHp += f.hp; run.hp = Math.min(run.maxHp, run.hp + f.hp); }
@@ -52299,12 +52313,12 @@ function applyOnce(ctx, run, f, r){
   for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act, run).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
 }
 function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
-function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
-  return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
-function cardMods(defs, run, id){
+function fits(defs, run, id, f){ const d = defs[id] || {}, cost = Number(d.cost) || 0; if(f === 'all') return true; if(f === 'cheap') return cost <= 0; if(f === 'big') return cost >= 2; const e = effOf(defs, run, id);
+  return (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
+function cardMods(defs, run, id, L){
   const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
   const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
-  fxList(run).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
+  (L || fxList(run)).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
   out.atk += p.drill | 0; out.hp += p.drill | 0;
   put(isObj(p.enh) ? p.enh : null); if(own(TECH, p.tech)) put(TECH[p.tech]);
   if(Array.isArray(p.trig)) out.trig = p.trig.filter(isObj);
@@ -52350,7 +52364,7 @@ const OPT = {
     go:(ctx, run, o, [id])=>{ const to = transmuteTo(ctx, run, id, o.s); if(!to) return false; const L = run.levels[id]; dropOne(run, id); addCard(run, to); if(L) run.levels[to] = Math.max(run.levels[to], L); return true; }},
   clone:{need:1, can:(ctx, run, o, id)=> canAdd(ctx, run, id), go:(ctx, run, o, [id])=>{ run.army[id]++; return true; }},
   splice:{need:1, ok:(ctx, run)=> above(run), can:(ctx, run, o, id)=> run.army[id] >= 2, go:(ctx, run, o, [id])=>{ run.army[id]--; return statUp(2, 2)(ctx, run, o, [id]); }},
-  distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += EX.ACT.distil; return true; }},
+  distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += actNum(run, 'distil'); return true; }},
   catalyst:{need:0, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), go:(ctx, run, o)=>{ shuffle(cardsOf(run), rngFor(run.seed, o.s, 'catalyst')).slice(0, EX.ACT.catalyst).forEach(k=> run.levels[k]++); return true; }},
   stimulant:{need:1, go:statUp(2, -1)},
   compress:{need:0, ok:(ctx, run)=> run.floor > EX.MIN_FLOOR, go:(ctx, run)=>{ run.floor--; return true; }},
@@ -52366,7 +52380,7 @@ const OPT = {
   refit:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), ok:(ctx, run, o)=> cardsOf(run).some(id=> OPT.refit.can(ctx, run, o, id)),
     can:(ctx, run, o, id)=>{ const t = (run.patches[id] || {}).tech; return !!t && t !== o.t; }, go:(ctx, run, o, [id])=>{ run.patches[id].tech = o.t; return true; }},
   strip:{need:1, ok:(ctx, run)=> cardsOf(run).some(id=> (run.patches[id] || {}).tech), can:(ctx, run, o, id)=> !!(run.patches[id] || {}).tech,
-    go:(ctx, run, o, [id])=>{ delete run.patches[id].tech; run.shells += EX.ACT.strip; return true; }},
+    go:(ctx, run, o, [id])=>{ delete run.patches[id].tech; run.shells += actNum(run, 'strip'); return true; }},
   enhance:{need:1, roll:(ctx, run, r)=>{ const k = pickOf(Object.keys(ENHANCE), r); return {k, v: ENHANCE[k]}; }, go:(ctx, run, o, [id])=> gives(o.k, o.v)(run, id)},
   anneal:{need:1, go:(ctx, run, o, [id])=>{ run.levels[id]++; return true; }},
   plating:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.plating; run.hp += EX.ACT.plating; return true; }},
@@ -52392,10 +52406,10 @@ const OPT = {
       const lose = pickOf(held, r); return {lose, art: artRoll(run, r, 'act', [], ARTS[lose].t + 1)}; },
     ok:(ctx, run, o)=> !!o.lose && has(run, o.lose) && !!o.art && !has(run, o.art), go:(ctx, run, o)=>{ run.relics = run.relics.filter(x=> x !== o.lose); return gainArt(ctx, run, o.art); }},
   train:{need:2, go:(ctx, run, o, ids)=>{ ids.forEach(id=> run.levels[id]++); return true; }},
-  cook:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.cook; run.hp += EX.ACT.cook; return true; }},
+  cook:{need:0, go:(ctx, run)=>{ const n = actNum(run, 'cook'); run.maxHp += n; run.hp += n; return true; }},
   kindle:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=> removeCard(run, id)},
   drill:{need:1, ok:(ctx, run)=> run.v === ROUND_V, can:(ctx, run, o, id)=>{ const d = ctx.defs[id] || {}; return d.attack != null || d.health != null; },
-    go:(ctx, run, o, ids)=>{ ids.forEach(id=>{ const p = patchOf(run, id); p.drill = (p.drill | 0) + EX.ACT.drill; }); return true; }},
+    go:(ctx, run, o, ids)=>{ ids.forEach(id=>{ const p = patchOf(run, id); p.drill = (p.drill | 0) + actNum(run, 'drill'); }); return true; }},
   tales:{need:0, ok:(ctx, run)=> run.v === ROUND_V && (run.missions || []).some(m=> own(MISSIONS, m.id) && !MISSIONS[m.id].p),
     go:(ctx, run)=>{ const old = run.missions.filter(m=> !MISSIONS[m.id].p).map(m=> m.id); run.missions = run.missions.filter(m=> MISSIONS[m.id].p);
       old.forEach(()=>{ const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !MISSIONS[id].p && !held.includes(id) && !old.includes(id));
@@ -52412,7 +52426,7 @@ const optOk = (ctx, run, o)=> !isObj(o) ? false : own(TEMPLE, o.id) ? !(run.fiel
 const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OPT[o.id].can(ctx, run, o, id, i));
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
-  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V ? !V4_ONLY.includes(id) : !NO_LEVEL.includes(id) && !V4_OUT.includes(id));
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V ? !V4_ONLY.includes(id) : !NO_LEVEL.includes(id) && !V4_OUT.includes(id) && !(isLoop(run) && LOOP_OUT.includes(id)));
   if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
   const cand = shuffle(pool, r).map(make).filter(o=> optOk(ctx, run, o));
@@ -52452,12 +52466,12 @@ function relicRanks(run){ const out = {}; run.relics.forEach(id=>{ if(PERK_TOP[i
 function score(run){ const S = EX.SCORE; return run.v === ROUND_V ? S.win * run.wins + S.goal * (run.boss ? run.boss.met.length : 0) + S.mission * run.mdone + S.heart * run.hearts
   : S.act * run.bosses + S.stop * run.done + Math.max(0, run.hp); }
 function newRun(seed, starter, now, v, day, opts){
-  const round = v === ROUND_V, army = round ? {} : starterArmy(starter); if(!army) return null;
+  const loop = v === LOOP_V, round = loop || v === ROUND_V, army = round ? {} : starterArmy(starter); if(!army) return null;
   const levels = {}; Object.keys(army).forEach(id=> levels[id] = 1);
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, sys: systemsFor(day, 1)[0], held: null} : {});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; }
   return run;
 }
@@ -52482,6 +52496,7 @@ function openStop(ctx, run, kind){
   if(kind === 'camp') return run.v === 1 ? {k:'camp'} : {k:'camp', o: actOffers(ctx, run, 'camp')};
   if(kind === 'event') return {k:'event', id: EVENTS[Math.floor(rngFor(run.seed, ...here(run), 'event')() * EVENTS.length)].id};
   if(POOLS[kind]) return {k:'act', a: kind, o: actOffers(ctx, run, kind)};
+  if(isLoop(run) && kind === 'shop') return openShop(ctx, run);
   if(kind !== 'peddler' && kind !== 'shop') return fightPending(ctx, run, kind);
   const svc = rngFor(run.seed, ...here(run), 'shop:svc'), more = svc() < EX.SHOP.more, lean = svc() < EX.SHOP.lean && run.floor > EX.MIN_FLOOR;
   const stock = cardOffers(ctx, run, 'shop', more ? 6 : 3).map(id=> ({t:'card', id, price: priceOf(run, EX.PRICE.card[Math.min(3, Math.max(0, rk(ctx, id) - 1))])}));
@@ -52525,8 +52540,8 @@ function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(T
   const twist = tw[Math.floor(r() * tw.length)], order = shuffle(Object.keys(LEADERS), r);
   return {twist, order, leaders: order.slice(0, EX.START.CHARS), feature: pickOf(Object.keys(EX.RD.ACTS), r),
     goals: shuffle(Object.keys(GOALS), r).slice(0, EX.BOSS.GOALS)}; }
-function bossFor(ctx, day){ const out = [];
-  for(let n = EX.BOSS.MAPS[0]; n <= EX.BOSS.MAPS[1]; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
+function bossFor(ctx, day, loop){ const out = [], [lo, hi] = loop ? EX.L5.BOSS : EX.BOSS.MAPS;
+  for(let n = lo; n <= hi; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
 function activityFor(day, r){
   if(EX.RD.BAG) return bagFor(day, r);
@@ -52541,6 +52556,50 @@ function bagFor(day, r){
     if(i < 0){ left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'bag', refills++))); i = left.findIndex(x=> x !== prev); }
     prev = left.splice(i, 1)[0]; }
   return prev; }
+const SYSTEMS = ['lab', 'forge', 'altar', 'camp', 'temple'];
+function systemsFor(day, b){
+  const f = dayOf(day).feature, kinds = SYSTEMS.concat([own(POOLS, f) ? f : pickOf(SYSTEMS, rngFor('expedition-day', day, 'feature5'))]); let left = [], prev = [], refills = 0;
+  for(let k = 1; k <= b; k++){ const pair = [];
+    while(pair.length < 2){ const i = left.findIndex(x=> !prev.includes(x) && !pair.includes(x));
+      if(i < 0) left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'pairs', refills++))); else pair.push(left.splice(i, 1)[0]); }
+    prev = pair; }
+  return prev; }
+function pathFor(run){ const b = run.fights + 1, n = EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0), pair = systemsFor(run.day, b).filter(x=> x !== run.sys);
+  return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> x !== run.sys && !pair.includes(x))).slice(0, n); }
+function swapTargets(ctx, run, id){ if(canAdd(ctx, run, id)) return cardsOf(run).filter(out=> out !== id);   return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
+function takeCard(ctx, run, id, out){ if(out == null){ if(!canAdd(ctx, run, id)) return false; } else if(!swapTargets(ctx, run, id).includes(out)) return false; else dropOne(run, out); addCard(run, id); return true; }
+const canTake = (ctx, run, id)=> canAdd(ctx, run, id) || swapTargets(ctx, run, id).length > 0;
+const artTier = id=> own(ARTS, id) ? ARTS[id].t : 1;
+const fullPrice = (ctx, it)=>{ const L = EX.L5; return it.t === 'card' ? L.CARD[Math.min(L.CARD.length, Math.max(1, rk(ctx, it.id))) - 1] : it.t === 'relic' ? L.ART[artTier(it.id) - 1] : it.t === 'boon' ? L.BOON : L.TRIM; };
+const priceNow = (p, it)=> Math.max(1, it.price - (p.off || 0));
+function goods(ctx, run, roll, skip){
+  const tag = 'shop5:' + roll, bands = EX.L5.BANDS[Math.min(EX.L5.BANDS.length, run.act) - 1], put = it=> Object.assign(it, {price: fullPrice(ctx, it)});
+  return cardOffers(ctx, run, tag, bands.length, bands, skip).map(id=> put({t:'card', id})).concat(artOffers(run, 1, 'act', tag + ':art', skip).map(id=> put({t:'relic', id})),
+    boonOffers(ctx, run, 1, tag + ':boon').map(o=> put({t:'boon', o}))); }
+function openShop(ctx, run){
+  let stock = goods(ctx, run, 0, run.held ? [run.held.id] : []), held = null; const h = run.held; run.held = null;
+  if(h && (h.t === 'card' ? canAdd(ctx, run, h.id) : h.t === 'relic' ? !has(run, h.id) : own(run.army, h.o.card))){
+    held = stock.findIndex(x=> x.t === h.t); if(held < 0) held = stock.push(h) - 1; else stock[held] = h; }
+  const boss = run.round === EX.BOSS.AFTER && !run.boss;
+  return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
+function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
+  return it.t === 'card' ? canTake(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
+function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
+  return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
+    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, path: p.path.slice(), boss: !!p.next}; }
+const canRoll = (run, p)=> run.shells >= EX.L5.REROLL && p.stock.some((it, i)=> it.t !== 'trim' && i !== p.held && !p.sold.includes(i));
+function chooseLoopShop(ctx, run, p, c){
+  if(c.leave){ const to = item(p.path, c.path); if(!to) return false;
+    run.sys = to; run.held = p.held == null ? null : p.stock[p.held]; stopDone(run, ctx); return true; }
+  if(c.enter){ if(p.used) return false; p.used = true; run.pending = Object.assign(openStop(ctx, run, p.sys), {next: p}); return true; }
+  if(c.hold != null){ const it = item(p.stock, c.hold); if(!it || it.t === 'trim' || p.sold.includes(c.hold)) return false; p.held = p.held === c.hold ? null : c.hold; return true; }
+  if(c.reroll){ if(!canRoll(run, p)) return false; run.shells -= EX.L5.REROLL; p.rolls++;
+    const old = p.stock.filter((it, i)=> it.t !== 'trim' && (i === p.held || p.sold.includes(i))).map(it=> it.id).filter(Boolean), fresh = goods(ctx, run, p.rolls, old);
+    p.stock = p.stock.map((it, i)=>{ if(it.t === 'trim' || i === p.held || p.sold.includes(i)) return it; const k = fresh.findIndex(x=> x.t === it.t); return k < 0 ? it : fresh.splice(k, 1)[0]; }); return true; }
+  if(!canBuy(ctx, run, p, c.buy)) return false; const it = p.stock[c.buy], price = priceNow(p, it);
+  if(it.t === 'card'){ if(!takeCard(ctx, run, it.id, c.card)) return false; } else if(it.t === 'relic') gainArt(ctx, run, it.id); else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; } else if(!removeCard(run, c.card)) return false;
+  run.shells -= price; p.off -= it.price - price; p.sold.push(c.buy); if(p.held === c.buy) p.held = null; return true;
+}
 function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Object.keys(deck).filter(id=> ctx.defs[id] && (ctx.defs[id].rarity || 'common') === 'common'), out = {};
   for(let c = 1, n = 0; n < EX.START.BASE && ids.some(id=> deck[id] >= c); c++) ids.forEach(id=>{ if(n < EX.START.BASE && deck[id] >= c){ out[id] = c; n++; } });
   return out; }
@@ -52549,7 +52608,7 @@ function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader),
   return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && !mine.includes(id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); }
 function chooseLeader(ctx, run, p, c){
   const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
-  const hp = EX.HP + (own(LEADER_HP, id) ? LEADER_HP[id] : 0);
+  const own5 = isLoop(run) && own(EX.L5.HP, id) ? EX.L5.HP : LEADER_HP, hp = EX.HP + (own(own5, id) ? own5[id] : 0);
   Object.assign(run, {leader: id, starter: LEADERS[id], army: own(LEADER_BASE, id) ? Object.assign({}, LEADER_BASE[id]) : baseOf(ctx, LEADERS[id]), hp, maxHp: hp}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
 }
 function chooseStart(ctx, run, p, c){
@@ -52559,7 +52618,7 @@ function chooseStart(ctx, run, p, c){
 }
 function roundFight(run){ const r = run.round;
   return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: fightHp(r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
-function bossFight(ctx, run){ const foe = bossFor(ctx, run.day);
+function bossFight(ctx, run){ const foe = bossFor(ctx, run.day, isLoop(run));
   return {k:'fight', r: run.round, kind:'boss', seed: Gh().hashStr([run.seed, 'boss', run.day].join('|')), hp: fightHp(run.round), map: foe ? foe.map : EX.RD.ROAD[0], foe, goals: dayOf(run.day).goals}; }
 function giveMission(run, primary){
   const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !!MISSIONS[id].p === primary && !held.includes(id));
@@ -52570,10 +52629,10 @@ function relicStep(run, steps, src, tag){ const o = artOffers(run, 3, src, tag, 
 const newMission = run=> giveMission(run, !run.missions.some(m=> MISSIONS[m.id].p));
 function owedIn(run){ for(; run.owed > 0; run.owed--) if(run.missions.length < EX.MISSION.MAX) newMission(run); }
 function missionsAfter(run, F, facts, steps){
-  run.missions = run.missions.filter(m=>{ const M = isObj(m) && own(MISSIONS, m.id) ? MISSIONS[m.id] : null; if(!M) return false;
+  run.missions = run.missions.filter(m=>{ const M = isObj(m) ? missionOf(run, m.id) : null; if(!M) return false;
     if(M.sum) m.got = (Number(m.got) || 0) + (F[M.sum] || 0);
     if(!(M.sum ? m.got >= M.n : M.state ? stateOf(run, M.state) >= M.n : !!facts && meets(M.fight, F))) return true;
-    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += EX.MISSION.SHELLS; return false; });
+    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += isLoop(run) ? EX.L5.MISSION : EX.MISSION.SHELLS; return false; });
   if(run.fights % EX.MISSION.EVERY === 0 && run.missions.length + run.owed < EX.MISSION.MAX) newMission(run);
 }
 const RES = {w: true, l: false, d: 'draw'};
@@ -52582,7 +52641,7 @@ function roundDone(ctx, run, res, now, facts){
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
   run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0;
   Object.keys(run.patches).forEach(id=>{ delete run.patches[id].drill; });
-  run.shells += EX.RD.SHELLS + p.r + (won ? fxSum(run, 'winShells') : 0);
+  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
   if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
@@ -52590,7 +52649,7 @@ function roundDone(ctx, run, res, now, facts){
   if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
   missionsAfter(run, F, facts, steps);
   if(run.hearts <= 0){ run.hearts = 0; run.pending = null; run.over = run.wins >= EX.WIN ? 'cleared' : 'fell'; return touch(run, now); }
-  const after = {k:'steps', steps, next: !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
+  const after = {k:'steps', steps, next: isLoop(run) ? {k:'open', a:'shop'} : !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
   if(counts && won && run.wins === EX.WIN){ run.pending = {k:'end', after}; return touch(run, now); }
   run.pending = after; if(!steps.length) stopDone(run, ctx);
   return touch(run, now);
@@ -52616,30 +52675,32 @@ function mergeCard(run, p, id){
   const pt = patchOf(run, id); if((pt.merged | 0) >= EX.RD.MERGE_MAX) return false;
   run.army[id]--; pt.atk++; pt.hp++; pt.merged = (pt.merged | 0) + 1; return true;
 }
-const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge'];
+const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge', 'reroll', 'hold', 'enter', 'path'];
 function logged(c){ const out = {}; LOG_KEYS.forEach(k=>{ const v = c[k];
   if(['string', 'number', 'boolean'].includes(typeof v) || (Array.isArray(v) && v.every(x=> typeof x === 'string'))) out[k] = Array.isArray(v) ? v.slice() : v; }); return out; }
-function replay(ctx, seed, day, log, unlocked){
-  const run = newRun(seed, null, 0, ROUND_V, day, {unlocked}); if(!Array.isArray(log)) return null;
+function replay(ctx, seed, day, log, unlocked, v){
+  const run = newRun(seed, null, 0, v || ROUND_V, day, {unlocked}); if(!Array.isArray(log)) return null;
   for(const e of log){ const f = typeof e === 'string' ? e : isObj(e) && typeof e.fight === 'string' ? e.fight : null;
     const ok = f != null ? own(RES, f) && fightDone(ctx, run, RES[f], 0, 0, isObj(e) ? e.facts : null) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
   return run;
 }
-const RV = 4, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
+const RV = 5, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8};
+const rvOf = run=> isLoop(run) ? RV : 4;
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
-  const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
+  const s = {rv: rvOf(run), seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
 const CHECKED = new WeakMap();
 function checkSnap(ctx, s){
   if(!isObj(s)) return null; if(CHECKED.has(s)) return CHECKED.get(s);
   let run = null;
-  try{ if(s.rv === RV && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
-    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked), back = r && snapshotOf(r);
+  try{ if((s.rv === RV || s.rv === 4) && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
+    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked, s.rv === RV ? LOOP_V : ROUND_V), back = r && snapshotOf(r);
       const canon = Integ().stableStringify; if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
   CHECKED.set(s, run); return run;
 }
-function botAnswer(ctx, run){
+function botAnswer(ctx, run, skill){
   const p = run.pending; if(run.over || !p || p.k === 'fight') return false;
+  if(isLoop(run)) return loopAnswer(ctx, run, skill == null ? 3 : skill);
   const r = rngFor(run.seed, 'bot', run.log.length), pick = a=> a[Math.floor(r() * a.length)], ch = c=> choose(ctx, run, c, 0), idx = a=> shuffle(a.map((x, i)=> i), r);
   if(p.k === 'leader') return ch({pick: Math.floor(r() * p.o.length)});
   if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
@@ -52656,17 +52717,96 @@ function botAnswer(ctx, run){
     return buy.some(i=> ch({buy: i})) || ch({leave: true}); }
   return false;
 }
+const PERKS = Object.keys(PERK_TOP), BODY = ['atk', 'hp', 'body', 'cost', 'wait'];
+const SKILLS = ['flying', 'armor', 'guardian', 'thorns', 'poison', 'bleed', 'regen', 'shield', 'evasive', 'reach', 'endurance', 'twinStrike', 'pierce', 'swarm', 'foraging', 'tide', 'nocturnal', 'diurnal',
+  'pounce', 'speed', 'ambush', 'stealth', 'strangle', 'sweep', 'arrow', 'inspiring', 'intimidate', 'keenSense', 'parasite', 'sap', 'trig', 'other'];
+const FORMS = new WeakMap();
+function form10(ctx, id){
+  const memo = FORMS.get(ctx) || new Map(); FORMS.set(ctx, memo); if(memo.has(id)) return memo.get(id);
+  const d = ctx.defs[id] || {}, L = (ctx.lv10 && ctx.lv10(id)) || d, e = Object.assign({}, d.effects || {}), ls = d.levelSkills || {}, lb = Bud().levelBonusAt ? Bud().levelBonusAt(d, 10, 1) : null;
+  Object.keys(ls).map(Number).sort((a, b)=> a - b).forEach(k=> Object.assign(e, ls[k])); if(lb) Object.assign(e, lb.skills);
+  const f = {unit: d.attack != null || d.health != null, atk: Number(L.attack) || 0, hp: Number(L.health) || 0, cost: Number(d.cost) || 0, wait: Number(d.wait) || 0, e};
+  memo.set(id, f); return f; }
+const clone = o=> JSON.parse(JSON.stringify(o));
+const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : isObj(v) && typeof v.v === 'number' ? v.v : Array.isArray(v) ? v.length : 1;
+function feats(ctx, run){
+  const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run), LA = L.filter(f=> f.army); let n = 0;
+  Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id, LA); n += c;
+    const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), dr = 0.75 * (p.drill | 0)  , atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk - dr) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp - dr) : 0;
+    put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
+    Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
+  Object.keys(x).forEach(k=> x[k] /= Math.max(1, n));
+  ['atk', 'hp', 'cost', 'wait'].forEach(k=> put(k + '2', x[k] ? x[k] * x[k] / (k === 'hp' ? 10 : 1) : 0)); put('n2', n * n / 100);
+  const fm = fightMods(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop(), kinds = new Set(); L.forEach(f=> [].concat(f.fk || []).forEach(k=> kinds.add(k)));
+  put('n', n / 10); put('bHp', fm.hp / 10); ['arm', 'sh', 'lumber', 'draw', 'foeHand'].forEach(k=> put('b_' + k, fm[k])); put('b_foeHp', fm.foeHp / 10);
+  kinds.forEach(k=> put('fk_' + k, k === 'guards' ? x.guardian || 0 : k === 'raptors' ? x.flying || 0 : 1));
+  if(ph === 'day') put('ph_day', x.diurnal || 0); if(ph === 'night') put('ph_night', x.nocturnal || 0); if(L.some(f=> f.tide)) put('ph_tide', x.tide || 0);
+  (run.relics || []).forEach(id=>{ if(own(PERK_TOP, id)) put('p_' + id, 1); }); if(run.leader) put('l_' + run.leader, 1);
+  return x; }
+const BOT = {W:  {"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.56,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.55,"armor":0.54,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":2.01,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.32,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.34,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.04,"p_r1":0.26,"b_lumber":0.19,"arrow":0.48,"bleed":0.49,"fk_tithe":0.21,"b_foeHp":0.11,"b_draw":0.19,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.25,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07} ,
+  SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
+  LEAD: 1, LOOK: 2};
+function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
+  Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
+  if(run.rest) v -= 0.75 * (BOT.W.bHp || 0) * run.rest / 10;
+  return v + BOT.SH * Math.min(run.shells, BOT.SAVE) + BOT.SH2 * Math.max(0, run.shells - BOT.SAVE); }
+function lite(run){ const p = run.pending, P = {}; Object.keys(run.patches).forEach(id=> P[id] = clone(run.patches[id]));
+  return Object.assign({}, run, {log: [], opps: [], army: Object.assign({}, run.army), levels: Object.assign({}, run.levels), patches: P, relics: run.relics.slice(), boons: run.boons.slice(), field: run.field.slice(), fx: run.fx.slice(), missions: run.missions.map(m=> Object.assign({}, m)),
+    pending: p && Object.assign({}, p, p.steps ? {steps: p.steps.slice()} : p.stock ? {stock: p.stock.slice(), sold: p.sold.slice()} : {})}); }
+function answersOf(ctx, run){
+  const p = run.pending, out = [];
+  const opt = (o, key)=>{ if(!optOk(ctx, run, o)) return; const need = own(OPT, o.id) ? OPT[o.id].need : 0;
+    if(!need) out.push({pick: key}); else if(need === 1) optTargets(ctx, run, o, 0).forEach(id=> out.push({pick: key, card: id}));
+    else optTargets(ctx, run, o, 0).forEach(a=> optTargets(ctx, run, o, 1).filter(b=> b !== a).forEach(b=> out.push({pick: key, cards: [a, b]}))); };
+  let weak = null;
+  const card = (id, c)=>{ if(canAdd(ctx, run, id)) out.push(c); weak = weak || cardsOf(run).map(x=>{ const y = lite(run); dropOne(y, x); return [x, worth(ctx, y)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(x=> x[0]);
+    const to = swapTargets(ctx, run, id); weak.filter(x=> to.includes(x)).slice(0, 2).forEach(x=> out.push(Object.assign({card: x}, c))); };
+  if(p.k === 'leader') p.o.forEach((x, i)=> out.push({pick: i}));
+  else if(p.k === 'steps'){ p.steps[0].o.forEach((x, i)=> p.steps[0].t === 'card' ? card(x, {pick: i}) : out.push({pick: i})); out.push({skip: true}); }
+  else if(p.k === 'camp'){ out.push({pick: 'rest'}); p.o.forEach(o=> opt(o, o.id)); }
+  else if(p.k === 'act'){ p.o.forEach(opt); out.push({leave: true}); }
+  else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else if(it.t === 'card') card(it.id, {buy: i}); else out.push({buy: i}); });
+  return out; }
+function gainOf(ctx, run, c, v0){ const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
+function bestOf(ctx, run, list, v0, blur){ let best = null; list.forEach(c=>{ let v = gainOf(ctx, run, c, v0); if(v == null) return; if(blur) v += blur(); if(!best || v > best.v + 1e-9) best = {c, v}; }); return best; }
+function loopAnswer(ctx, run, skill){
+  const p = run.pending, r = rngFor(run.seed, 'bot5', skill, run.log.length), ch = c=> choose(ctx, run, c, 0), any = ()=> ch({skip: true}) || ch({leave: true, path: 0}) || ch({leave: true}) || ch({pick: 'rest'}) || ch({pick: 0});
+  if(p.k === 'end') return ch({pick: 'endless'});
+  if(skill < 2){
+    if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)});
+    const way = ()=> ch({leave: true, path: Math.floor(r() * p.path.length)});
+    if(skill < 1){ if(p.k === 'shop'){ const x = r(); if(!p.used && x < 0.5) return ch({enter: true}); if(x > 0.85 && p.rolls < 2 && ch({reroll: true})) return true; if(x > 0.6) return way(); }
+      return shuffle(answersOf(ctx, run), r).some(ch) || (p.k === 'shop' ? way() : any()); }
+    if(p.k === 'steps' && p.steps[0].t === 'card') return p.steps[0].o.map((id, i)=> i).sort((a, b)=> rk(ctx, p.steps[0].o[b]) - rk(ctx, p.steps[0].o[a])).some(i=> ch({pick: i})) || any();
+    if(p.k === 'shop') return (!p.used && ch({enter: true})) || p.stock.some((it, i)=> it.t !== 'trim' && ch({buy: i})) || way();
+    if(p.k === 'act' || p.k === 'camp') return p.o.some((o, i)=> shuffle(answersOf(ctx, run).filter(c=> c.pick === (p.k === 'camp' ? o.id : i)), r).some(ch)) || any();
+    return shuffle(answersOf(ctx, run), r).some(ch) || any();
+  }
+  const strong = skill > 2, v0 = worth(ctx, run), blur = strong ? (p.k === 'leader' ? ()=> BOT.LEAD * r() : null) : ()=> BOT.NOISE * (p.k === 'leader' ? 3 : 1) * (r() + r() - 1);
+  if(p.k === 'start'){ const one = p.o.map(id=>{ const x = lite(run); addCard(x, id); return [id, worth(ctx, x) + (blur ? blur() : 0)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); return ch({cards: one.slice(0, EX.START.PICK).map(x=> x[0])}); }
+  if(strong && p.k !== 'leader'){ const m = bestOf(ctx, run, cardsOf(run).filter(id=> run.army[id] > 1).map(id=> ({merge: id})), v0); if(m && m.v > BOT.MERGE && ch(m.c)) return true; }
+  if(p.k !== 'shop'){ const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); return (b && ch(b.c)) || any(); }
+  if(!p.used && ch({enter: true})) return true;
+  const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); if(b && b.v > 0 && ch(b.c)) return true;
+  if(!strong) return ch({leave: true, path: Math.floor(r() * p.path.length)});
+  const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const w0 = worth(ctx, x0), vs = (it.t === 'card' ? answersOf(ctx, x0).filter(c=> c.buy === i) : [{buy: i}]).map(c=> gainOf(ctx, x0, c, w0)).filter(v=> v != null); const v = vs.length ? Math.max(...vs) : null; return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
+  if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
+  if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
+  const looks = p.path.map((s, i)=>{ let t = 0; for(let k = 0; k < BOT.LOOK; k++){ const y = lite(run); y.seed = run.seed + '|look' + k; y.pending = s === 'camp' ? {k:'camp', o: actOffers(ctx, y, s)} : {k:'act', a: s, o: actOffers(ctx, y, s)};
+      const l = bestOf(ctx, y, answersOf(ctx, y), worth(ctx, y)); t += l ? Math.max(0, l.v) : 0; } return [t, i]; }).sort((a, z)=> z[0] - a[0] || a[1] - z[1]);
+  return ch({leave: true, path: looks[0][1]});
+}
 function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
   return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
-const BOTS = new WeakMap();
-function botSnap(ctx, day, r, w, i){
+const BOTS = new WeakMap(), BOT_SKILL = [3, 2, 1, 3, 2, 2];
+function botSnap(ctx, day, r, w, i, loop){
   const cnt = EX.BOSS.COUNTS && r > EX.BOSS.AFTER; if(!(r >= 1) || !(w >= 0) || w > r - 1 + (cnt ? 1 : 0)) return null;
-  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|'); BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
+  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|') + (loop ? '|5' : ''), skill = loop ? BOT_SKILL[i % BOT_SKILL.length] : 0; BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
   const bw = cnt && (w > r - 1 || (w > 0 && rngFor('bot|' + key, 'boss')() < 0.45));
-  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
+  const run = newRun('bot|' + key, null, 0, loop ? LOOP_V : ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
   let lost = 0, out = null;
   for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
-    if(p.k !== 'fight'){ if(!botAnswer(ctx, run)) break; continue; }
+    if(p.k !== 'fight'){ if(!botAnswer(ctx, run, skill)) break; continue; }
     if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
     const res = p.kind === 'boss' ? (cnt ? (bw ? true : lost < 2 ? (lost++, false) : 'draw') : rngFor('bot|' + key, 'boss')() < 0.45) : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
     if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
@@ -52679,12 +52819,15 @@ function poolFor(ctx, run, rows, me, now, how){
     if(Number.isFinite(now) && !(x.at >= now - SNAP.DAYS * 864e5)) return;
     if(!newest[x.owner] || (x.at || 0) > (newest[x.owner].at || 0)) newest[x.owner] = x; });
   Object.keys(newest).sort().forEach(o=>{ const x = newest[o];
-    if(x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
-  for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
+    if(x.snap.rv === rvOf(run) && x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
+  const loop = isLoop(run), full = loop ? EX.L5.BOTS : SNAP.POOL;
+  for(let i = 0; out.length < full && i < 2 * full; i++){
+    if(loop){ const w = run.wins, o = ['bot', run.round, w, i].join(':'); if(w <= run.round - 1 + (EX.BOSS.COUNTS ? 1 : 0) && !met.has(o)) out.push({owner: o, bot: true, w, get snap(){ return botSnap(ctx, run.day, run.round, w, i, true); }}); continue; }
+    const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
   return out;
 }
 function pickFoe(run, pool){
-  const d = x=> Math.abs(x.snap.wins - run.wins), list = (pool || []).filter(x=> isObj(x) && isObj(x.snap)), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
+  const d = x=> Math.abs((x.w == null ? x.snap.wins : x.w) - run.wins), list = (pool || []).filter(x=> isObj(x) && (x.w != null || isObj(x.snap))), r = rngFor(run.seed, 'foe', run.round); if(!list.length) return null;
   if(!run.ranked){ const real = list.filter(x=> !x.bot).sort((a, b)=> (b.at || 0) - (a.at || 0) || (a.owner < b.owner ? -1 : 1)), from = real.length ? real : list;
     const w = from.map((x, k)=> Math.pow(SNAP.RECENCY, k)); let t = r() * w.reduce((a, b)=> a + b, 0); return from.find((x, k)=> (t -= w[k]) < 0) || from[from.length - 1]; }
   const best = Math.min(...list.map(d)), group = list.filter(x=> d(x) === best), real = group.filter(x=> !x.bot), from = real.length ? real : group;
@@ -52728,9 +52871,9 @@ function choose(ctx, run, c, now){
 }
 function chooseStep(ctx, run, p, c){
   const s = p.steps[0], o = item(s.o, c.pick);
-  if(c.skip){ if(s.t === 'card') run.shells += EX.SKIP_SHELLS + fxSum(run, 'skip'); }
+  if(c.skip){ if(s.t === 'card') run.shells += cashOut(run); }
   else if(o === undefined) return false;
-  else if(s.t === 'card'){ if(!canAdd(ctx, run, o)) return false; addCard(run, o); }
+  else if(s.t === 'card'){ if(isLoop(run) ? !takeCard(ctx, run, o, c.card) : !canAdd(ctx, run, o)) return false; if(!isLoop(run)) addCard(run, o); }
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
   else if(s.t === 'relic'){ if(!gainArt(ctx, run, o)) return false; }
   else if(s.t === 'shape'){ if(!applyShape(ctx, run, o, c.card)) return false; }
@@ -52738,7 +52881,7 @@ function chooseStep(ctx, run, p, c){
   return true;
 }
 function chooseCamp(ctx, run, p, c){
-  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = EX.RD.REST + fxSum(run, 'rest'); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); }
+  if(c.pick === 'rest'){ if(run.v === ROUND_V) run.rest = restFor(run); else run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest')); }
   else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id));
@@ -52760,6 +52903,7 @@ function chooseEvent(ctx, run, c){
   stopDone(run, ctx); return true;
 }
 function chooseShop(ctx, run, p, c){
+  if(isLoop(run)) return chooseLoopShop(ctx, run, p, c);
   if(c.leave){ stopDone(run, ctx); return true; }
   const it = item(p.stock, c.buy); if(!it || p.sold.includes(c.buy) || run.shells < it.price) return false;
   if(it.t === 'card'){ if(!canAdd(ctx, run, it.id)) return false; addCard(run, it.id); }
@@ -52814,7 +52958,7 @@ function normMeta(m){
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
   && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
-  && r.v !== 3 && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
+  && r.v !== 3 && (r.loop === undefined || (isLoop(r) && r.v === ROUND_V && SYSTEMS.includes(r.sys))) && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? o.run : null}; }
@@ -52842,6 +52986,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP});
 Object.assign(api, {V4_ONLY, shown});
+Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf});
 Object.assign(api, {openStop, bagFor, V4_OUT});
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 var __EXPROGRESS__ = {"version":1,"xp":{"finish":100,"win":50,"goal":25,"mission":15,"clear":200,"freshMult":2,"medal":{"1":100,"2":250,"3":500}},"fresh":{"name":"Fresh Tracks","line":"Your first finished run of the day earns double XP."},"curve":{"max":100,"early":{"to":19,"base":200,"step":50},"late":{"base":1150,"step":10}},"leaders":[{"id":"wandering-traveller","task":null,"line":"Knows every road, and a few that are not roads."},{"id":"gold-throat-elder","task":{"n":"finished","at":1},"line":"Sings the flock home, a little off-key."},{"id":"wolfsbane-alpha","task":{"n":"wins","at":12},"line":"Leads from the front; eats from the front too."},{"id":"wandering-mage","task":{"n":"finished","at":8},"line":"Claims the bog is a shortcut. It never is."},{"id":"legate-of-rivergate","task":{"n":"bestWins","at":7},"line":"Marches in step, even on stepping stones."},{"id":"yeti-chieftain","task":{"n":"clears","at":1},"line":"Comes down from the peaks for worthy company."}],"bundles":[{"id":"powder-puffs","name":"Powder Puffs","cards":["amber-cicada","garden-tiger-moth","fungus-gnat-cloud"],"task":{"n":"finished","at":2},"line":"Sneeze responsibly."},{"id":"now-you-see-me","name":"Now You See Me","cards":["fawn-scout","glasswing-butterfly","leafy-sea-dragon"],"task":{"n":"wins","at":6},"line":"They were here all along. Probably."},{"id":"sticky-fingers","name":"Sticky Fingers","cards":["gloom-gibbon","kinkajou-lurker","dune-packrat"],"task":{"n":"finished","at":4},"line":"Check your pockets after every round."},{"id":"tangled-up","name":"Tangled Up","cards":["bolas-spider","velvet-worm","barrow-leech-bat"],"task":{"n":"goals","at":3},"line":"Hold still. No, really, you have to."},{"id":"short-fuse","name":"Short Fuse","cards":["dust-hyena","sand-cat","frillneck-duelist"],"task":{"n":"wins","at":20},"line":"Nothing fights harder than a cornered cat."},{"id":"ink-and-echo","name":"Ink and Echo","cards":["drowned-matriarch","echo-screecher","blue-ringed-octopus"],"task":{"n":"bestWins","at":5},"line":"Heard in the dark, felt in the deep."},{"id":"brood-season","name":"Brood Season","cards":["wolf-spider-mother","royal-flush-sea-slug","coral-polyp-colony"],"task":{"n":"finished","at":12},"line":"One becomes several, quickly."},{"id":"bloom-and-glow","name":"Bloom and Glow","cards":["phoenix-mushrooms","puffball-bombardier","glowworm-cluster"],"task":{"n":"missions","at":10},"line":"Pretty, bright, and best not sniffed."},{"id":"siegeworks","name":"Siegeworks","cards":["siege-rhino","pistol-shrimp","nightjar-drifter"],"task":{"n":"wins","at":40},"line":"Walls are only suggestions."},{"id":"double-trouble","name":"Double Trouble","cards":["antler-skirmisher","stag-knight","grizzly-vanguard"],"task":{"n":"wins","at":60},"line":"Why hit once when twice is right there?"}],"achievements":[{"id":"ex-first-steps","icon":"🥾","name":"First Steps","desc":"Finish your first run.","tier":1,"rule":{"n":"finished","at":1}},{"id":"ex-runs-10","icon":"🎒","name":"Well-Worn Boots","desc":"Finish 10 runs.","tier":1,"rule":{"n":"finished","at":10}},{"id":"ex-runs-50","icon":"🗺️","name":"Old Hand","desc":"Finish 50 runs.","tier":2,"rule":{"n":"finished","at":50}},{"id":"ex-runs-200","icon":"🏕️","name":"Lives Out of a Knapsack","desc":"Finish 200 runs.","tier":3,"rule":{"n":"finished","at":200}},{"id":"ex-wins-25","icon":"🤝","name":"Twenty-Five Scuffles","desc":"Win 25 matches.","tier":1,"rule":{"n":"wins","at":25}},{"id":"ex-wins-100","icon":"💯","name":"A Hundred Scuffles","desc":"Win 100 matches.","tier":2,"rule":{"n":"wins","at":100}},{"id":"ex-wins-500","icon":"🏔️","name":"Five Hundred Scuffles","desc":"Win 500 matches.","tier":3,"rule":{"n":"wins","at":500}},{"id":"clear1","icon":"🏠","name":"Home by Dusk","desc":"Win a run (10 wins).","tier":2,"rule":{"n":"clears","at":1},"item":"title:homecomer"},{"id":"clear5","icon":"🏮","name":"Five Lanterns Lit","desc":"Win 5 runs.","tier":3,"rule":{"n":"clears","at":5},"item":"card-back:five-lanterns"},{"id":"ex-not-a-scratch","icon":"❤️","name":"Not a Scratch","desc":"Win a run with all 3 hearts.","tier":3,"rule":{"run":{"cleared":[1],"hearts":[3]}}},{"id":"ex-by-a-whisker","icon":"🐭","name":"By a Whisker","desc":"Win a run with 1 heart left.","tier":2,"rule":{"run":{"cleared":[1],"hearts":[1,1]}}},{"id":"ex-ten-for-ten","icon":"🌟","name":"Ten for Ten","desc":"Reach 10 wins before your first loss.","tier":3,"rule":{"run":{"opening":[10]}},"item":"name-effect:perfect-ten","announce":true},{"id":"ex-full-caravan","icon":"👥","name":"Full Caravan","desc":"Unlock every leader.","tier":2,"rule":{"n":"leaders","at":6},"item":"decor:caravan-in-miniature"},{"id":"ex-three-guides","icon":"🧭","name":"Three Guides Home","desc":"Win runs with 3 different leaders.","tier":3,"rule":{"n":"clearLeaders","at":3}},{"id":"ex-fond","icon":"💛","name":"Fond of Them","desc":"Raise a leader's mastery to Rare.","tier":1,"rule":{"mastery":"rare"}},{"id":"ex-wandering-one","icon":"✨","name":"The Wandering One","desc":"Raise a leader's mastery to Unique.","tier":3,"rule":{"mastery":"unique"},"item":"title:the-wandering-one","announce":true},{"id":"ex-hat-trick","icon":"🎯","name":"Hat Trick","desc":"Meet all 3 boss goals in one fight.","tier":3,"rule":{"run":{"goals":[3]}}},{"id":"ex-boss-toppler","icon":"👑","name":"Boss Toppler","desc":"Beat the boss.","tier":1,"rule":{"run":{"bossWon":[1]}}},{"id":"ex-goals-25","icon":"🥅","name":"Goal Getter","desc":"Meet 25 boss goals.","tier":2,"rule":{"n":"goals","at":25}},{"id":"ex-errands-10","icon":"📜","name":"Mission Runner","desc":"Complete 10 missions.","tier":1,"rule":{"n":"missions","at":10}},{"id":"ex-busy-day","icon":"📋","name":"Busy Day","desc":"Complete 6 missions in one run.","tier":2,"rule":{"run":{"missions":[6]}}},{"id":"relics12","icon":"🧿","name":"Magpie","desc":"Find 12 different artefacts.","tier":2,"rule":{"ledger":"relics","at":12},"item":"board-frame:curio-cabinet"},{"id":"boons5","icon":"🙏","name":"Blessed Five","desc":"Receive all 5 boons at least once.","tier":1,"rule":{"ledger":"boons","at":5},"item":"title:blessed-wanderer"},{"id":"ex-thrice-merged","icon":"🧬","name":"Thrice Merged","desc":"Merge one card 3 times in a run.","tier":1,"rule":{"run":{"mergeMax":[3]}}},{"id":"ex-overpacked","icon":"🧳","name":"Overpacked","desc":"Hold 6 artefacts in one run.","tier":2,"rule":{"run":{"artefacts":[6]}}},{"id":"ex-keep-walking","icon":"🚶","name":"Keep Walking","desc":"Reach 15 wins in one run.","tier":2,"rule":{"run":{"wins":[15]}}},{"id":"ex-last-signpost","icon":"🪧","name":"Past the Last Signpost","desc":"Reach 25 wins in one run.","tier":3,"rule":{"run":{"wins":[25]}},"item":"border:endless-road","announce":true},{"id":"ex-commoner","icon":"🌾","name":"Commoner's Crown","desc":"Win a run with an army of Commons only.","tier":3,"rule":{"run":{"cleared":[1],"commons":[1]}}},{"id":"ex-every-weather","icon":"🌦️","name":"Every Weather","desc":"Finish a run under each of the day's twists.","tier":3,"rule":{"n":"twists","at":10}},{"id":"ex-nothing-black","icon":"🔓","name":"Nothing Left Black","desc":"Unlock every card bundle.","tier":2,"rule":{"n":"bundles","at":10}},{"id":"ex-morning-person","icon":"🌅","name":"Morning Person","desc":"Earn Fresh Tracks on 30 days.","tier":2,"rule":{"n":"fresh","at":30}}],"history":{"keep":30},"tree":{"marks":{"win":1,"finish":2},"trunk":[{"at":6,"xp":100},{"at":15,"xp":100},{"at":27,"xp":150},{"at":42,"xp":150,"item":"trunk4"},{"at":60,"xp":150},{"at":80,"xp":200},{"at":105,"xp":200,"item":"trunk7"},{"at":135,"xp":200},{"at":170,"xp":250},{"at":210,"xp":300,"item":"trunk10"}],"branches":[{"opens":2},{"opens":4},{"opens":6}],"taskXp":200,"crown":{"trunk":10,"tasks":4,"xp":300},"tasks":[{"id":"tally-ho","name":"Tally Ho","desc":"Win 15 matches.","rule":{"sum":"wins","n":15}},{"id":"two-guides","name":"Two Guides","desc":"Finish runs with 2 different leaders.","rule":{"distinct":"leader","n":2}},{"id":"high-five","name":"High Five","desc":"Reach 5 wins in a run.","rule":{"runs":{"wins":[5]},"n":1}},{"id":"plain-folk","name":"Plain Folk","desc":"Win 3 matches in a run with Commons only.","rule":{"runs":{"commons":[1],"wins":[3]},"n":1}},{"id":"boss-botherer","name":"Boss Botherer","desc":"Meet 3 boss goals.","rule":{"sum":"goals","n":3}},{"id":"big-family","name":"Big Family","desc":"Finish a run with 18 or more cards.","rule":{"runs":{"finished":[1],"army":[18]},"n":1}},{"id":"early-bird","name":"Early Bird","desc":"Earn Fresh Tracks on 4 days.","rule":{"sum":"fresh","n":4}},{"id":"weather-watcher","name":"Weather Watcher","desc":"Finish runs under 3 different twists.","rule":{"distinct":"twist","n":3}},{"id":"errand-season","name":"Mission Season","desc":"Complete 6 missions.","rule":{"sum":"missions","n":6}},{"id":"travelling-light","name":"Travelling Light","desc":"Finish a run with 12 cards or fewer.","rule":{"runs":{"finished":[1],"army":[0,12]},"n":1}},{"id":"topple-the-boss","name":"Topple the Boss","desc":"Beat the boss.","rule":{"runs":{"bossWon":[1]},"n":1}},{"id":"spit-and-polish","name":"Spit and Polish","desc":"Merge 6 times.","rule":{"sum":"merges","n":6}},{"id":"hot-paws","name":"Hot Paws","desc":"Win 3 matches in a row.","rule":{"runs":{"streak":[3]},"n":1}},{"id":"pack-rat","name":"Pack Rat","desc":"End a run holding 4 or more artefacts.","rule":{"runs":{"artefacts":[4]},"n":1}}],"months":{"2026-12":{"theme":"Hearth and Holly","items":{"trunk4":"title:keeper-of-the-hearth","trunk7":"ex-heart:holly-berry-hearts","trunk10":"banner:snowed-in-hearth","crown":"decor:mug-of-cocoa"}},"2027-01":{"theme":"Hoarfrost Trail","items":{"trunk4":"title:frost-footed","trunk7":"ex-heart:snowflake-hearts","trunk10":"banner:hoarfrost-path","crown":"border:icicle-fringe"}},"2027-02":{"theme":"Thaw Season","items":{"trunk4":"title:mud-season-veteran","trunk7":"ex-heart:raindrop-hearts","trunk10":"banner:meltwater","crown":"decor:rubber-boots"}},"2027-03":{"theme":"Frog Chorus","items":{"trunk4":"title:chorus-croaker","trunk7":"ex-heart:lily-hearts","trunk10":"banner:spring-pond","crown":"emote:ribbit"}},"2027-04":{"theme":"Blossom Drift","items":{"trunk4":"title:petal-dusted","trunk7":"ex-heart:blossom-hearts","trunk10":"banner:orchard-lane","crown":"name-effect:petal-fall"}},"2027-05":{"theme":"Mayfly Dance","items":{"trunk4":"title:dances-with-mayflies","trunk7":"ex-heart:bee-hearts","trunk10":"banner:meadow-hum","crown":"pet:bumblebee"}},"2027-06":{"theme":"Long Light","items":{"trunk4":"title:midsummer-rambler","trunk7":"ex-heart:sunflower-hearts","trunk10":"banner:golden-hour","crown":"border:sunbeam"}},"2027-07":{"theme":"Firefly Nights","items":{"trunk4":"title:firefly-catcher","trunk7":"ex-heart:firefly-hearts","trunk10":"banner:firefly-meadow","crown":"decor:jar-of-fireflies"}},"2027-08":{"theme":"Dry Grass Wander","items":{"trunk4":"title:sun-baked","trunk7":"ex-heart:wheat-hearts","trunk10":"banner:dry-grass-sea","crown":"emote:phew"}},"2027-09":{"theme":"Conker Season","items":{"trunk4":"title:conker-champion","trunk7":"ex-heart:apple-hearts","trunk10":"banner:windfall-orchard","crown":"name-effect:harvest-gold"}},"2027-10":{"theme":"Lantern Fog","items":{"trunk4":"title:briefly-lost-in-fog","trunk7":"ex-heart:fallen-leaf-hearts","trunk10":"banner:lantern-fog","crown":"pet:fog-owlet"}},"2027-11":{"theme":"Goose Skein","items":{"trunk4":"title:follows-the-geese","trunk7":"ex-heart:feather-hearts","trunk10":"banner:skein-at-dusk","crown":"border:flight-feathers"}},"2027-12":{"theme":"Hearth and Holly","items":{"trunk4":"title:keeper-of-the-hearth","trunk7":"ex-heart:holly-berry-hearts","trunk10":"banner:snowed-in-hearth","crown":"decor:mug-of-cocoa"}}}},"items":[{"id":"card-back:folded-map","source":{"from":"level","level":25}},{"id":"card-back:caravan-canvas","source":{"from":"level","level":55}},{"id":"card-back:night-caravan","source":{"from":"level","level":75}},{"id":"card-back:five-lanterns","source":{"from":"achievement"}},{"id":"board-frame:curio-cabinet","source":{"from":"achievement"}},{"id":"avatar:road-rat","source":{"from":"level","level":5}},{"id":"avatar:badger-pathfinder","source":{"from":"level","level":24}},{"id":"avatar:snail-pilgrim","source":{"from":"level","level":52}},{"id":"avatar:raccoon-rummager","source":{"from":"level","level":74}},{"id":"title:day-tripper","source":{"from":"level","level":3}},{"id":"title:puddle-jumper","source":{"from":"level","level":7}},{"id":"title:map-crumpler","source":{"from":"level","level":11}},{"id":"title:snack-packer","source":{"from":"level","level":14}},{"id":"title:signpost-reader","source":{"from":"level","level":17}},{"id":"title:blister-survivor","source":{"from":"level","level":21}},{"id":"title:sock-optimist","source":{"from":"level","level":26}},{"id":"title:long-hauler","source":{"from":"level","level":31}},{"id":"title:campfire-storyteller","source":{"from":"level","level":36}},{"id":"title:trail-cartographer","source":{"from":"level","level":41}},{"id":"title:knows-a-shortcut","source":{"from":"level","level":45}},{"id":"title:halfway-home","source":{"from":"level","level":51}},{"id":"title:weatherproof","source":{"from":"level","level":56}},{"id":"title:road-folk-royalty","source":{"from":"level","level":61}},{"id":"title:never-unpacks","source":{"from":"level","level":66}},{"id":"title:seen-every-weather","source":{"from":"level","level":71}},{"id":"title:the-long-way-round","source":{"from":"level","level":76}},{"id":"title:trail-elder","source":{"from":"level","level":81}},{"id":"title:wanderer-of-wanderers","source":{"from":"level","level":85}},{"id":"title:has-walked-everywhere","source":{"from":"level","level":91}},{"id":"title:lantern-road-legend","source":{"from":"level","level":94}},{"id":"title:homecomer","source":{"from":"achievement"}},{"id":"title:the-wandering-one","source":{"from":"achievement"}},{"id":"title:blessed-wanderer","source":{"from":"achievement"}},{"id":"title:frost-footed","source":{"from":"tree"}},{"id":"title:mud-season-veteran","source":{"from":"tree"}},{"id":"title:chorus-croaker","source":{"from":"tree"}},{"id":"title:petal-dusted","source":{"from":"tree"}},{"id":"title:dances-with-mayflies","source":{"from":"tree"}},{"id":"title:midsummer-rambler","source":{"from":"tree"}},{"id":"title:firefly-catcher","source":{"from":"tree"}},{"id":"title:sun-baked","source":{"from":"tree"}},{"id":"title:conker-champion","source":{"from":"tree"}},{"id":"title:briefly-lost-in-fog","source":{"from":"tree"}},{"id":"title:follows-the-geese","source":{"from":"tree"}},{"id":"title:keeper-of-the-hearth","source":{"from":"tree"}},{"id":"name-effect:campfire-flicker","source":{"from":"level","level":22}},{"id":"name-effect:trail-dust","source":{"from":"level","level":53}},{"id":"name-effect:starlit-wander","source":{"from":"level","level":83}},{"id":"name-effect:perfect-ten","source":{"from":"achievement"}},{"id":"name-effect:petal-fall","source":{"from":"tree"}},{"id":"name-effect:harvest-gold","source":{"from":"tree"}},{"id":"banner:dirt-road","source":{"from":"level","level":8}},{"id":"banner:hedgerow-lane","source":{"from":"level","level":18}},{"id":"banner:caravan-dusk","source":{"from":"level","level":33}},{"id":"banner:starry-camp","source":{"from":"level","level":46}},{"id":"banner:mountain-pass","source":{"from":"level","level":64}},{"id":"banner:northern-ribbons","source":{"from":"level","level":78}},{"id":"banner:worlds-edge","source":{"from":"level","level":92}},{"id":"banner:hoarfrost-path","source":{"from":"tree"}},{"id":"banner:meltwater","source":{"from":"tree"}},{"id":"banner:spring-pond","source":{"from":"tree"}},{"id":"banner:orchard-lane","source":{"from":"tree"}},{"id":"banner:meadow-hum","source":{"from":"tree"}},{"id":"banner:golden-hour","source":{"from":"tree"}},{"id":"banner:firefly-meadow","source":{"from":"tree"}},{"id":"banner:dry-grass-sea","source":{"from":"tree"}},{"id":"banner:windfall-orchard","source":{"from":"tree"}},{"id":"banner:lantern-fog","source":{"from":"tree"}},{"id":"banner:skein-at-dusk","source":{"from":"tree"}},{"id":"banner:snowed-in-hearth","source":{"from":"tree"}},{"id":"border:rope","source":{"from":"level","level":28}},{"id":"border:patchwork","source":{"from":"level","level":42}},{"id":"border:wagon-wheel","source":{"from":"level","level":57}},{"id":"border:lantern-garland","source":{"from":"level","level":73}},{"id":"border:compass-rim","source":{"from":"level","level":93}},{"id":"border:endless-road","source":{"from":"achievement"}},{"id":"border:icicle-fringe","source":{"from":"tree"}},{"id":"border:sunbeam","source":{"from":"tree"}},{"id":"border:flight-feathers","source":{"from":"tree"}},{"id":"emote:tip-of-the-hat","source":{"from":"level","level":13}},{"id":"emote:upside-down-map","source":{"from":"level","level":35}},{"id":"emote:campfire-song","source":{"from":"level","level":63}},{"id":"emote:hat-toss","source":{"from":"level","level":84}},{"id":"emote:ribbit","source":{"from":"tree"}},{"id":"emote:phew","source":{"from":"tree"}},{"id":"victory-sting:tin-whistle","source":{"from":"level","level":37}},{"id":"victory-sting:squeezebox-reel","source":{"from":"level","level":67}},{"id":"victory-sting:caravan-chorus","source":{"from":"level","level":96}},{"id":"decor:brass-compass","source":{"from":"level","level":15}},{"id":"decor:knapsack","source":{"from":"level","level":32}},{"id":"decor:kettle-on-the-boil","source":{"from":"level","level":48}},{"id":"decor:signpost","source":{"from":"level","level":62}},{"id":"decor:brass-spyglass","source":{"from":"level","level":82}},{"id":"decor:travel-trunk","source":{"from":"level","level":87}},{"id":"decor:map-table","source":{"from":"level","level":98}},{"id":"decor:caravan-in-miniature","source":{"from":"achievement"}},{"id":"decor:rubber-boots","source":{"from":"tree"}},{"id":"decor:jar-of-fireflies","source":{"from":"tree"}},{"id":"decor:mug-of-cocoa","source":{"from":"tree"}},{"id":"pet:pack-beetle","source":{"from":"level","level":43}},{"id":"pet:lantern-moth","source":{"from":"level","level":72}},{"id":"pet:wandering-tortoise","source":{"from":"level","level":95}},{"id":"pet:bumblebee","source":{"from":"tree"}},{"id":"pet:fog-owlet","source":{"from":"tree"}},{"id":"ex-heart:acorn-hearts","source":{"from":"level","level":2}},{"id":"ex-heart:clover-hearts","source":{"from":"level","level":9}},{"id":"ex-heart:lantern-hearts","source":{"from":"level","level":19}},{"id":"ex-heart:shell-hearts","source":{"from":"level","level":29}},{"id":"ex-heart:mushroom-hearts","source":{"from":"level","level":39}},{"id":"ex-heart:pinecone-hearts","source":{"from":"level","level":49}},{"id":"ex-heart:daisy-hearts","source":{"from":"level","level":59}},{"id":"ex-heart:ember-hearts","source":{"from":"level","level":69}},{"id":"ex-heart:moon-hearts","source":{"from":"level","level":79}},{"id":"ex-heart:sun-hearts","source":{"from":"level","level":89}},{"id":"ex-heart:rainbow-hearts","source":{"from":"level","level":99}},{"id":"ex-heart:snowflake-hearts","source":{"from":"tree"}},{"id":"ex-heart:raindrop-hearts","source":{"from":"tree"}},{"id":"ex-heart:lily-hearts","source":{"from":"tree"}},{"id":"ex-heart:blossom-hearts","source":{"from":"tree"}},{"id":"ex-heart:bee-hearts","source":{"from":"tree"}},{"id":"ex-heart:sunflower-hearts","source":{"from":"tree"}},{"id":"ex-heart:firefly-hearts","source":{"from":"tree"}},{"id":"ex-heart:wheat-hearts","source":{"from":"tree"}},{"id":"ex-heart:apple-hearts","source":{"from":"tree"}},{"id":"ex-heart:fallen-leaf-hearts","source":{"from":"tree"}},{"id":"ex-heart:feather-hearts","source":{"from":"tree"}},{"id":"ex-heart:holly-berry-hearts","source":{"from":"tree"}},{"id":"ex-tally:pebble-tally","source":{"from":"level","level":4}},{"id":"ex-tally:notch-stick","source":{"from":"level","level":12}},{"id":"ex-tally:feather-tally","source":{"from":"level","level":23}},{"id":"ex-tally:pennant-tally","source":{"from":"level","level":34}},{"id":"ex-tally:candle-tally","source":{"from":"level","level":44}},{"id":"ex-tally:bell-tally","source":{"from":"level","level":54}},{"id":"ex-tally:star-tally","source":{"from":"level","level":65}},{"id":"ex-tally:crown-tally","source":{"from":"level","level":86}},{"id":"ex-stamp:muddy-boot","source":{"from":"level","level":6}},{"id":"ex-stamp:postmark","source":{"from":"level","level":16}},{"id":"ex-stamp:wax-seal","source":{"from":"level","level":27}},{"id":"ex-stamp:pawprint","source":{"from":"level","level":38}},{"id":"ex-stamp:caravan-crest","source":{"from":"level","level":47}},{"id":"ex-stamp:compass-rose","source":{"from":"level","level":58}},{"id":"ex-stamp:gilded-seal","source":{"from":"level","level":68}},{"id":"ex-stamp:moon-seal","source":{"from":"level","level":77}},{"id":"ex-stamp:comet-postmark","source":{"from":"level","level":88}},{"id":"ex-stamp:seal-of-the-long-road","source":{"from":"level","level":97}},{"id":"ex-badge-frame:reed","source":{"from":"level","level":10}},{"id":"ex-badge-frame:pine","source":{"from":"level","level":20}},{"id":"ex-badge-frame:copper","source":{"from":"level","level":30}},{"id":"ex-badge-frame:iron","source":{"from":"level","level":40}},{"id":"ex-badge-frame:silver","source":{"from":"level","level":50}},{"id":"ex-badge-frame:gold","source":{"from":"level","level":60}},{"id":"ex-badge-frame:moonstone","source":{"from":"level","level":70}},{"id":"ex-badge-frame:amber","source":{"from":"level","level":80}},{"id":"ex-badge-frame:aurora","source":{"from":"level","level":90}},{"id":"ex-badge-frame:wayfarers-crown","source":{"from":"level","level":100}}]};
@@ -53164,8 +53309,10 @@ const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield
 function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
 function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
 function expFxLines(fx){
+  const live = expeditionLoad().run; fx = BramblewoodRogue.fxOf(live && !live.over ? live : {loop: BramblewoodRogue.LOOP_V}, fx);
   const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
   ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
+  if(n('off')) out.push(TX('ui.exs-off', {n: n('off')}));
   ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
   if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
   if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
@@ -53181,6 +53328,10 @@ const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena'
 const EXP_HOST = {lab: 'bogfire-newt', forge: 'gravel-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'dune-packrat', temple: 'ford-giant-salamander'};
 const expIconBtn = (a, icon, label)=> `<button type="button" class="ex-x" data-ex="${a}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icon}</button>`;
 let expDid = '';
+let expSwap = null, expShopSeen = '', expLeaving = false;
+const expMoves = ()=> fxAtLeast('low') && !reducedMotion();
+const expSysArt = k=> k === 'forge' ? 'var(--forge-art)' : `url(${artUrl('battlefields/' + (EXP_SCENE[k] || 'marena'))})`;
+const expHostIcon = k=>{ const d = referenceBaseDefs()[EXP_HOST[k]]; return d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true"></i>` : ''; };
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
   temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',

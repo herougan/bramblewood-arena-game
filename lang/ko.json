@@ -7246,5 +7246,20 @@
  "+1 win · {n}/{max}": "+1승 · {n}/{max}",
  "−1 heart · {n}/{max} wins": "하트 −1 · {n}/{max}승",
  "No heart lost · {n}/{max} wins": "하트 유지 · {n}/{max}승",
- "Merge twins in your army for +1/+1.": "부대의 같은 카드를 합치면 +1/+1."
+ "Merge twins in your army for +1/+1.": "부대의 같은 카드를 합치면 +1/+1.",
+ "{n} Shells off at every Shop": "모든 상점에서 조개 {n} 할인",
+ "instead": "대신 받기",
+ "Reroll": "새로고침",
+ "Hold for the next Shop": "다음 상점까지 보관",
+ "Held": "보관 중",
+ "Enter": "입장",
+ "then {name}": "다음: {name}",
+ "Tap a card to swap it out, or keep all.": "교체할 카드를 누르거나 모두 유지하세요.",
+ "Keep all": "모두 유지",
+ "For the rest of the run": "이번 원정 내내",
+ "Next match only": "다음 대전만",
+ "Your army is at its minimum of {n} cards": "부대가 최소 {n}장입니다",
+ "No card can take this now": "지금은 적용할 카드가 없습니다",
+ "+1 heart": "하트 +1",
+ "Win this one for a heart back.": "이번에 이기면 하트 하나를 되찾습니다."
 }

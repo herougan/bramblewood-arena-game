@@ -7244,5 +7244,20 @@
  "+1 win · {n}/{max}": "+1 panalo · {n}/{max}",
  "−1 heart · {n}/{max} wins": "−1 puso · {n}/{max} panalo",
  "No heart lost · {n}/{max} wins": "Walang nawalang puso · {n}/{max} panalo",
- "Merge twins in your army for +1/+1.": "Pagsamahin ang kambal sa hukbo mo para sa +1/+1."
+ "Merge twins in your army for +1/+1.": "Pagsamahin ang kambal sa hukbo mo para sa +1/+1.",
+ "{n} Shells off at every Shop": "{n} Shells na bawas sa bawat Shop",
+ "instead": "kapalit",
+ "Reroll": "I-reroll",
+ "Hold for the next Shop": "Itabi para sa susunod na Shop",
+ "Held": "Nakatabi",
+ "Enter": "Pumasok",
+ "then {name}": "tapos {name}",
+ "Tap a card to swap it out, or keep all.": "I-tap ang card na papalitan, o itago lahat.",
+ "Keep all": "Itago lahat",
+ "For the rest of the run": "Hanggang matapos ang run",
+ "Next match only": "Sa susunod na laban lang",
+ "Your army is at its minimum of {n} cards": "Nasa minimum na {n} card ang hukbo mo",
+ "No card can take this now": "Walang card na puwede rito ngayon",
+ "+1 heart": "+1 puso",
+ "Win this one for a heart back.": "Ipanalo ito para mabawi ang isang puso."
 }

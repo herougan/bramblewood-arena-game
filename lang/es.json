@@ -7244,5 +7244,20 @@
  "+1 win · {n}/{max}": "+1 victoria · {n}/{max}",
  "−1 heart · {n}/{max} wins": "−1 corazón · {n}/{max} victorias",
  "No heart lost · {n}/{max} wins": "Sin perder corazones · {n}/{max} victorias",
- "Merge twins in your army for +1/+1.": "Fusiona gemelos de tu ejército para +1/+1."
+ "Merge twins in your army for +1/+1.": "Fusiona gemelos de tu ejército para +1/+1.",
+ "{n} Shells off at every Shop": "{n} conchas de descuento en cada tienda",
+ "instead": "en su lugar",
+ "Reroll": "Renovar",
+ "Hold for the next Shop": "Guardar para la próxima tienda",
+ "Held": "Guardado",
+ "Enter": "Entrar",
+ "then {name}": "luego {name}",
+ "Tap a card to swap it out, or keep all.": "Toca una carta para cambiarla, o quédate con todas.",
+ "Keep all": "Quedarme todas",
+ "For the rest of the run": "Para el resto de la partida",
+ "Next match only": "Solo el próximo combate",
+ "Your army is at its minimum of {n} cards": "Tu ejército está en el mínimo de {n} cartas",
+ "No card can take this now": "Ninguna carta puede usarlo ahora",
+ "+1 heart": "+1 corazón",
+ "Win this one for a heart back.": "Gana este y recuperas un corazón."
 }

@@ -5725,7 +5725,23 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.exs-res-w": "+1 win · {n}/{max}",
   "ui.exs-res-l": "−1 heart · {n}/{max} wins",
   "ui.exs-res-d": "No heart lost · {n}/{max} wins",
-  "ui.exs-tip": "Merge twins in your army for +1/+1."
+  "ui.exs-tip": "Merge twins in your army for +1/+1.",
+  "ui.exs-off": "{n} Shells off at every Shop",
+  "ui.exs-cash": "instead",
+  "ui.exs-reroll": "Reroll",
+  "ui.exs-hold": "Hold for the next Shop",
+  "ui.exs-held": "Held",
+  "ui.exs-enter": "Enter",
+  "ui.exs-done": "Done",
+  "ui.exs-then": "then {name}",
+  "ui.exs-swap": "Tap a card to swap it out, or keep all.",
+  "ui.exs-keep": "Keep all",
+  "ui.exs-run": "For the rest of the run",
+  "ui.exs-next": "Next match only",
+  "ui.exs-floor": "Your army is at its minimum of {n} cards",
+  "ui.exs-none": "No card can take this now",
+  "ui.exs-heart-back": "+1 heart",
+  "ui.exs-heart-next": "Win this one for a heart back."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

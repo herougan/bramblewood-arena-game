@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e45df72efa", "es": "assets/lang/es.js?v=20b8acbdf2", "fr": "assets/lang/fr.js?v=eacf2d4b50", "id": "assets/lang/id.js?v=8ab96535ed", "it": "assets/lang/it.js?v=9fb916f6d4", "ja": "assets/lang/ja.js?v=23db05c588", "ko": "assets/lang/ko.js?v=334385b2e8", "pt": "assets/lang/pt.js?v=a084f946a3", "ta": "assets/lang/ta.js?v=0a9e978a98", "tl": "assets/lang/tl.js?v=044f716a97", "zh-Hans": "assets/lang/zh-Hans.js?v=fcc05616c7", "zh-Hant": "assets/lang/zh-Hant.js?v=66c7caefc5"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=322daa5e65", "es": "assets/lang/es.js?v=b67d2dd74c", "fr": "assets/lang/fr.js?v=3b29a93e93", "id": "assets/lang/id.js?v=5e1f2ce82b", "it": "assets/lang/it.js?v=7ecc25c739", "ja": "assets/lang/ja.js?v=9e1e2d9181", "ko": "assets/lang/ko.js?v=c891a45200", "pt": "assets/lang/pt.js?v=390ca4ce47", "ta": "assets/lang/ta.js?v=fa5624b056", "tl": "assets/lang/tl.js?v=8404f21524", "zh-Hans": "assets/lang/zh-Hans.js?v=768926c89d", "zh-Hant": "assets/lang/zh-Hant.js?v=b7d4e7add2"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31502,7 +31502,23 @@ const TEXT =  {
   "ui.exs-res-w": "+1 win · {n}/{max}",
   "ui.exs-res-l": "−1 heart · {n}/{max} wins",
   "ui.exs-res-d": "No heart lost · {n}/{max} wins",
-  "ui.exs-tip": "Merge twins in your army for +1/+1."
+  "ui.exs-tip": "Merge twins in your army for +1/+1.",
+  "ui.exs-off": "{n} Shells off at every Shop",
+  "ui.exs-cash": "instead",
+  "ui.exs-reroll": "Reroll",
+  "ui.exs-hold": "Hold for the next Shop",
+  "ui.exs-held": "Held",
+  "ui.exs-enter": "Enter",
+  "ui.exs-done": "Done",
+  "ui.exs-then": "then {name}",
+  "ui.exs-swap": "Tap a card to swap it out, or keep all.",
+  "ui.exs-keep": "Keep all",
+  "ui.exs-run": "For the rest of the run",
+  "ui.exs-next": "Next match only",
+  "ui.exs-floor": "Your army is at its minimum of {n} cards",
+  "ui.exs-none": "No card can take this now",
+  "ui.exs-heart-back": "+1 heart",
+  "ui.exs-heart-next": "Win this one for a heart back."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

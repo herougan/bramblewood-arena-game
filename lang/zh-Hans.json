@@ -7245,5 +7245,20 @@
  "+1 win · {n}/{max}": "胜场 +1 · {n}/{max}",
  "−1 heart · {n}/{max} wins": "失去 1 颗心 · {n}/{max} 胜",
  "No heart lost · {n}/{max} wins": "未失去心 · {n}/{max} 胜",
- "Merge twins in your army for +1/+1.": "合并军队中的相同卡牌可获得 +1/+1。"
+ "Merge twins in your army for +1/+1.": "合并军队中的相同卡牌可获得 +1/+1。",
+ "{n} Shells off at every Shop": "每个商店减 {n} 贝壳",
+ "instead": "代替卡牌",
+ "Reroll": "刷新",
+ "Hold for the next Shop": "保留到下个商店",
+ "Held": "已保留",
+ "Enter": "进入",
+ "then {name}": "之后 {name}",
+ "Tap a card to swap it out, or keep all.": "点一张卡替换掉，或全部保留。",
+ "Keep all": "全部保留",
+ "For the rest of the run": "本次远征全程有效",
+ "Next match only": "仅下一场对战",
+ "Your army is at its minimum of {n} cards": "军队已是最少的 {n} 张",
+ "No card can take this now": "现在没有可用的卡牌",
+ "+1 heart": "+1 颗心",
+ "Win this one for a heart back.": "赢下这场可回复一颗心。"
 }
