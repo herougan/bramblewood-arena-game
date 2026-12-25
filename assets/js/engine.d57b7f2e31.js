@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ca0cdd11bb", "es": "assets/lang/es.js?v=795b90ca81", "fr": "assets/lang/fr.js?v=673452569b", "id": "assets/lang/id.js?v=fc45fa26cc", "it": "assets/lang/it.js?v=b93dc2786d", "ja": "assets/lang/ja.js?v=5236a0cc67", "ko": "assets/lang/ko.js?v=bd92c044c8", "pt": "assets/lang/pt.js?v=0cff79742c", "ta": "assets/lang/ta.js?v=c7bcbe6fd0", "tl": "assets/lang/tl.js?v=1e0355f6ca", "zh-Hans": "assets/lang/zh-Hans.js?v=90fdd0b033", "zh-Hant": "assets/lang/zh-Hant.js?v=95636bd0e0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=bfea5c1503", "es": "assets/lang/es.js?v=ec9f50985a", "fr": "assets/lang/fr.js?v=258ebff78c", "id": "assets/lang/id.js?v=25397d6e56", "it": "assets/lang/it.js?v=348d695da6", "ja": "assets/lang/ja.js?v=7eaa6f29ff", "ko": "assets/lang/ko.js?v=8389340ae5", "pt": "assets/lang/pt.js?v=084abaf1b2", "ta": "assets/lang/ta.js?v=7b05ea6ddd", "tl": "assets/lang/tl.js?v=73cc60a33f", "zh-Hans": "assets/lang/zh-Hans.js?v=de59e2933c", "zh-Hant": "assets/lang/zh-Hant.js?v=2e9b740542"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31569,6 +31569,7 @@ const TEXT =  {
   "ui.s2-49f": "And that light over the desert? That's not the moon. The moon's behind us.",
   "ui.s2-sofar": "Story so far",
   "ui.s2-tip": "Tap a moment to see it again.",
+  "ui.tut-yard": "Training yard",
   "ui.vl-next": "Win Map {n} to grow",
   "ui.uisw1-nest-about": "About the Nest",
   "ui.uisw1-ground-meadow": "Meadow",

@@ -5792,6 +5792,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s2-49f": "And that light over the desert? That's not the moon. The moon's behind us.",
   "ui.s2-sofar": "Story so far",
   "ui.s2-tip": "Tap a moment to see it again.",
+  "ui.tut-yard": "Training yard",
   "ui.vl-next": "Win Map {n} to grow",
   "ui.uisw1-nest-about": "About the Nest",
   "ui.uisw1-ground-meadow": "Meadow",

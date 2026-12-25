@@ -4,6 +4,10 @@
 - **Quieter:** the two-line boss banter, the same on 40 bosses, plays only where no guide or story speaks; on story maps the guide's line before the last fight is silent (at most 2 story moments a map).
 - **Code:** `bramblewood-story2.js` (lazy, `ensureGroup('story2')`), the STORY2 block in `arena_app.js`, `bg` for `StoryUI.stage`. No rewards, rules or balance touched. Decision STORY2-1 (DONE, reversible).
 - **Test:** new `tests/story2-2026-12-25.js`; story1lines' ender check moved from Map 6 (a story map now) to Map 8.
+## 2026-12-25 Package UISWARM1 tutorial: the tour covers nothing, a training yard
+- **Players:** the Expedition's tips sit at the top with the screen under them, not over its buttons, leave with their screen and leave no reply bubble (CRIT1-1). The tutorial fights take place in a fenced training yard with straw targets. NPC lines hide under an open window and wait there (E2E-RPG-5). Toasts, NPC bubbles and the sign-in banner show one at a time, clear of the buttons (CRIT2-5).
+- **Code:** `playDialogue` tip mode (`ex-tut:*` or `opts.tip`), `dlgTipPlace`; `.bf-tutorial` CSS; `ui.tut-yard`.
+- **Test:** new `tests/extour1-2026-12-25.js`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
