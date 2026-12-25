@@ -67517,7 +67517,8 @@ function handCentre(again){
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
-  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
+  const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);

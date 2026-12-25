@@ -17186,6 +17186,8 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* no top padding, the board gets the height */
   #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important;} #handStrip .card-tile .costbadge{left:-4px !important;} /* 2026-12-23 (BATTLE2): a left on the Wait badge stretched it across the card */
 }
+#appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:14px !important;} /* 2026-12-25 (BATTLE1): clear of the Deck's stacked backs */
+@media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:0 !important;} }
 /* 2026-12-25 (BATTLE1): the centre strip on the board's middle line: yours left of centre, the enemy's right, justified outwards */
 #fightRailL{position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:28px; pointer-events:none; white-space:nowrap; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
 #fightRailL .fr-side{display:flex; align-items:center; gap:6px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--health);}
