@@ -56,7 +56,7 @@ const pack = c=> JSON.parse(R('lang/' + c + '.json')), uiPack = c=> JSON.parse(R
 // ---- O4 one list: the Match log
 { ok(!/function matchHistoryPanelHTML|function wireMatchHistoryPanel|\$\{matchHistoryPanelHTML\(\)|\n\s*wireMatchHistoryPanel\(\);/.test(src), 'O4: the Match History panel and its wiring are gone');
   const prof = src.slice(src.indexOf('${matchLogPanelHTML()'), src.indexOf('${matchLogPanelHTML()') + 300);
-  ok(/\$\{matchLogPanelHTML\(\)/.test(src) && /wireMatchLogPanel\(root\)/.test(src), 'O4: the Profile still renders and wires the Match log');
+  ok(/\$\{loadRecentOpponents\(\)\.length \? matchLogPanelHTML\(\)/.test(src) && /wireMatchLogPanel\(root\)/.test(src), 'O4: the Profile still renders and wires the Match log'); // 2026-12-25 (TESTDEBT8): only once it holds a match (decision PROFILE2-1 cut the empty one)
   ok(!/match-history-list|match-history-row|match-history-log|\.mh-result/.test(tpl + src), 'O4: its CSS and markup classes are gone');
   ok(!/Match History<\/h2>/.test(src), 'O4: no "Match History" heading is left to show');
   ok(/from\('match_history'\)\.insert/.test(src) && /from\('match_history'\)\.select/.test(src) && /matchHistoryList\.forEach/.test(src), 'O4: the match_history rows are still written and read (the stats panel uses them; no table was touched)'); }

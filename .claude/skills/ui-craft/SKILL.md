@@ -45,6 +45,9 @@ The Impeccable detector (Apache-2.0, pinned `impeccable@4.13.14`, via npx, no ac
 ## 5. Critique (before you hand back)
 Score the screen with the rubric in `checklist.md` (four personas, cognitive load, six heuristics, 0-4 each). Look first, scan second, so the detector does not steer your judgement. Fix the three worst items, then look and scan again. Report the before and after scores, the detector counts and a before / after sheet.
 
+## 6. Gate (before review)
+A page needs a passing check: `bash tools/pipeline/locked.sh --class ui python3 tools/ui/polish_check.py <screen>` and the level 2 questions of `docs/polish-bar.md`.
+
 ## Output
 - Mockup sets: a contact sheet of before and after (`docs/design/uisweep-mock/shoot.py` style: 390 x 844 shots, two rows) and the detector totals for both.
 - Game changes: the `ship-change` loop, with squint and detect run on `tools/shot.py` output at 390 and 1366.

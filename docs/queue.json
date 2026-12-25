@@ -3332,6 +3332,34 @@
    "updated": "2026-12-25T17:38:23",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "POLISHBAR1",
+   "kind": "package",
+   "branch": "polishbar1",
+   "worktree": "/home/claude/wt-polishbar1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T18:24:46",
+   "updated": "2026-12-25T18:24:46",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT8",
+   "kind": "package",
+   "branch": "testdebt8",
+   "worktree": "/home/claude/wt-testdebt8",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T19:47:14",
+   "updated": "2026-12-25T19:47:14",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

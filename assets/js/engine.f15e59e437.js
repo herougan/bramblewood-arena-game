@@ -25682,7 +25682,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8270a633df", "es": "assets/lang/es.js?v=94ec95845e", "fr": "assets/lang/fr.js?v=e84a718ff0", "id": "assets/lang/id.js?v=a36dcba075", "it": "assets/lang/it.js?v=6a84dd57b4", "ja": "assets/lang/ja.js?v=b5188db263", "ko": "assets/lang/ko.js?v=592db86dab", "pt": "assets/lang/pt.js?v=1eceb02413", "ta": "assets/lang/ta.js?v=d09acaaa37", "tl": "assets/lang/tl.js?v=94e9a22973", "zh-Hans": "assets/lang/zh-Hans.js?v=d656c89982", "zh-Hant": "assets/lang/zh-Hant.js?v=849a6f5733"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4216b63dcc", "es": "assets/lang/es.js?v=8fdf8384a1", "fr": "assets/lang/fr.js?v=e7b4044b23", "id": "assets/lang/id.js?v=4ff4cdbacc", "it": "assets/lang/it.js?v=a99404957f", "ja": "assets/lang/ja.js?v=65ed02beec", "ko": "assets/lang/ko.js?v=ccca950902", "pt": "assets/lang/pt.js?v=94c117bde7", "ta": "assets/lang/ta.js?v=14fa7f9c9d", "tl": "assets/lang/tl.js?v=2681de6bdd", "zh-Hans": "assets/lang/zh-Hans.js?v=09c6f9fce3", "zh-Hant": "assets/lang/zh-Hant.js?v=aafb7fee6b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31212,7 +31212,6 @@ const TEXT =  {
   "ui.ex4-cutshort": "This match was left unfinished. It counts as a loss.",
   "ui.ex4-end-fell": "Out of hearts.",
   "ui.ex4-endless": "Keep walking (Endless)",
-  "ui.ex4-fresh-off": "Double XP used today. Back tomorrow.",
   "ui.ex4-fresh-on": "First run today: double XP",
   "ui.ex4-fresh-tag": "First run ×2",
   "ui.ex4-g-keep3": "End with {min} units alive",
@@ -31228,12 +31227,10 @@ const TEXT =  {
   "ui.ex4-hearts-aria": "{n} of {max} hearts",
   "ui.ex4-history": "History",
   "ui.ex4-home": "Home",
-  "ui.ex4-last": "Last run",
   "ui.ex4-last-w": "You won the match.",
   "ui.ex4-last-l": "You lost the match.",
   "ui.ex4-last-d": "A draw: no heart lost, no win.",
   "ui.ex4-lead-with": "Lead with {name}",
-  "ui.ex4-leader-d": "Their cards come with them. You pick 3 more.",
   "ui.ex4-leader-title": "Choose your leader",
   "ui.ex4-level-up": "Level {a} → {b}",
   "ui.ex4-locked": "Locked",
@@ -31270,7 +31267,6 @@ const TEXT =  {
   "ui.ex4-runs": "{n} run{s}",
   "ui.ex4-setout": "Set out",
   "ui.ex4-sky-aria": "Wins in your last {n} runs",
-  "ui.ex4-stake": "A loss costs a heart. A draw costs nothing.",
   "ui.ex4-start": "Start a run",
   "ui.ex4-start-title": "Pick {n} starting cards",
   "ui.ex4-task-finished": "Finish {n} run{s}",
@@ -31278,7 +31274,6 @@ const TEXT =  {
   "ui.ex4-task-bestWins": "Reach {n} wins in one run",
   "ui.ex4-task-clears": "Win a run",
   "ui.ex4-ten": "{n} wins!",
-  "ui.ex4-ten-d": "The run is won. Rest here, or keep walking with the hearts you have.",
   "ui.ex4-their-record": "{w} won, {l} lost",
   "ui.ex4-wanderer": "A Wanderer",
   "ui.ex4-wins-aria": "{n} of {max} wins",
