@@ -25,8 +25,8 @@ function walker(cx, seed, day, skill, rnd){ const run = R.newRun(seed, null, 0, 
       const won = rnd() < w; if(!R.fightDone(cx, run, won ? true : 'draw', 0, 0, R.botFacts(run, won))) return null; } return null; }; }
 const share = run=>{ const n = R.armySize(run), o = {}; Object.keys(run.army).forEach(id=> o[id] = run.army[id] / n); return o; };
 const diff = (a, b)=>{ const o = {}; [...new Set(Object.keys(a).concat(Object.keys(b)))].sort().forEach(k=>{ const d = r3((a[k] || 0) - (b[k] || 0)); if(d) o[k] = d; }); return o; };
-function fitJob(seed){
-  const rnd = Gh.mulberry32(Gh.hashStr('fit|' + seed)), day = 900 + Math.floor(rnd() * 400), cx = fresh(), sk = ()=> [0, 0, 1, 2, 3][Math.floor(rnd() * 5)], a = walker(cx, 'fa|' + seed, day, sk(), rnd), b = walker(cx, 'fb|' + seed, day, sk(), rnd), out = [];
+function fitJob(seed, skills){
+  const rnd = Gh.mulberry32(Gh.hashStr('fit|' + seed)), day = 900 + Math.floor(rnd() * 400), cx = fresh(), S5 = skills || [0, 0, 1, 2, 3], sk = ()=> S5[Math.floor(rnd() * S5.length)], a = walker(cx, 'fa|' + seed, day, sk(), rnd), b = walker(cx, 'fb|' + seed, day, sk(), rnd), out = [];
   let r = 1 + Math.floor(rnd() * 3); for(let k = 0; k < 4 && r <= 15; k++, r += 2 + Math.floor(rnd() * 3)){
     const A = a(r), B = b(r); if(!A || !B) break; const x = {run: clone(A)}; if(!R.setFoe(x.run, {owner: 'b', bot: true, snap: R.snapshotOf(B)})) break;
     const o = F.fight(cx, x.run); out.push({m: 'fit', r, y: o.res === true ? 1 : o.res === false ? 0 : 0.5, x: diff(R.feats(cx, A), R.feats(cx, B)), c: diff(share(A), share(B)), a: o.led[0] ? 1 : 0}); }
@@ -93,7 +93,7 @@ function sumLeague(rows, full){ const L = [], names = [...new Set(rows.map(r=> r
 function summary(rows, out){ const L = []; const fitRows = rows.filter(r=> r.m === 'fit'); if(fitRows.length) L.push(sumFit(fitRows, out));
   [...new Set(rows.filter(r=> r.m === 'league').map(r=> r.v))].forEach(v=>{ L.push('=== ' + v); L.push(sumLeague(rows.filter(r=> r.m === 'league' && r.v === v), true)); }); return L.join('\n'); }
 
-function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
+function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed, v.skills) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
 const arg = (a, k, d)=>{ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 async function cmdRun(a){
   const only = arg(a, '--only', ''), vs = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg(a, '--variants', 'tools/rogue/variants-loop5-2026-12-25.json')), 'utf8')).filter(v=> only ? only.split(',').includes(v.id) : !v.off);
