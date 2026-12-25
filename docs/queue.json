@@ -3360,6 +3360,20 @@
    "updated": "2026-12-25T19:47:14",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RANK2",
+   "kind": "package",
+   "branch": "rank2",
+   "worktree": "/home/claude/wt-rank2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T21:04:16",
+   "updated": "2026-12-25T21:04:16",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
