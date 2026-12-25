@@ -48,7 +48,8 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:8}, REST:20, HP:{}, BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:6, drill:4}, REST:20,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[14, 20], BOTS:6,
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -135,6 +136,9 @@ const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 // 2026-12-25 (LABDOD1-SIM): never offered in a v 4 run either: Cold Welcome (EXA-45; it stays on the Frost Charm and the Eclipse Stone, and a run that laid
 // it keeps it) and Fletch (EXA-43).
 const V4_OUT = ['coldWelcome', 'fletch'];
+// EXLOOP1 (2026-12-25): nor in a loop 5 run: options strong bots took 0-4% of the time they were offered (Clear Sky, Still Air, Sea Spray, Culture, Strip; Kindle, which
+// the swap and Trim do better) and the free Whetstone (taken 100%; it stays an artefact).
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet'];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -378,7 +382,7 @@ const OPT = {
   // EXRULES1 (2026-12-25, EXA-CAMP; DESIGN5 Campfire boards): Drill, a unit +drill/+drill for the next match (labdod.js probe, 271 visits: -0.9 against Rest;
   // two cards were +4.6 and pushed Rest out); Tales, every secondary mission for a new one (never the one it was; the primary stays)
   drill:{need:1, ok:(ctx, run)=> run.v === ROUND_V, can:(ctx, run, o, id)=>{ const d = ctx.defs[id] || {}; return d.attack != null || d.health != null; },
-    go:(ctx, run, o, ids)=>{ ids.forEach(id=>{ const p = patchOf(run, id); p.drill = (p.drill | 0) + EX.ACT.drill; }); return true; }},
+    go:(ctx, run, o, ids)=>{ ids.forEach(id=>{ const p = patchOf(run, id); p.drill = (p.drill | 0) + actNum(run, 'drill'); }); return true; }},
   tales:{need:0, ok:(ctx, run)=> run.v === ROUND_V && (run.missions || []).some(m=> own(MISSIONS, m.id) && !MISSIONS[m.id].p),
     go:(ctx, run)=>{ const old = run.missions.filter(m=> !MISSIONS[m.id].p).map(m=> m.id); run.missions = run.missions.filter(m=> MISSIONS[m.id].p);
       old.forEach(()=>{ const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !MISSIONS[id].p && !held.includes(id) && !old.includes(id));
@@ -399,7 +403,7 @@ const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OP
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
-  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V ? !V4_ONLY.includes(id) : !NO_LEVEL.includes(id) && !V4_OUT.includes(id));
+  const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V ? !V4_ONLY.includes(id) : !NO_LEVEL.includes(id) && !V4_OUT.includes(id) && !(isLoop(run) && LOOP_OUT.includes(id)));
   if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
   const cand = shuffle(pool, r).map(make).filter(o=> optOk(ctx, run, o));
@@ -543,8 +547,8 @@ function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(T
   return {twist, order, leaders: order.slice(0, EX.START.CHARS), feature: pickOf(Object.keys(EX.RD.ACTS), r),
     goals: shuffle(Object.keys(GOALS), r).slice(0, EX.BOSS.GOALS)}; }
 // The day's boss: a road boss node on Maps BOSS.MAPS.
-function bossFor(ctx, day){ const out = [];
-  for(let n = EX.BOSS.MAPS[0]; n <= EX.BOSS.MAPS[1]; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
+function bossFor(ctx, day, loop){ const out = [], [lo, hi] = loop ? EX.L5.BOSS : EX.BOSS.MAPS;
+  for(let n = lo; n <= hi; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
 // The activity after round r: a function of (day, r) alone. The bag (EX.RD.BAG, EXA-40), else by weight with the Temple at most once in a block of ACT rounds.
 function activityFor(day, r){
@@ -633,7 +637,7 @@ function chooseStart(ctx, run, p, c){
 }
 function roundFight(run){ const r = run.round;
   return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: fightHp(r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
-function bossFight(ctx, run){ const foe = bossFor(ctx, run.day);
+function bossFight(ctx, run){ const foe = bossFor(ctx, run.day, isLoop(run));
   return {k:'fight', r: run.round, kind:'boss', seed: Gh().hashStr([run.seed, 'boss', run.day].join('|')), hp: fightHp(run.round), map: foe ? foe.map : EX.RD.ROAD[0], foe, goals: dayOf(run.day).goals}; }
 function giveMission(run, primary){
   const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !!MISSIONS[id].p === primary && !held.includes(id));
@@ -790,7 +794,7 @@ function feats(ctx, run){
 // RUN what a run-long effect's unit is worth, LEAD the spread that keeps leaders mixed, LOOK the visits it imagines of each way out, NOISE a skill's misreading (skill 2).
 const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.56,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.55,"armor":0.54,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":2.01,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.32,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.34,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.04,"p_r1":0.26,"b_lumber":0.19,"arrow":0.48,"bleed":0.49,"fk_tithe":0.21,"b_foeHp":0.11,"b_draw":0.19,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.25,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
-  LEAD: 0.35, LOOK: 2};
+  LEAD: 1, LOOK: 2};
 function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
   Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
   if(run.rest) v -= 0.75 * (BOT.W.bHp || 0) * run.rest / 10; // a Rest is for one fight
