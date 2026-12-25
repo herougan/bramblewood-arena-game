@@ -21,7 +21,7 @@ const app = rd('arena_app.js'), texts = rd('bramblewood-texts.js'), tpl = rd('ar
 
 // 2. panel wiring
 { const f = app.slice(app.indexOf('function achievementsPanelHTML'), app.indexOf('function wireAchievementsPanel'));
-  // 2026-12-25 (UISWARM1): Claim all shows from 2 ready; tests/fixpack1-2026-11-26.js checks it
+  // 2026-12-25 (UISWARM1): Claim all shows from 2 ready, locked before Map 15; tests/fixpack1-2026-11-26.js checks it
   ok(/id="achvClaimAll"/.test(f) && /TX\('ui\.ui36-card-rewards'\)/.test(f), 'the button is Claim all, its label from a TX key');
   ok(!/achvCardsOnly/.test(app), 'no cards-only filter left');
   ok(/ui36CardsRowHTML\(def, st\)/.test(f), 'card rows carry the card chips');

@@ -38,15 +38,16 @@ async def run(p, url, w, hgt):
       const defs = getCardDefs(), ids = Object.keys(defs).filter(i=> !defs[i].test && !isEquipmentDef(defs[i]) && defs[i].art).slice(0, 1); ui36SaveAchvCards('conquest_5', ids);
       const s = loadMatchStats(); s.wins = Math.max(s.wins, 1); try{ localStorage.setItem('bramblewood_arena_stats', JSON.stringify(s)); }catch(e){} return 1;"""))
     await pg.evaluate(OPEN)
-    # 2026-12-25 (UISWARM1, CRIT2-8): Claim all shows from 2 ready at any map (as a player: Admin Mode off), one tap claims them all
+    # 2026-12-25 (UISWARM1): Claim all shows from 2 ready, locked before Map 15 (as a player: Admin Mode off); one tap claims them all
     await pg.evaluate("adminModeEnabled = false; window.__s = loadMatchStats; window.loadMatchStats = ()=> Object.assign(__s(), {wins: 10}); myClaimedAchievements.delete('first_win'); switchTab('achievements'); 1"); await pg.wait_for_timeout(400)
     r = await pg.evaluate(E("""const cardIds = Object.keys(FACTION_REWARD_TRACK.achievements).filter(k=> FACTION_REWARD_TRACK.achievements[k] > 0), btn = document.getElementById('achvClaimAll');
-      return {cardIds, btn: !!btn, dis: !!(btn && btn.disabled), ready: document.querySelectorAll('.achv-claim-btn').length, tileChips: document.querySelectorAll('.achv-tile .achv-cards').length, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth};"""))
+      return {cardIds, btn: !!btn, dis: !!(btn && btn.getAttribute('aria-disabled')), reach: playerMapReach(), ready: document.querySelectorAll('.achv-claim-btn').length, tileChips: document.querySelectorAll('.achv-tile .achv-cards').length, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth};"""))
     print('  ', w, json.dumps(r)[:400])
-    ok(r['btn'] and not r['dis'] and r['ready'] >= 2, f'{w}: Claim all shows with {r["ready"]} ready')
+    ok(r['btn'] and r['ready'] >= 2 and r['dis'] == (r['reach'] < 15), f'{w}: Claim all shows with {r["ready"]} ready, locked before Map 15 (reach {r["reach"]})')
     ok(r['tileChips'] == len(r['cardIds']), f'{w}: every card achievement carries its card chips ({r["tileChips"]})')
     ok(r['overflowX'] <= 1, f'{w}: no sideways scroll ({r["overflowX"]})')
     await pg.screenshot(path=os.path.join(OUT, f'achievements-all-{w}.png'), full_page=True)
+    await pg.evaluate("window.playerMapReach = ()=> 15; switchTab('achievements'); 1"); await pg.wait_for_timeout(500)
     await pg.click('#achvClaimAll'); await pg.wait_for_timeout(600)
     ok(await pg.evaluate("myClaimedAchievements.has('first_win') && !document.getElementById('achvClaimAll')"), f'{w}: Claim all claims what is ready, then goes away')
     await pg.screenshot(path=os.path.join(OUT, f'achievements-cards-{w}.png'), full_page=True)

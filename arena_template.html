@@ -4967,7 +4967,7 @@
   /* 2026-10-12 (user: "Upgrade the Achievements page"): a progress ring, filters, groups and medal tiles */
   .achievements-panel{--achv-bronze-a:#e7b384; --achv-bronze-b:#8a5332; --achv-silver-a:#eef1f5; --achv-silver-b:#8c97a6; --achv-gold-a:#ffe49a; --achv-gold-b:#b8862a; --achv-dragon-a:#ffb08a; --achv-dragon-b:#9b2a18;}
   .achv-head{display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:8px;} .achv-head h2{margin:0;}
-  .achv-count{font:800 14px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); font-variant-numeric:tabular-nums;} .achv-claim-btn-all{margin-left:auto;} /* 2026-12-25 (UISWARM1): no ring box, no locked Claim all */
+  .achv-count{font:800 14px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); font-variant-numeric:tabular-nums;} .achv-claim-btn-all{margin-left:auto;} .achv-claim-btn-all[aria-disabled]{opacity:.6;} /* 2026-12-25 (UISWARM1): no ring box, no locked Claim all */
   .bramble-codex-card .card-tile{cursor:default;} /* 2026-12-25 (CRIT2-6): a bramble tile does not open, so it does not point */
   /* 2026-12-23 (OWNER1223-ACHV2): not cards: squares (two or more across) on narrow screens, two columns of rows from 820 px */
   .achv-bar-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
@@ -5012,6 +5012,7 @@
     .achv-meter{justify-content:flex-start;} .achv-foot{grid-column:2; flex-direction:row; flex-wrap:wrap; gap:6px 10px; margin-top:0;}
     .achv-foot .achv-reward-preview, .achv-tile .achv-cards{justify-content:flex-start;} .achv-foot .achv-claim-btn{margin-left:auto;}
   }
+  @media (max-width:899px){ .achv-tile .achv-reward-preview, .achv-tile .achv-cards, .achv-tile .achv-cards-row{display:contents;} .achv-foot{flex-flow:row wrap; justify-content:center; align-items:center; gap:4px 8px;} .achv-foot .achv-claim-btn{flex:0 0 100%;} } /* 2026-12-25 (UISWARM1): one wrapping line of reward icons and cards */
   @media (max-width:560px){ .achv-medal{width:44px; height:44px; font-size:20px;}
     body[data-tab="achievements"] #appWrap .content-wrap{width:100%; max-width:100%; margin-left:0; margin-right:0;} .panel.achievements-panel{padding:14px 10px;}
     .achv-tile{padding:10px 6px;} .achv-sel{padding:0 8px;} }

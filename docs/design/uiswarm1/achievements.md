@@ -3,8 +3,8 @@ Boards on the table: `canvas/project/so-achv-05-m.dc.html` (picked 12-23), `d4ca
 
 | Change | Source | Decided or my pick | Status |
 |---|---|---|---|
-| Claim all from 2 ready at any map, one ceremony (stamps, one rush, one card reveal) | CRIT2-8 | my pick, UISWARM1-ACHV-1 (reverses the Map 15 lock of FIXPACK1) | built |
-| No locked Claim all button (nothing to tap silently) | CRIT2-6 | follows ACHV-1 | built |
+| Claim all drawn from 2 ready, one ceremony; opening before Map 15 | CRIT2-8 | the Map 15 lock is the owner's: UISWARM1-ACHIEVEMENTS-1 is open | lock kept |
+| Locked Claim all answers a tap (shake, sound, "Map 15") | CRIT2-6 | decided | built |
 | Card tiles and map nodes give a soft cue on tap | CRIT2-6 | decided | built |
 | Bramble tiles no longer show a pointer | CRIT2-6 | decided | built |
 | No ring box, no "n of 22 claimed, n ready" sentence: title, count, button | owner: no boxy panels, fewer words | my pick, ACHV-2 | built |

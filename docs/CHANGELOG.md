@@ -1,5 +1,5 @@
 ## 2026-12-25 Package UISWARM1 achievements (CRIT2-8, CRIT2-6)
-- **Players:** Claim all appears whenever 2 or more achievements are ready, from the start (was locked to Map 15), and claims them in one ceremony. Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
+- **Players:** Claim all appears when 2 or more achievements are ready, claims them in one ceremony, and still opens on Map 15 (a tap before then says so). Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
 - **Docs:** `docs/design/uiswarm1/achievements.md`; decisions UISWARM1-ACHIEVEMENTS-1..3.
 
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
