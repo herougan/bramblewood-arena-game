@@ -48,7 +48,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
     await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
-    await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open'); }), 200));
+    await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open');
+      [...document.body.children].forEach(x=> x.inert = false); /* the pack window leaves the rest of the page inert */ }), 200));
     const tag = w + (dark ? '-dark' : '');
     // a map marker: assert the finger would reach it (hit test), then send the click (Playwright's own click was flaky on the moving map)
     const tap = async (sel, what)=>{ const el = pg.locator(sel).first(); await el.waitFor();
