@@ -17,4 +17,4 @@ Shots: `docs/screens/uiswarm1/home*-{before,after}-{390,1366}[-dark].webp`.
 | Home 1A grown into 10 boards, dailies page | home-notes "Open" | owner to pick | not built |
 | A scene per D3 menu (campfire, signpost, tree) | d3d-menu | needs art | not built |
 
-Missing art (none bought or made): a Codex sprite in `art/areas` (📖 stands in); a painted title logo (🌰 and the wordmark stand in).
+Missing art (none bought or made): a painted book for the Codex (the sundial post with its scroll, `art/areas/tiles/daily.png`, stands in); a painted title logo (🌰 and the wordmark stand in). Place tiles are `art/areas/tiles/`.

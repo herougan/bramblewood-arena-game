@@ -1,6 +1,6 @@
 ## 2026-12-25 Package UISWARM1-HOME: the title logo is the way to the main menu
 - **Players:** no Main Menu / Home item in any nav. The Bramblewood logo (top left; head of the rail on a wide screen) opens the main menu.
-- **Main menu:** five places as art and a name (Codex, Camp, Shop, Arena, Dungeons); Map is the Exploration box, Profile and Settings are in the avatar's menu.
+- **Main menu:** five places as painted tiles and a name (Codex, Camp, Shop, Arena, Dungeons); Map is the Exploration box, Profile and Settings are in the avatar's menu.
 - **Sub-tabs (CRIT2-10):** every one is named, under its icon on a phone. **Sign-in banner (CRIT2-5):** dialogs open over it.
 
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
