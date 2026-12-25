@@ -8042,7 +8042,7 @@
   @keyframes eggWobble{0%,80%,100%{transform:rotate(0);} 85%{transform:rotate(-8deg);} 90%{transform:rotate(7deg);} 95%{transform:rotate(-4deg);}}
   /* The small cave in Sunken Hollow (talk to it a few times). */
   /* Map curiosities (2026-10-12): a small round marker with the thing's emoji; a "!" until first visited. */
-  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer; animation:courierBob 2.4s ease-in-out infinite;}
+  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer;}
   .map-courier .mco-who{line-height:1;}
   .map-courier .map-spot-new{position:absolute; top:-8px; left:-4px;}
   /* 2026-10-24 (package RW6, owner 12:02): a PRO fight on the map in Admin Mode: a gold trophy diamond with its N-PRO-k label, apart from the round fight nodes. */
@@ -8060,7 +8060,6 @@
   .bal24-winline .bal24-pill{margin-top:0;}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .bal24-winline .bal24-band{color:#8fd694;} :root:not([data-theme="light"]) .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;} }
   :root[data-theme="dark"] .bal24-winline .bal24-band{color:#8fd694;} :root[data-theme="dark"] .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;}
-  @keyframes courierBob{0%,100%{translate:0 0;} 50%{translate:0 -4px;}} @media (prefers-reduced-motion: reduce){ .map-courier{animation:none;} }
   .map-curio{position:absolute; transform:translate(-50%,-50%); z-index:6; width:38px; height:38px; padding:0; border-radius:50%; border:2px solid rgba(255,240,205,.8); background:radial-gradient(circle at 35% 30%, rgba(255,250,235,.95), rgba(222,206,170,.92)); box-shadow:0 4px 10px rgba(0,0,0,.35); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .15s ease;}
   .map-curio:hover{transform:translate(-50%,-50%) scale(1.1);} .map-curio .mcu-ico{font-size:19px; line-height:1;}
   .map-curio .map-spot-new{position:absolute; top:-8px; right:-8px;}
@@ -10733,12 +10732,11 @@
   /* Wandering merchant (2026-10-10): a barrow parked somewhere on one map each day, and its stall in the Shops page. */
   .map-wanderer{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; border-radius:50%; border:2px solid #e9b44c; cursor:pointer;
     background:radial-gradient(circle at 50% 38%, #6b4a26, #3a2512); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 4px rgba(233,180,76,.18); display:grid; place-items:center; padding:0;
-    animation:wanderBob 3.2s ease-in-out infinite;}
+}
   .map-wanderer .mwd-ico{font-size:24px; line-height:1;}
   .map-wanderer .map-spot-new{position:absolute; top:-8px; right:-6px;}
   .map-wanderer:hover, .map-wanderer:focus-visible{box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 6px rgba(233,180,76,.35);}
   .map-wanderer.is-found{border-color:#ffd56e;}
-  @keyframes wanderBob{0%,100%{transform:translate(-50%,-50%) rotate(-3deg);} 50%{transform:translate(-50%,-56%) rotate(3deg);}}
   .wander-card{display:flex; align-items:center; gap:12px; margin:10px 0 2px; padding:10px 12px; border-radius:14px; border:2px solid #e9b44c;
     background:linear-gradient(180deg,#4a3018,#2c1c0c); color:#f3e3bf;}
   .wander-card.is-unknown{border-style:dashed; border-color:rgba(233,180,76,.55); background:linear-gradient(180deg,#3a2614,#24170a);}
@@ -10749,7 +10747,7 @@
   .wander-card.is-fresh{animation:wanderFresh 1.2s ease 2;}
   @keyframes wanderFresh{50%{box-shadow:0 0 0 4px rgba(255,213,110,.5), 0 0 24px rgba(255,213,110,.45);}}
   @media (max-width:560px){ .wander-card{flex-wrap:wrap;} .wander-card .btn{width:100%;} }
-  @media (prefers-reduced-motion: reduce){ .map-wanderer, .wander-card.is-fresh{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .wander-card.is-fresh{animation:none;} }
 
   /* Sub-map exit (2026-10-10): daylight spilling out of the cave mouth, a slow breathing shine. */
   .map-subexit{width:72px; height:52px;}

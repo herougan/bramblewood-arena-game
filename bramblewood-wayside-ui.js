@@ -34,7 +34,8 @@ function wayStyle(){
   s.textContent = `
 .way-scene{position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; overflow:hidden; background:#140f0a; color:#fff4dc; padding:0;}
 .way-scene[hidden]{display:none;} .way-scene:focus{outline:none;}
-.way-bg{position:absolute; inset:0; background:var(--way-bg) center 40% / cover no-repeat #2a2118; image-rendering:pixelated;}
+.way-scene, .pz-screen{--ink:#fff4dc; --ink-muted:#e9dcc0; --ink-soft:#e9dcc0;} /* always a dark ground: shared pieces (skill lines) read the light inks in both themes */
+.way-bg{position:absolute; inset:-6%; /* the pictures carry a border of up to 12 of their 256 px: it stays outside the screen */ background:var(--way-bg) center 40% / cover no-repeat #2a2118; image-rendering:pixelated;}
 .way-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,9,5,.42) 0, rgba(14,9,5,0) 16%, rgba(14,9,5,0) 40%, rgba(14,9,5,.8) 66%, rgba(14,9,5,.95) 100%);}
 :root[data-theme="dark"] .way-bg{filter:brightness(.72);}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .way-bg{filter:brightness(.72);} }
@@ -49,7 +50,7 @@ function wayStyle(){
 .way-hero.is-small{height:62%;}
 .way-hero.is-word{height:auto; font-size:120px; line-height:1.2;}
 .way-foot{position:relative; z-index:2; width:100%; max-width:480px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:20px 20px calc(24px + env(safe-area-inset-bottom, 0px));}
-.way-foot::before, .way-scene .npc-prompt::before{content:''; position:absolute; z-index:-1; inset:-16px -100vw 0; pointer-events:none; background:linear-gradient(180deg, rgba(14,9,5,0), rgba(14,9,5,.84) 36px, rgba(14,9,5,.94));} /* the words never sit on the art, whatever their length */
+.way-foot::before, .way-scene .npc-prompt::before{content:''; position:absolute; z-index:-1; top:-16px; bottom:0; left:50%; width:100vw; margin-left:-50vw; pointer-events:none; background:linear-gradient(180deg, rgba(14,9,5,0), rgba(14,9,5,.84) 36px, rgba(14,9,5,.94));} /* the words never sit on the art, whatever their length */
 .way-scene.is-ambush .way-foot::before{background:linear-gradient(180deg, rgba(48,6,3,0), rgba(48,6,3,.84) 36px, rgba(30,4,2,.94)); bottom:-50vh;}
 .way-foot h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff4dc; text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .way-say{display:flex; align-items:center; gap:12px; min-height:122px;} .way-say.is-plain{justify-content:center; text-align:center; min-height:76px;}
@@ -223,7 +224,7 @@ async function waySpot(sp, gifts){
 }
 // somebody with a favour to ask stands by your pawn until you answer (the offer itself is on the Quest Board either way)
 function wayGiver(map, canvas){
-  if(!errandsOpen()) return; const e = loadErrands(), o = e.offers.find(x=> !x.met), t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
+  if(!errandsOpen()) return; const e = loadErrands(), o = e.active.length < ERRANDS_MAX && e.offers.find(x=> !x.met) /* full: nobody asks, the offer waits on the Quest Board */, t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
   const pawn = canvas.querySelector('.map-pawn'), sp = speakerFor(t.who), b = document.createElement('button');
   b.type = 'button'; b.className = 'map-spot pz-stop way-giver is-new'; b.setAttribute('aria-label', _t(sp.name));
   b.style.left = Math.max(10, Math.min(90, (pawn ? parseFloat(pawn.style.left) || 50 : 50) + 12)) + '%'; b.style.top = Math.max(12, Math.min(88, pawn ? parseFloat(pawn.style.top) || 50 : 50)) + '%';
@@ -234,6 +235,7 @@ function wayGiver(map, canvas){
 async function wayErrand(t, mapId){
   errandScript(t);
   const S = wayScene({map:mapId, art:t.who, word:speakerFor(t.who).icon, name:_t(t.title), move:'sidle'}), rw = errandReward(t);
+  if(loadErrands().active.length >= ERRANDS_MAX){ await S.ask({text:`You have ${ERRANDS_MAX} quests already`}, [TX('ui.way-back')]); S.close(); return true; } // filled up on the Quest Board while they stood here
   S.gift([`✨ ${rw.dust}`, `${mapleLeafIconHTML()} ${rw.gold}`].concat(t.shard ? [escapeHtml(_t((getCardDefs()['iron-shard'] || {}).name || ''))] : []));
   const r = await wayTalk(S, 'errand:' + t.id, TX('ui.way-back'), label=>{ if(label === 'I’ll do it.' && acceptErrand(t.id)) wayMove(S.scr, 'hop'); });
   S.close(); if(!r.replies.length) return false;

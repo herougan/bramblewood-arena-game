@@ -41,8 +41,15 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
     ok(await pg.evaluate(()=> document.getElementById('npcPromptOverlay').hidden), tag + ': Escape leaves the wandering merchant');
     await pg.evaluate(()=>{ openWandererDeal(Object.assign({mapId: 'mf'}, WANDERERS[0])); }); await pg.waitForSelector('#npcPromptOverlay.way-scene .way-x'); await pg.waitForTimeout(100); await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500);
     ok(await pg.evaluate(()=> document.getElementById('npcPromptOverlay').hidden), tag + ': so does Back');
-    await tap('[data-curio="scarecrow"]'); await finish(); ok(await flag('seen:cur_mf_scarecrow') === true, tag + ': the whole talk marks it seen');
-    await pg.waitForTimeout(300); ok(await pg.evaluate(()=> document.querySelector('[data-curio="scarecrow"]').classList.contains('is-done')), tag + ': the stop looks done');
+    // a guest's Buy: the merchant makes room, the sign-in window is what the finger reaches
+    await pg.evaluate(()=>{ myCurrencies.gold = 5000; openWandererDeal(Object.assign({mapId: 'mf'}, WANDERERS[0])); }); await pg.waitForSelector('#npcPromptOverlay.way-scene .way-x'); await pg.locator('#npcPromptOverlay [data-wd-buy]').first().click(); await pg.waitForTimeout(300);
+    const gate = await pg.evaluate(()=>{ const g = document.getElementById('authGateOverlay'), b = g && !g.hidden && g.querySelector('button'), r = b && b.getBoundingClientRect(), t = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); const o = {guest: !isSignedIn(), shown: !!b, reach: !!(t && g.contains(t)), scene: !document.getElementById('npcPromptOverlay').hidden}; if(g) g.hidden = true; authGatePendingAction = null; return o; });
+    ok(gate.guest && gate.shown && gate.reach && !gate.scene, tag + ': Buy as a guest shows the sign-in window, nothing over it ' + JSON.stringify(gate));
+    await tap('[data-curio="scarecrow"]'); await pg.waitForTimeout(300);
+    const scene = await pg.evaluate(()=>{ const r = document.querySelector('.way-bg').getBoundingClientRect(); return {quiet: mapCovered(), edge: Math.min(-r.left / innerWidth, -r.top / innerHeight, (r.right - innerWidth) / innerWidth, (r.bottom - innerHeight) / innerHeight)}; });
+    ok(scene.quiet && scene.edge > .05, tag + ': no weather over the words, the picture\'s own border stays outside the screen ' + JSON.stringify(scene));
+    await finish(); ok(await flag('seen:cur_mf_scarecrow') === true, tag + ': the whole talk marks it seen');
+    await pg.waitForTimeout(300); ok(await pg.evaluate(()=> { const e = document.querySelector('[data-curio="scarecrow"]'); return e.classList.contains('is-done') && getComputedStyle(e.querySelector('.mcu-ico')).animationName === 'none' && getComputedStyle(e.querySelector('.way-sprite')).animationName === 'none'; }), tag + ': the stop looks done and rests');
     await tap('[data-curio="scarecrow"]'); ok(await pg.locator('.way-acts button').count() === 1 && await pg.locator('.toast').filter({hasText: 'curious'}).count() === 0, tag + ': a second look is one line in the scene');
     await pg.evaluate(()=> switchTab('codex')); await pg.waitForTimeout(700); ok(!(await open()), tag + ': another page closes the scene');
 
@@ -64,6 +71,13 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
     await pg.evaluate(()=>{ saveErrands({active: [], offers: [], done: 0, offerDay: localDayKey()}); maybeOfferErrand(true); }); await go('mf'); await tap('.way-giver'); ok(await pg.locator('.way-hero').count() === 1 && await pg.locator('.way-say img').count() === 0, tag + ': who asks is shown once'); await next(0);
     ok(await pg.evaluate(()=> loadErrands().active.length === 1 && !loadErrands().offers.length), tag + ': "I\'ll do it" starts the errand'); await finish(); await pg.waitForTimeout(300);
     ok(await pg.locator('.way-giver').count() === 0, tag + ': the asker leaves the map');
+
+    // three quests already: nobody asks; somebody still standing there says why
+    await pg.evaluate(()=>{ saveErrands({active: ERRAND_TEMPLATES.slice(1, 3).map(t=> ({id: 'x' + t.id, tid: t.id, who: t.who, counter: t.counter, goal: 99, base: 0, label: t.label, at: 1})), offers: [{tid: ERRAND_TEMPLATES[0].id, at: 1}], done: 0, offerDay: localDayKey()}); }); await go('mf'); await pg.waitForSelector('.way-giver');
+    await pg.evaluate(()=>{ const e = loadErrands(); e.active.push(Object.assign({}, e.active[0], {id: 'x3', tid: ERRAND_TEMPLATES[3].id})); saveErrands(e); }); await tap('.way-giver');
+    ok(/3 quests already/.test(await pg.locator('.way-say').textContent()) && await pg.locator('.way-acts button').count() === 1, tag + ': with three quests the asker says why, no promise'); await finish();
+    ok(await pg.evaluate(()=> loadErrands().active.length === 3 && loadErrands().offers.length === 1), tag + ': nothing taken, the offer still waits on the Quest Board');
+    await go('mf'); ok(await pg.locator('.way-giver').count() === 0, tag + ': with three quests nobody asks');
 
     // a stop never lies on a fight or under a bar
     const bad = []; for(const id of ['mf', 'm2', 'mc']){ await go(id); await pg.waitForTimeout(3400); bad.push(...await pg.evaluate(id=>{ const r = e=> e.getBoundingClientRect(), hit = (a, b)=> a.left < b.right - 4 && a.right > b.left + 4 && a.top < b.bottom - 4 && a.bottom > b.top + 4;

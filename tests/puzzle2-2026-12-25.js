@@ -100,6 +100,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await shot('who-clue3');
     await pg.locator('.pz-x').click(); await tap('.pz-stop', 'the riddle stop again');
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
+    await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); // 2026-12-25 (MAPACT1)
+    ok(await pg.evaluate(()=> !document.getElementById('pzScreen') && currentTab === 'play'), tag + ': the phone\'s Back closes the riddle and stays on the map'); await tap('.pz-stop', 'the riddle stop after Back'); await pg.waitForSelector('#pzScreen');
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
     await shot('who-solved');
     ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.locator('.toast').filter({hasText: 'Abbey Goose'}).count() === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)

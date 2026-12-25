@@ -4,8 +4,8 @@
 python3 tools/art/wayside_cut.py [--sheet out.png] [--models dir] [names...]
   models: u2net.onnx and isnet-general-use.onnx (rembg's GitHub release files, as tools/art/cutout.py), default ~/.u2net
 
-Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
-extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, corner / glare / path = drop the bright scrap beside or behind it, glass = pale tint, pale = no colour of its own (the game tints it). how 'c': the grey water inside the crop. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
+Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop, 'p' the crop is a traced outline, 'c' the grey water inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
+extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, glare / path = drop the bright scrap beside or behind it, glass = pale tint, pale = no colour of its own (the game tints it). Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
 """
 import argparse, os
 import numpy as np
@@ -13,10 +13,12 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); OUT = os.path.join(ROOT, 'art', 'wayside')
 SCENE, BLD = 'art/village/scene.webp', 'art/village/buildings.webp'
+# the lantern in the badger's paw, traced by hand on the 256 px picture (a mask cannot tell it from the lit fur beside it)
+LAMP = [(91, 142.5), (102, 142.5), (103, 147), (107.5, 150.5), (111, 152.5), (111, 154.5), (108, 155), (108.7, 184), (111, 186.5), (111, 189), (107.5, 191.5), (82.5, 191.5), (76.5, 187.5), (77, 184.5), (78.3, 183.5), (78.3, 156), (77, 153), (78.5, 151), (83, 147.3), (88.5, 146.5), (89, 144)]
 T = {
  # map curiosities (MAP_CURIOSITIES)
  'signpost': ('sergeant-bramblefox', 'i'), 'scarecrow': ('straw-training-dummy', 'u', (78, 0, 128, 128), 'big'), 'beehive': ('nest', 'u', (50, 0, 128, 54), 'big'),
- 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'i', (39, 72, 55, 93), 'big', 'corner'), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
+ 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'p', LAMP), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
  'peddler': ('ore-smelter-mole', 'u'), 'echo': ('torch', 'u', None, 'big'), 'glowpool': ('glowworm-cluster', 'u'), 'baobab': ('old-willow-of-the-ford', 'u'), 'drum': ('rivergate-drummer', 'u'),
  'icefish': ('ice-fish', 'u', None, 'big'), 'shell': ('moonshell-snail', 'u', None, 'big'), 'wreck': ('barnacle-fortress', 'u', None, 'big'), 'wisp': ('marsh-wisp', 'u', None, 'big'), 'anvil': ('tempering-stone', 'u', None, 'big'),
  'bones': ('bone-diviner', 'u'), 'kelpknot': ('kelpborn-otter', 'u'), 'thread': ('gallery-orb-weaver', 'u', None, 'big'), 'cartwheel': ('pack-mule', 'i', None, 'big'), 'antler': ('ur-elk', 'u', None, 'big', 'sky'),
@@ -53,8 +55,10 @@ def grab(im):
 def cut(name, d):
     src, how, crop, *ex = (list(T[name]) + [None])[:3] + list(T[name][3:])
     im = Image.open(os.path.join(ROOT, src if '/' in src else 'art/cards/%s.png' % src)).convert('RGBA')
-    if crop and '/' not in src: crop = [round(c * im.width / 128) for c in crop]
-    if how == 'g':
+    if crop and how != 'p' and '/' not in src: crop = [round(c * im.width / 128) for c in crop]
+    if how == 'p':
+        k = Image.new('L', im.size); ImageDraw.Draw(k).polygon(crop, fill=255); m = np.asarray(k) > 0
+    elif how == 'g':
         im = im.crop(crop); m = grab(im)
     else:
         q = np.asarray(im).astype(int); m = net(im, how, d) if how in 'ui' else q[..., 3] > 127 if how == 'a' else (np.ptp(q[..., :3], 2) < 44) & (q[..., 2] >= q[..., 0] - 2) & (q[..., :3].mean(2) > 96)
@@ -66,7 +70,6 @@ def cut(name, d):
         if s <= 6: m |= hole == i + 1
     a = np.asarray(im).copy()
     if 'sky' in ex: m &= ~((a[..., 2] > 150) & (np.arange(a.shape[0])[:, None] < .4 * a.shape[0]))
-    if 'corner' in ex: h, w = m.shape; yy, xx = np.nonzero(m); m[yy.min():yy.min() + round(.28 * np.ptp(yy)), xx.max() - round(.12 * np.ptp(xx)):] = False
     if 'glare' in ex: m &= ~((a[..., 0] > 205) & (a[..., 1] > 185) & (np.arange(a.shape[0])[:, None] < .4 * a.shape[0])); m = ndi.binary_opening(m) | (m & (np.arange(a.shape[0])[:, None] > .4 * a.shape[0]))
     if 'path' in ex: m &= ~((a[..., 0] > 200) & (a[..., 1] > 175) & (a[..., 2] > 120)) # the pale road seen between the posts
     if 'fill' in ex: m = ndi.binary_fill_holes(m)
