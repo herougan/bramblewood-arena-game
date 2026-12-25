@@ -71,7 +71,7 @@ async function english(s){ if(!P.lang || english[s.screen] > 3) return; english[
 
 // ---- choosing on a screen
 const GO = [[/^(fight|fight!|to battle)\b/, 12], [/claim/, 10], [/^(add to deck|add)\b/, 10], [/enter the grove/, 10], [/^continue/, 9], [/^(next|ok|okay|got it|done|start|begin|let's|show me)\b/, 9], [/back to the map/, 9], [/exploration/, 8], [/^map\b/, 6], [/^(keep|collect|open|reveal)\b/, 6], [/^(yes|play)\b/, 6], [/^skip/, 2], [/^(close|✕|×|not now|later)/, 3]];
-const NO = /quit|forfeit|give up|settings|reset|sign.?in|account|admin|sound|music|full ?screen|share|delete|replay|speed|log|language|auto-play|again|edit|filter|search|sort/;
+const NO = /skip to content|quit|forfeit|give up|settings|reset|sign.?in|account|admin|sound|music|full ?screen|share|delete|replay|speed|log|language|auto-play|again|edit|filter|search|sort/;
 const HINT = ['#packOpenOverlay #poNext', '#packOpenOverlay #poNextSet', '#packOpenOverlay #poDone', '#deckSwapOverlay #dsKeep', '#deckSwapOverlay #dsCancel', '#ssAdd', '.npc-prompt-overlay button', '.coach-ok', '.sty-stg-skip', '#uxgMapBtn', '#wlPrimaryBtn', '#wlQuitBtn', '#authGateCloseBtn', '.bw-sheet [data-x]', '.modal-overlay:not([hidden]) .modal-close', '.cnp-fight', '#mapDockFight', '.map-node[data-nodekey="tutorial2"]', '.dlg-reply', '#dialogueDock .dlg-hide', '#nav3Tabs [data-n3="road"]', '#homeExploreBtn'];
 const find = async sel=> ev(sel=>{ const e = [...document.querySelectorAll(sel)].find(e=> __pt.shown(e)); if(!e) return null; const c = __pt.read().cs.find(c=> c.i === +e.dataset.pti); return c || null; }, sel);
 let tried = {}, since = 0, prog = '', lost = 0;
@@ -123,10 +123,10 @@ async function fight(s){ const f = s.f; if(!cur) openFight(f); const last3 = cur
   const road = log.fights.filter(x=> !/tutorial/.test(x.node)).length + 1;
   if((P.leave || []).includes(road) && !cur.left && f.round >= 3 && f.mode !== 'tutorial'){ const at = [f.round, f.me.hp, f.foe.hp]; cur.left = true; await leave(120, 'closed the page in round ' + f.round); await virt(3); const n = await read(); await note('came back', `left at round ${at[0]} (${at[1]} : ${at[2]}); the page opens on "${n.screen}"${n.f ? ', fight at round ' + n.f.round : ''}`, 'came back'); cur.back = st().taps; return; }
   if(cur.back != null){ await note('back in the fight', `after ${st().taps - cur.back} taps, round ${f.round}`); cur.back = null; }
-  if(f.busy || f.over){ await virt(1); return; }
   if(P.fast && !cur.fast){ cur.fast = 1; const c = s.cs.find(c=> /n3fSpeed|ffBtn/.test(c.key)); if(c && road > 3) for(let i = 0; i < 2; i++) await tapOn(c); }
   const tip = s.tip, okTip = s.cs.find(c=> /coach-ok|coach-skip/.test(c.cls));
   if(okTip && (tip && tip.lock || P.pick !== 'bright')){ await readFor(s); const sk = P.dlg === 'skip' && s.cs.find(c=> /coach-skip-lesson/.test(c.cls)); return tapOn(sk || okTip); }
+  if(f.busy || f.over){ await virt(1); return; }
   await english(s);
   const cardOf = uid=> ev(uid=>{ const e = uid === 'leader' ? document.querySelector('#leaderWidget, .leader-widget') : document.querySelector('#handStrip [data-handuid="' + uid + '"]'); const r = e && __pt.shown(e); if(!r) return null; const y = r.top + r.height * .4; let x = r.left + r.width / 2; for(const k of [.5, .3, .15, .7, .85]){ const t = document.elementFromPoint(r.left + r.width * k, y); if(t && e.contains(t)){ x = r.left + r.width * k; break; } } e.dataset.pti = 'c' + uid; return {x, y, i: 'c' + uid, key: 'card', label: uid}; }, uid);
   const slotOf = sl=> ev(sl=>{ const row = document.getElementById('rowMine'), e = sl == null ? row : row.querySelector('.slot-target[data-slot="' + sl + '"]') || row.querySelector('.slot-target') || row, r = e.getBoundingClientRect(); e.dataset.pti = 's' + sl; return {x: r.left + r.width / 2, y: r.top + r.height / 2, i: 's' + sl, key: 'slot', label: 'slot ' + sl}; }, sl);
