@@ -41,21 +41,50 @@ begin
   for n in 1 .. 3 loop perform public.rank_start('expedition', 'run-1000' || n); perform pg_temp.age(600); a := public.rank_report('expedition', 'run-1000' || n, 7); end loop;
   perform pg_temp.t((a ->> 'placed')::boolean and (pg_temp.st(5, 'expedition')).pts <= 499, 'three runs place', a::text);
 end $$;
-do $$   -- a cheater who claims every win, as fast as the server takes them
-declare d int; n int := 0; days int := 0; p float8; a jsonb;
+-- The reviewer's attacks (2026-12-25), all through rank_start / rank_report as the client would.
+create or replace function pg_temp.fight(p_ref text, won int, opp uuid default null) returns jsonb language plpgsql as $$ begin
+  perform public.rank_start('collection', p_ref, opp); perform pg_temp.age(46); return public.rank_report('collection', p_ref, won); end $$;
+create or replace function pg_temp.next_day() returns void language sql as $$ update public.player_ranks set day = day - 1; delete from public.gain_budgets; $$;
+do $$   -- a cheater who claims every win, as fast as the server takes them, for 40 days
+declare d int; n int := 0; days int := 0; p float8; last float8 := 0;
 begin
   perform public.as_user(6);
-  for d in 1 .. 4 loop
-    for i in 1 .. 34 loop n := n + 1; perform public.rank_start('collection', 'cheat-' || n); perform pg_temp.age(46); perform public.rank_report('collection', 'cheat-' || n, 1); end loop;
-    p := (pg_temp.st(6)).pts; if d = 1 then perform pg_temp.t(p <= 800 and (select count(*) from public.cheat_flags where kind = 'rank-climb') > 0, 'all wins for a day: 300 points past placement at most, and flagged', p::text); end if;
-    if days = 0 and p >= 1000 then days := d; end if;
-    update public.player_ranks set day = day - 1 where profile_id = '00000000-0000-0000-0000-000000000006'; delete from public.gain_budgets;   -- the next day
+  for d in 1 .. 40 loop
+    for i in 1 .. 34 loop n := n + 1; perform pg_temp.fight('cheat-' || n, 1); end loop;
+    p := (pg_temp.st(6)).pts; if d = 1 then perform pg_temp.t(p <= 849 and (select count(*) from public.cheat_flags where kind = 'rank-climb') > 0, 'all wins for a day: 350 points past placement at most, and flagged', p::text); end if;
+    if days = 0 and p >= 1000 then days := d; end if; if d = 30 then last := p; end if; perform pg_temp.next_day();
   end loop;
   perform pg_temp.t(days = 2, 'it still tops 1000 on day 2 (rank2-2026-12-25.md says so)', days || ' days, ' || p);
-  a := public.rank_apply((select cfg from public.rank_config), public.rank_new((select cfg from public.rank_config), 'collection', '2027-01') || '{"pts":2000,"placement":null,"held":10}', '{"s":1,"opp":950}');
-  perform pg_temp.t((a ->> 'delta')::float8 <= 0, 'no endless climb: at 2000 a win over a stranger without a rank pays nothing', a ->> 'delta');
+  perform pg_temp.t(p < 2000 and p - last < 5, 'no endless climb: 1,360 false wins over strangers without a rank stop at ' || round(p), p || ' from ' || last);
 end $$;
-update public.player_ranks set hidden = true where profile_id = '00000000-0000-0000-0000-000000000006';
+do $$   -- two accounts that name each other and only claim wins
+declare d int; n int := 0; a uuid := '00000000-0000-0000-0000-000000000007'; b uuid := '00000000-0000-0000-0000-000000000008'; p float8;
+begin
+  insert into public.ghost_decks values (a, 'pvp', 0), (b, 'pvp', 0);
+  for d in 1 .. 40 loop
+    for i in 1 .. 34 loop n := n + 1; perform public.as_user(7); perform pg_temp.fight('pair-' || n, 1, b); perform public.as_user(8); perform pg_temp.fight('pair-' || n, 1, a); end loop; perform pg_temp.next_day();
+  end loop;
+  select max(pts) into p from public.player_ranks where profile_id in (a, b); perform pg_temp.t(p < 2250, 'two accounts lifting each other stop too, at ' || round(p), p::text);
+end $$;
+do $$   -- honest: 34 fights every day at 53%, 30 days
+declare n int := 0; f int; capped int := 0; o jsonb;
+begin
+  perform setseed(0.42); perform public.as_user(9); delete from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000009';
+  for d in 1 .. 30 loop
+    for i in 1 .. 34 loop n := n + 1; o := pg_temp.fight('honest-' || n, case when random() < 0.53 then 1 else -1 end); if (o ->> 'delta')::float8 - (o ->> 'elo')::float8 - (o ->> 'drift')::float8 - (o ->> 'bonus')::float8 < -0.01 then capped := capped + 1; end if; end loop; perform pg_temp.next_day();
+  end loop;
+  select count(*) into f from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000009'; perform pg_temp.t(f = 0 and capped = 0, 'an honest player with 34 fights a day at 53% for 30 days: never flagged, never capped', f || ' flags, ' || capped || ' capped');
+end $$;
+do $$   -- a run already under way when the server first hears of it
+declare a jsonb; f int;
+begin
+  perform public.as_user(18); select count(*) into f from public.cheat_flags;
+  perform public.rank_start('expedition', 'run-under-way', null, 7); perform pg_temp.age(70); a := public.rank_report('expedition', 'run-under-way', 9);
+  perform pg_temp.t(a -> 'refused' is null and jsonb_array_length((pg_temp.st(18, 'expedition')).state #> '{placement,games}') = 1 and (select count(*) from public.cheat_flags) = f, 'a run opened at 7 wins and ended at 9 a minute later counts, no flag', a::text);
+  perform public.rank_start('expedition', 'run-too-quick', null, 7); a := public.rank_report('expedition', 'run-too-quick', 9); perform pg_temp.t(a ->> 'refused' = 'fast', 'its later wins still need their time', a::text);
+  perform pg_temp.t(pg_temp.fails($q$select public.rank_start('collection', 'game-wins', null, 3)$q$) like '%bad wins%', 'a fight has no wins at its start');
+end $$;
+delete from public.player_ranks where profile_id in ('00000000-0000-0000-0000-000000000006', '00000000-0000-0000-0000-000000000007', '00000000-0000-0000-0000-000000000008', '00000000-0000-0000-0000-000000000009'); delete from public.rank_groups;
 do $$   -- the month, the boards, the groups
 declare r public.player_ranks; a jsonb; prev text := to_char((now() at time zone 'utc') - interval '1 month', 'YYYY-MM'); n int; p float8;
 begin

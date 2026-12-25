@@ -21,9 +21,11 @@ insert into public.rank_config (id, cfg, limits) values (1,
   '{"version":1,"ladder":{"tiers":10,"steps":10,"stepPts":10,"top":{"minPts":1000,"size":100,"share":0.01}},"climb":{"unitK":20,"theta":[-10,-8,-5,-2,0,1,1,1,2,2]},"kinds":{"collection":{"K":25,"W":1200,"edge":0.043,"tau":0.5,"softBelow":415,"resets":true,"streak":true},"live":{"K":25,"W":1200,"edge":0,"tau":0.5,"softBelow":422,"resets":true,"streak":true},"expedition":{"K":60,"W":1200,"p0":0.696,"tau":0.5,"softBelow":366,"thetaScale":1.5,"resets":false,"streak":false,"run":{"hearts":3,"winTo":10,"healAtWin":3,"heal":1},"scoreGamma":1,"lossCap":20}},"placement":{"games":3,"finalGames":4,"finalSpread":5,"prior":{"mu":400,"sd":250},"returnSd":150,"grid":{"lo":0,"hi":1200,"step":10},"cap":499,"softBelow":415,"oppLo":50,"oppHi":600},"guards":{"floors":[100,200,300],"shieldGames":3,"holdMargin":50,"streak":{"from":3,"bonusK":0.5,"belowTier":8},"resetBonus":{"mult":2,"behindTiers":1}},"reset":{"map":[0,0,1,2,3,4,4,5,5,5],"maxMonths":4},"match":{"expRamp":[[2,-2],[4,-1],[9,0]],"own":0.75,"near":0.25,"widenSec":[15,30,45],"ghostAfterSec":45,"minPool":12},"casual":{"K":24,"start":1500,"halfLifeDays":3}}'::jsonb,
   -- liveOn: Live Ranked stays casual until fights are replayed (MODES1-3 a, RANK1-1). free: unfinished events a month that cost nothing.
   -- winSec: a Collection win under this is not counted; runSec: the same per Expedition win. openH: hours an event may stay open.
-  -- startsDay: PvP tickets allow 10 + 24 fights a day at most. dayFlag / dayCap: points gained in a UTC day that are flagged / the most a day can add.
-  -- oppTop: a stranger without a rank here is taken as this strong at most, so each win above it pays less until it pays nothing.
-  '{"liveOn":false,"startsDay":{"collection":34,"expedition":20},"free":3,"winSec":45,"runSec":30,"dayFlag":200,"dayCap":300,"oppTop":950,"openH":{"collection":6,"expedition":720},"oppBand":200,"group":30,"board":50}'::jsonb)
+  -- startsDay: PvP tickets allow 10 + 24 fights a day at most. dayFlag / dayCap: a UTC day's net points (wins less losses) that are flagged / the most
+  -- a day can add. From tools/rank/sim.js (honest players): over 300 net on 0% of days at a normal pace, 0.7% at 34 fights every day; over 350: 0.14%.
+  -- oppTop / peerTop: a stranger without a rank here / with one counts as this strong at most, so a win pays less the higher you are and nothing
+  -- from about 1,970 / 2,220 points: no endless climb, alone or as a pair of accounts.
+  '{"liveOn":false,"startsDay":{"collection":34,"expedition":20},"free":3,"winSec":45,"runSec":30,"dayFlag":300,"dayCap":350,"oppTop":950,"peerTop":1200,"openH":{"collection":6,"expedition":720},"oppBand":200,"group":30,"board":50}'::jsonb)
   on conflict (id) do nothing;
 
 create table if not exists public.player_ranks (
@@ -35,7 +37,7 @@ create table if not exists public.player_ranks (
   listed boolean not null default false,                         -- placed and past the soft display: only then on a board
   group_id bigint,
   hidden boolean not null default false,                         -- set by hand: off every board
-  day date, day_gain double precision not null default 0,        -- points gained in that UTC day (dayFlag, dayCap)
+  day date, day_gain double precision not null default 0,        -- net points of that UTC day (dayFlag, dayCap)
   reached_at timestamptz not null default now(),                 -- when the points last moved (ties: the earlier first)
   last_at timestamptz not null default now(),
   primary key (profile_id, kind)
@@ -62,6 +64,7 @@ create table if not exists public.rank_events (
   kind text not null check (kind in ('collection', 'live', 'expedition')),
   ref text not null check (ref ~ '^[A-Za-z0-9_-]{4,64}$'),       -- the client's match / run id, or the live match's
   opp_pts double precision not null,                             -- fixed by the server at the start
+  wins0 smallint not null default 0 check (wins0 between 0 and 10), -- a run already under way when it was opened: its wins then (its time counts from there)
   status text not null default 'open' check (status in ('open', 'done', 'lapsed')),
   result jsonb,
   opened_at timestamptz not null default now(),
@@ -257,7 +260,7 @@ declare r public.player_ranks := public.rank_row(p_uid, p_kind); c jsonb; l json
 begin
   select cfg, limits into c, l from public.rank_config where id = 1;
   got := case when r.day = today then r.day_gain else 0 end;
-  o := public.rank_apply(c, r.state, p_rec || jsonb_build_object('room', (l ->> 'dayCap')::float8 - got)); s := o -> 'state'; got := got + greatest(0, coalesce((o ->> 'delta')::float8, 0));
+  o := public.rank_apply(c, r.state, p_rec || jsonb_build_object('room', (l ->> 'dayCap')::float8 - got)); s := o -> 'state'; got := got + coalesce((o ->> 'delta')::float8, 0);
   if got > (l ->> 'dayFlag')::float8 then perform public.cheat2_server_flag(p_uid, 'rank-climb', jsonb_build_object('kind', p_kind, 'day', round(got), 'pts', round((s ->> 'pts')::float8))); end if;
   sh := o -> 'after'; on_board := (sh ->> 'lv')::int > 0 and not (sh ? 'soft');
   if g is null and on_board and (c #>> array['kinds', p_kind, 'resets'])::boolean then
@@ -291,11 +294,12 @@ begin
   return u;
 end $$;
 
-create or replace function public.rank_start(p_kind text, p_ref text, p_opponent uuid default null) returns jsonb language plpgsql security definer set search_path = '' as $$
+create or replace function public.rank_start(p_kind text, p_ref text, p_opponent uuid default null, p_wins int default 0) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare u uuid := public.rank_who(); c jsonb; l jsonb; r public.player_ranks; e public.rank_events; target float8; opp float8; gone jsonb;
 begin
   if p_kind is null or p_kind not in ('collection', 'expedition') then raise exception 'unknown rank kind'; end if;   -- Live comes from its match row only
   if p_ref is null or p_ref !~ '^[A-Za-z0-9_-]{4,64}$' then raise exception 'bad ref'; end if;
+  if p_wins is null or p_wins not between 0 and 10 or (p_kind = 'collection' and p_wins <> 0) then raise exception 'bad wins'; end if;
   select cfg, limits into c, l from public.rank_config where id = 1;
   r := public.rank_row(u, p_kind);   -- the row's lock makes this player's calls one at a time
   select * into e from public.rank_events where profile_id = u and kind = p_kind and ref = p_ref;
@@ -304,12 +308,12 @@ begin
   for e in select * from public.rank_events where profile_id = u and kind = p_kind and status = 'open' loop gone := public.rank_lapse(e.id); end loop;   -- one at most; the answer tells the player
   select * into r from public.player_ranks where profile_id = u and kind = p_kind;
   target := public.rank_target(c, r.state);
-  if p_kind = 'collection' and p_opponent is not null and p_opponent <> u then   -- a stranger with a recorded deck: their points, near yours at most
+  if p_kind = 'collection' and p_opponent is not null and p_opponent <> u then   -- a stranger with a recorded deck: their points; a weaker one just pays less
     select o.pts into opp from public.player_ranks o where o.profile_id = p_opponent and o.kind = p_kind and o.pts is not null
       and exists (select 1 from public.ghost_decks d where d.owner_id = p_opponent and d.mode = 'pvp');
   end if;
-  opp := least(target + (l ->> 'oppBand')::float8, greatest(target - (l ->> 'oppBand')::float8, coalesce(opp, least(target, (l ->> 'oppTop')::float8))));
-  insert into public.rank_events (profile_id, kind, ref, opp_pts) values (u, p_kind, p_ref, opp);
+  opp := least(target + (l ->> 'oppBand')::float8, coalesce(least(opp, case when opp is null then null else (l ->> 'peerTop')::float8 end), least(target, (l ->> 'oppTop')::float8)));   -- no lower limit: it would lift the caps
+  insert into public.rank_events (profile_id, kind, ref, opp_pts, wins0) values (u, p_kind, p_ref, opp, p_wins);
   return jsonb_build_object('status', 'open', 'target', round(target), 'state', r.state, 'gone', gone);   -- the rank this fight starts from: the client takes it over
 end $$;
 
@@ -326,7 +330,7 @@ begin
   if e.status <> 'open' then return jsonb_build_object('status', e.status, 'already', true, 'state', r.state) || coalesce(e.result, '{}'::jsonb); end if;   -- once only
   secs := extract(epoch from now() - e.opened_at);
   if secs > (l -> 'openH' ->> p_kind)::float8 * 3600 then o := '{"refused":"late"}'::jsonb;   -- finished, only too late: closed, no points either way
-  elsif (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < p_outcome * (l ->> 'runSec')::float8) then
+  elsif (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < (p_outcome - e.wins0) * (l ->> 'runSec')::float8) then
     perform public.cheat2_server_flag(u, 'rank-fast', jsonb_build_object('kind', p_kind, 'outcome', p_outcome, 'secs', round(secs)));
     o := '{"refused":"fast"}'::jsonb;
   elsif p_kind = 'collection' and p_outcome = 0 then o := '{"draw":true}'::jsonb;   -- a draw moves nothing
@@ -370,7 +374,7 @@ begin
   if not new.ranked or new.winner_id is null or old.status <> 'active' or new.status <> 'done' then return new; end if;
   select cfg into c from public.rank_config where id = 1;
   a := public.rank_row(least(new.player1_id, new.player2_id), 'live'); b := public.rank_row(greatest(new.player1_id, new.player2_id), 'live');   -- one lock order
-  pa := public.rank_target(c, a.state); pb := public.rank_target(c, b.state);
+  select least((limits ->> 'peerTop')::float8, public.rank_target(c, a.state)), least((limits ->> 'peerTop')::float8, public.rank_target(c, b.state)) into pa, pb from public.rank_config where id = 1;
   foreach u in array array[a.profile_id, b.profile_id] loop
     insert into public.rank_events (profile_id, kind, ref, opp_pts, status, closed_at) values (u, 'live', new.id::text, case when u = a.profile_id then pb else pa end, 'done', now()) on conflict do nothing;
     if found then
