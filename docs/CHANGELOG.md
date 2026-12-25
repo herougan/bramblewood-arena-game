@@ -10,6 +10,11 @@
 - **Measures:** same seeds, 360 runs each: strong 5.2 wins and 22% reach 10; good 4.1 / 8%; plain and random 1.8 / 0%. `docs/balance/rogue/exloop1-results-2026-12-25.txt`; misses for EXBAL2 in the design doc.
 - **Code:** `bramblewood-rogue.js`: `LOOP_V`, `run.loop`, `EX.L5`, `shopView`, `systemsFor`, `botAnswer(ctx, run, skill)`, `BOT.W` (fitted by `tools/rogue/setw5.js`); snapshot rules RV 5 (a run without a loop keeps RV 4). Engine and road CPU untouched. Contract: `docs/design/exloop1-2026-12-25.md`.
 - **Decisions (DONE, reversible):** EXLOOP1-1..6. **Test:** `tests/exloop1-2026-12-25.js`.
+## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
+- **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell (a dropped request is asked again), a fight that ends after the week turned counts for the new week, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
+- **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 49 / 42 / 29 / 39% at the map that opens it (was 22 / 4 / 4 / 5%), by Shield and enemy Level, bramble Health unchanged. The road check will show the Deep Dark's rows moved.
+- **Code:** `engine.resumeAt` (ids, turn count, phase of a picked-up fight; no rule changed); `gdSaveRun` / `gdResumeRun` and the session's `restore` (a run is its seed and act log); `raidResumeWire`; `raidOwnAttempts`, `raidRowsRead`, `raidLastCycle`; the run ledger `bramblewood_gd_ledger_v1`; cosmetics source kind `raid`.
+- **Tests:** `tests/raidpolish1-2026-12-25.js`, `tests/e2e/raidpolish1_2026_12_25.js`; pins moved in mx, mp1, raidgate, raid-ops, z, personal2. Tool `tools/raidpolish1/gh_dungeons_2026_12_25.js`. Audit: `docs/release/raid-audit-2026-12-25.md`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
@@ -60,6 +65,10 @@
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
 - **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
+## 2026-12-25 Package BATCHFIX1: the batch's CI failures, PROFILE2 follow-ups
+- **Players:** Sign out asks in its own words; the profile's account fold stays open on a redraw and its buttons are 44 px; the page's pill row lines up with the narrower Profile; the medal "Conquest fights cleared" reads "Map fights" (12 packs).
+- **Tests:** fin2 loads card-notes and the admin group first (CLEANUP1-P1); game-texts counts built keys in every script; modesweep1 follows the one sign-out button; puzzle2 waits for the reward reveal; pl2 reads the app script file.
 
 ## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
 - **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).

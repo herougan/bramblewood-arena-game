@@ -58,10 +58,10 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   ok(!(await text('.ex4-last span')).length, 'no heart line without a heart back');
   await set(`r.wins = M.EX.HEAL_AT - 1; r.hearts = M.EX.HEARTS - 1`);
   ok((await text('.ex7-heart')).length === 1, 'the Shop says this match can give a heart back');
-  await set(`r.round = M.EX.BOSS.AFTER; r.boss = 0; const keep = r.pending; r.pending = {k: 'act', a: 'lab', o: [], next: {k: 'open', a: 'shop'}}; M.choose(c, r, {leave: true}, Date.now())`);
+  await set(`r.round = M.EX.BOSS.AFTER; r.boss = null; r.pending = {k: 'act', a: 'lab', o: [], next: {k: 'open', a: 'shop'}}; M.choose(c, r, {leave: true}, Date.now())`);
   const boss = await pg.evaluate(()=> ({ways: BramblewoodRogue.shopView(expeditionCtx(), expeditionLoad().run), b: expBramble(expeditionLoad().run), r: expeditionLoad().run.pending.next.r, hp: expeditionLoad().run.pending.next.hp}));
   const ways = await text('.ex7-ways .btn');
-  ok(boss.ways.boss && ways.length === boss.ways.path.length && ways.every(t=> t.includes('👑')), 'boss Shop: every way out, a crown on each: ' + ways.join(' | '));
+  ok(boss.ways.boss && ways.length === boss.ways.path.length && await pg.locator('.ex7-ways .btn > span > span[aria-hidden="true"]').count() === ways.length /* the crown is drawn as a glyph, not text */, 'boss Shop: every way out, a crown on each: ' + ways.join(' | '));
   ok(await pg.evaluate(()=> BramblewoodRogue.fightRound(expeditionLoad().run) === expeditionLoad().run.pending.next.r), 'the boss Shop counts the boss\'s round');
   await set('');
   await pg.evaluate(()=>{ const b = document.createElement('button'); b.dataset.ex = 'splash'; document.querySelector('#playSubBody .ex').appendChild(b); b.click(); }); await pg.waitForTimeout(300);

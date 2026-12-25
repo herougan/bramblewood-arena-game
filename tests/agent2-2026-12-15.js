@@ -126,7 +126,7 @@ try {
   const L = path.join(S, 'tools/pipeline/locked.sh'), LOCKF = path.join(S, '.git/bramble-pipeline.lock');
   o = run('bash', [L, '--class', 'ui', 'bash', '-c', 'echo "class=$PIPELINE_LOCK_CLASS held=$PIPELINE_LOCK_HELD"'], {cwd: S});
   ok(o.status === 0 && /class=ui held=1/.test(o.stdout) && /holding the lock \[ui\]/.test(o.stderr) && /locked \[ui\]/.test(fs.readFileSync(LOCKF, 'utf8')), '--class ui: runs the command with the lock, the lock file names the class');
-  o = run('bash', [L, 'true'], {cwd: S}); ok(o.status === 0 && /locked \[sim\]/.test(fs.readFileSync(LOCKF, 'utf8')), 'the default class is sim');
+  o = run('bash', [L, 'true'], {cwd: S}); ok(o.status === 0 && /locked \[sim\]/.test(fs.readFileSync(path.join(S, '.git/bramble-sim.lock'), 'utf8')) && /locked \[ui\]/.test(fs.readFileSync(LOCKF, 'utf8')), 'the default class is sim, on its own lock (2026-12-25)');
   o = run('bash', [L, 'echo', 'ran'], {cwd: S, env: {BW_DISK_MIN_GB: '1000000'}});
   ok(o.status === 75 && !/ran/.test(o.stdout) && /disk guard/.test(o.stderr), 'below the disk floor: exit 75, the command does not run');
   o = run('bash', [L, 'git', 'push', 'origin', 'HEAD:main'], {cwd: S});

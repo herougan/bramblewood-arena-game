@@ -1,0 +1,4 @@
+{"decks":["21","21+2"],"variants":[{"id":"core-700","parts":["core"]},
+{"id":"left-520","parts":["left"],"edit":{"partShield":{"left":520}}},{"id":"left-540","parts":["left"],"edit":{"partShield":{"left":540}}},
+{"id":"right-370","parts":["right"],"edit":{"partShield":{"right":370}}},{"id":"right-390","parts":["right"],"edit":{"partShield":{"right":390}}},
+{"id":"tail-520","parts":["tail"],"edit":{"partShield":{"tail":520}}},{"id":"tail-550","parts":["tail"],"edit":{"partShield":{"tail":550}}}]}
