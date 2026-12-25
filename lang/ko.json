@@ -7254,5 +7254,6 @@
  "{n} of 3 stars": "별 {n}/3",
  "Solved {n} of {m}": "해결 {n}/{m}",
  "Not found yet": "아직 못 찾음",
- "Go": "가기"
+ "Go": "가기",
+ "{rarity} card": "{rarity} 카드"
 }

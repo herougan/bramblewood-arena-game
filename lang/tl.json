@@ -7252,5 +7252,6 @@
  "{n} of 3 stars": "{n} sa 3 bituin",
  "Solved {n} of {m}": "Nalutas: {n} sa {m}",
  "Not found yet": "Hindi pa natutuklasan",
- "Go": "Puntahan"
+ "Go": "Puntahan",
+ "{rarity} card": "{rarity} na baraha"
 }

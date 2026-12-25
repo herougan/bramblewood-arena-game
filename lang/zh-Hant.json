@@ -7253,5 +7253,6 @@
  "{n} of 3 stars": "{n}/3 星",
  "Solved {n} of {m}": "已解開 {n}/{m}",
  "Not found yet": "尚未發現",
- "Go": "前往"
+ "Go": "前往",
+ "{rarity} card": "{rarity}卡牌"
 }

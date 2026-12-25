@@ -7252,5 +7252,6 @@
  "{n} of 3 stars": "{n} de 3 estrellas",
  "Solved {n} of {m}": "Resueltos: {n} de {m}",
  "Not found yet": "Aún sin descubrir",
- "Go": "Ir"
+ "Go": "Ir",
+ "{rarity} card": "Carta {rarity}"
 }

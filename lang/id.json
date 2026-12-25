@@ -7253,5 +7253,6 @@
  "{n} of 3 stars": "{n} dari 3 bintang",
  "Solved {n} of {m}": "Terpecahkan {n} dari {m}",
  "Not found yet": "Belum ditemukan",
- "Go": "Pergi"
+ "Go": "Pergi",
+ "{rarity} card": "Kartu {rarity}"
 }

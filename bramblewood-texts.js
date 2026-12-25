@@ -5722,7 +5722,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-wrong": "Not {name}.",
   "ui.pz-solved": "Solved!",
   "ui.pz-got": "{name} joins your collection.",
-  "ui.pz-reward": "A {rarity} card",
+  "ui.pz-reward": "{rarity} card",
   "ui.pz-from": "A puzzle reward",
   "ui.pz-stars": "{n} of 3 stars",
   "ui.pz-count": "Solved {n} of {m}",

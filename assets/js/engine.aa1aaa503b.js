@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=eef030277b", "es": "assets/lang/es.js?v=df653bf356", "fr": "assets/lang/fr.js?v=ba4d05850b", "id": "assets/lang/id.js?v=be6192cf32", "it": "assets/lang/it.js?v=e2396814ca", "ja": "assets/lang/ja.js?v=91aa0a5fc3", "ko": "assets/lang/ko.js?v=fc444d4770", "pt": "assets/lang/pt.js?v=cbbcb6ceed", "ta": "assets/lang/ta.js?v=65f79f4b34", "tl": "assets/lang/tl.js?v=ce16297741", "zh-Hans": "assets/lang/zh-Hans.js?v=3c14b259b7", "zh-Hant": "assets/lang/zh-Hant.js?v=75da204ae3"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4c3e10c112", "es": "assets/lang/es.js?v=28cab048a5", "fr": "assets/lang/fr.js?v=5d4d363149", "id": "assets/lang/id.js?v=64ceb05627", "it": "assets/lang/it.js?v=ac006e4786", "ja": "assets/lang/ja.js?v=6aa0d0c4a3", "ko": "assets/lang/ko.js?v=d58a646455", "pt": "assets/lang/pt.js?v=13cadcb061", "ta": "assets/lang/ta.js?v=cd49e87412", "tl": "assets/lang/tl.js?v=7d9d328571", "zh-Hans": "assets/lang/zh-Hans.js?v=b61edbf862", "zh-Hant": "assets/lang/zh-Hant.js?v=afd9c18a5a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31499,7 +31499,7 @@ const TEXT =  {
   "ui.pz-wrong": "Not {name}.",
   "ui.pz-solved": "Solved!",
   "ui.pz-got": "{name} joins your collection.",
-  "ui.pz-reward": "A {rarity} card",
+  "ui.pz-reward": "{rarity} card",
   "ui.pz-from": "A puzzle reward",
   "ui.pz-stars": "{n} of 3 stars",
   "ui.pz-count": "Solved {n} of {m}",
