@@ -50,7 +50,7 @@ const apart = a=> a.every((x, i)=> a.every((y, j)=> j <= i || x.box[2] <= y.box[
           for(const theme of ['light', 'dark']){ await pg.evaluate(x=> document.documentElement.dataset.theme = x, theme); await pg.screenshot({path: path.join(OUT, `chest-${slots ? 'slots' : 'row'}-${w}-${theme}.png`)}); } }
         // tap a card: its detail over the chest; closing it gives the chest back, which then waits for Collect
         await pg.locator(`.fxv-chest [data-card="${want[2].id}"] .fxv-chest-art`).click({force: true}); await pg.waitForTimeout(500);
-        const pop = await pg.evaluate(()=>{ const ov = document.getElementById('cardDetailOverlay'), x = document.getElementById('cdCloseBtn'), r = x && x.getBoundingClientRect();
+        const pop = await pg.evaluate(()=>{ const ov = document.getElementById('cardDetailOverlay'), x = document.getElementById('cdCloseXBtn'), r = x && x.getBoundingClientRect();
           return {open: !ov.hidden, name: (ov.querySelector('.cd-name') || {}).textContent, top: !!r && ov.contains(document.elementFromPoint(innerWidth/2, innerHeight/2)), chest: !!document.querySelector('.fxv-chest')}; });
         ok(pop.open && pop.name === want[2].name && pop.top && pop.chest, `${t}: a tapped card opens its detail on top of the chest (${JSON.stringify(pop)})`);
         if(SHOTS && slots && !reduce) await pg.screenshot({path: path.join(OUT, `chest-pop-${w}.png`)});

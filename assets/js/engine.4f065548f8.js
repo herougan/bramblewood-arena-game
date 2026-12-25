@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=11c0778564", "es": "assets/lang/es.js?v=fdaf3fc965", "fr": "assets/lang/fr.js?v=7cb3a75c88", "id": "assets/lang/id.js?v=b193bc7170", "it": "assets/lang/it.js?v=1e871aafd1", "ja": "assets/lang/ja.js?v=3bf48fd71a", "ko": "assets/lang/ko.js?v=91fb058250", "pt": "assets/lang/pt.js?v=8aaadb1059", "ta": "assets/lang/ta.js?v=a1deda8e77", "tl": "assets/lang/tl.js?v=edda4f084c", "zh-Hans": "assets/lang/zh-Hans.js?v=71dac5fb9c", "zh-Hant": "assets/lang/zh-Hant.js?v=7e11506939"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=95c85fb1d2", "es": "assets/lang/es.js?v=6130e6baee", "fr": "assets/lang/fr.js?v=e7c26b13ad", "id": "assets/lang/id.js?v=c7ccf63622", "it": "assets/lang/it.js?v=0a5a8ed499", "ja": "assets/lang/ja.js?v=e447290b19", "ko": "assets/lang/ko.js?v=9ae6a47d7c", "pt": "assets/lang/pt.js?v=4c8136795d", "ta": "assets/lang/ta.js?v=13c72c91fb", "tl": "assets/lang/tl.js?v=98f41dc926", "zh-Hans": "assets/lang/zh-Hans.js?v=dafd0e60bb", "zh-Hant": "assets/lang/zh-Hant.js?v=1135ab9576"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26099,7 +26099,6 @@ const TEXT =  {
   "ui.cx-sec-factions": "Factions",
   "ui.cx-sec-factions-tip": "Faction rewards: earned through road progress and achievements, never from packs",
   "ui.rp-where-faction": "A faction reward: earned through road progress (elites, bosses, every few wins) and some achievements, never from packs",
-  "ui.rp-achv-faction-chip": "🦦🌺 Faction cards +{n}",
   "ui.cx-sec-packs": "Packs",
   "ui.cx-sec-packs-tip": "Hedgerow Pouch, Tidemire Chest and Highcrest Case",
   "ui.cx-sec-mystery": "Mystery Booster",
@@ -26133,15 +26132,12 @@ const TEXT =  {
   "ui.log-position-beam-edge": "🌈 {name} fires its beam flat along the row ({n}).",
   "ui.book-skills": "Skills",
   "ui.book-field-effects": "Field effects",
-  "ui.book-contents": "Contents",
-  "ui.book-az": "A to Z",
   "ui.book-chapter-seen": "{n} seen",
   "ui.book-filter": "Filter skills…",
   "ui.book-matches": "{n} of {total} match",
   "ui.book-no-match": "No skill matches that.",
   "ui.book-empty": "Nothing here yet. Skills and field effects appear once you've seen them.",
   "ui.book-hint-q": "You'll meet this one on the road soon.",
-  "ui.book-go-page": "Go to page {n}",
   "ui.score-title": "Collection score",
   "ui.score-sub": "Every card you own, added up by its level",
   "ui.score-cards": "{n} of {total} cards",
@@ -27992,7 +27988,6 @@ const TEXT =  {
   "ui.tu2-tut-rw-side-hummingbirds": "Picked Hummingbirds",
   "ui.tu2-tut-rw-side-both": "Picked both",
   "ui.tu2-tut-rw-none": "No reward cards yet.",
-  "ui.tu2-nest-eggs-sub": "Eggs and babies: {n}",
   "ui.tu2-coming-soon": "Coming soon",
   "ui.tu2-promo-title": "Promotion",
   "ui.tu2-promo-forge-note": "Turning a card into a different card will have its own page. It isn't built yet.",
@@ -29573,7 +29568,6 @@ const TEXT =  {
   "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
   "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
-  "ui.rel2-deck-help-touch": "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.",
   "ui.rel2-charts": "Charts",
   "ui.rel2-gate-later": "You will learn more about this later.",
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
@@ -30567,7 +30561,7 @@ const TEXT =  {
   "ui.deck2-edit": "Edit",
   "ui.deck2-more": "Share or delete {name}",
   "ui.deck2-stats": "Stats",
-  "ui.deck2-add-cards": "Add cards",
+  "ui.deck2-add-cards": "Search cards",
   "ui.deck2-suggest": "Suggest swap",
   "ui.deck2-suggest-for": "Suggest a swap for {name}",
   "ui.deck2-out": "Out",
@@ -31512,11 +31506,29 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.vl-next": "Win Map {n} to grow",
+  "ui.editor-whole-deck": "Show the whole deck",
+  "ui.editor-no-match": "No card matches “{q}”",
+  "ui.editor-clear-search": "Clear search",
+  "ui.editor-show-limits": "Show copy limits",
+  "ui.uisw1-nest-about": "About the Nest",
+  "ui.uisw1-ground-meadow": "Meadow",
+  "ui.uisw1-ground-marsh": "Marsh",
+  "ui.uisw1-ground-mountain": "Mountain",
+  "ui.uiswarm1-rank-rating": "Rating {n}",
+  "ui.uiswarm1-rank-next": "{n} to {tier}",
+  "ui.uiswarm1-rank-top": "Top tier",
+  "ui.uiswarm1-rank-play": "Play ranked",
+  "ui.uiswarm1-rank-ladder": "Rank tiers",
+  "ui.uiswarm1-rank-top50": "Top 50",
+  "ui.uiswarm1-rank-guest": "Guest: not on the board",
+  "ui.uiswarm1-rank-signin": "Sign in",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }

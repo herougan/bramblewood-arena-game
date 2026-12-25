@@ -66,7 +66,7 @@ const pack = c=> JSON.parse(R('lang/' + c + '.json')), uiPack = c=> JSON.parse(R
   ok(/data-qn-tab="notices"[^>]*>📅 Dailies<\/button>/.test(shell), 'O8: the first tab is Dailies');
   ok(/data-qn-tab="errands"[^>]*>📜 Quests\$\{erBadge\}<\/button>/.test(shell), 'O8: the second tab is Quests');
   const body = shell.slice(shell.indexOf('const body ='), shell.indexOf('return `<div class="modal quests-modal'));
-  const [onQuests, onDailies] = [body.slice(body.indexOf('onErr'), body.indexOf(': `<p class="qn-sub">Jobs posted')), body.slice(body.indexOf(': `<p class="qn-sub">Jobs posted'))];
+  const [onQuests, onDailies] = [body.slice(body.indexOf('onErr'), body.indexOf(': `${')), body.slice(body.indexOf(': `${'))];
   ok(/errandsBoardHTML\(\)/.test(onQuests) && !/noticeQuestListHTML|dailyBoard|section\('weekly'|journeysHTML/.test(onQuests), 'O8: the Quests tab holds the errands and no daily / weekly / journey');
   ok(!/noticeQuestListHTML\(q\)/.test(onDailies) /* 2026-10-31 (UI10, EE1): the "Your dailies" summary is gone */ && /dailyBoard\(\)/.test(onDailies) && /section\('weekly'/.test(onDailies) && /journeysHTML\(\)/.test(onDailies) && !/errandsBoardHTML/.test(onDailies), 'O8: the Dailies tab holds the daily / weekly / journey notices and the "Your dailies" list');
   ok(/if\(noticesSubTab === 'errands' && !erOpen\) noticesSubTab = 'notices'/.test(shell) && /\$\{erOpen \? `<button[^`]*data-qn-tab="errands"/.test(shell), 'O8: the Quests tab appears once the Quest Board is open');
@@ -81,7 +81,7 @@ const pack = c=> JSON.parse(R('lang/' + c + '.json')), uiPack = c=> JSON.parse(R
   ok(!/errand/i.test(txt.replace(/"[a-z.\-]*errand[a-z.\-]*":/g, '')), 'O8: bramblewood-texts.js has no player text with "errand"');
   // 2026-11-04 (TESTFIX1): 'Dailies' and 'Dailies & quests' are no longer literal UI strings (the Notices were reworked after UI1; "Dailies" is the
   // TX key ui.ui6-dailies in the main packs) and LANG3 (cdb79465) dropped the dead ui-pack rows; the main pack's 'Dailies' is checked instead
-  const newUi = ['Your dailies', 'The favours folk asked of you on the road. Take one, finish it, and claim the reward.', 'Quests. Small favours, small rewards. They add up.', 'Give up this quest', 'You have {v1} quests already'];
+  const newUi = ['Your dailies', 'Quests. Small favours, small rewards. They add up.', 'Give up this quest', 'You have {v1} quests already'];
   const newMain = ['Dailies', 'Quest taken: {label}', 'Quest complete: {title}. Claim it on the Notices.', 'Quest: {title} — {v}/{g}'];
   CODES.forEach(c=>{ const p = pack(c), u = uiPack(c);
     ok(newUi.every(k=> typeof u[k] === 'string' && u[k]) && newMain.every(k=> typeof p[k] === 'string' && p[k]), `O8: ${c}: the new rows are translated`);

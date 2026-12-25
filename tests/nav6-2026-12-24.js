@@ -89,8 +89,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       // 4: the pill under the profile icon, the list over it with the current map first
       const at = ()=> pg.evaluate(()=>{ const R = q=>{ const r = document.querySelector(q).getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height}; }; return {av: R('#nav3Avatar'), pill: R('#cqMapPill'), note: R('#cqMapNote')}; });
       const A = await at();
-      ok(Math.abs(A.pill.r - A.av.r) <= 4 && A.pill.t >= A.av.b - 1 && A.pill.h >= 40, tag + 'the map pill sits under the profile icon ' + JSON.stringify([A.av, A.pill]));
-      ok(A.note.t >= A.pill.b && Math.abs(A.note.r - A.pill.r) <= 2, tag + 'the description sits under the pill');
+      ok(A.pill.h >= 40 && (w < 900 ? A.pill.t >= A.av.b - 1 && A.pill.l <= 12 : Math.abs(A.pill.t + A.pill.h / 2 - A.av.t - A.av.h / 2) <= 8 && A.pill.r < A.av.l), tag + 'the map pill is in the top bar (MAPUI1) ' + JSON.stringify([A.av, A.pill]));
+      ok(w < 900 ? !A.note.w : A.note.l >= A.pill.r && A.note.r < A.av.l && A.note.b <= 68, tag + 'the description: beside the pill on PC, not on the phone screen ' + JSON.stringify(A.note));
       await pg.click('#cqMapPill'); await pg.waitForTimeout(300);
       const L = await pg.evaluate(()=>{ const m = document.querySelector('.cq-map-menu'), pl = document.getElementById('cqMapPill').getBoundingClientRect(), mr = m.getBoundingClientRect(), rows = [...m.querySelectorAll('.cq-row')];
         const first = rows.find(x=> x.getBoundingClientRect().bottom > mr.top + 4), f = first.getBoundingClientRect();
@@ -107,14 +107,15 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       await pg.click('#cqMapPill'); await pg.click('.cq-map-menu .cq-row.is-here'); await pg.waitForTimeout(150);
       ok(await pg.evaluate(()=> !document.querySelector('.cq-map-menu')), tag + 'a second tap on the pill row closes it');
       // 5: a tap folds the description; it stays folded on this map and returns on the next
-      await pg.click('#cqMapNote'); await pg.waitForTimeout(600);
+      if(await pg.isVisible('#cqMapNote')){ await pg.click('#cqMapNote'); await pg.waitForTimeout(600);
       ok(!(await pg.$('#cqMapNote')), tag + 'a tap folds the description away');
-      await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map');
+      await go('renderPlay()'); ok(!(await pg.$('#cqMapNote')), tag + 'and it stays folded on this map'); }
       await pg.click('#cqMapPill'); await pg.waitForTimeout(200); await pg.click('.cq-map-menu .cq-row[data-mapid="mc"]'); await pg.waitForTimeout(1500);
       ok(await pg.evaluate(()=> conquestSelectedMap === 'mc' && !!document.getElementById('cqMapNote')), tag + 'a row opens its map, which shows its own description');
+      if(w < 900){ await pg.click('#cqMapPill'); await pg.waitForTimeout(300); ok(await pg.evaluate(()=> (document.querySelector('.cq-map-menu .cq-row-note') || {}).textContent === CONQUEST_MAPS.find(m=> m.id === 'mc').blurb), tag + 'on a phone the description is in the list'); await pg.keyboard.press('Escape'); }
       // a first visit (the description open): the canvas starts under it, not under the pill
       await pg.evaluate(()=>{ localStorage.removeItem(MAP_HEAD_SEEN_KEY); cqNoteFolded = null; }); await go("switchTab('home')"); await go("showMap('mtg', 1)", 2000);
-      ok(await pg.evaluate(()=> document.getElementById('conquestCanvas').getBoundingClientRect().top >= (innerWidth < 900 ? document.getElementById('cqMapNote').getBoundingClientRect().bottom - 1 : 0)), tag + 'the trail starts under the description on a phone');
+      ok(await pg.evaluate(()=> document.getElementById('conquestCanvas').getBoundingClientRect().top >= document.getElementById(innerWidth < 900 ? 'cqMapPill' : 'cqMapNote').getBoundingClientRect().bottom - 1), tag + 'the trail starts under the top bar');
       // 6: every trail map, all stops on show: one screen, no two stops on each other, the authored links
       const ids = await pg.evaluate(()=> mainConquestMaps().filter(m=> mapTrailOn(m) && m.nodes.length).map(m=> m.id));
       const bad = [], links = [], scroll = [];
@@ -150,12 +151,18 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         const others = await pg.evaluate(()=> CONQUEST_MAPS.filter(m=> !mapTrailOn(m) && !isDailyDungeonMap(m) && m.nodes.length && m.id !== 'mtut' && m.id !== 'm1').map(m=> m.id)), under = []; let seen = 0;
         for(const id of others.slice(0, 8)){
           await pg.evaluate((id)=>{ cqNoteFolded = null; return showMap(id, 1); }, id); await pg.waitForTimeout(1500);
-          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !c || !c.getClientRects().length) return null; return Math.round(c.getBoundingClientRect().right - n.getBoundingClientRect().left); });
+          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !n.getClientRects().length || !c || !c.getClientRects().length) return null; return Math.round(n.getBoundingClientRect().bottom - c.getBoundingClientRect().top); });
           if(u !== null){ seen++; if(u > 0) under.push(id + ' ' + u + 'px'); }
         }
-        ok(seen >= 2 && !under.length, tag + 'the description is beside the map, not over it, on ' + seen + ' other maps (' + under.join(', ') + ')');
+        ok(seen >= 2 && !under.length, tag + 'the description is above the map, not over it, on ' + seen + ' other maps (' + under.join(', ') + ')');
       }
       ok(ids.length > 40, tag + 'trail maps checked: ' + ids.length);
+      if(w >= 900){ // layout B has no corner controls (#n5Ctrls has no box): the row goes under the top bar, the pill keeps its width
+        await pg.evaluate(()=>{ nav3SetLayout('B'); return showMap('mtg', 1); }); await pg.waitForTimeout(1500);
+        const B = await pg.evaluate(()=>{ const p = document.getElementById('cqMapPill').getBoundingClientRect(), t = document.querySelector('.topbar-wrap').getBoundingClientRect(); return {w: Math.round(p.width), t: Math.round(p.top), bar: Math.round(t.bottom)}; });
+        ok(B.w >= 170 && B.t >= B.bar - 1, tag + 'layout B: the map pill sits under the top bar at full width ' + JSON.stringify(B));
+        await pg.evaluate(()=> nav3SetLayout('A'));
+      }
       ok(!bad.length, tag + 'stops and boss clear of each other and the sheet, boss centred on top, one ground picture (' + bad.slice(0, 8).join(' | ') + ')');
       ok(!links.length, tag + 'every authored link is drawn (' + links.slice(0, 5).join(' | ') + ')');
       ok(!scroll.length, tag + 'no map scrolls (' + scroll.slice(0, 8).join(', ') + ')');
