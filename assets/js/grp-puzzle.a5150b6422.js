@@ -83,7 +83,7 @@ function pzMapMount(map, canvas, body){
   const done = pzDone(), save = pzLoad();
   const here = BramblewoodPuzzle.forMap(map.id).filter(p=> PZ_BUILT.includes(p.kind) && BramblewoodPuzzle.isOpen(p, done));
   here.forEach(p=> p.kind === 'look' ? pzGlints(p, canvas, save) : pzStop(p, canvas, save, body));
-  if(here.length) setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, 1100);
+  if(here.length) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms));
 }
 function pzStop(p, canvas, save, body){
   const at = canvas.querySelector(`.map-node[data-lkey="${CSS.escape(p.after || '')}"]`);
@@ -100,7 +100,7 @@ function pzClear(canvas){
   const C = canvas.getBoundingClientRect(); if(!C.width) return;
   const layout = canvas.closest('#conquestLayout') || document;
   const rect = e=> e.getBoundingClientRect();
-  const taken = [...canvas.querySelectorAll('.map-node, .map-node-code, .map-spot:not(.pz-stop):not(.ui6-map-hidden), .map-subcave, .map-fog-tag'), ...layout.querySelectorAll('.map-dock, .cq-pill, .cq-note, .pz-chip'), ...document.querySelectorAll('.topbar-wrap, #dialogueDock .dlg-line')]
+  const taken = [...canvas.querySelectorAll('.map-node, .map-node-code, .map-spot:not(.pz-stop):not(.ui6-map-hidden), .map-subcave, .map-fog-tag'), ...layout.querySelectorAll('.map-dock, .cq-pill, .cq-note, .pz-chip'), ...document.querySelectorAll('.topbar-wrap, #dialogueDock .dlg-line, #signInBanner, .tabbar')]
     .filter(e=> e.offsetParent || getComputedStyle(e).position === 'fixed').map(rect).filter(r=> r.width);
   const bottom = Math.min(C.bottom, innerHeight);
   canvas.querySelectorAll('.pz-stop, .pz-glint').forEach(e=>{
