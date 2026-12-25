@@ -5,6 +5,11 @@
 - **Fixed:** with `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r, so a ranked pool came up empty; `botSnap` now plans the boss first.
 - **Code:** `ctx.lv10` (the page's `expeditionCtx`, `tools/rogue/sim.js` through `lib_bramble`'s `statsBeyondLevel`); `R.shown`; Drill lasts one match (`patches[id].drill`, cleared at the fight's end); the model's bot answers camp options with cards; the policy values Drill as one match. Snapshot rules RV 4. Engine and road CPU untouched; the Expedition bots' picks change (EXBAL2 measures on these rules).
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
+## 2026-12-25 Package UISWARM1 (Codex)
+- Skills: the Contents page is gone; chapter icons and A to Z sit in one strip over the book.
+- Brambles on a phone: the three filters share one row. The collection score box shows under Cards only.
+- 3 text keys removed (12 packs); app script -506 characters. Shots `docs/screens/uiswarm1/codex-*`, notes `docs/design/uiswarm1/codex.md`.
+
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).
 - **Checked, unchanged:** the Profile collection (`collectionStats`) and the Codex counts already skip the copies; no quest counts cards.
