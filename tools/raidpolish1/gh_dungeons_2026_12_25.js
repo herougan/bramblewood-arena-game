@@ -11,12 +11,13 @@ if(a[0] === 'run'){
   const N = +opt('games', 60), g0 = Number(opt('seed', 0)) || 0, sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl'), G = require(path.join(ROOT, 'tools/lib_bramble.js')).G, jobs = [];
   let coop = null; V.forEach(v=>{ for(let g = 0; g < N; g++) jobs.push([v, g0 + g]); }); fs.writeFileSync(out, '');
   jobs.forEach(([v, g], i)=>{ if(i % of !== sh) return; const row = {v: v.id, g};
-    if(v.coop){ coop = coop || require(path.join(ROOT, 'tools/mp1_coop_sim.js')); const h = coop.C.DUNGEONS.hollow; h.orig = h.orig || h.floors.map(f=> f.castle); h.floors.forEach((f, k)=>{ f.castle = Math.round(h.orig[k] * (v.castleMult || 1)); }); // castleMult: every part's bramble, a trial
-      const seed = (7100 + 7919 * g) >>> 0, r = coop.playRun(coop.seatsFor(v.coop, coop.decksFor(v.deck), seed), seed); row.win = r.cleared ? 1 : 0; row.parts = r.parts.filter(p=> p.won).length; }
-    else { const m = G.CONQUEST_MAPS.find(x=> x.id === v.map), n = m.nodes.find(x=> v.key ? x.key === v.key : x.floor === v.floor), roads = Object.keys(G.WINRATE_REF_DECKS.road).map(Number).filter(k=> k <= v.deck); G.NODE_MAP_HINT.set(n, v.map);
+    if(v.coop){ coop = coop || require(path.join(ROOT, 'tools/mp1_coop_sim.js')); const h = coop.C.DUNGEONS.hollow; h.orig = h.orig || h.floors.map(f=> f.castle); h.floors.forEach((f, k)=>{ f.castle = Math.round(h.orig[k] * (v.castleMult || 1)); }); // castleMult: every part's bramble; ally: the CPU ally's ghost-deck stage (trials)
+      const Gh = require(path.join(ROOT, 'bramblewood-ghosts.js')); Gh.gen0 = Gh.gen0 || Gh.generateGhostDeck; Gh.generateGhostDeck = (d, st, sd)=> Gh.gen0(d, v.ally || st, sd);
+      const seed = (7100 + 7919 * g) >>> 0, r = coop.playRun(coop.seatsFor(v.coop, coop.decksFor(v.deck), seed), seed); row.win = r.cleared ? 1 : 0; row.parts = r.parts.filter(p=> p.won).length; row.rounds = r.rounds; }
+    else { const m = G.CONQUEST_MAPS.find(x=> x.id === v.map); if(v.stage) m.shieldMap = v.stage; /* the map its fights count as, a trial */ const n = m.nodes.find(x=> v.key ? x.key === v.key : x.floor === v.floor), roads = Object.keys(G.WINRATE_REF_DECKS.road).map(Number).filter(k=> k <= v.deck); G.NODE_MAP_HINT.set(n, v.map);
       const r = G.simulateReferenceFight(v.map, n, 1, {seed0: 9100 + 37 * g, deck: G.WINRATE_REF_DECKS.road[Math.max(...roads)], level: G.referencePlayerLevel(v.deck)}); row.win = r.win; }
     fs.appendFileSync(out, JSON.stringify(row) + '\n'); });
 } else if(a[0] === 'sum'){
   const by = {}; fs.readFileSync(a[1], 'utf8').split('\n').filter(Boolean).map(JSON.parse).forEach(r=> (by[r.v] = by[r.v] || []).push(r));
-  Object.keys(by).sort().forEach(k=>{ const rs = by[k], w = rs.reduce((t, r)=> t + r.win, 0); console.log(`${k}: wins ${w}/${rs.length} (${(100 * w / rs.length).toFixed(1)}%)${rs[0].parts != null ? `, parts won ${(rs.reduce((t, r)=> t + r.parts, 0) / rs.length).toFixed(2)}` : ''}`); });
+  Object.keys(by).sort().forEach(k=>{ const rs = by[k], w = rs.reduce((t, r)=> t + r.win, 0); console.log(`${k}: wins ${w}/${rs.length} (${(100 * w / rs.length).toFixed(1)}%)${rs[0].parts != null ? `, parts won ${(rs.reduce((t, r)=> t + r.parts, 0) / rs.length).toFixed(2)}, ${Math.round(rs.reduce((t, r)=> t + r.rounds, 0) / rs.length)} rounds` : ''}`); });
 } else { console.log('usage: run | sum'); process.exit(2); }

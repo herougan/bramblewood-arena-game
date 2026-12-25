@@ -1,0 +1,128 @@
+{
+"variants": [
+{
+"id": "vault-solo-x3-ally1",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 3,
+"ally": 1
+},
+{
+"id": "vault-solo-x3.5-ally1",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 3.5,
+"ally": 1
+},
+{
+"id": "vault-solo-x3.3-ally2",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 3.3,
+"ally": 2
+},
+{
+"id": "vault-duo-x3.3-ally2",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 3.3,
+"ally": 2
+},
+{
+"id": "vault-duo-x3.5-ally2",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 3.5
+},
+{
+"id": "vault-duo-x3-ally2",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 3
+},
+{
+"id": "mjd-10-B-1-stage22-map22",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 22
+},
+{
+"id": "mjd-10-B-2-stage22-map22",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 22
+},
+{
+"id": "mjd-10-B-3-stage22-map22",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 22
+},
+{
+"id": "mjd-10-B-4-stage22-map22",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 22
+},
+{
+"id": "mjd-10-B-1-stage26-map22",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 26
+},
+{
+"id": "mjd-10-B-2-stage26-map22",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 26
+},
+{
+"id": "mjd-10-B-3-stage26-map22",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 26
+},
+{
+"id": "mjd-10-B-4-stage26-map22",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 26
+},
+{
+"id": "mjd-10-B-1-stage30-map22",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 30
+},
+{
+"id": "mjd-10-B-2-stage30-map22",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 30
+},
+{
+"id": "mjd-10-B-3-stage30-map22",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 30
+},
+{
+"id": "mjd-10-B-4-stage30-map22",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 30
+}
+]
+}
