@@ -6054,7 +6054,7 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; idle(()=>{ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); };
+    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(document.body.classList.contains('sty-staging')) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
     idle(mk);
     return b;
   }
@@ -7126,8 +7126,8 @@ const SoundKit = (()=>{
   // 2026-12-15 (package LAG1): the pack opener's cues are baked in idle slices too (each is a few ms, the legendary shimmer's 0.9 s of noise 10+ ms at 1x), not inside the tear / reveal frames;
   // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
-    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); },
-    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
+  WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1); 2026-12-25 (STORY2): first in line, a scene can come before any fight ends
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
