@@ -15,7 +15,7 @@ const fnSrc = name=>{ const i = A.search(new RegExp('\\n(async )?function ' + na
 const native = /(^|[^.\w])(confirm|alert|prompt)\(/;
 ok(/function bwAsk\(/.test(A) && /bwConfirm\(\{title/.test(fnSrc('bwAsk')), '1. bwAsk is an on-page confirm built on bwConfirm');
 for(const f of ['handlePeerAbandoned', 'resumeAsyncMatch', 'startRaidMatch']) ok(!native.test(fnSrc(f)), '1. ' + f + ' uses no native dialog');
-for(const [label, needle] of [['log out', "dialog.log-out-your-progress-is-saved"], ['sign out', "dialog.sign-out-your-progress-is-saved"], ['guild leave', "dialog.leave-you-can-rejoin-or-found"], ['market buy', "dialog.buy-for"],
+for(const [label, needle] of [['log out', "dialog.log-out-your-decks-currencies-and"] /* 2026-12-25 (BATCHFIX1): one button since PROFILE2; signed in asks the sign-out line */, ['sign out', "dialog.sign-out-your-progress-is-saved"], ['guild leave', "dialog.leave-you-can-rejoin-or-found"], ['market buy', "dialog.buy-for"],
   ['Autobattler abandon', "dialog.abandon-this-run-you-keep-the"], ['login', "dialog.logging-in-loads-that-account-s"]]){
   const i = A.indexOf(needle), line = A.slice(A.lastIndexOf('\n', i) + 1, A.indexOf('\n', i)); ok(i > 0 && /bwAsk\(/.test(line) && !/[^w]confirm\(/.test(line.replace(/bwConfirm\(/g, '')), '1. ' + label + ' asks on the page'); }
 ok(!/alert\(TX\('dialog\.couldn-t-find-what-this-card'\)\)/.test(A), '1. the missing card snapshot is a toast');
