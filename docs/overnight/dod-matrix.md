@@ -4,7 +4,7 @@ Built from evidence on `batch-1023e` at c2044f587 (read only; no test or sim run
 **D** done (evidence named) · **P** partial (what is missing named) · **M** missing (no evidence found) · **–** does not apply.
 Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.git/bw-test-cache/test-cache.json` holds a pass for it (cached, not re-run fresh tonight). **Review D** = a "<PKG> review" commit and a merge on the batch. **Texts D** = TX keys present in all 12 packs (checked for the 356 `ui.ex-*` keys: 0 missing in every `lang/<code>.json`) and a tip line exists.
 
-**Counts (43 rows x 9 = 387 cells), corrected 08:02 (self-check 2):** done 173 · partial 113 · missing 50 · n/a 51 (03:50: 153 / 96 / 87). By part: Expedition (18 rows) D 77 / P 55 / M 19; RPG (22) D 95 / P 46 / M 31; Style (2) D 0 / P 8 / M 0; Spread (1) D 1 / P 4 / M 0.
+**Counts (43 rows x 9 = 387 cells), refreshed 09:27:** done 181 · partial 105 · missing 50 · n/a 51 (03:50: 153 / 96 / 87). By part: Expedition (18 rows) D 85 / P 47 / M 19; RPG (22) D 95 / P 46 / M 31; Style (2) D 0 / P 8 / M 0; Spread (1) D 1 / P 4 / M 0.
 **Added counting rules (06:00):** Tests D needs a pass on batch-head inputs (`node tests/run.js --list` shows cached, or a fresh run), not a pass from an older build. Review D needs a package-reviewer SHIP after any FIX FIRST (re-review the fix diff before merging).
 
 ## Matrix
@@ -14,18 +14,18 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | X1 | Exp: leader pick and mastery | D | D | D | D | P | D | M | D | D |
 | X2 | Exp: the 3-of-6 start | D | P | D | M | M | D | – | D | D |
 | X3 | Exp: pick or pass of 3 | D | P | D | P | P | D | M | D | D |
-| X4 | Exp: Laboratory | D | P | P | D | P | P | M | D | D |
-| X5 | Exp: Forge | D | P | P | D | P | P | M | D | D |
-| X6 | Exp: Altar | P | P | P | P | P | P | M | D | D |
-| X7 | Exp: Campfire | P | P | P | P | P | D | M | D | D |
+| X4 | Exp: Laboratory | D | P | P | D | P | D | M | D | D |
+| X5 | Exp: Forge | D | P | P | D | P | D | M | D | D |
+| X6 | Exp: Altar | D | P | P | P | P | D | M | D | D |
+| X7 | Exp: Campfire | D | P | P | P | P | D | M | D | D |
 | X8 | Exp: Shop (Peddler) | D | P | P | D | P | D | M | D | D |
-| X9 | Exp: Temple | D | P | P | D | P | P | M | D | D |
+| X9 | Exp: Temple | D | P | P | D | P | D | M | D | D |
 | X10 | Exp: artefacts | D | D | P | P | M | D | M | D | D |
-| X11 | Exp: boss after round 5 and its goals | P | P | D | P | D | D | M | D | D |
+| X11 | Exp: boss after round 5 and its goals | D | P | D | P | D | D | M | D | D |
 | X12 | Exp: missions | D | P | P | P | P | D | M | D | D |
 | X13 | Exp: hearts / heal / 10 wins / Endless | D | D | D | P | – | D | M | D | D |
 | X14 | Exp: the day's twist | D | D | P | M | – | D | – | D | D |
-| X15 | Exp: XP, Levels, unlocks, badges, Trail Tree, history, profile chip | D | D | P | P | – | P | M | D | P |
+| X15 | Exp: XP, Levels, unlocks, badges, Trail Tree, history, profile chip | D | D | P | P | – | D | M | D | P |
 | X16 | Exp: tutorial under 1 minute | D | P | D | – | – | D | – | D | D |
 | X17 | Exp: ranks (RANK1) and the casual pool | P | M | P | P | – | M | P | D | D |
 | X18 | Exp: snapshots (live; needs the server) | P | P | – | P | P | D | – | D | D |
@@ -164,3 +164,7 @@ Next below the line: ALTART1-CODE (R21), EXPASYNC7 (X18, waits on "apply it"), C
 - X7 Balance -> P: Cook +3 set by arithmetic, not re-measured (EXBAL2).
 - R12-R16 Tests -> P: the plan's Tests cell needs an e2e step; no puzzle screen exists yet (PUZZLE2-4).
 - P1 Rules -> P: PREMDENSITY-1 is broken on Maps 40-49 with no fix item (SPREAD1-PREM queued).
+
+## Refresh 09:27
+- X6 / X7 / X11 Rules -> D (EXRULES1 merged: EXA-ALTAR6, EXA-CAMP, EXA-BOSS decided from 288-seed measures; v4 Campfire Rest + 2 of Cook / Kindle / Drill / Tales; Devour at Level 10, RV 4; rogue2 / labdod1 / expasync2b / 3 / 4 / rogue6 fresh on the batch).
+- X4 / X5 / X6 / X9 / X15 Texts -> D (first-visit tips for the Lab, Forge, Altar, Temple via expTutMoment4; the Trail Tree tip; Unlocks task texts; 12 packs).
