@@ -34,7 +34,7 @@ const card = done=> new Function('CONQUEST_MAPS', 'isMapUnlocked', 'dungeonFloor
   [MAP], ()=> true, ()=> ({done, total:50}), ()=> 99, ()=> '<svg></svg>', s=> String(s), 100, 10, 15, false, TX, s=> String(s), ()=> 7);
 let top = '', mid = '';
 try{ top = card(50); mid = card(10); }catch(e){ ok(false, 'towerCardHTML runs with stubs: ' + e.message); }
-ok(/<h3>🗼 The Babel Spire<\/h3>/.test(top), 'the card is headed with the map name');
+ok(/<b class="dg-name">The Babel Spire<\/b>/.test(top), 'the card is headed with the map name');
 ok(/You stand atop The Babel Spire/.test(top), 'at 50/50 the card shows the summit line');
 ok(!/Keep climbing/.test(top), 'at 50/50 there is no "Keep climbing"');
 ok(/data-tower-replay/.test(top) && (top.match(/<option /g) || []).length === 50, 'at 50/50 a floor picker lists all 50 floors, with a fight-again button');
