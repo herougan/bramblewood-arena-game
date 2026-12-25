@@ -5,6 +5,8 @@
 // 2026-12-24 (package EXPASYNC2B, owner 12-24 16:08 and 16:17): the round track is v 4 (3 hearts, 10 match wins, a leader of 4 and 3 of 6 Commons,
 // an activity a round, the CPU boss after round 5, missions, the day's twist; every card at its Level 10 form, so a v 4 run keeps no levels).
 // A v 3 save (EXPASYNC2's, never shipped) loads as no run.
+// 2026-12-25 (package EXLOOP1, owner 12-25 10:58; docs/design/exloop1-2026-12-25.md): a round run started with LOOP_V is v 4 with run.loop 5: a fight, take a
+// card or cash out, the Shop after every fight, the round's system entered from it, two ways out (the system after the next fight). Without loop: v 4 as it was.
 (function(root){
 'use strict';
 
@@ -42,8 +44,14 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // Missions: one primary and one secondary at the start, one more every EVERY fights up to MAX; a secondary pays SHELLS, a primary an artefact pick.
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   // The start: CHARS leaders offered, the starter's BASE Commons, then PICK of OFFER Commons (up to OWN of them the starter's own).
-  START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3}};
-const ROUND_V = 4;
+  START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
+  // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
+  // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
+  // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 6, 8, 11, 14], BOON:4, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2}, BOTS:6,
+    BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
+const ROUND_V = 4, LOOP_V = 5;
+const isLoop = run=> !!run && run.loop === LOOP_V;
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.
 
@@ -155,7 +163,7 @@ function rngFor(...parts){ return Gh().mulberry32(Gh().hashStr(parts.join('|')))
 function shuffle(a, r){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const own = (o, k)=> !!o && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const item = (list, i)=> Number.isInteger(i) && i >= 0 && i < list.length ? list[i] : undefined;
-const here = run=> run.v === ROUND_V ? ['r', run.round] : [run.act, run.row, run.lane];
+const here = run=> isLoop(run) ? ['b', run.fights] : run.v === ROUND_V ? ['r', run.round] : [run.act, run.row, run.lane];
 const has = (run, relic)=> run.relics.includes(relic);
 const rk = (ctx, id)=> Bud().rankOf((ctx.defs[id] && ctx.defs[id].rarity) || 'common');
 
@@ -185,10 +193,10 @@ function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (
 // Rarity by stop (spec 4a): fights Common / Uncommon, 10% a slot Rare; elites Rare+; bosses Rare to Epic; else the nearest rarity.
 // EXPASYNC2 (EXA-4): a v 3 round picks after every fight, a win one band up (Uncommon / Rare).
 const BAND = {fight:[0,2], rival:[0,2], shop:[0,2], elite:[3,99], boss:[3,6], lose:[0,2], win:[2,3]};
-function cardOffers(ctx, run, kind, n){
-  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act, run).filter(id=> canAdd(ctx, run, id)), out = [];
+function cardOffers(ctx, run, kind, n, bands, skip){ // EXLOOP1: bands, a rarity band a slot (the loop 5 Shop); skip: ids not to deal
+  const r = rngFor(run.seed, ...here(run), 'card:' + kind), ids = cardPool(ctx, run.act, run).filter(id=> canAdd(ctx, run, id) && !(skip && skip.includes(id))), out = [];
   for(let i = 0; i < n; i++){
-    let [lo, hi] = BAND[kind]; if(hi === 2 && r() < 0.1) lo = hi = 3;
+    let [lo, hi] = bands ? bands[i % bands.length] : BAND[kind]; if(hi === 2 && r() < 0.1) lo = hi = 3;
     const left = ids.filter(id=> !out.includes(id)); if(!left.length) break;
     const gap = id=> Math.max(0, lo - rk(ctx, id), rk(ctx, id) - hi), best = Math.min(...left.map(gap)), band = left.filter(id=> gap(id) === best);
     out.push(band[Math.floor(r() * band.length)]);
@@ -218,7 +226,16 @@ function fxList(run){ const out = [];
   (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]); // EXPASYNC2B: the day's twist
-  return out; }
+  return isLoop(run) ? out.map(f=> fxOf(run, f)) : out; }
+// EXLOOP1 (2026-12-25): an fx as this run counts it: a loop 5 run's Shell amounts are small whole numbers, and a price cut is Shells off at every Shop (off).
+function fxOf(run, f){ if(!isLoop(run) || !(f.shells || f.winShells || f.skip || f.price)) return f;
+  const o = Object.assign({}, f), few = (v, by)=> Math.max(1, Math.round(v / by));
+  if(f.shells) o.shells = few(f.shells, 10); if(f.winShells) o.winShells = few(f.winShells, 6); if(f.skip) o.skip = few(f.skip, 10);
+  if(f.price){ o.off = few(f.price, 10); delete o.price; } return o; }
+const actNum = (run, k)=> isLoop(run) && own(EX.L5.ACT, k) ? EX.L5.ACT[k] : EX.ACT[k];
+const shellsFor = run=> isLoop(run) ? EX.L5.INCOME[Math.min(EX.L5.INCOME.length, run.act) - 1] : EX.RD.SHELLS + run.round; // a fight's Shells, won or lost
+const cashOut = run=> (isLoop(run) ? EX.L5.CASH : EX.SKIP_SHELLS) + fxSum(run, 'skip');
+const missionOf = (run, id)=> !own(MISSIONS, id) ? null : isLoop(run) && MISSIONS[id].state === 'shells' ? Object.assign({}, MISSIONS[id], {n: EX.L5.HOARD}) : MISSIONS[id];
 function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
 const brOf = run=> Object.assign({arm:0, sh:0, mend:0}, isObj(run.br) ? run.br : {});
 // One artefact of a tier drawn by the act's odds (src 'boss': the next act's), never one held or already in `skip`; the nearest tier when one runs dry.
@@ -236,7 +253,7 @@ function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(
 // An artefact's once-effects land when it is gained, seeded by the stop and the artefact (no re-roll).
 function gainArt(ctx, run, id){
   if(!own(ARTS, id) || has(run, id)) return false;
-  run.relics.push(id); applyOnce(ctx, run, ARTS[id].fx, rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
+  run.relics.push(id); applyOnce(ctx, run, fxOf(run, ARTS[id].fx), rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
 }
 function applyOnce(ctx, run, f, r){
   if(f.hp){ run.maxHp += f.hp; run.hp = Math.min(run.maxHp, run.hp + f.hp); }
@@ -309,7 +326,7 @@ const OPT = {
     go:(ctx, run, o, [id])=>{ const to = transmuteTo(ctx, run, id, o.s); if(!to) return false; const L = run.levels[id]; dropOne(run, id); addCard(run, to); if(L) run.levels[to] = Math.max(run.levels[to], L); return true; }},
   clone:{need:1, can:(ctx, run, o, id)=> canAdd(ctx, run, id), go:(ctx, run, o, [id])=>{ run.army[id]++; return true; }},
   splice:{need:1, ok:(ctx, run)=> above(run), can:(ctx, run, o, id)=> run.army[id] >= 2, go:(ctx, run, o, [id])=>{ run.army[id]--; return statUp(2, 2)(ctx, run, o, [id]); }},
-  distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += EX.ACT.distil; return true; }},
+  distil:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.shells += actNum(run, 'distil'); return true; }},
   catalyst:{need:0, roll:(ctx, run, r)=> ({s: Math.floor(r() * 1e9)}), go:(ctx, run, o)=>{ shuffle(cardsOf(run), rngFor(run.seed, o.s, 'catalyst')).slice(0, EX.ACT.catalyst).forEach(k=> run.levels[k]++); return true; }},
   stimulant:{need:1, go:statUp(2, -1)},
   compress:{need:0, ok:(ctx, run)=> run.floor > EX.MIN_FLOOR, go:(ctx, run)=>{ run.floor--; return true; }},
@@ -327,7 +344,7 @@ const OPT = {
   refit:{need:1, roll:(ctx, run, r)=> ({t: pickOf(Object.keys(TECH), r)}), ok:(ctx, run, o)=> cardsOf(run).some(id=> OPT.refit.can(ctx, run, o, id)),
     can:(ctx, run, o, id)=>{ const t = (run.patches[id] || {}).tech; return !!t && t !== o.t; }, go:(ctx, run, o, [id])=>{ run.patches[id].tech = o.t; return true; }},
   strip:{need:1, ok:(ctx, run)=> cardsOf(run).some(id=> (run.patches[id] || {}).tech), can:(ctx, run, o, id)=> !!(run.patches[id] || {}).tech,
-    go:(ctx, run, o, [id])=>{ delete run.patches[id].tech; run.shells += EX.ACT.strip; return true; }},
+    go:(ctx, run, o, [id])=>{ delete run.patches[id].tech; run.shells += actNum(run, 'strip'); return true; }},
   enhance:{need:1, roll:(ctx, run, r)=>{ const k = pickOf(Object.keys(ENHANCE), r); return {k, v: ENHANCE[k]}; }, go:(ctx, run, o, [id])=> gives(o.k, o.v)(run, id)},
   anneal:{need:1, go:(ctx, run, o, [id])=>{ run.levels[id]++; return true; }},
   plating:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.plating; run.hp += EX.ACT.plating; return true; }},
@@ -428,12 +445,12 @@ function score(run){ const S = EX.SCORE; return run.v === ROUND_V ? S.win * run.
 // v: ROUND_V for the round track (day: the app's dungeonDayIndex; the leader pick waits at once, the starter comes with the leader); else a v 2 map run, as the app starts today.
 // opts (v 4, owner 17:09 for EXPUNLOCK1 / ranks): {unlocked: {leaders?, cards?} (lists of ids; a list left out: all of that kind), ranked: true | false}.
 function newRun(seed, starter, now, v, day, opts){
-  const round = v === ROUND_V, army = round ? {} : starterArmy(starter); if(!army) return null;
+  const loop = v === LOOP_V, round = loop || v === ROUND_V, army = round ? {} : starterArmy(starter); if(!army) return null;
   const levels = {}; Object.keys(army).forEach(id=> levels[id] = 1);
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, sys: systemsFor(day, 1)[0], held: null} : {});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; } // the day's order among the unlocked leaders
   return run;
 }
@@ -460,6 +477,7 @@ function openStop(ctx, run, kind){
   if(kind === 'camp') return run.v === 1 ? {k:'camp'} : {k:'camp', o: actOffers(ctx, run, 'camp')}; // ROGUE7: Rest, and 2 of Train, Cook, Kindle (v 4: Cook, Kindle, Drill, Tales)
   if(kind === 'event') return {k:'event', id: EVENTS[Math.floor(rngFor(run.seed, ...here(run), 'event')() * EVENTS.length)].id};
   if(POOLS[kind]) return {k:'act', a: kind, o: actOffers(ctx, run, kind)}; // ROGUE7: the Laboratory, Forge, Altar and Temple
+  if(isLoop(run) && kind === 'shop') return openShop(ctx, run);
   if(kind !== 'peddler' && kind !== 'shop') return fightPending(ctx, run, kind);
   // ROGUE7 (owner v0.2 Shop): 3 cards and Trim always, 3 more cards and Lean Army (the floor -1) at random, a boon and an artefact; the run's discounts
   const svc = rngFor(run.seed, ...here(run), 'shop:svc'), more = svc() < EX.SHOP.more, lean = svc() < EX.SHOP.lean && run.floor > EX.MIN_FLOOR;
@@ -544,6 +562,53 @@ function bagFor(day, r){
     if(i < 0){ left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'bag', refills++))); i = left.findIndex(x=> x !== prev); }
     prev = left.splice(i, 1)[0]; }
   return prev; }
+// ---- EXLOOP1 (2026-12-25, owner 12-25 10:58): loop 5's systems and Shop (docs/design/exloop1-2026-12-25.md).
+const SYSTEMS = ['lab', 'forge', 'altar', 'camp', 'temple'];
+// The two systems the day offers after fight b: dealt in pairs from a bag of the five and the day's featured one (the Shop's day features another), no two
+// pairs in a row sharing one. A function of (day, b), so a day's routes are the same for everyone.
+function systemsFor(day, b){
+  const f = dayOf(day).feature, kinds = SYSTEMS.concat([own(POOLS, f) ? f : pickOf(SYSTEMS, rngFor('expedition-day', day, 'feature5'))]); let left = [], prev = [], refills = 0;
+  for(let k = 1; k <= b; k++){ const pair = [];
+    while(pair.length < 2){ const i = left.findIndex(x=> !prev.includes(x) && !pair.includes(x));
+      if(i < 0) left = left.concat(shuffle(kinds, rngFor('expedition-day', day, 'pairs', refills++))); else pair.push(left.splice(i, 1)[0]); }
+    prev = pair; }
+  return prev; }
+// The ways out of this Shop: the day's pair for after the next fight, never the system just here; one more with the run's scout.
+function pathFor(run){ const b = run.fights + 1, n = EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0), pair = systemsFor(run.day, b).filter(x=> x !== run.sys);
+  return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> x !== run.sys && !pair.includes(x))).slice(0, n); }
+const artTier = id=> own(ARTS, id) ? ARTS[id].t : 1;
+const fullPrice = (ctx, it)=>{ const L = EX.L5; return it.t === 'card' ? L.CARD[Math.min(L.CARD.length, Math.max(1, rk(ctx, it.id))) - 1] : it.t === 'relic' ? L.ART[artTier(it.id) - 1] : it.t === 'boon' ? L.BOON : L.TRIM; };
+const priceNow = (p, it)=> Math.max(1, it.price - (p.off || 0));
+// The goods of a roll: 3 cards (the act's bands), an artefact, a boon.
+function goods(ctx, run, roll, skip){
+  const tag = 'shop5:' + roll, bands = EX.L5.BANDS[Math.min(EX.L5.BANDS.length, run.act) - 1], put = it=> Object.assign(it, {price: fullPrice(ctx, it)});
+  return cardOffers(ctx, run, tag, bands.length, bands, skip).map(id=> put({t:'card', id})).concat(artOffers(run, 1, 'act', tag + ':art', skip).map(id=> put({t:'relic', id})),
+    boonOffers(ctx, run, 1, tag + ':boon').map(o=> put({t:'boon', o}))); }
+function openShop(ctx, run){
+  let stock = goods(ctx, run, 0, run.held ? [run.held.id] : []), held = null; const h = run.held; run.held = null;
+  if(h && (h.t === 'card' ? canAdd(ctx, run, h.id) : h.t === 'relic' ? !has(run, h.id) : own(run.army, h.o.card))){ // a held good comes back in its kind's first place, still held
+    held = stock.findIndex(x=> x.t === h.t); if(held < 0) held = stock.push(h) - 1; else stock[held] = h; }
+  const boss = run.round === EX.BOSS.AFTER && !run.boss;
+  return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
+function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
+  return it.t === 'card' ? canAdd(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
+// What the Shop screen draws (the Shop waiting, or the one behind the system being visited).
+function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
+  return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
+    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, path: p.path.slice(), boss: !!p.next}; }
+const canRoll = (run, p)=> run.shells >= EX.L5.REROLL && p.stock.some((it, i)=> it.t !== 'trim' && i !== p.held && !p.sold.includes(i));
+function chooseLoopShop(ctx, run, p, c){
+  if(c.leave){ const to = item(p.path, c.path); if(!to) return false;
+    run.sys = to; run.held = p.held == null ? null : p.stock[p.held]; stopDone(run, ctx); return true; }
+  if(c.enter){ if(p.used) return false; p.used = true; run.pending = Object.assign(openStop(ctx, run, p.sys), {next: p}); return true; } // back here when it is done (stopDone)
+  if(c.hold != null){ const it = item(p.stock, c.hold); if(!it || it.t === 'trim' || p.sold.includes(c.hold)) return false; p.held = p.held === c.hold ? null : c.hold; return true; }
+  if(c.reroll){ if(!canRoll(run, p)) return false; run.shells -= EX.L5.REROLL; p.rolls++;
+    const old = p.stock.filter((it, i)=> it.t !== 'trim' && (i === p.held || p.sold.includes(i))).map(it=> it.id).filter(Boolean), fresh = goods(ctx, run, p.rolls, old);
+    p.stock = p.stock.map((it, i)=>{ if(it.t === 'trim' || i === p.held || p.sold.includes(i)) return it; const k = fresh.findIndex(x=> x.t === it.t); return k < 0 ? it : fresh.splice(k, 1)[0]; }); return true; }
+  if(!canBuy(ctx, run, p, c.buy)) return false; const it = p.stock[c.buy], price = priceNow(p, it);
+  if(it.t === 'card') addCard(run, it.id); else if(it.t === 'relic') gainArt(ctx, run, it.id); else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; } else if(!removeCard(run, c.card)) return false;
+  run.shells -= price; p.off -= it.price - price; p.sold.push(c.buy); if(p.held === c.buy) p.held = null; return true;
+}
 // A starter's base: its Commons, one copy each, then second copies in its list's order, up to BASE.
 function baseOf(ctx, starter){ const deck = starterArmy(starter) || {}, ids = Object.keys(deck).filter(id=> ctx.defs[id] && (ctx.defs[id].rarity || 'common') === 'common'), out = {};
   for(let c = 1, n = 0; n < EX.START.BASE && ids.some(id=> deck[id] >= c); c++) ids.forEach(id=>{ if(n < EX.START.BASE && deck[id] >= c){ out[id] = c; n++; } });
@@ -578,10 +643,10 @@ function relicStep(run, steps, src, tag){ const o = artOffers(run, 3, src, tag, 
 const newMission = run=> giveMission(run, !run.missions.some(m=> MISSIONS[m.id].p));
 function owedIn(run){ for(; run.owed > 0; run.owed--) if(run.missions.length < EX.MISSION.MAX) newMission(run); }
 function missionsAfter(run, F, facts, steps){
-  run.missions = run.missions.filter(m=>{ const M = isObj(m) && own(MISSIONS, m.id) ? MISSIONS[m.id] : null; if(!M) return false;
+  run.missions = run.missions.filter(m=>{ const M = isObj(m) ? missionOf(run, m.id) : null; if(!M) return false;
     if(M.sum) m.got = (Number(m.got) || 0) + (F[M.sum] || 0);
     if(!(M.sum ? m.got >= M.n : M.state ? stateOf(run, M.state) >= M.n : !!facts && meets(M.fight, F))) return true;
-    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += EX.MISSION.SHELLS; return false; });
+    run.mdone++; run.owed++; if(M.p) relicStep(run, steps, 'act', 'mission:' + run.mdone); else run.shells += isLoop(run) ? EX.L5.MISSION : EX.MISSION.SHELLS; return false; });
   if(run.fights % EX.MISSION.EVERY === 0 && run.missions.length + run.owed < EX.MISSION.MAX) newMission(run);
 }
 // A fight's end (res: true won, 'draw', else lost; facts: fightFacts). Logged with its facts, so the replay meets the same goals.
@@ -591,7 +656,7 @@ function roundDone(ctx, run, res, now, facts){
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
   run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0; // a Rest lasts one fight
   Object.keys(run.patches).forEach(id=>{ delete run.patches[id].drill; }); // and a Drill (EXRULES1)
-  run.shells += EX.RD.SHELLS + p.r + (won ? fxSum(run, 'winShells') : 0);
+  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
   if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
@@ -599,7 +664,7 @@ function roundDone(ctx, run, res, now, facts){
   if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
   missionsAfter(run, F, facts, steps);
   if(run.hearts <= 0){ run.hearts = 0; run.pending = null; run.over = run.wins >= EX.WIN ? 'cleared' : 'fell'; return touch(run, now); } // a fall after the win keeps the clear
-  const after = {k:'steps', steps, next: !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
+  const after = {k:'steps', steps, next: isLoop(run) ? {k:'open', a:'shop'} : !boss && p.r === EX.BOSS.AFTER && !run.boss ? bossFight(ctx, run) : {k:'open', a: activityFor(run.day, run.round)}};
   if(counts && won && run.wins === EX.WIN){ run.pending = {k:'end', after}; return touch(run, now); }
   run.pending = after; if(!steps.length) stopDone(run, ctx);
   return touch(run, now);
@@ -629,12 +694,12 @@ function mergeCard(run, p, id){
   run.army[id]--; pt.atk++; pt.hp++; pt.merged = (pt.merged | 0) + 1; return true;
 }
 // A logged answer keeps only the answer's own keys and plain values, so a save never carries a caller's extras.
-const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge'];
+const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge', 'reroll', 'hold', 'enter', 'path'];
 function logged(c){ const out = {}; LOG_KEYS.forEach(k=>{ const v = c[k];
   if(['string', 'number', 'boolean'].includes(typeof v) || (Array.isArray(v) && v.every(x=> typeof x === 'string'))) out[k] = Array.isArray(v) ? v.slice() : v; }); return out; }
 // The log played again from (seed, day, unlocked): the same run, or null at the first entry the model refuses (every offer is seeded).
-function replay(ctx, seed, day, log, unlocked){
-  const run = newRun(seed, null, 0, ROUND_V, day, {unlocked}); if(!Array.isArray(log)) return null;
+function replay(ctx, seed, day, log, unlocked, v){ // v: ROUND_V (none given) or LOOP_V
+  const run = newRun(seed, null, 0, v || ROUND_V, day, {unlocked}); if(!Array.isArray(log)) return null;
   for(const e of log){ const f = typeof e === 'string' ? e : isObj(e) && typeof e.fight === 'string' ? e.fight : null;
     const ok = f != null ? own(RES, f) && fightDone(ctx, run, RES[f], 0, 0, isObj(e) ? e.facts : null) : isObj(e) && choose(ctx, run, e, 0); if(!ok) return null; }
   return run;
@@ -643,19 +708,21 @@ function replay(ctx, seed, day, log, unlocked){
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 4, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
+const RV = 5, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 // RV 4 (EXRULES1, 2026-12-25): Devour halves the card as its tile shows it (Level 10); the Campfire's Drill and Tales (EXA-CAMP)
+// RV 5 (EXLOOP1, 2026-12-25): loop 5. A v 4 run without a loop still makes and reads RV 4 rows (its rules did not change), a loop 5 run RV 5.
+const rvOf = run=> isLoop(run) ? RV : 4;
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
-  const s = {rv: RV, seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
+  const s = {rv: rvOf(run), seed: run.seed, day: run.day, unlocked: run.unlocked || null, log: run.log}; SNAP_KEYS.forEach(k=> s[k] = run[k]); return JSON.parse(JSON.stringify(s)); }
 // A snapshot from anyone, checked: its size, rules version and cards, then its log replayed from (seed, day) to this very state (key order free, as a
 // database may sort keys). Returns the rebuilt run, or null; an object checked once is remembered.
 const CHECKED = new WeakMap();
 function checkSnap(ctx, s){
   if(!isObj(s)) return null; if(CHECKED.has(s)) return CHECKED.get(s);
   let run = null;
-  try{ if(s.rv === RV && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
-    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked), back = r && snapshotOf(r);
+  try{ if((s.rv === RV || s.rv === 4) && typeof s.seed === 'string' && Number.isFinite(s.day) && Array.isArray(s.log) && JSON.stringify(s).length <= SNAP.MAX
+    && isObj(s.army) && Object.keys(s.army).every(id=> own(ctx.defs, id))){ const r = replay(ctx, s.seed, s.day, s.log, s.unlocked, s.rv === RV ? LOOP_V : ROUND_V), back = r && snapshotOf(r);
       const canon = Integ().stableStringify; if(back && SNAP_KEYS.every(k=> canon(back[k]) === canon(s[k]))) run = r; } }catch(e){ run = null; }
   CHECKED.set(s, run); return run;
 }
@@ -710,7 +777,7 @@ function poolFor(ctx, run, rows, me, now, how){
     if(Number.isFinite(now) && !(x.at >= now - SNAP.DAYS * 864e5)) return;
     if(!newest[x.owner] || (x.at || 0) > (newest[x.owner].at || 0)) newest[x.owner] = x; });
   Object.keys(newest).sort().forEach(o=>{ const x = newest[o];
-    if(x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
+    if(x.snap.rv === rvOf(run) && x.snap.round === run.round && near(x) && checkSnap(ctx, x.snap)) out.push({owner: o, snap: x.snap, at: x.at || 0, id: x.id == null ? null : x.id, tier: Number.isFinite(x.tier) ? x.tier : null, step: Number.isFinite(x.step) ? x.step : null}); });
   for(let i = 0; out.length < SNAP.POOL && i < 2 * SNAP.POOL; i++){ const s = botSnap(ctx, run.day, run.round, run.wins, i), o = ['bot', run.round, run.wins, i].join(':'); if(s && !met.has(o)) out.push({owner: o, bot: true, snap: s}); }
   return out;
 }
@@ -768,7 +835,7 @@ function choose(ctx, run, c, now){
 }
 function chooseStep(ctx, run, p, c){
   const s = p.steps[0], o = item(s.o, c.pick);
-  if(c.skip){ if(s.t === 'card') run.shells += EX.SKIP_SHELLS + fxSum(run, 'skip'); }
+  if(c.skip){ if(s.t === 'card') run.shells += cashOut(run); }
   else if(o === undefined) return false;
   else if(s.t === 'card'){ if(!canAdd(ctx, run, o)) return false; addCard(run, o); }
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
@@ -802,6 +869,7 @@ function chooseEvent(ctx, run, c){
   stopDone(run, ctx); return true;
 }
 function chooseShop(ctx, run, p, c){
+  if(isLoop(run)) return chooseLoopShop(ctx, run, p, c);
   if(c.leave){ stopDone(run, ctx); return true; }
   const it = item(p.stock, c.buy); if(!it || p.sold.includes(c.buy) || run.shells < it.price) return false;
   if(it.t === 'card'){ if(!canAdd(ctx, run, it.id)) return false; addCard(run, it.id); }
@@ -867,7 +935,7 @@ function normMeta(m){
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
   && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
-  && r.v !== 3 && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
+  && r.v !== 3 && (r.loop === undefined || (isLoop(r) && r.v === ROUND_V && SYSTEMS.includes(r.sys))) && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); } // EXPASYNC2B: a v 3 save (never shipped) loads as no run
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? o.run : null}; }
@@ -898,5 +966,6 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
+Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, missionOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
