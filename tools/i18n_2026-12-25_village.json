@@ -1,0 +1,4 @@
+{
+ "tx": {"ui.vl-next": {"en": "Win Map {n} to grow", "fr": "Gagne la carte {n} pour grandir", "de": "Gewinne Karte {n}, um zu wachsen", "es": "Gana el mapa {n} para crecer", "it": "Vinci la mappa {n} per crescere", "pt": "Vença o mapa {n} para crescer", "tl": "Ipanalo ang Mapa {n} para lumago", "ta": "வளர வரைபடம் {n}-ஐ வெல்", "id": "Menangkan Peta {n} untuk tumbuh", "zh-Hans": "赢下地图 {n} 即可扩建", "zh-Hant": "贏下地圖 {n} 即可擴建", "ja": "マップ{n}に勝つと広がる", "ko": "지도 {n}에서 이기면 커져요"}},
+ "pack": {"Village": {"fr": "Village", "de": "Dorf", "es": "Aldea", "it": "Villaggio", "pt": "Aldeia", "tl": "Nayon", "ta": "கிராமம்", "id": "Desa", "zh-Hans": "村庄", "zh-Hant": "村莊", "ja": "村", "ko": "마을"}}
+}

@@ -46,6 +46,7 @@
 // [id, copies, level] (absolute levels). tools/opt/ref_decks.js bakes it into arena_app.js REF_DECK_SETS; refSetFor('prog') deals one of the
 // map's five at random ("Reference 3 of 5"), 'prog-1' .. 'prog-5' one in particular. A side map plays the decks of the map it opens on.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const POOLS = 'docs/balance/ref/ref5-prog-pools.json', SET = 'docs/balance/ref/ref5-prog.json';

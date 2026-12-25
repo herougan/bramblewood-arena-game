@@ -19,6 +19,7 @@
 // held and listed (stats cannot fit it: its skills alone break a cap).
 // Held by the owner (RECOST1-5, 10-30 23:25 "hold them"): bee-drone, worker-ant (their trigger prices wait for RECOST1-3's package).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const LB = require('./lib_bramble.js'), G = LB.G, D = LB.CARD_DEFS_BASELINE;

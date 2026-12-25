@@ -9,6 +9,7 @@
 // flavour by md5 only. A row whose (id, updated_at) was in the 11-06 dump is already folded (none is).
 //   node tools/fold_server_overrides_2026_11_19.js plan|apply     plan -> docs/balance/server-overrides/fold-plan-2026-11-19.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs', 'balance', 'server-overrides');
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), PLAN_FILE = path.join(DIR, 'fold-plan-2026-11-19.json');

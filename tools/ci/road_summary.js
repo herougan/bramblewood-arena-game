@@ -4,6 +4,7 @@
 // per fight; main and side maps apart; Maps 21-40 (BALROAD10) on their own lines when the file has them. In band = lo <= win <= hi; within 10 / beyond 20 = |win - target|.
 //   node tools/ci/road_summary.js docs/balance/skirmish-pass-<tag>.jsonl [worst=8]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs');
 const [file, worstN = 8] = process.argv.slice(2);
 if (!file) { console.error('usage: road_summary.js <skirmish-pass-*.jsonl> [worst]'); process.exit(2); }

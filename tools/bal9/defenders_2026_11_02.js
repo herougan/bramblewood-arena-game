@@ -10,6 +10,7 @@
 // priced 0 (measured -0.41 [-0.74, -0.11] on the canon's carriers, SKILL2), so no stats move; the cap check is re-read after. Map 0 (the
 // new player's first fights, BAL7-2) and the side maps are left out.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('./lib_bal9.js'), ROOT = L.ROOT;
 const { G, D, LP, pools } = L.game();

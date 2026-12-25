@@ -14,6 +14,7 @@
 //   node tools/side2/anchor_2026_11_13.js write [--maps ...]      writes the SK decks into arena_app.js (rebuild after); prints the fights to ease
 //   node tools/side2/anchor_2026_11_13.js report                  -> docs/balance/side2/anchor-2026-11-13.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 require('./holds_2026_11_13.js').patch(); // round 2: LIST1's held cards stay out of side fights' pools

@@ -5,6 +5,7 @@
 // (ENG25-6), Bloom x1.5 (ENG26-3 a). Prints the cards that move 2 points or more and writes docs/balance/eng27-budget-moves-2026-11-06.json.
 //   node tools/eng27_budget_moves_2026_11_06.js <base checkout dir>
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), BASE = process.argv[2];
 if(!BASE || !fs.existsSync(path.join(BASE, 'bramblewood-budget.js'))){ console.error('usage: node tools/eng27_budget_moves_2026_11_06.js <base checkout dir>'); process.exit(2); }

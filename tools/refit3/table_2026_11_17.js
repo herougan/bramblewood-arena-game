@@ -3,6 +3,7 @@
 // and the acceptance rule (in band on every set read, and 2+ points nearer the target than the live deck on the mean).
 //   node tools/refit3/table_2026_11_17.js <batch tag> <seed>,<seed>   (reads docs/balance/refit3/verify/<tag>-s<K>.jsonl and road/live-s<K>.jsonl)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), D = path.join(ROOT, 'docs', 'balance', 'refit3');
 const [tag, seeds] = process.argv.slice(2), S = seeds.split(',');
 const rows = f => { const o = {}; if (fs.existsSync(f)) fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).forEach(l => { const r = JSON.parse(l); o[r.key] = r; }); return o; };

@@ -4,6 +4,7 @@
 // wait for his re-fit step like LISTFIX1's (tools/lib_map_pools.js budgetHold reads this file as 'pending'). Writes each card's readings.
 //   node tools/skir1/pending_budget_2026_11_11.js   -> docs/balance/skir1/pending-budget-2026-11-11.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const SC = require('../skill_costs.js'), SCN = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));

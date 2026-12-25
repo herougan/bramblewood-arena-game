@@ -15,6 +15,7 @@
 // A road fight's deck keeps its size, its leaders and its first-clear cards; the K14 rule (BAL7: a card not unique to the map at most 1 copy,
 // 6 in all) is kept: a candidate that would break it is skipped. A PRO deck is swapped the same way inside the PRO's rarity cap.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('./lib_bal9.js'), ROOT = L.ROOT;
 const { G, D, LP, pools, B } = L.game();

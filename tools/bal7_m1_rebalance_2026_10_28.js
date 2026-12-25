@@ -14,6 +14,7 @@
 //   node tools/bal7_m1_rebalance_2026_10_28.js --from docs/balance/contribution-<tag>.json [--min 0.08] [apply]
 //   -> docs/balance/bal7-m1-rebalance-2026-10-28.json (every card: old -> new, w, the fit)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js');
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };

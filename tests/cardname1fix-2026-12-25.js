@@ -63,6 +63,11 @@ const T0 = Date.now();
         ok(m.shown > m.all * (w < 70 ? .2 : .9), `${at}: names shown (${m.shown}/${m.all})`);
         judged(m, at); if(w < 70) console.log(`  ${at}: ${m.shown}/${m.all} names shown`);
       }
+      // 2026-12-25 (TESTDEBT7): a name drawn before the font is in is sized from the estimate, and sized again when it arrives
+      if(lang === 'de' && vw === 390) ok(await pg.evaluate(`(()=>{ const chk = document.fonts.check; document.fonts.check = ()=> false; nmFontOk = false; NM_W_CACHE.clear();
+        const h = document.createElement('div'); h.innerHTML = nmHTML('White Dragon'); document.body.appendChild(h); const el = h.firstChild, est = el.getAttribute('style');
+        document.fonts.check = chk; nmRefit(); const g = document.createElement('div'); g.innerHTML = nmHTML('White Dragon');
+        const out = el.dataset.est === undefined && el.style.getPropertyValue('--nm-lw') === g.firstChild.style.getPropertyValue('--nm-lw') && est !== g.firstChild.getAttribute('style'); h.remove(); return out; })()`), `${lang}: a name drawn before the font is sized again once it is in`);
       // the 24 longest names (as shown in this language) in the Detail view and on the board of a real fight
       const long = await pg.evaluate("Object.values(getCardDefs()).filter(d=> d && d.name && !d.test && !d.field && !d.cardType).sort((a, b)=> nmWidthEm(nmShown(b.name)) - nmWidthEm(nmShown(a.name))).slice(0, 24).map(d=> d.id)");
       const det = {shown: 0, small: [], tall: [], wide: [], out: []}, board = {shown: 0, small: [], tall: [], wide: [], out: []};

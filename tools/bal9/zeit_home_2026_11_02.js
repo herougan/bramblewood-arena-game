@@ -10,6 +10,7 @@
 //   node tools/bal9/zeit_home_2026_11_02.js [--per 6] [--seed 1] [--write]   -> docs/balance/bal11/zeit-home-2026-11-02.json
 //   (--write also puts the per-card home shares into canonical/skill-costs.json "zeitHome", which tools/skill_costs.js hands to zeitS)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..', '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

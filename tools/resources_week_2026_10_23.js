@@ -9,6 +9,7 @@
 //    grab), under the ASSUMPTIONS below, for a player farming repeat wins at Map 3, 10 and 20, plus the first-clear road totals and the
 //    sessions it takes to clear Gannet Cliffs and reach the Gatorback Swamp's packs.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

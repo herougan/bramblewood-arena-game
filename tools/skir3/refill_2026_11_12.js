@@ -6,6 +6,7 @@
 // (tools/skir1/fit_2026_11_11.js) then moves it onto the road curve.
 //   node tools/skir3/refill_2026_11_12.js [--apply]   -> arena_app.js, docs/balance/skir3/refill-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js');
 // build_2026_11_11.js runs its own command on load (plan by default): it is loaded with a neutral argument so it only exports its builder

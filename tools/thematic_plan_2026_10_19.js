@@ -3,6 +3,7 @@
 // where they come from, and each fight's swaps and new fields. `node tools/thematic_plan_2026_10_19.js` writes
 // docs/balance/thematic-pass-2026-10-19.json, which `node tools/thematic_pass_2026_10_19.js apply` puts into the game.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, '..', 'docs', 'balance', 'thematic-pass-2026-10-19.json');
 

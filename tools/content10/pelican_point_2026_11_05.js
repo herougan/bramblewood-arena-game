@@ -5,6 +5,7 @@
 //   starter  the Otter starter (WINRATE_REF_DECKS.starter, what a player who skipped the Camp still holds; QA2 M3)
 // Read-only. Usage: node tools/content10/pelican_point_2026_11_05.js [games=200] [--tag=<t>]  -> docs/balance/content10/pelican-point-<tag>.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

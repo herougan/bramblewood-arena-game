@@ -41,6 +41,7 @@
 // one: a PRO / BPRO deck in the file that holds a SPECIAL-tier card (or a card only in a road fight's deck) a player does not hold by then is
 // dropped to `replaced` with that reason, and such candidates are skipped.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const O = require('./deckopt.js');
 const VERSION = '1.2.0 (2026-10-25, PRO3)';

@@ -4,6 +4,7 @@
 //   node tools/pipeline/run.js <measure|price|refit|bake|tournament|test|all> [options]
 // Every step writes docs/balance/pipeline/<step>-<YYYY-MM-DD-HHMM>.json (schema bramblewood-pipeline/1) and prints at most 20 lines.
 // Exit code: 0 ok / partial, 1 failed, 2 usage.
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const P = require('./lib.js');
 const STEPS = ['measure', 'price', 'refit', 'bake', 'tournament', 'test'];
 const VALUED = ['skills', 'map', 'only', 'minutes', 'fights', 'cache-dir', 'set-const', 'games', 'maps', 'tag', 'from', 'only-ids', 'kind', 'baseline', 'budget', 'carriers', 'bramble' /* BAL12 (2026-11-02) */, 'only-file' /* BAL14 (2026-11-03) */, 'ctx-tag' /* BSWEEP (2026-11-21) */, 'copies' /* COPIES (2026-11-21) */, 'level' /* LEVEL (2026-11-22) */, 'ai' /* AI (2026-11-22) */, 'seed' /* SEED (2026-11-22) */, 'ai-mine' /* PILOT (2026-11-22) */, 'pool-file' /* POOL (2026-11-22) */, 'map-keys-file' /* PRICE1 (2026-12-13) */, 'since', 'keys-file', 'pkg' /* PRICESTEP1 (2026-12-23) */];

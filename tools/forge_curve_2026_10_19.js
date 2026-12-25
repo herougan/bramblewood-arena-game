@@ -6,6 +6,7 @@
 //   node tools/forge_curve_2026_10_19.js cards a,b,c   the Forge curve of those cards, a row a level
 // Budget v4: N(L) = (Base - 1 + L) x (1 + L/20), Base = v3's N without its 2L (bramblewood-budget.js); v3: N = Base + 2L.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BB = require(path.join(ROOT, 'bramblewood-budget.js')), SC = require('./skill_costs.js');

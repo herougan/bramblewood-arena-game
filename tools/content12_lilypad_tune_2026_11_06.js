@@ -5,6 +5,7 @@
 // size / leader / first-clear kept, copy caps, K14 may not get worse) for any fight: --key <code> (default 2-A-7), --map <id> (default mp).
 //   node tools/content12_lilypad_tune_2026_11_06.js --key 2-A-7 [--games 40] [--steps 12]  -> docs/balance/content12/tune-<key>-2026-11-06.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, LP = require('./lib_map_pools.js'), K = require('./bal7_k14_decks_2026_10_28.js');

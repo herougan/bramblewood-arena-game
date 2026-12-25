@@ -13,6 +13,7 @@
 //   node tools/resbench/resbench.js run --phase curve|calib|cards --games 400 --shard 0/2   # plays what the saved games lack (resumable)
 //   node tools/resbench/resbench.js report                     # fits, n*, contributions -> docs/balance/resbench/resbench1-<date>.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js'));

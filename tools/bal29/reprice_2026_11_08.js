@@ -16,6 +16,7 @@
 // level or Level 1; well under = cap 1 at or below 60% of N), under today's table and under the proposed copy; the cards whose verdict
 // changes, with the smallest stat change that would put them back (the refit's fit rule).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), OUTD = path.join(ROOT, 'docs', 'balance', 'bal29');
 const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G;

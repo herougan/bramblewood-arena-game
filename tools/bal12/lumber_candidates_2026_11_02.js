@@ -6,6 +6,7 @@
 // level, against On Ready +1 Lumber's price at its home lists (onReadyGold x lumberHomeMult); "fits as is" = room covers it, else the stat
 // points it would give up (3A + H).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 process.env.SKILL2_MISSMULT = '1'; process.env.SKILL2_NO_NAMED = '1';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const R = require('../skill2_refit_2026_10_31.js'), LB = require('../lib_bramble.js'), LP = require('../lib_map_pools.js'), BB = require('../../bramblewood-budget.js');

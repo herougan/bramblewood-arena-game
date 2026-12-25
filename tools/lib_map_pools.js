@@ -1,4 +1,5 @@
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-10-22 (package DV2, owner 07:41, MP): the shape of canonical/map-pools.json and of the live `__cfg:map-pools:<mapId>` rows.
 //   "Break into 3 tiers: MAP, SUBMAP(s) (1 each), SPECIAL. SPECIAL are those you pressed the 'Load any card' button."
 // One entry per MAIN map:

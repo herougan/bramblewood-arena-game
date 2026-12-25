@@ -18,6 +18,7 @@
 // leader or a special source). The ladder is Epic 22, Heroic 25, Unique 30, Legendary 40, Mythic 60 and nothing above Mythic on the road.
 // `plan` now also records `sources` (every pooled card's source after the plan), so `apply` can put a demoted reward back to a pack card.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'balance', 'map-divvy-2026-10-22.json');

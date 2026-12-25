@@ -18,6 +18,7 @@
 // supabase/proposed/20261112_side1_map_picks.sql (the flags as the owner's, run only on "apply it"); docs/balance/side1/lists-2026-11-12.json (record).
 //   node tools/side1/lists_2026_11_12.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const L = require('./lib_side1_2026_11_12.js'), { ROOT, J, C } = L;
 const DRY = process.argv.includes('--dry');

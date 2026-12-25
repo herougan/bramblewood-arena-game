@@ -19,6 +19,7 @@
 //     Attack gain (linear between measured points; beyond the last one along the line through the origin, flagged '>').
 //   - 95% intervals: bootstrap over games (stratified by fight; the same resample for every variant of a unit), 1000 resamples.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), os = require('os');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const ROOT = path.join(__dirname, '..', '..');

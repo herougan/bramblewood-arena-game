@@ -14,6 +14,7 @@
 //   node tools/raid_bal1_2026_10_30.js table --tag before            print the cells
 // Cache: /home/claude/bench-cache-raidbal1 (--cache-dir), keyed by the raid def, the decks, the game files and the seeds.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const arg = (k, d)=>{ const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };

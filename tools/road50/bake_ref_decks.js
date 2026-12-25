@@ -4,6 +4,7 @@
 //   node tools/road50/bake_ref_decks.js docs/balance/road50/ref-decks-<stamp>.json [more records ...]
 // Rebuild index.html afterwards. Only the maps in the records change.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js'), REP = path.join(ROOT, 'docs', 'balance', 'skirmish-pass-decks.json');
 const G = require('../lib_bramble.js').G, road = JSON.parse(JSON.stringify(G.WINRATE_REF_DECKS.road));

@@ -14,6 +14,7 @@
 //   (--hi 0.65 --steps 8 --screen 24: the second pass on 7-PRO-1, 7-PRO-4, 20-A-PRO-2, a tighter window so the descent goes on past 75% at 60 games)
 //   node tools/bal21/pro_fix_2026_11_07.js apply                                              the kept decks into canonical/pro-skirmishes.json (old deck to history)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('../opt/deckopt.js'), P = require('../opt/pro_skirmishes.js');

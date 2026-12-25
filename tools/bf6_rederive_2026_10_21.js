@@ -24,6 +24,7 @@
 // on the board, the Nest's eggs, the Blacksmith's equipment, the Caldera Wyrm under B10) keep their share of their own N, so they move
 // only when their own skills' S moved. Not touched: pool, test, Materia, spells, fields, the Hall of Fame dummy.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half'); // skill_worth reads it when it loads
 const ROOT = path.join(__dirname, '..'), R = require('./card_retune_2026_10_19.js'), SC = R.SC;

@@ -16,6 +16,7 @@
 // Shared options: --games M (fights a card / variant, default 200), --copies k (the slot, default 4), --seed S, --workers N (default 2),
 // --map N [--mode bpro|map-true], --pool a,b,c (the deck pool), --level L, --cache-dir D, --tag T, --out DIR, --quiet.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const L = require('./lib.js');
 

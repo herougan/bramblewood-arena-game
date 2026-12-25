@@ -24,6 +24,7 @@
 // average; two BAL24 optimiser decks of one map share 6.1, and "keep the most copies of one library deck" picked 5.2 (tried and dropped).
 // Each deck plays at the Map reference's level (as BAL24). Its measured strength comes from tools/ref6/measure.js (--strength).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const VERSION = '1.0.0 (2026-11-11, REF6)';

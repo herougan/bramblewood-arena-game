@@ -15,6 +15,9 @@
    "openTutorialEditor",
    "renderStatBudget"
   ],
+  "village": [
+   "renderVillage"
+  ],
   "pack": [
    "openPackAnimation"
   ]

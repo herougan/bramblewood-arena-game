@@ -4,6 +4,7 @@
 //   node tools/road_curve_bands.js <tag> [<tag> ...]     docs/balance/skirmish-pass-<tag>.jsonl, rewritten in place, plus a summary
 //   (--quiet: the summary only; --list: every fight outside its band)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const B = require('./lib_bramble.js'), G = B.G;
 const OUT = path.join(__dirname, '..', 'docs', 'balance');

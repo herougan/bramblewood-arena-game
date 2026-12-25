@@ -9,6 +9,7 @@
 // Skirmish decks are not touched. Writes docs/balance/eng11-coffee-refit-2026-10-27.json with every move.
 //   node tools/eng11_coffee_refit_2026_10_27.js [apply]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js');
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8'));

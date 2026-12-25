@@ -3,6 +3,7 @@
 // on a SKIR1 slack map): each kept SKIR3 search / jump pick run with --slack 1 that did so, named with its reason. Read by tests/skir1 (usage line).
 // Each map: how many fights over (extra), whether its list is too thin for the line at all, and why.   node tools/skir3/slack_2026_11_12.js   -> docs/balance/skir3/slack-2026-11-12.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), L = require('../skir1/lib_fight_2026_11_11.js');
 const picks = {}; fs.readdirSync(path.join(ROOT, 'docs', 'balance', 'skir3')).filter(d => /^(jump|search)/.test(d)).forEach(dir => { const D = path.join(ROOT, 'docs', 'balance', 'skir3', dir); if (!fs.existsSync(D)) return;

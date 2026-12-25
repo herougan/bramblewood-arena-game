@@ -5,6 +5,7 @@
 // decks; a map counts as already re-carded when its lines carry a 'SIDE2 r2' comment (round 2, after LIST1 folded the owner's 11-13 picks) (SKIR1's comments no longer stop it); the comments name SIDE2.
 //   node tools/side2/build_2026_11_13.js plan --maps mo,mq,...   then   apply [--maps ...]   (rebuild after)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const FILE = path.join(__dirname, '..', 'skir1', 'build_2026_11_11.js');
 let src = fs.readFileSync(FILE, 'utf8');
