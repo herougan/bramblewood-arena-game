@@ -28,6 +28,10 @@
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
 - **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.
 - **Shots:** `docs/screens/profile2/`.
+## 2026-12-25 Package UISWARM1 (Codex)
+- Skills: the Contents page is gone; chapter icons and A to Z sit in one strip over the book.
+- Brambles on a phone: the three filters share one row. The collection score box shows under Cards only.
+- 3 text keys removed (12 packs); app script -506 characters. Shots `docs/screens/uiswarm1/codex-*`, notes `docs/design/uiswarm1/codex.md`.
 
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).
