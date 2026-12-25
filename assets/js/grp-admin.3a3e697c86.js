@@ -948,7 +948,7 @@ function readEditorFormIntoCard(){
   c.resist = [];
   c.tags = c.tags || [];
   c.flavor = document.getElementById('fFlavor').value.trim();
-  c.creatorNote = document.getElementById('fCreatorNote').value.trim();
+  { const el = document.getElementById('fCreatorNote'); if(el.value !== el.defaultValue) c.creatorNote = el.value.trim(); }
   const bounty = Number(document.getElementById('fBounty').value)||0;
   const bountyStone = Number(document.getElementById('fBountyStone').value)||0;
   const bountyMetal = Number(document.getElementById('fBountyMetal').value)||0;
@@ -3168,5 +3168,5 @@ function packOddsSummary(pack){
 }
 renderAdmin = bwGate(['ref-decks'], renderAdmin);
 renderEditor = bwGate(['skill-costs'], renderEditor);
-openCardEditor = bwGate(['skill-costs'], openCardEditor);
+openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor);
 renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
