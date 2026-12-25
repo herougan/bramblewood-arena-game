@@ -3416,6 +3416,34 @@
    "updated": "2026-12-25T21:52:35",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RANK2C",
+   "kind": "package",
+   "branch": "rank2",
+   "worktree": "/home/claude/wt-rank2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T22:21:34",
+   "updated": "2026-12-25T22:21:34",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "POLISH5",
+   "kind": "package",
+   "branch": "polish5",
+   "worktree": "/home/claude/wt-polish5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T22:37:55",
+   "updated": "2026-12-25T22:37:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
