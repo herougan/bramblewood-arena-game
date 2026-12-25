@@ -198,6 +198,51 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**EXLOOP1-1. The Expedition loop: fight, card or 1 Shell, Shop, system, two ways out** · Decide · Modes · asked 2026-12-25 · decided a
+- A fight comes before everything. The Shop opens after every fight; the round's system (Lab, Forge, Altar, Campfire, Temple) is entered from it once, or skipped. You leave by one of two ways, each naming the system after the next fight. A day's routes are the same for everyone and no system comes twice in a row. The boss fight has its own Shop.
+  - a) Path chosen on the way out of the Shop
+  - b) A separate path page before each fight
+  - c) No choice, the day deals the system
+- **Default:** a) Path chosen on the way out of the Shop
+- **Outcome:** Built (run.loop 5). Choosing the way well is worth 0.39 wins a run (640 seeds, se 0.12).
+
+**EXLOOP1-2. A new card may take an old one's place** · Decide · Modes · asked 2026-12-25 · decided a
+- Bots fought 40,000 matches: adding an average card to an army of 12 is worth nothing, and in 4 of 5 rewards even the best of the 3 cards added nothing, so card picks did not matter. Now a card you take or buy may replace one you have (or join as one more). Strong bots now take a card in 52% of rewards and cash out in 48%.
+  - a) Swap or add, your choice
+  - b) Add only, as before
+  - c) Always a swap
+- **Default:** a) Swap or add, your choice
+- **Outcome:** Built; works for rewards and the Shop.
+
+**EXLOOP1-3. Run money in small whole numbers** · Decide · Modes · asked 2026-12-25 · decided a
+- 3-4 Shells a fight, won or lost; a cash-out 1; cards 2-5; boons 3; artefacts 3-12; Trim 2; a reroll 1; holding one item is free. Money artefacts scale down; price cuts become "n Shells off at every Shop". The Shell name and icon stay. In bot leagues rerolling is worth 0.71 wins a run and saving with a hold 0.43.
+  - a) These numbers
+  - b) The old prices (40-260)
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5); EXBAL2 tunes.
+
+**EXLOOP1-4. Leaders evened for the new loop** · Decide · Modes · asked 2026-12-25 · decided a
+- The Wandering Traveller won 5.5 matches a run, the Mage 2.1. Bramble Health now: Traveller -4, Yeti -3, Wolfsbane -6, Mage +7, Legate +4, Elder +4. After: 3.0-4.3 wins (80 runs each, se 0.4). Card stats unchanged; old runs keep the old numbers.
+  - a) Even them by bramble Health
+  - b) Change their starting cards
+- **Default:** a) Even them by bramble Health
+- **Outcome:** Built (EX.L5.HP).
+
+**EXLOOP1-5. Options nobody should take leave the pool** · Decide · Modes · asked 2026-12-25 · decided a
+- Strong bots took Clear Sky, Still Air, Sea Spray, Culture and Strip 0-2% of the time, and Kindle never (the swap does it better); the Forge's free Whetstone always. New runs no longer offer them; the Whetstone stays an artefact. The Campfire's Rest is +20 and Cook +6. The boss comes from Maps 14-20.
+  - a) Take them out
+  - b) Keep and strengthen them
+- **Default:** a) Take them out
+- **Outcome:** Built (LOOP_OUT, EX.L5).
+
+**EXLOOP1-6. The foes you meet are bots of three skills** · Decide · Modes · asked 2026-12-25 · decided a
+- A stage's bots are strong, good and plain (2 : 3 : 1), so foes vary. Same seeds, 360 runs each: strong bots win 5.2 matches (10 wins in 22% of runs), good 4.1 (8%), plain 1.8, random 1.8 (0%). At the same record strong beats plain in 73% of matches and good 53%.
+  - a) Mixed skills
+  - b) All strong
+  - c) All plain
+- **Default:** a) Mixed skills
+- **Outcome:** Built (BOT_SKILL).
+
 **TESTFIX-1. No Rare in Map 5's fight 3** · Decide · Balance · asked 2026-12-25 · decided a
 - df3's rule (no Rare before Map 10) caught a Rare in 5-3's deck. Swap: -1 Cottonmouth Matriarch, -2 Planarian, +2 Nutria Reedcutter, +1 Constrictor (all in the map's pool; still 17 cards; Cottonmouth still leads off-deck per SKLEAD1). 400 games: 71.3 / 70.5 (seeds 7300 / 9100) vs target 68.
   - a) The swap
@@ -2059,6 +2104,13 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Remove the unused frames; keep the 5 maps as references
   - c) Wire the frames into their maps again
 - **Default:** a) Keep them; use mfr and mj1-mj4 as style references for the map redo
+
+**PROFILE2-1. What the Profile page no longer shows** · Decide · UI · asked 2026-12-25 · decided a
+- Cut: the three tiles (Collection level said the same as Collection score; Skins %), their captions, Rating number (in the rank's tooltip), the sync line under the name, Wallet names (tooltips keep them), Hobby (nothing read it), 'optional', the Medals and Upgrades captions, the second Sign out button, an empty match log. 'What rivals see' is now the 'How others see you' button. Account, birthday, tutorial resets and sign out fold into one line.
+  - a) As built
+  - b) Bring some back (say which)
+- **Default:** a
+- **Outcome:** Built (PROFILE2); shots docs/screens/profile2/.
 
 **PROFILE-1. Which profile cards take the map's art?** · Decide · UI · asked 2026-12-14 · decided a
 - Today the fight's opener puts the battlefield art behind both cards, yours and the rival's. You suggested only the enemy's.
@@ -11777,6 +11829,18 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - The artefacts and activities made Acts 2-3 easy: 1,350 runs gave Act 1 67%, a full clear 33% (Act 3 boss won 90%), against ROGUE4-1's 66% and 26%. Foes now bring: fights 80/80/84% of road strength by act, elites 72/77/80%, bosses 78/74/78%, rivals 75%; Health 50, activities unchanged. On fresh seeds (2 x 450 runs): Act 1 69% and 66%, clear 26% and 26%; 7 fights and 21.5 min for a clear.
   - a) The shares above
   - b) Keep ROGUE4-1's shares and weaken the strongest activities
+- **Default:** a
+
+**PUZZLE2-1. Puzzle screens follow the game's light and dark theme** · Decide · UI · asked 2026-12-25 · decided a
+- The mockups drew a dark stage. Built: the riddle screen and Codex page use the theme colours; glints are larger on Maps 1-10 (30 px, then 22 px); only the built kinds show.
+  - a) As built
+  - b) Always dark, as the mockups
+- **Default:** a
+
+**PUZZLE2-2. Look closer: the first tip is a speech bubble** · Decide · UI · asked 2026-12-25 · decided a
+- The design had a dock tip on Map 1's first find. Built: a short bubble over the glint, so the tip sits by the thing found and no conversation has to be written or skipped.
+  - a) Bubble
+  - b) A dock line from the Wandering Traveller
 - **Default:** a
 
 ## Stated rules · 2026-10-21
