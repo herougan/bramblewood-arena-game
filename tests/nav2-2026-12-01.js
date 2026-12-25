@@ -37,7 +37,7 @@ async function browser(){
     pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2200);
     await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); 1"); return {ctx, pg}; };
   const VIS = "const vis = e=>{ if(!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };";
-  const NAVBTN = ".topbar .pb-back, .topbar .pb-sc, #homeNavBtn, #ui14MapNavBtn, #settingsBtn, #energyPill, #accountChip, .play-subtabs .tab-btn, .codex-sub-tabs > .btn, .pl2-arena-tabs .tab-btn";
+  const NAVBTN = ".topbar .pb-back, .topbar .pb-sc, #brandHomeBtn, #ui14MapNavBtn, #settingsBtn, #energyPill, #accountChip, .play-subtabs .tab-btn, .codex-sub-tabs > .btn, .pl2-arena-tabs .tab-btn";
   const SUBNAV = ".page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs";
   try{
     // the phone: 44 px targets, one look, labels, the fade, the title instead of the plaque

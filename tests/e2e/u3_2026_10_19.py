@@ -68,8 +68,8 @@ async def map_part(b, w, h, phone):
     for tab in ['conquest', 'arena', 'raid', 'dungeons']:
         await pg.evaluate(f"(()=>{{ playSubTab = '{tab}'; switchTab('play'); return 1; }})()"); await pg.wait_for_timeout(600)
         r = await pg.evaluate("""(BOX)=>{ const box = new Function('return ' + BOX)();
-          const home = box('#homeNavBtn'), gear = box('#settingsBtn'), arena = box('#pageBackBar [data-pbsc="arena"]');
-          const el = document.getElementById('homeNavBtn');  /* 2026-11-27 (TESTFIX13): the one top bar's 🏠 and ⚙️ (UISWEEP3) */ let scroller = null;
+          const home = box('#brandHomeBtn'), gear = box('#settingsBtn'), arena = box('#pageBackBar [data-pbsc="arena"]');
+          const el = document.getElementById('brandHomeBtn');  /* 2026-11-27 (TESTFIX13): the one top bar's 🏠 and ⚙️ (UISWEEP3) */ let scroller = null;
           for(let a = el && el.parentElement; a && a !== document.body; a = a.parentElement){ const o = getComputedStyle(a).overflowX; if((o === 'auto' || o === 'scroll') && a.scrollWidth > a.clientWidth + 1){ scroller = a.className; break; } }
           return {home, gear, arena, emoji: el ? (el.querySelector('.tab-emoji img') ? el.querySelector('.tab-emoji img').getAttribute('alt') : el.querySelector('.tab-emoji').textContent) : null, scroller, tabHome: !!document.getElementById('playHomeTabBtn'), label: el && el.getAttribute('aria-label')}; }""", BOX)
         hm, gr = r['home'], r['gear']
@@ -112,7 +112,7 @@ async def map_part(b, w, h, phone):
     # the 🌰 goes Home
     await pg.evaluate("(()=>{ playSubTab = 'conquest'; switchTab('play'); return 1; })()"); await pg.wait_for_timeout(400)
     await pg.evaluate("document.querySelectorAll('#packOpenOverlay, .pack-open-overlay, .levelup-overlay').forEach(e=> e.remove()); document.querySelectorAll('[inert]').forEach(e=> { e.inert = false; }); document.documentElement.classList.remove('po2-open'); 1")  # 2026-11-27 (TESTFIX13): the map clears above pay a pack; its opener is modal over the bar and makes the app inert (as it should), so close it as a player would before the click
-    await pg.click('#homeNavBtn'); await pg.wait_for_timeout(500)  # 2026-11-27 (TESTFIX13): the bar's 🏠 (UISWEEP3)
+    await pg.click('#brandHomeBtn'); await pg.wait_for_timeout(500)  # 2026-11-27 (TESTFIX13): the bar's 🏠 (UISWEEP3)
     check(await pg.evaluate("currentTab === 'home'"), f'{tag}: the 🏠 goes Home')
     check(not errs, f'map@{w}: page errors {errs[:3]}')
     await ctx.close()

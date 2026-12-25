@@ -7256,6 +7256,13 @@
  "Go": "Ir",
  "{rarity} card": "Carta {rarity}",
  "Puzzles need a connection the first time. Try again soon.": "Os enigmas precisam de conexão na primeira vez. Tente de novo em breve.",
+ "Rating {n}": "Pontuação {n}",
+ "{n} to {tier}": "{n} para {tier}",
+ "Top tier": "Nível máximo",
+ "Play ranked": "Jogar ranqueada",
+ "Rank tiers": "Níveis de classificação",
+ "Top 50": "Top 50",
+ "Guest: not on the board": "Convidado: fora do placar",
  "About the Nest": "Sobre o Ninho",
  "Marsh": "Brejo",
  "Mountain": "Montanha"

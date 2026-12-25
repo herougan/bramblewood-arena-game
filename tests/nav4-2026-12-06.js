@@ -45,16 +45,16 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
         ok(await pg.evaluate(`nav4Of(currentTab)`) === k, tag + k + ': the page belongs to its Tier 1 page');
         const t = await pg.evaluate(()=> { const e = document.getElementById('pbTitle'); return e ? e.textContent : null; });
         ok(t === title, tag + k + ': the title reads ' + title + ' (got ' + t + ')');
-        ok((w < 561 || await pg.evaluate(vis('#pbTitle'))) && await pg.evaluate(()=> ['homeNavBtn', 'ui14MapNavBtn'].every(id=> { const e = document.getElementById(id); return e && !e.hidden && getComputedStyle(e).display !== 'none'; })) && await pg.evaluate(vis('#settingsBtn')), tag + k + ': the same bar (title on a wide screen, Home, Map, Settings)');
+        ok((w < 561 || await pg.evaluate(vis('#pbTitle'))) && await pg.evaluate(()=> (nav4Of(currentTab) === 'home' ? ['ui14MapNavBtn'] : ['brandHomeBtn', 'ui14MapNavBtn']).filter(id=> id === 'brandHomeBtn' || nav4Of(currentTab) !== 'home').every(id=> { const e = document.getElementById(id); return e && !e.hidden && getComputedStyle(e).display !== 'none'; })) && await pg.evaluate(vis('#settingsBtn')), tag + k + ': the same bar (title on a wide screen, Home, Map, Settings)');
         { // the Tier 1 row: every page, the current one highlighted, the others open their page
           const t1 = await pg.evaluate(()=>{ const nav = document.getElementById('nav4Tier1'); const here = [...nav.querySelectorAll('.is-here')].map(e=> e.id || e.dataset.t1); return {here, n: [...nav.children].filter(e=> !e.hidden && e.getBoundingClientRect().width > 0).length, sec: nav4Of(currentTab)}; });
-          const want = {home: 'homeNavBtn', map: 'ui14MapNavBtn', dungeons: 'dungeonKeyBtnTop'}[k] || k;
-          ok(k === 'profile' ? t1.here.length === 0 : t1.here.length === 1 && t1.here[0] === want, tag + k + ': the Tier 1 row marks only this page (' + JSON.stringify(t1.here) + ')');
-          ok(t1.n >= 7, tag + k + ': the Tier 1 row holds Main Menu, Map, Codex, Camp Grounds, Shoppes, Arena, Dungeons (' + t1.n + ')'); }
+          const want = {map: 'ui14MapNavBtn', dungeons: 'dungeonKeyBtnTop'}[k] || k;
+          ok(k === 'profile' || k === 'home' /* 2026-12-25 (UISWARM1-HOME, owner 10:38: the title logo is the way to the main menu) */ ? t1.here.length === 0 : t1.here.length === 1 && t1.here[0] === want, tag + k + ': the Tier 1 row marks only this page (' + JSON.stringify(t1.here) + ')');
+          ok(t1.n >= 6, tag + k + ': the Tier 1 row holds Map, Codex, Camp Grounds, Shoppes, Arena, Dungeons (' + t1.n + ')'); }
         ok(await pg.evaluate(visJS) <= 1, tag + k + ': the top bar plus at most one Tier 2 row');
       }
       // every Tier 1 button opens its page
-      for(const [id, sec] of [['[data-t1=codex]', 'codex'], ['[data-t1=camp]', 'camp'], ['[data-t1=shops]', 'shops'], ['[data-t1=arena]', 'arena'], ['#dungeonKeyBtnTop', 'dungeons'], ['#ui14MapNavBtn', 'map'], ['#homeNavBtn', 'home']]){
+      for(const [id, sec] of [['[data-t1=codex]', 'codex'], ['[data-t1=camp]', 'camp'], ['[data-t1=shops]', 'shops'], ['[data-t1=arena]', 'arena'], ['#dungeonKeyBtnTop', 'dungeons'], ['#ui14MapNavBtn', 'map']]){
         await go(pg, "switchTab('profile')"); await pg.evaluate(`document.querySelector(${JSON.stringify('#nav4Tier1 ' + id)}).click()`); await pg.waitForTimeout(1600);
         ok(await pg.evaluate(()=> nav4Of(currentTab)) === sec, tag + id + ' opens ' + sec); }
       // the Tier 2 rows: every screen has exactly one home and its button is marked

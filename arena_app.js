@@ -27047,7 +27047,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<span class="ar3-chip" title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></span>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -27090,7 +27090,7 @@ function renderArenaSubTabInner(body, title){
           : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`) /* 2026-11-19 (package REL2): the first-visit PvP line, until a first match */ + live}
       </section>`;
   body.innerHTML = `
-    <div class="ar3-scene map-theme-marena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
+    <div class="ar3-scene map-theme-marena uwr-arena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
       <i class="ar2-bunting" aria-hidden="true"></i>
       <div class="ar3-motes" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*41)%92 + 4}%; animation-delay:${-((k*1.7)%8).toFixed(1)}s; animation-duration:${8 + (k*0.7)%5}s"></i>`).join('')}</div>
       <h2 class="sr-only">🏟️ ${escapeHtml(title)}</h2>
@@ -27104,6 +27104,7 @@ function renderArenaSubTabInner(body, title){
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
+  body.querySelector('[data-uwr-go]')?.addEventListener('click', ()=> switchTab('ranking')); // 2026-12-25 (UISWARM1-RANKING): the rank chip opens Ranking
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
   econ4WireShelf(body, ()=> renderArenaSubTab(body));
@@ -31876,13 +31877,6 @@ function conquestPanTo(mapId, body, progress){
 // 2026-10-08 (user: "settings, home and energy can be fitted into the existing map UI; then remove
 // the header and expand the map"): the Home / Settings / Energy cluster is overlaid on the map's top
 // right, beside the compass, and the row it used to sit on collapses when it has no sub-tabs.
-// 2026-10-08 (user): the Bramblewood Arena logo at the top left goes Home (not mid-match).
-(function wireBrandHome(){
-  const go = ()=>{ if(matchState && !matchState.over) return; if(typeof exitConquestImmersive==='function') exitConquestImmersive(); switchTab('home'); };
-  const bind = ()=>{ const b = document.getElementById('brandHomeBtn'); if(!b || b.dataset.wired) return; b.dataset.wired = '1';
-    b.addEventListener('click', go); b.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else setTimeout(bind, 0);
-})();
 // Rotating tips (2026-10-08, user: "this tip should change here and there, from a collection of
 // cool tips; they move and fade out"). Shuffled once per page, one every ~7 s, each sliding in,
 // holding, then drifting out. Pauses while the tab is hidden.
@@ -65577,7 +65571,7 @@ function nav5MenuHTML(o){
   const sub = o.locked ? homeLockHTML() : o.rejoin ? `<span class="n5-sub">${escapeHtml(_t('Continue'))} ▶️</span><span>${escapeHtml(o.rejoin)}</span>`
     : nf ? `<span class="n5-sub">${escapeHtml(nf.map.name || '')}</span><span>${escapeHtml(nf.node.icon || '⚔️')} ${escapeHtml(nf.node.name || '')}</span>` : '';
   const explore = `<button type="button" class="n5-box n5-explore" id="homeExploreBtn"${id && MAP_ART_IDS.has(id) ? ` style="background-image:url('${escapeAttr(artUrl('maps/' + id))}')"` : ''}><span class="n5-h">${escapeHtml(TX('ui.nav5-explore'))}</span>${sub}</button>`;
-  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
+  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = ['codex', 'camp', 'shop', 'arena', 'dungeons'].map(k=> NAV3_TABS.find(t=> t.k === k)).map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}">${areaSpriteHTML('tiles/' + {codex: 'daily' /* the post with the scroll */, camp: 'nest', shop: 'market', arena: 'arena', dungeons: 'dungeon'}[t.k], t.ico)}<b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
     ${explore}
     <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.ex-title'))}</span><span>${shut ? '🔒' : escapeHtml(expMenuLine())}</span></button>
@@ -67329,7 +67323,7 @@ const NAV4_T2 = {
     {key: 'achievements', icon: '🏅', get name(){ return _t('Achievements'); }, open: ()=> true, go: ()=>{ achvFilter = 'all'; switchTab('achievements'); }, here: ()=> currentTab === 'achievements'},
     ...COMMUNITY_TABS.map(([t, ic, l])=> ({key: t, icon: ic, get name(){ return _t(l); }, open: ()=> tabOpen(t), go: ()=> switchTab(t), here: ()=> currentTab === t}))],
 };
-// 2026-12-06 (NAV4, coordinator: the top bar carries Tier 1): Main Menu and Map are the template's 🏠 / 🗺️, the Dungeons button is the 🗝️ with its key count; these are the rest
+// 2026-12-06 (NAV4, coordinator: the top bar carries Tier 1): Map is the template's 🗺️, the Dungeons button is the 🗝️ with its key count; these are the rest
 const NAV4_T1 = [
   {key: 'codex', icon: '📖', get name(){ return _t('Codex'); }, open: ()=> tabOpen('codex'), go: ()=> homeGo('codex')},
   {key: 'camp', icon: '⛺', get name(){ return TX('ui.nav4-camp-grounds'); }, open: ()=> tabOpen('deck'), go: ()=> homeGo('deck')},
@@ -67342,7 +67336,7 @@ function nav4Tier1Sync(tab){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
     let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
   if(key) key.classList.toggle('is-here', sec === 'dungeons');
-  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} }); // the row scrolls: the current page's button is brought into view // 2026-12-07 (TESTFIX33): measured inside the row (offsetLeft counted from the bar), never under the pinned 🏠
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2; }); // the row scrolls to the current page's button
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 // NAV4:END
@@ -67384,7 +67378,6 @@ function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} n
 // 2026-12-18 (UIUX1-A, owner 12-18 01:05 "Execute on the choices we made"): A is the default; the phone bar is Home, Map, Camp, Shop, More; the rail (768 px up) lists the Tier 1 places, Profile and Settings at the foot.
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home') /* 2026-12-23 (POLISH1223): "Main Menu" is NAV5's layout A only */, go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
@@ -67417,7 +67410,7 @@ function nav3Mount(){
   // 2026-12-23 (NAV5): the controls sit in one box; layout A floats it at the top right (B / C: display:contents)
   const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.k === 'home' ? ' id="nav3Home"' : ''}${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
@@ -69774,43 +69767,41 @@ async function loadLeaderboard(){
   }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
   if(currentTab==='ranking') renderRanking();
 }
+// 2026-12-25 (package UISWARM1-RANKING): the owner's mix of "podium" and "tier ladder" (12-23); each tier is a painted map, no boxed panels
+const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
+function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; } // the lowest rating of tier i (rankForRating's own edges)
 function renderRanking(){
-  const root = document.getElementById('view-ranking');
-  const myRank = rankForRating(myRating);
-  root.innerHTML = `
-    <div class="panel">
-      <h2>🏆 Your Rank</h2>
-      <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Your rating goes up and down with your Online Raid and Ranked 1v1 results.' : escapeHtml(TX('ui.rating-moves-with-pvp-ranked'))}</p>
-      <div class="rank-me-row">
-        <div class="rank-me-tile"><div class="rank-me-label">Tier</div><div class="rank-me-value">${myRank.label}</div></div>
-        <div class="rank-me-tile"><div class="rank-me-label">Rating</div><div class="rank-me-value">${Math.round(myRating)}</div></div>
-      </div>
-      ${isSignedIn() ? '' : `<p class="panel-sub rank-guest-note">⚠️ You're playing as a guest — your rating is tracked on this device only and won't appear on the leaderboard below until you sign in.</p>`}
+  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
+  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
+  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
+  root.innerHTML = `<div class="uwr">
+    <div class="uwr-side">
+      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
+        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
+        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
+        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
+        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
+      </section>
+      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
+      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
     </div>
-    <div class="panel">
-      <h2>🌍 Leaderboard <span class="panel-sub-inline">(top 50 signed-in players)</span></h2>
+    <section class="uwr-board">
+      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
       <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
         : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
         : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </div>`;
+    </section>
+  </div>`;
+  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
+  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
   if(cloudLeaderboard===null) loadLeaderboard();
 }
 function leaderboardTableHTML(rows){
   // 2026-10-18 (R3-WP3): Online Raid is hidden (ONLINE_RAID_VISIBLE), so point at the rated fights that exist: Arena PvP and Ranked Live.
   if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  return `<div class="rank-table">
-    <div class="rank-row rank-row-head"><span>#</span><span>Player</span><span>Tier</span><span>Rating</span></div>
-    ${rows.map((r,i)=>{
-      const tier = rankForRating(r.rating);
-      const isMe = cloudUserId && r.id===cloudUserId;
-      return `<div class="rank-row ${isMe?'is-me':''}">
-        <span>${i+1}</span>
-        <span>${escapeHtml(r.display_name||'Woodland Warrior')}${isMe?' (you)':''}</span>
-        <span>${tier.label}</span>
-        <span>${Math.round(r.rating)}</span>
-      </div>`;
-    }).join('')}
-  </div>`;
+  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
+    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
+  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
 }
 
 /* ============================================================
@@ -71824,8 +71815,7 @@ function switchTab(tab, covered){
   // 2026-09-20: the old always-visible tab strip is gone (see renderHome's own comment) — the
   // topbar's Home button is the one persistent way back, so it hides itself while you're
   // already there instead of doing nothing when clicked.
-  const homeBtn = document.getElementById('homeNavBtn');
-  if(homeBtn){ homeBtn.classList.toggle('is-here', tab==='home'); homeBtn.toggleAttribute('aria-current', tab==='home'); } // 2026-11-27 (UISWEEP3): the core never moves; the button of the place you are on is filled
+  { const b = document.getElementById('brandHomeBtn'), t = TX('ui.nav4-main-menu'); if(b){ b.title = t; b.setAttribute('aria-label', t); } }
   try{ refreshTopbarDungeonKey(tab); }catch(e){} // 2026-10-16 (user: "the daily dungeon key logo ... beside HOME ... (same throughout)")
   try{ ui14SyncMapNav(tab); }catch(e){} // 2026-11-02 (package UI14, JJ16)
   // Item #275 (2026-09-20, "the header is unnecessary on the home page"... "Home button should
@@ -71841,7 +71831,7 @@ function switchTab(tab, covered){
   }
   nav3Sync(); // 2026-12-04 (NAV3)
 }
-document.getElementById('homeNavBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} switchTab('home'); });
+document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); }); // 2026-12-25 (UISWARM1-HOME): the title logo is the one way to the main menu
 // 2026-11-02 (package UI14, owner JJ16): the topbar's 🗺️ goes straight to the conquest map (the map you were on), from any feature page (Codex,
 // Deck, Forge, Profile...). Shown where 🏠 is, once the conquest map is open (Tutorial done); not on Home or Play, which have their own way there.
 function ui14SyncMapNav(tab){

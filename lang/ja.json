@@ -7256,6 +7256,13 @@
  "Go": "行く",
  "{rarity} card": "{rarity}カード",
  "Puzzles need a connection the first time. Try again soon.": "パズルは初回に通信が必要です。少ししてから試してね。",
+ "Rating {n}": "レーティング {n}",
+ "{n} to {tier}": "{tier}まであと{n}",
+ "Top tier": "最高ランク",
+ "Play ranked": "ランク戦をする",
+ "Rank tiers": "ランクの段階",
+ "Top 50": "トップ50",
+ "Guest: not on the board": "ゲスト：ランキング対象外",
  "About the Nest": "ネストについて",
  "Marsh": "湿原",
  "Mountain": "山"

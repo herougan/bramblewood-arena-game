@@ -33,7 +33,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       await pg.evaluate(()=> switchTab('codex')); await pg.waitForTimeout(600); // 2026-12-23 (NAV5): the main menu has no nav bar; it is checked on a page
       const r = await pg.evaluate(()=>{ const t = document.getElementById('nav3Tabs').getBoundingClientRect(); return {w: Math.round(t.width), left: Math.round(t.left), sw: document.documentElement.scrollWidth, iw: innerWidth}; });
       ok(r.w === rail && r.left === 0 && r.sw <= r.iw, `${w}: rail ${rail} px (${JSON.stringify(r)})`);
-      for(const k of ['home', 'road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', 'settings']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), `${w}: rail has ${k}`);
+      for(const k of ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', 'settings']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), `${w}: rail has ${k}`);
       ok(!(await pg.evaluate(vis('#nav3Tabs [data-n3="more"]'))), `${w}: no More on the rail`);
       const ys = await pg.evaluate(()=> ['profile', 'settings', 'dungeons'].map(k=> Math.round(document.querySelector(`#nav3Tabs [data-n3="${k}"]`).getBoundingClientRect().top)));
       ok(ys[0] > ys[2] && ys[1] > ys[0], `${w}: Profile and Settings at the foot (${ys})`);
@@ -47,7 +47,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       await rp.keyboard.press('Enter'); await rp.waitForTimeout(500); ok(await open2(), 'rail Settings opens by keyboard (Enter)');
       await rp.keyboard.press('Escape'); await rp.close(); }
     const pg = await open(390); await pg.evaluate(()=> switchTab('codex')); await pg.waitForTimeout(600);
-    for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), 'phone bar has ' + k);
+    for(const k of ['road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), 'phone bar has ' + k);
     for(const k of ['codex', 'arena', 'dungeons', 'profile', 'settings']) ok(!(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`))), 'phone bar leaves out ' + k);
     // ---- More sheet: opens, holds the five places, traps focus, closes four ways
     await pg.click('#nav3Tabs [data-n3="more"]'); await pg.waitForTimeout(300);

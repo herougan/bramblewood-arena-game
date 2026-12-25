@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6d431f741a3d', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'c7d708502961', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7320,7 +7320,7 @@ function loadBattlefieldBgOverride(){ try{ return localStorage.getItem(BATTLEFIE
 function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_KEY, v); }catch(e){} }
 const SCENE_OF_MAP = {mtg:'meadow', mdd:'canopy', msf:'canopy', msn:'canopy'  , m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy',   m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
-const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d"};
+const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","areas/tiles/arena":"c9e76f1b83","areas/tiles/daily":"66b6a70be3","areas/tiles/dungeon":"6d53379c1e","areas/tiles/forge":"20f8c6dd3f","areas/tiles/gate":"a1c1a5d868","areas/tiles/market":"9790a3383e","areas/tiles/nest":"57386bd8b4","areas/tiles/raid":"fe56ce6468","areas/tiles/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d"};
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj'  ,'mtg','mcm','mrf','mdd','msf','msn'  ,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg'  ]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
@@ -17982,7 +17982,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<span class="ar3-chip" title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></span>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -18024,7 +18024,7 @@ function renderArenaSubTabInner(body, title){
           : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`)   + live}
       </section>`;
   body.innerHTML = `
-    <div class="ar3-scene map-theme-marena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
+    <div class="ar3-scene map-theme-marena uwr-arena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
       <i class="ar2-bunting" aria-hidden="true"></i>
       <div class="ar3-motes" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*41)%92 + 4}%; animation-delay:${-((k*1.7)%8).toFixed(1)}s; animation-duration:${8 + (k*0.7)%5}s"></i>`).join('')}</div>
       <h2 class="sr-only">🏟️ ${escapeHtml(title)}</h2>
@@ -18038,6 +18038,7 @@ function renderArenaSubTabInner(body, title){
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } }
   arenaWireModes(body, ()=> renderArenaSubTab(body));
+  body.querySelector('[data-uwr-go]')?.addEventListener('click', ()=> switchTab('ranking'));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); }));
   wireArenaFieldShowcase(body);
   econ4WireShelf(body, ()=> renderArenaSubTab(body));
@@ -21595,12 +21596,6 @@ function conquestPanTo(mapId, body, progress){
     setTimeout(go, outMs);
   } else go();
 }
-(function wireBrandHome(){
-  const go = ()=>{ if(matchState && !matchState.over) return; if(typeof exitConquestImmersive==='function') exitConquestImmersive(); switchTab('home'); };
-  const bind = ()=>{ const b = document.getElementById('brandHomeBtn'); if(!b || b.dataset.wired) return; b.dataset.wired = '1';
-    b.addEventListener('click', go); b.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else setTimeout(bind, 0);
-})();
 const REL2_TOUCH = (()=>{ try{ return !!(window.matchMedia && window.matchMedia('(hover: none)').matches); }catch(e){ return false; } })();
 const GAME_TIPS = [
   TX('tutorial.drop-a-card-on-the-graveyard'),
@@ -46050,7 +46045,7 @@ function nav5MenuHTML(o){
   const sub = o.locked ? homeLockHTML() : o.rejoin ? `<span class="n5-sub">${escapeHtml(_t('Continue'))} ▶️</span><span>${escapeHtml(o.rejoin)}</span>`
     : nf ? `<span class="n5-sub">${escapeHtml(nf.map.name || '')}</span><span>${escapeHtml(nf.node.icon || '⚔️')} ${escapeHtml(nf.node.name || '')}</span>` : '';
   const explore = `<button type="button" class="n5-box n5-explore" id="homeExploreBtn"${id && MAP_ART_IDS.has(id) ? ` style="background-image:url('${escapeAttr(artUrl('maps/' + id))}')"` : ''}><span class="n5-h">${escapeHtml(TX('ui.nav5-explore'))}</span>${sub}</button>`;
-  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
+  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = ['codex', 'camp', 'shop', 'arena', 'dungeons'].map(k=> NAV3_TABS.find(t=> t.k === k)).map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}">${areaSpriteHTML('tiles/' + {codex: 'daily'  , camp: 'nest', shop: 'market', arena: 'arena', dungeons: 'dungeon'}[t.k], t.ico)}<b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
     ${explore}
     <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.ex-title'))}</span><span>${shut ? '🔒' : escapeHtml(expMenuLine())}</span></button>
@@ -47468,7 +47463,7 @@ function nav4Tier1Sync(tab){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
     let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
   if(key) key.classList.toggle('is-here', sec === 'dungeons');
-  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} });
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2; });
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs')], on = bars.map(e=> e.scrollWidth - e.clientWidth - e.scrollLeft > 6); bars.forEach((e, i)=>{ if(e.classList.contains('has-more') !== on[i]) e.classList.toggle('has-more', on[i]); }); }
@@ -47500,7 +47495,6 @@ function nav3Layout(){ try{ const v = localStorage.getItem(NAV3_KEY); return v =
 function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} nav3Apply(); try{ if(currentTab === 'home') renderHome(); refreshPageBar(); }catch(e){} }
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home')  , go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
@@ -47531,7 +47525,7 @@ function nav3Mount(){
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
   const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.k === 'home' ? ' id="nav3Home"' : ''}${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
@@ -48907,42 +48901,39 @@ async function loadLeaderboard(){
   }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
   if(currentTab==='ranking') renderRanking();
 }
+const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
+function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; }
 function renderRanking(){
-  const root = document.getElementById('view-ranking');
-  const myRank = rankForRating(myRating);
-  root.innerHTML = `
-    <div class="panel">
-      <h2>🏆 Your Rank</h2>
-      <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Your rating goes up and down with your Online Raid and Ranked 1v1 results.' : escapeHtml(TX('ui.rating-moves-with-pvp-ranked'))}</p>
-      <div class="rank-me-row">
-        <div class="rank-me-tile"><div class="rank-me-label">Tier</div><div class="rank-me-value">${myRank.label}</div></div>
-        <div class="rank-me-tile"><div class="rank-me-label">Rating</div><div class="rank-me-value">${Math.round(myRating)}</div></div>
-      </div>
-      ${isSignedIn() ? '' : `<p class="panel-sub rank-guest-note">⚠️ You're playing as a guest — your rating is tracked on this device only and won't appear on the leaderboard below until you sign in.</p>`}
+  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
+  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
+  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
+  root.innerHTML = `<div class="uwr">
+    <div class="uwr-side">
+      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
+        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
+        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
+        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
+        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
+      </section>
+      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
+      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
     </div>
-    <div class="panel">
-      <h2>🌍 Leaderboard <span class="panel-sub-inline">(top 50 signed-in players)</span></h2>
+    <section class="uwr-board">
+      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
       <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
         : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
         : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </div>`;
+    </section>
+  </div>`;
+  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
+  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
   if(cloudLeaderboard===null) loadLeaderboard();
 }
 function leaderboardTableHTML(rows){
   if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  return `<div class="rank-table">
-    <div class="rank-row rank-row-head"><span>#</span><span>Player</span><span>Tier</span><span>Rating</span></div>
-    ${rows.map((r,i)=>{
-      const tier = rankForRating(r.rating);
-      const isMe = cloudUserId && r.id===cloudUserId;
-      return `<div class="rank-row ${isMe?'is-me':''}">
-        <span>${i+1}</span>
-        <span>${escapeHtml(r.display_name||'Woodland Warrior')}${isMe?' (you)':''}</span>
-        <span>${tier.label}</span>
-        <span>${Math.round(r.rating)}</span>
-      </div>`;
-    }).join('')}
-  </div>`;
+  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
+    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
+  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
 }
 let myGuild = null;
 let myGuildMembers = null;
@@ -50699,8 +50690,7 @@ function switchTab(tab, covered){
   const wrap = document.getElementById('appWrap');
   if(wrap) wrap.classList.toggle('in-match', tab==='play' && !!matchState);
   document.body.classList.toggle('bw-in-match', tab==='play' && !!matchState);
-  const homeBtn = document.getElementById('homeNavBtn');
-  if(homeBtn){ homeBtn.classList.toggle('is-here', tab==='home'); homeBtn.toggleAttribute('aria-current', tab==='home'); }
+  { const b = document.getElementById('brandHomeBtn'), t = TX('ui.nav4-main-menu'); if(b){ b.title = t; b.setAttribute('aria-label', t); } }
   try{ refreshTopbarDungeonKey(tab); }catch(e){}
   try{ ui14SyncMapNav(tab); }catch(e){}
   if(wrap){
@@ -50709,7 +50699,7 @@ function switchTab(tab, covered){
   }
   nav3Sync();
 }
-document.getElementById('homeNavBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} switchTab('home'); });
+document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); });
 function ui14SyncMapNav(tab){
   const b = document.getElementById('ui14MapNavBtn'); if(!b) return;
   let open = true; try{ open = !!loadTutorialDone(); }catch(e){}

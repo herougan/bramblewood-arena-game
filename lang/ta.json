@@ -7257,6 +7257,13 @@
  "Go": "செல்",
  "{rarity} card": "{rarity} அட்டை",
  "Puzzles need a connection the first time. Try again soon.": "முதல் முறை புதிர்களுக்கு இணைய இணைப்பு தேவை. சிறிது நேரத்தில் மீண்டும் முயலவும்.",
+ "Rating {n}": "ரேட்டிங் {n}",
+ "{n} to {tier}": "{tier} நிலைக்கு இன்னும் {n}",
+ "Top tier": "உச்ச நிலை",
+ "Play ranked": "தரவரிசை ஆட்டம்",
+ "Rank tiers": "தரநிலைப் படிகள்",
+ "Top 50": "முதல் 50",
+ "Guest: not on the board": "விருந்தினர்: பட்டியலில் இல்லை",
  "About the Nest": "கூடு பற்றி",
  "Marsh": "சதுப்புநிலம்",
  "Mountain": "மலை"

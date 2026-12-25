@@ -7256,6 +7256,13 @@
  "Go": "前往",
  "{rarity} card": "{rarity}卡牌",
  "Puzzles need a connection the first time. Try again soon.": "首次開啟謎題需要連線。請稍後再試。",
+ "Rating {n}": "積分 {n}",
+ "{n} to {tier}": "距 {tier} 還差 {n}",
+ "Top tier": "最高段位",
+ "Play ranked": "排位對戰",
+ "Rank tiers": "段位階梯",
+ "Top 50": "前 50 名",
+ "Guest: not on the board": "訪客：不上榜",
  "About the Nest": "關於巢穴",
  "Marsh": "沼澤",
  "Mountain": "高山"
