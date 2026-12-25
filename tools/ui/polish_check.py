@@ -74,6 +74,10 @@ SCREENS = {
     'promotion': S("switchTab('promotion')", 'renderPromotionPage', r'\.promo', 'promotion'),
 }
 
+# 2026-12-25 (MAPS2238): the small stops on the road map, one screen each (way-<key>); opened only when named
+SCREENS.update({f'way-{k}': S(f"pzCall('wayCurio', MAP_CURIOSITIES.find(c=> c.key === '{k}'))", 'wayCurio wayTalk', r'\.way-', f'way-{k}', '.way-scene')
+                for k in re.findall(r"\{key:'([\w-]+)', map:'\w+', icon:[^\n]*dialogue:'cur_", open(os.path.join(ROOT, 'arena_app.js'), encoding='utf-8').read())})
+
 # (screen or '*', rule, regex on the element's name, why it stays). Keep it short; every row needs a reason.
 EXCEPT = [
     ('*', 'small', r'(card-tile|board-card|hq-tile|div\.nm|div\.stats)', 'card-face text is drawn at card scale (style guide section 2)'),
@@ -346,7 +350,7 @@ def main():
     unknown = [n for n in a.screens if n not in SCREENS]
     if unknown: ap.error('unknown screen: ' + ' '.join(unknown))
     t0 = time.time()
-    results = asyncio.run(check(a.screens or list(SCREENS), [int(x) for x in a.widths.split(',')], a.langs.split(','), a.page))
+    results = asyncio.run(check(a.screens or [n for n in SCREENS if not n.startswith('way-')], [int(x) for x in a.widths.split(',')], a.langs.split(','), a.page))
     for n, res in results.items():
         g = grouped(res['findings'])
         print(f"{n}: {len(g)} faulty element(s)" + ''.join(f'\n  ERROR {e}' for e in res['errors']))

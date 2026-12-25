@@ -21489,21 +21489,21 @@ const DIALOGUES = {
   ]},
   // 2026-12-25 (package MAPS2238, SPREAD1-CUR): the discoveries of Maps 22-38 (docs/design/maps2238-2026-12-25.md), played in the wayside scene. Beside the usual fields a line may carry
   // when (curioIf), keep (remembered as flag cur:<key>; '?cond' = come back when it holds), gift (paid once), hero / move / look (the picture; look = css), wait [ms, label] (nobody taps), blink ms + dark
-  // (the light goes out and on), even (equal choices), stay (not over yet); an option may carry cost + poor, once, keep, done, dark. '@<state>' opens a later visit, '@done' lines answer afterwards.
+  // (the light goes out and on), even (equal choices), strew (Leaves on the ground), stay (not over yet); an option may carry cost + poor, once, keep, done, dark. '@<state>' opens a later visit, '@done' lines answer afterwards.
   cur_mfs_pup: {lines:[
     {text:'A seal pup lies on the slush, ten steps away.', look:'height:45%'},
     {text:'Stand still, and it may come to you.', wait:[6000, 'near'], options:[{label:'Step closer', goto:'gone'}]},
     {label:'gone', text:'It slides under the ice. Further out, a small nose comes up to see if you are still there.', look:'opacity:0; transform:translateY(50%)', stay:true, goto:'__end'},
     {label:'near', text:'It comes all the way over, sniffs your boot and leaves a fish on it.', gift:{kibble:2}},
-    {label:'@done', text:'The pup opens one eye, sees that it is you, and goes back to sleep.'},
+    {label:'@done', text:'The pup looks up, sees that it is you, and stays right where it is.'},
   ]},
   cur_mtp_hermit: {lines:[
     {text:'This hermit crab has outgrown its shell. Three empty ones lie beside the pool.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
-    {label:'tall', text:'Too heavy. It takes two steps and tips over backwards.', goto:'again'},
-    {label:'crack', text:'The next wave comes straight in through the crack.', goto:'again'},
+    {label:'tall', text:'Too heavy. It takes two steps and tips over backwards.', move:'jolt', goto:'again'},
+    {label:'crack', text:'The next wave comes straight in through the crack.', move:'splash', goto:'again'},
     {label:'again', text:'It climbs out and looks at the others.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
     {label:'blue', text:'It turns round twice inside and settles. Fifteen Leaves were stuck in the old shell, and it leaves them to you.', hero:'salvager-hermit-crab', gift:{gold:15}},
-    {label:'@done', text:'The crab still lives in the blue shell. It has put a bit of seaweed on the roof.'},
+    {label:'@done', text:'The crab still lives in the blue shell. It has brought home some driftwood.'},
   ]},
   cur_mv_notice: {lines:[
     {text:'A notice is nailed to the post. The drawing is poor, but it is you. Reward: 12 Leaves.'},
@@ -21533,12 +21533,12 @@ const DIALOGUES = {
   ]},
   cur_mbs_pigeon: {lines:[
     {who:'courier-pigeon', text:'I fly over anything, but not over this field. Both sides throw things.'},
-    {who:'courier-pigeon', text:'This letter is for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?', options:[{label:'I will take it.', goto:'take'}, {label:'Not today.', goto:'no'}]},
+    {who:'courier-pigeon', text:'I have a letter for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?', options:[{label:'I will take it.', goto:'take'}, {label:'Not today.', goto:'no'}]},
     {label:'no', who:'courier-pigeon', text:'I will wait here.', stay:true, goto:'__end'},
-    {label:'take', text:'The letter weighs almost nothing. The wax is still soft.', even:true, options:[{label:'Put it away', goto:'away', keep:'sealed', done:true}, {label:'Read it', goto:'read', keep:'open', done:true}]},
+    {label:'take', text:'It digs the letter out of its bag. The wax is still soft.', even:true, options:[{label:'Put it away', goto:'away', keep:'sealed', done:true}, {label:'Read it', goto:'read', keep:'open', done:true}]},
     {label:'away', text:'You put it in the inside pocket, where it stays dry.', goto:'__end'},
     {label:'read', text:'“In fog I follow your drum. Then I know which way home is.” The wax will not close again.'},
-    {label:'@done', when:'seen:cur_mrf_lookout', text:'The pigeon is asleep, with its head under its wing.'},
+    {label:'@done', when:'seen:cur_mrf_lookout', text:'The pigeon has a new letter in its beak. It is waiting for the dark.'},
     {label:'@done', who:'courier-pigeon', text:'The Watchtowers lie further along the road. There is no hurry.'},
   ]},
   cur_mpc_lizard: {lines:[
@@ -21561,10 +21561,10 @@ const DIALOGUES = {
     {who:'carrion-beetle', text:'Good day. Ten Leaves, laid end to end, would just about reach me.', options:[{label:'Lay down 10 Leaves', goto:'laid', cost:{gold:10}, poor:'poor', keep:'?wins+3'}, {label:'I need them.', goto:'no'}]},
     {label:'poor', text:'You count what you have. It is less than ten.', stay:true, goto:'__end'},
     {label:'no', who:'carrion-beetle', text:'Of course. I am in no hurry.', stay:true, goto:'__end'},
-    {label:'laid', text:'It walks across, one Leaf at a time, and wipes its feet on the last one.', move:'sidle', stay:true, goto:'__end'},
-    {label:'@wait', text:'Ten Leaves lie across the tar, with small footprints on them.', stay:true, goto:'__end'},
+    {label:'laid', text:'It walks across, one Leaf at a time, and wipes its feet on the last one.', move:'sidle', strew:10, stay:true, goto:'__end'},
+    {label:'@wait', text:'Ten Leaves lie across the tar, with small footprints on them.', strew:10, stay:true, goto:'__end'},
     {label:'@ready', who:'carrion-beetle', text:'There you are. I buried something for you, so that nobody else would find it.', gift:{dust:30, kibble:1}},
-    {label:'@done', text:'The Leaves are still there. Other beetles use them now.'},
+    {label:'@done', text:'The Leaves are still there. Other beetles use them now.', strew:10},
   ]},
   cur_mbc_shell: {lines:[
     {text:'Something round shows in the canyon wall, no bigger than a coin. Somebody left a brush on the ledge.', look:'clip-path:circle(13% at 50% 55%)', options:[{label:'Brush the stone', goto:'b1'}]},
@@ -21609,8 +21609,8 @@ const DIALOGUES = {
     {label:'sun', text:'It shakes its head. Sunbeams are gone by evening.', goto:'ask'},
     {label:'rain', text:'It shakes its head. Rain holds nothing up.', goto:'ask'},
     {label:'ask', who:'slow-loris', text:'Look at the roots. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
-    {label:'fig', text:'It drops its hands and laughs without a sound. Then it shares its figs with you.', move:'hop', gift:{kibble:3}},
-    {label:'@done', text:'The loris puts a finger to its lips. You both know.'},
+    {label:'fig', text:'It laughs behind its hands, without a sound. Then it shares its figs with you.', move:'hop', gift:{kibble:3}},
+    {label:'@done', text:'The loris covers its mouth again when it sees you. You both know.'},
   ]},
   cur_mbk_trebuchet: {lines:[
     {text:'The siege ended last spring. Nobody told the beavers, and their trebuchet is still loaded.'},
@@ -21623,7 +21623,7 @@ const DIALOGUES = {
   ]},
   cur_mfj_ermine: {lines:[
     {when:'cur:trebuchet-crew=fly', text:'There is a big round hole in the ice, with chips of stone all around it. It was not there last week.'},
-    {text:'An ermine pushes a flat stone across the ice to you. It sits down on the far side and waits.', even:true, options:[{label:'A small push', goto:'small', once:true}, {label:'A firm push', goto:'firm', once:true}, {label:'With all your strength', goto:'hard'}]},
+    {text:'An ermine pushes a flat stone across the ice to you. It runs back to the far side and waits.', even:true, options:[{label:'A small push', goto:'small', once:true}, {label:'A firm push', goto:'firm', once:true}, {label:'With all your strength', goto:'hard'}]},
     {label:'small', text:'It stops halfway. The ermine walks out and pushes it back to you.', goto:'again'},
     {label:'firm', text:'It stops at the ermine\'s paws. The ermine seems to have hoped for more.', goto:'again'},
     {label:'again', text:'The stone is back at your feet.', even:true, options:[{label:'A small push', goto:'small', once:true}, {label:'A firm push', goto:'firm', once:true}, {label:'With all your strength', goto:'hard'}]},
@@ -21631,7 +21631,7 @@ const DIALOGUES = {
     {label:'@done', text:'The ermine has found a bigger stone.'},
   ]},
   cur_m21_seat: {lines:[
-    {text:'A snow leopard sits at the edge of the path and looks down. It moves over to make room.', options:[{label:'Sit down', goto:'sit'}]},
+    {text:'A snow leopard stands at the edge of the path and looks down. It moves over to make room.', options:[{label:'Sit down', goto:'sit'}]},
     {label:'sit', text:'The whole road lies below you: {maps} maps, {fights} fights.'},
     {when:'cur:horned-lizard', text:'On a red wall, somebody small is still showing off a new colour.'},
     {when:'seen:cur_mtr_beetle', text:'On the tar, beetles are crossing over on your Leaves.'},
@@ -22771,7 +22771,7 @@ const MAP_CURIOSITIES = [
   {key:'electric-ray', map:'msr', icon:'⚡', name:'A ray on a purse', x:12, y:30, dialogue:'cur_msr_ray'},
   {key:'prospector-mole', map:'mcq', icon:'⛏️', name:'A loose seam', x:64, y:52, dialogue:'cur_mcq_seam'},
   {key:'courier-pigeon', map:'mbs', icon:'✉️', name:'A pigeon with a letter', x:44, y:52, dialogue:'cur_mbs_pigeon'},
-  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', tint:{red:'sepia(1) saturate(6) hue-rotate(-38deg) brightness(.72)', yellow:'sepia(1) saturate(5) hue-rotate(2deg) brightness(.95)', blue:'sepia(1) saturate(4) hue-rotate(172deg) brightness(.8)'}},
+  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', tint:{red:'brightness(.62) sepia(1) saturate(7) hue-rotate(-52deg)', yellow:'brightness(.85) sepia(1) saturate(5) hue-rotate(4deg)', blue:'brightness(.62) sepia(1) saturate(6) hue-rotate(172deg)'}},
   {key:'pool', map:'mdv', icon:'💧', name:'Water, far off', x:62, y:52, dialogue:'cur_mdv_water', then:'pale-oryx', at:[{x:12, y:36}, {x:38, y:54}]},
   {key:'carrion-beetle', map:'mtr', icon:'🪲', name:'A beetle in the tar', x:12, y:32, dialogue:'cur_mtr_beetle'},
   {key:'ammonite-fossil', map:'mbc', icon:'🐚', name:'A curve in the rock', x:66, y:52, dialogue:'cur_mbc_shell'},

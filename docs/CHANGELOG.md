@@ -1,3 +1,8 @@
+## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
+- **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
+- **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
+- Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
+- **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
 ## 2026-12-25 Package MAPACT1: the small stops on the road
 - **Players:** every small stop on the road map has its own picture standing on the ground (52 new ones, cut from the game's art) and opens in one painted scene of the map you are on: who you met, one line, one bright button, the reward right there. Riddles, finds, the well, the small cave, the note, the kit, merchants, the courier, favours, the Ambush and places that open. Each has one small moment (the owl's stone lights up, the merchant rolls in, the raider leaps out). A finished stop turns small and grey.
 - **Players:** someone with a favour to ask now stands by your pawn on the map; they no longer talk over the results.

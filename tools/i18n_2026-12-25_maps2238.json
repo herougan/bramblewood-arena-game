@@ -84,20 +84,6 @@
    "ja": "すぐそばまで来て、君のブーツのにおいをかぎ、魚を一匹のせていった。",
    "ko": "바로 앞까지 와서 장화 냄새를 맡더니, 그 위에 물고기를 놓고 가요."
   },
-  "The pup opens one eye, sees that it is you, and goes back to sleep.": {
-   "fr": "Le petit ouvre un œil, voit que c’est vous et se rendort.",
-   "de": "Das Junge öffnet ein Auge, sieht, dass du es bist, und schläft weiter.",
-   "es": "La cría abre un ojo, ve que eres tú y vuelve a dormirse.",
-   "it": "Il cucciolo apre un occhio, vede che sei tu e si riaddormenta.",
-   "pt": "A cria abre um olho, vê que és tu e volta a adormecer.",
-   "tl": "Dumilat ang isang mata nito, nakitang ikaw lang pala, at natulog ulit.",
-   "ta": "குட்டி ஒரு கண்ணைத் திறந்து, நீதான் என்று பார்த்துவிட்டு மீண்டும் தூங்குகிறது.",
-   "id": "Anak anjing laut itu membuka sebelah mata, melihat bahwa itu kamu, lalu tidur lagi.",
-   "zh-Hans": "小海豹睁开一只眼，看到是你，又睡着了。",
-   "zh-Hant": "小海豹睜開一隻眼，看到是你，又睡著了。",
-   "ja": "アザラシの子は片目を開け、君だとわかると、また眠った。",
-   "ko": "아기 물범이 한쪽 눈을 뜨고, 당신인 걸 보고는 다시 잠들어요."
-  },
   "A crab between homes": {
    "fr": "Un crabe sans logis",
    "de": "Ein Krebs zwischen zwei Häusern",
@@ -223,20 +209,6 @@
    "zh-Hant": "牠在裡面轉了兩圈，住下了。舊殼裡卡著十五片楓葉，牠都留給了你。",
    "ja": "中で二回まわって、落ち着いた。古い貝がらにカエデの葉が十五枚はさまっていて、君にくれるという。",
    "ko": "안에서 두 바퀴 돌더니 자리를 잡아요. 헌 껍데기에 끼어 있던 단풍잎 열다섯 장은 당신에게 남겨 줘요."
-  },
-  "The crab still lives in the blue shell. It has put a bit of seaweed on the roof.": {
-   "fr": "Le crabe habite toujours la coquille bleue. Il a mis un brin d’algue sur le toit.",
-   "de": "Der Krebs wohnt noch in dem blauen Haus. Er hat etwas Seetang aufs Dach gelegt.",
-   "es": "El cangrejo sigue viviendo en la concha azul. Ha puesto un poco de alga en el tejado.",
-   "it": "Il paguro vive ancora nella conchiglia azzurra. Ha messo un po’ di alga sul tetto.",
-   "pt": "O caranguejo continua a viver na concha azul. Pôs um pouco de alga no telhado.",
-   "tl": "Nakatira pa rin ang umang sa asul na kabibe. Naglagay ito ng kaunting damong-dagat sa bubong.",
-   "ta": "நண்டு இன்னும் நீல ஓட்டில்தான் வசிக்கிறது. கூரையில் கொஞ்சம் கடற்பாசி வைத்திருக்கிறது.",
-   "id": "Kelomang itu masih tinggal di cangkang biru. Ia menaruh sedikit rumput laut di atapnya.",
-   "zh-Hans": "寄居蟹还住在蓝色的壳里。它在屋顶上放了一点海草。",
-   "zh-Hant": "寄居蟹還住在藍色的殼裡。牠在屋頂上放了一點海草。",
-   "ja": "ヤドカリはまだ青い貝がらに住んでいる。屋根に海藻を少しのせていた。",
-   "ko": "소라게는 아직 파란 껍데기에 살아요. 지붕에 해초를 조금 얹어 놓았네요."
   },
   "A wanted notice": {
    "fr": "Un avis de recherche",
@@ -644,20 +616,6 @@
    "ja": "どこの上でも飛ぶけれど、この野原だけはだめ。どっちの側も物を投げてくる。",
    "ko": "어디든 날지만 이 들판 위는 안 돼요. 양쪽에서 뭘 던지거든요."
   },
-  "This letter is for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?": {
-   "fr": "Cette lettre est pour les Tours de guet, pour qui bat la mesure dans le brouillard. Vous la porterez à pied ?",
-   "de": "Dieser Brief geht zu den Wachtürmen, an den, der im Nebel den Takt hält. Trägst du ihn hin?",
-   "es": "Esta carta es para las Atalayas, para quien marca el compás en la niebla. ¿La llevas tú a pie?",
-   "it": "Questa lettera è per le Torri di Guardia, per chi tiene il tempo nella nebbia. La porti tu a piedi?",
-   "pt": "Esta carta é para as Torres de Vigia, para quem marca o compasso no nevoeiro. Levas-lha a pé?",
-   "tl": "Para sa mga Bantayang Tore ang liham na ito, para sa nagbibigay ng kumpas sa ulap. Ihahatid mo ba nang lakad?",
-   "ta": "இந்தக் கடிதம் காவல் கோபுரங்களுக்கு, மூடுபனியில் தாளம் பிடிப்பவருக்கு. நடந்து கொண்டுபோய்க் கொடுப்பாயா?",
-   "id": "Surat ini untuk Menara Pengawas, untuk dia yang menjaga irama di tengah kabut. Mau mengantarnya jalan kaki?",
-   "zh-Hans": "这封信要送到瞭望塔群，给那位在雾里打拍子的。你能走着送去吗？",
-   "zh-Hant": "這封信要送到瞭望塔群，給那位在霧裡打拍子的。你能走著送去嗎？",
-   "ja": "この手紙は見張り塔あて。霧の中で拍子をとる人へ。歩いて届けてくれる？",
-   "ko": "이 편지는 감시탑으로 가요. 안개 속에서 박자를 맞추는 이에게요. 걸어서 전해 줄래요?"
-  },
   "I will take it.": {
    "fr": "Je m’en charge.",
    "de": "Ich nehme ihn mit.",
@@ -699,20 +657,6 @@
    "zh-Hant": "我在這兒等。",
    "ja": "ここで待っているよ。",
    "ko": "여기서 기다릴게요."
-  },
-  "The letter weighs almost nothing. The wax is still soft.": {
-   "fr": "La lettre ne pèse presque rien. La cire est encore molle.",
-   "de": "Der Brief wiegt fast nichts. Das Wachs ist noch weich.",
-   "es": "La carta no pesa casi nada. El lacre aún está blando.",
-   "it": "La lettera non pesa quasi niente. La ceralacca è ancora morbida.",
-   "pt": "A carta não pesa quase nada. O lacre ainda está mole.",
-   "tl": "Halos walang bigat ang liham. Malambot pa ang selyong pagkit.",
-   "ta": "கடிதத்துக்கு எடையே இல்லை. அரக்கு முத்திரை இன்னும் மென்மையாக இருக்கிறது.",
-   "id": "Surat itu nyaris tak berbobot. Lilin segelnya masih lunak.",
-   "zh-Hans": "信几乎没有分量。封蜡还是软的。",
-   "zh-Hant": "信幾乎沒有分量。封蠟還是軟的。",
-   "ja": "手紙はとても軽い。封ろうはまだやわらかい。",
-   "ko": "편지는 거의 무게가 없어요. 봉랍이 아직 말랑해요."
   },
   "Put it away": {
    "fr": "La ranger",
@@ -769,20 +713,6 @@
    "zh-Hant": "「霧裡我跟著你的鼓聲走，就知道家在哪邊。」封蠟再也合不上了。",
    "ja": "「霧の日は、あなたの太鼓をたよりに歩きます。家がどっちかわかるから。」封ろうはもう閉じない。",
    "ko": "“안개 속에선 당신 북소리를 따라가요. 그러면 집이 어느 쪽인지 알아요.” 봉랍은 다시 붙지 않아요."
-  },
-  "The pigeon is asleep, with its head under its wing.": {
-   "fr": "Le pigeon dort, la tête sous l’aile.",
-   "de": "Die Taube schläft, den Kopf unter dem Flügel.",
-   "es": "La paloma duerme con la cabeza bajo el ala.",
-   "it": "Il piccione dorme con la testa sotto l’ala.",
-   "pt": "O pombo dorme com a cabeça debaixo da asa.",
-   "tl": "Tulog ang kalapati, nasa ilalim ng pakpak ang ulo.",
-   "ta": "புறா தலையைச் சிறகுக்குள் வைத்துத் தூங்குகிறது.",
-   "id": "Merpati itu tidur, kepalanya di bawah sayap.",
-   "zh-Hans": "鸽子把头埋在翅膀下，睡着了。",
-   "zh-Hant": "鴿子把頭埋在翅膀下，睡著了。",
-   "ja": "ハトは頭を羽の下に入れて眠っている。",
-   "ko": "비둘기가 날개 밑에 머리를 묻고 자고 있어요."
   },
   "The Watchtowers lie further along the road. There is no hurry.": {
    "fr": "Les Tours de guet sont plus loin sur la route. Rien ne presse.",
@@ -1862,34 +1792,6 @@
    "ja": "根っこを見て。私はなに？",
    "ko": "뿌리를 봐요. 나는 무엇일까요?"
   },
-  "It drops its hands and laughs without a sound. Then it shares its figs with you.": {
-   "fr": "Il baisse les mains et rit sans un bruit. Puis il partage ses figues avec vous.",
-   "de": "Er nimmt die Hände herunter und lacht lautlos. Dann teilt er seine Feigen mit dir.",
-   "es": "Baja las manos y se ríe sin hacer ruido. Luego comparte sus higos contigo.",
-   "it": "Abbassa le mani e ride senza far rumore. Poi divide i suoi fichi con te.",
-   "pt": "Baixa as mãos e ri-se sem barulho. Depois divide os figos contigo.",
-   "tl": "Ibinaba nito ang mga kamay at tumawa nang walang tunog. Saka nito hinati sa iyo ang mga igos.",
-   "ta": "கைகளை இறக்கி, சத்தமில்லாமல் சிரிக்கிறது. பிறகு தன் அத்திப்பழங்களை உன்னுடன் பகிர்கிறது.",
-   "id": "Ia menurunkan tangannya dan tertawa tanpa suara. Lalu ia membagi buah aranya denganmu.",
-   "zh-Hans": "它放下手，无声地笑了，然后把无花果分给了你。",
-   "zh-Hant": "牠放下手，無聲地笑了，然後把無花果分給了你。",
-   "ja": "手を下ろして、声を出さずに笑った。それからイチジクを分けてくれた。",
-   "ko": "손을 내리고 소리 없이 웃어요. 그리고 무화과를 나눠 줘요."
-  },
-  "The loris puts a finger to its lips. You both know.": {
-   "fr": "Le loris pose un doigt sur ses lèvres. Vous savez tous les deux.",
-   "de": "Der Lori legt einen Finger an die Lippen. Ihr wisst es beide.",
-   "es": "El loris se lleva un dedo a los labios. Los dos lo sabéis.",
-   "it": "Il lori si porta un dito alle labbra. Lo sapete tutti e due.",
-   "pt": "O lóris leva um dedo aos lábios. Ambos sabem.",
-   "tl": "Inilagay ng loris ang daliri sa labi nito. Pareho kayong may alam.",
-   "ta": "தேவாங்கு உதட்டில் விரலை வைக்கிறது. உங்கள் இருவருக்கும் தெரியும்.",
-   "id": "Kukang itu meletakkan jari di bibirnya. Kalian berdua tahu.",
-   "zh-Hans": "懒猴把手指放在嘴唇上。你俩都知道。",
-   "zh-Hant": "懶猴把手指放在嘴唇上。你倆都知道。",
-   "ja": "ロリスが口に指を当てた。知っているのは、ふたりだけ。",
-   "ko": "로리스가 입술에 손가락을 대요. 둘만 아는 거예요."
-  },
   "A loaded trebuchet": {
    "fr": "Un trébuchet chargé",
    "de": "Ein geladenes Trebuchet",
@@ -2058,20 +1960,6 @@
    "ja": "氷に大きな丸い穴があいて、まわりに石のかけらが散っている。先週はなかった。",
    "ko": "얼음에 크고 둥근 구멍이 나 있고, 주위에 돌 조각이 흩어져 있어요. 지난주엔 없던 거예요."
   },
-  "An ermine pushes a flat stone across the ice to you. It sits down on the far side and waits.": {
-   "fr": "Une hermine pousse une pierre plate vers vous sur la glace. Elle s’assied de l’autre côté et attend.",
-   "de": "Ein Hermelin schiebt einen flachen Stein über das Eis zu dir. Es setzt sich drüben hin und wartet.",
-   "es": "Un armiño empuja hacia ti una piedra plana por el hielo. Se sienta al otro lado y espera.",
-   "it": "Un ermellino spinge verso di te un sasso piatto sul ghiaccio. Si siede dall’altra parte e aspetta.",
-   "pt": "Um arminho empurra uma pedra lisa pelo gelo até ti. Senta-se do outro lado e espera.",
-   "tl": "Itinulak ng isang ermine ang lapad na bato sa yelo papunta sa iyo. Umupo ito sa kabilang dulo at naghintay.",
-   "ta": "ஓர் எர்மின் பனியின் மேல் ஒரு தட்டைக் கல்லை உன்னிடம் தள்ளுகிறது. மறுபுறம் அமர்ந்து காத்திருக்கிறது.",
-   "id": "Seekor cerpelai mendorong batu pipih di atas es ke arahmu. Ia duduk di seberang dan menunggu.",
-   "zh-Hans": "一只白鼬把一块扁石头从冰上推给你，然后坐到对面等着。",
-   "zh-Hant": "一隻白鼬把一塊扁石頭從冰上推給你，然後坐到對面等著。",
-   "ja": "オコジョが平らな石を氷の上ですべらせてよこした。向こう側に座って待っている。",
-   "ko": "족제비가 얼음 위로 납작한 돌을 밀어 보내요. 그러고는 건너편에 앉아 기다려요."
-  },
   "A small push": {
    "fr": "Une petite poussée",
    "de": "Ein kleiner Schubs",
@@ -2198,20 +2086,6 @@
    "ja": "がけのふちの席",
    "ko": "벼랑 끝의 자리"
   },
-  "A snow leopard sits at the edge of the path and looks down. It moves over to make room.": {
-   "fr": "Une panthère des neiges est assise au bord du chemin et regarde en bas. Elle se pousse pour vous faire de la place.",
-   "de": "Ein Schneeleopard sitzt am Rand des Weges und schaut hinunter. Er rückt zur Seite und macht dir Platz.",
-   "es": "Un leopardo de las nieves está sentado al borde del sendero, mirando hacia abajo. Se aparta para hacerte sitio.",
-   "it": "Un leopardo delle nevi siede sul ciglio del sentiero e guarda giù. Si sposta per farti posto.",
-   "pt": "Um leopardo-das-neves está sentado à beira do caminho, a olhar para baixo. Chega-se para o lado para te dar lugar.",
-   "tl": "May snow leopard na nakaupo sa gilid ng daan at nakatanaw sa ibaba. Umusog ito para bigyan ka ng puwesto.",
-   "ta": "ஒரு பனிச் சிறுத்தை பாதையின் விளிம்பில் அமர்ந்து கீழே பார்க்கிறது. உனக்கு இடம் விட்டு நகர்கிறது.",
-   "id": "Seekor macan tutul salju duduk di tepi jalan dan memandang ke bawah. Ia bergeser memberimu tempat.",
-   "zh-Hans": "一只雪豹坐在路边往下看。它挪了挪，给你让出位置。",
-   "zh-Hant": "一隻雪豹坐在路邊往下看。牠挪了挪，給你讓出位置。",
-   "ja": "ユキヒョウが道のふちに座って、下をながめている。少しずれて、場所をあけてくれた。",
-   "ko": "눈표범이 길가 벼랑에 앉아 아래를 내려다보고 있어요. 옆으로 비켜 자리를 내줘요."
-  },
   "Sit down": {
    "fr": "S’asseoir",
    "de": "Hinsetzen",
@@ -2337,6 +2211,132 @@
    "zh-Hant": "你在崖邊的位置還是暖的。",
    "ja": "ふちの席は、まだあたたかい。",
    "ko": "벼랑 끝 당신 자리는 아직 따뜻해요."
+  },
+  "The pup looks up, sees that it is you, and stays right where it is.": {
+   "fr": "Le petit lève la tête, voit que c’est vous et ne bouge pas.",
+   "de": "Das Junge schaut auf, sieht, dass du es bist, und bleibt einfach liegen.",
+   "es": "La cría levanta la vista, ve que eres tú y se queda donde está.",
+   "it": "Il cucciolo alza lo sguardo, vede che sei tu e resta dov’è.",
+   "pt": "A cria levanta a cabeça, vê que és tu e fica onde está.",
+   "tl": "Tumingala ito, nakitang ikaw lang pala, at hindi na umalis.",
+   "ta": "குட்டி தலையைத் தூக்கி, நீதான் என்று பார்த்துவிட்டு, அங்கேயே இருக்கிறது.",
+   "id": "Anak anjing laut itu mendongak, melihat bahwa itu kamu, lalu tetap di tempatnya.",
+   "zh-Hans": "小海豹抬起头，看到是你，就待在原地没动。",
+   "zh-Hant": "小海豹抬起頭，看到是你，就待在原地沒動。",
+   "ja": "アザラシの子は顔を上げ、君だとわかると、そのままそこにいた。",
+   "ko": "아기 물범이 고개를 들고, 당신인 걸 보고는 그대로 있어요."
+  },
+  "The crab still lives in the blue shell. It has brought home some driftwood.": {
+   "fr": "Le crabe habite toujours la coquille bleue. Il a rapporté du bois flotté.",
+   "de": "Der Krebs wohnt noch in dem blauen Haus. Er hat etwas Treibholz heimgebracht.",
+   "es": "El cangrejo sigue viviendo en la concha azul. Ha traído a casa un trozo de madera.",
+   "it": "Il paguro vive ancora nella conchiglia azzurra. Ha portato a casa un pezzo di legno.",
+   "pt": "O caranguejo continua a viver na concha azul. Trouxe para casa um bocado de madeira.",
+   "tl": "Nakatira pa rin ang umang sa asul na kabibe. Nag-uwi ito ng inanod na kahoy.",
+   "ta": "நண்டு இன்னும் நீல ஓட்டில்தான் வசிக்கிறது. கரை ஒதுங்கிய ஒரு மரத்துண்டை வீட்டுக்குக் கொண்டுவந்திருக்கிறது.",
+   "id": "Kelomang itu masih tinggal di cangkang biru. Ia membawa pulang sepotong kayu apung.",
+   "zh-Hans": "寄居蟹还住在蓝色的壳里。它搬了一块漂流木回家。",
+   "zh-Hant": "寄居蟹還住在藍色的殼裡。牠搬了一塊漂流木回家。",
+   "ja": "ヤドカリはまだ青い貝がらに住んでいる。流木を持って帰ってきていた。",
+   "ko": "소라게는 아직 파란 껍데기에 살아요. 떠내려온 나무토막을 집에 가져왔네요."
+  },
+  "An ermine pushes a flat stone across the ice to you. It runs back to the far side and waits.": {
+   "fr": "Une hermine pousse une pierre plate vers vous sur la glace. Elle repart de l’autre côté en courant et attend.",
+   "de": "Ein Hermelin schiebt einen flachen Stein über das Eis zu dir. Es läuft zurück auf die andere Seite und wartet.",
+   "es": "Un armiño empuja hacia ti una piedra plana por el hielo. Vuelve corriendo al otro lado y espera.",
+   "it": "Un ermellino spinge verso di te un sasso piatto sul ghiaccio. Torna di corsa dall’altra parte e aspetta.",
+   "pt": "Um arminho empurra uma pedra lisa pelo gelo até ti. Corre de volta para o outro lado e espera.",
+   "tl": "Itinulak ng isang ermine ang lapad na bato sa yelo papunta sa iyo. Tumakbo ito pabalik sa kabilang dulo at naghintay.",
+   "ta": "ஓர் எர்மின் பனியின் மேல் ஒரு தட்டைக் கல்லை உன்னிடம் தள்ளுகிறது. மறுபுறம் ஓடிப்போய்க் காத்திருக்கிறது.",
+   "id": "Seekor cerpelai mendorong batu pipih di atas es ke arahmu. Ia berlari kembali ke seberang dan menunggu.",
+   "zh-Hans": "一只白鼬把一块扁石头从冰上推给你，然后跑回对面等着。",
+   "zh-Hant": "一隻白鼬把一塊扁石頭從冰上推給你，然後跑回對面等著。",
+   "ja": "オコジョが平らな石を氷の上ですべらせてよこした。向こう側へかけもどって、待っている。",
+   "ko": "족제비가 얼음 위로 납작한 돌을 밀어 보내요. 그러고는 건너편으로 뛰어가 기다려요."
+  },
+  "It laughs behind its hands, without a sound. Then it shares its figs with you.": {
+   "fr": "Il rit derrière ses mains, sans un bruit. Puis il partage ses figues avec vous.",
+   "de": "Er lacht lautlos hinter seinen Händen. Dann teilt er seine Feigen mit dir.",
+   "es": "Se ríe tras las manos, sin hacer ruido. Luego comparte sus higos contigo.",
+   "it": "Ride dietro le mani, senza far rumore. Poi divide i suoi fichi con te.",
+   "pt": "Ri-se por trás das mãos, sem barulho. Depois divide os figos contigo.",
+   "tl": "Tumawa ito sa likod ng mga kamay, nang walang tunog. Saka nito hinati sa iyo ang mga igos.",
+   "ta": "கைகளுக்குப் பின்னால் சத்தமில்லாமல் சிரிக்கிறது. பிறகு தன் அத்திப்பழங்களை உன்னுடன் பகிர்கிறது.",
+   "id": "Ia tertawa di balik tangannya, tanpa suara. Lalu ia membagi buah aranya denganmu.",
+   "zh-Hans": "它捂着嘴，无声地笑了，然后把无花果分给了你。",
+   "zh-Hant": "牠摀著嘴，無聲地笑了，然後把無花果分給了你。",
+   "ja": "手のうしろで、声を出さずに笑った。それからイチジクを分けてくれた。",
+   "ko": "손 뒤에서 소리 없이 웃어요. 그리고 무화과를 나눠 줘요."
+  },
+  "The loris covers its mouth again when it sees you. You both know.": {
+   "fr": "Le loris se recouvre la bouche en vous voyant. Vous savez tous les deux.",
+   "de": "Der Lori hält sich wieder den Mund zu, als er dich sieht. Ihr wisst es beide.",
+   "es": "El loris vuelve a taparse la boca al verte. Los dos lo sabéis.",
+   "it": "Il lori si copre di nuovo la bocca quando ti vede. Lo sapete tutti e due.",
+   "pt": "O lóris volta a tapar a boca quando te vê. Ambos sabem.",
+   "tl": "Tinakpan ulit ng loris ang bibig nito nang makita ka. Pareho kayong may alam.",
+   "ta": "உன்னைப் பார்த்ததும் தேவாங்கு மீண்டும் வாயைப் பொத்திக்கொள்கிறது. உங்கள் இருவருக்கும் தெரியும்.",
+   "id": "Kukang itu menutup mulutnya lagi saat melihatmu. Kalian berdua tahu.",
+   "zh-Hans": "懒猴看见你，又捂住了嘴。你俩都知道。",
+   "zh-Hant": "懶猴看見你，又摀住了嘴。你倆都知道。",
+   "ja": "ロリスは君を見ると、また口をおさえた。知っているのは、ふたりだけ。",
+   "ko": "로리스가 당신을 보고 다시 입을 막아요. 둘만 아는 거예요."
+  },
+  "A snow leopard stands at the edge of the path and looks down. It moves over to make room.": {
+   "fr": "Une panthère des neiges se tient au bord du chemin et regarde en bas. Elle se pousse pour vous faire de la place.",
+   "de": "Ein Schneeleopard steht am Rand des Weges und schaut hinunter. Er rückt zur Seite und macht dir Platz.",
+   "es": "Un leopardo de las nieves está al borde del sendero, mirando hacia abajo. Se aparta para hacerte sitio.",
+   "it": "Un leopardo delle nevi sta sul ciglio del sentiero e guarda giù. Si sposta per farti posto.",
+   "pt": "Um leopardo-das-neves está à beira do caminho, a olhar para baixo. Chega-se para o lado para te dar lugar.",
+   "tl": "May snow leopard na nakatayo sa gilid ng daan at nakatanaw sa ibaba. Umusog ito para bigyan ka ng puwesto.",
+   "ta": "ஒரு பனிச் சிறுத்தை பாதையின் விளிம்பில் நின்று கீழே பார்க்கிறது. உனக்கு இடம் விட்டு நகர்கிறது.",
+   "id": "Seekor macan tutul salju berdiri di tepi jalan dan memandang ke bawah. Ia bergeser memberimu tempat.",
+   "zh-Hans": "一只雪豹站在路边往下看。它挪了挪，给你让出位置。",
+   "zh-Hant": "一隻雪豹站在路邊往下看。牠挪了挪，給你讓出位置。",
+   "ja": "ユキヒョウが道のふちに立って、下をながめている。少しずれて、場所をあけてくれた。",
+   "ko": "눈표범이 길가 벼랑에 서서 아래를 내려다보고 있어요. 옆으로 비켜 자리를 내줘요."
+  },
+  "I have a letter for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?": {
+   "fr": "J’ai une lettre pour les Tours de guet, pour qui bat la mesure dans le brouillard. Vous la porterez à pied ?",
+   "de": "Ich habe einen Brief für die Wachtürme, für den, der im Nebel den Takt hält. Trägst du ihn hin?",
+   "es": "Tengo una carta para las Atalayas, para quien marca el compás en la niebla. ¿La llevas tú a pie?",
+   "it": "Ho una lettera per le Torri di Guardia, per chi tiene il tempo nella nebbia. La porti tu a piedi?",
+   "pt": "Tenho uma carta para as Torres de Vigia, para quem marca o compasso no nevoeiro. Levas-lha a pé?",
+   "tl": "May liham ako para sa mga Bantayang Tore, para sa nagbibigay ng kumpas sa ulap. Ihahatid mo ba nang lakad?",
+   "ta": "காவல் கோபுரங்களுக்கு என்னிடம் ஒரு கடிதம் இருக்கிறது, மூடுபனியில் தாளம் பிடிப்பவருக்கு. நடந்து கொண்டுபோய்க் கொடுப்பாயா?",
+   "id": "Aku punya surat untuk Menara Pengawas, untuk dia yang menjaga irama di tengah kabut. Mau mengantarnya jalan kaki?",
+   "zh-Hans": "我有封信要送到瞭望塔群，给那位在雾里打拍子的。你能走着送去吗？",
+   "zh-Hant": "我有封信要送到瞭望塔群，給那位在霧裡打拍子的。你能走著送去嗎？",
+   "ja": "見張り塔あての手紙がある。霧の中で拍子をとる人へ。歩いて届けてくれる？",
+   "ko": "감시탑으로 갈 편지가 있어요. 안개 속에서 박자를 맞추는 이에게요. 걸어서 전해 줄래요?"
+  },
+  "It digs the letter out of its bag. The wax is still soft.": {
+   "fr": "Il sort la lettre de son sac. La cire est encore molle.",
+   "de": "Sie kramt den Brief aus ihrer Tasche. Das Wachs ist noch weich.",
+   "es": "Saca la carta de la bolsa. El lacre aún está blando.",
+   "it": "Tira fuori la lettera dalla borsa. La ceralacca è ancora morbida.",
+   "pt": "Tira a carta do saco. O lacre ainda está mole.",
+   "tl": "Hinugot nito ang liham mula sa supot. Malambot pa ang selyong pagkit.",
+   "ta": "அது தன் பையிலிருந்து கடிதத்தை எடுக்கிறது. அரக்கு முத்திரை இன்னும் மென்மையாக இருக்கிறது.",
+   "id": "Ia mengeluarkan surat itu dari tasnya. Lilin segelnya masih lunak.",
+   "zh-Hans": "它从包里翻出那封信。封蜡还是软的。",
+   "zh-Hant": "牠從包裡翻出那封信。封蠟還是軟的。",
+   "ja": "かばんから手紙を取り出した。封ろうはまだやわらかい。",
+   "ko": "가방에서 편지를 꺼내요. 봉랍이 아직 말랑해요."
+  },
+  "The pigeon has a new letter in its beak. It is waiting for the dark.": {
+   "fr": "Le pigeon a une nouvelle lettre dans le bec. Il attend la nuit.",
+   "de": "Die Taube hat einen neuen Brief im Schnabel. Sie wartet auf die Dunkelheit.",
+   "es": "La paloma tiene una carta nueva en el pico. Espera a que anochezca.",
+   "it": "Il piccione ha una lettera nuova nel becco. Aspetta il buio.",
+   "pt": "O pombo tem uma carta nova no bico. Está à espera do escuro.",
+   "tl": "May bagong liham sa tuka ng kalapati. Hinihintay nitong dumilim.",
+   "ta": "புறாவின் அலகில் ஒரு புதிய கடிதம். அது இருட்டுவதற்காகக் காத்திருக்கிறது.",
+   "id": "Merpati itu membawa surat baru di paruhnya. Ia menunggu gelap.",
+   "zh-Hans": "鸽子嘴里衔着一封新的信。它在等天黑。",
+   "zh-Hant": "鴿子嘴裡銜著一封新的信。牠在等天黑。",
+   "ja": "ハトは新しい手紙をくわえている。暗くなるのを待っているところだ。",
+   "ko": "비둘기가 새 편지를 물고 있어요. 어두워지기를 기다리는 중이에요."
   }
  },
  "pack": {
