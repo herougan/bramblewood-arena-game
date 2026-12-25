@@ -64499,7 +64499,7 @@ function blacksmithHTML(){
     return fgTagHTML(d.icon||'', `${Math.min(have, n)}/${n}`, d.rarity, d.name, ` sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}`, true); }).join('') : '';
   const fz = fuseCandidates();
   return `<section class="smithy" aria-label="Blacksmith">
-    <div class="sm-mats fg-tags" aria-label="Your Materia" >${mat}<small class="sm-mats-hint">Materia comes from Elite and Boss first clears, the odd repeat win, and high ranks.</small></div>
+    <div class="sm-mats fg-tags" aria-label="Your Materia">${mat}<small class="sm-mats-hint">Materia comes from Elite and Boss first clears, the odd repeat win, and high ranks.</small></div>
     <div class="sm-layout">
       <div class="sm-list" role="listbox" aria-label="Recipes">${list}</div>
       <div class="sm-anvil" id="smithAnvil">
