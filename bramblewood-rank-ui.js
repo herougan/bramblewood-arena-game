@@ -3,7 +3,7 @@
 // fights ('collection'; Standard PvP shares it) and the Expedition ('expedition'). Without the server's functions (supabase/proposed/20261225_rank2.sql)
 // or an account the rank is this device's; with both, the server works it out (rank_start / rank_report / rank_home) and this shows its answer.
 const RANK_KEY = 'bramblewood_rank_v1', RANK_KINDS = ['collection', 'expedition'];
-const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'mr', 'mdd', 'mfj', 'mo', 'mj3', 'mz']; // a painted map a tier, Acorn to Starwood (UISWARM1-RANKING's six kept)
+const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'my', 'mdd', 'mfj', 'mbk', 'mn', 'mz']; // a painted map a tier, Acorn to Starwood (UISWARM1-RANKING's six kept)
 const rankNum = v=> Number.isFinite(Number(v)) && v != null ? Number(v) : null;
 const rankMonth = ()=> new Date().toISOString().slice(0, 7); // UTC, as the server
 // The save: {collection: state, expedition: state, last: {kind: out}, open: {kind: {ref, how}}, wait: {kind: {ref, outcome}}, srv: 1 once the server has answered}
@@ -107,7 +107,7 @@ function rankOutHTML(o){
   if(!a.lv) return `<span class="rank2-out"><b>${escapeHtml(TX(a.final ? 'ui.rank2-final' : 'ui.rank2-place', {n: a.n | 0, max: a.max | 0}))}</b>${rankPips(a.n, a.max)}</span>`;
   const d = rankNum(o.d), sg = v=> (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
   return `<span class="rank2-out">${rankDot(a.tier)}<b>${escapeHtml(rankText(a))}</b>${d == null ? '' : `<span class="rank2-d ${d >= 0 ? 'raid-rating-up' : 'raid-rating-down'}" aria-label="${escapeAttr(TX('ui.rank2-pts', {n: sg(d)}))}">${d >= 0 ? '▲' : '▼'} <b>${Math.abs(d)}</b></span>`}</span>${
-    Array.isArray(o.why) && o.why.length ? `<span class="rank2-why">${o.why.filter(w=> RANK_WHY[w[0]]).map(w=> `<span>${escapeHtml(TX(RANK_WHY[w[0]]))} ${sg(Number(w[1]) || 0)}</span>`).join('')}</span>` : ''}`;
+    Array.isArray(o.why) && o.why.length > 1 ? `<span class="rank2-why">${o.why.filter(w=> RANK_WHY[w[0]]).map(w=> `<span>${escapeHtml(TX(RANK_WHY[w[0]]))} ${sg(Number(w[1]) || 0)}</span>`).join('')}</span>` : ''}`;
 }
 // a climb's moment (DOPA1): a step is the small card, a tier reached for the first time (or placement done) the big one
 function rankMoment(o){
@@ -149,7 +149,7 @@ function renderRanking(){
       <section class="uwr-you map-theme-${RANK_PLACES[lv ? tier - 1 : 0]}">${you}
         ${last ? `<div class="rank2-last">${rankOutHTML(last.a && !last.a.lv ? null : last)}</div>` : ''}
         <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
-        <small>⏳ ${escapeHtml(TX('ui.rank2-days', {n: days}))} · ${escapeHtml(TX('ui.rank2-no-reward'))}</small>
+        <small><span>⏳ ${escapeHtml(TX('ui.rank2-days', {n: days}))}</span> <span>${escapeHtml(TX('ui.rank2-no-reward'))}</span></small>
       </section>
       <div class="uwr-me"><p><em>${place ? '#' + place : '–'}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${pts == null ? '' : pts}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
       <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${L.names.concat(L.top.name).map((t, k)=>{ const me = lv === k + 1; return `<li class="map-theme-${RANK_PLACES[Math.min(9, k)]}${me ? ' is-me' : k + 1 < lv ? ' is-past' : ''}"${me ? ' aria-current="true"' : ''}><b>${escapeHtml(_t(t))}</b><small>${k * 100}+</small></li>`; }).reverse().join('')}</ol>

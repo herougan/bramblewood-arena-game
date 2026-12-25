@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9347da3710a6', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5dc3b1781020', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -53392,7 +53392,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRank = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 const RANK_KEY = 'bramblewood_rank_v1', RANK_KINDS = ['collection', 'expedition'];
-const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'mr', 'mdd', 'mfj', 'mo', 'mj3', 'mz'];
+const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'my', 'mdd', 'mfj', 'mbk', 'mn', 'mz'];
 const rankNum = v=> Number.isFinite(Number(v)) && v != null ? Number(v) : null;
 const rankMonth = ()=> new Date().toISOString().slice(0, 7);
 function rankParse(raw){
@@ -53483,7 +53483,7 @@ function rankOutHTML(o){
   if(!a.lv) return `<span class="rank2-out"><b>${escapeHtml(TX(a.final ? 'ui.rank2-final' : 'ui.rank2-place', {n: a.n | 0, max: a.max | 0}))}</b>${rankPips(a.n, a.max)}</span>`;
   const d = rankNum(o.d), sg = v=> (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
   return `<span class="rank2-out">${rankDot(a.tier)}<b>${escapeHtml(rankText(a))}</b>${d == null ? '' : `<span class="rank2-d ${d >= 0 ? 'raid-rating-up' : 'raid-rating-down'}" aria-label="${escapeAttr(TX('ui.rank2-pts', {n: sg(d)}))}">${d >= 0 ? '▲' : '▼'} <b>${Math.abs(d)}</b></span>`}</span>${
-    Array.isArray(o.why) && o.why.length ? `<span class="rank2-why">${o.why.filter(w=> RANK_WHY[w[0]]).map(w=> `<span>${escapeHtml(TX(RANK_WHY[w[0]]))} ${sg(Number(w[1]) || 0)}</span>`).join('')}</span>` : ''}`;
+    Array.isArray(o.why) && o.why.length > 1 ? `<span class="rank2-why">${o.why.filter(w=> RANK_WHY[w[0]]).map(w=> `<span>${escapeHtml(TX(RANK_WHY[w[0]]))} ${sg(Number(w[1]) || 0)}</span>`).join('')}</span>` : ''}`;
 }
 function rankMoment(o){
   const a = o && o.a, b = o && o.b; if(!a || !a.lv) return; const step = x=> x.lv * 20 + (x.step || 0); if(b.lv && step(a) <= step(b)) return;
@@ -53522,7 +53522,7 @@ function renderRanking(){
       <section class="uwr-you map-theme-${RANK_PLACES[lv ? tier - 1 : 0]}">${you}
         ${last ? `<div class="rank2-last">${rankOutHTML(last.a && !last.a.lv ? null : last)}</div>` : ''}
         <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
-        <small>⏳ ${escapeHtml(TX('ui.rank2-days', {n: days}))} · ${escapeHtml(TX('ui.rank2-no-reward'))}</small>
+        <small><span>⏳ ${escapeHtml(TX('ui.rank2-days', {n: days}))}</span> <span>${escapeHtml(TX('ui.rank2-no-reward'))}</span></small>
       </section>
       <div class="uwr-me"><p><em>${place ? '#' + place : '–'}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${pts == null ? '' : pts}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
       <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${L.names.concat(L.top.name).map((t, k)=>{ const me = lv === k + 1; return `<li class="map-theme-${RANK_PLACES[Math.min(9, k)]}${me ? ' is-me' : k + 1 < lv ? ' is-past' : ''}"${me ? ' aria-current="true"' : ''}><b>${escapeHtml(_t(t))}</b><small>${k * 100}+</small></li>`; }).reverse().join('')}</ol>
