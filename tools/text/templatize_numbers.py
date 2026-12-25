@@ -34,14 +34,14 @@ SPEC = [
     ('ui.i2-ach-streak-n', 'Reach a {n}-win streak.', ['Reach a 5-win streak.', 'Reach a 10-win streak.']),
     ('ui.i2-ach-own-n', 'Own {n} cards.', ['Own 50 cards.', 'Own 100 cards.', 'Own 200 cards.']),
     ('ui.i2-ach-level-n', 'Have {n} different cards at level 1 or higher.', ['Have 10 different cards at level 1 or higher.']),
-    ('ui.i2-ach-clear-n', 'Clear {n} Conquest fights.', ['Clear 5 Conquest fights.']),
-    ('ui.i2-ach-maps-n', 'Fully clear {n} Conquest maps.', ['Fully clear 5 Conquest maps.']),
+    ('ui.i2-ach-clear-n', 'Clear {n} road fights.', ['Clear 5 road fights.']),  # 2026-12-25 (TESTFIX-NIGHT): CRITC1's one word for the road
+    ('ui.i2-ach-maps-n', 'Fully clear {n} road maps.', ['Fully clear 5 road maps.']),
     # daily / weekly quests (QUEST_TIERS label)
-    ('ui.i2-q-energy-n', 'Use {n} ⚡ Energy on Conquest fights', ['Use 40 ⚡ Energy on Conquest fights', 'Use 200 ⚡ Energy on Conquest fights']),
+    ('ui.i2-q-energy-n', 'Use {n} ⚡ Energy on road fights', ['Use 40 ⚡ Energy on road fights', 'Use 200 ⚡ Energy on road fights']),
     ('ui.i2-q-tickets-n', 'Use {n} 🎟️ PvP tickets', ['Use 3 🎟️ PvP tickets', 'Use 30 🎟️ PvP tickets']),
     ('ui.i2-q-units-n', 'Defeat {n} enemy units', ['Defeat 12 enemy units', 'Defeat 30 enemy units', 'Defeat 100 enemy units']),
     ('ui.i2-q-wins-n', 'Win {n} matches', ['Win 2 matches', 'Win 15 matches']),
-    ('ui.i2-q-conquest-n', 'Clear {n} Conquest fights', ['Clear 2 Conquest fights', 'Clear 10 Conquest fights']),
+    ('ui.i2-q-conquest-n', 'Clear {n} road fights', ['Clear 2 road fights', 'Clear 10 road fights']),
     ('ui.i2-q-pvp-n', 'Win {n} PvP matches', ['Win 2 PvP matches', 'Win 10 PvP matches']),
     ('ui.i2-q-raids-n', 'Join {n} Raids', ['Join 3 Raids']),
     ('ui.i2-q-raiddmg-n', 'Deal {n} Raid damage', ['Deal 4,000 Raid damage']),
