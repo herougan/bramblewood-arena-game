@@ -13,6 +13,10 @@
 - **Players:** Ranking shows your tier on its painted map, the points to the next tier and Play ranked; the six tiers as a ladder; the top 3 on a podium, then the rest. The Arena's buttons and today's fields stand on the sand without boxes; the rank chip opens Ranking.
 - **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 9 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
 - **Doc:** `docs/design/uiswarm1/ranking.md`; decisions UISWARM1-RANKING-1, -2.
+## 2026-12-25 Package UISWARM1 achievements (CRIT2-8, CRIT2-6)
+- **Players:** Claim all appears when 2 or more achievements are ready, claims them in one ceremony, and still opens on Map 15 (a tap before then says so). Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
+- **Docs:** `docs/design/uiswarm1/achievements.md`; decisions UISWARM1-ACHIEVEMENTS-1..3.
+
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
