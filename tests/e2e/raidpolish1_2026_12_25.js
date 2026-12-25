@@ -34,7 +34,7 @@ const srv = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('
   const state = ()=> E(()=>{ const m = matchState; return m && {mode: m.mode, round: m.round, hp: [m.players[1].hq.hp, m.players[2].hq.hp], units: [1, 2].map(p=> m.engine.allBoardCards(m.players[p]).filter(c=> c.hp > 0).length + ((m.players[p].reserve || []).reduce((t, r)=> t + Object.values(r).filter(c=> c && c.hp > 0).length, 0))), hand: m.players[1].hand.map(h=> h.defId).join()}; });
   const purse = ()=> E(()=> ({gold: Math.round(myCurrencies.gold || 0), dust: Math.round(myCurrencies.dust || 0), energy: currentEnergy(), tickets: currentRaidPoints()}));
   const same = (a, c)=> JSON.stringify(a) === JSON.stringify(c), J = x=> JSON.stringify(x);
-  const cont = async()=>{ await E(()=>{ switchTab('home'); }); await wait(400); const label = await E(()=>{ const s = loadResumeSnapshot(); return s ? RESUME_MODE_LABEL[s.mode] : null; }); const r = await E(()=> resumeAbandonedMatchNow()); await wait(700); return {r, label}; };
+  const cont = async()=>{ await E(()=>{ switchTab('home'); }); await wait(400); const label = await E(()=>{ const s = loadResumeSnapshot(); return s ? RESUME_MODE_LABEL[s.mode] : null; }); const x = await E(()=>{ const r = resumeAbandonedMatchNow(); return {r, h: matchState && matchState.coop ? CoopM.tableHash(matchState.coop.T) : null}; }); await wait(700); return Object.assign(x, {label}); };
   try{
     await boot(true); await seed(); await boot(); await seed();
     if(GROUP === 'raid'){
@@ -71,7 +71,7 @@ const srv = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('
         step = type + ' enter'; const p0 = await purse(); await E(t=> gdCreate(true, t), type); await wait(600); ok(await E(()=> !!document.querySelector('#gdOverlay [data-gd-act="start"]')), `${type}: the room opens with Start`);
         await E(()=> document.querySelector('#gdOverlay [data-gd-act="start"]').click()); ok(await inFight() && (await purse()).energy === p0.energy - 5, `${type}: the run starts for 5 Energy`);
         await wait(3500); step = type + ' play'; await rounds(2); await wait(300); const s1 = await state(), h1 = await E(()=> CoopM.tableHash(matchState.coop.T));
-        step = type + ' reload'; await boot(); if(type === 'mire') await E(()=>{ adminModeEnabled = true; }); const c = await cont(), s2 = await state(), h2 = await E(()=> matchState && CoopM.tableHash(matchState.coop.T));
+        step = type + ' reload'; await boot(); if(type === 'mire') await E(()=>{ adminModeEnabled = true; }); const c = await cont(), s2 = await state(), h2 = c.h; // read as it comes back: the CPU ally plays a moment later
         ok(c.r && c.label === 'Dungeon run' && s1.round > 1 && h1 === h2, `${type}: a reload in round ${s1.round}: Continue is the same board (${h1} / ${h2}, ${J(s1)} / ${J(s2)})`);
         ok((await purse()).energy <= p0.energy - 5 + 1, `${type}: no second Energy price`);
         step = type + ' part'; await wait(600); await E(()=>{ matchState.players[2].hq.hp = 1; }); let won = false; for(let i = 0; i < 6 && !won; i++){ await E(()=>{ const m = matchState; if(m && !m.over && m.coop.T.floorIdx === 0) m.players[2].hq.hp = Math.min(m.players[2].hq.hp, 0); }); await rounds(1); won = await E(()=> !!(matchState && matchState.coop && matchState.coop.T.floorIdx === 1)); }
