@@ -21,6 +21,7 @@ const gauss = ()=> Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2832 * rn
 let pg, ctx, cdp, last = null, step = 'title', enOf = {};
 const real = ms=> new Promise(r=> setTimeout(r, ms)), virt = s=> real(s * 1000 / S); // s = seconds of the player's time
 const ev = (f, a)=> pg.evaluate(f, a);
+let taps = 0; // over the whole run
 const st = ()=> log.steps[step] || (log.steps[step] = {min: 0, taps: 0, nothing: 0, dead: 0, fights: 0, lost: 0});
 const clip = s=> String(s).replace(/\s+/g, ' ').slice(0, 160);
 async function shot(kind){ if(log.shots.length >= SHOTS || log.shots.some(s=> s.kind === kind)) return null; const f = `${ID}-${String(log.shots.length + 1).padStart(2, '0')}-${kind.replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}.jpg`;
@@ -41,19 +42,22 @@ async function leave(min, why){ await ev(m=> localStorage.setItem('pt_skip', Str
 // ---- input: a finger (with its spread), a mouse or the Tab key
 const point = c=> [c.x + (P.jitter || 0) * gauss(), c.y + (P.jitter || 0) * gauss()];
 async function press(c){ // returns what was really under the finger
-  if(P.input === 'keys'){ for(let i = 0; i < 90; i++){ const on = await ev(i=>{ const a = document.activeElement; return !!a && (a.dataset.pti === String(i) || !!(a.closest && a.closest('[data-pti="' + i + '"]'))); }, c.i); if(on){ log.places.tabs = (log.places.tabs || 0) + i; await pg.keyboard.press('Enter'); return c.key; } await pg.keyboard.press('Tab'); }
+  if(P.input === 'keys'){ for(let i = 0; i < 90; i++){ const on = await ev(i=>{ const a = document.activeElement; return !!a && a !== document.body && (__pt.key(a) === i.key || a.dataset.pti === String(i.i)); }, {i: c.i, key: c.key}); if(on){ log.places.tabs = (log.places.tabs || 0) + i; await pg.keyboard.press('Enter'); return c.key; } await pg.keyboard.press('Tab'); }
     await note('no keyboard way', `${c.key} "${c.label}" on ${last && last.screen} (90 Tabs); a helper clicked it`, true); await pg.mouse.click(c.x, c.y); return c.key; }
   const [x, y] = point(Object.assign({}, c, c.i !== -1 && await ev(k=> __pt.at(k), {i: c.i, key: c.key}))), hit = await ev(([x, y])=> __pt.owner(x, y), [x, y]); if(P.input === 'touch') await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); return hit; }
-async function drag(a, b){ const [x, y] = point(a), [X, Y] = point(b), n = 8, at = i=> [x + (X - x) * i / n, y + (Y - y) * i / n];
-  if(P.input === 'touch'){ const t = (type, p)=> cdp.send('Input.dispatchTouchEvent', {type, touchPoints: p ? [{x: p[0], y: p[1]}] : []}); await t('touchStart', at(0)); for(let i = 1; i <= n; i++) await t('touchMove', at(i)); await real(100 / S); await t('touchEnd'); }
-  else { await pg.mouse.move(x, y); await pg.mouse.down(); for(let i = 1; i <= n; i++) await pg.mouse.move(...at(i)); await real(100 / S); await pg.mouse.up(); } }
+async function drag(a, target){ // target(): where to let go; the board makes room while a card is held, so the player looks again on the way
+  let [x, y] = point(a), first = point(await target()); const touch = (type, p)=> cdp.send('Input.dispatchTouchEvent', {type, touchPoints: p ? [{x: p[0], y: p[1]}] : []}), move = p=> P.input === 'touch' ? touch('touchMove', p) : pg.mouse.move(...p);
+  if(P.input === 'touch') await touch('touchStart', [x, y]); else { await pg.mouse.move(x, y); await pg.mouse.down(); }
+  for(let k = 0; k < 3; k++){ const [X, Y] = k ? point(await target()) : first; for(let i = 1; i <= 4; i++) await move([x + (X - x) * i / 4 * (k ? 1 : .6), y + (Y - y) * i / 4 * (k ? 1 : .6)]); if(k){ x = X; y = Y; } else { x += (X - x) * .6; y += (Y - y) * .6; } await virt(.25); }
+  const under = await ev(([x, y])=>{ const e = document.elementFromPoint(x, y); return e ? __pt.key(e.closest('[data-slot], [id]') || e) : 'nothing'; }, [x, y]); if(P.input === 'touch') await touch('touchEnd'); else await pg.mouse.up(); return drag.under = under; }
 // does something (fn), then waits until the screen reacts; 8 s of the player's time (at least 3 s real) with no change is a dead tap
 const trace = [];
-async function act(label, fn){ trace.push(`${last ? new Date(last.t).toISOString().slice(11, 19) : ''} [${step}] ${last && last.screen}: ${label}`); const s0 = await ev(()=> __pt.sig()); st().taps++; const hit = await fn(), t0 = Date.now(); let ok = false;
+async function act(label, fn, c){ trace.push(`${last ? new Date(last.t).toISOString().slice(11, 19) : ''} [${step}] ${last && last.screen}: ${label}`); const s0 = await ev(()=> __pt.sig()); st().taps++; taps++; const hit = await fn(), t0 = Date.now(); let ok = false;
   while(Date.now() - t0 < Math.max(3000, 8000 / S)){ await real(60); let s; try{ s = await ev(()=> __pt.sig()); }catch(e){ ok = true; break; } if(s !== s0){ ok = true; break; } }
+  if(hit && c && hit !== c.key && c.i !== -1 && !/^card$/.test(c.key)){ st().wrong = (st().wrong || 0) + 1; await note('hit another control', `${hit} instead of ${c.key}`); }
   if(hit === null){ st().nothing++; await note('hit nothing', `aimed at ${label}`); } else if(!ok && !/NameInput/.test(label)){ st().dead++; await note('nothing for 8 s', `tap on ${label}`, 'dead ' + label.split(' ')[0]); }
   return ok; }
-const tapOn = c=> act(`${c.key} "${c.label}"`, ()=> press(c));
+const tapOn = c=> act(`${c.key} "${c.label}"`, ()=> press(c), c);
 async function bring(c){ // scrolls a control into view as a player would (wheel / swipe / the Tab key scrolls by itself)
   if(!c.off || P.input === 'keys') return c; for(let i = 0; i < 12; i++){ await pg.mouse.move(P.w / 2, P.h / 2); await pg.mouse.wheel(0, c.off * P.h * 0.6); st().scrolls = (st().scrolls || 0) + 1; await real(150); last = await ev(()=> __pt.read()); const d = last.cs.find(x=> x.key === c.key); if(!d) return null; if(!d.off) return d; c = d; } return null; }
 
@@ -85,9 +89,9 @@ async function choose(s){
   if(s.tip && s.tip.action && s.tip.lock && !(tried.anchor > 2)){ const a = await find('.coach-anchor'); if(a){ tried.anchor = (tried.anchor || 0) + 1; return tapOn(a); } }
   const own = s.cs.filter(c=> !c.dis && !/data-handuid|handuid=/.test(c.key)); let best = null, bs = -1e9;
   for(const c of own){ const n = tried[c.key] || 0, l = (enOf[c.label] || c.label).toLowerCase().replace(/^[^\p{L}✕×]+/u, ''); let v;
-    if(P.pick === 'bright') v = c.off ? 0 : c.prom; else { const g = GO.find(([r])=> r.test(l)); v = /^(fight|play) again|energy|refill/.test(l) ? -5 : g ? g[1] : NO.test(l) ? -5 : 1; if(P.dlg === 'skip' && /^skip/.test(l)) v = 11; v += c.prom / 60 - (c.off ? 2 : 0); if(/map-node/.test(c.cls) && /is-next|next/.test(c.cls)) v += 6; }
+    if(P.pick === 'bright') v = c.off ? 0 : c.prom; else { const g = GO.find(([r])=> r.test(l)); v = /^(fight|play) again|energy|refill/.test(l) ? -5 : g ? g[1] : NO.test(l) ? -5 : 1; if(P.dlg === 'skip' && /^skip/.test(l)) v = 11; v += c.prom / 60 - (c.off ? 2 : 0); if(/map-node/.test(c.cls) && /is-next|next/.test(c.cls)) v += 6; if(/map-spot/.test(c.cls) && !n && !c.off) v += 9; }
     v = P.pick === 'bright' ? v * Math.pow(0.35, n) : v - n * 5; if(v > bs){ bs = v; best = c; } }
-  if(!best){ await virt(1.5); return; }
+  if(!best || P.pick !== 'bright' && bs < -4 && since < 8){ await virt(1.5); return; }
   tried[best.key] = (tried[best.key] || 0) + 1; const c = await bring(best); if(!c) return; const was = s.screen; const ok = await tapOn(c);
   if(ok){ await virt(0.8); const n = await read(); if(n.screen !== was) back = {from: was, to: n.screen, by: c, p: prog}; } }
 let back = null; // a screen opened and left again within 2 taps with nothing done: opened by accident
@@ -97,7 +101,7 @@ async function title(s){ // the name, then (for a player of another language) th
   const inp = s.cs.find(c=> c.key === '#loginNameInput'); if(inp && !tried.name){ tried.name = 1; await tapOn(inp); await pg.keyboard.press('Control+A'); await pg.keyboard.type('Pt ' + ID.slice(0, 8), {delay: 40}); return; }
   const go = s.cs.find(c=> /enter/i.test(enOf[c.label] || c.label)) || s.cs.find(c=> c.key !== '#loginNameInput'); if(go) await tapOn(go); }
 async function pack(s){ const g = await ev(()=>{ const v = q=>{ const e = document.querySelector('#packOpenOverlay ' + q), r = e && __pt.shown(e); return r && {x: r.left, y: r.top, w: r.width, h: r.height}; }; return {strip: v('#poStrip:not(.is-gone)'), card: v('.po2-card.is-current')}; });
-  if(g.strip && !s.cs.some(c=> /poNext|poDone/.test(c.key))){ const y = g.strip.y + g.strip.h / 2; if(P.input === 'keys' && !tried.kpack){ tried.kpack = 1; await pg.keyboard.press('Enter'); await virt(2); return; } await act('the pack\'s tear strip', ()=> drag({x: g.strip.x + g.strip.w * .08, y}, {x: g.strip.x + g.strip.w * .95, y})); return virt(1); }
+  if(g.strip && !s.cs.some(c=> /poNext|poDone/.test(c.key))){ const y = g.strip.y + g.strip.h / 2; if(P.input === 'keys' && !tried.kpack){ tried.kpack = 1; await pg.keyboard.press('Enter'); await virt(2); return; } await act('the pack\'s tear strip', ()=> drag({x: g.strip.x + g.strip.w * .08, y}, ()=> ({x: g.strip.x + g.strip.w * .95, y}))); return virt(1); }
   if(g.card) return act('a pack card', ()=> press({x: g.card.x + g.card.w / 2, y: g.card.y + g.card.h / 2, key: 'card', label: 'card', i: -1}));
   const c = s.cs.find(c=> /poNext|poDone/.test(c.key)); if(c) return tapOn(c); await virt(1); }
 // German / Chinese players: Settings is where the language lives; how many taps until it is found
@@ -114,34 +118,36 @@ function pick(f){ const see = a=> f.seen ? a.filter(x=> f.seen.includes(x)) : a;
   if(P.card === 'strong'){ const c = unit.reduce((a, b)=> power(b) > power(a) ? b : a); return {c, sl: near(c.slots)}; }
   let best = null; for(const c of unit) for(const sl of c.slots){ const e = foe(sl); let v = c.atk + c.hp / 2 - c.wait * .7 + (c.uid === 'leader' ? 1 : 0); if(e) v += (c.atk >= e.hp ? 4 : 0) + (c.hp > e.atk ? 2 : 0) + e.atk * .8; else v += c.atk; if(!best || v > best.v) best = {c, sl, v}; } return best; }
 let cur = null, passTry = 0;
-function openFight(f){ cur = {n: log.fights.length + 1, step, node: f.node || f.mode + ' ' + (f.stage || ''), taps0: st().taps, t0: last.t, rounds: [], left: false}; }
+function openFight(f){ cur = {n: log.fights.length + 1, step, node: f.node || f.mode + ' ' + (f.stage || ''), taps0: taps, t0: last.t, rounds: [], left: false}; }
 async function closeFight(f){ if(!cur) return; const won = f.winner === 1, stats = await ev(()=>{ try{ return Object.values(matchState.stats).filter(s=> s.side === 'B' && s.dealt + s.faceDamage > 0).sort((a, b)=> b.dealt + b.faceDamage - a.dealt - a.faceDamage).slice(0, 2).map(s=> `${(getCardDefs()[s.defId] || {}).name || s.defId} ${s.dealt + s.faceDamage}`); }catch(e){ return []; } });
-  const r = cur.rounds, idle = r.filter(x=> !x.can).length, w = {n: cur.n, node: cur.node, step: cur.step, res: won ? 'won' : f.winner === 2 ? 'lost' : 'draw', rounds: f.round, min: +((last.t - cur.t0) / 60000).toFixed(2), taps: st().taps - cur.taps0, me: f.me.hp + '/' + f.me.max, foe: f.foe.hp + '/' + f.foe.max, noPlay: idle, top: stats};
+  const r = cur.rounds, idle = r.filter(x=> !x.can).length, w = {n: cur.n, node: cur.node, step: cur.step, res: won ? 'won' : f.winner === 2 ? 'lost' : 'draw', rounds: f.round, min: +((last.t - cur.t0) / 60000).toFixed(2), taps: taps - cur.taps0, me: f.me.hp + '/' + f.me.max, foe: f.foe.hp + '/' + f.foe.max, noPlay: idle, top: stats};
   if(!won){ const mid = r[Math.floor(r.length / 2)] || {}; w.why = [idle >= 2 && idle / r.length > .3 ? `nothing playable in ${idle} of ${r.length} rounds (Lumber ${mid.lumber})` : '', mid.foes > mid.mine * 1.4 ? `outmatched on the board by round ${mid.r} (Attack + Health ${mid.mine} against ${mid.foes})` : '', f.foe.hp <= f.foe.max * .25 ? 'close: the enemy bramble had ' + f.foe.hp + ' left' : '', 'most damage: ' + stats.join(', ')].filter(Boolean).join('; '); st().lost++; }
   st().fights++; log.fights.push(w); console.log(`  fight ${w.n} ${w.node}: ${w.res} in ${w.rounds} rounds, ${w.min} min, ${w.taps} taps${w.why ? '; ' + w.why : ''}`); cur = null; persist(); }
 async function fight(s){ const f = s.f; if(!cur) openFight(f); const last3 = cur.rounds[cur.rounds.length - 1];
   if(!last3 || last3.r !== f.round){ const sum = a=> a.reduce((t, c)=> t + power(c), 0); cur.rounds.push({r: f.round, mine: sum(f.mine), foes: sum(f.foes), can: f.hand.filter(h=> h.can).length + (f.leader ? 1 : 0), hand: f.hand.length, lumber: f.me.lumber}); passTry = 0; }
   const road = log.fights.filter(x=> !/tutorial/.test(x.node)).length + 1;
-  if((P.leave || []).includes(road) && !cur.left && f.round >= 3 && f.mode !== 'tutorial'){ const at = [f.round, f.me.hp, f.foe.hp]; cur.left = true; await leave(120, 'closed the page in round ' + f.round); await virt(3); const n = await read(); await note('came back', `left at round ${at[0]} (${at[1]} : ${at[2]}); the page opens on "${n.screen}"${n.f ? ', fight at round ' + n.f.round : ''}`, 'came back'); cur.back = st().taps; return; }
-  if(cur.back != null){ await note('back in the fight', `after ${st().taps - cur.back} taps, round ${f.round}`); cur.back = null; }
+  if((P.leave || []).includes(road) && !cur.left && f.round >= 3 && f.mode !== 'tutorial'){ const at = [f.round, f.me.hp, f.foe.hp]; cur.left = true; cur.t0 += 120 * 60000; await leave(120, 'closed the page in round ' + f.round); await virt(3); const n = await read(); await note('came back', `left at round ${at[0]} (${at[1]} : ${at[2]}); the page opens on "${n.screen}"${n.f ? ', fight at round ' + n.f.round : ''}`, 'came back'); cur.back = taps; return; }
+  if(cur.back != null){ await note('back in the fight', `after ${taps - cur.back} taps, round ${f.round}`); cur.back = null; }
   if(P.fast && !cur.fast){ cur.fast = 1; const c = s.cs.find(c=> /n3fSpeed|ffBtn/.test(c.key)); if(c && road > 3) for(let i = 0; i < 2; i++) await tapOn(c); }
   const tip = s.tip, okTip = s.cs.find(c=> /coach-ok|coach-skip/.test(c.cls));
   if(okTip && (tip && tip.lock || P.pick !== 'bright')){ await readFor(s); const sk = P.dlg === 'skip' && s.cs.find(c=> /coach-skip-lesson/.test(c.cls)); return tapOn(sk || okTip); }
   if(f.busy || f.over){ await virt(1); return; }
   await english(s);
-  const cardOf = uid=> ev(uid=>{ const e = uid === 'leader' ? document.querySelector('#leaderWidget, .leader-widget') : document.querySelector('#handStrip [data-handuid="' + uid + '"]'); const r = e && __pt.shown(e); if(!r) return null; const y = r.top + r.height * .4; let x = r.left + r.width / 2; for(const k of [.5, .3, .15, .7, .85]){ const t = document.elementFromPoint(r.left + r.width * k, y); if(t && e.contains(t)){ x = r.left + r.width * k; break; } } e.dataset.pti = 'c' + uid; return {x, y, i: 'c' + uid, key: 'card', label: uid}; }, uid);
-  const slotOf = sl=> ev(sl=>{ const row = document.getElementById('rowMine'), e = sl == null ? row : row.querySelector('.slot-target[data-slot="' + sl + '"]') || row.querySelector('.slot-target') || row, r = e.getBoundingClientRect(); e.dataset.pti = 's' + sl; return {x: (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, y: r.top + r.height / 2, i: 's' + sl, key: 'slot', label: 'slot ' + sl}; }, sl);
-  const pitch = async h=>{ const a = await cardOf(h.uid), b = await ev(()=>{ const e = document.getElementById('dropDiscard'), r = e && __pt.shown(e); return r && {x: r.left + r.width / 2, y: r.top + r.height / 2}; }); if(!a || !b) return false; cur.pitch = f.round; return act(`pitch ${h.name}`, ()=> drag(a, b).then(()=> 'card')); };
+  if(s.pop){ st().popups = (st().popups || 0) + 1; if(P.input === 'touch') await act('empty ground, to close a card pop-up', ()=> pg.touchscreen.tap(P.w / 2, 60).then(()=> 'ground')); else await pg.mouse.move(4, P.h / 2); await virt(.4); }
+  const cardOf = uid=> ev(uid=>{ const e = uid === 'leader' ? document.querySelector('#leaderWidget, .leader-widget') : document.querySelector('#handStrip [data-handuid="' + uid + '"]'); const r = e && __pt.shown(e); if(!r) return null; const y = r.top + r.height * .4; let x = r.left + r.width / 2; for(const k of [.5, .3, .15, .7, .85]){ const t = document.elementFromPoint(r.left + r.width * k, y); if(t && e.contains(t)){ x = r.left + r.width * k; break; } } return {x, y, i: 'none', key: __pt.key(e), label: 'card ' + uid, tab: e.tabIndex >= 0}; }, uid);
+  const slotOf = sl=> ev(sl=>{ const row = document.getElementById('rowMine'), e = sl == null ? row : row.querySelector('.slot-target[data-slot="' + sl + '"]') || row.querySelector('.slot-target') || row, r = e.getBoundingClientRect(); return {x: (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, y: r.top + r.height / 2, i: 'none', key: __pt.key(e), label: 'slot ' + sl}; }, sl);
+  const still = async sl=>{ let a = await slotOf(sl); for(let i = 0; i < 12; i++){ await real(70); const b = await slotOf(sl); if(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 2) return b; a = b; } return a; };
+  const pitch = async h=>{ const a = await cardOf(h.uid), b = await ev(()=>{ const e = document.getElementById('dropDiscard'), r = e && __pt.shown(e); return r && {x: r.left + r.width / 2, y: r.top + r.height / 2}; }); if(!a || !b) return false; cur.pitch = f.round; return act(`pitch ${h.name}`, ()=> drag(a, ()=> b)); };
   await virt(P.think * (cur.rounds.length === 1 ? 2 : 1)); const weak = [...f.hand].sort((a, b)=> power(a) - power(b))[0];
   if(tip && tip.id === 'pl-do' && weak && !f.me.pitched && cur.pitch !== f.round) return pitch(weak);
   f.seen = await ev(()=> [...document.querySelectorAll('#rowMine .slot-target[data-slot]')].filter(e=>{ const r = e.getBoundingClientRect(); return r.left + r.width * .75 > 4 && r.left + r.width * .25 < innerWidth - 4; }).map(e=> +e.dataset.slot));
   const legal = [...new Set(f.hand.filter(h=> h.can).flatMap(h=> h.slots))]; if(legal.length > f.seen.length && f.seen.length){ st().offSlots = (st().offSlots || 0) + 1; await note('slot off the screen', `${legal.length - f.seen.length} of ${legal.length} free slots cannot be reached at ${P.w} px`, 'slot off screen'); }
-  const m = pick(f), k = 'try' + f.round;
-  if(m && !f.me.played && (cur[k] || 0) < 3){ cur[k] = (cur[k] || 0) + 1; const a = await cardOf(m.c.uid); if(!a) return virt(1); const label = `card ${m.c.name} to slot ${m.sl}`, n0 = f.hand.length; let ok;
-    if(P.input === 'keys'){ st().taps++; const got = await ev(uid=>{ const e = document.querySelector('[data-pti="c' + uid + '"]'); return e ? e.tabIndex >= 0 : false; }, m.c.uid); if(!got) await note('no keyboard way', m.c.uid === 'leader' ? 'the leader has no Tab stop' : 'a hand card has no Tab stop', true); await press(a); await virt(.6); const t = await slotOf(m.sl); await press(t); }
-    else if(P.place === 'tap'){ await act(label, ()=> press(a)); await virt(.5); const t = await slotOf(m.sl); ok = await act(label + ' (the slot)', ()=> press(t)); }
-    else { const t = await slotOf(m.sl); await act(label, ()=> drag(a, t).then(()=> 'card')); }
-    await virt(1); const n = await read(); if(n.f && !n.f.over && n.f.round === f.round && !n.f.me.played && n.f.hand.length === n0 && !n.f.busy && m.c.uid !== 'leader') await note('card did not land', `${P.input} ${P.place}: ${label}`, 'card did not land'); return; }
+  const m = tip && tip.id === 'g-leader-summon' && f.leader ? {c: Object.assign({uid: 'leader', name: 'leader'}, f.leader), sl: f.leader.slots[0]} : pick(f), k = 'try' + f.round;
+  if(m && !f.me.played && (cur[k] || 0) < 3){ cur[k] = (cur[k] || 0) + 1; const a = await cardOf(m.c.uid); if(!a) return virt(1); const label = `card ${m.c.name} to slot ${m.sl}`, n0 = f.hand.length; drag.under = '';
+    if(P.input === 'keys'){ st().taps++; if(!a.tab) await note('no keyboard way', m.c.uid === 'leader' ? 'the leader has no Tab stop' : 'a hand card has no Tab stop', true, 1); await press(a); if(m.c.uid !== 'leader'){ await virt(.6); await press(await still(m.sl)); } }
+    else if(P.place === 'tap'){ await act(label, ()=> press(a)); if(m.c.uid !== 'leader'){ await virt(.5); const t = await still(m.sl); await act(label + ' (the slot)', ()=> press(t)); } } // a tap on the leader plays it at once
+    else await act(label, ()=> drag(a, ()=> slotOf(m.sl)));
+    await virt(1); const n = await read(); if(n.f && !n.f.over && n.f.round === f.round && !n.f.me.played && n.f.hand.length === n0 && !n.f.busy && m.c.uid !== 'leader') await note('card did not land', `${P.input} ${P.place}: ${label}; let go over ${drag.under || ''}; on screen: ${n.dlg.map(d=> d.text.slice(0, 60)).join(' / ')}; ${await ev(()=> JSON.stringify([matchState._committing, matchState._upkeep, matchState.selectedUid, matchState.players[1].skipTurns, !!document.querySelector('#rowMine.row-play-disabled')]))}`, 'card did not land'); return; }
   if(!f.me.played && !f.me.pitched && P.card === 'smart' && road > 2 && f.hand.length > 2 && cur.pitch !== f.round && !tip) return pitch(weak);
   const pass = s.cs.find(c=> c.key === '#n3fPass') || s.cs.find(c=> c.key === '#skipZone') || s.cs.find(c=> /^(pass|finish)/i.test(enOf[c.label] || c.label));
   if(pass && ++passTry < 6) return tapOn(pass); if(passTry >= 6 && passTry % 6 === 0) await note('cannot end the turn', `round ${f.round}, tip ${tip && tip.id}`, true); passTry++; return choose(s); }
@@ -170,6 +176,7 @@ let url;
     if(Date.now() > end){ log.end = 'out of time'; break; }
     try{
       const s = await read(); if(!s.s){ await virt(1); continue; }
+      for(const k of s.lies) await note('nav says locked, but it is open', k, 'nav locked ' + k);
       step = s.s.tut < 2 ? (s.screen === 'title' ? 'title' : s.screen === 'faction' ? 'faction' : s.f && !s.f.over ? 'tutorial ' + (s.f.stage || 1) : s.s.tut < 1 && !log.fights.length ? 'faction' : log.fights.length < 2 ? 'after tutorial 1' : 'after tutorial 2') : 'map ' + s.s.passed;
       if(s.s.tut >= 2 && s.s.passed >= TO){ log.end = 'reached Map ' + TO; break; }
       await accident(s);

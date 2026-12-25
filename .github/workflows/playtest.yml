@@ -45,7 +45,7 @@ jobs:
           mkdir -p out
           if [ "$(jq -r .resume <<<"$CFG")" = true ] && git fetch -q --depth 1 origin playtest1-results; then
             for f in $(git ls-tree --name-only FETCH_HEAD | grep "^$WHO[.-]"); do git show "FETCH_HEAD:$f" > "out/$f"; done; fi
-          node tools/playtest/play.js --persona "$WHO" --out out --minutes "$(jq -r .minutes <<<"$CFG")" --speed "$(jq -r .speed <<<"$CFG")" --to "$(jq -r .to <<<"$CFG")" --shots "$(jq -r .shots <<<"$CFG")"
+          node tools/playtest/play.js --persona "$WHO" --out out --minutes "$(jq -r .minutes <<<"$CFG")" --speed "$(jq -r ".speeds[\"$WHO\"] // .speed" <<<"$CFG")" --to "$(jq -r .to <<<"$CFG")" --shots "$(jq -r .shots <<<"$CFG")"
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'playtest-${{ matrix.persona }}', path: out/, if-no-files-found: ignore}

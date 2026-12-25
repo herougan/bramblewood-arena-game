@@ -7,7 +7,8 @@ module.exports = (S, V0, R0)=>{
   const skip = ()=> +(localStorage.getItem('pt_skip') || 0), now = ()=> Math.round(V0 + (RD.now() - R0) * S + skip());
   window.Date = class extends RD { constructor(...a){ if(a.length) super(...a); else super(now()); } static now(){ return now(); } };
   performance.now = ()=> rn() * S;
-  window.setTimeout = (f, d, ...a)=> rST(f, (d || 0) / S, ...a); window.setInterval = (f, d, ...a)=> rSI(f, (d || 0) / S, ...a);
+  window.setTimeout = (f, d, ...a)=> rST(f, d === 250 || d === 450 ? d : (d || 0) / S, ...a); // (250 / 450 = the touch-and-hold timers: a tap from here takes real time)
+  window.setInterval = (f, d, ...a)=> rSI(f, (d || 0) / S, ...a);
   window.requestAnimationFrame = f=> rAF(()=> f(performance.now()));
   window.__bwRoundPause = window.__bwTransitions = true; // the game drops these two pauses for test browsers; a player has them
   const SEL = 'button, a[href], input, select, textarea, [role=button], [role=tab], .map-node, .map-spot, .po2-card.is-current, #leaderWidget.summonable, .leader-widget.summonable';
@@ -45,7 +46,7 @@ module.exports = (S, V0, R0)=>{
         const o = off ? null : owner(x, y); if(!off && o !== e && !(o && e.contains(o))) return; e.dataset.pti = i;
         cs.push({i, key: key(e), label: txt(e).slice(0, 80), x, y, w: Math.round(r.width), h: Math.round(r.height), off: off ? (r.top > H - 8 ? 1 : -1) : 0, prom: prom(e, r), tag: e.tagName, dis: !!e.disabled || e.getAttribute('aria-disabled') === 'true', cls: String(e.className).slice(0, 60)}); });
       const tip = G(()=> coachOpen && coachOpen.tip), ok = one('.coach-tip .coach-ok');
-      return {t: now(), screen: screen(), cs, f: fight(), s: save(), tip: tip ? {id: tip.id, action: !!tip.action, ok: !!ok, lock: !!(tip.block || (tip.action && (tip.gate || G(()=> !!tutorialLock))))} : null,
+      return {t: now(), screen: screen(), cs, pop: !!one('#cardPop, .card-pop'), lies: G(()=> NAV3_TABS.filter(t=> t.open && !nav3Locked(t) && one('#nav3Tabs [data-n3="' + t.k + '"].is-locked')).map(t=> t.k)) || [], f: fight(), s: save(), tip: tip ? {id: tip.id, action: !!tip.action, ok: !!ok, lock: !!(tip.block || (tip.action && (tip.gate || G(()=> !!tutorialLock))))} : null,
         dlg: all(DIALOGS).filter(shown).map(e=>({id: (e.classList.contains('coach-tip') ? 'tip' : e.classList.contains('toast') ? 'toast' : e.id || String(e.className).split(' ')[0]), timed: e.classList.contains('is-timed') || e.classList.contains('toast'), text: (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 400)})).filter(d=> d.text)}; },
     // changes when anything a player would call "it did something" happened
     sig(){ const f = fight(); return JSON.stringify([screen(), G(()=> [currentTab, playSubTab, codexSubTab, conquestSelectedMap, conquestSelectedNodeKey]), f && [f.round, f.over, f.busy, f.sel, f.me, f.foe, f.mine.length, f.foes.length, f.hand.length], all(DIALOGS).filter(shown).map(e=> (e.innerText || '').slice(0, 60)),
