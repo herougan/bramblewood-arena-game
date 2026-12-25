@@ -4,12 +4,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25
-- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
-  - a) From 2 ready at any map
-  - b) Keep it on Map 15
-- **Default:** a) From 2 ready at any map
-
 **CRITC1-2. The home tip says S is the rarest Rank** · Choose · Texts · asked 2026-12-25
 - The home tip reads "Your best clear on each fight earns a Rank. S is the rarest." Elite and boss fights also give SS and SSS (conquestRankFor), so the tip is wrong. It reads as rules wording, so it waits for you.
   - a) "... earns a Rank, up to SSS on elite and boss fights."
@@ -204,6 +198,82 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**EXBAL2-1. The Expedition boss is a real test** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots beat the old bosses (Maps 14-20) 81% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-39 far less. The day's boss now comes from Maps 24, 30, 34-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
+  - a) Harder bosses from later maps
+  - b) More boss Health
+  - c) Keep Maps 14-20
+- **Default:** a) Harder bosses from later maps
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-2. A smaller army, so thinning is a choice** · Decide · Balance · asked 2026-12-25 · decided a
+- New runs start with an army floor of 10 (was 12) and the Wax Seal can take it to 8. Splice, Distil, Devour, Essence and Offering, closed at 12, now come up. Wins did not move (5.1 against 5.2, 72-90 runs). Trim costs 1 Shell. Merging copies thins better, so strong bots still skip Trim.
+  - a) Floor 10
+  - b) Floor 12
+- **Default:** a) Floor 10
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-3. Campfire, Laboratory and Altar numbers** · Decide · Balance · asked 2026-12-25 · decided a
+- Drill +3/+3 (was 4), Cook +8 (was 6), Rest +20 as before, a side mission pays 5 Shells (was 3). The Laboratory and the Altar show 3 options (were 2), so the best one is not always there. Blood Price costs 6 Health (was 8), Drain 9 (was 12). Refit and Compress leave the pool (taken 0-3%).
+  - a) These numbers
+  - b) As before
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-4. Temple fields evened** · Decide · Balance · asked 2026-12-25 · decided a
+- Weak fields bring a little more: Sunlit +10 Shield, Moonlit and High Water +12 and +8, Bulwarks +5, Moat 30%, Vanguard 2 cards and +12, Supply Cache 2 Lumber and +2, War Chest +2 Lumber. Mending Ground, Nettles, Hardy Ground and Raptor Roost are unchanged.
+  - a) Raise the weak ones
+  - b) As before
+- **Default:** a) Raise the weak ones
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-5. Artefacts: no dead ones, no automatic ones** · Decide · Balance · asked 2026-12-25 · decided a
+- Healing after a win did nothing in the Expedition (no Health is lost between matches): those artefacts now give bramble Health, and other weak ones a little too. Nine strong ones move up a tier (dearer, rarer). Eight perk artefacts leave the pool. Hearty costs 5 Shells, Poison 2, other boons 3; Tier 1 artefacts 4.
+  - a) Fix by tier, price and Health
+  - b) As before
+- **Default:** a) Fix by tier, price and Health
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-6. The plain bot plays like a beginner** · Decide · Balance · asked 2026-12-25 · decided a
+- It took every card (23 in the army) and equalled random. Now it goes by rarity and the numbers on the tile, keeps about 15 cards, gives gifts to its biggest card and rests after a loss. Strong and good bots learned one-match effects by hearts left, missions, a third way out, and the true worth of eight skills from paired fights.
+  - a) A sensible beginner
+  - b) Keep it
+- **Default:** a) A sensible beginner
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**RAIDPOLISH1-1. Goliath parts back to 60 / 40** · Decide · Balance · asked 2026-12-25 · decided a
+- Targets: 60% an outer part, 40% the Core (RAIDBAL1-1). At the Map 21 deck the outer parts had drifted to 90-96%; the Core held at 40%. New part Shields: left 555 (was 250), right 400 (80), tail 580 (190), Core 700 unchanged. 240 fresh fights a part: 60 / 59 / 62 / 41%.
+  - a) The new Shields
+  - b) Keep the old ones
+- **Default:** a) The new Shields
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-2. Tidelock Vault back to about half cleared** · Decide · Balance · asked 2026-12-25 · decided a
+- MP1-1 set a full clear at about 50% on Auto. Card changes since took it to 97-98% (200 runs each, Map 16 deck). Every part's bramble is x2.85 (137 / 148 / 120 / 142 / 160) and the CPU ally's deck is stage 1 (was 2): about 62% solo and 46% as two (640 runs each). A run lasts about 50 rounds (was 30).
+  - a) x2.85 and a stage-1 ally
+  - b) Keep it easy
+- **Default:** a) x2.85 and a stage-1 ally
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-3. The Deep Dark at the strength of the map that opens it** · Decide · Balance · asked 2026-12-25 · decided a
+- The raid's gate opens after Map 21 (OWN-1119-1: Map 21 strength), but its four fights still counted as Map 36, so a Map 22 deck won 22 / 4 / 4 / 5% and the raid was shut until about Map 36. They count as Map 22 now: no Shield, enemy Level 1 (the boss 3); decks, fields and bramble Health unchanged (Health is not a lever past Map 1, BAL19-1). 200 fights each: 49 / 42 / 29 / 39%.
+  - a) Map 22 strength (OWN-1119-1)
+  - b) Keep Map 36 and open the raid later
+- **Default:** a) Map 22 strength (OWN-1119-1)
+- **Outcome:** a, 2026-12-25
+
+**UISWARM1-EDITOR-1. Deck editor layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- On a phone the deck is one swipeable row (▾ shows all 20) and the bramble, leader and name sit side by side, so cards to add show on the first screen. On PC the deck is left, cards right. No tabs: they would hide the pool. Full-art cards stay the default (your 12-23 words), not Compact.
+- **Default:** built
+
+**UISWARM1-EDITOR-2. Deck editor filters and search** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Only Search and Filters show; sort, kind, level, art size and copy limits are in the Filters panel. Touch screens say 'Show copy limits', not 'Hold Shift'. An empty search offers Clear search. The − button moved to the card's lower left.
+- **Default:** built
+
+**UISWARM1-EDITOR-3. Deck editor duplicates removed** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Removed: the Add cards button and heading (the search says it) and the how-to paragraph. Manage decks is now a ☰ list icon (the back arrow is hidden on Camp). Delete and New deck are icons with labels for screen readers.
+- **Default:** built
+
 **UISWARM1-NEST-1. Which nesting grounds, and at what cost** · Decide · UI · asked 2026-12-25 · decided a
 - Your 12-23 note: the Nest's background follows the chosen ground. Built: Meadow, Marsh and Mountain (existing battle art), free to switch, cosmetic only, kept on the device.
   - a) As built
@@ -278,6 +348,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Hide until Step 8 is built
 - **Default:** a
 - **Outcome:** Claude's pick; hiding it is one line.
+
+**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25 · decided b
+- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
+  - a) From 2 ready at any map
+  - b) Keep it on Map 15
+- **Default:** a) From 2 ready at any map
 
 **UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
 - Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.

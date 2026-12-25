@@ -1,3 +1,10 @@
+## 2026-12-25 Package EXBAL2: the new Expedition loop, balanced
+- **Players (new runs):** a much harder day's boss (Maps 24, 30, 34-39); an army may thin to 10 cards; the Laboratory and the Altar show 3 options; Campfire Cook +8, Drill +3/+3, side missions pay 5 Shells; weak Temple fields, weak artefacts and Poison boons are worth taking, the automatic ones cost more. Card stats, the engine and the road are untouched.
+- **Bots:** the plain foe plays like a beginner (15 cards, not 23); strong and good ones value a Rest or Drill by the hearts left, missions, an Old Map, and eight skills at their measured worth. A foe is made about 12% faster on average.
+- **Measures:** `docs/balance/rogue/exbal2-results-2026-12-25.txt` (before / after, and what still misses).
+- **Code:** `EX.L5` (BOSS list, BOON, FLOOR, FX, ACT_N, ART_OUT), `BOT.LEFT / ONE / MIS / PLAIN`; `tools/rogue/loop5.js` gains coin leagues, a boss probe, a paired option probe and resumable runs (`--secs`). Merged with origin/exshell1 (Health prices close when they cannot be paid).
+- **Decisions (DONE, reversible):** EXBAL2-1..6.
+
 ## 2026-12-25 Package EXSHELL1: the Expedition is its own game
 - **Players:** the Expedition has its own header (title logo back to the main game, your Expedition profile), a painting behind every screen with a host on each activity, rows in place of boxes, one gold button. Profile and wardrobe are one page with a card editor under it. Card thumbnails are named; the HUD shows your bramble's Health; options that change it show "a to b"; after a choice a line says what happened; a run's match result shows hearts and wins (no deck advice); the run's end links to the Trail Tree, Unlocks and profile.
 - **Code:** screens moved from `arena_app.js` to `bramblewood-expedition-ui.js` (+ `.css`), cut into a load-on-first-use group; `arena_app.js` keeps the hooks. App script about 49 K under its 9 MB ceiling (was about 22 K).
