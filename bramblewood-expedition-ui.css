@@ -163,3 +163,4 @@
   .ex4-mg{align-self:stretch; justify-content:space-between;} .ex4-mg .btn{width:60px;}
   @media (max-width:560px){ .ex4-leads{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); overflow:visible;} .ex4-lead{min-width:0;} .ex4-hud .ex-x{width:40px;} .ex4-hud .ex-pill{padding:0 7px; font-size:13px;} .ex4-hud .ex4-hearts{font-size:12px; letter-spacing:0;} .ex4-hud .ex7-army > span{display:none;} }
   @media (min-width:820px){ .ex.ex-run{width:min(720px, 54vw);} .ex7-reward .ex-offer{max-width:170px;} }
+  .ex .ex-th{width:68px;} .ex .ex-th u{font-size:9px; overflow-wrap:normal; word-break:normal;} .ex .ex7-good .ex-th{width:104px;} .ex .ex7-good .ex-th u{font-size:10px;} /* a long name is not broken mid-word */
