@@ -48,7 +48,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:8}, REST:20, BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:8}, REST:20, HP:{}, BOTS:6,
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -623,7 +623,7 @@ function startOffers(ctx, run){ const r = rngFor(run.seed, 'start', run.leader),
   return mine.concat(shuffle(cardPool(ctx, 1, run).filter(id=> !own(run.army, id) && !mine.includes(id) && common(id)), r).slice(0, EX.START.OFFER - mine.length)); } // EXPLEAD1: a leader's own base may leave a starter card out, so never offer it twice
 function chooseLeader(ctx, run, p, c){
   const id = item(p.o, c.pick); if(!own(LEADERS, id)) return false;
-  const hp = EX.HP + (own(LEADER_HP, id) ? LEADER_HP[id] : 0); // EXPLEAD1
+  const own5 = isLoop(run) && own(EX.L5.HP, id) ? EX.L5.HP : LEADER_HP, hp = EX.HP + (own(own5, id) ? own5[id] : 0); // EXPLEAD1; EXLOOP1: loop 5's own (EX.L5.HP)
   Object.assign(run, {leader: id, starter: LEADERS[id], army: own(LEADER_BASE, id) ? Object.assign({}, LEADER_BASE[id]) : baseOf(ctx, LEADERS[id]), hp, maxHp: hp}); run.pending = {k:'start', o: startOffers(ctx, run)}; return true;
 }
 function chooseStart(ctx, run, p, c){
