@@ -49,13 +49,13 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-65% of the time (every road boss
   // measured; Maps 9-23 were won 70-98%); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
-  // a loop run, where no Health is lost between matches; ART_OUT and CARD_OUT never offered.
+  // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT and CARD_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
     HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[8, 24, 28, 30, 34, 35, 37, 38, 40], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
-    FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:12, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
-      worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:5}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:5}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}},
-    ART_OUT:['t2', 't5', 't6', 'b4', 'b6', 'r3'], CARD_OUT:[],
+    FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
+      worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
+    ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'], CARD_OUT:[],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -152,11 +152,11 @@ const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, arm
   chill:{me:0, on:'spawn', wait:1}, sting:{me:0, on:'round', every:2, dmg:1}, wetFoe:{me:0, on:'spawn', status:{wet:1}}};
 const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 // Temple (Field Enhancer): one field a visit for every fight to come, 3 of these from different groups (terrain, environment, field-wide buffs, hazards, deployment).
-const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:10}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:12}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
+const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:8}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:8}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1, sh:8}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
-  hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy', sh:4}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards', sh:8}},
+  hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards', sh:5}},
   coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:30}}, // EXBAL2: was 20; 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
-  vanguard:{c:'deploy', i:'🚩', fx:{draw:2}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1, sh:5}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:1}}};
+  vanguard:{c:'deploy', i:'🚩', fx:{draw:2, sh:6}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2, sh:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:2}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
@@ -406,8 +406,8 @@ const OPT = {
 // ctx give it, from the page's statsBeyondLevel; a ctx without it, the printed stats) with its own patches and the run's add-ons (expeditionArmyDeck's sums).
 function shown(ctx, run, id){ const b = ctx.defs[id] || {}, L = (ctx.lv10 && ctx.lv10(id)) || b, p = run.patches[id] || {}, m = cardMods(ctx.defs, run, id);
   return {attack: b.attack == null ? null : Math.max(0, (Number(L.attack) || 0) + (p.atk || 0) + m.atk), health: b.health == null ? null : Math.max(1, (Number(L.health) || 0) + (p.hp || 0) + m.hp)}; }
-const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent'],
-  forge:['stabilise' /* EXBAL2 (2026-12-25): was the Laboratory's, of two options taken 93-98% */, 'temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
+const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent', 'stabilise'],
+  forge:['temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
   altar:['blessing', 'anoint', 'vigil', 'grace', 'bloodPrice', 'offering', 'tithe', 'vow', 'devour', 'drain', 'essence', 'meltdown'], camp:['train', 'cook', 'kindle', 'drill', 'tales'], temple: Object.keys(TEMPLE)};
 const V4_ONLY = ['drill', 'tales']; // EXRULES1 (2026-12-25): a v 2 Campfire keeps Train, Cook and Kindle
 const optOk = (ctx, run, o)=> !isObj(o) ? false : own(TEMPLE, o.id) ? !(run.field || []).includes(o.id) : own(OPT, o.id) && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
@@ -415,7 +415,7 @@ const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OP
 // A visit's options: n from the pool (more with the run's `options`), each rolled now; the Altar and the Temple first take one from each way / group.
 // The Campfire's two are drawn as they come (one may be closed, as Kindle at the floor), the others only from what can be done now.
 function actOffers(ctx, run, kind){
-  const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
+  const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = (isLoop(run) && own(EX.L5.ACT_N, kind) ? EX.L5.ACT_N[kind] : EX.ACT_N[kind]) + (kind === 'camp' ? 0 : fxSum(run, 'options'));
   const make = id=> Object.assign({id}, OPT[id] && OPT[id].roll ? OPT[id].roll(ctx, run, r) : {}), pool = POOLS[kind].filter(id=> run.v !== ROUND_V ? !V4_ONLY.includes(id) : !NO_LEVEL.includes(id) && !V4_OUT.includes(id) && !(isLoop(run) && LOOP_OUT.includes(id)));
   if(kind === 'camp') return shuffle(pool, r).slice(0, n).map(make);
   const group = id=> kind === 'altar' ? OPT[id].c : kind === 'temple' ? TEMPLE[id].c : '', out = [];
@@ -807,11 +807,11 @@ function feats(ctx, run){ // (oneShare and left are defined with BOT below)
 // BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
 // RUN what a run-long effect's unit is worth, LEAD the spread that keeps leaders mixed, LOOK the visits it imagines of each way out, NOISE a skill's misreading (skill 2).
-const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.56,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.55,"armor":0.54,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":2.01,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.32,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.34,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.04,"p_r1":0.26,"b_lumber":0.19,"arrow":0.48,"bleed":0.49,"fk_tithe":0.21,"b_foeHp":0.11,"b_draw":0.19,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.25,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
+const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.45,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.32,"armor":0.75,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":1.15,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.6,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.47,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.03,"p_r1":0.26,"b_lumber":0.14,"arrow":0.48,"bleed":0.49,"fk_tithe":0.1,"b_foeHp":0.11,"b_draw":0.02,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.5,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.15, scout: 0.1, winHeal: 0, rest: 0.005},
   LEAD: 1, LOOK: 2, PLAIN: 15,
-  // EXBAL2: what a card is worth beyond its numbers (log odds a copy in an army of 12), where fights between bot armies showed the W features wrong.
-  C: /*BOT-C*/{}/*BOT-C*/,
+  // EXBAL2: W's endurance, armor, poison, regen, shield, thorns, twinStrike, Lumber, cards and Shield set to what an option truly adds (loop5.js probe). C: what a card is worth beyond its numbers (log odds a copy in an army of 12), where fights between bot armies showed the W features wrong.
+  C: /*BOT-C*/{"anhinga-spearbird":-0.07,"antler-skirmisher":0.22,"anvil-thrush":-0.19,"barkplate-beetle":0.21,"beachcomber-sanderling":-0.19,"beaver-builder":-0.19,"bog-behemoth":-0.24,"bog-leech":-0.26,"buck-brawler":0.13,"cave-pseudoscorpion":-0.05,"collector-urchin":0.1,"conch-herald":-0.13,"cormorant":-0.15,"cottonmouth-matriarch":-0.07,"cypress-root-lurker":0.12,"driftwood-crab":0.13,"eagle-sharpshooter":-0.09,"echo-matriarch":-0.11,"feral-tomcat":0.08,"fiddler-crab-swarm":-0.17,"fishing-cat":-0.13,"gale-swift":-0.13,"gannet-nestweaver":0.08,"ghost-crayfish":-0.3,"gull-thief":-0.1,"ironclaw-fiddler":0.26,"krill-swarm":-0.2,"land-tiller":0.18,"leafy-sea-dragon":0.27,"limpet-clinger":-0.11,"lotus-frog":-0.09,"lucky-hopper":0.12,"mangrove-kingfisher":0.2,"millipede-hauler":0.18,"mole-cricket-megaphone":-0.09,"mudflat-godwit":0.36,"mudpuppy":-0.1,"muskrat-reedgatherer":-0.07,"nutria-reedcutter":-0.16,"old-shell":0.15,"open-ocean-hermit-crab":-0.16,"opossum-faker":0.15,"oystercatcher":0.12,"proboscis-monkey":0.1,"puffin-diver":0.28,"raven-scout":-0.22,"razorbill":-0.16,"river-dolphin":-0.08,"riverworks-bastion":-0.23,"robin-redbreast":0.24,"rodent-king":-0.14,"salvager-hermit-crab":0.12,"soldier-ant":0.11,"springtail-hopper":-0.07,"terrier-pup":-0.22,"wolf-spider-mother":0.24}/*BOT-C*/,
   // EXBAL2 (2026-12-25): what the bots could not see. LEFT: a run-long effect counts for the matches still likely ahead (1 at a run's middle, more early, less late);
   // ONE: a one-match effect's share of a lasting one, by hearts left (a loss at the last heart ends the run); MIS: how often a mission is met a fight (measured), for Tales.
   LEFT: 1, ONE: {1: 0.5, 2: 0.3, 3: 0.22}, MIS: {flawless: 0.09, crowd: 0.66, quick: 0.12, firstStrike: 0.02, bulwark: 0.28, hoard: 0.05}};

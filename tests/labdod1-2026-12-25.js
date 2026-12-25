@@ -174,7 +174,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
 eq([EX.RD.BAG, R.RV], [true, 5], 'the activity bag on, snapshot rules 5 (of loop 5; a run without a loop keeps 4: EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST, EX.HEAL_EVERY], [4, 3, 10, 0], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18), the 3rd-win heal once (EXA-47 not adopted)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
-eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 20], 'no Cold Welcome or Fletch in a v 4 run, the Moat 20% (EXA-45, EXA-43)');
+eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 30], 'no Cold Welcome or Fletch in a v 4 run, the Moat 30% (EXA-45, EXA-43; EXBAL2)');
 { const run = at('cw-old', 0, 0, 4); run.field = ['coldWelcome']; ok(R.fieldRules({}, run).fieldKinds.some(e=> e.id === R.fkId('chill')), 'a run that laid Cold Welcome keeps it'); }
 { let mend = 0; for(let i = 0; i < 200; i++){ const run = at('temper' + i, i % 4, 0); mend += R.OPT.temper.roll(ctx, run, Gh.mulberry32(i)).s === 'mend' ? 1 : 0; }
   ok(mend === 0, 'Temper never rolls Mend in a v 4 run (EXA-43)'); }

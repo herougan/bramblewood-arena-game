@@ -8,6 +8,7 @@
 //   {id, mode: 'league', who: [{n: name, skill, bot: {BOT patch}}], runs: 24, ex: {EX patch}} games = days; every player type walks the same seeds and they meet each other
 //   (then bots); rows: a run a line with its matches, purchases and offers. ex patches R.EX.
 // 2026-12-25 (package EXBAL2): coin: true on a league: no fights, results by COIN's chances a skill (the picks alone, in seconds); {id, mode: 'boss', skills, sets: [{n, ex}]}:
+//   {mode: 'probe'}: each Forge, Temple and Altar option's true worth in a fight beside the bot's; boss:
 //   bot armies walked to the day's boss, the same armies against every set. run --secs S stops handing out days after S seconds and a day already in --out is skipped,
 //   so a long measure goes in short turns on the shared machine.
 'use strict';
@@ -69,6 +70,17 @@ function sumBoss(rows){ const L = [], sets = [...new Set(rows.map(r=> r.set))], 
   sets.forEach(s=>{ L.push('set ' + s + ': ' + sk.map(k=>{ const x = rows.filter(r=> r.set === s && r.skill === k); return x.length ? ['random', 'plain', 'good', 'strong'][k] + ' won ' + pct(x.reduce((t, r)=> t + r.y, 0), x.length) + '/' + x.length + ' goal ' + pct(x.filter(r=> r.met).length, x.length) + ' rounds ' + mean(x.map(r=> r.rounds)).toFixed(1) : ''; }).filter(Boolean).join(' | ')); });
   const by = {}; rows.filter(r=> r.set === sets[0]).forEach(r=> (by[r.foe] = by[r.foe] || []).push(r.y)); L.push('by boss (' + sets[0] + ', all skills): ' + Object.keys(by).sort((a, b)=> mean(by[b]) - mean(by[a])).map(k=> k + ' ' + pct(mean(by[k]) * by[k].length, by[k].length) + '/' + by[k].length).join(', ')); return L.join('\n'); }
 
+// ---- probe (EXBAL2): what an option is truly worth: the same two armies fought without it and with it (on the card the bot would choose), beside what the bot thinks
+const PROBE = () => [['none', null]].concat(['stabilise', 'sharpen', 'stimulant', 'hone', 'reinforce', 'anoint', 'vigil', 'drain', 'clone', 'plating', 'cook'].map(id=> [id, {id}]), Object.keys(R.ENHANCE).map(k=> ['enhance-' + k, {id: 'enhance', k, v: R.ENHANCE[k]}]), Object.keys(R.TECH).map(t=> ['tech-' + t, {id: 'tech', t}]),
+  Object.keys(R.TEMPLE).filter(id=> !R.LOOP_OUT.includes(id) && !R.V4_OUT.includes(id)).map(id=> [id, {id}]));
+function probeJob(seed){ const rnd = Gh.mulberry32(Gh.hashStr('probe|' + seed)), day = 900 + Math.floor(rnd() * 400), cx = fresh(), sk = ()=> 2 + Math.floor(rnd() * 2), r = 3 + Math.floor(rnd() * 8), A = walker(cx, 'pa|' + seed, day, sk(), rnd)(r), B = walker(cx, 'pb|' + seed, day, sk(), rnd)(r), out = []; if(!A || !B) return out;
+  A.relics = A.relics.slice(); A.field = []; if(!R.setFoe(A, {owner: 'b', bot: true, snap: R.snapshotOf(B)})) return out;
+  PROBE().forEach(([n, o])=>{ let X = clone(A), g = 0; if(o){ const v0 = R.worth(cx, A), need = R.OPT[o.id] ? R.OPT[o.id].need : 0, at = card=>{ const x = clone(A); x.pending = {k: 'act', a: 'forge', o: [o], next: clone(A.pending)}; return R.choose(cx, x, need ? {pick: 0, card} : {pick: 0}, 0) ? [x, R.worth(cx, x) - v0] : null; };
+      const b = (need ? R.optTargets(cx, A, o, 0).map(at) : [at()]).filter(Boolean).sort((x, y)=> y[1] - x[1])[0]; if(!b) return; X = b[0]; g = b[1]; }
+    const f = F.fight(cx, X); out.push({m: 'probe', seed, n, g: r3(g), y: f.res === true ? 1 : f.res === false ? 0 : 0.5}); }); return out; }
+function sumProbe(rows){ const base = {}, by = {}; rows.forEach(r=>{ if(r.n === 'none') base[r.seed] = r.y; }); rows.forEach(r=>{ if(r.n !== 'none' && base[r.seed] != null) (by[r.n] = by[r.n] || []).push([r.y - base[r.seed], r.g]); });
+  const b = Object.values(base), sdv = a=>{ const m = mean(a); return Math.sqrt(mean(a.map(x=> (x - m) ** 2))); }; return 'base won ' + pct(b.reduce((t, x)=> t + x, 0), b.length) + '/' + b.length + '\n' + Object.keys(by).map(n=> [n, mean(by[n].map(x=> x[0])), sdv(by[n].map(x=> x[0])) / Math.sqrt(by[n].length), mean(by[n].map(x=> x[1])), by[n].length]).sort((x, y)=> y[1] - x[1]).map(x=> x[0].padEnd(20) + ' +' + (100 * x[1]).toFixed(1) + ' points (se ' + (100 * x[2]).toFixed(1) + ', n ' + x[4] + '), the bot thinks +' + (25 * x[3]).toFixed(1)).join('\n'); }
+
 // ---- sums
 function solve(A, b){ const n = b.length; for(let i = 0; i < n; i++){ let p = i; for(let j = i + 1; j < n; j++) if(Math.abs(A[j][i]) > Math.abs(A[p][i])) p = j; [A[i], A[p]] = [A[p], A[i]]; [b[i], b[p]] = [b[p], b[i]];
     for(let j = i + 1; j < n; j++){ const f = A[j][i] / A[i][i]; if(!f) continue; for(let k = i; k < n; k++) A[j][k] -= f * A[i][k]; b[j] -= f * b[i]; } }
@@ -109,15 +121,16 @@ function sumLeague(rows, full){ const L = [], names = [...new Set(rows.map(r=> r
     }); }
   return L.join('\n'); }
 function summary(rows, out){ const L = []; const fitRows = rows.filter(r=> r.m === 'fit'); if(fitRows.length) L.push(sumFit(fitRows, out));
+  const pr = rows.filter(r=> r.m === 'probe'); if(pr.length) L.push(sumProbe(pr));
   [...new Set(rows.filter(r=> r.m === 'boss').map(r=> r.v))].forEach(v=> L.push('=== ' + v, sumBoss(rows.filter(r=> r.m === 'boss' && r.v === v))));
   [...new Set(rows.filter(r=> r.m === 'league').map(r=> r.v))].forEach(v=>{ L.push('=== ' + v); L.push(sumLeague(rows.filter(r=> r.m === 'league' && r.v === v), true)); }); return L.join('\n'); }
 
-function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed, v.skills) : v.mode === 'boss' ? bossJob(v, j.day) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
+function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed, v.skills) : v.mode === 'boss' ? bossJob(v, j.day) : v.mode === 'probe' ? probeJob(j.seed) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
 const arg = (a, k, d)=>{ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 async function cmdRun(a){
   const only = arg(a, '--only', ''), vs = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg(a, '--variants', 'tools/rogue/variants-loop5-2026-12-25.json')), 'utf8')).filter(v=> only ? only.split(',').includes(v.id) : !v.off);
   let done = 0; const games = +arg(a, '--games', 1), seed = String(arg(a, '--seed', 'a')), shard = +arg(a, '--shard', 0), of = +arg(a, '--of', 1), workers = +arg(a, '--workers', 1), out = arg(a, '--out', null), d0 = 1000 + Gh.hashStr(seed) % 5000, jobs = [];
-  vs.forEach(v=>{ for(let g = 0; g < games; g++) jobs.push({v, seed: seed + '|' + g, day: d0 + g}); }); const had = new Set(out && fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)).map(r=> r.v + '|' + r.day) : []), mine = jobs.filter((j, i)=> i % of === shard && !had.has(j.v.id + '|' + j.day)), rows = [], end = Date.now() + 1000 * +arg(a, '--secs', 1e6), add = rs=>{ done++; if(out) fs.appendFileSync(out, rs.map(r=> JSON.stringify(r) + '\n').join('')); else rows.push(...rs); };
+  vs.forEach(v=>{ for(let g = 0; g < games; g++) jobs.push({v, seed: seed + '|' + g, day: d0 + g}); }); const had = new Set(out && fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)).map(r=> r.v + '|' + (r.day == null ? r.seed : r.day)) : []), mine = jobs.filter((j, i)=> i % of === shard && !had.has(j.v.id + '|' + j.day) && !had.has(j.v.id + '|' + j.seed)), rows = [], end = Date.now() + 1000 * +arg(a, '--secs', 1e6), add = rs=>{ done++; if(out) fs.appendFileSync(out, rs.map(r=> JSON.stringify(r) + '\n').join('')); else rows.push(...rs); };
   if(workers < 2) mine.forEach(j=>{ if(Date.now() < end) add(playJob(j)); });
   else { const { fork } = require('child_process'); let next = 0; await Promise.all(Array.from({length: workers}, ()=> new Promise((res, rej)=>{ const w = fork(__filename, ['work5'], {stdio: ['ignore', 'inherit', 'inherit', 'ipc']}), feed = ()=> w.send(next < mine.length && Date.now() < end ? {job: mine[next++]} : {done: true}); w.on('message', m=>{ add(m); feed(); }); w.on('exit', c=> c ? rej(new Error('worker exit ' + c)) : res()); feed(); }))); }
   if(!out) console.log(summary(rows)); else console.log('days left: ' + (mine.length - done)); }
