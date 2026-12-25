@@ -20,4 +20,6 @@
 | New tiers, names, placement, season, emblems | `rank-*` boards | RANK1-5, RANK1-N, EXART1-4 are yours | not touched |
 | Laurel shelf panel | | kept: its items need the light surface | kept |
 
+`docs/design/ui-catalogue-2026-12-25.md` puts the new ladder's screens under RANK2 (queued); its arena row (boxy mode tiles and event panel) is built here.
+
 **Missing art:** tier emblems (EXART1-4); Starwood Crest back, the rank emotes, Starlight Crystal (PERSONAL6).
