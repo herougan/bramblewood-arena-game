@@ -57,6 +57,7 @@ jobs:
           path: |
             tests/out/ci.log
             tests/out/failures.txt
+            tests/out/probe
           if-no-files-found: ignore
   unit:
     needs: smoke

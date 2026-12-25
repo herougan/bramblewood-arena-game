@@ -277,7 +277,7 @@ Promise.all(Array.from({ length: Math.min(JOBS, queue.length || 1) }, worker)).t
   const failed = results.filter(r => r.code !== 0);
   for (const r of failed) {
     console.log(`\n✗ ${r.t.name} (exit ${r.code}, ${r.secs.toFixed(1)}s) — last lines:`);
-    console.log(r.out.trim().split('\n').slice(-25).map(l => '  ' + l).join('\n'));
+    console.log(r.out.trim().split('\n').slice(-200).map(l => '  ' + l).join('\n'));
   }
   const cachedN = plan.filter(t => t.cached).length;
   const slow = results.slice().sort((a, b) => b.secs - a.secs).slice(0, 3).map(r => `${r.t.name} ${r.secs.toFixed(0)}s`).join(', ');
