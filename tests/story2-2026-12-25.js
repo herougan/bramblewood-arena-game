@@ -45,8 +45,8 @@ function world(mode){ const W = {flags: {}, done: [], mode}; const G = {CONQUEST
   ok(seen.every(([d, m, k])=> d === m && k === (d % 7 ? 2 : 5)), 'small after the second win, big after the last fight, on their own map'); }
 { const W = world('short'), seen = []; W.play(); for(let m = 0; m < 60; m++){ W.clear(m); const d = W.play(); if(d) seen.push(d); } ok(seen.join() === '7,14,21,28,35,42,49', 'Short: the big ones only ' + seen); ok(W.flags['s2:3'], 'the small ones wait in the list'); }
 { const W = world('off'); W.play(); for(let m = 0; m < 60; m++){ W.clear(m); ok(W.play() === 0, 'Off plays nothing'); } W.mode = 'full'; ok(W.play() === 0, 'turned on again: no flood'); }
-{ const W = world('full'); for(let m = 0; m < 23; m++) W.clear(m); ok(W.play() === 0 && ['s2:3', 's2:7', 's2:21'].every(k=> W.flags[k]) && !W.flags['s2:24'], 'an older save at Map 23: nothing old plays, all of it is in the list');
-  W.win(24, 1); ok(W.play() === 0, 'not on the first win'); W.win(24, 2); ok(W.play() === 24, 'the next one ahead plays'); }
+{ const W = world('full'); for(let m = 0; m < 23; m++) W.clear(m); ok(W.play() === 0 && ['s2:3', 's2:7', 's2:21'].every(k=> W.flags[k] === 'old') && W.g.here('x21') === '' && W.g.here('x24') === 'small' && !W.flags['s2:24'], 'an older save at Map 23: nothing old plays, all of it is in the list');
+  W.win(24, 1); ok(W.play() === 0, 'not on the first win'); W.win(24, 2); ok(W.play() === 24 && W.g.here('x24') === 'small', 'the next one ahead plays, and its map stays quiet after it'); }
 { const W = world('full'); W.play(); [3, 4, 5, 6, 7].forEach(W.clear); ok(W.play() === 7 && W.play() === 0 && W.flags['s2:3'] && W.flags['s2:6'], 'several at once (Next battle): only the furthest'); }
 { const W = world('full'); W.play(); W.clear(7); W.g.due(); ok(W.g.due() === 7, 'cut off before its end: it comes again'); }
 { const W = world('full'), e = i=> ({key: i + '-5'}); const q = i=> W.g.banter('x' + i, e(i));
@@ -78,6 +78,11 @@ async function browser(){
     ok(await pg.waitForFunction("/lily pad/.test((document.querySelector('.dlg-line .dlg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 6: Croaker's line is in the dock after the second win ` + await why());
     ok(await pg.evaluate("!StoryUI.staging() && !document.querySelector('.sty-stage')"), `@${width} a small beat takes no screen`); await pg.waitForTimeout(1500); await shot('small');
     await pg.waitForFunction("loadDialogueFlags()['s2:6'] === true", null, {timeout: 15000}).then(()=> ok(true), ()=> ok(false, `@${width} its flag is set when it ends`));
+    // the player leaves while the pictures load: no scene over the next screen, and the beat still waits
+    await pg.evaluate("window.__pf = StoryUI.prefetch; StoryUI.prefetch = ()=>{ window.__loading = 1; return new Promise(r=> setTimeout(r, 1200)); }; 1"); await at(28, 99);
+    await pg.waitForFunction('window.__loading', null, {timeout: 25000}); await pg.evaluate("switchTab('codex')"); await pg.waitForFunction('!s1lRun', null, {timeout: 5000}).catch(()=>{});
+    ok(await pg.evaluate("!StoryUI.staging() && !loadDialogueFlags()['s2:28']"), `@${width} a tab change while the pictures load: no scene, not counted`);
+    await pg.evaluate("StoryUI.prefetch = window.__pf; 1");
     await at(28, 99);
     ok(await pg.waitForFunction("StoryUI.staging() && /Old paint/.test((document.querySelector('.sty-stg-text') || {}).textContent || '')", null, {timeout: 25000}).then(()=> true, ()=> false), `@${width} Map 28: the big beat is on the stage after the last fight ` + await why());
     const tap = ()=> pg.evaluate("document.querySelector('.sty-stage').click()"); await tap(); await tap(); await pg.waitForTimeout(200); await tap(); await pg.waitForTimeout(900); await shot('big');
@@ -88,6 +93,15 @@ async function browser(){
     const list = await pg.evaluate("[...document.querySelectorAll('#s2Shelf [data-s2]')].map(x=> x.dataset.s2).join()"); ok(list === '3,6,7,9,12,14,15,18,21,24,27,28', `@${width} Story so far lists what is behind you ` + list);
     await pg.evaluate("document.getElementById('s2Shelf').scrollIntoView({block: 'center'})"); await pg.waitForTimeout(400); await shot('list');
     await pg.evaluate("document.querySelector('[data-s2=\"6\"]').click()"); ok(await pg.waitForFunction('StoryUI.staging()', null, {timeout: 8000}).then(()=> true, ()=> false), `@${width} a tap plays it again`);
+    await pg.keyboard.press('Escape'); await pg.waitForFunction('!StoryUI.staging()'); await pg.waitForTimeout(400);
+    // a window over the dock: the small beat is not counted
+    await pg.evaluate("setDialogueFlag('s2:6', false); document.body.insertAdjacentHTML('beforeend', '<div class=\"modal-overlay\" id=\"__w\"><div class=\"modal\">x</div></div>'); window.__p = null; BramblewoodStory2.play(6, ()=> true).then(r=> window.__p = [r]); 1");
+    ok(await pg.waitForFunction('window.__p', null, {timeout: 25000}).then(()=> pg.evaluate('window.__p[0] === false'), ()=> false) && await pg.evaluate("BramblewoodStory2.play(6, ()=> !storyWindowUp()).then(r=> r === false)"), `@${width} under a window a small beat does not start, nor count`);
+    await pg.evaluate("document.getElementById('__w').remove(); switchTab('play'); BramblewoodStory2.stage(49, false, ()=> true); 1"); await pg.waitForFunction("(document.querySelector('.sty-stg-text') || {}).textContent", null, {timeout: 8000}); await pg.waitForTimeout(1200); await shot('map49'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+    // the beats file fails: the map's own arrival line plays
+    await pg.evaluate("window.__eg = ensureGroup; ensureGroup = n=> n === 'story2' ? Promise.reject(new Error('x')) : window.__eg(n); window.__g = []; { const f = s1lPlay; s1lPlay = (m, r)=>{ window.__g.push(r.map(x=> x[0]).join()); }; } 1");
+    await at(7, 99); await pg.evaluate("s1lRun = false; setDialogueFlag('s1l:m7a', false); setDialogueFlag('s2:7', false); storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === mapIdAt(7))); 1");
+    ok(await pg.waitForFunction("storyTwoDown && window.__g.includes('m7a') && storyTwoHere(mapIdAt(7)) === ''", null, {timeout: 8000}).then(()=> true, ()=> false), `@${width} the beats file does not load: the guide speaks`);
     await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }

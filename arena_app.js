@@ -21974,8 +21974,9 @@ function storyResultsHTML(m){
 // dock, after the map's second win), a big one every 7 (the stage, after its last fight is first cleared); Maps 21 and 42 have only the big one. The beats and their
 // lines: bramblewood-story2.js, loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
 function storyTwoKind(n){ return !(n >= 3 && n <= 49) ? '' : n % 7 === 0 ? 'big' : n % 3 === 0 ? 'small' : ''; }
-// the beat this map will show at the current setting: its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
-function storyTwoHere(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), k = m && !m.sub ? storyTwoKind(mapNumberOf(mapId)) : '', mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
+// the beat this map will show (or has shown) at the current setting, none when it was already behind the player ('old'): its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
+let storyTwoDown = false; // the beats file did not load: this visit goes on without the story, and the guides speak
+function storyTwoHere(mapId){ if(storyTwoDown) return ''; const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && !m.sub ? mapNumberOf(mapId) : 0, k = loadDialogueFlags()['s2:' + n] === 'old' ? '' : storyTwoKind(n), mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
 function storyBanterHere(mapId, node){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), e = m && mapEnderNodeOf(mapId); return !!e && e.key === node.key && !storyTwoHere(mapId) && !S1L.some(r=> r[2] === 'end' && s1lAt(r, m)); }
 // the beat to play now, 0 for none. The first look on a save marks everything already behind the player, and of several reached at once only the furthest plays:
 // the others go straight to the "Story so far" list, so nobody gets a flood.
@@ -21986,13 +21987,14 @@ function storyTwoDue(){
     if(won(id, e.key) || (k === 'small' && CONQUEST_MAPS.find(x=> x.id === id).nodes.filter(x=> won(id, x.key)).length >= 2)) at.push(n); }
   const n = !fl['s2:on'] || mode === 'off' ? 0 : at.filter(x=> mode === 'full' || storyTwoKind(x) === 'big').pop() || 0;
   if(!fl['s2:on']) setDialogueFlag('s2:on', true);
-  at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, true); });
+  at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, 'old'); });
   return n;
 }
 function storyTwoArrive(map){
-  const n = storyTwoDue(); if(!n) return false; s1lRun = true;
-  (async ()=>{ try{ await ensureGroup('story2'); await sleep(1200); // the map settles first: a level-up, a chest or a pack opens before the story (s1lBusy waits for them)
-      if(await s1lWhenFree(map) && await BramblewoodStory2.play(n)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; } })();
+  const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
+  const ok = ()=> currentTab === 'play' && conquestSelectedMap === map.id && !s1lBusy(); // asked again once the pictures are in
+  (async ()=>{ try{ await ensureGroup('story2').catch(()=>{ storyTwoDown = true; }); if(storyTwoDown) return; await sleep(1200); // the map settles first: a level-up, a chest or a pack opens before the story (s1lBusy waits for them)
+      if(await s1lWhenFree(map) && await BramblewoodStory2.play(n, ok)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; if(storyTwoDown) storyGuideArrive(map); } })();
   return true;
 }
 function storyTwoShelf(body){ if(Object.keys(loadDialogueFlags()).some(k=> /^s2:\d/.test(k))) ensureGroup('story2').then(()=> BramblewoodStory2.shelf(body)).catch(()=>{}); }

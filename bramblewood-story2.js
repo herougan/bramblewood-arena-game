@@ -31,18 +31,20 @@ function lines(n, short){
   const b = BEATS[n], all = b.who.map(([who, k, mood])=> ({who, mood, text: TX(k)}));
   return (short && b.short ? b.short.map(i=> all[i]) : all).filter(l=> l.text && l.text.indexOf('ui.s2-') !== 0); // a text that did not load shows nothing
 }
-// the big-portrait stage: every big beat, and any beat replayed from the list
-async function stage(n, short){
+// the big-portrait stage: every big beat, and any beat replayed from the list; ok(): still the right screen, no window over it
+async function stage(n, short, ok){
   const b = BEATS[n], ls = storyStageLines(lines(n, short)); if(!ls.length || !root.StoryUI) return null;
   const im = b.bg ? new Image() : null; if(im) im.src = b.bg;
   await Promise.race([Promise.all([StoryUI.prefetch(ls), im && im.decode().catch(()=>{})]), sleep(1500)]); // decoded first, so the scene opens whole
+  if(!ok()) return null; // the player moved on while the pictures loaded
   return StoryUI.stage(ls, {kind:'story', bg: b.bg, mul: dialogueSpeedMul(), readMs: dialogueReadMs, label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
 }
 // a beat's own moment: true once it has run to its end or was skipped (a fight or a tab change in the middle leaves it for the next map visit)
-async function play(n){
-  if(storyTwoKind(n) === 'big'){ const r = await stage(n, storyScenesMode() === 'short'); return !!(r && r.shown && !r.dismissed); }
-  const id = 's2:' + n, ls = lines(n); if(!ls.length) return false;
-  DIALOGUES[id] = {lines: ls}; const r = await playDialogue(id, {force:true}); return !!(r && !r.interrupted);
+async function play(n, ok){
+  if(storyTwoKind(n) === 'big'){ const r = await stage(n, storyScenesMode() === 'short', ok); return !!(r && r.shown && !r.dismissed); }
+  const id = 's2:' + n, ls = lines(n); if(!ls.length || !ok()) return false;
+  let hid = 0; const iv = setInterval(()=>{ if(storyWindowUp()) hid += 250; }, 250); // the dock hides under a window: a line covered for a second is not seen, it comes again
+  DIALOGUES[id] = {lines: ls}; const r = await playDialogue(id, {force:true}).finally(()=> clearInterval(iv)); return !!(r && !r.interrupted && hid < 1000);
 }
 // "Story so far" under the Map Codex: every beat behind you, a tap plays it again
 function shelf(body){
@@ -50,7 +52,7 @@ function shelf(body){
   const name = n=> (CONQUEST_MAPS.find(m=> m.id === mapIdAt(+n)) || {}).name || '';
   body.insertAdjacentHTML('beforeend', `<div class="panel" id="s2Shelf"><h2>${escapeHtml(TX('ui.s2-sofar'))}</h2><p class="panel-sub">${escapeHtml(TX('ui.s2-tip'))}</p><div class="s2-row">${ns.map(n=>
     `<button type="button" class="btn small${storyTwoKind(+n) === 'big' ? ' primary' : ''}" data-s2="${n}">${n} · ${escapeHtml(name(n))}</button>`).join('')}</div></div>`);
-  document.getElementById('s2Shelf').addEventListener('click', e=>{ const b = e.target.closest('[data-s2]'); if(b) stage(+b.dataset.s2); });
+  document.getElementById('s2Shelf').addEventListener('click', e=>{ const b = e.target.closest('[data-s2]'); if(b) stage(+b.dataset.s2, false, ()=> currentTab === 'codex' && b.isConnected && !storyWindowUp()); });
 }
 root.BramblewoodStory2 = {BEATS, lines, stage, play, shelf};
 })(window);

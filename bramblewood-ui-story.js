@@ -175,7 +175,7 @@ const CSS = () => `
 .sty-stage.is-hosted{position:absolute; z-index:7; overflow:hidden;}
 .sty-stage.is-leaving{opacity:0;}
 .sty-stage.is-still, .sty-stage.is-still *{transition:none !important; animation:none !important;}
-.sty-stg-bg{position:absolute; inset:-3%; background:center/cover no-repeat; image-rendering:pixelated;} /* 2026-12-25 (STORY2): it fades in with the scene; 3% over the edge hides a picture's own frame */
+.sty-stg-bg{position:absolute; inset:-5%; background:center/cover no-repeat; image-rendering:pixelated;} /* 2026-12-25 (STORY2): it fades in with the scene; 5% over the edge hides a picture's own frame */
 .sty-staging .dialogue-dock{visibility:hidden;}
 .sty-stg-foot{position:absolute; left:0; right:0; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); z-index:60;}
 .sty-stg-figs{position:relative; height:var(--sty-s); pointer-events:none;}
