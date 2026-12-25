@@ -8050,8 +8050,8 @@
   @keyframes eggWobble{0%,80%,100%{transform:rotate(0);} 85%{transform:rotate(-8deg);} 90%{transform:rotate(7deg);} 95%{transform:rotate(-4deg);}}
   /* The small cave in Sunken Hollow (talk to it a few times). */
   /* Map curiosities (2026-10-12): a small round marker with the thing's emoji; a "!" until first visited. */
-  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer; animation:courierBob 2.4s ease-in-out infinite;}
-  .map-courier .mco-who{font-size:30px; line-height:1; filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));} .map-courier .mco-pack{position:absolute; right:-6px; bottom:-2px; font-size:18px; filter:drop-shadow(0 0 4px rgba(255,230,150,.95));}
+  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer;}
+  .map-courier .mco-who{line-height:1;}
   .map-courier .map-spot-new{position:absolute; top:-8px; left:-4px;}
   /* 2026-10-24 (package RW6, owner 12:02): a PRO fight on the map in Admin Mode: a gold trophy diamond with its N-PRO-k label, apart from the round fight nodes. */
   .map-pro{position:absolute; transform:translate(-50%,-50%); z-index:6; display:flex; flex-direction:column; align-items:center; gap:1px; padding:0; border:0; background:none; cursor:pointer;}
@@ -8068,7 +8068,6 @@
   .bal24-winline .bal24-pill{margin-top:0;}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .bal24-winline .bal24-band{color:#8fd694;} :root:not([data-theme="light"]) .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;} }
   :root[data-theme="dark"] .bal24-winline .bal24-band{color:#8fd694;} :root[data-theme="dark"] .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;}
-  @keyframes courierBob{0%,100%{translate:0 0;} 50%{translate:0 -4px;}} @media (prefers-reduced-motion: reduce){ .map-courier{animation:none;} }
   .map-curio{position:absolute; transform:translate(-50%,-50%); z-index:6; width:38px; height:38px; padding:0; border-radius:50%; border:2px solid rgba(255,240,205,.8); background:radial-gradient(circle at 35% 30%, rgba(255,250,235,.95), rgba(222,206,170,.92)); box-shadow:0 4px 10px rgba(0,0,0,.35); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .15s ease;}
   .map-curio:hover{transform:translate(-50%,-50%) scale(1.1);} .map-curio .mcu-ico{font-size:19px; line-height:1;}
   .map-curio .map-spot-new{position:absolute; top:-8px; right:-8px;}
@@ -8169,7 +8168,6 @@
   @keyframes mscGlow{0%,100%{opacity:.75;} 50%{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .map-subcave .msc-ico{animation:none;} }
   .map-cave:hover .mc-mouth{box-shadow:inset 0 3px 4px rgba(0,0,0,.7), 0 0 10px rgba(255,214,120,.35);}
-  .map-cave.is-done .mc-mouth::after{content:'🐚'; position:absolute; left:50%; top:3px; transform:translateX(-50%); font-size:11px;}
   /* Skirmish Armour on a castle: a blue bar over the Health bar and a 🔷 count. */
   .castle-hp-bar-oncard{position:absolute;} .castle-hp-bar-oncard-shield{position:absolute; left:0; top:0; bottom:0; background:linear-gradient(180deg,#9fd0ff,#3d8bea); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); transition:width .3s ease;}
   .card-tile .castle-shield{position:absolute; z-index:4; left:clamp(3px, 6cqw, 10px); bottom:clamp(3px, 4cqw, 8px); font:800 clamp(10px, 13cqw, 17px)/1.1 'Baloo 2',system-ui,sans-serif; color:#cfe8ff; padding:.02em .3em 0; border-radius:.38em;
@@ -8215,18 +8213,8 @@
   .shop-bundle small.sb-off{display:block; font-size:9.5px; font-weight:800; color:#2f7a3a; line-height:1;}
   /* the old well on the Outskirts (2026-10-08) */
   .map-well{position:absolute; transform:translate(-50%,-50%); z-index:6; width:44px; height:52px; padding:0; border:0; background:none; cursor:pointer;}
-  .map-well .mw-ring{position:absolute; left:4px; right:4px; bottom:2px; height:18px; border-radius:50%/40%; background:repeating-linear-gradient(90deg, #8a8f96 0 7px, #6c7178 7px 8px, #9aa0a6 8px 14px, #6c7178 14px 15px); box-shadow:inset 0 -4px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.35);}
-  .map-well .mw-ring::after{content:''; position:absolute; left:5px; right:5px; top:2px; height:7px; border-radius:50%; background:radial-gradient(ellipse at 50% 40%, #6fb6d9, #24506a); }
-  .map-well .mw-posts{position:absolute; left:8px; right:8px; bottom:12px; height:26px; border-left:3px solid #6b4423; border-right:3px solid #6b4423;}
-  .map-well .mw-roof{position:absolute; left:2px; right:2px; top:4px; height:12px; background:linear-gradient(180deg,#a0522d,#7a3b1d); clip-path:polygon(50% 0, 100% 100%, 0 100%); filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));}
-  .map-well .mw-bucket{position:absolute; left:50%; top:20px; width:8px; height:7px; margin-left:-4px; background:#8b5a2b; border-radius:0 0 2px 2px; animation:mwSwing 3s ease-in-out infinite; transform-origin:50% -6px;}
-  .map-well .mw-bucket::before{content:''; position:absolute; left:3px; top:-6px; width:1px; height:6px; background:#ddd;}
-  @keyframes mwSwing{50%{rotate:8deg;}}
   .map-well .map-spot-new{position:absolute; top:-8px; right:-6px;}
   .map-well:hover{filter:brightness(1.12);} .map-well:focus-visible{outline:3px solid #ffd98a; outline-offset:3px; border-radius:8px;}
-  .map-well.is-rippling .mw-ring::after{animation:mwRipple 1.2s ease-out;}
-  @keyframes mwRipple{30%{box-shadow:0 0 0 3px rgba(190,230,255,.8);} 100%{box-shadow:0 0 0 8px rgba(190,230,255,0);}}
-  @media (prefers-reduced-motion:reduce){ .map-well .mw-bucket{animation:none;} }
   /* map dialogue sits clear of the map rail and HUD (2026-10-08 playtest) */
   /* 2026-10-14 (user: "Move the NPC dialogue further to the left abit more, like 8%."): as far left as it goes without covering
      the map list (220px wide): 62px, about 5% of a 1280px window (a full 8% would sit on the map tabs). */
@@ -10752,12 +10740,11 @@
   /* Wandering merchant (2026-10-10): a barrow parked somewhere on one map each day, and its stall in the Shops page. */
   .map-wanderer{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; border-radius:50%; border:2px solid #e9b44c; cursor:pointer;
     background:radial-gradient(circle at 50% 38%, #6b4a26, #3a2512); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 4px rgba(233,180,76,.18); display:grid; place-items:center; padding:0;
-    animation:wanderBob 3.2s ease-in-out infinite;}
-  .map-wanderer .mwd-ico{font-size:24px; line-height:1;} .map-wanderer .mwd-pack{position:absolute; right:-6px; bottom:-4px; font-size:15px; filter:drop-shadow(0 1px 0 rgba(0,0,0,.5));}
+}
+  .map-wanderer .mwd-ico{font-size:24px; line-height:1;}
   .map-wanderer .map-spot-new{position:absolute; top:-8px; right:-6px;}
   .map-wanderer:hover, .map-wanderer:focus-visible{box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 6px rgba(233,180,76,.35);}
   .map-wanderer.is-found{border-color:#ffd56e;}
-  @keyframes wanderBob{0%,100%{transform:translate(-50%,-50%) rotate(-3deg);} 50%{transform:translate(-50%,-56%) rotate(3deg);}}
   .wander-card{display:flex; align-items:center; gap:12px; margin:10px 0 2px; padding:10px 12px; border-radius:14px; border:2px solid #e9b44c;
     background:linear-gradient(180deg,#4a3018,#2c1c0c); color:#f3e3bf;}
   .wander-card.is-unknown{border-style:dashed; border-color:rgba(233,180,76,.55); background:linear-gradient(180deg,#3a2614,#24170a);}
@@ -10768,7 +10755,7 @@
   .wander-card.is-fresh{animation:wanderFresh 1.2s ease 2;}
   @keyframes wanderFresh{50%{box-shadow:0 0 0 4px rgba(255,213,110,.5), 0 0 24px rgba(255,213,110,.45);}}
   @media (max-width:560px){ .wander-card{flex-wrap:wrap;} .wander-card .btn{width:100%;} }
-  @media (prefers-reduced-motion: reduce){ .map-wanderer, .wander-card.is-fresh{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .wander-card.is-fresh{animation:none;} }
 
   /* Sub-map exit (2026-10-10): daylight spilling out of the cave mouth, a slow breathing shine. */
   .map-subexit{width:72px; height:52px;}
@@ -10795,6 +10782,19 @@
   .map-wanderer{background:none !important; border:0 !important; box-shadow:none !important;}
   .map-wanderer .mwd-ico{font-size:30px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .map-spot.is-unknown .map-spot-ico{background:none !important; box-shadow:none !important; color:rgba(255,248,230,.75); text-shadow:0 2px 4px rgba(0,0,0,.7);}
+  /* 2026-12-25 (package MAPACT1): every small stop is its own picture standing on the ground (waySpriteHTML), 52 px tall on a soft shadow, a 48 px tap; once done it settles back, paler and smaller */
+  .way-sprite{display:block; width:auto; height:auto; max-width:60px; max-height:54px; object-fit:contain; pointer-events:none;}
+  .map-curio, .map-well, #mapCave, .map-courier, .map-wanderer{width:52px; height:54px; display:flex; align-items:flex-end; justify-content:center; animation:none; border-radius:0;}
+  .map-curio::before, .map-well::before, #mapCave::before, .map-courier::before, .map-wanderer::before, .map-spot .map-spot-ico:has(.way-sprite)::before{content:''; position:absolute; left:50%; bottom:-5px; width:46px; height:12px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0));}
+  .map-spot .map-spot-ico:has(.way-sprite){position:relative; width:46px; height:46px; align-items:flex-end; filter:none !important;} .map-spot .way-sprite{max-width:52px; max-height:50px; flex:none;} /* the box keeps its old 46 px (nav6: neighbours stay clear), the picture stands a little taller */
+  .map-curio .mcu-ico, .map-wanderer .mwd-ico, .map-courier .mco-who{position:relative; line-height:1; filter:none;}
+  .map-well .way-sprite, #mapCave .way-sprite{position:relative;}
+  .map-curio.is-new .mcu-ico, .map-well.is-new .way-sprite, #mapCave.is-new .way-sprite, .map-wanderer:not(.is-found) .mwd-ico, .map-courier .mco-who, .map-spot.is-new .map-spot-ico .way-sprite{animation:wayStir 3.6s ease-in-out infinite; transform-origin:50% 100%;}
+  .map-curio.is-done, .map-well.is-done, #mapCave.is-done, .map-spot.pz-stop.is-solved .map-spot-ico{opacity:.72;} .map-curio.is-done .way-sprite, .map-well.is-done .way-sprite, .map-spot.pz-stop.is-solved .way-sprite{max-width:44px; max-height:40px; filter:grayscale(.65);}
+  .map-curio .map-spot-new, .map-well .map-spot-new, #mapCave .map-spot-new, .map-courier .map-spot-new, .map-wanderer .map-spot-new{position:absolute; top:-8px; right:-4px; left:auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#d64545; color:#fff; font-weight:900; font-size:13px;}
+  @keyframes wayStir{0%,72%,100%{transform:none;} 78%{transform:scale(1.05,.93);} 86%{transform:translateY(-7px) scale(.97,1.05);} 94%{transform:scale(1.03,.97);}}
+  @media (prefers-reduced-motion: reduce){ .map-curio .mcu-ico, .map-well .way-sprite, #mapCave .way-sprite, .map-wanderer .mwd-ico, .map-courier .mco-who, .map-spot .way-sprite{animation:none !important;} }
+  html[data-fx="none"] .way-sprite, html[data-fx="none"] .mcu-ico, html[data-fx="none"] .mwd-ico, html[data-fx="none"] .mco-who{animation:none !important;}
 
   /* 2026-10-10 (user): the map's prev/next arrows sit in the very bottom corners, clear of the skirmish detail card. */
   .world-edge{bottom:0 !important; z-index:8 !important;}
@@ -14160,6 +14160,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .pro-editor .pro-row{padding:4px 0;}
 .wl-pro-note{margin:6px 0 0; font-size:13px; font-weight:700; color:#e7c66a;}
 /* 2026-12-17 (STORY1-LINES): the Thistle Baron's (and the hedgehog's) first results lines: a portrait chip, no stage */
+.s2-row{display:flex; flex-wrap:wrap; gap:8px;} /* 2026-12-25 (STORY2): the "Story so far" list */
 .s1l-res{display:flex; flex-direction:column; gap:6px; margin:8px auto 0; max-width:420px; text-align:left;}
 .s1l-chip{display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:12px; background:rgba(0,0,0,.28); color:inherit;}
 .s1l-chip .dlg-portrait{width:56px; height:56px;} .s1l-chip .dlg-portrait-ico{font-size:32px;}
@@ -17172,7 +17173,6 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -8px;}
 #handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
 @media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
-#handStrip .card-tile .costbadge.is-free{opacity:.8;}
 @media (max-width:560px){
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
   /* the hand and leader keep their names at that size, under the cost pip, on two lines; room below for the skill chips */
@@ -17252,6 +17252,29 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
 .battlefield > .battlefield-inner:has(.coach-anchor, .tk-subject), body.tk-picking .battlefield > .battlefield-inner, body.bw-holding .battlefield > .battlefield-inner:has(.bounty-bubble), body.bounty-peek .battlefield > .battlefield-inner:has(.bounty-bubble){z-index:7;} /* an outlined or bubbled card rises over the bars */
 .field-fog span{background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.46), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.38), transparent 55%);}
 /* BATTLE2:END */
+/* POLISH5:BEGIN 2026-12-25 (level 2 of docs/polish-bar.md): the shared floors, one rule per element: text 12 px, taps 44 px */
+body:not(.bw-in-match) :is(.btn.small, button.chip, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .tk-speed-btn, .deck-chip, #deckNewChip, .cx-score-achv, input:not([type=range], [type=checkbox], [type=radio]), select){min-height:44px !important;}
+body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .deck-chip, #deckNewChip){min-width:44px !important;}
+#appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn{min-height:44px; min-width:44px;}
+/* small pills keep their look and get a 44 px hit area */
+.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn{position:relative;}
+:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
+/* page shortcuts: each tab is as wide as its word ('Achievements', 'Stampfplatz' ran into the next) */
+@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 auto; max-width:none; padding:4px 3px;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:12px;} }
+#appWrap :is(.dt-change, .deck-size-warn-pill, .deck-size-ok-pill, .section-divider > .st-sub, .cx-rn, .pool-stack:not(.dbp-stack) .ps-count, .dt-cap b), .dialogue-dock .dlg-name{font-size:12px;}
+#appWrap .deck-top .dt-cap b{white-space:normal; line-height:1.1;}
+#appWrap .cx-lvlsk i{font-size:12px; white-space:normal; text-align:center; border-radius:8px;} /* 'Swarm [Lvl 1]' wraps under its small card instead of 'Swar...' */
+#view-play :is(.castle-label, #enemyHandCount, #dropDiscard > span, #hudPackBtn .hud-pack-n, .bf-pill small, .hud-ref-tag), #battlefieldEl #bfPills .bf-pill small{font-size:12px !important;}
+#fightRailL, #fightRailL em{font-size:12px;} #fightRailL em{text-transform:none;}
+@media (max-width:560px){ .ux2-brambles .ux2-br-bar select{flex:1 1 auto; width:auto;} } /* 'Besitz' and the sort keep their whole word */
+#appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;} /* '0/20 cards' was squeezed into a round blob */
+/* the fight's top row: the chips that hung above the field's edge were cut off; the hand: the strip clipped the first card's fanned edge and cost pip */
+#appWrap.in-match .top-play-row .env-ribbon{top:1px !important;}
+#view-play #deckWidgetTop .enemy-hand-count{top:3px;}
+@media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-left:12px; padding-right:10px; margin-left:-12px; margin-right:-10px;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{z-index:3;} }
+#appWrap .deck-top h2.dt-name{min-height:44px;} #appWrap .ux-kind-chips button.ux-kind{min-width:44px;}
+@media (min-width:1200px){ #view-play .hud-opponent-tag{max-width:240px;} } /* 'gegen Dickichtschwarm' whole */
+/* POLISH5:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu

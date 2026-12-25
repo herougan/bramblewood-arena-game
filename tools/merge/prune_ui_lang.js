@@ -10,7 +10,8 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 // same corpus as the test: arena_app.js with string escapes undone and entities decoded, plus card flavour lines
-const app = read('arena_app.js');
+const SOURCES = JSON.parse(/^SOURCES = (\[.*\])$/m.exec(read('tools/i18n_ui.py'))[1].replace(/'/g, '"')); // 2026-12-25 (MAPACT1): arena_app.js and the lazy scripts with text of their own
+const app = SOURCES.map(read).join('\n');
 const unesc = s => s.replace(/\\u\{([0-9a-fA-F]+)\}/g, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)))
   .replace(/\\x([0-9a-fA-F]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\(['"`\\$])/g, '$1');
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ', middot: '·', mdash: '—', ndash: '–', hellip: '…', times: '×', rarr: '→', larr: '←', minus: '−' };

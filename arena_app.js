@@ -6054,7 +6054,7 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; idle(()=>{ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); };
+    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
     idle(mk);
     return b;
   }
@@ -7126,8 +7126,8 @@ const SoundKit = (()=>{
   // 2026-12-15 (package LAG1): the pack opener's cues are baked in idle slices too (each is a few ms, the legendary shimmer's 0.9 s of noise 10+ ms at 1x), not inside the tear / reveal frames;
   // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
-    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); },
-    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
+  WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1); 2026-12-25 (STORY2): first in line, a scene can come before any fight ends
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -8784,7 +8784,7 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
-function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
+function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, .way-scene, .pz-screen'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
 function setFxLevel(l){
   try{ localStorage.setItem(FX_KEY, l); }catch(e){}
@@ -8969,7 +8969,7 @@ function renderCodex(){
   if(codexSubTab==='skills' && !tabOpen('skillcodex')) codexSubTab = 'browse';
   if(codexSubTab==='maps' && !tabOpen('mapcodex')) codexSubTab = 'browse';
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
-  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
+  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); storyTwoShelf(body); /* 2026-12-25 (STORY2) */ return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; } // 2026-12-25 (package PUZZLE2): the Puzzles page; offline it says so
   if(codexSubTab==='halloffame'){
@@ -21487,6 +21487,161 @@ const DIALOGUES = {
     {who:'swiftpaw', text:'And then left it there?'},
     {who:'traveller', text:'The bite says it\'s lead under the gold. Even the Magnate\'s coins wear armour.'},
   ]},
+  // 2026-12-25 (package MAPS2238, SPREAD1-CUR): the discoveries of Maps 22-38 (docs/design/maps2238-2026-12-25.md), played in the wayside scene. Beside the usual fields a line may carry
+  // when (curioIf), keep (remembered as flag cur:<key>; '?cond' = come back when it holds), gift (paid once), hero / move / look (the picture; look = css), wait [ms, label] (nobody taps), blink ms + dark
+  // (the light goes out and on), even (equal choices), strew (Leaves on the ground), stay (not over yet); an option may carry cost + poor, once, keep, done, dark. '@<state>' opens a later visit, '@done' lines answer afterwards.
+  cur_mfs_pup: {lines:[
+    {text:'A seal pup lies on the slush, ten steps away.', look:'height:45%'},
+    {text:'Stand still, and it may come to you.', wait:[6000, 'near'], options:[{label:'Step closer', goto:'gone'}]},
+    {label:'gone', text:'It slides under the ice. Further out, a small nose comes up to see if you are still there.', look:'opacity:0; transform:translateY(50%)', stay:true, goto:'__end'},
+    {label:'near', text:'It comes all the way over, sniffs your boot and leaves a fish on it.', gift:{kibble:2}},
+    {label:'@done', text:'The pup looks up, sees that it is you, and stays right where it is.'},
+  ]},
+  cur_mtp_hermit: {lines:[
+    {text:'This hermit crab has outgrown its shell. Three empty ones lie beside the pool.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'tall', text:'Too heavy. It takes two steps and tips over backwards.', move:'jolt', goto:'again'},
+    {label:'crack', text:'The next wave comes straight in through the crack.', move:'splash', goto:'again'},
+    {label:'again', text:'It climbs out and looks at the others.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'blue', text:'It turns round twice inside and settles. Fifteen Leaves were stuck in the old shell, and it leaves them to you.', hero:'salvager-hermit-crab', gift:{gold:15}},
+    {label:'@done', text:'The crab still lives in the blue shell. It has brought home some driftwood.'},
+  ]},
+  cur_mv_notice: {lines:[
+    {text:'A notice is nailed to the post. The drawing is poor, but it is you. Reward: 12 Leaves.'},
+    {label:'ask', who:'smoke-raccoon', text:'Have you seen this one?', options:[{label:'That is me.', goto:'me'}, {label:'Never seen them.', goto:'no', keep:'lied'}]},
+    {label:'no', who:'smoke-raccoon', text:'Pity. Keep your eyes open.', stay:true, goto:'__end'},
+    {label:'@lied', text:'The notice has a new drawing. It is very good.', goto:'ask'},
+    {label:'me', who:'smoke-raccoon', text:'Then the Leaves are yours. It never says who has to bring you in.', gift:{gold:12}},
+    {label:'@done', text:'Your notice is gone. The wood is paler where it hung.'},
+  ]},
+  cur_msr_ray: {lines:[
+    {text:'A ray lies half buried in the sand, on top of somebody\'s purse. It crackles, goes dark, and crackles again.'},
+    {label:'reach', text:'It crackles.', dark:'It lies dark.', blink:1400, options:[{label:'Reach in', goto:'zap', dark:'got'}]},
+    {label:'zap', text:'It stings right up to the elbow. The ray did warn you.', goto:'reach'},
+    {label:'got', text:'You have the purse before the ray wakes. Twenty Leaves, and only a little wet.', gift:{gold:20}},
+    {label:'@done', text:'The ray lights up once as you pass. You take it as a greeting.'},
+  ]},
+  cur_mcq_seam: {lines:[
+    {who:'prospector-mole', text:'There is copper behind this stone. Tap it out, and listen to the roof.', options:[{label:'Tap the wall', goto:'t1'}]},
+    {label:'t1', text:'A green flake drops into your hand. The roof is quiet.', even:true, options:[{label:'Tap again', goto:'t2'}, {label:'Stop here', goto:'s1'}]},
+    {label:'t2', text:'Two more flakes. Somewhere above you, a pebble rolls.', even:true, options:[{label:'Tap again', goto:'t3'}, {label:'Stop here', goto:'s2'}]},
+    {label:'t3', text:'A whole handful. Fine dust runs down the wall.', even:true, options:[{label:'Tap again', goto:'t4'}, {label:'Stop here', goto:'s3'}]},
+    {label:'t4', text:'The roof comes down. The mole pulls you out by the sleeve, and most of the copper stays inside.', move:'jolt', gift:{dust:5}, goto:'__end'},
+    {label:'s1', who:'prospector-mole', text:'Good ears.', gift:{dust:10}, goto:'__end'},
+    {label:'s2', who:'prospector-mole', text:'Good ears.', gift:{dust:20}, goto:'__end'},
+    {label:'s3', who:'prospector-mole', text:'Good ears.', gift:{dust:30}, goto:'__end'},
+    {label:'@done', text:'New timber holds the roof up. The mole lifts its cap to you.'},
+  ]},
+  cur_mbs_pigeon: {lines:[
+    {who:'courier-pigeon', text:'I fly over anything, but not over this field. Both sides throw things.'},
+    {who:'courier-pigeon', text:'I have a letter for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?', options:[{label:'I will take it.', goto:'take'}, {label:'Not today.', goto:'no'}]},
+    {label:'no', who:'courier-pigeon', text:'I will wait here.', stay:true, goto:'__end'},
+    {label:'take', text:'It digs the letter out of its bag. The wax is still soft.', even:true, options:[{label:'Put it away', goto:'away', keep:'sealed', done:true}, {label:'Break the seal and read it', goto:'read', keep:'open', done:true}]},
+    {label:'away', text:'You put it in the inside pocket, where it stays dry.', goto:'__end'},
+    {label:'read', text:'“In fog I follow your drum. Then I know which way home is.” The wax will not close again.'},
+    {label:'@done', when:'seen:cur_mrf_lookout', text:'The pigeon has a new letter in its beak. It is waiting for the dark.'},
+    {label:'@done', who:'courier-pigeon', text:'The Watchtowers lie further along the road. There is no hurry.'},
+  ]},
+  cur_mpc_lizard: {lines:[
+    {text:'Travellers have left clay by the painted wall. A pale lizard sits next to the pots and holds out one foot.', even:true, options:[{label:'Red clay', goto:'on', keep:'red', done:true}, {label:'Yellow clay', goto:'on', keep:'yellow', done:true}, {label:'Blue clay', goto:'on', keep:'blue', done:true}]},
+    {label:'on', text:'It looks at itself from every side. Then it walks off very slowly, so that everybody can see.', move:'hop'},
+    {label:'@done', text:'It has not washed since.'},
+  ]},
+  cur_mdv_water: {lines:[
+    {text:'There is water out on the salt, shining. It cannot be far.', look:'height:60%', options:[{label:'Walk to it', goto:'w1', keep:'1'}]},
+    {label:'w1', text:'You walk for an hour. The water has moved, and it still looks close.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@1', text:'Here it is again, just as bright.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w2', keep:'2'}, {label:'Stand still', goto:'still'}]},
+    {label:'w2', text:'You cross your own footprints. The water is shining over there now.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@2', text:'It shines a little further on, as before.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w1', keep:'1'}, {label:'Stand still', goto:'still'}]},
+    {label:'still', text:'The shine fades. Right beside you an oryx is digging, and its hole fills with real water.', hero:'pale-oryx', move:'glow'},
+    {text:'You drink together. It leaves you half of the roots.', gift:{kibble:2}},
+    {label:'@done', text:'The hole is still wet. Small tracks lead to it from every side.'},
+  ]},
+  cur_mtr_beetle: {lines:[
+    {text:'A beetle is stuck in the tar, up to its knees.'},
+    {who:'carrion-beetle', text:'Good day. Ten Leaves, laid end to end, would just about reach me.', options:[{label:'Lay down 10 Leaves', goto:'laid', cost:{gold:10}, poor:'poor', keep:'?wins+3'}, {label:'I need them.', goto:'no'}]},
+    {label:'poor', text:'You count what you have. It is less than ten.', stay:true, goto:'__end'},
+    {label:'no', who:'carrion-beetle', text:'Of course. I am in no hurry.', stay:true, goto:'__end'},
+    {label:'laid', text:'It walks across, one Leaf at a time, and wipes its feet on the last one.', move:'sidle', strew:10, stay:true, goto:'__end'},
+    {label:'@wait', text:'Ten Leaves lie across the tar, with small footprints on them.', strew:10, stay:true, goto:'__end'},
+    {label:'@ready', who:'carrion-beetle', text:'There you are. I buried something for you, so that nobody else would find it.', gift:{dust:30, kibble:1}},
+    {label:'@done', text:'The Leaves are still there. Other beetles use them now.', strew:10},
+  ]},
+  cur_mbc_shell: {lines:[
+    {text:'Something round shows in the canyon wall, no bigger than a coin. Somebody left a brush on the ledge.', look:'clip-path:circle(13% at 50% 55%)', options:[{label:'Brush the stone', goto:'b1'}]},
+    {label:'b1', text:'The curve goes on.', look:'clip-path:circle(26% at 50% 55%)', options:[{label:'Brush the stone', goto:'b2'}]},
+    {label:'b2', text:'And on. It is as big as a plate now.', look:'clip-path:circle(42% at 50% 55%)', options:[{label:'Brush the stone', goto:'b3'}]},
+    {label:'b3', text:'A shell from the sea, as tall as you are, in a dry wall. You keep the dust you brushed off.', look:'clip-path:circle(100% at 50% 55%)', gift:{dust:25}},
+    {label:'@done', text:'The great shell stands free in the wall. Somebody has hung up the brush.'},
+  ]},
+  cur_mrf_lookout: {lines:[
+    {when:'!cur:courier-pigeon', who:'snow-owl-sentinel', text:'No post today either. It comes in over the Border Skirmish, when it comes.', keep:'?cur:courier-pigeon', stay:true, goto:'__end'},
+    {who:'snow-owl-sentinel', text:'Post? Which door is it for?'},
+    {label:'ask', text:'The letter says: for the one who keeps time in the fog.', even:true, options:[{label:'Gate Tower', goto:'gate', once:true}, {label:'The Lookout Stair', goto:'stair', once:true}, {label:'Drum Tower', goto:'drum'}]},
+    {label:'gate', text:'The gatekeeper holds it up to the light and gives it back. Not here.', goto:'ask'},
+    {label:'stair', text:'Forty steps up, and a lookout who has nobody to write to. Not here.', goto:'ask'},
+    {label:'drum', when:'cur:courier-pigeon=open', text:'The drummer looks at the broken wax, then at you, and thanks you anyway.', gift:{gold:10}, goto:'__end'},
+    {text:'The drummer reads it twice. That evening the drum goes on a little longer than it has to.', gift:{gold:25}},
+    {label:'@done', text:'The drum is going. The owl nods along when it thinks that nobody is looking.'},
+  ]},
+  cur_mkf_octopus: {lines:[
+    {text:'You lean in to look. The octopus leans in too.'},
+    {label:'r1', text:'It bows.', move:'bow'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You wave', goto:'x1'}, {label:'You bow', goto:'r2'}, {label:'You spin', goto:'x1'}]},
+    {label:'x1', text:'It shows you again, slowly.', goto:'r1'},
+    {label:'r2', text:'It waves.', move:'wave'},
+    {text:'It spins.', move:'spin'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You spin', goto:'x2'}, {label:'You bow', goto:'x2'}, {label:'You wave', goto:'a3'}]},
+    {label:'a3', text:'And then?', even:true, options:[{label:'You bow', goto:'x2'}, {label:'You spin', goto:'win'}, {label:'You wave', goto:'x2'}]},
+    {label:'x2', text:'It shows you again, slowly.', goto:'r2'},
+    {label:'win', text:'It claps with six arms. With the other two it lifts a stone, and there are fifteen Leaves under it.', move:'hop', gift:{gold:15}},
+    {label:'@done', text:'The octopus sees you first, and bows.', move:'bow'},
+  ]},
+  cur_mdd_moth: {lines:[
+    {hero:'garden-tiger-moth', move:'wave', text:'A moth hangs in the web beside the path. The spider has not eaten for a week, and it has seen you looking.', even:true, options:[{label:'Free the moth', goto:'moth', keep:'moth', done:true}, {label:'Leave it to the spider', goto:'spider', keep:'spider', done:true}]},
+    {label:'moth', text:'It goes up into the dark and leaves gold dust all over your sleeve.', move:'flutter', gift:{dust:20}, goto:'__end'},
+    {label:'spider', text:'The spider nods. It cuts down a parcel that it has no use for, and there are fifteen Leaves in it.', hero:'glimmer-spider', move:'drop', gift:{gold:15}},
+    {label:'@done', when:'cur:garden-tiger-moth=moth', text:'The web hangs two trees further on now. The spider does not say hello.'},
+    {label:'@done', text:'The spider lifts one leg as you pass. It looks well.'},
+  ]},
+  cur_msf_loris: {lines:[
+    {text:'The loris holds both hands over its mouth. It knows something, and it is trying hard not to say it.'},
+    {who:'slow-loris', text:'I start at the top and climb down all my life. In the end I hold up the tree that held me. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'sun', text:'It shakes its head. Sunbeams are gone by evening.', goto:'ask'},
+    {label:'rain', text:'It shakes its head. Rain holds nothing up.', goto:'ask'},
+    {label:'ask', who:'slow-loris', text:'Look at the roots. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'fig', text:'It laughs behind its hands, without a sound. Then it shares its figs with you.', move:'hop', gift:{kibble:3}},
+    {label:'@done', text:'The loris covers its mouth again when it sees you. You both know.'},
+  ]},
+  cur_mbk_trebuchet: {lines:[
+    {text:'The siege ended last spring. Nobody told the beavers, and their trebuchet is still loaded.'},
+    {who:'trebuchet-crew', text:'We only need someone to say the word.', even:true, options:[{label:'Let it fly.', goto:'fly', keep:'fly', done:true}, {label:'It is over. Go home.', goto:'home', keep:'home', done:true}]},
+    {label:'fly', text:'The stone goes up over the ruins and the hills, and out of sight to the north.', move:'lob'},
+    {text:'Everybody listens. After a long time, far away, there is a splash.', goto:'__end'},
+    {label:'home', text:'They lift the stone out together and set it down gently. One of them gives you a share of the last pay.', gift:{gold:10}},
+    {label:'@done', when:'cur:trebuchet-crew=fly', text:'The beavers are looking for another stone. They take their time.'},
+    {label:'@done', text:'There is washing on the trebuchet. It makes a good line.'},
+  ]},
+  cur_mfj_ermine: {lines:[
+    {when:'cur:trebuchet-crew=fly', text:'There is a big round hole in the ice, with chips of stone all around it. It was not there last week.'},
+    {text:'An ermine pushes a flat stone across the ice to you. It runs back to the far side and waits.', even:true, options:[{label:'A small push', goto:'small', keep:'small', done:true}, {label:'A firm push', goto:'firm', keep:'firm', done:true}, {label:'With all your strength', goto:'hard', keep:'hard', done:true}]},
+    {label:'small', text:'It stops halfway. The ermine curls up on it and slides a fish over to you.', move:'sidle', gift:{kibble:2}, goto:'__end'},
+    {label:'firm', text:'It stops right at the ermine\'s paws. The ermine bows, and fetches you a fish.', move:'bow', gift:{kibble:2}, goto:'__end'},
+    {label:'hard', text:'The ermine jumps on and rides it all the way to the shore. It comes back with a fish for you.', move:'roll', gift:{kibble:2}},
+    {label:'@done', when:'cur:snow-ermine=small', text:'The stone still lies halfway across. The ermine keeps it warm.'},
+    {label:'@done', when:'cur:snow-ermine=firm', text:'The ermine has the stone ready, and bows again.', move:'bow'},
+    {label:'@done', text:'The ermine has found a bigger stone.'},
+  ]},
+  cur_m21_seat: {lines:[
+    {text:'A snow leopard stands at the edge of the path and looks down. It moves over to make room.', options:[{label:'Sit down', goto:'sit'}]},
+    {label:'sit', text:'The whole road lies below you: {maps} maps, {fights} fights.'},
+    {when:'cur:horned-lizard', text:'On a red wall, somebody small is still showing off a new colour.'},
+    {when:'seen:cur_mtr_beetle', text:'On the tar, beetles are crossing over on your Leaves.'},
+    {when:'seen:cur_mrf_lookout', text:'Down at the towers, the drum is going.'},
+    {when:'cur:garden-tiger-moth=moth', text:'Above the jungle, something with gold wings goes by.'},
+    {when:'cur:trebuchet-crew=fly', text:'And out on the fjord, there is one round hole in the ice.'},
+    {text:'The leopard says nothing, and leans against you a little. It is warm.'},
+    {label:'@done', text:'Your place at the edge is still warm.'},
+  ]},
   boss_banter: {lines:[
     {who:'shieldback', text:'That one doesn\'t surrender. Don\'t wait for it to.'},
     {who:'swiftpaw', text:'Then we make it a short conversation.'},
@@ -21530,12 +21685,12 @@ function stackFree(el, b){ // the top at which box b crosses no control, or null
 function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b);
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
 }
-function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length); }
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
@@ -21742,7 +21897,7 @@ function openDialogueEditor(){
     ov.querySelector('[data-de-close]').onclick = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
     const save = async ()=>{ const base = DIALOGUES[cur], ed = {};
       base.lines.forEach((l, i)=>{ const t = ov.querySelector(`[data-de-text="${i}"]`).value, w = ov.querySelector(`[data-de-who="${i}"]`).value; const e = {};
-        if(t !== l.text) e.text = t; if(w !== l.who) e.who = w;
+        if(t !== l.text) e.text = t; if(w !== (l.who||'')) e.who = w;
         (l.options||[]).forEach((op, k)=>{ const v = ov.querySelector(`[data-de-opt="${i}:${k}"]`).value; if(v !== op.label){ e.options = e.options || {}; e.options[k] = v; } });
         if(Object.keys(e).length) ed[i] = e; });
       if(Object.keys(ed).length) dialogueEdits[cur] = ed; else delete dialogueEdits[cur]; saveDialogueEdits();
@@ -21947,7 +22102,7 @@ function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (lo
 // a window is up only when it is shown: the page keeps #splashScreen, #factionScreen and #tutorialDeckPickerScreen as hidden role=dialog (a [hidden] or display:none one is no window)
 function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
 function s1lBusy(){ try{ return !!(storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
-async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
+async function s1lWhenFree(map, hold){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || playSubTab !== 'conquest' || conquestSelectedMap !== map.id) return false; if(hold && hold()) i--; else if(!s1lBusy()) return true; await sleep(400); } return false; } // hold(): a wait outside the 30 s (STORY2: the map-clear packs)
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
   try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
@@ -21965,17 +22120,18 @@ function storyGuideArrive(map, o){
     { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
         s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
-    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    if(!(o && o.now) && storyTwoArrive(map)) return; // 2026-12-25 (STORY2): a story beat just reached goes first; the map's own lines come with the next visit
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map) && !storyTwoHere(map.id))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
 }
 // the ender's panel opens: its forecast line, until the ender is beaten
 function storyGuideEnder(map, node){
-  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map)) return;
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map) || storyTwoHere(map.id)) return;
     const fl = loadDialogueFlags(), rows = S1L.filter(r=> r[2] === 'end' && s1lAt(r, map) && !fl['s1l:' + r[0]]); if(rows.length) s1lPlay(map, rows); }catch(err){}
 }
 // The Thistle Baron (1-5): two lines on the stage before the first fight (a boss scene), a bark the round before each prick, and results lines
 function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
-function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
+function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') && storyBanterHere(mapId, node) ? bossBanterId() : null; }
 function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; } // the engine pricks in round r when r > 1 and r % every === 0 (bossGimmickTick): the bark is in the round before
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
@@ -21998,6 +22154,39 @@ function storyResultsHTML(m){
     return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
 }
 // STORY1LINES:END
+// STORY2:BEGIN (2026-12-25, package STORY2, owner 12-25 11:16): "Where did the river go?" (docs/design/story2-2026-12-25.md). A small beat every 3 maps (a line or two in the
+// dock, after the map's second win), a big one every 7 (the stage, after its last fight is first cleared); Maps 21 and 42 have only the big one. The beats and their
+// lines: bramblewood-story2.js (edit the story there), loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
+const STORY2_SIZES = __STORY2_SIZES__; // map number -> 'small' | 'big', copied from bramblewood-story2.js by the build
+function storyTwoKind(n){ return STORY2_SIZES[n] || ''; }
+// the beat this map will show (or has shown) at the current setting, none when it was already behind the player ('old'): its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
+let storyTwoDown = false; // the beats file did not load: this visit goes on without the story, and the guides speak
+function storyTwoHere(mapId){ if(storyTwoDown) return ''; const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && !m.sub ? mapNumberOf(mapId) : 0, k = loadDialogueFlags()['s2:' + n] === 'old' ? '' : storyTwoKind(n), mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
+function storyBanterHere(mapId, node){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), e = m && mapEnderNodeOf(mapId); return !!e && e.key === node.key && !storyTwoHere(mapId) && !S1L.some(r=> r[2] === 'end' && s1lAt(r, m)); }
+// the beat to play now, 0 for none. The first look on a save marks everything already behind the player, and of several reached at once only the furthest plays:
+// the others go straight to the "Story so far" list, so nobody gets a flood.
+function storyTwoDue(){
+  const fl = loadDialogueFlags(), done = new Set(loadConquestProgress().completed || []), mode = storyScenesMode();
+  const won = (id, k)=> done.has(conquestNodeId(id, k)), at = [];
+  for(const n of Object.keys(STORY2_SIZES).map(Number)){ const k = storyTwoKind(n); if(fl['s2:' + n]) continue; const id = mapIdAt(n), e = mapEnderNodeOf(id); if(!e) continue;
+    if(won(id, e.key) || (k === 'small' && CONQUEST_MAPS.find(x=> x.id === id).nodes.filter(x=> won(id, x.key)).length >= 2)) at.push(n); }
+  const n = !fl['s2:on'] || mode === 'off' ? 0 : at.filter(x=> mode === 'full' || storyTwoKind(x) === 'big').pop() || 0;
+  if(!fl['s2:on']) setDialogueFlag('s2:on', true);
+  at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, 'old'); });
+  return n;
+}
+// 2026-12-25 (STORY2 review): the XP bar, the "Level N!", its gifts and the packs of a map clear come first, however long the player takes over them. The packs wait for the title and the XP bar
+// (packRevealReady), so a scene that looked at the title alone started under the opener. An XP bar owed for over 15 s no longer holds, as for the packs.
+function storyTwoHold(){ try{ return packRevealBusy() || !!(pl1XpPending && Date.now() - pl1XpPending.at < 15000) || dopaQ.length > 0 || !!(window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) /* the level's gift banner */ || !!document.querySelector('.pl1-xp-float, .fxf-lvlh, #deckSwapOverlay') /* + the swap offer the new cards bring */; }catch(e){ return false; } }
+function storyTwoArrive(map){
+  const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
+  const ok = ()=> currentTab === 'play' && playSubTab === 'conquest' && conquestSelectedMap === map.id && !s1lBusy() && !storyTwoHold(); // asked again once the pictures are in
+  (async ()=>{ try{ await ensureGroup('story2').catch(()=>{ storyTwoDown = true; }); if(storyTwoDown) return; await sleep(1200); // the map settles first; then storyTwoHold (XP, level-up, packs) and s1lBusy (title, windows, a running talk)
+      if(await s1lWhenFree(map, storyTwoHold) && await BramblewoodStory2.play(n, ok)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; if(storyTwoDown) storyGuideArrive(map); } })();
+  return true;
+}
+function storyTwoShelf(body){ if(Object.keys(loadDialogueFlags()).some(k=> /^s2:\d/.test(k))) ensureGroup('story2').then(()=> BramblewoodStory2.shelf(body)).catch(()=>{}); }
+// STORY2:END
 // ---- Conquest-first onboarding (2026-10-03, explicit: "When you finish the tutorial, the leaves
 // push apart, and your map is revealed. At the start, there isn't even the map tab, just this small
 // map and possibility. No shop, no deck edit. But as you conquer, you spot 'game interactibles' as
@@ -22027,7 +22216,7 @@ const FEATURE_SPOTS = [
   // 2026-10-12 (22:25, user: "Note in your pack ... after clicking it, you get some stuff in your pack-inventory. Then it disappears
   // permanently. Move it to Gatorback Swamp"): Map 5 (Gatorback Swamp); one click opens the Inventory with a small gift, then it's gone.
   {key:'backpack', icon:'🎒', name:'A note in your pack', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_backpack', tabs:['inventory'], vanish:true,
-    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); try{ showToast(TX('toast.in-the-pack-3-kibble-and'), 'ok'); }catch(e){} },
+    gift:()=>{ myCurrencies.kibble = (myCurrencies.kibble||0) + 3; myCurrencies.dust = (myCurrencies.dust||0) + 40; saveCurrencies(); return ['kibble', 'dust'].map(k=> `${(CURRENCY_META[k] || {}).glyph || ''} +${k === 'dust' ? 40 : 3}`); }, // shown in the note's scene (MAPACT1)
     go:()=> switchTab('inventory')},
   // 2026-10-15 (user: "Oh let's move Nest to map 4, it makes more sense in the mountains."): was Map 2 (Pebble Beach). A player
   // who already opened it keeps it (the unlock is stored by key, not by map); eggs found earlier wait in the pack (grantEgg).
@@ -22135,16 +22324,12 @@ function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEn
 // Its tab follows tabOpen / pl2SpotHidden as before (Admin can still open it from the Play tab).
 function ui6SpotOffMap(sp){ if(!sp || !sp.mapHidden) return false; try{ return !decorEditing(); }catch(e){ return true; } }
 function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); }
-function activateSpot(spot){
+function activateSpot(spot, gifts){
   if(spot.needs && !featureUnlocked(spot.needs)) return; // 2026-10-24 (package MAP, owner 13:16 #20)
   const first = !featureUnlocked(spot.key);
-  if(first) fxHook('mapSpotUnlock', document.querySelector(`[data-spot="${spot.key}"]`), spot.key); // each spot opens in its own way (FX.E, 2026-10-15)
-  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){} showToast(`${spot.icon} ${spot.name} — unlocked!`, 'ok');
+  if(first){ unlockFeature(spot.key); try{ if(SoundKit.unlock) SoundKit.unlock(); }catch(e){}
     if(spot.key === 'deck') setTimeout(()=>{ try{ const n = releaseHeldPacks(); if(n) fxHook('heldPacks', n); }catch(e){} }, 1200); // fxHook: 2026-10-15 batch F // packs won before the Armoury (2026-10-15)
-    const script = DIALOGUES[spot.dialogue];
-    // A first visit whose conversation offers to take you there (a reply with an act) lets that reply do it (2026-10-12).
-    if(script && script.lines.some(l=> l.act || (l.options||[]).some(o=> o.act))){ playDialogue(spot.dialogue, {once:true, expand:true}); return; }
-    if(spot.dialogue) playDialogue(spot.dialogue, {once:true, expand:true}); } // (PL2: the Group Dungeon spot has no conversation)
+    pzCall('waySpot', spot, gifts); return; } // 2026-12-25 (package MAPACT1): the first visit is a wayside scene; its last button goes there
   spot.go();
 }
 // 2026-11-19 (package RAIDGATE): The Deep Dark's boss clear opens the first raid by itself (toast, its conversation); a Home note points to it
@@ -22267,6 +22452,13 @@ function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
+// 2026-12-25 (package MAPACT1): every small stop on the road has its own picture: art/wayside/<key>.png (cut from the game's art, tools/art/wayside_cut.py), or the picture named
+// here. The emoji stays as the fallback. The scene each stop opens is bramblewood-wayside-ui.js (lazy group `puzzle`, called with pzCall).
+const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
+  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};
+function wayArtUrl(key){ const p = /^coop/.test(key) ? 'wayside/gauntlet' : WAY_ART[key] || 'wayside/' + key; return p.startsWith('wayside/') && !ART_V[p] ? '' : artUrl(p); }
+function waySpriteHTML(key, fallback){ const u = wayArtUrl(key);
+  return u ? `<img class="way-sprite" src="${u}" alt="" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback; }
 // 2026-12-16 (package UISWEEP4): the Map Codex / The Arena / The Forge stops sat 3-11% apart on Map 11 and their labels ran into each other at 390; left to right, a stop that touches an earlier one steps aside (in the map's own units, kept inside the canvas)
 function spreadMapSpots(canvas){
   if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
@@ -22285,7 +22477,7 @@ function spreadMapSpots(canvas){
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect()), one = e=>{ const r = k(e), m = (f, p)=> f(...r.map(x=> x[p])); return [{left: m(Math.min, 'left') - 2, right: m(Math.max, 'right') + 2, top: m(Math.min, 'top') - 2, bottom: m(Math.max, 'bottom') + 2}]; }; // a landmark is one box, icon and name
   const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
-  cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden)').forEach(e=>{
+  [...cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden):not(.pz-stop)'), ...cv.querySelectorAll('.map-curio, .map-well, #mapCave, .map-courier, .map-wanderer')] /* 2026-12-25 (MAPACT1): the places keep their spot, the small stops step aside */.forEach(e=>{
     const mine = one(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
     for(let y = 8; y <= 92; y += 7) for(let x = 8; x <= 92; x += 7) at.push({x, y, dx: (x - x0) * C.width / 100, dy: (y - y0) * C.height / 100});
@@ -22322,7 +22514,7 @@ function mapSpotsHTML(map, positions, progress){
     const open = featureUnlocked(sp.key), waits = !!(sp.needs && !featureUnlocked(sp.needs)); // 2026-10-24 (package MAP, owner 13:16 #20): waits for the Notices
     const spr = areaSpriteOf(sp.key); // UIFX1
     return `<button type="button" class="map-spot ${waits ? 'is-waiting' : open?'is-open':'is-new'}${spr ? ' has-area-sprite' : ''}${sp.mapHidden ? ' ui6-map-hidden' /* X22: only the layout editor draws it */ : ''}" ${waits ? `data-needs="${escapeAttr(sp.needs)}" aria-disabled="true" ` : ''}data-spot="${sp.key}" data-lkey="~spot:${sp.key}" style="left:${x}%; top:${y}%; --shk:-${((sp.key||"").length*0.7)%5}s;" title="${escapeAttr(sp.name + (waits ? ' — ' + TX('ui.map-locked-for-now') : open ? '' : ' — something new!'))}" aria-label="${escapeAttr(sp.name)}">
-      <span class="map-spot-ico">${areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
+      <span class="map-spot-ico">${wayArtUrl(sp.key) ? waySpriteHTML(sp.key, sp.icon) : areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
   }).join('');
   return (links.length ? `<svg class="map-spot-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>` : '') + html;
 }
@@ -22334,8 +22526,8 @@ function mapWellHTML(){
   const seen = !!loadDialogueFlags()['seen:well_m1'];
   const p = decorPos('m1', '~well', {x:67, y:79});
   const gated = !decorRevealed('m1', '~well', '0-1'), m1 = CONQUEST_MAPS.find(m=> m.id==='m1');
-  return `<button type="button" class="map-well ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
-    <span class="mw-roof" aria-hidden="true"></span><span class="mw-posts" aria-hidden="true"></span><span class="mw-bucket" aria-hidden="true"></span><span class="mw-ring" aria-hidden="true"></span>
+  return `<button type="button" class="map-well ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapWell" data-lkey="~well" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('An old well' + (m1 ? decorGateNote(m1, '~well', '0-1') : ''))}" aria-label="An old well">
+    ${waySpriteHTML('well', '🪣')}
     ${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 // The little cave in Sunken Hollow (2026-10-08, user: "Add a small cave in the sunken hollow map. Nothing but text.
@@ -22606,14 +22798,36 @@ const MAP_CURIOSITIES = [
   {key:'kettle', map:'m22', icon:'♨️', name:'A kettle on a steam vent', x:48, y:52, dialogue:'cur_m22_kettle'},
   {key:'payroll', map:'m23', icon:'📜', name:'A muddy pay-roll', x:84, y:86, dialogue:'cur_m23_payroll'},
   {key:'coin', map:'m24', icon:'🪙', name:'A bitten gold coin', x:88, y:86, dialogue:'cur_m24_coin'},
+  // 2026-12-25 (package MAPS2238): one discovery on each of Maps 22-38, named after the card its picture is cut from. then = the picture once it is over; prop = a thing beside it (until gone holds; hero = how the hero makes room); at = where it stands after its
+  // first and second move; paint = its picture by what you chose
+  {key:'harp-seal-pup', map:'mfs', icon:'🦭', name:'A seal pup', x:62, y:52, dialogue:'cur_mfs_pup'},
+  {key:'open-ocean-hermit-crab', map:'mtp', icon:'🐚', name:'A crab between homes', x:52, y:52, dialogue:'cur_mtp_hermit', then:'salvager-hermit-crab'},
+  {key:'smoke-raccoon', map:'mv', icon:'📜', name:'A wanted notice', x:60, y:86, dialogue:'cur_mv_notice', prop:{art:'quests', css:'left:calc(50% - min(60vw, 300px)); height:108%; z-index:-1', hero:'height:78%; margin-left:min(28vw, 150px);', gone:'seen:cur_mv_notice'}},
+  {key:'electric-ray', map:'msr', icon:'⚡', name:'A ray on a purse', x:12, y:30, dialogue:'cur_msr_ray'},
+  {key:'prospector-mole', map:'mcq', icon:'⛏️', name:'A loose seam', x:64, y:52, dialogue:'cur_mcq_seam'},
+  {key:'courier-pigeon', map:'mbs', icon:'✉️', name:'A pigeon with a letter', x:44, y:52, dialogue:'cur_mbs_pigeon'},
+  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', paint:{red:'lizard-red', yellow:'lizard-yellow', blue:'lizard-blue'}},
+  {key:'pool', map:'mdv', icon:'💧', name:'Water, far off', x:62, y:52, dialogue:'cur_mdv_water', then:'pale-oryx', at:[{x:12, y:36}, {x:38, y:54}]},
+  {key:'carrion-beetle', map:'mtr', icon:'🪲', name:'A beetle in the tar', x:12, y:32, dialogue:'cur_mtr_beetle', prop:{art:'tar', css:'left:50%; width:min(122vw, 620px); height:104px; bottom:-14px; transform:translateX(-50%); object-fit:fill; z-index:-1'}},
+  {key:'ammonite-fossil', map:'mbc', icon:'🐚', name:'A curve in the rock', x:66, y:52, dialogue:'cur_mbc_shell'},
+  {key:'snow-owl-sentinel', map:'mrf', icon:'🦉', name:'A lookout waiting for post', x:64, y:52, dialogue:'cur_mrf_lookout'},
+  {key:'octopus-tactician', map:'mkf', icon:'🐙', name:'An octopus who copies', x:74, y:52, dialogue:'cur_mkf_octopus'},
+  {key:'garden-tiger-moth', map:'mdd', icon:'🕸️', name:'A moth in a web', x:50, y:52, dialogue:'cur_mdd_moth', then:'glimmer-spider'},
+  {key:'slow-loris', map:'msf', icon:'🤫', name:'A loris with a secret', x:12, y:32, dialogue:'cur_msf_loris'},
+  {key:'trebuchet-crew', map:'mbk', icon:'🪨', name:'A loaded trebuchet', x:52, y:50, dialogue:'cur_mbk_trebuchet', prop:{art:'boulder', css:'left:calc(50% - 27px); height:20%; bottom:30%', gone:'cur:trebuchet-crew'}},
+  {key:'snow-ermine', map:'mfj', icon:'🥌', name:'An ermine and a flat stone', x:62, y:50, dialogue:'cur_mfj_ermine', prop:{art:'boulder', css:'left:calc(50% - min(47vw, 300px)); width:130px; height:40px; bottom:-10px; object-fit:fill'}},
+  {key:'snow-leopard', map:'m21', icon:'🏔️', name:'A seat at the edge', x:26, y:86, dialogue:'cur_m21_seat'},
 ];
 const CURIO_AFTER = ['It\'s just as you left it.', 'Nothing new here. Yet.', 'You give it another look. Still curious.'];
+// 2026-12-25 (MAPS2238): a discovery's condition: 'flag' (set), 'flag=value', 'wins=N' (matches won in all), '!' in front turns it round
+function curioIf(c){ if(!c) return true; if(c[0] === '!') return !curioIf(c.slice(1)); const [k, v] = c.split('='); if(k === 'wins') return (loadLifetimeStats().wins || 0) >= +v; const f = loadDialogueFlags()[k]; return v === undefined ? !!f : f === v; }
+function curioArt(c){ const f = loadDialogueFlags(); return c.paint && c.paint[f['cur:' + c.key]] || f['seen:' + c.dialogue] && c.then || c.key; } // MAPS2238: the picture it wears now
 function mapCuriositiesHTML(map){
   const flags = loadDialogueFlags();
   const gate = c=> c.after !== undefined ? c.after : firstFightKey(map);
-  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const p = decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
+  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const st = String(flags['cur:' + c.key] || ''), waits = !seen && st[0] === '?' && !curioIf(st.slice(1)) /* nothing new until it holds */, p = (c.at && c.at[st - 1]) || decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
     const gated = !decorRevealed(map.id, '~cur:' + c.key, gate(c));
-    return `<button type="button" class="map-curio ${seen ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${c.icon}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
+    return `<button type="button" class="map-curio ${seen ? 'is-done' : waits ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(curioArt(c), c.icon)}</span>${seen || waits ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
 }
 // 2026-10-25 (package FIX3, G20, owner: "After Map 10, the submap on Map 0 should give a tooltip on click, not dialogue"): once Map 10 is
 // cleared, Map 0's talking spots (the signpost, the old well) answer a tap with a short tip (their name), never a conversation, seen or not.
@@ -22625,12 +22839,7 @@ function visitCuriosity(key, el){
   const c = MAP_CURIOSITIES.find(x=> x.key === key); if(!c) return;
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet(c.map)){ try{ fxHook('curioBubble', el); }catch(e){} fix3QuietTip(el, c.icon, c.name, 'seen:' + c.dialogue); return; } // FIX3 (G20)
-  if(loadDialogueFlags()['seen:' + c.dialogue]) try{ fxHook('curioBubble', el); }catch(e){} // 2026-10-15 batch F
-  if(loadDialogueFlags()['seen:' + c.dialogue]){ showSpeechBubble(el, `${c.icon} ${CURIO_AFTER[Math.floor(Math.random()*CURIO_AFTER.length)]}`); return; }
-  fadeNewBang(el);
-  fxHook('mapCurioVisit', el, key); // the first look: a hop and a sparkle (FX.E, 2026-10-15)
-  try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-  playDialogue(c.dialogue, {once:true, expand:true, onAfk: ()=>{ if(el && el.isConnected){ el.classList.add('is-new'); } }});
+  pzCall('wayCurio', c, el); // 2026-12-25 (package MAPACT1): the talk, and the later looks, in the wayside scene
 }
 // Free pack couriers (2026-10-12, user: "I noticed I unlocked a pack ... these packs have to be represented by an icon on the
 // map. With a character"): while a map's free pack waits unopened, Burdock the courier mouse (Bramble until 2026-10-18) stands by the boss holding it.
@@ -22643,7 +22852,7 @@ function freePackCourierHTML(map, positions){
   const pack = getShopPacks().find(p=> p.id === pid); if(!pack) return '';
   const ni = map.nodes.findIndex(n=> n.key === key), base = (positions && positions[ni]) || {x:50, y:50};
   const p = decorPos(map.id, '~courier', {x: Math.max(6, Math.min(94, base.x + 7)), y: Math.max(10, Math.min(90, base.y + 12))});
-  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">🐭</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
+  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">${waySpriteHTML('courier', '🐭')}</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
 }
 function mapCaveHTML(){
   const m2 = CONQUEST_MAPS.find(m=> m.id==='m2'), gate = firstFightKey(m2);
@@ -22651,7 +22860,7 @@ function mapCaveHTML(){
   const n = Number(loadDialogueFlags()['cave_m2_talks']||0), done = n >= CAVE_M2_LINES.length;
   const p = decorPos('m2', '~cave', {x:22, y:30}), gated = !decorRevealed('m2', '~cave', gate);
   return `<button type="button" class="map-cave ${done ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" id="mapCave" data-lkey="~cave" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('A small cave' + (m2 ? decorGateNote(m2, '~cave', gate) : ''))}" aria-label="A small cave">
-    <span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth" aria-hidden="true"></span>${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    ${waySpriteHTML(done ? 'dweller' : 'cave', '🕳️')}${n ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 // ---- Wandering merchants (2026-10-10, user: "Wandering merchants have to be found manually throughout the map
 // though, until in the future, they reach a certain level that grants them a QoL to see all wandering merchants
@@ -22694,7 +22903,7 @@ function wandererMapHTML(map, positions){
   }
   const found = !!wandererState().found;
   return `<button type="button" class="map-wanderer ${found ? 'is-found' : ''}" id="mapWanderer" style="left:${best.x.toFixed(1)}%; top:${best.y.toFixed(1)}%;" title="${escapeAttr(found ? w.name + ' — open their stall' : 'Someone with a barrow…')}" aria-label="${escapeAttr(found ? w.name : 'A wandering merchant')}">
-    <span class="mwd-ico" aria-hidden="true">${w.icon}</span><span class="mwd-pack" aria-hidden="true">🎒</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
+    <span class="mwd-ico" aria-hidden="true">${waySpriteHTML(w.id, w.icon)}</span>${found ? '' : '<span class="map-spot-new">!</span>'}</button>`;
 }
 function visitWanderer(el){
   const w = wanderingMerchantToday(); if(!w) return;
@@ -22703,7 +22912,7 @@ function visitWanderer(el){
   const bang = el && el.querySelector('.map-spot-new'); if(bang) bang.remove();
   if(el) el.classList.add('is-found');
   showSpeechBubble(el, `${w.icon} ${w.line}`);
-  setTimeout(()=> openWandererDeal(w), first ? 1100 : 300);
+  setTimeout(()=> openWandererDeal(w), first ? 700 : 200);
 }
 // Buying on the spot (2026-10-12, user: "Those wandering merchants. When they offer a pack, let me buy it right there and then.
 // With a small dialogue option + cost details"): the merchant's offer opens as a little conversation on the map: the pack,
@@ -22713,14 +22922,14 @@ function openWandererDeal(w){
   const st = wandererState(), p = wandererDealPack(), mp = wandererMysteryPack();
   let ov = document.getElementById('npcPromptOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id = 'npcPromptOverlay'; ov.className = 'modal-overlay npc-prompt-overlay'; document.body.appendChild(ov); }
-  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; ov.classList.remove('way-scene'); };
   // 2026-11-11 (package UI46 #2, owner 00:06: "once he has already sold you something, clicking him only plays a speech line and the shop menu no longer opens"):
   // his menu opens on every click, one row per thing on the barrow: today's deal ("Bought today" once sold) and, from Map 13, the Mystery Boosters
   // ("Sold out" at the last one). Anything still for sale is buyable; only the speech changes.
   const rows = [];
   if(p) rows.push({pack:p, cost:wandererDealCost(p), name:`${p.icon} <b>${escapeHtml(p.name)}</b>`, was:packCostHTML(p), sold:!!st.bought, soldText:'Bought today', buy:()=> buyPack(p.id, null, 1, {wanderer:true})});
   if(mp) rows.push({pack:mp, cost:mp.cost, name:wandererMysteryLineHTML(), sold:!mysteryPacksLeft(), soldText:'Sold out', buy:()=> buyPack(mp.id, null, 1)});
-  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; return; }
+  if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; pzCall('wayBarrow', ov, w); return; }
   const priceOf = c=> [c.gold ? `${mapleLeafIconHTML()} ${c.gold}` : '', c.gems ? `🍂 ${c.gems}` : ''].filter(Boolean).join(' · ');
   const canPay = r=> canAffordPacks(Object.assign({}, r.pack, {cost:r.cost}), 1), live = rows.filter(r=> !r.sold);
   const have = `${mapleLeafIconHTML()} ${myCurrencies.gold||0}${(live.some(r=> r.cost.gems) ? ` · 🍂 ${myCurrencies.gems||0}` : '')}`;
@@ -22736,9 +22945,9 @@ function openWandererDeal(w){
     </div></div>`;
   ov.hidden = false;
   ov.querySelectorAll('[data-wd-close]').forEach(b=> b.onclick = close);
-  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } requireSignIn('to buy packs', ()=>{ close(); rows[+b.dataset.wdBuy].buy(); }); });
+  ov.querySelectorAll('[data-wd-buy]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled') === 'true'){ denyShake(b); return; } close(); requireSignIn('to buy packs', ()=> rows[+b.dataset.wdBuy].buy()); }); // 2026-12-25 (MAPACT1): closed first, a guest's sign-in window opens under the scene otherwise
   setTimeout(()=>{ try{ (ov.querySelector('[data-wd-buy]') || ov.querySelector('[data-wd-close]')).focus(); }catch(e){} }, 40);
-  try{ fxHook('wandererDeal', ov.querySelector('.npc-prompt')); }catch(e){} // 2026-10-15 batch F: the cart rattles in
+  pzCall('wayBarrow', ov, w); // 2026-12-25 (package MAPACT1): he rolls up on the map's own ground
 }
 // The Mystery Boosters on the barrow (2026-11-11, UI46): a pack only while the wanderer sells them (not `anytime`, from Map 13), listed until the day's last one is sold.
 function wandererMysteryPack(){ const mp = getShopPacks().find(x=> x.id === MYSTERY_PACK_ID); return mp && !mp.anytime && (mysteryPacksLeft() || (wandererState().mystery||0)) ? mp : null; }
@@ -22771,34 +22980,12 @@ function wireWanderingMerchantShop(root){
 }
 function visitSmallCave(el){
   if(!mapTapGate(el, 2600)) return;
-  const flags = loadDialogueFlags(), n = Number(flags['cave_m2_talks']||0);
-  try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-  fadeNewBang(el);
-  if(n >= CAVE_M2_LINES.length){ showSpeechBubble(el, '🐚 The cave dweller waves its little shell at you.'); return; }
-  showSpeechBubble(el, CAVE_M2_LINES[n]);
-  setDialogueFlag('cave_m2_talks', n + 1);
-  if(n + 1 === CAVE_M2_LINES.length){
-    setTimeout(()=>{ unlockCardForPlayer('tiny-cave-dweller', 'secret'); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
-      showToast(TX('toast.tiny-cave-dweller-joined-your-nest'), 'ok'); if(el){ el.classList.remove('is-new'); el.classList.add('is-done'); } }, 1600);
-  }
+  pzCall('waySmallCave', el); // 2026-12-25 (package MAPACT1)
 }
 function visitOldWell(el){
   if(!mapTapGate(el, 2600)) return;
   if(fix3MapZeroQuiet('m1')){ fix3QuietTip(el, '🪣', TX('ui.fix3-old-well'), 'seen:well_m1'); return; } // FIX3 (G20): after Map 10, a tip
-  if(loadDialogueFlags()['seen:well_m1']){
-    try{ SoundKit.drip && SoundKit.drip(); }catch(e){}
-    if(el){ el.classList.remove('is-rippling'); void el.offsetWidth; el.classList.add('is-rippling'); }
-    showToast(TX('toast.the-water-is-still-something-down'));
-    return;
-  }
-  fadeNewBang(el);
-  playDialogue('well_m1', {once:true, expand:true, onDone: replies=>{
-    if(replies.includes('Toss in a leaf.')){
-      grantCurrency('gold', 25); saveCurrencies();
-      setTimeout(()=> showToast(TX('toast.a-leaf-floats-back-up-with'), 'ok'), 400);
-    }
-    if(el){ el.classList.add('is-rippling'); }
-  }});
+  pzCall('wayWell', el); // 2026-12-25 (package MAPACT1)
 }
 // The leaves part to reveal the map (end of the tutorial).
 function leavesRevealToMap(){
@@ -26263,20 +26450,20 @@ function claimErrand(id){
   return {dust: rw.dust, gold: rw.gold};
 }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
+function errandScript(t){
+  DIALOGUES['errand:' + t.id] = {lines:[
+    {who:t.who, text:t.ask, options:[{label:'I’ll do it.', goto:'yes'}, {label:'Not now.', goto:'no'}], silent:'no'},
+    {label:'yes', who:t.who, text:'Thank you! I’ll pin it on the Notices so you don’t forget.', goto:'__end'},
+    {label:'no', who:t.who, text:'I’ll leave a note on the Quest Board, in case you change your mind.'},
+  ]}; // 2026-10-12 (user: "NPCs always end with '...'"): no trailing "…" line any more
+}
 // After a Conquest win: sometimes, someone on the road asks a favour (a short conversation with a yes/no).
 function maybeOfferErrand(force){
   if(!errandsOpen()) return null;
   const e = loadErrands(); if(!force && (e.active.length >= ERRANDS_MAX || e.offers.length >= 2 || Math.random() >= ERRAND_OFFER_CHANCE)) return null;
   const t = pickErrandTemplate(e); if(!t) return null;
   e.offers.push({tid:t.id, at:Date.now()}); saveErrands(e);
-  DIALOGUES['errand:' + t.id] = {lines:[
-    {who:t.who, text:t.ask, options:[{label:'I’ll do it.', goto:'yes'}, {label:'Not now.', goto:'no'}], silent:'no'},
-    {label:'yes', who:t.who, text:'Thank you! I’ll pin it on the Notices so you don’t forget.', goto:'__end'},
-    {label:'no', who:t.who, text:'I’ll leave a note on the Quest Board, in case you change your mind.'},
-  ]}; // 2026-10-12 (user: "NPCs always end with '...'"): no trailing "…" line any more
-  const p = playDialogue('errand:' + t.id);
-  try{ fxHook('errandOffer', t.id); }catch(e){} // 2026-10-15 batch F
-  p.then(r=>{ try{ if(r && r.replies && r.replies[0] === 'I’ll do it.'){ if(acceptErrand(t.id)) showToast(TX('toast.errand-taken', {label: t.label}), 'ok'); } }catch(_){} });
+  // 2026-12-25 (package MAPACT1): the asker stands on the map by your pawn (wayGiver) and is met there, not over the results
   return t.id;
 }
 // 2026-10-31 (package UI10, owner EE1): a quest notice you have not hovered or clicked yet says NEW!; remembered per quest id on this device.
@@ -27688,9 +27875,9 @@ const CONQUEST_MAPS = [
   // 2026-12-05 (BIOME2-B): a side map of Caves & Alcoves again (was Map 36); opens once the Glimmer Depths are cleared. The raid gate stays (raidgateOpen on its boss clear). Fights keep counting as Map 36 (shieldMap).
   { id:"mjd", sub:true, parent:"m4", shieldMap:22 /* 2026-12-25 (RAIDPOLISH1-3): it opens after Map 21 and gates the first raid; counting as Map 36, a Map 22 deck won 4-22% */, entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs." /* 2026-12-02 (BIOAUDIT1): its text matches its cave animals (the Underground run); was the deep-sea reef wall */, sequential:true,
     nodes: [
-      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 36, Lv 6 */ deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): orca-vanguard -2 / fruit-bat-familiar +2; 400 games, A 7300 71.3 -> 63.8, B 9100 73.8 -> 67.3 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"orca-vanguard":2,"giant-clam":1,"sea-turtle-elder":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: delivery, inspiring (BALWALL1-1)): horseshoe-crab -1, reef-shark -1, giant-clam +1, sea-turtle-elder +1; 400 games, A 7300 76 -> 70.5, B 9100 77.3 -> 73.8 (target 64.0); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 75.8, B 9100 94.5 -> 73.5 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":4,"reef-shark":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 64), 14 -> 55 at 100 games on seeds 251000; blind-cave-fish -2, orca-vanguard +2; cave-swiftlet -1, reef-shark +1; fresh seeds 15 -> 47 at 100 games; deck (was {"blind-cave-fish":3,"cave-cricket":4,"cave-swiftlet":1,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53): ROAD50's bramble Health cut (hqHp 9, played at half: its search ran in the wrong scale; no Health lever past Map 1, owner 11-04 / BAL19-1) dropped */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 0.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); leader cave-centipede (was glowworm-cluster) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); deck (was {"giant-clam":4,"sea-turtle-elder":4,"dolphin-knight":3,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":1}); leader glowworm-cluster (was dolphin-knight); showcase cave-cricket (was none) */ },
-      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black (1 in 2 misses) fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 86.5 -> 80% at 200 games on 7300, target 50.3 */, crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 72, Lv 6 */ deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2} /* 2026-12-25 (GUESTDECK3, the stuck fights on the PG reference; Darkness for Pitch Black): fruit-bat-familiar -1, cave-pseudoscorpion -1 / blind-cave-fish +2 (Nocturnal: it sees in the dark; 9-B-1's first-clear card, earned the fight before (decision GUESTDECK3-3)); 400 games, A 7300 86.3 -> 81.5 (Darkness) -> 44, B 9100 87.3 -> 80.5 -> 44.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":3}) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): riptide-eel -1, reef-shark -2 / fruit-bat-familiar +3; Shield 36 -> 72 (rule 36); 400 games, A 7300 92.5 -> 86.3, B 9100 92.5 -> 87.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 78.8, B 9100 95.8 -> 77.5 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-14 (SKPREM1): SKLEAD1: the leader in its deck 3+ times (the Sturgeon's 3 Reef Sharks); leader reef-shark (was orca-vanguard) */ /* 2026-12-14 (SKPREM1): Sturgeon (the leader) to Map 22; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"old-sturgeon":3}); leader orca-vanguard (was old-sturgeon) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 30 -> 52 at 100 games on seeds 261000; cave-swiftlet -3, old-sturgeon +3; fresh seeds 38 -> 44 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"cave-swiftlet":3,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 26 -> 43 at 100 games on seeds 251000; Shield 0, orca-vanguard -1, cave-swiftlet +1; fresh seeds 14 -> 25 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":3,"cave-swiftlet":2,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 1.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): centipedes in the crushing dark; shows Venomous and Pounce (centipedes, its reward), Wave; deck (was {"orca-vanguard":4,"riptide-eel":4,"crown-of-thorns-star":4,"horseshoe-crab":1,"old-sturgeon":1}); showcase cave-centipede (was none) */ },
-      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 54, Lv 6 */ deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1} /* 2026-12-17 (BALROAD13 round 1, Maps 21-40 road, decks refilled on the lifted lists; no skill new to the fight, variety kept): blind-cave-fish -1 / electric-ray +1; 400 games, A 7300 17.8 -> 37.3, B 9100 16 -> 35.8 (target 36.6); deck (was {"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 3, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): cave-cricket -1 / cave-pseudoscorpion +1; shieldOverride 54 -> 54 (toward the rule, 54); 400 games, A 7300 51.8 -> 38.5, B 13100 52.5 -> 36.5 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -3, sea-turtle-elder -1 / cave-pseudoscorpion +3, crown-of-thorns-star +1; shieldOverride 0 -> 54 (toward the rule, 54); 400 games, A 7300 88 -> 51.8, B 9100 88 -> 47 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"orca-vanguard":3,"sea-turtle-elder":1,"blind-cave-fish":2}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x1 -> cave-cricket x1 (the nearest same-cost card of the list); deck (was {"cuttlefish-illusionist":4,"cave-cricket":3,"cave-pseudoscorpion":3,"cave-swiftlet":1,"coral-current-eel":1,"electric-ray":1,"sea-turtle-elder":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 3 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): a cuttlefish's ink wall; shows Weaken and Evasive (the ink), Venomous; deck (was {"reef-shark":4,"coral-current-eel":3,"sea-turtle-elder":4,"giant-clam":4,"electric-ray":1}); leader cuttlefish-illusionist (was coral-current-eel); showcase cuttlefish-illusionist (was none) */ },
+      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 36, Lv 6 */ deck:{"blind-cave-fish":1,"cave-cricket":4,"pincushion-urchin":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2} /* 2026-12-25 (RAIDBAL2-2, the Map 22 reference deck): cave-pseudoscorpion -5 / pincushion-urchin +5; 500 games 85.4% (target 88) */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): orca-vanguard -2 / fruit-bat-familiar +2; 400 games, A 7300 71.3 -> 63.8, B 9100 73.8 -> 67.3 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"orca-vanguard":2,"giant-clam":1,"sea-turtle-elder":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: delivery, inspiring (BALWALL1-1)): horseshoe-crab -1, reef-shark -1, giant-clam +1, sea-turtle-elder +1; 400 games, A 7300 76 -> 70.5, B 9100 77.3 -> 73.8 (target 64.0); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 75.8, B 9100 94.5 -> 73.5 (target 64); deck (was {"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":4,"reef-shark":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 64), 14 -> 55 at 100 games on seeds 251000; blind-cave-fish -2, orca-vanguard +2; cave-swiftlet -1, reef-shark +1; fresh seeds 15 -> 47 at 100 games; deck (was {"blind-cave-fish":3,"cave-cricket":4,"cave-swiftlet":1,"cave-pseudoscorpion":3,"horseshoe-crab":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53): ROAD50's bramble Health cut (hqHp 9, played at half: its search ran in the wrong scale; no Health lever past Map 1, owner 11-04 / BAL19-1) dropped */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 0.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); leader cave-centipede (was glowworm-cluster) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): cave things at the last lantern; shows Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions); deck (was {"giant-clam":4,"sea-turtle-elder":4,"dolphin-knight":3,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":1}); leader glowworm-cluster (was dolphin-knight); showcase cave-cricket (was none) */ },
+      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black (1 in 2 misses) fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 86.5 -> 80% at 200 games on 7300, target 50.3 */, crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 72, Lv 6 */ deck:{"cave-centipede":4,"cave-pseudoscorpion":2,"pincushion-urchin":4,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":1} /* 2026-12-25 (RAIDBAL2-2, the Map 22 reference deck): cave-pseudoscorpion -2, blind-cave-fish -1 / pincushion-urchin +3; 500 games 72.8% (target 72.6) */ /* 2026-12-25 (GUESTDECK3, the stuck fights on the PG reference; Darkness for Pitch Black): fruit-bat-familiar -1, cave-pseudoscorpion -1 / blind-cave-fish +2 (Nocturnal: it sees in the dark; 9-B-1's first-clear card, earned the fight before (decision GUESTDECK3-3)); 400 games, A 7300 86.3 -> 81.5 (Darkness) -> 44, B 9100 87.3 -> 80.5 -> 44.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":3}) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): riptide-eel -1, reef-shark -2 / fruit-bat-familiar +3; Shield 36 -> 72 (rule 36); 400 games, A 7300 92.5 -> 86.3, B 9100 92.5 -> 87.3 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +2; shieldOverride 0 -> 36 (toward the rule, 36); 400 games, A 7300 96.5 -> 78.8, B 9100 95.8 -> 77.5 (target 50.3); deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}) */ /* 2026-12-14 (SKPREM1): SKLEAD1: the leader in its deck 3+ times (the Sturgeon's 3 Reef Sharks); leader reef-shark (was orca-vanguard) */ /* 2026-12-14 (SKPREM1): Sturgeon (the leader) to Map 22; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"riptide-eel":1,"pincushion-urchin":1,"old-sturgeon":3}); leader orca-vanguard (was old-sturgeon) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 30 -> 52 at 100 games on seeds 261000; cave-swiftlet -3, old-sturgeon +3; fresh seeds 38 -> 44 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":2,"cave-swiftlet":3,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 50.3), 26 -> 43 at 100 games on seeds 251000; Shield 0, orca-vanguard -1, cave-swiftlet +1; fresh seeds 14 -> 25 at 100 games; deck (was {"cave-centipede":4,"cave-pseudoscorpion":3,"orca-vanguard":3,"cave-swiftlet":2,"riptide-eel":1,"pincushion-urchin":1}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 1.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): centipedes in the crushing dark; shows Venomous and Pounce (centipedes, its reward), Wave; deck (was {"orca-vanguard":4,"riptide-eel":4,"crown-of-thorns-star":4,"horseshoe-crab":1,"old-sturgeon":1}); showcase cave-centipede (was none) */ },
+      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 54, Lv 6 */ deck:{"cave-cricket":5,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"electric-ray":1,"pincushion-urchin":3} /* 2026-12-25 (RAIDBAL2-2, the Map 22 reference deck): cave-pseudoscorpion -4, crown-of-thorns-star -1 / pincushion-urchin +3, cave-cricket +2; 500 games 60% (target 57.1) */ /* 2026-12-17 (BALROAD13 round 1, Maps 21-40 road, decks refilled on the lifted lists; no skill new to the fight, variety kept): blind-cave-fish -1 / electric-ray +1; 400 games, A 7300 17.8 -> 37.3, B 9100 16 -> 35.8 (target 36.6); deck (was {"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 3, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): cave-cricket -1 / cave-pseudoscorpion +1; shieldOverride 54 -> 54 (toward the rule, 54); 400 games, A 7300 51.8 -> 38.5, B 13100 52.5 -> 36.5 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -3, sea-turtle-elder -1 / cave-pseudoscorpion +3, crown-of-thorns-star +1; shieldOverride 0 -> 54 (toward the rule, 54); 400 games, A 7300 88 -> 51.8, B 9100 88 -> 47 (target 36.6); deck (was {"cave-cricket":4,"cave-pseudoscorpion":1,"coral-current-eel":1,"cuttlefish-illusionist":4,"orca-vanguard":3,"sea-turtle-elder":1,"blind-cave-fish":2}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x1 -> cave-cricket x1 (the nearest same-cost card of the list); deck (was {"cuttlefish-illusionist":4,"cave-cricket":3,"cave-pseudoscorpion":3,"cave-swiftlet":1,"coral-current-eel":1,"electric-ray":1,"sea-turtle-elder":1,"orca-vanguard":2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 3 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): a cuttlefish's ink wall; shows Weaken and Evasive (the ink), Venomous; deck (was {"reef-shark":4,"coral-current-eel":3,"sea-turtle-elder":4,"giant-clam":4,"electric-ray":1}); leader cuttlefish-illusionist (was coral-current-eel); showcase cuttlefish-illusionist (was none) */ },
       { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark" /* 2026-12-25 (GUESTDECK3): was "pitch"; Pitch Black fell on the CPU, whose deck sees nothing in it: Darkness (1 in 4) keeps the depths dark; Map reference 37.5 -> 25% at 200 games on 7300, target 22.2 */, crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:0, enemyLevel:3, /* 2026-12-25 (RAIDPOLISH1-3): Map 21 strength again (OWN-1119-1), was Shield 216, Lv 6 */ deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":4} /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): cave-cricket -1, mantis-shrimp -1, pincushion-urchin -1 / giant-clam +1, electric-ray +1, riptide-eel +1; Shield 108 -> 216 (rule 108); 400 games, A 7300 53.5 -> 37.8, B 9100 49.8 -> 44.5 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"pincushion-urchin":1,"giant-clam":1}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: thorns, delivery, armor (BALWALL1-1)): orca-vanguard -2, pincushion-urchin +1, giant-clam +1; 400 games, A 7300 59.3 -> 54, B 9100 60.3 -> 51 (target 22.2); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 7, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-cricket +1, cave-pseudoscorpion +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 47, B 17100 80.5 -> 48 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 5 review): back to its deck and Shield before round 5 (its pick broke K14, tests/bal7); deck (was {"cave-cricket":4,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -2 / cave-pseudoscorpion +1, dolphin-knight +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 83.5 -> 32.5, B 13100 80.3 -> 34 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-17 (BALROAD11 round 2 review): back to its deck before round 2 (that deck broke K14, tests/bal7); deck (was {"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":3,"goliath-tentacle":1,"mantis-shrimp":2}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): orca-vanguard -4 / cave-cricket +1, cave-pseudoscorpion +1, dolphin-knight +1, mantis-shrimp +1; shieldOverride 21 -> 108 (toward the rule, 108); 400 games, A 7300 78.5 -> 30.3, B 9100 79 -> 29.5 (target 22.2); deck (was {"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}) */ /* 2026-12-05 (BIOME2-B): cave-swiftlet moved to a river map, cave-swiftlet x2 -> dolphin-knight x2 (the nearest same-cost card of the list); deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"cave-swiftlet":2}) */ /* 2026-12-04 (ROAD52, ENG1204: the stall is the owner's Absolute darkness, kept): two Cave Swiftlets (Keen Sense, the Deep Dark's own list) for the Crown-of-thorns Star and the Reef Shark, so the boss can see; Shield 21 (was the rule's 72); against the prepared player (refPreparedSight) 0-4 -> 29% at 100 games on fresh seeds 47000 (15 / 30 / 29 on seeds 43000 / 45000 / 47000), target 22; deck (was {"goliath-tentacle":1,"orca-vanguard":4,"cave-pseudoscorpion":4,"cave-cricket":4,"mantis-shrimp":1,"reef-shark":1,"crown-of-thorns-star":1}) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Goliath's shadow in absolute dark; shows Cleave (the Goliath's tentacle), Venomous and Parasite, Wave; deck (was {"orca-vanguard":4,"mantis-shrimp":3,"reef-shark":4,"crown-of-thorns-star":4,"blind-cave-fish":1}); leader goliath-tentacle (was mantis-shrimp); showcase goliath-tentacle (was none) */ },
     ]},
   // 2026-12-13 (MAPS3, owner table skmap2): Map 37. A NEW map of the owner's Maps 0-40 order. Its seven fights are PLACEHOLDERS: names mine, decks / leaders copied from The Ice Hollow's fights (no Shield override, no Health override: the rules by map number); the last is a boss on every 5th map, else a miniboss. The next card package fills them from its own list (canonical/map-pools.json: empty lists, canonical/map-skills.json says what it features). Art: ART28 (art/maps/mfj.png, art/battlefields/mfj.png).
@@ -28168,6 +28355,18 @@ const TOWER_POOLS = {
 };
 // Lumber sources for the tower (2026-10-17): the Nautilus Drifter (Rare: +1 Lumber each time it is Ready, Bounty 1) and the Gilded
 // Swan Knight (Super Rare: Bounty 2). See towerFloorDeck.
+// 2026-12-25 (RAIDBAL2-3): the rating alone did not order the floors. With Map 50's Shield on every floor, the Map 50 reference deck won 0% on
+// floors 43 and 50 and 98% on floor 8. Now each floor has its own Shield (raw units, floors 1-10 a row), fitted from 60-game sweeps to a slow climb:
+// 64% on floor 1 down to 52% on floor 49, and 44% down to 34% on the tenth floors. Five floors no Shield could bring there draw their cards again.
+// Measure again after card changes: tools/raidbal2/sim_2026_12_25.js.
+const TOWER_RESEED = {3: 'c', 8: 'c', 40: 'b', 43: 'c', 45: 'd'};
+const TOWER_SHIELDS = [
+  0, 10, 30, 130, 10, 70, 130, 140, 80, 50,
+  20, 20, 110, 20, 280, 200, 300, 230, 270, 180,
+  150, 60, 260, 180, 180, 170, 250, 180, 190, 230,
+  150, 200, 160, 180, 230, 80, 90, 100, 50, 80,
+  80, 50, 80, 100, 110, 40, 90, 40, 30, 30,
+];
 const TOWER_LUMBER_POOL = ['nautilus-drifter', 'gilded-swan-knight'];
 // A Lumber source (2026-10-17): +Lumber on arrival or when Ready, Bounty, or a trigger that gains Lumber.
 function isLumberSource(d){ const e = (d && d.effects) || {}; if(e.onSpawnGold || e.onReadyGold || e.bounty || e.stockpile) return true;
@@ -28190,7 +28389,7 @@ function towerFloorDeck(f, defs){
   defs = defs || CARD_DEFS_BASELINE;
   const target = towerTargetBR(f), p = (f - 1) / (TOWER_FLOORS - 1), boss = f % 10 === 0, lvGoal = 11 + 9 * p;
   const used = new Set(), deck = {}, pick = tier=>{ const pool = (TOWER_POOLS[tier] || []).filter(id=> defs[id] && !used.has(id)); if(!pool.length) return null;
-    const id = pool[Math.floor(seededUnit(`tower:${f}:${tier}:${used.size}`) * pool.length)]; used.add(id); return id; };
+    const id = pool[Math.floor(seededUnit(`tower:${f}${TOWER_RESEED[f] || ''}:${tier}:${used.size}`) * pool.length)]; used.add(id); return id; };
   // the average rarity weight the deck needs so that, at about lvGoal, it rates `target`
   const wantAvg = target / ratingLevelFactor(lvGoal, TOWER_LEVEL_CAP) / DECK_SIZE;
   let count = 0, wsum = 0;
@@ -28234,7 +28433,7 @@ function buildTower(){
   for(let f = 1; f <= TOWER_FLOORS; f++){
     const boss = f % 10 === 0, t = towerFloorDeck(f);
     nodes.push({key:fk(f), kind: boss ? 'boss' : 'elite', name: boss ? `The Spire Keeper, floor ${f}` : `The Babel Spire, floor ${f}`, icon: boss ? '👑' : '🗼',
-      deck: t.deck, cardLevels: t.levels, levelCap: TOWER_LEVEL_CAP, tower: true, towerBR: t.target, hqHp: 260 + f*6 + (boss ? 40 : 0), floor: f, code: `50-TW-${f}` /* 2026-11-30 (MAPORDER1-B): Map 50's code; keys stay 20-TW-n */,
+      deck: t.deck, cardLevels: t.levels, levelCap: TOWER_LEVEL_CAP, tower: true, towerBR: t.target, hqHp: 260 + f*6 + (boss ? 40 : 0), shieldOverride: TOWER_SHIELDS[f - 1], floor: f, code: `50-TW-${f}` /* 2026-11-30 (MAPORDER1-B): Map 50's code; keys stay 20-TW-n */,
       flavor: boss ? 'Every tenth floor, something that has never come down waits at the top of the stair.' : 'Each floor is a little higher, and everyone on it has been waiting a little longer.',
       requires: f === 1 ? [] : [fk(f-1)], rewards:{first:{gold: 60 + f*6 + (boss ? 120 : 0), dust: 15 + f*2 + (boss ? 40 : 0)}},
       fixedPos:{x: [50, 64, 50, 36][f % 4], y: +(98 - (f - 1) * (96 / (TOWER_FLOORS - 1))).toFixed(2)}});
@@ -28602,7 +28801,7 @@ function ambushShouldTrigger(map, node){
 function ambushTheftCap(){ let n = 0; try{ n = Math.max(0, furthestMapReached()); }catch(e){} return Math.min(100, 15 + 5*n); }
 function ambushTheftRoll(){ const cap = ambushTheftCap(), lo = Math.min(10, cap); return lo + Math.floor(Math.random() * (cap - lo + 1)); }
 function ambushPopHTML(hb){ return `<div class="ambush-pop-card"><div class="ambush-pop-ico" aria-hidden="true">${hb ? '🐦' : '🦦'}⚔️</div><h3>Ambush!</h3><p>${hb ? 'A Sunfeather war-band drops out of the canopy.' : 'A Rivergate shield-line rises out of the shallows.'}</p><small>Lose, and they run off with some of your Maple Leaves.</small></div>`; }
-function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); return el; }
+function showAmbushPop(hb){ document.querySelectorAll('.ambush-pop').forEach(x=> x.remove()); const el = document.createElement('div'); el.className = 'ambush-pop'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Ambush!'); el.innerHTML = ambushPopHTML(hb); document.body.appendChild(el); pzCall('wayAmbush', el, hb, conquestSelectedMap); /* 2026-12-25 (package MAPACT1) */ return el; }
 function runAmbush(map, nodeKey){
   const foe = ambushFoe(), hb = foe === 'hummingbirds', positions = mapNodePositions(map), i = map.nodes.findIndex(n=> n.key === nodeKey), at = positions[i] || {x:50, y:50};
   const pos = {x: Math.max(6, Math.min(94, at.x + 7)), y: Math.max(8, Math.min(92, at.y + 15))};
@@ -31226,11 +31425,12 @@ function gdOnEvent(kind, d){
   const S = GD.s; if(!S) return;
   if(kind === 'roster'){ if(d && d.typeId && CoopM.DUNGEONS[d.typeId]) GD.typeId = d.typeId; /* DUNGEON1: the host's dungeon */ if(GD.phase === 'connecting'){ GD.phase = 'lobby'; clearTimeout(GD.joinTimer); GD.priv = null; gdPrivateClose(); } if(GD.phase === 'lobby') gdRender(); else gdRenderCoopBar(); return; }
   if(kind === 'full'){ showToast(TX('ui.ar3-full'), 'warn'); gdClose(true); return; } // the vault seats its 2 (the live room takes 2 with no new SQL)
-  if(kind === 'start'){ GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
+  if((kind === 'floor' && !d.T) || (kind === 'caughtUp' && d.refused)) return gdDefsDiffer();
+  if(kind === 'start'){ if(S.defsOk === false) return; GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
     gdPayEnergy(GD.startSeed);
     if(GD.kind === 'live' && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'playing', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
     return; }
-  if(kind === 'floor'){ if(!d.T){ showToast(TX('ui.coop2-defs-differ'), 'warn'); gdClose(true); return; } GD.floorEnd = null; gdStartFloorMatch(d.T); return; }
+  if(kind === 'floor'){ GD.floorEnd = null; gdStartFloorMatch(d.T); return; }
   if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(GD.kind !== 'solo' && S.startMsg && !d.ended){ GD.startSeed = S.startMsg.seed >>> 0; if(!GD.energyPaid) gdPayEnergy(GD.startSeed); } /* RAIDPOLISH1 (2026-12-25): a rejoined run is the same run */ if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
   if((kind === 'act' || kind === 'round') && GD.kind === 'solo') setTimeout(()=>{ if(matchState && matchState.coop && GD.s === S) saveResumeSnapshot(); }, 0); // RAIDPOLISH1: once the act is in the log
   if(kind === 'act' || kind === 'pending' || kind === 'part'){ gdRenderCoopBar(); return; } // + DUNGEON1: a part won (the page drew it in resolveRoundCore)
@@ -31276,6 +31476,8 @@ const GD_LEDGER_KEY = 'bramblewood_gd_ledger_v1';
 function gdLedger(){ try{ const o = JSON.parse(localStorage.getItem(GD_LEDGER_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function gdLedgerSet(seed, v){ const o = gdLedger(); o[seed] = Object.assign({}, o[seed], v, {at: Date.now()}); const k = Object.keys(o).sort((a, b)=> o[b].at - o[a].at); k.slice(30).forEach(x=>{ delete o[x]; }); try{ localStorage.setItem(GD_LEDGER_KEY, JSON.stringify(o)); }catch(e){} }
 function gdPayEnergy(seed){ const was = gdLedger()[seed]; if(was && was.energy != null){ GD.energyPaid = was.energy; return; } GD.energyPaid = spendEnergy(gdCost()) ? gdCost() : 0; gdLedgerSet(seed, {energy: GD.energyPaid}); }
+// RAIDBAL2 (2026-12-25): the room plays on other cards or dungeon numbers: out of it, and the Energy this run took comes back
+function gdDefsDiffer(){ const st = GD.s.startMsg, was = st && gdLedger()[st.seed >>> 0]; if(was && was.energy && !was.paid){ GD.startSeed = st.seed >>> 0; GD.energyPaid = was.energy; gdEnergyBack(true); } showToast(TX('ui.coop2-defs-differ'), 'warn'); gdClose(true); }
 function gdEnergyBack(quiet){ const n = GD.energyPaid; if(!n) return; GD.energyPaid = 0; gdLedgerSet(GD.startSeed, {energy: null}); try{ const s = settleEnergy(); s.current += n; saveEnergyState(s); refreshEnergyHud(); if(!quiet) showToast(TX('ui.ar3-energy-back', {n}), 'ok'); }catch(e){} }
 function gdNameOfPeer(id){ const r = GD.s && GD.s.room; const i = r ? r.seats.findIndex(x=> x && x.peerId === id) : -1; return i >= 0 ? gdSeatName(i) : 'Player'; }
 
@@ -31326,7 +31528,7 @@ function dungeon1PartBanner(T){
   const d = gdType(T.typeId), el = document.createElement('div'), still = reducedMotion();
   el.className = 'dg1-part-banner' + (f.boss ? ' is-boss' : '') + (still ? ' is-still' : ''); el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
   el.style.setProperty('--dg1-a', d.tint ? d.tint[0] : '#2a2018'); el.style.setProperty('--dg1-b', d.tint ? d.tint[1] : '#140e0a');
-  el.innerHTML = `<div class="dg1-pb-ribbon"><span class="dg1-pb-ico" aria-hidden="true">${f.icon}</span><span class="dg1-pb-text"><b>${escapeHtml(TX('ui.dungeon1-part-title', {n: T.floorIdx + 1, name: TX(f.nameKey)}))}</b><small>${escapeHtml(gdThemedName(T.typeId))} · ${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))}${f.boss ? ` · 👑 ${escapeHtml(TX(f.boss.nameKey))}` : ''}</small></span></div>`;
+  el.innerHTML = `<div class="dg1-pb-ribbon"><span class="dg1-pb-ico" aria-hidden="true">${f.icon}</span><span class="dg1-pb-text"><b>${escapeHtml(TX('ui.dungeon1-part-title', {n: T.floorIdx + 1, name: TX(f.nameKey)}))}</b><small>${escapeHtml(gdThemedName(T.typeId))} · ${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(TX('ui.rb2-turns', {n: CoopM.partTurns(T.typeId, T.floorIdx)}))}${f.boss ? ` · 👑 ${escapeHtml(TX(f.boss.nameKey))}` : ''}</small></span></div>`;
   document.body.appendChild(el);
   try{ (f.boss && SoundKit.bossRumble ? SoundKit.bossRumble : SoundKit.woodKnock)(); }catch(e){}
   return new Promise(res=> setTimeout(()=>{ el.remove(); res(); }, DUNGEON1_BANNER_MS));
@@ -31561,7 +31763,7 @@ function gdLobbyHTML(){
   const art = dg.art ? fieldArtOf(dg.art) : '', n = dg.floors.length;
   const types = gdOpenTypes(), others = types.length > 1 ? `<nav class="dg1-switch" aria-label="${escapeAttr(TX('ui.dungeon1-switch'))}"><span>${escapeHtml(TX('ui.dungeon1-switch'))}</span>${types.map(t=>{ const d = CoopM.DUNGEONS[t], on = t === id;
       return `<button type="button" class="dg1-switch-btn${on ? ' is-on' : ''}" data-gd-act="switch" data-type="${escapeAttr(t)}" ${on ? 'aria-current="true"' : ''} ${!host && !on ? `aria-disabled="true" title="${escapeAttr(TX('ui.ar3-waiting-host'))}"` : ''}>${d.icon} ${escapeHtml(gdThemedName(t))}</button>`; }).join('')}</nav>` : '';
-  const track = `<ol class="dg1-track" style="--dg1-n:${n}" aria-label="${escapeAttr(TX('ui.coop2-group-facts', {floors: n, n: dg.players, energy: gdCost()}))}">${dg.floors.map((f, i)=> `<li class="dg1-part${f.boss ? ' is-boss' : ''}"><span class="dg1-stop"><i>${i + 1}</i></span><span class="dg1-part-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(TX(f.nameKey))}</b>${f.boss ? `<small>${escapeHtml(TX(f.boss.nameKey))}</small>` : `<small>${escapeHtml(TX('ui.dungeon1-part', {n: i + 1}))}</small>`}</li>`).join('')}</ol>`;
+  const track = `<ol class="dg1-track" style="--dg1-n:${n}" aria-label="${escapeAttr(TX('ui.coop2-group-facts', {floors: n, n: dg.players, energy: gdCost()}))}">${dg.floors.map((f, i)=> `<li class="dg1-part${f.boss ? ' is-boss' : ''}"><span class="dg1-stop"><i>${i + 1}</i></span><span class="dg1-part-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(TX(f.nameKey))}</b><small>${f.boss ? escapeHtml(TX(f.boss.nameKey)) + ' · ' : ''}${escapeHtml(TX('ui.rb2-turns', {n: CoopM.partTurns(id, i)})) /* 2026-12-25 (RAIDBAL2): each part has its own turn limit (was "Part 1", the stop's number again) */}</small></li>`).join('')}</ol>`;
   const pay = Array.from({length: n}, (_, k)=> n - k).map(w=> `<span class="dg1-pay-cell"><b>${w}/${n}</b> ${Math.round(CoopM.runFactor(w, n) * 1000) / 10}%</span>`).join('');
   return gdHeadHTML(`👥 ${escapeHtml(TX('ui.ar-group-name'))}`, '') + `
     <div class="gd-lobby dg1-room" style="--dg1-a:${escapeAttr(dg.tint ? dg.tint[0] : '#2a2018')}; --dg1-b:${escapeAttr(dg.tint ? dg.tint[1] : '#140e0a')}">
@@ -31578,7 +31780,7 @@ function gdLobbyHTML(){
       <p class="dg1-rules">${escapeHtml(TX('ui.dungeon1-rules'))}</p>
       <details class="dg1-more"><summary>${escapeHtml(TX('ui.dungeon1-more'))}</summary>${'' /* 2026-11-26 (FIXPACK1, owner 11-24 #20): two sections, the dungeon's rules then the multiplayer ones */}
         <h4 class="dg1-more-h">${escapeHtml(TX('ui.fp1-dungeon-rules'))}</h4>
-        <ul><li>${escapeHtml(TX('ui.dungeon1-carry'))}</li><li>${escapeHtml(TX('ui.dungeon1-arrive', {min: CoopM.FREE_TURNS[0], max: CoopM.FREE_TURNS[1]}))}</li><li>${escapeHtml(TX('ui.dungeon1-rows'))}</li><li>${escapeHtml(TX('ui.dungeon2-clear')) /* 2026-11-26 (DUNGEON2) */}</li>
+        <ul><li>${escapeHtml(TX('ui.dungeon1-carry'))}</li><li>${escapeHtml(TX('ui.dungeon1-arrive', {min: CoopM.FREE_TURNS[0], max: CoopM.FREE_TURNS[1]}))}</li><li>${escapeHtml(TX('ui.dungeon1-rows'))}</li><li>${escapeHtml(TX('ui.rb2-how-turns'))}</li><li>${escapeHtml(TX('ui.dungeon2-clear')) /* 2026-11-26 (DUNGEON2) */}</li>
           <li class="gd-deckline">🃏 ${escapeHtml(TX('ui.ar3-deck-line', {n: deckTotal(publicDeck(myDeckCounts))}))} · ⚡ ${escapeHtml(TX('ui.ar3-energy-line', {n: gdCost()}))}</li></ul>
         <p class="dg1-pay"><span>${escapeHtml(TX('ui.dungeon1-pay-title'))}</span>${pay}</p>
         <h4 class="dg1-more-h">${escapeHtml(TX('ui.fp1-multiplayer-rules'))}</h4>
@@ -31625,7 +31827,7 @@ function gdRenderCoopBar(){
   const waitingFor = room.seats.map((x, i)=> i).filter(i=> !CoopM.seatDone(T, i) && room.seats[i] && !room.seats[i].cpu && room.seats[i].connected !== false && i !== m.coop.seat);
   const myDone = gdMyDone(m), pend = Object.values(S.pending).length;
   const line = m.resolving ? '' : pend && !CoopM.seatDone(T, m.coop.seat) ? TX('ui.coop2-pending') : myDone ? (waitingFor.length ? TX('ui.coop2-waiting', {names: waitingFor.map(gdSeatName).join(', ')}) : '') : TX('ui.coop2-your-turn');
-  const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))}</span>`; // DUNGEON1: which part of the run
+  const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(TX('ui.u3-turn', {n: Math.max(1, T.round - (T.partStart || 1) + 1) + '/' + CoopM.partTurns(T.typeId, T.floorIdx)})) /* RAIDBAL2 (2026-12-25): on a phone the bar covers the turn pill and cuts a long line, so the turn comes before the name */} · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))}</span>`; // DUNGEON1: which part of the run
   bar.innerHTML = `<span class="coop-chips">${part}${chips}</span>${line ? `<small class="coop-line">${escapeHtml(line)}</small>` : ''}`;
 }
 // My claims waiting in their slots: the card, dimmed and locked, until the host's act lands it (or it comes back to my hand)
@@ -32425,7 +32627,7 @@ function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); loc
 function pl1SwapNeverOffer(k, defs){ const d = (defs || getCardDefs())[k]; if(!d) return true;
   return pl1SwappedOut().has(k) || starterDeckCardIds().has(k) || d.rarity === 'starter' || d.rarity === 'basic' || !!d.basic || !!d.tutorial || (d.attack||0) + (d.health||0) <= 3; }
 function maybeOfferDeckSwap(){
-  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && mapTitleHold()){ setTimeout(maybeOfferDeckSwap, 400); return; }
+  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen') /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
   if(!pendingDeckSwap || !pendingDeckSwap.length || (typeof matchState !== 'undefined' && matchState) || document.getElementById('deckSwapOverlay') || document.querySelector('.starter-step') || tutorialRewardPopPending) return;
   // not over a pack being opened, nor with one still waiting to be shown (2026-10-15); the opener calls back when it closes
   // 2026-10-18: ...nor while a won pack is floating up into the opener (packRevealBusy covers the queue, the flight and the opener)
@@ -32579,7 +32781,7 @@ function mapBossWire(map, body, fresh){
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
-    if(mapBossBusy()){ if(dialoguesPending.size || ++tries < 60) return setTimeout(go, 400); return; } // 2026-12-25 (TESTDEBT8): NPC lines are not counted (their clocks hold under a window since UISWARM1 tutorial, so three lines can outlast 24 s and the reveal was lost); they always end, and leaving the map ends this wait. // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
+    if(mapBossBusy()){ if(dialoguesPending.size || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || ++tries < 60) return setTimeout(go, 400); return; } // 2026-12-25 (TESTDEBT8): NPC lines are not counted, nor a story scene (STORY2) (their clocks hold under a window since UISWARM1 tutorial, so three lines can outlast 24 s and the reveal was lost); they always end, and leaving the map ends this wait. // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the seen-write is its own function (lagscan reviewed: once for each map)
   setTimeout(go, 700);
 }
@@ -33009,6 +33211,7 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){} // 2026-12-18 (UIUX1-D): before the travel starts, so the reveal waits on it
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(!tutPhase && !conquestLayoutEdit) mapsk3PayOwed(); }catch(e){} // 2026-12-24 (MAPSK3 review): Map 3's pack and the first egg a save from before the Maps 2 / 3 swap is owed (held, released below)
+  try{ if(!tutPhase && !conquestLayoutEdit) freePacksPayOwed(); }catch(e){} // 2026-12-25 (MAPS2238)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){} // 2026-12-17 (STORY1-LINES): a map's own people and its guide speak once, in the dock, after the title card
@@ -33023,10 +33226,10 @@ ${fogHTML}
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
-  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); if(first && sp.gift) try{ sp.gift(); }catch(e){} activateSpot(sp); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
+  mainEl.querySelectorAll('[data-spot]').forEach(b=> b.addEventListener('click', ()=>{ if(conquestLayoutEdit || conquestLinkEdit) return; if(fix3SpotAgain(b)) return; if(!mapTapGate(b, 1200)) return; if(mapTileBlocked(b, b.dataset.needs)) return; const sp = FEATURE_SPOTS.find(x=> x.key===b.dataset.spot); if(sp){ const first = !featureUnlocked(sp.key); fadeNewBang(b); b.classList.add('is-open'); let gifts = null; if(first && sp.gift) try{ gifts = sp.gift(); }catch(e){} activateSpot(sp, gifts); if(sp.vanish) setTimeout(()=> b.remove(), 600); } }));
   { const w = mainEl.querySelector('#mapWell'); if(w) w.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(w)) return; visitOldWell(w); }); }
-  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
-    showSpeechBubble(b, `🐭 Delivery! One ${pack.name || 'pack'}, with the compliments of the road.`); setTimeout(()=>{ if(openFreePack(b.dataset.courier)) b.remove(); }, 900); }));
+  mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return;
+pzCall('wayCourier', b.dataset.courier, map.id, b); }));
   mainEl.querySelectorAll('[data-curio]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; visitCuriosity(b.dataset.curio, b); }));
   // 2026-12-09 (POLISH1): a stop's name that runs past the screen edge or into its neighbour's name wraps (two lines) and slides inward; the rest stay on one line
   { const fit = ()=>{ const cv = mainEl.querySelector('#conquestCanvas'); if(!cv || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), k = r.width / cv.offsetWidth || 1, lo = (4 - r.left) / k, hi = (innerWidth - 4 - r.left) / k;
@@ -35158,7 +35361,7 @@ function raidScrollToHand(m){
 // The raid's last turn (2026-10-18): a banner over the board as it starts ("the tide turns after this one"), so the end isn't a surprise.
 function raidLastTurnBanner(m){
   if(!m) return; // 2026-11-16 (package UX6): a notice in the lane under the board, not a sign over the units
-  battleNotice(`<span class="ic-ico" aria-hidden="true">🌊</span><span class="ic-txt"><b>Last turn</b><small>The tide turns after turn ${m.raidRoundCap}: the raid ends then, whatever the brambles’ Health.</small></span>`, {key:'raid', kind:'warn', ms:2600});
+  battleNotice(`<span class="ic-ico" aria-hidden="true">🌊</span><span class="ic-txt">${m.coop ? `<b>${escapeHtml(TX('ui.rb2-last-turn'))}</b>` : `<b>Last turn</b><small>The tide turns after turn ${m.raidRoundCap}: the raid ends then, whatever the brambles’ Health.</small>`}</span>`, {key:'raid', kind:'warn', ms:2600});
 }
 // A raid fight's rank (2026-10-19, package RV2, owner 08:46: "If you actually win the fight, you get a special emblemed rank ... higher
 // rank = more damage"): graded as any fight on your bramble's Health left (rankForHqFraction: S 90%+, A 70%+, B 50%+ ...), SS with no
@@ -37396,7 +37599,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
-  rankOpen('expedition', run.id); // 2026-12-25 (RANK2)
+  rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -42299,7 +42502,6 @@ async function loadRecentRaidAttempts(){
 }
 function onlineRaidBossCardHTML(boss){
   const deckLine = boss.stats && boss.stats.deck ? Object.keys(boss.stats.deck).length + ' card types' : '';
-  const myRank = rankForRating(myRating);
   // 2026-09-24: Online Raid is one of the three features this batch gates behind a real sign-in
   // ("to access online features such as arena, they need to be signed in") — a guest can still
   // SEE every boss and the feed, just not fight, so the button stays enabled and clickable but
@@ -42320,7 +42522,7 @@ function onlineRaidBossCardHTML(boss){
     <div class="cn-hp">🏰 ${curHp}/${maxHp} HP</div>
     <div class="raid-boss-hp-bar" title="${curHp}/${maxHp} HP remaining"><div class="raid-boss-hp-bar-fill" style="width:${hpPct}%"></div></div>
     <div class="rp-blurb">${escapeHtml(boss.blurb||'')}</div>
-    <button class="btn small primary cn-fight" data-bossid="${escapeHtml(boss.id)}">${locked?'🔒 Sign in to fight':`⚔️ Fight (Rank ${myRank.label})`}</button>
+    <button class="btn small primary cn-fight" data-bossid="${escapeHtml(boss.id)}">${locked?'🔒 Sign in to fight':`⚔️ Fight (${escapeHtml(rankLabel('collection'))})`}</button>
   </div>`;
 }
 function raidAttemptRowHTML(a){
@@ -42343,7 +42545,6 @@ function renderOnlineRaidFeed(){
   if(rows && rows.length) try{ fxHook('raidFeed', el); }catch(e){} // 2026-10-15 batch F
 }
 function renderOnlineRaidPanel(body){
-  const myRank = rankForRating(myRating);
   // 2026-09-29: settle before reading so a stale cached value (from before this session's last
   // tick) never shows — same "always settle right before display" habit refreshEnergyHud follows.
   const rp = currentRaidPoints();
@@ -42352,7 +42553,7 @@ function renderOnlineRaidPanel(body){
   body.innerHTML = `
     <div class="panel online-raid-panel">
       <h2>🌐 Online Raid</h2>
-      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${myRank.label}</b> (rating ${Math.round(myRating)}). Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
+      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${escapeHtml(rankLabel('collection'))}</b>. Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
       <div class="energy-pill raid-points-pill ${rp<RAID_POINTS_COST?'energy-low':''}" title="Raid Points: needed for Online Raid attempts. Refills 1 every 6 hours.">${rpLine.replace(/^(\d+\/\d+)/, '$1🎫')}</div>
       ${cloudRaidBosses===null ? `<div class="empty-hint">Loading raid bosses…</div>`
         : (cloudRaidBosses.length ? `<div class="conquest-nodes" id="onlineRaidNodeList">${cloudRaidBosses.map(onlineRaidBossCardHTML).join('')}</div>`
@@ -43678,7 +43879,7 @@ function hpRibbonHTML(m, side, label){
 // out. It shouldn't say 2/20, but just Turn 2."): it reads "Turn 2" (TX ui.u3-turn), and it stays on the ribbon faded out, taking no
 // clicks (CSS); u3TurnFlash shows it as your turn starts.
 function raidClockPillHTML(m){ const off = m.coopRoundOffset | 0 /* DUNGEON1: a part's own turns */, cap = (m.raidRoundCap|0) - off, n = Math.max(1, Math.min(cap, (m.round || 1) - off)), last = n >= cap;
-  return `<span class="bf-turn-pill raid-clock${last ? ' is-last' : ''}" aria-hidden="true">${escapeHtml(TX('ui.u3-turn', {n}))}</span>`; }
+  return `<span class="bf-turn-pill raid-clock${last ? ' is-last' : ''}" aria-hidden="true">${escapeHtml(TX('ui.u3-turn', {n: m.coop ? n + '/' + cap : n /* RAIDBAL2 (2026-12-25): a dungeon part's limit is short, so it shows */}))}</span>`; }
 // The turn's tick (2026-10-19, package U3): at the start of your turn the faded pill's copy fades in over it, rolls from the old turn to
 // the new (the old slides up and out, the new pops in), holds about 1.2 s and fades out. A page-level copy, so the board's redraws
 // can't cut it short. Owner call (the last-turns warning): in the raid's last 3 turns a second line says "3 turns left", "2 turns
@@ -44311,7 +44512,7 @@ function renderMatchUI(){
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
         ${isTutorial?tutorialWinLossSubtitleHTML(m):''}
         ${storyResultsHTML(m) /* 2026-12-17 (STORY1-LINES): the Thistle Baron's first win / loss lines */}
-        ${m.endReason ? `<p class="winloss-reason">${({surrender:`🏳️ ${escapeHtml(m.opponentName || (m.conquestNode && m.conquestNode.name) || 'The enemy')} surrendered — out of moves.`, drawOffer:'🤝 You accepted the draw offer.', forfeit:'🏳️ You forfeited.', stalled:'Nobody had anything left to play and the board stopped changing.', cap:`Turn ${DRAW_ROUND_CAP} reached — the match is a draw.`, raidTime:`⏳ Turn ${m.raidRoundCap}: the ${escapeHtml(m.opponentName||'boss')} sinks back into the deep.`})[m.endReason]||''}</p>` : ''}
+        ${m.endReason ? `<p class="winloss-reason">${({surrender:`🏳️ ${escapeHtml(m.opponentName || (m.conquestNode && m.conquestNode.name) || 'The enemy')} surrendered — out of moves.`, drawOffer:'🤝 You accepted the draw offer.', forfeit:'🏳️ You forfeited.', stalled:'Nobody had anything left to play and the board stopped changing.', cap:`Turn ${DRAW_ROUND_CAP} reached — the match is a draw.`, raidTime: m.coop ? `⏳ ${escapeHtml(TX('ui.ar3-floor-time'))}` : `⏳ Turn ${m.raidRoundCap}: the ${escapeHtml(m.opponentName||'boss')} sinks back into the deep.`})[m.endReason]||''}</p>` : ''}
         ${matchStatsHTML(m)}
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
@@ -52174,7 +52375,7 @@ async function resolveRoundCore(opts){
     if((m.round === SUDDEN_DEATH_ROUND || m.round === SUDDEN_DEATH_CASTLE_ROUND) && m.mode!=='tutorial' && !m.coop /* DUNGEON1 */ && !(m.raidRoundCap && m.raidRoundCap <= m.round)){ const st = m.round >= SUDDEN_DEATH_CASTLE_ROUND ? 2 : 1; showSuddenDeathBanner(m, st);
       if(!(st >= 2 && (m.mode==='raidOnline' || m.mode==='raidOffline'))) try{ pushLog({type:'suddenDeath', stage:st, round:m.round}); }catch(e){} } // 2026-10-15: and a log line
     const drawEvents = [];
-    if(m.raidRoundCap && m.round === m.raidRoundCap && !m.raidLastTurnShown){ m.raidLastTurnShown = true; try{ pushLog({type:'raidLastTurn', round:m.round}); raidLastTurnBanner(m); }catch(e){} } // 2026-10-18: the raid's last turn is announced
+    if(m.raidRoundCap && m.round === m.raidRoundCap && !m.raidLastTurnShown){ m.raidLastTurnShown = true; try{ pushLog({type:'raidLastTurn', round:m.round, coop: !!m.coop}); raidLastTurnBanner(m); }catch(e){} } // 2026-10-18: the raid's last turn is announced
     fieldEffectOf(m);
     if(m.engine.roundStart && m.mode!=='tutorial' && m.mode!=='liveRanked') m.engine.roundStart(m.players, m.round, m.sideOf || (id=> id===1?'A':'B'), m.stats, drawEvents);
     if(m.raidFull) try{ raidSpecials(m, drawEvents); }catch(e){}
@@ -54673,7 +54874,7 @@ async function showEndSign(m){
     const t = document.createElement('span'); t.className = 'fl1-win-title'; t.textContent = TX('ui.fl1-win'); el.appendChild(t);
     const sb = document.createElement('small'); sb.className = 'end-sign-sub fl1-win-sub'; sb.textContent = TX(m.fightFirstClear ? 'ui.fl1-win-first' : 'ui.fl1-win-again'); el.appendChild(sb);
   }
-  if(m.endReason === 'raidTime'){ el.classList.add('end-raid-time'); const sub = document.createElement('small'); sub.className = 'end-sign-sub'; sub.textContent = `The raid ends after ${m.raidRoundCap} turns.`; el.appendChild(sub); }
+  if(m.endReason === 'raidTime'){ el.classList.add('end-raid-time'); const sub = document.createElement('small'); sub.className = 'end-sign-sub'; sub.textContent = m.coop ? TX('ui.ar3-floor-time') : `The raid ends after ${m.raidRoundCap} turns.`; el.appendChild(sub); }
   battlefield.appendChild(el);
   try{ vfx7End(kind, battlefield, ['A', 'B'].filter(sd=> m.players[sd === 'A' ? 1 : 2].hq && m.players[sd === 'A' ? 1 : 2].hq.hp <= 0).map(hqTileEl)); }catch(e){} // 2026-12-07 (package VFX1207): glints / ash / castle rubble
   try{ if(kind==='victory') Songbook.sting('victory'); else if(kind==='defeat') Songbook.sting('defeat'); }catch(e){} // 2026-10-10: Songbook stings
@@ -56130,7 +56331,7 @@ function logText(ev){
     case 'raidCommons': return {cls:'', text:`🐙 The boss calls in ${(ev.defIds||[]).map(nm).join(' and ')} behind its lines.`}; // 2026-10-17
     case 'raidBossPlay': return {cls:'', text: ev.row === 2 ? TX('ui.raid-boss-play-back', {card: nm(ev.defId)}) : TX('ui.raid-boss-play-mid', {card: nm(ev.defId)})}; // its row plays (2026-10-19, RV2)
     case 'boomerangReturn': return {cls:'quick', text:`${nm(ev.defId)}'s boomerang comes back around! 🪃`};
-    case 'raidLastTurn': return {cls:'gold', text:`🌊 Last turn (${ev.round}): the tide turns after this one and the raid ends, whatever the brambles' Health.`}; // 2026-10-18
+    case 'raidLastTurn': return {cls:'gold', text: ev.coop ? '🌊 ' + TX('ui.rb2-last-turn') /* RAIDBAL2 (2026-12-25) */ : `🌊 Last turn (${ev.round}): the tide turns after this one and the raid ends, whatever the brambles' Health.`}; // 2026-10-18
     // 2026-10-18 (owner 15:56): a row smack names its row, a column smack its column; either one with nobody to hit lands on the bramble
     case 'raidSmack': { if(ev.front) return {cls:'', text: `💥 ${ev.name} sweeps your front row for ${ev.dmg} each.`};
       const name = ev.name, dmg = ev.dmg, hits = ev.hits, s = ev.hits === 1 ? '' : 's';
@@ -56184,7 +56385,7 @@ function logText(ev){
     case 'itemUsed': { const d = ITEM_DEFS[ev.item] || {icon:'🎒', name:'an item'}; return {cls: ev.item === 'firepot' || ev.item === 'caltrops' ? '' : 'heal', text:`🎒 You use ${d.icon} ${d.name}: ${itemResultText(ev.item, ev.r)}`}; } // field kit (2026-10-17)
     case 'matchResult': {
       const pc = matchState && matchState.mode === 'pc', why = {surrender:' The enemy surrenders.', cap:' The round limit is reached.', stalled:' Neither side can break through.', raidTime:' The raid’s time is up.'}[ev.reason] || '';
-      if(ev.reason === 'raidTime') return {cls:'gold', text:`🌊 The tide turns: the raid ends after ${(matchState && matchState.raidRoundCap) || ev.round || ''} turns. You score what you dealt.`}; // 2026-10-18: not a 'Draw'
+      if(ev.reason === 'raidTime') return {cls:'gold', text: matchState && matchState.coop ? `🌊 ${TX('ui.ar3-floor-time')}` : `🌊 The tide turns: the raid ends after ${(matchState && matchState.raidRoundCap) || ev.round || ''} turns. You score what you dealt.`}; // 2026-10-18: not a 'Draw'
       if(ev.winner === 0) return {cls:'gold', text:`🤝 Draw.${why}`};
       if(pc) return {cls:'gold', text:`🏆 ${ev.winner === 1 ? 'Player 1' : 'Player 2'} wins!${why}`};
       return ev.winner === 1 ? {cls:'gold', text:`🏆 Victory! ${ev.castle ? 'The enemy bramble falls.' : 'You win.'}${why}`} : {cls:'', text:`💀 Defeat. ${ev.castle ? 'Your bramble falls.' : 'The enemy wins.'}${why}`};
@@ -66155,7 +66356,7 @@ try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefaul
 // and from a plain screen goes on back, out of the page.
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen' /* 2026-12-25 (MAPACT1): the wayside scenes and the riddle too */)].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; } // 2026-12-15 (package MOBFIX1): back closes Settings first (it went on back, out of the page; in a fight it asked to forfeit)
     const ov = ui51Back.topPanel(), ae = document.activeElement;
@@ -67157,10 +67358,10 @@ function handBox(){ // the hand's resting box in window px: offsets, so the pose
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
   const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4; // the stylesheet's angle (a card's computed one is mid-transition after a render)
-  const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
+  const s = at(strip), sc = getComputedStyle(strip), pad = parseFloat(sc.paddingLeft) + parseFloat(sc.paddingRight), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
-  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
+  const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, pad /* 2026-12-25 (POLISH5): the phone strip's clip margin is not room for cards */, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
 }
 let handBoxC = null; // 2026-12-23 (BATTLE2 lagscan): the hand's box, measured when the hand is laid out (handCentre), not on every pointer move
 function handCentre(again){
@@ -67169,7 +67370,7 @@ function handCentre(again){
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
   const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
-    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l - g.pad) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
@@ -68723,7 +68924,12 @@ function rollConquestPackDrops(node, isFirstClear){
 // Pack A = Hedgerow Pouch, B = Tidemire Chest, C = Highcrest Case. Granted on the first clear of that map's boss (or its
 // last fight, on a map without one) and kept unopened under Your packs in the Shop. They open for free whether or not that
 // pack is on sale yet: a free pack is the taste before the merchant shows up.
-const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery'};
+// 2026-12-25 (MAPS2238, decision SPREAD1-PACK): the boss maps after 20 pay one too, their own series: Pack 4 on 25 and 30, Pack 5 on 35 and 40.
+const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery', 25:'rimefire', 30:'rimefire', 35:'gloomroot', 40:'gloomroot'};
+// A save that beat one of these four bosses before the packs came gets the same pack on its next map screen, once (flag boss:pack<n>, which the boss's own first clear sets too; true wins between devices)
+function freePacksPayOwed(){ const done = loadConquestProgress().completed || [], f = loadDialogueFlags(), mains = mainConquestMaps();
+  const due = [25, 30, 35, 40].filter(n=> mains[n] && !f['boss:pack' + n] && done.includes(conquestNodeId(mains[n].id, mapRewardNodeKey(mains[n]))));
+  due.forEach(n=>{ setDialogueFlag('boss:pack' + n, true); holdPackForArmoury({kind:'free', id:MAP_FREE_PACKS[n]}); }); return due.length; }
 const FREE_PACKS_KEY = 'bramblewood_free_packs_v1';
 function loadFreePacks(){ try{ const o = JSON.parse(localStorage.getItem(FREE_PACKS_KEY)||'{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function saveFreePacks(o){ try{ localStorage.setItem(FREE_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
@@ -68792,6 +68998,7 @@ function grantMapFreePack(mapId, nodeKey, isFirstClear){
   const pid = MAP_FREE_PACKS[idx], map = mainConquestMaps()[idx];
   if(mapRewardNodeKey(map) === nodeKey) try{ lastMapEndPacks = grantMapEndPacks(idx); }catch(e){ lastMapEndPacks = null; } // RW5
   if(!pid || mapRewardNodeKey(map) !== nodeKey) return null;
+  if(idx > 20) setDialogueFlag('boss:pack' + idx, true); // MAPS2238: freePacksPayOwed never pays it again
   grantFreePack(pid, 1);
   return pid;
 }
@@ -73092,7 +73299,7 @@ function bubbleFollowRead(f){
 }
 function bubbleFollowWrite(f){
   const r = f.r; if(!r) return;
-  const l = Math.round(r.left + r.width/2 - f.bw/2), t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
+  const l = Math.round(Math.max(4, Math.min(innerWidth - f.bw - 4, r.left + r.width/2 - f.bw/2))) /* 2026-12-25 (MAPACT1): nor off its sides */, t = Math.round(Math.max(4, r.top - f.bh - 6)); // 2026-10-16: never off the top of the screen
   if(l !== f.l){ f.l = l; f.b.style.left = l + 'px'; }
   if(t !== f.t){ f.t = t; f.b.style.top = t + 'px'; }
 }

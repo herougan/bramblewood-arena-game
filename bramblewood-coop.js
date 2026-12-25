@@ -43,17 +43,18 @@ const DUNGEONS = {
     healthScale: [1, 1.7, 2.3, 2.8],
     // 2026-11-23 (package MP1, decision MP1-1 a: "about 50% full clear"): every part's bramble x2 (was 24 / 26 / 21 / 25 / 28). Map 16 decks
     // on Auto cleared all 5 parts 73% of the time, parts 1-4 95-100%; x2 measured 49% (docs/design/mp1-2026-11-23.md).
-    // 2026-12-25 (RAIDPOLISH1-2): x2.85 (was 48 / 52 / 42 / 50 / 56): Auto cleared all five in 97-98% of 200 runs again; now about 62% solo, 46% as two.
+    // 2026-12-25 (RAIDBAL2-1): weaker brambles, each part with its own turn limit (`turns`; the raid's 20 otherwise). RAIDPOLISH1-2's x2.85 brambles (137 / 148 / 120 / 142 / 160)
+    // gave the same odds in runs of about 50 rounds.
     floors: [
-      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 137,
+      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 62, turns: 12,
         deck: {'baby-bat': 4, 'cave-swiftlet': 3, 'vampire-bat': 3, 'cave-flitter': 3, 'upside-down-bat': 3, 'voltwing-bat': 2, 'fruit-bat-familiar': 2}},
-      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 148,
+      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 68, turns: 8,
         deck: {'quarry-mole': 4, 'star-nosed-mole': 3, 'ore-smelter-mole': 3, 'cave-cricket': 3, 'cave-centipede': 3, 'tiny-cave-dweller': 2, 'deep-cave-troll': 2}},
-      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 120,
+      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 55, turns: 7,
         deck: {'cave-olm': 3, 'alpine-salamander': 3, 'fire-salamander': 3, 'glimmer-spider': 3, 'glowworm-cluster': 2, 'whip-spider': 2, 'velvet-worm': 2, 'magma-salamander': 2}},
-      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 142, // DUNGEON1: the fifth part (eels and lungfish on the way down)
+      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 65, turns: 7, // DUNGEON1: the fifth part (eels and lungfish on the way down)
         deck: {'conger-eel': 3, 'riptide-eel': 3, 'bog-lungfish': 3, 'cave-olm': 3, 'glimmer-spider': 2, 'whip-spider': 2, 'coral-current-eel': 2, 'voltaic-eel': 2}},
-      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 160, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
+      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 73, turns: 8, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
         deck: {'giant-cave-huntsman': 2, 'wolf-spider-mother': 2, 'trapdoor-spider': 2, 'deep-cave-troll': 2, 'glowing-gecko': 3, 'hollow-oath-keeper': 3, 'cave-bat-swarm': 2, 'arc-bat': 2, 'irradiated-glow-wyrm': 2}},
     ],
     // the raid's scoring (RaidM.contributionFor): bramble damage x perInFightHp, capped; a fallen bramble scores overwhelmCap; the rank
@@ -125,6 +126,7 @@ function floorOverlay(typeId, idx, defs){
 function bossIdOf(typeId, idx){ const f = floorDef(typeId, idx); return f && f.boss ? f.boss.base + '~gdboss' : null; }
 // DUNGEON1: every part's fight-only cards at once (the table keeps one engine for the whole run, so the boss must be known from the start)
 function allOverlays(typeId, defs){ const out = {}; typeOf(typeId).floors.forEach((f, i)=> Object.assign(out, floorOverlay(typeId, i, defs))); return out; }
+function partTurns(typeId, idx){ const t = typeOf(typeId), f = t.floors[idx] || {}; return f.turns || t.roundCap; } // RAIDBAL2 (2026-12-25)
 function partsOf(typeId){ return typeOf(typeId).floors.length; }
 
 // ---- DUNGEON1 (2026-11-12, owner 23:47 note 21): the parts of one run on one board.
@@ -185,7 +187,7 @@ function advancePart(T){
   E.draw(P2, 3, 'B', T.stats, []);
   const recycled = []; [...Array(T.n).keys()].sort((a, b)=> ecclesiaDeck(T, a) - ecclesiaDeck(T, b)).forEach(s=>{ recycled[s] = recycleSeat(T, s, rnd); }); // DUNGEON2: the third beat; an Ecclesia seat's exiled cards land after the others took theirs
   // the part's own clock and its bookkeeping
-  T.cap = T.round + t.roundCap; T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
+  T.cap = T.round + (partTurns(T.typeId, idx)); /* turns: a part's own limit (RAIDBAL2, 2026-12-25) */ T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
   T.lastAdvance = {idx, freeTurns, arrivals, prev, cleared, recycled};
   return T.lastAdvance;
 }
@@ -275,7 +277,7 @@ function createTable(opts){
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: t.roundCap, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
+    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null}; // DUNGEON1: what advancePart needs
   // each seat's deck (shuffled by the floor's engine, in seat order), then its opening hand of 3
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
@@ -654,8 +656,11 @@ function createSession(opts){
   }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
   // A client that fell out of step (a missed act, a rejoin): it rebuilds the floor from the start message and the host's act log.
+  function sameDefs(start){ return !(opts.deps && opts.deps.defsHash && start.defsHash && opts.deps.defsHash !== start.defsHash); }
   function catchUp(start, log){
     S.startMsg = start; S.queue = []; S.log = []; S.T = null;
+    // 2026-12-25 (RAIDBAL2): a run begun on other cards or dungeon numbers would play out differently here: refused, as at the start
+    if(!(S.defsOk = sameDefs(start))){ S.pending = {}; S.syncing = false; emit('caughtUp', {T: null, ended: null, refused: true}); return; }
     log = log || []; let T = null; const floorAt = [...log].reverse().find(a=> a.kind === 'floor') || {seq: Infinity};
     log.forEach(a=>{ if(a.kind === 'floor' && a === floorAt){ S.floorIdx = a.idx; T = tableFor(start, a.idx, opts.deps, mySeat() != null ? mySeat() : 0); S.T = T; }
       else if(T && a.seq > floorAt.seq && a.kind !== 'end') { const was = T.floorIdx, r = applyHeadless(T, a); for(let i = was; i < T.floorIdx; i++) S.results[i] = 'won'; S.floorIdx = T.floorIdx; if(a.kind === 'round' && T.over) S.results[T.floorIdx] = T.over; void r; } // + DUNGEON1: parts won on the way
@@ -681,7 +686,7 @@ function createSession(opts){
       case 'full': if(msg.to === me.peerId) emit('full', msg); break;
       case 'ready': if(S.isHost && S.room && S.room.status === 'lobby'){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0){ S.room.seats[i].ready = !!msg.ready; if(msg.deck) S.room.seats[i].deck = msg.deck; if(msg.leader !== undefined) S.room.seats[i].leader = msg.leader; broadcastRoster(); } } break;
       case 'leave': onLeave(msg.from, !!msg.host); break;
-      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = !(opts.deps && opts.deps.defsHash && msg.start.defsHash && opts.deps.defsHash !== msg.start.defsHash); emit('start', msg.start); } break;
+      case 'start': if(!S.isHost){ S.startMsg = msg.start; S.defsOk = sameDefs(msg.start); emit('start', msg.start); } break;
       case 'act': if(!S.isHost || msg.epoch > S.epoch){ enqueue(msg.act); } break;
       // 2026-11-13 (package AUDIT1): a claim resent (heartbeat, roster) that already landed or waits in the batch is the same claim, not a second one
       case 'claim': if(S.isHost && msg.floor === S.floorIdx && !S.inbox.some(it=> it.cid === msg.cid) && !S.log.some(a=> a.cid === msg.cid)){ const i = S.room.seats.findIndex(x=> x && x.peerId === msg.from); if(i >= 0 && i === msg.seat) hostInbox({seat: i, c: msg.c, cid: msg.cid}); } break;
@@ -772,12 +777,12 @@ function createSession(opts){
 
 // A short room code (6 letters / digits, no look-alikes: the coop_rooms check ^[A-Z0-9]{6}$)
 function newRoomCode(rnd){ rnd = rnd || Math.random; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 6; i++) s += A[Math.floor(rnd() * A.length)]; return s; }
-// The cards a room's fight reads, fingerprinted (each player's game must hold the same card data for the fight to run in step)
-function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|')); }
+// The cards a room's fight reads and the dungeons' numbers (+ RAIDBAL2, 2026-12-25), fingerprinted (each player's game must hold the same for the fight to run in step)
+function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|') + JSON.stringify(DUNGEONS)); }
 function roomCardIds(decks){ const ids = new Set(); Object.values(DUNGEONS).forEach(dg=> dg.floors.forEach(f=>{ Object.keys(f.deck).forEach(id=> ids.add(id)); if(f.boss) ids.add(f.boss.base); })); (decks || []).forEach(d=> Object.keys(d || {}).forEach(id=> ids.add(id))); return [...ids]; }
 
 const api = {DUNGEONS, ENERGY_COST, COLS, SEAT_KEYS, TEXT_KEYS, PING_MS, DROP_MS, BATCH_MS, RANK_MULT, PAY,
-  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, /* DUNGEON1 */ STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck, /* DUNGEON2 */
+  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, partTurns, /* DUNGEON1 */ STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck, /* DUNGEON2 */
   typeOf, playersOf, rowOfSeat, seatOfRow, floorDef, floorOverlay, bossIdOf, createTable, coopEngine, withSeat, seatData, leadSeat, unitAt, ownerOf, rowLegalSlots, allCells,
   seatDone, checkAct, applyAct, cpuChoice, cpuActs, headlessRound, finishRound, noteRoundEnd, tableHash, applyHeadless, tableFor, unsupportedCard, noSlotCard,
   rankFor, floorPay, cardPool, createHub, broadcastChannelTransport, supabaseTransport, createSession, newRoomCode, defsHash, roomCardIds, mulberry32, mixSeed};

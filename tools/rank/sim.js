@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-24 (package RANK1): a population of players with a true skill and an activity plays months of one PvP kind through the real
 // rank module (bramblewood-rank.js + canonical/ranks.json), and measures the RANK1 targets (docs/design/rank1-2026-12-24.md, section 8).
-//   node tools/rank/sim.js --kind collection|live|expedition [--players 12000] [--days 180] [--seed 1] [--set path=value ...] [--out file]
+//   node tools/rank/sim.js --kind collection|live|expedition [--players 12000] [--days 180] [--seed 1] [--set path=value ...] [--rate games-a-day] [--out file]
 // One kind a process (2 cores: run two kinds side by side, nice -n 10). --set edits the loaded config, e.g. --set kinds.expedition.p0=0.72.
 // The targets and the reported numbers: docs/design/rank1-2026-12-24.md, section 8.
 // The model (assumptions, not rules): skill s ~ N(0,1); a fight is won with sigma(beta (s_me - s_opp) + edge); a stranger / snapshot is
@@ -34,7 +34,7 @@ const P = [];
 for(let i = 0; i < N; i++){
   const join = rnd() < 0.4 ? 0 : 1 + Math.floor(rnd() * 120), q = 0.2 + rnd() * 0.75;
   const rate = KIND === 'expedition' ? Math.min(4, lognorm(0.8, 0.6)) : Math.min(KIND === 'live' ? 8 : 10, lognorm(KIND === 'live' ? 2 : 3, 0.7));
-  P.push({i, s: gauss(), join, q, rate, st: R.newState(KIND, season(join)), recent: [], stay: null, place: null});
+  P.push({i, s: gauss(), join, q, rate: +arg('rate', 0) || rate, st: R.newState(KIND, season(join)), recent: [], stay: null, place: null});
 }
 const theta = t=> R.theta(KIND, t);
 
@@ -118,6 +118,7 @@ function track(p, res, d, rec, passive){
   }
   if(before.pts == null){ met.placeGames++; const s = R.placementStatus(res.state); if(s.count === 3) p.est3 = Math.round(s.mean); return; }
   if(res.draw){ met.draws++; return; }
+  if(p.day !== d){ p.day = d; p.net = 0; p.high = 0; met.dayOf.push(d); met.dayVal.push(0); p.dayI = met.dayVal.length - 1; } p.net += res.delta; if(p.net > p.high) met.dayVal[p.dayI] = p.high = p.net; // RANK2: a day's running net gain at its highest (the server's dayFlag / dayCap)
   met.games++; met.eloSum += res.elo; met.deltaSum += res.delta; met.monthGames++; met.monthElo += res.elo;
   if(d >= DAYS - 60){ met.l60Games = (met.l60Games || 0) + 1; met.l60Elo = (met.l60Elo || 0) + res.elo; }
   if(d >= 150){ met.lateGames = (met.lateGames || 0) + 1; met.lateElo = (met.lateElo || 0) + res.elo; met.lateMove = (met.lateMove || 0) + res.delta; }
@@ -134,7 +135,7 @@ function track(p, res, d, rec, passive){
 }
 
 // ---- The weekly refit of the kind's lean (edge / p0) so the population's net per game sits at -tau (what the server would do) ----
-const CALIB = !args.includes('--no-calib'); met.monthGames = 0; met.monthElo = 0; met.refits = [];
+const CALIB = !args.includes('--no-calib'); met.monthGames = 0; met.monthElo = 0; met.refits = []; met.dayOf = []; met.dayVal = [];
 function refit(){
   const k = cfg.kinds[KIND], err = 0.5 * (met.monthElo / met.monthGames + k.tau); // > 0: results beat E, so E leans too low; half a step (damped)
   if(KIND === 'expedition'){
@@ -164,7 +165,7 @@ for(let d = 0; d < DAYS; d++){
   buildBuckets(d);
   for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = order[i]; order[i] = order[j]; order[j] = x; }
   order.forEach(i=>{ const p = P[i]; if(!p.today) return;
-    const n = KIND === 'expedition' ? Math.min(4, poisson(p.rate)) : Math.max(1, Math.round(p.rate * (0.6 + 0.8 * rnd())));
+    const n = KIND === 'expedition' ? Math.min(args.includes('--rate') ? 20 : 4, poisson(p.rate)) : Math.max(1, Math.round(p.rate * (0.6 + 0.8 * rnd())));
     for(let g = 0; g < n; g++) play(p, d);
   });
   met.resetFollow.forEach(f=>{ if(f.back != null) return; const p = P[f.i]; if(p.st.pts != null && R.shown(p.st).tier >= f.pre - 1 && !R.shown(p.st).soft){ f.back = d - f.d0; f.games = p.st.games - f.g0; } });
@@ -231,6 +232,8 @@ if(KIND === 'expedition'){
   const ft = met.fightTier, ftn = ft.reduce((a, b)=> a + b, 0) || 1;
   out.expedition.fightTier = {'-3': +(ft[0] / ftn).toFixed(3), '-2': +(ft[1] / ftn).toFixed(3), '-1': +(ft[2] / ftn).toFixed(3), own: +(ft[3] / ftn).toFixed(3), '+1': +(ft[4] / ftn).toFixed(3), '+2': +(ft[5] / ftn).toFixed(3), '+3': +(ft[6] / ftn).toFixed(3)};
 }
+// RANK2 (2026-12-25): the share of honest player-days whose running net passes each level; all days, and the first 3 of a month (after a reset)
+out.dayNet = (()=>{ const o = {days: met.dayVal.length}, early = met.dayVal.filter((_, i)=> met.dayOf[i] >= 30 && met.dayOf[i] % 30 < 3); [200, 250, 300, 350, 400, 450, 500, 600].forEach(L=> o[L] = [met.dayVal, early].map(v=> +(100 * v.filter(x=> x > L).length / Math.max(1, v.length)).toFixed(2))); o.max = Math.round(met.dayVal.reduce((a, b)=> Math.max(a, b), 0)); return o; })();
 const file = arg('out', null);
 const txt = JSON.stringify(out, null, 1);
 if(file){ require('fs').mkdirSync(path.dirname(file), {recursive: true}); require('fs').writeFileSync(file, txt); }
@@ -245,6 +248,7 @@ else {
   console.log(`  reveal: median ${out.reveal.medianGames} games, p90 ${out.reveal.p90Games}, was a step down ${out.reveal.wasStepDown} | demotions/wk: tier ${out.demotionsPerWeek.tierDrops} (weeks with one ${out.demotionsPerWeek.weeksWithATierDrop}) step ${out.demotionsPerWeek.stepDrops}`);
   console.log(`  settle after placement: ${JSON.stringify(out.settleAfterPlacement)}`);
   if(out.resetSettle) console.log(`  reset: back within 1 tier ${out.resetSettle.backWithin1Tier}, median ${out.resetSettle.medianDays} d / ${out.resetSettle.medianGames} games, p75 ${out.resetSettle.p75Days} d, within 14 d ${out.resetSettle.within14Days} ${JSON.stringify(out.resetSettle.byPreTier)}`);
+  console.log(`  day net, % of days over [all, first 3 of a month]: ${JSON.stringify(out.dayNet)}`);
   if(out.expedition) console.log(`  fights by tier (snapshot - yours, days 150+): ${JSON.stringify(out.expedition.fightTier)}`);
   if(out.expedition) console.log(`  expedition settled: ${JSON.stringify(out.expedition.settledRuns)} all: ${JSON.stringify(out.expedition.allRuns)} dist ${out.expedition.winsDist} byTier ${Object.keys(out.expedition.settledByTier).map(t=> t + ':' + out.expedition.settledByTier[t].reach10 + '/' + out.expedition.settledByTier[t].under5).join(' ')}`);
 }

@@ -98,4 +98,4 @@ function main(){
   const out = arg('json', null); if(out){ fs.writeFileSync(path.resolve(out), JSON.stringify({tool: 'tools/mp1_coop_sim.js', date: '2026-11-23', n: N, rows}, null, 1)); console.log('wrote', out); }
 }
 if(require.main === module) main();
-module.exports = {decksFor, seatsFor, playRun, C}; // 2026-12-25 (RAIDPOLISH1): tools/raidpolish1/gh_dungeons_2026_12_25.js plays it on GitHub
+module.exports = {decksFor, seatsFor, playRun, C, SET}; // 2026-12-25 (RAIDPOLISH1): tools/raidpolish1/gh_dungeons_2026_12_25.js plays it on GitHub

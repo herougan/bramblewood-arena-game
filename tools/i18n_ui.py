@@ -6,7 +6,7 @@ The page translator (bramblewood-i18n.js) swaps any text node or title/aria-labe
 and keys with {placeholders} match as templates. So most of the UI translates without code changes once its English is a key.
 This tool harvests that English:
 
-  * arena_app.js: the player-facing runs of every string and template literal (tools/text/textlib.py, the same extractor the
+  * arena_app.js and the lazy scripts in SOURCES: the player-facing runs of every string and template literal (tools/text/textlib.py, the same extractor the
     game-texts spreadsheet uses), each ${...} turned into {v1}, {v2}... ({s} for an English plural ending such as
     ${n === 1 ? '' : 's'}, which a translation may drop). Text between tags is one text node on the page, so a run is cut at
     every tag; <br> splits it into lines. A run with an inline tag inside (<b>, <i>, <small>...) reaches the page in pieces that
@@ -141,8 +141,12 @@ def run_pieces(run):
     return out, None
 
 
+# 2026-12-25 (MAPACT1): scripts with player text of their own; tools/merge/prune_ui_lang.js and tests/i18n-ui-2026-10-18.js read the same list
+SOURCES = ['arena_app.js', 'bramblewood-wayside-ui.js']
+
+
 def _src_stamp():
-    files = ['arena_app.js', 'canonical/cards.json', 'tools/text/textlib.py', 'tools/i18n_ui.py']
+    files = SOURCES + ['canonical/cards.json', 'tools/text/textlib.py', 'tools/i18n_ui.py']
     return '|'.join('%s:%d:%d' % (f, os.path.getsize(os.path.join(ROOT, f)), int(os.path.getmtime(os.path.join(ROOT, f)))) for f in files)
 
 
@@ -155,25 +159,25 @@ def harvest(use_cache=True):
             if c.get('stamp') == stamp: return c['keys'], c['split']
         except Exception: pass
     keys, split = {}, []
-    rel = 'arena_app.js'
-    src = T.read(rel)
-    lits, _ = T.lex(src)
-    scopes = T.Scopes(src, T.lex.ranges)
-    for L in lits:
-        for run in T.literal_runs(src, L):
-            if not T.is_player_text(run, src): continue
-            chain = scopes.chain_at(run.start) or ['(top)']
-            if T.area_for(chain) == 'Admin / dev' or T.is_admin_context(src, L) or ADMIN_SCOPES & set(chain): continue
-            if run.html and in_no_translate(src[L.start:run.start]): continue
-            outer = chain[-1]
-            kind = ('dialogue' if outer in DIALOGUE_SCOPES else 'errand' if outer in ERRAND_SCOPES else
-                    'skill' if outer in SKILL_SCOPES else 'attr' if run.attr else 'text')
-            where = '%s:%d %s' % (rel, scopes.line_at(run.start), scopes.where_at(run.start))
-            pieces, why = run_pieces(run)
-            if why:
-                split.append([run.text, why, where]); continue
-            for k in pieces:
-                if k not in keys: keys[k] = {'kind': kind, 'where': where}
+    for rel in SOURCES:
+        src = T.read(rel)
+        lits, _ = T.lex(src)
+        scopes = T.Scopes(src, T.lex.ranges)
+        for L in lits:
+            for run in T.literal_runs(src, L):
+                if not T.is_player_text(run, src): continue
+                chain = scopes.chain_at(run.start) or ['(top)']
+                if T.area_for(chain) == 'Admin / dev' or T.is_admin_context(src, L) or ADMIN_SCOPES & set(chain): continue
+                if run.html and in_no_translate(src[L.start:run.start]): continue
+                outer = chain[-1]
+                kind = ('dialogue' if outer in DIALOGUE_SCOPES else 'errand' if outer in ERRAND_SCOPES else
+                        'skill' if outer in SKILL_SCOPES else 'attr' if run.attr else 'text')
+                where = '%s:%d %s' % (rel, scopes.line_at(run.start), scopes.where_at(run.start))
+                pieces, why = run_pieces(run)
+                if why:
+                    split.append([run.text, why, where]); continue
+                for k in pieces:
+                    if k not in keys: keys[k] = {'kind': kind, 'where': where}
     # values the extractor can't see as text: one-word labels from a lookup table and a name suffix (2026-10-18, coordinator list)
     for k, kd in EXTRA.items():
         if k not in keys: keys[k] = {'kind': kd, 'where': 'tools/i18n_ui.py EXTRA'}
