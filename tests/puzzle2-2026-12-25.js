@@ -48,7 +48,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
     await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
-    await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); }), 200));
+    await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open'); }), 200));
     const tag = w + (dark ? '-dark' : '');
     const shot = async name=>{ if(!SHOTS) return; await pg.waitForTimeout(500); await pg.screenshot({path: path.join(SHOTS, name + '-' + tag + '.png'), animations: 'disabled', timeout: 120000}); };
     ok(!reqs.some(u=> /grp-puzzle/.test(u)), tag + ': cold boot fetches no puzzle group');
@@ -102,8 +102,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await ctx.close();
   }
   try{
-    await run(390, false);
-    if(SHOTS){ await run(1366, false); await run(390, true); await run(1366, true); }
+    // PZ_RUNS=390,1366,390d,1366d picks the sizes (each about 2-3 minutes on the shared box)
+    for(const r of (process.env.PZ_RUNS || '390').split(',')) await run(parseInt(r, 10), /d$/.test(r));
   }finally{ await b.close(); S.srv.close(); }
   console.log(fail ? 'FAIL ' + fail + '/' + n : 'ok ' + n + ' checks'); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.log('crashed: ' + e); process.exit(1); });

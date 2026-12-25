@@ -20,13 +20,13 @@ function pzStyle(){
   const s = document.createElement('style'); s.id = 'pzStyle';
   s.textContent = `
 .pz-glint{position:absolute; transform:translate(-50%,-50%); z-index:7; width:44px; height:44px; padding:0; border:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-.pz-glint::before{content:""; position:absolute; inset:9px; border-radius:50%; background:radial-gradient(circle, rgba(255,244,190,.85), rgba(255,215,110,0) 70%); animation:pzTwinkle 2.8s ease-in-out infinite; animation-delay:var(--d, 0s);}
-.pz-glint img, .pz-glint span{position:relative; width:22px; height:22px; border-radius:50%; object-fit:cover; font-size:17px; line-height:22px; opacity:.88;}
-.pz-glint img{box-shadow:0 0 0 1px rgba(255,236,180,.7);}
-.pz-glint.is-small img, .pz-glint.is-small span{width:18px; height:18px; font-size:14px; line-height:18px; opacity:.75;}
+.pz-glint::before{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,244,190,.85), rgba(255,215,110,0) 70%); animation:pzTwinkle 2.8s ease-in-out infinite; animation-delay:var(--d, 0s);}
+.pz-glint img, .pz-glint span{position:relative; width:30px; height:30px; border-radius:50%; object-fit:cover; font-size:22px; line-height:30px; text-align:center;}
+.pz-glint img{box-shadow:0 0 0 2px rgba(255,236,180,.85);}
+.pz-glint.is-small img, .pz-glint.is-small span{width:22px; height:22px; font-size:16px; line-height:22px; opacity:.85;}
 .pz-glint.is-found{pointer-events:none;}
 .pz-glint.is-found::before{animation:none; background:none; box-shadow:0 0 0 2px var(--accent); inset:6px;}
-.pz-glint.is-found img, .pz-glint.is-found span{width:28px; height:28px; line-height:28px; font-size:20px; opacity:1;}
+.pz-glint.is-found img, .pz-glint.is-found span{width:32px; height:32px; line-height:32px; font-size:23px; opacity:1;}
 .pz-glint.is-pop{animation:pzPop .5s ease-out;}
 .pz-glint.is-shake{animation:pzShake .35s;}
 @keyframes pzTwinkle{0%,100%{opacity:.25; transform:scale(.7);} 50%{opacity:1; transform:scale(1.15);}}
