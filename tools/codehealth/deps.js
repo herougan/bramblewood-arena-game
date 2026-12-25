@@ -15,6 +15,7 @@ const PAGE = [
   {block: 'template', files: ['arena_template.html']},
   {block: 'lib', files: [], provides: ['gsap', 'Flip', 'supabase']},
   {block: 'app', files: ['arena_app.js', 'bramblewood-rogue.js' /* TESTFIX1216B (2026-12-16): ROGUE3 appends the Expedition's run model to the app script */,
+    'bramblewood-exprogress.js', 'bramblewood-puzzle.js' /* 2026-12-25 (TESTFIX-NIGHT): EXPASYNC5L, PUZZLE-CORE */,
     'bramblewood-deckcheck.js' /* TESTFIX1218 (2026-12-18): UIUX1-G appends the deck checks after the run model */,
     'bramblewood-ui-story.js', 'bramblewood-cinematic.js' /* FXMOVE1 (2026-12-24) */, 'bramblewood-fx-v.js' /* TESTDEBT5 (2026-12-24) */]},
 ];
