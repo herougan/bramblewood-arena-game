@@ -1438,7 +1438,7 @@
      sit at the same height as the top of the card itself rather than in its own bar above it. */
   .card-detail-card .cd-x-solo{position:absolute; top:16px; right:16px; z-index:2;}
   .card-detail-card .card-pop-visual{display:flex; justify-content:center; margin-bottom:12px;}
-  .cd-stats-block{margin-top:14px;}
+  .cd-stats-block{margin-top:4px;}
   .cd-stat-row{display:flex; gap:8px;}
   .cd-stat{flex:1; background:var(--bg); border:1px solid var(--surface-border); border-radius:10px; padding:10px 6px; text-align:center;}
   .cd-stat-n{font-family:'Baloo 2'; font-weight:800; font-size:19px; color:var(--accent);}
@@ -7651,7 +7651,7 @@
   .h1-remove{width:100%; margin:4px 0;}
   .h1-cost-line{display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:8px;}
   .cd-socket .h1-cd-gem{display:inline-flex; align-items:center; gap:4px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--gem, #f59e0b) 22%, var(--surface-2)); border:1px solid color-mix(in srgb, var(--gem, #f59e0b) 55%, transparent);}
-  .cd-socket .h1-cd-gem small{color:var(--ink-muted);} .cd-socket .h1-cd-empty{color:var(--ink-muted); font-style:italic;} .cd-socket .h1-cd-how{display:block; color:var(--ink-muted); font-size:11px; margin-top:2px;}
+  .cd-socket .h1-cd-gem small{color:var(--ink-muted);} .cd-socket .h1-cd-empty{color:var(--ink-muted); font-style:italic;}
   /* Lively splash (2026-10-08, bramblewood-splash.js): dancing otters in three depth bands, a camera
      push-in while the crowd parts, then an otter-vs-hummingbird standoff in the gap. */
   .splash-stage{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
@@ -9732,12 +9732,6 @@
   .cd-chip.cd-rar{text-transform:capitalize; background:rgba(60,40,20,.85); color:#ffe2a0; border-color:#c9a46a;}
   .cd-chip.cd-rar.rar-legendary, .cd-chip.cd-rar.rar-mythic, .cd-chip.cd-rar.rar-ancient{background:linear-gradient(90deg,#7a4b08,#c48a1b); color:#fff6d8;}
   .cd-chip.cd-hero{background:rgba(255,215,110,.4);}
-  .cd-tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px;}
-  .cd-tiles span{display:flex; flex-direction:column; align-items:center; padding:9px 4px 8px; border-radius:12px; background:var(--surface-2); border:1px solid var(--surface-border); box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);} /* theme tokens (2026-10-10, user: 'the grey doesn't look nice') */
-  .cd-tiles b{font-size:24px; line-height:1; font-variant-numeric:tabular-nums;}
-  .cd-tiles small{font-size:11px; opacity:.75; margin-top:4px; white-space:nowrap;}
-  .cd-tiles .cdt-atk b{color:var(--attack);} .cd-tiles .cdt-hp b{color:var(--health);} .cd-tiles .cdt-cost b{color:var(--lumber);} .cd-tiles .cdt-wait b{color:var(--wait);}
-  .cd-tiles .cdt-atk{box-shadow:inset 0 -3px 0 var(--attack) !important;} .cd-tiles .cdt-hp{box-shadow:inset 0 -3px 0 var(--health) !important;} .cd-tiles .cdt-cost{box-shadow:inset 0 -3px 0 var(--lumber) !important;} .cd-tiles .cdt-wait{box-shadow:inset 0 -3px 0 var(--wait) !important;}
   .cd-abilities{padding:10px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border);}
   .cd-abilities h3{margin:0 0 6px; font-size:15px;}
   .cd-abilities ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;}
@@ -9747,7 +9741,7 @@
   .cd-abilities .panel-sub{margin:0;}
   .cd-info .flavor{margin:0; font-style:italic; padding-left:12px; border-left:3px solid rgba(201,164,106,.7);}
   @media (max-width:560px){ .cd-grid{grid-template-columns:1fr; gap:12px;} .card-detail-card .card-pop-visual{position:static; justify-content:center;}
-    .cd-name{text-align:center; padding-right:0;} .cd-chips{justify-content:center;} .cd-tiles b{font-size:20px;} }
+    .cd-name{text-align:center; padding-right:0;} .cd-chips{justify-content:center;} }
 
   /* Polish pass (2026-10-05, after the first real-font audit) */
   /* Sign-in reminder: bottom of the screen, so it never sits on the header's Home/Settings pills. */
@@ -12768,7 +12762,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .card-detail-card .cd-abilities{padding:0; background:none; border:0;}
 .card-detail-card .cd-abilities li{background:none; border:0; border-left:3px solid var(--accent); border-radius:0; padding:2px 0 2px 10px;}
 .card-detail-card .cd-where{padding:0; background:none; border:0; margin:0;}
-.card-detail-card .cd-chips{gap:2px 10px;}
+.card-detail-card .cd-chips{gap:2px 6px;}
+/* 2026-12-25 (UISWARM1 detail, board d3b-detail-1): the facts read as one line with dots; the text sits level with the card; stats open on a tap */
+.card-detail-card .cd-chip:not(:last-child)::after{content:" ·"; color:var(--ink-muted);}
+.card-detail-card .cd-info{align-self:center;}
+.cd-stats-more > summary{cursor:pointer; min-height:32px; line-height:32px; font-weight:800; font-size:13px; color:var(--ink-muted);}
 .card-detail-card .cd-chips .cd-chip.cd-chip{background:none; border:0; border-radius:0; padding:0; color:var(--ink);} /* plain text, no pills (rarity and kind included) */
 .card-detail-card :is(.cd-stat, .cd-rec){background:none; border:0; padding:2px 0;}
 .c2-levels{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; max-width:100%; font-size:12px; font-weight:800;}
