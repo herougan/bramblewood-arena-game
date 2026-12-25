@@ -142,6 +142,17 @@ async function browser(){
       await pg.evaluate("nav3SetLayout('" + lay + "'); renderMatchUI()"); await pg.waitForTimeout(1500);
       const r = await tools(lay).catch(e=> ({threw: String(e).slice(0, 160)}));
       ok(Object.values(r).every(v=> v === true), L + 'layout ' + lay + ': every tool opens or acts ' + JSON.stringify(r)); }
+    // 2026-12-25 (TESTDEBT8): a fight left while its last play was still landing never plays the next fight's Turn 1
+    if(w === 1366){
+      const ready = "matchState && matchState !== window.__old && document.querySelectorAll('#handStrip > .card-tile').length >= 3 && !document.querySelector('.vs-intro, .match-intro') && !matchState.resolving && !matchState._upkeep";
+      const fresh = async ()=>{ await pg.evaluate("window.__old = matchState; startConquestMatch('m11', '20-7'); 1"); await pg.waitForFunction(ready, null, {timeout: 60000}); await pg.waitForTimeout(3000); };
+      await fresh();
+      await pg.evaluate("window.__wbe = waitForBoardEntrances; window.__land = null; waitForBoardEntrances = ()=> window.__land ? Promise.resolve() : new Promise(r=>{ window.__land = r; }); void afterPlayerAction(1, {pass: true}); 1");
+      await pg.waitForFunction('window.__land', null, {timeout: 15000}); await fresh();
+      const at = "({old: matchState === window.__old, round: matchState.round, res: !!matchState.resolving})", was = await pg.evaluate(at);
+      await pg.evaluate("waitForBoardEntrances = window.__wbe; window.__land(); 1"); await pg.waitForTimeout(1500); const now = await pg.evaluate(at);
+      ok(!was.old && was.round === 1 && !was.res && now.round === 1 && !now.res, L + 'the fight before does not play this one\'s Turn 1 ' + JSON.stringify([was, now]));
+    }
     ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 600));
     await pg.close(); }
   await b.close(); srv.close();
