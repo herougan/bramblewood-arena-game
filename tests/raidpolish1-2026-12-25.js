@@ -35,7 +35,7 @@ const deckOf = k=>{ const o = {}; for(let i = 0; i < 5; i++) o[units[(k * 7 + i 
   const mk = (local, live, me)=>{ for(const k in store) delete store[k]; store.bramblewood_raid_part_attempts_v1 = JSON.stringify(local);
     return new Function('RaidM', 'localStorage', 'sbClient', 'liveRaidParts', 'ME', ["const LiveData = {available: true}; const RAID_PART_ATTEMPTS_KEY = 'bramblewood_raid_part_attempts_v1', RAID_CLAIMS_KEY = 'c', RANK_ORDER = ['B', 'A', 'S'];",
       'function myGhostOwnerId(){ return ME; } function myRaidInstance(){ return 1; } function raidRestartsFor(){ return []; }',
-      ...['loadRaidPartAttempts', 'raidOwnAttempts', 'raidRowsRead', 'currentRaidAttempts', 'raidClaimKey', 'raidBestRankOf', 'raidClaimsFor'].map(B.grab), 'return {raidClaimsFor, raidRowsRead};'].join('\n'))(RaidM, LS, {}, live, me); };
+      ...['loadRaidPartAttempts', 'raidOwnAttempts', 'RAID_READ_TRIES', 'raidRowsRead', 'currentRaidAttempts', 'raidClaimKey', 'raidBestRankOf', 'raidClaimsFor'].map(B.grab), 'return {raidClaimsFor, raidRowsRead};'].join('\n'))(RaidM, LS, {}, live, me); };
   const att = (o, part, dmg, at, x)=> Object.assign({raidId: 'goliath', part, cycle: last, owner: o, contribution: dmg, at}, x);
   const mine = [1, 2].map(i=> att('me', 'left', 300, S + i * H, {pushed: true})), rows = mine.map(a=> Object.assign({}, a, {at: a.at + 1234, live: true, sid: 'r' + a.at}));
   const kill = raid.parts.map((p, i)=> att('others', p.id, 1e6, S + (10 + i) * H, {live: true, sid: 'k' + i})), key = 'goliath:' + last;
@@ -44,10 +44,26 @@ const deckOf = k=>{ const o = {}; for(let i = 0; i < 5; i++) o[units[(k * 7 + i 
   const c3 = mk(m3, {[key]: {full: 1, rows: r3.concat(kill)}}, 'me').raidClaimsFor(raid);
   ok(c3.length === 1 && c3[0].mine === 900 && c3[0].reward.kind === 'kill', `2 three sent fights: 900 raid damage once, the raid fell (${JSON.stringify(c3.map(c=> [c.mine, c.reward.kind]))})`);
   ok(mk(m3, {}, 'me').raidClaimsFor(raid).length === 0, '2 last week waits for the server\'s list (it paid the held share for a raid that fell)');
-  const off = mk(m3, {[key]: {failed: true, rows: []}}, 'me').raidClaimsFor(raid);
+  const off = mk(m3, {[key]: {failed: 3, rows: []}}, 'me').raidClaimsFor(raid);
   ok(off.length === 1 && off[0].reward.kind === 'compensation' && off[0].mine === 900, '2 no answer from the server: this device\'s own fights decide');
   const pre = m3.map(a=> Object.assign({}, a, {owner: 'local-player', pushed: false})), c4 = mk(pre, {[key]: {full: 1, rows: kill}}, 'me').raidClaimsFor(raid);
   ok(c4.length === 1 && c4[0].mine === 900, '2 fights from before you signed in are still yours');
+  ok(mk(m3, {[key]: {failed: 1, rows: []}}, 'me').raidClaimsFor(raid).length === 0, '2 one dropped request: the claim still waits');
+  { // the retry: a failed read is asked again after 60 s, and its answer opens the full reward
+    let calls = 0, up = false, now = Date.now(); const D = {now: ()=> now}, live = {}, q = {}; ['select', 'eq', 'like', 'not', 'gte', 'order'].forEach(k=>{ q[k] = ()=> q; });
+    q.range = async ()=>{ calls++; if(!up) throw new Error('offline'); return {data: r3.concat(kill).map((a, i)=> ({id: i + 1, boss_id: 'goliath:' + a.part, owner_id: a.owner, display_name: 'x', damage: a.contribution, fought_at: new Date(a.at).toISOString()}))}; };
+    const F = new Function('RaidM', 'localStorage', 'sbClient', 'liveRaidParts', 'ME', 'Date', 'setTimeout', ["const LiveData = {available: true}, RAID_PART_ATTEMPTS_KEY = 'bramblewood_raid_part_attempts_v1', RAID_LIVE_PAGE = 1000, RAID_LIVE_MAX_ROWS = 20000;",
+      'function myGhostOwnerId(){ return ME; } function myRaidInstance(){ return 1; } function net1RaidSince(){ return ""; } function liveTableMissing(){ return false; } async function liveRefreshRaidRestarts(){} async function liveRaidInstance(){}',
+      ...['loadRaidPartAttempts', 'raidOwnAttempts', 'RAID_READ_TRIES', 'raidRowsRead', 'liveRefreshRaidParts', 'raidLastCycle'].map(B.grab), 'return {raidLastCycle, raidRowsRead};'].join('\n'))(RaidM, LS, {from: ()=> q}, live, 'me', Object.assign(function(x){ return new Date(x); }, {now: D.now, parse: Date.parse}), ()=> 0);
+    store.bramblewood_raid_part_attempts_v1 = JSON.stringify(m3);
+    globalThis.__retry = async ()=>{ await F.raidLastCycle(raid, cyc); await F.raidLastCycle(raid, cyc); ok(calls === 1 && F.raidRowsRead(raid, last) === 'wait', `2 a failed read is not repeated within 60 s (${calls})`);
+      now += 61000; up = true; await F.raidLastCycle(raid, cyc); ok(calls === 2 && F.raidRowsRead(raid, last) === 'yes', `2 after 60 s it is asked again, and answered (${calls})`);
+      const c = mk(m3, live, 'me').raidClaimsFor(raid); ok(c.length === 1 && c[0].reward.kind === 'kill' && c[0].mine === 900, '2 and the fallen raid pays as fallen'); }; }
+  { // the week turned during the fight: it is recorded in the new week, where it counts
+    let got = null; new Function('RaidM', 'recordRaidAttempt', 'Math', 'm', 'const raidFightRank = ()=> null, raidFightCardDrop = ()=> null, rollEggDrop = ()=> null, rankForHqFraction = ()=> null;' + B.grab('settleRaidPartAfterMatch') + ' settleRaidPartAfterMatch(m);')(RaidM, (d, part, c)=>{ got = c; return {gold: 0, dust: 0, contribution: 1}; }, Math, {raidDef: raid, raidPart: 'left', raidCycle: last, raidCastleStart: 100, winner: 0, players: {1: {hq: {hp: 5, maxHp: 10}}, 2: {hq: {hp: 40}}}});
+    ok(got === cyc, `2 a fight finished after the week turned counts for this week (${got} / ${cyc})`);
+    const at = {raidId: raid.id, part: 'left', owner: 'me', contribution: 500, at: Date.now()};
+    ok(!RaidM.generationState(raid, [Object.assign({cycle: last}, at)], RaidM.raidGenerations(raid, [Object.assign({cycle: last}, at)], Date.now(), {cycle: last})[0], last, Date.now()).contributors.me, '2 (in the old week it counted nowhere)'); }
   const cr = B.grab('claimRaidReward'), taken = new Function('localStorage', "const RAID_CLAIMS_KEY = 'c'; " + cr + ' return claimRaidReward;')({getItem: ()=> '{"goliath:1":5}'});
   ok(taken({id: 'goliath'}, {key: 'goliath:1', reward: {kind: 'kill'}}) === null, '2 a claim already taken pays nothing');
   const COS = require(path.join(ROOT, 'bramblewood-cosmetics.js')), titles = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/raids.json'), 'utf8')).flatMap(d=> Object.values((d.rewards || {}).tiers || {}).map(t=> t.title).filter(Boolean));
@@ -56,6 +72,7 @@ const deckOf = k=>{ const o = {}; for(let i = 0; i < 5; i++) o[units[(k * 7 + i 
 // ---- 3. a solo run picked up
 const flushMs = ms=> new Promise(r=> setTimeout(r, ms));
 (async()=>{
+  await globalThis.__retry();
   const deps = {makeSimEngine, defs: DEFS, defsHash: 'x', brambleHp: x=> x, recordEvents: false};
   for(const seed of [11, 12]){
     const run = (restore)=>{ const hub = C.createHub(), ev = []; const s = C.createSession({transport: hub.connect('me'), me: {peerId: 'me', name: 'Me', deck: deckOf(3), castleHp: 60}, host: true, code: 'SOLO01', typeId: 'hollow', deps, seed, batchMs: 0, autoPlay: 1, onEvent: (k, d)=> ev.push([k, d])}); s.ev = ev;

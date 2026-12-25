@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '91f307a22115', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '93eeef12f417', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18474,9 +18474,9 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mjd", sub:true, parent:"m4", shieldMap:22  , entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs."  , sequential:true,
     nodes: [
-      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:3, hqHp:10,   deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2}                 },
-      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:3, hqHp:14,   deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2}                   },
-      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:3, hqHp:16,   deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1}             },
+      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:0, enemyLevel:1, hqHp:16,   deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"giant-clam":1,"sea-turtle-elder":1,"fruit-bat-familiar":2}                 },
+      { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:0, enemyLevel:1,   deck:{"cave-centipede":4,"cave-pseudoscorpion":4,"pincushion-urchin":1,"reef-shark":1,"fruit-bat-familiar":2,"blind-cave-fish":2}                   },
+      { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:0, enemyLevel:1,   deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1}             },
       { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"dark"  , crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:0, enemyLevel:3,   deck:{"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"giant-clam":2,"electric-ray":1,"riptide-eel":1,"cave-cricket":4}                     },
     ]},
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
@@ -22687,7 +22687,7 @@ async function liveRefreshRaidParts(raidId, cycle){
       const res = await q.order('fought_at', {ascending:true}).order('id', {ascending:true}).range(from, from + RAID_LIVE_PAGE - 1);
       if(res.error){ error = res.error; break; } (res.data || []).forEach(r=> data.push(r)); if(!res.data || res.data.length < RAID_LIVE_PAGE) break;
     }
-    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; }
+    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; }
     LiveData.available = true;
     const got = (data||[]).map(r=>{ const k = RaidM.parsePartKey(r.boss_id); return {raidId, part: k.part, instance: k.instance, cycle, owner: r.owner_id, name: r.display_name, contribution: r.damage, at: Date.parse(r.fought_at)||0, live:true, sid: r.id}; });
     const rows = since ? net1RaidMerge(cur.rows, got) : got;
@@ -22695,7 +22695,7 @@ async function liveRefreshRaidParts(raidId, cycle){
     try{ await Promise.all([liveRefreshRaidRestarts(raidId, cycle), liveRaidInstance({id: raidId}, cycle, false)]); }catch(e){}
     if(myRaidInstance({id: raidId}, cycle) !== inst) liveRaidParts[key].at = 0;
     return true;
-  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; }
+  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; }
 }
 const NET1_RAID_FULL_MS = 60 * 60e3, NET1_RAID_OVERLAP_MS = 2 * 60e3;
 function net1RaidSince(cur, inst, now){
@@ -22822,7 +22822,8 @@ function currentRaidAttempts(def, cycle, inst){
   return live.concat(raidOwnAttempts(def, cycle).filter(a=> !a.pushed)).filter(a=> (a.instance || 1) === inst);
 }
 function raidOwnAttempts(def, cycle){ const me = myGhostOwnerId(); return loadRaidPartAttempts().filter(a=> a.raidId === def.id && a.cycle === cycle).map(a=> a.owner === 'local-player' && me !== a.owner ? Object.assign({}, a, {owner: me}) : a); }
-function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed) ? 'wait' : 'no'; }
+function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed >= RAID_READ_TRIES) ? 'wait' : 'no'; }
+const RAID_READ_TRIES = 3;
 const _raidNowCache = {};
 function currentRaidStateFor(def, now, opts){
   now = now || Date.now(); opts = opts || {};
@@ -23020,7 +23021,8 @@ function raidHubCardHTML(def){
     </span>
     <span class="rh-go" aria-hidden="true">›</span></button>`;
 }
-function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) !== 'wait' || !raidOwnAttempts(def, c).length) return Promise.resolve(false); return liveRefreshRaidParts(def.id, c); }
+function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) === 'yes' || !raidOwnAttempts(def, c).length) return Promise.resolve(false);
+  return liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && raidRowsRead(def, c) === 'wait') setTimeout(()=>{ if(playSubTab === 'raid' && !matchState && document.querySelector('.raid-hub, .raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }, 61000); return ch; }); }
 function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
   live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
@@ -23826,6 +23828,7 @@ function raidReplayPart(m){
 }
 function settleRaidPartAfterMatch(m){
   const def = m.raidDef;
+  m.raidCycle = Math.max(m.raidCycle | 0, RaidM.cycleOf(Date.now()));
   const dealt = Math.max(0, (m.raidCastleStart||0) - Math.max(0, m.players[2].hq.hp));
   const overwhelmed = m.players[2].hq.hp <= 0 && m.endReason!=='forfeit';
   m.raidRank = m.raidFull ? raidFightRank(m) : null;
