@@ -19,7 +19,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 ## Critic 2 06:20 (brief /home/claude/briefs/critic-0620.md), ranked by player impact
 - [ ] CRIT2-1 (lane A): deck editor at 390: 7 controls (one says "Hold Shift"), first pool card ~2 screens down
 - [ ] CRIT2-2 (card names, with CARDNAME2): evidence favours Look 2 + left-aligned names in the phone hand (only 33-42% of each name shows with 5 cards); CARDNAME1-1 needs the owner's confirm
-- [ ] CRIT2-3 RUNNING 07:45 (fx file + 1 line in A): loot chests show won cards with no names and replace the named card flip -> visible caption, NEW chip, tap opens the card pop
 - [ ] CRIT2-4 (lane A): pack summary at 390: 64 px cards, badges and confetti over names and buttons
 - [ ] CRIT2-5 (with E2E-RPG-5): the guest sign-in banner covers the open card detail
 - [ ] CRIT2-6 (lane A): silent taps: locked Claim all, bramble tiles, card tiles
@@ -31,7 +30,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - CRIT1-2's test must also cover: Card Collector fires for a brand-new guest right after Tutorial I with 2 cards owned (g390d-06-node-picked.png)
 
 ## Critic 04:50 (brief /home/claude/briefs/critic-0450.md), ranked by player impact
-- [ ] CRIT1-2 RUNNING 08:52 (lane A; release blocker: the owner said 'release when ready' 08:51): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
 - [ ] CRIT1-1 (lane A, with E2E-RPG-5): the Expedition tour's dialogue dock covers Start a run and every choice; stale bubbles reappear (boss match, end screen); tests run with the tour off
 - [ ] CRIT1-3 (card names, lane E after LANESPLIT): Expedition small card pictures have no names (leaders, army + Merge, Choose 1, foe army)
 - [ ] CRIT1-4 (card names, lane A): first-deck window says 'These 20 go with you' but shows 10 nameless tiles
@@ -61,7 +59,6 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [~] EXRULES1 IN REVIEW 09:08 (09be91c75: v4 Campfire Rest + 2 of Cook / Kindle / Drill / Tales; EXA-CAMP a, EXA-BOSS b, EXA-ALTAR6 b DONE from 288-seed measures; Devour at Level 10, RV 4, now +22.8 -> EXBAL2; tips + Unlocks texts)
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
 
@@ -88,6 +85,9 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- EXRULES1 (09:26, merged; review SHIP; 7 Expedition tests fresh; headroom 26,524): v4 Campfire choices; EXA-CAMP a / EXA-BOSS b / EXA-ALTAR6 b DONE; Devour at Level 10 (RV 4); tips; follow-ups: stale 'Drill takes two' comments, Tales MISSIONS check, ja drops the shell emoji
+- CRIT1-2 EXLEAK2 (09:40, merged; review SHIP; headroom 26,136): ownedCardIds() for the collector achievements + showcase; switchTab deck guard; follow-ups: guard -> switchTab('play'), 'First Steps in the Forge' claimable with no card levelled
+- CHESTNAME1 (09:40, merged; review SHIP; headroom 22,321): names + NEW! on chest cards, tap opens the card; follow-up: hide 'Sign in to view stats' inside the chest pop
 - CARDNAME1-FIX (08:52, merged; review SHIP; smoke 4 passed 3 cached; cardname1fix fresh pass on the batch, perf1205d / cardstat2 cached; headroom 28,499)
 - FACTIONKIT1+GUESTDECK4 (08:35, merged after re-review SHIP; smoke 4 passed 3 cached; ref5 / ref6 / fieldkinds2 / card-pass / budget2 / tutorial / perf1205d / decisions / fave / prog 8 passed 1 cached; headroom 28,921 chars): honest PG-walk references, 26 + 1 fight-deck fixes, Hummingbird Base slots; FACTIONKIT1-2 YET (apply it)
 - CRITC1 (07:05, merged after re-review SHIP; smoke 2 passed 5 cached; glossary1 / codex-book / z / expunlock1 / game-texts / perf1205d 3 passed 3 cached): 'road' in 38 texts x 12 packs; December tree reuses 2027-12's set; CRITC1-2 (rank tip) YET; arena_app.js literals -> lane A follow-up CRIT1-7B
