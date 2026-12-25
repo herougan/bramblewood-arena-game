@@ -798,7 +798,6 @@
  "Each of your units loses {n} Wait; your Flyers get an extra turn next combat.": "你的每个单位等待 -{n}；你的飞行单位在下次战斗中多行动一次。",
  "Each pack has its own cards: Pack 1, the Hedgerow Pouch (Maps 0-6), Pack 2, the Tidemire Chest (Maps 7-13), and Pack 3, the Highcrest Case (Maps 14-20).": "每个卡包都有自己的卡牌：卡包 1 树篱小袋（地图 0-6），卡包 2 潮沼宝箱（地图 7-13），卡包 3 高冠卡盒（地图 14-20）。",
  "Each pack may level up one card you own by 1.": "每个卡包可能让你拥有的一张卡升 1 级。",
- "Each place keeps its upgrades in its own Upgrades tab.": "每个地方的升级都在它自己的“升级”页签里。",
  "Each player holds a row and plays from their own hand. Your row's centre is yours alone. You may also play into an empty slot adjacent to one of your units, even in an ally's row; whoever claims it first gets it.": "每名玩家守一排，并从自己的手牌出牌。你那一排的中间格只属于你。你也可以出到与你的某个单位相邻的空位，即使在盟友那一排；谁先占到就归谁。",
  "Each Ready round its conditions hold, it pays {n} Lumber: a copy with +1/+1 grows in an adjacent slot.": "每个条件满足的可进行回合，它支付 {n} 木材：相邻空位长出一个自己的复制体，获得 +1/+1。",
  "Each Ready round its conditions hold: a copy with +1/+1 grows in an adjacent slot.": "每个条件满足的可进行回合：相邻空位长出一个自己的复制体，获得 +1/+1。",
@@ -7242,5 +7241,7 @@
  "The Temple blesses the ground of every match to come.": "神殿为之后的每场对局祝福战场。",
  "Tap your Level to open the Trail Tree.": "点你的等级,打开足迹之树。",
  "Meet {n} boss goals": "达成{n}个首领目标",
- "Complete {n} missions": "完成{n}个任务"
+ "Complete {n} missions": "完成{n}个任务",
+ "How others see you": "别人眼中的你",
+ "Sign in to save your progress": "登录以保存进度"
 }

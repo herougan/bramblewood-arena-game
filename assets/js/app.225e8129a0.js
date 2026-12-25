@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '967b76138b14', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '23367e4b8eb6', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -11100,7 +11100,7 @@ function profileUpgradesHTML(){
   const rows = FACILITY_UPGRADE_PLACES.filter(f=> featureUnlockedSafe(f.place)).map(f=>{ const u = facilityUpgradeState(f.place);
     return `<button type="button" class="pf-upg-row ${u.ready ? 'is-ready' : ''}" data-facility-upgrades="${f.place}" title="${escapeAttr(TX('ui.upg-sum-open'))}"><span class="pf-upg-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(f.label)}</b><small>${escapeHtml(TX('ui.upg-sum-steps', {n: u.done, of: u.of}))}</small>${u.ready ? `<em>${escapeHtml(TX('ui.upg-sum-ready'))}</em>` : ''}<span class="pf-go" aria-hidden="true">›</span></button>`; }).join('');
   if(!rows) return '';
-  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3><p class="panel-sub">${escapeHtml(TX('ui.upg-sum-sub'))}</p>${rows}</div>`;
+  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3>${rows}</div>`;
 }
 document.addEventListener('click', e=>{ const t = e.target && e.target.closest; if(!t) return;
   const go = e.target.closest('[data-facility-upgrades]'); if(go){ e.preventDefault(); openFacilityUpgrades(go.dataset.facilityUpgrades); return; }
@@ -17375,7 +17375,7 @@ function medalsGridHTML(){
       <span class="qn-medallion" style="--p:${pct}"><span>${t>=0 ? MEDAL_ICONS[t] : m.icon}</span></span>
       <span class="qn-medal-l">${escapeHtml(m.label)}</span><span class="qn-medal-v">${v.toLocaleString()}${next!=null ? `<small> / ${next.toLocaleString()}</small>` : ''}</span></div>`; }).join('');
 }
-function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals <small>lifetime stats: for bragging, not power</small></h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
+function profileMedalsHTML(){ return `<div class="panel pf-medals"><h3>🏅 Medals</h3><div class="qn-medals pf-medal-case">${medalsGridHTML()}</div></div>`; }
 function noticeQuestListHTML(q){
   const rows = [], bar = (v, g)=> `<span class="qn-bar"><span style="width:${Math.round(Math.min(1, v / Math.max(1, g))*100)}%"></span></span>`;
   q.dailyList.slice().sort((a, b)=> a.slot - b.slot).forEach(x=>{ if(q.claimedDaily.includes(x.id)) return; const v = dailyNoticeProgress(q, x); rows.push({k:'Daily', ico: QUEST_ICON[x.counter] || '📜', label:x.label, v, g:x.goal, go:'.qn-daily'}); });
@@ -37331,7 +37331,7 @@ function cos2StripHTML(){
   const scOpen = COS.unlocked(((COS.catalogue.proposedSlots || [])[0] || {}).unlock, ctx), sd = scOpen && prof.showcaseCard ? defs[prof.showcaseCard] : null;
   const sc = sd && !sd.locked && !sd.test ? `<span class="cos2-show" title="${escapeAttr(TX('ui.cos2-showcase'))}">${cardTileHTML(sd, {inPlay: true})}</span>` : '';
   const isNew = COS.items().some(it=> COS.isNew(it.id, c));
-  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
+  return `<div class="cos2-strip">${badges}${lvChip}${coll}${lines}${sc}<button type="button" class="btn small pf-rivals" id="pfRivalsBtn">👁 ${escapeHtml(TX('ui.pf-others'))}</button><button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
 }
 function cos2AchvChipsHTML(achvId){
   return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
@@ -49400,9 +49400,7 @@ function guildBrowseListHTML(list){
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
   const rank = rankForRating(myRating);
-  return `<div class="panel player-preview-panel">
-    <h2>⚔️ What rivals see</h2>
-    <p class="panel-sub">This is you on the other side of the board: your name and look, and the deck you play with (your active deck${d ? `, “${escapeHtml(d.name)}”` : ''}).</p>
+  return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar())  }>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
@@ -49414,30 +49412,28 @@ function playerPreviewHTML(){
     </div>
   </div>`;
 }
+function openRivalsView(){
+  bwSheet({title: TX('ui.pf-others'), body: playerPreviewHTML(), onOpen: ov=>{ const b = ov.querySelector('#ppEditDeckBtn'); if(b) b.onclick = ()=>{ bwSheetClose(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); }; }});
+}
 const PERSONAL_KEY = 'bramblewood_personal_v1';
 function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function savePersonal(p){ try{ localStorage.setItem(PERSONAL_KEY, JSON.stringify(p)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function aboutYouHTML(){
   const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
-  return `<details class="panel about-you" ${p.hobby || p.birthday ? '' : 'open'}><summary><h3>🌱 About you <small>optional</small></h3></summary>
-    <p class="panel-sub">Only you can see these. ${isSignedIn() ? 'Saved privately with your account.' : 'Saved on this device.'}</p>
-    <label class="ay-row"><span>Hobby</span><input type="text" id="ayHobby" maxlength="40" placeholder="e.g. birdwatching" value="${escapeAttr(p.hobby || '')}"></label>
-    <div class="ay-row"><span>Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
-      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>
-    <p class="panel-sub ay-note">🎂 On your birthday the Bramblewood leaves you a gift. No year needed.</p>
-  </details>`;
+  return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
 }
 function wireAboutYou(){
-  const h = document.getElementById('ayHobby'), m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
-  if(!h) return;
+  const m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
+  if(!m) return;
   const save = ()=>{
-    const p = loadPersonal(); p.hobby = h.value.trim().slice(0, 40);
-    if(m.value && d.value){ const md = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`; if(md !== p.birthday){ p.birthday = md; } }
+    const p = loadPersonal();
+    if(m.value && d.value) p.birthday = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`;
     else if(!m.value && !d.value) delete p.birthday;
     savePersonal(p); checkBirthdayGift();
   };
-  h.addEventListener('change', save); m.addEventListener('change', save); d.addEventListener('change', save);
+  m.addEventListener('change', save); d.addEventListener('change', save);
 }
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};
 function checkBirthdayGift(){
@@ -49480,7 +49476,7 @@ function profileCollectionCardHTML(){
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
     <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
-      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span><small>${escapeHtml(TX('ui.score-sub'))}</small></span>
+      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
@@ -49781,24 +49777,12 @@ function profileHeroHTML(){
     </button>
     <div class="pf-who">
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
-      <div class="pf-status">${isSignedIn() ? '<span class="pf-dot ok"></span>Synced to your account' : '<span class="pf-dot"></span>Guest · saved on this device'}${cloudCardAdmin ? ' · <span class="admin-badge">🛡 Admin</span>' : ''}</div>
-      ${''  }
+      ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
+    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
       <span class="conquest-rank-badge">${rank.label}</span>
-      <small>Rating ${Math.round(myRating)}</small>
     </div>
     ${cos2StripHTML()  }
-  </section>`;
-}
-function profileTilesHTML(){
-  const c = collectionStats(), L = playerLevelInfo();
-  const pct = (a, b)=> b ? Math.round(a/b*100) : 0;
-  const tile = (ico, big, label, sub, bar, tip)=> `<div class="pf-tile" title="${escapeAttr(tip)}"><span class="pf-tile-ico">${ico}</span><b>${big}</b><span class="pf-tile-k">${label}</span>${bar!=null ? `<span class="pf-tile-bar"><span style="width:${bar}%"></span></span>` : ''}<small>${sub}</small></div>`;
-  return `<section class="pf-tiles">
-    ${tile('📚', c.levelSum, 'Collection level', `the sum of every owned card's level (max ${c.levelMax})`, pct(c.levelSum, c.levelMax), 'Every card you own, added up by its Forge level')}
-    ${tile('🗂️', pct(c.owned, c.total) + '%', 'Collection', `${c.owned} of ${c.total} cards unlocked`, pct(c.owned, c.total), 'How many of the game’s cards you have unlocked')}
-    ${tile('🎨', pct(c.skins, c.skinTotal) + '%', 'Skins', `${c.skins} of ${c.skinTotal} (plain + foil per card)`, pct(c.skins, c.skinTotal), 'Each card has a plain print and a foil; more finishes are coming')}
   </section>`;
 }
 function profileAchievementsCardHTML(){
@@ -49812,18 +49796,14 @@ function profileAchievementsCardHTML(){
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
-function profileAccountHTML(){
-  if(!isSignedIn()) return `<div class="panel pf-account" id="cloudAccountPanel"><h3>🔑 Sign in</h3><p class="panel-sub">Save your progress to an account and play online. <span id="cloudSyncStatusLine"></span></p>${authFormHTML('profile')}</div>`;
-  return `<div class="panel pf-account" id="cloudAccountPanel">
-    <h3>☁️ Account</h3>
-    <dl class="pf-facts">
-      <dt>Signed in as</dt><dd><b>${escapeHtml(cloudUserLabel || 'Your account')}</b>${cloudUserEmail && cloudUserEmail !== cloudUserLabel ? `<small>${escapeHtml(cloudUserEmail)}</small>` : ''}</dd>
-      <dt>Sync</dt><dd id="cloudSyncStatusLine">Checking…</dd>
-    </dl>
+function profileAccountHTML(extra){
+  const on = isSignedIn();
+  const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
     ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
-      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}
-    <button type="button" class="btn small" id="cloudSignOutBtn">Sign out</button>
-  </div>`;
+      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX('ui.pf-signin'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+    ${body}${extra}
+  </details>`;
 }
 function openCharacterEditor(){
   let ov = document.getElementById('pfCharOverlay');
@@ -49975,28 +49955,21 @@ function wireTutorialReset(root){
 }
 function renderProfile(){
   const root = document.getElementById('view-profile');
+  const bg = typeof conquestSelectedMap === 'string' && TENT_BG.has(conquestSelectedMap) ? conquestSelectedMap : 'm1';
   root.innerHTML = `<div class="pf">
+    <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
     ${profileHeroHTML()}
     ${res3LevelTrackHTML()  }
-    ${profileTilesHTML()}
-    <div class="pf-grid">
-      <div class="pf-col">
-        <div class="panel pf-wallet"><h3>👛 Wallet</h3><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : []  ).map(k=> currencyPillHTML(k)).join('')}</div></div>
-        ${profileCollectionCardHTML()  }
-        ${profileAchievementsCardHTML()}
-        ${profileUpgradesHTML()  }
-        ${profileMedalsHTML()  }
-        ${playerPreviewHTML()}
-      </div>
-      <div class="pf-col">
-        ${profileAccountHTML()}
-        ${aboutYouHTML()}
-        ${tutorialResetHTML()  }
-        <button class="btn danger pf-logout" id="logoutBtn">🚪 Log out of this device</button>
-        ${adminProfileToolsHTML()}
-      </div>
+    <div class="pf-sheet">
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : []  ).map(k=> currencyPillHTML(k)).join('')}</div></div>
+      ${profileCollectionCardHTML()  }
+      ${profileAchievementsCardHTML()}
+      ${profileUpgradesHTML()  }
+      ${profileMedalsHTML()  }
+      ${loadRecentOpponents().length ? matchLogPanelHTML()   : ''}
+      ${profileAccountHTML(aboutYouHTML() + tutorialResetHTML()   + `<button type="button" class="btn small ghost pf-logout" id="logoutBtn">🚪 ${escapeHtml(TX(isSignedIn() ? 'ui.pf-signout' : 'ui.pf-logout'))}</button>`)}
     </div>
-    ${matchLogPanelHTML()  }
+    ${adminProfileToolsHTML()}
   </div>`;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
@@ -50004,18 +49977,13 @@ function renderProfile(){
   document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; }
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
-  const ppEdit = document.getElementById('ppEditDeckBtn'); if(ppEdit) ppEdit.addEventListener('click', ()=>{ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+  document.getElementById('pfRivalsBtn').onclick = openRivalsView;
   document.getElementById('logoutBtn').addEventListener('click', async()=>{
     if(isSignedIn()){ if(!(await bwAsk(TX('dialog.log-out-your-progress-is-saved')))) return; signOutAndSwitch(); return; }
     if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
     clearMyProfile();
     matchHistoryList = null;
     showLoginScreen();
-  });
-  const signOutBtn = document.getElementById('cloudSignOutBtn');
-  if(signOutBtn) signOutBtn.addEventListener('click', async ()=>{
-    if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved')))) return;
-    await signOutAndSwitch();
   });
   const statusLine = document.getElementById('cloudSyncStatusLine');
   if(statusLine) statusLine.textContent = !sbClient ? 'Cloud sync unavailable right now.' : (isSignedIn() ? '✅ Active, your progress is backed up' : (cloudReady ? 'Playing as a guest.' : 'Connecting…'));

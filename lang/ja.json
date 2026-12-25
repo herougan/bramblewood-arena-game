@@ -798,7 +798,6 @@
  "Each of your units loses {n} Wait; your Flyers get an extra turn next combat.": "味方ユニットそれぞれの待機 -{n}。飛行ユニットは次の戦闘で1回多く動く。",
  "Each pack has its own cards: Pack 1, the Hedgerow Pouch (Maps 0-6), Pack 2, the Tidemire Chest (Maps 7-13), and Pack 3, the Highcrest Case (Maps 14-20).": "パックごとに入るカードが違います：パック1は生け垣の小袋（マップ0～6）、パック2はタイドマイアの宝箱（マップ7～13）、パック3はハイクレストのケース（マップ14～20）。",
  "Each pack may level up one card you own by 1.": "各パックは、持っているカード1枚のレベルを1上げることがあります。",
- "Each place keeps its upgrades in its own Upgrades tab.": "各施設の強化は、それぞれの「強化」タブにあります。",
  "Each player holds a row and plays from their own hand. Your row's centre is yours alone. You may also play into an empty slot adjacent to one of your units, even in an ally's row; whoever claims it first gets it.": "各プレイヤーは1列を受け持ち、自分の手札から出します。自分の列の中央は自分だけのものです。自分のユニットに隣接する空きマスなら、味方の列にも出せます。先に取った人のものです。",
  "Each Ready round its conditions hold, it pays {n} Lumber: a copy with +1/+1 grows in an adjacent slot.": "条件を満たす準備OKのラウンドごとに木材{n}を支払い、隣接するマスに+1/+1のコピーが育つ。",
  "Each Ready round its conditions hold: a copy with +1/+1 grows in an adjacent slot.": "条件を満たす準備OKのラウンドごとに、隣接するマスに+1/+1のコピーが育つ。",
@@ -7242,5 +7241,7 @@
  "The Temple blesses the ground of every match to come.": "神殿はこれからの全ての対戦の地を祝福する。",
  "Tap your Level to open the Trail Tree.": "レベルをタップすると旅路の木が開く。",
  "Meet {n} boss goals": "ボス目標を{n}個達成",
- "Complete {n} missions": "ミッションを{n}個達成"
+ "Complete {n} missions": "ミッションを{n}個達成",
+ "How others see you": "相手から見たあなた",
+ "Sign in to save your progress": "ログインして進行状況を保存"
 }

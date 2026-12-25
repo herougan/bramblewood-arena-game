@@ -798,7 +798,6 @@
  "Each of your units loses {n} Wait; your Flyers get an extra turn next combat.": "உன் ஒவ்வொரு அலகும் {n} காத்திருப்பை இழக்கும்; உன் பறக்கும் அலகுகள் அடுத்த சண்டையில் கூடுதல் முறை பெறும்.",
  "Each pack has its own cards: Pack 1, the Hedgerow Pouch (Maps 0-6), Pack 2, the Tidemire Chest (Maps 7-13), and Pack 3, the Highcrest Case (Maps 14-20).": "ஒவ்வொரு பொதிக்கும் தனி அட்டைகள்: பொதி 1, Hedgerow Pouch (வரைபடங்கள் 0-6), பொதி 2, Tidemire Chest (7-13), பொதி 3, Highcrest Case (14-20).",
  "Each pack may level up one card you own by 1.": "ஒவ்வொரு பொதியும் உங்களிடம் உள்ள ஒரு அட்டையை 1 நிலை உயர்த்தலாம்.",
- "Each place keeps its upgrades in its own Upgrades tab.": "ஒவ்வொரு இடமும் அதன் மேம்பாடுகளைத் தன் சொந்த மேம்பாடுகள் தாவலில் வைத்திருக்கும்.",
  "Each player holds a row and plays from their own hand. Your row's centre is yours alone. You may also play into an empty slot adjacent to one of your units, even in an ally's row; whoever claims it first gets it.": "ஒவ்வொரு வீரரும் ஒரு வரிசையைப் பிடித்து தம் கையிலிருந்து விளையாடுவார். உங்கள் வரிசையின் நடு இடம் உங்களுக்கு மட்டுமே. உங்கள் அலகு ஒன்றுக்கு அடுத்துள்ள காலி இடத்திலும், கூட்டாளியின் வரிசையில் இருந்தாலும், விளையாடலாம்; முதலில் கோருபவருக்கே அந்த இடம்.",
  "Each Ready round its conditions hold, it pays {n} Lumber: a copy with +1/+1 grows in an adjacent slot.": "நிபந்தனைகள் பொருந்தும் ஒவ்வொரு தயார் சுற்றிலும் அது {n} மரத்தைச் செலுத்தும்: +1/+1 உடன் அதன் நகல் அடுத்துள்ள இடத்தில் வளரும்.",
  "Each Ready round its conditions hold: a copy with +1/+1 grows in an adjacent slot.": "நிபந்தனைகள் பொருந்தும் ஒவ்வொரு தயார் சுற்றிலும்: +1/+1 உடன் அதன் நகல் அடுத்துள்ள இடத்தில் வளரும்.",
@@ -7243,5 +7242,7 @@
  "The Temple blesses the ground of every match to come.": "கோயில் வரும் ஒவ்வொரு போட்டியின் நிலத்தையும் ஆசீர்வதிக்கும்.",
  "Tap your Level to open the Trail Tree.": "பாதை மரத்தைத் திறக்க உன் நிலையைத் தட்டு.",
  "Meet {n} boss goals": "{n} தலைவன் இலக்குகளை எட்டு",
- "Complete {n} missions": "{n} பணிகளை முடி"
+ "Complete {n} missions": "{n} பணிகளை முடி",
+ "How others see you": "மற்றவர்கள் உங்களைப் பார்க்கும் விதம்",
+ "Sign in to save your progress": "முன்னேற்றத்தைச் சேமிக்க உள்நுழையவும்"
 }

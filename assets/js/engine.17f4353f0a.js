@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=44de8d93eb", "es": "assets/lang/es.js?v=934e1619f4", "fr": "assets/lang/fr.js?v=f45aeef9d9", "id": "assets/lang/id.js?v=b4fac56224", "it": "assets/lang/it.js?v=496373c9c7", "ja": "assets/lang/ja.js?v=00952c6777", "ko": "assets/lang/ko.js?v=f2d9272624", "pt": "assets/lang/pt.js?v=b889f78d00", "ta": "assets/lang/ta.js?v=62ca5fd2f9", "tl": "assets/lang/tl.js?v=18cba70553", "zh-Hans": "assets/lang/zh-Hans.js?v=b1060ea00d", "zh-Hant": "assets/lang/zh-Hant.js?v=2123289780"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=954bfa9c49", "es": "assets/lang/es.js?v=a0a7d27b40", "fr": "assets/lang/fr.js?v=a6e14189ed", "id": "assets/lang/id.js?v=a80691f93f", "it": "assets/lang/it.js?v=102ff645fd", "ja": "assets/lang/ja.js?v=30cad8a955", "ko": "assets/lang/ko.js?v=5124954a72", "pt": "assets/lang/pt.js?v=99c4506d4f", "ta": "assets/lang/ta.js?v=f46ba57636", "tl": "assets/lang/tl.js?v=7747988b69", "zh-Hans": "assets/lang/zh-Hans.js?v=29bcf1ba59", "zh-Hant": "assets/lang/zh-Hant.js?v=09cf020b48"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26441,7 +26441,6 @@ const TEXT =  {
   "ui.nest-upg-btn": "🔨 Build the next nest",
   "ui.nest-upg-all": "All nests are built.",
   "ui.upg-sum-title": "⬆️ Upgrades",
-  "ui.upg-sum-sub": "Each place keeps its upgrades in its own Upgrades tab.",
   "ui.upg-sum-steps": "{n}/{of} upgrades",
   "ui.upg-sum-ready": "one is ready",
   "ui.upg-sum-open": "Open its Upgrades tab",
@@ -31493,7 +31492,11 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.pf-others": "How others see you",
+  "ui.pf-signin": "Sign in to save your progress",
+  "ui.pf-signout": "Sign out",
+  "ui.pf-logout": "Log out of this device"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
