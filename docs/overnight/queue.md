@@ -3,6 +3,19 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 - [ ] SELF1-1 LANESPLIT (lane A, next after CARDNAME1-FIX; replaces LOAD3; brief /home/claude/briefs/selfcheck-0535.md): Expedition UI -> bramblewood-expedition-ui.js, puzzle screens -> bramblewood-puzzle-ui.js (hooks + ensureGroup), puzzle data lazy via setData; >= 400 K chars headroom; then EXUI1 / EXFEEL1 (lane E) and PUZZLE2-4 (lane P) run beside lane A. Was LOAD3: win back app-script headroom (perf1205d ceiling 9e6, now ~8.98e6): move rarely opened screens into split groups (tools/build/load_groups.json, LOAD2's ensureGroup) and puzzle data out of the app script (fetched or grouped on first open); target >= 400 KB headroom, no ceiling raise
 
+## Critic 3 07:50 (brief /home/claude/briefs/critic-0750.md; the Expedition after tonight's merges), ranked
+- [ ] CRIT3-1 (lane E/A): bramble Health is never on screen though 9+ options trade it; stated costs wrong under the 14 floor (Drain "-12" costs 7, then 0)
+- [ ] CRIT3-2 (lane E/A): activity choices give no feedback (no result toast for 6 of 6 options)
+- [ ] CRIT3-3 (sent to EXRULES1): raw keys ui.ex4-task-goals / ui.ex4-task-missions on Unlocks
+- [ ] CRIT3-4 (lane A): pacing: matches 7-15 rounds (64-139 s at Fast auto), 2 of 4 ended with both decks empty; human round ~3+ min vs E2's 2.5 -> a Finish button when no cards are left, 3x Auto
+- [ ] CRIT3-5 (E + C): option lines don't say which cards / how long (Whetstone, Cook vs Rest, Blood Price); Trim has no line; greyed options give no reason
+- [ ] CRIT3-6 (E, with EXFEEL1): the run's end points nowhere (no Trail Tree / Unlocks / marks link; chips not tappable)
+- [ ] CRIT3-7 (lane R, economy DONE): Shells pile up (290-446 unspent; sim 121-164); 32% of runs never see the Shop
+- [ ] CRIT3-8 (E/A): Merge hidden behind the 🃏 pill, no cue when a twin can merge
+- [ ] CRIT3-9 (C + 1 line A): Expedition vs RPG words ("Exploration" and "Expedition" boxes together; "card sets" vs "Card bundles"; nothing says the week's pick goes to the collection)
+- [ ] CRIT3-10 (E + C): the won run: Endless can't lose the clear but doesn't say so; the week's pick sits under "Start a run"
+- Note for EXRULES1 (sent): expTutMoment4 maps every activity to one tip line. Note for EXBAL2: heal-after-fight artefacts do little in v4
+
 ## Critic 2 06:20 (brief /home/claude/briefs/critic-0620.md), ranked by player impact
 - [ ] CRIT2-1 (lane A): deck editor at 390: 7 controls (one says "Hold Shift"), first pool card ~2 screens down
 - [ ] CRIT2-2 (card names, with CARDNAME2): evidence favours Look 2 + left-aligned names in the phone hand (only 33-42% of each name shows with 5 cards); CARDNAME1-1 needs the owner's confirm
@@ -18,7 +31,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - CRIT1-2's test must also cover: Card Collector fires for a brand-new guest right after Tutorial I with 2 cards owned (g390d-06-node-picked.png)
 
 ## Critic 04:50 (brief /home/claude/briefs/critic-0450.md), ranked by player impact
-- [ ] CRIT1-2 (lane A, NEXT after CARDNAME1-FIX, small): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
+- [ ] CRIT1-2 RUNNING 08:52 (lane A; release blocker: the owner said 'release when ready' 08:51): Expedition card copies count as owned main-game cards -> Card Collector achievement pays Dust / Gold (breaks E4: 0 currency leaks); fix achievementContext
 - [ ] CRIT1-1 (lane A, with E2E-RPG-5): the Expedition tour's dialogue dock covers Start a run and every choice; stale bubbles reappear (boss match, end screen); tests run with the tour off
 - [ ] CRIT1-3 (card names, lane E after LANESPLIT): Expedition small card pictures have no names (leaders, army + Merge, Choose 1, foe army)
 - [ ] CRIT1-4 (card names, lane A): first-deck window says 'These 20 go with you' but shows 10 nameless tiles
@@ -35,8 +48,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 ## Lane A: arena_app.js (one at a time)
 
-- [ ] SPREAD1-APP: move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
-- [~] CARDNAME1-FIX IN REVIEW 08:01 (00a1f1572: names fit inside the scroll; 59 px desktop tile hides names needing a 3rd line; new test 177/177 fresh)
+- [ ] SPREAD1-APP (+ lower spread1's Map 21 cap from 12 to 10): move the Stomping Grounds 21 -> 24 and the Test Lab 21 -> 27 (SPREAD1-1)
 - [ ] E2E-RPG-5: the NPC dialogue dock tappable over the guest's sign-in window
 - [ ] EXFEEL1: Expedition effects and sound (artefacts, hearts, the 10th win, missions, Level-up)
 - [ ] PUZZLE2: puzzle frame + Look closer + Who goes there? (docs/design/puzzle1-2026-12-16.md section 7)
@@ -49,12 +61,11 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [ ] EXRULES1 RUNNING 06:54 (+ TREETIP + Devour uses Level 10 stats, RV 4; decides EXA-CAMP / EXA-BOSS / EXA-ALTAR6 from measures, DONE reversible):: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
+- [~] EXRULES1 IN REVIEW 09:08 (09be91c75: v4 Campfire Rest + 2 of Cook / Kindle / Drill / Tales; EXA-CAMP a, EXA-BOSS b, EXA-ALTAR6 b DONE from 288-seed measures; Devour at Level 10, RV 4, now +22.8 -> EXBAL2; tips + Unlocks texts)
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
 
 ## Lane B: cards.json / decks
-- [~] FACTIONKIT1+GUESTDECK4 FIXING 06:54 (review FIX FIRST: ref6 floor n>200 vs 161 fights; bal24 pin 36 -> 37 + mtg pro_ease rows; FACTIONKIT1-2 must state the gap; GUESTDECK4-1 / protocol say REF6 not re-run but it was)
 - [ ] TESTDEBT6 (after gd4kit merges; + fieldperf2 frost check failing on the batch head): pref + bal24 (PRO-ease marks) fail on the batch head; ref6's index.html label check stale (labels live in asset files); winrate-panel 5 failures (Maps 51-56 report); road-rarity 49 (TESTDEBT4-B29, also on main)
 - [ ] FACTIONKIT2: Hummingbirds at Map 0 need a 3-Attack card at Map 0's budget (card-stat change; owner cards: numbers only)
 - [ ] GUESTDECK5: 14 fights 20+ too easy on the honest yardstick (30-4, 28-5, 28-7, 27-4, 25-7, 38-5, 41-5, 46-4, 46-10, 45-2, 45-3 + bosses 30-7, 37-7, 36-3); full curve pass
@@ -77,6 +88,8 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] CHEST4-FLAKE, NAME1, ALTART1-CODE (lane A when free)
 
 ## Done tonight
+- CARDNAME1-FIX (08:52, merged; review SHIP; smoke 4 passed 3 cached; cardname1fix fresh pass on the batch, perf1205d / cardstat2 cached; headroom 28,499)
+- FACTIONKIT1+GUESTDECK4 (08:35, merged after re-review SHIP; smoke 4 passed 3 cached; ref5 / ref6 / fieldkinds2 / card-pass / budget2 / tutorial / perf1205d / decisions / fave / prog 8 passed 1 cached; headroom 28,921 chars): honest PG-walk references, 26 + 1 fight-deck fixes, Hummingbird Base slots; FACTIONKIT1-2 YET (apply it)
 - CRITC1 (07:05, merged after re-review SHIP; smoke 2 passed 5 cached; glossary1 / codex-book / z / expunlock1 / game-texts / perf1205d 3 passed 3 cached): 'road' in 38 texts x 12 packs; December tree reuses 2027-12's set; CRITC1-2 (rank tip) YET; arena_app.js literals -> lane A follow-up CRIT1-7B
 - LABDOD1-SIM (06:54, merged after re-review SHIP; smoke 2 passed 5 cached; labdod1 / expasync2b / 3 / 4 / rogue2 / expunlock1 / spread1 / perf1205d 9 passed fresh): sim bot policy, activity options measured + retuned, the bag (RV 3), EXA-40..47; the heart rule not adopted -> EXBAL2; expasync5 e2e still to run
 - FK2FIX (06:37, merged): fieldkinds2 green (GUESTDECK2 swapped 9-5's last Crab -> Crab Shells off 9-5, FK2FIX-1 DONE; TESTDEBT5's QUICK-2 wording -> log line re-pinned)

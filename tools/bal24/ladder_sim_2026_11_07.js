@@ -77,7 +77,7 @@ function cmdPools() {
     maps.forEach(map => { files[map.id] = { about: 'Package BAL24: the collections of ' + k + ' simulated players arriving at ' + map.name + ' (tools/bal24/ladder_sim_2026_11_07.js pools; read by tools/opt/deckopt.js --mode prog --pool-file). copies: null = unlimited (Base / starter). levels: absolute card levels where not the card\'s own. No "id": tools/opt/ref_decks.js skips it.',
       tool: 'tools/bal24/ladder_sim_2026_11_07.js ' + VERSION, mapId: map.id, arrival: a, level: refLevelOf(gm, map), maps: { [gm.G.mapNumberOf(map.id)]: { mapId: map.id, name: map.name, seeds: {} } } }; });
     for (let p = 1; p <= k; p++) {
-      const st = R5.walk(playerSeed(p), a, () => null), owned = Object.keys(st.owned).sort();
+      const st = R5.walk(playerSeed(p), a, () => null, { /* 2026-12-25 (GUESTDECK4): the PG walk (GUESTDECK1-1: the cards a player really holds); was the pre-PG walk */ pg: true }), owned = Object.keys(st.owned).sort();
       maps.forEach(map => { const f = files[map.id], level = f.level, ent = f.maps[gm.G.mapNumberOf(map.id)];
         const pool = owned.filter(id => O.deckable(gm, id) && g5.D[id]), leader = R5.chooseLeader(g5, pool, a, {}) /* the strongest card that may lead in the collection */;
         const deckPool = pool.filter(id => id !== leader), copies = {}, levels = {};

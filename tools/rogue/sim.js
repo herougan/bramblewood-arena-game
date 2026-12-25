@@ -12,7 +12,8 @@ const B = require(path.join(ROOT, 'tools/lib_bramble.js')), G = B.G, E = B.E;
 const EX0 = JSON.parse(JSON.stringify(R.EX));
 const POOLS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-pools.json'), 'utf8')).maps;
 const poolOf = id=> [...new Set([].concat((POOLS[id] || {}).cards || [], (POOLS[id] || {}).special || []))]; // mapPoolIds of a main map
-const ctx = {defs: B.CARD_DEFS_BASELINE, road: R.roadFrom(G.CONQUEST_MAPS.filter(m=> !m.sub), poolOf)};
+const ctx = {defs: B.CARD_DEFS_BASELINE, road: R.roadFrom(G.CONQUEST_MAPS.filter(m=> !m.sub), poolOf),
+  lv10: id=>{ const b = ctx.defs[id]; return b ? G.statsBeyondLevel(b, Math.max(G.cardBaseLevel(b), 10)) : null; }}; // EXRULES1 (2026-12-25): a card's Level 10 stats, as the page's expeditionCtx gives them (Devour)
 const PLAYER_AI = 1; // the road measure's reference player (playReferenceGame)
 // ROGUE4 (2026-12-16): minutes at about 18 s a round (qa2-2026-11-03: 5-8 rounds took 60-130 s on CPU Auto), other stops as the spec reckons them.
 const SEC = {round: 18, opener: 6, camp: 20, peddler: 30, event: 20, step: 8, start: 30};

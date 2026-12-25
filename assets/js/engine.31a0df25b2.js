@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4c3e10c112", "es": "assets/lang/es.js?v=28cab048a5", "fr": "assets/lang/fr.js?v=5d4d363149", "id": "assets/lang/id.js?v=64ceb05627", "it": "assets/lang/it.js?v=ac006e4786", "ja": "assets/lang/ja.js?v=6aa0d0c4a3", "ko": "assets/lang/ko.js?v=d58a646455", "pt": "assets/lang/pt.js?v=13cadcb061", "ta": "assets/lang/ta.js?v=cd49e87412", "tl": "assets/lang/tl.js?v=7d9d328571", "zh-Hans": "assets/lang/zh-Hans.js?v=b61edbf862", "zh-Hant": "assets/lang/zh-Hant.js?v=afd9c18a5a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=754ff00629", "es": "assets/lang/es.js?v=5738d93050", "fr": "assets/lang/fr.js?v=ae8fece85a", "id": "assets/lang/id.js?v=ef123727c3", "it": "assets/lang/it.js?v=3b252ff11b", "ja": "assets/lang/ja.js?v=2f7fd3f293", "ko": "assets/lang/ko.js?v=a5e9c08d50", "pt": "assets/lang/pt.js?v=f640975431", "ta": "assets/lang/ta.js?v=eb68b069c5", "tl": "assets/lang/tl.js?v=9cc0ee85f9", "zh-Hans": "assets/lang/zh-Hans.js?v=f47634adcf", "zh-Hant": "assets/lang/zh-Hant.js?v=2ebd68b634"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31506,7 +31506,18 @@ const TEXT =  {
   "ui.pz-map-head": "Map {n} · {name}",
   "ui.pz-locked": "Not found yet",
   "ui.pz-go": "Go",
-  "ui.pz-close": "Close"
+  "ui.pz-close": "Close",
+  "ui.ex-op-drill": "Drill",
+  "ui.ex-op-drill-d": "A card gets +{n}/+{n} next match.",
+  "ui.ex-op-tales": "Tales",
+  "ui.ex-op-tales-d": "Swap your 🐚 missions for new ones.",
+  "ui.ex-tut-lab": "The Laboratory bends a card: a new skill, a copy, or a rarer card.",
+  "ui.ex-tut-forge": "The Forge toughens your cards and your bramble for the whole run.",
+  "ui.ex-tut-altar": "The Altar trades: give something up for something better.",
+  "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
+  "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
+  "ui.ex4-task-goals": "Meet {n} boss goals",
+  "ui.ex4-task-missions": "Complete {n} missions"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

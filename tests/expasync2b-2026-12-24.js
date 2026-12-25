@@ -178,7 +178,12 @@ function walk(seed, day, pr, o){
   settle(bare, true); eq(bare.boss.met, [], 'a boss fight without facts meets no goal');
   const keep = EX.BOSS.COUNTS, cw = clone(five); try{ EX.BOSS.COUNTS = true; settle(heart, false, none); ok(heart.hearts === h0 - 1 && heart.losses === five.losses + 1, 'COUNTS true: a lost boss costs a heart like a match');
     settle(cw, true, hit); ok(cw.wins === w0 + 1 && cw.boss.met.length === met.length, 'COUNTS true: a won boss counts toward the 10; its goals pay the same'); } finally { EX.BOSS.COUNTS = keep; }
-  ok(EX.BOSS.COUNTS === false, 'the default: the boss is goals only');
+  ok(EX.BOSS.COUNTS === false, 'the default: the boss is goals only (decided 12-25, EXA-BOSS)');
+  // 2026-12-25 (EXRULES1): with COUNTS true a record may hold r wins at round r past the boss; the bot fill makes one (it gave none, so a ranked pool came up empty)
+  { const keep2 = EX.BOSS.COUNTS; try{ EX.BOSS.COUNTS = true; const cx = {defs, road: ctx.road}, s7 = R.botSnap(cx, 433, 7, 7, 0), s6 = R.botSnap(cx, 433, 7, 6, 1);
+      ok(!!s7 && s7.wins === 7 && s7.round === 7 && !!s6 && s6.wins === 6, 'COUNTS true: bots with 7 wins and 6 wins at round 7 (' + (s7 && s7.wins) + ', ' + (s6 && s6.wins) + ')');
+      ok(!R.botSnap(cx, 433, 4, 4, 0), 'COUNTS true: before the boss, still at most r - 1 wins'); } finally { EX.BOSS.COUNTS = keep2; } }
+  ok(!R.botSnap({defs, road: ctx.road}, 433, 7, 7, 0), 'goals only: no record of 7 wins at round 7');
   ok(won.pending.next.k === 'open' && won.pending.next.a === R.activityFor(day, 5), 'after the boss: round 5\'s activity');
   toFight(won); ok(won.pending.k === 'fight' && won.pending.kind === 'fight' && won.round === 6, 'then round 6');
   for(let r = 6; r <= 11 && !won.over && won.pending.k === 'fight'; r++){ settle(won, true, FACT()); ok(won.pending.k === 'end' || !(won.pending.next && won.pending.next.kind === 'boss'), 'no second boss (round ' + r + ')'); if(won.pending.k !== 'end') toFight(won); }
@@ -234,7 +239,10 @@ function walk(seed, day, pr, o){
   for(let s = 0; s < 40; s++) walk('nolevel' + s, 410 + s, prng('nl' + s), {safe: true, endless: true, stopAt: r=> r.round === 12}); // the walker checks no level is kept, step by step
   for(let s = 0; s < 200; s++){ const run = startRun('lv' + s, 420 + (s % 30)); ['lab', 'forge', 'altar', 'camp'].forEach(k=> R.actOffers(ctx, run, k).forEach(o=>{ if(R.NO_LEVEL.includes(o.id)) lv++; }));
     R.artOffers(run, 5, 'boss', 'lv').forEach(id=>{ if(R.LEVEL_ONLY.has(id)) la++; }); }
-  ok(lv === 0, 'no Train, Catalyst, Anneal or Tithe offered in a v 4 run (' + lv + ')'); ok(la === 0 && R.LEVEL_ONLY.size >= 4, 'no level-only artefact offered (' + la + '; ' + [...R.LEVEL_ONLY] + ')');
+  ok(lv === 0, 'no Train, Catalyst, Anneal or Tithe offered in a v 4 run (' + lv + ')');
+  // 2026-12-25 (EXRULES1, EXA-CAMP): the v 4 Campfire varies (Rest and 2 of Cook, Kindle, Drill, Tales; it was always Cook + Kindle)
+  { const pairs = new Set(); for(let s = 0; s < 50; s++) pairs.add(R.actOffers(ctx, startRun('camp' + s, 430 + (s % 20)), 'camp').map(o=> o.id).sort().join('+'));
+    ok(pairs.size >= 3, 'v 4 Campfires vary across seeds: ' + pairs.size + ' different pairs in 50 (' + [...pairs].sort().join(', ') + ')'); } ok(la === 0 && R.LEVEL_ONLY.size >= 4, 'no level-only artefact offered (' + la + '; ' + [...R.LEVEL_ONLY] + ')');
   const v2 = R.newRun('lv', 'riverbank', 1); let v2lv = 0; for(let s = 0; s < 50; s++){ v2.seed = 'lv' + s; ['lab', 'forge', 'altar'].forEach(k=> R.actOffers(ctx, v2, k).forEach(o=>{ if(R.NO_LEVEL.includes(o.id)) v2lv++; })); }
   ok(v2lv > 0, 'a v 2 run still meets them (' + v2lv + ')');
 }

@@ -2884,6 +2884,48 @@
    "updated": "2026-12-25T07:05:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FACTIONKIT1",
+   "kind": "package",
+   "branch": "gd4kit",
+   "worktree": "/home/claude/wt-gd4kit",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T08:06:06",
+   "updated": "2026-12-25T08:21:23",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "CARDNAME1-FIX",
+   "kind": "package",
+   "branch": "cardname1fix",
+   "worktree": "/home/claude/wt-cardname1fix",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T08:21:23",
+   "updated": "2026-12-25T08:52:26",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXRULES1",
+   "kind": "package",
+   "branch": "exrules1",
+   "worktree": "/home/claude/wt-exrules1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T09:14:19",
+   "updated": "2026-12-25T09:14:19",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

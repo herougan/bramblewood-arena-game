@@ -1,0 +1,39 @@
+# EXRULES1 (2026-12-25): the v 4 Campfire's options and the open Expedition rules, measured (tools/rogue/labdod.js probe, tools/rogue/async.js --policy)
+
+## Campfire: Rest and 2 of Cook, Kindle, Drill (two cards +1/+1 for the next match), Tales; days 820-824 n 12, every round
+PROBE drill1 camp: 325 visits (mean round 4.2); rest wins its next match 57%; the policy takes rest 14%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   drill            165    +4.6 (1.3) +              55%          75%          +0.3
+   cook             164    -4.6 (0.7) -              22%          57%          +0.1
+   tales            157    -7.2 (0.9) -              16%           0%          -0.8
+   kindle            66    -7.3 (2.3) -              30%          97%          +1.4
+
+## Campfire: Drill on one card (+1/+1, next match; as shipped); days 820-823 n 12, every round
+PROBE drill1card camp: 271 visits (mean round 4.3); rest wins its next match 57%; the policy takes rest 36%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   drill            141    -0.9 (1.0)                44%          16%          -0.1
+   cook             133    -4.8 (0.8) -              23%          74%          +0.1
+   tales            128    -8.0 (1.0) -              15%           0%          -0.8
+   kindle            51    -10.8 (2.5) -             20%         100%          +1.5
+   (Cook, Kindle and Tales pay over later matches or in Shells; the probe reads the next match only. Rest's +10 is worth about 8 points of that match: Tales changes no fight.)
+
+## Devour at Level 10 (as shipped), forced Altar visits altar:devour+anoint, days 810-811 n 12 (LABDOD1 at Level 1, rounded down, same days: devour +14.0 (3.2), 45 visits)
+PROBE base altar:devour+anoint: 63 visits (mean round 4.3); leave wins its next match 50%; the policy takes leave 0%
+   option        offered   d match pts (se)   best of visit  policy picks  policy value d
+   devour            29    +22.8 (4.0) +             80%          97%         +11.2
+   anoint            63    +6.5 (1.6) +              43%          56%          +3.0
+
+## The open rules: policy world, days 840-851 n 24, the same seeds (base: as shipped; bosscount: EX.BOSS.COUNTS true, EXA-BOSS a; hearts2: EX.HEARTS 2, a heart's worth for EXA-ALTAR6)
+variant     runs  10wins  under5  wins(mean)  match w/l/d (vs players)   boss won  goal>=1  goals  missions  min run(med/clear)  min/round  fight rounds  real met
+base 2:2      288     17%     73%        3.66   55%/45%/0% (48%/52%/0%)         58%      85%   1.17      3.02    18.0 / 36.0            3.17           8.5       86%
+   wins: 0:13% 1:22% 2:18% 3:7% 4:14% 5:5% 6:2% 7:0% 8:1% 9:1% 10:17% | by round: r1 50% r2 47% r3 54% r4 43% r5 52% r6 51% r8 53% r10 92% r12 89%
+   activities: 4.35 of 6 a run, met shop 77% forge 70% lab 82% altar 62% camp 78% temple 67% | same twice in a row 0% of runs, the Shop by round 3 49%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 46 3.1 15%, legate-of-rivergate 28 3.4 14%, wandering-mage 64 3.3 14%, wandering-traveller 39 4.2 21%, wolfsbane-alpha 43 3.3 5%, yeti-chieftain 68 4.5 29% | bramble hp r1 16, r5 21, r10 33
+bosscount 2:2   288     14%     68%        3.55   53%/47%/0% (48%/52%/0%)         58%      85%   1.17      2.68    17.7 / 33.9            3.21           8.6       89%
+   wins: 0:13% 1:22% 2:18% 3:7% 4:9% 5:11% 6:4% 7:1% 8:1% 9:0% 10:14% | by round: r1 50% r2 47% r3 54% r4 43% r5 52% r6 52% r8 60% r10 93% r12 100%
+   activities: 4.21 of 6 a run, met shop 76% forge 67% lab 82% altar 53% camp 78% temple 65% | same twice in a row 0% of runs, the Shop by round 3 49%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 46 2.9 9%, legate-of-rivergate 28 3.6 14%, wandering-mage 64 3.0 8%, wandering-traveller 39 3.6 13%, wolfsbane-alpha 43 3.4 7%, yeti-chieftain 68 4.6 29% | bramble hp r1 16, r5 21, r10 35
+hearts2 2:2   288     10%     84%        2.50   55%/45%/0% (49%/51%/0%)         57%      85%   1.19      2.03    10.7 / 33.6            3.12           8.5       84%
+   wins: 0:26% 1:23% 2:20% 3:7% 4:8% 5:3% 6:1% 7:1% 8:1% 9:0% 10:10% | by round: r1 50% r2 47% r3 55% r4 46% r5 53% r6 56% r8 79% r10 94% r12 100%
+   activities: 2.94 of 6 a run, met shop 57% forge 47% lab 58% altar 38% camp 52% temple 43% | same twice in a row 0% of runs, the Shop by round 3 42%
+   leaders (runs, mean wins, reach 10): gold-throat-elder 46 2.2 7%, legate-of-rivergate 28 2.2 7%, wandering-mage 64 2.0 9%, wandering-traveller 39 2.5 5%, wolfsbane-alpha 43 2.8 7%, yeti-chieftain 68 3.1 18% | bramble hp r1 16, r5 21, r10 32

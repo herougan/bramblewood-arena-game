@@ -1603,28 +1603,13 @@
    "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "25": {
-   "pool": 428,
-   "score": 95.2,
+   "pool": 370,
+   "score": 86.9,
    "cards": [
     {
-     "id": "cave-bat-swarm",
-     "name": "Cave Bat Swarm",
-     "n": 3
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 3
-    },
-    {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 3
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
     },
     {
      "id": "snowshoe-hare",
@@ -1632,19 +1617,44 @@
      "n": 1
     },
     {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
      "n": 2
     },
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
      "n": 1
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 1
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 2
     },
     {
      "id": "dune-packrat",
@@ -1652,18 +1662,18 @@
      "n": 1
     },
     {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 1
     }
    ],
    "level": 4.8,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "26": {
-   "pool": 440,
-   "score": 97.6,
+   "pool": 382,
+   "score": 96.4,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -1673,7 +1683,7 @@
     {
      "id": "dune-packrat",
      "name": "Dune Packrat",
-     "n": 2
+     "n": 1
     },
     {
      "id": "guano-beetle",
@@ -1681,19 +1691,9 @@
      "n": 3
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 3
-    },
-    {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
     },
     {
      "id": "snowshoe-hare",
@@ -1701,23 +1701,33 @@
      "n": 1
     },
     {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 2
-    },
-    {
      "id": "cave-pseudoscorpion",
      "name": "Pseudoscorpion",
      "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
     }
    ],
    "level": 4.98,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "27": {
-   "pool": 452,
-   "score": 78.6,
+   "pool": 396,
+   "score": 86.9,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -1725,9 +1735,63 @@
      "n": 3
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 3
+    },
+    {
+     "id": "cinder-gecko",
+     "name": "Tokay Gecko",
+     "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    }
+   ],
+   "level": 5.16,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "28": {
+   "pool": 404,
+   "score": 85.7,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
     },
     {
      "id": "riverstone-slinger",
@@ -1737,37 +1801,12 @@
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
     },
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 1
-    },
-    {
-     "id": "cinder-gecko",
-     "name": "Tokay Gecko",
-     "n": 1
-    },
-    {
-     "id": "lantern-bearer",
-     "name": "Lantern Bearer",
-     "n": 1
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern",
-     "n": 1
-    },
-    {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 1
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 3
     },
     {
      "id": "ice-fish",
@@ -1775,23 +1814,23 @@
      "n": 1
     },
     {
-     "id": "snowshoe-hare",
-     "name": "Snowshoe Hare",
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
      "n": 1
     },
     {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
      "n": 1
     }
    ],
-   "level": 5.16,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "level": 5.34,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
-  "28": {
-   "pool": 464,
-   "score": 96.4,
+  "29": {
+   "pool": 413,
+   "score": 72.6,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -1844,33 +1883,18 @@
      "n": 1
     }
    ],
-   "level": 5.34,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "level": 5.52,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
-  "29": {
-   "pool": 474,
-   "score": 48.8,
+  "30": {
+   "pool": 420,
+   "score": 82.1,
    "cards": [
     {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "snowshoe-hare",
-     "name": "Snowshoe Hare",
-     "n": 1
-    },
-    {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 2
-    },
-    {
-     "id": "cinder-gecko",
-     "name": "Tokay Gecko",
-     "n": 2
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
     },
     {
      "id": "dune-packrat",
@@ -1878,97 +1902,43 @@
      "n": 1
     },
     {
-     "id": "ice-fish",
-     "name": "Ice Fish",
-     "n": 1
-    },
-    {
-     "id": "pike-lancer",
-     "name": "Pike Lancer",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
      "n": 1
     },
     {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "cinder-gecko",
+     "name": "Tokay Gecko",
      "n": 1
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 2
     },
     {
      "id": "star-nosed-mole",
      "name": "Star-nosed Mole",
-     "n": 2
-    }
-   ],
-   "level": 5.52,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
-  },
-  "30": {
-   "pool": 483,
-   "score": 89.3,
-   "cards": [
-    {
-     "id": "cave-bat-swarm",
-     "name": "Cave Bat Swarm",
      "n": 3
-    },
-    {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "n": 2
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 3
-    },
-    {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 3
-    },
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 1
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
     }
    ],
    "level": 5.7,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "31": {
-   "pool": 493,
-   "score": 53.6,
+   "pool": 426,
+   "score": 56,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -1976,58 +1946,9 @@
      "n": 3
     },
     {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 3
-    },
-    {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
      "id": "riverstone-slinger",
      "name": "Riverstone Slinger",
      "n": 3
-    },
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "apollo-butterfly",
-     "name": "Apollo Butterfly",
-     "n": 1
-    },
-    {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 2
-    },
-    {
-     "id": "rivergate-drummer",
-     "name": "Rivergate Drummer",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    }
-   ],
-   "level": 5.88,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
-  },
-  "32": {
-   "pool": 503,
-   "score": 90.5,
-   "cards": [
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
     },
     {
      "id": "snowshoe-hare",
@@ -2035,33 +1956,18 @@
      "n": 1
     },
     {
-     "id": "apollo-butterfly",
-     "name": "Apollo Butterfly",
-     "n": 1
-    },
-    {
      "id": "cave-cricket",
      "name": "Cave Cricket",
+     "n": 3
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
      "n": 1
     },
     {
-     "id": "rivergate-drummer",
-     "name": "Rivergate Drummer",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "cave-bat-swarm",
-     "name": "Cave Bat Swarm",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 2
     },
     {
@@ -2070,33 +1976,28 @@
      "n": 1
     },
     {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "n": 2
-    },
-    {
-     "id": "gale-swift",
-     "name": "Common Swift",
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
      "n": 1
     },
     {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
     },
     {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 2
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
     }
    ],
-   "level": 6.06,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "level": 5.88,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
-  "33": {
-   "pool": 516,
-   "score": 67.9,
+  "32": {
+   "pool": 432,
+   "score": 69.1,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -2104,19 +2005,73 @@
      "n": 3
     },
     {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 3
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
     },
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "n": 1
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "33": {
+   "pool": 443,
+   "score": 45.2,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
     },
     {
      "id": "snowshoe-hare",
@@ -2129,18 +2084,18 @@
      "n": 1
     },
     {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 2
     },
     {
-     "id": "baby-bat",
-     "name": "Baby Bat",
+     "id": "ice-petrel",
+     "name": "Snow Petrel",
      "n": 1
     },
     {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
      "n": 1
     },
     {
@@ -2149,18 +2104,18 @@
      "n": 1
     },
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 2
+     "id": "otter-scout",
+     "name": "Otter Scout",
+     "n": 1
     }
    ],
    "level": 6.24,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "34": {
-   "pool": 529,
-   "score": 67.9,
+   "pool": 456,
+   "score": 51.2,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -2168,23 +2123,33 @@
      "n": 3
     },
     {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
      "id": "guano-beetle",
      "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
     },
     {
      "id": "blobfish",
      "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
      "n": 1
     },
     {
@@ -2193,33 +2158,23 @@
      "n": 1
     },
     {
-     "id": "rivergate-drummer",
-     "name": "Rivergate Drummer",
-     "n": 2
-    },
-    {
-     "id": "plains-zebra",
-     "name": "Plains Zebra",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 1
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
      "n": 3
+    },
+    {
+     "id": "lantern-bearer",
+     "name": "Lantern Bearer",
+     "n": 1
     }
    ],
    "level": 6.42,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "35": {
-   "pool": 543,
-   "score": 91.7,
+   "pool": 467,
+   "score": 65.5,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -2227,68 +2182,9 @@
      "n": 3
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "blobfish",
-     "name": "Pressure Blobfish",
-     "n": 1
-    },
-    {
      "id": "dune-packrat",
      "name": "Dune Packrat",
      "n": 1
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "cinder-gecko",
-     "name": "Tokay Gecko",
-     "n": 3
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "spectral-tarsier",
-     "name": "Spectral Tarsier",
-     "n": 1
-    },
-    {
-     "id": "baby-bat",
-     "name": "Baby Bat",
-     "n": 1
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 1
-    }
-   ],
-   "level": 6.6,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
-  },
-  "36": {
-   "pool": 556,
-   "score": 98.8,
-   "cards": [
-    {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "n": 2
     },
     {
      "id": "guano-beetle",
@@ -2303,7 +2199,66 @@
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
+    },
+    {
+     "id": "baby-bat",
+     "name": "Baby Bat",
+     "n": 1
+    },
+    {
+     "id": "dolphin-knight",
+     "name": "Helmeted Dolphin",
+     "n": 1
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "rivergate-drummer",
+     "name": "Rivergate Drummer",
+     "n": 1
+    }
+   ],
+   "level": 6.6,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "36": {
+   "pool": 477,
+   "score": 59.5,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
     },
     {
      "id": "snowshoe-hare",
@@ -2321,28 +2276,23 @@
      "n": 1
     },
     {
-     "id": "night-monkey-lookout",
-     "name": "Night Monkey Lookout",
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
      "n": 1
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
      "n": 3
     }
    ],
    "level": 6.78,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "37": {
-   "pool": 567,
-   "score": 91.7,
+   "pool": 488,
+   "score": 63.1,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -2352,149 +2302,16 @@
     {
      "id": "dune-packrat",
      "name": "Dune Packrat",
-     "n": 2
-    },
-    {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
-     "n": 1
-    },
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "snowshoe-hare",
-     "name": "Snowshoe Hare",
-     "n": 1
-    },
-    {
-     "id": "apollo-butterfly",
-     "name": "Apollo Butterfly",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "cave-flitter",
-     "name": "Cave Flitter",
-     "n": 1
-    },
-    {
-     "id": "fruit-bat",
-     "name": "Fruit Bat",
-     "n": 1
-    },
-    {
-     "id": "baby-bat",
-     "name": "Baby Bat",
-     "n": 1
-    },
-    {
-     "id": "gravel-mole",
-     "name": "Gravel Mole",
      "n": 1
     },
     {
      "id": "guano-beetle",
      "name": "Guano Beetle",
-     "n": 1
-    }
-   ],
-   "level": 6.96,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17c-m22-37.json"
-  },
-  "38": {
-   "pool": 577,
-   "score": 91.7,
-   "cards": [
-    {
-     "id": "cave-bat-swarm",
-     "name": "Cave Bat Swarm",
      "n": 3
-    },
-    {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "n": 2
     },
     {
      "id": "hooded-pitohui",
      "name": "Hooded Pitohui",
-     "n": 1
-    },
-    {
-     "id": "shellwright-apprentice",
-     "name": "Shellwright Apprentice",
-     "n": 4
-    },
-    {
-     "id": "snowshoe-hare",
-     "name": "Snowshoe Hare",
-     "n": 1
-    },
-    {
-     "id": "apollo-butterfly",
-     "name": "Apollo Butterfly",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "cave-flitter",
-     "name": "Cave Flitter",
-     "n": 1
-    },
-    {
-     "id": "fruit-bat",
-     "name": "Fruit Bat",
-     "n": 1
-    },
-    {
-     "id": "gravel-mole",
-     "name": "Gravel Mole",
-     "n": 1
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 1
-    },
-    {
-     "id": "blobfish",
-     "name": "Pressure Blobfish",
-     "n": 1
-    }
-   ],
-   "level": 7.14,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m38-40.json"
-  },
-  "39": {
-   "pool": 591,
-   "score": 94.1,
-   "cards": [
-    {
-     "id": "hooded-pitohui",
-     "name": "Hooded Pitohui",
-     "n": 1
-    },
-    {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "red-billed-chough",
-     "name": "Red-billed Chough",
      "n": 1
     },
     {
@@ -2505,7 +2322,7 @@
     {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
     },
     {
      "id": "snowshoe-hare",
@@ -2513,43 +2330,92 @@
      "n": 1
     },
     {
-     "id": "alpine-swift",
-     "name": "Alpine Swift",
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 1
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    }
+   ],
+   "level": 6.96,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "38": {
+   "pool": 495,
+   "score": 77.8,
+   "cards": [
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 1
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
      "n": 1
     },
     {
      "id": "cave-pseudoscorpion",
      "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
      "n": 2
     },
     {
      "id": "prospector-mole",
      "name": "Prospector Mole",
-     "n": 2
-    },
-    {
-     "id": "ember-centipede",
-     "name": "Giant Centipede",
-     "n": 1
-    },
-    {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "n": 2
-    },
-    {
-     "id": "otter-scout",
-     "name": "Otter Scout",
      "n": 1
     }
    ],
-   "level": 7.32,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m38-40.json"
+   "level": 7.14,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
-  "40": {
-   "pool": 602,
-   "score": 85.8,
+  "39": {
+   "pool": 508,
+   "score": 54.8,
    "cards": [
     {
      "id": "alpine-marmot",
@@ -2559,7 +2425,81 @@
     {
      "id": "dune-packrat",
      "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 1
+    },
+    {
+     "id": "cinder-gecko",
+     "name": "Tokay Gecko",
      "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ice-crawler",
+     "name": "Ice Crawler",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 1
+    }
+   ],
+   "level": 7.32,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "40": {
+   "pool": 516,
+   "score": 45,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
     },
     {
      "id": "hooded-pitohui",
@@ -2567,24 +2507,9 @@
      "n": 1
     },
     {
-     "id": "owl-fletcher",
-     "name": "Owl Fletcher",
-     "n": 1
-    },
-    {
-     "id": "red-billed-chough",
-     "name": "Red-billed Chough",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 3
-    },
-    {
      "id": "shellwright-apprentice",
      "name": "Shellwright Apprentice",
-     "n": 4
+     "n": 5
     },
     {
      "id": "snowshoe-hare",
@@ -2597,13 +2522,102 @@
      "n": 1
     },
     {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 1
+    },
+    {
      "id": "cave-bat-swarm",
      "name": "Cave Bat Swarm",
      "n": 2
     },
     {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "mountain-goat-climber",
+     "name": "Mountain Goat Climber",
+     "n": 1
+    },
+    {
+     "id": "pike-lancer",
+     "name": "Pike Lancer",
+     "n": 1
+    }
+   ],
+   "level": 7.5,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "41": {
+   "pool": 535,
+   "score": 57.3,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
      "id": "guano-beetle",
      "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
+     "n": 1
+    },
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "n": 1
+    },
+    {
+     "id": "mountain-goat-climber",
+     "name": "Mountain Goat Climber",
+     "n": 1
+    },
+    {
+     "id": "baby-bat",
+     "name": "Baby Bat",
+     "n": 1
+    },
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 1
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
      "n": 2
     },
     {
@@ -2612,197 +2626,491 @@
      "n": 1
     }
    ],
-   "level": 7.5,
-   "generated": "2026-12-16",
-   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m38-40.json"
-  },
-  "41": {
-   "pool": 488,
-   "score": 46.9,
-   "cards": [
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 1
-    },
-    {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
-    },
-    {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
-     "n": 2
-    },
-    {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
-     "n": 1
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 1
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 1
-    }
-   ],
    "level": 7.68,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   },
   "42": {
-   "pool": 488,
-   "score": 24,
+   "pool": 536,
+   "score": 63.6,
    "cards": [
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 1
     },
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
      "n": 1
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
      "n": 1
     },
     {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
      "n": 2
     },
     {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
+     "id": "spectral-tarsier",
+     "name": "Spectral Tarsier",
      "n": 1
     },
     {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
-     "n": 2
-    },
-    {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 1
-    },
-    {
-     "id": "riverstone-slinger",
-     "name": "Riverstone Slinger",
-     "n": 1
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 1
-    },
-    {
-     "id": "battlement-heron",
-     "name": "Battlement Heron",
-     "n": 1
-    },
-    {
-     "id": "magma-salamander",
-     "name": "Marine Iguana",
-     "n": 1
-    },
-    {
-     "id": "stonedrop-vulture",
-     "name": "Stonedrop Vulture",
-     "n": 1
-    },
-    {
-     "id": "badger-berserker",
-     "name": "Badger Berserker",
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
      "n": 1
     }
    ],
    "level": 7.86,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "43": {
+   "pool": 537,
+   "score": 68.8,
+   "cards": [
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 2
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
+     "n": 1
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "n": 1
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 1
+    }
+   ],
+   "level": 8.04,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "44": {
+   "pool": 539,
+   "score": 69.1,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 5
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 2
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "n": 1
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "n": 1
+    },
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 2
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "n": 3
+    }
+   ],
+   "level": 8.22,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "45": {
+   "pool": 541,
+   "score": 77.1,
+   "cards": [
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 2
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    }
+   ],
+   "level": 8.4,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "46": {
+   "pool": 541,
+   "score": 85.8,
+   "cards": [
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 2
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 2
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 2
+    }
+   ],
+   "level": 8.58,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "47": {
+   "pool": 542,
+   "score": 85.7,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 2
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "cinder-gecko",
+     "name": "Tokay Gecko",
+     "n": 1
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 1
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "n": 2
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    }
+   ],
+   "level": 8.76,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "48": {
+   "pool": 542,
+   "score": 61.9,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 2
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "baby-bat",
+     "name": "Baby Bat",
+     "n": 1
+    },
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 1
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 1
+    }
+   ],
+   "level": 8.94,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "49": {
+   "pool": 545,
+   "score": 75,
+   "cards": [
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 2
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 2
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 2
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    }
+   ],
+   "level": 9.12,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck4/ref-decks-2549.json"
   }
  }
 }
