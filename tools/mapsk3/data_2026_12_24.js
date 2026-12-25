@@ -5,6 +5,7 @@
 // (numbers), pro-skirmishes.json (numbers; the moved cards leave the PRO decks of maps where a player no longer holds them), pack-bonus-suggestions
 // (numbers). The deck half in arena_app.js is docs/balance/mapsk3/apply.js. Run once on the batch head: node tools/mapsk3/data_2026_12_24.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('../budget3/lib_2026_12_03.js');
 const ROOT = L.ROOT, DRY = process.argv.includes('--dry'), at = f => path.join(ROOT, f), read = f => fs.readFileSync(at(f), 'utf8'), J = f => JSON.parse(read(f));
 const ascii = o => JSON.stringify(o, null, 2).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';

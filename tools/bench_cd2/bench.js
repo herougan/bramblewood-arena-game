@@ -12,6 +12,7 @@
 //        baseline ctx, then the redesigned ctx. One JSON line per fight to docs/balance/bench-cd2/<t>.jsonl (resumable)
 //   node tools/bench_cd2/bench.js road report --tags=a,b [--first]   as bench_cpu2's report; writes docs/balance/bench-cd2/<first tag>-summary.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const CARDS = path.join(ROOT, 'canonical', 'cards.json');

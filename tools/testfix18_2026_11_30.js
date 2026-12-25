@@ -4,6 +4,7 @@
 // cost, same CHANGE1 nearness rule, never above the owned copies or the rarity cap. Only the decks that break the rule change.
 //   node tools/testfix18_2026_11_30.js [--apply]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), APPLY = process.argv.includes('--apply');
 const O = require('./opt/deckopt.js'), SC = require('./skill_costs.js'), G = O.loadGame(ROOT).G;
 const T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));

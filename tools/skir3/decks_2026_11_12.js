@@ -4,6 +4,7 @@
 // fit's Shield move (SKIR3's brief: deck and Shield moves), as SKIR1's own apply did.
 //   node tools/skir3/decks_2026_11_12.js swap [--apply] | fitapply --dir fit [--codes a,b] | pro [--apply]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const file = path.resolve(__dirname, '..', 'listfix3', 'decks_2026_11_11.js');
 let src = fs.readFileSync(file, 'utf8');

@@ -1,6 +1,0 @@
-== 22:35 global tiny
-pipeline measure: OK in 13.4min  -> docs/balance/pipeline/measure-2026-12-13-2235.json
-counts: items 1, measured 1, reused 0, stopped early 1, fights saved 600, left (--minutes) 0
-  tiny worth - -> 2.4867 [1.8539, 2.9976] at 400 fights, price on carriers 0.43
-  tiny: under-priced: worth 2.4867 against 0.43 on the carriers
-== 22:48 done

@@ -5,6 +5,7 @@
 // enemy level and the fight's fields. Reads the game through tools/lib_bramble.js (no copy of app logic).
 //   node tools/maporder1f/survey_2026_12_01.js [--from=post1201a] [--json=out.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, defs = B.CARD_DEFS_BASELINE;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };

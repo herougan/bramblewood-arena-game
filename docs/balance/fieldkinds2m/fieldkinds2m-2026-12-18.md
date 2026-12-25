@@ -45,7 +45,7 @@ The owner picked A (FIELDKINDS2-1). `tools/field3_apply.py` folds `placement.jso
 | Maps 21-40 (139) | 116 / 119 / 10 | 110 / 113 / 11 | **105 / 110 / 10** |
 
   Seed C reads 2-5 fights lower on Maps 0-20 and 5-11 lower on Maps 21-40 than A's two seeds (about the push-to-push noise of 400 games, plus C not being a seed A was picked on). Worst on C: 30-7 +55, 36-3 +47, 39-7 +43.5, 32-6 +43 (the deck-work fights named below), 21-4 -30, 21-2 -27. Rows: `docs/balance/skirmish-pass-fk2-c.jsonl` and its summary.
-- **What players see:** an Environment card per kind (Map 25: `docs/screens/fieldkinds2/fk2-m25-env-1366.webp`, `fk2-m25-env-390.webp`, dark: `fk2-m25-env-1366-dark.webp`, `fk2-m25-env-390-dark.webp`).
+- **What players see:** an Environment card per kind (Map 25: `docs/screens/fieldkinds2/fk2-m25-env-1366.webp`, `fk2-m25-env-390.webp`, dark: `fk2-m25-env-1366-dark.webp`, `fk2-m25-env-390-dark.webp`). (2026-12-25, TESTDEBT7: these four shots were removed to save repo space; `git log --all -- docs/screens/fieldkinds2` finds them.)
 
 ## The too-easy maps (Map ref gap = mean of win - target over the map's fights; Fave gap = mean of win - its line)
 

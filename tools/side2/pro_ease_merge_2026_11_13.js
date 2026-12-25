@@ -5,6 +5,7 @@
 // output docs/balance/pro-ease-side2.json.
 //   node tools/side2/pro_ease_merge_2026_11_13.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
 const PARTS = ['side2-map', 'side2-ladder-a', 'side2-ladder-b'];

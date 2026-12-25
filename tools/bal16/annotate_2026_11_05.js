@@ -3,6 +3,7 @@
 // after the node's deck literal, "/* 2026-11-05 (BAL16): retuned toward the road curve ... */" with the pass, the tune win rates and the target.
 //   node tools/bal16/annotate_2026_11_05.js bal16-weak bal16-curve
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js');
 let s = fs.readFileSync(APP, 'utf8'), n = 0;

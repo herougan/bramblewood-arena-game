@@ -6,6 +6,7 @@
 // canonical/cards.json `unattainable` flags (SKIR1's rule), canonical/card-obtain-maps.json (tools/forge_curve_2026_10_19.js maps), and the record
 // docs/balance/listfix3/lists-2026-11-11.json.   node tools/listfix3/lists_2026_11_11.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 // list key -> card -> where Claude had put it back

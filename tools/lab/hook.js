@@ -1,6 +1,7 @@
 // 2026-11-16 (package LAB1): preloaded into every sim the Lab starts (NODE_OPTIONS --require). A repo file the pull did not copy
 // (a tool reads a docs/balance file nobody listed) is fetched on first read, from the checkout (--local) or GitHub at the run's commit.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = process.env.LAB_RUN_ROOT, META = process.env.LAB_SNAP_META;
 if (ROOT && META && fs.existsSync(META)) {

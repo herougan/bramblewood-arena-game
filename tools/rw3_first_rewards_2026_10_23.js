@@ -21,6 +21,7 @@
 //     Hedgerow Pouch, 6-10 the Tidemire Chest, 11+ the Highcrest Case) and your faction's pack, taking turns, the season pack first.
 //     No skirmish pays nothing.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const APP = path.join(ROOT, 'arena_app.js');

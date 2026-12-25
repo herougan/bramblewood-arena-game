@@ -6,6 +6,7 @@
 //   node tools/fieldkinds2m/compare.js --before=<mapTagA>,<mapTagB> --after=<..>,<..> --before-fave=<..>,<..> --after-fave=<..>,<..>
 //        --fave-line=<eval2 json> --placement=<file> --out=docs/balance/fieldkinds2m/<name>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
 const arg = k => { const a = process.argv.find(x => x.startsWith(k + '=')); return a ? a.slice(k.length + 1) : null; };

@@ -6,6 +6,7 @@
 // before this package), skirmish-pass-cb-mid.jsonl (rebuilt decks, before the retune), skirmish-pass-cb-after.jsonl (final),
 // card-pass-nodes-before.json / card-pass-nodes-after.json (every fight before / after), skirmish-pass-decks.json and the saved decks before.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'docs', 'balance');
 const P = require('./card_pass_2026_10_19.js');

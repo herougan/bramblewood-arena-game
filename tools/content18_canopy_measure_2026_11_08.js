@@ -5,6 +5,7 @@
 // once with the Kraal forced (node.characterId) and once as shipped. Win % is the player's.
 //   node tools/content18_canopy_measure_2026_11_08.js [--games 40]  -> docs/balance/content18-canopy-2026-11-08.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const a = process.argv.slice(2), arg = (k, d)=>{ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

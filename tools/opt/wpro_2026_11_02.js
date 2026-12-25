@@ -16,6 +16,7 @@
 // under successive halving keeping the LOWER half, first improvement, a restart near the best after 3 misses, until --budget games. The final:
 // the weakest deck and the weakest one at least 6 copies from it (WPRO-1, -2), and the map's BPRO-1 for comparison, to 24 games an entry.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), T3 = require('../bench/deck.js'), D1 = require('./deck1_2026_10_30.js'), B2 = require('./bpro2_2026_10_31.js');

@@ -17,6 +17,7 @@
 // Not moved, flagged with why the budget misses them: the owner's cards (config refit.ownerCards) and cards whose owner live edit set the
 // stats they hold (a folded "owner's live edit ... (health N)" still current); a card no stat line fits (its skills alone break a cap).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('./lib_2026_12_03.js');
 const args = process.argv.slice(2), DRY = args.includes('--dry'), ONLY = args.includes('--card') ? args[args.indexOf('--card') + 1] : null;
 const FIX = path.join(L.ROOT, 'docs', 'balance', 'budget3', 'fixes-2026-12-03.json');

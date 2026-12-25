@@ -16,6 +16,7 @@
 //   - Final: every focus's best to --final-games an entry; its score ± 95%, per opponent, its average Lumber, its curve, the skills it
 //     carries and labels read from them.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const L = require('./lib.js');
 const O = L.O;

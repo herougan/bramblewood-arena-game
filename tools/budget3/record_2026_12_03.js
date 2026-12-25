@@ -6,6 +6,7 @@
 // parts), with its carriers and its price's standing (theoretical / no measure on its row / a 4-round or reasoning estimate), and BUDGET3's
 // call for the indirect ones (resources, team buffs, triggers): CALLS below. Output also docs/balance/budget3/price-check-2026-12-03.json.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('./lib_2026_12_03.js');
 const ctx = L.load(), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
 const B = n=> L.J('docs/balance/budget3/' + n + '-2026-12-03.json'), before = B('before'), mid = B('after-prices'), after = B('after'), fix = B('fixes'), afterB = (()=>{ try{ return B('after-b'); }catch(e){ return null; } })(); // BUDGET3b (owner 07:41 on BUDGET3-1)

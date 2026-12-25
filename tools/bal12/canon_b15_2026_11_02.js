@@ -7,6 +7,7 @@
 // gain a 3A + H point, i.e. the check's worthStat; two canon points and a power curve (Armor, Bleed, Poison) give value = P(1) and
 // pow = log2(P(2) / P(1)), as tools/skill2_apply_2026_10_31.js anchors. Each changed entry keeps its numbers before under `bal12Was`.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const A = require('../skill2_apply_2026_10_31.js');

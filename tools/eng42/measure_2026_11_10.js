@@ -5,6 +5,7 @@
 // (--label before) and once on the new (--label after); --games N to change the count.
 //   node tools/eng42/measure_2026_11_10.js --label before   -> docs/balance/eng42/before-2026-11-10.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const B = require('../lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, E = require(path.join(ROOT, 'bramblewood-engine.js'));

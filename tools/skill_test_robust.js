@@ -31,6 +31,7 @@
 //   node tools/skill_test_robust.js --census      the field-effect use on the conquest maps (classes for FIELD_CONFIG), written to docs/balance
 //   --quick   a smoke size: 300 games a setup, 120 a curve point, a short curve grid; --skills defaults to quick,armor,nocturnal
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;

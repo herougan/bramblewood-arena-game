@@ -19,6 +19,7 @@
 //   node tools/special_monsters.js            writes canonical/special-monsters.json and docs/balance/special-monsters-2026-10-19.md
 //   node tools/special_monsters.js --print    prints the tables, writes nothing
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js');

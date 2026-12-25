@@ -30,6 +30,7 @@
 // THE SPREAD (is K enough?): per map, the SD of the K players' road win rates and the standard error of the K-deck mean (SD / sqrt(K)); the
 // ladder is used as a mean over its decks (pro_ease, the summary), so K is enough when that standard error is small next to the 15-30% band.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const ROOT = path.resolve(__dirname, '..', '..');
 const R5 = require('../opt/ref5_prog.js'), O = require('../opt/deckopt.js');

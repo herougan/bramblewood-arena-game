@@ -5,6 +5,7 @@
 // boss unit). Writes the kept fixes to docs/balance/<fixes>-kept.jsonl.
 //   node tools/road51/verify.js --fixes=road51-r1-fixes --before=<tag> --after=<tag>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const BAL = path.resolve(__dirname, '..', '..', 'docs', 'balance');
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };

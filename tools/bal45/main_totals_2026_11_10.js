@@ -4,6 +4,7 @@
 // moved between two tags; and the main-map fights still 6+ from target.
 //   node tools/bal45/main_totals_2026_11_10.js bal44w200 bal45w200
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const rowsOf = tag => { const by = {};

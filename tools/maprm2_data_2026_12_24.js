@@ -4,6 +4,7 @@
 // (Map 1 gains Regenerate with the Hazel Coppice). Run once on the batch head: node tools/maprm2_data_2026_12_24.js [--dry]
 // The deck / skill-row half in arena_app.js is docs/balance/maprm2/apply.js.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('./budget3/lib_2026_12_03.js');
 const ROOT = L.ROOT, DRY = process.argv.includes('--dry'), at = f => path.join(ROOT, f), read = f => fs.readFileSync(at(f), 'utf8'), J = f => JSON.parse(read(f));
 const ascii = o => JSON.stringify(o, null, 2).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';

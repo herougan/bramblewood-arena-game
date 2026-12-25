@@ -10,6 +10,7 @@
 // faction pack's card draw (rollFactionPackCards: three cards of the Hedgerow Pouch; its foil and Shiny rolls are the real ones).
 // The game reads a published pack table (card_overrides `__cfg:shop-packs`) before SHOP_PACKS_DEFAULT; this sim reads the shipped default.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, D = B.CARD_DEFS_BASELINE;

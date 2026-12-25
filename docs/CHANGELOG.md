@@ -14,10 +14,34 @@
 - Hand, board, Deck, Graveyard and Environment cards are the same size (desktop and phone). Raids keep their own sizes.
 - Away from the hand the cards move only a few pixels (was a third of a card); a flatter fan.
 - Shots: `docs/screens/battle1/`.
+## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
+- **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
+- Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
+## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
+- **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
+- **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 69 / 54 / 45 / 37% at the map that opens it (was 22 / 4 / 4 / 5%). The road check will show the Deep Dark's rows moved.
+## 2026-12-25 Package RAIDPOLISH1: raids and dungeons, every flow checked (gate G2)
+- **Players:** a raid fight or a solo Tidelock Vault run waits under Continue after a reload or Quit (the ticket, Energy, damage and parts won were lost); another fight asks before it replaces one. Forfeiting a dungeon run pays the parts won. A raid claim counts each fight once, knows when last week's raid fell (a dropped request is asked again), a fight that ends after the week turned counts for the new week, keeps fights from before you signed in, and really gives the "Goliath-Slayer" title. A wave dungeon keeps its brambles after a reload. Invites to rooms with a short code arrive.
+- **Balance (RAIDPOLISH1-1 to -3):** Goliath part Shields 555 / 400 / 580 / 700: 60 / 59 / 62 / 41% (outer parts were 90-96%). Tidelock Vault brambles x2.85 and a stage-1 CPU ally: cleared about 62% solo, 46% as two (was 97-98%). The Deep Dark counts as Map 22, not 36: 49 / 42 / 29 / 39% at the map that opens it (was 22 / 4 / 4 / 5%), by Shield and enemy Level, bramble Health unchanged. The road check will show the Deep Dark's rows moved.
+- **Code:** `engine.resumeAt` (ids, turn count, phase of a picked-up fight; no rule changed); `gdSaveRun` / `gdResumeRun` and the session's `restore` (a run is its seed and act log); `raidResumeWire`; `raidOwnAttempts`, `raidRowsRead`, `raidLastCycle`; the run ledger `bramblewood_gd_ledger_v1`; cosmetics source kind `raid`.
+- **Tests:** `tests/raidpolish1-2026-12-25.js`, `tests/e2e/raidpolish1_2026_12_25.js`; pins moved in mx, mp1, raidgate, raid-ops, z, personal2. Tool `tools/raidpolish1/gh_dungeons_2026_12_25.js`. Audit: `docs/release/raid-audit-2026-12-25.md`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
 - **Code:** `bramblewood-village.js` (load group "village"), `villageStage()`, `art/village/`. Test: `tests/uiswarm1-village-2026-12-25.js`.
+## 2026-12-25 Package UISWARM1-SHOP: the Shop as a stall front; a readable pack summary
+- **Players (Shop):** packs hang from rails, three a row on a phone; a dark window with the shopkeeper stays above the tab bar, with the price on the Open button. The top panel and other boxes are gone.
+- **Players (packs, CRIT2-4):** the summary at 390 shows three cards a row (about 112 px, were 64); NEW, GET and ×N sit under the card; no sparks over the buttons.
+- **No** price, odds or currency changes. Decisions UISWARM1-SHOP-1 and -2 (DONE, reversible). Notes: `docs/design/uiswarm1/shop.md`.
+- **Code:** removed the hidden "Your packs" shelf and the old Shop back button (arena_app.js 2,260 characters smaller).
+## 2026-12-25 UISWARM1 deck list
+- Camp: deck tiles sit on the tent (no panel), three to a row on PC; an empty slot starts a deck, the next slot is the last tile; Import beside the title; the Tavern door is one link.
+- First deck window (CRIT1-4): every card named with its copies; the line counts the deck as saved; above the sign-in strip.
+## 2026-12-25 Package MAPUI1: map controls in the top bar, stops centred
+- **Players:** the map list and the name button show each map's number and symbol. The name, its description, the compass and full screen sit in the top bar (phone: one row under the Road tabs), not over the map. The stops are centred. The "Map #, name" label is gone and the previous / next arrows sit together in the middle. Stop names wrap to two lines on a phone (CRIT1-6).
+- **Code:** `cqBarPlace` places the row; `mapCentred` moves the shown stops as one (the layout editor keeps the real spots). Tests: worldmap1 (no bottom label).
+- **Not done:** the cave maps layout (path round the rim, boss as the sky).
+
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
@@ -37,10 +61,24 @@
 - **Players:** Claim all appears when 2 or more achievements are ready, claims them in one ceremony, and still opens on Map 15 (a tap before then says so). Achievements lose their boxes, the ring and the repeated card and faction lines. Card tiles and map spots click softly when tapped; bramble tiles no longer look tappable. The Notice board drops three explaining lines.
 - **Docs:** `docs/design/uiswarm1/achievements.md`; decisions UISWARM1-ACHIEVEMENTS-1..3.
 
+## 2026-12-25 Package UISWARM1-FORGE: the Forge without boxes
+- **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled and Max sit behind icons and Disenchant sits under the cards; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
+- **Doc:** `docs/design/uiswarm1/forge.md`; decisions UISWARM1-FORGE-1, -2.
+- **Tests:** new `tests/uiswarm1-forge-2026-12-25.js`; `uxd` re-pointed to the icon bar.
+## 2026-12-25 TESTDEBT7: the CI fails after RELEASE1225
+- **Card names on a slow connection**: a name drawn before the card font arrived kept a too-small width estimate and could break mid-word; it is now sized again when the font is in.
+- Repo 500 -> 437 MB: old balance rows gzipped (read as before), 25 uncited screenshot folders removed.
+- chestname1 waits for the chest to be gone; perf1205c takes the best of 3 tint steps (same 60 limit).
+
+
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
 - **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
+## 2026-12-25 Package BATCHFIX1: the batch's CI failures, PROFILE2 follow-ups
+- **Players:** Sign out asks in its own words; the profile's account fold stays open on a redraw and its buttons are 44 px; the page's pill row lines up with the narrower Profile; the medal "Conquest fights cleared" reads "Map fights" (12 packs).
+- **Tests:** fin2 loads card-notes and the admin group first (CLEANUP1-P1); game-texts counts built keys in every script; modesweep1 follows the one sign-out button; puzzle2 waits for the reward reveal; pl2 reads the app script file.
 
 ## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
 - **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).
@@ -59,6 +97,10 @@
 - **Fixed:** with `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r, so a ranked pool came up empty; `botSnap` now plans the boss first.
 - **Code:** `ctx.lv10` (the page's `expeditionCtx`, `tools/rogue/sim.js` through `lib_bramble`'s `statsBeyondLevel`); `R.shown`; Drill lasts one match (`patches[id].drill`, cleared at the fight's end); the model's bot answers camp options with cards; the policy values Drill as one match. Snapshot rules RV 4. Engine and road CPU untouched; the Expedition bots' picks change (EXBAL2 measures on these rules).
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
+## 2026-12-25 Package UISWARM1 editor (CRIT2-1): the cards to add are on the phone's first screen
+- **Players:** phone: the deck is one swipeable row (▾ shows all), the head is compact, only Search and Filters above the cards (sort, kind, level, art size, copy limits inside). PC: deck left, cards right. An empty search offers Clear search; no "Hold Shift" on touch.
+- **Removed:** Add cards button and heading, the how-to line. My decks (☰), Delete and New deck are icons.
+- **Decisions (DONE, reversible):** UISWARM1-EDITOR-1..3. Doc `docs/design/uiswarm1/editor.md`; test `tests/uiswarm1-editor-2026-12-25.js`; shots `docs/screens/uiswarm1/editor-*`.
 ## 2026-12-25 Package PROFILE2: a calmer Profile
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
 - **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.

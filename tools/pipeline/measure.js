@@ -7,6 +7,7 @@
 // item stops when it is as narrow as `high` confidence in the price tool (config.json measure). The bench cache keeps every fight played, so a
 // later stage plays only the fights it adds, and an item whose result is on file for the same game (fingerprint) is not played again.
 // Results: docs/balance/pipeline/measures.json, key "<global|mapN>|<plan key>", the same fields as docs/balance/skill2-measures-2026-10-31.json.
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const P = require('./lib.js');
 const STORE = path.join(P.OUTDIR, 'measures.json');

@@ -11,6 +11,7 @@
 // Writes docs/design/map-picks-owner-2026-11-13.json (the picks, the 11-12 file's shape) and docs/balance/list1/fold-2026-11-13.json (record).
 //   node tools/list1/fold_picks_2026_11_13.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const DRY = process.argv.includes('--dry');

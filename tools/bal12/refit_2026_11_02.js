@@ -9,6 +9,7 @@
 // their lines, BAL11-2) and the cards no fit within the rule reaches (held, with the fit as a proposal).
 //   node tools/bal12/refit_2026_11_02.js [--apply] [--check]   -> docs/balance/bal12/refit-2026-11-02.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 process.env.SKILL2_MISSMULT = process.env.SKILL2_MISSMULT || '1';
 process.env.SKILL2_NO_NAMED = '1';
 const fs = require('fs'), path = require('path'), cp = require('child_process');

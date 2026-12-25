@@ -4,6 +4,7 @@
 // many the map-true pool let in, their win, which ranks they took). No games.
 //   node tools/ref7/bal13_diff_2026_11_14.js [--ref HEAD] [--json out.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; }, REF = arg('--ref', 'HEAD');
 const DIR = 'docs/balance/bal13/ladder', L = require('../bal13/ladder_2026_11_02.js'), out = {};
