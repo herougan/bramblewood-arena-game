@@ -22020,9 +22020,9 @@ function storyTwoDue(){
   at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, 'old'); });
   return n;
 }
-// 2026-12-25 (STORY2 review): the XP bar, the "Level N!" and the packs of a map clear come first, however long the player takes over them. The packs wait for the title and the XP bar
+// 2026-12-25 (STORY2 review): the XP bar, the "Level N!", its gifts and the packs of a map clear come first, however long the player takes over them. The packs wait for the title and the XP bar
 // (packRevealReady), so a scene that looked at the title alone started under the opener. An XP bar owed for over 15 s no longer holds, as for the packs.
-function storyTwoHold(){ try{ return packRevealBusy() || !!(pl1XpPending && Date.now() - pl1XpPending.at < 15000) || !!document.querySelector('.pl1-xp-float, .fxf-lvlh'); }catch(e){ return false; } }
+function storyTwoHold(){ try{ return packRevealBusy() || !!(pl1XpPending && Date.now() - pl1XpPending.at < 15000) || dopaQ.length > 0 || !!(window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) /* the level's gift banner */ || !!document.querySelector('.pl1-xp-float, .fxf-lvlh'); }catch(e){ return false; } }
 function storyTwoArrive(map){
   const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
   const ok = ()=> currentTab === 'play' && playSubTab === 'conquest' && conquestSelectedMap === map.id && !s1lBusy() && !storyTwoHold(); // asked again once the pictures are in

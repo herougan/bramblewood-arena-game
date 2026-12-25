@@ -119,7 +119,7 @@ async function browser(){
         skipTriggerLesson(); conquestSelectedMap = id; playSubTab = 'conquest'; switchTab('play'); return !!startConquestMatch(id, e.key, {skipEnergyCost: true, noAmbush: true}); }, R);
       await pg.waitForTimeout(6000); await pg.evaluate("{ const v = document.querySelector('.vs-screen'); if(v) v.click(); hideCoachTip(); window.__m = matchState; const h = matchState.players[2].hq; h.shield = 0; h.hp = 0; resolveRound(); } 1");
       ok(started && await pg.waitForFunction("window.__m.rewardRecorded && document.querySelector('.winloss-overlay')", null, {timeout: 60000}).then(()=> true, ()=> false), `Map ${R}: its last fight is won for real`);
-      await pg.evaluate(m=>{ window.__log = {both: 0, packs: 0, stage: 0, early: 0}; const L = window.__log; setInterval(()=>{ const o = document.getElementById('packOpenOverlay'), pack = !!o && !o.hidden, st = StoryUI.staging(), more = packRevealBusy() || !!document.querySelector('.pl1-xp-float, .fxf-lvlh');
+      await pg.evaluate(m=>{ window.__log = {both: 0, packs: 0, stage: 0, early: 0}; const L = window.__log; setInterval(()=>{ const o = document.getElementById('packOpenOverlay'), pack = !!o && !o.hidden, st = StoryUI.staging(), more = packRevealBusy() || FX.V.dopaState().open || !!document.querySelector('.pl1-xp-float, .fxf-lvlh');
         if(pack) L.packs++; if(st) L.stage++; if(st && more) L.both++; if(!L.stage && loadDialogueFlags()['s2:' + m]) L.early++; }, 50); window.__ov = document.getElementById('wlQuitBtn') || document.querySelector('.winloss-overlay button'); window.__ov.click(); }, R);
       // the player opens the packs and closes what comes with them, slower than the 30 s an NPC line waits
       const t0 = Date.now(); let up = false, held = false;
