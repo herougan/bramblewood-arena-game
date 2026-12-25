@@ -30,15 +30,17 @@ const ROADFIX82 = {'18-5': 3.5, '14-1': 2.5, '14-3': 3, '14-4': 3, '14-5': 3, '1
 // 2026-12-03 (FIELD4, owner 12-03 15:18: no field effect may name a skill before it premieres): Wild Rage (Rage, on no Maps 0-40 card) left these two
 // challenge skirmishes with their challenge flag; they keep the Enemy level the road tuning gave them, so the fights are as hard as before
 const FIELD4 = {'13-4': 2.5, '20-4': 6.5};
+// 2026-12-25 (TESTDEBT8): decision RAIDPOLISH1-3 (OWN-1119-1: Map 21 strength): the Deep Dark's fights at Level 1, the boss 3, measured at 200 games each
+const DEEPDARK = {'10-B-1': 1, '10-B-2': 1, '10-B-3': 1, '10-B-4': 3};
 { const left = [];
-  MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(n.enemyLevel != null && n.enemyLevel !== '' && !n.challenge && SIDE24[n.key] !== n.enemyLevel && ROADFIX82[n.key] !== n.enemyLevel && FIELD4[n.key] !== n.enemyLevel) left.push(n.key); }); });
+  MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(n.enemyLevel != null && n.enemyLevel !== '' && !n.challenge && SIDE24[n.key] !== n.enemyLevel && ROADFIX82[n.key] !== n.enemyLevel && FIELD4[n.key] !== n.enemyLevel && DEEPDARK[n.key] !== n.enemyLevel) left.push(n.key); }); });
   ok(!left.length, '1. only challenge skirmishes carry an Enemy level: ' + left.join(', '));
   let bad = [];
   MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(!n.deck || n.challenge || !/elite|boss/.test(n.kind || '')) return; G.NODE_MAP_HINT.set(n, m.id);
     const no = G.mapNumberOf(m.id); if(no == null || no < 2 || (!m.sub && no <= 1)) return;
     const L = G.roadEnemyLevelExact(n), S = G.roadEnemyScheduleLevel(G.roadMapOfFight(n), G.roadFightHardness(n));
     const mega = /^(finalboss|worldboss)$/.test(n.kind || '') && G.roadMapOfFight(n) >= 100;
-    if(!mega && SIDE24[n.key] !== L && ROADFIX82[n.key] !== L && Math.abs(L - Math.min(n.floor > 1 ? 99 : 10, S)) > 1e-9) bad.push(`${n.key} ${L} vs ${S}`); }); });
+    if(!mega && SIDE24[n.key] !== L && ROADFIX82[n.key] !== L && DEEPDARK[n.key] !== L && Math.abs(L - Math.min(n.floor > 1 ? 99 : 10, S)) > 1e-9) bad.push(`${n.key} ${L} vs ${S}`); }); });
   ok(!bad.length, '1. every road elite and boss is at the schedule: ' + bad.slice(0, 8).join('; ')); }
 
 // ---- 2. side maps: the main road's rarity steps

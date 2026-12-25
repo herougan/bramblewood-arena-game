@@ -151,7 +151,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         const others = await pg.evaluate(()=> CONQUEST_MAPS.filter(m=> !mapTrailOn(m) && !isDailyDungeonMap(m) && m.nodes.length && m.id !== 'mtut' && m.id !== 'm1').map(m=> m.id)), under = []; let seen = 0;
         for(const id of others.slice(0, 8)){
           await pg.evaluate((id)=>{ cqNoteFolded = null; return showMap(id, 1); }, id); await pg.waitForTimeout(1500);
-          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !n.getClientRects().length || !c || !c.getClientRects().length) return null; return Math.round(n.getBoundingClientRect().bottom - c.getBoundingClientRect().top); });
+          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !n.getClientRects().length || !c || !c.getClientRects().length) return null; return Math.round(n.getBoundingClientRect().bottom - c.getBoundingClientRect().top - document.getElementById('conquestMain').scrollTop); }); // 2026-12-25 (TESTDEBT8): from where the map starts: the note stays in the top bar (CHANGELOG MAPUI1) while the Endless tower opens scrolled to your floor
           if(u !== null){ seen++; if(u > 0) under.push(id + ' ' + u + 'px'); }
         }
         ok(seen >= 2 && !under.length, tag + 'the description is above the map, not over it, on ' + seen + ' other maps (' + under.join(', ') + ')');
