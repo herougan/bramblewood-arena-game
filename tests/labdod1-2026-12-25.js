@@ -171,7 +171,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
   ok(ai.filter(r=> r.pol).every(r=> Object.keys(r.picks).length > 0), 'the policy\'s answers are counted'); }
 
 // ---- 3. the measured numbers (EXA-40 to EXA-45; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
-eq([EX.RD.BAG, R.RV], [true, 4], 'the activity bag on, snapshot rules 4 (EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
+eq([EX.RD.BAG, R.RV], [true, 5], 'the activity bag on, snapshot rules 5 (EXLOOP1's loop 5; a v 4 run's stay 4: EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST, EX.HEAL_EVERY], [4, 3, 10, 0], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18), the 3rd-win heal once (EXA-47 not adopted)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
 eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 20], 'no Cold Welcome or Fletch in a v 4 run, the Moat 20% (EXA-45, EXA-43)');

@@ -100,10 +100,10 @@ async function cmdRun(a){
   const games = +arg(a, '--games', 1), seed = String(arg(a, '--seed', 'a')), shard = +arg(a, '--shard', 0), of = +arg(a, '--of', 1), workers = +arg(a, '--workers', 1), out = arg(a, '--out', null), d0 = 1000 + Gh.hashStr(seed) % 5000, jobs = [];
   vs.forEach(v=>{ for(let g = 0; g < games; g++) jobs.push({v, seed: seed + '|' + g, day: d0 + g}); }); const mine = jobs.filter((j, i)=> i % of === shard), rows = [], add = rs=>{ if(out) fs.appendFileSync(out, rs.map(r=> JSON.stringify(r) + '\n').join('')); else rows.push(...rs); };
   if(workers < 2) mine.forEach(j=> add(playJob(j)));
-  else { const { fork } = require('child_process'); let next = 0; await Promise.all(Array.from({length: workers}, ()=> new Promise((res, rej)=>{ const w = fork(__filename, ['worker'], {stdio: ['ignore', 'inherit', 'inherit', 'ipc']}), feed = ()=> w.send(next < mine.length ? {job: mine[next++]} : {done: true}); w.on('message', m=>{ add(m); feed(); }); w.on('exit', c=> c ? rej(new Error('worker exit ' + c)) : res()); feed(); }))); }
+  else { const { fork } = require('child_process'); let next = 0; await Promise.all(Array.from({length: workers}, ()=> new Promise((res, rej)=>{ const w = fork(__filename, ['work5'], {stdio: ['ignore', 'inherit', 'inherit', 'ipc']}), feed = ()=> w.send(next < mine.length ? {job: mine[next++]} : {done: true}); w.on('message', m=>{ add(m); feed(); }); w.on('exit', c=> c ? rej(new Error('worker exit ' + c)) : res()); feed(); }))); }
   if(!out) console.log(summary(rows)); }
 if(require.main === module){ const a = process.argv.slice(2);
-  if(a[0] === 'worker') process.on('message', m=>{ if(m.done) process.exit(0); process.send(playJob(m.job)); });
+  if(a[0] === 'work5') process.on('message', m=>{ if(m.done) process.exit(0); process.send(playJob(m.job)); });
   else if(a[0] === 'run') cmdRun(a).catch(e=>{ console.error(e); process.exit(1); });
   else if(a[0] === 'sum') console.log(summary(a.slice(1).filter((x, i, l)=> !x.startsWith('--') && l[i - 1] !== '--fit').flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))), arg(a, '--fit', null)));
   else console.log('usage: loop5.js run|sum (see the header)'); }
