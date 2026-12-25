@@ -3211,7 +3211,6 @@
      exactly backwards from "dimmed/unavailable." Grayscale+darken via filter instead, matching how
      .card-tile.locked already signals unavailable elsewhere, and don't touch background at all so
      it never fights with the .no-art treatment above. */
-  .hand-strip .card-tile.unplayable{opacity:.62; filter:grayscale(.6) brightness(.78);}
   .hand-strip .card-tile.armed{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);}
   .hand-strip .card-tile.draggable-card{cursor:grab;}
   .hand-strip .card-tile.dragging{opacity:.35;}
@@ -16638,13 +16637,12 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 }
 /* 9. the fight on an iPad in portrait: a bigger field and the hand on its own row (the Pass button no longer runs off the edge) */
 @media (min-width:561px) and (max-width:1199px) and (orientation:portrait){
-  #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.6;}
+  #appWrap.in-match:not(.mb2-raid), #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.6;} /* 2026-12-25 (BATTLE1): the hand and piles too */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:wrap; justify-content:center; row-gap:10px;}
   /* 2026-12-23 (BATTLE2): the leader joins the hand's own row, so the two centre together */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:block !important; content:''; order:7; flex-basis:100%; height:0;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{order:8 !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9 !important; flex:1 1 0 !important; min-width:0;}
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-h:clamp(110px, (100vw - 140px) / 4.3, 200px); --match-card-w:calc(var(--match-card-h) * .8);}
 }
 /* NAV2:END */
 /* NAV3:BEGIN 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames. html[data-layout] A bottom tabs, B top bar, C home tiles. All share one fixed bar; !important because it overrides the per-page bar rules above. */
@@ -17159,7 +17157,7 @@ body.settings-open .dialogue-dock{display:none;}
   .board-card .card-tile .atk, .board-card .card-tile .hp{font-size:11.5px !important;}
 }
 .hand-strip .card-tile.playable:not(.armed){box-shadow:0 0 0 2px color-mix(in srgb, var(--health) 55%, transparent), 0 0 10px color-mix(in srgb, var(--health) 45%, transparent);}
-/* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, unplayable cards dimmed (no per-card filter), readable status chips and bramble health, a "acts this round" marker, the landing preview */
+/* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, readable status chips and bramble health, a "acts this round" marker, the landing preview */
 @media (max-width:560px){
   .winloss-card:has(.rw-panel) .winloss-stats, .winloss-card .winloss-stats{display:flex !important; flex-direction:column;}
   .winloss-card .winloss-stats > .rw-panel{order:5; margin-top:8px !important; padding:10px !important;}
@@ -17177,7 +17175,6 @@ body.settings-open .dialogue-dock{display:none;}
   #appWrap:not(.mb2-raid) .board-card .card-tile > .waitbadge ~ .status-chips > .sc-more::after{content:attr(data-m2);}
   #appWrap:not(.mb2-raid) .card-tile.is-castle .stats .hp, #appWrap:not(.mb2-raid) .hq-tile .hp{font-size:15px !important;}
 }
-.hand-strip .card-tile.unplayable{opacity:.45; filter:none;}
 /* 2026-12-08 (owner 08:51 "What is the arrow (brown background) above each card. Remove that"): the acts-now ▶ mark is gone */
 .board-card.slot-target{position:relative;} .board-card.slot-target .slot-faces{position:absolute; left:2px; right:2px; bottom:3px; font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006;}
 /* UXC:END */
@@ -17213,14 +17210,15 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 /* 2026-12-17 (package MAPUI1): the cleared map's ground, sliding away while the new map travels in (mapTravelPlay); a tap on it skips */
 .map-travel-ghost{z-index:51; background-color:var(--map-ground); cursor:pointer;}
 /* UIUX1E:BEGIN 2026-12-19 (package UIUX1-E): the hand fans low with bigger cards and a cost pip each; a left rail of both castles' Health / Lumber / Energy; the right rail's tools are 44 px icons (the board, rules and Pass colour stay) */
-#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * var(--fan-deg, 7.5deg)); translate:0 calc(.75px + var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
-#handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -12px;}
+#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * var(--fan-deg, 4deg)); translate:0 calc(.75px + var(--fan, 0) * var(--fan, 0) * 2px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
+#handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -8px;}
 #handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
 @media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
 #handStrip .card-tile .costbadge.is-free{opacity:.8;}
 @media (max-width:560px){
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-h:115px; --match-card-w:92px;}
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* the taller cards start higher (no top padding) so the strip keeps its old height: the board keeps its size */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
+  #appWrap.in-match #handStrip .card-tile .nm{display:flex;} /* the hand keeps its names at that size */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* no top padding, the board gets the height */
   #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important;} #handStrip .card-tile .costbadge{left:-4px !important;} /* 2026-12-23 (BATTLE2): a left on the Wait badge stretched it across the card */
 }
 #fightRailL{display:none;}
@@ -17245,7 +17243,6 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
   #appWrap.in-match:not(.mb2-raid){--mc-max:260px; --mc-div:4.8;}
 }
 @media (min-width:1200px){ /* the hand: big cards that scale with the window, overlapping a little, fanned */
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(110px, min(10.3vw, (100dvh - 200px) / 4.9), 260px); --match-card-h:calc(var(--match-card-w) * 1.25);}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{gap:0 !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:nowrap;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:none;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row .graveyard-pile{order:3; margin-left:12px !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row #leaderWidgetWrap{order:4;} /* the Graveyard moves beside the Deck so the hand gets the row's width */
@@ -17271,7 +17268,6 @@ body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="B"]{right:calc(var(--rail-r, 10px) + 8px); top:calc(var(--nb-top, 300px) - 90px);}
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) :is(.name-banner, .cardname, .name, .castle-side-label, .archmark, .atk){display:none !important;}
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) .stats .hp{font-size:18px !important; line-height:1; padding:1px 3px;} html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) .nm{display:none;}
-  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .top-play-row{--mc-top:214px; --mc-k:.72; --match-card-h:calc(clamp(var(--mc-min), min((100dvh - var(--mc-top)) / var(--mc-div) * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * var(--mc-k, 1)); --match-card-w:calc(var(--match-card-h) * .8);} /* the Deck / environment row shrinks now the castle left it: the board's cards grow. 2026-12-24 (TESTDEBT5, CS-D's one formula): the same formula, re-declared with this row's top and scale */
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid){--mc-top:178px;}
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row.is-turn-played{filter:none;} html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row.is-turn-played > :not(.match-castle-tile){filter:brightness(.95);} /* a filter on the row would make it the fixed castle's containing block */
 }
@@ -17280,17 +17276,16 @@ body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px
 /* the hand (leader included) is centred on the board (--hand-dx, handCentre) and moves by transform only: risen over the hand / touched, retreated over the board and in the battle */
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row{position:relative; z-index:12;}
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){position:relative; z-index:2; translate:var(--hand-dx, 0px) 0; transition:translate .22s ease;}
-html[data-hand="up"] #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){translate:var(--hand-dx, 0px) calc(var(--match-card-h) * -.1);}
-html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){translate:var(--hand-dx, 0px) calc(var(--match-card-h) * .32);}
+html[data-hand="up"] #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){translate:var(--hand-dx, 0px) -4px;}
+html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){translate:var(--hand-dx, 0px) 4px;} /* 2026-12-25 (BATTLE1, owner: "don't need to hide the cards so much on mouse-out"): a few px, was a third of a card */
 @media (prefers-reduced-motion:reduce){ #appWrap.in-match .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){transition:none;} }
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((var(--hand-room, 100%) - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), 6px) !important;}
 @media (min-width:900px){ /* the Deck and Graveyard are smaller and side by side, so a centred hand has room */
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{min-height:calc(var(--match-card-h) + 20px);} /* the row keeps a board card's height, so the window fit (--res3-fit) sizes the board as before */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{min-height:calc(var(--match-card-h) + 20px);} /* 2026-12-25 (BATTLE1): every card here and above is the board's size (one formula) */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row .graveyard-pile{margin-left:12px !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:nowrap !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:none !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row #leaderWidgetWrap{order:4 !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:5 !important; flex:0 0 auto !important; overflow:visible;} /* as wide as its cards (--hand-room caps it); translate places it */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{gap:0 !important;} /* --hand-room counts margins only */
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#deckWidgetBottom, .graveyard-pile){--match-card-w:clamp(64px, 6.2vw, 150px); --match-card-h:calc(var(--match-card-w) * 1.25);}
 }
 #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{justify-content:flex-start !important;} /* leader and cards sit together; --hand-dx centres the pair */
 #appWrap.in-match:not(.mb2-raid) #view-play{overflow-y:clip;} /* the retreated hand adds no page scroll */

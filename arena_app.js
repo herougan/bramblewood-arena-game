@@ -67480,11 +67480,11 @@ function fightRailSync(){
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }
-// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; risen over the hand or while touched, retreated over the board; CSS retreats it in the battle
+// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; a few px up over the hand or while touched, a few px down over the board and in the battle (BATTLE1, 2026-12-25)
 function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
-  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 7.5; // the stylesheet's angle (a card's computed one is mid-transition after a render)
+  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4; // the stylesheet's angle (a card's computed one is mid-transition after a render)
   const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
@@ -67506,7 +67506,7 @@ function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
   const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
-  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
+  const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
 if(typeof document !== 'undefined'){
