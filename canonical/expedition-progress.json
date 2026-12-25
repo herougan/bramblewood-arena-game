@@ -459,7 +459,7 @@
   {
    "id": "ex-errands-10",
    "icon": "📜",
-   "name": "Errand Runner",
+   "name": "Mission Runner",
    "desc": "Complete 10 missions.",
    "tier": 1,
    "rule": {
@@ -777,7 +777,7 @@
    },
    {
     "id": "errand-season",
-    "name": "Errand Season",
+    "name": "Mission Season",
     "desc": "Complete 6 missions.",
     "rule": {
      "sum": "missions",
