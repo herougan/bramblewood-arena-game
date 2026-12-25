@@ -1,5 +1,5 @@
 ## 2026-12-25 Package UISWARM1-FORGE: the Forge without boxes
-- **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled, Max and Disenchant sit behind icons; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
+- **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled and Max sit behind icons and Disenchant sits under the cards; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
 - **Doc:** `docs/design/uiswarm1/forge.md`; decisions UISWARM1-FORGE-1, -2.
 - **Tests:** new `tests/uiswarm1-forge-2026-12-25.js`; `uxd` re-pointed to the icon bar.
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)

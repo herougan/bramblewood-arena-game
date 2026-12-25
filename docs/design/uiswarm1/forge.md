@@ -7,7 +7,7 @@ Boards on the table: canvas "round 3" page 11 (forge-notes, d3c-forge-1..4), fus
 | Today's Forge, each mechanic its own tab; all 8 in a 4 x 2 rack at 390 (no sideways scroll) | owner 12-23 "13" | decided; the rack is my pick | built |
 | No hero box, heading or blurb (the sign names the place; blurb is the tab's tooltip) | UISWARM1 "no boxy panels, fewer words" | pick | built |
 | No cream panels; one dark room in light and dark | same | pick | built |
-| One primary control (All / Ready); search, sort, deck, Levelled, Max, Disenchant in the icon bar and sheet | UIFILTER1-1 | decided | built |
+| One primary control (All / Ready); search, sort, deck, Levelled, Max in the icon bar and sheet; Disenchant under the grid | UIFILTER1-1 | decided | built |
 | Materia as paper tags, band = rarity, count written on it (Socket bench, Blacksmith) | board Materia 4 | pick (UISWARM1-FORGE-1) | built |
 | Blacksmith list: ready first, then what each recipe lacks | board Crafting 1 | pick (UISWARM1-FORGE-2) | built |
 | Raid, Blacksmith explainers moved to tooltips; "Drag to turn" line dropped | fewer words | pick | built |
