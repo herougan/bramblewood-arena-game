@@ -5735,7 +5735,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
-<<<<<<< HEAD
   "ui.s2-3a": "Bridge here, says my map. Lovely bridge. Shame about the river.",
   "ui.s2-3b": "Keep the map, friend. Somebody may bring the river back.",
   "ui.s2-6a": "My lily pad's been on dry ground since spring. It's not a pad now. It's a mat.",
@@ -5797,15 +5796,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s2-49e": "No. It doesn't. [fire spirit: I'd like to go home.]",
   "ui.s2-49f": "And that light over the desert? That's not the moon. The moon's behind us.",
   "ui.s2-sofar": "Story so far",
-  "ui.s2-tip": "Tap a moment to see it again."
-=======
+  "ui.s2-tip": "Tap a moment to see it again.",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
->>>>>>> origin/batch-1023e
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

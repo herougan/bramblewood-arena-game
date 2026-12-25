@@ -1,11 +1,9 @@
-<<<<<<< HEAD
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over the map's own picture on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
 - **Quieter:** the two-line boss banter, the same on 40 bosses, plays only where no guide or story speaks; on story maps the guide's line before the last fight is silent (at most 2 story moments a map).
 - **Code:** `bramblewood-story2.js` (lazy, `ensureGroup('story2')`), the STORY2 block in `arena_app.js`, `bg` for `StoryUI.stage`. No rewards, rules or balance touched. Decision STORY2-1 (DONE, reversible).
 - **Test:** new `tests/story2-2026-12-25.js`; story1lines' ender check moved from Map 6 (a story map now) to Map 8.
-=======
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
@@ -21,7 +19,6 @@
 - **Players:** the Chest opens over the page you are on: a belt of pouches, the tapped one unrolls a window with what it does (and Blacksmith, Enchant, Nest or Use). Coins are one line; the long how-to text and the boxes are gone.
 - **Code:** `openInventory` / `renderInventory` draw into `bwSheet`; `switchTab('inventory')` opens it after the satchel entrance. `.inv-*` CSS replaced; 4 texts removed, 1 added (12 packs).
 - **Doc:** `docs/design/uiswarm1/inventory.md`; shots `docs/screens/uiswarm1/inventory-*`.
->>>>>>> origin/batch-1023e
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).

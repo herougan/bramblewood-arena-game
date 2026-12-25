@@ -2986,11 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-<<<<<<<< HEAD:assets/js/app.a2ed3b5027.js
-const BUILD_ID = 'e67049856593', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
-========
-const BUILD_ID = 'b70ccfec586a', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
->>>>>>>> origin/batch-1023e:assets/js/app.9e58fc3e58.js
+const BUILD_ID = '245301b07eb6', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16273,11 +16269,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-<<<<<<<< HEAD:assets/js/app.a2ed3b5027.js
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "pack": "assets/js/grp-pack.8e3654fdad.js", "story2": "assets/js/grp-story2.20219ec47c.js"} , BW_GROUP_PENDING = {};
-========
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "pack": "assets/js/grp-pack.8e3654fdad.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js"} , BW_GROUP_PENDING = {};
->>>>>>>> origin/batch-1023e:assets/js/app.9e58fc3e58.js
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "pack": "assets/js/grp-pack.8e3654fdad.js", "story2": "assets/js/grp-story2.20219ec47c.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{

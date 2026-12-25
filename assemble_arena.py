@@ -55,11 +55,7 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8")
 # Its "#!" line is dropped; its command-line part only runs under node.
 _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
-<<<<<<< HEAD
-raid_bosses_literal = json.dumps(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8")), ensure_ascii=False)
 _story2_src = open(SCRATCH + "bramblewood-story2.js", encoding="utf-8").read()  # 2026-12-25 (package STORY2): the road's story beats, a file of their own fetched when one is due (ensureGroup('story2'))
-=======
->>>>>>> origin/batch-1023e
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
@@ -775,21 +771,14 @@ if not INLINE:
     _pa, _pb = _app_text.index("/*BW-PUZZLE-START*/"), _app_text.index("/*BW-PUZZLE-END*/")
     _pz_text = _app_text[_pa:_pb]; _app_text = _app_text[:_pa] + _app_text[_pb:]
     with _tf.TemporaryDirectory() as _td:
-<<<<<<< HEAD
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _story2_src)
-=======
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text)
->>>>>>> origin/batch-1023e
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
-<<<<<<< HEAD
     _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
-=======
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
->>>>>>> origin/batch-1023e
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)

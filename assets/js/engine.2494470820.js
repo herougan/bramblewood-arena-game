@@ -25672,11 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-<<<<<<<< HEAD:assets/js/engine.acea8852d4.js
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2f4a600789", "es": "assets/lang/es.js?v=84f26e7a77", "fr": "assets/lang/fr.js?v=69801668d0", "id": "assets/lang/id.js?v=b19bef0159", "it": "assets/lang/it.js?v=8f41bcc239", "ja": "assets/lang/ja.js?v=24fc8409a8", "ko": "assets/lang/ko.js?v=33f5d8bfc1", "pt": "assets/lang/pt.js?v=ec63f6731e", "ta": "assets/lang/ta.js?v=c16872b60d", "tl": "assets/lang/tl.js?v=032cc8a14b", "zh-Hans": "assets/lang/zh-Hans.js?v=e34e72e67e", "zh-Hant": "assets/lang/zh-Hant.js?v=f1a898d48b"}'); }catch(e){ return {}; } })();
-========
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=11c0778564", "es": "assets/lang/es.js?v=fdaf3fc965", "fr": "assets/lang/fr.js?v=7cb3a75c88", "id": "assets/lang/id.js?v=b193bc7170", "it": "assets/lang/it.js?v=1e871aafd1", "ja": "assets/lang/ja.js?v=3bf48fd71a", "ko": "assets/lang/ko.js?v=91fb058250", "pt": "assets/lang/pt.js?v=8aaadb1059", "ta": "assets/lang/ta.js?v=a1deda8e77", "tl": "assets/lang/tl.js?v=edda4f084c", "zh-Hans": "assets/lang/zh-Hans.js?v=71dac5fb9c", "zh-Hant": "assets/lang/zh-Hant.js?v=7e11506939"}'); }catch(e){ return {}; } })();
->>>>>>>> origin/batch-1023e:assets/js/engine.fc7c773ee5.js
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=267ad2a96d", "es": "assets/lang/es.js?v=e6b47bf984", "fr": "assets/lang/fr.js?v=89a86d8516", "id": "assets/lang/id.js?v=6f8a1cb4f9", "it": "assets/lang/it.js?v=3bfdf0dc57", "ja": "assets/lang/ja.js?v=bac68a3fef", "ko": "assets/lang/ko.js?v=bdfa0ab9de", "pt": "assets/lang/pt.js?v=9b37a8b072", "ta": "assets/lang/ta.js?v=2a31bba378", "tl": "assets/lang/tl.js?v=2d010a3703", "zh-Hans": "assets/lang/zh-Hans.js?v=a80cba1893", "zh-Hant": "assets/lang/zh-Hant.js?v=bcdaf64e4b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31516,7 +31512,6 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
-<<<<<<<< HEAD:assets/js/engine.acea8852d4.js
   "ui.s2-3a": "Bridge here, says my map. Lovely bridge. Shame about the river.",
   "ui.s2-3b": "Keep the map, friend. Somebody may bring the river back.",
   "ui.s2-6a": "My lily pad's been on dry ground since spring. It's not a pad now. It's a mat.",
@@ -31578,15 +31573,13 @@ const TEXT =  {
   "ui.s2-49e": "No. It doesn't. [fire spirit: I'd like to go home.]",
   "ui.s2-49f": "And that light over the desert? That's not the moon. The moon's behind us.",
   "ui.s2-sofar": "Story so far",
-  "ui.s2-tip": "Tap a moment to see it again."
-========
+  "ui.s2-tip": "Tap a moment to see it again.",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
->>>>>>>> origin/batch-1023e:assets/js/engine.fc7c773ee5.js
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
