@@ -1,3 +1,7 @@
+## 2026-12-25 Package UISWARM1-FORGE: the Forge without boxes
+- **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled, Max and Disenchant sit behind icons; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
+- **Doc:** `docs/design/uiswarm1/forge.md`; decisions UISWARM1-FORGE-1, -2.
+- **Tests:** new `tests/uiswarm1-forge-2026-12-25.js`; `uxd` re-pointed to the icon bar.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
