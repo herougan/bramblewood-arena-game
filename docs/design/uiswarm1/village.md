@@ -20,3 +20,5 @@ Boards on the table (d4canvas/project): village-notes.dc.html, d3a-village-1..5-
 
 ## Code
 `bramblewood-village.js` (its own load group, so about 2 KB leaves the app script again), `villageStage()` in arena_app.js, `.vl*` CSS, art/village/ (scene + buildings layer cut from the two review pictures).
+
+The UI catalogue (ui-catalogue-2026-12-25.md) leans to board D3 Village 3 (islands). Not built: its islands and bridges have no art in the repo.
