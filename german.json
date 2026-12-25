@@ -6,7 +6,7 @@
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.49713333333333337,
+   "min": 0.4934666666666667,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,54 +14,370 @@
    "lost": 0
   },
   "faction": {
-   "min": 2.5399333333333334,
-   "taps": 2,
-   "nothing": 1,
+   "min": 2.2626666666666666,
+   "taps": 1,
+   "nothing": 0,
    "dead": 0,
+   "fights": 1,
+   "lost": 0,
+   "scrolls": 12
+  },
+  "tutorial 1": {
+   "min": 1.6698666666666662,
+   "taps": 7,
+   "nothing": 0,
+   "dead": 1,
    "fights": 0,
    "lost": 0
   },
-  "tutorial 1": {
-   "min": 24.617800000000038,
-   "taps": 2,
+  "after tutorial 1": {
+   "min": 0.19080000000000003,
+   "taps": 1,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
+  },
+  "map 0": {
+   "min": 29.43033333333346,
+   "taps": 189,
+   "nothing": 0,
+   "dead": 37,
+   "fights": 11,
+   "lost": 2,
+   "scrolls": 108
   }
  },
- "fights": [],
+ "fights": [
+  {
+   "n": 1,
+   "node": "tutorial 1",
+   "step": "tutorial 1",
+   "res": "won",
+   "rounds": 3,
+   "min": 1.67,
+   "taps": 1,
+   "me": "8/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 2,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.21,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 3,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.22,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 4,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.21,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 5,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 2.67,
+   "taps": 12,
+   "me": "4/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 12",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 6,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 2.51,
+   "taps": 10,
+   "me": "0/8",
+   "foe": "5/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 0 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 7,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 2.48,
+   "taps": 10,
+   "me": "0/8",
+   "foe": "5/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 0 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 8,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.22,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 9,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.21,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 10,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.2,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 11,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 2.87,
+   "taps": 12,
+   "me": "4/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 12",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 12,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 5,
+   "min": 1.22,
+   "taps": 5,
+   "me": "6/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 10",
+    "Harvest Mouse 2"
+   ]
+  }
+ ],
  "events": [
   {
    "step": "title",
    "kind": "no language choice",
-   "what": "the title offers no language (browser de-DE); controls: Mossy Pip | Enter the Grove | Sign in | Skip to content",
+   "what": "the title offers no language (browser de-DE); controls: Burrow Pip | Enter the Grove | Sign in | Skip to content",
    "shot": "german-02-title-language.jpg"
   },
   {
-   "step": "faction",
-   "kind": "hit nothing",
-   "what": "aimed at #n3fPass \"PASS\""
+   "step": "tutorial 1",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Pond Duck to slot 0",
+   "shot": "german-04-dead-card.jpg"
+  },
+  {
+   "step": "tutorial 1",
+   "kind": "card did not land",
+   "what": "touch drag: card Pond Duck to slot 0",
+   "shot": "german-05-card-did-not-land.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on ep=tick \"Next refill now\"",
+   "shot": "german-06-dead-ep-tick.jpg",
+   "n": 22
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Duckling to slot -1",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Duckling to slot -1",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Brown Trout to slot -1",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Minnow to slot -2",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Minnow to slot -2",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on n3=road \"Map\"",
+   "shot": "german-07-dead-n3-road.jpg",
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Brown Trout to slot -1",
+   "shot": null
   }
  ],
  "dialogs": {
-  "toast|The river chose the Otters.": {
+  "toast|The river chose the Hummingbirds.": {
    "n": 1,
-   "sec": 17.7,
+   "sec": 28.6,
    "words": 5,
-   "step": "faction"
+   "step": "tutorial 1"
   },
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 8.8,
+   "sec": 9.1,
    "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|The enemy Bramble. Break it to win. Next ▶": {
+   "n": 1,
+   "sec": 3.3,
+   "words": 9,
    "step": "tutorial 1"
   },
   "toast|Effects lowered for smoother play": {
    "n": 1,
-   "sec": 5.3,
+   "sec": 14.8,
    "words": 5,
    "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 5.6,
+   "words": 18,
+   "step": "tutorial 1"
+  },
+  "tip|Your Deck. You draw # card each turn.": {
+   "n": 1,
+   "sec": 10.6,
+   "words": 8,
+   "step": "tutorial 1"
+  },
+  "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
+   "n": 1,
+   "sec": 31.9,
+   "words": 88,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight.": {
+   "n": 9,
+   "sec": 114.5,
+   "words": 5,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight. Okay": {
+   "n": 9,
+   "sec": 21.2,
+   "words": 6,
+   "step": "map 0"
+  },
+  "toast|+# Energy. Come back tomorrow for more.": {
+   "n": 1,
+   "sec": 4.7,
+   "words": 7,
+   "step": "map 0"
   }
  },
  "errors": [],
@@ -89,6 +405,11 @@
   {
    "screen": "title",
    "step": "title",
+   "text": "Touch and hold a card on the board to see where it will strike."
+  },
+  {
+   "screen": "title",
+   "step": "title",
    "text": "Skip to content"
   },
   {
@@ -99,7 +420,7 @@
   {
    "screen": "title",
    "step": "title",
-   "text": "Drop a card on the Graveyard for +1 Lumber, once per turn."
+   "text": "Hidden cards join your Codex the first time you see one in play."
   },
   {
    "screen": "title",
@@ -132,26 +453,54 @@
    "text": "Rivergate was raised dam by dam by otters who never forget a flood, and never forgive one."
   },
   {
-   "screen": "faction",
-   "step": "faction",
-   "text": "Each card strikes the one across from it; an empty lane hits the bramble."
-  },
-  {
-   "screen": "faction",
-   "step": "faction",
+   "screen": "fight",
+   "step": "tutorial 1",
    "text": "You"
   },
   {
-   "screen": "faction",
-   "step": "faction",
-   "text": "These are your cards."
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Your Deck. You draw 1 card each turn."
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Your first deck is ready. Part 2 is on the map, on the"
+  },
+  {
+   "screen": "results",
+   "step": "after tutorial 1",
+   "text": "Damage you dealt, damage you took, your biggest hit in one round."
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "Your first deck"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "These 17 go with you"
+  },
+  {
+   "screen": "starter",
+   "step": "map 0",
+   "text": "XP raises your Level. You earn it in fights."
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "Back to the map"
   }
  ],
  "places": {
   "page title": 2,
   "lang": "set",
-  "page faction": 2,
-  "page fight": 1
+  "page faction": 1,
+  "page fight": 7,
+  "page play:conquest": 109,
+  "page results": 11,
+  "page starter": 1
  },
  "shots": [
   {
@@ -165,15 +514,35 @@
    "step": "title"
   },
   {
-   "kind": "english faction",
-   "f": "german-03-english-faction.jpg",
-   "step": "faction"
+   "kind": "english fight",
+   "f": "german-03-english-fight.jpg",
+   "step": "tutorial 1"
   },
   {
-   "kind": "end tutorial 1",
-   "f": "german-04-end-tutorial-1.jpg",
+   "kind": "dead card",
+   "f": "german-04-dead-card.jpg",
    "step": "tutorial 1"
+  },
+  {
+   "kind": "card did not land",
+   "f": "german-05-card-did-not-land.jpg",
+   "step": "tutorial 1"
+  },
+  {
+   "kind": "dead ep=tick",
+   "f": "german-06-dead-ep-tick.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "dead n3=road",
+   "f": "german-07-dead-n3-road.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "end map 0",
+   "f": "german-08-end-map-0.jpg",
+   "step": "map 0"
   }
  ],
- "real": 420
+ "real": 543
 }

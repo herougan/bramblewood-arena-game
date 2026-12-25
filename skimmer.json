@@ -6,7 +6,7 @@
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.2707333333333333,
+   "min": 0.2740666666666667,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,36 +14,545 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.13113333333333332,
+   "min": 0.09666666666666665,
    "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 1,
+   "lost": 0,
+   "scrolls": 12
+  },
+  "tutorial 1": {
+   "min": 0.6480000000000001,
+   "taps": 6,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
   },
-  "tutorial 1": {
-   "min": 27.255933333333367,
-   "taps": 2,
+  "after tutorial 1": {
+   "min": 0.03473333333333333,
+   "taps": 1,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
+  },
+  "map 0": {
+   "min": 34.5053333333336,
+   "taps": 208,
+   "nothing": 0,
+   "dead": 19,
+   "fights": 24,
+   "lost": 21
   }
  },
- "fights": [],
- "events": [],
+ "fights": [
+  {
+   "n": 1,
+   "node": "tutorial 1",
+   "step": "tutorial 1",
+   "res": "won",
+   "rounds": 3,
+   "min": 0.65,
+   "taps": 2,
+   "me": "8/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 2,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 3,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 4,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 5,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 6,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 7,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 8,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 9,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 10,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 11,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 12,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 4,
+   "min": 1.85,
+   "taps": 8,
+   "me": "2/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 12",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 13,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 4,
+   "min": 1.84,
+   "taps": 8,
+   "me": "2/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 12",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 14,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 4,
+   "min": 1.81,
+   "taps": 8,
+   "me": "2/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 12",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 15,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.2,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 16,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 17,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 18,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 19,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 20,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 21,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.2,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 22,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 23,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 24,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.19,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 25,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.2,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  }
+ ],
+ "events": [
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Duckling to slot -1",
+   "shot": "skimmer-01-dead-card.jpg",
+   "n": 12
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Duckling to slot -1",
+   "shot": "skimmer-02-card-did-not-land.jpg",
+   "n": 12
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on #n3fSpeed \"Playback speed\"",
+   "shot": "skimmer-03-dead-n3fSpeed.jpg",
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on ep=tick \"Next refill now\"",
+   "shot": "skimmer-04-dead-ep-tick.jpg",
+   "n": 3
+  }
+ ],
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 1.6,
+   "sec": 1.2,
    "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|The enemy Bramble. Break it to win. Next ▶": {
+   "n": 1,
+   "sec": 1.4,
+   "words": 9,
    "step": "tutorial 1"
   },
   "toast|Effects lowered for smoother play": {
    "n": 1,
-   "sec": 4.4,
+   "sec": 10,
    "words": 5,
    "step": "tutorial 1"
+  },
+  "tip|⏭ Done? Press Pass to end your turn.": {
+   "n": 1,
+   "sec": 7.7,
+   "words": 8,
+   "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 0.9,
+   "words": 18,
+   "step": "tutorial 1"
+  },
+  "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
+   "n": 1,
+   "sec": 4,
+   "words": 87,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight.": {
+   "n": 1,
+   "sec": 12.6,
+   "words": 5,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight. Okay": {
+   "n": 1,
+   "sec": 4.2,
+   "words": 6,
+   "step": "map 0"
+  },
+  "toast|+# Energy. Come back tomorrow for more.": {
+   "n": 1,
+   "sec": 7.3,
+   "words": 7,
+   "step": "map 0"
   }
  },
  "errors": [],
@@ -52,14 +561,37 @@
   "page title": 2,
   "page home": 1,
   "page faction": 1,
-  "page fight": 1
+  "page fight": 7,
+  "page play:conquest": 26,
+  "page results": 25,
+  "page starter": 1
  },
  "shots": [
   {
-   "kind": "end tutorial 1",
-   "f": "skimmer-01-end-tutorial-1.jpg",
-   "step": "tutorial 1"
+   "kind": "dead card",
+   "f": "skimmer-01-dead-card.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "card did not land",
+   "f": "skimmer-02-card-did-not-land.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "dead #n3fSpeed",
+   "f": "skimmer-03-dead-n3fSpeed.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "dead ep=tick",
+   "f": "skimmer-04-dead-ep-tick.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "end map 0",
+   "f": "skimmer-05-end-map-0.jpg",
+   "step": "map 0"
   }
  ],
- "real": 420
+ "real": 540
 }

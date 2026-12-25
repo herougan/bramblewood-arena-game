@@ -6,7 +6,7 @@
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.2850666666666667,
+   "min": 0.29979999999999996,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,30 +14,345 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.1320666666666667,
+   "min": 0.17333333333333334,
    "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 1,
+   "lost": 0,
+   "scrolls": 12
+  },
+  "tutorial 1": {
+   "min": 1.6180666666666672,
+   "taps": 7,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
   },
-  "tutorial 1": {
-   "min": 27.22986666666658,
-   "taps": 2,
+  "after tutorial 1": {
+   "min": 0.08933333333333333,
+   "taps": 1,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
+  },
+  "map 0": {
+   "min": 32.45406666666677,
+   "taps": 221,
+   "nothing": 0,
+   "dead": 62,
+   "fights": 12,
+   "lost": 12,
+   "scrolls": 24
   }
  },
- "fights": [],
- "events": [],
+ "fights": [
+  {
+   "n": 1,
+   "node": "tutorial 1",
+   "step": "tutorial 1",
+   "res": "won",
+   "rounds": 4,
+   "min": 1.62,
+   "taps": 2,
+   "me": "8/8",
+   "foe": "0/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 2",
+    "Harvest Mouse 2"
+   ]
+  },
+  {
+   "n": 2,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 2.2,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 3,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.73,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 4,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 5,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 6,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 7,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 8,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 9,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 10,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 11,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 12,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.18,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  },
+  {
+   "n": 13,
+   "node": "tutorial 1",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 6,
+   "min": 1.17,
+   "taps": 6,
+   "me": "0/8",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duckling 20",
+    "Minnow 8"
+   ],
+   "why": "outmatched on the board by round 4 (Attack + Health 6 against 10); most damage: Duckling 20, Minnow 8"
+  }
+ ],
+ "events": [
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on n3=road \"Map\"",
+   "shot": "bruiser-01-dead-n3-road.jpg",
+   "n": 26
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on pbsc=road \"Road\"",
+   "shot": "bruiser-02-dead-pbsc-road.jpg",
+   "n": 12
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on ep=tick \"Next refill now\"",
+   "shot": "bruiser-03-dead-ep-tick.jpg",
+   "n": 24
+  },
+  {
+   "step": "map 0",
+   "kind": "lost",
+   "what": "15 taps on play:conquest without getting on; last: #energyPill, ep=tick, #epFree, lkey=tutorial,nodekey=tutorial",
+   "shot": "bruiser-04-lost-play-conquest.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "would stop here",
+   "what": "6 losses in a row on tutorial 1",
+   "shot": "bruiser-05-would-stop-tutorial-1.jpg"
+  }
+ ],
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 3.2,
+   "sec": 2.9,
    "words": 6,
    "step": "tutorial 1"
+  },
+  "tip|The enemy Bramble. Break it to win. Next ▶": {
+   "n": 1,
+   "sec": 3.6,
+   "words": 9,
+   "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 18,
+   "step": "tutorial 1"
+  },
+  "dialogueLines|THE WANDERING TRAVELLER You almost got them! One more push.": {
+   "n": 1,
+   "sec": 0.1,
+   "words": 10,
+   "step": "tutorial 1"
+  },
+  "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
+   "n": 1,
+   "sec": 41.3,
+   "words": 87,
+   "step": "map 0"
+  },
+  "tip|Tap T-#, then press Fight. Okay": {
+   "n": 1,
+   "sec": 4.1,
+   "words": 6,
+   "step": "map 0"
+  },
+  "toast|+# Energy. Come back tomorrow for more.": {
+   "n": 1,
+   "sec": 4.2,
+   "words": 7,
+   "step": "map 0"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 2,
+   "sec": 26.5,
+   "words": 5,
+   "step": "map 0"
   }
  },
  "errors": [],
@@ -46,14 +361,42 @@
   "page title": 2,
   "page home": 1,
   "page faction": 1,
-  "page fight": 1
+  "page fight": 3,
+  "page play:conquest": 138,
+  "page results": 13,
+  "page starter": 2
  },
  "shots": [
   {
-   "kind": "end tutorial 1",
-   "f": "bruiser-01-end-tutorial-1.jpg",
-   "step": "tutorial 1"
+   "kind": "dead n3=road",
+   "f": "bruiser-01-dead-n3-road.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "dead pbsc=road",
+   "f": "bruiser-02-dead-pbsc-road.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "dead ep=tick",
+   "f": "bruiser-03-dead-ep-tick.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "lost play:conquest",
+   "f": "bruiser-04-lost-play-conquest.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "would stop tutorial 1",
+   "f": "bruiser-05-would-stop-tutorial-1.jpg",
+   "step": "map 0"
+  },
+  {
+   "kind": "end map 0",
+   "f": "bruiser-06-end-map-0.jpg",
+   "step": "map 0"
   }
  ],
- "real": 420
+ "real": 541
 }
