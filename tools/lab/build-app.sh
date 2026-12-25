@@ -27,6 +27,7 @@ if [[ "$TARGET" == mac-* ]]; then
   mkdir -p "$C/MacOS" "$C/Resources/node" "$C/Resources/lab"
   cp "$NODE_BIN" "$C/Resources/node/node"
   cp "$HERE"/*.js "$HERE"/*.html "$HERE"/package.json "$HERE"/README.md "$C/Resources/lab/"
+  mkdir -p "$C/Resources/lib"; cp "$HERE/../lib/gzfs.js" "$C/Resources/lib/" # 2026-12-25: lab.js reads ../lib/gzfs.js since TESTDEBT7
   cat > "$C/MacOS/BramblewoodLab" <<'EOF'
 #!/bin/bash
 # Starts the Lab (or opens the one already running) and its page in the default browser. Log: ~/Library/Logs/BramblewoodLab.log
@@ -59,6 +60,7 @@ EOF
 else
   B="$WORK/BramblewoodLab"; mkdir -p "$B/node" "$B/lab"
   cp "$NODE_BIN" "$B/node/node"; cp "$HERE"/*.js "$HERE"/*.html "$HERE"/package.json "$HERE"/README.md "$B/lab/"
+  mkdir -p "$B/lib"; cp "$HERE/../lib/gzfs.js" "$B/lib/"
   printf '#!/bin/sh\nR="$(cd "$(dirname "$0")" && pwd)"\nexec "$R/node/node" "$R/lab/lab.js" "$@"\n' > "$B/bramblewood-lab"; chmod +x "$B/bramblewood-lab"
   ZIP="$OUT/BramblewoodLab-$TARGET.zip"; rm -f "$ZIP"; (cd "$WORK" && zip -qry "$ZIP" BramblewoodLab); echo "$ZIP"
 fi

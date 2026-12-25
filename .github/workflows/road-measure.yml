@@ -85,7 +85,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/ci
+          sparse-checkout: | # 2026-12-25: road_summary.js reads through tools/lib/gzfs.js; without it the merge step died
+            tools/ci
+            tools/lib
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
