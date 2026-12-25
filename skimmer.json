@@ -3,11 +3,27 @@
  "who": "never reads, taps the brightest button (phone)",
  "simulated": true,
  "speed": 4,
- "end": "driver error: Error: page.evaluate: TypeError: __pt.owner is not a function at eval (eval at evaluate (:290:30), <anonymous>:1:17) at UtilityScript.evaluate (<anonymous>:292:",
+ "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.5127333333333333,
-   "taps": 9,
+   "min": 0.2707333333333333,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "faction": {
+   "min": 0.13113333333333332,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "tutorial 1": {
+   "min": 27.255933333333367,
+   "taps": 2,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
@@ -16,18 +32,34 @@
  },
  "fights": [],
  "events": [],
- "dialogs": {},
+ "dialogs": {
+  "tip|These are your cards. Next ▶": {
+   "n": 1,
+   "sec": 1.6,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 1,
+   "sec": 4.4,
+   "words": 5,
+   "step": "tutorial 1"
+  }
+ },
  "errors": [],
  "english": [],
  "places": {
-  "page title": 9
+  "page title": 2,
+  "page home": 1,
+  "page faction": 1,
+  "page fight": 1
  },
  "shots": [
   {
-   "kind": "end title",
-   "f": "skimmer-01-end-title.jpg",
-   "step": "title"
+   "kind": "end tutorial 1",
+   "f": "skimmer-01-end-tutorial-1.jpg",
+   "step": "tutorial 1"
   }
  ],
- "real": 12
+ "real": 420
 }

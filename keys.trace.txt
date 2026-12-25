@@ -1,0 +1,4 @@
+11:03:56 [title] title: #loginNameInput "Bramble Wren"
+11:03:58 [faction] home: #skipLink "Skip to content"
+11:04:05 [faction] faction: #factionOtterBtn "Otters Rivergate"
+11:04:08 [tutorial 1] fight: btn:Next ▶ "Next ▶"

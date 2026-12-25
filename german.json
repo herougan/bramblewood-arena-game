@@ -3,11 +3,27 @@
  "who": "plays in German (phone)",
  "simulated": true,
  "speed": 4,
- "end": "driver error: Error: page.evaluate: TypeError: __pt.owner is not a function at eval (eval at evaluate (:290:30), <anonymous>:1:17) at UtilityScript.evaluate (<anonymous>:292:",
+ "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.8419333333333333,
-   "taps": 9,
+   "min": 0.49713333333333337,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "faction": {
+   "min": 2.5399333333333334,
+   "taps": 2,
+   "nothing": 1,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "tutorial 1": {
+   "min": 24.617800000000038,
+   "taps": 2,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
@@ -19,11 +35,35 @@
   {
    "step": "title",
    "kind": "no language choice",
-   "what": "the title offers no language (browser de-DE); controls: Thistle | Enter the Grove | Sign in | Skip to content",
+   "what": "the title offers no language (browser de-DE); controls: Mossy Pip | Enter the Grove | Sign in | Skip to content",
    "shot": "german-02-title-language.jpg"
+  },
+  {
+   "step": "faction",
+   "kind": "hit nothing",
+   "what": "aimed at #n3fPass \"PASS\""
   }
  ],
- "dialogs": {},
+ "dialogs": {
+  "toast|The river chose the Otters.": {
+   "n": 1,
+   "sec": 17.7,
+   "words": 5,
+   "step": "faction"
+  },
+  "tip|These are your cards. Next ▶": {
+   "n": 1,
+   "sec": 8.8,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 5,
+   "step": "tutorial 1"
+  }
+ },
  "errors": [],
  "english": [
   {
@@ -59,17 +99,59 @@
   {
    "screen": "title",
    "step": "title",
-   "text": "Build your own Hero card in Deck → Hero, all the way to level 100."
+   "text": "Drop a card on the Graveyard for +1 Lumber, once per turn."
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "More opens up as you cross the map: look for ! icons."
+   "text": "Battle music follows your rival’s people. Switch it off in Settings."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Do you support..."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "One river-kingdom, one sky-court, one war neither side wanted. Pick a side before you take the field."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Let the river decide"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "They fight in shield walls: tough, armoured units that hold a lane and win the long fight."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Rivergate was raised dam by dam by otters who never forget a flood, and never forgive one."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "Each card strikes the one across from it; an empty lane hits the bramble."
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "You"
+  },
+  {
+   "screen": "faction",
+   "step": "faction",
+   "text": "These are your cards."
   }
  ],
  "places": {
-  "page title": 9,
-  "lang": "no"
+  "page title": 2,
+  "lang": "set",
+  "page faction": 2,
+  "page fight": 1
  },
  "shots": [
   {
@@ -83,10 +165,15 @@
    "step": "title"
   },
   {
-   "kind": "end title",
-   "f": "german-03-end-title.jpg",
-   "step": "title"
+   "kind": "english faction",
+   "f": "german-03-english-faction.jpg",
+   "step": "faction"
+  },
+  {
+   "kind": "end tutorial 1",
+   "f": "german-04-end-tutorial-1.jpg",
+   "step": "tutorial 1"
   }
  ],
- "real": 18
+ "real": 420
 }

@@ -1,0 +1,7 @@
+11:03:45 [title] title: #loginNameInput "Fernwick"
+11:04:01 [title] title: #loginSubmitBtn "Enter the Grove"
+11:04:02 [faction] home: #startBtn "▶ Start"
+11:04:04 [faction] faction: #factionOtterBtn "Otters Rivergate"
+11:04:08 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:04:11 [tutorial 1] fight: card Pond Duck to slot 0
+11:04:11 [tutorial 1] fight: card Pond Duck to slot 0 (the slot)

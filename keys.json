@@ -1,0 +1,72 @@
+{
+ "persona": "keys",
+ "who": "keyboard only, reduced motion (desktop)",
+ "simulated": true,
+ "speed": 4,
+ "end": "out of time",
+ "steps": {
+  "title": {
+   "min": 0.039933333333333335,
+   "taps": 1,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "faction": {
+   "min": 0.16726666666666665,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  },
+  "tutorial 1": {
+   "min": 27.504866666667024,
+   "taps": 2,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  }
+ },
+ "fights": [],
+ "events": [
+  {
+   "step": "faction",
+   "kind": "no keyboard way",
+   "what": "#skipLink \"Skip to content\" on home (90 Tabs); a helper clicked it",
+   "shot": "keys-01-no-keyboard-way-faction.jpg"
+  }
+ ],
+ "dialogs": {
+  "tip|These are your cards. Next ▶": {
+   "n": 1,
+   "sec": 2.5,
+   "words": 6,
+   "step": "tutorial 1"
+  }
+ },
+ "errors": [],
+ "english": [],
+ "places": {
+  "page title": 1,
+  "tabs": 26,
+  "page home": 1,
+  "page faction": 1,
+  "page fight": 1
+ },
+ "shots": [
+  {
+   "kind": "no keyboard way faction",
+   "f": "keys-01-no-keyboard-way-faction.jpg",
+   "step": "faction"
+  },
+  {
+   "kind": "end tutorial 1",
+   "f": "keys-02-end-tutorial-1.jpg",
+   "step": "tutorial 1"
+  }
+ ],
+ "real": 420
+}
