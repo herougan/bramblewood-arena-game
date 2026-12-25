@@ -13367,6 +13367,16 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   @media (prefers-reduced-motion: reduce){ .sm-sparks i{animation:none; display:none;} }
   /* Inventory (2026-10-11) */
   #view-inventory{max-width:960px; margin:0 auto; width:100%;}
+  /* 2026-12-25 (UISWARM1-VILLAGE): the Village is its picture: no panel; the view scrolls by finger once the map outgrows it */
+  .vl{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:62vh; padding-top:8px;}
+  .vl-view{overflow:auto; overscroll-behavior:contain; border-radius:14px; scrollbar-width:none;}
+  .vl-map{position:relative; overflow:hidden;}
+  .vl-map img{position:absolute; max-width:none;}
+  .vl .vl-b{position:absolute; display:block; margin:0; padding:0; border:0; min-width:0; min-height:0; box-shadow:none; background-color:transparent; background-repeat:no-repeat; font-style:normal;}
+  .vl .vl-door{cursor:pointer;}
+  .vl-door span{position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); white-space:nowrap; padding:1px 8px; border-radius:999px; background:var(--surface); color:var(--ink); font-size:.75rem; font-weight:800;}
+  .vl-door:hover span, .vl-door:focus-visible span{background:var(--accent); color:var(--accent-ink);}
+  .vl-line{margin:0; color:var(--page-ink); font-weight:700;}
   .inv-page{display:flex; flex-direction:column; gap:14px; padding-top:4px;} /* 2026-10-14: a little more air between the shelves */
   .inv-sec .inv-slots{padding-top:8px;} /* room for a New! badge under the heading */
   .inv-head h2{margin:0;}
@@ -17621,6 +17631,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
   <div id="view-trail" hidden></div>
   <div id="view-stomp" hidden></div>
   <div id="view-guild" hidden></div>
+  <div id="view-village" hidden></div>
   <div id="view-admin" hidden></div>
   </div>
 </div>
