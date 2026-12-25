@@ -10319,15 +10319,15 @@ const DUNGEONS = {
     transit: 'lanterns',
     healthScale: [1, 1.7, 2.3, 2.8],
     floors: [
-      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 137,
+      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 62, turns: 12,
         deck: {'baby-bat': 4, 'cave-swiftlet': 3, 'vampire-bat': 3, 'cave-flitter': 3, 'upside-down-bat': 3, 'voltwing-bat': 2, 'fruit-bat-familiar': 2}},
-      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 148,
+      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 68, turns: 8,
         deck: {'quarry-mole': 4, 'star-nosed-mole': 3, 'ore-smelter-mole': 3, 'cave-cricket': 3, 'cave-centipede': 3, 'tiny-cave-dweller': 2, 'deep-cave-troll': 2}},
-      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 120,
+      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 55, turns: 7,
         deck: {'cave-olm': 3, 'alpine-salamander': 3, 'fire-salamander': 3, 'glimmer-spider': 3, 'glowworm-cluster': 2, 'whip-spider': 2, 'velvet-worm': 2, 'magma-salamander': 2}},
-      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 142,
+      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 65, turns: 7,
         deck: {'conger-eel': 3, 'riptide-eel': 3, 'bog-lungfish': 3, 'cave-olm': 3, 'glimmer-spider': 2, 'whip-spider': 2, 'coral-current-eel': 2, 'voltaic-eel': 2}},
-      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 160, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
+      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 73, turns: 8, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
         deck: {'giant-cave-huntsman': 2, 'wolf-spider-mother': 2, 'trapdoor-spider': 2, 'deep-cave-troll': 2, 'glowing-gecko': 3, 'hollow-oath-keeper': 3, 'cave-bat-swarm': 2, 'arc-bat': 2, 'irradiated-glow-wyrm': 2}},
     ],
     scoring: [{perInFightHp: 50, cap: 2000, overwhelmCap: 2500}, {perInFightHp: 50, cap: 2200, overwhelmCap: 3000},
@@ -10379,6 +10379,7 @@ function floorOverlay(typeId, idx, defs){
 }
 function bossIdOf(typeId, idx){ const f = floorDef(typeId, idx); return f && f.boss ? f.boss.base + '~gdboss' : null; }
 function allOverlays(typeId, defs){ const out = {}; typeOf(typeId).floors.forEach((f, i)=> Object.assign(out, floorOverlay(typeId, i, defs))); return out; }
+function partTurns(typeId, idx){ const t = typeOf(typeId), f = t.floors[idx] || {}; return f.turns || t.roundCap; }
 function partsOf(typeId){ return typeOf(typeId).floors.length; }
 function hasNextPart(T){ return !!(T && T.floorIdx < partsOf(T.typeId) - 1); }
 function partyLost(T){ let n = 0; Object.keys(T.stats || {}).sort().forEach(k=>{ const st = T.stats[k]; if(st && st.side === 'A') n += (st.deaths || 0); }); return n; }
@@ -10424,7 +10425,7 @@ function advancePart(T){
   });
   E.draw(P2, 3, 'B', T.stats, []);
   const recycled = []; [...Array(T.n).keys()].sort((a, b)=> ecclesiaDeck(T, a) - ecclesiaDeck(T, b)).forEach(s=>{ recycled[s] = recycleSeat(T, s, rnd); });
-  T.cap = T.round + t.roundCap; T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
+  T.cap = T.round + (partTurns(T.typeId, idx));   T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
   T.lastAdvance = {idx, freeTurns, arrivals, prev, cleared, recycled};
   return T.lastAdvance;
 }
@@ -10486,17 +10487,17 @@ function createTable(opts){
   const firstSeat = given.find(s=> s && !s.cpu && s.deck && Object.keys(s.deck).length) || given.find(s=> s && s.deck && Object.keys(s.deck).length) || {}, firstDeck = firstSeat.deck || {};
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
     seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {})  , leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
-  const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
+  const aiLevel = opts.aiLevel != null ? opts.aiLevel : t.aiLevel != null ? t.aiLevel : 1, seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs));
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
-  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
+  const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel, battleMode: 'open',
     reserveRows: Math.max(1, n - 1)  , reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: t.roundCap, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1,
+    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null};
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
   seats.forEach(s=> withSeat(T, s.seat, pl=> E.draw(pl, 3, 'A', T.stats, [])));
@@ -10910,7 +10911,7 @@ function newRoomCode(rnd){ rnd = rnd || Math.random; const A = 'ABCDEFGHJKLMNPQR
 function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ const d = defs[id] || {}; return [id, d.attack, d.health, d.cost, d.wait, JSON.stringify(d.effects || {})].join(';'); }); return hashStr(list.join('|')); }
 function roomCardIds(decks){ const ids = new Set(); Object.values(DUNGEONS).forEach(dg=> dg.floors.forEach(f=>{ Object.keys(f.deck).forEach(id=> ids.add(id)); if(f.boss) ids.add(f.boss.base); })); (decks || []).forEach(d=> Object.keys(d || {}).forEach(id=> ids.add(id))); return [...ids]; }
 const api = {DUNGEONS, ENERGY_COST, COLS, SEAT_KEYS, TEXT_KEYS, PING_MS, DROP_MS, BATCH_MS, RANK_MULT, PAY,
-  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay,   STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck,
+  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, partTurns,   STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck,
   typeOf, playersOf, rowOfSeat, seatOfRow, floorDef, floorOverlay, bossIdOf, createTable, coopEngine, withSeat, seatData, leadSeat, unitAt, ownerOf, rowLegalSlots, allCells,
   seatDone, checkAct, applyAct, cpuChoice, cpuActs, headlessRound, finishRound, noteRoundEnd, tableHash, applyHeadless, tableFor, unsupportedCard, noSlotCard,
   rankFor, floorPay, cardPool, createHub, broadcastChannelTransport, supabaseTransport, createSession, newRoomCode, defsHash, roomCardIds, mulberry32, mixSeed};
@@ -25685,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0a4de15a11", "es": "assets/lang/es.js?v=b74c77717e", "fr": "assets/lang/fr.js?v=5dd3880a2a", "id": "assets/lang/id.js?v=90094e24c8", "it": "assets/lang/it.js?v=fb6342a65e", "ja": "assets/lang/ja.js?v=17bfb0cf1c", "ko": "assets/lang/ko.js?v=7f73b86bb9", "pt": "assets/lang/pt.js?v=86499a3285", "ta": "assets/lang/ta.js?v=382700858b", "tl": "assets/lang/tl.js?v=3069b8be4f", "zh-Hans": "assets/lang/zh-Hans.js?v=3018a86efc", "zh-Hant": "assets/lang/zh-Hant.js?v=9add7eb70a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=f83ec91d1b", "es": "assets/lang/es.js?v=82ed835c3d", "fr": "assets/lang/fr.js?v=c95b253928", "id": "assets/lang/id.js?v=1684ea7f01", "it": "assets/lang/it.js?v=cd01f9b126", "ja": "assets/lang/ja.js?v=286deb4f34", "ko": "assets/lang/ko.js?v=a76a9dade1", "pt": "assets/lang/pt.js?v=4c21502a78", "ta": "assets/lang/ta.js?v=2019c56d01", "tl": "assets/lang/tl.js?v=0f9eb18335", "zh-Hans": "assets/lang/zh-Hans.js?v=69c25a8703", "zh-Hant": "assets/lang/zh-Hant.js?v=93d0942a4c"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31575,7 +31576,9 @@ const TEXT =  {
   "ui.exs-sold": "Sold",
   "ui.exs-dear": "Not enough Shells",
   "ui.exs-cant": "No room for it",
-  "ui.exs-back-shop": "Back to the Shop"
+  "ui.exs-back-shop": "Back to the Shop",
+  "ui.rb2-turns": "{n} turns",
+  "ui.rb2-last-turn": "Last turn: break their bramble now, or the run ends."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
