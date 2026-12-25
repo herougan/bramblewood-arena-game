@@ -67,7 +67,7 @@ function expShopViewHTML(run){
   const sys = v.sys ? expKindText(v.sys) : '', trim = v.items.find(x=> x.t === 'trim');
   const banner = v.sys ? `<button type="button" class="ex7-sys${v.used ? ' used' : ''}" data-ex="entersys" style="--ex7-art:${escapeAttr(expSysArt(v.sys))}" ${v.used ? 'disabled' : ''}>${expHostIcon(v.sys)}<b>${escapeHtml(sys)}</b><span>${escapeHtml(v.used ? TX('ui.exs-done') : TX('ui.exs-enter'))}</span></button>` : '';
   const way = (k, i)=> `<button type="button" class="btn primary" data-ex="way" data-v="${i}"><span>${v.boss ? `<span aria-hidden="true">👑</span> ${escapeHtml(TX('ui.ex-k-boss'))}` : escapeHtml(TX('ui.pro-fight'))}</span><small>${escapeHtml(TX('ui.exs-then', {name: (EXP_ICON[k] || '🔥') + ' ' + expKindText(k)}))}</small></button>`;
-  const heart = run.wins === R.EX.HEAL_AT - 1 && run.hearts < R.EX.HEARTS && !(v.boss && !R.EX.BOSS.COUNTS);
+  const heart = R.healsNext(run) && !(v.boss && !R.EX.BOSS.COUNTS);
   return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner}
     <div class="ex7-goods">${v.items.filter(x=> x.t !== 'trim').map(it=> expGoodHTML(run, it)).join('')}</div>
     <div class="ex-row ex7-tools"><button type="button" class="btn" data-ex="reroll" ${v.reroll.ok ? '' : 'disabled'}><span aria-hidden="true">🔄</span> ${escapeHtml(TX('ui.exs-reroll'))} 🐚 ${v.reroll.price}</button>
@@ -179,7 +179,7 @@ function expOptText(run, o){
     : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
     : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X(id) || 0})
     : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill', 'reinforce'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d');
-  const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines);
+  const lines = [line]; if(id === 'tales' && X('tales')) lines.push(TX('ui.ex-fx-shells', {n: X('tales')})); if(o.art) lines.push(...expRelicInfo(o.art).lines);
   return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
 }
 function expOptLine(run, o, v){
@@ -398,7 +398,7 @@ function expV4FightHTML(run){
   return `<div class="panel ex-center"><div class="ex-hero tall"><h2>${escapeHtml(expFoeName(f))}</h2></div>
     <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
     ${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
-    ${run.wins === R.EX.HEAL_AT - 1 && run.hearts < R.EX.HEARTS ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
+    ${R.healsNext(run) ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
 }
 function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
   return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}${run.healed ? ` <span>${escapeHtml(TX('ui.exs-heart-back'))}</span>` : ''}</p>`; }

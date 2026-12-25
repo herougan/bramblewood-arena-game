@@ -199,7 +199,7 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 ## Decided
 
 **EXBAL2-1. The Expedition boss is a real test** · Decide · Balance · asked 2026-12-25 · decided a
-- Strong bots beat the old bosses (Maps 14-20) 81% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-39 far less. The day's boss now comes from Maps 24, 30, 34-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
+- Strong bots beat the old bosses (Maps 14-20) 82% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-40 far less. The day's boss now comes from Maps 24, 30, 34 and 36-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
   - a) Harder bosses from later maps
   - b) More boss Health
   - c) Keep Maps 14-20
@@ -214,21 +214,21 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
 **EXBAL2-3. Campfire, Laboratory and Altar numbers** · Decide · Balance · asked 2026-12-25 · decided a
-- Drill +3/+3 (was 4), Cook +8 (was 6), Rest +20 as before, a side mission pays 5 Shells (was 3). The Laboratory and the Altar show 3 options (were 2), so the best one is not always there. Blood Price costs 6 Health (was 8), Drain 9 (was 12). Refit and Compress leave the pool (taken 0-3%).
+- Drill +3/+3 (was 4), Cook +8 (was 6), Rest +20 as before; Tales also pays 3 Shells; a side mission pays 5 (was 3). The Laboratory and the Altar show 3 options (were 2). Blood Price costs 6 Health (was 8), Drain 9 (was 12). Reinforce gives +5 Health (was 3), Anoint 2 Shield (was 3). Refit, Compress and Vow leave the pool (taken 0-3%).
   - a) These numbers
   - b) As before
 - **Default:** a) These numbers
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
 **EXBAL2-4. Temple fields evened** · Decide · Balance · asked 2026-12-25 · decided a
-- Weak fields bring a little more: Sunlit +10 Shield, Moonlit and High Water +12 and +8, Bulwarks +5, Moat 30%, Vanguard 2 cards and +12, Supply Cache 2 Lumber and +2, War Chest +2 Lumber. Mending Ground, Nettles, Hardy Ground and Raptor Roost are unchanged.
+- Weak fields bring a little more: Sunlit +10 Shield, Moonlit +11, High Water +8, Bulwarks +5, Vanguard 2 cards and +9, Supply Cache 2 Lumber and +3, War Chest +2 Lumber, Moat 30% and +2. Mending Ground, Nettles, Hardy Ground, Raptor Roost and Ambush Ground are unchanged.
   - a) Raise the weak ones
   - b) As before
 - **Default:** a) Raise the weak ones
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
 **EXBAL2-5. Artefacts: no dead ones, no automatic ones** · Decide · Balance · asked 2026-12-25 · decided a
-- Healing after a win did nothing in the Expedition (no Health is lost between matches): those artefacts now give bramble Health, and other weak ones a little too. Nine strong ones move up a tier (dearer, rarer). Eight perk artefacts leave the pool. Hearty costs 5 Shells, Poison 2, other boons 3; Tier 1 artefacts 4.
+- Healing after a win did nothing in the Expedition (no Health is lost between matches): those artefacts now give bramble Health, and other weak ones a little too. Strong ones move up a tier (dearer, rarer), and the three shown for a boss goal or a mission are of one tier. Ten perk artefacts leave the pool. Boons: Hearty 5 Shells, Poison 2 (and Poison +2), others 3; Tier 1 artefacts 4.
   - a) Fix by tier, price and Health
   - b) As before
 - **Default:** a) Fix by tier, price and Health
@@ -240,6 +240,106 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Keep it
 - **Default:** a) A sensible beginner
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-7. A second heart back, and a close starting pick** · Decide · Balance · asked 2026-12-25 · decided a
+- A heart now comes back at the 3rd and the 6th match win (was the 3rd only), still never above 3. On the same 120 runs a skill: strong bots reach 10 wins in 27% of runs (was 23%), good ones in 10% (was 7%); the target is 20-30%. The six starting cards are neighbours in strength: at random, a third of them were sure picks and seven were never taken.
+  - a) Hearts back at 3 and 6
+  - b) At 3 only
+  - c) At 3, 6 and 9
+- **Default:** a) Hearts back at 3 and 6
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-8. All cards stay in the Expedition** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots never take about half of the cards they are shown. Leaving the 58 weakest out of the deal was tried: the share stayed the same (81 of 126 cards against 85 of 128), because one of three is taken and only when it beats the army's worst. So every card stays. Closing the gap would need Expedition-only card strengths, which breaks your rule that cards are their Level 10 forms.
+  - a) Keep every card
+  - b) Leave the weakest out
+- **Default:** a) Keep every card
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
+- Your bramble never fights below 14 Health, so Drain or Blood Price could cost nothing. New runs close them until the whole price fits; bots follow the same rule. Saved older runs keep the old rule.
+  - a: close it
+  - b: allow the free price
+
+**EXSHELL1-1. Expedition look: one night-trail style** · Decide · UI · asked 2026-12-25 · decided a
+- Each screen sits on its own painting from the game's art, text on the ground, rows with hairlines, one gold button. The same in light and dark, as the round-4 activity boards. The title logo leads back to the main game (your 12-25 10:38).
+  - a) As built
+  - b) A light version too
+- **Default:** a
+- **Outcome:** Built.
+
+**EXSHELL1-2. Expedition profile: one page, the card editor under it** · Decide · UI · asked 2026-12-25 · decided a
+- Profile shows your card, Expedition Level, badges and the looks to wear (card skins, foils, hearts, tallies...). Edit card holds what shows on the card: avatar, title, name effect, banner, border, decor, pet, pinned badges.
+  - a) As built
+  - b) Every look on one page
+- **Default:** a
+- **Outcome:** Built.
+
+**EXLOOP1-1. The Expedition loop: fight, card or 1 Shell, Shop, system, two ways out** · Decide · Modes · asked 2026-12-25 · decided a
+- A fight comes before everything. The Shop opens after every fight; the round's system (Lab, Forge, Altar, Campfire, Temple) is entered from it once, or skipped. You leave by one of two ways, each naming the system after the next fight. A day's routes are the same for everyone and no system comes twice in a row. The boss fight has its own Shop.
+  - a) Path chosen on the way out of the Shop
+  - b) A separate path page before each fight
+  - c) No choice, the day deals the system
+- **Default:** a) Path chosen on the way out of the Shop
+- **Outcome:** Built (run.loop 5). Choosing the way well is worth 0.39 wins a run (640 seeds, se 0.12).
+
+**EXLOOP1-2. A new card may take an old one's place** · Decide · Modes · asked 2026-12-25 · decided a
+- Bots fought 40,000 matches: adding an average card to an army of 12 is worth nothing, and in 4 of 5 rewards even the best of the 3 cards added nothing, so card picks did not matter. Now a card you take or buy may replace one you have (or join as one more). Strong bots now take a card in 52% of rewards and cash out in 48%.
+  - a) Swap or add, your choice
+  - b) Add only, as before
+  - c) Always a swap
+- **Default:** a) Swap or add, your choice
+- **Outcome:** Built; works for rewards and the Shop.
+
+**EXLOOP1-3. Run money in small whole numbers** · Decide · Modes · asked 2026-12-25 · decided a
+- 3-4 Shells a fight, won or lost; a cash-out 1; cards 2-5; boons 3; artefacts 3-12; Trim 2; a reroll 1; holding one item is free. Money artefacts scale down; price cuts become "n Shells off at every Shop". The Shell name and icon stay. In bot leagues rerolling is worth 0.71 wins a run and saving with a hold 0.43.
+  - a) These numbers
+  - b) The old prices (40-260)
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5); EXBAL2 tunes.
+
+**EXLOOP1-4. Leaders evened for the new loop** · Decide · Modes · asked 2026-12-25 · decided a
+- The Wandering Traveller won 5.5 matches a run, the Mage 2.1. Bramble Health now: Traveller -4, Yeti -3, Wolfsbane -6, Mage +7, Legate +4, Elder +4. After: 3.0-4.3 wins (80 runs each, se 0.4). Card stats unchanged; old runs keep the old numbers.
+  - a) Even them by bramble Health
+  - b) Change their starting cards
+- **Default:** a) Even them by bramble Health
+- **Outcome:** Built (EX.L5.HP).
+
+**EXLOOP1-5. Options nobody should take leave the pool** · Decide · Modes · asked 2026-12-25 · decided a
+- Strong bots took Clear Sky, Still Air, Sea Spray, Culture and Strip 0-2% of the time, and Kindle never (the swap does it better); the Forge's free Whetstone always. New runs no longer offer them; the Whetstone stays an artefact. The Campfire's Rest is +20 and Cook +6. The boss comes from Maps 14-20.
+  - a) Take them out
+  - b) Keep and strengthen them
+- **Default:** a) Take them out
+- **Outcome:** Built (LOOP_OUT, EX.L5).
+
+**EXLOOP1-6. The foes you meet are bots of three skills** · Decide · Modes · asked 2026-12-25 · decided a
+- A stage's bots are strong, good and plain (2 : 3 : 1), so foes vary. Same seeds, 360 runs each: strong bots win 5.2 matches (10 wins in 22% of runs), good 4.1 (8%), plain 1.8, random 1.8 (0%). At the same record strong beats plain in 73% of matches and good 53%.
+  - a) Mixed skills
+  - b) All strong
+  - c) All plain
+- **Default:** a) Mixed skills
+- **Outcome:** Built (BOT_SKILL).
+
+**UISWARM1-RAID-1. Raid hub: the boss is the page** · Choose · UI · asked 2026-12-25 · decided a
+- Your 12-23 words: one raid at a time is best, not a carousel. Built as round 3 board Raid 1: each live raid is one large scene (its ground, the boss, Health, Fight), stacked. No panel, no intro paragraph.
+  - a) The boss scene
+  - b) The old compact row
+- **Default:** a) The boss scene
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-2. Raids still to come** · Choose · UI · asked 2026-12-25 · decided a
+- The four blurred black boxes read as failed images (CRIT2-9). Now four dim silhouettes under one heading, "In a later update". No map opens them yet, so the old "beat their map" line is gone.
+  - a) Silhouettes
+  - b) Parchment cards with teasers
+- **Default:** a) Silhouettes
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
+
+**UISWARM1-RAID-3. Dungeons and raid screen: fewer boxes and words** · Choose · UI · asked 2026-12-25 · decided a
+- One sheet with rows instead of boxes inside it. Dropped: daily and Spire flavour text, the Spire's second heading and level note, the raid's "A fight costs" box (the Fight buttons show it). Shorter keys and dungeon intro lines.
+  - a) As built
+  - b) Restore the flavour text
+- **Default:** a) As built
+- **Outcome:** a, 2026-12-25 (Claude's pick, reversible)
 
 **RAIDPOLISH1-1. Goliath parts back to 60 / 40** · Decide · Balance · asked 2026-12-25 · decided a
 - Targets: 60% an outer part, 40% the Core (RAIDBAL1-1). At the Map 21 deck the outer parts had drifted to 90-96%; the Core held at 40%. New part Shields: left 555 (was 250), right 400 (80), tail 580 (190), Core 700 unchanged. 240 fresh fights a part: 60 / 59 / 62 / 41%.
@@ -274,25 +374,18 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - Removed: the Add cards button and heading (the search says it) and the how-to paragraph. Manage decks is now a ☰ list icon (the back arrow is hidden on Camp). Delete and New deck are icons with labels for screen readers.
 - **Default:** built
 
-**UISWARM1-NEST-1. Which nesting grounds, and at what cost** · Decide · UI · asked 2026-12-25 · decided a
-- Your 12-23 note: the Nest's background follows the chosen ground. Built: Meadow, Marsh and Mountain (existing battle art), free to switch, cosmetic only, kept on the device.
-  - a) As built
-  - b) Grounds unlock with their maps
-  - c) Follow your current map
-- **Default:** a
+**UISWARM1-TUTORIAL-1. The tutorial field** · Decide · UI · asked 2026-12-25 · decided a
+- Board "Tutorial field 1": a fenced training yard with straw targets and a "Training yard" sign, drawn in CSS. Reversible.
+  - a) Training yard
+  - b) Sand table
+  - c) Chalk meadow
+- **Default:** a) Training yard
 
-**UISWARM1-NEST-2. How the Nest grows from 1 to 7** · Decide · UI · asked 2026-12-25 · decided a
-- Built board D3 Nest 2: the nest that needs you is big (ready, else an egg waiting, else the soonest timer); the others sit in a row below.
+**UISWARM1-TUTORIAL-2. Where tips and windows sit** · Decide · UI · asked 2026-12-25 · decided a
+- Expedition tour lines sit at the top, the screen starting under them, and leave with it. Any NPC line hides while a window is open. Reversible.
   - a) As built
-  - b) Nest 1, ledges
-  - c) Nest 3, field from above
-- **Default:** a
-
-**UISWARM1-NEST-3. What left the Nest page** · Decide · UI · asked 2026-12-25 · decided a
-- Intro, egg count and rotating tips removed. Help and Nurse details moved behind one (i). Hatchery and Upgrades tabs kept.
-  - a) As built
-  - b) Also move Upgrades behind (i)
-- **Default:** a
+  - b) Float as before
+- **Default:** a) As built
 
 **UISWARM1-FORGE-1. Forge: how materia is shown** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
 - Materia in the Forge are paper tags: band = rarity, count written on it (board Materia 4, the designer's pick). Only the Forge changes; loot and chests keep cards.
@@ -399,64 +492,25 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Move it to the top
 - **Default:** a
 
-**EXSHELL1-1. Expedition look: one night-trail style** · Decide · UI · asked 2026-12-25 · decided a
-- Each screen sits on its own painting from the game's art, text on the ground, rows with hairlines, one gold button. The same in light and dark, as the round-4 activity boards. The title logo leads back to the main game (your 12-25 10:38).
+**UISWARM1-NEST-1. Which nesting grounds, and at what cost** · Decide · UI · asked 2026-12-25 · decided a
+- Your 12-23 note: the Nest's background follows the chosen ground. Built: Meadow, Marsh and Mountain (existing battle art), free to switch, cosmetic only, kept on the device.
   - a) As built
-  - b) A light version too
+  - b) Grounds unlock with their maps
+  - c) Follow your current map
 - **Default:** a
-- **Outcome:** Built.
 
-**EXSHELL1-2. Expedition profile: one page, the card editor under it** · Decide · UI · asked 2026-12-25 · decided a
-- Profile shows your card, Expedition Level, badges and the looks to wear (card skins, foils, hearts, tallies...). Edit card holds what shows on the card: avatar, title, name effect, banner, border, decor, pet, pinned badges.
+**UISWARM1-NEST-2. How the Nest grows from 1 to 7** · Decide · UI · asked 2026-12-25 · decided a
+- Built board D3 Nest 2: the nest that needs you is big (ready, else an egg waiting, else the soonest timer); the others sit in a row below.
   - a) As built
-  - b) Every look on one page
+  - b) Nest 1, ledges
+  - c) Nest 3, field from above
 - **Default:** a
-- **Outcome:** Built.
 
-**EXLOOP1-1. The Expedition loop: fight, card or 1 Shell, Shop, system, two ways out** · Decide · Modes · asked 2026-12-25 · decided a
-- A fight comes before everything. The Shop opens after every fight; the round's system (Lab, Forge, Altar, Campfire, Temple) is entered from it once, or skipped. You leave by one of two ways, each naming the system after the next fight. A day's routes are the same for everyone and no system comes twice in a row. The boss fight has its own Shop.
-  - a) Path chosen on the way out of the Shop
-  - b) A separate path page before each fight
-  - c) No choice, the day deals the system
-- **Default:** a) Path chosen on the way out of the Shop
-- **Outcome:** Built (run.loop 5). Choosing the way well is worth 0.39 wins a run (640 seeds, se 0.12).
-
-**EXLOOP1-2. A new card may take an old one's place** · Decide · Modes · asked 2026-12-25 · decided a
-- Bots fought 40,000 matches: adding an average card to an army of 12 is worth nothing, and in 4 of 5 rewards even the best of the 3 cards added nothing, so card picks did not matter. Now a card you take or buy may replace one you have (or join as one more). Strong bots now take a card in 52% of rewards and cash out in 48%.
-  - a) Swap or add, your choice
-  - b) Add only, as before
-  - c) Always a swap
-- **Default:** a) Swap or add, your choice
-- **Outcome:** Built; works for rewards and the Shop.
-
-**EXLOOP1-3. Run money in small whole numbers** · Decide · Modes · asked 2026-12-25 · decided a
-- 3-4 Shells a fight, won or lost; a cash-out 1; cards 2-5; boons 3; artefacts 3-12; Trim 2; a reroll 1; holding one item is free. Money artefacts scale down; price cuts become "n Shells off at every Shop". The Shell name and icon stay. In bot leagues rerolling is worth 0.71 wins a run and saving with a hold 0.43.
-  - a) These numbers
-  - b) The old prices (40-260)
-- **Default:** a) These numbers
-- **Outcome:** Built (EX.L5); EXBAL2 tunes.
-
-**EXLOOP1-4. Leaders evened for the new loop** · Decide · Modes · asked 2026-12-25 · decided a
-- The Wandering Traveller won 5.5 matches a run, the Mage 2.1. Bramble Health now: Traveller -4, Yeti -3, Wolfsbane -6, Mage +7, Legate +4, Elder +4. After: 3.0-4.3 wins (80 runs each, se 0.4). Card stats unchanged; old runs keep the old numbers.
-  - a) Even them by bramble Health
-  - b) Change their starting cards
-- **Default:** a) Even them by bramble Health
-- **Outcome:** Built (EX.L5.HP).
-
-**EXLOOP1-5. Options nobody should take leave the pool** · Decide · Modes · asked 2026-12-25 · decided a
-- Strong bots took Clear Sky, Still Air, Sea Spray, Culture and Strip 0-2% of the time, and Kindle never (the swap does it better); the Forge's free Whetstone always. New runs no longer offer them; the Whetstone stays an artefact. The Campfire's Rest is +20 and Cook +6. The boss comes from Maps 14-20.
-  - a) Take them out
-  - b) Keep and strengthen them
-- **Default:** a) Take them out
-- **Outcome:** Built (LOOP_OUT, EX.L5).
-
-**EXLOOP1-6. The foes you meet are bots of three skills** · Decide · Modes · asked 2026-12-25 · decided a
-- A stage's bots are strong, good and plain (2 : 3 : 1), so foes vary. Same seeds, 360 runs each: strong bots win 5.2 matches (10 wins in 22% of runs), good 4.1 (8%), plain 1.8, random 1.8 (0%). At the same record strong beats plain in 73% of matches and good 53%.
-  - a) Mixed skills
-  - b) All strong
-  - c) All plain
-- **Default:** a) Mixed skills
-- **Outcome:** Built (BOT_SKILL).
+**UISWARM1-NEST-3. What left the Nest page** · Decide · UI · asked 2026-12-25 · decided a
+- Intro, egg count and rotating tips removed. Help and Nurse details moved behind one (i). Hatchery and Upgrades tabs kept.
+  - a) As built
+  - b) Also move Upgrades behind (i)
+- **Default:** a
 
 **UISWARM1-DETAIL-4. Card detail: no separate quick look** · Decide · UI · asked 2026-12-25 · decided a
 - Board 2 adds a small view that grows into the full card. Not built: it is a second view of the same card, and the full one now fits a phone screen for most plain cards.
@@ -12112,6 +12166,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - The score box shows under Cards only, not under every Codex page. The Profile has it too.
   - a) Cards only
   - b) Every Codex page
+- **Default:** a
+
+**VFXREEL1-1. The Admin effects reel: what plays first** · Decide · UI · asked 2026-12-25 · decided a
+- The Effects reel button on Home (Admin only) opens on a short tour: 14 items of each chapter, then nine at once. A chapter chip plays that whole chapter, and search finds any effect. It plays the Effects Lab's own list, so a new effect appears by itself. It always shows the full look, whatever this device's Effects level is.
+  - a) A short tour first, whole chapters by chip
+  - b) Everything in order (over half an hour)
 - **Default:** a
 
 ## Stated rules · 2026-10-21
