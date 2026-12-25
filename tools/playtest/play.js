@@ -45,8 +45,8 @@ async function press(c){ // returns what was really under the finger
     await note('no keyboard way', `${c.key} "${c.label}" on ${last && last.screen} (90 Tabs); a helper clicked it`, true); await pg.mouse.click(c.x, c.y); return c.key; }
   const [x, y] = point(Object.assign({}, c, c.i !== -1 && await ev(k=> __pt.at(k), {i: c.i, key: c.key}))), hit = await ev(([x, y])=> __pt.owner(x, y), [x, y]); if(P.input === 'touch') await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); return hit; }
 async function drag(a, b){ const [x, y] = point(a), [X, Y] = point(b), n = 8, at = i=> [x + (X - x) * i / n, y + (Y - y) * i / n];
-  if(P.input === 'touch'){ const t = (type, p)=> cdp.send('Input.dispatchTouchEvent', {type, touchPoints: p ? [{x: p[0], y: p[1]}] : []}); await t('touchStart', at(0)); await real(60); for(let i = 1; i <= n; i++){ await t('touchMove', at(i)); await real(16); } await real(60); await t('touchEnd'); }
-  else { await pg.mouse.move(x, y); await pg.mouse.down(); for(let i = 1; i <= n; i++){ await pg.mouse.move(...at(i)); await real(16); } await real(60); await pg.mouse.up(); } }
+  if(P.input === 'touch'){ const t = (type, p)=> cdp.send('Input.dispatchTouchEvent', {type, touchPoints: p ? [{x: p[0], y: p[1]}] : []}); await t('touchStart', at(0)); for(let i = 1; i <= n; i++) await t('touchMove', at(i)); await real(100 / S); await t('touchEnd'); }
+  else { await pg.mouse.move(x, y); await pg.mouse.down(); for(let i = 1; i <= n; i++) await pg.mouse.move(...at(i)); await real(100 / S); await pg.mouse.up(); } }
 // does something (fn), then waits until the screen reacts; 8 s of the player's time (at least 3 s real) with no change is a dead tap
 const trace = [];
 async function act(label, fn){ trace.push(`${last ? new Date(last.t).toISOString().slice(11, 19) : ''} [${step}] ${last && last.screen}: ${label}`); const s0 = await ev(()=> __pt.sig()); st().taps++; const hit = await fn(), t0 = Date.now(); let ok = false;
@@ -70,7 +70,7 @@ async function english(s){ if(!P.lang || english[s.screen] > 3) return; english[
   for(const x of a) if(b.has(x) && !log.english.some(e=> e.text === x)){ log.english.push({screen: s.screen, step, text: x}); if(log.english.length % 12 === 3) await shot('english ' + s.screen); } }
 
 // ---- choosing on a screen
-const GO = [[/^(fight|fight!|to battle)\b/, 12], [/claim/, 10], [/^(add to deck|add)\b/, 10], [/enter the grove/, 10], [/^continue/, 9], [/^(next|ok|okay|got it|done|start|begin|let's|show me)\b/, 9], [/back to the map/, 9], [/exploration/, 8], [/^map\b/, 6], [/^(keep|collect|open|reveal)\b/, 6], [/^(yes|play)\b/, 6], [/^skip/, 2], [/^(close|✕|×|not now|later)/, 3]];
+const GO = [[/^(fight|fight!|to battle)\b/, 12], [/claim/, 10], [/^(add to deck|add)\b/, 10], [/enter the grove/, 10], [/^continue/, 9], [/^(next|ok|okay|got it|done|start|begin|let's|show me)\b/, 9], [/back to the map/, 9], [/exploration/, 8], [/^map\b/, 6], [/^(keep|collect|open|reveal)\b/, 6], [/^(yes|play)\b/, 6], [/^(try again|retry|rematch)/, 11], [/^take my deck/, 10], [/^skip/, 2], [/^(close|✕|×|not now|later)/, 3]];
 const NO = /skip to content|quit|forfeit|give up|settings|reset|sign.?in|account|admin|sound|music|full ?screen|share|delete|replay|speed|log|language|auto-play|again|edit|filter|search|sort/;
 const HINT = ['#packOpenOverlay #poNext', '#packOpenOverlay #poNextSet', '#packOpenOverlay #poDone', '#deckSwapOverlay #dsKeep', '#deckSwapOverlay #dsCancel', '#ssAdd', '.npc-prompt-overlay button', '.coach-ok', '.sty-stg-skip', '#uxgMapBtn', '#wlPrimaryBtn', '#wlQuitBtn', '#authGateCloseBtn', '.bw-sheet [data-x]', '.modal-overlay:not([hidden]) .modal-close', '.cnp-fight', '#mapDockFight', '.map-node[data-nodekey="tutorial2"]', '.dlg-reply', '#dialogueDock .dlg-hide', '#nav3Tabs [data-n3="road"]', '#homeExploreBtn'];
 const find = async sel=> ev(sel=>{ const e = [...document.querySelectorAll(sel)].find(e=> __pt.shown(e)); if(!e) return null; const c = __pt.read().cs.find(c=> c.i === +e.dataset.pti); return c || null; }, sel);
@@ -82,9 +82,10 @@ async function choose(s){
   if(since > 15){ for(const h of HINT){ const c = await find(h); if(c && !c.dis && (tried['h' + h] || 0) < 3){ tried['h' + h] = (tried['h' + h] || 0) + 1; log.places.hints = (log.places.hints || 0) + 1; const d = await bring(c); if(d) return tapOn(d); } }
     if(since > 60){ await note('stuck', `no way on from ${s.screen}`, 'stuck ' + s.screen); log.end = 'stuck on ' + s.screen; return; } await pg.keyboard.press('Escape'); await virt(3); return; }
   if(s.screen === 'title') return title(s); if(s.screen === 'pack') return pack(s);
+  if(s.tip && s.tip.action && s.tip.lock && !(tried.anchor > 2)){ const a = await find('.coach-anchor'); if(a){ tried.anchor = (tried.anchor || 0) + 1; return tapOn(a); } }
   const own = s.cs.filter(c=> !c.dis && !/data-handuid|handuid=/.test(c.key)); let best = null, bs = -1e9;
   for(const c of own){ const n = tried[c.key] || 0, l = (enOf[c.label] || c.label).toLowerCase().replace(/^[^\p{L}✕×]+/u, ''); let v;
-    if(P.pick === 'bright') v = c.off ? 0 : c.prom; else { const g = GO.find(([r])=> r.test(l)); v = g ? g[1] : NO.test(l) ? -5 : 1; if(P.dlg === 'skip' && /^skip/.test(l)) v = 11; v += c.prom / 60 - (c.off ? 2 : 0); if(/map-node/.test(c.cls) && /is-next|next/.test(c.cls)) v += 6; }
+    if(P.pick === 'bright') v = c.off ? 0 : c.prom; else { const g = GO.find(([r])=> r.test(l)); v = /^(fight|play) again|energy|refill/.test(l) ? -5 : g ? g[1] : NO.test(l) ? -5 : 1; if(P.dlg === 'skip' && /^skip/.test(l)) v = 11; v += c.prom / 60 - (c.off ? 2 : 0); if(/map-node/.test(c.cls) && /is-next|next/.test(c.cls)) v += 6; }
     v = P.pick === 'bright' ? v * Math.pow(0.35, n) : v - n * 5; if(v > bs){ bs = v; best = c; } }
   if(!best){ await virt(1.5); return; }
   tried[best.key] = (tried[best.key] || 0) + 1; const c = await bring(best); if(!c) return; const was = s.screen; const ok = await tapOn(c);
@@ -106,7 +107,7 @@ async function language(){ log.places.lang = 'set'; const n0 = st().taps; for(co
 
 // ---- the fight
 const power = c=> c.atk + c.hp;
-function pick(f){ const unit = f.hand.filter(h=> h.can && h.slots.length && h.type === 'unit'), other = f.hand.filter(h=> h.can && h.type !== 'unit' && h.type !== 'equipment'), foe = sl=> f.foes.find(x=> x.slot === sl), near = a=> [...a].sort((x, y)=> Math.abs(x) - Math.abs(y))[0], any = a=> a[Math.floor(rnd() * a.length)];
+function pick(f){ const see = a=> f.seen ? a.filter(x=> f.seen.includes(x)) : a; f.hand.forEach(h=> h.slots = see(h.slots)); if(f.leader) f.leader.slots = see(f.leader.slots); const unit = f.hand.filter(h=> h.can && h.slots.length && h.type === 'unit'), other = f.hand.filter(h=> h.can && h.type !== 'unit' && h.type !== 'equipment'), foe = sl=> f.foes.find(x=> x.slot === sl), near = a=> [...a].sort((x, y)=> Math.abs(x) - Math.abs(y))[0], any = a=> a[Math.floor(rnd() * a.length)];
   if(f.leader && (P.card !== 'first' || !unit.length) && f.leader.slots.length) unit.push(Object.assign({uid: 'leader', name: 'leader'}, f.leader));
   if(!unit.length) return other.length ? {c: other[0], sl: null} : null;
   if(P.card === 'first') return {c: unit[0], sl: near(unit[0].slots)}; if(P.card === 'random'){ const c = any(unit); return {c, sl: any(c.slots)}; }
@@ -129,10 +130,12 @@ async function fight(s){ const f = s.f; if(!cur) openFight(f); const last3 = cur
   if(f.busy || f.over){ await virt(1); return; }
   await english(s);
   const cardOf = uid=> ev(uid=>{ const e = uid === 'leader' ? document.querySelector('#leaderWidget, .leader-widget') : document.querySelector('#handStrip [data-handuid="' + uid + '"]'); const r = e && __pt.shown(e); if(!r) return null; const y = r.top + r.height * .4; let x = r.left + r.width / 2; for(const k of [.5, .3, .15, .7, .85]){ const t = document.elementFromPoint(r.left + r.width * k, y); if(t && e.contains(t)){ x = r.left + r.width * k; break; } } e.dataset.pti = 'c' + uid; return {x, y, i: 'c' + uid, key: 'card', label: uid}; }, uid);
-  const slotOf = sl=> ev(sl=>{ const row = document.getElementById('rowMine'), e = sl == null ? row : row.querySelector('.slot-target[data-slot="' + sl + '"]') || row.querySelector('.slot-target') || row, r = e.getBoundingClientRect(); e.dataset.pti = 's' + sl; return {x: r.left + r.width / 2, y: r.top + r.height / 2, i: 's' + sl, key: 'slot', label: 'slot ' + sl}; }, sl);
+  const slotOf = sl=> ev(sl=>{ const row = document.getElementById('rowMine'), e = sl == null ? row : row.querySelector('.slot-target[data-slot="' + sl + '"]') || row.querySelector('.slot-target') || row, r = e.getBoundingClientRect(); e.dataset.pti = 's' + sl; return {x: (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, y: r.top + r.height / 2, i: 's' + sl, key: 'slot', label: 'slot ' + sl}; }, sl);
   const pitch = async h=>{ const a = await cardOf(h.uid), b = await ev(()=>{ const e = document.getElementById('dropDiscard'), r = e && __pt.shown(e); return r && {x: r.left + r.width / 2, y: r.top + r.height / 2}; }); if(!a || !b) return false; cur.pitch = f.round; return act(`pitch ${h.name}`, ()=> drag(a, b).then(()=> 'card')); };
   await virt(P.think * (cur.rounds.length === 1 ? 2 : 1)); const weak = [...f.hand].sort((a, b)=> power(a) - power(b))[0];
   if(tip && tip.id === 'pl-do' && weak && !f.me.pitched && cur.pitch !== f.round) return pitch(weak);
+  f.seen = await ev(()=> [...document.querySelectorAll('#rowMine .slot-target[data-slot]')].filter(e=>{ const r = e.getBoundingClientRect(); return r.left + r.width * .75 > 4 && r.left + r.width * .25 < innerWidth - 4; }).map(e=> +e.dataset.slot));
+  const legal = [...new Set(f.hand.filter(h=> h.can).flatMap(h=> h.slots))]; if(legal.length > f.seen.length && f.seen.length){ st().offSlots = (st().offSlots || 0) + 1; await note('slot off the screen', `${legal.length - f.seen.length} of ${legal.length} free slots cannot be reached at ${P.w} px`, 'slot off screen'); }
   const m = pick(f), k = 'try' + f.round;
   if(m && !f.me.played && (cur[k] || 0) < 3){ cur[k] = (cur[k] || 0) + 1; const a = await cardOf(m.c.uid); if(!a) return virt(1); const label = `card ${m.c.name} to slot ${m.sl}`, n0 = f.hand.length; let ok;
     if(P.input === 'keys'){ st().taps++; const got = await ev(uid=>{ const e = document.querySelector('[data-pti="c' + uid + '"]'); return e ? e.tabIndex >= 0 : false; }, m.c.uid); if(!got) await note('no keyboard way', m.c.uid === 'leader' ? 'the leader has no Tab stop' : 'a hand card has no Tab stop', true); await press(a); await virt(.6); const t = await slotOf(m.sl); await press(t); }
@@ -156,9 +159,10 @@ async function errands(s){ const o = s.s.open, f = log.fights, n = f.length; if(
 function persist(){ const f = path.join(OUT, ID + '.json'); fs.writeFileSync(f, JSON.stringify(Object.assign({}, log, {dialogs: Object.fromEntries(Object.entries(log.dialogs).filter(([k])=> !k.startsWith('r|')))}), null, 1)); fs.appendFileSync(path.join(OUT, ID + '.trace.txt'), trace.splice(0).map(x=> x + '\n').join('')); }
 let url;
 (async()=>{
-  const srv = await L.serve(); url = `http://127.0.0.1:${srv.address().port}/index.html`; const b = await L.pwLib().chromium.launch({args: ['--no-sandbox']});
+  const srv = await L.serve(); const O = `http://playtest.invalid:${srv.address().port}`; url = O + '/index.html'; // a hosted name: on 127.0.0.1 the game is a dev build with Admin controls
+  const b = await L.pwLib().chromium.launch({args: ['--no-sandbox', '--host-resolver-rules=MAP playtest.invalid 127.0.0.1', '--unsafely-treat-insecure-origin-as-secure=' + O]});
   ctx = await b.newContext({viewport: {width: P.w, height: P.h}, isMobile: P.input === 'touch', hasTouch: P.input === 'touch', deviceScaleFactor: 1, locale: P.locale || 'en-US', reducedMotion: P.reduced ? 'reduce' : 'no-preference'});
-  await ctx.route(u=> u.hostname !== '127.0.0.1' && u.protocol !== 'data:' && u.protocol !== 'blob:', r=> r.abort()); // offline: no live database, no sign-in, no fonts
+  await ctx.route(u=> u.hostname !== 'playtest.invalid' && u.protocol !== 'data:' && u.protocol !== 'blob:', r=> r.abort()); // offline: no live database, no sign-in, no fonts
   if(old) await ctx.addInitScript(o=>{ if(!localStorage.getItem('pt_on')){ Object.entries(o).forEach(([k, v])=> localStorage.setItem(k, v)); localStorage.setItem('pt_on', '1'); } }, old.save);
   await ctx.addInitScript(`(${page})(${S}, ${V0}, ${R0});`);
   await openPage(); const end = R0 + MIN * 60000; let errsIn = 0; log.end = '';
