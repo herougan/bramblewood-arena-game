@@ -31760,7 +31760,7 @@ function cqBarPlace(mainEl, row){
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
   const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
-  const barB = wide ? (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom : 0; // 2026-12-25 (BATCHFIX2): the admin row sat under the top bar's Road tabs
+  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0; // 2026-12-25 (BATCHFIX2): never above the top bar with its Road tabs (68 px), which may not be filled yet here
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
