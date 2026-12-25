@@ -7257,6 +7257,13 @@
  "Go": "가기",
  "{rarity} card": "{rarity} 카드",
  "Puzzles need a connection the first time. Try again soon.": "퍼즐은 처음 한 번 연결이 필요해요. 잠시 후 다시 해 보세요.",
+ "Rating {n}": "레이팅 {n}",
+ "{n} to {tier}": "{tier}까지 {n}",
+ "Top tier": "최고 등급",
+ "Play ranked": "랭크전 하기",
+ "Rank tiers": "랭크 단계",
+ "Top 50": "상위 50명",
+ "Guest: not on the board": "게스트: 순위표 제외",
  "About the Nest": "둥지 안내",
  "Marsh": "습지",
  "Mountain": "산"

@@ -27046,7 +27046,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<span class="ar3-chip" title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></span>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -27089,7 +27089,7 @@ function renderArenaSubTabInner(body, title){
           : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`) /* 2026-11-19 (package REL2): the first-visit PvP line, until a first match */ + live}
       </section>`;
   body.innerHTML = `
-    <div class="ar3-scene map-theme-marena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
+    <div class="ar3-scene map-theme-marena uwr-arena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
       <i class="ar2-bunting" aria-hidden="true"></i>
       <div class="ar3-motes" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*41)%92 + 4}%; animation-delay:${-((k*1.7)%8).toFixed(1)}s; animation-duration:${8 + (k*0.7)%5}s"></i>`).join('')}</div>
       <h2 class="sr-only">🏟️ ${escapeHtml(title)}</h2>
@@ -27103,6 +27103,7 @@ function renderArenaSubTabInner(body, title){
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
+  body.querySelector('[data-uwr-go]')?.addEventListener('click', ()=> switchTab('ranking')); // 2026-12-25 (UISWARM1-RANKING): the rank chip opens Ranking
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
   econ4WireShelf(body, ()=> renderArenaSubTab(body));
@@ -69789,43 +69790,41 @@ async function loadLeaderboard(){
   }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
   if(currentTab==='ranking') renderRanking();
 }
+// 2026-12-25 (package UISWARM1-RANKING): the owner's mix of "podium" and "tier ladder" (12-23); each tier is a painted map, no boxed panels
+const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
+function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; } // the lowest rating of tier i (rankForRating's own edges)
 function renderRanking(){
-  const root = document.getElementById('view-ranking');
-  const myRank = rankForRating(myRating);
-  root.innerHTML = `
-    <div class="panel">
-      <h2>🏆 Your Rank</h2>
-      <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Your rating goes up and down with your Online Raid and Ranked 1v1 results.' : escapeHtml(TX('ui.rating-moves-with-pvp-ranked'))}</p>
-      <div class="rank-me-row">
-        <div class="rank-me-tile"><div class="rank-me-label">Tier</div><div class="rank-me-value">${myRank.label}</div></div>
-        <div class="rank-me-tile"><div class="rank-me-label">Rating</div><div class="rank-me-value">${Math.round(myRating)}</div></div>
-      </div>
-      ${isSignedIn() ? '' : `<p class="panel-sub rank-guest-note">⚠️ You're playing as a guest — your rating is tracked on this device only and won't appear on the leaderboard below until you sign in.</p>`}
+  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
+  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
+  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
+  root.innerHTML = `<div class="uwr">
+    <div class="uwr-side">
+      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
+        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
+        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
+        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
+        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
+      </section>
+      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
+      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
     </div>
-    <div class="panel">
-      <h2>🌍 Leaderboard <span class="panel-sub-inline">(top 50 signed-in players)</span></h2>
+    <section class="uwr-board">
+      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
       <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
         : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
         : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </div>`;
+    </section>
+  </div>`;
+  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
+  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
   if(cloudLeaderboard===null) loadLeaderboard();
 }
 function leaderboardTableHTML(rows){
   // 2026-10-18 (R3-WP3): Online Raid is hidden (ONLINE_RAID_VISIBLE), so point at the rated fights that exist: Arena PvP and Ranked Live.
   if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  return `<div class="rank-table">
-    <div class="rank-row rank-row-head"><span>#</span><span>Player</span><span>Tier</span><span>Rating</span></div>
-    ${rows.map((r,i)=>{
-      const tier = rankForRating(r.rating);
-      const isMe = cloudUserId && r.id===cloudUserId;
-      return `<div class="rank-row ${isMe?'is-me':''}">
-        <span>${i+1}</span>
-        <span>${escapeHtml(r.display_name||'Woodland Warrior')}${isMe?' (you)':''}</span>
-        <span>${tier.label}</span>
-        <span>${Math.round(r.rating)}</span>
-      </div>`;
-    }).join('')}
-  </div>`;
+  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
+    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
+  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
 }
 
 /* ============================================================

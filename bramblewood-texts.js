@@ -5735,11 +5735,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uisw1-ground-meadow": "Meadow",
   "ui.uisw1-ground-marsh": "Marsh",
   "ui.uisw1-ground-mountain": "Mountain",
+  "ui.uiswarm1-rank-rating": "Rating {n}",
+  "ui.uiswarm1-rank-next": "{n} to {tier}",
+  "ui.uiswarm1-rank-top": "Top tier",
+  "ui.uiswarm1-rank-play": "Play ranked",
+  "ui.uiswarm1-rank-ladder": "Rank tiers",
+  "ui.uiswarm1-rank-top50": "Top 50",
+  "ui.uiswarm1-rank-guest": "Guest: not on the board",
+  "ui.uiswarm1-rank-signin": "Sign in",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)

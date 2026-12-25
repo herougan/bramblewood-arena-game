@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=49eeb6e0aa", "es": "assets/lang/es.js?v=eb66a92e17", "fr": "assets/lang/fr.js?v=3554cc7998", "id": "assets/lang/id.js?v=5cc5a52f7b", "it": "assets/lang/it.js?v=626d5a26bf", "ja": "assets/lang/ja.js?v=2ea56248e4", "ko": "assets/lang/ko.js?v=8649f879dd", "pt": "assets/lang/pt.js?v=70c1e19d85", "ta": "assets/lang/ta.js?v=06c23a7b13", "tl": "assets/lang/tl.js?v=92973daa48", "zh-Hans": "assets/lang/zh-Hans.js?v=b4fbe5c851", "zh-Hant": "assets/lang/zh-Hant.js?v=ed57d80a1b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=320b08cbd6", "es": "assets/lang/es.js?v=daac56b39e", "fr": "assets/lang/fr.js?v=e49877f99e", "id": "assets/lang/id.js?v=e224e08b14", "it": "assets/lang/it.js?v=6a7ffdfcd3", "ja": "assets/lang/ja.js?v=9af71e3d3d", "ko": "assets/lang/ko.js?v=2a329ac1ed", "pt": "assets/lang/pt.js?v=ed962b9bd4", "ta": "assets/lang/ta.js?v=a873e4e047", "tl": "assets/lang/tl.js?v=1c9a4c794a", "zh-Hans": "assets/lang/zh-Hans.js?v=f2b9bc29de", "zh-Hant": "assets/lang/zh-Hant.js?v=6d9a0fe6b8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31512,11 +31512,20 @@ const TEXT =  {
   "ui.uisw1-ground-meadow": "Meadow",
   "ui.uisw1-ground-marsh": "Marsh",
   "ui.uisw1-ground-mountain": "Mountain",
+  "ui.uiswarm1-rank-rating": "Rating {n}",
+  "ui.uiswarm1-rank-next": "{n} to {tier}",
+  "ui.uiswarm1-rank-top": "Top tier",
+  "ui.uiswarm1-rank-play": "Play ranked",
+  "ui.uiswarm1-rank-ladder": "Rank tiers",
+  "ui.uiswarm1-rank-top50": "Top 50",
+  "ui.uiswarm1-rank-guest": "Guest: not on the board",
+  "ui.uiswarm1-rank-signin": "Sign in",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-rank-you": "You",
   "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }

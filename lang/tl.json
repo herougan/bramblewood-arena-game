@@ -7255,6 +7255,13 @@
  "Go": "Puntahan",
  "{rarity} card": "{rarity} na baraha",
  "Puzzles need a connection the first time. Try again soon.": "Kailangan ng koneksiyon ng mga palaisipan sa unang beses. Subukan muli mamaya.",
+ "Rating {n}": "Rating {n}",
+ "{n} to {tier}": "{n} pa sa {tier}",
+ "Top tier": "Pinakamataas na antas",
+ "Play ranked": "Maglaro ng ranked",
+ "Rank tiers": "Mga antas ng ranggo",
+ "Top 50": "Nangungunang 50",
+ "Guest: not on the board": "Bisita: wala sa talaan",
  "About the Nest": "Tungkol sa Pugad",
  "Marsh": "Latian",
  "Mountain": "Bundok"

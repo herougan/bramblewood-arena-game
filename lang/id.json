@@ -7256,6 +7256,13 @@
  "Go": "Pergi",
  "{rarity} card": "Kartu {rarity}",
  "Puzzles need a connection the first time. Try again soon.": "Teka-teki perlu koneksi saat pertama kali. Coba lagi nanti.",
+ "Rating {n}": "Peringkat {n}",
+ "{n} to {tier}": "{n} lagi ke {tier}",
+ "Top tier": "Tingkat tertinggi",
+ "Play ranked": "Main peringkat",
+ "Rank tiers": "Tingkatan peringkat",
+ "Top 50": "50 teratas",
+ "Guest: not on the board": "Tamu: tidak masuk papan",
  "About the Nest": "Tentang Sarang",
  "Marsh": "Rawa",
  "Mountain": "Gunung"
