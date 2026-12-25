@@ -1,3 +1,7 @@
+## 2026-12-25 UISWARM1 deck list
+- Camp: deck tiles sit on the tent (no panel), centred on PC; an empty slot starts a deck, the next slot is the last tile; Import beside the title; the Tavern door is one link.
+- First deck window (CRIT1-4): every card named with its copies; the line counts the deck as saved; above the sign-in strip.
+
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).

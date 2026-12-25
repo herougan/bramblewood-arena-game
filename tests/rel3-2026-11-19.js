@@ -12,7 +12,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 ok(fxg.includes('tl.timeScale(14)'), '1. a tap on the map title card skips it');
 ok(/again \? \{hold:\.1\} : \{\}/.test(fxg) && fxg.includes("SEEN_KEY + '_ever'"), '1. a repeat map caps the hold');
 // 2. first deck
-ok(app.includes("TX('ui.rel3-deck-line', {n: DECK_SIZE})") && !app.includes("Add them to your deck to take them onto the map."), '2. one line: "These 20 go with you"');
+ok(app.includes("TX('ui.rel3-deck-line', {n: deckTotal(counts)})") && !app.includes("Add them to your deck to take them onto the map."), '2. one line: "These N go with you" (UISWARM1: the deck as saved)');
 ok(app.includes('class="tr-moment" data-moment="tutorial-xp"') && app.includes("new CustomEvent('bw-moment'") && app.includes('el.dataset.up'), '2. the XP / Level moment slot and its hook');
 ok(/if\(rel3MomentOn\(\)\)\{ rel3Moment\.xp \+= Math\.round\(n\)/.test(app) && app.includes('!rel3MomentOn() && !rewardXpBarUp()'), '2. the XP and level toasts are held back while the window is up or about to pop');
 ok(/\.tut-reward \.tr-moment\{/.test(tpl) && /\.tr-moment \.trm\{/.test(tpl), '2. the moment is styled');

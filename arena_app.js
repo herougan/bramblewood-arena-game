@@ -19319,10 +19319,11 @@ function buyDeckSlot(){
 }
 function deckSlotPanelHTML(where){
   const n = deckSlotsOwned(), used = myDecks.length, st = nextDeckSlotStep(), gate = deckSlotMapGate(st);
+  if(where === 'camp' && !st) return '';
   const pips = Array.from({length: Math.max(n, DECK_SLOT_STEPS[DECK_SLOT_STEPS.length - 1].slot)}, (_, i)=> `<i class="${i < used ? 'is-used' : i < n ? 'on' : ''}"></i>`).join('');
   return `<section class="deck-slot-panel ${where === 'camp' ? 'is-camp' : ''}" id="${where === 'camp' ? 'campDeckSlots' : 'tavernDeckSlots'}" aria-label="${escapeAttr(TX('ui.ui4-slots-title'))}">
     <h3>🗂 ${escapeHtml(TX('ui.ui4-slots-title'))} <b>${used}/${n}</b></h3>${where === 'camp' && st && !gate ? neWalletHTML(['dust', 'gold']) : '' /* 2026-10-24 (package NE, #9) */}
-    <div class="wp-stam-row"><span class="wp-stam-pips ds-slot-pips" role="img" aria-label="${escapeAttr(TX('ui.ui4-slots-aria', {used, n}))}">${pips}</span>
+    <div class="wp-stam-row"><span class="wp-stam-pips ds-slot-pips" ${where === 'camp' ? 'hidden' : ''} role="img" aria-label="${escapeAttr(TX('ui.ui4-slots-aria', {used, n}))}">${pips}</span>
     ${!st ? `<small>${escapeHtml(TX('ui.ui4-slots-full'))}</small>` : gate ? `<small>${escapeHtml(TX('ui.ui4-slots-gate', {slot: st.slot, map: gate}))}</small>`
       : `<button type="button" class="btn small" data-deck-slot-buy="${where}" ${deckSlotAffordable(st) ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.ui4-slots-buy', {slot: st.slot}))}${btnCostHTML(st.cost)}</button>`}</div></section>`;
 }
@@ -19331,7 +19332,7 @@ function deckSlotPanelHTML(where){
 // tapping it starts a new deck there. The slot just opened stitches itself in (neSlotJustOpened: .is-new).
 let neSlotJustOpened = 0;
 function neEmptySlotsHTML(){
-  if(adminModeEnabled) return ''; const free = Math.max(0, deckSlotsOwned() - myDecks.length); if(!free) return '';
+  const free = adminModeEnabled ? 1 : Math.max(0, deckSlotsOwned() - myDecks.length); if(!free) return '';
   return Array.from({length: free}, (_, i)=> `<button type="button" class="dmp-btn ne-slot ${neSlotJustOpened && i === free - 1 ? 'is-new' : ''}" data-ne-slot="1" aria-label="${escapeAttr(TX('ui.ne-slot-empty'))}"><span class="ne-slot-case" aria-hidden="true"><i class="ne-slot-stitch"></i><span class="ne-slot-clasp"></span></span><span class="ne-slot-txt"><b>${escapeHtml(TX('ui.ne-slot-empty'))}</b><small>${escapeHtml(TX('ui.ne-slot-tap'))}</small></span></button>`).join('');
 }
 function wireDeckSlots(root, rerender){ (root || document).querySelectorAll('[data-deck-slot-buy]').forEach(b=> b.onclick = ()=>{ const r = buyDeckSlot();
@@ -36226,8 +36227,8 @@ function rel3PaintMoment(){
 }
 function rel3MomentOn(){ return tutorialRewardPopPending || !!document.querySelector('.is-first-deck .tr-moment'); }
 function openStarterDeckStep(pick, onDone){
-  // 2026-10-15: the 8 cards you are shown (starterDeckParts.shown) + Part I's reward; the rest of the 17 goes in quietly.
-  const defs = getCardDefs(), counts = Object.assign({}, starterDeckParts(pick).shown);
+  // 2026-12-25 (UISWARM1, CRIT1-4): the whole deck claimTutorialWin saves, each card named with its copies
+  const defs = getCardDefs(), counts = Object.assign({}, starterDeckParts(pick).all);
   const rewards = grantTutorialSeriesRewardsPreview(pick).filter(id=> defs[id]);
   // 2026-10-12 (user: "when we get those 3 cards - then im told to put those cards in my deck - put those 3 cards in my deck
   // too!"): the tutorial's reward cards are in the grid and fly into the deck with the rest (claimTutorialWin adds them).
@@ -36238,8 +36239,8 @@ function openStarterDeckStep(pick, onDone){
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">Tutorial complete</p>
     <h2>🃏 Your first deck</h2>
-    <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: DECK_SIZE}))}</p>
-    <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
+    <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: deckTotal(counts)}))}</p>
+    <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}<span class="ss-name">${escapeHtml(defs[id].name)}</span>${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count"></b></div>
       <button type="button" class="btn primary big" id="ssAdd">🌰 ${escapeHtml(TX('ui.uxf-take-deck'))}</button></div>
@@ -66611,7 +66612,7 @@ function renderDeckSection(){ renderDeckSectionInner();
   // 2026-10-15 (user: "I should be able to go to the Tavern page from the Camp feature page(s)."): the Camp's foot has a door to
   // the Tavern once it's open (max Energy moved out of the Camp the same day: Nest, Forge, then Tavern).
   try{ const root = document.getElementById('view-deck'); if(root && !deckEditingId && featureUnlockedSafe('tavern')){
-    root.insertAdjacentHTML('beforeend', `<section class="camp-tavern-door" aria-label="The Tavern"><span class="ctd-ico" aria-hidden="true">🍺</span><span class="ctd-txt"><b>The Tavern</b><small>Recruit a card with Beer, raise max Energy to 60 · 🍺 ${myCurrencies.beer||0} Beer</small></span><button type="button" class="btn small" id="campTavernBtn">Go to the Tavern</button></section>`);
+    root.insertAdjacentHTML('beforeend', `<button type="button" class="camp-tavern-door" id="campTavernBtn">🍺 The Tavern <span aria-hidden="true">›</span></button>`);
     const b = root.querySelector('#campTavernBtn'); if(b) b.onclick = ()=> openTavern(); } }catch(e){} }
 function renderDeckSectionInner(){
   const root = document.getElementById('view-deck'); pageBackOverride = null;
@@ -66654,26 +66655,7 @@ function renderDeckSectionInner(){
     return;
   }
   endDeckDraft();
-  root.innerHTML = `
-    <div class="play-subtabs-row">
-      <div class="play-subtabs" role="tablist">
-        <button class="tab-btn ${deckSubTab==='list'?'active':''}" data-decktab="list" role="tab" aria-selected="${deckSubTab==='list'}"><span class="tab-emoji">🃏</span> My Decks</button>
-        ${adminEntryVisible() ? `<button class="tab-btn ${deckSubTab==='sim'?'active':''}" data-decktab="sim" role="tab" aria-selected="${deckSubTab==='sim'}"><span class="tab-emoji">📊</span> Simulator</button>` : ''}
-      </div>
-      <!-- 2026-09-26 (user report: "the UI is not well margined. the codex button maybe should be
-           on the right of my decks/simulator") — this Codex cross-nav button used to sit inline
-           inside the <h2>🃏 My Decks</h2> text below (a redundant second "My Decks" label, right
-           next to the tab that already says the same thing), styled with .subnav-right-btn's
-           margin-left:auto — which did nothing, since a bare <h2> is not a flex container. Moved
-           it up onto this row instead, using the exact same .play-subtabs-row/.play-subtabs-actions
-           space-between pattern renderPlay() already uses for its own Energy-pill/Settings actions,
-           so it now sits genuinely right-aligned and only shows on the "My Decks" sub-tab. -->
-      <div class="play-subtabs-actions"></div>
-    </div>
-    <div id="deckSubBody"></div>`;
-  root.querySelectorAll('[data-decktab]').forEach(b=> b.addEventListener('click', ()=>{ deckSubTab = b.getAttribute('data-decktab'); renderDeckSection(); }));
-  // 2026-10-18 (WP4): the handlers for #deckToCodexBtn and #deckHeroBtn went; neither button is drawn any more (the Hero trains in
-  // the Stomping Grounds).
+  root.innerHTML = '<div id="deckSubBody"></div>'; // 2026-12-25 (UISWARM1): the My Decks / Simulator row was hidden by CSS; the bar has both
   const body = document.getElementById('deckSubBody');
   if(deckSubTab==='sim' && !adminEntryVisible()) deckSubTab = 'list'; // D4 (2026-10-03): the Simulator is an admin tool now
   if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
@@ -66740,22 +66722,17 @@ function wireDeckRows(grid){
   });
 }
 function renderDeckListTab(body){
+  // 2026-12-25 (UISWARM1): no panel round the tiles; an empty slot is "new deck", the next slot to buy is the last tile
   body.innerHTML = `<div class="dl-page">
-      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2></div>
+      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2><button type="button" class="btn small" id="importDeckCodeBtn">📥 Import Deck Code</button></div>
       <div class="dl-list" id="deckMenuGrid"></div>
-      <div class="deck-menu-bottom-actions">
-        <button class="btn primary ${deckSlotFree() ? '' : 'is-slot-full'}" id="newDeckBtn" ${deckSlotFree() ? '' : 'aria-disabled="true"'}>${deckSlotFree() ? '➕' : '🔒'} New Deck</button>
-        <button class="btn" id="importDeckCodeBtn">📥 Import Deck Code</button>
-      </div>
-      ${deckSlotPanelHTML('camp') /* 2026-10-23 (package UI4): deck slots */}
     </div>`;
-  wireDeckSlots(body, ()=> renderDeckSection());
   const grid = document.getElementById('deckMenuGrid');
   grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(dlTileHTML).join('')
-    + neEmptySlotsHTML(); // 2026-10-24 (package NE, owner 17:01 #13)
+    + neEmptySlotsHTML() + deckSlotPanelHTML('camp'); // 2026-10-24 (package NE, owner 17:01 #13)
+  wireDeckSlots(body, ()=> renderDeckSection());
   wireDeckRows(grid);
   grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
-  document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; /* 2026-10-23 (package UI4) */ deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
   document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
 }
 // Copies `d`'s code to the clipboard (async Clipboard API, needs a real user gesture — this is
