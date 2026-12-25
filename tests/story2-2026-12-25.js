@@ -18,7 +18,7 @@ const sizes = JSON.parse(JSON.stringify(Object.fromEntries([...src.matchAll(/^  
 ok(want.every(m=> sizes[m] === size(m)) && Object.keys(sizes).length === want.length, "every beat starts on its own line as   7: {size:'big',   (the build reads it)");
 const cut = JSON.parse(read('art/portraits/index.json')), sp = app.slice(app.indexOf('const DIALOGUE_SPEAKERS'), app.indexOf('// Script format:'));
 for(const m of want){ const b = BEATS[m], big = b.size === 'big', L = b.lines;
-  ok(m >= 0 && m <= 56, `Map ${m}: there is no such map on the road (0 to 56)`);
+  ok(m >= 1 && m <= 56, `Map ${m}: a beat sits on Maps 1 to 56 (Map 0 has its own opening)`);
   ok(big ? L.length >= 4 && L.length <= 6 : L.length >= 1 && L.length <= 2, `Map ${m}: a ${b.size} beat has ${big ? '4 to 6 lines' : '1 or 2 lines'}, this one has ${L.length}`);
   if(big){ ok(b.short && b.short.length === 2 && b.short.every(i=> L[i - 1]), `Map ${m}: short names two of its lines, for example short:[1, 4]`); ok(b.bg && fs.existsSync(path.join(ROOT, 'art', b.bg + '.png')), `Map ${m}: there is no picture art/${b.bg}.png`); }
   L.forEach(([who, t, mood], i)=>{ const at = `Map ${m}, line ${i + 1} ("${String(t).slice(0, 40)}...")`;

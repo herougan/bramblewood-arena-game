@@ -1,7 +1,7 @@
 // 2026-12-25 (package STORY2, owner 12-25 11:16; 15:29: "Modification WILL happen. Its just to feel how an example story would feel"): an EXAMPLE story, all of it in this file.
 // HOW TO CHANGE IT (then build, and run: node tests/story2-2026-12-25.js)
 // 1. Edit: change the text in "quotes" (under 90 characters). A line is [who speaks, "text", mood], mood optional: shout, laugh, whisper, ask or sad.
-// 2. Move: change the number in front, it is the map (one beat a map, Maps 0 to 56). Drop: delete the beat, from its number to its closing ]},
+// 2. Move: change the number in front, it is the map (one beat a map, Maps 1 to 56). Drop: delete the beat, from its number to its closing ]},
 // 3. size:'small' = 1-2 lines in the corner after the map's 2nd win. size:'big' = a full scene after its last fight: bg = picture in art/, short = the 2 lines the Short setting keeps.
 // 4. Who: a name in DIALOGUE_SPEAKERS (arena_app.js: shieldback, swiftpaw, vesper, aurelia, traveller, mole ...) or any card id, for example 'wandering-mage'.
 // 5. New or changed text needs its 12 translations: {"pack": {"The English line.": {"fr": "...", ...}}} through tools/i18n_add.py. The test names every line that lacks one.
