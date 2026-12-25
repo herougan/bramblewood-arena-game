@@ -49,7 +49,7 @@ const lists = {
 const TEASE = {rare:'tease-rare', veryrare:'tease-rare', superrare:'tease-rare', epic:'tease-epic', heroic:'tease-epic', unique:'tease-epic', legendary:'tease-legend', mythic:'tease-legend', ancient:'tease-legend', divine:'tease-legend', void:'tease-legend', daemonic:'tease-legend'};
 function rarityShow(r){ return async ctx=>{ // the pack moment: this rarity's own back glow, flip and reveal, on a real card of it
   const X = W.FX.D, as = r.as || r.key, d = cardOf(r.key) || cardOf(as) || pool[0]; ctx.pack.deal(); const c = ctx.pack.cards[0];
-  ctx.pack.cards.slice(1).forEach(x=> x.remove());
+  ctx.pack.cards.slice(1).forEach(x=> x.remove()); ctx.root.classList.add('is-solo');
   const col = r.color; c.style.setProperty('--rarity-a', col); c.style.setProperty('--rarity-b', col);
   c.classList.remove('tease-rare', 'tease-epic', 'tease-legend', 'is-new'); if(TEASE[as]) c.classList.add(TEASE[as]);
   const f = $('.po2-front', c); f.innerHTML = cardTileHTML(plain(Object.assign({}, d, {rarity:r.key})), {editable:false, size:'detail'});
@@ -67,7 +67,7 @@ const BACKS = ['aurora-pines', 'bramble-knot', 'caravan-canvas', 'clover-patch',
 const words = k=> k.replace(/-/g, ' ').replace(/^./, c=> c.toUpperCase());
 const unitTile = (d, cls)=> cardTileHTML(plain(d), {editable:false, size:'detail', extraClass:cls || ''});
 const pick = (l, n, from)=> Array.from({length:Math.min(n, l.length)}, (_, i)=> l[(i + (from || 0)) % l.length]);
-function floorTiles(list, inner){ return ctx=>{ ctx.root.innerHTML = `<div class="vr-cards is-grid is-floors">${list.map((x, i)=> `<div class="battlefield map-${x[0]}${art19Cls(x[0])} vr-mini"><div class="sky-fx tone-${x[1]}"></div><div class="board-card vr-slot" data-uid="vr${i}">${unitTile(pool[(i*3 + 1) % pool.length])}</div></div>`).join('')}</div>`; return inner(ctx); }; }
+function floorTiles(list, inner){ return ctx=>{ ctx.root.innerHTML = `<div class="vr-cards is-grid is-floors">${list.map((x, i)=> `<div class="battlefield map-${x[0]}${art19Cls(x[0])} vr-mini has-floor-art"><div class="sky-fx tone-${x[1]}"></div><div class="board-card vr-slot" data-uid="vr${i}">${unitTile(pool[(i*3 + 1) % pool.length])}</div></div>`).join('')}</div>`; return inner(ctx); }; }
 
 // the grid finale: 6 to 9 at once on one stage. Each cell gets its own effect with the lab's play(ctx), the cell standing in for every target.
 function gridOf(ids){ return async ctx=>{
@@ -88,7 +88,7 @@ function buildOwn(){
   NUMBERS.forEach(n=> own('reel-num-' + (n[0] || 'plain'), n[2] + ' number', 'text', async ctx=>{ const s = cardsOn(ctx, [unitTile(pool[(n[2].length*3) % pool.length])]); await ctx.wait(120); num(s[0], n); await ctx.wait(1100); }));
   own('reel-grid-text', 'Nine numbers at once', 'text', async ctx=>{ const s = cardsOn(ctx, pick(pool, 9, 4).map(d=> unitTile(d))); for(let k = 0; k < 2; k++) for(let i = 0; i < s.length; i++){ num(s[i], NUMBERS[(i + k*9) % NUMBERS.length]); await ctx.wait(90); } await ctx.wait(900); }, {grid:true});
   SKIES.forEach(t=> own('reel-sky-' + t, words(t) + ' sky', 'fields', async ctx=>{ const f = $('.sky-fx', ctx.board.el); if(f) f.className = 'sky-fx tone-' + t; await ctx.wait(1400); }, {stage:'board'}));
-  SHADERS.forEach(([k, n])=> own('reel-wx-' + k, n, 'fields', async ctx=>{ const S = W.BramblewoodShaders; if(S && S.isSupported()) S.mount(ctx.board.el, {kind:k, intensity:1, scale:.5}); await ctx.wait(1500); }, {stage:'board'}));
+  SHADERS.forEach(([k, n])=> own('reel-wx-' + k, n, 'fields', async ctx=>{ const S = W.BramblewoodShaders; if(S && S.isSupported()) S.mount(ctx.board.el, {preset:'map', kind:k, prepend:true, intensity:.9, className:'bw-shader-battle', felt:2}); await ctx.wait(1500); }, {stage:'board'}));
   own('reel-grid-fields', 'Nine floors, seven skies', 'fields', floorTiles([['m1', 'day'], ['m6', 'dawn'], ['md', 'gold'], ['m7', 'misty'], ['mw', 'dusk'], ['m3', 'night'], ['mt', 'soft'], ['mu', 'misty'], ['mc', 'day']], async ctx=>{ for(const s of $$('.vr-mini', ctx.root)){ ctx.gsap.from(s, {scale:.4, opacity:0, duration:.35, ease:'back.out(1.8)'}); await ctx.wait(80); } await ctx.wait(1500); }), {grid:true});
   Object.keys(UnitFX.SKINS).forEach(id=>{ const S = UnitFX.SKINS[id]; own('reel-skin-' + id.replace(/\W/g, '-'), S.name + ' (skin)', 'units', async ctx=>{ const s = cardsOn(ctx, [unitTile(defs()[S.base], 'has-skin ' + (S.tileClass || ''))]); await hand(ctx, [$('.card-tile', s[0])]); }); });
   RIMS.forEach((r, i)=> own('reel-rim-' + r, words(r) + ' skin', 'units', async ctx=>{ const s = cardsOn(ctx, [unitTile(pool[(i*4) % pool.length], 'p3s p3s-' + r + ' p3s-move')]), t = $('.card-tile', s[0]); if(!$('.p3s-fx', t)) t.insertAdjacentHTML('beforeend', '<span class="p3s-fx" aria-hidden="true"></span>'); await hand(ctx, [t]); }));
@@ -177,11 +177,13 @@ const CSS = `
 #vrFrame .fxl-stage{background:none; overflow:visible; min-height:0; width:100%;}
 #vrFrame .fxl-stage-cards .fxl-cardrow{zoom:var(--vrz, 1.5); max-width:320px; margin:0 auto;} #vrFrame .fxl-stage-ui{overflow:hidden;} #vrFrame .fxl-ui{background:none; zoom:var(--vru, 1.1);}
 #vrFrame .fxl-screen{background:none; height:var(--vrh); display:grid;} #vrFrame .fxl-screen-cap{display:none;} #vrFrame .fxl-stage-screen{height:var(--vrh);}
+#vrFrame .fxl-stage-board, #vrFrame .fxl-stage-pack{align-self:start;} #vrFrame .fxl-packwrap{overflow:visible;} #vrFrame .fxl-po{background:none !important; overflow:visible !important;} #vrFrame .fxl-po .po2-hint, #vrFrame .fxl-po .po2-top, #vrFrame .is-solo .po2-got, #vrFrame .is-close .top-play-row, #vrFrame .is-close .bottom-play-row{visibility:hidden;}
 #vrFrame .fxl-app .top-play-row, #vrFrame .fxl-app .battlefield{box-shadow:0 10px 40px rgba(0,0,0,.55);}
 .vr-cards{height:var(--vrh); display:grid; place-content:center; perspective:1100px;} .vr-cards .vr-slot{position:relative;}
-.vr-cards.is-one .vr-slot{--card-detail-w:min(270px, 66vw, 44vh); width:var(--card-detail-w);} .vr-cards .card-tile{width:100% !important; margin:0;}
-.vr-cards.is-grid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; width:min(100% - 20px, 78vh, 640px); margin:0 auto; align-content:center;} .vr-cards.is-grid .vr-slot{--card-detail-w:100%; width:100%; max-width:calc((var(--vrh) - 60px)/3*.74); margin:0 auto;}
-.vr-mini{position:relative; min-height:0 !important; height:auto !important; padding:8px !important; margin:0 !important; border-radius:12px; overflow:hidden; display:grid;} .vr-cards.is-floors .vr-slot{max-width:min(78px, calc((var(--vrh) - 90px)/3*.6));}
+.vr-cards.is-one .vr-slot{--card-detail-w:min(270px, 66vw, 44vh); width:var(--card-detail-w);} .vr-cards .card-tile{width:100% !important; height:auto !important; aspect-ratio:4/5; margin:0;} .vr-cards .dc{--dc-w:100%; aspect-ratio:4/5;}
+.vr-cards.is-one::before{content:''; position:absolute; left:50%; top:50%; width:min(150vw, 900px); height:min(150vw, 900px); transform:translate(-50%, -50%); background:radial-gradient(circle, rgba(255,226,150,.34), rgba(255,200,110,.1) 38%, transparent 62%); pointer-events:none;}
+.vr-cards.is-grid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(8px, 1.6vh, 18px); width:min(100% - 24px, calc(var(--vrh)*.84)); margin:0 auto; align-content:center;} .vr-cards.is-grid .vr-slot{--card-detail-w:100%; width:100%; max-width:calc((var(--vrh) - 70px)/3*.8); margin:0 auto;}
+.vr-cards.is-floors{width:min(100% - 24px, calc(var(--vrh)*1.1));} .vr-mini{position:relative; min-height:0 !important; height:auto !important; padding:8px !important; margin:0 !important; border-radius:12px; overflow:hidden; display:grid;} .vr-cards.is-floors .vr-slot{max-width:calc((var(--vrh) - 150px)/3*.72);}
 #vfxReelUi{position:fixed; inset:0; z-index:2147483000; pointer-events:none; color:#f6efdb; font:700 14px 'Baloo 2', system-ui, sans-serif; user-select:none; -webkit-user-select:none;}
 #vfxReelUi button{all:unset; box-sizing:border-box; cursor:pointer; pointer-events:auto; text-align:center; -webkit-tap-highlight-color:transparent;} #vfxReelUi button:focus-visible{outline:2px solid #ffd56e; outline-offset:2px;}
 .vr-hit{position:absolute; inset:62px 0 132px; pointer-events:auto; touch-action:none;}
@@ -224,8 +226,16 @@ function dress(ctx, id){
     const x = D.createElement('div'); x.innerHTML = cardTileHTML(plain(d), {editable:false, inPlay:true}); const n = x.firstElementChild;
     ['.ico', '.nm', '.stats'].forEach(s=>{ const a = $(':scope > ' + s, t), b = $(':scope > ' + s, n); if(a && b) a.innerHTML = b.innerHTML; });
     ['--rarity-a', '--rarity-b'].forEach(v=> t.style.setProperty(v, n.style.getPropertyValue(v))); });
-  if(ctx.stage === 'board' && ctx.board.el) ctx.board.el.className = 'battlefield map-' + id + ' has-floor-art' + art19Cls(id);
+  if(ctx.stage === 'board' && ctx.board.el){ ctx.board.el.className = 'battlefield map-' + id + ' has-floor-art' + art19Cls(id); place(ctx, S.playing.rec); }
 }
+// The board in the middle of the screen, and close up on a phone unless the look reaches for the castles, the hand or the HUD (then the whole board is in view)
+function place(ctx, rec){
+  const app = ctx.board.app, st = ctx.root, fr = $('#vrFrame'), W0 = fr.clientWidth, H0 = fr.clientHeight, z0 = parseFloat(app.style.zoom) || 1, close = W0 < 760 && !WIDE.test(rec.variants.map(v=> v.raw).join(' ')), z = z0*(close ? 1.42 : 1);
+  st.classList.toggle('is-close', close); if(close){ app.style.zoom = z.toFixed(4); app.style.setProperty('margin-left', (-(app.offsetWidth*z - W0)/2/z).toFixed(1) + 'px', 'important'); }
+  const top = st.getBoundingClientRect().top, bf = ctx.board.el.getBoundingClientRect(), box = close ? bf : app.getBoundingClientRect(), a = box.top, h = box.height;
+  st.style.marginTop = ((H0 - h)/2 - (a - top)).toFixed(1) + 'px';
+}
+const WIDE = /castle|hand\b|hud|leader|pills|hqTile|\.field|deck|grave|LabGame\.pill|raid|screen/i;
 
 // ---------------- playing ----------------
 const cur = ()=> S.list[S.i];
@@ -287,7 +297,7 @@ function wireHit(){ const el = $('#vrHit'); let p = null; el.addEventListener('p
 
 let ready = false;
 function prepare(){ if(ready) return; ready = true;
-  pool = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !(typeof isCardHiddenForPlayer === 'function' && isCardHiddenForPlayer(d))).sort((a, b)=> hashStr(a.id) - hashStr(b.id)).slice(0, 48);
+  pool = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !isEasterEgg(d) && !d.isCastle).sort((a, b)=> hashStr(a.id) - hashStr(b.id)).slice(0, 60);
   if(W.LabGame){ const m0 = LabGame.match; LabGame.match = (ctx, x)=>{ const m = m0(ctx, Object.assign({}, x || {}, {fxLib:true})); if(S) matchState = m; return m; }; } // the game's own `matchState`, for the functions that read it
   buildOwn();
   L.list().forEach(r=> r.variants.forEach(v=>{ const p = v.raw = v.play; v.play = ctx=>{ const h = S && S.h; if(!h) return; h.zone++; try{ if(!r.entry.reel || r.stage === 'board') dress(ctx, S.floorId); const x = p(ctx); return x && x.then ? x.then(null, e=>{ fail(r.id, e); }) : x; }catch(e){ fail(r.id, e); }finally{ h.zone--; } }; }));
