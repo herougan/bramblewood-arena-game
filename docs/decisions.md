@@ -198,6 +198,24 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**UISWARM1-ACHIEVEMENTS-1. Claim all from 2 ready, at any map** · Decide · UI · asked 2026-12-25 · decided a
+- CRIT2-8: six ready achievements meant six ceremonies until Map 15. Claim all now shows whenever 2 or more are ready and plays one ceremony; below 2 it is not drawn. This reverses the Map 15 lock you asked for on 11-24; say so to restore it.
+  - a) From 2 ready
+  - b) Locked to Map 15 again
+- **Default:** a) From 2 ready
+
+**UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
+- Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.
+  - a) Unboxed
+  - b) The boxed tiles
+- **Default:** a) Unboxed
+
+**UISWARM1-ACHIEVEMENTS-3. Notices: fewer words** · Decide · UI · asked 2026-12-25 · decided a
+- The two intro lines and the 'Medals are on your Profile' line are removed; 'Click to claim' is 'Claim'.
+  - a) Shorter
+  - b) As before
+- **Default:** a) Shorter
+
 **TESTFIX-1. No Rare in Map 5's fight 3** · Decide · Balance · asked 2026-12-25 · decided a
 - df3's rule (no Rare before Map 10) caught a Rare in 5-3's deck. Swap: -1 Cottonmouth Matriarch, -2 Planarian, +2 Nutria Reedcutter, +1 Constrictor (all in the map's pool; still 17 cards; Cottonmouth still leads off-deck per SKLEAD1). 400 games: 71.3 / 70.5 (seeds 7300 / 9100) vs target 68.
   - a) The swap
