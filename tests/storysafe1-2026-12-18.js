@@ -82,8 +82,9 @@ async function browser(){
         await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
         await stage(pg); await pg.evaluate(code); const s = await up(pg), m = await pg.evaluate('!!matchState');
         ok(m && s.el === 0 && !s.staging && s.dock === 0, `${k}: the fight runs, the stage and the dock's lines are gone ` + JSON.stringify([m, s])); }
+      // (the paused Expedition's question is closed first: since UISWARM1 2026-12-25 a line waits while a window is up)
       // the resume path (the map's rejoin, Home's Continue, the Expedition resume): a saved fight comes back with no stage or dock line over it
-      await pg.evaluate("switchTab('home'); matchState = null; startMatch('ai', {}); saveResumeSnapshot(); matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
+      await pg.evaluate("switchTab('home'); matchState = null; startMatch('ai', {}); saveResumeSnapshot(); matchState = null; document.querySelectorAll('.bw-text-dialog').forEach(d=> d.remove()); switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
       await stage(pg); const rr = await pg.evaluate("resumeAbandonedMatchNow()"), s2 = await up(pg), m2 = await pg.evaluate('!!matchState');
       ok(m2 && s2.el === 0 && !s2.staging && s2.dock === 0, 'resume: the fight is back, the stage and the dock\'s lines are gone ' + JSON.stringify([rr, m2, s2]));
       await ctx.close(); }
