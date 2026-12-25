@@ -7238,5 +7238,12 @@
  "The Temple blesses the ground of every match to come.": "神殿はこれからの全ての対戦の地を祝福する。",
  "Tap your Level to open the Trail Tree.": "レベルをタップすると旅路の木が開く。",
  "Meet {n} boss goals": "ボス目標を{n}個達成",
- "Complete {n} missions": "ミッションを{n}個達成"
+ "Complete {n} missions": "ミッションを{n}個達成",
+ "Rating {n}": "レーティング {n}",
+ "{n} to {tier}": "{tier}まであと{n}",
+ "Top tier": "最高ランク",
+ "Play ranked": "ランク戦をする",
+ "Rank tiers": "ランクの段階",
+ "Top 50": "トップ50",
+ "Guest: not on the board": "ゲスト：ランキング対象外"
 }

@@ -7238,5 +7238,12 @@
  "The Temple blesses the ground of every match to come.": "神殿為之後的每場對局祝福戰場。",
  "Tap your Level to open the Trail Tree.": "點你的等級,打開足跡之樹。",
  "Meet {n} boss goals": "達成{n}個首領目標",
- "Complete {n} missions": "完成{n}個任務"
+ "Complete {n} missions": "完成{n}個任務",
+ "Rating {n}": "積分 {n}",
+ "{n} to {tier}": "距 {tier} 還差 {n}",
+ "Top tier": "最高段位",
+ "Play ranked": "排位對戰",
+ "Rank tiers": "段位階梯",
+ "Top 50": "前 50 名",
+ "Guest: not on the board": "訪客：不上榜"
 }

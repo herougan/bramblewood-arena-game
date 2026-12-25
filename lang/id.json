@@ -7238,5 +7238,12 @@
  "The Temple blesses the ground of every match to come.": "Kuil memberkati medan setiap laga berikutnya.",
  "Tap your Level to open the Trail Tree.": "Ketuk Level-mu untuk membuka Pohon Jalur.",
  "Meet {n} boss goals": "Capai {n} target bos",
- "Complete {n} missions": "Selesaikan {n} misi"
+ "Complete {n} missions": "Selesaikan {n} misi",
+ "Rating {n}": "Peringkat {n}",
+ "{n} to {tier}": "{n} lagi ke {tier}",
+ "Top tier": "Tingkat tertinggi",
+ "Play ranked": "Main peringkat",
+ "Rank tiers": "Tingkatan peringkat",
+ "Top 50": "50 teratas",
+ "Guest: not on the board": "Tamu: tidak masuk papan"
 }

@@ -7237,5 +7237,12 @@
  "The Temple blesses the ground of every match to come.": "Binabasbasan ng Templo ang lupa ng bawat susunod na laban.",
  "Tap your Level to open the Trail Tree.": "I-tap ang Antas mo para buksan ang Puno ng Landas.",
  "Meet {n} boss goals": "Abutin ang {n} layunin ng boss",
- "Complete {n} missions": "Tapusin ang {n} misyon"
+ "Complete {n} missions": "Tapusin ang {n} misyon",
+ "Rating {n}": "Rating {n}",
+ "{n} to {tier}": "{n} pa sa {tier}",
+ "Top tier": "Pinakamataas na antas",
+ "Play ranked": "Maglaro ng ranked",
+ "Rank tiers": "Mga antas ng ranggo",
+ "Top 50": "Nangungunang 50",
+ "Guest: not on the board": "Bisita: wala sa talaan"
 }

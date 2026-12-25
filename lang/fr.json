@@ -7238,5 +7238,12 @@
  "The Temple blesses the ground of every match to come.": "Le Temple bénit le terrain de tous vos prochains matchs.",
  "Tap your Level to open the Trail Tree.": "Touchez votre Niveau pour ouvrir l'Arbre du sentier.",
  "Meet {n} boss goals": "Remplir {n} objectifs de boss",
- "Complete {n} missions": "Accomplir {n} missions"
+ "Complete {n} missions": "Accomplir {n} missions",
+ "Rating {n}": "Classement {n}",
+ "{n} to {tier}": "{n} pour {tier}",
+ "Top tier": "Rang le plus haut",
+ "Play ranked": "Jouer en classé",
+ "Rank tiers": "Paliers de rang",
+ "Top 50": "Top 50",
+ "Guest: not on the board": "Invité : hors classement"
 }

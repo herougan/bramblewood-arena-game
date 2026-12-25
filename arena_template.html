@@ -5587,11 +5587,27 @@
      rank-table recipe — same visual language as .raid-attempt-row above (a themed game already
      has an established "info row" look), just generalized to any player-vs-value table. */
   .panel-sub-inline{font-weight:400; font-size:12.5px; color:var(--ink-muted);}
-  .rank-me-row{display:flex; gap:10px; margin-top:14px;}
-  .rank-me-tile{flex:1; background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; padding:12px 14px; text-align:center;}
-  .rank-me-label{font-size:11px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:.04em;}
-  .rank-me-value{font-family:'Baloo 2',sans-serif; font-size:22px; font-weight:800; margin-top:2px;}
-  .rank-guest-note{color:var(--accent); margin-top:10px;}
+  /* 2026-12-25 (package UISWARM1-RANKING): one wood scene; the tiers are painted maps, the top 3 stand on a podium */
+  .uwr{display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px; padding:12px; border-radius:18px; background:var(--page-wood); color:var(--page-ink); text-align:left;}
+  .uwr-side{flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:10px;} .uwr-board{flex:1.5 1 260px; min-width:0;}
+  .uwr-you{display:flex; flex-direction:column; align-items:center; gap:4px; padding:18px 14px 14px; border-radius:14px; text-align:center; font-weight:800; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(rgba(14,10,6,.25), rgba(14,10,6,.8)), var(--map-art) center / cover;}
+  .uwr-you h2{margin:0; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff;}
+  .uwr-bar{width:min(220px,100%); height:8px; border-radius:8px; overflow:hidden; background:rgba(0,0,0,.6);} .uwr-bar i{display:block; height:100%; background:var(--accent);}
+  .uwr-you .btn{margin-top:8px; min-height:44px; text-shadow:none;}
+  .uwr ol{list-style:none; margin:0; padding:0;}
+  .uwr-ladder{display:flex; flex-direction:column; gap:3px;}
+  .uwr-ladder li{display:flex; justify-content:space-between; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.15)), var(--map-art) center / cover;}
+  .uwr-ladder li.is-me{box-shadow:inset 0 0 0 3px #f4b73c; height:56px; font-size:18px;} .uwr-ladder li.is-me b::before{content:'▶ '; color:#f4b73c;}
+  .uwr h3{margin:0 0 8px; font:800 18px 'Baloo 2',system-ui,sans-serif; color:inherit;}
+  .uwr-guest{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; font-size:13px;}
+  .uwr ol.uwr-podium{display:flex; align-items:flex-end; gap:6px; margin-bottom:8px;}
+  .uwr-podium li{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; line-height:1.2; min-height:128px; padding:6px 4px; border-radius:12px 12px 0 0; background:rgba(255,226,170,.14); border-top:3px solid #c9a25e;}
+  .uwr-podium li:first-child{order:2; min-height:148px; border-top-color:#f4b73c;} .uwr-podium li:nth-child(3){order:3; min-height:116px;}
+  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
+  .uwr-list li{display:grid; grid-template-columns:28px 22px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
+  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .uwr-dot{display:block; width:22px; height:22px; border-radius:6px; background:var(--map-art) center / cover;}
+  .uwr li.is-me{background:rgba(244,183,60,.24);}
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
   .rank-row.rank-row-head{font-weight:700; color:var(--ink-muted); font-size:11px; text-transform:uppercase; letter-spacing:.03em; background:none;}
@@ -16488,6 +16504,11 @@ body.bw-in-match .signin-banner{display:none;}
 .ar3-tent .ar3-mode{flex:1 1 140px; max-width:220px;}
 .ar3-tent .ar3-pvp-note{margin:0; background:transparent; color:var(--ink-muted);}
 @media (max-width:560px){ .ar3-tent{gap:8px; padding:10px 8px;} .ar3-tent .ar3-chips{gap:6px;} .ar3-tent .ar3-deckchip{order:3; flex:1 1 100%; justify-content:center;} .ar3-tent .ar3-pvp{gap:8px;} .ar3-scene .pl2-arena-tabs .tab-btn{padding:5px 12px;} }
+/* 2026-12-25 (package UISWARM1-RANKING): the Arena landing has no boxed panels; controls and fields stand on the sand */
+.uwr-arena > .ar3-tent, .uwr-arena > .ar3-today{background:none; border:0; box-shadow:none; padding:0; color:#fbecd6;}
+.uwr-arena .ar3-today :is(h3, .ar3-today-when, .ar3-fname, .ar3-classic), .uwr-arena .ar3-tent .ar3-pvp-note{color:#fbecd6; text-shadow:0 1px 3px #000;}
+.uwr-arena .ar3-tent .ar3-mode{flex:0 1 260px; max-width:none; flex-direction:row; gap:8px; min-height:48px; padding:6px 14px;}
+@media (max-width:560px){ #appWrap .ar3-scene.uwr-arena{padding-top:34px; --match-card-w:100px; --match-card-h:125px;} .uwr-arena .ar3-fields{gap:10px 8px;} }
 
 /* 2026-11-27 (UISWEEP3, UISWEEP-1 / STATE2-1/2): ONE bar on every page except the fight HUD: back first, the page's own buttons (the slot), then the fixed core Home, Map, Settings, Energy, Account. On Play it floats over the map where the old cluster was. */
 .topbar{flex-wrap:nowrap; justify-content:flex-end; margin-bottom:12px;}

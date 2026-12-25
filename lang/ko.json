@@ -7239,5 +7239,12 @@
  "The Temple blesses the ground of every match to come.": "신전은 앞으로의 모든 대전의 땅을 축복해요.",
  "Tap your Level to open the Trail Tree.": "레벨을 누르면 여정 나무가 열려요.",
  "Meet {n} boss goals": "보스 목표 {n}개 달성",
- "Complete {n} missions": "임무 {n}개 완수"
+ "Complete {n} missions": "임무 {n}개 완수",
+ "Rating {n}": "레이팅 {n}",
+ "{n} to {tier}": "{tier}까지 {n}",
+ "Top tier": "최고 등급",
+ "Play ranked": "랭크전 하기",
+ "Rank tiers": "랭크 단계",
+ "Top 50": "상위 50명",
+ "Guest: not on the board": "게스트: 순위표 제외"
 }

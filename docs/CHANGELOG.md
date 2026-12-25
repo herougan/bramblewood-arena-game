@@ -1,3 +1,7 @@
+## 2026-12-25 Package UISWARM1-RANKING: Ranking and the Arena landing
+- **Players:** Ranking shows your tier on its painted map, the points to the next tier and Play ranked; the six tiers as a ladder; the top 3 on a podium, then the rest. The Arena's buttons and today's fields stand on the sand without boxes; the rank chip opens Ranking.
+- **Code:** `renderRanking` / `leaderboardTableHTML` rewritten (`.uwr-*`); `.uwr-arena` rules; `.rank-me-*` CSS and 4 stale UI texts removed; 8 keys `ui.uiswarm1-rank-*` in 12 packs. No ladder rule changed.
+- **Doc:** `docs/design/uiswarm1/ranking.md`; decisions UISWARM1-RANKING-1, -2.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
