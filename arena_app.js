@@ -26927,11 +26927,12 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    mid-fight leaves that snapshot behind, and the next launch drops you straight back in.
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */]);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */, 'raidOffline', 'coop' /* RAIDPOLISH1 (2026-12-25): a raid fight, and a solo Group Dungeon run (gdSaveRun) */]);
+const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
+  if(m.mode === 'coop') return gdSaveRun(m); // RAIDPOLISH1 (2026-12-25): its run is the seed and the list of plays
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
   try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
@@ -26948,7 +26949,7 @@ function loadResumeSnapshot(){
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16): a getter, so the text follows the language chosen after load */};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16): a getter, so the text follows the language chosen after load */, get raidOffline(){ return TX('ui.rp1-raid-fight'); }, get coop(){ return TX('ui.rp1-dungeon-run'); }}; // + RAIDPOLISH1 (2026-12-25)
 function tryResumeAbandonedMatch(){
   // 2026-10-08 (user: "Unfinished fight: makes the Play button a different colour and change the text
   // to Continue ... There is no option to discard or resume. Clicking the button continues."): no
@@ -26957,22 +26958,35 @@ function tryResumeAbandonedMatch(){
 }
 function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
+  if(snap.mode === 'coop') return gdResumeRun(snap); // RAIDPOLISH1 (2026-12-25)
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
     const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null; // ROGUE4 (2026-12-16): the run's round rng, its draws so far
-    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight(); // 2026-12-18 (STORYSAFE1): a resumed fight closes the stage and the dock's lines too
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round); // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
+    if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState); // 2026-12-24 (EXPASYNC5L): its deaths counted again (fight facts)
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
+    if(matchState.raidFull && (matchState._alliesOpening || matchState._raidAlliesDue)){ const m = matchState, first = !!m._alliesOpening; m._raidAlliesDue = false; raidAlliesTurn(m, null, first); saveResumeSnapshot(); } // RAIDPOLISH1: saved before the allies' plays of this turn
     showToast(TX('toast.picking-up-your-unfinished-match-where'));
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
+}
+// RAIDPOLISH1 (2026-12-25): a raid fight was in no resume save, so a reload (or Quit) lost the ticket, the Energy and the damage dealt. It is saved as
+// the other fights are; its engine takes the options buildRaidFullFight gives it, and what a save can't hold is wired again here: the raid's
+// own draws (raidRand: a fresh stream off the seed and the round) and the guards that shield the bramble.
+function raidResumeEngineOpts(snap){ return Object.assign({recordEvents:true, suddenDeathCastles:false, rules: snap.raidFieldRules || undefined}, snap.raidFull ? {aiAim:true, battleMode:'open', reserveRows:2, reserveActs:true} : {}); }
+function raidResumeWire(m){
+  if(!m.raidFull) return; m.raidRand = seededRng(((m.raidSeed >>> 0) ^ 0x5A1DF00D ^ Math.imul(m.round | 0, 0x9E3779B1)) >>> 0);
+  const part = ((m.raidDef || {}).parts || []).find(p=> p.id === m.raidPart), cfg = part && TrenchM ? TrenchM.trenchConfig(m.raidDef, part, null) : null;
+  if(cfg && cfg.shieldWhileEntities && (cfg.entities || []).length) m.players[2].onHqHit = ()=> m.engine.allBoardCards(m.players[2]).some(c=> c.hp > 0 && /^raid-ent-/.test(c.defId)) ? 0 : undefined;
 }
 // 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
@@ -31110,6 +31124,7 @@ function gdPrivateOpen(typeId, code, msg){
 }
 async function gdCreate(solo, typeId, custom){
   if(!CoopM) return; if(GD.s) return gdShow();
+  if(solo && expeditionGuardStart(()=> gdCreate(solo, typeId, custom))) return; // RAIDPOLISH1 (2026-12-25)
   GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow'; // DUNGEON1: the room is for this dungeon
   if(!gdDeckOk() || !gdEnergyOk()) return;
   const code = custom || CoopM.newRoomCode(), key = gdRoomKey(code); // 2026-11-28 (UIPOLISH1 #10): a private code of 4 to 6 characters; the room's channel / row is the code padded to 6
@@ -31164,18 +31179,19 @@ function gdBegin(kind, code, host, opts){
     typeId: GD.typeId || 'hollow' /* DUNGEON1 */, deps: gdDeps(), maxHumans, onEvent: gdOnEvent, apply: gdApply, batchMs: opts.batchMs, cpuDelay: opts.cpuDelay || gdCpuDelay}); // + COOP3: the CPU allies take their time
   GD.phase = host ? 'lobby' : 'connecting'; gdPrivateClose(); if(host) GD.priv = null; // 2026-11-28 (UIPOLISH1 #10): the Private window waits while a join connects (it comes back with the answer)
   if(!host){ clearTimeout(GD.joinTimer); GD.joinTimer = setTimeout(()=>{ if(GD.phase === 'connecting'){ gdClose(true); gdNote(TX('ui.ar3-not-found')); } }, 6000); }
-  gdShow();
+  if(!opts.restore) gdShow();
 }
 function gdOnEvent(kind, d){
   const S = GD.s; if(!S) return;
   if(kind === 'roster'){ if(d && d.typeId && CoopM.DUNGEONS[d.typeId]) GD.typeId = d.typeId; /* DUNGEON1: the host's dungeon */ if(GD.phase === 'connecting'){ GD.phase = 'lobby'; clearTimeout(GD.joinTimer); GD.priv = null; gdPrivateClose(); } if(GD.phase === 'lobby') gdRender(); else gdRenderCoopBar(); return; }
   if(kind === 'full'){ showToast(TX('ui.ar3-full'), 'warn'); gdClose(true); return; } // the vault seats its 2 (the live room takes 2 with no new SQL)
   if(kind === 'start'){ GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
-    if(spendEnergy(gdCost())) GD.energyPaid = gdCost();
+    gdPayEnergy(GD.startSeed);
     if(GD.kind === 'live' && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'playing', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
     return; }
   if(kind === 'floor'){ if(!d.T){ showToast(TX('ui.coop2-defs-differ'), 'warn'); gdClose(true); return; } GD.floorEnd = null; gdStartFloorMatch(d.T); return; }
-  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if(kind === 'caughtUp'){ try{ gdFillCpuSeats(S.startMsg); }catch(e){} if(GD.kind !== 'solo' && S.startMsg && !d.ended){ GD.startSeed = S.startMsg.seed >>> 0; if(!GD.energyPaid) gdPayEnergy(GD.startSeed); } /* RAIDPOLISH1 (2026-12-25): a rejoined run is the same run */ if(d.T && !d.T.over){ GD.floorEnd = null; gdStartFloorMatch(d.T); } else if(d.ended){ gdRunEnded(d.ended); gdShow(); } return; }
+  if((kind === 'act' || kind === 'round') && GD.kind === 'solo') setTimeout(()=>{ if(matchState && matchState.coop && GD.s === S) saveResumeSnapshot(); }, 0); // RAIDPOLISH1: once the act is in the log
   if(kind === 'act' || kind === 'pending' || kind === 'part'){ gdRenderCoopBar(); return; } // + DUNGEON1: a part won (the page drew it in resolveRoundCore)
   if(kind === 'reject'){ const by = d.by != null && d.by !== S.mySeat() ? gdSeatName(d.by) : null;
     showToast(d.why === 'taken' || d.why === 'cell' ? (by ? TX('ui.coop2-taken', {name: by}) : TX('ui.coop2-taken-anon')) : TX('ui.coop2-refused'), 'warn');
@@ -31187,6 +31203,39 @@ function gdOnEvent(kind, d){
     showToast(d.hostId === S.me.peerId ? TX('ui.ar3-you-host') : TX('ui.ar3-host-now', {name: gdNameOfPeer(d.hostId)}), 'ok'); gdRender(); gdRenderCoopBar(); return; }
   if(kind === 'hostLost'){ gdRenderCoopBar(); return; }
 }
+// RAIDPOLISH1 (2026-12-25): a solo run goes on after a reload or Quit. The save is the start message (seed, decks) and the numbered plays, the
+// same log a player who lost the connection catches up from; Continue plays it through on a new table (CoopM session.restore).
+function gdSaveRun(m){
+  const S = GD.s, T = S && S.T; if(!m || !m.coop || GD.kind !== 'solo' || !T || !S.startMsg || S.closed) return;
+  if(m.over || m.resultDecided || T.over){ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'coop') clearResumeSnapshot(); return; }
+  try{ localStorage.setItem(RESUME_KEY, JSON.stringify({savedAt: Date.now(), matchUid: matchUidOf(m), mode: 'coop', players: {}, round: Math.max(1, T.round - (T.partStart || 1) + 1),
+    gd: {typeId: T.typeId, code: GD.code, energyPaid: GD.energyPaid, start: S.startMsg, log: S.log}})); }catch(e){}
+}
+function gdResumeRun(snap){
+  const g = snap.gd; if(!CoopM || GD.s || !g || !g.start || !CoopM.DUNGEONS[g.typeId]){ clearResumeSnapshot(); return false; }
+  gdDefs();
+  if(g.start.defsHash !== GD.defsHash){ // the cards changed since: the plays no longer lead to the same board
+    clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
+  GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
+  GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+}
+// Leaving a run for good (Forfeit, or Quit in a room with others): the parts already won are paid as for a lost run, none won gives the Energy back.
+function gdLeaveRun(){
+  const S = GD.s; if(!S || GD.phase !== 'fight') return gdClose(true);
+  S.leave(); gdRunEnded('left'); const won = GD.endInfo && GD.endInfo.cleared > 0;
+  if(!won) return gdClose();
+  if(matchState && matchState.coop) endMatch({coopKeep: true}); gdShow();
+}
+async function gdLeaveAsk(){
+  const m = matchState; if(await bwConfirm({title: TX('ui.ar3-leave'), body: TX('ui.rp1-leave-run'), okLabel: TX('ui.ar3-leave'), focusCancel: true, centre: true}) && matchState === m && !m.over && !m.resultDecided) gdLeaveRun();
+}
+// One run, one pay and one Energy price, also for a player who left and came back by the code: remembered by the run's seed.
+const GD_LEDGER_KEY = 'bramblewood_gd_ledger_v1';
+function gdLedger(){ try{ const o = JSON.parse(localStorage.getItem(GD_LEDGER_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function gdLedgerSet(seed, v){ const o = gdLedger(); o[seed] = Object.assign({}, o[seed], v, {at: Date.now()}); const k = Object.keys(o).sort((a, b)=> o[b].at - o[a].at); k.slice(30).forEach(x=>{ delete o[x]; }); try{ localStorage.setItem(GD_LEDGER_KEY, JSON.stringify(o)); }catch(e){} }
+function gdPayEnergy(seed){ const was = gdLedger()[seed]; if(was && was.energy != null){ GD.energyPaid = was.energy; return; } GD.energyPaid = spendEnergy(gdCost()) ? gdCost() : 0; gdLedgerSet(seed, {energy: GD.energyPaid}); }
+function gdEnergyBack(quiet){ const n = GD.energyPaid; if(!n) return; GD.energyPaid = 0; gdLedgerSet(GD.startSeed, {energy: null}); try{ const s = settleEnergy(); s.current += n; saveEnergyState(s); refreshEnergyHud(); if(!quiet) showToast(TX('ui.ar3-energy-back', {n}), 'ok'); }catch(e){} }
 function gdNameOfPeer(id){ const r = GD.s && GD.s.room; const i = r ? r.seats.findIndex(x=> x && x.peerId === id) : -1; return i >= 0 ? gdSeatName(i) : 'Player'; }
 
 // ---- the floor's fight: a normal match (mode 'coop') on the table the room built
@@ -31389,6 +31438,7 @@ function gdPayLineHTML(){ return `<span class="mp1-gd-pay">💰 ${escapeHtml(TX(
 function gdPayFloor(d){
   const m = matchState, T = d && d.T; if(!T) return null;
   const key = GD.startSeed + ':run'; if(GD.paid.some(p=> p.key === key)) return GD.paid.find(p=> p.key === key);
+  if((gdLedger()[GD.startSeed] || {}).paid){ const p0 = {key, idx: T.floorIdx, won: false, dealt: 0, gold: 0, dust: 0, rank: null}; GD.paid.push(p0); return p0; } gdLedgerSet(GD.startSeed, {paid: 1}); // RAIDPOLISH1 (2026-12-25)
   const run = CoopM.runPay(T.typeId, T.partLog || []), last = (T.partLog || []).find(r=> r.idx === T.floorIdx) || {};
   const c = gdRoomCounts(), payMult = m && m.adminWin ? 1 : gdPayMult(run.cleared, !!(c && c.size >= 2 && c.humans === c.size)); // MP1-2
   const pay = Object.assign({key, idx: T.floorIdx, won: run.cleared, dealt: last.dealt || 0, run, payMult}, econPayAll('coopDungeon', {gold: Math.round(run.gold * payMult), dust: Math.round(run.dust * payMult)}), {rank: last.rank || null}); // ECON1: halved, ECON_INCOME_MULT.coopDungeon
@@ -31405,14 +31455,15 @@ function gdRunEnded(how){
   const S = GD.s, cleared = S ? S.results.filter(x=> x === 'won').length : 0, total = gdPartCount(S && S.T ? S.T.typeId : GD.typeId);
   GD.phase = 'end'; GD.endInfo = {how, cleared, total};
   if(S && S.T && cleared && !GD.paid.some(p=> p.key === GD.startSeed + ':run')) try{ gdPayFloor({T: S.T}); }catch(e){} // DUNGEON1: a run cut short (the host gone) still pays its parts
-  if(!cleared && GD.energyPaid){ try{ const s = settleEnergy(); s.current += GD.energyPaid; saveEnergyState(s); refreshEnergyHud(); showToast(TX('ui.ar3-energy-back', {n: GD.energyPaid}), 'ok'); }catch(e){} GD.energyPaid = 0; } // nothing cleared: the Energy comes back
+  if(!cleared) gdEnergyBack(); // nothing cleared: the Energy comes back
   if(how === 'hostLeft') showToast(TX('ui.ar3-host-left'), 'warn');
-  if(GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
+  if(how !== 'left' && GD.kind === 'live' && S && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'done', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
 }
 /* 2026-11-28 (UIPOLISH1 #15, owner: "when a multiplayer dungeon is completed, the players come out onto the Conquest map that holds that dungeon"): its map (the vault: Map 16) */
 function gdMapId(id){ try{ const d = CoopM && CoopM.DUNGEONS[id || 'hollow']; return mapIdAt(id === 'hollow' || !id ? GD_OPEN_AFTER_MAP : d && d.mapNumber); }catch(e){ return null; } }
-function gdClose(silent){
+function gdClose(silent, keepRun){
   const S = GD.s;
+  if(S && S.T && GD.phase === 'fight' && !keepRun && !S.T.over){ try{ S.leave(); }catch(e){} gdRunEnded('left'); } // RAIDPOLISH1 (2026-12-25): any other way out settles the run too
   if(S && S.isHost && GD.kind === 'local' && GD.code) gdLocalFree(gdRoomKey(GD.code)); // 2026-11-28 (UIPOLISH1 #10): the private code is free again
   // 2026-10-29 (package UI3, S9; owner 23:01: "Pressing back brings you back to the arena page, at the coop section."): leaving a run on its floors or its end screen
   // (Back, Leave) lands on the Arena page with the Co-op pane open; a silent close (an error toast, a refused join) and the lobby keep their old place
@@ -31420,7 +31471,7 @@ function gdClose(silent){
   if(S){ try{ S.leave(); }catch(e){} if(GD.kind === 'live' && GD.roomId && GD.server4p) try{ sbClient.rpc('leave_coop_room', {p_room: GD.roomId}).then(()=>{}, ()=>{}); }catch(e){} if(GD.kind === 'live' && S.isHost && GD.roomId && S.room && S.room.status === 'lobby') try{ sbClient.from('coop_rooms').update({status: 'closed', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){} }
   clearTimeout(GD.joinTimer); GD.s = null; GD.hub = null; GD.phase = 'closed'; GD.roomId = null; gdRewardsClose(); // + COOP3: its rewards window too
   gdHide(); const bar = document.getElementById('coopBar'); if(bar) bar.remove();
-  if(matchState && matchState.coop) endMatch({coopKeep: true});
+  if(matchState && matchState.coop) endMatch({coopKeep: true, keepResume: !!keepRun});
   try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
   if(toArena){ try{ const mid = gdMapId(GD.typeId); if(mid){ conquestSelectedMap = mid; conquestSelectedNodeKey = null; conquestWorldView = false; } playSubTab = 'conquest'; }catch(e){} try{ exitConquestImmersive(); }catch(e){} try{ if(currentTab !== 'play') switchTab('play'); else renderPlay(); }catch(e){} } // 2026-10-29 (UI3, S9)
 }
@@ -31513,7 +31564,8 @@ function gdListenInvites(){
   if(!CoopM || !sbClient || !isSignedIn() || GD.inviteSub) return;
   try{ GD.inviteSub = sbClient.channel('bw-coop-inv-' + cloudUserId).on('broadcast', {event: 'invite'}, ({payload})=>{
       const p = payload || {}; let friend = false; try{ friend = socialBuckets().friends.some(f=> f.other.id === p.from); }catch(e){}
-      if(!friend || !/^[A-Z0-9]{6}$/.test(String(p.code || ''))) return;
+      if(!friend || !gdCodeValid(p.code)) return; // RAIDPOLISH1 (2026-12-25): a private code is 4 to 6 characters; an invite to a shorter one was dropped
+     
       GD.invites = [p].concat((GD.invites || []).filter(i=> i.code !== p.code)).slice(0, 5);
       showToast(TX('ui.ar3-invited', {name: p.name || 'Player'}), 'ok');
       try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
@@ -33178,6 +33230,7 @@ function offlineRaidPanelHTML(){
   </div>`;
 }
 function startOfflineRaidMatch(){
+  if(expeditionGuardStart(startOfflineRaidMatch)) return; // RAIDPOLISH1 (2026-12-25)
   const st = currentOfflineRaid();
   if(!st || st.defeated) return;
   if(!deckSizeOkOrWarn()) return;
@@ -33285,7 +33338,7 @@ async function liveRefreshRaidParts(raidId, cycle){
       const res = await q.order('fought_at', {ascending:true}).order('id', {ascending:true}).range(from, from + RAID_LIVE_PAGE - 1);
       if(res.error){ error = res.error; break; } (res.data || []).forEach(r=> data.push(r)); if(!res.data || res.data.length < RAID_LIVE_PAGE) break;
     }
-    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; return false; }
+    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; } // failed: a claim no longer waits for it
     LiveData.available = true;
     // 2026-10-19 (package RO): "raid:part@N" is instance N's attempt ("raid:part" instance 1)
     const got = (data||[]).map(r=>{ const k = RaidM.parsePartKey(r.boss_id); return {raidId, part: k.part, instance: k.instance, cycle, owner: r.owner_id, name: r.display_name, contribution: r.damage, at: Date.parse(r.fought_at)||0, live:true, sid: r.id}; });
@@ -33294,7 +33347,7 @@ async function liveRefreshRaidParts(raidId, cycle){
     try{ await Promise.all([liveRefreshRaidRestarts(raidId, cycle), liveRaidInstance({id: raidId}, cycle, false)]); }catch(e){} // 2026-10-19: restarts and your instance
     if(myRaidInstance({id: raidId}, cycle) !== inst) liveRaidParts[key].at = 0; // 2026-10-19 (package RB): another instance: read its rows next time
     return true;
-  }catch(e){ return false; }
+  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = true; return true; } return false; }
 }
 // NET1_RAID:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1): the raid bars read every attempt of your instance (up to 20,000 rows) every 3 minutes per open tab; now only the
@@ -33459,8 +33512,12 @@ window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt &
 function currentRaidAttempts(def, cycle, inst){
   inst = inst || myRaidInstance(def, cycle);
   const live = (liveRaidParts[def.id+':'+cycle] || {}).rows || [];
-  return live.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===cycle && !a.pushed)).filter(a=> (a.instance || 1) === inst);
+  return live.concat(raidOwnAttempts(def, cycle).filter(a=> !a.pushed)).filter(a=> (a.instance || 1) === inst);
 }
+// RAIDPOLISH1 (2026-12-25): this device's attempts in a cycle; those fought before you signed in are yours too (they stayed 'local-player''s, so the damage and its claim were lost).
+function raidOwnAttempts(def, cycle){ const me = myGhostOwnerId(); return loadRaidPartAttempts().filter(a=> a.raidId === def.id && a.cycle === cycle).map(a=> a.owner === 'local-player' && me !== a.owner ? Object.assign({}, a, {owner: me}) : a); }
+// Has the server's list for this cycle been read? 'wait' while it can still come (signed in, not answered yet)
+function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed) ? 'wait' : 'no'; }
 // The raid now (2026-10-19, package RO): the current life of the raid in your instance (RaidM.raidNow: gen, genStart, killAt and
 // respawnAt, 24 h after a kill), with this cycle's restarts. opts: {cycle, extra: more attempts (the admin's damage plan)}.
 const _raidNowCache = {};
@@ -33513,7 +33570,10 @@ function raidClaimsFor(def){
   const out = [];
   [cyc, cyc-1].forEach(c=>{
     const inst = myRaidInstance(def, c), cur = currentRaidAttempts(def, c, inst);
-    const atts = cur.concat(loadRaidPartAttempts().filter(a=> a.raidId===def.id && a.cycle===c && a.pushed && (a.instance || 1) === inst && !cur.some(x=> x.at===a.at)));
+    // RAIDPOLISH1 (2026-12-25): the server's rows hold your sent attempts already, at the server's own time, so matching on `at` counted each one twice
+    // (the tier, the total rank, the 3 fights); and last week's rows were never read, so a raid that fell paid as one that held. Now: wait for the read.
+    const read = raidRowsRead(def, c); if(c < cyc && read === 'wait') return;
+    const atts = read === 'yes' ? cur : cur.concat(raidOwnAttempts(def, c).filter(a=> a.pushed && (a.instance || 1) === inst));
     RaidM.raidGenerations(def, atts, now, {cycle: c, restarts: raidRestartsFor(def, c, inst)}).forEach(g=>{
       const key = raidClaimKey(def, c, g.gen, inst); if(claimed[key]) return;
       const st = RaidM.generationState(def, atts, g, c, now);
@@ -33572,6 +33632,7 @@ function raidFightCardDrop(def, o){
 }
 function claimRaidReward(def, claim){
   if(!claim || !claim.reward) return null;
+  try{ if((JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY) || '{}') || {})[claim.key]) return null; }catch(e){} // RAIDPOLISH1 (2026-12-25): taken already (another tab, a second tap)
   const rw = claim.reward, kill = rw.kind === 'kill';
   const all0 = Object.assign({}, rw.base);
   Object.entries(rw.extra||{}).forEach(([k,v])=>{ if(typeof v==='number') all0[k] = (all0[k]||0) + v; });
@@ -33721,9 +33782,11 @@ function raidHubCardHTML(def){
     </span>
     <span class="rh-go" aria-hidden="true">›</span></button>`;
 }
+// RAIDPOLISH1 (2026-12-25): last week's attempts, once, when you fought in it and its reward is still open
+function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) !== 'wait' || !raidOwnAttempts(def, c).length) return Promise.resolve(false); return liveRefreshRaidParts(def.id, c); }
 function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
-  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); liveRefreshRaidParts(def.id, c).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
+  live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
   const claims = live.map(def=> ({def, list: raidClaimsFor(def)})).filter(x=> x.list.length);
   return `<div class="panel raid-hub">
     <div class="rh-head"><h2>🐙 ${escapeHtml(TX('ui.raid-hub-title'))}</h2>${raidTicketChipHTML(tickets, next)}</div>
@@ -33745,7 +33808,7 @@ function raidPanelHTML(){
   if(!RaidM) return '';
   const def = activeRaidDef(); if(!def) return '';
   const st = currentRaidStateFor(def);
-  liveRefreshRaidParts(def.id, st.cycle).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
+  Promise.all([liveRefreshRaidParts(def.id, st.cycle), raidLastCycle(def, st.cycle)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
   try{ ensureGuildSkillsForRaid().then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); }catch(e){} // 2026-10-19 (guild skills)
   const daysLeft = Math.max(1, Math.ceil(((st.cycle+1)*RaidM.CYCLE_MS - Date.now()) / (24*3600*1000)));
   const me = myGhostOwnerId(), mine = st.contributors[me] || 0, tier = RaidM.contributionTier(st, me);
@@ -34371,6 +34434,7 @@ function guildScaledBramble(hp, stagePct){
   return (typeof BramblewoodGuild !== 'undefined') ? BramblewoodGuild.scaleBramble(hp, stagePct, g) : RaidM.scaleCastle(hp, stagePct);
 }
 function startRaidPartMatch(def, partId){
+  if(expeditionGuardStart(()=> startRaidPartMatch(def, partId))) return; // RAIDPOLISH1 (2026-12-25): the raid keeps a save now, so it asks too
   const st = currentRaidStateFor(def);
   const f = RaidM.fightFor(def, st, partId, raidStageOpts()); // 2026-10-18 (R3-WP2): with the stage's rules (raidStageOpts resolves its field)
   if(!f || f.locked || f.defeated) return;
@@ -34449,7 +34513,7 @@ function startRaidFullBattle(def, partId, f, st){
   // 2026-10-19 (package BR, owner 08:18): both sides' raid BR (raidBossBR / raidSideBR); each ally's chip shows its own real BR
   let bossBR = null, sideBR = null; try{ bossBR = raidBossBR(def, f, b); sideBR = raidSideBR(mainDeckLevel(myDeckCounts, matchLeaderId()), allies); allies.forEach((a, i)=>{ a.level = sideBR.allies[i]; });
     m0.raidBossBR = bossBR; m0.raidSideBR = sideBR; Object.assign(me, {level: sideBR.total, brLabel: TX('ui.raid-br-side'), brTip: TX('ui.raid-br-side-tip')});
-    me.raidSide = sideBR; }catch(e){} // 2026-10-19 (package NV): the VS screen shows your part, then the side's total with each ally's
+    me.raidSide = sideBR; }catch(e){} saveResumeSnapshot(); /* RAIDPOLISH1 (2026-12-25): a reload under the VS screen keeps the paid fight */ // 2026-10-19 (package NV): the VS screen shows your part, then the side's total with each ally's
   const vsBramble = raidBrambleOf(def, f.part && f.part.id); // 2026-10-19 (package U3): the boss card names its bramble and lists its smacks
   showVsScreen(me, Object.assign({name: `${f.part.icon||''} ${f.part.name}`, deck: `${def.name}${f.stage ? ' · ' + String(f.stage).toUpperCase() : ''} · three rows a side · bramble ${cfg.castleHp} · ${f.rounds || cfg.rounds} turns`, avatar: {character:'otter', color:'night', title:'newcomer'}, art: raidBossArt(def),
     bramble: vsBramble ? {name: vsBramble.name, icon: vsBramble.icon, lines: raidBrambleAbilityLines(cfg.attacks), shield: b.raidShield && b.raidShield.shield > 0 ? TX('ui.mx-raid-shield', {n: b.raidShield.shield}) : '', shieldTip: TX('ui.mx-raid-shield-tip')} : null}, // + its Shield (2026-10-19, package MX)
@@ -35099,7 +35163,7 @@ function raidDamageCalcHTML(m){
 // Your best raid rank in one life of a raid (this device's attempts carry it): {rank, won} or null.
 function raidBestRankOf(def, cycle, g){
   let best = null, won = false; const me = myGhostOwnerId();
-  loadRaidPartAttempts().forEach(a=>{ if(!a || a.raidId !== def.id || a.cycle !== cycle || (a.owner && a.owner !== me)) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
+  raidOwnAttempts(def, cycle).forEach(a=>{ if(a.owner && a.owner !== me) return; const t = Number(a.at) || 0; if(g && (t < g.start || t >= g.end)) return;
     if(a.overwhelmed) won = true; if(a.rank && (!best || RANK_ORDER.indexOf(a.rank) > RANK_ORDER.indexOf(best))) best = a.rank; });
   return best ? {rank: best, won} : null;
 }
@@ -37571,8 +37635,8 @@ function expeditionAct(a, b){
 let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
 function expeditionGuardStart(go){
   let sn = null; try{ sn = matchState || expGuardSkip ? null : loadResumeSnapshot(); }catch(e){}
-  if(!sn || sn.mode !== 'rogue') return false;
-  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
+  if(!sn || !['rogue', 'raidOffline', 'coop'].includes(sn.mode)) return false; const ex = sn.mode === 'rogue'; // + RAIDPOLISH1 (2026-12-25): a paused raid fight (its ticket) or dungeon run
+  bwConfirm({title: TX(ex ? 'ui.ex-replace-title' : 'ui.rp1-replace-title'), body: TX(ex ? 'ui.ex-replace-body' : 'ui.rp1-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
@@ -43524,12 +43588,13 @@ function startMatchInner(mode, opts, standardDeck){
 // ▶ Rejoin until you go back in, or start something else. Forfeit and finishing still clear it.
 function leaveMatchResumable(){
   const m = matchState;
+  if(m && m.coop && !m.over && !m.resultDecided && GD.kind !== 'solo') return gdLeaveAsk(); // RAIDPOLISH1 (2026-12-25): the others play on, so it can't wait for you
   // 2026-10-21 (package ED, owner #9): once the result is decided there is nothing to come back to: Quit waits for the rewards, then leaves
   if(m && m.resultDecided){ if(matchResultPending(m)){ showToast(TX('toast.ed-result-saving')); return; } endMatch(); return; }
   // Mid-round, the board is half-resolved (combat applied, round/draws not yet), so keep the
   // snapshot saved before the round began instead of saving now (2026-10-08 review).
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
-  endMatch({keepResume:true});
+  if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
@@ -43548,7 +43613,7 @@ function endMatch(opts){
   // never acknowledged comes back first thing next match, instead of skipping a match.
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip();
-  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && sn.mode === 'rogue' && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
+  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop' /* RAIDPOLISH1 */].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
   try{ pl1NoteXpForMap(matchState); }catch(e){} // 2026-10-24 (package PL1, P24-3): the fight's XP fills on the map
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
@@ -53532,15 +53597,17 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */]);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */, 'coop' /* RAIDPOLISH1 (2026-12-25): gdLeaveRun */]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return; // + decided (2026-10-21, package ED)
+  if(m.coop && GD.kind !== 'solo') return gdLeaveAsk();
   // 2026-10-08 playtest: an in-game dialog (not the browser's), and Forfeit is the cancel-focused choice
   // 2026-10-15 (user: "I want to change 'Quit instead keeps the fight so you can continue later.' to 'This counts as a loss. If you
   // Quit instead, you can continue from where you left off'"): the wording lives in bramblewood-texts.js (dialog.forfeit-body),
   // changed through docs/game-texts.xlsx like any other text.
   if(!(await bwConfirm({title:TX('dialog.forfeit-title'), body:TX('dialog.forfeit-body'), okLabel:TX('dialog.forfeit-ok'), focusCancel:true, centre:true}))) return;
   if(matchState !== m || m.over) return;
+  if(m.coop) return m.resultDecided ? undefined : gdLeaveRun();
   m.forcedWinner = 2; m.endReason = 'forfeit';
   await resolveRound();
 }

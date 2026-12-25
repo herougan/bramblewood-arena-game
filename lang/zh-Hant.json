@@ -7238,5 +7238,11 @@
  "The Temple blesses the ground of every match to come.": "神殿為之後的每場對局祝福戰場。",
  "Tap your Level to open the Trail Tree.": "點你的等級,打開足跡之樹。",
  "Meet {n} boss goals": "達成{n}個首領目標",
- "Complete {n} missions": "完成{n}個任務"
+ "Complete {n} missions": "完成{n}個任務",
+ "Raid fight": "團隊戰鬥",
+ "Dungeon run": "地城之行",
+ "Leave your paused fight?": "放棄暫停中的戰鬥？",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "另一場戰鬥會取代你暫停的團隊戰或地城之行，之後無法返回。",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "你將徹底離開這次行程。已贏得的部分現在結算；其他人繼續遊戲。",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "遊戲已更新，暫停的地城之行無法繼續。能量已退還。"
 }

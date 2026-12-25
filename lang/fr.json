@@ -7238,5 +7238,11 @@
  "The Temple blesses the ground of every match to come.": "Le Temple bénit le terrain de tous vos prochains matchs.",
  "Tap your Level to open the Trail Tree.": "Touchez votre Niveau pour ouvrir l'Arbre du sentier.",
  "Meet {n} boss goals": "Remplir {n} objectifs de boss",
- "Complete {n} missions": "Accomplir {n} missions"
+ "Complete {n} missions": "Accomplir {n} missions",
+ "Raid fight": "Combat de raid",
+ "Dungeon run": "Expédition en donjon",
+ "Leave your paused fight?": "Quitter votre combat en pause ?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "Un autre combat remplace votre raid ou votre donjon en pause. Vous ne pourrez pas y revenir.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "Vous quittez cette expédition pour de bon. Les parties gagnées sont payées maintenant ; les autres continuent.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "Le jeu a été mis à jour : votre donjon en pause ne peut pas continuer. Votre énergie est rendue."
 }

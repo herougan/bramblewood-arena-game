@@ -645,6 +645,12 @@ function createSession(opts){
     if(m.seat !== mySeat() || !S.pending[m.cid]) return; const p = S.pending[m.cid]; delete S.pending[m.cid];
     S.rejected.push({cid: m.cid, why: m.why, by: m.by}); emit('reject', {cid: m.cid, why: m.why, by: m.by, act: p || null}); maybeAutoPlay(); // + COOP3 (2026-10-30): auto-play tries again after a refused claim
   }
+  // 2026-12-25 (RAIDPOLISH1): the host of a run with no other player picks it up from its save (the start message and the act log)
+  function restore(start, log){
+    if(!S.isHost || !start) return;
+    S.room.status = 'playing'; S.room.seats = start.seats.map((x, i)=> i === 0 ? Object.assign(seatOf(me, true), {ready: true}) : {peerId: 'cpu-' + i, name: '', cpu: true, ready: true, connected: true});
+    catchUp(start, (log || []).slice()); S.cpuKey = null; scheduleCpu(); maybeAutoPlay(); maybeRound();
+  }
   function requestSync(why){ if(S.syncAsked && clock.now() - S.syncAsked < 1500) return; S.syncAsked = clock.now(); send('sync', {why, have: S.log.length ? S.log[S.log.length - 1].seq : 0}); }
   // A client that fell out of step (a missed act, a rejoin): it rebuilds the floor from the start message and the host's act log.
   function catchUp(start, log){
@@ -758,7 +764,7 @@ function createSession(opts){
   function leave(){ if(S.closed) return; send('leave', {host: S.isHost}); close(); }
   function close(){ S.closed = true; clearBatch(); clearCpu(); if(S.timers.ping) clock.clearInterval(S.timers.ping); try{ T0.close(); }catch(e){} }
   function rejoinHello(){ S.lastSeen = {}; send('hello', {peer: {name: me.name, deck: me.deck, leader: me.leader, castle: me.castle, castleHp: me.castleHp, avatar: me.avatar || null}}); }
-  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType /* DUNGEON1 */, leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
+  Object.assign(S, {mySeat, setReady, canStart, start, claim, nextFloor, setType /* DUNGEON1 */, restore /* RAIDPOLISH1 */, leave, close, rejoinHello, tick, flush, _onMsg: onMsg, humansIn: ()=> S.room ? humans() : [],
     myAutoPlay: maybeAutoPlay, seatDone: i=> S.T ? seatDone(S.T, i) : false});
   return S;
 }

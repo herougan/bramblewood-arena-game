@@ -7239,5 +7239,11 @@
  "The Temple blesses the ground of every match to come.": "கோயில் வரும் ஒவ்வொரு போட்டியின் நிலத்தையும் ஆசீர்வதிக்கும்.",
  "Tap your Level to open the Trail Tree.": "பாதை மரத்தைத் திறக்க உன் நிலையைத் தட்டு.",
  "Meet {n} boss goals": "{n} தலைவன் இலக்குகளை எட்டு",
- "Complete {n} missions": "{n} பணிகளை முடி"
+ "Complete {n} missions": "{n} பணிகளை முடி",
+ "Raid fight": "ரெய்டு சண்டை",
+ "Dungeon run": "நிலவறை ஓட்டம்",
+ "Leave your paused fight?": "நிறுத்திய சண்டையை விடவா?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "வேறொரு சண்டை நீங்கள் நிறுத்திய ரெய்டு அல்லது நிலவறையை மாற்றும். மீண்டும் அதற்குத் திரும்ப முடியாது.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "இந்த ஓட்டத்தை முழுமையாக விட்டுச் செல்கிறீர்கள். வென்ற பகுதிகளுக்கு இப்போதே பரிசு; மற்றவர்கள் தொடர்ந்து ஆடுவார்கள்.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "விளையாட்டு புதுப்பிக்கப்பட்டதால், நிறுத்திய நிலவறை ஓட்டத்தைத் தொடர முடியாது. உங்கள் ஆற்றல் திரும்பியது."
 }

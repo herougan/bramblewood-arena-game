@@ -7238,5 +7238,11 @@
  "The Temple blesses the ground of every match to come.": "神殿はこれからの全ての対戦の地を祝福する。",
  "Tap your Level to open the Trail Tree.": "レベルをタップすると旅路の木が開く。",
  "Meet {n} boss goals": "ボス目標を{n}個達成",
- "Complete {n} missions": "ミッションを{n}個達成"
+ "Complete {n} missions": "ミッションを{n}個達成",
+ "Raid fight": "レイドバトル",
+ "Dungeon run": "ダンジョン攻略",
+ "Leave your paused fight?": "中断中の戦いをやめますか？",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "別の戦いを始めると、中断中のレイドやダンジョンには戻れません。",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "この攻略から完全に抜けます。勝った区間の報酬は今受け取り、ほかの人は続けます。",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "ゲームが更新されたため、中断中のダンジョンは続けられません。エネルギーは戻りました。"
 }

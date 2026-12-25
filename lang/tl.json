@@ -7237,5 +7237,11 @@
  "The Temple blesses the ground of every match to come.": "Binabasbasan ng Templo ang lupa ng bawat susunod na laban.",
  "Tap your Level to open the Trail Tree.": "I-tap ang Antas mo para buksan ang Puno ng Landas.",
  "Meet {n} boss goals": "Abutin ang {n} layunin ng boss",
- "Complete {n} missions": "Tapusin ang {n} misyon"
+ "Complete {n} missions": "Tapusin ang {n} misyon",
+ "Raid fight": "Labanan sa raid",
+ "Dungeon run": "Takbo sa dungeon",
+ "Leave your paused fight?": "Iwan ang naka-pause mong laban?",
+ "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.": "Papalitan ng ibang laban ang naka-pause mong raid o dungeon. Hindi ka na makakabalik doon.",
+ "You leave this run for good. The parts you won are paid now; the others play on.": "Tuluyan mong iiwan ang takbong ito. Babayaran ngayon ang mga bahaging napanalunan mo; magpapatuloy ang iba.",
+ "The game was updated, so your paused dungeon run can't go on. Your Energy came back.": "Na-update ang laro, kaya hindi na maipagpapatuloy ang naka-pause mong dungeon. Ibinalik ang iyong enerhiya."
 }
