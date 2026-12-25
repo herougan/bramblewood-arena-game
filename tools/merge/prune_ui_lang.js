@@ -16,8 +16,12 @@ const unesc = s => s.replace(/\\u\{([0-9a-fA-F]+)\}/g, (m, h) => String.fromCode
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ', middot: '·', mdash: '—', ndash: '–', hellip: '…', times: '×', rarr: '→', larr: '←', minus: '−' };
 const ent = s => s.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp|middot|mdash|ndash|hellip|times|rarr|larr|minus);/g, (m, e) => ENT[e]).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d));
 const flav = JSON.parse(read('canonical/cards.json')).map(c => c.flavor || '').join('\n');
-const corpus = [app, unesc(app), ent(unesc(app)), flav].join('\n');
-const inSource = k => k.split(/\{\w+\}/).map(p => p.trim()).filter(p => /\p{L}{2}/u.test(p)).every(p => corpus.includes(p));
+// 2026-12-25: the same answers, about 25 times faster (a merge spent 12 minutes here): the decoded copies keep only the lines that differ from
+// the source, and each text is looked up once, not once per language.
+const seen = new Set(app.split('\n')), fresh = s => s.split('\n').filter(l => !seen.has(l)).join('\n');
+const corpus = [app, unesc(app), ent(unesc(app)), flav].join('\n'), short = [app, fresh(unesc(app)), fresh(ent(unesc(app))), flav].join('\n');
+const memo = new Map(), has = p => { if (!memo.has(p)) memo.set(p, (p.includes('\n') ? corpus : short).includes(p)); return memo.get(p); };
+const inSource = k => k.split(/\{\w+\}/).map(p => p.trim()).filter(p => /\p{L}{2}/u.test(p)).every(has);
 const txValues = new Set();
 for (const m of read('bramblewood-texts.js').matchAll(/^\s*"[\w.-]+"\s*:\s*"((?:[^"\\]|\\.)*)"/gm)) { try { txValues.add(JSON.parse('"' + m[1] + '"')); } catch (e) { } }
 const dir = path.join(ROOT, 'lang', 'ui');

@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2107, `escapeAttr` 1468, `getCardDefs` 674, `numOr` 436, `boardCardEl` 395, `showToast` 335, `reducedMotion` 301, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 144, `switchTab` 136, `mapNumberOf` 117, `fightSafe` 105, `sk1Patch` 95, `denyShake` 89, `loadConquestProgress` 86, `conquestNodeId` 84, `isSignedIn` 82, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 74, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `mainConquestMaps` 60, `grantCurrency` 60, `fxLevel` 60, `tabOpen` 56, `loadTutorialDone` 55, `renderPlay` 54, `loadDialogueFlags` 53, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `unlockCardForPlayer` 49, `saveCurrencies` 49, `mapIdAt` 48, `skillDefOf` 45, `isMapUnlocked` 44, `dnFloat` 44, `deckTotal` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `setDialogueFlag` 38, `loadTutorial2Done` 38, `loadFactionChoice` 36, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `copyLevel` 35, `copyModelOn` 34, `resolveRound` 33
+`escapeHtml` 2164, `escapeAttr` 1494, `getCardDefs` 678, `numOr` 436, `boardCardEl` 395, `showToast` 335, `reducedMotion` 301, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 147, `switchTab` 136, `mapNumberOf` 117, `fightSafe` 105, `sk1Patch` 95, `denyShake` 89, `loadConquestProgress` 86, `conquestNodeId` 84, `isSignedIn` 81, `sleep` 79, `fxHook` 77, `hqTileEl` 76, `cardBaseLevel` 75, `renderBoard` 73, `viewerHandPid` 69, `baseKind` 65, `findConquestNode` 63, `mainConquestMaps` 61, `grantText` 61, `grantCurrency` 60, `fxLevel` 60, `tabOpen` 57, `renderPlay` 55, `loadTutorialDone` 55, `loadDialogueFlags` 53, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `unlockCardForPlayer` 49, `saveCurrencies` 49, `mapIdAt` 48, `skillDefOf` 45, `isMapUnlocked` 44, `dnFloat` 44, `deckTotal` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `setDialogueFlag` 38, `loadTutorial2Done` 38, `loadFactionChoice` 36, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `copyLevel` 35, `referenceBaseDefs` 34, `copyModelOn` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -63,7 +63,9 @@
 - `NET1_RAID`: net1-2026-11-12.js
 - `TUTORIAL_LEVEL0_UT`: animal-tags-2026-10-19.js
 - `ROGUE2_FIGHT`: no test names it
+- `EXPASYNC4`: no test names it
 - `ROGUE2_UI`: no test names it
+- `EXPASYNC5L`: no test names it
 - `CD1_BOSS`: cd1-2026-12-14.js
 - `UI19_MC_SKILLS`: no test names it
 - `UI17_OVERVIEW`: ui17-2026-11-03.js
@@ -96,7 +98,7 @@
 
 ## Engine: AI (CPU) functions
 
-`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiHugeLoss`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
+`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiSimSwing`, `aiSimProject`, `aiSimState`, `aiSimLoad`, `aiSimPos`, `aiSimPlayOut`, `aiSimLook`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiHugeLoss`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
 
 ## Engine: Trigger and effect firing
 

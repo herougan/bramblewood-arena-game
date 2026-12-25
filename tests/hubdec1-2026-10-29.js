@@ -13,6 +13,9 @@ const ids = new Set();
 for(const it of d.items){
   ok(GROUPS.includes(it.group), `${it.id}: group "${it.group}" is not one of ${GROUPS.join(' / ')}`);
   ok(!ids.has(it.id), `${it.id}: duplicate id`); ids.add(it.id);
+  // 2026-12-25 (RELEASE1225 hub): CRITC1-1's {key,label} options crashed build_hub.py, which joins options and default into decisions.md as text
+  ok(it.options == null || (Array.isArray(it.options) && it.options.every(o=> typeof o === 'string')), `${it.id}: options must be a list of strings`);
+  ok(it.default == null || typeof it.default === 'string', `${it.id}: default must be a string`);
 }
 for(const g of GROUPS) ok(d.items.some(i=> i.group === g), `no item in group ${g}`);
 ok(raw.split('\n').filter(l=> l.trim().startsWith('{"id"')).length === d.items.length, 'decisions.json: one item per line');

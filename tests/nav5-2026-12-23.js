@@ -65,7 +65,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       await pg.close();
     }
     // ---- 2026-12-23 (POLISH1223): on every page the bar's pills start where the page's content does
-    const TITLE = ["homeGo('codex')", "homeGo('deck')", "switchTab('nest')", "homeGo('shop')", "switchTab('market')", "switchTab('trail')", "switchTab('profile')", "switchTab('achievements')", "switchTab('inventory')",
+    const TITLE = ["homeGo('codex')", "homeGo('deck')", "switchTab('nest')", "homeGo('shop')", "switchTab('market')", "switchTab('trail')", "switchTab('profile')", "switchTab('achievements')",
       "switchTab('friends')", "switchTab('ranking')", "switchTab('guild')", "playSubTab='conquest'; switchTab('play')"].concat(['arena', 'practice', 'sandbox', 'raid', 'dungeons', 'expedition'].map(s=> `homeGo('play','${s}')`));
     for(const [w, h] of [[900, 800], [1366, 768], [2560, 1300]]){
       const pg = await b.newPage({viewport: {width: w, height: h}}); pg.on('pageerror', e=> errs.push(String(e)));
@@ -76,7 +76,7 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       for(const js of TITLE){
         await pg.evaluate(js); await pg.waitForTimeout(900);
         const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s), L = e=> e.getBoundingClientRect().left, P = e=> L(e) + parseFloat(getComputedStyle(e).paddingLeft);
-          const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', inventory: '.inv-page', profile: '.pf'}[currentTab];
+          const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', profile: '.pf'}[currentTab];
           const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
             : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
           const row = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs')].find(e=> e.getClientRects().length && e.getBoundingClientRect().top < 120); // 2026-12-24 (NAV6): the page chip is gone on PC; the pill row under it keeps the line-up

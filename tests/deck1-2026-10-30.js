@@ -41,8 +41,8 @@ ok(lateSides.length >= 1 && lateSides.every(m => (E.lateLevelOf(gm, m.id) || 0) 
 ok(E.lateLevelOf(gm, 'mb') == null, 'pro_ease: a main map keeps Level 1');
 // 5. the build bakes the DECK1 decks in
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), d0 = file.maps.mb.pro[0];
-// (assemble_arena.py bakes the game's own fields only: the deck, not the focus; json.dumps spacing)
-ok(html.includes(Object.entries(d0.deck).map(([k, v]) => `"${k}": ${v}`).join(', ')), 'index.html holds the DECK1 decks (rebuild: python3 assemble_arena.py && mv bramblewood-arena.html index.html)');
+// (assemble_arena.py bakes the game's own fields only: the deck, not the focus; compact JSON since 2026-12-25, CLEANUP1-P1)
+ok(html.includes(Object.entries(d0.deck).map(([k, v]) => `"${k}":${v}`).join(',')), 'index.html holds the DECK1 decks (rebuild: python3 assemble_arena.py && mv bramblewood-arena.html index.html)');
 // 6. the report and data
 ok(fs.existsSync(path.join(ROOT, 'docs', 'balance', 'deck1-2026-10-30.md')) && fs.existsSync(path.join(ROOT, 'docs', 'balance', 'pro-ease-deck1-2026-10-30.json')), 'the report and the ease measure exist');
 console.log(`deck1: ${n - fail}/${n} checks passed`); process.exit(fail ? 1 : 0);
