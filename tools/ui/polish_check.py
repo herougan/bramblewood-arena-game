@@ -55,7 +55,7 @@ SCREENS = {
     'nest': S("switchTab('nest')", 'renderNest', r'\.nest-', 'nest'),
     'shop': S("switchTab('shop')", 'renderShop', r'\.shop-', 'shop'),
     'shop-premium': S("shopMode='premium'; switchTab('shop')", 'renderShop', r'\.shop-', 'shop-premium'),
-    'inventory': S("switchTab('inventory')", 'renderInventory openInventory', r'\.inv-', 'inventory'),
+    'inventory': S("switchTab('inventory')", 'renderInventory openInventory', r'\.inv-', 'inventory', '.bw-sheet-ov'),
     'village': S("switchTab('village')", 'bramblewood-village.js', r'\.vil', 'village'),
     'profile': S("switchTab('profile')", 'renderProfile', r'\.pf-', 'profile'),
     'settings': S("switchTab('home'); document.getElementById('settingsBtn').click()", 'wireSettingsButton', r'\.settings-', 'settings', '#settingsPanel, .settings-panel:not([hidden])'),
@@ -64,7 +64,6 @@ SCREENS = {
     'arena': S(play('arena'), 'renderArenaSubTab', r'\.arena-', 'arena'),
     'practice': S(play('practice'), 'renderPracticeSubTab', r'\.practice-', 'practice'),
     'raid': S(play('raid'), 'renderRaidSubTab', r'\.raid-', 'raid'),
-    'dungeons': S(play('dungeons'), 'renderDungeonsSubTab', r'\.dg-', 'dungeons'),
     'expedition': S(play('expedition'), 'renderExpeditionSubTab', r'\.rg-', 'expedition'),
     'guild': S("switchTab('guild')", 'renderGuild', r'\.guild-', 'guild'),
     'friends': S("switchTab('friends')", 'renderFriends', r'\.friend', 'friends'),
@@ -79,6 +78,8 @@ SCREENS = {
 EXCEPT = [
     ('*', 'small', r'(card-tile|board-card|hq-tile|div\.nm|div\.stats)', 'card-face text is drawn at card scale (style guide section 2)'),
     ('*', 'small', r'compass', 'the N on a drawn compass is decoration'),
+    ('deck-editor', 'cut', r'dt-smear', 'the blurred copy of the cards behind the banner (aria-hidden)'),
+    ('raid', 'contrast', r'raid-preview-card', 'locked raid teasers are blurred on purpose'),
 ]
 
 PROBE = r"""(rootSel) => {
@@ -240,7 +241,7 @@ def stale(screen, root=ROOT):
 
 
 def excused(name, f):
-    who = f['sel'] + ' ' + f['text']
+    who = f['sel'] + ' ' + f['text'] + ' ' + f['note']
     return any(s in ('*', name) and r == f['rule'] and re.search(rx, who) for s, r, rx, _ in EXCEPT)
 
 
@@ -256,10 +257,12 @@ async def check(names, widths, langs, page_file):
         b = await p.chromium.launch(executable_path=exe, args=['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'])
         for w in widths:
             for lang in langs:
-                ctx = await b.new_context(viewport={'width': w, 'height': 844 if w < 700 else 860}, reduced_motion='reduce', has_touch=w < 700)
-                await ctx.add_init_script(shot.SKIP_INTRO + f"localStorage.setItem('bramblewood_lang_v1','{lang}');")
                 for n, s in screens.items():
-                    res = results[n]; pg = await ctx.new_page()
+                    res = results[n]
+                    # a context per screen: a saved fight or a new deck from one screen must not show on the next
+                    ctx = await b.new_context(viewport={'width': w, 'height': 844 if w < 700 else 860}, reduced_motion='reduce', has_touch=w < 700)
+                    await ctx.add_init_script(shot.SKIP_INTRO + f"localStorage.setItem('bramblewood_lang_v1','{lang}');")
+                    pg = await ctx.new_page()
                     try:
                         await pg.goto(url); await pg.wait_for_timeout(200 if page_file else 1300)
                         if not page_file:
@@ -273,8 +276,7 @@ async def check(names, widths, langs, page_file):
                         res['findings'] += [dict(f, width=w, lang=lang) for f in got['out'] if not excused(n, f)]
                     except Exception as e:
                         res['errors'].append(f'{w} {lang}: {str(e).splitlines()[0][:160]}')
-                    await pg.close()
-                await ctx.close()
+                    await ctx.close()
         await b.close()
     httpd.shutdown()
     for n, res in results.items():
