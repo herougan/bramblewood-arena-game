@@ -151,12 +151,18 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         const others = await pg.evaluate(()=> CONQUEST_MAPS.filter(m=> !mapTrailOn(m) && !isDailyDungeonMap(m) && m.nodes.length && m.id !== 'mtut' && m.id !== 'm1').map(m=> m.id)), under = []; let seen = 0;
         for(const id of others.slice(0, 8)){
           await pg.evaluate((id)=>{ cqNoteFolded = null; return showMap(id, 1); }, id); await pg.waitForTimeout(1500);
-          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !c || !c.getClientRects().length) return null; return Math.round(n.getBoundingClientRect().bottom - c.getBoundingClientRect().top); });
+          const u = await pg.evaluate(()=>{ const n = document.querySelector('.cq-pill-row .cq-note'), c = document.getElementById('conquestCanvas'); if(!n || !n.getClientRects().length || !c || !c.getClientRects().length) return null; return Math.round(n.getBoundingClientRect().bottom - c.getBoundingClientRect().top); });
           if(u !== null){ seen++; if(u > 0) under.push(id + ' ' + u + 'px'); }
         }
         ok(seen >= 2 && !under.length, tag + 'the description is above the map, not over it, on ' + seen + ' other maps (' + under.join(', ') + ')');
       }
       ok(ids.length > 40, tag + 'trail maps checked: ' + ids.length);
+      if(w >= 900){ // layout B has no corner controls (#n5Ctrls has no box): the row goes under the top bar, the pill keeps its width
+        await pg.evaluate(()=>{ nav3SetLayout('B'); return showMap('mtg', 1); }); await pg.waitForTimeout(1500);
+        const B = await pg.evaluate(()=>{ const p = document.getElementById('cqMapPill').getBoundingClientRect(), t = document.querySelector('.topbar-wrap').getBoundingClientRect(); return {w: Math.round(p.width), t: Math.round(p.top), bar: Math.round(t.bottom)}; });
+        ok(B.w >= 170 && B.t >= B.bar - 1, tag + 'layout B: the map pill sits under the top bar at full width ' + JSON.stringify(B));
+        await pg.evaluate(()=> nav3SetLayout('A'));
+      }
       ok(!bad.length, tag + 'stops and boss clear of each other and the sheet, boss centred on top, one ground picture (' + bad.slice(0, 8).join(' | ') + ')');
       ok(!links.length, tag + 'every authored link is drawn (' + links.slice(0, 5).join(' | ') + ')');
       ok(!scroll.length, tag + 'no map scrolls (' + scroll.slice(0, 8).join(', ') + ')');
