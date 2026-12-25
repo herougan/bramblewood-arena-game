@@ -3444,6 +3444,20 @@
    "updated": "2026-12-25T22:37:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "MAPACT1T",
+   "kind": "package",
+   "branch": "mapact1",
+   "worktree": "/home/claude/wt-mapact1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T22:55:12",
+   "updated": "2026-12-25T22:55:13",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
