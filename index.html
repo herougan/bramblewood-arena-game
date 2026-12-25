@@ -13204,8 +13204,8 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
 body:not(.bw-in-match) :is(.btn.small, button.chip, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .tk-speed-btn, .deck-chip, #deckNewChip, .cx-score-achv, input:not([type=range], [type=checkbox], [type=radio]), select){min-height:44px !important;}
 body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .deck-chip, #deckNewChip){min-width:44px !important;}
 #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn{min-height:44px; min-width:44px;}
-.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn{position:relative;}
-:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
+.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn{position:relative;}
+:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
 @media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 auto; max-width:none; padding:4px 3px;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:12px;} }
 #appWrap :is(.dt-change, .deck-size-warn-pill, .deck-size-ok-pill, .section-divider > .st-sub, .cx-rn, .pool-stack:not(.dbp-stack) .ps-count, .dt-cap b), .dialogue-dock .dlg-name{font-size:12px;}
 #appWrap .deck-top .dt-cap b{white-space:normal; line-height:1.1;}
@@ -13216,7 +13216,9 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 #appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;}
 #appWrap.in-match .top-play-row .env-ribbon{top:1px !important;}
 #view-play #deckWidgetTop .enemy-hand-count{top:3px;}
-@media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-left:12px; padding-right:10px; margin-left:-12px; margin-right:-10px;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{z-index:3;} }</style>
+@media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-left:12px; padding-right:10px; margin-left:-12px; margin-right:-10px;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{z-index:3;} }
+#appWrap .deck-top h2.dt-name{min-height:44px;} #appWrap .ux-kind-chips button.ux-kind{min-width:44px;}
+@media (min-width:1200px){ #view-play .hud-opponent-tag{max-width:240px;} }</style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
      at the top of the screen so i can 'change accounts'... an account that is perpetually in

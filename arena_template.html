@@ -17248,8 +17248,8 @@ body:not(.bw-in-match) :is(.btn.small, button.chip, .ib-btn, .dlg-hide, .modal-c
 body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg-tab.pg-corner, .deck-chip, #deckNewChip){min-width:44px !important;}
 #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn{min-height:44px; min-width:44px;}
 /* small pills keep their look and get a 44 px hit area */
-.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn{position:relative;}
-:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-name, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
+.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn{position:relative;}
+:is(.topbar .energy-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn, .dt-stats-btn)::after{content:''; position:absolute; inset:min(0px, calc(50% - 22px));}
 /* page shortcuts: each tab is as wide as its word ('Achievements', 'Stampfplatz' ran into the next) */
 @media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 auto; max-width:none; padding:4px 3px;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:12px;} }
 #appWrap :is(.dt-change, .deck-size-warn-pill, .deck-size-ok-pill, .section-divider > .st-sub, .cx-rn, .pool-stack:not(.dbp-stack) .ps-count, .dt-cap b), .dialogue-dock .dlg-name{font-size:12px;}
@@ -17263,6 +17263,8 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 #appWrap.in-match .top-play-row .env-ribbon{top:1px !important;}
 #view-play #deckWidgetTop .enemy-hand-count{top:3px;}
 @media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-left:12px; padding-right:10px; margin-left:-12px; margin-right:-10px;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #leaderWidgetWrap{z-index:3;} }
+#appWrap .deck-top h2.dt-name{min-height:44px;} #appWrap .ux-kind-chips button.ux-kind{min-width:44px;}
+@media (min-width:1200px){ #view-play .hud-opponent-tag{max-width:240px;} } /* 'gegen Dickichtschwarm' whole */
 /* POLISH5:END */
 </style>
 
