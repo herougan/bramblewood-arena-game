@@ -6665,12 +6665,15 @@
   .dungeons-panel .dg-diamond .compass-diamond{width:100%; height:100%; display:block;}
   .dungeons-panel .dg-diamond .wd-ico{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:30px;}
   .dungeons-panel .dg-card.is-soon .wd-ico{filter:grayscale(1);}
+  .dungeons-panel .dg-card.is-soon{padding:6px 0;} .dungeons-panel .dg-card.is-soon .dg-diamond{width:36px; height:36px; margin:0 10px;} .dungeons-panel .dg-card.is-soon .wd-ico{font-size:15px;} .dungeons-panel .dg-card.is-soon .dg-name{display:none;} /* 2026-12-25 (UISWARM1): closed slots are one short line each */
+  .dungeons-panel .dg-card.is-soon{align-items:center;}
   .dungeons-panel .dg-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
   .dungeons-panel .dg-name{font:800 17px 'Baloo 2',system-ui,sans-serif;} .dungeons-panel .dg-where{font-size:12px; color:var(--ink-muted);}
   .dungeons-panel .dg-sub{margin:0; font-size:13px; color:var(--ink-muted);}
   .dungeons-panel .dg-floor{display:flex; align-items:center; gap:10px; font-size:13px;} .dungeons-panel .dg-floor .wc-bar{flex:1; max-width:220px; height:8px; border-radius:4px; background:rgba(0,0,0,.2); overflow:hidden; display:block;}
   .dungeons-panel .dg-floor .wc-bar > span{display:block; height:100%; background:linear-gradient(90deg, #5fae4a, #b9d65a);}
   .dungeons-panel .dg-acts{display:flex; align-items:center; gap:10px; margin-top:2px;}
+  .dungeons-panel .dg-tower-cost, .dungeons-panel .dg-tower-cost.is-free{color:var(--ink-muted);}
   .dungeons-panel .dg-run{font-size:12px; font-weight:800; color:#2f7a2a; background:rgba(95,174,74,.16); border-radius:999px; padding:2px 9px;}
   @media (max-width:560px){ .dungeons-panel .dg-card{gap:12px; align-items:flex-start;} .dungeons-panel .dg-diamond{width:56px; height:56px;} }
   /* The Group Dungeon (2026-10-23, package AR3): its card in the Dungeons tab, the room and the co-op board (a cave, seat colours
@@ -14237,6 +14240,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .raid-hub .rh-claims .r2-claim{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--accent); font-weight:700;}
 .raid2-panel .r3-back{margin-bottom:8px; background:var(--surface); color:var(--ink);}
 .raid3 .r3-chip, .raid3 .r3-mine{background:none; border:0; padding:0 14px 0 0;}
+.raid3 .ar2-rule{border:0; background:none; padding-left:0;}
 .raid3 .r2-part{border:0; border-top:1px solid var(--surface-border); border-radius:0; background:none; padding:10px 0;}
 .r3-chip .r3-next{font-size:11px; color:var(--ink-muted);}
 .r3-chip.r3-tickets.is-empty{border-color:var(--danger);}

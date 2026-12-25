@@ -84,7 +84,7 @@ const noStand = Object.assign({}, goliath, {standIns: {perDayPct: 0}});
     'function raidClaimsFor(){ return []; } function liveRefreshRaidParts(){ return Promise.resolve(false); } function raidNoTicketsText(){ return "none"; }',
     // 2026-10-28 (RELFIX2): the hub reads held Raid Tickets (RK / TU2) and the admin row (AR); stand-ins: none held, not admin
     'function raidTicketsHeld(){ return 0; } function raidTicketUseBtnHTML(){ return ""; } const adminModeEnabled = false; function adminRaidTicketsHTML(){ return ""; }',
-    'function raidLocale(){ return "en"; }', B.grab('raidTotalRankBadgeHTML'), // 2026-10-28 (RELFIX2): the hub card shows your total raid rank (RK)
+    'function raidLocale(){ return "en"; } function raidGroundOf(){ return "mabyss"; }', B.grab('raidTotalRankBadgeHTML'), // 2026-10-28 (RELFIX2): the hub card shows your total raid rank (RK)
     'function currentRaidStateFor(def){ return Object.assign(RaidM.raidNow(def, ATT[def.id], Date.now(), {cycle: RaidM.cycleOf(Date.now())}), {instance: def.id === "hydra" ? 2 : 1}); }',
     B.grab('raidSpanText'), B.grab('raidRespawnAt'), B.grab('raidRespawnHTML'), B.grab('raidTicketChipHTML'), B.grab('raidParticipationText'), B.grab('raidClaimRowHTML'),
     B.grab('raidHubCardHTML'), B.grab('raidHubHTML'), 'return {raidHubHTML};'].join('\n');
@@ -226,7 +226,7 @@ const noStand = Object.assign({}, goliath, {standIns: {perDayPct: 0}});
 { const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
   const LEAD = /^[\s \p{Extended_Pictographic}\p{So}\p{Sk}️‍↻→←▸▾•·★☆✓✕✗⚡]*/u, core = s=> { const t = s.trim(); return t.slice((t.match(LEAD) || [''])[0].length).replace(/[\s:]+$/, ''); };
   const keys = Object.keys(TEXT).filter(k=> /^(ui\.raid-(all-raids|hub-|instance|tickets|ticket-next|taking-part|in$|strong|part-|auto-|claim-kill|claim-held|rw-|restart)|dialog\.raid-restart|toast\.raid-(restarted|no-tickets|auto-unlocked)|results\.raid-strong)/.test(k));
-  ok(keys.length >= 28, `9. the RO texts are TX keys (${keys.length})`);
+  ok(keys.length >= 26 /* 2026-12-25 (UISWARM1): the hub paragraph and "Not yet" are gone */, `9. the RO texts are TX keys (${keys.length})`);
   keys.forEach(k=> ok(new RegExp("TX\\('" + k.replace(/\./g, '\\.') + "'").test(src), `9. ${k} is used`));
   const packs = CODES.map(c=> JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8')));
   const skip = new Set(['Raids', 'A fight costs', 'Claim']);
