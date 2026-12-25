@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '83c6544389a1', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'f23b3a701280', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16208,7 +16208,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.458c007e3a.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.461514943a.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -46800,7 +46800,7 @@ function deckLeaveGuard(then){
 try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefault(); e.returnValue = ''; } }); }catch(e){}
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen'  )].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; }
     const ov = ui51Back.topPanel(), ae = document.activeElement;

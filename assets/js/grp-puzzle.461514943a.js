@@ -354,16 +354,16 @@ function wayScene(o){
   wayOpenNow = S; return S;
 }
 async function wayTalk(S, id, last, onReply){
-  const L = (dialogueScript(id) || {lines:[]}).lines, at = {}, replies = []; let act = null, i = 0, guard = 0;
+  const L = (dialogueScript(id) || {lines:[]}).lines, at = {}, replies = []; let act = null, offered = false, i = 0, guard = 0;
   L.forEach((l, k)=>{ if(l.label) at[l.label] = k; });
   const after = (l, k)=> l.goto === '__end' ? L.length : l.goto && at[l.goto] != null ? at[l.goto] : k + 1;
   while(i < L.length && guard++ < 50){
     const l = L[i]; if(l.act) act = l.act;
-    const ops = l.options, n = after(l, i), pick = await S.ask(l, ops ? ops.map(o=> o.label) : [n >= L.length ? last : 'Next']);
+    const ops = l.options, n = after(l, i), pick = await S.ask(l, ops ? ops.map(o=> o.label) : [n < L.length ? 'Next' : offered && !act ? TX('ui.way-back') : last]);
     if(pick < 0) return {replies, act:null, left:true};
-    if(ops){ const o = ops[pick]; replies.push(o.label); if(o.act) act = o.act; if(onReply) onReply(o.label, S); i = o.goto && at[o.goto] != null ? at[o.goto] : i + 1; } else i = n;
+    if(ops){ const o = ops[pick]; offered = offered || ops.some(x=> x.act); replies.push(o.label); if(o.act) act = o.act; if(onReply) onReply(o.label, S); i = o.goto && at[o.goto] != null ? at[o.goto] : i + 1; } else i = n;
   }
-  return {replies, act, left:false};
+  return {replies, act, left:false, declined:offered && !act};
 }
 async function wayCurio(c, el){
   const seen = !!loadDialogueFlags()['seen:' + c.dialogue], S = wayScene({map:c.map, art:c.key, word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]});
@@ -404,7 +404,7 @@ async function waySpot(sp, gifts){
   if(gifts) S.gift(gifts);
   const r = DIALOGUES[sp.dialogue] ? await wayTalk(S, sp.dialogue, TX('ui.way-in')) : {left:(await S.ask(null, [TX('ui.way-in')])) < 0};
   S.close(); if(sp.dialogue) setDialogueFlag('seen:' + sp.dialogue, true);
-  if(!r.left) sp.go();
+  if(!r.left && !r.declined) sp.go();
 }
 function wayGiver(map, canvas){
   if(!errandsOpen()) return; const e = loadErrands(), o = e.offers.find(x=> !x.met), t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
@@ -427,7 +427,9 @@ function wayBarrow(ov, w){
   wayStyle(); ov.classList.add('way-scene'); ov.querySelectorAll('.way-bg, .way-shade, .way-stage, .way-x').forEach(x=> x.remove());
   const face = ov.querySelector('.npc-face'); if(face) face.remove();
   ov.insertAdjacentHTML('afterbegin', `${wayBackHTML(w.mapId)}<button type="button" class="way-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>${wayStageHTML(w.id, w.icon)}`);
-  ov.querySelector('.way-x').onclick = ()=> ov.querySelector('[data-wd-close]').click(); wayMove(ov, 'roll');
+  const bye = ()=> ov.querySelector('[data-wd-close]').click(); ov.querySelector('.way-x').onclick = bye; ov.tabIndex = -1;
+  ov.onkeydown = e=>{ if(e.key === 'Escape' && !ov.hidden && ov.querySelector('[data-wd-close]')){ e.preventDefault(); e.stopPropagation(); bye(); } };
+  wayMove(ov, 'roll');
 }
 function wayAmbush(el, hb, mapId){
   wayStyle(); if(!el.isConnected) return; const card = el.querySelector('.ambush-pop-card'); el.classList.add('way-scene', 'is-ambush');

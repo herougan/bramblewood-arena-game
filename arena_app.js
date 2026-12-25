@@ -66510,7 +66510,7 @@ try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefaul
 // and from a plain screen goes on back, out of the page.
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen' /* 2026-12-25 (MAPACT1): the wayside scenes and the riddle too */)].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; } // 2026-12-15 (package MOBFIX1): back closes Settings first (it went on back, out of the page; in a fight it asked to forfeit)
     const ov = ui51Back.topPanel(), ae = document.activeElement;
