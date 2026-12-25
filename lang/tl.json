@@ -7286,5 +7286,10 @@
  "Your army is at its minimum of {n} cards": "Nasa minimum na {n} card ang hukbo mo",
  "No card can take this now": "Walang card na puwede rito ngayon",
  "+1 heart": "+1 puso",
- "Win this one for a heart back.": "Ipanalo ito para mabawi ang isang puso."
+ "Win this one for a heart back.": "Ipanalo ito para mabawi ang isang puso.",
+ "Not enough Health": "Kulang ang Health",
+ "Sold": "Nabenta",
+ "Not enough Shells": "Kulang ang Shells",
+ "No room for it": "Wala nang puwang",
+ "Back to the Shop": "Bumalik sa Shop"
 }

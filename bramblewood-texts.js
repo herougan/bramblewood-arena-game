@@ -5774,7 +5774,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
-  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.exs-hp": "Not enough Health",
+  "ui.exs-sold": "Sold",
+  "ui.exs-dear": "Not enough Shells",
+  "ui.exs-cant": "No room for it",
+  "ui.exs-back-shop": "Back to the Shop"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

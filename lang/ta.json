@@ -7288,5 +7288,10 @@
  "Your army is at its minimum of {n} cards": "உங்கள் படை குறைந்தபட்ச {n} அட்டைகளில் உள்ளது",
  "No card can take this now": "இப்போது எந்த அட்டையும் இதைப் பெற முடியாது",
  "+1 heart": "+1 இதயம்",
- "Win this one for a heart back.": "இதில் வென்றால் ஒரு இதயம் திரும்பும்."
+ "Win this one for a heart back.": "இதில் வென்றால் ஒரு இதயம் திரும்பும்.",
+ "Not enough Health": "போதுமான உயிர் இல்லை",
+ "Sold": "விற்றது",
+ "Not enough Shells": "போதுமான சங்குகள் இல்லை",
+ "No room for it": "இடம் இல்லை",
+ "Back to the Shop": "கடைக்குத் திரும்பு"
 }

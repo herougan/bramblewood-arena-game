@@ -7288,5 +7288,10 @@
  "Your army is at its minimum of {n} cards": "부대가 최소 {n}장입니다",
  "No card can take this now": "지금은 적용할 카드가 없습니다",
  "+1 heart": "하트 +1",
- "Win this one for a heart back.": "이번에 이기면 하트 하나를 되찾습니다."
+ "Win this one for a heart back.": "이번에 이기면 하트 하나를 되찾습니다.",
+ "Not enough Health": "체력 부족",
+ "Sold": "판매됨",
+ "Not enough Shells": "조개 부족",
+ "No room for it": "자리가 없음",
+ "Back to the Shop": "상점으로 돌아가기"
 }

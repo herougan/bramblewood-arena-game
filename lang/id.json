@@ -7287,5 +7287,10 @@
  "Your army is at its minimum of {n} cards": "Pasukanmu sudah di batas minimum {n} kartu",
  "No card can take this now": "Belum ada kartu yang bisa memakainya",
  "+1 heart": "+1 hati",
- "Win this one for a heart back.": "Menangkan ini untuk memulihkan satu hati."
+ "Win this one for a heart back.": "Menangkan ini untuk memulihkan satu hati.",
+ "Not enough Health": "Kesehatan tidak cukup",
+ "Sold": "Terjual",
+ "Not enough Shells": "Shell tidak cukup",
+ "No room for it": "Tidak ada tempat",
+ "Back to the Shop": "Kembali ke toko"
 }

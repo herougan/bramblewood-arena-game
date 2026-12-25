@@ -298,6 +298,9 @@ function fightMods(run){ const br = brOf(run);
     ...(run.v === ROUND_V ? {hp: Math.max(EX.RD.HP[0] - fightHp(run.round), run.hp - EX.HP + (run.rest | 0))} : {})}; } // EXPASYNC2B (EXA-18): a v 4 bramble starts at fightHp + this
 // (the run's Health gains, costs, heals and a Rest), never under EX.RD.HP[0] (review 12-24: Drain, Reagent and Blood Price were sized for the 50 Heart)
 const fightHp = r=> Math.min(EX.RD.HP[1], EX.RD.HP[0] + r);
+// 2026-12-25 (EXLOOP1 review): the next fight's round (the boss shares round BOSS.AFTER), and a Health price closes when the bramble's floor would eat part of it
+const fightRound = run=> run.pending && run.pending.k === 'fight' ? run.pending.r : run.round === EX.BOSS.AFTER && !run.boss ? run.round : run.round + 1;
+const payable = (run, n)=> !isLoop(run) || fightHp(fightRound(run)) + run.hp - EX.HP + (run.rest | 0) - n >= EX.RD.HP[0];
 // A fight's rules with the run's fields: day or night (the last taken wins), no mist or dark, no wind, the Tide in, and the field kinds on the right sides.
 function fieldRules(rules, run){
   const r = Object.assign({}, rules || {}), L = fxList(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop();
@@ -337,7 +340,7 @@ const OPT = {
   compress:{need:0, ok:(ctx, run)=> run.floor > EX.MIN_FLOOR, go:(ctx, run)=>{ run.floor--; return true; }},
   culture:{need:0, roll:(ctx, run, r)=>{ const ok = cardPool(ctx, run.act, run).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); return {card: ok.length ? pickOf(ok, r) : null}; },
     ok:(ctx, run, o)=> !!o.card && canAdd(ctx, run, o.card), go:(ctx, run, o)=>{ for(let i = 0; i < 2 && canAdd(ctx, run, o.card); i++) addCard(run, o.card); return true; }},
-  reagent:{need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.hp > EX.ACT.reagent,
+  reagent:{need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.hp > EX.ACT.reagent && payable(run, EX.ACT.reagent),
     go:(ctx, run, o)=>{ run.hp -= EX.ACT.reagent; return gainArt(ctx, run, o.art); }},
   stabilise:{need:1, can:(ctx, run, o, id)=> lacks(ctx, run, id, 'endurance'), go:(ctx, run, o, [id])=> gives('endurance', true)(run, id)},
   // Forge: 3 of these
@@ -361,7 +364,7 @@ const OPT = {
   vigil:{c:'bestow', need:1, can:(ctx, run, o, id)=> !((run.patches[id] || {}).trig || []).some(t=> t.on === 'onKill' && t.do === 'buff'),
     go:(ctx, run, o, [id])=>{ const p = patchOf(run, id); p.trig = (p.trig || []).concat([{on:'onKill', do:'buff', amount:1, amount2:1, who:'self'}]); return true; }},
   grace:{c:'bestow', need:0, ok:(ctx, run)=> run.hp < run.maxHp, go:(ctx, run)=>{ run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.ACT.grace)); return true; }},
-  bloodPrice:{c:'sacrifice', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'boss')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.maxHp > 3 * EX.ACT.bloodPrice,
+  bloodPrice:{c:'sacrifice', need:0, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'boss')}), ok:(ctx, run, o)=> !!o.art && !has(run, o.art) && run.maxHp > 3 * EX.ACT.bloodPrice && payable(run, Math.max(0, run.hp - (run.maxHp - EX.ACT.bloodPrice))),
     go:(ctx, run, o)=>{ run.maxHp -= EX.ACT.bloodPrice; run.hp = Math.max(1, Math.min(run.hp, run.maxHp)); return gainArt(ctx, run, o.art); }},
   offering:{c:'sacrifice', need:1, roll:(ctx, run, r)=> ({art: artRoll(run, r, 'act')}), ok:(ctx, run, o)=> above(run) && !!o.art && !has(run, o.art),
     go:(ctx, run, o, [id])=> removeCard(run, id) && gainArt(ctx, run, o.art)},
@@ -371,7 +374,7 @@ const OPT = {
   devour:{c:'consume', need:2, ok:(ctx, run)=> above(run) && cardsOf(run).length >= 2,
     go:(ctx, run, o, [a, b])=>{ const d = run.v === ROUND_V ? shown(ctx, run, a) : ctx.defs[a] || {}; if(a === b || !removeCard(run, a) || !own(run.army, b)) return false;
       const half = v=> (run.v === ROUND_V ? Math.floor : Math.ceil)((Number(v) || 0) / 2); /* 2026-12-25 (LABDOD1-SIM, EXA-44): a v 4 run rounds down */ return statUp(half(d.attack), half(d.health))(ctx, run, o, [b]); }},
-  drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain, go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
+  drain:{c:'consume', need:1, ok:(ctx, run)=> run.hp > EX.ACT.drain && payable(run, EX.ACT.drain), go:(ctx, run, o, ids)=>{ run.hp -= EX.ACT.drain; return statUp(3, 0)(ctx, run, o, ids); }},
   essence:{c:'consume', need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=>{ if(!removeCard(run, id)) return false; run.maxHp += EX.ACT.essence; run.hp += EX.ACT.essence; return true; }},
   meltdown:{c:'consume', need:0, roll:(ctx, run, r)=>{ const held = run.relics.filter(id=> ARTS[id] && ARTS[id].t < 5).sort(); if(!held.length) return {lose: null, art: null};
       const lose = pickOf(held, r); return {lose, art: artRoll(run, r, 'act', [], ARTS[lose].t + 1)}; },
@@ -669,8 +672,10 @@ function roundDone(ctx, run, res, now, facts){
   run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
+  const hearts = run.hearts; // healed: a heart came back with this match (the screens say so)
   if(counts){ if(won) run.wins++; else if(draw) run.draws++; else { run.losses++; run.hearts--; }
     if(won && (EX.HEAL_EVERY ? run.wins % EX.HEAL_EVERY === 0 : run.wins === EX.HEAL_AT)) run.hearts = Math.min(EX.HEARTS, run.hearts + 1); }
+  run.healed = run.hearts > hearts ? 1 : 0;
   if(!boss){ const o = cardOffers(ctx, run, won ? 'win' : 'lose', EX.PICKS + fxSum(run, 'picks')); if(o.length) steps.push({t:'card', o}); }
   missionsAfter(run, F, facts, steps);
   if(run.hearts <= 0){ run.hearts = 0; run.pending = null; run.over = run.wins >= EX.WIN ? 'cleared' : 'fell'; return touch(run, now); } // a fall after the win keeps the clear
@@ -1074,6 +1079,6 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
-Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
+Object.assign(api, {fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

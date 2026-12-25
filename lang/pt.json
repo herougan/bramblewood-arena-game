@@ -7287,5 +7287,10 @@
  "Your army is at its minimum of {n} cards": "Seu exército está no mínimo de {n} cartas",
  "No card can take this now": "Nenhuma carta pode usar isso agora",
  "+1 heart": "+1 coração",
- "Win this one for a heart back.": "Vença esta e recupere um coração."
+ "Win this one for a heart back.": "Vença esta e recupere um coração.",
+ "Not enough Health": "Vida insuficiente",
+ "Sold": "Vendido",
+ "Not enough Shells": "Conchas insuficientes",
+ "No room for it": "Sem espaço",
+ "Back to the Shop": "Voltar à loja"
 }

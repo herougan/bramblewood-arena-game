@@ -7287,5 +7287,10 @@
  "Your army is at its minimum of {n} cards": "部隊は最小の{n}枚です",
  "No card can take this now": "今は使えるカードがありません",
  "+1 heart": "ハート+1",
- "Win this one for a heart back.": "この試合に勝つとハートが1つ戻る。"
+ "Win this one for a heart back.": "この試合に勝つとハートが1つ戻る。",
+ "Not enough Health": "体力が足りない",
+ "Sold": "売り切れ",
+ "Not enough Shells": "貝がらが足りない",
+ "No room for it": "空きがない",
+ "Back to the Shop": "お店にもどる"
 }

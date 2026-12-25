@@ -7287,5 +7287,10 @@
  "Your army is at its minimum of {n} cards": "军队已是最少的 {n} 张",
  "No card can take this now": "现在没有可用的卡牌",
  "+1 heart": "+1 颗心",
- "Win this one for a heart back.": "赢下这场可回复一颗心。"
+ "Win this one for a heart back.": "赢下这场可回复一颗心。",
+ "Not enough Health": "生命不足",
+ "Sold": "已售出",
+ "Not enough Shells": "贝壳不足",
+ "No room for it": "放不下了",
+ "Back to the Shop": "回到商店"
 }

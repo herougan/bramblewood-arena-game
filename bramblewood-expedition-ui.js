@@ -62,21 +62,23 @@ function expHeadHTML(scr, title){ const front = scr === 'front', say = 'Bramblew
   const back = front ? '' : expIconBtn(scr === 'card' ? 'profile' : 'front', '‹', TX('ui.ex-back'));
   return `<div class="ex-head${front ? ' ex4-top' : ''}">${logo}${back}${title ? `<h1>${escapeHtml(title)}</h1>` : '<span class="ex-gap"></span>'}${front ? expIconBtn('replay', 'ⓘ', TX('ui.ex-how')) : ''}${scr === 'profile' || scr === 'card' ? '' : expMeBtnHTML()}</div>`; }
 // the next match's bramble (CRIT3-1: nine options trade its Health): the round's, plus the run's own gains, costs and a Rest
-function expBramble(run){ const R = BramblewoodRogue, p = run.pending, r = p && p.k === 'fight' ? p.r : run.round + 1;
+function expBramble(run){ const R = BramblewoodRogue, p = run.pending, r = R.fightRound(run);
   const cut = p && p.k === 'fight' && p.kind === 'fight' && p.foe ? R.fightMods(expV4Side(p.foe, r)).foeHp || 0 : 0; // a known foe's "bramble weaker" (the match's own sum)
   return Math.max(1, Math.round((Math.min(R.EX.RD.HP[1], R.EX.RD.HP[0] + r) + (R.fightMods(Object.assign({}, run, {round: r})).hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, cut) / 100))) + 2 * (R.relicRanks(run).r1 || 0); } // + the Hearty Bramble perk (applyPerkRanks)
-// what an option taken at once does to the bramble, from a dry run on a copy
-function expBrambleAfter(run, v){ try{ const c = JSON.parse(JSON.stringify(run)); if(!BramblewoodRogue.choose(expeditionCtx(), c, {pick: v}, Date.now()) || !c.pending) return ''; const a = expBramble(run), b = expBramble(c); return a === b ? '' : `🌿 ${a} → ${b}`; }catch(e){ return ''; } }
+// what an option (or Rest) does to the next fight's bramble, from a dry run on a copy; a card option takes its first legal cards (the Health is the same for any)
+function expBrambleAfter(run, key, o){ try{ const R = BramblewoodRogue, ctx = expeditionCtx(), c = JSON.parse(JSON.stringify(run)), need = o && R.OPT[o.id] ? R.OPT[o.id].need : 0, ids = [];
+  for(let i = 0; i < need; i++) ids.push(R.optTargets(ctx, run, o, i).find(x=> !ids.includes(x)));
+  if(!R.choose(ctx, c, need === 1 ? {pick: key, card: ids[0]} : need ? {pick: key, cards: ids} : {pick: key}, Date.now()) || !c.pending) return ''; const a = expBramble(run), b = expBramble(c); return a === b ? '' : `🌿 ${a} → ${b}`; }catch(e){ return ''; } }
 let expDid = ''; // CRIT3-2: what the last activity choice did, shown once on the next screen
 function expProfileHTML(st, scr){
   const av = loadAvatar(), name = myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'), p = expProgressLoad(st.meta);
   const card = `<div class="ex6-card">${ui16PlayerCardHTML(av, name, {size: 60, cls: 'cos2-pcard'})}</div>`;
-  const onCard = ['profile', 'avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet'], cats = COS2_CAT_ORDER.filter(c=> onCard.includes(c) === (scr === 'card'));
+  const onCard = ['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet'], cats = COS2_CAT_ORDER.filter(c=> c !== 'profile' /* the main game's stat lines and locks */ && onCard.includes(c) === (scr === 'card'));
   const looks = `<div id="cos2Inline" class="cos2-inline" data-cats="${cats.join(' ')}"></div>`;
   if(scr === 'card') return expHeadHTML('card', TX('ui.exs-edit')) + card + `<div class="panel">${looks}</div>`;
   const ach = BramblewoodExProgress.achievementsView(p, {}), got = ach.filter(a=> a.done).length;
   const badges = ach.slice().sort((a, b)=> !!b.done - !!a.done).map(a=> `<button type="button" class="ex6-badge${a.done ? '' : ' off'}" data-ex="badge" data-v="${escapeAttr(a.id)}" aria-label="${escapeAttr(_t(a.name) + ': ' + _t(a.desc) + (a.done ? ' ✓' : ''))}" title="${escapeAttr(_t(a.name))}">${escapeHtml(a.icon)}</button>`).join('');
-  return expHeadHTML('profile', TX('ui.exs-profile')) + card + `<div class="ex-center"><button type="button" class="btn" data-ex="card">✏️ ${escapeHtml(TX('ui.exs-edit'))}</button></div>${expLevelHTML(p, true)}
+  return expHeadHTML('profile', TX('ui.exs-profile')) + card + `<div class="ex-center"><button type="button" class="btn" data-ex="card">✏️ ${escapeHtml(TX('ui.exs-edit'))}</button></div>${expLevelHTML(p, true)}${expStatsHTML(p)}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex5-badges', {n: got, max: ach.length}))}</h2><div class="ex6-badges">${badges}</div></div>
     <div class="panel"><h2>${escapeHtml(TX('ui.exs-looks'))}</h2>${looks}</div>`;
 }
@@ -87,24 +89,25 @@ const expMoves = ()=> fxAtLeast('low') && !reducedMotion();
 const expSysArt = k=> k === 'forge' ? 'var(--forge-art)' : `url(${artUrl('battlefields/' + (EXP_SCENE[k] || 'marena'))})`;
 const expHostIcon = k=>{ const d = referenceBaseDefs()[EXP_HOST[k]]; return d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true"></i>` : ''; };
 function expGoodHTML(run, it){
-  const defs = referenceBaseDefs(), price = `<span class="ex-s ex-price">${it.sold ? '✓' : '🐚 ' + it.price}${it.full > it.price && !it.sold ? ` <s>${it.full}</s>` : ''}</span>`, attrs = `type="button" data-ex="buy" data-v="${it.i}" ${it.ok && !it.sold ? '' : 'disabled'}`;
+  const defs = referenceBaseDefs(), why = it.sold ? TX('ui.exs-sold') : it.ok ? '' : run.shells < it.price ? TX('ui.exs-dear') : TX('ui.exs-cant'), price = `<span class="ex-s ex-price">${it.sold ? '✓' : '🐚 ' + it.price}${it.full > it.price && !it.sold ? ` <s>${it.full}</s>` : ''}</span>`, attrs = `type="button" data-ex="buy" data-v="${it.i}" ${it.ok && !it.sold ? '' : 'disabled'}`;
   let body = '';
   if(it.t === 'card') body = `<button ${attrs} class="ex-offer" aria-label="${escapeAttr(((defs[it.id] || {}).name || it.id) + ', ' + it.price)}">${cardTileHTML(expV4Def(it.id, run), {inPlay: true})}</button>`;
   else if(it.t === 'relic'){ const r = expRelicInfo(it.id); body = `<button ${attrs} class="ex-offer ex-text ex-art" ${expRarityStyle(r.r)}><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}</button>`; }
   else body = `<button ${attrs} class="ex-offer ex-text">${expThumb(it.o.card, defs, {pop: expV4Id(it.o.card, run)})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span></button>`;
-  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.sold ? ' sold' : ''}">${body}<div class="ex7-under">${price}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div></div>`;
+  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.sold ? ' sold' : ''}">${body}<div class="ex7-under">${price}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div>${why ? `<span class="ex-s ex7-why">${escapeHtml(why)}</span>` : ''}</div>`;
 }
 function expShopViewHTML(run){
   const R = BramblewoodRogue, v = R.shopView(expeditionCtx(), run); if(!v) return '';
   const key = [run.id, run.round, run.wins, run.losses, run.draws, run.boss ? 1 : 0].join(':'), drop = key !== expShopSeen && expMoves(); expShopSeen = key;
   const sys = v.sys ? expKindText(v.sys) : '', trim = v.items.find(x=> x.t === 'trim');
   const banner = v.sys ? `<button type="button" class="ex7-sys${v.used ? ' used' : ''}" data-ex="entersys" style="--ex7-art:${escapeAttr(expSysArt(v.sys))}" ${v.used ? 'disabled' : ''}>${expHostIcon(v.sys)}<b>${escapeHtml(sys)}</b><span>${escapeHtml(v.used ? TX('ui.exs-done') : TX('ui.exs-enter'))}</span></button>` : '';
-  const ways = v.boss ? `<button type="button" class="btn primary" data-ex="way" data-v="0"><span><span aria-hidden="true">👑</span> ${escapeHtml(TX('ui.ex-k-boss'))}</span><small>${escapeHtml(TX('ui.exs-then', {name: expKindText(v.path[0])}))}</small></button>` : '';
+  const way = (k, i)=> `<button type="button" class="btn primary" data-ex="way" data-v="${i}"><span>${v.boss ? `<span aria-hidden="true">👑</span> ${escapeHtml(TX('ui.ex-k-boss'))}` : escapeHtml(TX('ui.pro-fight'))}</span><small>${escapeHtml(TX('ui.exs-then', {name: (EXP_ICON[k] || '🔥') + ' ' + expKindText(k)}))}</small></button>`;
+  const heart = run.wins === R.EX.HEAL_AT - 1 && run.hearts < R.EX.HEARTS && !(v.boss && !R.EX.BOSS.COUNTS);
   return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner}
     <div class="ex7-goods">${v.items.filter(x=> x.t !== 'trim').map(it=> expGoodHTML(run, it)).join('')}</div>
     <div class="ex-row ex7-tools"><button type="button" class="btn" data-ex="reroll" ${v.reroll.ok ? '' : 'disabled'}><span aria-hidden="true">🔄</span> ${escapeHtml(TX('ui.exs-reroll'))} 🐚 ${v.reroll.price}</button>
       ${trim && !trim.sold ? `<button type="button" class="btn" data-ex="trim" data-v="${trim.i}" ${trim.ok ? '' : 'disabled'}><span aria-hidden="true">✂️</span> ${escapeHtml(TX('ui.ex-s-trim'))} 🐚 ${trim.price}</button>` : ''}</div>
-    <div class="ex7-ways">${ways || v.path.map((k, i)=> `<button type="button" class="btn primary" data-ex="way" data-v="${i}"><span>${escapeHtml(TX('ui.pro-fight'))}</span><small>${escapeHtml(TX('ui.exs-then', {name: (EXP_ICON[k] || '🔥') + ' ' + expKindText(k)}))}</small></button>`).join('')}</div>
+    ${heart ? `<p class="ex-sub ex7-heart">❤️ ${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}<div class="ex7-ways">${v.path.map(way).join('')}</div>
     ${drop && v.sys && !v.used ? `<button type="button" class="ex7-splash" data-ex="splash" style="--ex7-art:${escapeAttr(expSysArt(v.sys))}" aria-label="${escapeAttr(sys)}">${expHostIcon(v.sys)}<h2>${escapeHtml(sys)}</h2></button>` : ''}</div>`;
 }
 function expRewardHTML(run){
@@ -117,12 +120,13 @@ function expSwapHTML(run){
   const R = BramblewoodRogue, defs = referenceBaseDefs(), out = R.swapTargets(expeditionCtx(), run, expSwap.id);
   return `<div class="panel ex-center"><div class="ex-offers">${`<div class="ex-offer">${cardTileHTML(expV4Def(expSwap.id, run), {inPlay: true})}</div>`}</div><p class="ex-sub">${escapeHtml(TX('ui.exs-swap'))}</p>
     <div class="ex-thumbs">${out.sort().map(id=> expThumb(id, defs, {n: run.army[id], tag: 'button', attrs: `type="button" data-ex="swap" data-v="${escapeAttr(id)}"`, pop: expV4Id(id, run)})).join('')}</div>
-    <button type="button" class="btn primary big" data-ex="swap" data-v="">${escapeHtml(TX('ui.exs-keep'))}</button><button type="button" class="btn" data-ex="swapcancel">${escapeHtml(TX('ui.ex-cancel'))}</button></div>`;
+    ${R.choose(expeditionCtx(), JSON.parse(JSON.stringify(run)), expSwap.c, Date.now()) ? `<button type="button" class="btn primary big" data-ex="swap" data-v="">${escapeHtml(TX('ui.exs-keep'))}</button>` : ''}<button type="button" class="btn" data-ex="swapcancel">${escapeHtml(TX('ui.ex-cancel'))}</button></div>`;
 }
 // leaving the Shop rolls it up and starts the next fight (the boss shows its goals first)
 function expWayOut(path, draw){
   if(expLeaving) return; const roll = expMoves() && document.querySelector('#playSubBody .ex7-shop'); expLeaving = true;
-  const go = ()=>{ expLeaving = false;
+  const id = (expeditionLoad().run || {}).id, go = ()=>{ expLeaving = false;
+    if(currentTab !== 'play' || playSubTab !== 'expedition' || expView !== 'play' || (expeditionLoad().run || {}).id !== id) return; // left in the 280 ms: no fight starts
     if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {leave: true, path}, Date.now()))) return draw();
     const r = expeditionLoad().run; if(r && !r.over && r.pending.k === 'fight' && r.pending.kind === 'fight'){ if(!r.pending.foe) expeditionV4Foe(r.id); const x = startExpeditionFight(); if(x === 'started' || x === 'resumed') return; }
     draw(); };
@@ -201,7 +205,7 @@ function expCampHTML(run){
   const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
   const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
   return `<div class="panel ex-center">${expHeroHTML('camp', TX('ui.ex-k-camp'), TX('ui.ex-camp-d'))}<div class="ex-list">
-    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-rest-d', {n: R.restFor(run)}) /* EXPASYNC5L: the next match's bramble */ : TX('ui.ex-heal', {n: heal}))}</span></span></button>
+    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-rest-d', {n: R.restFor(run)}) /* EXPASYNC5L: the next match's bramble */ : TX('ui.ex-heal', {n: heal}))}</span>${expIsV4(run) ? `<span class="ex-s ex7-hp">${escapeHtml(expBrambleAfter(run, 'rest'))}</span>` : ''}</span></button>
     ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
 }
 // ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
@@ -209,30 +213,30 @@ const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'�
   temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
   blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'}; // EXRULES1 (2026-12-25): + the v 4 Campfire's Drill and Tales
 function expOptText(run, o){
-  const R = BramblewoodRogue, X = R.EX.ACT, id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
+  const R = BramblewoodRogue, X = k=> R.actNum(run, k), id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
   if(R.TEMPLE[id]) return {name, lines: expFxLines(R.TEMPLE[id].fx), tag: TX('ui.ex-c-' + R.TEMPLE[id].c)};
   const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', 3]}[id];
   const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
   const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
-    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X.catalyst}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X.plating}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X.cook})
-    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X.grace))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
+    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X('catalyst')}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X('plating')}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X('cook')})
+    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X('grace')))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
     : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
     : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
-    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X[id] || 0})
-    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X[id]}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
+    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X(id) || 0})
+    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
   const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
   return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
 }
 function expOptLine(run, o, v){
   const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
-  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${can ? '' : `<span class="ex-s ex7-why">${escapeHtml(R.OPT[o.id] && R.OPT[o.id].need && R.armySize(run) <= run.floor ? TX('ui.exs-floor', {n: run.floor}) : TX('ui.exs-none'))}</span>`}${o.id === 'drill' ? `<span class="ex-s ex7-span">${escapeHtml(TX('ui.exs-next'))}</span>` : ''}${expArtLines(t.lines.concat(expIsV4(run) && can && !(R.OPT[o.id] || {}).need && o.id !== 'temper' /* its stat is a surprise */ ? expBrambleAfter(run, v) || [] : []))}</span></button>`;
+  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${can ? '' : `<span class="ex-s ex7-why">${escapeHtml(['reagent', 'bloodPrice', 'drain'].includes(o.id) && R.isLoop(run) ? TX('ui.exs-hp') : R.OPT[o.id] && R.OPT[o.id].need && R.armySize(run) <= run.floor ? TX('ui.exs-floor', {n: run.floor}) : TX('ui.exs-none'))}</span>`}${o.id === 'drill' ? `<span class="ex-s ex7-span">${escapeHtml(TX('ui.exs-next'))}</span>` : ''}${expArtLines(t.lines.concat(expIsV4(run) && can && o.id !== 'temper' /* its stat is a surprise */ ? expBrambleAfter(run, v, o) || [] : []))}</span></button>`;
 }
 // ROGUE7 (2026-12-23): the Laboratory, Forge, Altar and Temple: the visit's options, or walk on
 function expActHTML(run){
   const p = run.pending;
   return `<div class="panel ex-center">${expHeroHTML(p.a, expKindText(p.a), TX('ui.ex-' + p.a + '-d') + (p.a === 'temple' ? '' : ' ' + TX('ui.exs-run') + '.'))}
     <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
-    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
+    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX(BramblewoodRogue.isLoop(run) ? 'ui.exs-back-shop' : 'ui.ex-walk'))}</button></div>`;
 }
 function expShopHTML(run, defs){
   const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor, leanOk = run.floor > R.EX.MIN_FLOOR;
@@ -278,7 +282,7 @@ function expeditionAct(a, b){
   else if(a === 'swap'){ const c = expSwap && Object.assign({}, expSwap.c, v ? {card: v} : {}); expSwap = null; if(c) expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, c, Date.now())); }
   else if(a === 'swapcancel'){ expSwap = null; }
   else if(a === 'reroll' || a === 'hold' || a === 'entersys'){ expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, a === 'reroll' ? {reroll: true} : a === 'hold' ? {hold: Number(v)} : {enter: true}, Date.now())); }
-  else if(a === 'splash'){ b.remove(); return; }
+  else if(a === 'splash'){ expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, {enter: true}, Date.now())); }
   else if(a === 'way'){ expWayOut(Number(v), draw); return; }
   else if(a === 'front'){ expView = 'front'; expSelect = null; }
   else if(a === 'leave'){ expView = 'front'; expSelect = null; expArmyOpen = false; }
@@ -405,10 +409,11 @@ function expV4HomeHTML(st){
       : `<button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button>`}
     ${last ? expRecHTML(last, true, ' data-ex="history"') : ''}</div>`;
 }
+function expStatsHTML(p){ return `<p class="ex-chips"><span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex4-runs', {n: p.n.finished, s: expS(p.n.finished)}))}</span><span class="ex-chip">👑 ${escapeHtml(TX('ui.ex-clears', {n: p.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex4-best', {n: p.n.bestWins, s: expS(p.n.bestWins)}))}</span></p>`; }
 function expHistoryHTML(st){
   const p = expProgressLoad(st.meta), hist = p.hist, top = Math.max(BramblewoodRogue.EX.WIN, ...hist.map(r=> r.wins));
   const strip = hist.length ? `<div class="ex4-sky" role="img" aria-label="${escapeAttr(TX('ui.ex4-sky-aria', {n: hist.length}))}">${hist.slice().reverse().map(r=> `<i class="${r.cleared ? 'won' : ''}" style="height:${Math.max(6, Math.round(100 * r.wins / top))}%" title="${escapeAttr(expResultText(r.over, r.wins))}"></i>`).join('')}</div>` : '';
-  return expHeadHTML('history', TX('ui.ex4-history')) + `<div class="panel"><p class="ex-chips"><span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex4-runs', {n: p.n.finished, s: expS(p.n.finished)}))}</span><span class="ex-chip">👑 ${escapeHtml(TX('ui.ex-clears', {n: p.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex4-best', {n: p.n.bestWins, s: expS(p.n.bestWins)}))}</span></p>${strip}</div>
+  return expHeadHTML('history', TX('ui.ex4-history')) + `<div class="panel">${expStatsHTML(p)}${strip}</div>
     <div class="panel ex4-hist">${hist.length ? hist.map(r=> expRecHTML(r)).join('') : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-none'))}</p>`}</div>`;
 }
 function expV4LeaderHTML(run, st){
@@ -433,21 +438,21 @@ function expV4StartHTML(run){
     <button type="button" class="btn primary big" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
 }
 const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
-function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.MISSIONS[m.id]; if(!M) return '';
+function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.missionOf(run, m.id); if(!M) return '';
+  const shells = R.isLoop(run) ? R.EX.L5.MISSION : R.EX.MISSION.SHELLS;
   const n = expMissionN(M), got = M.sum ? Math.min(n, m.got | 0) : M.state === 'arts' ? run.relics.length : M.state === 'army' ? R.armySize(run) : M.state === 'shells' ? run.shells : null;
-  const pay = M.p ? '🏺' : '🐚' + R.EX.MISSION.SHELLS, text = TX('ui.ex4-m-' + m.id, {n});
-  return `<span class="ex4-ms${M.p ? ' p' : ''}" title="${escapeAttr(M.p ? TX('ui.ex4-m-pays-art') : TX('ui.ex4-m-pays-shells', {n: R.EX.MISSION.SHELLS}))}"><span>${escapeHtml(text)}</span>${got != null ? `<b>${Math.min(got, n)}/${n}</b>` : ''}<i aria-hidden="true">${pay}</i></span>`; }
+  const pay = M.p ? '🏺' : '🐚' + shells, text = TX('ui.ex4-m-' + m.id, {n});
+  return `<span class="ex4-ms${M.p ? ' p' : ''}" title="${escapeAttr(M.p ? TX('ui.ex4-m-pays-art') : TX('ui.ex4-m-pays-shells', {n: shells}))}"><span>${escapeHtml(text)}</span>${got != null ? `<b>${Math.min(got, n)}/${n}</b>` : ''}<i aria-hidden="true">${pay}</i></span>`; }
 function expV4HudHTML(run){
   const R = BramblewoodRogue, n = R.armySize(run), tw = expTwistInfo(run.twist);
   return `<div class="ex-hud ex4-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
     <span class="ex-pill">${expHearts(run.hearts)}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex4-wins-aria', {n: run.wins, max: R.EX.WIN}))}">🏆 <b>${run.wins}</b>/${R.EX.WIN}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <span class="ex-pill ex-bramble" role="img" aria-label="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}" title="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}">🌿 ${expBramble(run)}</span>${expMeBtnHTML()}
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
-    <span class="ex-act" title="${escapeAttr(tw.name + ': ' + tw.lines.join(' · '))}">${tw.icon} ${escapeHtml(TX('ui.ex4-round', {n: run.round}))}</span></div>
-    ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}
-    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
+    <span class="ex-pill ex-bramble" role="img" aria-label="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}" title="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}">🌿 ${expBramble(run)}</span>
+    <button type="button" class="ex-pill ex7-army" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n}<span> · 🏺 ${run.relics.length}</span></button></div>
+    ${expArmyOpen ? `<div class="ex-army panel"><div class="ex7-drawer"><span class="ex-act">${tw.icon} <b>${escapeHtml(tw.name)}</b> · ${escapeHtml(TX('ui.ex4-round', {n: run.round}))}</span>${expMeBtnHTML()}</div>
+    ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
 }
 // The army with Merge (a copy onto its twin, +1/+1, at any stop above the floor).
 function expV4ArmyHTML(run){ const R = BramblewoodRogue, defs = referenceBaseDefs(), stop = run.pending && run.pending.k !== 'fight' && run.pending.k !== 'leader' && run.pending.k !== 'start';
@@ -466,7 +471,7 @@ function expV4FightHTML(run){
     ${run.wins === R.EX.HEAL_AT - 1 && run.hearts < R.EX.HEARTS ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
 }
 function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
-  return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}${c === 'w' && run.wins === BramblewoodRogue.EX.HEAL_AT ? ` <span>${escapeHtml(TX('ui.exs-heart-back'))}</span>` : ''}</p>`; }
+  return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}${run.healed ? ` <span>${escapeHtml(TX('ui.exs-heart-back'))}</span>` : ''}</p>`; }
 function expV4EndOfferHTML(run){ const R = BramblewoodRogue;
   return `<div class="panel ex-center"><div class="ex-hero tall"><h2>${escapeHtml(TX('ui.ex4-ten', {n: R.EX.WIN}))}</h2><p>${escapeHtml(TX('ui.exs-ten-d') /* CRIT3-10: Endless can't lose the clear */)}</p></div>
     <button type="button" class="btn primary big" data-ex="choose" ${expC({pick: 'rest'})}>${escapeHtml(TX('ui.ex4-rest-here'))}</button><button type="button" class="btn" data-ex="choose" ${expC({pick: 'endless'})}>${escapeHtml(TX('ui.ex4-endless'))}</button></div>`; }

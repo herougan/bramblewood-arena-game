@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d59db67840", "es": "assets/lang/es.js?v=0d171dae36", "fr": "assets/lang/fr.js?v=47cf5c589c", "id": "assets/lang/id.js?v=437efdf349", "it": "assets/lang/it.js?v=2bb232f9f4", "ja": "assets/lang/ja.js?v=035f75c6e3", "ko": "assets/lang/ko.js?v=b5a6ff0cff", "pt": "assets/lang/pt.js?v=5a4ddec48c", "ta": "assets/lang/ta.js?v=b83232c8e6", "tl": "assets/lang/tl.js?v=150e7481ca", "zh-Hans": "assets/lang/zh-Hans.js?v=aaf40c3c8d", "zh-Hant": "assets/lang/zh-Hant.js?v=7039de3f5b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=19cd36d126", "es": "assets/lang/es.js?v=6ce1a0c310", "fr": "assets/lang/fr.js?v=37e28449e7", "id": "assets/lang/id.js?v=c730854cce", "it": "assets/lang/it.js?v=26c68479ac", "ja": "assets/lang/ja.js?v=0ed054dc8d", "ko": "assets/lang/ko.js?v=24777a5477", "pt": "assets/lang/pt.js?v=dfec8dfc35", "ta": "assets/lang/ta.js?v=59ad278509", "tl": "assets/lang/tl.js?v=57d06b71a0", "zh-Hans": "assets/lang/zh-Hans.js?v=9aa0074752", "zh-Hant": "assets/lang/zh-Hant.js?v=66b8dba8e7"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31551,7 +31551,12 @@ const TEXT =  {
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
-  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.exs-hp": "Not enough Health",
+  "ui.exs-sold": "Sold",
+  "ui.exs-dear": "Not enough Shells",
+  "ui.exs-cant": "No room for it",
+  "ui.exs-back-shop": "Back to the Shop"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
