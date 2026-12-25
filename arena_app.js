@@ -37421,7 +37421,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
-  rankOpen('expedition', run.id); // 2026-12-25 (RANK2)
+  rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -42324,7 +42324,6 @@ async function loadRecentRaidAttempts(){
 }
 function onlineRaidBossCardHTML(boss){
   const deckLine = boss.stats && boss.stats.deck ? Object.keys(boss.stats.deck).length + ' card types' : '';
-  const myRank = rankForRating(myRating);
   // 2026-09-24: Online Raid is one of the three features this batch gates behind a real sign-in
   // ("to access online features such as arena, they need to be signed in") — a guest can still
   // SEE every boss and the feed, just not fight, so the button stays enabled and clickable but
@@ -42345,7 +42344,7 @@ function onlineRaidBossCardHTML(boss){
     <div class="cn-hp">🏰 ${curHp}/${maxHp} HP</div>
     <div class="raid-boss-hp-bar" title="${curHp}/${maxHp} HP remaining"><div class="raid-boss-hp-bar-fill" style="width:${hpPct}%"></div></div>
     <div class="rp-blurb">${escapeHtml(boss.blurb||'')}</div>
-    <button class="btn small primary cn-fight" data-bossid="${escapeHtml(boss.id)}">${locked?'🔒 Sign in to fight':`⚔️ Fight (Rank ${myRank.label})`}</button>
+    <button class="btn small primary cn-fight" data-bossid="${escapeHtml(boss.id)}">${locked?'🔒 Sign in to fight':`⚔️ Fight (${escapeHtml(rankLabel('collection'))})`}</button>
   </div>`;
 }
 function raidAttemptRowHTML(a){
@@ -42368,7 +42367,6 @@ function renderOnlineRaidFeed(){
   if(rows && rows.length) try{ fxHook('raidFeed', el); }catch(e){} // 2026-10-15 batch F
 }
 function renderOnlineRaidPanel(body){
-  const myRank = rankForRating(myRating);
   // 2026-09-29: settle before reading so a stale cached value (from before this session's last
   // tick) never shows — same "always settle right before display" habit refreshEnergyHud follows.
   const rp = currentRaidPoints();
@@ -42377,7 +42375,7 @@ function renderOnlineRaidPanel(body){
   body.innerHTML = `
     <div class="panel online-raid-panel">
       <h2>🌐 Online Raid</h2>
-      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${myRank.label}</b> (rating ${Math.round(myRating)}). Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
+      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${escapeHtml(rankLabel('collection'))}</b>. Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
       <div class="energy-pill raid-points-pill ${rp<RAID_POINTS_COST?'energy-low':''}" title="Raid Points: needed for Online Raid attempts. Refills 1 every 6 hours.">${rpLine.replace(/^(\d+\/\d+)/, '$1🎫')}</div>
       ${cloudRaidBosses===null ? `<div class="empty-hint">Loading raid bosses…</div>`
         : (cloudRaidBosses.length ? `<div class="conquest-nodes" id="onlineRaidNodeList">${cloudRaidBosses.map(onlineRaidBossCardHTML).join('')}</div>`
