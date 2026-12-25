@@ -1,0 +1,198 @@
+{
+"variants": [
+{
+"id": "mjd-10-B-1-lv3",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3
+}
+},
+{
+"id": "mjd-10-B-1-sh0",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 22,
+"edit": {
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-1-lv3sh0",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-1-lv1sh0",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 1,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-2-lv3",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3
+}
+},
+{
+"id": "mjd-10-B-2-sh0",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 22,
+"edit": {
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-2-lv3sh0",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-2-lv1sh0",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 1,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-3-lv3",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3
+}
+},
+{
+"id": "mjd-10-B-3-sh0",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 22,
+"edit": {
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-3-lv3sh0",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-3-lv1sh0",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 1,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-4-lv3",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3
+}
+},
+{
+"id": "mjd-10-B-4-sh0",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 22,
+"edit": {
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-4-lv3sh0",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 3,
+"shieldOverride": 0
+}
+},
+{
+"id": "mjd-10-B-4-lv1sh0",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22,
+"stage": 22,
+"edit": {
+"enemyLevel": 1,
+"shieldOverride": 0
+}
+},
+{
+"id": "vault-duo-x2.7",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 2.7
+},
+{
+"id": "vault-duo-x2.85",
+"coop": "duo",
+"deck": "ref16",
+"castleMult": 2.85
+},
+{
+"id": "vault-solo-x2.7-ally1",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 2.7,
+"ally": 1
+},
+{
+"id": "vault-solo-x2.85-ally1",
+"coop": "solo",
+"deck": "ref16",
+"castleMult": 2.85,
+"ally": 1
+}
+]
+}

@@ -81,7 +81,7 @@ const noStand = Object.assign({}, goliath, {standIns: {perDayPct: 0}});
   const body = ['const RAID_POINTS_MAX = 10; let playSubTab = "play", matchState = null; const escapeHtml = esc, escapeAttr = esc;',
     'function liveRaidDefs(){ return DEFS; } function currentRaidPoints(){ return 7; } function msUntilNextRaidPointTick(){ return 5 * 3600000; }',
     'function myGhostOwnerId(){ return "me"; } function raidAutoOpen(d){ return d.id === "hydra"; } function raidBossIconHTML(d, f){ return d.icon || f; }',
-    'function raidClaimsFor(){ return []; } function liveRefreshRaidParts(){ return Promise.resolve(false); } function raidNoTicketsText(){ return "none"; }',
+    'function raidClaimsFor(){ return []; } function liveRefreshRaidParts(){ return Promise.resolve(false); } function raidLastCycle(){ return Promise.resolve(false); /* RAIDPOLISH1 */ } function raidNoTicketsText(){ return "none"; }',
     // 2026-10-28 (RELFIX2): the hub reads held Raid Tickets (RK / TU2) and the admin row (AR); stand-ins: none held, not admin
     'function raidTicketsHeld(){ return 0; } function raidTicketUseBtnHTML(){ return ""; } const adminModeEnabled = false; function adminRaidTicketsHTML(){ return ""; }',
     'function raidLocale(){ return "en"; } function raidGroundOf(){ return "mabyss"; }', B.grab('raidTotalRankBadgeHTML'), // 2026-10-28 (RELFIX2): the hub card shows your total raid rank (RK)
