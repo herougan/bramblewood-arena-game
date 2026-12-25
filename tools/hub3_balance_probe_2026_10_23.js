@@ -11,6 +11,7 @@
 //    rounds, units each side kills a game, and the share of each side's damage that went into the enemy bramble (faceDamage / dealt,
 //    engine stats). A high face share for both sides with few kills is the "damage race" the owner describes.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const EB = require(path.join(ROOT, 'tools', 'eb_early_road_2026_10_23.js')), G = EB.G, D = EB.D;

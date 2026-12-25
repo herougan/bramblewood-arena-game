@@ -11,6 +11,7 @@
 // proposal.json: {rows: [{kind, id, before, proposed, value}]} or a bare array (docs/balance/pass-3-skill-costs-2026-10-22.json); each row's
 // `value` is its `proposed` price, so tools/hub/apply_skill_costs.js can take the file as it is.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js');
 const KIND = {skill: 'skills', trigger: 'triggers', action: 'actions', modifier: 'modifiers'};

@@ -19,6 +19,7 @@
 // 2026-12-24 (SKMEASURE2 review): the new readings choose the entries; each is fitted on all its readings in the store (same context, bramble), and a
 // move is written only when every one of them sits inside its interval at the new price (else listed). Wide readings (converged false), config.json
 // price.skipReadings and price.holdEntries are used for nothing / listed.
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const P = require('./lib.js'), K = require('./constants.js');
 const TABLE = process.env.PRICE_TABLE || path.join(P.ROOT, 'canonical', 'skill-costs.json'); // 2026-12-23 (PRICESTEP1): PRICE_TABLE, a test's own copy

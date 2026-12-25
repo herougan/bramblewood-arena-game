@@ -7,6 +7,7 @@
 // in rounds (to check the 4-round rule's "typical life"). Proposal measurement only: no game code reads this.
 //   node tools/prop1_threshold_uptime_2026_10_26.js [--games 1500] [--seed 1]   writes docs/balance/prop1-threshold-uptime-2026-10-26.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

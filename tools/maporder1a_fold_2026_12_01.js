@@ -19,6 +19,7 @@
 //   node tools/maporder1a_fold_2026_12_01.js [--dry]     writes the two canonical files, the node lines and
 //                                                        docs/balance/server-overrides/maporder1a-fold-2026-12-01.json (record)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DRY = process.argv.includes('--dry');
 const DUMP = path.join(ROOT, 'docs/balance/server-overrides/map-cfg-dump-2026-12-01.json');

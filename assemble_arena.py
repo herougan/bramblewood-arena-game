@@ -74,8 +74,10 @@ app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read
 app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
+app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8").read()  # 2026-12-25 (EXSHELL1): the Expedition's screens; split_groups cuts them into the 'expedition' group
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
+app_src += "\n" + open(SCRATCH + "bramblewood-village.js", encoding="utf-8").read()  # 2026-12-25 (UISWARM1-VILLAGE): leaves the app script again as group "village" (tools/build/load_groups.json)
 app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
@@ -174,7 +176,7 @@ if app_src.count("__EMOJI_SET_URLS__") != 1: raise SystemExit("Expected exactly 
 # so a replaced picture is refetched at once instead of after the week's cache. Others (maps, npc, raids, frames, cards) already go through asset_url.
 import glob
 app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
-    for d in ("areas", "battlefields", "boardframes", "grounds", "tentative") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
+    for d in ("areas", "areas/tiles", "battlefields", "boardframes", "grounds", "tentative") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 
 def emoji_atlases():
@@ -402,6 +404,7 @@ for _sl in ("cave", "kelp", "reef", "swamp", "tundra", "desert", "volcano", "can
         if os.path.exists(_fp): _vars += "%s:url(%s);" % (_v, asset_url("scenes/%s-%s.webp" % (_sl, _k), _scene_webp(_fp), "image/webp"))
     if _vars: _map_css.append(".battlefield.scene-%s{%s}" % (_sl, _vars))
 out = out.replace("/*__MAP_ART_CSS__*/", "\n".join(_map_css), 1)
+out = sub_once(out, "/*__EXPEDITION_CSS__*/", open(SCRATCH + "bramblewood-expedition-ui.css", encoding="utf-8").read())  # 2026-12-25 (EXSHELL1)
 # Arrow projectiles (2026-10-04, Arrow / Fire Arrow skills): small pixel-art PNGs from art/fx/.
 for _ph, _fn in (("__ARROW_PNG__", "art/fx/arrow.png"), ("__FIRE_ARROW_PNG__", "art/fx/fire_arrow.png")):
     _fp = SCRATCH + _fn

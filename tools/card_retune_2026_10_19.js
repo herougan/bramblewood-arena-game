@@ -14,6 +14,7 @@
 //   node tools/card_retune_2026_10_19.js apply    -> canonical/cards.json, a creatorNote "2026-10-19 retune (v5 L/10): was A/H" each
 //   node tools/card_retune_2026_10_19.js doc      -> docs/balance/card-retune-2026-10-19.md
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUTDIR = path.join(ROOT, 'docs', 'balance');
 const SC = require('./skill_costs.js'), T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));

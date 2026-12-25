@@ -2,6 +2,7 @@
 // 2026-11-12 (package SKIR3): SKIR1's road totals (tools/skir1/totals_2026_11_11.js: main maps 0-20 and side maps apart, in band / within 10 / beyond 20 /
 // mean |gap|, per map) written to docs/balance/skir3/road-totals-<after>.json.   node tools/skir3/totals_2026_11_12.js listfix3w400 skir3w400
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const file = path.resolve(__dirname, '..', 'skir1', 'totals_2026_11_11.js');
 let src = fs.readFileSync(file, 'utf8');

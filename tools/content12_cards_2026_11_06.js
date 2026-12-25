@@ -9,6 +9,7 @@
 // keeps its stats; an over card loses the fewest points of Health that bring it inside; an under one gains Health toward its use before the
 // edit; a swapped skill (one for another) aims at the card's use before the swap. Attack is kept. FIX9-1's Shell cards aim at their use before FIX9's Shell price (e596ebc4~1).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), SC = require(path.join(ROOT, 'tools', 'skill_costs.js'));
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json');

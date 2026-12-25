@@ -36,7 +36,7 @@ async def nav_ok(pg, label):
         if await pg.evaluate("!!matchState"): bad(f'{label}: matchState still set after leaving')
         return
     # some way home is visible (header on most tabs, the sub-tab row's Home on Play)
-    vis = await pg.evaluate("(()=>{ const ok = el=> el && el.offsetParent!==null; return ok(document.getElementById('homeNavBtn')); })()")  # 2026-11-27 (TESTFIX13): the one top bar's 🏠 is the only Home; the Play page's #homeNavBtnPlay copy is gone (UISWEEP3)
+    vis = await pg.evaluate("(()=>{ const ok = el=> el && el.offsetParent!==null; return ok(document.getElementById('brandHomeBtn')); })()")  # 2026-11-27 (TESTFIX13): the one top bar's 🏠 is the only Home; the Play page's #brandHomeBtnPlay copy is gone (UISWEEP3)
     if not vis: bad(f'{label}: no visible Home button after leaving')
     await pg.evaluate("switchTab('home'); 1"); await pg.wait_for_timeout(200)
     if await pg.evaluate("currentTab")!='home': bad(f'{label}: cannot get back Home')
@@ -209,7 +209,7 @@ async def main():
     left = await pg.evaluate("[Object.values(loadFreePacks()).reduce((t,k)=> t + (k|0), 0), Object.values(loadFactionPacks()).reduce((t,k)=> t + k, 0)]")
     if left != [0, 0]: bad(f'packs: something went to the unopened stash {left}')
     await pg.evaluate("switchTab('inventory'); 1"); await pg.wait_for_timeout(400)
-    if await pg.evaluate("/Unopened packs/.test(document.getElementById('view-inventory').textContent)"): bad('packs: the Inventory still has an Unopened packs shelf')
+    if await pg.evaluate("/Unopened packs/.test(document.querySelector('.inv-bag').textContent)"): bad('packs: the Inventory still has an Unopened packs shelf')
     if errs: bad(f'packs open at once: page errors {errs[:2]}')
     await pg.close()
     # 2b. win screen buttons: Back to board, Play again, Next battle, Quit

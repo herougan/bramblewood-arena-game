@@ -13,6 +13,7 @@
 // tools/lib_bramble.js), not hqHp, which can now only lower the Health; --apply writes it as a shieldOverride (or, below the
 // bramble's own Health, a lower hqHp and no Shield). For a pass with the game's real fight build, see tools/skirmish_pass.js.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));

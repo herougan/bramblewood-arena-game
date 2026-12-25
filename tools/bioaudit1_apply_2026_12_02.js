@@ -21,6 +21,7 @@
 //        the map's own cards carry at Level 1, most carriers first
 // Record: docs/balance/bioaudit1/apply-2026-12-02.json.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'); process.chdir(ROOT);
 const CMD = process.argv[2], APPLY = process.argv.includes('--apply'), STAMP = process.env.PKG_STAMP || '2026-12-02 (BIOAUDIT1)'; // 2026-12-02 (NEWCARDS4): PKG_STAMP + BA_JSON + BA_REC let the same steps apply NEWCARDS4's swaps

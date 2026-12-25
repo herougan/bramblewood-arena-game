@@ -7,6 +7,7 @@
 // sits near 1 Health a round, about 1; Rampart moves damage from the bramble to a unit 1:1, so it is mostly a trade, about 0.5).
 //   node tools/en3_new_cards_2026_10_23.js          dry run       ... apply     writes canonical/cards.json (refuses if an id exists)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js'), T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));

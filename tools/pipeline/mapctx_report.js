@@ -2,6 +2,7 @@
 // MAPCTX (2026-11-21): one table of every skill measured on its own map against the shared measure and its price.
 // Usage: node tools/pipeline/mapctx_report.js [--json out.json]   prints markdown rows; "apart" = shared mean outside the map's 95% interval.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/pipeline/measures.json'), 'utf8')).results;

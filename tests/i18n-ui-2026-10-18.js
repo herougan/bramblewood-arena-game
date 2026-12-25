@@ -30,6 +30,9 @@ const ent = s=> s.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp|middot|mdash|ndash|hel
   nbsp:' ', middot:'·', mdash:'—', ndash:'–', hellip:'…', times:'×', rarr:'→', larr:'←', minus:'−'})[e]).replace(/&#(\d+);/g, (m, d)=> String.fromCodePoint(+d));
 const flav = readJSON('canonical/cards.json').map(c=> c.flavor || '').join('\n');
 const corpus = [app, unesc(app), ent(unesc(app)), flav].join('\n');
+// 2026-12-25: the decoded copies keep only the lines that differ from the source (as tools/merge/prune_ui_lang.js): the same answers, much faster
+const appLines = new Set(app.split('\n')), fresh = s=> s.split('\n').filter(l=> !appLines.has(l)).join('\n');
+const short = [app, fresh(unesc(app)), fresh(ent(unesc(app))), flav].join('\n');
 
 const dir = path.join(ROOT, 'lang', 'ui');
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f=> f.endsWith('.json')).sort() : [];
@@ -44,7 +47,7 @@ const notInSource = new Map();   // key -> 1, checked once across languages
 const inSource = k=>{
   if(notInSource.has(k)) return notInSource.get(k);
   const pieces = k.split(/\{\w+\}/).map(p=> p.trim()).filter(p=> /\p{L}{2}/u.test(p));
-  const r = pieces.every(p=> corpus.includes(p));
+  const r = pieces.every(p=> (p.includes('\n') ? corpus : short).includes(p));
   notInSource.set(k, r); return r;
 };
 let total = 0;

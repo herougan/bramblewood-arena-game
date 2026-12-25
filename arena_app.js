@@ -7135,8 +7135,9 @@ const SoundKit = (()=>{
 const UI_SFX_BACK = '.modal-close, .close-btn, .btn-close, .back-btn, [data-close], [aria-label="Close"], [aria-label="Back"]';
 const UI_SFX_TILES = '.home-tile, .hs-tile, .map-node, .conquest-node, .shop-item, .pack-tile, .codex-tile, .place-tile';
 try{ if(typeof document !== 'undefined'){
-  document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(!b || b.disabled) return;
-    try{ b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
+  document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(b && b.disabled) return;
+    try{ if(!b){ if(!document.body.classList.contains('bw-in-match') && e.target.closest && e.target.closest('.card-tile[data-defid]:not(.castle-picker-tile)')) SoundKit.shelfPick(); return; } // 2026-12-25 (CRIT2-6): tiles that open answer too, not in a fight (pickup plays there); openable map stops are buttons
+       b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
   let hovTile = null, hovAt = 0;
   document.addEventListener('pointerover', e=>{ if(e.pointerType !== 'mouse') return; const t = e.target && e.target.closest && e.target.closest(UI_SFX_TILES); if(t === hovTile) return; hovTile = t;
     const now = Date.now(); if(!t || now - hovAt < 120) return; hovAt = now; try{ SoundKit.uiHover(); }catch(_){} }, {passive: true});
@@ -8658,13 +8659,14 @@ const animalCap = s=> String(s || '').replace(/^\w/, c=> c.toUpperCase());
 // The chips under a card's name in its detail view.
 function animalChipsHTML(d){
   const out = [];
-  if(d && d.animal){
-    out.push(`<span class="cd-chip cd-animal" title="${escapeAttr(TX('ui.codex-animal-tip', {animal: d.animal}))}">🐾 ${escapeHtml(animalCap(d.animal))}</span>`);
-    if(d.subtype) out.push(`<span class="cd-chip cd-subtype" title="${escapeAttr(TX('ui.codex-subtype-tip', {subtype: animalSubtypeLabel(d.subtype), animal: d.animal}) + (d.subtype === 'undead' ? ' ' + TX('ui.eng26-undead-rule') : ''))}">${ANIMAL_SUBTYPE_ICON[d.subtype] || '✨'} ${escapeHtml(animalSubtypeLabel(d.subtype))}</span>`);
+  if(d && d.animal){ // 2026-12-25 (CRIT2-7): one chip per fact
+    const sp = (d.species || []).map(x=> x.toLowerCase());
+    if(!/^(plant|fungus|structure)$/.test(d.subtype) && !sp.includes(d.animal) && !sp.includes('plant')) out.push(`<span class="cd-chip cd-animal" title="${escapeAttr(TX('ui.codex-animal-tip', {animal: d.animal}))}">🐾 ${escapeHtml(animalCap(d.animal))}</span>`);
+    if(d.subtype && !sp.includes(d.subtype) && d.subtype !== d.rarity) out.push(`<span class="cd-chip cd-subtype" title="${escapeAttr(TX('ui.codex-subtype-tip', {subtype: animalSubtypeLabel(d.subtype), animal: d.animal}) + (d.subtype === 'undead' ? ' ' + TX('ui.eng26-undead-rule') : ''))}">${ANIMAL_SUBTYPE_ICON[d.subtype] || '✨'} ${escapeHtml(animalSubtypeLabel(d.subtype))}</span>`);
   }
   // ENG26 (2026-11-06, owner 09:29 #4): an Undead card (species or subtype) says how heals and cures treat it
   if(d && (d.subtype === 'undead' || (d.species || []).includes('Undead') || (d.effects || {}).undead /* ENG33: the Undead skill is the status too */)) out.push(`<span class="cd-chip cd-undead-rule" title="${escapeAttr(TX('ui.eng26-undead-rule'))}">🧟 ${escapeHtml(TX('ui.eng26-undead-rule'))}</span>`);
-  if(d && d.faction === 'base') out.push(`<span class="cd-chip cd-base" title="${escapeAttr(TX('ui.codex-base-tip'))}">🌰 ${escapeHtml(TX('ui.codex-base-chip'))}</span>`);
+  if(d && d.faction === 'base' && d.kind === 'baby' && d.rarity !== 'starter') out.push(`<span class="cd-chip cd-base" title="${escapeAttr(TX('ui.codex-base-tip'))}">🌰 ${escapeHtml(TX('ui.codex-base-chip'))}</span>`);
   return out;
 }
 // 2026-11-01 (package UI13, HH1; owner 11-01 00:29: "a card kind beside rarity: Base, Baby, Faction"): only Baby is stored (kind:"baby" in
@@ -8957,7 +8959,7 @@ function renderCodex(){
   const toDeckBtn = document.getElementById('codexToDeckBtn');
   if(toDeckBtn) toDeckBtn.addEventListener('click', ()=> switchTab('deck'));
   codexTurnFn = null; codexAlbumState = null; // 2026-10-18 (package C): the album / book set these again when they draw
-  { const sc = document.getElementById('codexScore'); if(sc) setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
+  { const sc = document.getElementById('codexScore'); if(sc && codexSubTab === 'browse') setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
   const body = document.getElementById('codexBody');
   body.classList.remove('nav2-railed'); // 2026-12-02 (package TESTFIX22): a class instead of :has() (perf2); browse adds it back with the rail
   if(codexSubTab==='brambles'){ body.innerHTML = bramblesTabHTML(); wireCardTileFlourish(body); wireBramblesTab(body); return; } // + the filter bar (2026-10-19, package UX2)
@@ -10654,6 +10656,15 @@ function nmWidthEm(name){ name = String(name || '');
     if(typeof document !== 'undefined' && document.fonts && (nmFontOk || (nmFontOk = document.fonts.check('700 20px "Baloo 2"')))){ nmCtx = nmCtx || document.createElement('canvas').getContext('2d'); nmCtx.font = '700 100px "Baloo 2"' + (document.documentElement.lang && document.documentElement.lang !== 'en' ? ', ' + (getComputedStyle(document.body).fontFamily || 'sans-serif') : ''); const w = nmCtx.measureText(name).width / 100; NM_W_CACHE.set(name, w); return w; } }catch(e){}
   let w = 0; for(const ch of name){ w += /[iIl1j.,'’:;!|]/.test(ch) ? .3 : /[ftr\- ]/.test(ch) ? .36 : /[mwMW@]/.test(ch) ? .75 : /[A-Z]/.test(ch) ? .63 : .52; } return w; } // the fallback before the font is ready
 function nmFitScale(name){ const w = nmWidthEm(name); return w <= NM_ROOM_EM ? 1 : Math.max(NM_MIN_SCALE, Math.round(NM_ROOM_EM / w * 100) / 100); }
+// 2026-12-25 (TESTDEBT7): a name drawn before the font was in was sized from the per-letter estimate (up to 8% short of Baloo 2) and stayed
+// so: "Weißer Drache" broke into 4 lines (CI, and any slow connection). The font is asked for at boot, and those names are sized again once it is in.
+function nmRefit(){ document.querySelectorAll('.nm[data-est]').forEach(el=>{ const t = document.createElement('div'); t.innerHTML = nmHTML(el.dataset.est); const f = t.firstChild, s = el.querySelector('.nmt');
+  if(f.dataset.est !== undefined) return; // still no font
+  ['--nm-lw', '--nm-w'].forEach(k=> el.style.setProperty(k, f.style.getPropertyValue(k)));
+  ['nm-long', 'nm-xlong'].forEach(c=> el.classList.toggle(c, f.classList.contains(c)));
+  const sc = f.firstChild.style.getPropertyValue('--nm-s'); if(s){ if(sc) s.style.setProperty('--nm-s', sc); else s.style.removeProperty('--nm-s'); }
+  delete el.dataset.est; }); }
+if(typeof document !== 'undefined' && document.fonts && document.fonts.load) document.fonts.load('700 20px "Baloo 2"').then(nmRefit, ()=>{});
 // 2026-11-04 (package UI20, owner 11-04: the Lumber cost badge hid the start of "Glacial Ape-King" in the large view): the cost badge (top left) and the wait badge (top right)
 // hang over the corners of the name scroll. The scroll now leaves them room: nmHTML() tells the scroll how wide each badge is, in em of the badge's own text size
 // (--nm-cem, --nm-wem; a pip is about .8em, a number-and-icon about 1.9em, a text cost like 🕊️2 about 1.3em a character), and the CSS (UI20 block, arena_template.html)
@@ -10671,7 +10682,7 @@ function nmHTML(name, costParts, wait){ const eng = name; name = nmShown(name); 
   // .nm-long: a third line in the 43px of text a 59px tile has (4.7em); .nm-xlong: a fourth in the 63px of a phone tile (7em). The CSS hides them there.
   const words = String(name || '').split(/\s+|(?<=-)/).filter(Boolean).map(nmWidthEm);
   const lines = room=>{ let n = 0, run = room; for(const e of words){ if(run + .25 + e <= room) run += .25 + e; else { n += Math.ceil(e / room) || 1; run = e % room || room; } } return n; };
-  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 ? ' nm-xlong' : ''}" style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
+  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"` /* typeof: ui19 runs nmHTML alone */} style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
 // CARDSTAT2:BEGIN (2026-12-23, owner 15:02: "Green = amended value, higher; Red = amended value, lower"; Armor is shields between Attack and Health)
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
@@ -11484,7 +11495,7 @@ function skillsByMapHTML(){
 // Skills book (2026-10-18, package C, owner 20:31: "codex: skills - look like pages in a book"; 20:36: "Skills and cards dont show up
 // if you havent seen them before ... Maybe some basic skills become '?' as you progress. But otherwise, skills are hidden till
 // seen"). Was skillCodexHTML, a flat list (2026-10-13: every skill you've met, what it does and what answers it; 2026-10-15: a text
-// filter). Now an open book: two facing parchment pages on a wide screen, one on a phone. Page 1 is the contents (chapters, an A to Z
+// filter). Now an open book: two facing parchment pages on a wide screen, one on a phone. A strip turns to a chapter or letter (A to Z
 // index), then the Skills chapter, then the Field effects chapter, each entry laid out like a field guide (icon, name, the Codex text,
 // what answers it). Prev / next, the arrow keys and a swipe turn the page (codexLeafTurn; still with reduced motion or Low effects).
 //   Seen: a skill is in the book once it is on a card you have seen (codexRevealedForPlayer, the album's rule) or its coach tip has
@@ -11846,7 +11857,7 @@ function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
       <div class="sk-filter bk-filter"><input data-text-filter type="search" id="skFilterInput" placeholder="${escapeAttr(TX('ui.book-filter'))}" aria-label="${escapeAttr(TX('ui.book-filter'))}" autocomplete="off" value="${escapeAttr(skillCodexQuery)}"><small id="skFilterCount" aria-live="polite"></small></div>
-      <div class="bk-pager" id="bkPager"></div></div>${adminModeEnabled ? `<button type="button" class="btn small bk-maps-toggle${skillMapsShown ? ' is-on' : ''}" id="bkMapsBtn" aria-pressed="${skillMapsShown}" title="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}" aria-label="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}">🗺️</button>` : ''}
+      <div class="bk-pager" id="bkPager"></div><div class="bk-az" id="bkAz"></div></div>${adminModeEnabled ? `<button type="button" class="btn small bk-maps-toggle${skillMapsShown ? ' is-on' : ''}" id="bkMapsBtn" aria-pressed="${skillMapsShown}" title="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}" aria-label="${escapeAttr(TX('ui.ui52-skill-maps-tip'))}">🗺️</button>` : ''}
     ${adminModeEnabled ? `<div class="bk-skm-row"${skillMapsShown ? '' : ' hidden'}><button type="button" class="btn small" id="bkSkMapBtn" title="${escapeAttr(TX('ui.skmap1-btn'))}" aria-label="${escapeAttr(TX('ui.skmap1-btn'))}">📋</button></div>` : ''}<div class="bk-book" id="bkBook"></div></div>`; // 2026-11-15 (package SKMAP1): the Skills by map button; 2026-11-13 (package UI52, owner 11:50 #4): the page count (on a phone with its turn buttons) sits in the filter row; the Triggers lesson resets from the Profile
   const all = skillBookEntries();
   codexBookState = {all, entries:null, pages:null, items:null, L:null};
@@ -11887,22 +11898,21 @@ function bookBuild(keepPage){
   // a chapter heading never ends a page on its own: it is packed with the entry after it
   const packed = bookPaginate(heights, cap, gap, brk);
   for(let i = 0; i < packed.length - 1; i++){ const pg = packed[i], last = pg[pg.length - 1]; if(items[last] && items[last].head){ pg.pop(); packed[i + 1].unshift(last); if(!pg.length){ packed.splice(i, 1); i--; } } }
-  S.pages = [{toc:true}].concat(packed.map(idx=> ({items: idx})));
-  // where each chapter and letter starts, for the contents page
+  S.pages = packed.length ? packed.map(idx=> ({items: idx})) : [{none:true}];
+  // where each chapter and letter starts, for the strip
   S.chStart = {}; S.az = {};
   S.pages.forEach((pg, pi)=> (pg.items || []).forEach(i=>{ const it = items[i]; if(it.head && S.chStart[it.ch] == null) S.chStart[it.ch] = pi;
     if(it.e && !it.e.hint && it.ch === 'sk'){ const L = (it.e.name[0] || '').toUpperCase(); if(L && S.az[L] == null) S.az[L] = pi; } }));
-  if(!keepPage) skillBookPage = (words.length && S.L.pages === 1 && S.pages.length > 1) ? 1 : 0; // a search opens on its first match
+  if(!keepPage) skillBookPage = 0;
+  bookStrip(S);
   bookDraw();
 }
-function bookTocHTML(S){
-  const chapters = BOOK_CHAPTERS.filter(c=> S.chStart[c.ch] != null).map(c=>{ const n = S.entries.filter(e=> e.ch === c.ch && !e.hint).length;
-    return `<li><button type="button" class="bk-toc-row" data-bkgo="${S.chStart[c.ch]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.chStart[c.ch] + 1}))}"><span>${c.icon} ${escapeHtml(c.title())} <small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n}) : TX('ui.book-chapter-seen', {n}))}</small></span><i aria-hidden="true"></i><b>${S.chStart[c.ch] + 1}</b></button></li>`; }).join('');
-  const letters = Object.keys(S.az).sort();
-  const words = skillCodexQuery.trim();
-  return `<h3 class="bk-title">${escapeHtml(TX('ui.book-contents'))}</h3>
-    ${chapters ? `<ol class="bk-toc">${chapters}</ol>` : `<p class="bk-intro">${escapeHtml(words ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`}
-    ${letters.length > 1 ? `<h4 class="bk-az-h">${escapeHtml(TX('ui.book-az'))}</h4><div class="bk-az">${letters.map(L=> `<button type="button" data-bkgo="${S.az[L]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.az[L] + 1}))}">${escapeHtml(L)}</button>`).join('')}</div>` : ''}`;
+// 2026-12-25 (UISWARM1-CODEX-1): chapter icons and A to Z in one strip over the book; the contents page is gone.
+function bookStrip(S){
+  const bar = document.getElementById('bkAz'); if(!bar) return;
+  const ch = BOOK_CHAPTERS.filter(c=> S.chStart[c.ch] != null), go = (p, label, cls)=> `<button type="button" data-bkgo="${p}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${cls}</button>`;
+  bar.innerHTML = (ch.length > 1 ? ch.map(c=> go(S.chStart[c.ch], c.title(), c.icon)).join('') : '') + Object.keys(S.az).sort().map(L=> go(S.az[L], L, escapeHtml(L))).join('');
+  bar.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
 }
 // The pages from `first` (one, or two side by side): pages[i] is {toc}, {items:[...]} or {blank}.
 function bookSpreadHTML(pages, first, per, tabs){
@@ -11910,7 +11920,7 @@ function bookSpreadHTML(pages, first, per, tabs){
   const page = (pg, i, side)=>{
     if(!pg) return `<section class="bk-page pg-${side} is-blank" aria-hidden="true"></section>`;
     let head = '', inner = '';
-    if(pg.toc) inner = bookTocHTML(S);
+    if(pg.none) inner = `<p class="bk-intro">${escapeHtml(skillCodexQuery.trim() ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`;
     else if(pg.items){ const it0 = S.items[pg.items[0]], ch = BOOK_CHAPTERS.find(c=> c.ch === it0.ch); head = ch ? ch.title() : ''; inner = pg.items.map(i=> S.items[i].html).join(''); }
     return `<section class="bk-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S && S.pages ? S.pages.length : 1}))}"><header class="bk-run">${escapeHtml(head)}</header><div class="bk-body">${inner}</div><footer class="bk-foot">${pg.blank ? '' : i + 1}</footer></section>`;
   };
@@ -11925,7 +11935,6 @@ function bookDraw(){
   // 2026-10-19 (package CX, owner 14:07): the page count above, the turn tabs (‹ « › ») on the book's edges (bookSpreadHTML)
   book.innerHTML = bookSpreadHTML(S.pages, skillBookPage, per, per === 2);
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
-  book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
   book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt <= 400) return; if(cxSide && cxSide.key === b.dataset.bkopen) cxSideClose(); else openSkillDetails(b.dataset.bkopen); }; // 2026-12-24 (CODEX3): a second tap closes
     b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
@@ -12467,7 +12476,7 @@ function cardUsageStatsHTML(defId){
     // to view stats'"): the signed-out case used to be a paragraph of explanatory text; it's now
     // a real button (wired in openCardDetail) that opens the actual sign-in flow, not just a
     // pointer to go find the Profile tab yourself.
-    if(s.reason==='signedout') return `<button type="button" class="btn small" id="cdSignInStatsBtn">Sign in to view stats</button>`;
+    if(s.reason==='signedout') return document.querySelector('.fxv-chest, .fxf-rcs') ? '' /* UISWARM1 */ : `<button type="button" class="btn small" id="cdSignInStatsBtn">Sign in to view stats</button>`;
     const msg = s.reason==='loading' ? 'Loading your match history…' : 'Not played in a recorded match yet.';
     return `<p class="panel-sub cd-stat-note">${msg}</p>`;
   }
@@ -12571,7 +12580,7 @@ function cardSocketDetailHTML(defId, d, one){ // 2026-12-23 (CARD2): one = {gem}
     parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}${one ? '' : `<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small>`}</div>`;
+  return `<div class="cd-where cd-socket"${one ? '' : ` title="${escapeAttr(TX('ui.h1-detail-how'))}"`}><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}</div>`;
 }
 let cardDetailCtl = null; // 2026-10-30 (package CS-C): the open Card Detail overlay's Detail card
 let cardDetailUnbind = null; // 2026-11-13 (package AUDIT1): removes the open Card Detail's Escape and outside-click listeners
@@ -12652,7 +12661,7 @@ function openCardDetail(defId, opts){
   // columns — the card big on the left; its name, chips, stat tiles, abilities, flavour and where
   // to get it on the right. Stacks on phones.
   const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */, cardSeriesChipHTML(d) /* 2026-12-06 (PACKS4-C): the set */]
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* UI13 */, ['series0', d.kind === 'baby' ? 0 : 'factions'].includes(cardSeriesOf(d)) ? '' : cardSeriesChipHTML(d) /* PACKS4-C: the set */]
     .concat((d.species||[]).slice(0,2).map(sp=> `<span class="cd-chip cd-species" title="${escapeAttr(SPECIES_PHYLUM[sp] && SPECIES_PHYLUM[sp] !== sp ? sp + ' · ' + SPECIES_PHYLUM[sp] : sp)}">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`))
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
@@ -12665,17 +12674,12 @@ function openCardDetail(defId, opts){
     return [...new Set((txt.match(/"([a-z0-9][a-z0-9-]{2,60})"/g)||[]).map(x=> x.slice(1, -1)))].filter(x=> x !== d.id && defsAll[x] && !defsAll[x].test).slice(0, 2); })();
   const spawnHTML = spawnIds.length ? `<aside class="cd-spawns" aria-label="Cards it brings">${spawnIds.map(id=>{ const sd = getCardDefs()[id], sl = describeEffects(sd);
       return `<div class="cd-spawn"><h3>Brings</h3>${cardTileHTML(sd, {inPlay:true})}${sl.length ? `<div class="cd-spawn-ab">${abilityListHTML(sl)}</div>` : '<p class="panel-sub">A plain stat card.</p>'}</div>`; }).join('')}</aside>` : '';
-  const tiles = `<div class="cd-tiles">
-      <span class="cdt-atk"><b>${d.attack||0}</b><small>⚔ Attack</small></span>
-      <span class="cdt-hp"><b>${d.health||0}</b><small>❤ Health</small></span>
-      <span class="cdt-cost"><b>${d.cost||0}</b><small>🪵 Cost</small></span>
-      <span class="cdt-wait"><b>${d.wait||0}</b><small>⏳ Wait</small></span>
-    </div>`;
+  const usage = isUnit ? '' : cardUsageStatsHTML(baseId), record = isUnit ? '' : cardRecordHTML(baseId); // 2026-12-25 (UISWARM1)
+  const statsHTML = (usage ? `<div class="cd-stats-block">${usage}</div>` : '') + record;
   overlay.innerHTML = `<div class="modal card-detail-card ${spawnIds.length ? 'has-spawns' : ''} ${mechLine === 'devilry' || mechLine === 'grace' ? 'cd-grp-' + mechLine : ''}">
       <button type="button" class="modal-close-btn cd-x-solo" id="cdCloseXBtn" title="Close" aria-label="Close">✕</button>
       <div class="cd-grid">
-      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to turn, a tap flips it slowly, CARD2 2026-12-23) with
-           an admin's finishes, skins and ▶ Attack under it; the 🔍 Inspect button and its second overlay are gone */}
+      ${'' /* CS-C: the Detail card (tilt, drag to turn, tap flips slowly, CARD2); admin finishes, skins and ▶ Attack under it */}
       <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${foil /* 2026-12-23 (CARD2): the viewed card's own finish, not any foil copy you own */ ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
       <div class="cd-info">
       ${'' /* 2026-10-13 (user: "Don't repeat the name of the card in the card detail. Don't repeat its stats too!"): the card shows both */}
@@ -12683,21 +12687,17 @@ function openCardDetail(defId, opts){
       <div class="cd-chips">${chips}</div>
       ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
       ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null) /* 2026-10-24 (package H1): the socket */}
-      <div class="cd-abilities"><h3>Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
+      <div class="cd-abilities"><h3 class="sr-only">Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
       ${fromCodex ? neCodexCopiesHTML(defId) : '' /* 2026-10-24 (package NE, owner 17:01 #12) */}
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
       ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
-      ${isUnit ? '' : `<div class="cd-stats-block">${cardUsageStatsHTML(baseId)}</div>
-      ${cardRecordHTML(baseId)}`}
+      ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
       ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
       </div>
       ${spawnHTML}
       </div>
-      <div class="modal-actions">
-        ${adminModeEnabled && !isUnit ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
-        <button class="btn primary" id="cdCloseBtn" type="button">Close</button>
-      </div>
+      ${adminModeEnabled && !isUnit ? '<div class="modal-actions"><button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button></div>' : ''}
     </div>`;
   overlay.hidden = false;
   const onKey = e=>{ if(e.key==='Escape') close(); }, outsideClick = e=>{ if(e.target===overlay) close(); };
@@ -12709,7 +12709,6 @@ function openCardDetail(defId, opts){
     if(opts && opts.returnFocus && opts.returnFocus.isConnected && opts.returnFocus.focus) try{ opts.returnFocus.focus(); }catch(e){} };
   document.addEventListener('keydown', onKey);
   document.getElementById('cdCloseXBtn').addEventListener('click', close);
-  document.getElementById('cdCloseBtn').addEventListener('click', close);
   overlay.addEventListener('click', outsideClick);
   const editBtn = document.getElementById('cdEditBtn');
   if(editBtn) editBtn.addEventListener('click', ()=>{ close(); if(opts && opts.codex && codexNavIds.includes(defId)) ceNavSet(codexNavIds, 'codex'); /* UI27 #17: Previous / Next in the Codex's order */ openCardEditor(defId); });
@@ -12774,7 +12773,7 @@ let cardInspectStop = null;
 function neInspectDetailHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
   const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`, cardSeriesChipHTML(d) /* 2026-12-06 (PACKS4-C): the set */]
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`, cardSeriesOf(d) === 'series0' ? '' : cardSeriesChipHTML(d)]
     .concat((d.species || []).slice(0, 2).map(sp=> `<span class="cd-chip cd-species">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`)).join('');
   let where = ''; try{ where = cardWhereToGetText(d); }catch(e){}
   // 2026-10-25 (package PL2, owner 22:28 #9: "Card detail: where to get it changes to -> a square pill that says 'Pack 1' etc."; SS#2: the
@@ -15306,7 +15305,7 @@ function achievementContext(){
   const mapsFullyCleared = CONQUEST_MAPS.filter(m=> m.nodes.some(n=> n.kind!=='tutorial') && m.nodes.filter(n=>n.kind!=='tutorial').every(n=> progress.completed.includes(conquestNodeId(m.id, n.key)))).length; // 2026-10-12: a map with no fights isn't "cleared"
   const defs = getCardDefs();
   const ownedCards = ownedCardIds(defs).size; // 2026-12-25 (CRIT1-2 EXLEAK2): owned cards, not every card not locked (48 ship unlocked; Expedition copies)
-  const leveledCards = Object.keys(myCardLevels).filter(id=> (myCardLevels[id]||0)>0 && defs[id] && !defs[id].test).length;
+  const leveledCards = Object.keys(myCardLevels).filter(id=> defs[id] && !defs[id].test && forgeLevelled(id)).length;
   return {
     wins: s.wins, bestWinStreak: s.bestWinStreak,
     ownedCards, leveledCards,
@@ -15380,11 +15379,10 @@ function achievementRewardChipsHTML(reward, achvId){
   return Object.keys(reward).map(kind=>{
     const meta = CURRENCY_META[kind]; if(!meta) return '';
     return `<span class="hud-pill forge-cur-${kind}">${meta.glyph} +${reward[kind]}</span>`;
-  }).join('') + achievementFactionChipHTML(achvId) + cos2AchvChipsHTML(achvId); // 2026-10-21 (package RP): the faction cards an achievement drops; 2026-12-02 (PERSONAL2): its cosmetics
+  }).join('') + cos2AchvChipsHTML(achvId); // 2026-12-02 (PERSONAL2): its cosmetics; its faction cards are the card chips (2026-12-25, UISWARM1: were also a pill)
 }
 // 2026-10-21 (package RP, owner Oct 21: "Certain achievements also drop faction rewards"): FACTION_REWARD_TRACK.achievements
 function achievementFactionCards(achvId){ try{ return (FACTION_REWARD_TRACK.achievements || {})[achvId] | 0; }catch(e){ return 0; } }
-function achievementFactionChipHTML(achvId){ const n = achievementFactionCards(achvId); return n ? `<span class="hud-pill achv-faction-chip">${escapeHtml(TX('ui.rp-achv-faction-chip', {n}))}</span>` : ''; }
 // UI36_ACHVCARDS:BEGIN
 // 2026-11-08 (package UI36): the card rows of the Achievements page (the Card Rewards filter became Claim all, FIXPACK1). An achievement gives cards through
 // FACTION_REWARD_TRACK.achievements (N faction cards drawn from the faction pool when it is claimed). Which card is drawn is only known at the claim, so an unclaimed row
@@ -15413,13 +15411,13 @@ function ui36CardsRowHTML(def, st){
     chips = ui36NextRarities(n).map(r=> cardChipHTML({rarity: r}, {mystery: true, label: TX('ui.ui36-next-card', {rarity: rarityDef(r).label})})).join('');
     label = TX('ui.ui36-cards-prize', {n});
   }
-  return `<div class="achv-cards" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-lbl">🃏 ${escapeHtml(label)}</span><span class="achv-cards-row">${chips}</span></div>`;
+  return `<div class="achv-cards" role="group" aria-label="${escapeAttr(label)}" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-row">${chips}</span></div>`; // 2026-12-25 (UISWARM1): the chips are the label
 }
 // UI36_ACHVCARDS:END
 // 2026-12-23 (package OWNER1223-ACHV2, owner 12-23 #20): board 5 "grid based, but not in card format": squares on narrow screens, two columns of
 // rows on wide ones (CSS), each with its description, tier and rewards; filters by state, tier and reward. Ready ones first, claimed last.
 const ACHV_TIER = {1:'bronze', 2:'silver', 3:'gold', 4:'dragon'};
-const ACHV_CLAIM_ALL_MAP = 15; // 2026-11-26 (FIXPACK1, owner 11-24 #10): Claim all (was the Card Rewards filter) opens on Map 15, a quiet map (only a free pack and the 4th deck slot)
+const ACHV_CLAIM_ALL_MAP = 15; // 2026-11-26 (FIXPACK1, owner 11-24 #10): Claim all opens on Map 15; earlier is his call (UISWARM1-ACHIEVEMENTS-1)
 let achvFilter = 'all', achvTier = '', achvReward = '';
 function achvRewardKinds(def){ return Object.keys(def.reward).concat(ui36AchvCardCount(def) ? ['cards'] : [], cos2AchvChipsHTML(def.id) ? ['cosmetics'] : []); }
 function achvRewardName(kind){ return kind === 'cards' || kind === 'cosmetics' ? TX('ui.achv2-' + kind) : _t((CURRENCY_META[kind] || {}).label || kind); }
@@ -15427,17 +15425,16 @@ function achievementsPanelHTML(){
   const ctx = achievementContext();
   const rows = ACHIEVEMENT_DEFS.map(def=> ({def, st: achievementStatus(def, ctx)}));
   const claimed = rows.filter(r=> r.st.claimed).length, ready = rows.filter(r=> r.st.claimable).length, total = rows.length;
-  const pct = Math.round(claimed / Math.max(1, total) * 100);
+  const claimAllOpen = adminModeEnabled || playerMapReach() >= ACHV_CLAIM_ALL_MAP;
   const show = r=> (achvFilter === 'all' || (achvFilter === 'ready' && r.st.claimable) || (achvFilter === 'open' && !r.st.complete) || (achvFilter === 'done' && r.st.claimed))
     && (!achvTier || String(r.def.tier || 1) === achvTier) && (!achvReward || achvRewardKinds(r.def).includes(achvReward));
-  const claimAllOpen = adminModeEnabled || playerMapReach() >= ACHV_CLAIM_ALL_MAP;
   const tile = ({def, st})=>{ const p = Math.round((st.current/def.target)*100), tier = def.tier || 1, tierName = TX('ui.achv2-' + ACHV_TIER[tier]);
-    const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked') + (ui36AchvCardCount(def) ? (st.claimed ? ' has-card' : ' has-card is-card-hot') : '');
+    const state = (st.claimed ? 'is-claimed' : st.claimable ? 'is-ready' : st.current > 0 ? 'is-going' : 'is-locked');
     return `<article class="achv-tile ${state} tier-${tier}" data-achv-tile="${escapeAttr(def.id)}" aria-label="${escapeAttr(def.title)}: ${st.claimed ? 'claimed' : st.claimable ? 'ready to claim' : st.current + ' of ' + def.target}">
       <div class="achv-medal" title="${escapeAttr(tierName)}"><span>${def.icon}</span>${st.claimed ? '<i class="achv-stamp" aria-hidden="true">✓</i>' : ''}</div>
       <div class="achv-body"><b class="achv-title">${escapeHtml(def.title)}</b><p class="achv-desc">${escapeHtml(def.desc)}</p>
-        <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.claimed ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
-      <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${ui36CardsRowHTML(def, st)}${st.claimed ? `<span class="achv-claimed-badge">Claimed</span>` : st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div>
+        <div class="achv-meter"><span class="achv-tier">${escapeHtml(tierName)}</span>${st.complete ? '' : `<div class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${def.target}" aria-valuenow="${st.current}"><i style="width:${p}%"></i></div><small class="achv-progress">${st.current}/${def.target}</small>`}</div></div>
+      <div class="achv-foot"><div class="achv-reward-preview">${achievementRewardChipsHTML(def.reward, def.id)}</div>${ui36CardsRowHTML(def, st)}${st.claimable ? `<button class="btn primary small achv-claim-btn" data-achv="${def.id}">🎁 Claim</button>` : ''}</div>
     </article>`; };
   const order = r=> r.st.claimable ? 0 : r.st.claimed ? 2 : 1;
   const tiles = rows.filter(show).sort((a, b)=> order(a) - order(b)).map(tile).join('');
@@ -15446,11 +15443,7 @@ function achievementsPanelHTML(){
   const kinds = [...new Set([].concat(...ACHIEVEMENT_DEFS.map(achvRewardKinds)))].map(k=> [k, achvRewardName(k)]).sort((a, b)=> a[1].localeCompare(b[1]));
   const sel = (id, any, cur, opts)=> `<select class="achv-sel" id="${id}" aria-label="${escapeAttr(any)}">${opt('', any, cur)}${opts}</select>`;
   return `<div class="panel achievements-panel">
-    <header class="achv-head">
-      <div class="achv-ring" style="--p:${pct}" aria-hidden="true"><span><b>${claimed}</b><small>of ${total}</small></span></div>
-      <div class="achv-head-txt"><h2>🏆 Achievements</h2><p class="panel-sub">${claimed} of ${total} claimed${ready ? ` · <b>${ready} ready to claim</b>` : ''}</p></div>
-    </header>
-    <button type="button" class="achv-cardbtn${claimAllOpen && ready ? ' has-ready' : ''}" id="achvClaimAll" ${claimAllOpen && ready ? '' : 'disabled'}><span class="acb-ico" aria-hidden="true">${claimAllOpen ? '🎁' : '🔒'}</span><span class="acb-txt">${escapeHtml(TX('ui.ui36-card-rewards'))}</span>${claimAllOpen ? `<b class="acb-n">${ready}</b>` : `<small class="acb-ready">${escapeHtml(TX('ui.pg-map-n', {n: ACHV_CLAIM_ALL_MAP}))}</small>`}</button>
+    <header class="achv-head"><h2>🏆 Achievements</h2><span class="achv-count">${claimed}/${total}</span>${ready > 1 ? `<button type="button" class="btn primary small achv-claim-btn-all" id="achvClaimAll"${claimAllOpen ? '' : ' aria-disabled="true"'}>${claimAllOpen ? '🎁' : '🔒'} ${escapeHtml(TX('ui.ui36-card-rewards'))}${claimAllOpen ? '' : ` <small>${escapeHtml(TX('ui.pg-map-n', {n: ACHV_CLAIM_ALL_MAP}))}</small>`}</button>` : ''}</header>${'' /* 2026-12-25 (UISWARM1, CRIT2-6): locked, it still answers a tap with where it opens; no ring */}
     <div class="achv-bar-row">
       <div class="achv-filters" role="group" aria-label="Show">${f('all', '🏅', 'All', total)}${f('ready', '🎁', 'Ready', ready)}${f('open', '⏳', 'In progress', rows.filter(r=> !r.st.complete).length)}${f('done', '✅', 'Claimed', claimed)}</div>
       <div class="achv-picks">${sel('achvTierSel', TX('ui.achv2-any-tier'), achvTier, Object.keys(ACHV_TIER).map(t=> opt(t, TX('ui.achv2-' + ACHV_TIER[t]), achvTier)).join(''))}${sel('achvRewardSel', TX('ui.achv2-any-reward'), achvReward, kinds.map(k=> opt(k[0], k[1], achvReward)).join(''))}</div>
@@ -15462,7 +15455,7 @@ function wireAchievementsPanel(){
   const redraw = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel(); };
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
   { const t = document.getElementById('achvTierSel'), w = document.getElementById('achvRewardSel'); if(t) t.onchange = ()=>{ achvTier = t.value; redraw(); }; if(w) w.onchange = ()=>{ achvReward = w.value; redraw(); }; } // 2026-12-23 (ACHV2)
-  { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}, ids = []; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; ids.push(d.id); Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return;
+  { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ if(all.getAttribute('aria-disabled')){ denyShake(all); try{ SoundKit.deny(); }catch(e){} showToast(TX('ui.pg-map-n', {n: ACHV_CLAIM_ALL_MAP}), 'warn'); return; } let n = 0; const sum = {}, ids = []; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; ids.push(d.id); Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return;
     const r = all.getBoundingClientRect(), rush = ()=>{ rewardRush(r, sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); }, afterStamp = ()=>{ redraw(); ui27RevealAchvCards(); /* UI27 #12 */ };
     if(!dopa2AchvStamp(ids, rush, afterStamp)){ rush(); afterStamp(); } }; } // 2026-12-24 (DOPA2): each medal stamps onto its row, then the rush
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
@@ -18214,7 +18207,7 @@ function setAdminMode(on){
   // 2026-10-12 (user: "When admin is turned off, remove the admin controls in the card"): redraw what's on screen so no
   // admin button (skirmish panel, card details, Codex) survives the switch.
   if(was !== adminModeEnabled){ try{ document.body.classList.toggle('is-admin', adminModeEnabled); }catch(e){}
-    try{ const cd = document.getElementById('cdCloseBtn'); if(cd) cd.click(); }catch(e){}
+    try{ const cd = document.getElementById('cdCloseXBtn'); if(cd) cd.click(); }catch(e){}
     try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
     try{ if(!matchState && typeof switchTab === 'function' && currentTab) switchTab(currentTab); }catch(e){} }
 }
@@ -18828,7 +18821,7 @@ function deckHeroBannerHTML(){
   // to right; Cost/Wait and Attack-by-Wait mini charts; card count, deck level and castle HP moved
   // into a tooltip (a short deck still shows a visible warning).
   const info = `${total}/${DECK_SIZE} cards · Battle rating ${lvl} · ${castle ? escapeAttr(castle.name) : 'Bramble'} ${castle ? castle.health : 30} HP${leader ? ' · Leader ' + escapeAttr(leader.name) : ''}`;
-  return `<div class="deck-top" id="deckHeroBanner">
+  return `<div class="deck-top${deckStatsOn ? ' is-stats' : ''}" id="deckHeroBanner">
     <div class="dt-smear" aria-hidden="true"><div class="l">${castleTile}</div>${leader ? `<div class="r">${cardTileHTML(leader, {inPlay:true})}</div>` : ''}</div>
     <div class="dt-pair">
       <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
@@ -19325,10 +19318,11 @@ function buyDeckSlot(){
 }
 function deckSlotPanelHTML(where){
   const n = deckSlotsOwned(), used = myDecks.length, st = nextDeckSlotStep(), gate = deckSlotMapGate(st);
+  if(where === 'camp' && !st) return '';
   const pips = Array.from({length: Math.max(n, DECK_SLOT_STEPS[DECK_SLOT_STEPS.length - 1].slot)}, (_, i)=> `<i class="${i < used ? 'is-used' : i < n ? 'on' : ''}"></i>`).join('');
   return `<section class="deck-slot-panel ${where === 'camp' ? 'is-camp' : ''}" id="${where === 'camp' ? 'campDeckSlots' : 'tavernDeckSlots'}" aria-label="${escapeAttr(TX('ui.ui4-slots-title'))}">
     <h3>🗂 ${escapeHtml(TX('ui.ui4-slots-title'))} <b>${used}/${n}</b></h3>${where === 'camp' && st && !gate ? neWalletHTML(['dust', 'gold']) : '' /* 2026-10-24 (package NE, #9) */}
-    <div class="wp-stam-row"><span class="wp-stam-pips ds-slot-pips" role="img" aria-label="${escapeAttr(TX('ui.ui4-slots-aria', {used, n}))}">${pips}</span>
+    <div class="wp-stam-row"><span class="wp-stam-pips ds-slot-pips" role="img" ${where === 'camp' ? 'hidden' : ''} aria-label="${escapeAttr(TX('ui.ui4-slots-aria', {used, n}))}">${pips}</span>
     ${!st ? `<small>${escapeHtml(TX('ui.ui4-slots-full'))}</small>` : gate ? `<small>${escapeHtml(TX('ui.ui4-slots-gate', {slot: st.slot, map: gate}))}</small>`
       : `<button type="button" class="btn small" data-deck-slot-buy="${where}" ${deckSlotAffordable(st) ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.ui4-slots-buy', {slot: st.slot}))}${btnCostHTML(st.cost)}</button>`}</div></section>`;
 }
@@ -19337,7 +19331,7 @@ function deckSlotPanelHTML(where){
 // tapping it starts a new deck there. The slot just opened stitches itself in (neSlotJustOpened: .is-new).
 let neSlotJustOpened = 0;
 function neEmptySlotsHTML(){
-  if(adminModeEnabled) return ''; const free = Math.max(0, deckSlotsOwned() - myDecks.length); if(!free) return '';
+  const free = adminModeEnabled ? 1 : Math.max(0, deckSlotsOwned() - myDecks.length); if(!free) return '';
   return Array.from({length: free}, (_, i)=> `<button type="button" class="dmp-btn ne-slot ${neSlotJustOpened && i === free - 1 ? 'is-new' : ''}" data-ne-slot="1" aria-label="${escapeAttr(TX('ui.ne-slot-empty'))}"><span class="ne-slot-case" aria-hidden="true"><i class="ne-slot-stitch"></i><span class="ne-slot-clasp"></span></span><span class="ne-slot-txt"><b>${escapeHtml(TX('ui.ne-slot-empty'))}</b><small>${escapeHtml(TX('ui.ne-slot-tap'))}</small></span></button>`).join('');
 }
 function wireDeckSlots(root, rerender){ (root || document).querySelectorAll('[data-deck-slot-buy]').forEach(b=> b.onclick = ()=>{ const r = buyDeckSlot();
@@ -20180,20 +20174,13 @@ function renderPlayerSubTab(body){
     <div class="panel deckbuilder-panel">
       ${deckHeroBannerHTML()}
       ${'' /* 2026-10-15 (user: "Remove the 'Cards' pill - it's useless."): no "🃏 Cards" heading pill over the count line */}
-      <!-- 2026-09-20, per explicit request ("the 20/20 cards label and warning should be just
-           above the deck preview"): this used to sit up in the panel-sub line right under the
-           "Build your deck" heading, separated from the actual deck-preview chips below by the
-           whole Bramble-picker and leader-slot sections. Moved to sit immediately above
-           #myDeckList instead, so the count/warning reads together with the thing it's counting. -->
-      ${'' /* 2026-10-15 (user: "the Save button should be on the same row as 'Ready to play'"): the save bar (state, Discard, 💾 Save deck)
-           sits at the end of the "20/20 cards ✓ ready to play" row instead of floating in the window's corner. */}
-      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
-      <div class="deck-do"><button type="button" class="btn small primary" id="deckFindBtn">🔍 ${escapeHtml(TX('ui.deck2-add-cards'))}</button><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button></div>${'' /* 2026-12-23 (package DECK2): find new cards, and Suggest swap */}
+      <div class="de-deck">
+      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
       <div class="deck-list-mini" id="myDeckList"></div>
-      <h3 class="deck-add-head" id="deckAddHead">${escapeHtml(TX('ui.deck2-add-cards'))}</h3>
-      <p class="panel-sub deck-add-help">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
+      </div>
+      <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 Search card name…">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs) /* 2026-10-21 (package TX, owner: "every filter power in codex to be in the deck editors"): types (with the hierarchy), animal, phylum, rarity, archetype, skills and groups, sorts both ways */}
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -20201,8 +20188,10 @@ function renderPlayerSubTab(body){
         ${neShiftHintHTML() /* 2026-10-24 (package NE, owner 11:15): the Shift chip's hint (was the 🗂 finishes toggle: finishes live in the copy fan now) */}
       </div>
       <div class="pool-grid" id="myDeckPool"></div>
+      </div>
     </div>
 `;
+  { const pn = document.getElementById('dkPanel'); if(pn){ pn.prepend(document.getElementById('dkSort'), document.getElementById('dkSortDir')); pn.append(...body.querySelectorAll('#deckKindFilter, #deckLevelFilter, .ui35-view, #neShiftHint')); } } // 2026-12-25 (UISWARM1): search and Filters only, the rest in the panel
   stickyControls('camp', ['deckSearch', 'deckKindFilter', 'deckLevelFilter']); // 2026-10-16: the pool's filters are as you left them (2026-10-21, package TX: the bar keeps its own, deckCfState)
   renderMyDeckPanels();
   wireCardTileFlourish(body); // the Bramble/castle picker tiles above (myDeckPool's own pool tiles are already wired inside renderMyDeckPanels)
@@ -20220,8 +20209,7 @@ function renderPlayerSubTab(body){
   document.getElementById('deckKindFilter').addEventListener('change', renderMyDeckPanels);
   document.getElementById('deckLevelFilter').addEventListener('change', renderMyDeckPanels);
   { const sh = document.getElementById('neShiftHint'); if(sh) sh.addEventListener('click', ()=>{ neShowLimits = !neShowLimits; sh.classList.toggle('is-on', neShowLimits); sh.setAttribute('aria-pressed', neShowLimits); const pool = document.getElementById('myDeckPool'); if(pool) pool.classList.toggle('ne-show-limits', neShowLimits); }); } // 2026-10-24 (package NE)
-  { const sb = document.getElementById('deckStackFx'); if(sb) sb.addEventListener('click', ()=>{ deckStackTreatments = !deckStackTreatments; try{ localStorage.setItem('bramblewood_deck_stackfx', deckStackTreatments ? 'stacked' : 'apart'); }catch(e){} sb.textContent = deckStackTreatments ? '🗂 Finishes stacked' : '🗂 Finishes apart'; sb.setAttribute('aria-pressed', deckStackTreatments); renderMyDeckPanels(); }); }
-  document.getElementById('deckFindBtn').addEventListener('click', ()=>{ const q = document.getElementById('deckSearch'); document.getElementById('deckAddHead').scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); q.focus({preventScroll: true}); });
+  document.getElementById('deckAllBtn').addEventListener('click', e=> e.currentTarget.setAttribute('aria-pressed', document.getElementById('myDeckList').classList.toggle('is-all'))); // 2026-12-25 (UISWARM1): a phone shows the deck as one swipeable row
   document.getElementById('deckSwapBtn').addEventListener('click', ()=> openDeckSwapSheet(null));
   wireDeckTop();
   wireDeckListDrop();
@@ -22717,7 +22705,7 @@ function wandererMysteryLineHTML(){ return `❓ Mystery Boosters: <b>${mysteryPa
 function wanderingMerchantShopHTML(){
   const w = wanderingMerchantToday(); if(!w) return '';
   const st = wandererState();
-  if(!st.found) return `<div class="wander-card is-unknown" id="wanderCard"><span class="wc-ico" aria-hidden="true">🧭</span><div class="wc-body"><b>A wandering merchant is out on the map today.</b><span>Find their barrow for a deal they only offer once.</span></div></div>`;
+  if(!st.found) return `<div class="wander-card is-unknown" id="wanderCard"><span class="wc-ico" aria-hidden="true">🧭</span><div class="wc-body"><b>A wandering merchant is out on the map today.</b></div></div>`;
   const p = wandererDealPack();
   const left = `<span class="wc-timer" data-wander-timer>leaves in ${fmtCountdown(msToLocalMidnight())}</span>`;
   if(!p) return `<div class="wander-card" id="wanderCard"><span class="wc-ico" aria-hidden="true">${w.icon}</span><div class="wc-body"><b>${escapeHtml(w.name)}</b><span>At ${escapeHtml(w.mapName)}, ${left}.</span></div></div>`;
@@ -26285,7 +26273,7 @@ function errandsBoardHTML(){
   const act = e.active.map(x=>{ const t = ERRAND_TEMPLATES.find(z=> z.id===x.tid) || {mu:0.05, label:x.label}, v = errandProgress(x), done = v >= x.goal;
     const inner = `<div class="er-task"><span class="er-k">Task</span><span class="er-task-l">${escapeHtml(x.label)}</span></div>
       <div class="er-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${x.goal}" aria-valuenow="${v}" aria-label="${escapeAttr(x.label)}"><span class="er-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}<small>/${x.goal}</small></b></div>`;
-    const foot = done ? `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><span class="er-claimhint" aria-hidden="true">🎁 Click to claim</span>` /* 2026-10-31 (UI10, EE1): the writ itself is the button */
+    const foot = done ? `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><span class="er-claimhint" aria-hidden="true">🎁 Claim</span>` /* 2026-10-31 (UI10, EE1): the writ itself is the button */
       : `<span class="er-meta">Taken ${escapeHtml(day(x.at))}</span><button type="button" class="er-drop" data-errand-drop="${x.id}" title="Give up this quest">✕ Drop</button>`;
     return writ(t, x.who, done ? 'is-ready' : '', done ? 'Done: claim it' : '', inner, foot, 'er:' + x.id, done ? x.id : ''); }).join('');
   const offers = e.offers.map(o=>{ const t = ERRAND_TEMPLATES.find(z=> z.id===o.tid); if(!t) return '';
@@ -26319,7 +26307,7 @@ function questsModalHTML(){
         <div class="qn-label">${escapeHtml(x.label)}</div>
         <div class="qn-prog"><span class="qn-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}/${x.goal}</b></div>
         <div class="qn-note-rw">${rewardChips(Object.fromEntries(Object.entries(rw).filter(([k])=> k !== 'xp')))}<span class="qn-rw" title="Experience">⭐ ${rw.xp}</span></div>
-        <div class="qn-foot">${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Click to claim</span>' : ''}
+        <div class="qn-foot">${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Claim</span>' : ''}
           ${canSwap ? `<button type="button" class="qn-swap" data-swap-id="${x.id}" title="Swap this notice for another, free once a day">🔄 Swap</button>` : ''}</div>
       </div>`; }).join('');
     return `<section class="qn-board qn-daily">
@@ -26341,7 +26329,7 @@ function questsModalHTML(){
             <div class="qn-label">${escapeHtml(x.label)}</div>
             <div class="qn-prog"><span class="qn-bar"><span style="width:${Math.round(v/x.goal*100)}%"></span></span><b>${v}/${x.goal}</b></div>
             <div class="qn-note-rw">${rewardChips(t.reward)}${kind === 'weekly' ? `<span class="qn-rw-each" title="${escapeAttr(TX('ui.econ3-each-tip'))}">${escapeHtml(TX('ui.econ3-each'))}</span>` : '' /* 2026-11-03 (package ECON3, ECON2-2; owner 20:34 "ECON2-2 OK"): claimQuest pays the tier's reward for every quest claimed, so the board says "each" */}</div>
-            ${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Click to claim</span>' : ''}
+            ${got ? '<span class="qn-stamp" aria-label="Claimed">Claimed</span>' : done ? '<span class="qn-claimhint" aria-hidden="true">🎁 Claim</span>' : ''}
           </div>`; }).join('')}</div>
       </div>`).join('')}
       ${hidden>0 ? `<div class="qn-more">🔒 ${hidden} more tier${hidden===1?'':'s'} pinned underneath, revealed when this one is done</div>` : ''}
@@ -26399,16 +26387,13 @@ function questsModalShellHTML(dailyBoard, section, nextMon, now){
       ${stShown ? `<button type="button" role="tab" class="qn-tab ${onSt ? 'is-on' : ''}" data-qn-tab="scales" aria-selected="${onSt}" aria-label="Scale Trail">🐉 <span class="st-tab-long">Scale </span>Trail${scaleTrailTabBadge()}</button>` : ''}
     </div>`;
   const body = onSt ? scaleTrailJournalHTML() : onErr
-    ? `<p class="qn-sub">The favours folk asked of you on the road. Take one, finish it, and claim the reward.</p>
-       <div class="qn-cork er-cork">${errandsBoardHTML()}</div>`
-    : `<p class="qn-sub">Jobs posted around the Bramblewood. Finish one, take it down, and claim the reward.</p>
-       ${'' /* 2026-10-31 (UI10, EE1): the top summary ("Your dailies") is gone; Daily and Weekly stay */}
+    ? `<div class="qn-cork er-cork">${errandsBoardHTML()}</div>`
+    : `${'' /* 2026-10-31 (UI10, EE1): the top summary ("Your dailies") is gone; Daily and Weekly stay */}
        <div class="qn-cork">
          ${dailyBoard()}
          ${section('weekly', 'Weekly', nextMon - now)}
          ${journeysHTML()}
-       </div>
-       <p class="qn-medals-moved">🏅 Medals are on your <button type="button" class="btn small ghost" id="qnToProfile">Profile</button></p>`;
+       </div>`;
   return `<div class="modal quests-modal qn-modal" role="dialog" aria-labelledby="qsTitle">
     <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 Notices</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
     ${tabs}
@@ -26508,7 +26493,6 @@ function openQuestsModal(focus){
     if(!t && noticesSubTab !== 'notices'){ noticesSubTab = 'notices'; openQuestsModal(); t = overlay.querySelector(b.dataset.qnGo); }
     if(!t) return;
     try{ t.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }catch(_){} t.classList.remove('qn-flash'); void t.offsetWidth; t.classList.add('qn-flash'); }));
-  { const tp = overlay.querySelector('#qnToProfile'); if(tp) tp.onclick = ()=>{ close(); switchTab('profile'); }; }
 }
 // Quest board entrance (2026-10-10, user: "Clicking into the Quest board should show an animation bringing the board up,
 // with some papers flying around"): the board swings up from below with a bump, and loose notices flutter off it.
@@ -27057,7 +27041,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<span class="ar3-chip" title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></span>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -27100,7 +27084,7 @@ function renderArenaSubTabInner(body, title){
           : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`) /* 2026-11-19 (package REL2): the first-visit PvP line, until a first match */ + live}
       </section>`;
   body.innerHTML = `
-    <div class="ar3-scene map-theme-marena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
+    <div class="ar3-scene map-theme-marena uwr-arena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
       <i class="ar2-bunting" aria-hidden="true"></i>
       <div class="ar3-motes" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*41)%92 + 4}%; animation-delay:${-((k*1.7)%8).toFixed(1)}s; animation-duration:${8 + (k*0.7)%5}s"></i>`).join('')}</div>
       <h2 class="sr-only">🏟️ ${escapeHtml(title)}</h2>
@@ -27114,6 +27098,7 @@ function renderArenaSubTabInner(body, title){
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
+  body.querySelector('[data-uwr-go]')?.addEventListener('click', ()=> switchTab('ranking')); // 2026-12-25 (UISWARM1-RANKING): the rank chip opens Ranking
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
   econ4WireShelf(body, ()=> renderArenaSubTab(body));
@@ -29895,6 +29880,13 @@ function proMapNodesHTML(map, positions){
 // path links): the map's skirmish node (N-SK, and the X-REF one) sat a fixed step from the reward node, which on some layouts is right on the road
 // between two fights, so it read as a stop on that road. Its spot is now the nearest one around the reward node that keeps clear of every road
 // (as drawn: requires links, no Ambush) and of every fight. Map %, the same units as positions; null where no clear spot is found (old step).
+// 2026-12-25 (package MAPUI1): on a phone an authored map's stops stand at least 56 px apart (w / h: the canvas in px); a straight run of them zigzags.
+function mapSpread(pos, w, h){
+  const out = pos.map((p, i)=> p && {...p, x: p.x * w / 100, y: p.y * h / 100 + (i % 2 ? 4 : -4)});
+  for(let k = 0; k < 80; k++) out.forEach((a, i)=>{ if(a) out.forEach((b, j)=>{ if(!b || j <= i) return; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if(d >= 56) return;
+    const m = (56 - d) / 2 / d; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; [a, b].forEach(q=>{ q.x = Math.min(w * .93, Math.max(w * .07, q.x)); q.y = Math.min(h * .92, Math.max(h * .08, q.y)); }); }); });
+  return out.map(p=> p && {...p, x: p.x * 100 / w, y: p.y * 100 / h});
+}
 function ui14ProSpots(map, positions, base, n){
   const out = []; if(!map || !positions || !n) return out;
   const idx = {}; map.nodes.forEach((nd, i)=> idx[nd.key] = i);
@@ -29904,8 +29896,9 @@ function ui14ProSpots(map, positions, base, n){
     reqs.forEach(k=>{ const j = idx[k]; if(j === undefined || map.nodes[j].ambush || !positions[j]) return; segs.push([positions[j], P]); }); });
   const segDist = (p, a, b)=>{ const dx = b.x - a.x, dy = b.y - a.y, L = dx*dx + dy*dy; let t = L ? ((p.x - a.x)*dx + (p.y - a.y)*dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t*dx), p.y - (a.y + t*dy)); };
   const cands = []; [11, 14, 18, 23, 29].forEach(r=>{ for(let k = 0; k < 16; k++){ const a = k * Math.PI / 8 + (r % 2 ? Math.PI / 16 : 0); cands.push({x: base.x + Math.cos(a) * r, y: base.y + Math.sin(a) * r * 1.1}); } });
+  const far = (a, b, pct)=> innerWidth < 768 ? Math.hypot((a.x - b.x) * (innerWidth - 36), (a.y - b.y) * Math.max(260, innerHeight - 340)) >= 5200 : Math.hypot(a.x - b.x, a.y - b.y) >= pct; // 2026-12-25 (MAPUI1): 52 px on a phone
   for(let i = 0; i < n; i++){
-    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> Math.hypot(c.x - p.x, c.y - p.y) >= 9) && out.every(o=> !o || Math.hypot(c.x - o.x, c.y - o.y) >= 8));
+    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> far(c, p, 9)) && out.every(o=> !o || far(c, o, 8)));
     out.push(pick ? {x: +pick.x.toFixed(2), y: +pick.y.toFixed(2)} : null);
   }
   return out;
@@ -31747,17 +31740,37 @@ function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 // 2026-12-24 (package NAV6, owner 02:25): the map-name pill sits under the profile icon, the map's description under it (a tap folds it for this visit);
 // the pill opens the map list over itself, scrolled so the pill's map is the first row, in the same place.
 let cqNoteFolded = null;
+// 2026-12-25 (package MAPUI1): number + symbol, and the map's controls sit with the name in the top bar (cqBarPlace), not over the map.
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
-  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '';
-  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote">${escapeHtml(note)}</button>` : ''}</div>`);
-  mainEl.classList.toggle('has-note', !!map);
-  const b = lay.querySelector('#cqMapPill'), row = b.parentElement, bar = document.querySelector('.topbar-wrap');
-  const head = ()=>{ const last = row.querySelector('.cq-note:not(.is-gone)') || b; mainEl.style.setProperty('--cq-head', Math.round(row.offsetTop + last.offsetTop + last.offsetHeight - mainEl.offsetTop + 8) + 'px'); };
-  row.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 4) + 'px';
-  head(); b.onclick = ()=> cqMapMenu(b);
-  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); head(); setTimeout(()=> n.remove(), reducedMotion() ? 0 : 350); };
+  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '', n0 = map ? mapNumberOf(map.id) : null;
+  const head0 = map ? `${n0 == null ? '' : `<b class="cq-n">${n0}</b> `}${escapeHtml(map.icon || '')} ${escapeHtml(map.name)}` : escapeHtml(label);
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: map ? `${n0 == null ? '' : n0 + ' '}${map.name}` : label}))}"><span>${head0}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote" title="${escapeAttr(note)}">${escapeHtml(note)}</button>` : ''}</div>`);
+  mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
+  const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
+  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
+}
+// PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
+function cqBarPlace(mainEl, row){
+  if(!row.isConnected) return;
+  const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
+  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
+  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
+  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  row.classList.toggle('is-tight', wide && right - left < 500);
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+}
+window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
+// 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
+function mapCentred(pos, shown){
+  const on = pos.filter((p, i)=> p && shown(i)); if(!on.length) return pos;
+  const mid = k=> (Math.min(...on.map(p=> p[k])) + Math.max(...on.map(p=> p[k]))) / 2, dx = 50 - mid('x'), dy = 50 - mid('y');
+  return pos.map(p=> p && Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x + dx)), y: Math.min(95, Math.max(5, p.y + dy))}));
 }
 function cqMapMenu(pill){
   const row = pill.parentElement, list = document.getElementById('conquestMapList'); if(!list || row.querySelector('.cq-map-menu')) return;
@@ -31768,11 +31781,17 @@ function cqMapMenu(pill){
   list.querySelectorAll('.conquest-map-item').forEach(chip=>{
     const here = chip.classList.contains('selected'), locked = chip.classList.contains('locked'), it = document.createElement('button'), q = c=> (chip.querySelector(c) || {}).textContent || '';
     it.type = 'button'; it.className = 'cq-row' + (here ? ' is-here' : '') + (locked ? ' is-locked' : ''); it.setAttribute('role', 'menuitem'); if(chip.dataset.mapid) it.dataset.mapid = chip.dataset.mapid;
-    it.textContent = here ? pill.querySelector('span').textContent + ' ▴' : `${locked ? '🔒' : q('.cmi-ico')} ${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}`.trim();
+    const num = q('.cmi-num'), ico = chip.querySelector('.cmi-ico'); // 2026-12-25 (MAPUI1): number + symbol; the emoji are images, so their nodes are copied
+    if(num) it.insertAdjacentHTML('beforeend', `<b class="cq-n">${num}</b>`);
+    if(ico) it.append(...ico.cloneNode(true).childNodes, ' ');
+    it.append(`${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}${here ? ' ▴' : ''}`);
     if(chip.title) it.title = chip.title; if(here){ it.setAttribute('aria-current', 'true'); cur = it; } if(locked) it.setAttribute('aria-disabled', 'true');
     it.onclick = ()=>{ if(locked){ denyShake(it); showToast(chip.title, 'warn'); return; } close(here); if(!here) chip.click(); };
     menu.appendChild(it);
   });
+  const nt = row.querySelector('.cq-note'); // 2026-12-25 (MAPUI1): where the bar has no room for the description (phones), it is in the list, under this map's row
+  if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'}); // over the pill
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation(); /* 2026-12-24 (NAV6): not the map's arrow travel */ const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });
   if(cur){ const tail = document.createElement('i'); tail.style.cssText = `flex:none; height:${Math.max(0, menu.clientHeight - (menu.scrollHeight - cur.offsetTop))}px`; menu.appendChild(tail); menu.scrollTop = cur.offsetTop; cur.focus({preventScroll: true}); }
@@ -31886,13 +31905,6 @@ function conquestPanTo(mapId, body, progress){
 // 2026-10-08 (user: "settings, home and energy can be fitted into the existing map UI; then remove
 // the header and expand the map"): the Home / Settings / Energy cluster is overlaid on the map's top
 // right, beside the compass, and the row it used to sit on collapses when it has no sub-tabs.
-// 2026-10-08 (user): the Bramblewood Arena logo at the top left goes Home (not mid-match).
-(function wireBrandHome(){
-  const go = ()=>{ if(matchState && !matchState.over) return; if(typeof exitConquestImmersive==='function') exitConquestImmersive(); switchTab('home'); };
-  const bind = ()=>{ const b = document.getElementById('brandHomeBtn'); if(!b || b.dataset.wired) return; b.dataset.wired = '1';
-    b.addEventListener('click', go); b.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else setTimeout(bind, 0);
-})();
 // Rotating tips (2026-10-08, user: "this tip should change here and there, from a collection of
 // cool tips; they move and fade out"). Shuffled once per page, one every ~7 s, each sliding in,
 // holding, then drifting out. Pauses while the tab is hidden.
@@ -32640,14 +32652,16 @@ function renderConquestSubTab(body){
     return;
   }
   const trailOn = mapTrailOn(map); // 2026-12-19 (UIUX1-D2)
-  const positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
-  const genDecor = generatedMapDecor(map, positions);
+  let positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
   // 2026-12-19 (UIUX1-D2, owner pick: board 7, fog of war): only the stop(s) to fight now and the ones they open show; the rest of the trail is under fog (the boss keeps his own mist). Not in the layout editor, Admin Mode, the tutorial phase, or the endless / tower / daily / side maps.
   const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss)); // 2026-12-25 (MAPUI1)
+  if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340)); // 2026-12-25 (MAPUI1)
+  const genDecor = generatedMapDecor(map, positions); // after the stops have moved, so no tree lands on one
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
@@ -32836,13 +32850,12 @@ ${fogHTML}
     // the name stays in the tooltip and for screen readers.
     // 2026-12-16 (package WORLDMAP1): the chips carry their map's number and the middle one the current map's, tinted by tier (Maps 0-20 / 21+)
     const edgeNum = m=> m.sub ? '' : `<em class="we-n tier-${tierNum(mapNumberOf(m.id))}" aria-hidden="true">${mapNumberOf(m.id)}</em>`;
-    const hereN = mapNumberOf(map.id), hereT = tierNum(hereN);
     const edge = (m, side)=>{ if(!m) return ''; const open = isMapUnlocked(m, progress), lbl = (map.sub ? 'Climb back out to ' : side==='left' ? 'Back to ' : 'On to ') + m.name + (open ? '' : ' (locked)');
       const editing = !!(conquestLayoutEdit || conquestLinkEdit);
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right') + (hereN == null ? '' : `<div class="world-edge-here tier-${hereT}" role="status" aria-label="${escapeAttr(TX('ui.mapsk-map', {n: hereN}) + (hereT === 3 ? '' : ' · ' + TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1')))}"><b>${escapeHtml(TX('ui.mapsk-map', {n: hereN}))}</b>${hereT === 3 ? '' : `<span>${escapeHtml(TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}</span>`}</div>`));
+      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       // Swipe to the next map (2026-10-12, user: "Pressing down moves me to the next map"): only a quick, clearly sideways
       // finger swipe on the open map counts. A mouse press, a press that starts on a node or button, a slow drag, or a press
@@ -36239,8 +36252,8 @@ function rel3PaintMoment(){
 }
 function rel3MomentOn(){ return tutorialRewardPopPending || !!document.querySelector('.is-first-deck .tr-moment'); }
 function openStarterDeckStep(pick, onDone){
-  // 2026-10-15: the 8 cards you are shown (starterDeckParts.shown) + Part I's reward; the rest of the 17 goes in quietly.
-  const defs = getCardDefs(), counts = Object.assign({}, starterDeckParts(pick).shown);
+  // 2026-12-25 (UISWARM1, CRIT1-4): the whole deck claimTutorialWin saves, each card named with its copies
+  const defs = getCardDefs(), counts = Object.assign({}, starterDeckParts(pick).all);
   const rewards = grantTutorialSeriesRewardsPreview(pick).filter(id=> defs[id]);
   // 2026-10-12 (user: "when we get those 3 cards - then im told to put those cards in my deck - put those 3 cards in my deck
   // too!"): the tutorial's reward cards are in the grid and fly into the deck with the rest (claimTutorialWin adds them).
@@ -36251,8 +36264,8 @@ function openStarterDeckStep(pick, onDone){
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">Tutorial complete</p>
     <h2>🃏 Your first deck</h2>
-    <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: DECK_SIZE}))}</p>
-    <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
+    <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: deckTotal(counts)}))}</p>
+    <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}"><span class="ss-face">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}</span><span class="ss-name">${escapeHtml(defs[id].name)}</span>${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count"></b></div>
       <button type="button" class="btn primary big" id="ssAdd">🌰 ${escapeHtml(TX('ui.uxf-take-deck'))}</button></div>
@@ -37221,6 +37234,9 @@ function settleExpeditionFight(m){
   return (m.rogueResult = out);
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
+// 2026-12-25 (package EXSHELL1, CRIT1-5): the hearts left and the wins of 10, and after a loss one tip that belongs to a run (no deck to rework)
+function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && m.rogue.kind !== 'boss' ? expeditionLoad().run : null; if(!run) return ''; const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
+  return `<p class="ex4-res" role="status"><span aria-hidden="true">${'❤️'.repeat(run.hearts)}${'🤍'.repeat(Math.max(0, max - run.hearts))}</span> ${escapeHtml(TX('ui.exs-res-' + k, {n: run.wins, max: BramblewoodRogue.EX.WIN}))}</p>${k === 'l' && !run.over ? `<p class="ex4-restip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.exs-tip'))}</p>` : ''}${run.healed ? `<p class="ex4-restip">❤️ ${escapeHtml(TX('ui.exs-heart-back'))}</p>` : ''}`; } // 2026-12-25 (EXLOOP1 review): a heart that came back is said here
 function expeditionDecideNow(m){
   if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
   const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
@@ -37356,230 +37372,9 @@ const bwExpedition = {
 };
 try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
 // ROGUE2_FIGHT:END
-// ROGUE2_UI:BEGIN (2026-12-16, package ROGUE5): the Expedition's screens on the run model; every change goes through expeditionUpdate, so the save is written after each stop.
-// The screen follows the saved run (a reload or a cloud merge lands on the same one); expView only holds the pages that are not the run's own.
+// ROGUE2_UI (2026-12-16, ROGUE5) / EXSHELL1 (2026-12-25): the Expedition's screens are bramblewood-expedition-ui.js (a load-on-first-use group, tools/build/load_groups.json); only the hooks other code needs at once stay here.
 let expView = 'front', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); } // after Tutorial Part 1, signed in or not (spec 8)
-function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
-  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'}; // ROGUE7 (2026-12-23): + the activities
-function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
-function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
-// ROGUE7 (2026-12-23, OWNER1223-ROGUE2): an artefact's look: icon, name, its effect lines (one TX text each, so each translates), rarity and tier.
-// The four first relics keep their texts; a perk artefact reads as its Wildpaths perk.
-function expRelicInfo(id){
-  const R = BramblewoodRogue, a = Object.prototype.hasOwnProperty.call(R.ARTS, id) ? R.ARTS[id] : {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: String(id), lines: [], r: a.r, t: a.t};
-  const old = {oldMap: 'oldmap', satchel: 'satchel', mossyStone: 'moss', purse: 'purse'}[id];
-  if(old){ out.name = TX('ui.ex-r-' + old); out.lines = [TX('ui.ex-r-' + old + '-d')]; }
-  else if(Object.prototype.hasOwnProperty.call(R.PERK_TOP, id)){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
-  else if(a.i){ out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
-  out.desc = out.lines.join(' · ');
-  return out;
-}
-const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
-function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
-function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
-// The fx language as lines a player reads (bramblewood-rogue.js ROGUE7 lists the keys).
-function expFxLines(fx){
-  const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
-  ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
-  ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
-  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
-  if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
-  [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
-  const m = fx.army; if(m){ const who = expWhoText(m.f);
-    if(m.atk && m.hp) out.push(TX('ui.ex-fx-army-ah', {who, n: m.atk, v: m.hp})); else if(m.atk) out.push(TX('ui.ex-fx-army-a', {who, n: m.atk})); else if(m.hp) out.push(TX('ui.ex-fx-army-h', {who, n: m.hp}));
-    Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
-  return out;
-}
-function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
-function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
-function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
-  return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}><i aria-hidden="true">${a.icon}</i><span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
-// FIELDKINDS1 rows for the run's fields in a fight (icon and card colour; words: TX ui.fk-ex<Kind>-name / ui.fk-ex<Kind>)
-try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
-  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
-function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {}; // o.pop: the id the card pop reads (EXPASYNC5L: a v 4 card's Level 10 copy)
-  return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''}${o.pop ? ` data-defid="${escapeAttr(o.pop)}"` : ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}</${o.tag || 'span'}>`; }
-function expArmyHTML(run, defs, sel){ return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: sel ? 'button' : 'span', attrs: sel ? `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"` : '', sel: sel && expSelect.ids.includes(id)})).join('')}</div>`; }
-function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
-  return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
-    <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
-    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
-}
-// ROGUE7 (2026-12-23): what the run carries besides cards: artefacts (rarity colour, tap for the effect), the Temple's fields, the Forge's Bramble stats
-function expKitHTML(run){
-  const R = BramblewoodRogue, fm = R.fightMods(run), chip = (icon, name, tip, style)=> `<span class="ex-relic" ${style || ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(name + ': ' + tip)}"><i aria-hidden="true">${icon}</i>${escapeHtml(name)}</span>`;
-  const arts = run.relics.map(id=>{ const a = expRelicInfo(id); return chip(a.icon, a.name, a.desc, expRarityStyle(a.r)); }).join('');
-  const fields = (run.field || []).filter(id=> R.TEMPLE[id]).map(id=> chip(R.TEMPLE[id].i, TX('ui.ex-op-' + id), expFxLines(R.TEMPLE[id].fx).join(' · '))).join('');
-  const br = [fm.arm ? TX('ui.ex-fx-arm', {n: fm.arm}) : '', fm.sh ? TX('ui.ex-fx-sh', {n: fm.sh}) : '', R.brOf(run).mend ? TX('ui.ex-fx-winHeal', {n: R.brOf(run).mend}) : ''].filter(Boolean);
-  return (arts ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-artefacts'))}</p><div class="ex-relics">${arts}</div>` : '') + (fields ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-fields'))}</p><div class="ex-relics">${fields}</div>` : '')
-    + (br.length ? `<p class="ex-chips">${br.map(t=> `<span class="ex-chip">🌿 ${escapeHtml(t)}</span>`).join('')}</p>` : '');
-}
-function expTile(id, defs, run, attrs, label){ const v4 = expIsV4(run), d = v4 ? expV4Def(id, run) : defs[id]; if(!d) return ''; if(v4 && !label) return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}</button>`; // EXPASYNC5L: a v 4 card, its Level 10 form, no level shown
-  return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
-const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
-// The map is drawn here and nowhere else (ROGUE2-1: lanes); a different shape replaces expMapHTML and reachable() only.
-function expMapHTML(run){
-  const R = BramblewoodRogue, map = R.makeMap(run.seed, run.v)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
-  const at = (r, l)=> r === 4 ? [50, Y[4]] : [X[l], Y[r]], went = (r, l)=> path[r - 1] === String(l);
-  let lines = '', nodes = '';
-  for(let r = 1; r < 4; r++) for(let l = 0; l < 3; l++) [l - 1, l, l + 1].filter(n=> n >= 0 && n < 3).forEach(n=>{
-    if(r === 3 && n !== l) return; const a = at(r, l), b = at(r + 1, r === 3 ? 1 : n), on = went(r, l) && (r === 3 ? true : went(r + 1, n));
-    lines += `<line class="${on ? 'went' : ''}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; });
-  for(let r = 1; r <= 4; r++) for(let l = 0; l < 3; l++){
-    if(r === 4 && l !== 1) continue; const kind = r === 4 ? 'boss' : map[r - 1][l], p = at(r, l), nextOk = reach.some(s=> s.row === r && s.lane === (r === 4 ? 1 : l)), done = r <= path.length && went(r, l);
-    const cls = `ex-n ${kind === 'boss' ? 'boss' : ''} ${done ? 'done' : nextOk ? 'next' : 'dim'}`, name = expKindText(kind), st = `left:${p[0]}%;top:${p[1]}%`;
-    nodes += nextOk ? `<button type="button" class="${cls}" style="${st}" data-ex="enter" data-v="${r === 4 ? 1 : l}" aria-label="${escapeAttr(TX('ui.ex-stop-aria', {kind: name, row: r}))}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></button>`
-      : `<span class="${cls}" style="${st}" role="img" aria-label="${escapeAttr(name)}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></span>`; }
-  return `<div class="ex-board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div>
-    <p class="ex-legend">${['fight', 'elite', 'event', 'lab', 'forge', 'altar', 'temple', 'peddler', 'camp', 'boss'].filter(k=> k === 'boss' || map.some(row=> row.includes(k))).map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`; // ROGUE7 (2026-12-23): only this act's kinds
-}
-function expHandoffHTML(run){
-  const p = run.pending, foe = expeditionFoeNode(run), defs = referenceBaseDefs(), rule = expeditionFightRule(run, loadResumeSnapshot()), name = foe ? foe.node.name : expKindText(p.kind);
-  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){ // ROGUE7 (2026-12-23): the Old Map and the Star Map (fx scout)
-    const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
-    old = `<p class="ex-sub">${escapeHtml(TX('ui.ex-oldmap'))}</p><div class="ex-thumbs">${ids.sort().map(id=> expThumb(id, defs, {n: foe.node.deck[id]})).join('')}</div>`; }
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.kind] || '⚔️'}</div><h2>${escapeHtml(name)}</h2><p class="ex-sub">${escapeHtml(expKindText(p.kind))} · ${escapeHtml(TX('ui.ex-act', {n: run.act}))}</p>${old}
-    ${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-cutshort'))}</p>` : ''}${expTipHTML(run.done)}
-    <button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.ex-tobattle'))}</button></div>`;
-}
-function expSelectHTML(run, defs){
-  const need = expSelect.need, R = BramblewoodRogue, opt = expSelect.opt; // ROGUE7 (2026-12-23): an activity's option names the cards each pick may take (optTargets)
-  const pool = opt ? [...new Set(R.optTargets(expeditionCtx(), run, opt, Math.min(expSelect.ids.length, need - 1)).concat(expSelect.ids))] : expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2>${opt && opt.id === 'devour' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-devour-hint'))}</p>` : ''}<div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id), pop: expIsV4(run) ? expV4Id(id, run) : null})).join('')}</div>
-    <div class="ex-row"><button type="button" class="btn ghost" data-ex="selcancel">${escapeHtml(TX('ui.ex-cancel'))}</button><button type="button" class="btn primary" data-ex="selok" ${expSelect.ids.length === need ? '' : 'disabled'}>${escapeHtml(TX('ui.ex-confirm'))}</button></div></div>`;
-}
-function expStepHTML(run, defs){
-  const s = run.pending.steps[0], R = BramblewoodRogue;
-  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
-    <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
-  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
-  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-art'))}</h2><div class="ex-list">${s.o.map((id, i)=> expArtLine(id, `data-ex="choose" ${expC({pick: i})}`)).join('')}</div></div>`;
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
-}
-function expOutcomeText(o){ const out = [];
-  if(o.fight) out.push(TX('ui.ex-o-fight')); if(o.shells) out.push(o.shells < 0 ? TX('ui.ex-o-pay', {n: -o.shells}) : TX('ui.ex-o-gain', {n: o.shells})); if(o.hp) out.push(o.hp < 0 ? TX('ui.ex-o-lose', {n: -o.hp}) : TX('ui.ex-o-heal', {n: o.hp}));
-  return out.length ? out.join(' · ') : TX('ui.ex-o-walk'); }
-function expEventHTML(run){
-  const R = BramblewoodRogue, id = run.pending.id, e = R.EVENTS.find(x=> x.id === id) || R.EVENTS[0];
-  const story = id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b>${escapeHtml(expOutcomeText(o))}</b></span></button>`).join('')}</div></div>`;
-}
-// ROGUE7 (2026-12-23, owner v0.2 Campfire): Rest always, and the two of Train, Cook and Kindle this camp offers (a camp saved before: Train)
-function expCampHTML(run){
-  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
-  const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-camp-d'))}</p><div class="ex-list">
-    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-rest-d', {n: R.EX.RD.REST + R.fxSum(run, 'rest')}) /* EXPASYNC5L: the next match's bramble */ : TX('ui.ex-heal', {n: heal}))}</span></span></button>
-    ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
-}
-// ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
-const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
-  temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
-  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'}; // EXRULES1 (2026-12-25): + the v 4 Campfire's Drill and Tales
-function expOptText(run, o){
-  const R = BramblewoodRogue, X = R.EX.ACT, id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
-  if(R.TEMPLE[id]) return {name, lines: expFxLines(R.TEMPLE[id].fx), tag: TX('ui.ex-c-' + R.TEMPLE[id].c)};
-  const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', 3]}[id];
-  const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
-  const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
-    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X.catalyst}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X.plating}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X.cook})
-    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X.grace))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
-    : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
-    : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
-    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X[id] || 0})
-    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X[id]}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
-  const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
-  return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
-}
-function expOptLine(run, o, v){
-  const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
-  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${expArtLines(t.lines)}</span></button>`;
-}
-// ROGUE7 (2026-12-23): the Laboratory, Forge, Altar and Temple: the visit's options, or walk on
-function expActHTML(run){
-  const p = run.pending;
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.a] || '✨'}</div><h2>${escapeHtml(expKindText(p.a))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-' + p.a + '-d'))}</p>
-    <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
-    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
-}
-function expShopHTML(run, defs){
-  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor, leanOk = run.floor > R.EX.MIN_FLOOR;
-  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk) || (it.t === 'lean' && !leanOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
-      const a = `data-ex="${it.t === 'trim' ? 'trim' : 'choose'}" ${it.t === 'trim' ? `data-v="${i}"` : expC({buy: i})} ${off ? 'disabled' : ''}`;
-      if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(expIsV4(run) ? expV4Def(it.id, run) : defs[it.id], {inPlay: true})}${price}</button>`; // EXPASYNC5L: a v 4 card's Level 10 form
-      if(it.t === 'boon') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}>${expThumb(it.o.card, defs, {pop: expIsV4(run) ? expV4Id(it.o.card, run) : null})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
-      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text ex-art${sold ? ' sold' : ''}" ${expRarityStyle(r.r)} ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}${price}</button>`; } // ROGUE7: an artefact, its rarity colour and effect
-      if(it.t === 'lean') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(TX('ui.ex-s-lean-d'))}"><i class="ex-ico" aria-hidden="true">🪶</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-lean'))}</span><span class="ex-s">${escapeHtml(TX('ui.ex-s-lean-d'))}</span>${price}</button>`; // ROGUE7 (owner v0.2 Shop): reduce the minimum deck size
-      return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
-    <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
-}
-function renderExpeditionSubTab(body){
-  if(!body || typeof BramblewoodRogue === 'undefined') return;
-  const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
-  expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } }; // a cloud merge redraws the open screen
-  if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st); // 2026-12-24 (EXPASYNC5L): the v 4 home and screens; a v 2 run in progress finishes on these (its map, stops and fights)
-  let html, hud = '';
-  { hud = expHudHTML(run); const p = run.pending;
-    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : p.k === 'act' ? expActHTML(run) : expEventHTML(run); }
-  body.innerHTML = `<div class="ex ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${expView === 'play' && run ? (run.over ? 'end' : run.pending ? run.pending.k : 'map') : expView}">${hud}${html}</div>`;
-  body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
-  expTutMoment(run, expView);
-}
-function expeditionFail(){ showToast(TX('ui.ex-cant'), 'warn'); }
-// One change at a time through expeditionUpdate; a refused move (the model's false) leaves the save as it was.
-function expeditionDo(fn){ const R = BramblewoodRogue, ctx = expeditionCtx(); const ok = expeditionUpdate(s=> s.run && !!fn(R, ctx, s.run, s)); if(!ok) expeditionFail(); return !!ok; }
-function expeditionStartRun(make){
-  const R = BramblewoodRogue, now = Date.now();
-  expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); if(!s.run.counted) expeditionCount(s); } s.run = make(R, now); return true; }); // EXPASYNC5L: a left v 4 run counts its XP too
-  try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(e){} // the old run's paused fight goes with it
-  expView = 'play'; expSelect = null; expArmyOpen = false;
-}
-function expeditionAct(a, b){
-  const R = BramblewoodRogue, v = b.dataset.v, body = document.getElementById('playSubBody'), live = (()=>{ const r = expeditionLoad().run; return !!r && !r.over; })(), draw = ()=> renderExpeditionSubTab(body);
-  if(a === 'front'){ expView = 'front'; expSelect = null; }
-  else if(a === 'leave'){ expView = 'front'; expSelect = null; expArmyOpen = false; }
-  else if(a === 'continue'){ expView = 'play'; }
-  else if(a === 'army'){ expArmyOpen = !expArmyOpen; }
-  else if(a === 'new'){ // EXPASYNC5L: every new run is v 4 (the day's structure, the leaders and cards you have open); the v 2 starter pick and daily are gone
-    const go = ()=>{ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'), day = dungeonDayIndex(), unlocked = expUnlocked(expeditionLoad().meta);
-      expeditionStartRun((R2, now)=> R2.newRun(seed, null, now, R2.ROUND_V, day, {unlocked, ranked: false})); expLeaderSel = 0; expStartSel = []; draw(); };
-    if(live){ bwConfirm({title: TX('ui.ex-abandon-title'), body: TX('ui.ex-abandon-body'), okLabel: TX('ui.ex-new'), focusCancel: true}).then(ok=>{ if(ok) go(); }); return; } // a run in progress is left behind only after a yes
-    go(); return;
-  }
-  else if(a === 'replay'){ expTutReplay(); return; }
-  else if(a === 'lsel'){ expLeaderSel = Number(v) | 0; }
-  else if(a === 'lead'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick: expLeaderSel}, Date.now()))) return draw(); expStartSel = []; }
-  else if(a === 'spick'){ const i = expStartSel.indexOf(v); if(i >= 0) expStartSel.splice(i, 1); else if(expStartSel.length < R.EX.START.PICK) expStartSel.push(v);
-    if(expStartSel.length === R.EX.START.PICK){ draw(); const go = document.querySelector('#playSubBody [data-ex="setout"]'); if(go && go.scrollIntoView) go.scrollIntoView({block: 'nearest'}); return; } } // the 3rd pick brings Set out into view
-  else if(a === 'setout'){ const ids = expStartSel.slice(); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {cards: ids}, Date.now()))) return draw(); expStartSel = []; }
-  else if(a === 'merge'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {merge: v}, Date.now()))) return draw(); showToast(TX('ui.ex4-merged', {name: (referenceBaseDefs()[v] || {}).name || v}), 'good'); }
-  else if(a === 'history' || a === 'tree' || a === 'unlocks'){ expView = a; expSelect = null; }
-  else if(a === 'wardrobe'){ cos2OpenWardrobe('title'); return; } // 2026-12-25 (EXPASYNC5L-2): the shared card's looks, without leaving the mode
-  else if(a === 'menu'){ expView = 'front'; homeGo('home'); return; } // EXPASYNC5L: the Expedition's own tree leads back to the Main Menu
-  else if(a === 'enter'){ expeditionDo((R2, ctx, run)=> R2.enter(ctx, run, Number(v), Date.now())); }
-  else if(a === 'fight'){ const r = startExpeditionFight(); if(r === 'started' || r === 'resumed') return; if(!r) showToast(TX('ui.ex-cant'), 'warn'); }
-  else if(a === 'choose'){ let c = null; try{ c = JSON.parse(b.dataset.c); }catch(e){} if(!c || !expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
-  else if(a === 'shape'){ const k = b.dataset.k; expSelect = {need: 1, ids: [], only: k === 'prime', c: {pick: Number(v)}, key: 'card'}; }
-  else if(a === 'trim'){ expSelect = {need: 1, ids: [], c: {buy: Number(v)}, key: 'card'}; }
-  else if(a === 'train'){ expSelect = {need: Number(b.dataset.need), ids: [], c: {pick: 'train'}, key: 'cards'}; }
-  else if(a === 'opt'){ // ROGUE7 (2026-12-23): an activity's option (or a camp's Cook / Kindle): done now, or its cards picked first
-    const p = (expeditionLoad().run || {}).pending, camp = p && p.k === 'camp', o = !p ? null : camp ? (p.o || []).find(x=> x.id === v) : (p.o || [])[Number(v)];
-    if(!o) return draw(); const need = R.OPT[o.id] ? R.OPT[o.id].need : 0, pick = camp ? o.id : Number(v);
-    if(need){ expSelect = {need, ids: [], c: {pick}, key: need === 1 ? 'card' : 'cards', opt: o}; return draw(); }
-    if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick}, Date.now()))) return draw();
-    if(o.id === 'temper') showToast(o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + o.s, {n: R.BR_UP[o.s]}), 'good'); // the random stat, shown
-  }
-  else if(a === 'selcard'){ const i = expSelect.ids.indexOf(v); if(i >= 0) expSelect.ids.splice(i, 1); else if(expSelect.need === 1) expSelect.ids = [v]; else if(expSelect.ids.length < expSelect.need) expSelect.ids.push(v); }
-  else if(a === 'selcancel'){ expSelect = null; }
-  else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
-  else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  draw();
-}
 // ROGUE5 (2026-12-16): another fight may not quietly replace a paused Expedition fight (it would count as lost): ask first; true = asked, the caller stops and go() runs on OK.
 let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
 function expeditionGuardStart(go){
@@ -37589,237 +37384,9 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-// ROGUE6 (2026-12-16): the Expedition's own tutorial, spoken in the dialogue dock by the Wandering Traveller: seven one-tap lines (spec 9, about 29 s read), one more each for the first camp, Peddler and event,
-// "Skip tips" on every step, shown once per player. The flag rides the progress blob (guest or account) and merges to "seen anywhere" / "off anywhere".
 const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
-function expTutLoad(){ try{ const t = JSON.parse(localStorage.getItem(EXP_TUT_KEY) || '{}') || {}; return {seen: t.seen && typeof t.seen === 'object' ? t.seen : {}, off: t.off ? 1 : 0}; }catch(e){ return {seen: {}, off: 0}; } }
-function expTutSave(t){ try{ localStorage.setItem(EXP_TUT_KEY, JSON.stringify(t)); }catch(e){} }
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
-function expTutLine(k){ return {who: 'traveller', text: TX('ui.ex-tut-' + k)}; }
-function expTutAsk(line){ return Object.assign({}, line, {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip')}]}); }
-let expTutOpen = null; const expTutAsked = new Set(); // the line now on screen unanswered ('replay' for the tour); the lines asked this session (an unanswered one waits for a reload)
-function expTutTap(e){ // the tap itself writes the flag (not the end of the line, 2.8 s later), so going on at once cannot play the next line
-  const btn = e.target.closest && e.target.closest('.dlg-reply'); if(!btn || !expTutOpen) return; const k = expTutOpen;
-  document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); if(k === 'replay') return;
-  expTutOpen = null; const n = expTutLoad(); if(btn.textContent.trim() === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
-}
-function expTutPlay(k, opts){
-  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k] || expTutAsked.has(k) || expTutOpen || matchState) return;
-  expTutAsked.add(k); expTutOpen = k; DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]}; // built now so it speaks the page's language
-  const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
-  const end = ()=>{ if(expTutOpen === k) expTutOpen = null; document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); };
-  const q0 = dialogueQueue; playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
-  // 2026-12-16 (TESTFIX1216E): lit as the line shows, once (was a 200 ms poll for 10 s, a LAGSCAN1 finding; a dialogue queued ahead can wait 30 s for its reply):
-  // the line starts when the queue before it settles, and playDialogue's run puts the reply row in the dock before its first await, so this reaction (registered after it) sees it
-  if(opts.hl) q0.then(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(pill && expTutOpen === k && document.querySelector('#dialogueDock .dlg-reply')) pill.classList.add('ex-hl'); });
-}
-function expTutMoment(run, view){
-  if(typeof playDialogue !== 'function' || expTutLoad().off) return;
-  const R = BramblewoodRogue, t = expTutLoad(), p = run && run.pending;
-  if(view === 'starter') return expTutPlay('2');
-  if(view === 'front' || !run) return expTutPlay('1');
-  if(run.over) return expTutPlay('7');
-  if(p){ const s = p.k === 'steps' ? p.steps[0] : null;
-    return p.k === 'fight' ? expTutPlay('5', {hl: 1}) : s && s.t === 'card' ? expTutPlay('6') : p.k === 'camp' ? expTutPlay('camp') : p.k === 'shop' ? expTutPlay('shop') : p.k === 'event' ? expTutPlay('event') : undefined; }
-  if(!t.seen['3']) return expTutPlay('3');
-  if(R.reachable(run).some(x=> x.kind === 'elite')) expTutPlay('4');
-}
-function expTutReplay(){ // How it works: all seven again, flags untouched; Skip tips ends the replay at the closing line
-  DIALOGUES['ex-tut:replay'] = {lines: EXP_TUT_LINES.map(k=> Object.assign(expTutAsk(expTutLine(k)), {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip'), goto: 'end'}]})).concat([Object.assign(expTutLine('bye'), {label: 'end'})])};
-  if(expTutOpen) return; expTutOpen = 'replay'; const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
-  const end = ()=>{ expTutOpen = null; }; playDialogue('ex-tut:replay', {force: true, expand: true, onDone: end, onAfk: end});
-}
-function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.ex-tip-' + (1 + Math.abs(i | 0) % EXP_TIPS)))}</p>`; }
-// EXPASYNC5L:BEGIN (2026-12-24, packages EXPASYNC5 + EXPASYNC5L; owner 12-24 16:17 and 17:09 items 8b, 9): the v 4 Expedition's own screens. Home: Start a run
-// (or Continue), the day's twist and when it changes, the first-play x2, the Expedition Level, your player card, the last run and its history; a run:
-// the leader pick (4, locked ones black), 3 of 6 starting cards, the HUD (hearts, wins of 10, missions, the twist), the match, pick or pass, the round's
-// activity, the boss and its goals, the run's end (XP, Level, unlocks). Cards show their Level 10 form and no level (owner 16:17). A v 2 run in progress
-// finishes on the old screens above; every new run is v 4.
-let expLeaderSel = 0, expStartSel = [];
-function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
-// The progress save (bramblewood-exprogress.js); the first read counts the runs finished before it existed (no XP, EXU design section 8).
-function expProgressLoad(meta){ const P = BramblewoodExProgress; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){} const p = P.parse(raw); if(raw == null && meta) P.catchUp(p, meta); return p; }
-// What the player has open (leaders, card bundles) as the model's allow-lists; the pool is every card the four acts deal.
-function expUnlocked(meta){ const R = BramblewoodRogue, ctx = expeditionCtx(), pool = [];
-  for(let a = 1; a <= R.EX.TIER_ODDS.length; a++) pool.push(...R.cardPool(ctx, a)); return BramblewoodExProgress.unlockedFor(expProgressLoad(meta), pool); }
-// A card as a run fights it: its Level 10 form with the run's add-ons, drawn without a level.
-// Registered as '<id>~rg10~ex' ('~exf': the foe's) outside a match, so the card pop (data-defid) reads the same Level 10 card; a fight resets the overlay.
-function expV4Id(id, side, tag){ const base = referenceBaseDefs(); if(matchState || !base[id]) return id; const tmp = {};
-  expeditionArmyDeck(Object.assign(expV4Side(side || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), base, tmp);
-  const d = Object.values(tmp)[0]; if(!d) return id; const xid = d.id + (tag || '~ex'), o = Object.assign({}, d, {id: xid});
-  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; invalidateCardDefs(); }
-  return xid; }
-function expV4Def(id, run){ const x = expV4Id(id, run); return getCardDefs()[x] || referenceBaseDefs()[id]; } // registered before the defs are read (a first render showed the base card)
-function expV4Tile(id, run, attrs, sel){ const d = expV4Def(id, run); if(!d) return ''; return `<button type="button" class="ex-offer${sel ? ' sel' : ''}" ${attrs} aria-pressed="${!!sel}">${cardTileHTML(d, {inPlay: true})}</button>`; }
-const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};
-function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
-function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }
-function expHearts(n){ const max = BramblewoodRogue.EX.HEARTS, g = expLook('ex-heart'); return `<span class="ex4-hearts" role="img" aria-label="${escapeAttr(TX('ui.ex4-hearts-aria', {n, max}))}">${g.repeat(Math.max(0, n))}<span class="ex5-spent">${g.repeat(Math.max(0, max - n))}</span></span>`; }
-const expS = n=> n === 1 ? '' : 's'; // the English plural ({s}); the packs leave it out
-function expResultText(over, wins){ return over === 'cleared' ? TX('ui.ex4-res-won', {n: wins}) : over === 'left' ? TX('ui.ex4-res-left', {n: wins, s: expS(wins)}) : TX('ui.ex4-res-fell', {n: wins, s: expS(wins)}); }
-// 2026-12-25 (EXPASYNC5L-2): the worn win tally, ten marks (the wins drawn in full)
-function expTallyHTML(wins){ const g = expLook('ex-tally'), max = BramblewoodRogue.EX.WIN; return `<span class="ex5-tally" aria-hidden="true">${g.repeat(Math.min(max, wins))}<span class="ex5-spent">${g.repeat(Math.max(0, max - wins))}</span></span>`; }
-function expLevelHTML(p, tap){ const L = BramblewoodExProgress.levelOf(p.xp), pct = L.need ? Math.round(100 * L.into / L.need) : 100;
-  const tag = tap ? 'button' : 'div'; // 2026-12-25 (EXPASYNC5L-2): on the home the bar itself opens the Trail Tree (owner 12-24 17:09: no button but Start a run)
-  return `<${tag} class="ex4-lv${tap ? ` ex5-tap" type="button" data-ex="tree" aria-label="${escapeAttr(TX('ui.ex5-tree') + ': ' + TX('ui.res3-lt-level', {n: L.level}))}` : ''}"><b><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></${tag}>`; }
-// Your player card as the RPG shows it (border, font, name with its title), with the Expedition Level under the name.
-function expMeHTML(p){ const av = loadAvatar();
-  return `<div class="ex4-me ui14-vs-card" ${ui16LookAttrs(av, ['border', 'font'])}>${avatarHTML(av, 48)}<div class="ex4-me-t"><div class="ui16-name">${ui16NameHTML(av, myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'))}</div>${expLevelHTML(p, true)}${cos2PinnedBadgesHTML(cos2Ctx(), p) /* 2026-12-25 (EXPASYNC5L-2) */}</div></div>`; }
-function expRecHTML(r, big){ const defs = referenceBaseDefs(), lead = r.leader && defs[r.leader];
-  return `<div class="ex4-rec${big ? ' big' : ''}">${lead ? expThumb(r.leader, defs, {pop: expV4Id(r.leader)}) : ''}<span><b>${escapeHtml(expResultText(r.over, r.wins))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></div>`; }
-function expV4HomeHTML(st){
-  const R = BramblewoodRogue, run = st.run, live = !!run && !run.over, day = dungeonDayIndex(), p = expProgressLoad(st.meta), tw = expTwistInfo(R.dayOf(day).twist), defs = referenceBaseDefs();
-  const fresh = p.freshDay < day, last = p.hist[0];
-  return `<div class="ex-top ex4-top"><button type="button" class="ex-x" data-ex="menu" aria-label="${escapeAttr(TX('ui.nav4-main-menu'))}" title="${escapeAttr(TX('ui.nav4-main-menu'))}">🏠</button><button type="button" class="ex-x" data-ex="replay" aria-label="${escapeAttr(TX('ui.ex-how'))}" title="${escapeAttr(TX('ui.ex-how'))}">ⓘ</button></div>
-    <div class="panel ex-center ex4-home">${expMeHTML(p)}
-    <div class="ex4-day"><i aria-hidden="true">${tw.icon}</i><span><b>${escapeHtml(tw.name)}</b><small>${escapeHtml(tw.lines.join(' · '))}</small></span><em>${escapeHtml(expChangesIn())}</em></div>
-    <p class="ex4-fresh${fresh ? ' on' : ''}">${escapeHtml(fresh ? TX('ui.ex4-fresh-on') : TX('ui.ex4-fresh-off'))}</p>
-    ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))}<span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN}) : TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) /* a v 2 run finishes on its map */)}</span></button>`
-      : `<button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button>`}</div>
-    ${last ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex4-last'))}</h2>${expRecHTML(last, true)}<button type="button" class="btn ghost small" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div>` : ''}`;
-}
-function expHistoryHTML(st){
-  const p = expProgressLoad(st.meta), hist = p.hist, top = Math.max(BramblewoodRogue.EX.WIN, ...hist.map(r=> r.wins));
-  const strip = hist.length ? `<div class="ex4-sky" role="img" aria-label="${escapeAttr(TX('ui.ex4-sky-aria', {n: hist.length}))}">${hist.slice().reverse().map(r=> `<i class="${r.cleared ? 'won' : ''}" style="height:${Math.max(6, Math.round(100 * r.wins / top))}%" title="${escapeAttr(expResultText(r.over, r.wins))}"></i>`).join('')}</div>` : '';
-  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-history'))}</h2></div>
-    <div class="panel"><p class="ex-chips"><span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex4-runs', {n: p.n.finished, s: expS(p.n.finished)}))}</span><span class="ex-chip">👑 ${escapeHtml(TX('ui.ex-clears', {n: p.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex4-best', {n: p.n.bestWins, s: expS(p.n.bestWins)}))}</span></p>${strip}</div>
-    <div class="panel ex4-hist">${hist.length ? hist.map(r=> expRecHTML(r)).join('') : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-none'))}</p>`}</div>`;
-}
-function expV4LeaderHTML(run, st){
-  const R = BramblewoodRogue, P = BramblewoodExProgress, o = run.pending.o, defs = referenceBaseDefs(), p = expProgressLoad(st.meta);
-  if(!(expLeaderSel >= 0 && expLeaderSel < o.length)) expLeaderSel = 0;
-  const locked = P.leaderRoster(p).filter(x=> !x.unlocked && !o.includes(x.id)).slice(0, Math.max(0, R.EX.START.CHARS - o.length));
-  const cols = o.map((id, i)=>{ const m = R.mastery(st.meta, id), name = (defs[id] || {}).name || id;
-    return `<button type="button" class="ex4-lead${i === expLeaderSel ? ' sel' : ''}" data-ex="lsel" data-v="${i}" aria-pressed="${i === expLeaderSel}" ${expRarityStyle(m.rarity)}>${cardTileHTML(expV4Def(id, run), {inPlay: true})}<span class="ex-s ex-rar">${escapeHtml(TX('ui.ex4-mastery', {r: rarityLabelOf(m.rarity)}))}</span></button>`; }).join('')
-    + locked.map(x=> `<div class="ex4-lead locked" role="img" aria-label="${escapeAttr(TX('ui.ex4-locked') + ': ' + TX('ui.ex4-task-' + x.task.n, {n: x.need, s: expS(x.need)}))}"><span class="ex4-sil" aria-hidden="true">🔒</span><span class="ex-s">${escapeHtml(TX('ui.ex4-task-' + x.task.n, {n: x.need, s: expS(x.need)}))}</span><span class="ex-s"><b>${Math.min(x.have, x.need)} / ${x.need}</b></span></div>`).join('');
-  const lid = o[expLeaderSel], name = (defs[lid] || {}).name || lid, base = Object.prototype.hasOwnProperty.call(R.LEADER_BASE || {}, lid) ? R.LEADER_BASE[lid] : R.baseOf(expeditionCtx(), R.LEADERS[lid]); // EXPLEAD1: each leader's own 9
-  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-leader-title'))}</h2></div>
-    <div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-leader-d'))}</p><div class="ex4-leads">${cols}</div>
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name}))}</p><div class="ex-thumbs ex4-base">${Object.keys(base).sort().map(id=> expThumb(id, defs, {n: base[id], pop: expV4Id(id, run)})).join('')}</div>
-    <button type="button" class="btn primary big" data-ex="lead">${escapeHtml(TX('ui.ex4-lead-with', {name}))}</button></div>`;
-}
-function expV4StartHTML(run){
-  const R = BramblewoodRogue, defs = referenceBaseDefs(), o = run.pending.o, need = R.EX.START.PICK; expStartSel = expStartSel.filter(id=> o.includes(id));
-  const left = need - expStartSel.length;
-  return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex4-start-title', {n: need}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name: (defs[run.leader] || {}).name || run.leader}))}</p>
-    <div class="ex-thumbs ex4-base">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})).join('')}</div>
-    <div class="ex-offers">${o.map(id=> expV4Tile(id, run, `data-ex="spick" data-v="${escapeAttr(id)}" aria-label="${escapeAttr((defs[id] || {}).name || id)}"`, expStartSel.includes(id))).join('')}</div>
-    <button type="button" class="btn primary big" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
-}
-const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
-function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.MISSIONS[m.id]; if(!M) return '';
-  const n = expMissionN(M), got = M.sum ? Math.min(n, m.got | 0) : M.state === 'arts' ? run.relics.length : M.state === 'army' ? R.armySize(run) : M.state === 'shells' ? run.shells : null;
-  const pay = M.p ? '🏺' : '🐚' + R.EX.MISSION.SHELLS, text = TX('ui.ex4-m-' + m.id, {n});
-  return `<span class="ex4-ms${M.p ? ' p' : ''}" title="${escapeAttr(M.p ? TX('ui.ex4-m-pays-art') : TX('ui.ex4-m-pays-shells', {n: R.EX.MISSION.SHELLS}))}"><span>${escapeHtml(text)}</span>${got != null ? `<b>${Math.min(got, n)}/${n}</b>` : ''}<i aria-hidden="true">${pay}</i></span>`; }
-function expV4HudHTML(run){
-  const R = BramblewoodRogue, n = R.armySize(run), tw = expTwistInfo(run.twist);
-  return `<div class="ex-hud ex4-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill">${expHearts(run.hearts)}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex4-wins-aria', {n: run.wins, max: R.EX.WIN}))}">🏆 <b>${run.wins}</b>/${R.EX.WIN}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
-    <span class="ex-act" title="${escapeAttr(tw.name + ': ' + tw.lines.join(' · '))}">${tw.icon} ${escapeHtml(TX('ui.ex4-round', {n: run.round}))}</span></div>
-    ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}
-    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
-}
-// The army with Merge (a copy onto its twin, +1/+1, at any stop above the floor).
-function expV4ArmyHTML(run){ const R = BramblewoodRogue, defs = referenceBaseDefs(), stop = run.pending && run.pending.k !== 'fight' && run.pending.k !== 'leader' && run.pending.k !== 'start';
-  const can = id=> stop && run.army[id] >= 2 && R.armySize(run) > run.floor && ((run.patches[id] || {}).merged | 0) < R.EX.RD.MERGE_MAX;
-  return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> can(id) ? `<span class="ex4-mg">${expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})}<button type="button" class="btn small" data-ex="merge" data-v="${escapeAttr(id)}" aria-label="${escapeAttr(TX('ui.ex4-merge-aria', {name: (defs[id] || {}).name || id}))}">${escapeHtml(TX('ui.ex4-merge'))}</button></span>` : expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})).join('')}</div>`; }
-function expBossName(p){ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id), n = m && (m.nodes || []).find(x=> x.key === p.foe.node); return n ? n.name : TX('ui.ex-k-boss'); }
-function expV4FightHTML(run){
-  const R = BramblewoodRogue, p = run.pending, boss = p.kind === 'boss', rule = expeditionFightRule(run, loadResumeSnapshot()), defs = referenceBaseDefs(), f = p.foe || {};
-  const btn = `<button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.pro-fight'))}</button>${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex4-cutshort'))}</p>` : ''}`;
-  if(boss) return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">👑</div><h2>${escapeHtml(expBossName(p))}</h2><p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
-    <div class="ex-list ex4-goals"><p class="ex-kit-h">${escapeHtml(TX('ui.ex4-goals'))}</p>${(p.goals || []).map(g=>{ const G = R.GOALS[g] || {}; return `<div class="ex-line"><i aria-hidden="true">🎯</i><span><b>${escapeHtml(TX('ui.ex4-g-' + g, {min: G.min, max: G.max}))}</b><span class="ex-s">${escapeHtml(TX('ui.ex4-g-pays'))}</span></span></div>`; }).join('')}</div>${btn}</div>`;
-  const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
-  return `<div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-round', {n: p.r}))}</p><h2>${escapeHtml(expFoeName(f))}</h2>
-    <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
-    ${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-stake'))}</p>${btn}</div>`;
-}
-function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
-  return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}</p>`; }
-function expV4EndOfferHTML(run){ const R = BramblewoodRogue;
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🏔️</div><h2>${escapeHtml(TX('ui.ex4-ten', {n: R.EX.WIN}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-ten-d'))}</p>
-    <button type="button" class="btn primary big" data-ex="choose" ${expC({pick: 'rest'})}>${escapeHtml(TX('ui.ex4-rest-here'))}</button><button type="button" class="btn" data-ex="choose" ${expC({pick: 'endless'})}>${escapeHtml(TX('ui.ex4-endless'))}</button></div>`; }
-function expV4EndHTML(run, st){
-  const R = BramblewoodRogue, g = expProgOf(run), defs = referenceBaseDefs(), title = run.over === 'cleared' ? TX('ui.ex-end-cleared') : run.over === 'left' ? TX('ui.ex-end-left') : TX('ui.ex4-end-fell');
-  const gotLead = g && g.leaders.length ? g.leaders.map(id=> `<span class="ex-chip on">🔓 ${escapeHtml((defs[id] || {}).name || id)}</span>`).join('') : '';
-  const ach = g && g.ach.length ? g.ach.map(id=> (BramblewoodExProgress.DATA.achievements.find(a=> a.id === id) || {})).filter(a=> a.id).map(a=> `<span class="ex-chip on" title="${escapeAttr(_t(a.desc || ''))}">${escapeHtml(a.icon)} ${escapeHtml(_t(a.name))}</span>`).join('') : '';
-  const lv = g ? `<p class="ex4-xpline"><b>${escapeHtml(TX('ui.rel3-xp', {n: g.xp}))}</b>${g.fresh ? ` <span class="ex-chip on">${escapeHtml(TX('ui.ex4-fresh-tag'))}</span>` : ''}</p><p class="ex-sub">${escapeHtml(g.to > g.from ? TX('ui.ex4-level-up', {a: g.from, b: g.to}) : TX('ui.res3-lt-level', {n: g.to}))}</p>` : '';
-  const more = g ? [g.bundles.length ? TX('ui.ex4-new-cards', {n: g.bundles.length, s: expS(g.bundles.length)}) : '', g.items ? TX('ui.ex4-new-looks', {n: g.items, s: expS(g.items)}) : ''].filter(Boolean).map(t=> `<span class="ex-chip on">✨ ${escapeHtml(t)}</span>`).join('') : '';
-  return `<div class="panel ex-center ex4-end"><p class="ex4-big">${run.wins}</p><p class="ex4-big-l">${escapeHtml(TX('ui.ex4-wins-of', {max: R.EX.WIN}))}</p><h2 class="ex5-stamp"><span aria-hidden="true">${escapeHtml(expLook('ex-stamp'))}</span> ${escapeHtml(title)}</h2>${expTallyHTML(run.wins)}
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>
-    ${lv}${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
-    <button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button><div class="ex-row"><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex4-home'))}</button><button type="button" class="btn" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div></div>${expWeekPickHTML(st.meta)}`;
-}
-// A saved run's end tally, checked (a cloud copy may carry anything): lists stay lists, numbers numbers.
-function expProgOf(run){ const g = run && run.prog; if(!g || typeof g !== 'object') return null; const L = a=> Array.isArray(a) ? a.filter(x=> typeof x === 'string') : [], N = x=> Math.max(0, Number(x) || 0);
-  return {xp: N(g.xp), fresh: !!g.fresh, from: N(g.from), to: N(g.to), leaders: L(g.leaders), bundles: L(g.bundles), ach: L(g.ach), items: N(g.items)}; }
-// ECON2B-1's weekly card pick (a won run's army, 1 of 3), on the end screen only (owner 17:09: the home shows only Start a run).
-function expWeekPickHTML(meta){ const defs = referenceBaseDefs(), p = meta && meta.pick; if(!p || !Array.isArray(p.o)) return '';
-  return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${p.o.map((id, i)=> defs[id] ? `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>` : '').join('')}</div></div>`; }
-// 2026-12-25 (EXPASYNC5L-2) (owner 12-24 17:09 items 9-10; Expedition 6A boards Tree 4 and Unlocks 1, the two plain lists): the month's Trail Tree and the unlocks.
-function expPageTop(title){ return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(title)}</h2></div>`; }
-function expTabsHTML(on){ return `<div class="ex5-tabs">${['tree', 'unlocks'].map(k=> `<button type="button" class="btn small${k === on ? ' primary' : ''}" data-ex="${k}" aria-pressed="${k === on}">${escapeHtml(TX('ui.ex5-' + k))}</button>`).join('')}</div>`; }
-function expItemName(id){ const it = COS.item(id); return it ? _t(it.name) : ''; }
-function expItemRow(icon, name, sub, done, extra){ return `<div class="ex5-row${done ? ' done' : ''}${extra || ''}"><i aria-hidden="true">${escapeHtml(icon)}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span><em>${done ? '✓' : ''}</em></div>`; }
-const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;
-function expTreeHTML(st){
-  const P = BramblewoodExProgress, day = dungeonDayIndex(), t = P.treeView(expProgressLoad(st.meta), day), at = new Date(day * 864e5);
-  const left = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + 1, 0)).getUTCDate() - at.getUTCDate() + 1, next = t.trunk.find(n=> !n.done);
-  const pay = (item, xp)=> item ? {icon: (COS.item(item) || {}).glyph || '🎁', name: expItemName(item), sub: TX(COS2_CAT_TX[COS.item(item).category]) + ' · +' + xp + ' XP'} : {icon: '✨', name: TX('ui.rel3-xp', {n: xp}), sub: ''};
-  const trunk = t.trunk.map(n=>{ const r = pay(n.item, n.xp); return expItemRow(r.icon, r.name, [TX('ui.ex5-marks', {n: n.at}), r.sub].filter(Boolean).join(' · '), n.done); }).join('');
-  const tasks = t.tasks.map(k=> `<div class="ex5-row${k.done ? ' done' : ''}${k.open ? '' : ' shut'}"><i aria-hidden="true">${k.done ? '✅' : k.open ? '🎯' : '🔒'}</i><span><b>${escapeHtml(_t(k.name))}</b><small>${escapeHtml(_t(k.desc))}${k.open ? '' : ' · ' + escapeHtml(TX('ui.ex5-opens', {n: P.DATA.tree.trunk[P.DATA.tree.branches[k.branch].opens - 1].at}))}</small>${k.done ? '' : expBarHTML(k.have, k.need)}</span><em>${k.done ? '✓' : k.have + '/' + k.need}</em></div>`).join('');
-  const C = P.DATA.tree.crown, crownWhat = t.crown.item ? expItemName(t.crown.item) : TX('ui.rel3-xp', {n: C.xp});
-  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('tree')
-    + `<div class="panel">${t.theme ? `<h2>${escapeHtml(_t(t.theme))}</h2>` : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-days', {n: left, s: expS(left)}))}</p>
-      <p class="ex5-marksline"><b>${t.marks}</b> ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - t.marks}) : TX('ui.ex5-full'))}</p>${next ? expBarHTML(t.marks, next.at) : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-how'))}</p>${trunk}</div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-tasks'))}</h2>${tasks}${expItemRow('👑', crownWhat, TX('ui.ex5-crown', {n: P.DATA.tree.trunk[C.trunk - 1].at, k: C.tasks}), t.crown.done, ' crown')}</div>`;
-}
-function expUnlocksHTML(st){
-  const P = BramblewoodExProgress, p = expProgressLoad(st.meta), defs = referenceBaseDefs(), L = P.levelOf(p.xp).level;
-  const coming = P.DATA.items.filter(it=> it.source.from === 'level' && it.source.level > L).sort((a, b)=> a.source.level - b.source.level).slice(0, 3);
-  const task = t=> TX('ui.ex4-task-' + t.n, {n: t.at, s: expS(t.at)});
-  const lock = (name, t, have, need)=> `<div class="ex5-lock" role="img" aria-label="${escapeAttr(TX('ui.ex4-locked') + ': ' + task(t) + ' ' + have + '/' + need)}"><span aria-hidden="true">🔒</span></div><b>${escapeHtml(name)}</b><small>${escapeHtml(task(t))} · ${Math.min(have, need)}/${need}</small>`;
-  const leaders = P.leaderRoster(p).map(x=> `<div class="ex5-cell">${x.unlocked ? `${expThumb(x.id, defs, {pop: expV4Id(x.id)})}<b>${escapeHtml((defs[x.id] || {}).name || x.id)}</b>` : lock('', x.task, x.have, x.need)}</div>`).join('');
-  const bundles = P.bundlesView(p).map(b=> `<div class="ex5-cell">${b.unlocked ? `<div class="ex-thumbs">${b.cards.map(id=> expThumb(id, defs, {pop: expV4Id(id)})).join('')}</div><b>${escapeHtml(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''))}</b>` : lock(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''), b.task, b.have, b.need)}</div>`).join('');
-  const ach = P.achievementsView(p, {}), got = ach.filter(a=> a.done).length;
-  const badges = ach.map(a=> `<div class="ex5-row badge${a.done ? ' done' : ''}"><i aria-hidden="true">${escapeHtml(a.icon)}</i><span><b>${escapeHtml(_t(a.name))}</b><small>${escapeHtml(_t(a.desc))}${a.item ? ' · 🎁 ' + escapeHtml(expItemName(a.item)) : ''}</small></span><em>${a.done ? '✓' : a.need > 1 ? a.have + '/' + a.need : ''}</em></div>`).join('');
-  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('unlocks')
-    + `<div class="panel">${expLevelHTML(p)}${coming.length ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex5-coming'))}</p>${coming.map(it=>{ const c = COS.item(it.id); return c ? expItemRow(c.glyph, _t(c.name), TX('ui.ex5-lv', {n: it.source.level}) + ' · ' + TX(COS2_CAT_TX[c.category]), false) : ''; }).join('')}` : ''}
-      <button type="button" class="btn small cos2-wardrobe-btn" data-ex="wardrobe">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-leaders'))}</h2><div class="ex5-grid">${leaders}</div></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-cards'))}</h2><div class="ex5-grid">${bundles}</div></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-badges', {n: got, max: ach.length}))}</h2>${badges}</div>`;
-}
-function renderExpedition4(body, st){
-  const run = st.run, v4 = expIsV4(run), live = v4 && !run.over; let html, hud = '', scr;
-  expCosSync(); // 2026-12-25 (EXPASYNC5L-2)
-  if(expView === 'history'){ html = expHistoryHTML(st); scr = 'history'; }
-  else if(expView === 'tree'){ html = expTreeHTML(st); scr = 'tree'; }
-  else if(expView === 'unlocks'){ html = expUnlocksHTML(st); scr = 'unlocks'; }
-  else if(expView === 'play' && v4 && run.over){ html = expV4EndHTML(run, st); scr = 'end'; }
-  else if(expView === 'play' && live){ const p = run.pending; scr = p.k === 'end' ? 'ten' : p.k;
-    if(p.k === 'fight' && p.kind === 'fight' && !p.foe && expeditionV4Foe(run.id)) return renderExpedition4(body, expeditionLoad());
-    if(p.k !== 'leader' && p.k !== 'start') hud = expV4HudHTML(run);
-    html = expSelect ? expSelectHTML(run, referenceBaseDefs()) : p.k === 'leader' ? expV4LeaderHTML(run, st) : p.k === 'start' ? expV4StartHTML(run) : p.k === 'fight' ? expV4FightHTML(run)
-      : p.k === 'end' ? expV4EndOfferHTML(run) : (p.k === 'steps' ? expV4LastHTML(run) + expStepHTML(run, referenceBaseDefs()) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, referenceBaseDefs()) : expActHTML(run)); }
-  else { html = expV4HomeHTML(st); scr = 'front'; }
-  body.innerHTML = `<div class="ex ex4 ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${scr}">${hud}${html}</div>`;
-  body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
-  expTutMoment4(run, scr);
-}
-// The run's tutorial (the Traveller, one tap a line, once each; spec 9's dock): the home, the leader, the start, the first match, the first pick, an activity, the boss, the end.
-function expTutMoment4(run, scr){
-  if(typeof playDialogue !== 'function' || expTutLoad().off || expView === 'history' || expView === 'tree' || expView === 'unlocks') return;
-  const seen = expTutLoad().seen, k = {front: seen['7'] ? 'tree' : '1', leader: '2', start: '3', fight: run && run.pending && run.pending.kind === 'boss' ? '4' : '5', steps: run && run.pending && run.pending.steps && run.pending.steps[0].t === 'card' ? '6' : null, end: '7', camp: 'camp', shop: 'shop', act: seen.event && run && run.pending ? run.pending.a : 'event'}[scr]; // EXRULES1 (2026-12-25): after the Merge line, each activity's own tip on its first visit; after a first run, the Trail Tree tip on the home
-  if(k) expTutPlay(k, {hl: k === '5'});
-}
-// EXPASYNC5L:END
-// ROGUE2_UI:END
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
 // skirmish — your banner on the left, the rival's on the right, a line of trash talk, then the
 // board. Bosses get a longer, heavier entrance. Tap anywhere to skip. A rival always says the same
@@ -42795,7 +42362,6 @@ function logRaidAttempt(boss, won, rounds, damageDealt){
 // sort the cards in the deck or the selection by cost, attack, health, wait"). Every card you own shows as a stack whose
 // depth is how many copies you have; a deck may use up to that many (and its rarity limit), whatever your other decks use.
 // Base cards are unlimited. The deck itself shows as small card stacks with ×N.
-let deckStackTreatments = (()=>{ try{ return localStorage.getItem('bramblewood_deck_stackfx') !== 'apart'; }catch(e){ return true; } })();
 // 2026-10-23 (package PG, owner items 6, 8, 10: "only 1 copy each! You only gain the remaining copies as you move forward in the game"):
 // Base and starter cards are no longer free and unlimited. Before, every basic / starter / tutorial-reward card (cardSourceOf kind 'base')
 // was "owned" by everyone and had Infinity copies, so a new account's deck builder listed ~40 cards it was never given and let any of them
@@ -43063,7 +42629,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('pointerdown', e=>{ if(neFanState && !(e.target.closest && (e.target.closest('.ne-fan') || e.target.closest('[data-ne-fan]')))) neFanClose(); }, true);
 }
 let neShowLimits = false;
-function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}"><kbd>⇧</kbd> ${escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
+function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}">${REL2_TOUCH ? escapeHtml(TX('ui.editor-show-limits')) : '<kbd>⇧</kbd> ' + escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
 // NE_DECK:END
 // UI35_DECKVIEW:START
 // 2026-11-08 (package UI35, owner 09:27 #3: "Maybe the deck editor has 2 views. Full art view and this compressed view. Each card will look like this (a circle and a label on the right
@@ -43140,7 +42706,9 @@ function renderMyDeckPanels(){
     // selector only shows cards the user literally owns"): locked cards are left out (they live in the Codex).
     (unlockedIds.map(id=>{
       return compact ? ui35PoolTileHTML(id, defs) : neDeckPoolStackHTML(id, defs); // 2026-10-24 (package NE); 2026-11-08 (package UI35): the Compact view's chip: one stack per card, the copy fan, the leader counted, greyed when full (NE_DECK)
-    }).join('') || '<p class="empty-hint">No cards match. Win fights and open packs to collect more.</p>') + (lockedIds.length && false ? '' : '');
+    }).join('') || `<p class="empty-hint">${q ? escapeHtml(TX('ui.editor-no-match', {q})) : 'No cards match. Win fights and open packs to collect more.'}${q || kind || lvlMode || cfActiveCount(deckCfState) ? ` <button type="button" class="btn small" id="deckClearBtn">${escapeHtml(TX(q ? 'ui.editor-clear-search' : 'ui.tx-clear-filters'))}</button>` : ''}</p>`);
+  { const fb = document.getElementById('dkFiltersBtn'); if(fb) fb.classList.toggle('primary', !!(kind || lvlMode)); } // 2026-12-25 (UISWARM1): the two filters the count leaves out
+  { const cb = document.getElementById('deckClearBtn'); if(cb) cb.onclick = ()=>{ [searchEl, kindEl, lvlEl].forEach(el=>{ el.value = ''; el.dispatchEvent(new Event('input')); }); const c = document.getElementById('dkClear'); if(c && !c.disabled) c.click(); else renderMyDeckPanels(); }; }
   { const after = ()=>{ saveMyDeck(); renderMyDeckPanels(); };
     // 2026-10-21 (package ED, owner #10): a plain +1 / −1 rewrites the counts in place (tentQuickCount); 0 <-> 1 and split copies redraw
     const fast = id=>{ const prev = myDeckCounts[id] | 0; return ()=>{ { const p = deckCopyPicks(id), n = myDeckCounts[id] | 0; if(p.length > n) setDeckCopyPicks(id, p.slice(0, n)); } /* NE: picks never outnumber the copies */ saveMyDeck(); if(!tentQuickCount(id, prev)) renderMyDeckPanels(); }; };
@@ -44657,7 +44225,7 @@ function renderMatchUI(){
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
-        ${(!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
@@ -54539,7 +54107,7 @@ function cos2StripHTML(){
 // an achievement's cosmetics, on its row beside the Leaves and Dust
 function cos2AchvChipsHTML(achvId){
   return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
-    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}"><span aria-hidden="true">${cos2GlyphHTML(it)}</span> ${escapeHtml(_t(it.name))}</span>`).join('');
+    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}" role="img" aria-label="${escapeAttr(_t(it.name))}" title="${escapeAttr(_t(it.name))}">${cos2GlyphHTML(it)}</span>`).join('');
 }
 // 2026-12-25 (EXPASYNC5L-2): the shared profile card's Expedition half. Items earned in the Expedition are granted into the cosmetics save (idempotent; COS.grant
 // ignores what is owned), pinned badges come from both games (Expedition ids carry 'ex:'), and the Level chip wears the picked frame.
@@ -54572,23 +54140,28 @@ function cos2OpenWardrobe(tab){
   ov.hidden = false; cos2RenderWardrobe();
   setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
 }
-function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); else if(currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(document.getElementById('playSubBody')); }
+function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); }
+// 2026-12-25 (package EXSHELL1): the wardrobe also sits inside the Expedition's profile (#cos2Inline, its data-cats), without the window around it
+function cos2Host(){ const o = document.getElementById('cos2Overlay'); return o && !o.hidden ? o : document.getElementById('cos2Inline'); }
 function cos2RenderWardrobe(){
-  const ov = document.getElementById('cos2Overlay'); if(!ov || ov.hidden) return;
+  const ov = cos2Host(); if(!ov || ov.hidden) return;
+  const inline = ov.id === 'cos2Inline', order = inline ? ov.dataset.cats.split(' ') : COS2_CAT_ORDER; if(!order.includes(cos2Tab)) cos2Tab = order[0];
   const ctx = cos2Ctx(), c = COS.load(), av = loadAvatar(), cats = COS.catalogue.categories, keepX = (ov.querySelector('.cos2-tabs') || {}).scrollLeft || 0;
-  const tabs = COS2_CAT_ORDER.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items, own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
+  const show = it=> !inline || COS.isOwned(it.id, c) || (it.source || {}).kind === 'expedition'; // 2026-12-25 (EXLOOP1 review)
+  const tabs = order.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items.filter(show), own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
     return `<button type="button" class="cos2-tab${on ? ' is-on' : ''}${nw ? ' has-new' : ''}" role="tab" aria-selected="${on}" data-cos2-tab="${cat}"><span aria-hidden="true">${cat === 'profile' ? '📇' : escapeHtml(cats[cat].glyph)}</span><b>${escapeHtml(TX(COS2_CAT_TX[cat]))}</b>${cat === 'profile' ? '' : `<small>${own}/${items.length}</small>`}</button>`; }).join('');
-  ov.innerHTML = `<div class="modal cos2-modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}">
-    <button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
+  const pcard = ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'}), top = document.querySelector('.ex6-card'); if(inline && top) top.innerHTML = pcard;
+  ov.innerHTML = `<div class="modal cos2-modal"${inline ? '' : ` role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}"`}>
+    ${inline ? '' : `<button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
     <h3 class="cos2-h">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</h3>
-    <div class="cos2-preview">${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'})}</div>
+    <div class="cos2-preview">${pcard}</div>`}
     <div class="cos2-tabs" role="tablist">${tabs}</div>
-    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx) : cos2GridHTML(cos2Tab, c, ctx)}</div></div>`;
+    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx, inline) : cos2GridHTML(cos2Tab, c, ctx, show)}</div></div>`;
   const row = ov.querySelector('.cos2-tabs'); if(row){ row.scrollLeft = keepX; syncSubtabsFade(row); }
   if(cos2Tab !== 'profile') COS.markSeen(cats[cos2Tab].items.map(it=> it.id));
 }
-function cos2GridHTML(cat, c, ctx){
-  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor';
+function cos2GridHTML(cat, c, ctx, show){
+  const items = COS.catalogue.categories[cat].items.filter(show || (()=> true)), isDecor = cat === 'decor';
   // 2026-12-02 (package PERSONAL3): every card wears its own skin; a finish counts only once picked (none: each copy's own)
   const worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : cat === 'card-skin' ? items.filter(it=> COS.worn(COS.skinSlot(it.card), c) === it.id).map(it=> it.id) : cat === 'foil' ? [c.worn.foil] : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
   const slots = isDecor ? `<div class="cos2-slots">${COS2_DECOR.map((s, i)=>{ const open = COS.slotOpen(s, ctx), w = COS.item(COS.worn(s, c)), spec = (COS.slots().find(x=> x.id === s) || {}).unlock, on = s === cos2DecorSlot;
@@ -54598,7 +54171,7 @@ function cos2GridHTML(cat, c, ctx){
     return `<button type="button" class="cos2-tile${own ? '' : ' is-locked'}${on ? ' is-on' : ''}${nw ? ' is-new' : ''}${it.id === cos2Sel ? ' is-sel' : ''}" data-cos-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" aria-pressed="${on}">
       <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(_t(it.name))}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
   const sel = cos2Sel ? COS.item(cos2Sel) : null;
-  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
+  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) && !document.getElementById('cos2Inline') ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
   return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}${cat === 'name-effect' ? cos2GradPickerHTML(c) : ''}`;
 }
 // 2026-12-02 (package UIQUICK3, owner: "the colour within each letter itself follows a gradient we can pick"): 2-3 stops and four presets for a gradient name effect
@@ -54612,11 +54185,12 @@ function cos2GradPickerHTML(c){
     <button type="button" class="btn small" data-cos2-greset ${cur ? '' : 'disabled'}>${escapeHtml(TX('ui.uq3-grad-reset'))}</button></div>`;
 }
 function cos2SetGrad(g){ COS.setProfile({nameGrad: g}); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
-function cos2ProfileTabHTML(ctx){
+function cos2ProfileTabHTML(ctx, inline){ // inline: the Expedition's card editor, its own badges only (2026-12-25, EXLOOP1 review)
   const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
-  const claimed = cos2EarnedBadges(expProgPeek()), shownB = prof.badges.filter(id=> claimed.some(d=> d.id === id)).length; // 2026-12-25 (EXPASYNC5L-2): Expedition badges too
+  const claimed = cos2EarnedBadges(expProgPeek()).filter(d=> !inline || /^ex:/.test(d.id)), shownB = prof.badges.filter(id=> claimed.some(d=> d.id === id)).length; // 2026-12-25 (EXPASYNC5L-2): Expedition badges too
   const badges = claimed.length ? claimed.map(d=>{ const on = prof.badges.includes(d.id);
     return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-badge="${escapeAttr(d.id)}" aria-pressed="${on}" ${!on && shownB >= nB ? 'disabled' : ''}><span aria-hidden="true">${escapeHtml(d.icon || '🏅')}</span> ${escapeHtml(_t(d.title))}</button>`; }).join('') : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-badges-none'))}</p>`;
+  if(inline) return `<h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-badges'))} <small>${Math.min(shownB, nB)}/${nB}</small></h4><div class="cos2-picks">${badges}</div>`;
   const openIds = PU.stats.filter(s=> COS.unlocked(s.unlock, ctx)).map(s=> s.id), shownL = prof.statLines.filter(id=> openIds.includes(id)).length;
   const stats = PU.stats.map(s=>{ const open = openIds.includes(s.id), on = open && prof.statLines.includes(s.id);
     return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-stat="${s.id}" aria-pressed="${on}" ${!open || (!on && shownL >= nL) ? 'disabled' : ''}>${open ? '' : '🔒 '}${escapeHtml(TX(COS2_STAT_TX[s.id]))}${open ? '' : ` <small>${escapeHtml(cos2HintText(s.unlock))}</small>`}</button>`; }).join('');
@@ -54629,7 +54203,7 @@ function cos2ProfileTabHTML(ctx){
     <label class="cos2-check">${escapeHtml(TX('ui.cos2-showcase'))} <select data-cos2-showcase ${scOpen ? '' : 'disabled'}><option value="">${escapeHtml(TX('ui.cos2-none'))}</option>${owned.map(id=> `<option value="${escapeAttr(id)}"${prof.showcaseCard === id ? ' selected' : ''}>${escapeHtml(defs[id].name)}</option>`).join('')}</select>${scOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(scSpec))}</small>`}</label>`;
 }
 function cos2WardrobeClick(e){
-  const ov = document.getElementById('cos2Overlay'); if(e.target === ov){ cos2CloseWardrobe(); return; }
+  const ov = cos2Host(); if(ov && ov.id === 'cos2Overlay' && e.target === ov){ cos2CloseWardrobe(); return; }
   const b = e.target.closest('button'); if(!b || b.disabled) return;
   if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
   if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
@@ -64065,18 +63639,14 @@ function forgeSortCmp(defs, rIdx){ const nm = (a, b)=> defs[a].name.localeCompar
 let forgeMode = 'upgrade'; // 'upgrade' (level + prestige) | 'refine' (foil finish) | 'enchant' (Materia socket)
 // 2026-11-13 (package UI52): a lookup, not a copy of every card per call (the Forge's Ready count called it ~5 times a card: 300+ ms at 4x CPU).
 function forgeBaseDef(id){ return (id in liveCards ? liveCards[id] : CARD_DEFS_BASELINE[id]) || getCardDefs()[id]; }
+// 2026-12-25 (UISWARM1-FORGE): levelled means above the level it starts at; a stored Level 1 on a Level 1 card is not.
+function forgeLevelled(id){ return getCardLevel(id) > cardBaseLevel(forgeBaseDef(id)); }
 function forgeStatsAt(id, level){
   // 2026-10-12: the same per-level stats a match uses (statsAtLevel), so the Forge preview never disagrees with the card.
   const b = forgeBaseDef(id) || {}; const st = statsAtLevel(b, level);
   return {attack: b.attack!=null ? st.attack : null, health: b.health!=null ? st.health : null};
 }
 function forgeReady(id){ const L = getCardLevel(id); if(PROMOTION_PAGE_LIVE && promotionTargets(id).length && L >= Math.max(1, Number((getCardDefs()[id]||{}).promoteAt)||3) && myCurrencies.gold >= PROMOTE_COST.gold && myCurrencies.dust >= PROMOTE_COST.dust) return true; if(L < 10 && L >= playerLevelCap(id)) return false; /* BAL2: a Base card at Lv 4 */ return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false)); }
-function forgeCostChipsHTML(cost){
-  const chip = (glyph, need, have, label)=> `<span class="forge-cost ${have>=need?'ok':'short'}" title="${escapeAttr(label)}: need ${need}, you have ${have}">${glyph} ${need}${have<need?` <small>(${have})</small>`:''}</span>`;
-  const defs = getCardDefs();
-  return chip('✨', cost.dust, myCurrencies.dust||0, 'Magic Dust') + chip(mapleLeafIconHTML(), cost.gold, myCurrencies.gold||0, 'Maple Leaves')
-    + Object.entries(cost.mats||{}).map(([id, n])=> defs[id] ? chip(defs[id].icon, n, ownedCount(id), defs[id].name) : '').join('');
-}
 // The Forge as a place (immersion #4): soot brick, hearth glow from below, sparks rising, its own
 // sound (hearth roar, bellows, the odd hammer ring). Entering it plays the ember burst once.
 let forgeEnteredAt = 0;
@@ -64120,10 +63690,12 @@ function forgeFlareUp(){
 // 2026-10-08 (user: "reveal it only when a hero is selected; or if you have a hero, a small button
 // that opens the bigger UI"): no Hero, no bench; with a Hero it's one small button until opened.
 let forgeBenchOpen = false;
+// 2026-12-25 (UISWARM1-FORGE, board Materia 4): a paper tag, its band the rarity, the count written on it.
+function fgTagHTML(icon, count, rarity, name, extra, show){ return `<span class="fg-tag${extra || ''}" style="--band:${rarityDef(rarity || 'common').color}" title="${escapeAttr(name)}" aria-label="${escapeAttr(name + ' ' + count)}"><i aria-hidden="true">${icon}</i>${show ? `<span>${escapeHtml(name)}</span>` : ''}<b>${count}</b></span>`; }
 function forgeMateriaBenchHTML(){
-  const n = MATERIA_KINDS.map(k=> `<span title="${escapeAttr(k.name)}">${k.icon} ${materiaStore()[k.id]||0}</span>`).join('');
+  const n = MATERIA_KINDS.map(k=> fgTagHTML(k.icon, materiaStore()[k.id]||0, 'common', k.name)).join('');
   const heroLine = myHero ? ` and +${MATERIA_HERO_XP} XP for ${escapeHtml(myHero.name)}` : '';
-  return `<div class="forge-materia-bench"><span class="fmb-icon">💎</span><div class="fmb-text"><b>Materia bench</b><small>${MATERIA_DUST_COST} ✨ → one random crystal${heroLine}</small><span class="hero-materia">${n}</span></div><button type="button" class="btn primary small" data-fmb="craft" ${(myCurrencies.dust||0) < MATERIA_DUST_COST ? 'disabled' : ''}>💎 Craft · ${MATERIA_DUST_COST} ✨</button></div>`;
+  return `<div class="forge-materia-bench"><span class="fmb-icon">💎</span><div class="fmb-text"><b>Materia bench</b><small>${MATERIA_DUST_COST} ✨ → one random crystal${heroLine}</small><span class="fg-tags">${n}</span></div><button type="button" class="btn primary small" data-fmb="craft" ${(myCurrencies.dust||0) < MATERIA_DUST_COST ? 'disabled' : ''}>💎 Craft · ${MATERIA_DUST_COST} ✨</button></div>`;
 }
 function wireForgeMateriaBench(root){
   root.querySelectorAll('[data-fmb]').forEach(b=>{ if(b._fmb) return; b._fmb = 1; b.addEventListener('click', ()=>{
@@ -64132,6 +63704,18 @@ function wireForgeMateriaBench(root){
     if(craftMateria()) renderForge();
   }); });
 }
+// 2026-12-25 (UISWARM1-FORGE, UIFILTER1-1): All / Ready and Fuse all stay out; sort, deck and Levelled / Max sit behind the icon bar.
+function forgeToolbarHTML(readyCount){
+  const chip = (k, l)=> `<button type="button" class="chip forge-chip ${forgeFilter===k?'on':''}" data-forgefilter="${k}" aria-pressed="${forgeFilter===k}">${l}</button>`;
+  const up = forgeMode === 'upgrade', n = spareDuplicatesTotal();
+  const primary = `<div class="forge-chips" role="group" aria-label="Filter">${chip('all','All')}${chip('ready', `${FORGE_MODES[forgeMode].icon} ${_t('Ready')}${readyCount?` (${readyCount})`:''}`)}${forgeMode==='fuse' ? `<button type="button" class="btn small" id="forgeFuseAllBtn" ${n ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-fuse-all-tip'))}" aria-label="${escapeAttr(TX('ui.fg-fuse-all-btn'))}">🧩 <span class="fg-wide">${escapeHtml(TX('ui.fg-fuse-all-btn'))}</span>${n ? ` (${n})` : ''}</button>` : ''}</div>`;
+  const count = (forgeDeckScope !== 'all' ? 1 : 0) + (forgeFilter === 'max' || forgeFilter === 'leveled' ? 1 : 0);
+  return iconBarHTML({primary, search: {open: !!forgeSearch || (document.activeElement || {}).id === 'forgeSearch', html: `<input data-text-filter autocomplete="off" type="search" id="forgeSearch" class="forge-search" placeholder="Search cards…" value="${escapeAttr(forgeSearch)}" aria-label="Search cards">`}, sort: true, filters: {count}})
+    + `<div hidden><select id="forgeSort" class="forge-sort" aria-label="Sort cards">${FORGE_SORTS.map(([k,l])=> `<option value="${k}" ${forgeSort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select>
+      <div id="forgeFilterBox"><select id="forgeDeckScope" class="forge-sort forge-deck-scope ${forgeDeckScope !== 'all' ? 'is-on' : ''}" aria-label="Show cards from">${FORGE_DECK_SCOPES.map(([k, l])=> `<option value="${k}" ${forgeDeckScope===k?'selected':''}>${k === 'all' ? '🗂️' : k === 'main' ? '⭐' : '🃏'} ${l}</option>`).join('')}</select>${up ? chip('leveled','Levelled') + chip('max','Max') : ''}</div>
+</div>`;
+}
+function forgeDisBtnHTML(){ const ds = disenchantSummary(); return `<button type="button" class="btn small ghost" id="forgeDisBtn" ${ds.copies ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-dis-tip', {c: maxCopiesForRarity('common'), u: maxCopiesForRarity('uncommon'), r: maxCopiesForRarity('rare')}))}">♻️ ${escapeHtml(TX('ui.fg-dis-btn'))}${ds.copies ? ` · ${ds.copies} → ✨ ${ds.dust}` : ''}</button>`; }
 function renderForge(){
   const root = document.getElementById('view-forge'); if(!root) return;
   setTimeout(()=>{ const r = document.getElementById('view-forge'); if(r){ dressForgePlace(r); wireForgeMateriaBench(r); wireStamina(r, renderForge); } }, 0);
@@ -64152,7 +63736,7 @@ function renderForge(){
   if(forgeDeckScope !== 'all'){ const inDecks = forgeDeckIds(forgeDeckScope); shown = shown.filter(id=> inDecks.has(id)); }
   if(forgeFilter==='ready') shown = shown.filter(forgeReady);
   if(forgeFilter==='max') shown = shown.filter(id=> getCardLevel(id)>=10);
-  if(forgeFilter==='leveled') shown = shown.filter(id=> getCardLevel(id)>0);
+  if(forgeFilter==='leveled') shown = shown.filter(forgeLevelled);
   const rIdx = id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common');
   shown.sort(forgeSortCmp(defs, rIdx)); // Codex-like sorts (2026-10-15)
   { const pk = [forgeMode, forgeFilter, q, forgeSort, forgeDeckScope].join('|'); if(pk !== forgePageKey){ forgePageKey = pk; forgePage = 0; } }
@@ -64164,42 +63748,27 @@ function renderForge(){
   const maxed = L>=10 || (sel && L >= playerLevelCap(forgeSelectedId)); // 2026-10-24 (BAL2, DF-2): a Base card is maxed at Lv 4
   const metal = myCurrencies.metal||0;
   root.innerHTML = `
-    <div class="forge-hero">
-      <div class="forge-embers" aria-hidden="true">${Array.from({length:14}, (_,k)=> `<i style="--x:${(k*7.3)%100}%; --d:${(2.6+(k%5)*0.7).toFixed(1)}s; --delay:${(k*0.37%3).toFixed(2)}s"></i>`).join('')}</div>
-      <div class="forge-hero-text">
-        <h2>🔨 The Forge</h2>
-        <p>${FORGE_MODES[forgeMode].blurb}</p>
-      </div>
+    <!-- 2026-12-25 (UISWARM1-FORGE): no hero box; the sign names the place, each tab's blurb is its tooltip -->
       <div class="forge-wallet" aria-label="Forge currencies">
         <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
         <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
         ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
         ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : '' /* 2026-10-30 (ECON1): only on Reinforce, where they are spent */}
-      </div>
     </div>
-    <div class="forge-modes" role="tablist" aria-label="Forge">${Object.keys(FORGE_MODES).filter(k=> res3ForgeTabShown(k)).map(k=> !res3ForgeTabOpen(k) ? res3ForgeLockedTabHTML(k) : `<button type="button" role="tab" class="chip forge-mode ${forgeMode===k?'on':''} ${k === 'facility' && facilityUpgradeState('forge').ready ? 'has-ready' : ''}${k === 'raid' && forgeRaidAnyReady() ? ' has-ready' : '' /* 2026-10-19 (package RC) */}" data-forgemode="${k}" aria-selected="${forgeMode===k}">${FORGE_MODES[k].icon} ${FORGE_MODES[k].label}</button>`).join('')}</div>
+    <div class="forge-modes" role="tablist" aria-label="Forge">${Object.keys(FORGE_MODES).filter(k=> res3ForgeTabShown(k)).map(k=> !res3ForgeTabOpen(k) ? res3ForgeLockedTabHTML(k) : `<button type="button" role="tab" class="chip forge-mode ${forgeMode===k?'on':''} ${k === 'facility' && facilityUpgradeState('forge').ready ? 'has-ready' : ''}${k === 'raid' && forgeRaidAnyReady() ? ' has-ready' : '' /* 2026-10-19 (package RC) */}" data-forgemode="${k}" aria-selected="${forgeMode===k}" title="${escapeAttr(FORGE_MODES[k].blurb)}"><span class="fg-mi" aria-hidden="true">${FORGE_MODES[k].icon}</span> <span>${FORGE_MODES[k].label}</span></button>`).join('')}</div>
     ${forgeMode === 'facility' ? `<div class="facility-upgrades" id="forgeUpgradesTab">${forgeUpgradeHTML() + staminaPanelHTML('forge') + dungeonKeyRingHTML()}</div>` : '' /* 2026-10-18 (package DK, owner 00:08): the Forge's upgrades live in its ⬆️ Upgrades tab (were above the tabs) */}
     ${forgeMode==='enchant' ? forgeMateriaBenchHTML() : ''}
     ${forgeMode==='smith' ? blacksmithHTML() : ''}
     ${forgeMode==='castles' ? forgeCastlesHTML() : ''}
     ${forgeMode==='raid' ? forgeRaidHTML() : '' /* 2026-10-19 (package RC): the 🐙 Raid tab, raid cards by recipe */}
     <div class="forge-layout" ${forgeMode==='smith' || forgeMode==='castles' || forgeMode==='facility' || forgeMode==='raid' ? 'hidden' : ''}>
-      <div class="panel forge-pool-panel">
-        <div class="forge-toolbar">
-          <input data-text-filter autocomplete="off" type="search" id="forgeSearch" class="forge-search" placeholder="Search cards…" value="${escapeAttr(forgeSearch)}" aria-label="Search cards">
-          <div class="forge-chips" role="group" aria-label="Filter">
-            ${[['all','All'],['ready',`${FORGE_MODES[forgeMode].icon} ${_t('Ready')}${readyCount?` (${readyCount})`:''}`]].concat(forgeMode==='upgrade' ? [['leveled','Levelled'],['max','Max']] : []).map(([k,l])=> `<button type="button" class="chip forge-chip ${forgeFilter===k?'on':''}" data-forgefilter="${k}" aria-pressed="${forgeFilter===k}">${l}</button>`).join('')}
-          </div>
-          ${forgeMode==='fuse' ? (()=>{ const n = spareDuplicatesTotal(); return `<button type="button" class="btn small" id="forgeFuseAllBtn" ${n ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-fuse-all-tip'))}">🧩 ${escapeHtml(TX('ui.fg-fuse-all-btn'))}${n ? ` (${n})` : ''}</button>`; })() : '' /* 2026-10-19 (package FG): Fuse all extras lives on the Fuse tab */}
-          ${forgeMode==='upgrade' ? (()=>{ const ds = disenchantSummary(); return `<button type="button" class="btn small" id="forgeDisBtn" ${ds.copies ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-dis-tip', {c: maxCopiesForRarity('common'), u: maxCopiesForRarity('uncommon'), r: maxCopiesForRarity('rare')}))}">♻️ ${escapeHtml(TX('ui.fg-dis-btn'))}${ds.copies ? ` · ${ds.copies} → ✨ ${ds.dust}` : ''}</button>`; })() : ''}
-          <select id="forgeDeckScope" class="forge-sort forge-deck-scope ${forgeDeckScope !== 'all' ? 'is-on' : ''}" aria-label="Show cards from">${FORGE_DECK_SCOPES.map(([k, l])=> `<option value="${k}" ${forgeDeckScope===k?'selected':''}>${k === 'all' ? '🗂️' : k === 'main' ? '⭐' : '🃏'} ${l}</option>`).join('')}</select>
-          <select id="forgeSort" class="forge-sort" aria-label="Sort cards">${FORGE_SORTS.map(([k,l])=> `<option value="${k}" ${forgeSort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select>
-        </div>
-        ${forgePagerHTML('top')}<div class="pool-grid forge-pool show-levels ${forgeFilter==='ready'?'only-ready':''}" id="forgePool">${shown.length ? '' : `<p class="panel-sub forge-empty">${forgeMode==='fuse' && !ids.length ? escapeHtml(TX('ui.fg-fuse-empty-pool')) : forgeFilter==='ready' ? 'Nothing you can afford right now — win a few fights for Dust and Maple Leaves.' : forgeDeckScope !== 'all' ? `No cards ${forgeDeckScope === 'main' ? 'in your main deck' : 'in your decks'} match.` : 'No cards match.'}</p>`}</div>${forgePagerHTML('bottom')}
+      <div class="forge-pool-panel">
+        <div class="forge-toolbar">${forgeToolbarHTML(readyCount)}</div>
+        ${forgePagerHTML('top')}<div class="pool-grid forge-pool show-levels ${forgeFilter==='ready'?'only-ready':''}" id="forgePool">${shown.length ? '' : `<p class="panel-sub forge-empty">${forgeMode==='fuse' && !ids.length ? escapeHtml(TX('ui.fg-fuse-empty-pool')) : forgeFilter==='ready' ? 'Nothing you can afford right now — win a few fights for Dust and Maple Leaves.' : forgeDeckScope !== 'all' ? `No cards ${forgeDeckScope === 'main' ? 'in your main deck' : 'in your decks'} match.` : 'No cards match.'}</p>`}</div>${forgePagerHTML('bottom')}${forgeMode === 'upgrade' ? forgeDisBtnHTML() : ''}
       </div>
-      <div class="panel forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
+      <div class="forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
         <div class="forge-anvil-empty">
-          <div class="anvil-art" aria-hidden="true"><span class="anvil-top"></span><span class="anvil-waist"></span><span class="anvil-foot"></span></div>
+          <div class="anvil-art" aria-hidden="true"></div>
           <p>${forgeMode==='fuse' ? escapeHtml(TX('ui.fg-fuse-pick')) : 'Pick a card to bring it to the anvil.'}</p>
           ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small primary" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
         </div>`}
@@ -64213,12 +63782,14 @@ function renderForge(){
     if(forgeSelectedId !== was && forgeCopiesWorthASheet(forgeSelectedId)) openForgeCopySheet(forgeSelectedId); }));
   wireForgeCountBadges(poolEl);
   root.querySelectorAll('[data-forge-copy-sheet]').forEach(b=> b.addEventListener('click', ()=>{ if(!forgeBusy) openForgeCopySheet(b.dataset.forgeCopySheet); }));
+  { const sheet = (title, id)=> filterSheet({title, n: shown.length, sections: [{nodes: [document.getElementById(id)]}]});
+    wireIconBar(root, {sort: ()=> sheet(TX('ui.uiux1b-sort'), 'forgeSort'), filters: ()=> sheet(TX('ui.uiux1b-filters'), 'forgeFilterBox')}); }
   const search = document.getElementById('forgeSearch');
   search.addEventListener('input', ()=>{ forgeSearch = search.value; const pos = search.selectionStart; renderForge(); const s2 = document.getElementById('forgeSearch'); s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} });
-  root.querySelectorAll('[data-forgefilter]').forEach(b=> b.addEventListener('click', ()=>{ forgeFilter = b.dataset.forgefilter; renderForge(); }));
+  root.querySelectorAll('[data-forgefilter]').forEach(b=> b.addEventListener('click', ()=>{ forgeFilter = b.dataset.forgefilter; bwSheetClose(); renderForge(); }));
   root.querySelectorAll('[data-forgepage]').forEach(b=> b.addEventListener('click', ()=>{ forgePage = +b.dataset.forgepage; renderForge(); const t = document.querySelector('#view-forge .forge-toolbar'); if(t) t.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }));
-  document.getElementById('forgeSort').addEventListener('change', e=>{ forgeSort = e.target.value; renderForge(); });
-  { const ds = document.getElementById('forgeDeckScope'); if(ds) ds.addEventListener('change', e=>{ forgeDeckScope = e.target.value; forgePage = 0; renderForge(); }); }
+  document.getElementById('forgeSort').addEventListener('change', e=>{ forgeSort = e.target.value; bwSheetClose(); renderForge(); });
+  { const ds = document.getElementById('forgeDeckScope'); if(ds) ds.addEventListener('change', e=>{ forgeDeckScope = e.target.value; forgePage = 0; bwSheetClose(); renderForge(); }); }
   // 2026-10-12 (11:39 list: "'Show the X I can temper' is only visible once, per entering the forge - then the button fades out -
   // there is a light gadget sound"): one press a visit; it fades out and stays gone until you come back to the Forge.
   const pr = document.getElementById('forgePickReady'); if(pr) pr.onclick = ()=>{ try{ SoundKit.gadget(); }catch(e){} forgeReadyUsed = true; pr.classList.add('is-fading'); setTimeout(()=>{ forgeFilter = 'ready'; renderForge(); }, 380); };
@@ -64495,17 +64066,18 @@ function fuseTargetRarity(r){ const i = FUSE_LADDER.indexOf(r || 'common'); retu
 function blacksmithHTML(){
   const vis = visibleSmithIdx(); if(vis.length && !vis.includes(smithSel)) smithSel = vis[0];
   const defs = getCardDefs(), r = SMITH_RECIPES[Math.min(smithSel, SMITH_RECIPES.length - 1)], out = vis.length ? defs[r.out] : null;
-  const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? `<span class="sm-mat" title="${escapeAttr(defs[id].name)}">${defs[id].icon} <b>${ownedCount(id)}</b><small>${escapeHtml(defs[id].name)}</small></span>` : '').join('');
-  const list = vis.length ? SMITH_RECIPES.map((x, i)=>{ const d = defs[x.out]; if(!d || !vis.includes(i)) return ''; const ok = recipeReady(x);
-    return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}"><span class="sm-ico">${d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${escapeHtml(rarityDef(d.rarity||'common').label)} · ${ownedCount(x.out) ? `you have ${ownedCount(x.out)}` : 'not made yet'}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
+  const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? fgTagHTML(defs[id].icon, ownedCount(id), defs[id].rarity, defs[id].name, '', true) : '').join('');
+  const lack = x=> Object.entries(x.needs).map(([id, n])=> ({id, n: n - spendableCount(id)})).filter(q=> q.n > 0); // ready first, then what each lacks (board Crafting 1)
+  const list = vis.length ? vis.filter(i=> defs[SMITH_RECIPES[i].out]).sort((a, b)=> recipeReady(SMITH_RECIPES[b]) - recipeReady(SMITH_RECIPES[a]) || lack(SMITH_RECIPES[a]).length - lack(SMITH_RECIPES[b]).length).map(i=>{ const x = SMITH_RECIPES[i], d = defs[x.out], ok = recipeReady(x), has = ownedCount(x.out);
+    return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}" style="--band:${rarityDef(d.rarity||'common').color}" title="${escapeAttr(rarityDef(d.rarity||'common').label)}"><span class="sm-ico">${d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${lack(x).map(q=> `${(defs[q.id]||{}).icon || '❔'} −${q.n}`).join(' ')}${has ? ` ×${has}` : ''}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
   const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = spendableCount(id);
-    return `<span class="sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}">${d.icon||''} ${escapeHtml(d.name)} <b>${Math.min(have, n)}/${n}</b></span>`; }).join('') : '';
+    return fgTagHTML(d.icon||'', `${Math.min(have, n)}/${n}`, d.rarity, d.name, ` sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}`, true); }).join('') : '';
   const fz = fuseCandidates();
   return `<section class="smithy" aria-label="Blacksmith">
-    <div class="sm-mats" aria-label="Your Materia">${mat}<small class="sm-mats-hint">Materia comes from Elite and Boss first clears, the odd repeat win, and high ranks.</small></div>
+    <div class="sm-mats fg-tags" aria-label="Your Materia">${mat}<small class="sm-mats-hint">Materia comes from Elite and Boss first clears, the odd repeat win, and high ranks.</small></div>
     <div class="sm-layout">
-      <div class="panel sm-list" role="listbox" aria-label="Recipes">${list}</div>
-      <div class="panel sm-anvil" id="smithAnvil">
+      <div class="sm-list" role="listbox" aria-label="Recipes">${list}</div>
+      <div class="sm-anvil" id="smithAnvil">
         <div class="sm-stage"><div class="sm-sparks" aria-hidden="true"></div>${out ? `<div class="sm-card" id="smithCard">${cardTileHTML(out, {size:'full', extraClass:'forge-preview', inPlay:true})}</div>` : ''}</div>
         <h3 class="forge-name">${out ? escapeHtml(out.name) : ''}</h3>
         <div class="sm-needs">${needs}</div>
@@ -64513,7 +64085,7 @@ function blacksmithHTML(){
         ${out && craftNeedsHeld(r.out) ? `<p class="forge-note forge-gate">🔒 ${escapeHtml(CRAFT_NEEDS_HELD_TIP)}</p>` : ''}
       </div>
     </div>
-    <div class="panel sm-fuse"><h3>🔥 Fuse</h3><p class="panel-sub">Melt ${FUSE_COPIES} spare copies of a card into one random card a rarity higher (up to Epic). You always keep at least one copy.</p>
+    <div class="sm-fuse"><h3>🔥 Fuse</h3><p class="panel-sub">Melt ${FUSE_COPIES} spare copies of a card into one random card a rarity higher (up to Epic). You always keep at least one copy.</p>
       <div class="sm-fuse-list">${fz.length ? fz.slice(0, 18).map(id=> `<button type="button" class="sm-fuse-btn" data-fuse="${escapeAttr(id)}" title="Fuse ${FUSE_COPIES} into a random ${escapeAttr(rarityDef(fuseTargetRarity(defs[id].rarity)).label)}">${defs[id].icon||''} ${escapeHtml(defs[id].name)} <small>×${ownedCount(id)} → ${escapeHtml(rarityDef(fuseTargetRarity(defs[id].rarity)).label)}</small></button>`).join('') : '<small class="panel-sub">Nothing to fuse yet: you need more than 3 copies of a card from a map or a pack.</small>'}</div></div>
   </section>`;
 }
@@ -64805,10 +64377,6 @@ function btnCostHTML(cost, extra){
   (extra||[]).forEach(x=> part(x.icon, x.need, x.have, x.label));
   return parts.length ? `<span class="btn-cost"><span class="bc-sep" aria-hidden="true">·</span>${parts.join('')}</span>` : '';
 }
-function costChipsHTML(cost){
-  const chip = (glyph, need, have, label)=> need ? `<span class="forge-cost ${have>=need?'ok':'short'}" title="${escapeAttr(label)}: need ${need}, you have ${have}">${glyph} ${need}${have<need?` <small>(${have})</small>`:''}</span>` : '';
-  return chip('✨', cost.dust, myCurrencies.dust||0, 'Magic Dust') + chip(mapleLeafIconHTML(), cost.gold, myCurrencies.gold||0, 'Maple Leaves') + chip('🍂', cost.gems, myCurrencies.gems||0, 'Gold Leaves');
-}
 function forgeRefineIdx(id){ const uid = forgeUid(id); return uid ? copyIndexByUid(id, uid) : bestCopyIndex(id); } // 2026-10-18 (package NF): the picked copy, else your finest
 function refineAnvilHTML(id, sel){
   const i = forgeRefineIdx(id), copy = (myCardCopies[id]||[])[i], r = copyRefineRank(copy), next = REFINE_LADDER[r+1];
@@ -64924,7 +64492,7 @@ function forgeAnvilHTML(id, sel, L, maxed){
     <div class="anvil-stage" id="anvilStage">
       <div class="forge-glow" aria-hidden="true"></div>
       <div class="forge-preview-wrap">${cardTileHTML(sel, {size:'full', extraClass:'forge-preview'})}</div>
-      <div class="anvil-art" aria-hidden="true"><span class="anvil-top"></span><span class="anvil-waist"></span><span class="anvil-foot"></span></div>
+      <div class="anvil-art" aria-hidden="true"></div>
       <span class="forge-hammer" aria-hidden="true">🔨</span>
     </div>
     <h3 class="forge-name">${escapeHtml(sel.name)}${sel.prestigeLabel?` <span class="forge-prestige-tag">${sel.prestigeIcon} ${escapeHtml(sel.prestigeLabel)}</span>`:''}</h3>
@@ -65209,19 +64777,18 @@ function raidRecipeRows(raid, id){
 }
 function forgeRaidHTML(){
   const S = forgeRaidState(), defs = getCardDefs();
-  if(!S) return `<div class="panel forge-raid"><p class="panel-sub">${escapeHtml(TX('ui.rc-forge-none'))}</p></div>`;
+  if(!S) return `<div class="forge-raid"><p class="panel-sub">${escapeHtml(TX('ui.rc-forge-none'))}</p></div>`;
   const {raids, raid, ids, id} = S, d = defs[id], seen = raidCardRevealed(id, d), cost = raidRecipeOf(raid, id), ready = seen && raidRecipeReady(raid, id);
   const tb = RaidM.RAID_REWARD_TABLE || {}, p = ((raid.rewards || {}).shards != null ? Number(raid.rewards.shards) : (tb.participant || {}).shards) || 0, l = p * ((tb.leading || {}).shardMult || 1); // 2026-10-19 (package MX): 1 a fight, at least the base; x2 / x5
   const rar = (typeof rarityLabelOf === 'function' ? rarityLabelOf(d.rarity || 'common') : (d.rarity || 'common'));
   const back = `<span class="fr-back bw-back bk-unit" role="img" aria-label="${escapeAttr(TX('ui.rc-forge-unknown'))}"><b aria-hidden="true">?</b></span>`;
   const look = seen ? bestCopyClass(id, d) : '', foil = /is-holo|is-shiny/.test(look);
   const groups = seen ? forgeCopyGroups(id) : [], owned = (myCardCopies[id] || []).length;
-  return `<div class="panel forge-raid fg-raid">
+  return `<div class="forge-raid fg-raid">
     ${raids.length > 1 ? `<div class="forge-chips fg-raid-raids" role="group" aria-label="${escapeAttr(TX('ui.fg-raid-pick-raid'))}">${raids.map(r=> `<button type="button" class="chip forge-chip ${r.id === raid.id ? 'on' : ''}" data-rc-raidpick="${escapeAttr(r.id)}" aria-pressed="${r.id === raid.id}">${escapeHtml(r.icon || '🐙')} ${escapeHtml(r.name || r.id)}</button>`).join('')}</div>` : ''}
     <div class="fr-head"><h3>${escapeHtml(raid.icon || '🐙')} ${escapeHtml(raid.name || raid.id)}</h3>
-      <span class="forge-coin fr-shards" title="${escapeAttr(raidShardName(raid))}">${escapeHtml(TX('ui.rc-shards-count', {icon: raidShardIcon(raid), n: raidShardsOf(raid.id), name: raidShardName(raid)}))}</span></div>
-    <p class="panel-sub fr-sub">${escapeHtml(TX('ui.rc-forge-raid-sub', {name: raid.name || raid.id, p, l}))}</p>
-    <div class="fg-rstrip" role="group" aria-label="${escapeAttr(TX('ui.fg-raid-strip'))}">${ids.map(x=>{ const dx = defs[x], sx = raidCardRevealed(x, dx), rx = sx && raidRecipeReady(raid, x), on = x === id;
+      <span class="forge-coin fr-shards" title="${escapeAttr(TX('ui.rc-forge-raid-sub', {name: raid.name || raid.id, p, l}))}">${escapeHtml(TX('ui.rc-shards-count', {icon: raidShardIcon(raid), n: raidShardsOf(raid.id), name: raidShardName(raid)}))}</span></div>
+        <div class="fg-rstrip" role="group" aria-label="${escapeAttr(TX('ui.fg-raid-strip'))}">${ids.map(x=>{ const dx = defs[x], sx = raidCardRevealed(x, dx), rx = sx && raidRecipeReady(raid, x), on = x === id;
       return `<button type="button" class="fg-rs ${on ? 'on' : ''} ${sx ? '' : 'is-unseen'} ${rx ? 'is-ready' : ''}" data-rc-pick="${escapeAttr(x)}" aria-pressed="${on}" aria-label="${escapeAttr(sx ? dx.name : TX('ui.rc-forge-unknown'))}">${sx ? cardTileHTML(dx, {inPlay:true}) : back}${rx ? '<span class="forge-ready-badge" aria-hidden="true">🔨</span>' : ''}</button>`; }).join('')}</div>
     <div class="fg-raid-main">
       <div class="fg-rv" id="raidViewer" tabindex="0" role="img" aria-roledescription="${escapeAttr(TX('ui.fg-rv-hint'))}" aria-label="${escapeAttr(seen ? d.name : TX('ui.rc-forge-unknown'))}">
@@ -65231,7 +64798,7 @@ function forgeRaidHTML(){
           <div class="fg-rv-face fg-rv-back" aria-hidden="true"><span class="bw-back bk-unit"></span></div>
           <span class="fg-rv-glare" aria-hidden="true"></span>
         </div></div>
-        <div class="fg-rv-hint"><small>${escapeHtml(TX('ui.fg-rv-hint'))}</small><button type="button" class="btn small ghost" data-rv-turn>↻ ${escapeHtml(TX('ui.fg-rv-turn'))}</button></div>
+        <div class="fg-rv-hint"><button type="button" class="btn small ghost" data-rv-turn>↻ ${escapeHtml(TX('ui.fg-rv-turn'))}</button></div>
       </div>
       <div class="fg-raid-side">
         <h3 class="fg-raid-name">${escapeHtml(seen ? d.name : TX('ui.rc-forge-unknown'))} <small class="fr-rar">${escapeHtml(String(rar))}</small></h3>
@@ -65587,7 +65154,7 @@ function nav5MenuHTML(o){
   const sub = o.locked ? homeLockHTML() : o.rejoin ? `<span class="n5-sub">${escapeHtml(_t('Continue'))} ▶️</span><span>${escapeHtml(o.rejoin)}</span>`
     : nf ? `<span class="n5-sub">${escapeHtml(nf.map.name || '')}</span><span>${escapeHtml(nf.node.icon || '⚔️')} ${escapeHtml(nf.node.name || '')}</span>` : '';
   const explore = `<button type="button" class="n5-box n5-explore" id="homeExploreBtn"${id && MAP_ART_IDS.has(id) ? ` style="background-image:url('${escapeAttr(artUrl('maps/' + id))}')"` : ''}><span class="n5-h">${escapeHtml(TX('ui.nav5-explore'))}</span>${sub}</button>`;
-  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
+  const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = ['codex', 'camp', 'shop', 'arena', 'dungeons'].map(k=> NAV3_TABS.find(t=> t.k === k)).map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}">${areaSpriteHTML('tiles/' + {codex: 'daily' /* the post with the scroll */, camp: 'nest', shop: 'market', arena: 'arena', dungeons: 'dungeon'}[t.k], t.ico)}<b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
     ${explore}
     <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.ex-title'))}</span><span>${shut ? '🔒' : escapeHtml(expMenuLine())}</span></button>
@@ -65853,8 +65420,8 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   if(!useRaidTicketItem()){ denyShake(b); showToast(TX('toast.raid-ticket-none'), 'error'); return; }
   try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('toast.raid-ticket-used', {n: currentRaidPoints()}), 'ok');
-  if(b.closest('#view-inventory')) renderInventory();
-  else { const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body); }
+  const bag = b.closest('.inv-bag'); if(bag){ renderInventory(); (bag.querySelector('[data-inv="' + invSel + '"]') || document.querySelector('.inv-ov [data-x]')).focus(); } // 2026-12-25 (UISWARM1): focus stays in the drawer, so Esc works
+  const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body);
 });
 // On the Shop's shelf once the Raid tab is open; one a buy, buying stops at RAID_TICKET_ITEM_CAP held.
 // 2026-10-23 (package RW3, owner on RK2: "You can only buy if they have it. It sells out in one (1). It appearing is random."): the cart
@@ -66068,49 +65635,52 @@ function invVisible(items, seen){
     else if(it.count > 0 || st > 0) out.push(Object.assign({isNew:false}, it)); });
   return {list: out, changed};
 }
+// 2026-12-25 (UISWARM1, owner 12-23 "never be a full page"; board d3c-inv-2): the Chest is a drawer with a belt of pouches; the tapped one unrolls an item window.
+let invSel = null;
+function openInventory(){
+  if(matchState && !matchState.over) return;
+  if(!tabOpen('inventory') || tutorialGateBlocks('inventory')){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; }
+  const el = document.createElement('div'); el.className = 'inv-bag'; invSel = null;
+  bwSheet({title: TX('ui.nav4-chest'), body: el, onOpen: ov=> ov.classList.add('inv-ov')});
+  renderInventory();
+}
 function renderInventory(){
-  const root = document.getElementById('view-inventory'); if(!root) return;
+  const root = document.querySelector('.inv-bag'); if(!root) return;
   const invSeen = loadInvSeen(); let invSeenChanged = false;
   const shown = (items, sk)=>{ const r = invVisible(items.map(it=> Object.assign({}, it, {key: sk + ':' + it.key})), invSeen); if(r.changed) invSeenChanged = true; return r.list; };
-  const defs = getCardDefs(), n = nestState(), st = materiaStore(); // unopened packs left the shelf 2026-10-14 (they open at once)
-  const cell = (icon, count, label, sub)=> `<div class="inv-cell"><span class="inv-ico">${icon}</span><b class="inv-n">${count}</b><span class="inv-label">${escapeHtml(label)}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  // Materia in square slots (2026-10-12, user: "Materia should use square slots. Then its the icon, with a x4 on the btm right.
-  // Hovering over it gives you the name of the item").
-  const slot = (icon, count, name, sub, isNew)=> `<div class="inv-slot ${count ? '' : 'is-empty'} ${isNew ? 'is-new' : ''}" tabindex="0" title="${escapeAttr(name + (sub ? ' · ' + sub : '') + (count ? '' : ' · none left'))}" aria-label="${escapeAttr(name + ': ' + count + (isNew ? ', new' : ''))}"><span class="inv-slot-ico">${icon}</span>${count ? `<b class="inv-slot-n">×${count}</b>` : ''}${isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</div>`;
-  const slots = (list, none)=> list.length ? list.map(it=> slot(it.icon, it.count, it.name, it.sub, it.isNew)).join('') : `<p class="panel-sub inv-none">${none}</p>`;
-  const mat = slots(shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, sub:''})), 'mat'), 'No Materia yet. It comes from duplicates and the road.');
-  const nestCells = Object.keys(NEST_TYPES).map(t=>{ const k = n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length; return k ? cell(NEST_TYPES[t].icon, k, NEST_TYPES[t].name, 'eggs &amp; babies') : ''; }).join('');
-  const crystals = slots(shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', sub:'for Enchanting'})), 'cry'), 'No crystals yet.');
-  const wallet = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> cell(CURRENCY_META[k].glyph, myCurrencies[k]||0, CURRENCY_META[k].label, '').replace('<div class="inv-cell">', `<div class="inv-cell" data-cur-kind="${k}">`)).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
-  // 2026-10-15 (user: "The first 'explanation card' in inventory does not need to be included. Self explanatory." and "Don't show
-  // the 'Scale trail' in inventory."): the heading card is a screen-reader heading only, and the Scale Trail is off the shelf.
-  root.innerHTML = `<div class="inv-page">
-    <h2 class="sr-only">🎒 Inventory</h2>
-    ${featureUnlockedSafe('fieldkit') ? (()=>{ const ic = loadItems().counts;
-      // 2026-10-14 (user: "the field kit subtext 'in a fight against...' -> say skirmish instead, and leave some margin between it
-      // and the item slots"): skirmish wording; the note sits under the slots with its own top margin (.inv-kit-note).
-      const kit = shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, name:d.name, sub:d.desc})), 'kit');
-      // 2026-10-17 (user: "The field kit card itself can also have a pack."): the Field kit is a card with the traveller's satchel
-      // (pixel art, .inv-kit-pack) beside the slots, and it says where items come from (2026-10-23, EB: 2% per ⚡ a Conquest win, at most 3 a day).
-      const left = skirmishKitLeftToday();
-      return `<section class="panel inv-sec inv-kit"><div class="inv-kit-pack" aria-hidden="true"></div><div class="inv-kit-body"><h3>🎒 Field kit <small>${escapeHtml(TX('ui.kit-inv-head', {max: KIT_USES_PER_FIGHT, cap: ITEM_CAP})) /* 2026-10-18 (package Z): two a skirmish */}</small></h3>
-      <div class="inv-slots">${slots(kit, 'Nothing in the kit yet. Win a Conquest fight to find one.')}</div>
-      <p class="panel-sub inv-kit-note">${escapeHtml(TX('ui.kit-inv-note', {max: KIT_USES_PER_FIGHT}))}</p>
-      <p class="panel-sub inv-kit-src">${escapeHtml(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}))} <b class="inv-kit-left ${left ? '' : 'is-done'}">${escapeHtml(left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done'))}</b> · ${escapeHtml(TX('ui.eb-kit-more'))}</p></div></section>`; })() : ''}
-    ${(()=>{ const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', sub:'+' + ENERGY_CAPSULE_AMOUNT + ' Energy'}], 'en'); return cap.length ? `<section class="panel inv-sec"><h3>🔋 Energy capsules <small>tap ⚡ Energy to use one (+${ENERGY_CAPSULE_AMOUNT})</small></h3><div class="inv-slots">${slots(cap, '')}</div></section>` : ''; })()}
-    ${(()=>{ /* 2026-10-18 (guild rename): Rename Tickets, once you've held one */ const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, sub:RENAME_TICKET.desc},
-      {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), sub:TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})},
-      {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), sub:TX('ui.tu2-bonus-ticket-desc')}], 'tk'); // 2026-10-21 (package RK): + the Raid Ticket, with its Use button // 2026-10-23 (TU2): + the Bonus Raid Ticket
-      const notes = [tk.some(t=> t.key === 'tk:rename') ? TX('ui.rename-ticket-inv-note') : '', tk.some(t=> t.key === 'tk:raid' || t.key === 'tk:raidbonus') ? TX('ui.raid-ticket-inv-note') : ''].filter(Boolean).join(' · ');
-      return tk.length ? `<section class="panel inv-sec"><h3>🎫 Tickets <small>${escapeHtml(notes)}</small></h3><div class="inv-slots">${slots(tk, '')}</div>${raidTicketUseBtnHTML('rk-inv-use')}</section>` : ''; })()}
-    <section class="panel inv-sec"><h3>💠 Materia <button type="button" class="btn small" data-inv-go="smith">⚒️ Blacksmith</button></h3><div class="inv-slots">${mat}</div></section>
-    <section class="panel inv-sec"><h3>🪺 In the Nest ${featureUnlockedSafe('nest') ? '<button type="button" class="btn small" data-inv-go="nest">🪺 Nest</button>' /* 2026-10-17 (user): "🪺 Nest", like "⚒️ Blacksmith" */ : `<small>🔒 the Nest opens on Map ${(FEATURE_SPOTS.find(x=> x.key === 'nest') || {mapNumber:4}).mapNumber}</small>`}</h3>${featureUnlockedSafe('nest') || !nestCells ? '' : `<p class="panel-sub">${escapeHtml(eggNeedsNestNote())}</p>`}<div class="inv-grid">${nestCells || '<p class="panel-sub">No eggs or babies right now.</p>'}</div></section>
-    <section class="panel inv-sec"><h3>💎 Enchant crystals <button type="button" class="btn small" data-inv-go="enchant">💎 Enchant</button></h3><div class="inv-slots">${crystals}</div></section>
-    <section class="panel inv-sec"><h3>👛 Wallet</h3><div class="inv-grid">${wallet}</div></section>
-  </div>`;
+  const defs = getCardDefs(), n = nestState(), st = materiaStore();
+  const go = (key, label)=> `<button type="button" class="btn small primary" data-inv-go="${key}">${label}</button>`, line = t=> `<p>${escapeHtml(t)}</p>`;
+  const belts = [];
+  if(featureUnlockedSafe('fieldkit')){
+    const ic = loadItems().counts, left = skirmishKitLeftToday();
+    const use = line(TX('ui.uiswarm1-inv-use')) + line(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}) + ' ' + (left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done')));
+    belts.push(['🎒 Field kit', shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, of:ITEM_CAP, name:d.name, html: line(d.desc) + use})), 'kit')]);
+  }
+  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line(TX('results.eb-capsule-tip', {n: ENERGY_CAPSULE_AMOUNT}))}], 'en');
+  const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, html: line(RENAME_TICKET.desc)},
+    {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
+    {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
+  belts.push(['🎫 Tickets', cap.concat(tk)]);
+  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, html: go('smith', '⚒️ Blacksmith')})), 'mat');
+  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', html: line('for Enchanting') + go('enchant', '💎 Enchant')})), 'cry');
+  belts.push(['💠 Materia', mat.concat(cry)]);
+  const nest = featureUnlockedSafe('nest') ? go('nest', '🪺 Nest') : line(eggNeedsNestNote());
+  belts.push(['🪺 In the Nest', Object.keys(NEST_TYPES).map(t=> ({key:'egg:' + t, icon:NEST_TYPES[t].icon, count:n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length, name:NEST_TYPES[t].name, html: line('eggs & babies') + nest})).filter(it=> it.count)]);
+  const items = belts.flatMap(b=> b[1]);
+  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span><b class="inv-slot-n" aria-hidden="true">${it.count}</b>${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
+  const coins = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> `<span class="inv-cell" data-cur-kind="${k}" title="${escapeAttr(CURRENCY_META[k].label)}" aria-label="${escapeAttr(CURRENCY_META[k].label)}">${CURRENCY_META[k].glyph} <b class="inv-n">${myCurrencies[k]||0}</b></span>`).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
+  root.innerHTML = `<div class="inv-win" aria-live="polite"></div>
+    ${belts.filter(b=> b[1].length).map(b=> `<div class="inv-belt" role="group" aria-label="${escapeAttr(b[0])}">${b[1].map(pouch).join('')}</div>`).join('') || '<p class="inv-none">Nothing in the kit yet. Win a Conquest fight to find one.</p>'}
+    <div class="inv-coins">${coins}</div>`;
   if(invSeenChanged) saveInvSeen(invSeen);
-  root.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
-    if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); });
+  const win = root.querySelector('.inv-win');
+  const open = key=>{ const it = items.find(x=> x.key === key); invSel = it ? key : null;
+    root.querySelectorAll('[data-inv]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.inv === invSel)));
+    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3><b>${it.count}${it.of ? ' / ' + it.of : ''}</b>${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
+    win.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
+      if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); }); };
+  root.querySelectorAll('[data-inv]').forEach(b=> b.onclick = ()=> open(b.dataset.inv));
+  open(invSel);
 }
 // ---- Wildpaths (2026-10-11, user: "JUST for PVE - im thinking of a PASSIVE SKILL system also. for now, maybe just keep
 // that idea in mind, create the page for it, create the logo for it, and put it somewhere. It is a scrawling path, like
@@ -66625,7 +66195,7 @@ function renderDeckSection(){ renderDeckSectionInner();
   // 2026-10-15 (user: "I should be able to go to the Tavern page from the Camp feature page(s)."): the Camp's foot has a door to
   // the Tavern once it's open (max Energy moved out of the Camp the same day: Nest, Forge, then Tavern).
   try{ const root = document.getElementById('view-deck'); if(root && !deckEditingId && featureUnlockedSafe('tavern')){
-    root.insertAdjacentHTML('beforeend', `<section class="camp-tavern-door" aria-label="The Tavern"><span class="ctd-ico" aria-hidden="true">🍺</span><span class="ctd-txt"><b>The Tavern</b><small>Recruit a card with Beer, raise max Energy to 60 · 🍺 ${myCurrencies.beer||0} Beer</small></span><button type="button" class="btn small" id="campTavernBtn">Go to the Tavern</button></section>`);
+    root.insertAdjacentHTML('beforeend', `<button type="button" class="camp-tavern-door" id="campTavernBtn">🍺 The Tavern <span aria-hidden="true">›</span></button>`);
     const b = root.querySelector('#campTavernBtn'); if(b) b.onclick = ()=> openTavern(); } }catch(e){} }
 function renderDeckSectionInner(){
   const root = document.getElementById('view-deck'); pageBackOverride = null;
@@ -66643,12 +66213,12 @@ function renderDeckSectionInner(){
     root.innerHTML = `<div class="play-subtabs-row deck-switch-row">
         <div class="deck-switcher" role="tablist" aria-label="Your decks">
           ${myDecks.map(d=> `<button type="button" class="deck-chip ${d.id===deckEditingId?'on':''}" data-switchdeck="${d.id}" role="tab" aria-selected="${d.id===deckEditingId}"${d.id===deckEditingId?' title="Click to rename"':''}>${d.id===mainDeckId?'<span class="dc-star" title="Main deck: the one you play with">★</span>':''}${escapeHtml(d.name)}${deckIsLegal(d)?'':'<span class="dc-warn" title="Not ready to play: needs exactly '+DECK_SIZE+' cards">!</span>'}</button>`).join('')}
-          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck">➕ New</button>
+          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck" aria-label="New deck">➕</button>
         </div>
         <div class="play-subtabs-actions">
           ${deckEditingId===mainDeckId ? `<span class="deck-main-tag ne-main-tag" title="${escapeAttr(TX('ui.ui4-main-deck-sub'))}"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></span>` /* 2026-10-24 (package NE, owner 17:34 #19: the subtitle "you play with this one") */ : '<button type="button" class="btn small" id="deckMakeMainBtn" title="Play with this deck">★ Make main deck</button>'}
-          <button type="button" class="btn small ghost" id="deckManageBtn" title="Rename, copy codes, import or delete decks">🗂 Manage decks</button>
-          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
+          <button type="button" class="btn small ghost" id="deckListBtn" title="${escapeAttr(TX('ui.deck2-my-decks'))}" aria-label="${escapeAttr(TX('ui.deck2-my-decks'))}">☰</button>
+          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
         </div>
       </div>
       <div id="deckBuilderBody"></div>`;
@@ -66657,9 +66227,9 @@ function renderDeckSectionInner(){
     document.getElementById('deckNewChip').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; /* 2026-10-23 (package UI4): deck slots */ deckLeaveGuard(()=>{ endDeckDraft(); const d = createNewDeck(); deckEditingId = d.id; renderDeckSection(); }); });
     const mm = document.getElementById('deckMakeMainBtn');
     if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
-    document.getElementById('deckManageBtn').addEventListener('click', ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; renderDeckSection(); }));
     armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); }); // 2026-11-13 (package UI51): tap twice; the only deck stays
     pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); }); // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the builder's back too (the '‹ Back' button is gone)
+    document.getElementById('deckListBtn').addEventListener('click', pageBackOverride); // 2026-12-25 (UISWARM1): layout A hides ↩ on Camp
 
     renderPlayerSubTab(document.getElementById('deckBuilderBody'));
     { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn'); // on the count row (2026-10-15)
@@ -66668,26 +66238,7 @@ function renderDeckSectionInner(){
     return;
   }
   endDeckDraft();
-  root.innerHTML = `
-    <div class="play-subtabs-row">
-      <div class="play-subtabs" role="tablist">
-        <button class="tab-btn ${deckSubTab==='list'?'active':''}" data-decktab="list" role="tab" aria-selected="${deckSubTab==='list'}"><span class="tab-emoji">🃏</span> My Decks</button>
-        ${adminEntryVisible() ? `<button class="tab-btn ${deckSubTab==='sim'?'active':''}" data-decktab="sim" role="tab" aria-selected="${deckSubTab==='sim'}"><span class="tab-emoji">📊</span> Simulator</button>` : ''}
-      </div>
-      <!-- 2026-09-26 (user report: "the UI is not well margined. the codex button maybe should be
-           on the right of my decks/simulator") — this Codex cross-nav button used to sit inline
-           inside the <h2>🃏 My Decks</h2> text below (a redundant second "My Decks" label, right
-           next to the tab that already says the same thing), styled with .subnav-right-btn's
-           margin-left:auto — which did nothing, since a bare <h2> is not a flex container. Moved
-           it up onto this row instead, using the exact same .play-subtabs-row/.play-subtabs-actions
-           space-between pattern renderPlay() already uses for its own Energy-pill/Settings actions,
-           so it now sits genuinely right-aligned and only shows on the "My Decks" sub-tab. -->
-      <div class="play-subtabs-actions"></div>
-    </div>
-    <div id="deckSubBody"></div>`;
-  root.querySelectorAll('[data-decktab]').forEach(b=> b.addEventListener('click', ()=>{ deckSubTab = b.getAttribute('data-decktab'); renderDeckSection(); }));
-  // 2026-10-18 (WP4): the handlers for #deckToCodexBtn and #deckHeroBtn went; neither button is drawn any more (the Hero trains in
-  // the Stomping Grounds).
+  root.innerHTML = '<div id="deckSubBody"></div>'; // 2026-12-25 (UISWARM1): the My Decks / Simulator row was hidden by CSS; the bar has both
   const body = document.getElementById('deckSubBody');
   if(deckSubTab==='sim' && !adminEntryVisible()) deckSubTab = 'list'; // D4 (2026-10-03): the Simulator is an admin tool now
   if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
@@ -66754,22 +66305,17 @@ function wireDeckRows(grid){
   });
 }
 function renderDeckListTab(body){
+  // 2026-12-25 (UISWARM1): no panel round the tiles; an empty slot is "new deck", the next slot to buy is the last tile
   body.innerHTML = `<div class="dl-page">
-      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2></div>
+      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2><button type="button" class="btn small" id="importDeckCodeBtn">📥 Import Deck Code</button></div>
       <div class="dl-list" id="deckMenuGrid"></div>
-      <div class="deck-menu-bottom-actions">
-        <button class="btn primary ${deckSlotFree() ? '' : 'is-slot-full'}" id="newDeckBtn" ${deckSlotFree() ? '' : 'aria-disabled="true"'}>${deckSlotFree() ? '➕' : '🔒'} New Deck</button>
-        <button class="btn" id="importDeckCodeBtn">📥 Import Deck Code</button>
-      </div>
-      ${deckSlotPanelHTML('camp') /* 2026-10-23 (package UI4): deck slots */}
     </div>`;
-  wireDeckSlots(body, ()=> renderDeckSection());
   const grid = document.getElementById('deckMenuGrid');
   grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(dlTileHTML).join('')
-    + neEmptySlotsHTML(); // 2026-10-24 (package NE, owner 17:01 #13)
+    + neEmptySlotsHTML() + deckSlotPanelHTML('camp'); // 2026-10-24 (package NE, owner 17:01 #13)
+  wireDeckSlots(body, ()=> renderDeckSection());
   wireDeckRows(grid);
   grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
-  document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; /* 2026-10-23 (package UI4) */ deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
   document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
 }
 // Copies `d`'s code to the clipboard (async Clipboard API, needs a real user gesture — this is
@@ -67169,7 +66715,7 @@ function shelfRows(){
   const chunk = (items, n, kinds)=>{ const out = []; for(let i = 0; i < items.length; i += n) out.push({kind:kinds[(i/n) % kinds.length], items:items.slice(i, i + n)}); return out; };
   const narrow = window.matchMedia && matchMedia('(max-width:560px)').matches;
   return [
-    ...chunk([...(prem ? [] : packs.map(p=> ({pack:p, qty:1}))), ...(!prem && shopKitToday() ? [{kit:shopKitToday(), qty:1}] : []), ...(prem && shopTicketOnShelf() ? [{ticket:true, qty:1}] : []) /* 2026-10-18: 🎫 Rename Ticket */, ...(prem && shopRaidTicketOnShelf() ? [{raidTicket:true, qty:1}] : []) /* 2026-10-21 (package RK): 🎫 Raid Ticket */, ...(prem ? [] : [{bread:true, qty:1}])], narrow ? 2 : 5, ['straight', 'crooked-r']),
+    ...chunk([...(prem ? [] : packs.map(p=> ({pack:p, qty:1}))), ...(!prem && shopKitToday() ? [{kit:shopKitToday(), qty:1}] : []), ...(prem && shopTicketOnShelf() ? [{ticket:true, qty:1}] : []) /* 2026-10-18: 🎫 Rename Ticket */, ...(prem && shopRaidTicketOnShelf() ? [{raidTicket:true, qty:1}] : []) /* 2026-10-21 (package RK): 🎫 Raid Ticket */, ...(prem ? [] : [{bread:true, qty:1}])], narrow ? 3 : 5, ['straight', 'crooked-r']),
     ...(!prem && onSale.length === 1 ? [
       ...chunk(onSale.flatMap(p=> [10, 25].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, ['crooked', 'straight']),
       ...chunk(onSale.flatMap(p=> [50, 100].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, narrow ? ['straight', 'crooked-r'] : ['stepped'])] : []),
@@ -67236,7 +66782,7 @@ function renderShopShelves(grid, signedIn){
   };
   grid.className = 'shop-pack-grid shelf-shop';
   grid.innerHTML = `<div class="shelf-wall" tabindex="-1">${rows.map(rowHTML).join('')}<div class="shelf-hover" role="tooltip" hidden></div></div>
-    <div class="shop-counter" id="shopCounter" aria-live="polite"></div>`;
+    <div class="shop-stall"><span class="shop-keeper" aria-hidden="true">${pixelSpriteSVG('mouse')}</span><div class="shop-counter" id="shopCounter" aria-live="polite"></div></div>`; // 2026-12-25 (UISWARM1-SHOP): the shopkeeper stands at the window
   const wall = grid.querySelector('.shelf-wall'), hover = grid.querySelector('.shelf-hover');
   const find = k=> all.find(it=> keyOf(it)===k);
   const breadHTML = ()=> `<b class="sd-name">Bread</b><span class="sd-line">A warm loaf from the baker next door. It does nothing at all.</span><span class="sd-price">${shelfPriceHTML({gold:1, gems:0})}</span>${shopBreadSold() ? '<span class="sd-why">Sold out. The baker only makes one.</span>' : ''}`;
@@ -67276,7 +66822,7 @@ function renderShopShelves(grid, signedIn){
     if(!opts.includes(shopQty[it.pack.id])) shopQty[it.pack.id] = 1;
     const st = shelfStatus(it.pack), qty = consolidated ? shopQty[it.pack.id] : it.qty, afford = canAffordPacks(it.pack, qty);
     const short = ()=>{ const c = shelfPrice(it.pack, qty); const g = Math.max(0, c.gold-(myCurrencies.gold||0)), m = Math.max(0, c.gems-(myCurrencies.gems||0)); return 'Need ' + [g?`${g} more 🍁`:'', m?`${m} more 🍂`:''].filter(Boolean).join(' + '); };
-    const label = qty > 1 ? `Open ${qty} packs` : 'Open';
+    const label = `<span>${qty > 1 ? `Open ${qty} packs` : 'Open'}</span> <span class="btn-price">${shelfPriceHTML(shelfPrice(it.pack, qty))}</span>`; // 2026-12-25 (UISWARM1-SHOP): the price on the button
     el.innerHTML = `<div class="counter-goods">${shelfGoodsHTML(it.pack, qty)}</div>
       <div class="counter-info">${shelfDetailHTML(it.pack, qty)}</div>
       <div class="counter-act">${!st && opts.length > 1 ? `<div class="pack-qty" role="group" aria-label="How many packs">${opts.map(q=> `<button type="button" class="pq-opt${q===qty?' is-on':''}" data-pq="${q}" aria-pressed="${q===qty}">×${q}</button>`).join('')}</div>` : ''}${st ? '' : `<button class="btn primary" data-buypack="${it.pack.id}" ${qty>1?`data-qty="${qty}"`:''} ${(signedIn && !afford)?'disabled':''}>${signedIn ? (afford ? label : short()) : '🔒 Sign in to open'}</button>`}</div>`;
@@ -67301,8 +66847,7 @@ function renderShopShelves(grid, signedIn){
   wall.addEventListener('scroll', hideHover, {passive:true});
   renderCounter();
 }
-let shopTab = 'packs';
-let shopCameFrom = null, pageCameFrom = null;
+let pageCameFrom = null;
 // 2026-11-17 (package NAV1, owner OWN-1117-3 23:41 / 23:43): this strip is the Camp's nav bar: the Camp and its subpages, shown only on them.
 // Conquest (the corner's round 🗺️), the Codex and the Shop (Shop | Premium tabs inside it) are pages of their own and left it.
 const PAGE_SHORTCUTS = [
@@ -67313,7 +66858,10 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'}, // 2026-12-06 (NAV4): the deck page's own My Decks | Simulator row is this row's now
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
+  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
 ];
+// 2026-12-25 (UISWARM1-VILLAGE): 0 until Map 11 (the estate) is cleared, then a step each at Maps 13, 15 and 20
+function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
 function nav1InCamp(tab){ return PAGE_SHORTCUTS.some(x=> x.here(tab)); }
 // 2026-10-15 (user: "the back button is not centered (in Nest etc.)"): a drawn return arrow, centred on its own 24×24 box.
@@ -67328,7 +66876,7 @@ function nav4Of(tab){
   if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex'; // the Forge is drawn in the Codex view but belongs to the Camp Grounds
   if(tab === 'trail') return 'map';
-  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion'].includes(tab)) return 'camp';
+  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
   if(['shop', 'market'].includes(tab)) return 'shops';
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;
@@ -67360,7 +66908,7 @@ const NAV4_T2 = {
     {key: 'achievements', icon: '🏅', get name(){ return _t('Achievements'); }, open: ()=> true, go: ()=>{ achvFilter = 'all'; switchTab('achievements'); }, here: ()=> currentTab === 'achievements'},
     ...COMMUNITY_TABS.map(([t, ic, l])=> ({key: t, icon: ic, get name(){ return _t(l); }, open: ()=> tabOpen(t), go: ()=> switchTab(t), here: ()=> currentTab === t}))],
 };
-// 2026-12-06 (NAV4, coordinator: the top bar carries Tier 1): Main Menu and Map are the template's 🏠 / 🗺️, the Dungeons button is the 🗝️ with its key count; these are the rest
+// 2026-12-06 (NAV4, coordinator: the top bar carries Tier 1): Map is the template's 🗺️, the Dungeons button is the 🗝️ with its key count; these are the rest
 const NAV4_T1 = [
   {key: 'codex', icon: '📖', get name(){ return _t('Codex'); }, open: ()=> tabOpen('codex'), go: ()=> homeGo('codex')},
   {key: 'camp', icon: '⛺', get name(){ return TX('ui.nav4-camp-grounds'); }, open: ()=> tabOpen('deck'), go: ()=> homeGo('deck')},
@@ -67373,7 +66921,7 @@ function nav4Tier1Sync(tab){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
     let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
   if(key) key.classList.toggle('is-here', sec === 'dungeons');
-  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} }); // the row scrolls: the current page's button is brought into view // 2026-12-07 (TESTFIX33): measured inside the row (offsetLeft counted from the bar), never under the pinned 🏠
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2; }); // the row scrolls to the current page's button
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 // NAV4:END
@@ -67415,7 +66963,6 @@ function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} n
 // 2026-12-18 (UIUX1-A, owner 12-18 01:05 "Execute on the choices we made"): A is the default; the phone bar is Home, Map, Camp, Shop, More; the rail (768 px up) lists the Tier 1 places, Profile and Settings at the foot.
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> nav3Layout() === 'A' ? TX('ui.nav4-main-menu') : _t('Home') /* 2026-12-23 (POLISH1223): "Main Menu" is NAV5's layout A only */, go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
@@ -67448,7 +66995,7 @@ function nav3Mount(){
   // 2026-12-23 (NAV5): the controls sit in one box; layout A floats it at the top right (B / C: display:contents)
   const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.k === 'home' ? ' id="nav3Home"' : ''}${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
@@ -67557,7 +67104,6 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   t.textContent = nav4Title(currentTab); }); } // 2026-12-06 (NAV4): the title is the Tier 1 page's name on every page (the Forge read "Codex": it is drawn in the Codex view)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
 try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
-function shopBackHTML(){ return ''; } // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the one back (the Shop's text button is gone)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
 //  - The street (#marketStreet, a fixed layer behind the page, shown only on the Shop): timber shopfronts with arched doors (one ajar
@@ -67650,18 +67196,14 @@ function renderShop(){
   try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){} // 2026-12-16 (PERF2, B3): the opener's script group loads while the shelves are looked at; the first Open used to wait for it (a network fetch)
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){} // 2026-12-06 (NAV4): the Shop | Premium mark in the bar follows the mode
   try{ ensureMarketStreet(); }catch(e){}
-  // The Market moved out to its own page, the Flea Market (2026-10-10); the Shop is packs only.
-  const tabsHTML = '';
-  shopTab = 'packs';
   const signedInShop = isSignedIn();
   const prem = shopMode === 'premium'; // 2026-11-12 (package SHOP1): the Premium shop (picked on the places strip, UI52)
   const merchants = merchantsUnlocked();
-  root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
+  root.innerHTML = `${cartDoodadsHTML()}<div class="panel"><h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
       <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
       ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
-      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
+      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
     </div>
-    ${prem ? '' : factionPackShelfHTML()}
     <div class="shop-pack-grid" id="shopPackGrid"></div>
     ${prem ? '' : wanderingMerchantShopHTML() /* 2026-12-07 (UXD): the wandering merchant card sits under the packs, not before them */}
     <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
@@ -67681,11 +67223,8 @@ function renderShop(){
     const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
     if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, isSignedIn());
     const sib2 = document.getElementById('shopSignInBtn'); if(sib2) sib2.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
-    { const bb = document.getElementById('shopBackBtn'); if(bb) bb.onclick = ()=>{ const c = shopCameFrom; shopCameFrom = null; switchTab(c ? c.tab : 'home'); }; }
     return;
   }
-  wireFactionPackShelf();
-  root.querySelectorAll('[data-shoptab]').forEach(b=> b.onclick = ()=>{ shopTab = b.dataset.shoptab; renderShop(); });
   const grid = document.getElementById('shopPackGrid');
   // 2026-09-24: pack purchases are one of the three features this batch gates behind a real
   // sign-in. Deliberately NOT disabled outright when unaffordable-or-guest at the same time —
@@ -67698,7 +67237,6 @@ function renderShop(){
   renderShopShelves(grid, signedIn);
   try{ if(typeof ui29WireShop === 'function') ui29WireShop(root); }catch(e){} // 2026-11-07 (package UI29): 📦 Edit and the Starter · Base · Factions button
   const sib = document.getElementById('shopSignInBtn'); if(sib) sib.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
-  { const bb = document.getElementById('shopBackBtn'); if(bb) bb.onclick = ()=>{ const c = shopCameFrom; shopCameFrom = null; if(c && c.tab === 'play'){ if(c.sub) playSubTab = c.sub; if(c.map) conquestSelectedMap = c.map; } switchTab(c ? c.tab : 'home'); }; }
   wireWanderingMerchantShop(root);
 }
 // The Nest (2026-09-27, item 10, per explicit request: "now we need to build the Nest or Repo —
@@ -67718,7 +67256,7 @@ function renderShop(){
 // Eggs are stored now and shown on a shelf; they hatch after a real-time wait into a random card from their pool.
 // The Nurse master tends them (for now: shown as the egg-keeper; its bonus is a design decision still open).
 const NEST_KEY = 'bramblewood_nest_v1';
-function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined}; }catch(e){ return {nurse:null, eggs:[]}; } }
+function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined, ground: n.ground}; }catch(e){ return {nurse:null, eggs:[]}; } }
 function saveNestState(n){ try{ localStorage.setItem(NEST_KEY, JSON.stringify(n)); }catch(e){} }
 // Nursing mastery (2026-10-15, user: "The Nest's nurse master: Should using a nursing icon and number to indicate the nursing mastery of
 // that card. The nursing mastery = Rarity + Level. Natural Leaders have a hidden +1, and Nursing skill has +5. (Hero levels count for
@@ -67981,7 +67519,7 @@ function openNestPicker(slot, tab){
     ${neWalletHTML(['kibble', 'dust', 'gold'])}
     <div class="facility-tabs ne-pick-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.ne-pick-title'))}"><button type="button" role="tab" class="chip facility-tab ${tab === 'eggs' ? 'on' : ''}" data-np-tab="eggs" aria-selected="${tab === 'eggs'}">🥚 ${escapeHtml(TX('ui.ne-pick-tab-eggs'))} <small>${eggs.length}</small></button><button type="button" role="tab" class="chip facility-tab ${tab === 'young' ? 'on' : ''}" data-np-tab="young" aria-selected="${tab === 'young'}">🌱 ${escapeHtml(TX('ui.ne-pick-tab-young'))} <small>${kids.length}</small></button></div>
     <div class="ne-pick-pane" data-np-pane="eggs" ${tab === 'eggs' ? '' : 'hidden'}>${eggs.length ? `<div class="np-grid">${eggs.map(e=>{ const k = EGG_KINDS[e.kind] || EGG_KINDS.woodland, t = NEST_TYPES[k.type] || NEST_TYPES.woodland;
-      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${k.icon}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
+      return `<button type="button" class="np-item" data-np-egg="${escapeAttr(e.id)}"><span class="np-ico">${nestPicHTML(nestPicDef(e), k.icon)}</span><b>${escapeHtml(k.name)}</b><small>${t.icon} ${escapeHtml(t.name)} · hatches in ${k.hatchHours}h</small></button>`; }).join('')}</div>` : '<p class="panel-sub">No eggs in your pack. They turn up on the road.</p>'}</div>
     <div class="ne-pick-pane" data-np-pane="young" ${tab === 'young' ? '' : 'hidden'}><p class="panel-sub">${escapeHtml(TX('ui.ne-young-help', {h: NURTURE_HOURS}))}</p>
     ${kids.length ? `<div class="np-grid np-cards">${kids.map(id=>{ const ok = canAffordNurture(id); return `<button type="button" class="np-item np-card ${ok ? '' : 'is-short'} ${nestNurturePrefill === id ? 'is-pre' : ''}" data-np-card="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name + (ok ? '' : ': not enough to train yet'))}">${cardTileHTML(defs[id], {inPlay:true, size:'full' /* 2026-10-30 (CS-A) */})}<b>${escapeHtml(defs[id].name)}</b></button>`; }).join('')}</div>
       <div class="np-confirm" hidden></div>` : `<p class="panel-sub">${escapeHtml(TX('ui.ne-young-none'))}</p>`}</div></div>`;
@@ -68082,42 +67620,46 @@ function nestKeeperHTML(){
   const n = nestState(), defs = getCardDefs();
   const nurse = n.nurse && defs[n.nurse];
   const fmt = ms=>{ const t = Math.max(1, Math.ceil(ms/60e3)), h = Math.floor(t/60), m = t%60; return h ? `${h}h ${m}m` : `${m}m`; };
-  // seven hay nests in a hexagon (one in the middle, six around it); eggs and babies take them in order, extras wait in the basket
-  const HEX = [[50,50],[50,16],[80,33],[80,67],[50,84],[20,67],[20,33]];
   const open = nestSlotsOpen(n), nx = nextNestUnlock(n);
   const lay = nestSlotLayout(n), items = lay.slots, waiting = lay.waiting, packed = nestPackedEggs(n); // 2026-10-18 (package NF): each item in its own nest
-  const nests = HEX.map(([x, y], i)=>{ const e = items[i];
+  // 2026-12-25 (UISWARM1-NEST, board Nest 2): the nest that needs you (ready, else an egg waiting for an empty one, else soonest) is big; the rest sit in a row
+  const due = i=> i >= open ? Infinity : items[i] ? Math.max(0, items[i].hatchAt - Date.now()) : packed.length ? 1 : 9e15;
+  const top = items.length ? items.map((e, i)=> i).sort((a, b)=> due(a) - due(b))[0] : 0, H = i=> i === top ? ' is-hero' : '';
+  const nests = Array.from({length: NEST_SLOTS}, (_, i)=>{ const e = items[i];
     if(i >= open){ // 2026-10-16: a nest not built yet. The next one shows its map, or its price once that map is reached; the rest wait.
       const u = NEST_UNLOCKS[i], isNext = nx && nx.i === i, mapName = (CONQUEST_MAPS.find(m=> m.id === mapIdAt(u.map)) || {}).name || '';
-      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" style="--x:${x}%; --y:${y}%" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
+      if(isNext && nx.reached) return `<button type="button" class="hay-nest is-locked is-buildable ${nx.affordable ? '' : 'is-poor'}" data-nest-build="1" aria-label="${escapeAttr(`Build this nest: ${nx.cost.gold||0} Maple Leaves and ${nx.cost.dust||0} Magic Dust`)}"><span class="hay"></span><span class="nest-lock" aria-hidden="true">🔨</span><small class="nest-time nest-cost">${mapleLeafIconHTML()}${nx.cost.gold||0} ✨${nx.cost.dust||0}</small></button>`;
       // 2026-10-18 (WP4): nests 6 and 7 wait for Maps 25 (Reserved, no fights) and 30 (not built): no map number for those.
       // 2026-10-24 (package NE, owner 17:01 #10: "Don't say when the nest opens. Just say it's locked for now. When clicking the locked nests in
       // the hatchery, they should also shake then have a small label saying its locked for now - progress further"): no map number on any
       // locked nest; each is a button (data-nest-locked) that shakes and shows that label (nestLockedPing).
       void u; void mapName;
       // 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow (a dimmed silhouette), not a nest slot; it never names its map
-      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" style="--x:${x}%; --y:${y}%" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
+      return `<button type="button" class="hay-nest is-locked is-shadow ${isNext ? 'is-next' : ''}" data-nest-locked="${i}" title="${escapeAttr(TX('ui.ui21-nest-discovery'))}" aria-label="${escapeAttr(TX('ui.ui21-nest-discovery'))}"><span class="hay"></span></button>`;
     }
-    if(!e) return `<button type="button" class="hay-nest is-empty" style="--x:${x}%; --y:${y}%" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span></button>`;
+    if(!e) return `<button type="button" class="hay-nest is-empty${H(i)}" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span>${i === top ? `<small class="nest-time">${escapeHtml(TX('ui.ne-pick-title'))}</small>` : ''}</button>`;
     if(e.kind === 'nurture'){ const cd = defs[e.cardId] || {}, left = e.hatchAt - Date.now(), pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
+      return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}${H(i)}" style="--p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
         <span class="hay"></span><span class="nest-thing">${nestPicHTML(cd, cd.icon || '🌱')}</span><span class="nest-type" title="Nurturing">🌱</span><small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : 'Lv 1!'}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }
     const t = NEST_TYPES[nestItemType(e)] || NEST_TYPES.woodland, left = e.hatchAt - Date.now(), baby = e.kind==='baby', k = EGG_KINDS[e.kind];
     const pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
-    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
+    return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}${H(i)}" style="--p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
       <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
   return `<section class="hatchery" aria-label="Hatchery">
-      <div class="hatch-sky" aria-hidden="true"><i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>${Array.from({length:7}, (_, k)=> `<i class="leaf" style="--d:${(7 + k*1.3).toFixed(1)}s; --delay:${(k*1.1).toFixed(1)}s; --y:${10 + (k*13)%70}%">${['🍂','🍃','🌾'][k%3]}</i>`).join('')}</div>
       <div class="hatch-nests">${nests}</div>
       <div class="hatch-side">
-        <div class="nk-nurse"><b>🧑‍🍼 Nurse master</b>${nurse ? `<span class="nk-card">${escapeHtml(nurse.icon||'')} ${escapeHtml(nurse.name)} ${nurseChipHTML(n.nurse)}</span><button type="button" class="btn small" id="nestNurseBtn">Swap</button><small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${'' /* 2026-10-24 (package NE, owner 13:16 #26) */}` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small><button type="button" class="btn small" id="nestNurseBtn">Choose</button>`}</div>
+        <button type="button" class="nest-chip" id="nestNurseBtn" title="${nurse ? 'Swap' : 'Choose'}">🧑‍🍼 ${nurse ? `<span class="nk-card">${escapeHtml(nurse.name)}</span> ${nurseChipHTML(n.nurse)}` : '<span>Nurse master</span> ＋'}</button>
+        ${packed.length ? `<span class="nest-chip">🎒 ${packed.length}</span>` : ''}${waiting.length ? `<span class="nest-chip">🧺 ${waiting.length}</span>` : ''}
+        <details class="nest-more"><summary class="nest-chip" aria-label="${escapeAttr(TX('ui.uisw1-nest-about'))}">ⓘ</summary><div>
+        <div class="nk-nurse">${nurse ? `<small class="nk-speed">${NURSE_ICON} Nursing ${nurseMasteryOf(n.nurse)}: the nests work ${Math.round((1 - nurseTimeFactor()) * 100)}% faster.</small><small class="nk-speed ne-nurse-note">${escapeHtml(TX('ui.ne-nurse-note'))}</small>${'' /* 2026-10-24 (package NE, owner 13:16 #26) */}` : `<small>None yet: Unique cards and up (and the Wandering Traveller) can tend the nests. Their ${NURSE_ICON} Nursing mastery makes eggs hatch and cards train faster.</small>`}</div>
         <p class="hatch-help">Every egg and baby shows its <b>type</b>. What it grows into is a surprise of that type, Common to Rare. Eggs come from the road; babies are rescued after fights.</p>
         <p class="hatch-help nest-count">🪺 <b>${open}</b> of ${NEST_SLOTS} nests built.${nx ? (nx.reached ? ` The next one can be built now: ${mapleLeafIconHTML()}${nx.cost.gold||0} and ✨${nx.cost.dust||0}.` : ' ' + escapeHtml(TX('ui.ui21-nest-next-discovery'))) : ''}</p>${'' /* 2026-10-24 (package NE, #10): no map number */}
         ${waiting.length ? `<p class="hatch-wait">🧺 ${waiting.length} more waiting in the basket for a free nest.</p>` : ''}
         ${packed.length ? `<p class="hatch-wait">🎒 ${packed.length} egg${packed.length===1?'':'s'} in your pack. Tap an empty nest to set ${packed.length===1?'it':'one'} down.</p>` : ''}
         <p class="hatch-help">🌱 ${escapeHtml(TX('ui.ne-young-help-side'))}</p>${'' /* 2026-10-24 (package NE, #11): Younglings; the wallet above shows the Kibble (#9) */}
         ${n.eggs.length ? '' : '<p class="hatch-wait">The nests are empty. Rumour says the third map hides an egg, and every fight might turn up a lost baby.</p>'}
+        </div></details>
       </div>
     </section>`;
 }
@@ -68130,33 +67672,8 @@ function openNursePicker(){
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-nurse]'); if(b){ const st = nestState(); st.nurse = b.dataset.nurse; saveNestState(st); ov.remove(); renderNest(); return; } if(e.target===ov || e.target.closest('[data-close]')) ov.remove(); });
 }
-// 2026-10-17 (user: "Codex & Nest slow down (Nest lists everything, it didn't do pagination)"): the Nest drew every owned card at once
-// (600 cards and ~16,000 elements for a full collection, about 3 s to open). It now shows NEST_PAGE_SIZE at a time with the Codex's
-// pager above and below, and a page turn redraws only the grid.
-const NEST_PAGE_SIZE = 60;
-let nestPage = 0;
-function nestGridHTML(ownedIds, defs){
-  const pages = Math.max(1, Math.ceil(ownedIds.length / NEST_PAGE_SIZE));
-  if(nestPage >= pages) nestPage = pages - 1; if(nestPage < 0) nestPage = 0;
-  const shown = ownedIds.slice(nestPage * NEST_PAGE_SIZE, (nestPage + 1) * NEST_PAGE_SIZE);
-  const pager = where=> pages > 1 ? `<div class="cx-pager cx-pager-${where} nest-pager" role="navigation" aria-label="Nest pages${where === 'top' ? ' (top)' : ''}"><button type="button" class="btn small" data-nestpage="${nestPage - 1}" ${nestPage === 0 ? 'disabled' : ''}>‹ Back</button>${Array.from({length: pages}, (_, i)=> `<button type="button" class="btn small ${i === nestPage ? 'primary' : 'ghost'}" data-nestpage="${i}" aria-current="${i === nestPage ? 'page' : 'false'}">${i + 1}</button>`).join('')}<button type="button" class="btn small" data-nestpage="${nestPage + 1}" ${nestPage >= pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
-  return pager('top') + shown.map(id=> nestCardHTML(id, defs[id])).join('') + pager('bottom');
-}
-function wireNestGrid(root, ownedIds, defs){
-  root.querySelectorAll('[data-nestpage]').forEach(b=> b.addEventListener('click', ()=>{
-    nestPage = +b.dataset.nestpage; const g = root.querySelector('#nestGrid'); if(!g) return;
-    g.innerHTML = nestGridHTML(ownedIds, defs); wireNestGrid(g, ownedIds, defs);
-    g.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }));
-  // 2026-10-08 (user: "Why does clicking a card in the Nest toggle foil? ... just clicking the card
-  // launches the card close-up view."): a click opens the large viewer; foil is no longer a toggle.
-  root.querySelectorAll('[data-nestcard]').forEach(wrap=>{
-    const id = wrap.getAttribute('data-nestcard');
-    wrap.tabIndex = 0; wrap.setAttribute('role', 'button');
-    const open = ()=> openCardInspector(id, {foil: (myCardCopies[id]||[]).some(c=> c && c.foil), returnFocus: wrap});
-    wrap.addEventListener('click', open);
-    wrap.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } });
-  });
-}
+// 2026-12-25 (UISWARM1-NEST): the ground the nests sit on, a free choice (owner 12-23: "the background ... change based on teh chosen nesting ground e.g. mountains")
+const NEST_GROUNDS = {meadow:['mf', 'ui.uisw1-ground-meadow'], marsh:['mm', 'ui.uisw1-ground-marsh'], mountain:['m10', 'ui.uisw1-ground-mountain']};
 function renderNest(){
   const root = document.getElementById('view-nest');
   const defs = getCardDefs();
@@ -68171,24 +67688,19 @@ function renderNest(){
   // i need to see how much i hold. e.g. in the nest"): the wallet row (neWalletHTML) under the title, on both tabs.
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ownedIds = [];
-  const eggN = nestState().eggs.filter(e=> e.kind !== 'nurture').length; // in the nests, the basket and your pack
-  // 2026-10-31 (package UI9, BB1; owner: "the Nest page gets the nav button back to the conquest map"): the Shop's own "← Back to the map" button
-  // (shop-back: small, top left of the panel), always on the Nest, whichever way you came; it goes to the Conquest map.
-  root.innerHTML = `<div class="panel"><h2>🪺 The Nest</h2>
-      <p class="panel-sub tip-ticker" id="nestTipTicker" aria-live="polite"></p>
-      <p class="panel-sub">${escapeHtml(TX('ui.tu2-nest-eggs-sub', {n: eggN}))}</p>
-      ${neWalletHTML(['gold', 'dust', 'kibble'])}
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  root.style.setProperty('--ground', art(ground));
+  root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
+      <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>
       ${facilityTabsHTML('nest', nestTab, [['eggs', '🪺 ' + TX('ui.ne-nest-tab-hatchery')], ['upgrades', '⬆️ ' + TX('ui.upgrades-tab')]]) /* 2026-10-18 (package DK, owner 00:08); 2026-10-24 (NE #11): Hatchery | Upgrades */}
       ${nestTab === 'upgrades' ? `<div class="facility-upgrades" id="nestUpgradesTab">${staminaPanelHTML('nest') /* 2026-10-15: max Energy 20 → 30 lives here now */}${nestBuildRowHTML()}</div>` : nestKeeperHTML()}
       <!-- 2026-10-12 (user: "The disenchant extras button shouldnt exist anywhere but the forge"): moved to the Forge. -->
     </div>
     <div class="grid-view" id="nestGrid" hidden></div>`;
-  { const tb = root.querySelector('#nestTrainBtn'); if(tb) tb.onclick = ()=> openNestPicker(); }
-  root.querySelectorAll('[data-nest-go]').forEach(b=> b.onclick = ()=>{ if(b.dataset.nestGo==='conquest'){ playSubTab='conquest'; switchTab('play'); } else switchTab('shop'); });
+  root.querySelectorAll('[data-ground]').forEach(b=> b.onclick = ()=>{ const s = nestState(); s.ground = b.dataset.ground; saveNestState(s); renderNest(); });
   if(nestTab === 'upgrades'){ wireStamina(root, renderNest); root.querySelectorAll('[data-nest-build]').forEach(b=> b.onclick = ()=>{ const r = buildNextNest();
     if(r === 'ok'){ try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} renderNest(); showToast(TX('toast.a-new-nest-is-built', {open: nestSlotsOpen()}), 'ok'); }
-    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS); return; } // 2026-10-18 (package DK): the Upgrades tab has no grid
+    else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } }); return; } // 2026-10-18 (package DK): the Upgrades tab has no grid
   wireStamina(root, renderNest);
   { const nb = root.querySelector('#nestNurseBtn'); if(nb) nb.onclick = openNursePicker; }
   root.querySelectorAll('[data-nest-empty]').forEach(b=> b.onclick = ()=> openNestPicker(+b.dataset.nestEmpty)); // 2026-10-18 (package NF): into this nest
@@ -68199,28 +67711,12 @@ function renderNest(){
     else { denyShake(b); showToast(TX('toast.not-enough-to-build-this-nest'), 'warn'); } });
   root.querySelectorAll('[data-nurture]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const id = finishNurture(b.dataset.nurture); if(!id) return; renderNest(); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){}
-    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok');
-    metaFx('levelUp', `#view-nest [data-nestcard="${cssEsc(id)}"] .card-tile`, {text:'LEVEL 1!'}); });
+    const d = getCardDefs()[id] || {}; showToast(TX('toast.grew-to-level-1', {v1: d.name || 'Your card'}), 'ok'); });
   if(nestNurturePrefill) setTimeout(openNestPicker, 200);
   root.querySelectorAll('[data-egg]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const egg = nestState().eggs.find(e=> e.id === b.dataset.egg), icon = egg ? (egg.kind === 'baby' ? (NEST_TYPES[nestItemType(egg)]||{}).icon : (EGG_KINDS[egg.kind]||{}).icon) : '🥚';
     const pic = egg ? nestPicHTML(nestPicDef(egg), '') : '', id = hatchEgg(b.dataset.egg); if(id){ renderNest(); hatchRevealVfx(id, pic || escapeHtml(icon || '🥚')); } });
-  // 2026-09-28, per explicit request ("don't have the checkbox w the 1x... show a card that looks
-  // thicker, stacking upwards... the stack is such that the left & bottom boundaries look thicker"):
-  // the old per-copy chip row is gone. Clicking the stack now toggles the foil shimmer on the
-  // front-of-stack copy (index 0) — the one visual "shimmer or not" state the stack itself can show.
-  wireNestGrid(root, ownedIds, defs); // the page buttons and the cards (2026-10-17)
-  startTipTicker(document.getElementById('nestTipTicker'), NEST_TIPS);
 }
-// 2026-10-08 (user: "the tooltip '1 copy owned · foil · click to toggle…' is intrusive; rotate tips
-// here and there in the Nest instead, changing the 'Cards you've won…' line"): the per-card hover
-// title is gone; what it said now takes turns with the Nest's own description.
-const NEST_TIPS = [
-  '🥚 Eggs and babies grow in the nests. Tap an empty nest to set one, or to train a youngling.', // 2026-10-24 (package NE, #11): Younglings live in a nest's subwindow (was "Level 0 cards wait under 🌱 Level 0.")
-  '🔨 Take a card to the Forge to raise its attack and health.',
-  '👁️ Hover a card (or hold it on a phone) to see everything it does.',
-  '🦴 A nest and some Kibble train a youngling to Level 1. The Forge takes it from there.', // 2026-10-24 (package NE, #11): "Younglings" (was "a Level 0 card") 
-];
 // The Promotion page (2026-10-23, package TU2, owner E10: "it will be its own feature page!"): not built yet, so the page says so and
 // offers nothing to press (the page bar's Back is the way out). Reached from the Forge's card panel, where Promotion used to sit.
 function renderPromotionPage(){
@@ -68354,20 +67850,6 @@ function decorateHolo(root){
   }, {passive:true});
   new MutationObserver(muts=>{ if(muts.some(m=> [...m.addedNodes].some(n=> n.nodeType===1 && (n.classList.contains('is-holo') || (n.querySelector && n.querySelector('.is-holo')))))) decorateHolo(); }).observe(document.documentElement, {childList:true, subtree:true});
 })();
-function nestCardHTML(id, d){
-  const copies = myCardCopies[id] || [];
-  const n = copies.length;
-  const hasFoil = copies.some(c=>c.foil);
-  // Cap the visual stack depth at 2 backing layers (::before/::after) — a stack "reads" as a stack
-  // with just one or two peeking edges; more would just be visual noise for a ×20 pile.
-  const stackLevel = Math.min(n-1, 2);
-  // No visible count label on purpose — the stack's own thickness (see .nest-stack-* below) is
-  // what tells you "more than one," the way a real stack of cards would. The exact count is still
-  // one hover away via the title tooltip.
-  return `<div class="nest-card-wrap nest-stack-${stackLevel}" data-nestcard="${id}" aria-label="${escapeAttr(d.name || id)}, ${n} cop${n===1?'y':'ies'}${hasFoil?', foil':''}">
-    ${cardTileHTML(d, {editable:false, lazyArt:true, extraClass: bestCopyClass(id, d)})}${ownsShiny(id) ? '<span class="shiny-mark" title="Shiny">✦</span>' : ''}
-  </div>`;
-}
 // A pack's pool: every card whose From is that pack pool ({kind:'pack', tier:N}; no tier = 1).
 // Without a pool number it is every pack card. Locked or not — packs give copies.
 // 2026-10-28 (package PACK1): a basic pack's pool comes from the map lists and the pack extras (basicPackTierOf); the Factions pool (11) and
@@ -69238,13 +68720,6 @@ function openFreePack(id){
   queuePackReveal(c.pack, c.o);
   return true;
 }
-function freePackRowsHTML(){
-  const inv = loadFreePacks(), packs = getShopPacks();
-  return Object.entries(inv).filter(([, n])=> (n|0) > 0).map(([id, n])=>{ const p = packs.find(x=> x.id === id); if(!p) return '';
-    return `<div class="fp-row fp-free" data-freepack="${escapeAttr(id)}"><span class="fp-pack" style="--tint:#6b8f3a" aria-hidden="true"><span class="fp-ico">${p.icon||'🎁'}</span>${n > 1 ? `<b class="fp-n">×${n}</b>` : ''}</span>
-      <span class="fp-text"><b>Free ${escapeHtml(p.name)}</b><small>${p.cards||PACK_DEFAULT_CARDS} cards, on the house. Found on the road.</small></span>
-      <span class="fp-acts"><button type="button" class="btn primary" data-freeopen="${escapeAttr(id)}">Open${n > 1 ? ` (${n})` : ''}</button></span></div>`; }).join('');
-}
 // Base cards grow on the road (2026-10-12, user: "Base cards, duplicates are naturally given throughout your journey, and
 // they are upgraded as we destroy bosses. Specifically, selected base cards will be upgraded with exp. If you don't have a
 // viable card anymore, or it's at max, then you get the equivalent materia."). A boss's first clear raises up to two Base
@@ -69274,22 +68749,6 @@ function baseCardBossGrowth(node, isFirstClear){
   } else return null;
   if(out.dust) grantCurrency('dust', out.dust);
   return (out.levels.length || out.copies.length || out.dust) ? out : null;
-}
-function factionPackShelfHTML(){
-  return ''; // 2026-10-14: packs open the moment you get them, so there is no "Your packs" shelf of unopened ones any more
-  const inv = loadFactionPacks(), subs = loadSubfactions(), mine = (typeof loadFactionChoice==='function' && loadFactionChoice()==='hummingbirds') ? 'hummingbird' : 'otter';
-  const show = Object.values(FACTION_PACKS).filter(fp=> (inv[fp.id]||0) > 0 || fp.id === mine || (fp.kind==='sub' && subs.has(fp.id)));
-  const row = fp=>{ const n = inv[fp.id]||0;
-    return `<div class="fp-row" data-fp="${fp.id}"><span class="fp-pack" style="--tint:${fp.tint}" aria-hidden="true"><span class="fp-ico">${fp.icon}</span>${n > 1 ? `<b class="fp-n">×${n}</b>` : ''}</span>
-      <span class="fp-text"><b>${escapeHtml(fp.name)}</b><small>${escapeHtml(fp.blurb)} ${FACTION_PACK_OWN} ${fp.kind==='faction' ? 'faction' : 'of their'} cards and ${FACTION_PACK_GENERAL} general card.</small><small class="fp-how">${fp.kind==='faction' ? 'Earned from bosses on the road. Your side’s cards also turn up in every basic pack.' : 'Earned from their elites on the road.'}</small></span>
-      <span class="fp-acts">${n > 0 ? `<button type="button" class="btn primary" data-fpopen="${fp.id}">Open${n > 1 ? ` (${n})` : ''}</button>` : `<span class="fp-none">None waiting</span>`}</span></div>`; };
-  const subChips = Object.values(FACTION_PACKS).filter(fp=> fp.kind==='sub').map(fp=> `<span class="fp-sub ${subs.has(fp.id)?'got':''}" title="${subs.has(fp.id) ? escapeAttr(fp.name + ': collected') : 'Not met yet'}">${subs.has(fp.id) ? fp.icon : '❔'}</span>`).join('');
-  return `<section class="panel fp-shelf" id="factionPackShelf" aria-label="Your packs"><h3>🎁 ${_t('Your packs')} <span class="fp-subs" title="Subfactions collected on the road">${subChips} <small>${subs.size}/${Object.values(FACTION_PACKS).filter(fp=> fp.kind==='sub').length} ${_t('subfactions')}</small></span></h3>${freePackRowsHTML()}${show.map(row).join('')}</section>`;
-}
-function wireFactionPackShelf(){
-  const sec = document.getElementById('factionPackShelf'); if(!sec) return;
-  sec.querySelectorAll('[data-fpopen]').forEach(b=> b.onclick = ()=>{ if(!openFactionPack(b.dataset.fpopen)) denyShake(b); });
-  sec.querySelectorAll('[data-freeopen]').forEach(b=> b.onclick = ()=>{ if(!openFreePack(b.dataset.freeopen)) denyShake(b); });
 }
 // 2026-12-16 (package PERF2, B3): what the pack shows the moment you tap Open: the pack itself, pressed, before anything is rolled (openPackAnimation replaces it).
 function packPressFeedback(pack, faceK){
@@ -69672,7 +69131,7 @@ function openPackAnimation(pack, opened, opts){
   // (.po2-fly, ~0.6 s), but the summary replaces the stage 0.38 s later, pile and all; the copy flew on to where the pile had been and
   // hung there, a small lit card well off to the side of the three, until its own timer removed it. The summary (and Open all) now
   // clear any flight still in the air, and the last card no longer flies (it goes straight into the summary).
-  const poClearFlights = ()=>{ try{ document.querySelectorAll('.po2-fly').forEach(g=>{ try{ g.getAnimations().forEach(a=> a.cancel()); }catch(e){} g.remove(); }); }catch(e){} };
+  const poClearFlights = ()=>{ try{ document.querySelectorAll('.firework-particle').forEach(e=> e.remove()); document.querySelectorAll('.po2-fly').forEach(g=>{ try{ g.getAnimations().forEach(a=> a.cancel()); }catch(e){} g.remove(); }); }catch(e){} };
   let showSummary = ()=>{
     phase = 'summary';
     const o = opened[packIdx];
@@ -69861,43 +69320,41 @@ async function loadLeaderboard(){
   }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
   if(currentTab==='ranking') renderRanking();
 }
+// 2026-12-25 (package UISWARM1-RANKING): the owner's mix of "podium" and "tier ladder" (12-23); each tier is a painted map, no boxed panels
+const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
+function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; } // the lowest rating of tier i (rankForRating's own edges)
 function renderRanking(){
-  const root = document.getElementById('view-ranking');
-  const myRank = rankForRating(myRating);
-  root.innerHTML = `
-    <div class="panel">
-      <h2>🏆 Your Rank</h2>
-      <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Your rating goes up and down with your Online Raid and Ranked 1v1 results.' : escapeHtml(TX('ui.rating-moves-with-pvp-ranked'))}</p>
-      <div class="rank-me-row">
-        <div class="rank-me-tile"><div class="rank-me-label">Tier</div><div class="rank-me-value">${myRank.label}</div></div>
-        <div class="rank-me-tile"><div class="rank-me-label">Rating</div><div class="rank-me-value">${Math.round(myRating)}</div></div>
-      </div>
-      ${isSignedIn() ? '' : `<p class="panel-sub rank-guest-note">⚠️ You're playing as a guest — your rating is tracked on this device only and won't appear on the leaderboard below until you sign in.</p>`}
+  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
+  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
+  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
+  root.innerHTML = `<div class="uwr">
+    <div class="uwr-side">
+      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
+        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
+        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
+        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
+        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
+      </section>
+      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
+      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
     </div>
-    <div class="panel">
-      <h2>🌍 Leaderboard <span class="panel-sub-inline">(top 50 signed-in players)</span></h2>
+    <section class="uwr-board">
+      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
       <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
         : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
         : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </div>`;
+    </section>
+  </div>`;
+  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
+  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
   if(cloudLeaderboard===null) loadLeaderboard();
 }
 function leaderboardTableHTML(rows){
   // 2026-10-18 (R3-WP3): Online Raid is hidden (ONLINE_RAID_VISIBLE), so point at the rated fights that exist: Arena PvP and Ranked Live.
   if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  return `<div class="rank-table">
-    <div class="rank-row rank-row-head"><span>#</span><span>Player</span><span>Tier</span><span>Rating</span></div>
-    ${rows.map((r,i)=>{
-      const tier = rankForRating(r.rating);
-      const isMe = cloudUserId && r.id===cloudUserId;
-      return `<div class="rank-row ${isMe?'is-me':''}">
-        <span>${i+1}</span>
-        <span>${escapeHtml(r.display_name||'Woodland Warrior')}${isMe?' (you)':''}</span>
-        <span>${tier.label}</span>
-        <span>${Math.round(r.rating)}</span>
-      </div>`;
-    }).join('')}
-  </div>`;
+  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
+    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
+  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
 }
 
 /* ============================================================
@@ -71798,6 +71255,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
+  if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
@@ -71816,7 +71274,6 @@ function switchTab(tab, covered){
   if(currentTabBeforeSwitch === 'codex' && tab !== 'codex' && codexSubTab === 'forge'){ codexSubTab = 'browse'; leftForge = true; }
   // Shop's back button (2026-10-12, user: "Shop should have a back button - to go back to the conquest map if that's where you
   // were before"): remember where the Shop was opened from.
-  if(tab === 'shop' && currentTabBeforeSwitch && currentTabBeforeSwitch !== 'shop') shopCameFrom = {tab:currentTabBeforeSwitch, sub: (typeof playSubTab!=='undefined' ? playSubTab : null), map: (typeof conquestSelectedMap!=='undefined' ? conquestSelectedMap : null)};
   if(tutorialGateBlocks(tab)){ showToast(TX('toast.finish-the-tutorial-first-it-only')); tab = 'home'; }
   if(tab!=='play') exitConquestImmersive();
   if(tab!=='home' && tab!=='play' && !tabOpen(tab)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); tab = 'play'; playSubTab = 'conquest'; }
@@ -71865,10 +71322,10 @@ function switchTab(tab, covered){
   document.getElementById('view-ranking').hidden = tab!=='ranking';
   { const va = document.getElementById('view-achievements'); if(va) va.hidden = tab!=='achievements'; }
   { const vp = document.getElementById('view-paths'); if(vp) vp.hidden = tab!=='paths'; }
-  { const vi = document.getElementById('view-inventory'); if(vi) vi.hidden = tab!=='inventory'; }
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
+  document.getElementById('view-village').hidden = tab!=='village'; // 2026-12-25 (UISWARM1-VILLAGE)
   { const vf = document.getElementById('view-friends'); if(vf) vf.hidden = tab!=='friends'; }
   document.getElementById('view-admin').hidden = tab!=='admin';
   // Reliability hardening (2026-09-24, same pass as the entrance-screen fix): each tab's
@@ -71892,7 +71349,6 @@ function switchTab(tab, covered){
   if(tab==='profile') safeRender('Profile', renderProfile);
   if(tab==='ranking') safeRender('Ranking', renderRanking);
   if(tab==='achievements') safeRender('Achievements', renderAchievementsPage);
-  if(tab==='inventory') safeRender('Inventory', renderInventory);
   if(tab==='trail') safeRender('Trail', renderTrailPage); // 2026-10-26 (package RES4)
   // 2026-10-17 (user: "Stomping Grounds default: On load, load the main screen, not the last seen card."): coming in from another page
   // always opens the Stomping Grounds at its front (the top of the page, the Hero Hall), with no card close-up left open over it.
@@ -71900,6 +71356,7 @@ function switchTab(tab, covered){
   if(tab==='paths') safeRender('Wildpaths', ()=>{ renderWildpaths.drawn = false; renderWildpaths(); });
   if(tab==='guild') safeRender('Guild', renderGuild);
   if(tab==='friends') safeRender('Friends', renderFriends);
+  if(tab==='village') safeRender('Village', renderVillage);
   if(tab==='admin') safeRender('Admin', renderAdmin);
   safeRender('CommunityTabs', ()=> syncCommunityTabs(tab));
   try{ window.BramblewoodPlaces && BramblewoodPlaces.enter(tab, document.getElementById('view-' + tab), {from: currentTabBeforeSwitch, covered: covered === true}); }catch(e){} // 2026-11-13 (package UIFX1): the place's entrance and ambience
@@ -71912,8 +71369,7 @@ function switchTab(tab, covered){
   // 2026-09-20: the old always-visible tab strip is gone (see renderHome's own comment) — the
   // topbar's Home button is the one persistent way back, so it hides itself while you're
   // already there instead of doing nothing when clicked.
-  const homeBtn = document.getElementById('homeNavBtn');
-  if(homeBtn){ homeBtn.classList.toggle('is-here', tab==='home'); homeBtn.toggleAttribute('aria-current', tab==='home'); } // 2026-11-27 (UISWEEP3): the core never moves; the button of the place you are on is filled
+  { const b = document.getElementById('brandHomeBtn'), t = TX('ui.nav4-main-menu'); if(b){ b.title = t; b.setAttribute('aria-label', t); } }
   try{ refreshTopbarDungeonKey(tab); }catch(e){} // 2026-10-16 (user: "the daily dungeon key logo ... beside HOME ... (same throughout)")
   try{ ui14SyncMapNav(tab); }catch(e){} // 2026-11-02 (package UI14, JJ16)
   // Item #275 (2026-09-20, "the header is unnecessary on the home page"... "Home button should
@@ -71929,7 +71385,7 @@ function switchTab(tab, covered){
   }
   nav3Sync(); // 2026-12-04 (NAV3)
 }
-document.getElementById('homeNavBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} switchTab('home'); });
+document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); }); // 2026-12-25 (UISWARM1-HOME): the title logo is the one way to the main menu
 // 2026-11-02 (package UI14, owner JJ16): the topbar's 🗺️ goes straight to the conquest map (the map you were on), from any feature page (Codex,
 // Deck, Forge, Profile...). Shown where 🏠 is, once the conquest map is open (Tutorial done); not on Home or Play, which have their own way there.
 function ui14SyncMapNav(tab){

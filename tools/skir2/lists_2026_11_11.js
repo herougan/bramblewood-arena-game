@@ -13,6 +13,7 @@
 //   docs/balance/skir2/lists-2026-11-11.json      the record
 //   node tools/skir2/lists_2026_11_11.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));

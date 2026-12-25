@@ -17,6 +17,7 @@
 //     default <tmp>/bramble-bench) and keyed by the game's fingerprint (engine, app, cards, budget, map pools) and VERSION, so a re-run plays
 //     only the games it has not played yet.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const ROOT = path.join(__dirname, '..', '..');

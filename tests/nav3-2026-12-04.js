@@ -51,7 +51,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       ok(await pg.evaluate(vis('#settingsBtn')) || L === 'A', tag + 'Settings button in the bar');
       if(L === 'A'){
         await go(pg, "switchTab('codex')"); // 2026-12-23 (NAV5): the main menu has no nav bar; the tabs are checked on a page
-        for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
+        for(const k of ['road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
         const h = await pg.evaluate(()=> { const r = document.getElementById('nav3Tabs').getBoundingClientRect(); return Math.round(innerHeight - r.top); });
         ok(h >= 50 && h <= 100, tag + 'tab bar 50 px plus the safe area (' + h + ')'); // 2026-12-23 (ACHV2, owner: "very slightly smaller"): was 56
         ok(await pg.evaluate(()=> getComputedStyle(document.querySelector('.topbar-wrap')).backgroundColor) === 'rgba(0, 0, 0, 0)', tag + 'no top bar strip (NAV5)');
@@ -63,8 +63,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
         await pg.evaluate(()=>{ try{ cos2CloseWardrobe(); }catch(e){} });
         await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> !document.getElementById('settingsPanel').hidden), tag + 'avatar menu: Settings opens');
         await pg.evaluate(()=> document.getElementById('settingsBtn').click());
-        const seq = [['road', "currentTab === 'play' && playSubTab === 'conquest'"], ['camp', "currentTab === 'deck'"], ['shop', "currentTab === 'shop'"], ['home', "currentTab === 'home'"]];
-        for(const [k, cond] of seq){ await pg.click(`#nav3Tabs [data-n3="${k}"]`); await pg.waitForTimeout(900); ok(await pg.evaluate(cond), tag + 'tab ' + k + ' goes there'); ok(await pg.evaluate(`document.querySelector('#nav3Tabs [data-n3="${k}"]').classList.contains('is-here')`), tag + 'tab ' + k + ' is raised there'); }
+        const seq = [['road', "currentTab === 'play' && playSubTab === 'conquest'"], ['camp', "currentTab === 'deck'"], ['shop', "currentTab === 'shop'"], ['home', "currentTab === 'home'"]]; // 2026-12-25 (UISWARM1-HOME, owner 10:38: the title logo is the way to the main menu)
+        for(const [k, cond] of seq){ await pg.click(k === 'home' ? '#brandHomeBtn' : `#nav3Tabs [data-n3="${k}"]`); await pg.waitForTimeout(900); ok(await pg.evaluate(cond), tag + 'tab ' + k + ' goes there'); ok(await pg.evaluate(`document.querySelector('#nav3Tabs [data-n3="${k}"]').classList.contains('is-here')`), tag + 'tab ' + k + ' is raised there'); }
       } else {
         for(const id of ['energyPill', 'accountChip']) ok(await pg.evaluate(vis('#' + id)), tag + id + ' in the bar');
       }

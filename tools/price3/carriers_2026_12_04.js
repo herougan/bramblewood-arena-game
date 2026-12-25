@@ -1,3 +1,4 @@
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-12-04 (package PRICE3): which cards carry each theoretical skill of canonical/skill-costs.json, and the first map a player meets each card
 // (cardObtainMap, a fight deck of G.CONQUEST_MAPS); counts on Maps 0-20 and 0-40, most-carried first.  node tools/price3/carriers_2026_12_04.js
 const path=require('path'), ROOT=path.join(__dirname,'..','..');

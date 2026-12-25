@@ -21,11 +21,11 @@ const app = rd('arena_app.js'), texts = rd('bramblewood-texts.js'), tpl = rd('ar
 
 // 2. panel wiring
 { const f = app.slice(app.indexOf('function achievementsPanelHTML'), app.indexOf('function wireAchievementsPanel'));
-  // 2026-11-26 (FIXPACK1, owner 11-24 #10): the Card Rewards filter became Claim all (opens on Map 15); tests/fixpack1-2026-11-26.js checks it
-  ok(/id="achvClaimAll"/.test(f) && /TX\('ui\.ui36-card-rewards'\)/.test(f) && /acb-n">\$\{ready\}/.test(f), 'the button is Claim all: label from a TX key and the ready count');
+  // 2026-12-25 (UISWARM1): Claim all shows from 2 ready, locked before Map 15; tests/fixpack1-2026-11-26.js checks it
+  ok(/id="achvClaimAll"/.test(f) && /TX\('ui\.ui36-card-rewards'\)/.test(f), 'the button is Claim all, its label from a TX key');
   ok(!/achvCardsOnly/.test(app), 'no cards-only filter left');
-  ok(/is-card-hot/.test(f) && /ui36CardsRowHTML\(def, st\)/.test(f), 'unclaimed card rows are highlighted and carry the card chips');
-  ok(/\.achv-cardbtn\{/.test(tpl) && /\.achv-tile\.has-card\.is-card-hot/.test(tpl), 'CSS for the button and the highlight'); }
+  ok(/ui36CardsRowHTML\(def, st\)/.test(f), 'card rows carry the card chips');
+  ok(/\.achv-claim-btn-all\{/.test(tpl), 'CSS for the button'); }
 
 // 3. claim records the cards
 { const f = app.slice(app.indexOf('function claimAchievement'), app.indexOf('const ui27AchvCardsPending'));
@@ -37,5 +37,5 @@ const app = rd('arena_app.js'), texts = rd('bramblewood-texts.js'), tpl = rd('ar
   CODES.forEach(c=>{ const d = JSON.parse(rd('lang/' + c + '.json')); keys.forEach(k=>{ if(en[k]) ok(d[en[k]] && d[en[k]] !== en[k], c + ' translates ' + k); }); }); }
 
 // 5. build is current
-ok(rd('index.html').includes('id="achvClaimAll"'), 'index.html carries the button (rebuilt)');
+ok((rd('index.html') + fs.readdirSync(path.join(__dirname, '..', 'assets/js')).map(f=> rd('assets/js/' + f)).join('')).includes('id="achvClaimAll"'), 'index.html carries the button (rebuilt)');
 console.log(fail ? 'FAIL ' + fail : 'ok', pass + ' checks'); process.exit(fail ? 1 : 0);

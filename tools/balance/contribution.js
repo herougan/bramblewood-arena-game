@@ -30,6 +30,7 @@
 // Output: docs/balance/contribution-<tag>.json (+ .md). The fights' results are kept in the JSON (`outcomes`, one character a fight), so the
 // analysis can be re-run (--analyze) without playing again.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), os = require('os');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const VERSION = '1.0.0 (2026-10-27, BAL6)';

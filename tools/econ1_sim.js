@@ -10,6 +10,7 @@
 // expected copies to every card of its pool (Poisson per card). Game tables are read from arena_app.js (lib_bramble grab, ECON1's halving
 // applied as the source applies it); the PROPOSED block and the ASSUMPTIONS block are the two things to argue with.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require(path.join(__dirname, 'lib_bramble.js')), G = B.G, DEFS = B.CARD_DEFS_BASELINE;

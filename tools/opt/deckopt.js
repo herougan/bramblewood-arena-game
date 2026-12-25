@@ -60,6 +60,7 @@
 //     below it (--ladder 600,450,300,150), measured head to head against the optimum under the map's fields.
 //   - Checkpoints are per stage (a restart, the screen, phase 2, the final, the optima, the ladder); --resume skips the finished stages.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), os = require('os');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 let SEA = false; try { SEA = require('node:sea').isSea(); } catch (e) { /* Node without SEA */ }

@@ -25,6 +25,7 @@
 // every deck already chosen. Rank 1 = the weakest, rank 10 = the strongest (by the selection measure; tools/bal13/summary_2026_11_02.js re-measures
 // rank 1 and rank 10 on the road measure's seeds).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('../opt/deckopt.js'), RP = require('../opt/ref_pool.js'), LL = require('./lib_leader_2026_11_02.js'); // owner 21:37: with a leader

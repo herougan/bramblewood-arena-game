@@ -4,6 +4,7 @@
 // within 10, beyond 20, out of all; and the maps by mean |gap| (the worst first).
 //   node tools/bal16/road_totals_2026_11_05.js <tag> [<tag2> ...] [--json out.json] [--worst 6]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 function rowsOf(tag) {

@@ -7,6 +7,7 @@
 //   carriedIndex(un)     card -> the first main map number (0..un) whose list holds it: the side map's Carried, as the Map cards window splits it (ui44Split)
 //   ownerCuts(s)         the owner's cuts on a side map (his 11-01 export: cut + cutNow)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const BB = require(path.join(ROOT, 'bramblewood-budget.js'));

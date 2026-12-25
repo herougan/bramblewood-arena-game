@@ -5,6 +5,7 @@
 // the Map reference decks (arena_app.js referenceDeckFor, each main map's first fight), Maps 0-20 and 21-50. Read-only.
 //   node tools/cardpow4/lumber_2026_12_04.js   -> docs/balance/cardpow4/lumber-economy.json and one line a set
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), BL = require('../bench/lib.js'), gm = BL.O.loadGame(BL.ROOT), G = gm.G;
 const D = id=> gm.D[String(id).replace(/@p\d+$/, '')];
 const maker = id=>{ const d = D(id); if(!d) return false; const e = d.effects || {};

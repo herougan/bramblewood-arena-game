@@ -11,6 +11,7 @@
 //        map's earlier fights: each copy to the nearest same-cost card of the fight's pool (stat score).
 // Record: docs/balance/maporder1d/apply-2026-12-01.json.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); process.chdir(ROOT);
 const CMD = process.argv[2], APPLY = process.argv.includes('--apply'), STAMP = '2026-12-01 (MAPORDER1-D)';

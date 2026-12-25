@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // AI2 (2026-12-24, owner 12-24 16:17: "generate better AI that is lean, so we can use it for our skill balancing and deck balancing scoring"):
 // the sim AI's bench. Measurement only: no game file is written.
 //   node tools/ai2/bench.js mirror --a 3 --b 2 --pairs 50 [--decks pro20|bpro20|late] [--shard 0/2] --tag <t>

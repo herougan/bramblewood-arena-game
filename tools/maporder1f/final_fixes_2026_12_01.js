@@ -4,6 +4,7 @@
 // after (--after tag), plus the design fixes file (--design). Run where the rounds were applied (the scratch checkout).
 //   node tools/maporder1f/final_fixes_2026_12_01.js --before=post1201a --after=post1201f --design=road-retune-2026-12-01-design --out=road-retune-2026-12-01
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), ROOT = path.join(__dirname, '..', '..'), D = path.join(ROOT, 'docs', 'balance');
 const argv = process.argv.slice(2), opt = k=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const rd = f=>{ try{ return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };

@@ -7,6 +7,7 @@
 //   node tools/hand_pass_2026_10_22.js <before.json> <after.json>   -> docs/balance/hand-pass-2026-10-22.md + .json
 // before / after: {id: {name, now, line}} snapshots of every band card (the refit's rule) before BF7 and after it, for the counts.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const P = require('./pass3_skill_costs_2026_10_22.js');
 const OWNER = ['conch-crawler', 'tide-pool-crab', 'ford-kingfisher', 'glacial-ape-king', 'ember-tetra-3caj']; // the owner's 10-21 live edits (BF7 fold)

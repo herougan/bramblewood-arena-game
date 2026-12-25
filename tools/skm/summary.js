@@ -12,6 +12,7 @@
 // design but the road one plays the same games); of SKM1's game (8b6f2a67, an older engine and cards) except for the skills whose rules or
 // cards changed since (STALE); per method and skill the newest game's row. The races' halves (OR, DR) are listed, their sum (OD) votes.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const S = require('./lib.js'), R = require('./registry.js');
 const DIR = path.join(S.ROOT, 'docs', 'balance', 'skm'), RES = path.join(DIR, 'results');
