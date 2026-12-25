@@ -38,13 +38,14 @@ async function browser(){
         const sbar = document.querySelector('.topbar').getBoundingClientRect(), btns = ['.conquest-world-btn', '.conquest-fs-btn'].map(s=> document.querySelector(s)).filter(Boolean);
         return {par: !!par, t2: par && par.classList.contains('tier-2'), name: [cs(a).animationName, cs(bb).animationName], z: cs(par).zIndex, pe: cs(par).pointerEvents, chipOverlap,
           list: (()=>{ const f = [...document.querySelectorAll('#conquestMapList .conquest-map-item')].find(e=> e.offsetParent) || document.querySelector('#cqMapPill') /* 2026-12-24 (TESTDEBT5): NAV6 (owner 02:25) folds the list into the map pill under the profile icon; the pill is what starts the column now */; return f ? f.getBoundingClientRect().top : null; })(), barBottom: sbar.bottom, wide: innerWidth >= 900,
-          btnUnderBar: btns.filter(e=>{ const r = e.getBoundingClientRect(), x = Math.min(r.right, sbar.right) - Math.max(r.left, sbar.left), y = Math.min(r.bottom, sbar.bottom) - Math.max(r.top, sbar.top); return x > 3 && y > 3; }).length}; }, i);
+          covered: [document.querySelector('#cqMapPill'), ...btns].filter(e=> e && e.offsetParent).filter(e=>{ const r = e.getBoundingClientRect(), h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return r.bottom > sbar.bottom + 1 || !(h && e.contains(h)); }).map(e=> e.id || e.className)}; }, i);
       const r1 = await open(3), r2 = await open(25);
       ok(r1.par && !r1.t2 && r2.par && r2.t2, t + ': both layers per region (Maps 0-20 plain, 21+ tier-2 tint)');
       ok(r1.name.every(x=> x && x !== 'none'), t + ': the layers drift (' + r1.name + ')');
       ok(r1.z === '-1' && r1.pe === 'none', t + ': behind everything and never catches a tap');
       ok(r1.chipOverlap === 0 && r2.chipOverlap === 0, t + ': no map chip over another');
-      if(r1.wide) ok(r1.list >= r1.barBottom - 1 && r1.btnUnderBar === 0, `${t}: the list and the map buttons start below the bar (${r1.list} vs ${r1.barBottom}, buttons under bar ${r1.btnUnderBar})`);
+      // 2026-12-25 (TESTDEBT8): MAPUI1 (CHANGELOG: "The name, its description, the compass and full screen sit in the top bar") moved them up from under the bar
+      if(r1.wide) ok(r1.list >= 0 && r1.list < r1.barBottom && !r1.covered.length, `${t}: the map's name and buttons sit in the top bar with nothing over them (${r1.list} in ${r1.barBottom}, covered ${r1.covered})`);
       const p = await pg.evaluate(()=>{ const a = document.querySelector('.cq-par-b'), g = ()=> getComputedStyle(a).animationPlayState, out = {run: g()};
         document.documentElement.dataset.fx = 'low'; out.low = getComputedStyle(a).animationName; document.documentElement.dataset.fx = 'high';
         document.body.classList.add('cave-screen'); out.cave = g(); document.body.classList.remove('cave-screen'); out.art = !!document.querySelector('.cq-par-a'); out.delay = getComputedStyle(a).animationDelay; return out; });

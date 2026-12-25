@@ -48,6 +48,17 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] SPREAD1-EX (for LABDOD1-SIM, proposal with model numbers in docs/design/spread1-2026-12-25.md section 4): the activity after each round from a shuffled bag of 7 (six + the featured), never twice in a row: every activity met by ~76% of runs (Temple 38.5 -> 75.9), 3.54 -> 4.54 different a run, back-to-back 56% -> 2%; Shop by round 3 56 -> 47%. Second: card lists grow a map a round (round r: Maps 1 to 5 + r) instead of +24 skill families at round 6. Both need the league check.
 - [x] SPREAD1-CUR (12-25, package MAPS2238): one discovery on each of Maps 22-38, each with its own thing to do; `docs/design/maps2238-2026-12-25.md`, test `tests/maps2238-2026-12-25.js`.
 - [ ] MAPS2238-ART (art lane, when generation is on): pictures the 17 lack: a web with the moth in it, the flat stone, a purse under the ray, a notice on a post, clay pots; `tools/art/wayside_cut.py` takes any new card or NPC art.
+- [x] TESTDEBT8 (12-25, merged 19:50): the 15 tests that fail on RELEASE1225B and did not on the version before (raid boss Shield badge, Codex level skills, boss reveal, map list under the bar at 1366, Map 10 skirmish levels, 2 emojis, 5 unused texts, ...). 20 older failures are gone; 49 fail in all (was 54).
+- [ ] MAPS2238 (12-25 18:30, running, branch maps2238; proposal 2 of 16:53): SPREAD1-CUR + SPREAD1-PACK on MAPACT1's scene.
+- [ ] PLAYTEST1 (12-25 18:30, running, branch playtest1; proposal 1 of 16:53): ten simulated new players, tutorial to Map 10 (a simulation, not real people).
+- [ ] EXFEEL1 (proposal 3 of 16:53): Expedition sound and feel; starts when EXBAL2 lands (same files).
+- [ ] BALROAD17 (12-25 19:05, running, branch balroad17): the live version measured fresh (docs/balance/skirmish-pass-live-1225B.jsonl, run 51772179530): 219 of 304 in band, 241 within 10, 14 beyond 20. Early fights of Maps 9, 17, 19 too hard; Maps 25-38 bosses too easy (closes GUESTDECK5); the Deep Dark is RAIDBAL2's.
+- [ ] POLISH5 (12-25 19:35, running, branch polish5): the five worst screens to polish level 2 (deck editor, fight, Forge, Codex cards, Codex brambles) + the Profile tabs at 390.
+- [ ] EXFEEL1 also builds the settled looks: LABDOD1-ART-1 (six activity pictures), EXART1-1 wax seals, EXART1-2 twist banner, EXART1-3 unlock art, EXART1-4 hex emblems.
+- [ ] MATDROP1 (MATDROP-1 a): from Map 45 one common materia per biome on 35% of skirmish wins; currency-flow check first.
+- [ ] CODES1 (TESTDEBT5-1 a): dungeon floors read 9-LB-n and 46-UC-n; saves keep their keys.
+- [ ] TIP1 (CRITC1-2 a): the Rank tip says "up to SSS on elite and boss fights" (12 languages).
+- [x] Owner 12-25 19:51 (verbatim): "You can change the agent check to every hour. Git tests only when necessary like release" -> hourly checks (was 15 minutes); tests.yml no longer runs on batch pushes; agents told.
 - [x] CARDNAME1-FIX (12-25, branch cardname1fix): no card name under 9 px, at most 3 lines, in today's scroll (full width under the pips when needed); test tests/cardname1fix-2026-12-25.js. CARDNAME2 (the chosen look, CARDNAME1-1) builds on it.
 - [x] SPREAD1-PACK (12-25, package MAPS2238, decision SPREAD1-PACK): Rimefire Coffer on 25 and 30, Gloomroot Trunk on 35 and 40; earlier clears are paid once (`tools/econ/free_packs_2026_12_25.js`).
 - [ ] SPREAD1-B (after SPREAD1-3): a second home for each of the 20 skills met on one map only (an existing carrier on a later list that fits the biome), for the owner's look in the hub.

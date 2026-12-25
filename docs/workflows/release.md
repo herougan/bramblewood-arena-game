@@ -21,6 +21,7 @@ A release is one push to `main`, which deploys the live site, plus one hub repub
 5. Record the package IDs that shipped in the CHANGELOG entry and move their items to "done" in `docs/action-items.md`.
 
 ## Off-machine runs: GitHub Actions (2026-11-16, package INFRA1)
+- **When (owner 2026-12-25 19:51: "Git tests only when necessary like release"):** the full run on a release candidate (`gh workflow run tests.yml --ref <batch>`) and on the push to `main`. Packages run their own tests here, through `tools/pipeline/locked.sh --class ui`; GitHub only for a check that cannot run here. Measurements: only a package's final accept numbers.
 Free on this public repo; nothing is bought, committed or deployed by them.
 - **Tests** (`.github/workflows/tests.yml`): every push to `main` or a `batch-*` branch runs smoke, then the whole unit list in 8 shards (`node tests/run.js --full --shard i/8`), then a summary (passed counts, failing names). Pushing the batch branch is how to test a batch off this machine. Artifacts `tests-shard-<i>`: `ci.log` and `failures.txt`.
 - **Road measure** (`road-measure.yml`): every push to `main` (400 games, tag `main-<sha>`) and by hand (games, seed, tag, `--only`): Maps 0-20 in 20 shards, merged. Fetch: `bash tools/ci/fetch_measure.sh <run-id|latest>` writes `docs/balance/skirmish-pass-<tag>.jsonl` and `-summary.md` (`tools/ci/road_summary.js`: main / side in band, within 10, beyond 20, worst 8).
