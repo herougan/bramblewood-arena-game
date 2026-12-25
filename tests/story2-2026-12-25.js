@@ -108,6 +108,28 @@ async function browser(){
     await at(7, 99); await pg.evaluate("s1lRun = false; setDialogueFlag('s1l:m7a', false); setDialogueFlag('s2:7', false); storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === mapIdAt(7))); 1");
     ok(await pg.waitForFunction("storyTwoDown && window.__g.includes('m7a') && storyTwoHere(mapIdAt(7)) === ''", null, {timeout: 8000}).then(()=> true, ()=> false), `@${width} the beats file does not load: the guide speaks`);
     await ctx.close(); }
+    // a real clear of the map's last fight, with its real packs, XP and level-up (nothing stubbed): they come first, the scene after, never together
+    { const R = want.find(m=> size(m) === 'big'), ctx = await b.newContext({viewport: {width: 390, height: 844}}); await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+      const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(String(e)));
+      await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
+      await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 180000}); await pg.waitForTimeout(2500);
+      const started = await pg.evaluate(m=>{ FEATURE_SPOTS.forEach(s=> unlockFeature(s.key)); Object.entries(myDeckCounts).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); });
+        const id = mapIdAt(m), e = mapEnderNodeOf(id), p = loadConquestProgress(); p.completed = []; for(let i = 0; i <= m; i++){ const mp = CONQUEST_MAPS.find(x=> x.id === mapIdAt(i)); mp.nodes.forEach(x=>{ if(i < m || x.key !== e.key) p.completed.push(conquestNodeId(mp.id, x.key)); }); }
+        saveConquestProgress(p); S1L.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); ['seen:outskirts_reveal', 'seen:training_wheels_off', 's2:on'].forEach(f=> setDialogueFlag(f, true)); for(let i = 1; i < m; i++) if(storyTwoKind(i)) setDialogueFlag('s2:' + i, true);
+        skipTriggerLesson(); conquestSelectedMap = id; playSubTab = 'conquest'; switchTab('play'); return !!startConquestMatch(id, e.key, {skipEnergyCost: true, noAmbush: true}); }, R);
+      await pg.waitForTimeout(6000); await pg.evaluate("{ const v = document.querySelector('.vs-screen'); if(v) v.click(); hideCoachTip(); window.__m = matchState; const h = matchState.players[2].hq; h.shield = 0; h.hp = 0; resolveRound(); } 1");
+      ok(started && await pg.waitForFunction("window.__m.rewardRecorded && document.querySelector('.winloss-overlay')", null, {timeout: 60000}).then(()=> true, ()=> false), `Map ${R}: its last fight is won for real`);
+      await pg.evaluate(m=>{ window.__log = {both: 0, packs: 0, stage: 0, early: 0}; const L = window.__log; setInterval(()=>{ const o = document.getElementById('packOpenOverlay'), pack = !!o && !o.hidden, st = StoryUI.staging(), more = packRevealBusy() || !!document.querySelector('.pl1-xp-float, .fxf-lvlh');
+        if(pack) L.packs++; if(st) L.stage++; if(st && more) L.both++; if(!L.stage && loadDialogueFlags()['s2:' + m]) L.early++; }, 50); window.__ov = document.getElementById('wlQuitBtn') || document.querySelector('.winloss-overlay button'); window.__ov.click(); }, R);
+      // the player opens the packs and closes what comes with them, slower than the 30 s an NPC line waits
+      const t0 = Date.now(); let up = false, held = false;
+      while(!up && Date.now() - t0 < 110000){ await pg.waitForTimeout(500); up = await pg.evaluate('StoryUI.staging()'); if(up || Date.now() - t0 < 38000) { if(!up && !held) held = await pg.evaluate('window.__log.packs > 0'); continue; }
+        await pg.evaluate("{ const o = document.getElementById('packOpenOverlay'); if(o && !o.hidden){ const q = o.querySelector('#poDone, #poOpenAll, #poSkip, .po-close, [data-po-close]'); if(q) q.click(); else { const c = o.querySelector('.po2-card.is-current'); if(c) c.click(); } } else { const m = [...document.querySelectorAll('.modal-overlay:not([hidden]), #deckSwapOverlay')].find(x=> x.getClientRects().length), q = m && m.querySelector('#dsKeep, .modal-close, button'); if(q) q.click(); } } 1"); }
+      const L = await pg.evaluate('window.__log'); await pg.screenshot({path: path.join(ROOT, 'tests/out/story2-realclear.png')});
+      const at = await pg.evaluate("JSON.stringify([packRevealBusy(), packRevealReady(), !!pl1XpPending, s1lRun, s1lBusy(), currentTab, conquestSelectedMap, [...document.querySelectorAll('[role=dialog]')].filter(e=> e.getClientRects().length).map(e=> e.id + '.' + e.className)])");
+      ok(held && L.packs > 0, `Map ${R}: the clear pays packs that open on the map ` + JSON.stringify([L, at])); ok(up && !L.both && !L.early, `Map ${R}: the scene comes once the packs and the XP are done, never under them ` + JSON.stringify([L, at]));
+      await pg.waitForTimeout(2500); ok(!(await pg.evaluate('window.__log.both')), `Map ${R}: and nothing opens over it`);
+      await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }
 }
