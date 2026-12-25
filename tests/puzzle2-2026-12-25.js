@@ -50,6 +50,10 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await pg.addStyleTag({content: '#packOpenOverlay, #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
     await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open'); }), 200));
     const tag = w + (dark ? '-dark' : '');
+    // a map marker: assert the finger would reach it (hit test), then send the click (Playwright's own click was flaky on the moving map)
+    const tap = async (sel, what)=>{ const el = pg.locator(sel).first(); await el.waitFor();
+      const hit = await el.evaluate(e=>{ const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest('button') === e ? '' : (t ? t.tagName + '.' + t.className : 'off screen') + ' at ' + Math.round(r.left) + ',' + Math.round(r.top); });
+      ok(hit === '', tag + ': ' + what + ' can be tapped (' + hit + ')'); await el.dispatchEvent('click'); };
     const shot = async name=>{ if(!SHOTS) return; await pg.waitForTimeout(500); await pg.screenshot({path: path.join(SHOTS, name + '-' + tag + '.png'), animations: 'disabled', timeout: 120000}); };
     ok(!reqs.some(u=> /grp-puzzle/.test(u)), tag + ': cold boot fetches no puzzle group');
     await pg.evaluate(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); });
@@ -63,26 +67,26 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(fit.every(f=> f.w >= 43 && f.hit), tag + ': each glint is a 44 px target nothing covers ' + JSON.stringify(fit));
     ok(/0\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the chip reads 0/3');
     await shot('look-map');
-    await pg.locator('.pz-glint').nth(0).click(); await shot('look-found1');
+    await tap('.pz-glint', 'a glint'); await shot('look-found1');
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the chip reads 1/3');
     await goMap(pg, 'm1'); await pg.waitForTimeout(1500); await goMap(pg, 'mf'); await pg.waitForSelector('.pz-glint.is-found'); await pg.waitForTimeout(1500);
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
-    await pg.locator('.pz-glint:not(.is-found)').first().click(); await pg.locator('.pz-glint:not(.is-found)').first().click(); await pg.waitForTimeout(800);
+    await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
     ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved');
     // Map 5: the eggs pay the Pigeon Peon
     ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
-    for(let i = 0; i < 3; i++) await pg.locator('.pz-glint:not(.is-found)').first().click();
+    for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
     await pg.waitForTimeout(1500); await shot('look-reward'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1000);
     ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
-    await shot('who-stop'); await pg.locator('.pz-stop').click(); await pg.waitForSelector('#pzScreen');
+    await shot('who-stop'); await tap('.pz-stop', 'the riddle stop'); await pg.waitForSelector('#pzScreen');
     ok(await pg.locator('.pz-name').count() === 4, tag + ': four names'); await shot('who-clue1');
     await pg.locator('.pz-name[data-name="old-shell"]').click(); await pg.locator('.pz-more').click(); await pg.locator('.pz-more').click();
     ok(await pg.locator('.pz-text').count() === 2 && await pg.locator('.pz-name:disabled').count() === 1, tag + ': words and skills shown, the wrong name is out');
     await shot('who-clue3');
-    await pg.locator('.pz-x').click(); await pg.locator('.pz-stop').click();
+    await pg.locator('.pz-x').click(); await tap('.pz-stop', 'the riddle stop again');
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
     await shot('who-solved');
