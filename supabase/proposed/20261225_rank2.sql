@@ -7,7 +7,8 @@
 --   rank_home(kind)                   your rank, the world board (50) and your monthly group (30)
 -- The rules are bramblewood-rank.js line for line (checked over random careers by the script above). Constants: rank_config.cfg, a copy of
 -- canonical/ranks.json without its names (names live in canonical/ranks.json only). Live read 2026-12-25 (read-only): 4 profiles, 1 with a
--- rating other than 1500, 0 live matches ever; nothing here changes a row that exists. Safe to re-run.
+-- rating other than 1500, 0 live matches ever; nothing here changes a row that exists. Everyone starts at placement: the old rating is not read.
+-- Safe to re-run: a re-run keeps cfg and limits as they are in the table (tuned by hand: update public.rank_config set ... where id = 1).
 
 -- 1. Tables ----------------------------------------------------------------------------------------------------------------------------------------
 create table if not exists public.rank_config (
@@ -20,8 +21,10 @@ insert into public.rank_config (id, cfg, limits) values (1,
   '{"version":1,"ladder":{"tiers":10,"steps":10,"stepPts":10,"top":{"minPts":1000,"size":100,"share":0.01}},"climb":{"unitK":20,"theta":[-10,-8,-5,-2,0,1,1,1,2,2]},"kinds":{"collection":{"K":25,"W":1200,"edge":0.043,"tau":0.5,"softBelow":415,"resets":true,"streak":true},"live":{"K":25,"W":1200,"edge":0,"tau":0.5,"softBelow":422,"resets":true,"streak":true},"expedition":{"K":60,"W":1200,"p0":0.696,"tau":0.5,"softBelow":366,"thetaScale":1.5,"resets":false,"streak":false,"run":{"hearts":3,"winTo":10,"healAtWin":3,"heal":1},"scoreGamma":1,"lossCap":20}},"placement":{"games":3,"finalGames":4,"finalSpread":5,"prior":{"mu":400,"sd":250},"returnSd":150,"grid":{"lo":0,"hi":1200,"step":10},"cap":499,"softBelow":415,"oppLo":50,"oppHi":600},"guards":{"floors":[100,200,300],"shieldGames":3,"holdMargin":50,"streak":{"from":3,"bonusK":0.5,"belowTier":8},"resetBonus":{"mult":2,"behindTiers":1}},"reset":{"map":[0,0,1,2,3,4,4,5,5,5],"maxMonths":4},"match":{"expRamp":[[2,-2],[4,-1],[9,0]],"own":0.75,"near":0.25,"widenSec":[15,30,45],"ghostAfterSec":45,"minPool":12},"casual":{"K":24,"start":1500,"halfLifeDays":3}}'::jsonb,
   -- liveOn: Live Ranked stays casual until fights are replayed (MODES1-3 a, RANK1-1). free: unfinished events a month that cost nothing.
   -- winSec: a Collection win under this is not counted; runSec: the same per Expedition win. openH: hours an event may stay open.
-  '{"liveOn":false,"startsDay":60,"free":3,"winSec":15,"runSec":10,"openH":{"collection":6,"expedition":720},"oppBand":200,"group":30,"board":50}'::jsonb)
-  on conflict (id) do update set cfg = excluded.cfg, limits = excluded.limits, updated_at = now();
+  -- startsDay: PvP tickets allow 10 + 24 fights a day at most. dayFlag / dayCap: points gained in a UTC day that are flagged / the most a day can add.
+  -- oppTop: a stranger without a rank here is taken as this strong at most, so each win above it pays less until it pays nothing.
+  '{"liveOn":false,"startsDay":{"collection":34,"expedition":20},"free":3,"winSec":45,"runSec":30,"dayFlag":200,"dayCap":300,"oppTop":950,"openH":{"collection":6,"expedition":720},"oppBand":200,"group":30,"board":50}'::jsonb)
+  on conflict (id) do nothing;
 
 create table if not exists public.player_ranks (
   profile_id uuid not null references public.profiles(id) on delete cascade,
@@ -32,6 +35,7 @@ create table if not exists public.player_ranks (
   listed boolean not null default false,                         -- placed and past the soft display: only then on a board
   group_id bigint,
   hidden boolean not null default false,                         -- set by hand: off every board
+  day date, day_gain double precision not null default 0,        -- points gained in that UTC day (dayFlag, dayCap)
   reached_at timestamptz not null default now(),                 -- when the points last moved (ties: the earlier first)
   last_at timestamptz not null default now(),
   primary key (profile_id, kind)
@@ -189,6 +193,7 @@ begin
   if until > 0 and p < until and gain > 0 and won then bonus := bonus + gain * ((g #>> '{resetBonus,mult}')::float8 - 1); end if;
   if (kc ->> 'lossCap') is not null then gain := greatest(gain, -(kc ->> 'lossCap')::float8); end if;
   p1 := p + gain + bonus;
+  if (rec ->> 'room') is not null then p1 := least(p1, p + greatest(0, (rec ->> 'room')::float8)); end if;   -- the day cap
   if shield > 0 then p1 := greatest(p1, (t0 - 1) * 100); shield := shield - 1; end if;
   p1 := greatest(0, flr, p1); t1 := public.rank_tier(p1);
   if t1 > t0 then shield := (g ->> 'shieldGames')::int; end if;
@@ -209,7 +214,7 @@ declare
   mp jsonb := c #> '{reset,map}'; p float8; t int; dest int; lo int; wide int; idx int; stp int; np float8; behind float8;
 begin
   if months <= 0 then return st; end if;
-  st := st || jsonb_build_object('lastPeak', jsonb_build_object('season', st ->> 'season', 'peak', (st ->> 'peak')::int));
+  st := st || jsonb_build_object('lastPeak', jsonb_build_object('season', st ->> 'season', 'peak', (st ->> 'peak')::int, 'end', (public.rank_shown(st) ->> 'lv')::int));
   if (c #>> array['kinds', st ->> 'kind', 'resets'])::boolean then
     for i in 1 .. least(months, (c #>> '{reset,maxMonths}')::int) loop
       p := (st ->> 'pts')::float8; exit when p is null;
@@ -248,30 +253,34 @@ begin
   return r;
 end $$;
 create or replace function public.rank_write(p_uid uuid, p_kind text, p_rec jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare r public.player_ranks := public.rank_row(p_uid, p_kind); c jsonb; l jsonb; o jsonb; s jsonb; sh jsonb; on_board boolean; g bigint := r.group_id;
+declare r public.player_ranks := public.rank_row(p_uid, p_kind); c jsonb; l jsonb; o jsonb; s jsonb; sh jsonb; on_board boolean; g bigint := r.group_id; today date := (now() at time zone 'utc')::date; got float8;
 begin
   select cfg, limits into c, l from public.rank_config where id = 1;
-  o := public.rank_apply(c, r.state, p_rec); s := o -> 'state'; sh := o -> 'after'; on_board := (sh ->> 'lv')::int > 0 and not (sh ? 'soft');
+  got := case when r.day = today then r.day_gain else 0 end;
+  o := public.rank_apply(c, r.state, p_rec || jsonb_build_object('room', (l ->> 'dayCap')::float8 - got)); s := o -> 'state'; got := got + greatest(0, coalesce((o ->> 'delta')::float8, 0));
+  if got > (l ->> 'dayFlag')::float8 then perform public.cheat2_server_flag(p_uid, 'rank-climb', jsonb_build_object('kind', p_kind, 'day', round(got), 'pts', round((s ->> 'pts')::float8))); end if;
+  sh := o -> 'after'; on_board := (sh ->> 'lv')::int > 0 and not (sh ? 'soft');
   if g is null and on_board and (c #>> array['kinds', p_kind, 'resets'])::boolean then
     perform pg_advisory_xact_lock(hashtext('rank_groups:' || p_kind));   -- two players never take the same last seat
     select id into g from public.rank_groups where kind = p_kind and season = r.season and tier = (sh ->> 'tier')::int and size < (l ->> 'group')::int order by id limit 1;
     if g is null then insert into public.rank_groups (kind, season, tier) values (p_kind, r.season, (sh ->> 'tier')::int) returning id into g; end if;
     update public.rank_groups set size = size + 1 where id = g;
   end if;
-  update public.player_ranks set state = s, pts = (s ->> 'pts')::float8, listed = on_board, group_id = g, last_at = now(),
+  update public.player_ranks set state = s, pts = (s ->> 'pts')::float8, listed = on_board, group_id = g, last_at = now(), day = today, day_gain = got,
     reached_at = case when pts is distinct from (s ->> 'pts')::float8 then now() else reached_at end where profile_id = p_uid and kind = p_kind;
   return o;
 end $$;
 -- An event left unfinished: the first few a month cost nothing (a crash, a lost phone), then each is a loss / a run without a win.
-create or replace function public.rank_lapse(p_id bigint) returns void language plpgsql security definer set search_path = '' as $$
-declare e public.rank_events; n int; o jsonb;
+create or replace function public.rank_lapse(p_id bigint) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare e public.rank_events; n int; o jsonb; f int := (select (limits ->> 'free')::int from public.rank_config where id = 1);
 begin
   update public.rank_events set status = 'lapsed', closed_at = now(), result = '{"lapsed":true}'::jsonb where id = p_id and status = 'open' returning * into e;
-  if not found then return; end if;
+  if not found then return null; end if;
   select count(*) into n from public.rank_events where profile_id = e.profile_id and kind = e.kind and status = 'lapsed' and closed_at >= date_trunc('month', now() at time zone 'utc') at time zone 'utc';
-  if n <= (select (limits ->> 'free')::int from public.rank_config where id = 1) then return; end if;
+  if n <= f then return jsonb_build_object('free', true, 'n', n, 'max', f); end if;
   o := public.rank_write(e.profile_id, e.kind, jsonb_build_object('s', 0, 'wins', 0, 'opp', e.opp_pts));
   update public.rank_events set result = (o - 'state') || '{"lapsed":true}'::jsonb where id = p_id;
+  return o - 'state';
 end $$;
 
 -- 4. What a player may call ---------------------------------------------------------------------------------------------------------------------------
@@ -283,7 +292,7 @@ begin
 end $$;
 
 create or replace function public.rank_start(p_kind text, p_ref text, p_opponent uuid default null) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := public.rank_who(); c jsonb; l jsonb; r public.player_ranks; e public.rank_events; target float8; opp float8;
+declare u uuid := public.rank_who(); c jsonb; l jsonb; r public.player_ranks; e public.rank_events; target float8; opp float8; gone jsonb;
 begin
   if p_kind is null or p_kind not in ('collection', 'expedition') then raise exception 'unknown rank kind'; end if;   -- Live comes from its match row only
   if p_ref is null or p_ref !~ '^[A-Za-z0-9_-]{4,64}$' then raise exception 'bad ref'; end if;
@@ -291,17 +300,17 @@ begin
   r := public.rank_row(u, p_kind);   -- the row's lock makes this player's calls one at a time
   select * into e from public.rank_events where profile_id = u and kind = p_kind and ref = p_ref;
   if found then return jsonb_build_object('status', e.status, 'state', r.state); end if;
-  perform public.bump_gain_budget(u::text, 'rank-start', (l ->> 'startsDay')::bigint, interval '1 day', 1);
-  for e in select * from public.rank_events where profile_id = u and kind = p_kind and status = 'open' loop perform public.rank_lapse(e.id); end loop;
+  perform public.bump_gain_budget(u::text, 'rank-start-' || p_kind, (l #>> array['startsDay', p_kind])::bigint, interval '1 day', 1);
+  for e in select * from public.rank_events where profile_id = u and kind = p_kind and status = 'open' loop gone := public.rank_lapse(e.id); end loop;   -- one at most; the answer tells the player
   select * into r from public.player_ranks where profile_id = u and kind = p_kind;
   target := public.rank_target(c, r.state);
   if p_kind = 'collection' and p_opponent is not null and p_opponent <> u then   -- a stranger with a recorded deck: their points, near yours at most
     select o.pts into opp from public.player_ranks o where o.profile_id = p_opponent and o.kind = p_kind and o.pts is not null
       and exists (select 1 from public.ghost_decks d where d.owner_id = p_opponent and d.mode = 'pvp');
   end if;
-  opp := least(target + (l ->> 'oppBand')::float8, greatest(target - (l ->> 'oppBand')::float8, coalesce(opp, target)));
+  opp := least(target + (l ->> 'oppBand')::float8, greatest(target - (l ->> 'oppBand')::float8, coalesce(opp, least(target, (l ->> 'oppTop')::float8))));
   insert into public.rank_events (profile_id, kind, ref, opp_pts) values (u, p_kind, p_ref, opp);
-  return jsonb_build_object('status', 'open', 'target', round(target), 'state', r.state);   -- the rank this fight starts from: the client takes it over
+  return jsonb_build_object('status', 'open', 'target', round(target), 'state', r.state, 'gone', gone);   -- the rank this fight starts from: the client takes it over
 end $$;
 
 -- p_outcome: Collection 1 won, 0 drawn, -1 lost; the Expedition: the run's wins, 0-10.
@@ -316,31 +325,28 @@ begin
   if not found then return '{"status":"unknown"}'::jsonb; end if;
   if e.status <> 'open' then return jsonb_build_object('status', e.status, 'already', true, 'state', r.state) || coalesce(e.result, '{}'::jsonb); end if;   -- once only
   secs := extract(epoch from now() - e.opened_at);
-  if secs > (l -> 'openH' ->> p_kind)::float8 * 3600 then perform public.rank_lapse(e.id); return '{"status":"lapsed"}'::jsonb; end if;
-  if (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < p_outcome * (l ->> 'runSec')::float8) then
+  if secs > (l -> 'openH' ->> p_kind)::float8 * 3600 then o := '{"refused":"late"}'::jsonb;   -- finished, only too late: closed, no points either way
+  elsif (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < p_outcome * (l ->> 'runSec')::float8) then
     perform public.cheat2_server_flag(u, 'rank-fast', jsonb_build_object('kind', p_kind, 'outcome', p_outcome, 'secs', round(secs)));
     o := '{"refused":"fast"}'::jsonb;
   elsif p_kind = 'collection' and p_outcome = 0 then o := '{"draw":true}'::jsonb;   -- a draw moves nothing
   else o := public.rank_write(u, p_kind, case when p_kind = 'collection' then jsonb_build_object('s', greatest(0, p_outcome), 'opp', e.opp_pts) else jsonb_build_object('wins', p_outcome, 'opp', e.opp_pts) end); end if;
   update public.rank_events set status = 'done', closed_at = now(), result = o - 'state' where id = e.id;
-  return jsonb_build_object('status', 'done') || o;
+  return jsonb_build_object('status', 'done', 'state', r.state) || o;
 end $$;
 
 -- The page: me {state, shown, place}, world (top 50), group (tier, rows), top (how many "above Starwood" places are numbered), ends (UTC).
 create or replace function public.rank_home(p_kind text) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := auth.uid(); r public.player_ranks; c jsonb; l jsonb; m text := public.rank_month(); resets boolean; me jsonb; world jsonb; grp jsonb; place bigint; active bigint;
+declare u uuid := public.rank_who(); r public.player_ranks; c jsonb; l jsonb; m text := public.rank_month(); resets boolean; me jsonb; world jsonb; grp jsonb; place bigint; active bigint;
 begin
-  if u is null then raise exception 'sign in required'; end if;
   if p_kind is null or p_kind not in ('collection', 'live', 'expedition') then raise exception 'unknown rank kind'; end if;
   select cfg, limits into c, l from public.rank_config where id = 1; resets := (c #>> array['kinds', p_kind, 'resets'])::boolean;
-  if not coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) and exists (select 1 from public.profiles where id = u) then
-    r := public.rank_row(u, p_kind);
-    if r.listed and not r.hidden then
-      select 1 + count(*) into place from public.player_ranks o where o.kind = p_kind and o.listed and not o.hidden and (not resets or o.season = m)
-        and (o.pts > r.pts or (o.pts = r.pts and (o.reached_at, o.profile_id) < (r.reached_at, r.profile_id)));
-    end if;
-    me := jsonb_build_object('state', r.state, 'place', place);
+  r := public.rank_row(u, p_kind);
+  if r.listed and not r.hidden then
+    select 1 + count(*) into place from public.player_ranks o where o.kind = p_kind and o.listed and not o.hidden and (not resets or o.season = m)
+      and (o.pts > r.pts or (o.pts = r.pts and (o.reached_at, o.profile_id) < (r.reached_at, r.profile_id)));
   end if;
+  me := jsonb_build_object('state', r.state, 'place', place);
   select coalesce(jsonb_agg(jsonb_build_object('n', x.n, 'name', x.display_name, 'pts', floor(x.pts), 'shown', public.rank_shown(x.state), 'me', x.profile_id = u) order by x.n), '[]'::jsonb) into world from (
     select row_number() over (order by o.pts desc, o.reached_at, o.profile_id) n, o.pts, o.state, o.profile_id, p.display_name
       from public.player_ranks o join public.profiles p on p.id = o.profile_id

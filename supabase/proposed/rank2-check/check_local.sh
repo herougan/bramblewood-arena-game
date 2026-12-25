@@ -11,6 +11,7 @@ P="psql -h $DIR -p $PORT -U postgres -X -q"; O="$DIR/out.txt"
 $P -c "create database bw"; P="$P -d bw"
 $P -v ON_ERROR_STOP=1 -f "$HERE/mock.sql" >/dev/null || { echo "mock failed"; exit 1; }
 { for i in 1 2; do $P -v ON_ERROR_STOP=1 -f "$SQL" >/dev/null 2>"$DIR/err" && echo "ok  applied ($i)" || { echo "BAD apply $i"; grep ERROR "$DIR/err"; }; done
+  $P -At -c "update public.rank_config set limits = limits || '{\"free\":3,\"tuned\":1}'"; $P -v ON_ERROR_STOP=1 -f "$SQL" >/dev/null 2>&1; $P -At -c "select case when limits ? 'tuned' then 'ok  a re-run keeps what was tuned by hand' else 'BAD a re-run undid the tuning' end from public.rank_config"
   node "$HERE/parity.js" sql > "$DIR/steps.sql"; $P -f "$DIR/steps.sql" > "$DIR/par.txt" 2>&1; grep ERROR "$DIR/par.txt" | sed 's/^/BAD /'; node "$HERE/parity.js" cmp "$DIR/par.txt"
   $P -f "$HERE/checks.sql" 2>&1 | grep -oE "(ok |BAD|ERROR:?) .*" | sed 's/^ERROR/BAD ERROR/'
   $P -v ON_ERROR_STOP=1 -f "$HERE/../20261225_rank2-rollback.sql" >/dev/null 2>&1 || echo "BAD rollback"

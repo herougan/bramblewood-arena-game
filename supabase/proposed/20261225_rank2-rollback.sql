@@ -8,4 +8,4 @@ do $$ declare f record; begin
     execute format('drop function if exists %s cascade', f.sig);
   end loop;
 end $$;
-delete from public.gain_budgets where bucket = 'rank-start';
+delete from public.gain_budgets where bucket like 'rank-start-%';

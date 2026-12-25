@@ -23,23 +23,39 @@ begin
   perform pg_temp.t(abs(p - (pg_temp.st(1)).pts - 200) < 1e-9, 'the opponent''s points come from the server, 200 above yours at most', p::text);
   perform public.rank_start('collection', 'game-self', '00000000-0000-0000-0000-000000000001'); select opp_pts into p from public.rank_events where ref = 'game-self'; perform pg_temp.t(p = (pg_temp.st(1)).pts, 'naming yourself or a player without a deck: your own points', p::text);
   -- unfinished fights (game-peer lapsed above = 1)
-  p := (pg_temp.st(1)).pts; perform public.rank_start('collection', 'lapse-3'); perform public.rank_start('collection', 'lapse-4'); perform pg_temp.t((pg_temp.st(1)).pts = p, 'the first 3 unfinished fights a month cost nothing');
-  perform public.rank_start('collection', 'lapse-5'); perform pg_temp.t((pg_temp.st(1)).pts < p, 'the 4th counts as a loss', (pg_temp.st(1)).pts::text);
+  p := (pg_temp.st(1)).pts; perform public.rank_start('collection', 'lapse-3'); a := public.rank_start('collection', 'lapse-4'); perform pg_temp.t((pg_temp.st(1)).pts = p and a -> 'gone' = '{"free":true,"n":3,"max":3}', 'the first 3 unfinished fights a month cost nothing, and the answer says so', a::text);
+  a := public.rank_start('collection', 'lapse-5'); perform pg_temp.t((pg_temp.st(1)).pts < p and abs((a #>> '{gone,delta}')::float8 - ((pg_temp.st(1)).pts - p)) < 1e-6, 'the 4th counts as a loss, and the answer carries its points', a ->> 'gone');
   a := public.rank_report('collection', 'lapse-3', 1); perform pg_temp.t(a ->> 'status' = 'lapsed', 'a lapsed fight cannot be won later', a::text);
-  perform pg_temp.age(7 * 3600); a := public.rank_report('collection', 'lapse-5', 1); perform pg_temp.t(a ->> 'status' = 'lapsed', 'a fight reported after 6 hours lapses', a::text);
+  p := (pg_temp.st(1)).pts; perform pg_temp.age(7 * 3600); a := public.rank_report('collection', 'lapse-5', 1); b := public.rank_start('collection', 'after-late'); perform pg_temp.t(a ->> 'refused' = 'late' and b -> 'gone' = 'null'::jsonb and (pg_temp.st(1)).pts = p, 'a fight reported after 6 hours: closed, no points either way, nothing left to lapse', a::text);
   -- refusals
   x := pg_temp.fails($q$select public.rank_start('live', 'game-live')$q$); perform pg_temp.t(x like '%unknown rank kind%', 'Live cannot be opened by a client', x);
   x := pg_temp.fails($q$select public.rank_report('collection', 'game-0002', 5)$q$); perform pg_temp.t(x like '%bad outcome%', 'an outcome out of range is refused', x);
   x := pg_temp.fails($q$select public.rank_start('collection', 'x; drop')$q$); perform pg_temp.t(x like '%bad ref%', 'a bad ref is refused', x);
   perform public.as_user(3, true); x := pg_temp.fails($q$select public.rank_start('collection', 'game-guest')$q$); perform pg_temp.t(x like '%sign in required%', 'a guest session cannot play for rank', x);
-  a := public.rank_home('collection'); perform pg_temp.t(a -> 'me' = 'null'::jsonb and jsonb_typeof(a -> 'world') = 'array', 'a guest still sees the world board', a::text);
-  perform public.as_user(4); n := 0; begin for i in 1 .. 61 loop perform public.rank_start('collection', 'many-' || i); n := i; end loop; exception when others then x := sqlerrm; end;
-  perform pg_temp.t(x like '%rank-start limit%', '61 fights in a day: refused', n || ' ' || x);
+  x := pg_temp.fails($q$select public.rank_home('collection')$q$); perform pg_temp.t(x like '%sign in required%', 'nor read the boards', x);
+  perform public.as_user(4); n := 0; begin for i in 1 .. 35 loop perform public.rank_start('collection', 'many-' || i); n := i; end loop; exception when others then x := sqlerrm; end;
+  perform pg_temp.t(x like '%rank-start-collection limit%' and n = 34, 'the 35th fight of a day: refused (tickets allow 34)', n || ' ' || x);
+  perform public.rank_start('expedition', 'run-own-cap'); perform pg_temp.t(true, 'the Expedition has its own count');
   -- the Expedition
   perform public.as_user(5); perform public.rank_start('expedition', 'run-00001'); a := public.rank_report('expedition', 'run-00001', 10); perform pg_temp.t(a ->> 'refused' = 'fast', '10 wins in 0 s are not counted', a::text);
   for n in 1 .. 3 loop perform public.rank_start('expedition', 'run-1000' || n); perform pg_temp.age(600); a := public.rank_report('expedition', 'run-1000' || n, 7); end loop;
   perform pg_temp.t((a ->> 'placed')::boolean and (pg_temp.st(5, 'expedition')).pts <= 499, 'three runs place', a::text);
 end $$;
+do $$   -- a cheater who claims every win, as fast as the server takes them
+declare d int; n int := 0; days int := 0; p float8; a jsonb;
+begin
+  perform public.as_user(6);
+  for d in 1 .. 4 loop
+    for i in 1 .. 34 loop n := n + 1; perform public.rank_start('collection', 'cheat-' || n); perform pg_temp.age(46); perform public.rank_report('collection', 'cheat-' || n, 1); end loop;
+    p := (pg_temp.st(6)).pts; if d = 1 then perform pg_temp.t(p <= 800 and (select count(*) from public.cheat_flags where kind = 'rank-climb') > 0, 'all wins for a day: 300 points past placement at most, and flagged', p::text); end if;
+    if days = 0 and p >= 1000 then days := d; end if;
+    update public.player_ranks set day = day - 1 where profile_id = '00000000-0000-0000-0000-000000000006'; delete from public.gain_budgets;   -- the next day
+  end loop;
+  perform pg_temp.t(days = 2, 'it still tops 1000 on day 2 (rank2-2026-12-25.md says so)', days || ' days, ' || p);
+  a := public.rank_apply((select cfg from public.rank_config), public.rank_new((select cfg from public.rank_config), 'collection', '2027-01') || '{"pts":2000,"placement":null,"held":10}', '{"s":1,"opp":950}');
+  perform pg_temp.t((a ->> 'delta')::float8 <= 0, 'no endless climb: at 2000 a win over a stranger without a rank pays nothing', a ->> 'delta');
+end $$;
+update public.player_ranks set hidden = true where profile_id = '00000000-0000-0000-0000-000000000006';
 do $$   -- the month, the boards, the groups
 declare r public.player_ranks; a jsonb; prev text := to_char((now() at time zone 'utc') - interval '1 month', 'YYYY-MM'); n int; p float8;
 begin
@@ -49,6 +65,7 @@ begin
   for n in 10 .. 16 loop perform public.as_user(n); perform public.rank_home('collection'); end loop;
   select string_agg(coalesce(pts::text, '?'), ' ' order by profile_id) into prev from public.player_ranks where profile_id between '00000000-0000-0000-0000-000000000010' and '00000000-0000-0000-0000-000000000016';
   perform pg_temp.t(prev = '495 455 375 255 155 55 ?', 'the monthly reset: 8-10 to 5, 6-7 to 4, 5 to 3, 4 to 2, 3 to 1, 1-2 to placement', prev);
+  perform pg_temp.t((pg_temp.st(12)).state -> 'lastPeak' = jsonb_build_object('season', to_char((now() at time zone 'utc') - interval '1 month', 'YYYY-MM'), 'peak', 7, 'end', 7), 'the state says where the month closed', (pg_temp.st(12)).state ->> 'lastPeak');
   perform pg_temp.t((select count(*) from public.rank_history) = 7 and (select peak from public.rank_history order by pts desc limit 1) = 10, 'last month''s peaks are kept');
   perform public.rank_home('collection'); perform pg_temp.t((select count(*) from public.rank_history) = 7, 'a second look resets nothing more');
   insert into public.player_ranks (profile_id, kind, season, state, pts, listed) values ('00000000-0000-0000-0000-000000000017', 'expedition', '2026-01', public.rank_new((select cfg from public.rank_config), 'expedition', '2026-01') || '{"pts":755,"placement":null,"held":8,"peak":8}', 755, true);
