@@ -18821,7 +18821,7 @@ function deckHeroBannerHTML(){
   // to right; Cost/Wait and Attack-by-Wait mini charts; card count, deck level and castle HP moved
   // into a tooltip (a short deck still shows a visible warning).
   const info = `${total}/${DECK_SIZE} cards · Battle rating ${lvl} · ${castle ? escapeAttr(castle.name) : 'Bramble'} ${castle ? castle.health : 30} HP${leader ? ' · Leader ' + escapeAttr(leader.name) : ''}`;
-  return `<div class="deck-top" id="deckHeroBanner">
+  return `<div class="deck-top${deckStatsOn ? ' is-stats' : ''}" id="deckHeroBanner">
     <div class="dt-smear" aria-hidden="true"><div class="l">${castleTile}</div>${leader ? `<div class="r">${cardTileHTML(leader, {inPlay:true})}</div>` : ''}</div>
     <div class="dt-pair">
       <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
@@ -20174,20 +20174,13 @@ function renderPlayerSubTab(body){
     <div class="panel deckbuilder-panel">
       ${deckHeroBannerHTML()}
       ${'' /* 2026-10-15 (user: "Remove the 'Cards' pill - it's useless."): no "🃏 Cards" heading pill over the count line */}
-      <!-- 2026-09-20, per explicit request ("the 20/20 cards label and warning should be just
-           above the deck preview"): this used to sit up in the panel-sub line right under the
-           "Build your deck" heading, separated from the actual deck-preview chips below by the
-           whole Bramble-picker and leader-slot sections. Moved to sit immediately above
-           #myDeckList instead, so the count/warning reads together with the thing it's counting. -->
-      ${'' /* 2026-10-15 (user: "the Save button should be on the same row as 'Ready to play'"): the save bar (state, Discard, 💾 Save deck)
-           sits at the end of the "20/20 cards ✓ ready to play" row instead of floating in the window's corner. */}
-      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
-      <div class="deck-do"><button type="button" class="btn small primary" id="deckFindBtn">🔍 ${escapeHtml(TX('ui.deck2-add-cards'))}</button><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button></div>${'' /* 2026-12-23 (package DECK2): find new cards, and Suggest swap */}
+      <div class="de-deck">
+      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
       <div class="deck-list-mini" id="myDeckList"></div>
-      <h3 class="deck-add-head" id="deckAddHead">${escapeHtml(TX('ui.deck2-add-cards'))}</h3>
-      <p class="panel-sub deck-add-help">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
+      </div>
+      <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 Search card name…">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs) /* 2026-10-21 (package TX, owner: "every filter power in codex to be in the deck editors"): types (with the hierarchy), animal, phylum, rarity, archetype, skills and groups, sorts both ways */}
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -20195,8 +20188,10 @@ function renderPlayerSubTab(body){
         ${neShiftHintHTML() /* 2026-10-24 (package NE, owner 11:15): the Shift chip's hint (was the 🗂 finishes toggle: finishes live in the copy fan now) */}
       </div>
       <div class="pool-grid" id="myDeckPool"></div>
+      </div>
     </div>
 `;
+  { const pn = document.getElementById('dkPanel'); if(pn){ pn.prepend(document.getElementById('dkSort'), document.getElementById('dkSortDir')); pn.append(...body.querySelectorAll('#deckKindFilter, #deckLevelFilter, .ui35-view, #neShiftHint')); } } // 2026-12-25 (UISWARM1): search and Filters only, the rest in the panel
   stickyControls('camp', ['deckSearch', 'deckKindFilter', 'deckLevelFilter']); // 2026-10-16: the pool's filters are as you left them (2026-10-21, package TX: the bar keeps its own, deckCfState)
   renderMyDeckPanels();
   wireCardTileFlourish(body); // the Bramble/castle picker tiles above (myDeckPool's own pool tiles are already wired inside renderMyDeckPanels)
@@ -20214,8 +20209,7 @@ function renderPlayerSubTab(body){
   document.getElementById('deckKindFilter').addEventListener('change', renderMyDeckPanels);
   document.getElementById('deckLevelFilter').addEventListener('change', renderMyDeckPanels);
   { const sh = document.getElementById('neShiftHint'); if(sh) sh.addEventListener('click', ()=>{ neShowLimits = !neShowLimits; sh.classList.toggle('is-on', neShowLimits); sh.setAttribute('aria-pressed', neShowLimits); const pool = document.getElementById('myDeckPool'); if(pool) pool.classList.toggle('ne-show-limits', neShowLimits); }); } // 2026-10-24 (package NE)
-  { const sb = document.getElementById('deckStackFx'); if(sb) sb.addEventListener('click', ()=>{ deckStackTreatments = !deckStackTreatments; try{ localStorage.setItem('bramblewood_deck_stackfx', deckStackTreatments ? 'stacked' : 'apart'); }catch(e){} sb.textContent = deckStackTreatments ? '🗂 Finishes stacked' : '🗂 Finishes apart'; sb.setAttribute('aria-pressed', deckStackTreatments); renderMyDeckPanels(); }); }
-  document.getElementById('deckFindBtn').addEventListener('click', ()=>{ const q = document.getElementById('deckSearch'); document.getElementById('deckAddHead').scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); q.focus({preventScroll: true}); });
+  document.getElementById('deckAllBtn').addEventListener('click', e=> e.currentTarget.setAttribute('aria-pressed', document.getElementById('myDeckList').classList.toggle('is-all'))); // 2026-12-25 (UISWARM1): a phone shows the deck as one swipeable row
   document.getElementById('deckSwapBtn').addEventListener('click', ()=> openDeckSwapSheet(null));
   wireDeckTop();
   wireDeckListDrop();
@@ -29886,6 +29880,13 @@ function proMapNodesHTML(map, positions){
 // path links): the map's skirmish node (N-SK, and the X-REF one) sat a fixed step from the reward node, which on some layouts is right on the road
 // between two fights, so it read as a stop on that road. Its spot is now the nearest one around the reward node that keeps clear of every road
 // (as drawn: requires links, no Ambush) and of every fight. Map %, the same units as positions; null where no clear spot is found (old step).
+// 2026-12-25 (package MAPUI1): on a phone an authored map's stops stand at least 56 px apart (w / h: the canvas in px); a straight run of them zigzags.
+function mapSpread(pos, w, h){
+  const out = pos.map((p, i)=> p && {...p, x: p.x * w / 100, y: p.y * h / 100 + (i % 2 ? 4 : -4)});
+  for(let k = 0; k < 80; k++) out.forEach((a, i)=>{ if(a) out.forEach((b, j)=>{ if(!b || j <= i) return; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if(d >= 56) return;
+    const m = (56 - d) / 2 / d; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; [a, b].forEach(q=>{ q.x = Math.min(w * .93, Math.max(w * .07, q.x)); q.y = Math.min(h * .92, Math.max(h * .08, q.y)); }); }); });
+  return out.map(p=> p && {...p, x: p.x * 100 / w, y: p.y * 100 / h});
+}
 function ui14ProSpots(map, positions, base, n){
   const out = []; if(!map || !positions || !n) return out;
   const idx = {}; map.nodes.forEach((nd, i)=> idx[nd.key] = i);
@@ -29895,8 +29896,9 @@ function ui14ProSpots(map, positions, base, n){
     reqs.forEach(k=>{ const j = idx[k]; if(j === undefined || map.nodes[j].ambush || !positions[j]) return; segs.push([positions[j], P]); }); });
   const segDist = (p, a, b)=>{ const dx = b.x - a.x, dy = b.y - a.y, L = dx*dx + dy*dy; let t = L ? ((p.x - a.x)*dx + (p.y - a.y)*dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t*dx), p.y - (a.y + t*dy)); };
   const cands = []; [11, 14, 18, 23, 29].forEach(r=>{ for(let k = 0; k < 16; k++){ const a = k * Math.PI / 8 + (r % 2 ? Math.PI / 16 : 0); cands.push({x: base.x + Math.cos(a) * r, y: base.y + Math.sin(a) * r * 1.1}); } });
+  const far = (a, b, pct)=> innerWidth < 768 ? Math.hypot((a.x - b.x) * (innerWidth - 36), (a.y - b.y) * Math.max(260, innerHeight - 340)) >= 5200 : Math.hypot(a.x - b.x, a.y - b.y) >= pct; // 2026-12-25 (MAPUI1): 52 px on a phone
   for(let i = 0; i < n; i++){
-    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> Math.hypot(c.x - p.x, c.y - p.y) >= 9) && out.every(o=> !o || Math.hypot(c.x - o.x, c.y - o.y) >= 8));
+    const pick = cands.find(c=> c.x >= 8 && c.x <= 92 && c.y >= 8 && c.y <= 90 && segs.every(s=> segDist(c, s[0], s[1]) >= 6) && pts.every(p=> far(c, p, 9)) && out.every(o=> !o || far(c, o, 8)));
     out.push(pick ? {x: +pick.x.toFixed(2), y: +pick.y.toFixed(2)} : null);
   }
   return out;
@@ -31738,17 +31740,37 @@ function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 // 2026-12-24 (package NAV6, owner 02:25): the map-name pill sits under the profile icon, the map's description under it (a tap folds it for this visit);
 // the pill opens the map list over itself, scrolled so the pill's map is the first row, in the same place.
 let cqNoteFolded = null;
+// 2026-12-25 (package MAPUI1): number + symbol, and the map's controls sit with the name in the top bar (cqBarPlace), not over the map.
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
-  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '';
-  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote">${escapeHtml(note)}</button>` : ''}</div>`);
-  mainEl.classList.toggle('has-note', !!map);
-  const b = lay.querySelector('#cqMapPill'), row = b.parentElement, bar = document.querySelector('.topbar-wrap');
-  const head = ()=>{ const last = row.querySelector('.cq-note:not(.is-gone)') || b; mainEl.style.setProperty('--cq-head', Math.round(row.offsetTop + last.offsetTop + last.offsetHeight - mainEl.offsetTop + 8) + 'px'); };
-  row.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 4) + 'px';
-  head(); b.onclick = ()=> cqMapMenu(b);
-  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); head(); setTimeout(()=> n.remove(), reducedMotion() ? 0 : 350); };
+  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '', n0 = map ? mapNumberOf(map.id) : null;
+  const head0 = map ? `${n0 == null ? '' : `<b class="cq-n">${n0}</b> `}${escapeHtml(map.icon || '')} ${escapeHtml(map.name)}` : escapeHtml(label);
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: map ? `${n0 == null ? '' : n0 + ' '}${map.name}` : label}))}"><span>${head0}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote" title="${escapeAttr(note)}">${escapeHtml(note)}</button>` : ''}</div>`);
+  mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
+  const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
+  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
+}
+// PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
+function cqBarPlace(mainEl, row){
+  if(!row.isConnected) return;
+  const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
+  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
+  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
+  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  row.classList.toggle('is-tight', wide && right - left < 500);
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+}
+window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
+// 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
+function mapCentred(pos, shown){
+  const on = pos.filter((p, i)=> p && shown(i)); if(!on.length) return pos;
+  const mid = k=> (Math.min(...on.map(p=> p[k])) + Math.max(...on.map(p=> p[k]))) / 2, dx = 50 - mid('x'), dy = 50 - mid('y');
+  return pos.map(p=> p && Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x + dx)), y: Math.min(95, Math.max(5, p.y + dy))}));
 }
 function cqMapMenu(pill){
   const row = pill.parentElement, list = document.getElementById('conquestMapList'); if(!list || row.querySelector('.cq-map-menu')) return;
@@ -31759,11 +31781,17 @@ function cqMapMenu(pill){
   list.querySelectorAll('.conquest-map-item').forEach(chip=>{
     const here = chip.classList.contains('selected'), locked = chip.classList.contains('locked'), it = document.createElement('button'), q = c=> (chip.querySelector(c) || {}).textContent || '';
     it.type = 'button'; it.className = 'cq-row' + (here ? ' is-here' : '') + (locked ? ' is-locked' : ''); it.setAttribute('role', 'menuitem'); if(chip.dataset.mapid) it.dataset.mapid = chip.dataset.mapid;
-    it.textContent = here ? pill.querySelector('span').textContent + ' ▴' : `${locked ? '🔒' : q('.cmi-ico')} ${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}`.trim();
+    const num = q('.cmi-num'), ico = chip.querySelector('.cmi-ico'); // 2026-12-25 (MAPUI1): number + symbol; the emoji are images, so their nodes are copied
+    if(num) it.insertAdjacentHTML('beforeend', `<b class="cq-n">${num}</b>`);
+    if(ico) it.append(...ico.cloneNode(true).childNodes, ' ');
+    it.append(`${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}${here ? ' ▴' : ''}`);
     if(chip.title) it.title = chip.title; if(here){ it.setAttribute('aria-current', 'true'); cur = it; } if(locked) it.setAttribute('aria-disabled', 'true');
     it.onclick = ()=>{ if(locked){ denyShake(it); showToast(chip.title, 'warn'); return; } close(here); if(!here) chip.click(); };
     menu.appendChild(it);
   });
+  const nt = row.querySelector('.cq-note'); // 2026-12-25 (MAPUI1): where the bar has no room for the description (phones), it is in the list, under this map's row
+  if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'}); // over the pill
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation(); /* 2026-12-24 (NAV6): not the map's arrow travel */ const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });
   if(cur){ const tail = document.createElement('i'); tail.style.cssText = `flex:none; height:${Math.max(0, menu.clientHeight - (menu.scrollHeight - cur.offsetTop))}px`; menu.appendChild(tail); menu.scrollTop = cur.offsetTop; cur.focus({preventScroll: true}); }
@@ -32624,14 +32652,16 @@ function renderConquestSubTab(body){
     return;
   }
   const trailOn = mapTrailOn(map); // 2026-12-19 (UIUX1-D2)
-  const positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
-  const genDecor = generatedMapDecor(map, positions);
+  let positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
   // 2026-12-19 (UIUX1-D2, owner pick: board 7, fog of war): only the stop(s) to fight now and the ones they open show; the rest of the trail is under fog (the boss keeps his own mist). Not in the layout editor, Admin Mode, the tutorial phase, or the endless / tower / daily / side maps.
   const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss)); // 2026-12-25 (MAPUI1)
+  if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340)); // 2026-12-25 (MAPUI1)
+  const genDecor = generatedMapDecor(map, positions); // after the stops have moved, so no tree lands on one
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
@@ -32820,13 +32850,12 @@ ${fogHTML}
     // the name stays in the tooltip and for screen readers.
     // 2026-12-16 (package WORLDMAP1): the chips carry their map's number and the middle one the current map's, tinted by tier (Maps 0-20 / 21+)
     const edgeNum = m=> m.sub ? '' : `<em class="we-n tier-${tierNum(mapNumberOf(m.id))}" aria-hidden="true">${mapNumberOf(m.id)}</em>`;
-    const hereN = mapNumberOf(map.id), hereT = tierNum(hereN);
     const edge = (m, side)=>{ if(!m) return ''; const open = isMapUnlocked(m, progress), lbl = (map.sub ? 'Climb back out to ' : side==='left' ? 'Back to ' : 'On to ') + m.name + (open ? '' : ' (locked)');
       const editing = !!(conquestLayoutEdit || conquestLinkEdit);
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right') + (hereN == null ? '' : `<div class="world-edge-here tier-${hereT}" role="status" aria-label="${escapeAttr(TX('ui.mapsk-map', {n: hereN}) + (hereT === 3 ? '' : ' · ' + TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1')))}"><b>${escapeHtml(TX('ui.mapsk-map', {n: hereN}))}</b>${hereT === 3 ? '' : `<span>${escapeHtml(TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}</span>`}</div>`));
+      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       // Swipe to the next map (2026-10-12, user: "Pressing down moves me to the next map"): only a quick, clearly sideways
       // finger swipe on the open map counts. A mouse press, a press that starts on a node or button, a slow drag, or a press
@@ -42333,7 +42362,6 @@ function logRaidAttempt(boss, won, rounds, damageDealt){
 // sort the cards in the deck or the selection by cost, attack, health, wait"). Every card you own shows as a stack whose
 // depth is how many copies you have; a deck may use up to that many (and its rarity limit), whatever your other decks use.
 // Base cards are unlimited. The deck itself shows as small card stacks with ×N.
-let deckStackTreatments = (()=>{ try{ return localStorage.getItem('bramblewood_deck_stackfx') !== 'apart'; }catch(e){ return true; } })();
 // 2026-10-23 (package PG, owner items 6, 8, 10: "only 1 copy each! You only gain the remaining copies as you move forward in the game"):
 // Base and starter cards are no longer free and unlimited. Before, every basic / starter / tutorial-reward card (cardSourceOf kind 'base')
 // was "owned" by everyone and had Infinity copies, so a new account's deck builder listed ~40 cards it was never given and let any of them
@@ -42601,7 +42629,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('pointerdown', e=>{ if(neFanState && !(e.target.closest && (e.target.closest('.ne-fan') || e.target.closest('[data-ne-fan]')))) neFanClose(); }, true);
 }
 let neShowLimits = false;
-function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}"><kbd>⇧</kbd> ${escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
+function neShiftHintHTML(){ return `<button type="button" class="btn small ghost ne-shift-hint ${neShowLimits ? 'is-on' : ''}" id="neShiftHint" aria-pressed="${neShowLimits}" title="${escapeAttr(TX('ui.ne-shift-tip'))}">${REL2_TOUCH ? escapeHtml(TX('ui.editor-show-limits')) : '<kbd>⇧</kbd> ' + escapeHtml(TX('ui.ne-shift-hint'))}</button>`; }
 // NE_DECK:END
 // UI35_DECKVIEW:START
 // 2026-11-08 (package UI35, owner 09:27 #3: "Maybe the deck editor has 2 views. Full art view and this compressed view. Each card will look like this (a circle and a label on the right
@@ -42678,7 +42706,9 @@ function renderMyDeckPanels(){
     // selector only shows cards the user literally owns"): locked cards are left out (they live in the Codex).
     (unlockedIds.map(id=>{
       return compact ? ui35PoolTileHTML(id, defs) : neDeckPoolStackHTML(id, defs); // 2026-10-24 (package NE); 2026-11-08 (package UI35): the Compact view's chip: one stack per card, the copy fan, the leader counted, greyed when full (NE_DECK)
-    }).join('') || '<p class="empty-hint">No cards match. Win fights and open packs to collect more.</p>') + (lockedIds.length && false ? '' : '');
+    }).join('') || `<p class="empty-hint">${q ? escapeHtml(TX('ui.editor-no-match', {q})) : 'No cards match. Win fights and open packs to collect more.'}${q || kind || lvlMode || cfActiveCount(deckCfState) ? ` <button type="button" class="btn small" id="deckClearBtn">${escapeHtml(TX(q ? 'ui.editor-clear-search' : 'ui.tx-clear-filters'))}</button>` : ''}</p>`);
+  { const fb = document.getElementById('dkFiltersBtn'); if(fb) fb.classList.toggle('primary', !!(kind || lvlMode)); } // 2026-12-25 (UISWARM1): the two filters the count leaves out
+  { const cb = document.getElementById('deckClearBtn'); if(cb) cb.onclick = ()=>{ [searchEl, kindEl, lvlEl].forEach(el=>{ el.value = ''; el.dispatchEvent(new Event('input')); }); const c = document.getElementById('dkClear'); if(c && !c.disabled) c.click(); else renderMyDeckPanels(); }; }
   { const after = ()=>{ saveMyDeck(); renderMyDeckPanels(); };
     // 2026-10-21 (package ED, owner #10): a plain +1 / −1 rewrites the counts in place (tentQuickCount); 0 <-> 1 and split copies redraw
     const fast = id=>{ const prev = myDeckCounts[id] | 0; return ()=>{ { const p = deckCopyPicks(id), n = myDeckCounts[id] | 0; if(p.length > n) setDeckCopyPicks(id, p.slice(0, n)); } /* NE: picks never outnumber the copies */ saveMyDeck(); if(!tentQuickCount(id, prev)) renderMyDeckPanels(); }; };
@@ -66182,12 +66212,12 @@ function renderDeckSectionInner(){
     root.innerHTML = `<div class="play-subtabs-row deck-switch-row">
         <div class="deck-switcher" role="tablist" aria-label="Your decks">
           ${myDecks.map(d=> `<button type="button" class="deck-chip ${d.id===deckEditingId?'on':''}" data-switchdeck="${d.id}" role="tab" aria-selected="${d.id===deckEditingId}"${d.id===deckEditingId?' title="Click to rename"':''}>${d.id===mainDeckId?'<span class="dc-star" title="Main deck: the one you play with">★</span>':''}${escapeHtml(d.name)}${deckIsLegal(d)?'':'<span class="dc-warn" title="Not ready to play: needs exactly '+DECK_SIZE+' cards">!</span>'}</button>`).join('')}
-          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck">➕ New</button>
+          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck" aria-label="New deck">➕</button>
         </div>
         <div class="play-subtabs-actions">
           ${deckEditingId===mainDeckId ? `<span class="deck-main-tag ne-main-tag" title="${escapeAttr(TX('ui.ui4-main-deck-sub'))}"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></span>` /* 2026-10-24 (package NE, owner 17:34 #19: the subtitle "you play with this one") */ : '<button type="button" class="btn small" id="deckMakeMainBtn" title="Play with this deck">★ Make main deck</button>'}
-          <button type="button" class="btn small ghost" id="deckManageBtn" title="Rename, copy codes, import or delete decks">🗂 Manage decks</button>
-          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
+          <button type="button" class="btn small ghost" id="deckListBtn" title="${escapeAttr(TX('ui.deck2-my-decks'))}" aria-label="${escapeAttr(TX('ui.deck2-my-decks'))}">☰</button>
+          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑</button>`; })() /* 2026-11-13 (package UI51, owner 11:25) */}
         </div>
       </div>
       <div id="deckBuilderBody"></div>`;
@@ -66196,9 +66226,9 @@ function renderDeckSectionInner(){
     document.getElementById('deckNewChip').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; /* 2026-10-23 (package UI4): deck slots */ deckLeaveGuard(()=>{ endDeckDraft(); const d = createNewDeck(); deckEditingId = d.id; renderDeckSection(); }); });
     const mm = document.getElementById('deckMakeMainBtn');
     if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
-    document.getElementById('deckManageBtn').addEventListener('click', ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; renderDeckSection(); }));
     armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); }); // 2026-11-13 (package UI51): tap twice; the only deck stays
     pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); }); // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the builder's back too (the '‹ Back' button is gone)
+    document.getElementById('deckListBtn').addEventListener('click', pageBackOverride); // 2026-12-25 (UISWARM1): layout A hides ↩ on Camp
 
     renderPlayerSubTab(document.getElementById('deckBuilderBody'));
     { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn'); // on the count row (2026-10-15)

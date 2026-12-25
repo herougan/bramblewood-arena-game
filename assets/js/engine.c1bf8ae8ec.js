@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=19cd36d126", "es": "assets/lang/es.js?v=6ce1a0c310", "fr": "assets/lang/fr.js?v=37e28449e7", "id": "assets/lang/id.js?v=c730854cce", "it": "assets/lang/it.js?v=26c68479ac", "ja": "assets/lang/ja.js?v=0ed054dc8d", "ko": "assets/lang/ko.js?v=24777a5477", "pt": "assets/lang/pt.js?v=dfec8dfc35", "ta": "assets/lang/ta.js?v=59ad278509", "tl": "assets/lang/tl.js?v=57d06b71a0", "zh-Hans": "assets/lang/zh-Hans.js?v=9aa0074752", "zh-Hant": "assets/lang/zh-Hant.js?v=66b8dba8e7"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=214133a2c1", "es": "assets/lang/es.js?v=21137a60cb", "fr": "assets/lang/fr.js?v=bdce655b6c", "id": "assets/lang/id.js?v=971d286566", "it": "assets/lang/it.js?v=37e0793c5c", "ja": "assets/lang/ja.js?v=d4f33fe300", "ko": "assets/lang/ko.js?v=cd5c86070f", "pt": "assets/lang/pt.js?v=3ee076385c", "ta": "assets/lang/ta.js?v=daadc43d56", "tl": "assets/lang/tl.js?v=400ed699bd", "zh-Hans": "assets/lang/zh-Hans.js?v=161ddf88dc", "zh-Hant": "assets/lang/zh-Hant.js?v=76168e414a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29568,7 +29568,6 @@ const TEXT =  {
   "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
   "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
-  "ui.rel2-deck-help-touch": "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.",
   "ui.rel2-charts": "Charts",
   "ui.rel2-gate-later": "You will learn more about this later.",
   "ui.rel2-map0-hint": "Win 0-1 and 0-2 to open your Camp. Each fight costs ⚡ Energy.",
@@ -30562,7 +30561,7 @@ const TEXT =  {
   "ui.deck2-edit": "Edit",
   "ui.deck2-more": "Share or delete {name}",
   "ui.deck2-stats": "Stats",
-  "ui.deck2-add-cards": "Add cards",
+  "ui.deck2-add-cards": "Search cards",
   "ui.deck2-suggest": "Suggest swap",
   "ui.deck2-suggest-for": "Suggest a swap for {name}",
   "ui.deck2-out": "Out",
@@ -31533,6 +31532,10 @@ const TEXT =  {
   "ui.exs-heart-back": "+1 heart",
   "ui.exs-heart-next": "Win this one for a heart back.",
   "ui.vl-next": "Win Map {n} to grow",
+  "ui.editor-whole-deck": "Show the whole deck",
+  "ui.editor-no-match": "No card matches “{q}”",
+  "ui.editor-clear-search": "Clear search",
+  "ui.editor-show-limits": "Show copy limits",
   "ui.uisw1-nest-about": "About the Nest",
   "ui.uisw1-ground-meadow": "Meadow",
   "ui.uisw1-ground-marsh": "Marsh",

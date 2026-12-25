@@ -22,6 +22,11 @@
 ## 2026-12-25 UISWARM1 deck list
 - Camp: deck tiles sit on the tent (no panel), three to a row on PC; an empty slot starts a deck, the next slot is the last tile; Import beside the title; the Tavern door is one link.
 - First deck window (CRIT1-4): every card named with its copies; the line counts the deck as saved; above the sign-in strip.
+## 2026-12-25 Package MAPUI1: map controls in the top bar, stops centred
+- **Players:** the map list and the name button show each map's number and symbol. The name, its description, the compass and full screen sit in the top bar (phone: one row under the Road tabs), not over the map. The stops are centred. The "Map #, name" label is gone and the previous / next arrows sit together in the middle. Stop names wrap to two lines on a phone (CRIT1-6).
+- **Code:** `cqBarPlace` places the row; `mapCentred` moves the shown stops as one (the layout editor keeps the real spots). Tests: worldmap1 (no bottom label).
+- **Not done:** the cave maps layout (path round the rim, boss as the sky).
+
 ## 2026-12-25 Package UISWARM1 card detail (CRIT2-7)
 - **Players:** the facts under a card read as one line with dots and say each thing once (no "Faction Factions", no "Series 0", no animal on a plant). "Abilities" heading, the bottom Close button and the socket how-to line are gone (the how-to is a tooltip). Stats open on a tap; no "Sign in to view stats" over a chest or raid claim. On a wide screen the text sits level with the card.
 - **Code:** `animalChipsHTML`, `openCardDetail`, `cardUsageStatsHTML`, `cardSocketDetailHTML`; unused stat tiles removed. Decisions UISWARM1-DETAIL-1..4. Test `tests/uiswarm1-detail-2026-12-25.js`; shots `docs/screens/uiswarm1/detail-*`.
@@ -73,6 +78,10 @@
 - **Fixed:** with `EX.BOSS.COUNTS` the bot fill had no record of r wins at round r, so a ranked pool came up empty; `botSnap` now plans the boss first.
 - **Code:** `ctx.lv10` (the page's `expeditionCtx`, `tools/rogue/sim.js` through `lib_bramble`'s `statsBeyondLevel`); `R.shown`; Drill lasts one match (`patches[id].drill`, cleared at the fight's end); the model's bot answers camp options with cards; the policy values Drill as one match. Snapshot rules RV 4. Engine and road CPU untouched; the Expedition bots' picks change (EXBAL2 measures on these rules).
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
+## 2026-12-25 Package UISWARM1 editor (CRIT2-1): the cards to add are on the phone's first screen
+- **Players:** phone: the deck is one swipeable row (▾ shows all), the head is compact, only Search and Filters above the cards (sort, kind, level, art size, copy limits inside). PC: deck left, cards right. An empty search offers Clear search; no "Hold Shift" on touch.
+- **Removed:** Add cards button and heading, the how-to line. My decks (☰), Delete and New deck are icons.
+- **Decisions (DONE, reversible):** UISWARM1-EDITOR-1..3. Doc `docs/design/uiswarm1/editor.md`; test `tests/uiswarm1-editor-2026-12-25.js`; shots `docs/screens/uiswarm1/editor-*`.
 ## 2026-12-25 Package PROFILE2: a calmer Profile
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
 - **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.

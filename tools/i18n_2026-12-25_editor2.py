@@ -1,0 +1,1 @@
+TABLE = {"tx": {"ui.deck2-add-cards": ["Search cards","Chercher des cartes","Karten suchen","Buscar cartas","Cerca carte","Buscar cartas","Maghanap ng kard","அட்டைகளைத் தேடு","Cari kartu","搜索卡牌","搜尋卡牌","カードを検索","카드 검색"]}}
