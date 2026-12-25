@@ -3,6 +3,19 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 
 - [ ] SELF1-1 LANESPLIT (lane A, next after CARDNAME1-FIX; replaces LOAD3; brief /home/claude/briefs/selfcheck-0535.md): Expedition UI -> bramblewood-expedition-ui.js, puzzle screens -> bramblewood-puzzle-ui.js (hooks + ensureGroup), puzzle data lazy via setData; >= 400 K chars headroom; then EXUI1 / EXFEEL1 (lane E) and PUZZLE2-4 (lane P) run beside lane A. Was LOAD3: win back app-script headroom (perf1205d ceiling 9e6, now ~8.98e6): move rarely opened screens into split groups (tools/build/load_groups.json, LOAD2's ensureGroup) and puzzle data out of the app script (fetched or grouped on first open); target >= 400 KB headroom, no ceiling raise
 
+## Critic 3 07:50 (brief /home/claude/briefs/critic-0750.md; the Expedition after tonight's merges), ranked
+- [ ] CRIT3-1 (lane E/A): bramble Health is never on screen though 9+ options trade it; stated costs wrong under the 14 floor (Drain "-12" costs 7, then 0)
+- [ ] CRIT3-2 (lane E/A): activity choices give no feedback (no result toast for 6 of 6 options)
+- [ ] CRIT3-3 (sent to EXRULES1): raw keys ui.ex4-task-goals / ui.ex4-task-missions on Unlocks
+- [ ] CRIT3-4 (lane A): pacing: matches 7-15 rounds (64-139 s at Fast auto), 2 of 4 ended with both decks empty; human round ~3+ min vs E2's 2.5 -> a Finish button when no cards are left, 3x Auto
+- [ ] CRIT3-5 (E + C): option lines don't say which cards / how long (Whetstone, Cook vs Rest, Blood Price); Trim has no line; greyed options give no reason
+- [ ] CRIT3-6 (E, with EXFEEL1): the run's end points nowhere (no Trail Tree / Unlocks / marks link; chips not tappable)
+- [ ] CRIT3-7 (lane R, economy DONE): Shells pile up (290-446 unspent; sim 121-164); 32% of runs never see the Shop
+- [ ] CRIT3-8 (E/A): Merge hidden behind the 🃏 pill, no cue when a twin can merge
+- [ ] CRIT3-9 (C + 1 line A): Expedition vs RPG words ("Exploration" and "Expedition" boxes together; "card sets" vs "Card bundles"; nothing says the week's pick goes to the collection)
+- [ ] CRIT3-10 (E + C): the won run: Endless can't lose the clear but doesn't say so; the week's pick sits under "Start a run"
+- Note for EXRULES1 (sent): expTutMoment4 maps every activity to one tip line. Note for EXBAL2: heal-after-fight artefacts do little in v4
+
 ## Critic 2 06:20 (brief /home/claude/briefs/critic-0620.md), ranked by player impact
 - [ ] CRIT2-1 (lane A): deck editor at 390: 7 controls (one says "Hold Shift"), first pool card ~2 screens down
 - [ ] CRIT2-2 (card names, with CARDNAME2): evidence favours Look 2 + left-aligned names in the phone hand (only 33-42% of each name shows with 5 cards); CARDNAME1-1 needs the owner's confirm
