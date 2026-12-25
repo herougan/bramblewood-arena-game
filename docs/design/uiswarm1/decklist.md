@@ -6,7 +6,7 @@ Boards on the table: `p22-04-m.dc.html`, `p22-04-pc.dc.html` (22.4 "Tile grid", 
 |---|---|---|---|
 | Tile grid, Bramble as one of 4 cards, plain star, swipe Delete / Share | 22.4, owner 12-23 | Decided | Already built (DECK2), kept |
 | No cream panel round the tiles; they sit on the Camp tent | owner 12-25 (no boxy panels), 22.4 | UISWARM1-DECKLIST-1 | Done |
-| Grid centred on PC, so one or two decks do not leave half the page empty | critic 04:50 | UISWARM1-DECKLIST-1 | Done |
+| Three tiles to a row on PC, level with the title | review | UISWARM1-DECKLIST-1 | Done |
 | "New Deck" button gone: an empty slot is how you start a deck; Import sits beside the title | 22.4 (tiles), owner (no duplicates) | UISWARM1-DECKLIST-2 | Done |
 | Deck slots panel becomes the grid's last tile ("Slot N · price"), no pip row; hidden once all slots are open | 22.4 | UISWARM1-DECKLIST-2 | Done |
 | Tavern door: one quiet link, not a brown box with a sentence and a button | owner 12-25 | UISWARM1-DECKLIST-3 | Done |
