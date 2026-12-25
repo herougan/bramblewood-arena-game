@@ -1,3 +1,9 @@
+## 2026-12-25 Package RAIDBAL2: shorter vault runs, the Deep Dark on its targets, the Babel Spire measured
+- **Players:** a Tidelock Vault run is about 28 rounds (was 50) at the same odds (63% solo, 45% as two): brambles less than half as tall, and each part has its own turn limit (12 / 8 / 7 / 7 / 8), shown in the room, on the part's banner, on the turn pill ("Turn 3/12") and in the last-turn notice, which named the whole run's round. The Deep Dark's first three fights are easier and step down to the boss: 85 / 73 / 60 / 38% (they were 27-35 points too hard). Each Babel Spire floor has its own Shield and five draw new cards: ordinary floors 49-73%, tenth floors 28-40% (it ran from 0% to 98%).
+- **Decisions (DONE):** RAIDBAL2-1 to -3. The road check's three Deep Dark rows move up; no other fight changed.
+- **Code:** `floors[i].turns`, `CoopM.partTurns`; `TOWER_SHIELDS`, `TOWER_RESEED`; tool `tools/raidbal2/sim_2026_12_25.js` (locally, or on GitHub with `.github/workflows/raidbal2-sim.yml`).
+- **Tests:** coop2 and guild-skills read the built scripts when run on their own; coop2's host-gone block plays on the long limit; pins in mp1 and dungeon1. The unused text "Part {n}" is gone.
+
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
 - **Not in it:** MAPACT1, STORY2, EXBAL2 (the Expedition boss is still too easy for good players), RAIDBAL2, RANK2, POLISHBAR1.

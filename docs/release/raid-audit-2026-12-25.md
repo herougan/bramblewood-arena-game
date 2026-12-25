@@ -34,15 +34,17 @@ Evidence: **B** = browser run, `tests/e2e/raidpolish1_2026_12_25.js <group>`; **
 | Fight | Target | Before | After | Games |
 |---|---|---|---|---|
 | Goliath: left / right / tail / Core, Map 21 deck | 60 / 60 / 60 / 40 | 93 / 96 / 90 / 40 | **60 / 59 / 62 / 41** | 120, then 240 fresh |
-| Tidelock Vault, all 5 parts, Map 16 deck, solo / two | about 50 | 98 / 99 | **62 / 46** | 200, then 640 pooled |
-| The Deep Dark 1-4, Map 22 deck | about 64 / 50 / 37 / 22-40 | 22 / 4 / 4 / 5 | **49 / 42 / 29 / 39** | 100, then 200 fresh |
+| Tidelock Vault, all 5 parts, Map 16 deck, solo / two | about 50 | 98 / 99 | **63 / 45**, about 28 rounds a run | 200, then 250 fresh (RAIDBAL2) |
+| The Deep Dark 1-4, Map 22 deck | 88 / 73 / 57 / 37.5 (the road curve) | 22 / 4 / 4 / 5 | **85 / 73 / 60 / 38** | 100, then 500 fresh (RAIDBAL2) |
+| The Babel Spire, 50 floors, Map 50 deck | 64 falling to 52; tenth floors 44 to 34 | 0-98 by floor | **49-73; tenth floors 28-40** | 80, then 180 fresh a floor (RAIDBAL2) |
 | Murgle floor 1 / 10 at Map 11; floor 20 / 50 at Map 30 | none set | 91 / 56; 93 / 85 | unchanged | 100 |
 
 - GitHub runs (gauntlet.yml). Goliath: before 51720481711, trials 51721263289 and 51721937333, final 51728272286. Vault, Murgle, Deep Dark before: 51721266166. Vault trials 51722933130, 51723683991, 51726981591, 51728260352, final 51731542348 (the pooled 640 = the last three with the shipped numbers). Deep Dark trials 51723683991, 51726981591, 51728260352; its **after** row is a local run (`locked.sh --class sim`, `gh_dungeons_2026_12_25.js`, 200 games a fight, seed 50000) on the shipped numbers.
 - The Deep Dark's levers are Shield 0 and enemy Level (1 on the first three, 3 on the boss). A first version also cut three brambles (69 / 54 / 45 / 37%); there was no strong reason for it and Health is not a lever past Map 1 (BAL19-1, the owner's 11-04 rule), so it went. Its third fight (29%) is now harder than its boss; that is a deck matter for the road tuning (four deck swaps tried locally were all worse).
 - Decisions RAIDPOLISH1-1 to -3 (DONE). Numbers only: Shields, the vault's brambles (its own lever since MP1-1), enemy Level, the CPU ally's stage.
-- Still outside: with a Map 21 deck the vault is cleared 72-76%; a vault run is about 50 rounds (was 30), so watch its length. A battered Goliath part (40% left) falls almost every time, by design (it weakens).
-- Not measured: the Spire (its decks are built in the page, the tool sees no floors), the Mire Warren, the hidden dungeons, a human player.
+- **RAIDBAL2 (same day):** the vault's runs, the Deep Dark and the Spire as in the table; what follows on those three is the earlier state. Runs 51777069635 (Spire, decks), 51778378445 and 51778808295 (Deep Dark); the vault's 250 a side ran locally.
+- Still outside: with a Map 21 deck the vault is cleared 68-71%. A battered Goliath part (40% left) falls almost every time, by design (it weakens).
+- Not measured: the Mire Warren, the hidden dungeons, a human player.
 
 ## Open
 - **Live server:** two signed-in players in one vault room, a real shared raid falling, and the instances were not run (no live writes in this package).
