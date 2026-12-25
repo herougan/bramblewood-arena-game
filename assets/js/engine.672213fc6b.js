@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=39b4af2b72", "es": "assets/lang/es.js?v=72a2e47139", "fr": "assets/lang/fr.js?v=0aca2a15e9", "id": "assets/lang/id.js?v=7e2f15ac2c", "it": "assets/lang/it.js?v=8b14532cf7", "ja": "assets/lang/ja.js?v=fe6d7ba2e4", "ko": "assets/lang/ko.js?v=ac521af43c", "pt": "assets/lang/pt.js?v=86feb7ad64", "ta": "assets/lang/ta.js?v=3c440bc002", "tl": "assets/lang/tl.js?v=e08ce54332", "zh-Hans": "assets/lang/zh-Hans.js?v=31ae621a86", "zh-Hant": "assets/lang/zh-Hant.js?v=c00e96de5d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=dc99a4d846", "es": "assets/lang/es.js?v=1df0edf14e", "fr": "assets/lang/fr.js?v=cf40c8ec24", "id": "assets/lang/id.js?v=a4806e99b2", "it": "assets/lang/it.js?v=50ad7e3183", "ja": "assets/lang/ja.js?v=a3581556bd", "ko": "assets/lang/ko.js?v=6767bd98f6", "pt": "assets/lang/pt.js?v=05832f4ddf", "ta": "assets/lang/ta.js?v=d5d56a4c29", "tl": "assets/lang/tl.js?v=d65ec37799", "zh-Hans": "assets/lang/zh-Hans.js?v=aaa428059a", "zh-Hant": "assets/lang/zh-Hant.js?v=76bcf56f65"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26133,15 +26133,12 @@ const TEXT =  {
   "ui.log-position-beam-edge": "🌈 {name} fires its beam flat along the row ({n}).",
   "ui.book-skills": "Skills",
   "ui.book-field-effects": "Field effects",
-  "ui.book-contents": "Contents",
-  "ui.book-az": "A to Z",
   "ui.book-chapter-seen": "{n} seen",
   "ui.book-filter": "Filter skills…",
   "ui.book-matches": "{n} of {total} match",
   "ui.book-no-match": "No skill matches that.",
   "ui.book-empty": "Nothing here yet. Skills and field effects appear once you've seen them.",
   "ui.book-hint-q": "You'll meet this one on the road soon.",
-  "ui.book-go-page": "Go to page {n}",
   "ui.score-title": "Collection score",
   "ui.score-sub": "Every card you own, added up by its level",
   "ui.score-cards": "{n} of {total} cards",
@@ -27992,7 +27989,6 @@ const TEXT =  {
   "ui.tu2-tut-rw-side-hummingbirds": "Picked Hummingbirds",
   "ui.tu2-tut-rw-side-both": "Picked both",
   "ui.tu2-tut-rw-none": "No reward cards yet.",
-  "ui.tu2-nest-eggs-sub": "Eggs and babies: {n}",
   "ui.tu2-coming-soon": "Coming soon",
   "ui.tu2-promo-title": "Promotion",
   "ui.tu2-promo-forge-note": "Turning a card into a different card will have its own page. It isn't built yet.",
@@ -31512,6 +31508,10 @@ const TEXT =  {
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.uisw1-nest-about": "About the Nest",
+  "ui.uisw1-ground-meadow": "Meadow",
+  "ui.uisw1-ground-marsh": "Marsh",
+  "ui.uisw1-ground-mountain": "Mountain",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
   "ui.pf-others": "How others see you",
   "ui.pf-signin": "Sign in to save your progress",
