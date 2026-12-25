@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7e7ca4ca5a", "es": "assets/lang/es.js?v=9303ff35c2", "fr": "assets/lang/fr.js?v=fcc13f456a", "id": "assets/lang/id.js?v=63ee52befb", "it": "assets/lang/it.js?v=c77083a9ca", "ja": "assets/lang/ja.js?v=354e60097f", "ko": "assets/lang/ko.js?v=39e9f3c3a5", "pt": "assets/lang/pt.js?v=e0a01c1f4b", "ta": "assets/lang/ta.js?v=a8513db81f", "tl": "assets/lang/tl.js?v=26b49e66b2", "zh-Hans": "assets/lang/zh-Hans.js?v=8cd7b1e407", "zh-Hant": "assets/lang/zh-Hant.js?v=861e186981"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=607720449a", "es": "assets/lang/es.js?v=ab8e5752d4", "fr": "assets/lang/fr.js?v=58e9316fa6", "id": "assets/lang/id.js?v=2f9c0b5348", "it": "assets/lang/it.js?v=847e11b75d", "ja": "assets/lang/ja.js?v=b56f451750", "ko": "assets/lang/ko.js?v=0955970273", "pt": "assets/lang/pt.js?v=6b2dbcffec", "ta": "assets/lang/ta.js?v=bafcc13bd7", "tl": "assets/lang/tl.js?v=6ea2881608", "zh-Hans": "assets/lang/zh-Hans.js?v=67d7f89b44", "zh-Hant": "assets/lang/zh-Hant.js?v=67b27d8571"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31493,7 +31493,8 @@ const TEXT =  {
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
   "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
   "ui.ex4-task-goals": "Meet {n} boss goals",
-  "ui.ex4-task-missions": "Complete {n} missions"
+  "ui.ex4-task-missions": "Complete {n} missions",
+  "ui.tut-yard": "Training yard"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

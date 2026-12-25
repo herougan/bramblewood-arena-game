@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '63fd656c7480', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '1f0874e077e1', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14495,7 +14495,10 @@ function dialogueDock(){
     dock.querySelector('.dlg-chip').onclick = ()=> setCollapsed(false);
     dock.classList.toggle('is-collapsed', dialogueDockCollapsed);
     const lines = dock.querySelector('.dlg-lines');
+    const under = ()=> dock.classList.toggle('is-under', !!document.querySelector('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)'));
+    document.addEventListener('click', ()=> setTimeout(under, 60), true);
     new MutationObserver(muts=>{
+      under();
       dock.classList.toggle('has-lines', lines.children.length > 0);
       const max = dialogueMaxLines(); while(lines.children.length > max) lines.firstElementChild.remove();
       const chipB = dock.querySelector('.dlg-chip b');
@@ -14566,6 +14569,8 @@ function dialogueScript(id){
 function saveNodeShowcase(){ return ensureGroup("admin").then(()=> saveNodeShowcase.apply(this, arguments)); }
 let showcasePickerMapId = null;
 function openShowcasePicker(){ return ensureGroup("admin").then(()=> openShowcasePicker.apply(this, arguments)); }
+const dlgTipKey = ()=>{ const s = document.querySelector('#playSubBody [data-screen]'); return [currentTab, playSubTab, s ? s.dataset.screen : '', !!matchState && !matchState.over].join(); };
+function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'), v = document.getElementById('view-play'); if(!d || !v) return; if(on) v.before(d); else document.body.appendChild(d); d.classList.toggle('is-inline', on); }
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -14574,7 +14579,9 @@ function playDialogue(id, opts){
   if(dialoguesPending.has(id)) return Promise.resolve(null);
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
+  const tip = opts.tip || /^ex-tut:/.test(id), at = tip ? dlgTipKey() : ''; let left = false;
   const run0 = async ()=>{
+    if(tip && dlgTipKey() !== at){ left = true; if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     const staged = opts.stage ? await storyStagePlay(script, id) : 0;
@@ -14582,6 +14589,7 @@ function playDialogue(id, opts){
     if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
+    if(tip) dlgTipPlace(true);
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
     const replies = [];
     const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
@@ -14610,10 +14618,15 @@ function playDialogue(id, opts){
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
           const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ left = true; dialogueEpoch++; }
             if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
         if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
+        if(tip){
+          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
+          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
+        }
         if(!choice){
           b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
           const bye = document.createElement('div'); bye.className = 'dlg-line';
@@ -14649,12 +14662,12 @@ function playDialogue(id, opts){
       i = next;
     }
     const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
-    if(whole) await sleep(1800 * dialogueSpeedMul());
+    if(whole && !tip) await sleep(1800 * dialogueSpeedMul());
     Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } };
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(left && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } };
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -30592,7 +30605,7 @@ function renderMatchUI(){
       <div class="battlefield-inner" id="battlefieldInner" style="${(()=>{ const t = battlefieldTransformCSS(); return t ? `transform:${t}` : ''; })()}">
         ${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resEnemy2" data-respid="2" data-resrow="2"></div>` : ''}${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows'   : ''}" id="resEnemy1" data-respid="2" data-resrow="1"></div>` : ''}
         <div class="board-row enemy" id="rowEnemy"></div>
-        <div class="battlefield-divider">${bfPillsHTML(m)  }</div>
+        <div class="battlefield-divider"${isTutorial ? ` data-yard="${escapeAttr(TX('ui.tut-yard'))}"` : ''}>${bfPillsHTML(m)  }</div>
         <div class="board-row mine" id="rowMine"></div>
         ${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine1" data-respid="1" data-resrow="1"></div>` : ''}${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine2" data-respid="1" data-resrow="2"></div>` : ''}
       </div>
