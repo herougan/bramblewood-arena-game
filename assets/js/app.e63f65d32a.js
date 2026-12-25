@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4d613e25d493', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = 'b0386c11b633', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14479,7 +14479,7 @@ function stackFree(el, b){
 function stackPlace(el, inner){
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const r = n.getBoundingClientRect(), off = inner ? inner.offsetTop : 0, b = {left: r.left, right: r.right, top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect())  , off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
@@ -54085,7 +54085,8 @@ S.bubble = function(b, holdS){
 const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
 S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
 const decoded = new Map();
-S.prefetch = lines=>{ ensureCss(); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
+let warmed = false; function warm(l){ if(warmed || !l) return; warmed = true; setTimeout(()=>{ try{ const r = runsOf(String(l.text || ''), true); render(r, timeline(r, stepFor(moodOf(String(l.text || '')), 1), CAP_MS)); }catch(e){} }, 0); }
+S.prefetch = lines=>{ ensureCss(); warm((lines || [])[0]); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
   return [a.src, a.dim].filter(Boolean).map(u=>{ if(!decoded.has(u)){ const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(()=>{})); } return decoded.get(u); }); })); };
 let stg = null;
 S.staging = ()=> !!stg;
