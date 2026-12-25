@@ -7304,5 +7304,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "끝없는 등반. 한 층마다 열쇠 1개(모든 일일 던전 공용). 지면 1층으로.",
  "Refill in {h}h · +1 on Mondays": "{h}시간 후 충전 · 월요일 +1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}개 구간과 보스 · 각 ⚡{energy}",
- "Training yard": "연습장"
+ "Training yard": "연습장",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "구성: 체력 +N, 가시 N, 재생 N, 볼트 N, 보호막 +N, 방어구 N. 합산됩니다 (방어구는 최대 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "이 유닛이 죽어도 전투가 끝날 때까지 가시덤불이 카드에 적힌 요소를 얻어요: 체력+, 가시, 재생, 탄, 보호막, 방어구. 여러 개는 더해져요 (방어구는 최대 2)."
 }

@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "終わりなき登攀。1階につき鍵1個（全デイリー共通）。負けると1階に戻る。",
  "Refill in {h}h · +1 on Mondays": "{h}時間で回復 · 月曜は+1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}パートとボス · 各⚡{energy}",
- "Training yard": "練習場"
+ "Training yard": "練習場",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "内容：体力+N、トゲN、再生N、ボルトN、シールド+N、アーマーN。重ねがけ可（アーマーは最大2）。",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "この戦闘の間、このユニットが死んでも、イバラはカードに書かれた要素を得る：体力+・棘・再生・弾・シールド・装甲。複数は合計される（装甲は最大2）。"
 }

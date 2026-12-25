@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Subidas sem fim. Um andar custa uma chave, partilhada por todas as Diárias. Se perder, volta ao andar 1.",
  "Refill in {h}h · +1 on Mondays": "Recarregam em {h} h · +1 às segundas",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} partes e um chefe · ⚡{energy} cada",
- "Training yard": "Pátio de treino"
+ "Training yard": "Pátio de treino",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Partes: +N Vida, Espinhos N, Regen N, Virote N, +N Escudo, Armadura N. Somam-se (Armadura: no máximo 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "O teu silvado recebe as partes indicadas na carta até ao fim do combate, mesmo depois de esta unidade morrer: +Vida, Espinhos, Regen., Projétil, Escudo ou Armadura. Várias somam (Armadura: no máximo 2)."
 }

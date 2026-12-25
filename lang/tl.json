@@ -7302,5 +7302,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Walang katapusang pag-akyat. Isang susi bawat palapag, hati ng lahat ng Daily. Talo: balik sa palapag 1.",
  "Refill in {h}h · +1 on Mondays": "Mapupuno sa {h}h · +1 tuwing Lunes",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} bahagi at isang boss · ⚡{energy} bawat isa",
- "Training yard": "Sanayan"
+ "Training yard": "Sanayan",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Mga bahagi: +N Buhay, Tinik N, Regen N, Bolt N, +N Kalasag, Baluti N. Nagsasama-sama (Baluti: hanggang 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Makukuha ng bramble mo ang mga bahaging nakasulat dito hanggang matapos ang laban, kahit mamatay ang yunit na ito: +Buhay, Mga tinik, Regen, Bolt, Kalasag o Baluti. Nagdadagdag ang marami (Baluti: hanggang 2)."
 }

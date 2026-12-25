@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Scalate senza fine. Un piano costa una chiave, condivisa da tutte le Giornaliere. Se perdi, torni al piano 1.",
  "Refill in {h}h · +1 on Mondays": "Si ricaricano tra {h} h · +1 il lunedì",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} parti e un boss · ⚡{energy} ciascuna",
- "Training yard": "Campo di prova"
+ "Training yard": "Campo di prova",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Parti: +N Salute, Spine N, Rigenera N, Dardo N, +N Scudo, Armatura N. Si sommano (Armatura: massimo 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Il tuo rovo riceve le parti indicate sulla carta per il resto dello scontro, anche dopo la morte di questa unità: +Salute, Spine, Rigen., Dardo, Scudo o Armatura. Più parti si sommano (Armatura: massimo 2)."
 }

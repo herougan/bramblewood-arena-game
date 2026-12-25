@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "無盡攀登。每層消耗一把鑰匙，所有每日副本共用。落敗則回到第1層。",
  "Refill in {h}h · +1 on Mondays": "{h}小時後補滿 · 週一+1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}個部分和一個首領 · 每個⚡{energy}",
- "Training yard": "練習場"
+ "Training yard": "練習場",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "部件：+N 生命、荊刺 N、再生 N、弩箭 N、+N 護盾、護甲 N。可疊加（護甲最多 2）。",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "你的荊棘在本場戰鬥中獲得卡牌上列出的加成，即使此單位死亡也保留：+生命、荊刺、再生、彈、護盾或護甲。多個可疊加（護甲最多 2）。"
 }

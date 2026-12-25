@@ -7304,5 +7304,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "முடிவில்லா ஏற்றங்கள். ஒரு தளத்திற்கு ஒரு சாவி; எல்லா தினசரிகளும் அதைப் பகிர்கின்றன. தோற்றால் தளம் 1க்குத் திரும்பும்.",
  "Refill in {h}h · +1 on Mondays": "{h} மணியில் நிரம்பும் · திங்களில் +1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} பகுதிகள், ஒரு பாஸ் · ஒவ்வொன்றும் ⚡{energy}",
- "Training yard": "பயிற்சிக் களம்"
+ "Training yard": "பயிற்சிக் களம்",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "பகுதிகள்: +N உயிர், முள் N, மீட்பு N, அம்பு N, +N கேடயம், கவசம் N. பல சேர்ந்து கூடும் (கவசம்: அதிகபட்சம் 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "போர் முடியும் வரை, இந்த அலகு இறந்த பிறகும், இதில் சொன்ன பகுதிகளை உன் முட்புதர் பெறும்: +உயிர், முட்கள், மீளுருவாக்கம், கணை, கேடயம் அல்லது கவசம். பல கூடும் (கவசம்: அதிகபட்சம் 2)."
 }

@@ -24126,6 +24126,7 @@ function playReferenceGame(ctx, g, maxMs){
   const engine = makeSimEngine(ctx.defs, seededRng(ctx.seed0 + g * 37), {recordEvents:false, battleMode: ctx.mode, rules: ctx.rules, aiAim:true, aiLevel: ctx.cpu});
   const sideOf = id=> id===1?'A':'B', stats = {};
   const P = {1: engine.newPlayer(1, ctx.mine, ctx.myCastle), 2: engine.newPlayer(2, ctx.enemyDeck, ctx.sc.character)};
+  P[1].loopCards = []; // 2026-12-25 (BALROAD17): your seat gets no free Big Bee a turn once its cards run out, as no player does (the engine's fallback for an unset loopCards)
   P[2].loopCards = []; Object.assign(P[2].hq, ctx.setup.hq); if(ctx.setup.hq.shieldLayers) P[2].hq.shieldLayers = ctx.setup.hq.shieldLayers.slice(); if(ctx.setup.reserveLeaders) P[2].reserveLeaders = ctx.setup.reserveLeaders.slice();
   if(ctx.setup.openingExtra) P[2].openingExtra = ctx.setup.openingExtra; // ENG14 (2026-10-30, X25): an elite's 4-card opening hand
   if(ctx.ref && ctx.ref.leader) dealPlayerLeader(P[1], ctx.ref.leader, ctx.defs); // FIX6 (2026-11-02): your seat's leader, as the game deals it
@@ -49503,7 +49504,7 @@ async function autoplayStep(){
   if(m.coop) return gdAutoStep(m); // COOP2 had no Auto in a group dungeon; 2026-10-30 (package COOP3, W6): my seat's turn, as a claim
   if(document.querySelector('.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])')) return;
   m._autoBusy = true;
-  try{ const me = m.players[1];
+  try{ const me = m.players[1]; me.loopCards = []; // 2026-12-25 (BALROAD17): Auto-play out of cards summoned a free Big Bee every turn; playing by hand never did
     if(!me.playedThisTurn){ const ev = [], handBefore = (me.hand || []).map(h=> ({uid:h.uid, defId:h.defId})); const lead = autoplayLeaderOn(m, me);
       try{ m.engine.aiTakeTurn(m.players, m.sideOf, 1, m.stats, ev); } finally { autoplayLeaderOff(m, me, lead, ev); } // FIX7 (2026-11-03, review 11-03a m3): the lend is undone even if the turn throws
       try{ carryLooksAfterPlays(m, 1, handBefore, ev); }catch(e){} // 2026-10-17: an auto-played Shiny/skinned copy keeps its look (carryCardLook)

@@ -7583,6 +7583,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         rarity:'common', token:true, sk2Palisade:true, archetypes:['Structure'], species:[], effects: Object.assign({}, SK2.fortifyEffects || {})}; }
     return id;
   }
+  const FORTIFY_ARMOR_MAX = 2;
   const FORTIFY_PARTS = ['health', 'thorns', 'regen', 'bolt', 'shield', 'armor'], UNFORTIFY_PARTS = ['vulnerable', 'health'];
   function fortifyParts(v, neg){ const out = {}, keys = neg ? UNFORTIFY_PARTS : FORTIFY_PARTS; if(v === true && neg) return {vulnerable: 1}; if(!v) return out;
     if(typeof v === 'object'){ keys.forEach(k=>{ const n = Math.abs(Math.round(Number(v[k])||0)); if(n > 0) out[k] = n; }); return out; }
@@ -7620,7 +7621,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(p.regen) pl.castleRegen = (pl.castleRegen||0) + p.regen;
       if(p.bolt) pl.castleBolt = (pl.castleBolt||0) + p.bolt;
       if(p.shield) pl.hq.shield = (pl.hq.shield||0) + p.shield;
-      if(p.armor) pl.hqArmor = (pl.hqArmor||0) + p.armor; }
+      if(p.armor){ p.armor = Math.max(0, Math.min(p.armor, FORTIFY_ARMOR_MAX - ((pl.eng27Fort || {}).armor || 0)));
+        if(p.armor) pl.hqArmor = (pl.hqArmor||0) + p.armor; else delete p.armor; }
+      if(!Object.keys(p).length) return p; }
     { const f = pl.eng27Fort = pl.eng27Fort || {}; Object.keys(p).forEach(k=>{ const kk = neg && k === 'health' ? 'minusHealth' : k; f[kk] = (f[kk]||0) + p[k]; }); }
     if(recordEvents && events) events.push({type:'fortify', side:sideOf(pid), uid:src.uid, defId:src.defId, parts:p, neg: neg || undefined, fort: Object.assign({}, pl.eng27Fort), hp:pl.hq.hp, maxHp:pl.hq.maxHp, shield:pl.hq.shield||0});
     return p;
@@ -25685,7 +25688,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0a4de15a11", "es": "assets/lang/es.js?v=b74c77717e", "fr": "assets/lang/fr.js?v=5dd3880a2a", "id": "assets/lang/id.js?v=90094e24c8", "it": "assets/lang/it.js?v=fb6342a65e", "ja": "assets/lang/ja.js?v=17bfb0cf1c", "ko": "assets/lang/ko.js?v=7f73b86bb9", "pt": "assets/lang/pt.js?v=86499a3285", "ta": "assets/lang/ta.js?v=382700858b", "tl": "assets/lang/tl.js?v=3069b8be4f", "zh-Hans": "assets/lang/zh-Hans.js?v=3018a86efc", "zh-Hant": "assets/lang/zh-Hant.js?v=9add7eb70a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=fc54127583", "es": "assets/lang/es.js?v=a77777b609", "fr": "assets/lang/fr.js?v=53b6eba1ea", "id": "assets/lang/id.js?v=89c108bc66", "it": "assets/lang/it.js?v=b53dd043f0", "ja": "assets/lang/ja.js?v=3bb55a6bfb", "ko": "assets/lang/ko.js?v=d18a7d0a7e", "pt": "assets/lang/pt.js?v=faee774493", "ta": "assets/lang/ta.js?v=6e1e8fff34", "tl": "assets/lang/tl.js?v=9d40e2aaa1", "zh-Hans": "assets/lang/zh-Hans.js?v=ad5881052b", "zh-Hant": "assets/lang/zh-Hant.js?v=bb6cffa540"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28981,7 +28984,7 @@ const TEXT =  {
   "ui.e22-fortify-name": "Fortify",
   "ui.e22-fortify-head": "Fortify ({x})",
   "ui.e22-fortify": "Your bramble gets it for the fight, even after this unit dies.",
-  "ui.e22-fortify-codex": "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up.",
+  "ui.e22-fortify-codex": "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).",
   "ui.e22-fp-health": "+{n} Health",
   "ui.e22-fp-thorns": "Thorns {n}",
   "ui.e22-fp-regen": "Regen {n}",
@@ -31124,7 +31127,7 @@ const TEXT =  {
   "ui.sklong-coppice": "From its second round on the field: each round it takes no damage, you gain {n} Lumber at the start of the next. Any damage that lands on it spoils that round; a Shield that soaks the hit keeps it whole.",
   "ui.sklong-foraging": "Each round it gathers {n} Berry, up to a full basket. With 3 Berries it heals your most hurt other ally for 3; with nobody hurt it waits. The heal stanches Bleed first. A Pickpocket can steal Berries.",
   "ui.sklong-repair": "Each round, it repairs the most damaged Structure within 1 column for {n} (never itself); with none, your bramble, which takes half (rounded down, at least 1). Not while Waiting, Stunned, Frozen or Asleep.",
-  "ui.sklong-fortify": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up.",
+  "ui.sklong-fortify": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).",
   "ui.sklong-offspring": "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.",
   "ui.sklong-excavate": "When you play it, you draw {n} Fossil card{s} from your deck (with none, random cards from your discard). A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.",
   "ui.sklong-unearth": "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.",

@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Pendakian tanpa akhir. Satu lantai memakai satu kunci, dipakai bersama semua Harian. Kalah: kembali ke lantai 1.",
  "Refill in {h}h · +1 on Mondays": "Terisi lagi dalam {h} jam · +1 tiap Senin",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} bagian dan satu bos · ⚡{energy} per bagian",
- "Training yard": "Halaman latihan"
+ "Training yard": "Halaman latihan",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Bagian: +N Nyawa, Duri N, Regen N, Baut N, +N Perisai, Zirah N. Bisa dijumlahkan (Zirah maksimal 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Semakmu mendapat bagian yang tertulis di kartu sampai pertarungan usai, meski unit ini mati: +Nyawa, Duri, Regen, Bolt, Perisai, atau Zirah. Beberapa bertambah (Zirah maksimal 2)."
 }

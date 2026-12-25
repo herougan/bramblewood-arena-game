@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Ascensions sans fin. Un étage coûte une clé, commune à tous les Quotidiens. Défaite : retour à l’étage 1.",
  "Refill in {h}h · +1 on Mondays": "Recharge dans {h} h · +1 le lundi",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} parties et un boss · ⚡{energy} chacune",
- "Training yard": "Cour d'entraînement"
+ "Training yard": "Cour d'entraînement",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Éléments : +N Santé, Épines N, Régén N, Trait N, +N Bouclier, Armure N. Ils s’additionnent (Armure : 2 max.).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Votre ronce reçoit les parties nommées sur la carte jusqu’à la fin du combat, même après la mort de cette unité : +Santé, Épines, Régén., Trait, Bouclier ou Armure. Plusieurs s’additionnent (Armure : 2 max.)."
 }

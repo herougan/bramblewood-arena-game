@@ -7302,5 +7302,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Ascensos sin fin. Un piso cuesta una llave, compartida por todos los Diarios. Si pierdes, vuelves al piso 1.",
  "Refill in {h}h · +1 on Mondays": "Se rellenan en {h} h · +1 los lunes",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} partes y un jefe · ⚡{energy} cada una",
- "Training yard": "Patio de práctica"
+ "Training yard": "Patio de práctica",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Partes: +N Salud, Espinas N, Regen N, Virote N, +N Escudo, Armadura N. Se suman (Armadura: 2 como máximo).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Tu zarza recibe las partes nombradas en ella el resto del combate, aunque esta unidad muera: +Salud, Espinas, Regen., Proyectil, Escudo o Armadura. Varias se suman (Armadura: 2 como máximo)."
 }
