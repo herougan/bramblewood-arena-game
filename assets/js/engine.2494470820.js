@@ -10906,7 +10906,7 @@ if(root) root.BramblewoodCoop = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 (function(root){
 'use strict';
-const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks']);
+const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks', 'creatorNote']);
 function stableStringify(v){
   if(v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
   if(Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2f4a600789", "es": "assets/lang/es.js?v=84f26e7a77", "fr": "assets/lang/fr.js?v=69801668d0", "id": "assets/lang/id.js?v=b19bef0159", "it": "assets/lang/it.js?v=8f41bcc239", "ja": "assets/lang/ja.js?v=24fc8409a8", "ko": "assets/lang/ko.js?v=33f5d8bfc1", "pt": "assets/lang/pt.js?v=ec63f6731e", "ta": "assets/lang/ta.js?v=c16872b60d", "tl": "assets/lang/tl.js?v=032cc8a14b", "zh-Hans": "assets/lang/zh-Hans.js?v=e34e72e67e", "zh-Hant": "assets/lang/zh-Hant.js?v=f1a898d48b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=267ad2a96d", "es": "assets/lang/es.js?v=e6b47bf984", "fr": "assets/lang/fr.js?v=89a86d8516", "id": "assets/lang/id.js?v=6f8a1cb4f9", "it": "assets/lang/it.js?v=3bfdf0dc57", "ja": "assets/lang/ja.js?v=bac68a3fef", "ko": "assets/lang/ko.js?v=bdfa0ab9de", "pt": "assets/lang/pt.js?v=9b37a8b072", "ta": "assets/lang/ta.js?v=2a31bba378", "tl": "assets/lang/tl.js?v=2d010a3703", "zh-Hans": "assets/lang/zh-Hans.js?v=a80cba1893", "zh-Hant": "assets/lang/zh-Hant.js?v=bcdaf64e4b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26198,7 +26198,6 @@ const TEXT =  {
   "ui.guild-rename-btn-tip": "Give your guild a new name. Costs 1 Rename Ticket.",
   "ui.guild-name-length": "Guild names need {min} to {max} characters ({n} now).",
   "ui.guild-name-unchanged": "That's already your guild's name.",
-  "ui.rename-ticket-inv-note": "spend one to rename your guild",
   "ui.rename-ticket-shop-line": "🎫 Spend one to give your guild a new name (guild owners only).",
   "ui.rename-ticket-you-carry": "You carry {n} of {cap}.",
   "ui.rename-ticket-full": "You already carry {cap}, the most you can hold.",
@@ -26248,7 +26247,6 @@ const TEXT =  {
   "ui.raid-ticket-item-desc": "Use one for an extra raid fight, even past {cap} tickets.",
   "ui.raid-ticket-shop-line": "🎫 One extra raid fight. Use it from the Inventory or the Raid screen, even when you already hold {cap} tickets.",
   "ui.raid-ticket-use": "Use a Raid Ticket ({n} left)",
-  "ui.raid-ticket-inv-note": "use one for an extra raid fight",
   "ui.raid-fight-costs": "A fight costs",
   "ui.raid-taking-part": "Taking part",
   "ui.raid-in": "✓ Taking part",
@@ -26413,8 +26411,6 @@ const TEXT =  {
   "ui.kit-boss-bonus": "This boss grants an item: +1 item in this fight.",
   "toast.kit-limit": "{max} items a fight.",
   "ui.node-grants-item": "🎒 This boss grants a field-kit item, and you can use {max} items in this fight.",
-  "ui.kit-inv-head": "{max} items a fight · up to {cap} of each",
-  "ui.kit-inv-note": "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.",
   "ui.kit-shop-rule": "{max} items a fight, against the computer.",
   "ui.dungeon-sweep": "🧹 Sweep",
   "ui.premium-badge": "Premium",
@@ -26441,7 +26437,6 @@ const TEXT =  {
   "ui.nest-upg-btn": "🔨 Build the next nest",
   "ui.nest-upg-all": "All nests are built.",
   "ui.upg-sum-title": "⬆️ Upgrades",
-  "ui.upg-sum-sub": "Each place keeps its upgrades in its own Upgrades tab.",
   "ui.upg-sum-steps": "{n}/{of} upgrades",
   "ui.upg-sum-ready": "one is ready",
   "ui.upg-sum-open": "Open its Upgrades tab",
@@ -28031,7 +28026,6 @@ const TEXT =  {
   "ui.eb-kit-src": "Found on the road: {pct}% a road win for each ⚡ it used, up to {n} a day.",
   "ui.eb-kit-left": "{n} left today",
   "ui.eb-kit-done": "done for today",
-  "ui.eb-kit-more": "A notices and above · finished weekly tiers",
   "results.eb-capsule": "Energy capsule (+{n} ⚡)",
   "results.eb-capsule-tip": "An Energy capsule gives {n} Energy. Tap ⚡ Energy to use it.",
   "ui.econ1-blossoms": "Briar Blossoms",
@@ -31483,6 +31477,30 @@ const TEXT =  {
   "ui.cos2-cat-ex-tally": "Win tallies",
   "ui.cos2-cat-ex-stamp": "Run stamps",
   "ui.cos2-cat-ex-badge-frame": "Level frames",
+  "ui.pz-codex-tab": "Puzzles",
+  "ui.pz-home": "A new puzzle on {map}.",
+  "ui.pz-found": "{what}! {n} of {m}.",
+  "ui.pz-chip-aria": "{n} of {m} found",
+  "ui.pz-glint": "Something glints here",
+  "ui.pz-decoy": "{name}: not that one.",
+  "ui.pz-clue-closeup": "Close-up",
+  "ui.pz-clue-words": "Its words",
+  "ui.pz-clue-skills": "Its skills",
+  "ui.pz-no-skills": "No skills.",
+  "ui.pz-answer-now": "Answer now:",
+  "ui.pz-next-clue": "Next clue",
+  "ui.pz-name-it": "Name it right",
+  "ui.pz-wrong": "Not {name}.",
+  "ui.pz-solved": "Solved!",
+  "ui.pz-got": "{name} joins your collection.",
+  "ui.pz-reward": "{rarity} card",
+  "ui.pz-from": "A puzzle reward",
+  "ui.pz-stars": "{n} of 3 stars",
+  "ui.pz-count": "Solved {n} of {m}",
+  "ui.pz-map-head": "Map {n} · {name}",
+  "ui.pz-locked": "Not found yet",
+  "ui.pz-go": "Go",
+  "ui.pz-close": "Close",
   "ui.ex-op-drill": "Drill",
   "ui.ex-op-drill-d": "A card gets +{n}/+{n} next match.",
   "ui.ex-op-tales": "Tales",
@@ -31555,7 +31573,13 @@ const TEXT =  {
   "ui.s2-49e": "No. It doesn't. [fire spirit: I'd like to go home.]",
   "ui.s2-49f": "And that light over the desert? That's not the moon. The moon's behind us.",
   "ui.s2-sofar": "Story so far",
-  "ui.s2-tip": "Tap a moment to see it again."
+  "ui.s2-tip": "Tap a moment to see it again.",
+  "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
+  "ui.pf-others": "How others see you",
+  "ui.pf-signin": "Sign in to save your progress",
+  "ui.pf-signout": "Sign out",
+  "ui.pf-logout": "Log out of this device",
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
