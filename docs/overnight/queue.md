@@ -61,7 +61,7 @@ Briefs: docs/overnight/dod-briefs/<ID>.md (DOD1, 03:40) unless a path is given. 
 - [ ] RANK2
 
 ## Lane R: bramblewood-rogue.js
-- [ ] EXRULES1 RUNNING 06:54 (+ TREETIP + Devour uses Level 10 stats, RV 4; decides EXA-CAMP / EXA-BOSS / EXA-ALTAR6 from measures, DONE reversible):: a varied Campfire; EXA-CAMP / EXA-BOSS / EXA-ALTAR6 defaults
+- [~] EXRULES1 IN REVIEW 09:08 (09be91c75: v4 Campfire Rest + 2 of Cook / Kindle / Drill / Tales; EXA-CAMP a, EXA-BOSS b, EXA-ALTAR6 b DONE from 288-seed measures; Devour at Level 10, RV 4, now +22.8 -> EXBAL2; tips + Unlocks texts)
 - [ ] EXAI2: sensible bot picks (leader, start, pick or pass, artefacts)
 - [ ] EXBAL2: reach-10 to 20-30%; each boss goal met in 25-75%
 
