@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Pendakian tanpa akhir. Satu lantai memakai satu kunci, dipakai bersama semua Harian. Kalah: kembali ke lantai 1.",
  "Refill in {h}h · +1 on Mondays": "Terisi lagi dalam {h} jam · +1 tiap Senin",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} bagian dan satu bos · ⚡{energy} per bagian",
- "Training yard": "Halaman latihan"
+ "Training yard": "Halaman latihan",
+ "{n} turns": "{n} giliran",
+ "Last turn: break their bramble now, or the run ends.": "Giliran terakhir: hancurkan semak musuh sekarang, atau penjelajahan berakhir."
 }

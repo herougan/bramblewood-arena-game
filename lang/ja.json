@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "終わりなき登攀。1階につき鍵1個（全デイリー共通）。負けると1階に戻る。",
  "Refill in {h}h · +1 on Mondays": "{h}時間で回復 · 月曜は+1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}パートとボス · 各⚡{energy}",
- "Training yard": "練習場"
+ "Training yard": "練習場",
+ "{n} turns": "{n} ターン",
+ "Last turn: break their bramble now, or the run ends.": "最後のターン：今すぐ相手のイバラを壊さないと攻略は終わりです。"
 }

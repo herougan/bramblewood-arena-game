@@ -7304,5 +7304,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "끝없는 등반. 한 층마다 열쇠 1개(모든 일일 던전 공용). 지면 1층으로.",
  "Refill in {h}h · +1 on Mondays": "{h}시간 후 충전 · 월요일 +1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}개 구간과 보스 · 각 ⚡{energy}",
- "Training yard": "연습장"
+ "Training yard": "연습장",
+ "{n} turns": "{n}턴",
+ "Last turn: break their bramble now, or the run ends.": "마지막 턴: 지금 상대의 가시덤불을 부수지 못하면 도전이 끝납니다."
 }

@@ -125,6 +125,7 @@ function floorOverlay(typeId, idx, defs){
 function bossIdOf(typeId, idx){ const f = floorDef(typeId, idx); return f && f.boss ? f.boss.base + '~gdboss' : null; }
 // DUNGEON1: every part's fight-only cards at once (the table keeps one engine for the whole run, so the boss must be known from the start)
 function allOverlays(typeId, defs){ const out = {}; typeOf(typeId).floors.forEach((f, i)=> Object.assign(out, floorOverlay(typeId, i, defs))); return out; }
+function partTurns(typeId, idx){ const t = typeOf(typeId), f = t.floors[idx] || {}; return f.turns || t.roundCap; } // RAIDBAL2 (2026-12-25)
 function partsOf(typeId){ return typeOf(typeId).floors.length; }
 
 // ---- DUNGEON1 (2026-11-12, owner 23:47 note 21): the parts of one run on one board.
@@ -185,7 +186,7 @@ function advancePart(T){
   E.draw(P2, 3, 'B', T.stats, []);
   const recycled = []; [...Array(T.n).keys()].sort((a, b)=> ecclesiaDeck(T, a) - ecclesiaDeck(T, b)).forEach(s=>{ recycled[s] = recycleSeat(T, s, rnd); }); // DUNGEON2: the third beat; an Ecclesia seat's exiled cards land after the others took theirs
   // the part's own clock and its bookkeeping
-  T.cap = T.round + (f.turns || t.roundCap); /* turns: a part's own limit (RAIDBAL2, 2026-12-25) */ T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
+  T.cap = T.round + (partTurns(T.typeId, idx)); /* turns: a part's own limit (RAIDBAL2, 2026-12-25) */ T.partStart = T.round + 1; T.partHp = hp; T.lostAt = partyLost(T);
   T.lastAdvance = {idx, freeTurns, arrivals, prev, cleared, recycled};
   return T.lastAdvance;
 }
@@ -275,7 +276,7 @@ function createTable(opts){
   const players = {1: E.newPlayer(1, {}, Object.assign({}, pc, {id: pc.id || 'gd-party', name: pc.name || 'Party', health: partyHp, effects: pc.effects || {}})),
     2: E.newPlayer(2, f.deck, {id: 'gd-' + f.key, name: f.key, health: Math.max(10, Math.round(bh(f.castle) * scale)), effects: {}})};
   const T = {v: 2, typeId: t.id, seed, floorIdx: idx, floorKey: f.key, n, seats, E, defs, players, stats: {}, ctx: {}, loaded: null, round: 1, passed: {},
-    over: null, reason: null, cap: f.turns || t.roundCap, aiLevel,
+    over: null, reason: null, cap: partTurns(t.id, idx), aiLevel,
     bh, scale, partStart: 1, partHp: 0, lostAt: 0, partLog: [], lastAdvance: null}; // DUNGEON1: what advancePart needs
   // each seat's deck (shuffled by the floor's engine, in seat order), then its opening hand of 3
   seats.forEach(s=>{ const tmp = E.newPlayer(1, s.deck), ctx = {}; SEAT_KEYS.forEach(k=>{ ctx[k] = tmp[k]; }); ctx.hand = []; T.ctx[s.seat] = ctx; });
@@ -777,7 +778,7 @@ function defsHash(defs, ids){ const list = [...new Set(ids)].sort().map(id=>{ co
 function roomCardIds(decks){ const ids = new Set(); Object.values(DUNGEONS).forEach(dg=> dg.floors.forEach(f=>{ Object.keys(f.deck).forEach(id=> ids.add(id)); if(f.boss) ids.add(f.boss.base); })); (decks || []).forEach(d=> Object.keys(d || {}).forEach(id=> ids.add(id))); return [...ids]; }
 
 const api = {DUNGEONS, ENERGY_COST, COLS, SEAT_KEYS, TEXT_KEYS, PING_MS, DROP_MS, BATCH_MS, RANK_MULT, PAY,
-  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, /* DUNGEON1 */ STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck, /* DUNGEON2 */
+  PARTS_MIN, PARTS_MAX, FREE_TURNS, ARRIVAL_WAIT_MIN, RUN_PAY_BANDS, partsOf, allOverlays, hasNextPart, advancePart, partRecord, partyLost, runFactor, runPay, partTurns, /* DUNGEON1 */ STAGE_RECYCLE, clearEnemies, recycleSeat, ecclesiaDeck, /* DUNGEON2 */
   typeOf, playersOf, rowOfSeat, seatOfRow, floorDef, floorOverlay, bossIdOf, createTable, coopEngine, withSeat, seatData, leadSeat, unitAt, ownerOf, rowLegalSlots, allCells,
   seatDone, checkAct, applyAct, cpuChoice, cpuActs, headlessRound, finishRound, noteRoundEnd, tableHash, applyHeadless, tableFor, unsupportedCard, noSlotCard,
   rankFor, floorPay, cardPool, createHub, broadcastChannelTransport, supabaseTransport, createSession, newRoomCode, defsHash, roomCardIds, mulberry32, mixSeed};

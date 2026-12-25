@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "无尽攀登。每层消耗一把钥匙，所有每日副本共用。落败则回到第1层。",
  "Refill in {h}h · +1 on Mondays": "{h}小时后补满 · 周一+1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors}个部分和一个首领 · 每个⚡{energy}",
- "Training yard": "练习场"
+ "Training yard": "练习场",
+ "{n} turns": "{n} 回合",
+ "Last turn: break their bramble now, or the run ends.": "最后一回合：现在就击破对方的荆棘，否则行程结束。"
 }

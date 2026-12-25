@@ -7304,5 +7304,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "முடிவில்லா ஏற்றங்கள். ஒரு தளத்திற்கு ஒரு சாவி; எல்லா தினசரிகளும் அதைப் பகிர்கின்றன. தோற்றால் தளம் 1க்குத் திரும்பும்.",
  "Refill in {h}h · +1 on Mondays": "{h} மணியில் நிரம்பும் · திங்களில் +1",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} பகுதிகள், ஒரு பாஸ் · ஒவ்வொன்றும் ⚡{energy}",
- "Training yard": "பயிற்சிக் களம்"
+ "Training yard": "பயிற்சிக் களம்",
+ "{n} turns": "{n} முறைகள்",
+ "Last turn: break their bramble now, or the run ends.": "கடைசி முறை: அவர்களின் முட்புதரை இப்போதே உடையுங்கள், இல்லையெனில் ஓட்டம் முடியும்."
 }

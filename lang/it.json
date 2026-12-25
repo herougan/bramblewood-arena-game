@@ -7303,5 +7303,7 @@
  "Endless climbs. A floor costs a key, which all the Dailies share. Lose: back to floor 1.": "Scalate senza fine. Un piano costa una chiave, condivisa da tutte le Giornaliere. Se perdi, torni al piano 1.",
  "Refill in {h}h · +1 on Mondays": "Si ricaricano tra {h} h · +1 il lunedì",
  "{floors} parts and a boss · ⚡{energy} each": "{floors} parti e un boss · ⚡{energy} ciascuna",
- "Training yard": "Campo di prova"
+ "Training yard": "Campo di prova",
+ "{n} turns": "{n} turni",
+ "Last turn: break their bramble now, or the run ends.": "Ultimo turno: spezza ora il loro rovo o la discesa finisce."
 }
