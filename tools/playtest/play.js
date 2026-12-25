@@ -24,7 +24,8 @@ const ev = (f, a)=> pg.evaluate(f, a);
 let taps = 0; // over the whole run
 const st = ()=> log.steps[step] || (log.steps[step] = {min: 0, taps: 0, nothing: 0, dead: 0, fights: 0, lost: 0});
 const clip = s=> String(s).replace(/\s+/g, ' ').slice(0, 160);
-async function shot(kind){ if(log.shots.length >= SHOTS || log.shots.some(s=> s.kind === kind)) return null; const f = `${ID}-${String(log.shots.length + 1).padStart(2, '0')}-${kind.replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}.jpg`;
+async function shot(kind){ if(log.shots.length >= SHOTS - (/^(end|would stop|stuck|lost|energy)/.test(kind) ? 0 : 2) || // the last two are kept for where the player ends up
+    /^english/.test(kind) && log.shots.some(s=> /^english/.test(s.kind)) || log.shots.some(s=> s.kind === kind)) return null; const f = `${ID}-${String(log.shots.length + 1).padStart(2, '0')}-${kind.replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}.jpg`;
   try{ await pg.screenshot({path: path.join(OUT, f), type: 'jpeg', quality: 55}); log.shots.push({kind, f, step}); return f; }catch(e){ return null; } }
 async function note(kind, what, pic){ const e = {step, kind, what: clip(what)}, same = log.events.find(x=> x.step === step && x.kind === kind && x.what === e.what); if(same){ same.n = (same.n || 1) + 1; return; }
   if(pic) e.shot = await shot(typeof pic === 'string' ? pic : kind + ' ' + step); log.events.push(e); console.log(`  [${step}] ${kind}: ${e.what}${e.shot ? ' (' + e.shot + ')' : ''}`); }
@@ -71,7 +72,7 @@ async function read(){ const s = await ev(()=> __pt.read()); if(last) st().min +
 const readFor = async s=>{ const fresh = s.dlg.filter(d=> !log.dialogs['r|' + d.text.slice(0, 80)]); let w = 0; fresh.forEach(d=>{ log.dialogs['r|' + d.text.slice(0, 80)] = 1; if(!d.timed || P.dlg === 'read') w += d.text.split(' ').length; });
   const k = 'page ' + s.screen; if(P.look && !log.places[k]) w += 25; log.places[k] = (log.places[k] || 0) + 1; await virt(P.wps ? Math.min(25, w / P.wps) + 0.6 : 0.5); };
 async function english(s){ if(!P.lang || english[s.screen] > 3) return; english[s.screen] = (english[s.screen] || 0) + 1; const a = await ev(l=> __pt.foreign(l), P.lang); if(!a.length) return; await real(700); const b = new Set(await ev(l=> __pt.foreign(l), P.lang));
-  for(const x of a) if(b.has(x) && !log.english.some(e=> e.text === x)){ log.english.push({screen: s.screen, step, text: x}); if(log.english.length % 12 === 3) await shot('english ' + s.screen); } }
+  for(const x of a) if(b.has(x) && !log.english.some(e=> e.text === x)){ log.english.push({screen: s.screen, step, text: x, before: log.places.lang !== 'set' || undefined}); if(log.english.length % 12 === 3) await shot('english ' + s.screen); } }
 
 // ---- choosing on a screen
 const GO = [[/^(fight|fight!|to battle)\b/, 12], [/claim/, 10], [/^(add to deck|add)\b/, 10], [/enter the grove/, 10], [/^continue/, 9], [/^(next|ok|okay|got it|done|start|begin|let's|show me)\b/, 9], [/back to the map/, 9], [/exploration/, 8], [/^map\b/, 6], [/^(keep|collect|open|reveal)\b/, 6], [/^(yes|play)\b/, 6], [/^(try again|retry|rematch)/, 11], [/^take my deck/, 10], [/^skip/, 2], [/^(close|✕|×|not now|later)/, 3]];
@@ -179,7 +180,7 @@ let url;
     try{
       const s = await read(); if(!s.s){ await virt(1); continue; }
       for(const k of s.lies) await note('nav says locked, but it is open', k, 'nav locked ' + k);
-      step = s.s.tut < 2 ? (s.screen === 'title' ? 'title' : s.screen === 'faction' ? 'faction' : s.f && !s.f.over ? 'tutorial ' + (s.f.stage || 1) : s.s.tut < 1 && !log.fights.length ? 'faction' : log.fights.length < 2 ? 'after tutorial 1' : 'after tutorial 2') : 'map ' + s.s.passed;
+      step = s.s.tut < 2 ? (s.screen === 'title' ? 'title' : s.screen === 'faction' ? 'faction' : s.f && !s.f.over ? 'tutorial ' + (s.f.stage || 1) : s.s.tut < 1 && !log.fights.length ? 'faction' : log.fights.length < 2 ? 'after tutorial 1' : 'after tutorial 2') : s.f && !s.f.over && s.f.mode === 'tutorial' ? 'tutorial ' + (s.f.stage || 1) : !log.fights.some(f=> /^tutorial 2/.test(f.node) && f.res === 'won') ? 'after tutorial 1' : 'map ' + s.s.passed;
       if(s.s.tut >= 2 && s.s.passed >= TO){ log.end = 'reached Map ' + TO; break; }
       await accident(s);
       if(s.f && s.f.over && cur) await closeFight(s.f);

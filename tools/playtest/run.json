@@ -1,1 +1,1 @@
-{"personas": ["bruiser", "skimmer", "german", "keys", "commuter", "reader", "loyalist", "spender", "chinese", "veteran"], "minutes": 12, "speed": 4, "speeds": {"bruiser": 2, "loyalist": 7}, "to": 10, "shots": 30, "resume": false}
+{"personas": ["skimmer", "reader", "commuter", "bruiser", "loyalist", "spender", "german", "chinese", "keys", "veteran"], "minutes": 52, "speed": 4, "to": 10, "shots": 6, "legs": 1, "resume": false}
