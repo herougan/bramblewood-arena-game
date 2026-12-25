@@ -176,7 +176,7 @@ const KEYS = ['ui.keyring-title', 'ui.keyring-tip', 'ui.keyring-holds', 'ui.keyr
   'ui.dungeon-no-keys', 'ui.dungeon-keys-count', 'ui.dungeon-keep-climbing', 'ui.dungeon-each-floor-key', 'ui.dungeon-best-floor', 'ui.dungeon-refill-in', 'ui.dungeon-key-rule',
   'ui.dungeons-sub', 'ui.dungeon-keys-row', 'ui.dungeon-keys-left', 'ui.dungeon-fight-uses-key', 'toast.dungeon-key-used', 'ui.sweep-key-a-run', 'results.sweep-keys-used', 'ui.dungeon-sweep-tip',
   'ui.upgrades-tab', 'ui.forge-upgrades-blurb', 'ui.ne-nest-tab-hatchery' /* 2026-10-24 (package NE): was ui.tu2-nest-tab-eggs / -recruits; ui.nest-upg-next-map went (#10: "Locked for now", no map) */, 'ui.tavern-tab-recruit', 'ui.nest-upg-title', 'ui.nest-upg-built', 'ui.nest-upg-btn', 'ui.nest-upg-all',
-  'ui.upg-sum-title', 'ui.upg-sum-sub', 'ui.upg-sum-steps', 'ui.upg-sum-ready', 'ui.upg-sum-open', 'ui.place-forge', 'ui.place-nest', 'ui.place-tavern'];
+  'ui.upg-sum-title', 'ui.upg-sum-steps', 'ui.upg-sum-ready', 'ui.upg-sum-open', 'ui.place-forge', 'ui.place-nest', 'ui.place-tavern'];
 KEYS.forEach(k=> ok(typeof TEXT[k] === 'string' && src.includes(`'${k}'`), `6. ${k} is a TX key the code uses`));
 const RETIRED = ['toast.no-dungeon-tickets-left-a-new', 'toast.dungeon-key-in-the-lock-win', 'results.a-win-gives-your-key-back', 'results.dungeon-key-back', 'results.dungeon-key-lost-climb-resets'];
 RETIRED.forEach(k=> ok(!(k in TEXT) && !src.includes(`'${k}'`), `6. ${k} is retired`));

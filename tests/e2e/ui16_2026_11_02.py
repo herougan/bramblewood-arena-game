@@ -151,12 +151,12 @@ async def n1(b, url, w):
     await pg.screenshot(path=shot('n1-editor', w))
     k = await pg.evaluate("PROGRESS_KEYS.includes('bramblewood_avatar')")
     ok(k, 'the avatar record is one of the synced progress keys (no new server column)')
-    r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ document.getElementById('pfCharClose').click(); await W(500); const h = document.querySelector('.pf-hero'), cs = getComputedStyle(h), pp = document.querySelector('.pp-banner.ui16-pp');
+    r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ document.getElementById('pfCharClose').click(); await W(500); document.getElementById('pfRivalsBtn').click(); await W(300); const h = document.querySelector('.pf-hero'), cs = getComputedStyle(h), pp = document.querySelector('.pp-banner.ui16-pp');
       return {bg: h.dataset.ui16Bg, bgImg: cs.backgroundImage.slice(0, 80), border: cs.borderTopColor, name: h.querySelector('.pf-name').textContent.trim(), font: getComputedStyle(h.querySelector('.pf-name')).fontFamily, pp: pp && pp.dataset.ui16Border, ppName: pp && pp.querySelector('.pp-name').textContent.trim()}; })()""")
     ok(r['bg'] == 'ember' and 'gradient' in r['bgImg'] and r['border'] in ('rgb(255, 224, 138)',), f'the profile header wears the background and border {r}')
     ok('Caveat' in r['font'] and r['name'].startswith('Mossy'), f'the header name: prefix, suffix and font {r["name"]} / {r["font"][:40]}')
     ok(r['pp'] == 'gold' and r['ppName'].endswith('of the Glade'), f'What rivals see shows the same card {r["pp"]}, {r["ppName"]}')
-    await pg.evaluate("window.scrollTo(0, 0)"); await pg.screenshot(path=shot('n1-profile', w))
+    await pg.evaluate("bwSheetClose(); window.scrollTo(0, 0)"); await pg.screenshot(path=shot('n1-profile', w))
     # a PvP side: a ghost's look (and an unknown id, which draws the default)
     r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ const p = showVsScreen({name: 'Jay', deck: 'Deck 1', avatar: loadAvatar(), level: 40},
         {name: 'Sable Quill', deck: 'Fox Rush', avatar: {character: 'fox', color: 'river', title: 'raider', bg: 'starlight', border: 'silver', font: 'poster', prefix: 'ancient', suffix: 'unbroken'}, level: 41}); await W(900);
