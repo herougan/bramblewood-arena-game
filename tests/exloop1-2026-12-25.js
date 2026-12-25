@@ -64,10 +64,10 @@ const atShop = (seed, day)=> walk(seed, day || 700, 1, (r, p)=> p.k === 'shop');
   const mean = k=>{ let t = 0; for(let i = 0; i < 10; i++){ const r = walk('w' + i, 730 + i, k, x=> x.round > 7); t += R.worth(ctx, r) / 10; } return t; }, w = [0, 1, 2, 3].map(mean); ok(w[3] > w[1] && w[2] > w[1] && w[2] > w[0], 'the armies grow with skill ' + w.map(x=> x.toFixed(2))); }
 // 8. EXBAL2 (2026-12-25): the numbers the loop is balanced on
 { const L = EX.L5, start = (seed, day)=> walk(seed, day, 1, (r, p)=> p.k === 'fight'), shopRun = (seed, day)=>{ const r = atShop(seed, day); r.shells = 60; return r; };
-  // hearts: back at match wins 3 and 6, not 9, never above 3; healsNext is true just before
+  // hearts: back at match win 3 (EX.L5.HEAL), never above 3; healsNext is true just before
   const h = start('heart', 710); h.hearts = 1; const seen = []; for(let g = 0; g < 900 && !h.over && h.wins < 9; g++){ const p = h.pending; if(p.k !== 'fight'){ R.botAnswer(ctx, h, 1); continue; }
     if(p.kind === 'boss'){ R.fightDone(ctx, h, false, 0, 1, null); continue; } const next = R.healsNext(h), was = h.hearts; R.fightDone(ctx, h, true, 0, 1, null); if(h.hearts > was) seen.push(h.wins); ok(next === (h.hearts > was), 'healsNext before win ' + h.wins); }
-  eq(seen, [3, 6], 'hearts back at the 3rd and the 6th win, not the 9th'); const full = start('heart2', 711); while(full.wins < 3){ const p = full.pending; if(p.k === 'fight') R.fightDone(ctx, full, p.kind === 'boss' ? false : true, 0, 1, null); else R.botAnswer(ctx, full, 1); } ok(full.hearts === EX.HEARTS, 'never above ' + EX.HEARTS);
+  eq([seen, L.HEAL], [[3], [3]], 'a heart back at the 3rd win, not the 6th or 9th'); const full = start('heart2', 711); while(full.wins < 3){ const p = full.pending; if(p.k === 'fight') R.fightDone(ctx, full, p.kind === 'boss' ? false : true, 0, 1, null); else R.botAnswer(ctx, full, 1); } ok(full.hearts === EX.HEARTS, 'never above ' + EX.HEARTS);
   // the boss: one of the list's maps, each a road boss; most of them come up
   const maps = new Set(); for(let d = 700; d < 800; d++){ const b = R.bossFor(ctx, d, true); ok(b && L.BOSS.includes(b.map), 'the boss from the list'); maps.add(b.map); } ok(maps.size >= L.BOSS.length - 1 && L.BOSS.every(n=> ctx.road[n].nodes.boss.length), 'every map has one');
   // the floor: 10, and the Wax Seal stops at 8
