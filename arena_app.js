@@ -55993,7 +55993,7 @@ function lockShards(lock){
 // (FX.V.chestOpen). Effects None: no chest; reduced motion: a quick fade.
 function chest1Tier(rarity){ const t = RARITY_TIER_BANDS.indexOf(rarity || 'common'); return t >= 11 ? 3 : t >= 7 ? 2 : t >= 4 ? 1 : 0; }
 // 2026-12-24 (package CHEST4): rank = the rarity's step on the road's ladder (ROAD_RARITY_STEPS, Common 0 .. Daemonic 13), which the slot show climbs
-function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: roadRarityStep(rarity), label: label || ''}; }
+function chest1Item(html, rarity, n, label, card){ return {card: card || '', isNew: !!card && (myCardCopies[card] || []).length <= 1 && !myCardDupsLifetime[card], html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), rank: roadRarityStep(rarity), label: label || ''}; }
 // 2026-12-24 (package CHEST4, owner 16:03: "we havent stabilised on how we want to show materia like iron shards, dragon scale, phoenix feathers"): the one place a
 // chest item's face is drawn (the reward screens' looks: a currency's glyph, a card's or a Materia's art, an egg's icon; the count is the slot's badge).
 // DESIGN4's pick for Materia replaces this function only.
@@ -56009,7 +56009,7 @@ function chest1Items(r){
   r = r || {}; const out = [], defs = getCardDefs();
   Object.keys(CHEST1_CUR_RARITY).forEach(k=>{ const n = Math.round(+r[k] || 0); if(n <= 0) return; const meta = CURRENCY_META[k] || {};
     out.push(chest1Item(chest4Face('currency', k), CHEST1_CUR_RARITY[k], n, (k === 'blossoms' ? TX('ui.econ1-blossoms') : _t(meta.label || k)) + ' +' + n)); });
-  (r.cards || []).forEach(id=>{ const d = defs[id]; if(d) out.push(chest1Item(chest4Face('card', id), d.rarity, 0, d.name)); });
+  (r.cards || []).forEach(id=>{ const d = defs[id]; if(d) out.push(chest1Item(chest4Face('card', id), d.rarity, 0, d.name, id)); }); // 2026-12-25 (CHESTNAME1): the card's id names it, marks NEW and opens it
   Object.entries(r.materia || {}).forEach(([id, n])=>{ const d = defs[id]; n = Math.round(+n || 0); if(d && n > 0) out.push(chest1Item(chest4Face('materia', id), d.rarity, n, d.name + ' +' + n)); }); // 2026-12-24 (CHEST4): a Materia won shows in the chest too, with its count
   if(r.egg) out.push(chest1Item(chest4Face('egg', r.egg), 'epic', 0, TX('ui.rw4-got-egg')));
   return out;

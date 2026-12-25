@@ -2940,6 +2940,20 @@
    "updated": "2026-12-25T09:32:48",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CHESTNAME1",
+   "kind": "package",
+   "branch": "chestname1",
+   "worktree": "/home/claude/wt-chestname1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T09:36:24",
+   "updated": "2026-12-25T09:36:24",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

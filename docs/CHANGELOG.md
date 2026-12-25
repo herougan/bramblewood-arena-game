@@ -14,6 +14,10 @@
 ## 2026-12-25 Tools: tools/shot.py serves the page from a threaded server
 - **Tools:** the screenshot tool's local server answers requests in parallel; the single-threaded one left 2 of 5 fresh-guest loads stuck on "Waking the woods…" (critic 2, 12-25).
 
+## 2026-12-25 Package CHESTNAME1 (critic CRIT2-3): a chest names the cards it gives
+- Every won card in a chest (match chest, dungeon loot, plain row) has its name under it on the rarity colour, NEW! on a first copy, and opens its card detail on a tap (or Tab + Enter); after that the chest waits for Collect.
+- `bramblewood-fx-v.js` section 10 and two lines in `chest1Item` / `chest1Items`; test `tests/chestname1-2026-12-25.js`; shots `docs/screens/chestname1/`; GIF `docs/screens/chest1/chest-open-390.webp`.
+
 ## 2026-12-25 Package CRITC1 (CRIT1-7, CRIT1-9): one word for the road, and a December Trail Tree
 - **Players:** 38 texts say "road" or plain "fight" instead of "Conquest" / "skirmish" (12 languages); "skirmish" is left for a map's side fight. The rank tip says "fight" but still "S is the rarest" (rules wording, left for the owner: elites and bosses also have SS and SSS). The Trail Tree has a theme and 4 items in December 2026 (Hearth and Holly, the same set as December 2027), and a month with no set reuses that month of the latest year.
 - **Not changed:** the "Skirmish Leader" label (owner's wording), admin texts, and the text still written directly in `arena_app.js` (e.g. a card's "(Conquest)" source tip, "Conquest maps", the "Fully clear a Conquest map" achievement), which this package could not edit.
