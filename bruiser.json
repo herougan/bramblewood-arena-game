@@ -2,11 +2,11 @@
  "persona": "bruiser",
  "who": "plays only the strongest card (desktop)",
  "simulated": true,
- "speed": 4,
+ "speed": 2,
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.2900666666666667,
+   "min": 0.1938,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,24 +14,25 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.13273333333333334,
+   "min": 0.09173333333333333,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
    "fights": 1,
    "lost": 0,
-   "scrolls": 12
+   "scrolls": 24
   },
   "tutorial 1": {
-   "min": 1.1843999999999997,
-   "taps": 7,
+   "min": 0.7667333333333334,
+   "taps": 6,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
-   "lost": 0
+   "lost": 0,
+   "popups": 1
   },
   "after tutorial 1": {
-   "min": 0.039066666666666666,
+   "min": 0.06746666666666667,
    "taps": 1,
    "nothing": 0,
    "dead": 0,
@@ -39,22 +40,14 @@
    "lost": 0
   },
   "map 0": {
-   "min": 33.09073333333345,
-   "taps": 166,
+   "min": 21.481999999999967,
+   "taps": 110,
    "nothing": 3,
    "dead": 2,
    "fights": 9,
    "lost": 5,
-   "scrolls": 156
-  },
-  "map 1": {
-   "min": 1.9010666666666676,
-   "taps": 11,
-   "nothing": 0,
-   "dead": 0,
-   "fights": 1,
-   "lost": 0,
-   "scrolls": 24
+   "popups": 40,
+   "scrolls": 108
   }
  },
  "fights": [
@@ -63,14 +56,13 @@
    "node": "tutorial 1",
    "step": "tutorial 1",
    "res": "won",
-   "rounds": 4,
-   "min": 1.18,
-   "taps": 2,
+   "rounds": 3,
+   "min": 0.77,
+   "taps": 6,
    "me": "8/8",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Duckling 2",
     "Harvest Mouse 2"
    ]
   },
@@ -80,7 +72,7 @@
    "step": "map 0",
    "res": "won",
    "rounds": 5,
-   "min": 1.81,
+   "min": 1.7,
    "taps": 11,
    "me": "7/9",
    "foe": "0/6",
@@ -95,15 +87,15 @@
    "node": "m1:0-1:Pond Patrol",
    "step": "map 0",
    "res": "won",
-   "rounds": 6,
-   "min": 1.18,
+   "rounds": 5,
+   "min": 1.02,
    "taps": 6,
-   "me": "15/15",
+   "me": "13/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Rock Pigeon 10",
-    "Minnow 8"
+    "Minnow 12",
+    "Cottontail 4"
    ]
   },
   {
@@ -111,133 +103,117 @@
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "won",
-   "rounds": 11,
-   "min": 3.23,
-   "taps": 14,
-   "me": "7/15",
+   "rounds": 9,
+   "min": 2.6,
+   "taps": 11,
+   "me": "12/15",
    "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 48",
-    "Ant Scout 29"
+    "Ant Scout 26",
+    "Brown Trout 22"
    ]
   },
   {
    "n": 5,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
-   "res": "lost",
-   "rounds": 12,
-   "min": 4.96,
-   "taps": 23,
-   "me": "0/15",
-   "foe": "10/12",
-   "noPlay": 0,
-   "top": [
-    "Farm Dog 64",
-    "Ant Scout 27"
-   ],
-   "why": "most damage: Farm Dog 64, Ant Scout 27"
-  },
-  {
-   "n": 6,
-   "node": "m1:0-3:Farm Raid",
-   "step": "map 0",
-   "res": "lost",
-   "rounds": 14,
-   "min": 5.92,
-   "taps": 29,
-   "me": "0/15",
-   "foe": "5/12",
-   "noPlay": 0,
-   "top": [
-    "House Cat 36",
-    "Farm Dog 30"
-   ],
-   "why": "most damage: House Cat 36, Farm Dog 30"
-  },
-  {
-   "n": 7,
-   "node": "m1:0-3:Farm Raid",
-   "step": "map 0",
-   "res": "lost",
-   "rounds": 14,
-   "min": 6.12,
-   "taps": 29,
-   "me": "0/15",
-   "foe": "11/12",
-   "noPlay": 0,
-   "top": [
-    "Chipmunk 42",
-    "Farm Dog 40"
-   ],
-   "why": "most damage: Chipmunk 42, Farm Dog 40"
-  },
-  {
-   "n": 8,
-   "node": "m1:0-3:Farm Raid",
-   "step": "map 0",
    "res": "won",
-   "rounds": 9,
-   "min": 2.57,
+   "rounds": 8,
+   "min": 2.04,
    "taps": 9,
-   "me": "15/15",
+   "me": "13/15",
    "foe": "0/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 21",
-    "Farm Dog 20"
+    "Farm Dog 20",
+    "Chipmunk 14"
    ]
+  },
+  {
+   "n": 6,
+   "node": "m1:0-4:Shrike's Vanguard",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 3.33,
+   "taps": 13,
+   "me": "0/15",
+   "foe": "3/5",
+   "noPlay": 0,
+   "top": [
+    "Duck Paddler 48",
+    "Minnow 40"
+   ],
+   "why": "most damage: Duck Paddler 48, Minnow 40"
+  },
+  {
+   "n": 7,
+   "node": "m1:0-4:Shrike's Vanguard",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 9,
+   "min": 2.3,
+   "taps": 12,
+   "me": "0/15",
+   "foe": "5/5",
+   "noPlay": 0,
+   "top": [
+    "Duck Paddler 34",
+    "Minnow 22"
+   ],
+   "why": "most damage: Duck Paddler 34, Minnow 22"
+  },
+  {
+   "n": 8,
+   "node": "m1:0-4:Shrike's Vanguard",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 8,
+   "min": 1.92,
+   "taps": 8,
+   "me": "0/15",
+   "foe": "1/5",
+   "noPlay": 0,
+   "top": [
+    "Rock Pigeon 39",
+    "Minnow 26"
+   ],
+   "why": "outmatched on the board by round 5 (Attack + Health 18 against 28); close: the enemy bramble had 1 left; most damage: Rock Pigeon 39, Minnow 26"
   },
   {
    "n": 9,
    "node": "m1:0-4:Shrike's Vanguard",
    "step": "map 0",
    "res": "lost",
-   "rounds": 7,
-   "min": 1.78,
-   "taps": 10,
+   "rounds": 8,
+   "min": 1.97,
+   "taps": 8,
    "me": "0/15",
    "foe": "5/5",
    "noPlay": 0,
    "top": [
-    "Minnow 39",
-    "Thorn Shrike 18"
+    "Minnow 63",
+    "Duck Paddler 7"
    ],
-   "why": "outmatched on the board by round 4 (Attack + Health 13 against 21); most damage: Minnow 39, Thorn Shrike 18"
+   "why": "outmatched on the board by round 5 (Attack + Health 16 against 29); most damage: Minnow 63, Duck Paddler 7"
   },
   {
    "n": 10,
    "node": "m1:0-4:Shrike's Vanguard",
    "step": "map 0",
    "res": "lost",
-   "rounds": 10,
-   "min": 2.43,
-   "taps": 10,
+   "rounds": 9,
+   "min": 2.04,
+   "taps": 9,
    "me": "0/15",
    "foe": "5/5",
    "noPlay": 0,
    "top": [
-    "Thorn Shrike 54",
-    "Honey Bee 28"
+    "Thorn Shrike 48",
+    "Honey Bee 16"
    ],
-   "why": "most damage: Thorn Shrike 54, Honey Bee 28"
-  },
-  {
-   "n": 11,
-   "node": "m1:0-4:Shrike's Vanguard",
-   "step": "map 0",
-   "res": "won",
-   "rounds": 8,
-   "min": 1.96,
-   "taps": -158,
-   "me": "3/15",
-   "foe": "0/5",
-   "noPlay": 0,
-   "top": [
-    "Honey Bee 28",
-    "Minnow 22"
-   ]
+   "why": "outmatched on the board by round 5 (Attack + Health 16 against 31); most damage: Thorn Shrike 48, Honey Bee 16"
   }
  ],
  "events": [
@@ -250,7 +226,7 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Pond Duck to slot 0",
+   "what": "mouse drag: card Pond Duck to slot 0; let go over #npcPromptOverlay; on screen: Wandering Traveller Good first fight. The road ahead is toug; [null,null,null,nu",
    "shot": "bruiser-02-card-did-not-land.jpg"
   },
   {
@@ -262,218 +238,210 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Pond Duck to slot 1",
+   "what": "mouse drag: card Pond Duck to slot 1; let go over coach-shield:; on screen: Initiative: whoever holds the coin hits first. It swaps ever; [null,null,null,null,f",
    "shot": null
   },
   {
    "step": "map 0",
    "kind": "hit nothing",
+   "what": "aimed at sty-stg-skip:Skip \"Skip\""
+  },
+  {
+   "step": "map 0",
+   "kind": "hit nothing",
    "what": "aimed at #n3fPass \"PASS\"",
-   "n": 3
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "mouse drag: card Chipmunk to slot -5",
-   "shot": null,
-   "n": 24
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "mouse drag: card Harvest Mouse to slot -5",
-   "shot": null,
-   "n": 15
+   "n": 2
   }
  ],
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 2.3,
+   "sec": 2.1,
    "words": 6,
    "step": "tutorial 1"
   },
   "tip|The enemy Bramble. Break it to win. Next ▶": {
    "n": 1,
-   "sec": 3.2,
+   "sec": 2.7,
    "words": 9,
-   "step": "tutorial 1"
-  },
-  "tip|Cards hit the card in front of them. No card in front? They ": {
-   "n": 1,
-   "sec": 5.2,
-   "words": 18,
    "step": "tutorial 1"
   },
   "toast|Effects lowered for smoother play": {
    "n": 1,
-   "sec": 10.9,
+   "sec": 10,
    "words": 5,
    "step": "tutorial 1"
   },
-  "dialogueLines|THE WANDERING TRAVELLER You almost got them! One more push.": {
+  "tip|⏭ Done? Press Pass to end your turn.": {
    "n": 1,
-   "sec": 1.1,
-   "words": 10,
+   "sec": 7.7,
+   "words": 8,
+   "step": "tutorial 1"
+  },
+  "tip|Cards hit the card in front of them. No card in front? They ": {
+   "n": 1,
+   "sec": 4.4,
+   "words": 18,
    "step": "tutorial 1"
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 21.7,
+   "sec": 21.4,
    "words": 87,
    "step": "map 0"
   },
   "tip|Tap T-#, then press Fight.": {
    "n": 1,
-   "sec": 2.3,
+   "sec": 2.1,
    "words": 5,
-   "step": "map 0"
-  },
-  "tip|Press Fight.": {
-   "n": 1,
-   "sec": 2,
-   "words": 2,
    "step": "map 0"
   },
   "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
    "n": 1,
-   "sec": 7.1,
+   "sec": 6.7,
    "words": 25,
    "step": "map 0"
   },
   "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
    "n": 1,
-   "sec": 3.5,
+   "sec": 3.4,
    "words": 13,
    "step": "map 0"
   },
   "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
    "n": 1,
-   "sec": 3.5,
+   "sec": 3.4,
    "words": 13,
    "step": "map 0"
   },
   "tip|Wait: rounds until this card can attack. It goes down by # e": {
    "n": 1,
-   "sec": 4.2,
+   "sec": 4,
    "words": 16,
    "step": "map 0"
   },
   "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
    "n": 1,
-   "sec": 18.3,
+   "sec": 13.8,
    "words": 27,
+   "step": "map 0"
+  },
+  "toast|Win #-# and #-# to open your Camp. Each fight costs Energy.": {
+   "n": 1,
+   "sec": 17.3,
+   "words": 12,
+   "step": "map 0"
+  },
+  "toast|Fights cost Energy (# back every # min). Road is your map, T": {
+   "n": 1,
+   "sec": 17.3,
+   "words": 17,
+   "step": "map 0"
+  },
+  "sty-stg-box|The Wandering Traveller That's everything I can teach you on": {
+   "n": 1,
+   "sec": 17.3,
+   "words": 14,
    "step": "map 0"
   },
   "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
    "n": 1,
-   "sec": 5.1,
+   "sec": 4.9,
    "words": 14,
-   "step": "map 0"
-  },
-  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
-   "n": 1,
-   "sec": 3.7,
-   "words": 14,
-   "step": "map 0"
-  },
-  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
-   "n": 1,
-   "sec": 5,
-   "words": 20,
-   "step": "map 0"
-  },
-  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
-   "n": 1,
-   "sec": 2.8,
-   "words": 9,
    "step": "map 0"
   },
   "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
    "n": 1,
-   "sec": 4.1,
+   "sec": 4,
    "words": 16,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 1,
+   "sec": 4.8,
+   "words": 20,
+   "step": "map 0"
+  },
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+   "n": 1,
+   "sec": 3.6,
+   "words": 14,
+   "step": "map 0"
+  },
+  "toast|You rescued a little bug baby. It's safe in your Nest now.": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 12,
    "step": "map 0"
   },
   "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
    "n": 1,
-   "sec": 3.4,
+   "sec": 3.2,
    "words": 12,
+   "step": "map 0"
+  },
+  "toast|# card added to your collection.": {
+   "n": 1,
+   "sec": 3.5,
+   "words": 6,
    "step": "map 0"
   },
   "toast|Level #: Great Crested Grebe is in your collection": {
    "n": 1,
-   "sec": 14.7,
+   "sec": 8.9,
    "words": 9,
    "step": "map 0"
   },
   "toast|Level #: Common Shrew is in your collection": {
    "n": 1,
-   "sec": 14.7,
+   "sec": 8.9,
    "words": 8,
    "step": "map 0"
   },
   "tip|Their bramble has a passive of its own. Rest your pointer on": {
    "n": 1,
-   "sec": 5.7,
+   "sec": 5.6,
    "words": 24,
    "step": "map 0"
   },
   "tip|Frozen: this card can’t act and its Wait doesn’t tick down u": {
    "n": 1,
-   "sec": 4.1,
+   "sec": 4,
    "words": 16,
+   "step": "map 0"
+  },
+  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+   "n": 1,
+   "sec": 2.6,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
+   "n": 1,
+   "sec": 3.8,
+   "words": 15,
    "step": "map 0"
   },
   "tip|Flying: Dodges half of all attacks from units without Flying": {
    "n": 1,
-   "sec": 3.4,
+   "sec": 3.2,
    "words": 12,
    "step": "map 0"
-  },
-  "toast|# new items in your Wardrobe": {
-   "n": 1,
-   "sec": 13,
-   "words": 6,
-   "step": "map 1"
-  },
-  "toast|The world opens up: every map you can reach is on the left, ": {
-   "n": 1,
-   "sec": 14.1,
-   "words": 18,
-   "step": "map 1"
-  },
-  "tip|This bramble has a Shield: the blue number. Hits break the S": {
-   "n": 1,
-   "sec": 4.5,
-   "words": 18,
-   "step": "map 1"
-  },
-  "tip|Diurnal: By day: +N/+#. Got it": {
-   "n": 1,
-   "sec": 2.2,
-   "words": 6,
-   "step": "map 1"
-  },
-  "tip|Inspiring: Attacking gives adjacent allies N Inspiration: +#": {
-   "n": 1,
-   "sec": 4.9,
-   "words": 19,
-   "step": "map 1"
   }
  },
  "errors": [],
  "english": [],
  "places": {
   "page title": 2,
-  "page home": 1,
+  "page home": 2,
   "page faction": 1,
-  "page fight": 17,
+  "page fight": 15,
   "page play:conquest": 11,
-  "page results": 11,
+  "page results": 10,
   "page starter": 3,
   "page npc": 1,
-  "page versus": 10
+  "page story": 1,
+  "page versus": 11
  },
  "shots": [
   {
@@ -487,10 +455,10 @@
    "step": "map 0"
   },
   {
-   "kind": "end map 1",
-   "f": "bruiser-03-end-map-1.jpg",
-   "step": "map 1"
+   "kind": "end map 0",
+   "f": "bruiser-03-end-map-0.jpg",
+   "step": "map 0"
   }
  ],
- "real": 600
+ "real": 720
 }

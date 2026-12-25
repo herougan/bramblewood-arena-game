@@ -2,11 +2,11 @@
  "persona": "loyalist",
  "who": "never opens the deck editor, keeps the first deck (phone)",
  "simulated": true,
- "speed": 4,
+ "speed": 7,
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.2794,
+   "min": 0.48066666666666663,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,7 +14,7 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.1056,
+   "min": 0.18293333333333334,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -23,7 +23,7 @@
    "scrolls": 12
   },
   "tutorial 1": {
-   "min": 0.9104000000000001,
+   "min": 1.694,
    "taps": 6,
    "nothing": 0,
    "dead": 0,
@@ -31,7 +31,7 @@
    "lost": 0
   },
   "after tutorial 1": {
-   "min": 0.03733333333333333,
+   "min": 0.13708333333333333,
    "taps": 1,
    "nothing": 0,
    "dead": 0,
@@ -39,14 +39,15 @@
    "lost": 0
   },
   "map 0": {
-   "min": 36.07240000000021,
-   "taps": 189,
+   "min": 78.0608500000001,
+   "taps": 226,
    "nothing": 1,
-   "dead": 2,
+   "dead": 78,
    "fights": 9,
    "lost": 6,
-   "offSlots": 24,
-   "scrolls": 156
+   "popups": 47,
+   "offSlots": 52,
+   "scrolls": 108
   }
  },
  "fights": [
@@ -56,8 +57,8 @@
    "step": "tutorial 1",
    "res": "won",
    "rounds": 3,
-   "min": 0.91,
-   "taps": 2,
+   "min": 1.69,
+   "taps": 6,
    "me": "8/8",
    "foe": "0/5",
    "noPlay": 0,
@@ -71,8 +72,8 @@
    "step": "map 0",
    "res": "won",
    "rounds": 5,
-   "min": 2.29,
-   "taps": 11,
+   "min": 4.14,
+   "taps": 14,
    "me": "7/9",
    "foe": "0/6",
    "noPlay": 0,
@@ -86,117 +87,117 @@
    "node": "m1:0-1:Pond Patrol",
    "step": "map 0",
    "res": "won",
-   "rounds": 6,
-   "min": 2.24,
-   "taps": 13,
-   "me": "7/15",
+   "rounds": 7,
+   "min": 6.22,
+   "taps": 19,
+   "me": "13/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Chipmunk 16",
-    "Cottontail 8"
+    "Cottontail 12",
+    "Rock Pigeon 10"
    ]
   },
   {
    "n": 4,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
-   "res": "lost",
-   "rounds": 8,
-   "min": 3.89,
-   "taps": 25,
-   "me": "0/15",
-   "foe": "6/6",
-   "noPlay": 0,
-   "top": [
-    "Honey Bee 27",
-    "Brown Trout 20"
-   ],
-   "why": "most damage: Honey Bee 27, Brown Trout 20"
-  },
-  {
-   "n": 5,
-   "node": "m1:0-2:Thicket Swarm",
-   "step": "map 0",
-   "res": "lost",
-   "rounds": 9,
-   "min": 2.95,
-   "taps": 11,
-   "me": "0/15",
-   "foe": "4/6",
-   "noPlay": 0,
-   "top": [
-    "Honey Bee 52",
-    "Ant Scout 37"
-   ],
-   "why": "most damage: Honey Bee 52, Ant Scout 37"
-  },
-  {
-   "n": 6,
-   "node": "m1:0-2:Thicket Swarm",
-   "step": "map 0",
    "res": "won",
-   "rounds": 7,
-   "min": 2.12,
+   "rounds": 5,
+   "min": 2.51,
    "taps": 9,
    "me": "11/15",
    "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Chipmunk 16",
-    "Ant Scout 13"
+    "Honey Bee 10",
+    "House Cat 8"
    ]
+  },
+  {
+   "n": 5,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 9.27,
+   "taps": 25,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 36",
+    "Duck Paddler 16"
+   ],
+   "why": "most damage: Farm Dog 36, Duck Paddler 16"
+  },
+  {
+   "n": 6,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 8,
+   "min": 9.83,
+   "taps": 27,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 14",
+    "Common Shrew 12"
+   ],
+   "why": "most damage: Farm Dog 14, Common Shrew 12"
   },
   {
    "n": 7,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
-   "rounds": 8,
-   "min": 3.78,
-   "taps": 21,
+   "rounds": 11,
+   "min": 9.18,
+   "taps": 22,
    "me": "0/15",
    "foe": "12/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 37",
-    "Farm Dog 10"
+    "House Cat 38",
+    "Ant Scout 33"
    ],
-   "why": "most damage: Ant Scout 37, Farm Dog 10"
+   "why": "most damage: House Cat 38, Ant Scout 33"
   },
   {
    "n": 8,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
-   "rounds": 11,
-   "min": 4.28,
-   "taps": 16,
+   "rounds": 9,
+   "min": 8.59,
+   "taps": 23,
    "me": "0/15",
    "foe": "12/12",
    "noPlay": 0,
    "top": [
-    "Farm Dog 38",
-    "Chipmunk 30"
+    "Chipmunk 24",
+    "Farm Dog 24"
    ],
-   "why": "most damage: Farm Dog 38, Chipmunk 30"
+   "why": "most damage: Chipmunk 24, Farm Dog 24"
   },
   {
    "n": 9,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
-   "rounds": 13,
-   "min": 5.85,
-   "taps": 26,
+   "rounds": 14,
+   "min": 13.12,
+   "taps": 35,
    "me": "0/15",
-   "foe": "12/12",
+   "foe": "6/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 41",
-    "Farm Dog 30"
+    "Farm Dog 54",
+    "Chipmunk 38"
    ],
-   "why": "most damage: Ant Scout 41, Farm Dog 30"
+   "why": "most damage: Farm Dog 54, Chipmunk 38"
   },
   {
    "n": 10,
@@ -204,16 +205,16 @@
    "step": "map 0",
    "res": "lost",
    "rounds": 9,
-   "min": 4.03,
-   "taps": 21,
+   "min": 9.01,
+   "taps": 23,
    "me": "0/15",
-   "foe": "12/12",
+   "foe": "9/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 24",
-    "Common Shrew 20"
+    "Farm Dog 38",
+    "Common Shrew 26"
    ],
-   "why": "most damage: Ant Scout 24, Common Shrew 20"
+   "why": "most damage: Farm Dog 38, Common Shrew 26"
   }
  ],
  "events": [
@@ -226,7 +227,7 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Pond Duck to slot 0",
+   "what": "touch drag: card Pond Duck to slot 0; let go over #npcPromptOverlay; on screen: Wandering Traveller Good first fight. The road ahead is toug; [null,null,null,nu",
    "shot": "loyalist-02-card-did-not-land.jpg"
   },
   {
@@ -238,22 +239,120 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Pond Duck to slot 1",
+   "what": "touch drag: card Pond Duck to slot 1; let go over coach-shield:; on screen: Initiative: whoever holds the coin hits first. It swaps ever; [null,null,null,null,f",
    "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on empty ground, to close a card pop-up",
+   "shot": "loyalist-03-dead-empty.jpg",
+   "n": 44
   },
   {
    "step": "map 0",
    "kind": "slot off the screen",
    "what": "1 of 2 free slots cannot be reached at 390 px",
-   "shot": "loyalist-03-slot-off-screen.jpg",
-   "n": 24
+   "shot": "loyalist-04-slot-off-screen.jpg",
+   "n": 52
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Shell-Cracker to slot -3",
+   "what": "touch drag: card Burrow Rabbit to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,null,null,null,false]",
    "shot": null,
-   "n": 24
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Burrow Rabbit to slot -3",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Farm Dog to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,null,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Farm Dog to slot -3",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Otter Ferryman to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Otter Ferryman to slot -3",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Burrow Rabbit to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Chipmunk to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Chipmunk to slot -3",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Farm Dog to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Common Carp to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 6
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Common Carp to slot -3",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Burrow Rabbit to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Burrow Rabbit to slot -4",
+   "shot": null,
+   "n": 2
   },
   {
    "step": "map 0",
@@ -263,56 +362,70 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Common Carp to slot -3",
+   "what": "touch drag: card Farm Dog to slot 4; let go over w2cell=1:s4,slot=4; on screen: ; [null,false,null,null,false]",
    "shot": null,
-   "n": 12
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Farm Dog to slot 4",
+   "shot": null,
+   "n": 2
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Otter Ferryman to slot -3",
+   "what": "touch drag: card Shell-Cracker to slot 5; let go over w2cell=1:s5,slot=5; on screen: ; [null,false,null,null,false]",
    "shot": null,
    "n": 6
   },
   {
    "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Shell-Cracker to slot 5",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Otter Ferryman to slot -4",
+   "what": "touch drag: card Rivergate Recruit to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Rivergate Recruit to slot -3",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Harvest Mouse to slot -3",
+   "what": "touch drag: card Chipmunk to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: ; [null,false,null,null,false]",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Chipmunk to slot -4",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Shell-Cracker to slot -4",
+   "what": "touch drag: card Shell-Cracker to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Minnow to slot -3",
-   "shot": null,
-   "n": 3
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Fleetfoot'd to slot -3",
-   "shot": null,
-   "n": 6
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Burrow Rabbit to slot -3",
+   "kind": "nothing for 8 s",
+   "what": "tap on card Shell-Cracker to slot -3",
    "shot": null,
    "n": 2
   }
@@ -320,128 +433,140 @@
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 3.1,
+   "sec": 4.3,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|Drag a card onto the field.": {
+   "n": 1,
+   "sec": 22.9,
    "words": 6,
    "step": "tutorial 1"
   },
   "tip|The enemy Bramble. Break it to win. Next ▶": {
    "n": 1,
-   "sec": 3.4,
+   "sec": 4.4,
    "words": 9,
    "step": "tutorial 1"
   },
-  "toast|Effects lowered for smoother play": {
+  "tip|⏭ Done? Press Pass to end your turn.": {
    "n": 1,
-   "sec": 11.4,
-   "words": 5,
+   "sec": 22.5,
+   "words": 8,
    "step": "tutorial 1"
   },
   "tip|Cards hit the card in front of them. No card in front? They ": {
    "n": 1,
-   "sec": 5.6,
+   "sec": 7.3,
    "words": 18,
-   "step": "tutorial 1"
-  },
-  "tip|Your Deck. You draw # card each turn.": {
-   "n": 1,
-   "sec": 7.4,
-   "words": 8,
    "step": "tutorial 1"
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 25.8,
+   "sec": 32.2,
    "words": 87,
    "step": "map 0"
   },
   "tip|Tap T-#, then press Fight.": {
    "n": 1,
-   "sec": 2.5,
+   "sec": 5.8,
    "words": 5,
    "step": "map 0"
   },
   "tip|Press Fight.": {
    "n": 1,
-   "sec": 1.9,
+   "sec": 4.7,
    "words": 2,
    "step": "map 0"
   },
   "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
    "n": 1,
-   "sec": 8.3,
+   "sec": 9.6,
    "words": 25,
    "step": "map 0"
   },
   "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
    "n": 1,
-   "sec": 4.3,
+   "sec": 5.2,
    "words": 13,
+   "step": "map 0"
+  },
+  "tip|Watch it go down by # next round.": {
+   "n": 1,
+   "sec": 1.2,
+   "words": 8,
    "step": "map 0"
   },
   "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
    "n": 1,
-   "sec": 4.3,
+   "sec": 5.3,
    "words": 13,
    "step": "map 0"
   },
   "tip|Wait: rounds until this card can attack. It goes down by # e": {
    "n": 1,
-   "sec": 5.1,
+   "sec": 5.9,
    "words": 16,
+   "step": "map 0"
+  },
+  "toast|Effects lowered for smoother play": {
+   "n": 2,
+   "sec": 24.9,
+   "words": 5,
    "step": "map 0"
   },
   "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
    "n": 1,
-   "sec": 19.2,
+   "sec": 27.5,
    "words": 27,
    "step": "map 0"
   },
   "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
    "n": 1,
-   "sec": 5.9,
+   "sec": 7.3,
    "words": 14,
    "step": "map 0"
   },
   "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
    "n": 1,
-   "sec": 4.1,
-   "words": 12,
-   "step": "map 0"
-  },
-  "toast|You rescued a little beast baby. It's safe in your Nest now.": {
-   "n": 1,
-   "sec": 5.1,
+   "sec": 4.5,
    "words": 12,
    "step": "map 0"
   },
   "toast|# card added to your collection.": {
    "n": 1,
-   "sec": 4.1,
+   "sec": 5.9,
    "words": 6,
-   "step": "map 0"
-  },
-  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
-   "n": 1,
-   "sec": 4.8,
-   "words": 14,
    "step": "map 0"
   },
   "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
    "n": 1,
-   "sec": 6.1,
+   "sec": 6.6,
    "words": 20,
    "step": "map 0"
   },
-  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
    "n": 1,
-   "sec": 3.3,
-   "words": 9,
+   "sec": 5.2,
+   "words": 14,
    "step": "map 0"
   },
   "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
    "n": 1,
-   "sec": 5.2,
+   "sec": 6.4,
    "words": 16,
+   "step": "map 0"
+  },
+  "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
+   "n": 1,
+   "sec": 3.7,
+   "words": 9,
+   "step": "map 0"
+  },
+  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
+   "n": 1,
+   "sec": 5.5,
+   "words": 15,
    "step": "map 0"
   }
  },
@@ -451,8 +576,8 @@
   "page title": 2,
   "page home": 1,
   "page faction": 1,
-  "page fight": 11,
-  "page play:conquest": 9,
+  "page fight": 12,
+  "page play:conquest": 12,
   "page results": 10,
   "page starter": 3,
   "page npc": 1,
@@ -470,15 +595,20 @@
    "step": "map 0"
   },
   {
+   "kind": "dead empty",
+   "f": "loyalist-03-dead-empty.jpg",
+   "step": "map 0"
+  },
+  {
    "kind": "slot off screen",
-   "f": "loyalist-03-slot-off-screen.jpg",
+   "f": "loyalist-04-slot-off-screen.jpg",
    "step": "map 0"
   },
   {
    "kind": "end map 0",
-   "f": "loyalist-04-end-map-0.jpg",
+   "f": "loyalist-05-end-map-0.jpg",
    "step": "map 0"
   }
  ],
- "real": 602
+ "real": 722
 }

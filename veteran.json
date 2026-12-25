@@ -6,7 +6,7 @@
  "end": "out of time",
  "steps": {
   "title": {
-   "min": 0.316,
+   "min": 0.3082,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,24 +14,24 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.22346666666666665,
+   "min": 0.16360000000000002,
    "taps": 2,
-   "nothing": 1,
+   "nothing": 0,
    "dead": 0,
    "fights": 1,
    "lost": 0,
    "scrolls": 36
   },
   "tutorial 1": {
-   "min": 1.4721333333333335,
-   "taps": 7,
-   "nothing": 1,
+   "min": 1.3959333333333332,
+   "taps": 6,
+   "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
   },
   "after tutorial 1": {
-   "min": 0.09446666666666667,
+   "min": 0.07880000000000001,
    "taps": 1,
    "nothing": 0,
    "dead": 0,
@@ -39,13 +39,14 @@
    "lost": 0
   },
   "map 0": {
-   "min": 30.144133333333333,
-   "taps": 80,
-   "nothing": 0,
+   "min": 40.479666666666674,
+   "taps": 112,
+   "nothing": 1,
    "dead": 4,
    "fights": 5,
    "lost": 2,
-   "scrolls": 156
+   "scrolls": 120,
+   "popups": 15
   }
  },
  "fights": [
@@ -55,8 +56,8 @@
    "step": "tutorial 1",
    "res": "won",
    "rounds": 3,
-   "min": 1.47,
-   "taps": 2,
+   "min": 1.4,
+   "taps": 6,
    "me": "8/8",
    "foe": "0/5",
    "noPlay": 0,
@@ -70,7 +71,7 @@
    "step": "map 0",
    "res": "won",
    "rounds": 5,
-   "min": 3.71,
+   "min": 3.57,
    "taps": 11,
    "me": "7/9",
    "foe": "0/6",
@@ -86,14 +87,14 @@
    "step": "map 0",
    "res": "won",
    "rounds": 6,
-   "min": 3.2,
-   "taps": 7,
+   "min": 3.62,
+   "taps": 9,
    "me": "15/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Cottontail 20",
-    "Rock Pigeon 2"
+    "Cottontail 10",
+    "Rock Pigeon 6"
    ]
   },
   {
@@ -101,63 +102,53 @@
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 9,
-   "min": 6.43,
-   "taps": 11,
+   "rounds": 12,
+   "min": 12.92,
+   "taps": 34,
    "me": "0/15",
-   "foe": "1/6",
+   "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 59",
-    "Chipmunk 18"
+    "Brown Trout 40",
+    "Chipmunk 34"
    ],
-   "why": "close: the enemy bramble had 1 left; most damage: Honey Bee 59, Chipmunk 18"
+   "why": "most damage: Brown Trout 40, Chipmunk 34"
   },
   {
    "n": 5,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
-   "res": "lost",
-   "rounds": 8,
-   "min": 8.07,
-   "taps": 21,
-   "me": "0/15",
-   "foe": "3/6",
-   "noPlay": 0,
-   "top": [
-    "Honey Bee 61",
-    "Brown Trout 10"
-   ],
-   "why": "most damage: Honey Bee 61, Brown Trout 10"
-  },
-  {
-   "n": 6,
-   "node": "m1:0-2:Thicket Swarm",
-   "step": "map 0",
    "res": "won",
-   "rounds": 5,
-   "min": 3,
-   "taps": 7,
-   "me": "14/15",
+   "rounds": 4,
+   "min": 1.91,
+   "taps": 4,
+   "me": "11/15",
    "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Brown Trout 8",
-    "Honey Bee 5"
+    "Brown Trout 10",
+    "House Cat 6"
    ]
+  },
+  {
+   "n": 6,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 12.03,
+   "taps": 30,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 31",
+    "House Cat 30"
+   ],
+   "why": "most damage: Ant Scout 31, House Cat 30"
   }
  ],
  "events": [
-  {
-   "step": "faction",
-   "kind": "hit nothing",
-   "what": "aimed at #startBtn \"▶ Start\""
-  },
-  {
-   "step": "tutorial 1",
-   "kind": "hit nothing",
-   "what": "aimed at btn:Next ▶ \"Next ▶\""
-  },
   {
    "step": "map 0",
    "kind": "nothing for 8 s",
@@ -167,7 +158,7 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Pond Duck to slot 0",
+   "what": "mouse drag: card Pond Duck to slot 0; let go over #npcPromptOverlay; on screen: Wandering Traveller Good first fight. The road ahead is toug; [null,null,null,nu",
    "shot": "veteran-02-card-did-not-land.jpg"
   },
   {
@@ -179,22 +170,34 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Pond Duck to slot 1",
+   "what": "mouse drag: card Pond Duck to slot 1; let go over coach-shield:; on screen: Initiative: whoever holds the coin hits first. It swaps ever; [null,null,null,null,f",
    "shot": null
   },
   {
    "step": "map 0",
+   "kind": "hit nothing",
+   "what": "aimed at sty-stg-skip:Skip \"Skip\""
+  },
+  {
+   "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Meadow Frog to slot -5",
+   "what": "mouse drag: card Shell-Cracker to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,null,null,null,false]",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Shell-Cracker to slot -5",
+   "what": "mouse drag: card Burrow Rabbit to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,false,null,null,false]",
    "shot": null,
-   "n": 6
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Rivergate Recruit to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 24
   },
   {
    "step": "map 0",
@@ -206,7 +209,14 @@
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "mouse drag: card Otter Kit to slot -5",
+   "what": "mouse drag: card Harvest Mouse to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,false,null,null,false]",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "mouse drag: card Rock Pigeon to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,false,null,null,false]",
    "shot": null,
    "n": 3
   }
@@ -214,122 +224,140 @@
  "dialogs": {
   "toast|The river chose the Otters.": {
    "n": 1,
-   "sec": 5.1,
+   "sec": 2.2,
    "words": 5,
    "step": "tutorial 1"
   },
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 4.5,
+   "sec": 2.2,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|Drag a card onto the field.": {
+   "n": 1,
+   "sec": 16.3,
    "words": 6,
    "step": "tutorial 1"
   },
   "tip|The enemy Bramble. Break it to win. Next ▶": {
    "n": 1,
-   "sec": 1.7,
+   "sec": 2,
    "words": 9,
+   "step": "tutorial 1"
+  },
+  "tip|⏭ Done? Press Pass to end your turn.": {
+   "n": 1,
+   "sec": 20.2,
+   "words": 8,
    "step": "tutorial 1"
   },
   "tip|Cards hit the card in front of them. No card in front? They ": {
    "n": 1,
-   "sec": 2.4,
+   "sec": 1.3,
    "words": 18,
    "step": "tutorial 1"
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 38,
+   "sec": 13.7,
    "words": 87,
    "step": "map 0"
   },
-  "tip|Tap T-#, then press Fight. Okay": {
+  "tip|Tap T-#, then press Fight.": {
    "n": 1,
-   "sec": 3.5,
-   "words": 6,
+   "sec": 2.7,
+   "words": 5,
    "step": "map 0"
   },
   "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
    "n": 1,
-   "sec": 5.1,
+   "sec": 4.8,
    "words": 25,
-   "step": "map 0"
-  },
-  "tip|Drag your leader onto the field.": {
-   "n": 1,
-   "sec": 15.9,
-   "words": 6,
    "step": "map 0"
   },
   "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
    "n": 1,
-   "sec": 2.6,
+   "sec": 2.3,
    "words": 13,
    "step": "map 0"
   },
   "tip|Watch it go down by # next round.": {
    "n": 1,
-   "sec": 3.5,
+   "sec": 2.6,
    "words": 8,
    "step": "map 0"
   },
   "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
    "n": 1,
-   "sec": 2.4,
+   "sec": 1.3,
    "words": 13,
    "step": "map 0"
   },
   "tip|Wait: rounds until this card can attack. It goes down by # e": {
    "n": 1,
-   "sec": 3,
+   "sec": 1.5,
    "words": 16,
    "step": "map 0"
   },
   "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
    "n": 1,
-   "sec": 29.8,
+   "sec": 29.6,
    "words": 27,
    "step": "map 0"
   },
+  "sty-stg-box|The Wandering Traveller That's everything I can teach you on": {
+   "n": 1,
+   "sec": 13.1,
+   "words": 14,
+   "step": "map 0"
+  },
   "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
-   "n": 3,
-   "sec": 65.7,
+   "n": 4,
+   "sec": 35.2,
+   "words": 14,
+   "step": "map 0"
+  },
+  "dialogueLines|THE WANDERING TRAVELLER That's everything I can teach you on": {
+   "n": 4,
+   "sec": 186.1,
+   "words": 13,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 1,
+   "sec": 2.3,
+   "words": 20,
+   "step": "map 0"
+  },
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+   "n": 1,
+   "sec": 1.3,
    "words": 14,
    "step": "map 0"
   },
   "tip|Tide: Flood: +N Attack. Ebb: +N Armor. Got it": {
    "n": 1,
-   "sec": 3,
+   "sec": 3.2,
    "words": 9,
    "step": "map 0"
   },
-  "dialogueLines|THE WANDERING TRAVELLER That's everything I can teach you on": {
-   "n": 5,
-   "sec": 227.6,
-   "words": 13,
-   "step": "map 0"
-  },
-  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+  "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
    "n": 1,
-   "sec": 3.1,
-   "words": 14,
-   "step": "map 0"
-  },
-  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
-   "n": 1,
-   "sec": 4.2,
-   "words": 20,
-   "step": "map 0"
-  },
-  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
-   "n": 1,
-   "sec": 3.4,
-   "words": 15,
+   "sec": 3.6,
+   "words": 12,
    "step": "map 0"
   },
   "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
    "n": 1,
-   "sec": 4.2,
+   "sec": 2.4,
    "words": 16,
+   "step": "map 0"
+  },
+  "tip|Swift: Always attacks first, and dodges half the attacks fro": {
+   "n": 1,
+   "sec": 2.8,
+   "words": 15,
    "step": "map 0"
   }
  },
@@ -340,11 +368,12 @@
   "page home": 1,
   "page faction": 3,
   "page fight": 12,
-  "page play:conquest": 10,
+  "page play:conquest": 9,
   "page results": 6,
-  "page starter": 4,
+  "page starter": 3,
   "page npc": 1,
-  "page versus": 5
+  "page story": 1,
+  "page versus": 4
  },
  "shots": [
   {
@@ -368,5 +397,5 @@
    "step": "map 0"
   }
  ],
- "real": 600
+ "real": 720
 }

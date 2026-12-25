@@ -1,217 +1,229 @@
-11:30:06 [title] title: #loginNameInput "Mossy Pip"
-11:30:21 [title] title: #loginSubmitBtn "Enter the Grove"
-11:30:23 [faction] home: #startBtn "▶ Start"
-11:30:26 [faction] faction: #factionOtterBtn "Otters Rivergate"
-11:30:31 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:30:33 [tutorial 1] fight: card Pond Duck to slot 0
-11:30:45 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:30:54 [tutorial 1] fight: card Duckling to slot -1
-11:31:05 [tutorial 1] fight: card Minnow to slot -2
-11:31:11 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:31:33 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
-11:31:35 [map 0] starter: #ssAdd "Take my deck"
-11:31:57 [map 0] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
-11:32:00 [map 0] play:conquest: #cnpFightBtn "Fight"
-11:32:02 [map 0] fight: card Pond Duck to slot 0
-11:32:23 [map 0] npc: #npcPromptOk "Okay"
-11:32:30 [map 0] fight: card leader to slot 0
-11:32:40 [map 0] fight: btn:Next ▶ "Next ▶"
-11:32:48 [map 0] fight: card Pond Duck to slot -1
-11:33:01 [map 0] fight: card Pond Duck to slot 1
-11:33:20 [map 0] fight: btn:Next ▶ "Next ▶"
-11:33:24 [map 0] fight: card Pond Duck to slot 1
-11:33:31 [map 0] fight: btn:Got it "Got it"
-11:33:39 [map 0] fight: card Acorn Chipmunk to slot -2
-11:33:55 [map 0] fight: card Minnow to slot 2
-11:34:11 [map 0] results: #wlPrimaryBtn "Claim Rewards"
-11:34:14 [map 0] starter: #ssAdd "Add to deck"
-11:34:32 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
-11:34:48 [map 0] fight: card leader to slot 0
-11:35:03 [map 0] fight: card Burrow Rabbit to slot -1
-11:35:15 [map 0] fight: card Common Carp to slot -2
-11:35:29 [map 0] fight: card Shell-Cracker to slot -3
-11:35:37 [map 0] fight: card Shell-Cracker to slot -3
-11:35:43 [map 0] fight: card Shell-Cracker to slot -3
-11:35:51 [map 0] fight: #n3fPass "PASS"
-11:36:02 [map 0] fight: card Shell-Cracker to slot -3
-11:36:09 [map 0] fight: btn:Got it "Got it"
-11:36:13 [map 0] fight: card Shell-Cracker to slot -3
-11:36:20 [map 0] fight: card Shell-Cracker to slot -3
-11:36:27 [map 0] fight: #n3fPass "PASS"
-11:36:40 [map 0] fight: card Shell-Cracker to slot -3
-11:36:47 [map 0] fight: card Shell-Cracker to slot -3
-11:36:53 [map 0] fight: card Shell-Cracker to slot -3
-11:37:00 [map 0] fight: #n3fPass "PASS"
-11:37:12 [map 0] fight: card Shell-Cracker to slot -3
-11:37:20 [map 0] fight: card Shell-Cracker to slot -3
-11:37:26 [map 0] fight: card Shell-Cracker to slot -3
-11:37:33 [map 0] fight: #n3fPass "PASS"
-11:37:46 [map 0] fight: card Shell-Cracker to slot -1
-11:37:59 [map 0] play:conquest: #n3fPass "PASS"
-11:38:12 [map 0] results: #wlQuitBtn "Back to the map"
-11:38:14 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
-11:38:19 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
-11:38:32 [map 0] fight: card leader to slot 0
-11:38:47 [map 0] fight: card Farm Dog to slot -1
-11:38:59 [map 0] fight: card Shell-Cracker to slot -2
-11:39:15 [map 0] fight: card Harvest Mouse to slot 1
-11:39:32 [map 0] fight: card Otter Ferryman to slot -1
-11:39:39 [map 0] fight: btn:Got it "Got it"
-11:39:45 [map 0] play:conquest: #n3fPass "PASS"
-11:39:48 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
-11:40:04 [map 0] fight: card Rivergate Recruit to slot 0
-11:40:13 [map 0] fight: btn:Got it "Got it"
-11:40:19 [map 0] fight: card leader to slot -1
-11:40:26 [map 0] fight: btn:Got it "Got it"
-11:40:33 [map 0] fight: card Rock Pigeon to slot -2
-11:40:49 [map 0] fight: card Shell-Cracker to slot -3
-11:40:56 [map 0] fight: card Shell-Cracker to slot -3
-11:41:03 [map 0] fight: card Shell-Cracker to slot -3
-11:41:10 [map 0] fight: pitch Honey Bee
-11:41:16 [map 0] fight: #n3fPass "PASS"
-11:41:29 [map 0] fight: card Common Carp to slot -3
-11:41:36 [map 0] fight: card Common Carp to slot -3
-11:41:43 [map 0] fight: card Common Carp to slot -3
-11:41:50 [map 0] fight: pitch Minnow
-11:41:56 [map 0] fight: #n3fPass "PASS"
-11:42:11 [map 0] fight: card Common Carp to slot 1
-11:42:30 [map 0] fight: card Shell-Cracker to slot 2
-11:42:51 [map 0] fight: pitch Chipmunk
-11:42:57 [map 0] fight: #n3fPass "PASS"
-11:43:14 [map 0] fight: pitch Meadow Frog
-11:43:20 [map 0] fight: #n3fPass "PASS"
-11:43:37 [map 0] fight: card Farm Dog to slot -1
-11:43:57 [map 0] fight: card Rivergate Recruit to slot 3
-11:44:19 [map 0] fight: card Shell-Cracker to slot 4
-11:44:27 [map 0] fight: card Shell-Cracker to slot 4
-11:44:34 [map 0] fight: card Shell-Cracker to slot 4
-11:44:41 [map 0] fight: pitch Fleetfoot'd
-11:44:47 [map 0] fight: #n3fPass "PASS"
-11:45:06 [map 0] fight: card Shell-Cracker to slot 4
-11:45:14 [map 0] fight: card Shell-Cracker to slot 4
-11:45:31 [map 0] play:conquest: #n3fPass "PASS"
-11:45:34 [map 0] results: #wlPrimaryBtn "↻ Try again"
-11:45:47 [map 0] fight: card leader to slot 0
-11:46:03 [map 0] fight: card Burrow Rabbit to slot -1
-11:46:16 [map 0] fight: card Minnow to slot -2
-11:46:32 [map 0] fight: card Shell-Cracker to slot -3
-11:46:39 [map 0] fight: card Shell-Cracker to slot -3
-11:46:45 [map 0] fight: card Shell-Cracker to slot -3
-11:46:52 [map 0] fight: pitch Sheep
-11:46:58 [map 0] fight: #n3fPass "PASS"
-11:47:13 [map 0] fight: card Shell-Cracker to slot 1
-11:47:32 [map 0] fight: card Common Carp to slot 2
-11:47:52 [map 0] fight: card Farm Dog to slot -3
-11:48:14 [map 0] fight: card Otter Ferryman to slot 3
-11:48:38 [map 0] fight: card Brown Trout to slot -4
-11:49:04 [map 0] fight: card Fleetfoot'd to slot -3
-11:49:12 [map 0] fight: btn:Got it "Got it"
-11:49:33 [map 0] results: #wlPrimaryBtn "↻ Try again"
-11:49:47 [map 0] fight: card Rivergate Recruit to slot 0
-11:50:02 [map 0] fight: card leader to slot -1
-11:50:16 [map 0] fight: card Shell-Cracker to slot -2
-11:50:31 [map 0] fight: card Shell-Cracker to slot -3
-11:50:38 [map 0] fight: card Shell-Cracker to slot -3
-11:50:45 [map 0] fight: card Shell-Cracker to slot -3
-11:50:52 [map 0] fight: pitch Minnow
-11:50:58 [map 0] fight: #n3fPass "PASS"
-11:51:10 [map 0] fight: card Shell-Cracker to slot -3
-11:51:17 [map 0] fight: card Shell-Cracker to slot -3
-11:51:24 [map 0] fight: card Shell-Cracker to slot -3
-11:51:31 [map 0] fight: pitch Fleetfoot'd
-11:51:37 [map 0] fight: #n3fPass "PASS"
-11:51:50 [map 0] fight: card Burrow Rabbit to slot -3
-11:51:57 [map 0] fight: card Burrow Rabbit to slot -3
-11:52:04 [map 0] fight: card Burrow Rabbit to slot -3
-11:52:11 [map 0] fight: pitch Rock Pigeon
-11:52:17 [map 0] fight: #n3fPass "PASS"
-11:52:31 [map 0] fight: card Burrow Rabbit to slot -3
-11:52:37 [map 0] fight: card Burrow Rabbit to slot -3
-11:52:44 [map 0] fight: card Burrow Rabbit to slot -3
-11:52:51 [map 0] fight: pitch Brown Trout
-11:52:57 [map 0] fight: #n3fPass "PASS"
-11:53:12 [map 0] fight: card Burrow Rabbit to slot -3
-11:53:19 [map 0] fight: card Burrow Rabbit to slot -3
-11:53:26 [map 0] fight: card Burrow Rabbit to slot -3
-11:53:33 [map 0] fight: pitch Meadow Frog
-11:53:39 [map 0] fight: #n3fPass "PASS"
-11:53:53 [map 0] fight: card Burrow Rabbit to slot -3
-11:54:10 [map 0] fight: card Shell-Cracker to slot -4
-11:54:17 [map 0] fight: card Shell-Cracker to slot -4
-11:54:24 [map 0] fight: card Shell-Cracker to slot -4
-11:54:31 [map 0] fight: pitch Chipmunk
-11:54:37 [map 0] fight: #n3fPass "PASS"
-11:54:59 [map 0] results: #wlPrimaryBtn "↻ Try again"
-11:55:12 [map 0] fight: card leader to slot 0
-11:55:27 [map 0] fight: card Burrow Rabbit to slot -1
-11:55:40 [map 0] fight: card Otter Ferryman to slot 1
-11:55:56 [map 0] fight: card Fleetfoot'd to slot -2
-11:56:14 [map 0] fight: card Harvest Mouse to slot 2
-11:56:33 [map 0] fight: pitch Honey Bee
-11:56:39 [map 0] fight: #n3fPass "PASS"
-11:56:58 [map 0] fight: card Shell-Cracker to slot -3
-11:57:20 [map 0] fight: card Shell-Cracker to slot 2
-11:57:45 [map 0] fight: card Rivergate Recruit to slot 1
-11:58:09 [map 0] results: #wlPrimaryBtn "↻ Try again"
-11:58:22 [map 0] fight: card leader to slot 0
-11:58:37 [map 0] fight: card Common Carp to slot -1
-11:58:50 [map 0] fight: card Burrow Rabbit to slot -2
-11:59:06 [map 0] fight: card Shell-Cracker to slot -3
-11:59:12 [map 0] fight: card Shell-Cracker to slot -3
-11:59:19 [map 0] fight: card Shell-Cracker to slot -3
-11:59:26 [map 0] fight: pitch Honey Bee
-11:59:33 [map 0] fight: #n3fPass "PASS"
-11:59:46 [map 0] fight: card Shell-Cracker to slot -3
-11:59:53 [map 0] fight: card Shell-Cracker to slot -3
-12:00:00 [map 0] fight: card Shell-Cracker to slot -3
-12:00:07 [map 0] fight: pitch Rock Pigeon
-12:00:13 [map 0] fight: #n3fPass "PASS"
-12:00:27 [map 0] fight: card Shell-Cracker to slot 1
-12:00:46 [map 0] fight: card Farm Dog to slot -3
-12:00:53 [map 0] fight: card Farm Dog to slot -3
-12:01:14 [map 0] fight: card Rivergate Recruit to slot 2
-12:01:36 [map 0] fight: card Shell-Cracker to slot -4
-12:02:00 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:07 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:15 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:22 [map 0] fight: pitch Chipmunk
-12:02:28 [map 0] fight: #n3fPass "PASS"
-12:02:38 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:02:52 [map 0] fight: card Rivergate Recruit to slot 0
-12:03:07 [map 0] fight: card leader to slot -1
-12:03:21 [map 0] fight: card Burrow Rabbit to slot 1
-12:03:36 [map 0] fight: card Shell-Cracker to slot -2
-12:03:53 [map 0] fight: card Shell-Cracker to slot 2
-12:04:13 [map 0] fight: pitch Sheep
-12:04:19 [map 0] fight: #n3fPass "PASS"
-12:04:31 [map 0] play:conquest: #n3fPass "PASS"
-12:04:44 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
-12:04:57 [map 0] fight: card leader to slot 0
-12:05:12 [map 0] fight: card Rock Pigeon to slot -1
-12:05:26 [map 0] fight: card Harvest Mouse to slot -2
-12:05:33 [map 0] fight: btn:Got it "Got it"
-12:05:42 [map 0] fight: card Burrow Rabbit to slot -3
-12:05:49 [map 0] fight: card Burrow Rabbit to slot -3
-12:05:56 [map 0] fight: card Burrow Rabbit to slot -3
-12:06:03 [map 0] fight: pitch Honey Bee
-12:06:09 [map 0] fight: #n3fPass "PASS"
-12:06:24 [map 0] fight: card Burrow Rabbit to slot -3
-12:06:31 [map 0] fight: card Burrow Rabbit to slot -3
-12:06:38 [map 0] fight: card Burrow Rabbit to slot -3
-12:06:45 [map 0] fight: pitch Sheep
-12:06:51 [map 0] fight: #n3fPass "PASS"
-12:07:08 [map 0] fight: card Burrow Rabbit to slot -3
-12:07:15 [map 0] fight: card Burrow Rabbit to slot -3
-12:07:22 [map 0] fight: card Burrow Rabbit to slot -3
-12:07:29 [map 0] fight: pitch Meadow Frog
-12:07:35 [map 0] fight: #n3fPass "PASS"
-12:07:53 [map 0] fight: card Burrow Rabbit to slot -3
-12:08:23 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:08:26 [map 0] fight: card leader to slot 0
-12:08:39 [map 0] fight: card Shell-Cracker to slot -1
-12:08:54 [map 0] fight: card Rivergate Recruit to slot -2
-12:09:10 [map 0] fight: card Shell-Cracker to slot -3
-12:09:17 [map 0] fight: card Shell-Cracker to slot -3
-12:09:24 [map 0] fight: card Shell-Cracker to slot -3
-12:09:31 [map 0] fight: pitch Honey Bee
-12:09:38 [map 0] fight: #n3fPass "PASS"
+11:48:30 [title] title: #loginNameInput "Bramble Wren"
+11:48:45 [title] title: #loginSubmitBtn "Enter the Grove"
+11:48:47 [faction] home: #startBtn "▶ Start"
+11:48:49 [faction] faction: #factionOtterBtn "Otters Rivergate"
+11:48:53 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:48:55 [tutorial 1] fight: card Pond Duck to slot 0
+11:49:08 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:49:16 [tutorial 1] fight: card Duckling to slot -1
+11:49:25 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+11:49:34 [tutorial 1] fight: card Minnow to slot -2
+11:49:57 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
+11:50:00 [map 0] starter: #ssAdd "Take my deck"
+11:50:21 [map 0] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
+11:50:24 [map 0] play:conquest: #cnpFightBtn "Fight"
+11:50:25 [map 0] fight: card Pond Duck to slot 0
+11:50:48 [map 0] npc: #npcPromptOk "Okay"
+11:50:55 [map 0] fight: card leader to slot 0
+11:51:06 [map 0] fight: btn:Next ▶ "Next ▶"
+11:51:15 [map 0] fight: card Pond Duck to slot -1
+11:51:29 [map 0] fight: empty ground, to close a card pop-up
+11:51:29 [map 0] fight: card Pond Duck to slot 1
+11:51:49 [map 0] fight: btn:Next ▶ "Next ▶"
+11:51:53 [map 0] fight: card Pond Duck to slot 1
+11:52:02 [map 0] fight: btn:Got it "Got it"
+11:52:10 [map 0] fight: card Acorn Chipmunk to slot -2
+11:52:26 [map 0] fight: empty ground, to close a card pop-up
+11:52:26 [map 0] fight: card Minnow to slot 2
+11:52:55 [map 0] results: #wlPrimaryBtn "Claim Rewards"
+11:52:58 [map 0] starter: #ssAdd "Add to deck"
+11:53:15 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
+11:53:25 [map 0] fight: card Rivergate Recruit to slot 0
+11:53:41 [map 0] fight: empty ground, to close a card pop-up
+11:53:41 [map 0] fight: card leader to slot -1
+11:54:08 [map 0] fight: empty ground, to close a card pop-up
+11:54:08 [map 0] fight: card Otter Ferryman to slot -2
+11:54:29 [map 0] fight: btn:Got it "Got it"
+11:54:36 [map 0] fight: empty ground, to close a card pop-up
+11:54:36 [map 0] fight: card Brown Trout to slot -3
+11:54:44 [map 0] fight: btn:Got it "Got it"
+11:54:49 [map 0] fight: card Brown Trout to slot -3
+11:54:57 [map 0] fight: card Brown Trout to slot -3
+11:55:06 [map 0] fight: #n3fPass "PASS"
+11:55:18 [map 0] fight: card Brown Trout to slot -3
+11:55:26 [map 0] fight: btn:Got it "Got it"
+11:55:30 [map 0] fight: card Brown Trout to slot -3
+11:55:38 [map 0] fight: card Brown Trout to slot -3
+11:55:46 [map 0] fight: #n3fPass "PASS"
+11:55:59 [map 0] fight: card Brown Trout to slot 0
+11:56:15 [map 0] fight: card Shell-Cracker to slot -1
+11:56:29 [map 0] results: #wlPrimaryBtn "↻ Try again"
+11:56:42 [map 0] fight: card leader to slot 0
+11:56:56 [map 0] fight: empty ground, to close a card pop-up
+11:56:56 [map 0] fight: card Common Carp to slot -1
+11:57:22 [map 0] fight: empty ground, to close a card pop-up
+11:57:22 [map 0] fight: card Shell-Cracker to slot -2
+11:57:50 [map 0] fight: empty ground, to close a card pop-up
+11:57:50 [map 0] fight: card Shell-Cracker to slot 1
+11:58:20 [map 0] fight: empty ground, to close a card pop-up
+11:58:20 [map 0] fight: card Chipmunk to slot 2
+11:58:52 [map 0] play:conquest: #n3fPass "PASS"
+11:58:54 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
+11:59:08 [map 0] fight: card leader to slot 0
+11:59:25 [map 0] fight: empty ground, to close a card pop-up
+11:59:25 [map 0] fight: card Rivergate Recruit to slot -1
+11:59:52 [map 0] fight: empty ground, to close a card pop-up
+11:59:52 [map 0] fight: card Burrow Rabbit to slot -2
+12:00:21 [map 0] fight: empty ground, to close a card pop-up
+12:00:21 [map 0] fight: card Shell-Cracker to slot -3
+12:00:41 [map 0] fight: card Shell-Cracker to slot -3
+12:00:50 [map 0] fight: card Shell-Cracker to slot -3
+12:00:58 [map 0] fight: pitch Honey Bee
+12:01:06 [map 0] fight: #n3fPass "PASS"
+12:01:11 [map 0] fight: btn:Got it "Got it"
+12:01:20 [map 0] fight: card Shell-Cracker to slot -3
+12:01:28 [map 0] fight: card Shell-Cracker to slot -3
+12:01:36 [map 0] fight: card Shell-Cracker to slot -3
+12:01:44 [map 0] fight: pitch Brown Trout
+12:01:52 [map 0] fight: #n3fPass "PASS"
+12:02:06 [map 0] fight: card Shell-Cracker to slot -3
+12:02:13 [map 0] fight: card Shell-Cracker to slot -3
+12:02:21 [map 0] fight: card Shell-Cracker to slot -3
+12:02:29 [map 0] fight: pitch Chipmunk
+12:02:36 [map 0] fight: #n3fPass "PASS"
+12:02:50 [map 0] fight: empty ground, to close a card pop-up
+12:02:50 [map 0] fight: card Shell-Cracker to slot -3
+12:03:11 [map 0] fight: card Shell-Cracker to slot -3
+12:03:20 [map 0] fight: card Shell-Cracker to slot -3
+12:03:28 [map 0] fight: pitch Fleetfoot'd
+12:03:35 [map 0] fight: #n3fPass "PASS"
+12:03:49 [map 0] fight: card Shell-Cracker to slot -3
+12:03:58 [map 0] fight: card Shell-Cracker to slot -3
+12:04:06 [map 0] fight: card Shell-Cracker to slot -3
+12:04:15 [map 0] fight: pitch Rock Pigeon
+12:04:22 [map 0] fight: #n3fPass "PASS"
+12:04:37 [map 0] fight: empty ground, to close a card pop-up
+12:04:37 [map 0] fight: card Shell-Cracker to slot -3
+12:05:10 [map 0] fight: empty ground, to close a card pop-up
+12:05:10 [map 0] fight: card Shell-Cracker to slot 1
+12:05:45 [map 0] fight: empty ground, to close a card pop-up
+12:05:45 [map 0] fight: card Rivergate Recruit to slot 2
+12:06:31 [map 0] results: #wlPrimaryBtn "↻ Try again"
+12:06:38 [map 0] fight: card Rivergate Recruit to slot 0
+12:06:54 [map 0] fight: empty ground, to close a card pop-up
+12:06:54 [map 0] fight: card Rivergate Recruit to slot -1
+12:07:22 [map 0] fight: empty ground, to close a card pop-up
+12:07:22 [map 0] fight: card leader to slot -2
+12:07:53 [map 0] fight: empty ground, to close a card pop-up
+12:07:53 [map 0] fight: card Shell-Cracker to slot 1
+12:08:23 [map 0] fight: empty ground, to close a card pop-up
+12:08:23 [map 0] fight: card Farm Dog to slot 2
+12:08:50 [map 0] play:conquest: #n3fPass "PASS"
+12:08:52 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
+12:09:05 [map 0] fight: card Rivergate Recruit to slot 0
+12:09:21 [map 0] fight: empty ground, to close a card pop-up
+12:09:21 [map 0] fight: card leader to slot -1
+12:09:49 [map 0] fight: empty ground, to close a card pop-up
+12:09:49 [map 0] fight: card Shell-Cracker to slot -2
+12:10:18 [map 0] fight: empty ground, to close a card pop-up
+12:10:18 [map 0] fight: card Shell-Cracker to slot -3
+12:10:38 [map 0] fight: card Shell-Cracker to slot -3
+12:10:46 [map 0] fight: card Shell-Cracker to slot -3
+12:10:54 [map 0] fight: pitch Harvest Mouse
+12:11:01 [map 0] fight: #n3fPass "PASS"
+12:11:15 [map 0] fight: card Shell-Cracker to slot 1
+12:11:35 [map 0] fight: empty ground, to close a card pop-up
+12:11:35 [map 0] fight: card Otter Ferryman to slot -3
+12:11:57 [map 0] fight: card Otter Ferryman to slot -3
+12:12:05 [map 0] fight: card Otter Ferryman to slot -3
+12:12:14 [map 0] fight: pitch Rock Pigeon
+12:12:21 [map 0] fight: #n3fPass "PASS"
+12:12:25 [map 0] fight: btn:Got it "Got it"
+12:12:37 [map 0] fight: card Burrow Rabbit to slot -3
+12:12:46 [map 0] fight: card Burrow Rabbit to slot -3
+12:12:53 [map 0] fight: card Burrow Rabbit to slot -3
+12:13:01 [map 0] fight: pitch Meadow Frog
+12:13:09 [map 0] fight: #n3fPass "PASS"
+12:13:26 [map 0] fight: empty ground, to close a card pop-up
+12:13:26 [map 0] fight: card Burrow Rabbit to slot 2
+12:13:52 [map 0] results: #wlPrimaryBtn "↻ Try again"
+12:14:05 [map 0] fight: card leader to slot 0
+12:14:21 [map 0] fight: empty ground, to close a card pop-up
+12:14:21 [map 0] fight: card Shell-Cracker to slot -1
+12:14:48 [map 0] fight: empty ground, to close a card pop-up
+12:14:48 [map 0] fight: card Shell-Cracker to slot -2
+12:15:17 [map 0] fight: empty ground, to close a card pop-up
+12:15:17 [map 0] fight: card Rivergate Recruit to slot 1
+12:15:49 [map 0] fight: empty ground, to close a card pop-up
+12:15:49 [map 0] fight: card Otter Ferryman to slot 2
+12:16:23 [map 0] fight: empty ground, to close a card pop-up
+12:16:23 [map 0] fight: pitch Honey Bee
+12:16:43 [map 0] fight: #n3fPass "PASS"
+12:17:02 [map 0] fight: empty ground, to close a card pop-up
+12:17:02 [map 0] fight: card Burrow Rabbit to slot 3
+12:17:38 [map 0] fight: empty ground, to close a card pop-up
+12:17:38 [map 0] fight: card Rivergate Recruit to slot -3
+12:18:17 [map 0] fight: empty ground, to close a card pop-up
+12:18:17 [map 0] fight: pitch Fleetfoot'd
+12:18:37 [map 0] fight: #n3fPass "PASS"
+12:19:01 [map 0] fight: card Farm Dog to slot 4
+12:19:29 [map 0] fight: card Shell-Cracker to slot -4
+12:19:59 [map 0] fight: pitch Harvest Mouse
+12:20:06 [map 0] fight: #n3fPass "PASS"
+12:20:33 [map 0] fight: pitch Sheep
+12:20:41 [map 0] fight: #n3fPass "PASS"
+12:21:07 [map 0] fight: pitch Otter Kit
+12:21:15 [map 0] fight: #n3fPass "PASS"
+12:21:43 [map 0] fight: card Common Carp to slot -5
+12:21:51 [map 0] fight: card Common Carp to slot -5
+12:22:00 [map 0] fight: card Common Carp to slot -5
+12:22:08 [map 0] fight: pitch Chipmunk
+12:22:16 [map 0] fight: #n3fPass "PASS"
+12:22:28 [map 0] results: #wlPrimaryBtn "↻ Try again"
+12:22:41 [map 0] fight: card leader to slot 0
+12:22:58 [map 0] fight: empty ground, to close a card pop-up
+12:22:58 [map 0] fight: card Burrow Rabbit to slot -1
+12:23:25 [map 0] fight: empty ground, to close a card pop-up
+12:23:25 [map 0] fight: card Shell-Cracker to slot -2
+12:23:55 [map 0] fight: empty ground, to close a card pop-up
+12:23:55 [map 0] fight: card Rivergate Recruit to slot -3
+12:24:15 [map 0] fight: card Rivergate Recruit to slot -3
+12:24:23 [map 0] fight: card Rivergate Recruit to slot -3
+12:24:32 [map 0] fight: pitch Fleetfoot'd
+12:24:39 [map 0] fight: #n3fPass "PASS"
+12:24:54 [map 0] fight: card Rivergate Recruit to slot 1
+12:25:12 [map 0] fight: empty ground, to close a card pop-up
+12:25:12 [map 0] fight: card Otter Kit to slot 2
+12:25:48 [map 0] fight: empty ground, to close a card pop-up
+12:25:48 [map 0] fight: card Otter Ferryman to slot -3
+12:26:25 [map 0] fight: empty ground, to close a card pop-up
+12:26:25 [map 0] fight: card Brown Trout to slot 3
+12:27:04 [map 0] fight: card Chipmunk to slot 4
+12:27:33 [map 0] fight: card Shell-Cracker to slot -4
+12:28:05 [map 0] fight: pitch Honey Bee
+12:28:12 [map 0] fight: #n3fPass "PASS"
+12:28:39 [map 0] fight: card Rivergate Recruit to slot 5
+12:28:48 [map 0] fight: card Rivergate Recruit to slot 5
+12:28:57 [map 0] fight: card Rivergate Recruit to slot 5
+12:29:06 [map 0] fight: pitch Rock Pigeon
+12:29:14 [map 0] fight: #n3fPass "PASS"
+12:29:41 [map 0] results: #wlPrimaryBtn "↻ Try again"
+12:29:53 [map 0] fight: card leader to slot 0
+12:30:09 [map 0] fight: empty ground, to close a card pop-up
+12:30:09 [map 0] fight: card Shell-Cracker to slot -1
+12:30:37 [map 0] fight: empty ground, to close a card pop-up
+12:30:37 [map 0] fight: card Brown Trout to slot -2
+12:31:06 [map 0] fight: empty ground, to close a card pop-up
+12:31:06 [map 0] fight: card Common Carp to slot -3
+12:31:27 [map 0] fight: card Common Carp to slot -3
+12:31:36 [map 0] fight: card Common Carp to slot -3
+12:31:44 [map 0] fight: pitch Otter Kit
+12:31:52 [map 0] fight: #n3fPass "PASS"
+12:32:06 [map 0] fight: card Common Carp to slot 1
+12:32:26 [map 0] fight: empty ground, to close a card pop-up
+12:32:26 [map 0] fight: card Chipmunk to slot -3
+12:32:47 [map 0] fight: card Chipmunk to slot -3
+12:32:55 [map 0] fight: card Chipmunk to slot -3
+12:33:03 [map 0] fight: pitch Chipmunk
+12:33:10 [map 0] fight: #n3fPass "PASS"
+12:33:27 [map 0] fight: empty ground, to close a card pop-up
+12:33:27 [map 0] fight: card Shell-Cracker to slot -3
+12:34:03 [map 0] fight: empty ground, to close a card pop-up
+12:34:03 [map 0] fight: card Harvest Mouse to slot 2
+12:34:41 [map 0] fight: card Fleetfoot'd to slot -4
+12:34:50 [map 0] fight: btn:Got it "Got it"
+12:35:09 [map 0] fight: card Meadow Frog to slot 3
+12:35:49 [map 0] results: #wlPrimaryBtn "↻ Try again"
+12:35:56 [map 0] fight: card leader to slot 0
+12:36:13 [map 0] fight: empty ground, to close a card pop-up
+12:36:13 [map 0] fight: card Burrow Rabbit to slot -1
