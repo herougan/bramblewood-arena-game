@@ -49,7 +49,9 @@ const deckOf = k=>{ const o = {}; for(let i = 0; i < 5; i++) o[units[(k * 7 + i 
   const pre = m3.map(a=> Object.assign({}, a, {owner: 'local-player', pushed: false})), c4 = mk(pre, {[key]: {full: 1, rows: kill}}, 'me').raidClaimsFor(raid);
   ok(c4.length === 1 && c4[0].mine === 900, '2 fights from before you signed in are still yours');
   const cr = B.grab('claimRaidReward'), taken = new Function('localStorage', "const RAID_CLAIMS_KEY = 'c'; " + cr + ' return claimRaidReward;')({getItem: ()=> '{"goliath:1":5}'});
-  ok(taken({id: 'goliath'}, {key: 'goliath:1', reward: {kind: 'kill'}}) === null, '2 a claim already taken pays nothing'); }
+  ok(taken({id: 'goliath'}, {key: 'goliath:1', reward: {kind: 'kill'}}) === null, '2 a claim already taken pays nothing');
+  const COS = require(path.join(ROOT, 'bramblewood-cosmetics.js')), titles = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/raids.json'), 'utf8')).flatMap(d=> Object.values((d.rewards || {}).tiers || {}).map(t=> t.title).filter(Boolean));
+  ok(titles.length && titles.every(t=> COS.items().some(i=> i.category === 'title' && i.name === t)) && /COS\.grant\(it\.id, 'raid', def\.id\)/.test(cr), `2 every title a raid promises is an item the claim gives (${titles})`); }
 
 // ---- 3. a solo run picked up
 const flushMs = ms=> new Promise(r=> setTimeout(r, ms));

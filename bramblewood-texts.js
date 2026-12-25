@@ -5722,7 +5722,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rp1-replace-title": "Leave your paused fight?",
   "ui.rp1-replace-body": "Another fight replaces your paused raid fight or dungeon run. You can't go back to it.",
   "ui.rp1-leave-run": "You leave this run for good. The parts you won are paid now; the others play on.",
-  "ui.rp1-run-stale": "The game was updated, so your paused dungeon run can't go on. Your Energy came back."
+  "ui.rp1-run-stale": "The game was updated, so your paused dungeon run can't go on. Your Energy came back.",
+  "ui.rp1-hint-raid": "Finish in the top 1% of a raid that falls"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
