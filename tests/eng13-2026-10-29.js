@@ -95,7 +95,7 @@ function swing(att, seed, rules){ const {e, P} = mk(rules || {woods:true}, seed)
 { const f = new Function('ADMIN_RESOURCE_MAX', (app.match(/function adminCurrencyTapNext\([^)]*\)\{[^\n]*\}/) || [''])[0] + '\nconst ADMIN_CUR_TAP_STEP = 100; return adminCurrencyTapNext;')(99999);
   ok(f(0) === 100 && f(40) === 140 && f(100) === 200 && f(200) === 400 && f(60000) === 99999 && f(99999) === 99999, `+100 under 100, then doubles, up to 99,999 (0->${f(0)}, 40->${f(40)}, 100->${f(100)}, 200->${f(200)}, 60000->${f(60000)})`);
   ok((app.match(/r = adminCurrencyTap\(kind\)/g) || []).length === 1 && /if\(typeof document !== 'undefined'\) document\.addEventListener\('click', e=>\{\n  const el = e\.target && e\.target\.closest && e\.target\.closest\('\[data-cur-kind\]'\); if\(!el \|\| !adminModeEnabled\) return;/.test(app), 'one delegated listener, wired once at load, Admin Mode only');
-  ok(/class="hud-pill cur-pill \$\{extraCls\|\|''\}" data-cur-kind=/.test(app) && /<div class="inv-cell" data-cur-kind="\$\{k\}">/.test(app), 'the wallet pills and the Inventory wallet carry data-cur-kind');
+  ok(/class="hud-pill cur-pill \$\{extraCls\|\|''\}" data-cur-kind=/.test(app) && /<span class="inv-cell" data-cur-kind="\$\{k\}"/.test(app), 'the wallet pills and the Inventory wallet carry data-cur-kind');
   ok(/if\(!adminModeEnabled \|\| !adminAllowed\(\) \|\| !CURRENCY_META\[kind\]\) return null;/.test(app), 'adminCurrencyTap: admins in Admin Mode only'); }
 
 console.log(`eng13-2026-10-29: ${n - fail}/${n} passed`);
