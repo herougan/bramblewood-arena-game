@@ -29,7 +29,7 @@ const defs = ()=> getCardDefs();
 // ---------------- the items the game's own lists give (the lab has no row for each) ----------------
 let pool = []; // real unit cards with a picture, for the stages
 function cardOf(rarity, i){ const l = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.rarity === rarity); return l.length ? l[(i || 0) % l.length] : null; }
-function heroes(){ const l = pool.filter(d=> ['epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine'].includes(d.rarity)); return l.length ? l : pool; }
+let stars = []; const heroes = ()=> stars; // the big, rare cards: the foils' models
 const plain = d=> Object.assign({}, d, {locked:false});
 // one big card in the middle of the stage, or n in a grid
 function cardsOn(ctx, tiles, cls){
@@ -53,7 +53,7 @@ function rarityShow(r){ return async ctx=>{ // the pack moment: this rarity's ow
   const col = r.color; c.style.setProperty('--rarity-a', col); c.style.setProperty('--rarity-b', col);
   c.classList.remove('tease-rare', 'tease-epic', 'tease-legend', 'is-new'); if(TEASE[as]) c.classList.add(TEASE[as]);
   const f = $('.po2-front', c); f.innerHTML = cardTileHTML(plain(Object.assign({}, d, {rarity:r.key})), {editable:false, size:'detail'});
-  if(['mythic', 'ancient', 'divine', 'void', 'daemonic'].includes(as)) X.packTease(c, as);
+  $$('.po2-rar', c).forEach(x=>{ x.textContent = r.label; }); if(['mythic', 'ancient', 'divine', 'void', 'daemonic'].includes(as)) X.packTease(c, as);
   await ctx.wait(380); ctx.pack.flip(0); try{ SoundKit.cardFlip(); SoundKit.packReveal(RARITY_TIER_BANDS.indexOf(as)); }catch(e){}
   const more = as === 'heroic' ? X.revealHeroic : as === 'legendary' ? X.revealLegendary : ['mythic', 'ancient', 'divine', 'void', 'daemonic'].includes(as) ? e=> X.revealTop(e, as, 'A') : null;
   if(more) await more(c); await ctx.wait(900); }; }
@@ -177,9 +177,9 @@ const CSS = `
 #vrFrame .fxl-stage{background:none; overflow:visible; min-height:0; width:100%;}
 #vrFrame .fxl-stage-cards .fxl-cardrow{zoom:var(--vrz, 1.5); max-width:320px; margin:0 auto;} #vrFrame .fxl-stage-ui{overflow:hidden;} #vrFrame .fxl-ui{background:none; zoom:var(--vru, 1.1);}
 #vrFrame .fxl-screen{background:none; height:var(--vrh); display:grid;} #vrFrame .fxl-screen-cap{display:none;} #vrFrame .fxl-stage-screen{height:var(--vrh);}
-#vrFrame .fxl-stage-board, #vrFrame .fxl-stage-pack{align-self:start;} #vrFrame .fxl-packwrap{overflow:visible;} #vrFrame .fxl-po{background:none !important; overflow:visible !important;} #vrFrame .fxl-po .po2-hint, #vrFrame .fxl-po .po2-top, #vrFrame .is-solo .po2-got, #vrFrame .is-close .top-play-row, #vrFrame .is-close .bottom-play-row{visibility:hidden;}
+#vrFrame .fxl-stage-board{align-self:start;} #vrFrame .fxl-app, #vrFrame .fxl-maplayout, #vrFrame .fxl-packwrap{margin-left:auto !important; margin-right:auto !important;} #vrFrame .fxl-packwrap{overflow:visible;} #vrFrame .fxl-po{background:none !important; overflow:visible !important;} #vrFrame .fxl-po .po2-hint, #vrFrame .fxl-po .po2-top, #vrFrame .is-solo .po2-got, #vrFrame .is-solo .po2-tally, #vrFrame .is-close .top-play-row, #vrFrame .is-close .bottom-play-row{visibility:hidden;}
 #vrFrame .fxl-app .top-play-row, #vrFrame .fxl-app .battlefield{box-shadow:0 10px 40px rgba(0,0,0,.55);}
-.vr-cards{height:var(--vrh); display:grid; place-content:center; perspective:1100px;} .vr-cards .vr-slot{position:relative;}
+.vr-cards{height:var(--vrh); display:grid; place-content:center; perspective:1100px;} .vr-cards .vr-slot{position:relative; height:auto !important; aspect-ratio:4/5;}
 .vr-cards.is-one .vr-slot{--card-detail-w:min(270px, 66vw, 44vh); width:var(--card-detail-w);} .vr-cards .card-tile{width:100% !important; height:auto !important; aspect-ratio:4/5; margin:0;} .vr-cards .dc{--dc-w:100%; aspect-ratio:4/5;}
 .vr-cards.is-one::before{content:''; position:absolute; left:50%; top:50%; width:min(150vw, 900px); height:min(150vw, 900px); transform:translate(-50%, -50%); background:radial-gradient(circle, rgba(255,226,150,.34), rgba(255,200,110,.1) 38%, transparent 62%); pointer-events:none;}
 .vr-cards.is-grid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(8px, 1.6vh, 18px); width:min(100% - 24px, calc(var(--vrh)*.84)); margin:0 auto; align-content:center;} .vr-cards.is-grid .vr-slot{--card-detail-w:100%; width:100%; max-width:calc((var(--vrh) - 70px)/3*.8); margin:0 auto;}
@@ -195,11 +195,12 @@ const CSS = `
 .vr-bot{position:absolute; left:0; right:0; bottom:0; padding:12px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background:linear-gradient(rgba(6,8,4,0), rgba(6,8,4,.9) 34%); display:flex; flex-direction:column; gap:8px; align-items:center;}
 .vr-chips{display:flex; gap:6px; overflow-x:auto; max-width:100%; pointer-events:auto; scrollbar-width:none; padding:2px;} .vr-chips::-webkit-scrollbar{display:none;}
 #vfxReelUi .vr-chip{flex:none; min-height:44px; padding:0 14px; border-radius:99px; background:rgba(38,44,28,.9); font-size:14px; line-height:44px; white-space:nowrap;} #vfxReelUi .vr-chip[aria-pressed=true]{background:#ffd56e; color:#241c06;}
-.vr-ctl{display:flex; gap:2px; align-items:center; max-width:100%;} #vfxReelUi .vr-b{width:45px; height:48px; border-radius:12px; font-size:19px; line-height:48px;} #vfxReelUi .vr-b[aria-pressed=true]{background:rgba(255,213,110,.26); box-shadow:inset 0 0 0 1.5px #ffd56e;} #vfxReelUi .vr-play{width:56px; background:#ffd56e; color:#241c06; border-radius:50%; height:56px; line-height:56px; font-size:22px;} #vfxReelUi .vr-spd{font-size:14px; font-weight:800;}
+.vr-ctl{display:flex; gap:1px; align-items:center; max-width:100%;} #vfxReelUi .vr-b{width:44px; height:48px; border-radius:12px; font-size:19px; line-height:48px;} #vfxReelUi .vr-b[aria-pressed=true]{background:rgba(255,213,110,.26); box-shadow:inset 0 0 0 1.5px #ffd56e;} #vfxReelUi .vr-play{width:54px; background:#ffd56e; color:#241c06; border-radius:50%; height:54px; line-height:54px; font-size:21px;} #vfxReelUi .vr-spd{font-size:14px; font-weight:800;}
 .vr-sheet{position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:560px; height:min(72vh, 620px); pointer-events:auto; background:#171b10; border-radius:18px 18px 0 0; box-shadow:0 -8px 40px rgba(0,0,0,.7); padding:12px; box-sizing:border-box; display:flex; flex-direction:column; gap:8px; user-select:text; -webkit-user-select:text;} .vr-sheet[hidden]{display:none;}
 .vr-shead{display:flex; gap:8px; align-items:center;} .vr-shead input{flex:1; min-width:0; height:44px; box-sizing:border-box; border-radius:12px; border:1px solid #58603f; background:#0e1109; color:#f6efdb; font:600 16px 'Baloo 2', system-ui, sans-serif; padding:0 12px;} .vr-shead b{flex:1; font-size:18px;}
 #vfxReelUi .vr-sb{min-width:44px; min-height:44px; padding:0 12px; line-height:44px; border-radius:12px; background:#2a3020;} #vfxReelUi .vr-sb[aria-pressed=true]{background:#ffd56e; color:#241c06;}
 .vr-list{flex:1; overflow:auto; overscroll-behavior:contain;} #vfxReelUi .vr-row{display:flex; width:100%; gap:8px; align-items:center; min-height:44px; padding:4px 8px; border-radius:10px; text-align:left; font-weight:600;} #vfxReelUi .vr-row:hover{background:#262c1b;} .vr-row span:first-child{flex:1; min-width:0;} .vr-row small{font-size:12px; color:#c3b98f;} .vr-list p{margin:8px; font-size:14px; font-weight:600; color:#c3b98f;}
+#vfxReelUi .vr-look{position:relative; font-size:12px; margin-left:8px; padding:0 8px; border-radius:99px; background:rgba(255,255,255,.16); color:#f6efdb;} #vfxReelUi .vr-look::after{content:''; position:absolute; inset:-14px -6px;} #vfxReelUi .vr-copy{flex:none;}
 .vr-three{display:flex; gap:8px;} .vr-three button{flex:1;}
 @media (min-width:760px){ #vrFrame{--vrh:calc(100dvh - 200px);} #vfxReelUi{--n:0;} .vr-name{font-size:22px;} #vrFrame .fxl-stage-cards .fxl-cardrow{--vrz:2.1; max-width:none;} #vrFrame .fxl-ui{--vru:1.5;} .vr-cards.is-one .vr-slot{--card-detail-w:min(330px, 44vh);} .vr-ctl{gap:8px;} }
 @media (prefers-reduced-motion:reduce){ .vr-floor{animation:none; transition:none;} #vrFrame.is-cut{animation:none;} }
@@ -212,7 +213,7 @@ function draw(){
   const ui = D.createElement('div'); ui.id = 'vfxReelUi'; ui.className = 'no-i18n'; ui.setAttribute('data-fxl-keep', ''); ui.setAttribute('translate', 'no'); ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'Effects reel');
   ui.innerHTML = `<div class="vr-hit" id="vrHit"></div><div class="vr-top"><div class="vr-bar"><i id="vrBar"></i></div><div class="vr-ch" id="vrCh"></div><div class="vr-name" id="vrName"></div></div>${BTN('vrClose', '✕', 'Close the reel', 'vr-x')}
     <div class="vr-bot"><div class="vr-chips" id="vrChips" role="group" aria-label="Chapters"><button type="button" class="vr-chip" data-ch="best">🎬 Best of</button>${CHAPTERS.map(c=> `<button type="button" class="vr-chip" data-ch="${c.k}">${c.chip}</button>`).join('')}</div>
-    <div class="vr-ctl">${BTN('vrLook', 'A', 'Next look of this effect', 'vr-b vr-spd')}${BTN('vrLoop', '🔁', 'Loop this one', 'vr-b', false)}${BTN('vrPrev', '⏮', 'Previous')}${BTN('vrPlay', '⏸', 'Pause', 'vr-b vr-play')}${BTN('vrNext', '⏭', 'Next')}${BTN('vrSpeed', '1x', 'Speed', 'vr-b vr-spd')}${BTN('vrMore', '⋯', 'Sound, search and flags')}</div></div>
+    <div class="vr-ctl">${BTN('vrLoop', '🔁', 'Loop this one', 'vr-b', false)}${BTN('vrPrev', '⏮', 'Previous')}${BTN('vrPlay', '⏸', 'Pause', 'vr-b vr-play')}${BTN('vrNext', '⏭', 'Next')}${BTN('vrSpeed', '1x', 'Speed', 'vr-b vr-spd')}${BTN('vrSnd', '🔊', 'Sound', 'vr-b', true)}${BTN('vrFind', '🔍', 'Find an effect')}${BTN('vrFlag', '🚩', 'Keep, change or kill')}</div></div>
     <div class="vr-sheet" id="vrSheet" hidden></div>`;
   $$(':scope > *', D.body).forEach(e=>{ if(!/^(SCRIPT|STYLE|LINK)$/.test(e.tagName)) e.setAttribute('data-vr-off', ''); });
   D.body.prepend(st); D.body.append(ui); L.rebase();
@@ -226,12 +227,13 @@ function dress(ctx, id){
     const x = D.createElement('div'); x.innerHTML = cardTileHTML(plain(d), {editable:false, inPlay:true}); const n = x.firstElementChild;
     ['.ico', '.nm', '.stats'].forEach(s=>{ const a = $(':scope > ' + s, t), b = $(':scope > ' + s, n); if(a && b) a.innerHTML = b.innerHTML; });
     ['--rarity-a', '--rarity-b'].forEach(v=> t.style.setProperty(v, n.style.getPropertyValue(v))); });
-  if(ctx.stage === 'board' && ctx.board.el){ ctx.board.el.className = 'battlefield map-' + id + ' has-floor-art' + art19Cls(id); place(ctx, S.playing.rec); }
+  if(ctx.stage === 'board' && ctx.board.el){ ctx.board.el.className = 'battlefield map-' + id + ' has-floor-art' + art19Cls(id); place(ctx, S.playing.rec);
+    if(S.playing.chapter !== 'fields' || S.playing.own){ $$('.field-fx, .mist-pill', ctx.board.el).forEach(x=> x.remove()); const k = $('.sky-fx', ctx.board.el); if(k) k.className = 'sky-fx tone-day'; } } // the capture's own rain and mist only where weather is the subject
 }
 // The board in the middle of the screen, and close up on a phone unless the look reaches for the castles, the hand or the HUD (then the whole board is in view)
 function place(ctx, rec){
-  const app = ctx.board.app, st = ctx.root, fr = $('#vrFrame'), W0 = fr.clientWidth, H0 = fr.clientHeight, z0 = parseFloat(app.style.zoom) || 1, close = W0 < 760 && !WIDE.test(rec.variants.map(v=> v.raw).join(' ')), z = z0*(close ? 1.42 : 1);
-  st.classList.toggle('is-close', close); if(close){ app.style.zoom = z.toFixed(4); app.style.setProperty('margin-left', (-(app.offsetWidth*z - W0)/2/z).toFixed(1) + 'px', 'important'); }
+  const app = ctx.board.app, st = ctx.root, fr = $('#vrFrame'), W0 = fr.clientWidth, H0 = fr.clientHeight, z0 = parseFloat(app.style.zoom) || 1, close = !WIDE.test(rec.variants.map(v=> v.raw).join(' '));
+  st.classList.toggle('is-close', close); if(close){ const z = z0*(W0 < 760 ? 1.42 : Math.max(1, Math.min(1.8, (H0 - 24)/ctx.board.el.getBoundingClientRect().height))); app.style.zoom = z.toFixed(4); app.style.setProperty('margin-left', (-(app.offsetWidth*z - W0)/2/z).toFixed(1) + 'px', 'important'); }
   const top = st.getBoundingClientRect().top, bf = ctx.board.el.getBoundingClientRect(), box = close ? bf : app.getBoundingClientRect(), a = box.top, h = box.height;
   st.style.marginTop = ((H0 - h)/2 - (a - top)).toFixed(1) + 'px';
 }
@@ -241,11 +243,10 @@ const WIDE = /castle|hand\b|hud|leader|pills|hqTile|\.field|deck|grave|LabGame\.
 const cur = ()=> S.list[S.i];
 function label(it){
   const c = CHAPTERS.find(x=> x.k === it.chapter), l = S.list, of = l.filter(x=> x.chapter === it.chapter), v = it.rec.variants, k = S.look || liveLook(it.rec);
-  $('#vrCh').innerHTML = `${esc(c.name)} · ${of.indexOf(it) + 1} of ${of.length}<span class="vr-st${it.lab ? ' is-lab' : ''}">${it.lab ? 'lab only' : 'live'}</span>`; $('#vrName').textContent = it.name;
-  const lk = $('#vrLook'); lk.textContent = v.length > 1 ? `${v.indexOf(k) + 1}/${v.length}` : '1/1'; lk.style.opacity = v.length > 1 ? 1 : .35;
+  $('#vrCh').innerHTML = `${esc(c.name)} · ${of.indexOf(it) + 1} of ${of.length}<span class="vr-st${it.lab ? ' is-lab' : ''}">${it.lab ? 'lab only' : 'live'}</span>${v.length > 1 ? `<button type="button" class="vr-look" id="vrLook" aria-label="Next look of this effect">Look ${v.indexOf(k) + 1} of ${v.length} ▸</button>` : ''}`; $('#vrName').textContent = it.name;
   $$('.vr-chip').forEach(b=>{ const on = b.dataset.ch === S.run; b.setAttribute('aria-pressed', on); if(on && S.chip !== S.run){ S.chip = S.run; b.scrollIntoView({block:'nearest', inline:'center'}); } });
 }
-function paint(){ const p = $('#vrPlay'); p.textContent = S.on ? '⏸' : '▶'; p.setAttribute('aria-label', S.on ? 'Pause' : 'Play'); $('#vrLoop').setAttribute('aria-pressed', !!S.loop); $('#vrSpeed').textContent = L.speed + 'x'; }
+function paint(){ const p = $('#vrPlay'); p.textContent = S.on ? '⏸' : '▶'; p.setAttribute('aria-label', S.on ? 'Pause' : 'Play'); $('#vrLoop').setAttribute('aria-pressed', !!S.loop); $('#vrSpeed').textContent = L.speed + 'x'; const n = $('#vrSnd'); n.textContent = S.sound ? '🔊' : '🔇'; n.setAttribute('aria-pressed', S.sound); }
 function next(ms){ clearTimeout(S.t); S.t = S.h.st.call(W, ()=> step(1), ms); }
 async function show(){ // the item under the cursor: sweep the last one away, cut, play; on() moves along by itself on the beat, hold / loop let it finish
   const me = ++S.tok, it = cur(), h = S.h; clearTimeout(S.t); S.n++;
@@ -266,29 +267,30 @@ function play(on){ S.on = on; if(on) S.loop = false; paint(); if(on) show(); els
 function run(k, id){ S.run = k; S.look = null; S.list = k === 'best' ? bestOf() : ITEMS.filter(i=> i.chapter === k); S.i = Math.max(0, id ? S.list.findIndex(i=> i.id === id) : 0); if(S.on || !S.reduce || id) show(); else still(); }
 function speed(){ const s = [1, 2, .5]; L.setSpeed(s[(s.indexOf(L.speed) + 1) % 3]); paint(); if(S.on) show(); }
 
-// ---------------- the sheet: sound, search, flags ----------------
-function sheet(q){
-  const s = $('#vrSheet'), it = cur(), f = flags(); if(q === undefined) S.on && play(false);
-  s.hidden = false; s.innerHTML = `<div class="vr-shead"><input id="vrQ" type="search" placeholder="Find an effect" aria-label="Find an effect" autocomplete="off">${BTN('vrSnd', S.sound ? '🔊' : '🔇', S.sound ? 'Sound on' : 'Sound off', 'vr-sb', S.sound)}${BTN('vrShut', '✕', 'Back to the reel', 'vr-sb')}</div>
-    <div class="vr-ch">${esc(it.name)}</div><div class="vr-three" role="group" aria-label="Flag this effect">${[['keep', '💚 Keep'], ['change', '✏️ Change'], ['kill', '🗑️ Kill']].map(([k, n])=> `<button type="button" class="vr-sb" data-flag="${k}" aria-pressed="${f[it.id] === k}">${n}</button>`).join('')}<button type="button" class="vr-sb" id="vrCopy">📋 Copy ${Object.keys(f).length}</button></div><div class="vr-list" id="vrList"></div>`;
-  $('#vrQ').addEventListener('input', e=> rows(e.target.value)); rows('');
+// ---------------- the sheet: search, or the flags ----------------
+function sheet(mode){
+  const s = $('#vrSheet'), it = cur(), f = flags(), flag = mode === 'flag'; if(s.hidden) S.was = S.on; if(S.on) play(false); $('#vfxReelUi').classList.add('has-sheet');
+  s.hidden = false; s.innerHTML = `<div class="vr-shead">${flag ? `<b>${esc(it.name)}</b>` : '<input id="vrQ" type="search" placeholder="Find an effect" aria-label="Find an effect" autocomplete="off">'}${BTN('vrShut', '✕', 'Back to the reel', 'vr-sb')}</div>`
+    + (flag ? `<div class="vr-three" role="group" aria-label="Flag this effect">${[['keep', '💚 Keep'], ['change', '✏️ Change'], ['kill', '🗑️ Kill']].map(([k, n])=> `<button type="button" class="vr-sb" data-flag="${k}" aria-pressed="${f[it.id] === k}">${n}</button>`).join('')}</div>` : '')
+    + '<div class="vr-list" id="vrList"></div>' + (flag ? `<button type="button" class="vr-sb vr-copy" id="vrCopy">📋 Copy the list (${Object.keys(f).length})</button>` : '');
+  const q = $('#vrQ'); if(q){ q.addEventListener('input', ()=> rows(q.value, false)); q.focus({preventScroll:true}); } rows('', flag);
 }
-function rows(q){ q = q.trim().toLowerCase(); const f = flags(), hit = q ? ITEMS.filter(i=> (i.name + ' ' + i.id).toLowerCase().includes(q)) : ITEMS.filter(i=> f[i.id]), row = i=> `<button type="button" class="vr-row" data-go="${esc(i.id)}"><span>${esc(i.name)}</span><small>${esc(f[i.id] || '')} ${i.lab ? 'lab only' : ''} ${esc(CHAPTERS.find(c=> c.k === i.chapter).name)}</small></button>`;
-  $('#vrList').innerHTML = (q ? (hit.length ? hit.slice(0, 60).map(row).join('') : '<p>Nothing by that name.</p>') : (hit.length ? hit.map(row).join('') : '<p>Flag an effect and it is listed here, ready to copy.</p>')
-    + (failed.size ? `<p>Skipped, they did not play here (${failed.size}):</p>` + [...failed].map(([id, m])=> `<p>${esc((L.byId.get(id) || {}).name || id)}: ${esc(m)}</p>`).join('') : '') + `<p>${ITEMS.length} effects in the reel. ${noDemo.length} more live ones have no demo in the Effects Lab yet.</p>`); }
-function shut(){ $('#vrSheet').hidden = true; }
+function rows(q, flag){ q = q.trim().toLowerCase(); const f = flags(), hit = flag ? ITEMS.filter(i=> f[i.id]) : q ? ITEMS.filter(i=> (i.name + ' ' + i.id).toLowerCase().includes(q)) : [], row = i=> `<button type="button" class="vr-row" data-go="${esc(i.id)}"><span>${esc(i.name)}</span><small>${esc([f[i.id], i.lab ? 'lab only' : '', CHAPTERS.find(c=> c.k === i.chapter).name].filter(Boolean).join(' · '))}</small></button>`;
+  $('#vrList').innerHTML = hit.slice(0, 80).map(row).join('') + (hit.length ? '' : `<p>${flag ? 'Nothing flagged yet.' : q ? 'Nothing by that name.' : ITEMS.length + ' effects in the reel.'}</p>`)
+    + (!flag && !q && failed.size ? `<p>Skipped, they did not play here (${failed.size}):</p>` + [...failed].map(([id, m])=> `<p>${esc((L.byId.get(id) || {}).name || id)}: ${esc(m)}</p>`).join('') : ''); }
+function shut(){ $('#vrSheet').hidden = true; $('#vfxReelUi').classList.remove('has-sheet'); }
 
 function onClick(e){ const b = e.target.closest('button'); if(!b || !S) return; const id = b.id;
   if(b.dataset.ch){ S.loop = false; S.on = !S.reduce; paint(); run(b.dataset.ch); }
   else if(b.dataset.go){ const it = ITEMS.find(i=> i.id === b.dataset.go); shut(); S.on = false; S.loop = false; failed.delete(it.id); paint(); run(it.chapter, it.id); }
-  else if(b.dataset.flag){ setFlag(cur().id, b.dataset.flag); sheet(null); }
+  else if(b.dataset.flag){ setFlag(cur().id, b.dataset.flag); if(S.was){ shut(); S.on = true; paint(); step(1); } else sheet('flag'); } // flagged while it played: on with the reel
   else if(id === 'vrClose') close(); else if(id === 'vrPlay') play(!S.on); else if(id === 'vrPrev') step(-1); else if(id === 'vrNext') step(1);
-  else if(id === 'vrLoop'){ S.loop = !S.loop; if(S.loop) S.on = true; paint(); show(); } else if(id === 'vrSpeed') speed(); else if(id === 'vrMore') sheet(); else if(id === 'vrShut') shut();
+  else if(id === 'vrLoop'){ S.loop = !S.loop; if(S.loop) S.on = true; paint(); show(); } else if(id === 'vrSpeed') speed(); else if(id === 'vrFind') sheet('find'); else if(id === 'vrFlag') sheet('flag'); else if(id === 'vrShut'){ shut(); if(S.was) play(true); }
   else if(id === 'vrLook'){ const v = cur().rec.variants; if(v.length > 1){ S.look = v[(v.indexOf(S.look || liveLook(cur().rec)) + 1) % v.length]; S.on = false; paint(); show(); } }
-  else if(id === 'vrSnd'){ S.sound = !S.sound; sound(S.sound); sheet(null); }
+  else if(id === 'vrSnd'){ S.sound = !S.sound; sound(S.sound); paint(); }
   else if(id === 'vrCopy'){ const t = flagText(), done = ok=>{ const c = $('#vrCopy'); if(c) c.textContent = ok ? 'Copied' : 'Copy failed'; }; if(!t){ done(false); return; } try{ navigator.clipboard.writeText(t).then(()=> done(true), ()=> done(false)); }catch(err){ done(false); } } }
 function onKey(e){ if(!S) return; const typing = e.target && e.target.id === 'vrQ', open = !$('#vrSheet').hidden;
-  if(e.key === 'Escape'){ open ? shut() : close(); } else if(typing || e.key === 'Tab' || ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#vfxReelUi button'))){ e.stopImmediatePropagation(); return; }
+  if(e.key === 'Escape'){ open ? $('#vrShut').click() : close(); } else if(typing || e.key === 'Tab' || ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#vfxReelUi button'))){ e.stopImmediatePropagation(); return; }
   else if(e.key === 'ArrowRight') step(1); else if(e.key === 'ArrowLeft') step(-1); else if(e.key === ' ') play(!S.on); else return;
   e.preventDefault(); e.stopImmediatePropagation(); }
 function onErr(e){ if(S && S.playing){ fail(S.playing.id, e.error || e.reason || e.message); e.preventDefault(); } } // a late throw, from one of the effect's own timers
@@ -297,7 +299,8 @@ function wireHit(){ const el = $('#vrHit'); let p = null; el.addEventListener('p
 
 let ready = false;
 function prepare(){ if(ready) return; ready = true;
-  pool = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !isEasterEgg(d) && !d.isCastle).sort((a, b)=> hashStr(a.id) - hashStr(b.id)).slice(0, 60);
+  const all = Object.values(defs()).filter(d=> d.art && !d.test && !d.token && d.name && (d.cardType || 'unit') === 'unit' && !isEasterEgg(d) && !d.isCastle).sort((a, b)=> hashStr(a.id) - hashStr(b.id)); pool = all.slice(0, 60);
+  stars = all.filter(d=> ['epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine'].includes(d.rarity)); if(!stars.length) stars = pool;
   if(W.LabGame){ const m0 = LabGame.match; LabGame.match = (ctx, x)=>{ const m = m0(ctx, Object.assign({}, x || {}, {fxLib:true})); if(S) matchState = m; return m; }; } // the game's own `matchState`, for the functions that read it
   buildOwn();
   L.list().forEach(r=> r.variants.forEach(v=>{ const p = v.raw = v.play; v.play = ctx=>{ const h = S && S.h; if(!h) return; h.zone++; try{ if(!r.entry.reel || r.stage === 'board') dress(ctx, S.floorId); const x = p(ctx); return x && x.then ? x.then(null, e=>{ fail(r.id, e); }) : x; }catch(e){ fail(r.id, e); }finally{ h.zone--; } }; }));

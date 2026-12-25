@@ -751,3 +751,4 @@ run node tests/uiswarm1-village-2026-12-25.js   # 2026-12-25 (package UISWARM1-V
 run node tests/uiswarm1-shop-2026-12-25.js   # 2026-12-25 (UISWARM1-SHOP, CRIT2-4; playwright): pack summary at 390: tiles 100+ px, names 9+ px, no badge over a name, Done hit-tests itself
 run node tests/cleanup1p1-2026-12-25.js   # 2026-12-25 (package CLEANUP1-P1; playwright): dated notes are the lazy card-notes file; the Admin detail and editor show them; a failed load blanks nothing
 run node tests/uiswarm1-forge-2026-12-25.js   # 2026-12-25 (package UISWARM1-FORGE): "First Steps in the Forge" needs a card above its starting level (a stored Level 1 on a Level 1 card does not count)
+run node tests/vfxreel1-2026-12-25.js   # 2026-12-25 (package VFXREEL1; playwright): the Admin effects reel holds every finish, rarity and live lab effect; no button and no fetch for players; 20 items play; close leaves no canvas, timer patch or stand-in fight
