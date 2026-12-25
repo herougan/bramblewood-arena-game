@@ -2963,9 +2963,23 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-25T10:09:53",
-   "updated": "2026-12-25T10:09:53",
+   "updated": "2026-12-25T10:16:42",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTFIX-NIGHT",
+   "kind": "package",
+   "branch": "testfixnight",
+   "worktree": "/home/claude/wt-testfixnight",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T10:20:50",
+   "updated": "2026-12-25T10:20:50",
    "last_log_line": "",
    "review": "SHIP"
   }
