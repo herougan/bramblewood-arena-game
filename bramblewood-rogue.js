@@ -49,13 +49,13 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-65% of the time (every road boss
   // measured; Maps 9-23 were won 70-98%); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
-  // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT and CARD_OUT never offered.
+  // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
     HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[8, 24, 28, 30, 34, 35, 37, 38, 40], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
-    ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'], CARD_OUT:[],
+    ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -194,10 +194,11 @@ function foeFor(ctx, run, kind, row, lane){
 }
 // Card offers come from the act's map lists: never tokens, test, Easter-egg, hero, raid or Leader cards, nor one over its copy or rank cap.
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
+const POOLS_OF = new WeakMap(); // EXBAL2 (2026-12-25): an act's whole list once per ctx (a tenth of a bot's walk)
 function cardPool(ctx, act, run){
-  const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
-  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id)) && !(isLoop(run) && EX.L5.CARD_OUT.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
-  return [...out].sort();
+  const a = Math.min(act, EX.ACT_MAPS.length), memo = POOLS_OF.get(ctx) || {}, U = run && run.unlocked && run.unlocked.cards; POOLS_OF.set(ctx, memo); // a round run's act 4 deals from Maps 14-20 (plan 1a)
+  if(!memo[a]){ const [lo, hi] = EX.ACT_MAPS[a - 1], out = new Set(); for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); }); memo[a] = [...out].sort(); }
+  return U ? memo[a].filter(id=> U.includes(id)) : memo[a].slice(); // EXPASYNC2B: only unlocked cards
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
 // Rarity by stop (spec 4a): fights Common / Uncommon, 10% a slot Rare; elites Rare+; bosses Rare to Epic; else the nearest rarity.
@@ -301,9 +302,9 @@ function mergeEffects(eff, m){
   return out;
 }
 // Each fight: your bramble's Armour and Shield, Lumber and opening cards, the foe's bramble and hand (capped), from the fx and the Forge's Bramble stats.
-function fightMods(run){ const br = brOf(run);
-  return {arm: Math.min(EX.ARM_CAP, fxSum(run, 'arm') + br.arm), sh: fxSum(run, 'sh') + br.sh, lumber: fxSum(run, 'lumber'), draw: fxSum(run, 'draw'),
-    foeHp: Math.min(EX.FOE_HP_CAP, fxSum(run, 'foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, fxSum(run, 'foeHand')),
+function fightMods(run, L){ const br = brOf(run); L = L || fxList(run); const sum = k=> L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); // L: the run's fxList, when the caller has it (EXBAL2)
+  return {arm: Math.min(EX.ARM_CAP, sum('arm') + br.arm), sh: sum('sh') + br.sh, lumber: sum('lumber'), draw: sum('draw'),
+    foeHp: Math.min(EX.FOE_HP_CAP, sum('foeHp')), foeHand: Math.min(EX.FOE_HAND_CAP, sum('foeHand')),
     ...(run.v === ROUND_V ? {hp: Math.max(EX.RD.HP[0] - fightHp(run.round), run.hp - EX.HP + (run.rest | 0))} : {})}; } // EXPASYNC2B (EXA-18): a v 4 bramble starts at fightHp + this
 // (the run's Health gains, costs, heals and a Rest), never under EX.RD.HP[0] (review 12-24: Drain, Reagent and Blood Price were sized for the 50 Heart)
 const fightHp = r=> Math.min(EX.RD.HP[1], EX.RD.HP[0] + r);
@@ -787,18 +788,17 @@ function form10(ctx, id){ // a card's Level 10 stats and skills, once per ctx
   Object.keys(ls).map(Number).sort((a, b)=> a - b).forEach(k=> Object.assign(e, ls[k])); if(lb) Object.assign(e, lb.skills);
   const f = {unit: d.attack != null || d.health != null, atk: Number(L.attack) || 0, hp: Number(L.health) || 0, cost: Number(d.cost) || 0, wait: Number(d.wait) || 0, e};
   memo.set(id, f); return f; }
-const clone = o=> JSON.parse(JSON.stringify(o));
 const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : isObj(v) && typeof v.v === 'number' ? v.v : Array.isArray(v) ? v.length : 1;
 // The run as numbers: the army's mean card with every add-on, then what the bramble, the field and the artefacts bring to each fight.
-function feats(ctx, run){ // (oneShare and left are defined with BOT below)
-  const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run), LA = L.filter(f=> f.army), one = oneShare(run); let n = 0;
+function feats(ctx, run, L){ // (oneShare and left are defined with BOT below)
+  L = L || fxList(run); const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, LA = L.filter(f=> f.army), one = oneShare(run); let n = 0;
   Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id, LA); n += c;
     const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), dr = (1 - one) * (p.drill | 0) /* one match only */, atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk - dr) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp - dr) : 0;
     put('atk', c * atk); put('hp', c * hp); put('body', c * Math.sqrt(atk * hp)); put('cost', c * f.cost); put('wait', c * f.wait);
     Object.keys(e).forEach(k=> put(k === 'triggers' ? 'trig' : k === 'twinStrike' ? 'twinStrike' : SKILLS.includes(k) ? k : 'other', c * (k === 'twinStrike' ? (e[k] ? atk : 0) : amount(e[k])))); });
   Object.keys(x).forEach(k=> x[k] /= Math.max(1, n));
   ['atk', 'hp', 'cost', 'wait'].forEach(k=> put(k + '2', x[k] ? x[k] * x[k] / (k === 'hp' ? 10 : 1) : 0)); put('n2', n * n / 100); // the curve: what one more point is worth falls or rises with how much there is
-  const fm = fightMods(run), ph = L.filter(f=> f.phase).map(f=> f.phase).pop(), kinds = new Set(); L.forEach(f=> [].concat(f.fk || []).forEach(k=> kinds.add(k)));
+  const fm = fightMods(run, L), ph = L.filter(f=> f.phase).map(f=> f.phase).pop(), kinds = new Set(); L.forEach(f=> [].concat(f.fk || []).forEach(k=> kinds.add(k)));
   put('n', n / 10); put('bHp', fm.hp / 10); ['arm', 'sh', 'lumber', 'draw', 'foeHand'].forEach(k=> put('b_' + k, fm[k])); put('b_foeHp', fm.foeHp / 10);
   kinds.forEach(k=> put('fk_' + k, k === 'guards' ? x.guardian || 0 : k === 'raptors' ? x.flying || 0 : 1));
   if(ph === 'day') put('ph_day', x.diurnal || 0); if(ph === 'night') put('ph_night', x.nocturnal || 0); if(L.some(f=> f.tide)) put('ph_tide', x.tide || 0);
@@ -820,12 +820,12 @@ const oneShare = run=> Math.min(0.9, BOT.ONE[Math.max(1, Math.min(3, run.hearts)
 const misWorth = p=> 1 - Math.pow(1 - p, 4); // met within the next four fights
 function misOf(run, fresh){ const ids = Object.keys(BOT.MIS), all = ids.reduce((a, k)=> a + misWorth(BOT.MIS[k]), 0) / ids.length, held = (run.missions || []).filter(m=> own(BOT.MIS, m.id));
   return BOT.SH * EX.L5.MISSION * held.reduce((a, m)=> a + (fresh ? all : misWorth(BOT.MIS[m.id])), 0); } // fresh: missions not yet seen count as the average one (never a peek at the deal)
-function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
+function worth(ctx, run){ const L = fxList(run), x = feats(ctx, run, L); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
   Object.keys(BOT.RUN).forEach(k=>{ v += BOT.RUN[k] * left(run) * L.reduce((a, f)=> a + (Number(f[k]) || 0), 0); });
   if(run.rest) v -= (1 - oneShare(run)) * (BOT.W.bHp || 0) * run.rest / 10; // a Rest is for one fight
   return v + BOT.SH * Math.min(run.shells, BOT.SAVE) + BOT.SH2 * Math.max(0, run.shells - BOT.SAVE); }
 // A copy an answer may be tried on: what choose() writes is copied, the rest (rolled options, the goods, a kept Shop) shared.
-function lite(run){ const p = run.pending, P = {}; Object.keys(run.patches).forEach(id=> P[id] = clone(run.patches[id]));
+function lite(run){ const p = run.pending, P = {}; Object.keys(run.patches).forEach(id=>{ const q = P[id] = Object.assign({}, run.patches[id]); q.add = Object.assign({}, q.add); if(q.enh) q.enh = Object.assign({}, q.enh); /* q.trig and q.tech are replaced, never written into */ });
   return Object.assign({}, run, {log: [], opps: [], army: Object.assign({}, run.army), levels: Object.assign({}, run.levels), patches: P, relics: run.relics.slice(), boons: run.boons.slice(), field: run.field.slice(), fx: run.fx.slice(), missions: run.missions.map(m=> Object.assign({}, m)),
     pending: p && Object.assign({}, p, p.steps ? {steps: p.steps.slice()} : p.stock ? {stock: p.stock.slice(), sold: p.sold.slice()} : {})}); }
 // Every answer the run may give now, Merges apart (the start apart too: 3 of 6 picked one at a time).
