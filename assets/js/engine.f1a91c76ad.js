@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=fd943dcbcf", "es": "assets/lang/es.js?v=36883f5bf0", "fr": "assets/lang/fr.js?v=06c48fde41", "id": "assets/lang/id.js?v=a881c9e7ad", "it": "assets/lang/it.js?v=f7a3e1cecf", "ja": "assets/lang/ja.js?v=cab739a56e", "ko": "assets/lang/ko.js?v=391a7d8ca5", "pt": "assets/lang/pt.js?v=e8176bbb67", "ta": "assets/lang/ta.js?v=84a3d6249b", "tl": "assets/lang/tl.js?v=45e19cac3f", "zh-Hans": "assets/lang/zh-Hans.js?v=9d4a1ed519", "zh-Hant": "assets/lang/zh-Hant.js?v=6ff1cf0d9f"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=44de8d93eb", "es": "assets/lang/es.js?v=934e1619f4", "fr": "assets/lang/fr.js?v=f45aeef9d9", "id": "assets/lang/id.js?v=b4fac56224", "it": "assets/lang/it.js?v=496373c9c7", "ja": "assets/lang/ja.js?v=00952c6777", "ko": "assets/lang/ko.js?v=f2d9272624", "pt": "assets/lang/pt.js?v=b889f78d00", "ta": "assets/lang/ta.js?v=62ca5fd2f9", "tl": "assets/lang/tl.js?v=18cba70553", "zh-Hans": "assets/lang/zh-Hans.js?v=b1060ea00d", "zh-Hant": "assets/lang/zh-Hant.js?v=2123289780"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31491,7 +31491,9 @@ const TEXT =  {
   "ui.ex-tut-forge": "The Forge toughens your cards and your bramble for the whole run.",
   "ui.ex-tut-altar": "The Altar trades: give something up for something better.",
   "ui.ex-tut-temple": "The Temple blesses the ground of every match to come.",
-  "ui.ex-tut-tree": "Tap your Level to open the Trail Tree."
+  "ui.ex-tut-tree": "Tap your Level to open the Trail Tree.",
+  "ui.ex4-task-goals": "Meet {n} boss goals",
+  "ui.ex4-task-missions": "Complete {n} missions"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

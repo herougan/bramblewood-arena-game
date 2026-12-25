@@ -1,0 +1,6 @@
+{
+ "tx": {
+  "ui.ex4-task-goals": {"en": "Meet {n} boss goals", "fr": "Remplir {n} objectifs de boss", "de": "Erfülle {n} Bossziele", "es": "Cumple {n} objetivos de jefe", "it": "Completa {n} obiettivi del boss", "pt": "Cumpra {n} metas de chefe", "tl": "Abutin ang {n} layunin ng boss", "ta": "{n} தலைவன் இலக்குகளை எட்டு", "id": "Capai {n} target bos", "zh-Hans": "达成{n}个首领目标", "zh-Hant": "達成{n}個首領目標", "ja": "ボス目標を{n}個達成", "ko": "보스 목표 {n}개 달성"},
+  "ui.ex4-task-missions": {"en": "Complete {n} missions", "fr": "Accomplir {n} missions", "de": "Schließe {n} Missionen ab", "es": "Completa {n} misiones", "it": "Completa {n} missioni", "pt": "Complete {n} missões", "tl": "Tapusin ang {n} misyon", "ta": "{n} பணிகளை முடி", "id": "Selesaikan {n} misi", "zh-Hans": "完成{n}个任务", "zh-Hant": "完成{n}個任務", "ja": "ミッションを{n}個達成", "ko": "임무 {n}개 완수"}
+ }
+}
