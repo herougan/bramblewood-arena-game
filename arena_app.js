@@ -8964,7 +8964,7 @@ function renderCodex(){
   if(codexSubTab==='skills' && !tabOpen('skillcodex')) codexSubTab = 'browse';
   if(codexSubTab==='maps' && !tabOpen('mapcodex')) codexSubTab = 'browse';
   if(codexSubTab==='skills'){ renderSkillBook(body); return; } // 2026-10-18 (package C): the skills book (skillCodexHTML was the list)
-  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); return; } // 2026-11-14 (package UI54): map scrolls
+  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); storyTwoShelf(body); /* 2026-12-25 (STORY2) */ return; } // 2026-11-14 (package UI54): map scrolls
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
@@ -21926,17 +21926,18 @@ function storyGuideArrive(map, o){
     { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
         s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
-    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    if(!(o && o.now) && storyTwoArrive(map)) return; // 2026-12-25 (STORY2): a story beat just reached goes first; the map's own lines come with the next visit
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map) && !storyTwoHere(map.id))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
 }
 // the ender's panel opens: its forecast line, until the ender is beaten
 function storyGuideEnder(map, node){
-  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map)) return;
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map) || storyTwoHere(map.id)) return;
     const fl = loadDialogueFlags(), rows = S1L.filter(r=> r[2] === 'end' && s1lAt(r, map) && !fl['s1l:' + r[0]]); if(rows.length) s1lPlay(map, rows); }catch(err){}
 }
 // The Thistle Baron (1-5): two lines on the stage before the first fight (a boss scene), a bark the round before each prick, and results lines
 function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
-function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
+function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') && storyBanterHere(mapId, node) ? bossBanterId() : null; }
 function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; } // the engine pricks in round r when r > 1 and r % every === 0 (bossGimmickTick): the bark is in the round before
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
@@ -21959,6 +21960,33 @@ function storyResultsHTML(m){
     return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
 }
 // STORY1LINES:END
+// STORY2:BEGIN (2026-12-25, package STORY2, owner 12-25 11:16): "Where did the river go?" (docs/design/story2-2026-12-25.md). A small beat every 3 maps (a line or two in the
+// dock, after the map's second win), a big one every 7 (the stage, after its last fight is first cleared); Maps 21 and 42 have only the big one. The beats and their
+// lines: bramblewood-story2.js, loaded when one is due. Off plays none, Short the big ones in two lines. Flags: s2:<map> with the other story flags.
+function storyTwoKind(n){ return !(n >= 3 && n <= 49) ? '' : n % 7 === 0 ? 'big' : n % 3 === 0 ? 'small' : ''; }
+// the beat this map will show at the current setting: its forecast line and the shared boss banter then stay silent (2 story moments a map at most)
+function storyTwoHere(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), k = m && !m.sub ? storyTwoKind(mapNumberOf(mapId)) : '', mode = storyScenesMode(); return mode === 'full' || (mode === 'short' && k === 'big') ? k : ''; }
+function storyBanterHere(mapId, node){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), e = m && mapEnderNodeOf(mapId); return !!e && e.key === node.key && !storyTwoHere(mapId) && !S1L.some(r=> r[2] === 'end' && s1lAt(r, m)); }
+// the beat to play now, 0 for none. The first look on a save marks everything already behind the player, and of several reached at once only the furthest plays:
+// the others go straight to the "Story so far" list, so nobody gets a flood.
+function storyTwoDue(){
+  const fl = loadDialogueFlags(), done = new Set(loadConquestProgress().completed || []), mode = storyScenesMode();
+  const won = (id, k)=> done.has(conquestNodeId(id, k)), at = [];
+  for(let n = 3; n <= 49; n++){ const k = storyTwoKind(n); if(!k || fl['s2:' + n]) continue; const id = mapIdAt(n), e = mapEnderNodeOf(id); if(!e) continue;
+    if(won(id, e.key) || (k === 'small' && CONQUEST_MAPS.find(x=> x.id === id).nodes.filter(x=> won(id, x.key)).length >= 2)) at.push(n); }
+  const n = !fl['s2:on'] || mode === 'off' ? 0 : at.filter(x=> mode === 'full' || storyTwoKind(x) === 'big').pop() || 0;
+  if(!fl['s2:on']) setDialogueFlag('s2:on', true);
+  at.forEach(x=>{ if(x !== n) setDialogueFlag('s2:' + x, true); });
+  return n;
+}
+function storyTwoArrive(map){
+  const n = storyTwoDue(); if(!n) return false; s1lRun = true;
+  (async ()=>{ try{ await ensureGroup('story2'); await sleep(1200); // the map settles first: a level-up, a chest or a pack opens before the story (s1lBusy waits for them)
+      if(await s1lWhenFree(map) && await BramblewoodStory2.play(n)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; } })();
+  return true;
+}
+function storyTwoShelf(body){ if(Object.keys(loadDialogueFlags()).some(k=> /^s2:\d/.test(k))) ensureGroup('story2').then(()=> BramblewoodStory2.shelf(body)).catch(()=>{}); }
+// STORY2:END
 // ---- Conquest-first onboarding (2026-10-03, explicit: "When you finish the tutorial, the leaves
 // push apart, and your map is revealed. At the start, there isn't even the map tab, just this small
 // map and possibility. No shop, no deck edit. But as you conquer, you spot 'game interactibles' as

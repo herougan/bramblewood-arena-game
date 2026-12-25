@@ -56,6 +56,7 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8")
 _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
 raid_bosses_literal = json.dumps(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8")), ensure_ascii=False)
+_story2_src = open(SCRATCH + "bramblewood-story2.js", encoding="utf-8").read()  # 2026-12-25 (package STORY2): the road's story beats, a file of their own fetched when one is due (ensureGroup('story2'))
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
@@ -76,6 +77,7 @@ app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").r
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
+if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>
@@ -761,12 +763,13 @@ if not INLINE:
     import subprocess as _spg, tempfile as _tf
     _app_text = out[_a + len(_AB):_b]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:])
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _story2_src)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
+    _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
