@@ -290,7 +290,7 @@ begin
   select cfg, limits into c, l from public.rank_config where id = 1;
   r := public.rank_row(u, p_kind);   -- the row's lock makes this player's calls one at a time
   select * into e from public.rank_events where profile_id = u and kind = p_kind and ref = p_ref;
-  if found then return jsonb_build_object('status', e.status); end if;
+  if found then return jsonb_build_object('status', e.status, 'state', r.state); end if;
   perform public.bump_gain_budget(u::text, 'rank-start', (l ->> 'startsDay')::bigint, interval '1 day', 1);
   for e in select * from public.rank_events where profile_id = u and kind = p_kind and status = 'open' loop perform public.rank_lapse(e.id); end loop;
   select * into r from public.player_ranks where profile_id = u and kind = p_kind;
@@ -301,20 +301,20 @@ begin
   end if;
   opp := least(target + (l ->> 'oppBand')::float8, greatest(target - (l ->> 'oppBand')::float8, coalesce(opp, target)));
   insert into public.rank_events (profile_id, kind, ref, opp_pts) values (u, p_kind, p_ref, opp);
-  return jsonb_build_object('status', 'open', 'target', round(target));
+  return jsonb_build_object('status', 'open', 'target', round(target), 'state', r.state);   -- the rank this fight starts from: the client takes it over
 end $$;
 
 -- p_outcome: Collection 1 won, 0 drawn, -1 lost; the Expedition: the run's wins, 0-10.
 create or replace function public.rank_report(p_kind text, p_ref text, p_outcome int) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := public.rank_who(); l jsonb; e public.rank_events; o jsonb; secs float8;
+declare u uuid := public.rank_who(); l jsonb; r public.player_ranks; e public.rank_events; o jsonb; secs float8;
 begin
   if p_kind is null or p_kind not in ('collection', 'expedition') then raise exception 'unknown rank kind'; end if;
   if p_outcome is null or (p_kind = 'collection' and p_outcome not between -1 and 1) or (p_kind = 'expedition' and p_outcome not between 0 and 10) then raise exception 'bad outcome'; end if;
   select limits into l from public.rank_config where id = 1;
-  perform public.rank_row(u, p_kind);
+  r := public.rank_row(u, p_kind);
   select * into e from public.rank_events where profile_id = u and kind = p_kind and ref = p_ref;
   if not found then return '{"status":"unknown"}'::jsonb; end if;
-  if e.status <> 'open' then return jsonb_build_object('status', e.status, 'already', true) || coalesce(e.result, '{}'::jsonb); end if;   -- once only
+  if e.status <> 'open' then return jsonb_build_object('status', e.status, 'already', true, 'state', r.state) || coalesce(e.result, '{}'::jsonb); end if;   -- once only
   secs := extract(epoch from now() - e.opened_at);
   if secs > (l -> 'openH' ->> p_kind)::float8 * 3600 then perform public.rank_lapse(e.id); return '{"status":"lapsed"}'::jsonb; end if;
   if (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < p_outcome * (l ->> 'runSec')::float8) then

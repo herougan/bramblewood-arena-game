@@ -60,18 +60,18 @@ async function rankFlush(kind){ // a result the network lost, sent before anythi
 }
 // the server's answer to a report, into the save; returns what to show
 function rankTake(kind, s, d){
-  const out = d.state ? rankOut(kind, rankState(kind, s), d.state, d) : d.already && d.after ? {a: d.after, d: d.delta == null ? null : Math.round(d.delta)} : {note: d.draw ? 'draw' : d.refused ? 'fast' : 'lapsed'};
+  const out = d.state && !d.lapsed && !d.draw && !d.refused && d.status !== 'lapsed' ? rankOut(kind, rankState(kind, s), d.state, d) : {note: d.draw ? 'draw' : d.refused ? 'fast' : 'lapsed'};
   if(d.state) s[kind] = d.state; s.last[kind] = out; delete rankHomeAt[kind]; return out;
 }
 // A rated fight or run begins (called again for the same one: no harm). how: 'open' on the server, 'local' = this device's rank, 'fail' = the
 // server has this rank but did not answer: the fight does not count.
 async function rankOpen(kind, id, opponent){
   const ref = rankRef(id), s = rankLoad(), was = s.open[kind]; if(!ref || was && was.ref === ref && was.how === 'open') return;
-  const put = how=>{ const s2 = rankLoad(); s2.open[kind] = {ref, how}; if(how === 'open') s2.srv = 1; rankSave(s2); };
+  const put = (how, st)=>{ const s2 = rankLoad(); s2.open[kind] = {ref, how}; if(how === 'open') s2.srv = 1; if(st) s2[kind] = st; rankSave(s2); }; // st: the server's rank is what this fight starts from (a device rank gives way here)
   put(s.srv && isSignedIn() && !rankMissing ? 'fail' : 'local'); if(!rankOnline()) return;
   await rankFlush(kind);
   const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null});
-  if(!d.err) put('open'); else if(rankMissing) put('local');
+  if(!d.err) put('open', d.state); else if(rankMissing) put('local');
 }
 // A finished one. outcome: 1 / 0 / -1, or the run's wins. Returns what to show now; done(out) follows when the server answers.
 function rankFinish(kind, id, outcome, oppPts, done){
@@ -91,7 +91,7 @@ function rankFinish(kind, id, outcome, oppPts, done){
 // what a result did, small enough to save: b / a = the rank before and after, d = points, why = [[reason, points]] adding up to d
 function rankOut(kind, st0, st1, r){
   const RK = BramblewoodRank, small = sh=>{ const lv = rankLv(sh); return lv ? {lv, tier: sh.tier, step: sh.step || null, soft: !!sh.soft, top: !!sh.top} : {lv: 0, n: sh.count, max: sh.need, final: !!sh.final}; };
-  const out = {b: small(RK.shown(st0)), a: small(RK.shown(st1)), best: st0.best | 0}; if(r.delta == null || out.b.lv === 0) return out;
+  const out = {b: small(RK.shown(st0)), a: small(RK.shown(st1)), best: st0.best | 0}; if(r.delta == null || !out.b.lv || !out.a.lv) return out;
   const n = v=> Math.round(Number(v) || 0), d = n(st1.pts) - n(st0.pts), climb = n(r.drift), bonus = n(r.bonus), guard = n(r.delta - (r.elo + r.drift + r.bonus)), res = d - climb - bonus - guard; // the result takes the rounding
   out.d = d; out.why = [[kind === 'expedition' ? 'run' : r.elo >= 0 ? 'win' : 'loss', res], [climb >= 0 ? 'climb' : 'high', climb], ['bonus', bonus], ['guard', guard]].filter((x, i)=> i === 0 || x[1]);
   return out;
@@ -174,4 +174,7 @@ function rankRunDone(run){
   if(!run || !(run.fights > 0) || run.rank) return; const id = run.id;
   run.rank = rankFinish('expedition', id, Math.max(0, Math.min(10, run.wins | 0)), null, out=>{ expeditionUpdate(s=>{ if(!s.run || s.run.id !== id) return false; s.run.rank = out; return true; }); try{ expeditionOnSaveChanged(); }catch(e){} });
 }
+// a run whose answer came after its page was closed: the save's last result stands in
+function rankRunOut(run){ const o = run && run.rank; return o && (o.note === 'counting' || o.note === 'wait') ? rankLoad().last.expedition || o : o; }
+if(typeof window !== 'undefined') setTimeout(()=> RANK_KINDS.forEach(k=> rankFlush(k)), 20000); // a result a closed page left behind
 // RANK2:END

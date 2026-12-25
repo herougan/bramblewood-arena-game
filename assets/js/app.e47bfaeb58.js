@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'ec1f4a70e3ee', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '1f196db88360', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16272,7 +16272,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.f5f6c2fe9c.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.b7ff80ca1c.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "puzzle": "assets/js/grp-puzzle.bd3db78478.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -53497,16 +53497,16 @@ async function rankFlush(kind){
   if(!d.err){ const s = rankLoad(); delete s.wait[kind]; rankTake(kind, s, d); rankSave(s); }
 }
 function rankTake(kind, s, d){
-  const out = d.state ? rankOut(kind, rankState(kind, s), d.state, d) : d.already && d.after ? {a: d.after, d: d.delta == null ? null : Math.round(d.delta)} : {note: d.draw ? 'draw' : d.refused ? 'fast' : 'lapsed'};
+  const out = d.state && !d.lapsed && !d.draw && !d.refused && d.status !== 'lapsed' ? rankOut(kind, rankState(kind, s), d.state, d) : {note: d.draw ? 'draw' : d.refused ? 'fast' : 'lapsed'};
   if(d.state) s[kind] = d.state; s.last[kind] = out; delete rankHomeAt[kind]; return out;
 }
 async function rankOpen(kind, id, opponent){
   const ref = rankRef(id), s = rankLoad(), was = s.open[kind]; if(!ref || was && was.ref === ref && was.how === 'open') return;
-  const put = how=>{ const s2 = rankLoad(); s2.open[kind] = {ref, how}; if(how === 'open') s2.srv = 1; rankSave(s2); };
+  const put = (how, st)=>{ const s2 = rankLoad(); s2.open[kind] = {ref, how}; if(how === 'open') s2.srv = 1; if(st) s2[kind] = st; rankSave(s2); };
   put(s.srv && isSignedIn() && !rankMissing ? 'fail' : 'local'); if(!rankOnline()) return;
   await rankFlush(kind);
   const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null});
-  if(!d.err) put('open'); else if(rankMissing) put('local');
+  if(!d.err) put('open', d.state); else if(rankMissing) put('local');
 }
 function rankFinish(kind, id, outcome, oppPts, done){
   const ref = rankRef(id), s = rankLoad(), st = rankState(kind, s), o = s.open[kind], how = o && o.ref === ref ? o.how : 'local', say = note=>{ const out = {note}; s.last[kind] = out; rankSave(s); return out; };
@@ -53524,7 +53524,7 @@ function rankFinish(kind, id, outcome, oppPts, done){
 }
 function rankOut(kind, st0, st1, r){
   const RK = BramblewoodRank, small = sh=>{ const lv = rankLv(sh); return lv ? {lv, tier: sh.tier, step: sh.step || null, soft: !!sh.soft, top: !!sh.top} : {lv: 0, n: sh.count, max: sh.need, final: !!sh.final}; };
-  const out = {b: small(RK.shown(st0)), a: small(RK.shown(st1)), best: st0.best | 0}; if(r.delta == null || out.b.lv === 0) return out;
+  const out = {b: small(RK.shown(st0)), a: small(RK.shown(st1)), best: st0.best | 0}; if(r.delta == null || !out.b.lv || !out.a.lv) return out;
   const n = v=> Math.round(Number(v) || 0), d = n(st1.pts) - n(st0.pts), climb = n(r.drift), bonus = n(r.bonus), guard = n(r.delta - (r.elo + r.drift + r.bonus)), res = d - climb - bonus - guard;
   out.d = d; out.why = [[kind === 'expedition' ? 'run' : r.elo >= 0 ? 'win' : 'loss', res], [climb >= 0 ? 'climb' : 'high', climb], ['bonus', bonus], ['guard', guard]].filter((x, i)=> i === 0 || x[1]);
   return out;
@@ -53597,6 +53597,7 @@ function rankRunDone(run){
   if(!run || !(run.fights > 0) || run.rank) return; const id = run.id;
   run.rank = rankFinish('expedition', id, Math.max(0, Math.min(10, run.wins | 0)), null, out=>{ expeditionUpdate(s=>{ if(!s.run || s.run.id !== id) return false; s.run.rank = out; return true; }); try{ expeditionOnSaveChanged(); }catch(e){} });
 }
+if(typeof window !== 'undefined') setTimeout(()=> RANK_KINDS.forEach(k=> rankFlush(k)), 20000);
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'};
 const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
 function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
