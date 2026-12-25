@@ -23,6 +23,6 @@ else:
     d = json.load(open(P, encoding='utf-8'))
 stray = [r for r in d['rules'] if isinstance(r, dict) and 'id' in r]
 d['items'] = stray + d['items']; d['rules'] = [r for r in d['rules'] if r not in stray]
-one = lambda v: json.dumps(v, ensure_ascii=False)
+one = lambda v: json.dumps({'id': v['id'], **v} if isinstance(v, dict) and 'id' in v else v, ensure_ascii=False)  # id first, one row per line
 out = '{\n' + ',\n'.join(f'  {one(k)}: ' + ('[\n' + ',\n'.join('    ' + one(x) for x in v) + '\n  ]' if isinstance(v, list) else one(v)) for k, v in d.items()) + '\n}\n'
 if open(P, encoding='utf-8').read() != out: open(P, 'w', encoding='utf-8').write(out)

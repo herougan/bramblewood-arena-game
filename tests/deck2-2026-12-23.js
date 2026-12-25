@@ -49,11 +49,11 @@ async function browser(){
       await pg.click('[data-deck-stats]'); await pg.waitForTimeout(300);
       ok(await pg.evaluate("!!document.querySelector('#deckHeroBanner .dt-stats') && !!(document.querySelector('.dt-stats').compareDocumentPosition(document.getElementById('myDeckList')) & 4)"), `@${w} Stats on: above the deck's cards`);
       // search finds a pool card
-      await pg.click('#deckFindBtn'); await pg.waitForTimeout(900);
+      await pg.click('#deckSearch'); await pg.waitForTimeout(900);
       const name = await pg.evaluate("getCardDefs()[document.querySelector('#myDeckPool .card-tile').dataset.defid].name");
       await pg.fill('#deckSearch', name); await pg.waitForTimeout(500);
       const q = await pg.evaluate("({focus: document.activeElement.id, seen: document.getElementById('deckSearch').getBoundingClientRect().top < innerHeight, names: [...document.querySelectorAll('#myDeckPool .card-tile')].map(t=> getCardDefs()[t.dataset.defid].name), w: Math.round(document.querySelector('#myDeckPool .card-tile').getBoundingClientRect().width)})");
-      ok(q.focus === 'deckSearch' && q.seen && q.names.includes(name) && q.names.every(x=> x.toLowerCase().includes(name.toLowerCase())) && q.w >= 140, `@${w} Add cards focuses the search; "${name}" found, shown big ${JSON.stringify(q)}`);
+      ok(q.focus === 'deckSearch' && q.seen && q.names.includes(name) && q.names.every(x=> x.toLowerCase().includes(name.toLowerCase())) && q.w >= 140, `@${w} the search takes focus; "${name}" found, shown big ${JSON.stringify(q)}`);
       // Suggest swap: legal, never a leader, Undo restores
       const before = await pg.evaluate("JSON.stringify(Object.entries(myDeckCounts).filter(x=> x[1]).sort())");
       await pg.click('#deckSwapBtn'); await pg.waitForTimeout(600);

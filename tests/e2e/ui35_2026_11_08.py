@@ -97,7 +97,7 @@ async def run(p, url, w, hgt):
     await pg.evaluate(E("""try{ getDraftableIds().slice(0, 24).forEach(id=>{ try{ grantCardCopy(id); }catch(e){} }); }catch(e){} switchTab('deck'); await new Promise(r=> setTimeout(r, 600)); deckShowList = false; deckEditingId = myDecks[0].id; renderDeckSection(); await new Promise(r=> setTimeout(r, 900)); return 1;"""))
     await pg.screenshot(path=os.path.join(OUT, f'deck-full-{w}.png'))
     ok(await pg.evaluate("document.querySelectorAll('[data-ui35-view]').length === 2 && deckCardView === 'full'"), f'{w}: the deck editor starts in Full art with the two-button switch')
-    await pg.click('[data-ui35-view="compact"]'); await pg.wait_for_timeout(500)
+    await pg.click('#dkFiltersBtn'); await pg.click('[data-ui35-view="compact"]'); await pg.wait_for_timeout(500)
     r = await pg.evaluate("""(()=>{ const L = [...document.querySelectorAll('#myDeckList .ui35-dchip')], P = [...document.querySelectorAll('#myDeckPool .ui35-pool-tile')];
       return {list: L.length, pool: P.length, circles: document.querySelectorAll('#myDeckList .cc-disc, #myDeckPool .cc-disc').length, n: L.slice(0, 3).map(x=> x.querySelector('.ui35-n').textContent), stored: localStorage.getItem('bramblewood_deck_cardview_v1'),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, poolW: Math.max(0, ...P.map(x=> x.getBoundingClientRect().right)) , vw: innerWidth, cards: document.querySelectorAll('#myDeckList .card-tile, #myDeckPool .card-tile').length}; })()""")
@@ -121,7 +121,7 @@ async def run(p, url, w, hgt):
     await pg.reload(); await pg.wait_for_timeout(1500); await pg.evaluate(UNLOCK)
     r = await pg.evaluate(E("switchTab('deck'); await new Promise(r=> setTimeout(r, 500)); deckShowList = false; deckEditingId = myDecks[0].id; renderDeckSection(); await new Promise(r=> setTimeout(r, 800)); return {v: deckCardView, pressed: (document.querySelector('[data-ui35-view=compact]') || {}).ariaPressed, chips: document.querySelectorAll('#myDeckList .ui35-dchip').length};"))
     ok(r['v'] == 'compact' and r['pressed'] == 'true' and r['chips'] > 0, f'{w}: Compact is remembered after a reload {r}')
-    await pg.click('[data-ui35-view="full"]'); await pg.wait_for_timeout(400)
+    await pg.click('#dkFiltersBtn'); await pg.click('[data-ui35-view="full"]'); await pg.wait_for_timeout(400)
     ok(await pg.evaluate("document.querySelectorAll('#myDeckPool .card-tile').length > 0 && document.querySelectorAll('.ui35-pool-tile').length === 0 && localStorage.getItem('bramblewood_deck_cardview_v1') === 'full'"), f'{w}: back to Full art restores the cards')
     ok(not errs, f'{w}: no page errors ' + '; '.join(errs)[:300])
     await b.close()
