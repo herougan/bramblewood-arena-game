@@ -15,6 +15,10 @@
 - **Card-data hash changed once** (016418801d36 -> 8b619ac4e834) with no card value changed: `creatorNote` is in `COSMETIC` (`bramblewood-integrity.js`), so notes that load later cannot move the hash. The `fold_server_overrides_*` tools read cards.json and skip `creatorNote`: unaffected.
 - **Build:** tables baked by `assemble_arena.py` are compact JSON; a dead first `raid_bosses_literal` is gone. `BW_INLINE=1` keeps the notes inline.
 - **Tests:** new `tests/cleanup1p1-2026-12-25.js`; content19, deck1 and ui24 read compact JSON.
+## 2026-12-25 Package UISWARM1 (Inventory): the Chest is a drawer, never a page
+- **Players:** the Chest opens over the page you are on: a belt of pouches, the tapped one unrolls a window with what it does (and Blacksmith, Enchant, Nest or Use). Coins are one line; the long how-to text and the boxes are gone.
+- **Code:** `openInventory` / `renderInventory` draw into `bwSheet`; `switchTab('inventory')` opens it after the satchel entrance. `.inv-*` CSS replaced; 4 texts removed, 1 added (12 packs).
+- **Doc:** `docs/design/uiswarm1/inventory.md`; shots `docs/screens/uiswarm1/inventory-*`.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
