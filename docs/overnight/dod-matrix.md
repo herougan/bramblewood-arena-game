@@ -4,7 +4,7 @@ Built from evidence on `batch-1023e` at c2044f587 (read only; no test or sim run
 **D** done (evidence named) · **P** partial (what is missing named) · **M** missing (no evidence found) · **–** does not apply.
 Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.git/bw-test-cache/test-cache.json` holds a pass for it (cached, not re-run fresh tonight). **Review D** = a "<PKG> review" commit and a merge on the batch. **Texts D** = TX keys present in all 12 packs (checked for the 356 `ui.ex-*` keys: 0 missing in every `lang/<code>.json`) and a tip line exists.
 
-**Counts (43 rows x 9 = 387 cells), refreshed 06:20:** done 175 · partial 96 · missing 65 · n/a 51 (03:50: 153 / 96 / 87; 06:00 corrected: 153 / 98 / 85). By part: Expedition (18 rows) D 73 / P 44 / M 34; RPG (22) D 100 / P 41 / M 31; Style (2) D 0 / P 8 / M 0; Spread (1) D 2 / P 3 / M 0.
+**Counts (43 rows x 9 = 387 cells), corrected 08:02 (self-check 2):** done 173 · partial 113 · missing 50 · n/a 51 (03:50: 153 / 96 / 87). By part: Expedition (18 rows) D 77 / P 55 / M 19; RPG (22) D 95 / P 46 / M 31; Style (2) D 0 / P 8 / M 0; Spread (1) D 1 / P 4 / M 0.
 **Added counting rules (06:00):** Tests D needs a pass on batch-head inputs (`node tests/run.js --list` shows cached, or a fresh run), not a pass from an older build. Review D needs a package-reviewer SHIP after any FIX FIRST (re-review the fix diff before merging).
 
 ## Matrix
@@ -14,12 +14,12 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | X1 | Exp: leader pick and mastery | D | D | D | D | P | D | M | D | D |
 | X2 | Exp: the 3-of-6 start | D | P | D | M | M | D | – | D | D |
 | X3 | Exp: pick or pass of 3 | D | P | D | P | P | D | M | D | D |
-| X4 | Exp: Laboratory | D | P | M | M | M | P | M | D | D |
-| X5 | Exp: Forge | D | P | M | M | M | P | M | D | D |
-| X6 | Exp: Altar | P | P | M | M | M | P | M | D | D |
-| X7 | Exp: Campfire | P | P | M | M | P | D | M | D | D |
-| X8 | Exp: Shop (Peddler) | D | P | P | M | P | D | M | D | D |
-| X9 | Exp: Temple | D | P | M | M | M | P | M | D | D |
+| X4 | Exp: Laboratory | D | P | P | D | P | P | M | D | D |
+| X5 | Exp: Forge | D | P | P | D | P | P | M | D | D |
+| X6 | Exp: Altar | P | P | P | P | P | P | M | D | D |
+| X7 | Exp: Campfire | P | P | P | P | P | D | M | D | D |
+| X8 | Exp: Shop (Peddler) | D | P | P | D | P | D | M | D | D |
+| X9 | Exp: Temple | D | P | P | D | P | P | M | D | D |
 | X10 | Exp: artefacts | D | D | P | P | M | D | M | D | D |
 | X11 | Exp: boss after round 5 and its goals | P | P | D | P | D | D | M | D | D |
 | X12 | Exp: missions | D | P | P | P | P | D | M | D | D |
@@ -40,11 +40,11 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | R9 | RPG: dungeons / raids / co-op | P | P | D | P | D | D | D | P | D |
 | R10 | RPG: Codex | D | D | D | – | – | D | D | D | D |
 | R11 | RPG: achievements, notices, quests | D | D | P | – | – | D | D | D | D |
-| R12 | Puzzle: 🔍 Look closer | D | P | M | M | – | D | M | D | D |
-| R13 | Puzzle: 🦉 Who goes there? | D | P | P | M | – | D | M | D | D |
-| R14 | Puzzle: 🧩 Paths | D | P | M | M | – | D | M | D | D |
-| R15 | Puzzle: 🔮 Next round | D | P | P | M | – | D | M | D | D |
-| R16 | Puzzle: 🎖️ Drill | D | P | M | M | P | D | M | D | D |
+| R12 | Puzzle: 🔍 Look closer | D | P | M | M | – | D | M | P | D |
+| R13 | Puzzle: 🦉 Who goes there? | D | P | P | M | – | D | M | P | D |
+| R14 | Puzzle: 🧩 Paths | D | P | M | M | – | D | M | P | D |
+| R15 | Puzzle: 🔮 Next round | D | P | P | M | – | D | M | P | D |
+| R16 | Puzzle: 🎖️ Drill | D | P | M | M | P | D | M | P | D |
 | R17 | RPG: JUNIOR1 (21 junior achievements) | M | M | P | P | – | M | P | M | M |
 | R18 | RPG: FACTION3 (the stacking rule) | M | M | – | M | – | M | – | M | M |
 | R19 | RPG: PvP and ranks | P | P | P | P | D | P | D | P | D |
@@ -53,7 +53,7 @@ Counting rules: **Tests D** = a unit test and/or e2e step reaches it **and** `.g
 | R22 | RPG: announcements (needs the server) | P | M | – | – | – | M | M | P | D |
 | S1 | Style: how a card name is written | P | – | – | – | – | P | – | P | P |
 | S2 | Style: how a card name looks on the card | – | P | P | – | – | – | – | P | P |
-| P1 | Spread: where every mechanic / activity appears, how often | D | P | – | P | – | – | – | D | P |
+| P1 | Spread: where every mechanic / activity appears, how often | P | P | – | P | – | – | – | D | P |
 
 ## Evidence per row
 Shots are under `docs/screens/`; tests under `tests/`; code in `bramblewood-rogue.js` (model), `arena_app.js` blocks ROGUE2_UI / EXPASYNC4 / EXPASYNC5L (L37072-37758).
@@ -153,3 +153,14 @@ Next below the line: ALTART1-CODE (R21), EXPASYNC7 (X18, waits on "apply it"), C
 - R12-R16 (the five puzzle kinds): Rules, Texts, Tests, Review -> D (PUZZLE-CORE merged a096dac7b: canonical/puzzles.json 43 puzzles, BramblewoodPuzzle with pinned Next round answers; 163 ui.pz-* keys in 12 packs with one tip each; tests/puzzle-core fresh after the merge; re-review SHIP). UI / Feel stay M until PUZZLE2-4 wire the screens (after LANESPLIT).
 - P1: Rules, Tests -> D (SPREAD1-RULES merged: PREMDENSITY-1 and SKSPREAD2-1 checks, a test that fails on new clumps and 9-map gaps; spread1 fresh at 06:15). Review stays P (coordinator review only).
 - Not moved: X10 / X14 / X15 Art (EXART1 boards are choices; D needs the owner's pick and the import). LABDOD1-SIM in review (X5-X9 Balance / AI move at its merge).
+
+## Refresh 07:06
+- X4-X9 Balance -> D (LABDOD1-SIM merged: every option measured against Walk on over 147-579 visits each, docs/balance/rogue/labdod1-results-2026-12-25.txt; Reagent, Whetstone, Enhance, Fletch, Devour, Cook, Cold Welcome, the Moat retuned; the bag; labdod1 fresh; re-review SHIP).
+- X4 / X5 / X6 / X9 AI -> P: the sim bots pick one step ahead (tools/rogue/policy.js, 3.85 vs 2.13 wins); the game's own bots still pick at random (EXAI2).
+- X4-X7 / X9 Art -> P: ~10 choices each on the round-4 canvas (LABDOD1-ART-1 YET; D needs the owner's pick and the import).
+
+## Correction 08:02 (self-check 2, /home/claude/briefs/selfcheck-0750.md)
+- X6 Balance -> P: Devour still reads +14.0 and is picked 98% after the round-down (EXBAL2).
+- X7 Balance -> P: Cook +3 set by arithmetic, not re-measured (EXBAL2).
+- R12-R16 Tests -> P: the plan's Tests cell needs an e2e step; no puzzle screen exists yet (PUZZLE2-4).
+- P1 Rules -> P: PREMDENSITY-1 is broken on Maps 40-49 with no fix item (SPREAD1-PREM queued).

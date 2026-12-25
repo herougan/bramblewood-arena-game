@@ -6,7 +6,7 @@
 //   node tools/eval2/fave_decks.js check                  every deck legal for its player, 20 cards, the leader out of the deck (exit 1 on a problem)
 //   node tools/skirmish_pass.js measure 400 --ref=fave [--bite] ...   plays the set (measureFight), one row a fight
 // THE RULE. Deck k (1..8) is player bal24-k's collection arriving at the map (tools/opt/ref5_prog.js walk, BAL24's players), cards they may
-// deck (no faction card, as REF6), each up to min(copies held, the rarity's copy cap). Its theme kind: tribe, keyword, biome, showy, then
+// deck (their own side's faction cards too since GUESTDECK4, 2026-12-25: the PG walk's Map 0 holds 14 other cards), each up to min(copies held, the rarity's copy cap). Its theme kind: tribe, keyword, biome, showy, then
 // again. A theme qualifies with 10+ playable copies; each player has a fixed seeded liking for every theme (hash of player and theme) and
 // takes the qualifying theme of its kind it likes most that no earlier deck of the map took (none qualifies: the one with most copies).
 // Showy: the player's rarest card no earlier deck of the map shows (ties by liking) plus friends, the cards sharing a tribe with it. Fill: the theme's cards newest first
@@ -60,12 +60,12 @@ function build() {
   const tags = {}, tagsOf = id => tags[id] || (tags[id] = (() => { const d = D[id], e = d.effects || {};
     return [...new Set((d.archetypes || []).concat(d.species || []))].filter(t => !GENERIC.has(t)).map(t => (BIOME.has(t) ? 'biome:' : 'tribe:') + t)
       .concat(KEYWORDS.filter(k => e[k]).map(k => 'keyword:' + k)); })());
-  const legal = id => D[id] && O.deckable(gm, id) && !O.isFactionCard(gm, id);
+  const legal = id => D[id] && O.deckable(gm, id); // GUESTDECK4 (decision GUESTDECK4-1): faction cards are the player's own; was && !O.isFactionCard (REF6's rule)
   const [lo, hi] = (arg('--maps', '0-40')).split('-').map(Number), maps = {}, present = new Set();
   G.CONQUEST_MAPS.forEach(m => (m.nodes || []).forEach(n => { if (n.deck) try { groupsIn(G.fightRules(m.id, n)).forEach(g => present.add(g)); } catch (e) { /* a node with no rules */ } }));
   const colls = [];
   for (let p = 1; p <= K; p++) { const at = {}, first = {}, t = Date.now();
-    const st = R5.walk('bal24-' + p, hi, () => null, { arrive: (i, s) => { at[i] = Object.assign({}, s.owned); Object.keys(s.owned).forEach(id => { if (first[id] == null) first[id] = i; }); } });
+    const st = R5.walk('bal24-' + p, hi, () => null, { /* 2026-12-25 (GUESTDECK4): the PG walk (GUESTDECK1-1: the cards a player really holds); was the pre-PG walk */ pg: true, arrive: (i, s) => { at[i] = Object.assign({}, s.owned); Object.keys(s.owned).forEach(id => { if (first[id] == null) first[id] = i; }); } });
     colls.push({ p, at, first, unl: new Set(st.unlimited) }); console.log(`walked bal24-${p} to Map ${hi} (${Math.round((Date.now() - t) / 1000)} s)`); }
   for (let N = lo; N <= hi; N++) {
     const used = new Set(), decks = [];
@@ -124,7 +124,7 @@ function check() {
   const O = require('../opt/deckopt.js'), gm = O.loadGame(ROOT), set = load(), bad = [];
   Object.values(set.maps).forEach(M => { if (M.decks.length !== K) bad.push(`Map ${M.map}: ${M.decks.length} decks`);
     M.decks.forEach(d => { const w = `Map ${M.map} deck ${d.k}`; if (tot(d.counts) !== SIZE) bad.push(w + ': ' + tot(d.counts) + ' cards'); if (d.counts[d.leader]) bad.push(w + ': leader in the deck');
-      Object.keys(d.counts).forEach(id => { if (!gm.D[id] || !O.deckable(gm, id) || O.isFactionCard(gm, id)) bad.push(w + ': ' + id + ' not deckable'); else if (d.counts[id] > gm.G.maxCopiesForRarity(gm.D[id].rarity)) bad.push(w + ': ' + id + ' over its copy cap'); });
+      Object.keys(d.counts).forEach(id => { if (!gm.D[id] || !O.deckable(gm, id)) bad.push(w + ': ' + id + ' not deckable'); else if (d.counts[id] > gm.G.maxCopiesForRarity(gm.D[id].rarity)) bad.push(w + ': ' + id + ' over its copy cap'); });
       Object.entries(d.prep).forEach(([g, p]) => { if (p && p.add && tot(prepared(d.counts, p)) !== SIZE) bad.push(w + ': prepared ' + g + ' not 20 cards'); }); }); });
   bad.slice(0, 30).forEach(x => console.log('  ' + x)); console.log(bad.length ? bad.length + ' problem(s)' : 'fave-decks.json: ok'); process.exit(bad.length ? 1 : 0);
 }

@@ -248,9 +248,13 @@ const rec = o=> Object.assign({id: 'r' + (++nid), day: dayOf(2027, 1, 10), at: n
   const before = clone(p.month); P.apply(p, rec({wins: 5, day: dayOf(2027, 4, 30)}), {day: dayOf(2027, 4, 30)}); eq(p.month, before, 'a past month\'s run leaves the tree');
   P.apply(p, rec({wins: 1, day: dayOf(2027, 6, 1)}), {day: dayOf(2027, 6, 1)}); eq([p.month.key, p.month.marks, p.month.nodes], ['2027-06', 3, []], 'June starts empty');
   ok(p.treeItems.includes(M.crown), 'May\'s items stay earned');
-  // a month with no set yet pays XP only
+  // 2026-12-25 (CRIT1-9): a month with no set of its own reuses the same month of the latest year
   const q = P.newProgress(); for(let i = 0; i < 6; i++) P.apply(q, rec({wins: 40, over: 'cleared', cleared: 1, hearts: 1, day: dayOf(2031, 3, 3)}), {day: dayOf(2031, 3, 3)});
-  ok(q.month.nodes.includes('trunk10') && q.treeItems.length === 0, 'a month without items still pays its XP');
+  ok(q.month.nodes.includes('trunk10') && q.treeItems.includes(D.tree.months['2027-03'].items.trunk10), 'March 2031 pays March 2027\'s items');
+  // every month from 2026-12 to 24 months on shows a theme and 4 items that exist
+  const ids = new Set(D.items.map(it=> it.id));
+  for(let i = 0; i <= 24; i++){ const v = P.treeView(P.newProgress(), dayOf(2026, 12 + i, 1));
+    ok(v.theme && ['trunk4', 'trunk7', 'trunk10', 'crown'].every(k=> ids.has(v.items[k])), v.key + ' resolves a theme and 4 items'); }
 }
 
 // ---- the save: cleaning and the cloud merge

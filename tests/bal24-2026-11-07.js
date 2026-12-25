@@ -26,7 +26,8 @@ ok(fs.existsSync(path.join(ROOT, 'tools', 'bal24', 'ladder_sim_2026_11_07.js')),
 // 2026-12-14 (CONSIST1): pro-skirmishes.json carries the MAPS3 numbers now, and 12 of the 36 maps BAL24 simulated (the old Maps 0-20 and
 // their side maps) sit past Map 20 (pro-skirmishes.json consist1.renamed); the 36 are the simulated ladders, and every Maps 0-20 entry is one of them
 const band = Object.keys(pro.maps).filter(id => pro.maps[id].map <= 20), ids = Object.keys(pro.maps).filter(id => set.ladder[id] && set.ladder[id].source === 'bal24-sim');
-ok(ids.length === 36 && band.every(id => ids.includes(id)), 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries (' + band.length + ' on Maps 0-20 now, all simulated)');
+// 2026-12-25 (GUESTDECK4): 37: the PG rebuild simulated today's 25 Maps 0-20 entries, mtg (Map 11) among them for the first time; the 12 maps past 20 keep their 2026-11-07 decks
+ok(ids.length === 37 && band.every(id => ids.includes(id)), 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries (' + band.length + ' on Maps 0-20 now, all simulated)');
 let differ = 0, compared = 0;
 for (const id of ids) {
   const L = set.ladder[id]; ok(L && L.source === 'bal24-sim', id + ': a simulated ladder'); if (!L || L.source !== 'bal24-sim') continue;
@@ -76,6 +77,8 @@ const MK = mm ? JSON.parse(mm[1]) : { marks: {} };
         const key = decks[0].id.replace(/-[BW]?PRO-\d+$/, '') + sfx, rs = decks.flatMap(e => rowsOf(id, e)), lad = rs.filter(r => /^ladder-/.test(r.ref)), mp = rs.filter(r => r.ref === 'map');
         // 2026-11-11 (SKIR1): decks SKIR1 searched under new ids (the Old Bramble's first BPRO) have no rows in a ladder file older than them
         if (!lad.length && decks.every(e => (e.source || {}).package === 'SKIR1')) { console.log('  · ' + key + ': SKIR1 decks, not in ' + best.f + ' yet'); continue; }
+        // 2026-12-25 (GUESTDECK4): mtg joined the simulated ladder in the PG rebuild, after this pro_ease file was measured
+        if (!lad.length && id === 'mtg') { console.log('  · ' + key + ': mtg joined the ladder in GUESTDECK4, not in ' + best.f + ' yet'); continue; }
         if (!lad.length) { ok(false, key + ': no ladder rows in ' + best.f); continue; } n++; if (weak) wpro++;
         const win = Math.round(lad.reduce((t, r) => t + r.losses, 0) / lad.reduce((t, r) => t + r.n, 0) * 1000) / 1000, mref = Math.round(mp.reduce((t, r) => t + r.wins, 0) / mp.reduce((t, r) => t + r.n, 0) * 1000) / 1000;
         // the flag is per deck: any PRO / BPRO deck the Map reference beats over 85% (N-SK), any WPRO deck under 50% (N-WK)

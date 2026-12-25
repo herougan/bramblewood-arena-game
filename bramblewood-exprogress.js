@@ -89,12 +89,14 @@ function monthOf(day){ const d = new Date(num(day) * 864e5); return d.getUTCFull
 // A month's tasks: the next window of the task list (6 a month, two a branch), so each task comes as often and two months in a row share none.
 function tasksOf(key){ const [y, mo] = key.split('-').map(Number), a = D.tree.tasks, k = 2 * D.tree.branches.length, at = ((y * 12 + mo - 1) * k) % a.length;
   return Array.from({length: k}, (_, i)=> a[(at + i) % a.length]); }
+// 2026-12-25 (CRIT1-9): a month with no set of its own shows the same month of the latest year that has one, so the tree is never bare.
+function monthDef(key){ const M = D.tree.months; return M[key] || M[Object.keys(M).filter(k=> k.slice(4) === key.slice(4)).sort().pop()] || {}; }
 const nodeIds = key=> D.tree.trunk.map((t, i)=> 'trunk' + (i + 1)).concat(tasksOf(key).map(t=> 'task:' + t.id), ['crown']);
 function treeAfter(p, rec, day){
   const T = D.tree, key = monthOf(day), out = {xp: 0, nodes: [], items: []};
   if(p.month && p.month.key > key) return out; // a late record from a past month never reopens it
   if(!p.month || p.month.key !== key) p.month = {key, marks: 0, t: {}, d: {}, nodes: []};
-  const m = p.month, tasks = tasksOf(key), items = ((T.months[key] || {}).items) || {};
+  const m = p.month, tasks = tasksOf(key), items = monthDef(key).items || {};
   m.marks += num(rec.wins) * T.marks.win + (rec.finished ? T.marks.finish : 0);
   tasks.forEach(t=>{ const r = t.rule;
     if(r.sum) m.t[t.id] = num(m.t[t.id]) + num(rec[r.sum]);
@@ -106,7 +108,7 @@ function treeAfter(p, rec, day){
   if(!done('crown') && done('trunk' + T.crown.trunk) && tasks.filter(t=> done('task:' + t.id)).length >= T.crown.tasks) finish('crown', T.crown.xp, 'crown');
   return out;
 }
-function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && p.month.key === key ? p.month : {marks: 0, t: {}, nodes: []}, M = T.months[key] || {};
+function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && p.month.key === key ? p.month : {marks: 0, t: {}, nodes: []}, M = monthDef(key);
   return {key, theme: M.theme || null, marks: m.marks, items: Object.assign({}, M.items || {}),
     trunk: T.trunk.map((n, i)=> ({id: 'trunk' + (i + 1), at: n.at, xp: n.xp, item: n.item ? (M.items || {})[n.item] || null : null, done: m.nodes.includes('trunk' + (i + 1))})),
     tasks: tasksOf(key).map((t, i)=> ({id: t.id, name: t.name, desc: t.desc, branch: Math.floor(i / 2), open: m.nodes.includes('trunk' + T.branches[Math.floor(i / 2)].opens),

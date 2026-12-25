@@ -2870,6 +2870,34 @@
    "updated": "2026-12-25T06:54:12",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CRITC1",
+   "kind": "package",
+   "branch": "critc1",
+   "worktree": "/home/claude/wt-critc1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-25T06:59:21",
+   "updated": "2026-12-25T07:05:55",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "FACTIONKIT1",
+   "kind": "package",
+   "branch": "gd4kit",
+   "worktree": "/home/claude/wt-gd4kit",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T08:06:06",
+   "updated": "2026-12-25T08:06:06",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

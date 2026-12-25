@@ -851,6 +851,15 @@
    }
   ],
   "months": {
+   "2026-12": {
+    "theme": "Hearth and Holly",
+    "items": {
+     "trunk4": "title:keeper-of-the-hearth",
+     "trunk7": "ex-heart:holly-berry-hearts",
+     "trunk10": "banner:snowed-in-hearth",
+     "crown": "decor:mug-of-cocoa"
+    }
+   },
    "2027-01": {
     "theme": "Hoarfrost Trail",
     "items": {
