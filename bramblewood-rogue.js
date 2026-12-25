@@ -47,9 +47,15 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
+  // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-65% of the time (every road boss
+  // measured; Maps 9-23 were won 70-98%); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
+  // a loop run, where no Health is lost between matches; ART_OUT and CARD_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2, cook:6, drill:4}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[14, 20], BOSS_UP:0, FLOOR:[12, 12], BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[8, 24, 27, 28, 30, 34, 35, 37, 40], BOSS_UP:0, FLOOR:[12, 12], BOTS:6,
+    FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:12, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:4, skip:10}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
+      worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:5}, pebble:{skip:20}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:5}, oldMap:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}},
+    ART_OUT:['t2', 't5', 't6', 'b4', 'b6', 'r3'], CARD_OUT:[],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -86,35 +92,35 @@ const PERK_TOP = {r1:3, r2:1, r3:1, r4:2, r5:1, r6:1, r7:1, t1:2, t2:1, t3:1, t4
 //   each fight: arm sh lumber draw foeHp foeHand phase clear calm tide fk (field kinds: the engine's FIELDKINDS1 hook, rules.fieldKinds)
 //   cards: army {f, atk, hp, add} (f: all fly ground, cheap = costs 0, big = costs 2+, skill:<key>; most cards cost 0-1), baked into the army's run copies by the app (expeditionArmyDeck)
 const ART_ROWS = [
-  ['purse', 1, 'starter', 'player', '👛', {winShells:5}], ['acorn', 1, 'starter', 'player', '🌰', {shells:40}], ['twine', 1, 'starter', 'bramble', '🧶', {hp:4}],
+  ['purse', 2, 'rare', 'player', '👛', {winShells:5}], ['acorn', 1, 'starter', 'player', '🌰', {shells:40}], ['twine', 1, 'starter', 'bramble', '🧶', {hp:4}],
   ['pebble', 1, 'starter', 'deck', '⚪', {skip:10}], ['kettle', 1, 'starter', 'bramble', '🫖', {rest:5}], ['seedPouch', 1, 'starter', 'deck', '🌱', {addCard:1}],
   ['oldMap', 1, 'common', 'player', '🗺️', {scout:1}], ['mossyStone', 1, 'common', 'bramble', '🪨', {winHeal:3}], ['r2', 1, 'common', 'cards', null, {}], ['t3', 1, 'common', 'cards', null, {}],
   ['wolfTooth', 1, 'common', 'cards', '🦷', {army:{f:'cheap', hp:1}}], ['featherCharm', 1, 'common', 'cards', '🪶', {army:{f:'fly', hp:1}}], ['barkCup', 1, 'common', 'bramble', '🍵', {heal:15}],
   ['warmEmber', 1, 'common', 'cards', '🔥', {lvRand:2}], ['shellNecklace', 1, 'common', 'player', '📿', {price:10}], ['rootStaff', 1, 'common', 'cards', '🪵', {army:{f:'ground', hp:1}}],
   ['pinecone', 1, 'common', 'bramble', '🌲', {sh:3}], ['dewdrop', 1, 'common', 'bramble', '💧', {heal:6, winHeal:2}], ['hornbeam', 1, 'common', 'cards', '🏏', {army:{f:'skill:guardian', hp:2}}],
   ['pricklyBur', 1, 'common', 'cards', '🦔', {army:{f:'skill:thorns', add:{thorns:1}}}],
-  ['r1', 1, 'uncommon', 'bramble', null, {}], ['t2', 1, 'uncommon', 'cards', null, {}], ['t6', 1, 'uncommon', 'cards', null, {}], ['b5', 1, 'uncommon', 'cards', null, {}],
-  ['satchel', 1, 'uncommon', 'deck', '🎒', {picks:1}], ['venomGland', 1, 'uncommon', 'cards', '🐍', {army:{f:'skill:poison', add:{poison:1}}}], ['sling', 1, 'uncommon', 'cards', '🏹', {army:{f:'skill:arrow', atk:1}}],
-  ['ironShell', 1, 'uncommon', 'cards', '🐚', {army:{f:'skill:armor', add:{armor:1}}}], ['waxSeal', 1, 'uncommon', 'deck', '🕯️', {floor:-1}], ['honeycomb', 1, 'uncommon', 'bramble', '🍯', {hp:7}],
-  ['glowJar', 1, 'uncommon', 'field', '🫙', {clear:1}], ['windVane', 1, 'uncommon', 'field', '🎐', {calm:1}], ['bleedingMoss', 1, 'uncommon', 'cards', '🩸', {army:{f:'skill:bleed', add:{bleed:1}}}],
+  ['r1', 2, 'rare', 'bramble', null, {}], ['t2', 1, 'uncommon', 'cards', null, {}], ['t6', 1, 'uncommon', 'cards', null, {}], ['b5', 1, 'uncommon', 'cards', null, {}],
+  ['satchel', 1, 'uncommon', 'deck', '🎒', {picks:1}], ['venomGland', 1, 'uncommon', 'cards', '🐍', {army:{f:'skill:poison', add:{poison:1}}}], ['sling', 1, 'uncommon', 'cards', '🏹', {army:{f:'skill:arrow', atk:2}}],
+  ['ironShell', 1, 'uncommon', 'cards', '🐚', {army:{f:'skill:armor', add:{armor:1}}}], ['waxSeal', 1, 'uncommon', 'deck', '🕯️', {floor:-1}], ['honeycomb', 2, 'rare', 'bramble', '🍯', {hp:7}],
+  ['glowJar', 1, 'uncommon', 'field', '🫙', {clear:1}], ['windVane', 1, 'uncommon', 'field', '🎐', {calm:1}], ['bleedingMoss', 1, 'uncommon', 'cards', '🩸', {army:{f:'skill:bleed', add:{bleed:2}}}],
   ['r3', 2, 'rare', 'bramble', null, {}], ['r4', 2, 'rare', 'cards', null, {}], ['r6', 2, 'rare', 'bramble', null, {}], ['b4', 2, 'rare', 'player', null, {}],
   ['copperBell', 2, 'rare', 'player', '🔔', {lumber:1}], ['oakHeart', 2, 'rare', 'bramble', '🌳', {hp:10}], ['tradersScale', 2, 'rare', 'player', '⚖️', {price:20}],
   ['brambleBark', 2, 'rare', 'bramble', '🛡️', {sh:6}], ['scoutsCompass', 2, 'rare', 'player', '🧭', {options:1}], ['herbPouch', 2, 'rare', 'bramble', '🌿', {winHeal:4}],
-  ['r5', 2, 'veryrare', 'cards', null, {}], ['t5', 2, 'veryrare', 'cards', null, {}], ['whetstone', 2, 'veryrare', 'cards', '🔷', {army:{f:'cheap', atk:1}}],
-  ['falconHood', 2, 'veryrare', 'cards', '🦅', {army:{f:'fly', atk:1}}], ['tortoiseComb', 2, 'veryrare', 'cards', '🐢', {army:{f:'big', hp:3}}], ['sunstone', 2, 'veryrare', 'field', '☀️', {phase:'day'}],
+  ['r5', 2, 'veryrare', 'cards', null, {}], ['t5', 2, 'veryrare', 'cards', null, {}], ['whetstone', 3, 'epic', 'cards', '🔷', {army:{f:'cheap', atk:1}}],
+  ['falconHood', 2, 'veryrare', 'cards', '🦅', {army:{f:'fly', atk:1}}], ['tortoiseComb', 2, 'veryrare', 'cards', '🐢', {army:{f:'big', atk:1, hp:4}}], ['sunstone', 2, 'veryrare', 'field', '☀️', {phase:'day'}],
   ['moonstone', 2, 'veryrare', 'field', '🌙', {phase:'night'}], ['riverPearl', 2, 'veryrare', 'field', '🦪', {tide:1}], ['goldenThread', 2, 'veryrare', 'cards', '🧵', {lvRand:4}],
   ['t4', 2, 'superrare', 'cards', null, {}], ['b2', 2, 'superrare', 'player', null, {}], ['drumskin', 2, 'superrare', 'cards', '🥁', {army:{f:'all', hp:1}}],
-  ['thornMail', 2, 'superrare', 'cards', '🌹', {army:{f:'all', add:{thorns:1}}}], ['rainStick', 2, 'superrare', 'field', '🌧️', {fk:'mend'}], ['bountyLedger', 2, 'superrare', 'player', '📜', {winShells:12}],
+  ['thornMail', 3, 'epic', 'cards', '🌹', {army:{f:'all', add:{thorns:1}}}], ['rainStick', 2, 'superrare', 'field', '🌧️', {fk:'mend'}], ['bountyLedger', 3, 'epic', 'player', '📜', {winShells:12}],
   ['briarMoat', 2, 'superrare', 'field', '🏰', {foeHp:10}], ['twinFigurine', 2, 'superrare', 'deck', '🪆', {twin:2}],
   ['t1', 3, 'epic', 'cards', null, {}], ['b6', 3, 'epic', 'cards', null, {}], ['stoneSkin', 3, 'epic', 'bramble', '🗿', {arm:1}],
   ['mudBoots', 3, 'epic', 'cards', '🥾', {army:{f:'ground', add:{armor:1}}}], ['elderBark', 3, 'epic', 'bramble', '🪓', {hp:15, sh:3}], ['heraldHorn', 3, 'epic', 'field', '📯', {fk:'tithe'}],
-  ['frostCharm', 3, 'epic', 'field', '❄️', {fk:'chill'}], ['alchemistKit', 3, 'epic', 'cards', '⚗️', {lvAll:1}],
+  ['frostCharm', 4, 'legendary', 'field', '❄️', {fk:'chill'}], ['alchemistKit', 3, 'epic', 'cards', '⚗️', {lvAll:1}],
   ['b1', 3, 'heroic', 'player', null, {}], ['serpentFang', 3, 'heroic', 'cards', '🧪', {army:{f:'all', add:{poison:1}}}], ['huntersMark', 3, 'heroic', 'field', '🎯', {foeHand:1}],
   ['ravenQuill', 3, 'heroic', 'deck', '✒️', {picks:1, skip:15}], ['hearthstone', 3, 'heroic', 'bramble', '🏮', {winHeal:6}], ['royalCharter', 3, 'heroic', 'player', '📃', {price:30, shells:50}],
   ['guardianIdol', 3, 'heroic', 'field', '⛩️', {fk:'guards', army:{f:'skill:guardian', hp:2}}],
-  ['mirrorShard', 3, 'unique', 'deck', '🪞', {twin:2, lvRand:2}], ['stormGlass', 3, 'unique', 'field', '⛈️', {fk:'sting'}], ['antlerCrown', 3, 'unique', 'cards', '🦌', {army:{f:'big', atk:2}}],
-  ['swiftRibbon', 3, 'unique', 'cards', '🎀', {army:{f:'fly', add:{evasive:true}}}], ['cartographerSet', 3, 'unique', 'player', '📐', {options:2}], ['amberHeart', 3, 'unique', 'bramble', '🧡', {hp:20}],
-  ['vineWhip', 3, 'unique', 'cards', '🍃', {army:{f:'cheap', atk:1, hp:1}}],
+  ['mirrorShard', 3, 'unique', 'deck', '🪞', {twin:2, lvRand:2}], ['stormGlass', 3, 'unique', 'field', '⛈️', {fk:'sting'}], ['antlerCrown', 3, 'unique', 'cards', '🦌', {army:{f:'big', atk:3, hp:2}}],
+  ['swiftRibbon', 4, 'legendary', 'cards', '🎀', {army:{f:'fly', add:{evasive:true}}}], ['cartographerSet', 3, 'unique', 'player', '📐', {options:2}], ['amberHeart', 3, 'unique', 'bramble', '🧡', {hp:20}],
+  ['vineWhip', 4, 'legendary', 'cards', '🍃', {army:{f:'cheap', atk:1, hp:1}}],
   ['r7', 4, 'legendary', 'bramble', null, {}], ['t7', 4, 'legendary', 'cards', null, {}], ['warBanner', 4, 'legendary', 'cards', '🚩', {army:{f:'all', atk:1}}],
   ['ironRoots', 4, 'legendary', 'bramble', '⚓', {arm:1, sh:8}], ['lionsMane', 4, 'legendary', 'player', '🦁', {draw:1, lumber:1}], ['ancientMap', 4, 'legendary', 'deck', '🧾', {floor:-2, picks:1}],
   ['spiritDrum', 4, 'legendary', 'field', '🪘', {fk:'armour'}], ['goldenAcorn', 4, 'legendary', 'cards', '🏆', {lvAll:2}], ['thunderHorn', 4, 'legendary', 'field', '🌩️', {foeHp:20}],
@@ -138,7 +144,7 @@ const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const V4_OUT = ['coldWelcome', 'fletch'];
 // EXLOOP1 (2026-12-25): nor in a loop 5 run: options strong bots took 0-4% of the time they were offered (Clear Sky, Still Air, Sea Spray, Culture, Strip; Kindle, which
 // the swap and Trim do better) and the free Whetstone (taken 100%; it stays an artefact).
-const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet'];
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit' /* EXBAL2: 0-3% */];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -146,15 +152,15 @@ const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, arm
   chill:{me:0, on:'spawn', wait:1}, sting:{me:0, on:'round', every:2, dmg:1}, wetFoe:{me:0, on:'spawn', status:{wet:1}}};
 const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 // Temple (Field Enhancer): one field a visit for every fight to come, 3 of these from different groups (terrain, environment, field-wide buffs, hazards, deployment).
-const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day'}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night'}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
-  highWater:{c:'env', i:'🌊', fx:{tide:1}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
-  hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards'}},
-  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:20}}, // 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
-  vanguard:{c:'deploy', i:'🚩', fx:{draw:1}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:1}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe'}}};
+const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:8}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:8}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
+  highWater:{c:'env', i:'🌊', fx:{tide:1, sh:8}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
+  hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards', sh:5}},
+  coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:30}}, // EXBAL2: was 20; 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
+  vanguard:{c:'deploy', i:'🚩', fx:{draw:2}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:1}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
-const MUTATE = {armor:1, thorns:2, evasive:true, poison:1, bleed:1, regen:1, reach:true, guardian:true};
+const MUTATE = {armor:1, thorns:3, evasive:true, poison:2, bleed:2, regen:2, reach:true, guardian:true};
 const ENHANCE = {armor:1, thorns:2, poison:2, bleed:2, regen:2, shield:3}; // 2026-12-25 (LABDOD1-SIM, EXA-43): was thorns, poison, bleed, regen 1, shield 2 (every run)
 const BR_UP = {hp:6, sh:4, arm:1, mend:2}; // Temper: one Bramble stat at random
 const WHET = '{"army":{"f":"cheap","atk":1}}'; // the Whetstone's gift in run.fx (LABDOD1-SIM: counted for EX.ACT.whet)
@@ -190,7 +196,7 @@ function foeFor(ctx, run, kind, row, lane){
 const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act, run){
   const [lo, hi] = EX.ACT_MAPS[Math.min(act, EX.ACT_MAPS.length) - 1], out = new Set(), U = run && run.unlocked && run.unlocked.cards; // a round run's act 4 deals from Maps 14-20 (plan 1a)
-  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
+  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id]) && (!U || U.includes(id)) && !(isLoop(run) && EX.L5.CARD_OUT.includes(id))) out.add(id); }); // EXPASYNC2B: only unlocked cards
   return [...out].sort();
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
@@ -233,7 +239,9 @@ function fxList(run){ const out = [];
   if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]); // EXPASYNC2B: the day's twist
   return isLoop(run) ? out.map(f=> fxOf(run, f)) : out; }
 // EXLOOP1 (2026-12-25): an fx as this run counts it: a loop 5 run's Shell amounts are small whole numbers, and a price cut is Shells off at every Shop (off).
-function fxOf(run, f){ if(!isLoop(run) || !(f.shells || f.winShells || f.skip || f.price)) return f;
+const ART_OF = new Map(RELICS.map(id=> [ARTS[id].fx, id]));
+function fxOf(run, f){ if(isLoop(run) && own(EX.L5.FX, ART_OF.get(f))) f = Object.assign({}, f, EX.L5.FX[ART_OF.get(f)]); // EXBAL2
+  if(!isLoop(run) || !(f.shells || f.winShells || f.skip || f.price)) return f;
   const o = Object.assign({}, f), few = (v, by)=> Math.max(1, Math.round(v / by));
   if(f.shells) o.shells = few(f.shells, 10); if(f.winShells) o.winShells = few(f.winShells, 6); if(f.skip) o.skip = few(f.skip, 10);
   if(f.price){ o.off = few(f.price, 10); delete o.price; } return o; }
@@ -246,7 +254,7 @@ function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 
 const brOf = run=> Object.assign({arm:0, sh:0, mend:0}, isObj(run.br) ? run.br : {});
 // One artefact of a tier drawn by the act's odds (src 'boss': the next act's), never one held or already in `skip`; the nearest tier when one runs dry.
 function artRoll(run, r, src, skip, tier){
-  const odds = EX.TIER_ODDS[Math.min(EX.TIER_ODDS.length - 1, run.act - 1 + (src === 'boss' ? 1 : 0))], free = id=> !has(run, id) && !(skip || []).includes(id) && !(run.v === ROUND_V && LEVEL_ONLY.has(id));
+  const odds = EX.TIER_ODDS[Math.min(EX.TIER_ODDS.length - 1, run.act - 1 + (src === 'boss' ? 1 : 0))], free = id=> !has(run, id) && !(skip || []).includes(id) && !(run.v === ROUND_V && LEVEL_ONLY.has(id)) && !(isLoop(run) && EX.L5.ART_OUT.includes(id));
   let t = tier; if(!t){ let x = r() * odds.reduce((a, b)=> a + b, 0); t = 1; for(let i = 0; i < odds.length; i++){ x -= odds[i]; if(x < 0){ t = i + 1; break; } } }
   for(let d = 0; d < 5; d++) for(const tt of [t + d, t - d]){ const ids = RELICS.filter(id=> ARTS[id].t === tt && free(id)); if(ids.length) return pickOf(ids, r); }
   return null;
@@ -395,8 +403,8 @@ const OPT = {
 // ctx give it, from the page's statsBeyondLevel; a ctx without it, the printed stats) with its own patches and the run's add-ons (expeditionArmyDeck's sums).
 function shown(ctx, run, id){ const b = ctx.defs[id] || {}, L = (ctx.lv10 && ctx.lv10(id)) || b, p = run.patches[id] || {}, m = cardMods(ctx.defs, run, id);
   return {attack: b.attack == null ? null : Math.max(0, (Number(L.attack) || 0) + (p.atk || 0) + m.atk), health: b.health == null ? null : Math.max(1, (Number(L.health) || 0) + (p.hp || 0) + m.hp)}; }
-const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent', 'stabilise'],
-  forge:['temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
+const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent'],
+  forge:['stabilise' /* EXBAL2 (2026-12-25): was the Laboratory's, of two options taken 93-98% */, 'temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
   altar:['blessing', 'anoint', 'vigil', 'grace', 'bloodPrice', 'offering', 'tithe', 'vow', 'devour', 'drain', 'essence', 'meltdown'], camp:['train', 'cook', 'kindle', 'drill', 'tales'], temple: Object.keys(TEMPLE)};
 const V4_ONLY = ['drill', 'tales']; // EXRULES1 (2026-12-25): a v 2 Campfire keeps Train, Cook and Kindle
 const optOk = (ctx, run, o)=> !isObj(o) ? false : own(TEMPLE, o.id) ? !(run.field || []).includes(o.id) : own(OPT, o.id) && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
@@ -549,8 +557,8 @@ function dayOf(day){ const r = rngFor('expedition-day', day), tw = Object.keys(T
   return {twist, order, leaders: order.slice(0, EX.START.CHARS), feature: pickOf(Object.keys(EX.RD.ACTS), r),
     goals: shuffle(Object.keys(GOALS), r).slice(0, EX.BOSS.GOALS)}; }
 // The day's boss: a road boss node on Maps BOSS.MAPS.
-function bossFor(ctx, day, loop){ const out = [], [lo, hi] = loop ? EX.L5.BOSS : EX.BOSS.MAPS;
-  for(let n = lo; n <= hi; n++){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
+function bossFor(ctx, day, loop){ const out = [], [lo, hi] = EX.BOSS.MAPS, maps = loop ? EX.L5.BOSS : Array.from({length: hi - lo + 1}, (_, i)=> lo + i);
+  for(const n of maps){ const m = ctx.road[n]; if(m) (m.nodes.boss || []).forEach(node=> out.push({map: n, id: m.id, node})); }
   return out.length ? out[Math.floor(rngFor('expedition-day', day, 'boss')() * out.length)] : null; }
 // The activity after round r: a function of (day, r) alone. The bag (EX.RD.BAG, EXA-40), else by weight with the Temple at most once in a block of ACT rounds.
 function activityFor(day, r){
@@ -588,7 +596,7 @@ function swapTargets(ctx, run, id){ if(canAdd(ctx, run, id)) return cardsOf(run)
 function takeCard(ctx, run, id, out){ if(out == null){ if(!canAdd(ctx, run, id)) return false; } else if(!swapTargets(ctx, run, id).includes(out)) return false; else dropOne(run, out); addCard(run, id); return true; }
 const canTake = (ctx, run, id)=> canAdd(ctx, run, id) || swapTargets(ctx, run, id).length > 0;
 const artTier = id=> own(ARTS, id) ? ARTS[id].t : 1;
-const fullPrice = (ctx, it)=>{ const L = EX.L5; return it.t === 'card' ? L.CARD[Math.min(L.CARD.length, Math.max(1, rk(ctx, it.id))) - 1] : it.t === 'relic' ? L.ART[artTier(it.id) - 1] : it.t === 'boon' ? L.BOON : L.TRIM; };
+const fullPrice = (ctx, it)=>{ const L = EX.L5; return it.t === 'card' ? L.CARD[Math.min(L.CARD.length, Math.max(1, rk(ctx, it.id))) - 1] : it.t === 'relic' ? L.ART[artTier(it.id) - 1] : it.t === 'boon' ? L.BOON[it.o.b] : L.TRIM; };
 const priceNow = (p, it)=> Math.max(1, it.price - (p.off || 0));
 // The goods of a roll: 3 cards (the act's bands), an artefact, a boon.
 function goods(ctx, run, roll, skip){
@@ -777,7 +785,7 @@ function form10(ctx, id){ // a card's Level 10 stats and skills, once per ctx
 const clone = o=> JSON.parse(JSON.stringify(o));
 const amount = v=> v == null || v === false ? 0 : typeof v === 'number' ? v : isObj(v) && typeof v.v === 'number' ? v.v : Array.isArray(v) ? v.length : 1;
 // The run as numbers: the army's mean card with every add-on, then what the bramble, the field and the artefacts bring to each fight.
-function feats(ctx, run){
+function feats(ctx, run){ // (oneShare and left are defined with BOT below)
   const x = {}, put = (k, v)=>{ if(v) x[k] = (x[k] || 0) + v; }, L = fxList(run), LA = L.filter(f=> f.army), one = oneShare(run); let n = 0;
   Object.keys(run.army).forEach(id=>{ const c = run.army[id] | 0, f = form10(ctx, id), p = (run.patches || {})[id] || {}, m = cardMods(ctx.defs, run, id, LA); n += c;
     const e = mergeEffects(Object.assign({}, f.e, p.add || {}), m), dr = (1 - one) * (p.drill | 0) /* one match only */, atk = f.unit ? Math.max(0, f.atk + (p.atk || 0) + m.atk - dr) : 0, hp = f.unit ? Math.max(1, f.hp + (p.hp || 0) + m.hp - dr) : 0;
@@ -795,13 +803,13 @@ function feats(ctx, run){
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
 // RUN what a run-long effect's unit is worth, LEAD the spread that keeps leaders mixed, LOOK the visits it imagines of each way out, NOISE a skill's misreading (skill 2).
 const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.56,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.55,"armor":0.54,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":2.01,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.32,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.34,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.04,"p_r1":0.26,"b_lumber":0.19,"arrow":0.48,"bleed":0.49,"fk_tithe":0.21,"b_foeHp":0.11,"b_draw":0.19,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.25,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
-  SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
+  SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.15, scout: 0.1, winHeal: 0, rest: 0.005},
   LEAD: 1, LOOK: 2, PLAIN: 15,
   // EXBAL2 (2026-12-25): what the bots could not see. LEFT: a run-long effect counts for the matches still likely ahead (1 at a run's middle, more early, less late);
   // ONE: a one-match effect's share of a lasting one, by hearts left (a loss at the last heart ends the run); MIS: how often a mission is met a fight (measured), for Tales.
   LEFT: 1, ONE: {1: 0.5, 2: 0.3, 3: 0.22}, MIS: {flawless: 0.15, crowd: 0.15, quick: 0.15, firstStrike: 0.15, bulwark: 0.15, hoard: 0.15}};
 const left = run=> BOT.LEFT ? Math.max(0.3, Math.min(1.7, (13 - run.fights) / 7)) : 1;
-const oneShare = run=> BOT.ONE[Math.max(1, Math.min(3, run.hearts))];
+const oneShare = run=> Math.min(0.9, BOT.ONE[Math.max(1, Math.min(3, run.hearts))] / left(run));
 const misWorth = p=> 1 - Math.pow(1 - p, 4); // met within the next four fights
 function misOf(run, fresh){ const ids = Object.keys(BOT.MIS), all = ids.reduce((a, k)=> a + misWorth(BOT.MIS[k]), 0) / ids.length, held = (run.missions || []).filter(m=> own(BOT.MIS, m.id));
   return BOT.SH * EX.L5.MISSION * held.reduce((a, m)=> a + (fresh ? all : misWorth(BOT.MIS[m.id])), 0); } // fresh: missions not yet seen count as the average one (never a peek at the deal)
