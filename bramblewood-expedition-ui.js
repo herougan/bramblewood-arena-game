@@ -78,7 +78,7 @@ function expProfileHTML(st, scr){
   if(scr === 'card') return expHeadHTML('card', TX('ui.exs-edit')) + card + `<div class="panel">${looks}</div>`;
   const ach = BramblewoodExProgress.achievementsView(p, {}), got = ach.filter(a=> a.done).length;
   const badges = ach.slice().sort((a, b)=> !!b.done - !!a.done).map(a=> `<button type="button" class="ex6-badge${a.done ? '' : ' off'}" data-ex="badge" data-v="${escapeAttr(a.id)}" aria-label="${escapeAttr(_t(a.name) + ': ' + _t(a.desc) + (a.done ? ' ✓' : ''))}" title="${escapeAttr(_t(a.name))}">${escapeHtml(a.icon)}</button>`).join('');
-  return expHeadHTML('profile', TX('ui.exs-profile')) + card + `<div class="ex-center"><button type="button" class="btn" data-ex="card">✏️ ${escapeHtml(TX('ui.exs-edit'))}</button></div>${expLevelHTML(p, true)}${expStatsHTML(p)}
+  return expHeadHTML('profile', TX('ui.exs-profile')) + card + `<div class="ex-center"><button type="button" class="btn" data-ex="card">✏️ ${escapeHtml(TX('ui.exs-edit'))}</button></div>${rankExpHTML() /* RANK2 (2026-12-25) */}${expLevelHTML(p, true)}${expStatsHTML(p)}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex5-badges', {n: got, max: ach.length}))}</h2><div class="ex6-badges">${badges}</div></div>
     <div class="panel"><h2>${escapeHtml(TX('ui.exs-looks'))}</h2>${looks}</div>`;
 }
@@ -485,7 +485,7 @@ function expV4EndHTML(run, st){
   const more = g ? (g.bundles.length ? chip('unlocks', '✨ ' + escapeHtml(TX('ui.ex4-new-cards', {n: g.bundles.length, s: expS(g.bundles.length)}))) : '') + (g.items ? chip('profile', '✨ ' + escapeHtml(TX('ui.ex4-new-looks', {n: g.items, s: expS(g.items)}))) : '') : '';
   return expHeadHTML('end') + `<div class="panel ex-center ex4-end"><p class="ex4-big">${run.wins}</p><p class="ex4-big-l">${escapeHtml(TX('ui.ex4-wins-of', {max: R.EX.WIN}))}</p><h2 class="ex5-stamp"><span aria-hidden="true">${escapeHtml(expLook('ex-stamp'))}</span> ${escapeHtml(title)}</h2>${expTallyHTML(run.wins)}
     <p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>
-    ${lv}<button type="button" class="btn ex4-marks" data-ex="tree">🌳 ${tree.marks} ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - tree.marks}) : TX('ui.ex5-full'))}</button>${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
+    ${run.rank ? `<div class="rank2-res">${rankOutHTML(rankRunOut(run))}</div>` : ''}${lv}<button type="button" class="btn ex4-marks" data-ex="tree">🌳 ${tree.marks} ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - tree.marks}) : TX('ui.ex5-full'))}</button>${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
     <button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button><div class="ex-row"><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex4-home'))}</button><button type="button" class="btn" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div></div>${expWeekPickHTML(st.meta)}`;
 }
 // A saved run's end tally, checked (a cloud copy may carry anything): lists stay lists, numbers numbers.
