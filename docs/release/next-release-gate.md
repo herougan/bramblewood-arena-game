@@ -8,7 +8,7 @@ Release only when every row is met with evidence, and the owner says yes. A row 
 | G3 | Expedition loop | fight -> card or 1 coin -> shop drops down -> system -> fight, for a whole run | EXLOOP1, EXSHELL1 |
 | G4 | Expedition bots | plan a deck (buy, pass, synergy, curve); beat random bots clearly; used by the foes players meet | EXLOOP1 |
 | G5 | Expedition balance | E3 bands met with those bots; no option picked over 80% or under 5%; skilled vs plain bots show a clear gap | EXBAL2 |
-| G6 | Rank and Elo | shown in the Expedition and Ranking pages; placement, climb and monthly reset tested; server SQL applied by the owner's "apply it" | RANK2 |
+| G6 | Rank and Elo | shown in the Expedition and Ranking pages; placement, climb and monthly reset tested; server SQL applied by the owner's "apply it" | RANK2 (12-25: built and tested, SQL proposed; open: "apply it", RANK2-1) |
 | G7 | Hearts and healing | every heart and Health change is shown and explained; no stated cost differs from the real one | EXLOOP1, EXSHELL1 |
 | G8 | Puzzles | 5 kinds playable, or the unbuilt kinds hidden | PUZZLE2-4 |
 | G9 | Feel | three passes over the main flows by a fresh critic, each pass's top items fixed before the next | POLISH1-3 |

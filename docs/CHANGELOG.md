@@ -1,3 +1,8 @@
+## 2026-12-25 Package RANK2: rank and Elo, shown and working (gate G6)
+- **Players:** one ladder everywhere: ten tiers from Acorn to Starwood, Evergreen above. Three stranger fights place you (a fourth when they disagree). After a fight the results show the points up or down and why (win, climb help, high tier, bonus, protected), and a new tier gets its moment. Ranking: placement progress, points to the next tier, the last fight, your group and the world board. The Expedition has its own rank on its profile and at a run's end; it never resets.
+- **Until the SQL is applied** the rank is kept on the device (and your save); the boards say they are not open yet. The old top 50 list is gone: it sorted by the old rating.
+- **Server (PROPOSED, NOT RUN):** `supabase/proposed/20261225_rank2.sql` + rollback, local proof `rank2-check/check_local.sh`, security note `rank2-2026-12-25.md`: results counted once, no points from the client, monthly soft reset, groups of 30. Live Ranked is wired but off until fights are replayed.
+- **Code:** `bramblewood-rank-ui.js` (new), `bramblewood-rank.js` now in the page; opponents are picked near your rank. Decisions RANK2-1 (waits on "apply it"), RANK2-2..6 DONE. **Test:** `tests/rank2-2026-12-25.js`; shots `docs/screens/rank2/`.
 ## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
 - **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
 - Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
