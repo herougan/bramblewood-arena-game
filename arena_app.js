@@ -28179,11 +28179,11 @@ const TOWER_POOLS = {
 // Measure again after card changes: tools/raidbal2/sim_2026_12_25.js.
 const TOWER_RESEED = {3: 'c', 8: 'c', 40: 'b', 43: 'c', 45: 'd'};
 const TOWER_SHIELDS = [
-  0, 10, 40, 130, 10, 70, 150, 160, 70, 50,
-  10, 10, 100, 30, 300, 210, 310, 210, 300, 190,
-  150, 50, 290, 200, 190, 180, 270, 200, 180, 230,
-  140, 210, 170, 190, 250, 80, 100, 110, 40, 80,
-  80, 40, 110, 110, 90, 30, 100, 40, 20, 30,
+  0, 10, 30, 130, 10, 70, 130, 140, 80, 50,
+  20, 20, 110, 20, 280, 200, 300, 230, 270, 180,
+  150, 60, 260, 180, 180, 170, 250, 180, 190, 230,
+  150, 200, 160, 180, 230, 80, 90, 100, 50, 80,
+  80, 50, 80, 100, 110, 40, 90, 40, 30, 30,
 ];
 const TOWER_LUMBER_POOL = ['nautilus-drifter', 'gilded-swan-knight'];
 // A Lumber source (2026-10-17): +Lumber on arrival or when Ready, Bounty, or a trigger that gains Lumber.

@@ -175,7 +175,8 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
   console.log(`  solo seed 7: ${solo.peers[0].ended} ${JSON.stringify(solo.peers[0].results)} · 2p seed 11: ${duo.peers[0].ended} ${JSON.stringify(duo.peers[0].results)}, ${duo.peers[0].log.length} acts`);
   [solo, duo, duo2].forEach(x=> x.peers.forEach(p=> p.close()));
 
-  // ---- 5. a drop, a return, the host leaving
+  // ---- 5. a drop, a return, the host leaving (2026-12-25, RAIDBAL2: on the 20-turn limit; the vault's own short ones end this unattended run before the host drops)
+  C.DUNGEONS.hollow.floors.forEach(f=>{ delete f.turns; });
   {
     const hub = C.createHub({defer: fn=> setImmediate(fn)}), clock = fakeClock();
     const host = C.createSession({transport: hub.connect('h'), me: {peerId: 'h', name: 'H', deck: deckFrom(31), castleHp: 15}, host: true, code: 'DROP01', typeId: 'hollow', deps, clock, seed: 99, autoPlay: 10});

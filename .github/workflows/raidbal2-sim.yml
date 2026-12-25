@@ -1,0 +1,24 @@
+# 2026-12-25 (package RAIDBAL2): the dungeon trials (tools/raidbal2/sim_2026_12_25.js) on GitHub's runners, beside the shared machine's sim lock.
+# A push to raidbal2 that changes tools/raidbal2/job.json plays that job: 20 shards, each every 20th game of every variant, printed as ROW lines.
+# Sum them with: node tools/raidbal2/sim_2026_12_25.js --sum <run id>. Nothing is committed.
+name: Raidbal2 sim
+on:
+  push:
+    branches: [raidbal2]
+    paths: ['tools/raidbal2/job.json']
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/raidbal2/sim_2026_12_25.js tools/raidbal2/job.json --shard ${{ matrix.shard }}/20
