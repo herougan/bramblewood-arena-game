@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b9b9c488d838', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '33f365a75fcf', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7321,7 +7321,7 @@ function loadBattlefieldBgOverride(){ try{ return localStorage.getItem(BATTLEFIE
 function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_KEY, v); }catch(e){} }
 const SCENE_OF_MAP = {mtg:'meadow', mdd:'canopy', msf:'canopy', msn:'canopy'  , m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy',   m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
-const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","areas/tiles/arena":"c9e76f1b83","areas/tiles/daily":"66b6a70be3","areas/tiles/dungeon":"6d53379c1e","areas/tiles/forge":"20f8c6dd3f","areas/tiles/gate":"a1c1a5d868","areas/tiles/market":"9790a3383e","areas/tiles/nest":"57386bd8b4","areas/tiles/raid":"fe56ce6468","areas/tiles/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d","wayside/antler":"76ff346bdd","wayside/anvil":"4a5b2faf0a","wayside/ashcairn":"43e8d3545e","wayside/backpack":"98bc070d5c","wayside/baobab":"58db2aad92","wayside/beehive":"bc8ea519c9","wayside/bones":"7d4cf2d0fe","wayside/bottle":"1fdab3cbeb","wayside/bristle":"bcb8bdeec3","wayside/cartwheel":"ba422b666a","wayside/codex":"27b0d7d234","wayside/coin":"c046c0e4e2","wayside/courier":"53bddb97eb","wayside/crab":"c10cd3ebe5","wayside/deck":"02bd7c5cb3","wayside/drum":"188b93e9d6","wayside/dweller":"c40b331ab0","wayside/echo":"c4a86efc6f","wayside/fieldkit":"58598c9267","wayside/forge":"ddbe7c26f3","wayside/gauntlet":"4094ddd6b7","wayside/glassrose":"b3fce58c90","wayside/glowpool":"1595877027","wayside/hamper":"51b210cee0","wayside/heron":"d9c139c635","wayside/icefish":"03b75e5969","wayside/juniper":"b7e32ce6f5","wayside/kelpknot":"0927ef52c9","wayside/kettle":"721e866aea","wayside/lantern":"695f16db67","wayside/mapcodex":"4038713cdd","wayside/marrow":"6f121f5ce1","wayside/mole":"d5231fab3a","wayside/owl":"a145b4bf3d","wayside/payroll":"2bcbc69524","wayside/peddler":"4805d81193","wayside/raider-bird":"caadf22c3a","wayside/raider-otter":"d577e9c9e8","wayside/scarecrow":"c1957bc880","wayside/shell":"4a7392018c","wayside/shop":"85a8af6fbc","wayside/shop3":"cdb09d5ae2","wayside/shop5":"be93b491a1","wayside/signpost":"47e8a9ec53","wayside/skillcodex":"eed02ab71c","wayside/stomp":"febb0b1e43","wayside/tavern":"56c19c32de","wayside/testlab":"8f5842cb7c","wayside/thread":"29c07efb10","wayside/wanderer":"75ff0219ea","wayside/well":"b7364011d0","wayside/wisp":"004c5f15b1","wayside/wolfsbane":"4765c6b189","wayside/wreck":"e1fd5278de"};
+const ART_V = {"areas/arena":"f8b7ddf9a5","areas/daily":"3596c06471","areas/dungeon":"222d6ceb62","areas/forge":"e599058046","areas/gate":"6ec39af60f","areas/market":"b2931b4ef8","areas/nest":"71bba740f9","areas/raid":"f85257667b","areas/smith":"57751ca00d","areas/tiles/arena":"c9e76f1b83","areas/tiles/daily":"66b6a70be3","areas/tiles/dungeon":"6d53379c1e","areas/tiles/forge":"20f8c6dd3f","areas/tiles/gate":"a1c1a5d868","areas/tiles/market":"9790a3383e","areas/tiles/nest":"57386bd8b4","areas/tiles/raid":"fe56ce6468","areas/tiles/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m23":"9dfa5333b5","battlefields/m24":"f153e7cae0","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mabyss":"02f356e7d8","battlefields/marena":"a1bd845a58","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mbc":"9f4531a2d8","battlefields/mbk":"305d3d4f6c","battlefields/mbs":"050df89e66","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/mcm":"60ef82f87f","battlefields/mcq":"8c5bd2ebf5","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/mdd":"e902fa2fb5","battlefields/mdg":"d9a04de847","battlefields/mdv":"935c2b766d","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfj":"a5e3f1c0a8","battlefields/mfr":"cb3dc7fefa","battlefields/mfs":"3aa7476522","battlefields/mg":"4092e85a86","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/mkf":"b94f183aac","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mm":"1c1ba682a8","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpc":"9e5083abff","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mrf":"90526a8262","battlefields/ms":"ba9b7b7c23","battlefields/msf":"a8b7a96f99","battlefields/msn":"43772be528","battlefields/msr":"beabe326bf","battlefields/mt":"88a4117422","battlefields/mtg":"227208241b","battlefields/mtp":"f2197c3f24","battlefields/mtr":"fad4e8d1ee","battlefields/mtut":"ddb35582e4","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/muc":"4af6352f87","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/mx":"e19a3f6ee2","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","battlefields/mz":"a553cb2d7c","battlefields/tw":"ef4beabb3c","boardframes/acid":"0f51c1b961","boardframes/autumn-leaf":"53e0ddd9b6","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/bramble":"a827527af6","boardframes/brick":"e8f431059f","boardframes/cloud-stone":"4671da29e0","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/driftwood":"4577bc0a6a","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/honeycomb":"f556e3f20f","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/lily-pond":"1f8379f1c4","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0","tentative/bg-m1":"fcea1a5a9d","tentative/bg-m11":"c84dec74d0","tentative/bg-m2":"68f9885481","tentative/bg-m21":"8d3c9d0fcc","tentative/bg-m3":"366d8ed085","tentative/bg-m4":"2cd97168fa","tentative/bg-m5":"0093783499","tentative/bg-m7":"acbaa8e25c","tentative/bg-m8":"fecbf68581","tentative/bg-mb":"5d1eee52fb","tentative/bg-mbc":"784a663a56","tentative/bg-mbk":"1dae87c9a2","tentative/bg-mbs":"e16d50dd77","tentative/bg-mc":"3725d8140b","tentative/bg-mcq":"c884055b9b","tentative/bg-md":"348de4cbd8","tentative/bg-mdd":"39def0c90a","tentative/bg-mdv":"f2b8f7e47c","tentative/bg-mf":"3914dd9529","tentative/bg-mfj":"ffefbd8220","tentative/bg-mfs":"867798e04e","tentative/bg-mh":"7eff4e4f3c","tentative/bg-mk":"23e7f0c51d","tentative/bg-mkf":"80422d838b","tentative/bg-ml":"646944afc7","tentative/bg-mp":"b68e89acdb","tentative/bg-mpc":"a24e7166a8","tentative/bg-mpd":"041bed5d74","tentative/bg-mq":"525a6c7fb5","tentative/bg-mr":"ea11140e6c","tentative/bg-mrf":"bf3aa18147","tentative/bg-msf":"bf9bca1d55","tentative/bg-msr":"572a573d39","tentative/bg-mt":"0d01ba5550","tentative/bg-mtg":"ef0d68636a","tentative/bg-mtp":"6c7af5129a","tentative/bg-mtr":"207dfbbef0","tentative/bg-mu":"add7181695","tentative/bg-mv":"fdc2dde816","tentative/bg-mw":"27ff519e0e","tentative/bg-my":"8191226bbc","tentative/floor-m1":"7f47084651","tentative/floor-m4":"191c8a2630","tentative/floor-m7":"d4cec256b3","tentative/map-m1":"1e78783ac8","tentative/map-m4":"fdfcd6c1ba","tentative/map-m7":"92e33efc1d","wayside/ammonite-fossil":"2be64c5c7d","wayside/antler":"76ff346bdd","wayside/anvil":"4a5b2faf0a","wayside/ashcairn":"43e8d3545e","wayside/backpack":"98bc070d5c","wayside/baobab":"58db2aad92","wayside/beehive":"bc8ea519c9","wayside/bones":"7d4cf2d0fe","wayside/bottle":"1fdab3cbeb","wayside/boulder":"13e8c7d6e0","wayside/bristle":"bcb8bdeec3","wayside/carrion-beetle":"9c6c811188","wayside/cartwheel":"ba422b666a","wayside/codex":"27b0d7d234","wayside/coin":"c046c0e4e2","wayside/courier-pigeon":"5d77b88433","wayside/courier":"53bddb97eb","wayside/crab":"c10cd3ebe5","wayside/deck":"02bd7c5cb3","wayside/drum":"188b93e9d6","wayside/dweller":"c40b331ab0","wayside/echo":"c4a86efc6f","wayside/electric-ray":"b1dffd54a5","wayside/fieldkit":"58598c9267","wayside/forge":"ddbe7c26f3","wayside/garden-tiger-moth":"ccac4164a4","wayside/gauntlet":"4094ddd6b7","wayside/glassrose":"b3fce58c90","wayside/glimmer-spider":"c68fea95fa","wayside/glowpool":"1595877027","wayside/hamper":"51b210cee0","wayside/harp-seal-pup":"5025ea6671","wayside/heron":"d9c139c635","wayside/horned-lizard":"3c6fba2a74","wayside/icefish":"03b75e5969","wayside/juniper":"b7e32ce6f5","wayside/kelpknot":"0927ef52c9","wayside/kettle":"721e866aea","wayside/lantern":"695f16db67","wayside/lizard-blue":"46ddc00048","wayside/lizard-red":"0365719d54","wayside/lizard-yellow":"f9cd25238a","wayside/mapcodex":"4038713cdd","wayside/marrow":"6f121f5ce1","wayside/mole":"d5231fab3a","wayside/octopus-tactician":"931290ed59","wayside/open-ocean-hermit-crab":"82d5acd32e","wayside/owl":"a145b4bf3d","wayside/pale-oryx":"ac8a6a8abe","wayside/payroll":"2bcbc69524","wayside/peddler":"4805d81193","wayside/pool":"b539391328","wayside/prospector-mole":"411b310949","wayside/raider-bird":"caadf22c3a","wayside/raider-otter":"d577e9c9e8","wayside/salvager-hermit-crab":"22497cbcee","wayside/scarecrow":"c1957bc880","wayside/shell":"4a7392018c","wayside/shop":"85a8af6fbc","wayside/shop3":"cdb09d5ae2","wayside/shop5":"be93b491a1","wayside/signpost":"47e8a9ec53","wayside/skillcodex":"eed02ab71c","wayside/slow-loris":"fbfbd95977","wayside/smoke-raccoon":"146fa3d6cd","wayside/snow-ermine":"475d7ad22d","wayside/snow-leopard":"115868c961","wayside/snow-owl-sentinel":"55d7124b9a","wayside/stomp":"febb0b1e43","wayside/tar":"f69a2fea35","wayside/tavern":"56c19c32de","wayside/testlab":"8f5842cb7c","wayside/thread":"29c07efb10","wayside/trebuchet-crew":"c6252857d0","wayside/wanderer":"75ff0219ea","wayside/well":"b7364011d0","wayside/wisp":"004c5f15b1","wayside/wolfsbane":"4765c6b189","wayside/wreck":"e1fd5278de"};
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj'  ,'mtg','mcm','mrf','mdd','msf','msn'  ,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg'  ]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
@@ -14446,6 +14446,158 @@ const DIALOGUES = {
     {who:'swiftpaw', text:'And then left it there?'},
     {who:'traveller', text:'The bite says it\'s lead under the gold. Even the Magnate\'s coins wear armour.'},
   ]},
+  cur_mfs_pup: {lines:[
+    {text:'A seal pup lies on the slush, ten steps away.', look:'height:45%'},
+    {text:'Stand still, and it may come to you.', wait:[6000, 'near'], options:[{label:'Step closer', goto:'gone'}]},
+    {label:'gone', text:'It slides under the ice. Further out, a small nose comes up to see if you are still there.', look:'opacity:0; transform:translateY(50%)', stay:true, goto:'__end'},
+    {label:'near', text:'It comes all the way over, sniffs your boot and leaves a fish on it.', gift:{kibble:2}},
+    {label:'@done', text:'The pup looks up, sees that it is you, and stays right where it is.'},
+  ]},
+  cur_mtp_hermit: {lines:[
+    {text:'This hermit crab has outgrown its shell. Three empty ones lie beside the pool.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'tall', text:'Too heavy. It takes two steps and tips over backwards.', move:'jolt', goto:'again'},
+    {label:'crack', text:'The next wave comes straight in through the crack.', move:'splash', goto:'again'},
+    {label:'again', text:'It climbs out and looks at the others.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'blue', text:'It turns round twice inside and settles. Fifteen Leaves were stuck in the old shell, and it leaves them to you.', hero:'salvager-hermit-crab', gift:{gold:15}},
+    {label:'@done', text:'The crab still lives in the blue shell. It has brought home some driftwood.'},
+  ]},
+  cur_mv_notice: {lines:[
+    {text:'A notice is nailed to the post. The drawing is poor, but it is you. Reward: 12 Leaves.'},
+    {label:'ask', who:'smoke-raccoon', text:'Have you seen this one?', options:[{label:'That is me.', goto:'me'}, {label:'Never seen them.', goto:'no', keep:'lied'}]},
+    {label:'no', who:'smoke-raccoon', text:'Pity. Keep your eyes open.', stay:true, goto:'__end'},
+    {label:'@lied', text:'The notice has a new drawing. It is very good.', goto:'ask'},
+    {label:'me', who:'smoke-raccoon', text:'Then the Leaves are yours. It never says who has to bring you in.', gift:{gold:12}},
+    {label:'@done', text:'Your notice is gone. The wood is paler where it hung.'},
+  ]},
+  cur_msr_ray: {lines:[
+    {text:'A ray lies half buried in the sand, on top of somebody\'s purse. It crackles, goes dark, and crackles again.'},
+    {label:'reach', text:'It crackles.', dark:'It lies dark.', blink:1400, options:[{label:'Reach in', goto:'zap', dark:'got'}]},
+    {label:'zap', text:'It stings right up to the elbow. The ray did warn you.', goto:'reach'},
+    {label:'got', text:'You have the purse before the ray wakes. Twenty Leaves, and only a little wet.', gift:{gold:20}},
+    {label:'@done', text:'The ray lights up once as you pass. You take it as a greeting.'},
+  ]},
+  cur_mcq_seam: {lines:[
+    {who:'prospector-mole', text:'There is copper behind this stone. Tap it out, and listen to the roof.', options:[{label:'Tap the wall', goto:'t1'}]},
+    {label:'t1', text:'A green flake drops into your hand. The roof is quiet.', even:true, options:[{label:'Tap again', goto:'t2'}, {label:'Stop here', goto:'s1'}]},
+    {label:'t2', text:'Two more flakes. Somewhere above you, a pebble rolls.', even:true, options:[{label:'Tap again', goto:'t3'}, {label:'Stop here', goto:'s2'}]},
+    {label:'t3', text:'A whole handful. Fine dust runs down the wall.', even:true, options:[{label:'Tap again', goto:'t4'}, {label:'Stop here', goto:'s3'}]},
+    {label:'t4', text:'The roof comes down. The mole pulls you out by the sleeve, and most of the copper stays inside.', move:'jolt', gift:{dust:5}, goto:'__end'},
+    {label:'s1', who:'prospector-mole', text:'Good ears.', gift:{dust:10}, goto:'__end'},
+    {label:'s2', who:'prospector-mole', text:'Good ears.', gift:{dust:20}, goto:'__end'},
+    {label:'s3', who:'prospector-mole', text:'Good ears.', gift:{dust:30}, goto:'__end'},
+    {label:'@done', text:'New timber holds the roof up. The mole lifts its cap to you.'},
+  ]},
+  cur_mbs_pigeon: {lines:[
+    {who:'courier-pigeon', text:'I fly over anything, but not over this field. Both sides throw things.'},
+    {who:'courier-pigeon', text:'I have a letter for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?', options:[{label:'I will take it.', goto:'take'}, {label:'Not today.', goto:'no'}]},
+    {label:'no', who:'courier-pigeon', text:'I will wait here.', stay:true, goto:'__end'},
+    {label:'take', text:'It digs the letter out of its bag. The wax is still soft.', even:true, options:[{label:'Put it away', goto:'away', keep:'sealed', done:true}, {label:'Break the seal and read it', goto:'read', keep:'open', done:true}]},
+    {label:'away', text:'You put it in the inside pocket, where it stays dry.', goto:'__end'},
+    {label:'read', text:'“In fog I follow your drum. Then I know which way home is.” The wax will not close again.'},
+    {label:'@done', when:'seen:cur_mrf_lookout', text:'The pigeon has a new letter in its beak. It is waiting for the dark.'},
+    {label:'@done', who:'courier-pigeon', text:'The Watchtowers lie further along the road. There is no hurry.'},
+  ]},
+  cur_mpc_lizard: {lines:[
+    {text:'Travellers have left clay by the painted wall. A pale lizard sits next to the pots and holds out one foot.', even:true, options:[{label:'Red clay', goto:'on', keep:'red', done:true}, {label:'Yellow clay', goto:'on', keep:'yellow', done:true}, {label:'Blue clay', goto:'on', keep:'blue', done:true}]},
+    {label:'on', text:'It looks at itself from every side. Then it walks off very slowly, so that everybody can see.', move:'hop'},
+    {label:'@done', text:'It has not washed since.'},
+  ]},
+  cur_mdv_water: {lines:[
+    {text:'There is water out on the salt, shining. It cannot be far.', look:'height:60%', options:[{label:'Walk to it', goto:'w1', keep:'1'}]},
+    {label:'w1', text:'You walk for an hour. The water has moved, and it still looks close.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@1', text:'Here it is again, just as bright.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w2', keep:'2'}, {label:'Stand still', goto:'still'}]},
+    {label:'w2', text:'You cross your own footprints. The water is shining over there now.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@2', text:'It shines a little further on, as before.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w1', keep:'1'}, {label:'Stand still', goto:'still'}]},
+    {label:'still', text:'The shine fades. Right beside you an oryx is digging, and its hole fills with real water.', hero:'pale-oryx', move:'glow'},
+    {text:'You drink together. It leaves you half of the roots.', gift:{kibble:2}},
+    {label:'@done', text:'The hole is still wet. Small tracks lead to it from every side.'},
+  ]},
+  cur_mtr_beetle: {lines:[
+    {text:'A beetle is stuck in the tar, up to its knees.'},
+    {who:'carrion-beetle', text:'Good day. Ten Leaves, laid end to end, would just about reach me.', options:[{label:'Lay down 10 Leaves', goto:'laid', cost:{gold:10}, poor:'poor', keep:'?wins+3'}, {label:'I need them.', goto:'no'}]},
+    {label:'poor', text:'You count what you have. It is less than ten.', stay:true, goto:'__end'},
+    {label:'no', who:'carrion-beetle', text:'Of course. I am in no hurry.', stay:true, goto:'__end'},
+    {label:'laid', text:'It walks across, one Leaf at a time, and wipes its feet on the last one.', move:'sidle', strew:10, stay:true, goto:'__end'},
+    {label:'@wait', text:'Ten Leaves lie across the tar, with small footprints on them.', strew:10, stay:true, goto:'__end'},
+    {label:'@ready', who:'carrion-beetle', text:'There you are. I buried something for you, so that nobody else would find it.', gift:{dust:30, kibble:1}},
+    {label:'@done', text:'The Leaves are still there. Other beetles use them now.', strew:10},
+  ]},
+  cur_mbc_shell: {lines:[
+    {text:'Something round shows in the canyon wall, no bigger than a coin. Somebody left a brush on the ledge.', look:'clip-path:circle(13% at 50% 55%)', options:[{label:'Brush the stone', goto:'b1'}]},
+    {label:'b1', text:'The curve goes on.', look:'clip-path:circle(26% at 50% 55%)', options:[{label:'Brush the stone', goto:'b2'}]},
+    {label:'b2', text:'And on. It is as big as a plate now.', look:'clip-path:circle(42% at 50% 55%)', options:[{label:'Brush the stone', goto:'b3'}]},
+    {label:'b3', text:'A shell from the sea, as tall as you are, in a dry wall. You keep the dust you brushed off.', look:'clip-path:circle(100% at 50% 55%)', gift:{dust:25}},
+    {label:'@done', text:'The great shell stands free in the wall. Somebody has hung up the brush.'},
+  ]},
+  cur_mrf_lookout: {lines:[
+    {when:'!cur:courier-pigeon', who:'snow-owl-sentinel', text:'No post today either. It comes in over the Border Skirmish, when it comes.', keep:'?cur:courier-pigeon', stay:true, goto:'__end'},
+    {who:'snow-owl-sentinel', text:'Post? Which door is it for?'},
+    {label:'ask', text:'The letter says: for the one who keeps time in the fog.', even:true, options:[{label:'Gate Tower', goto:'gate', once:true}, {label:'The Lookout Stair', goto:'stair', once:true}, {label:'Drum Tower', goto:'drum'}]},
+    {label:'gate', text:'The gatekeeper holds it up to the light and gives it back. Not here.', goto:'ask'},
+    {label:'stair', text:'Forty steps up, and a lookout who has nobody to write to. Not here.', goto:'ask'},
+    {label:'drum', when:'cur:courier-pigeon=open', text:'The drummer looks at the broken wax, then at you, and thanks you anyway.', gift:{gold:10}, goto:'__end'},
+    {text:'The drummer reads it twice. That evening the drum goes on a little longer than it has to.', gift:{gold:25}},
+    {label:'@done', text:'The drum is going. The owl nods along when it thinks that nobody is looking.'},
+  ]},
+  cur_mkf_octopus: {lines:[
+    {text:'You lean in to look. The octopus leans in too.'},
+    {label:'r1', text:'It bows.', move:'bow'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You wave', goto:'x1'}, {label:'You bow', goto:'r2'}, {label:'You spin', goto:'x1'}]},
+    {label:'x1', text:'It shows you again, slowly.', goto:'r1'},
+    {label:'r2', text:'It waves.', move:'wave'},
+    {text:'It spins.', move:'spin'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You spin', goto:'x2'}, {label:'You bow', goto:'x2'}, {label:'You wave', goto:'a3'}]},
+    {label:'a3', text:'And then?', even:true, options:[{label:'You bow', goto:'x2'}, {label:'You spin', goto:'win'}, {label:'You wave', goto:'x2'}]},
+    {label:'x2', text:'It shows you again, slowly.', goto:'r2'},
+    {label:'win', text:'It claps with six arms. With the other two it lifts a stone, and there are fifteen Leaves under it.', move:'hop', gift:{gold:15}},
+    {label:'@done', text:'The octopus sees you first, and bows.', move:'bow'},
+  ]},
+  cur_mdd_moth: {lines:[
+    {hero:'garden-tiger-moth', move:'wave', text:'A moth hangs in the web beside the path. The spider has not eaten for a week, and it has seen you looking.', even:true, options:[{label:'Free the moth', goto:'moth', keep:'moth', done:true}, {label:'Leave it to the spider', goto:'spider', keep:'spider', done:true}]},
+    {label:'moth', text:'It goes up into the dark and leaves gold dust all over your sleeve.', move:'flutter', gift:{dust:20}, goto:'__end'},
+    {label:'spider', text:'The spider nods. It cuts down a parcel that it has no use for, and there are fifteen Leaves in it.', hero:'glimmer-spider', move:'drop', gift:{gold:15}},
+    {label:'@done', when:'cur:garden-tiger-moth=moth', text:'The web hangs two trees further on now. The spider does not say hello.'},
+    {label:'@done', text:'The spider lifts one leg as you pass. It looks well.'},
+  ]},
+  cur_msf_loris: {lines:[
+    {text:'The loris holds both hands over its mouth. It knows something, and it is trying hard not to say it.'},
+    {who:'slow-loris', text:'I start at the top and climb down all my life. In the end I hold up the tree that held me. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'sun', text:'It shakes its head. Sunbeams are gone by evening.', goto:'ask'},
+    {label:'rain', text:'It shakes its head. Rain holds nothing up.', goto:'ask'},
+    {label:'ask', who:'slow-loris', text:'Look at the roots. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'fig', text:'It laughs behind its hands, without a sound. Then it shares its figs with you.', move:'hop', gift:{kibble:3}},
+    {label:'@done', text:'The loris covers its mouth again when it sees you. You both know.'},
+  ]},
+  cur_mbk_trebuchet: {lines:[
+    {text:'The siege ended last spring. Nobody told the beavers, and their trebuchet is still loaded.'},
+    {who:'trebuchet-crew', text:'We only need someone to say the word.', even:true, options:[{label:'Let it fly.', goto:'fly', keep:'fly', done:true}, {label:'It is over. Go home.', goto:'home', keep:'home', done:true}]},
+    {label:'fly', text:'The stone goes up over the ruins and the hills, and out of sight to the north.', move:'lob'},
+    {text:'Everybody listens. After a long time, far away, there is a splash.', goto:'__end'},
+    {label:'home', text:'They lift the stone out together and set it down gently. One of them gives you a share of the last pay.', gift:{gold:10}},
+    {label:'@done', when:'cur:trebuchet-crew=fly', text:'The beavers are looking for another stone. They take their time.'},
+    {label:'@done', text:'There is washing on the trebuchet. It makes a good line.'},
+  ]},
+  cur_mfj_ermine: {lines:[
+    {when:'cur:trebuchet-crew=fly', text:'There is a big round hole in the ice, with chips of stone all around it. It was not there last week.'},
+    {text:'An ermine pushes a flat stone across the ice to you. It runs back to the far side and waits.', even:true, options:[{label:'A small push', goto:'small', keep:'small', done:true}, {label:'A firm push', goto:'firm', keep:'firm', done:true}, {label:'With all your strength', goto:'hard', keep:'hard', done:true}]},
+    {label:'small', text:'It stops halfway. The ermine curls up on it and slides a fish over to you.', move:'sidle', gift:{kibble:2}, goto:'__end'},
+    {label:'firm', text:'It stops right at the ermine\'s paws. The ermine bows, and fetches you a fish.', move:'bow', gift:{kibble:2}, goto:'__end'},
+    {label:'hard', text:'The ermine jumps on and rides it all the way to the shore. It comes back with a fish for you.', move:'roll', gift:{kibble:2}},
+    {label:'@done', when:'cur:snow-ermine=small', text:'The stone still lies halfway across. The ermine keeps it warm.'},
+    {label:'@done', when:'cur:snow-ermine=firm', text:'The ermine has the stone ready, and bows again.', move:'bow'},
+    {label:'@done', text:'The ermine has found a bigger stone.'},
+  ]},
+  cur_m21_seat: {lines:[
+    {text:'A snow leopard stands at the edge of the path and looks down. It moves over to make room.', options:[{label:'Sit down', goto:'sit'}]},
+    {label:'sit', text:'The whole road lies below you: {maps} maps, {fights} fights.'},
+    {when:'cur:horned-lizard', text:'On a red wall, somebody small is still showing off a new colour.'},
+    {when:'seen:cur_mtr_beetle', text:'On the tar, beetles are crossing over on your Leaves.'},
+    {when:'seen:cur_mrf_lookout', text:'Down at the towers, the drum is going.'},
+    {when:'cur:garden-tiger-moth=moth', text:'Above the jungle, something with gold wings goes by.'},
+    {when:'cur:trebuchet-crew=fly', text:'And out on the fjord, there is one round hole in the ice.'},
+    {text:'The leopard says nothing, and leans against you a little. It is warm.'},
+    {label:'@done', text:'Your place at the edge is still warm.'},
+  ]},
   boss_banter: {lines:[
     {who:'shieldback', text:'That one doesn\'t surrender. Don\'t wait for it to.'},
     {who:'swiftpaw', text:'Then we make it a short conversation.'},
@@ -15262,14 +15414,33 @@ const MAP_CURIOSITIES = [
   {key:'kettle', map:'m22', icon:'♨️', name:'A kettle on a steam vent', x:48, y:52, dialogue:'cur_m22_kettle'},
   {key:'payroll', map:'m23', icon:'📜', name:'A muddy pay-roll', x:84, y:86, dialogue:'cur_m23_payroll'},
   {key:'coin', map:'m24', icon:'🪙', name:'A bitten gold coin', x:88, y:86, dialogue:'cur_m24_coin'},
+  {key:'harp-seal-pup', map:'mfs', icon:'🦭', name:'A seal pup', x:62, y:52, dialogue:'cur_mfs_pup'},
+  {key:'open-ocean-hermit-crab', map:'mtp', icon:'🐚', name:'A crab between homes', x:52, y:52, dialogue:'cur_mtp_hermit', then:'salvager-hermit-crab'},
+  {key:'smoke-raccoon', map:'mv', icon:'📜', name:'A wanted notice', x:60, y:86, dialogue:'cur_mv_notice', prop:{art:'quests', css:'left:calc(50% - min(60vw, 300px)); height:108%; z-index:-1', hero:'height:78%; margin-left:min(28vw, 150px);', gone:'seen:cur_mv_notice'}},
+  {key:'electric-ray', map:'msr', icon:'⚡', name:'A ray on a purse', x:12, y:30, dialogue:'cur_msr_ray'},
+  {key:'prospector-mole', map:'mcq', icon:'⛏️', name:'A loose seam', x:64, y:52, dialogue:'cur_mcq_seam'},
+  {key:'courier-pigeon', map:'mbs', icon:'✉️', name:'A pigeon with a letter', x:44, y:52, dialogue:'cur_mbs_pigeon'},
+  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', paint:{red:'lizard-red', yellow:'lizard-yellow', blue:'lizard-blue'}},
+  {key:'pool', map:'mdv', icon:'💧', name:'Water, far off', x:62, y:52, dialogue:'cur_mdv_water', then:'pale-oryx', at:[{x:12, y:36}, {x:38, y:54}]},
+  {key:'carrion-beetle', map:'mtr', icon:'🪲', name:'A beetle in the tar', x:12, y:32, dialogue:'cur_mtr_beetle', prop:{art:'tar', css:'left:50%; width:min(122vw, 620px); height:104px; bottom:-14px; transform:translateX(-50%); object-fit:fill; z-index:-1'}},
+  {key:'ammonite-fossil', map:'mbc', icon:'🐚', name:'A curve in the rock', x:66, y:52, dialogue:'cur_mbc_shell'},
+  {key:'snow-owl-sentinel', map:'mrf', icon:'🦉', name:'A lookout waiting for post', x:64, y:52, dialogue:'cur_mrf_lookout'},
+  {key:'octopus-tactician', map:'mkf', icon:'🐙', name:'An octopus who copies', x:74, y:52, dialogue:'cur_mkf_octopus'},
+  {key:'garden-tiger-moth', map:'mdd', icon:'🕸️', name:'A moth in a web', x:50, y:52, dialogue:'cur_mdd_moth', then:'glimmer-spider'},
+  {key:'slow-loris', map:'msf', icon:'🤫', name:'A loris with a secret', x:12, y:32, dialogue:'cur_msf_loris'},
+  {key:'trebuchet-crew', map:'mbk', icon:'🪨', name:'A loaded trebuchet', x:52, y:50, dialogue:'cur_mbk_trebuchet', prop:{art:'boulder', css:'left:calc(50% - 27px); height:20%; bottom:30%', gone:'cur:trebuchet-crew'}},
+  {key:'snow-ermine', map:'mfj', icon:'🥌', name:'An ermine and a flat stone', x:62, y:50, dialogue:'cur_mfj_ermine', prop:{art:'boulder', css:'left:calc(50% - min(47vw, 300px)); width:130px; height:40px; bottom:-10px; object-fit:fill'}},
+  {key:'snow-leopard', map:'m21', icon:'🏔️', name:'A seat at the edge', x:26, y:86, dialogue:'cur_m21_seat'},
 ];
 const CURIO_AFTER = ['It\'s just as you left it.', 'Nothing new here. Yet.', 'You give it another look. Still curious.'];
+function curioIf(c){ if(!c) return true; if(c[0] === '!') return !curioIf(c.slice(1)); const [k, v] = c.split('='); if(k === 'wins') return (loadLifetimeStats().wins || 0) >= +v; const f = loadDialogueFlags()[k]; return v === undefined ? !!f : f === v; }
+function curioArt(c){ const f = loadDialogueFlags(); return c.paint && c.paint[f['cur:' + c.key]] || f['seen:' + c.dialogue] && c.then || c.key; }
 function mapCuriositiesHTML(map){
   const flags = loadDialogueFlags();
   const gate = c=> c.after !== undefined ? c.after : firstFightKey(map);
-  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const p = decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
+  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const st = String(flags['cur:' + c.key] || ''), waits = !seen && st[0] === '?' && !curioIf(st.slice(1))  , p = (c.at && c.at[st - 1]) || decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
     const gated = !decorRevealed(map.id, '~cur:' + c.key, gate(c));
-    return `<button type="button" class="map-curio ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(c.key, c.icon)}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
+    return `<button type="button" class="map-curio ${seen ? 'is-done' : waits ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(curioArt(c), c.icon)}</span>${seen || waits ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
 }
 function fix3MapZeroQuiet(mapId){ try{ return mapId === 'm1' && mapsPassed() >= 10; }catch(e){ return false; } }
 function fix3QuietTip(el, icon, name, flag){ try{ if(flag) setDialogueFlag(flag, true); }catch(e){} if(el) el.classList.remove('is-new'); try{ fadeNewBang(el); }catch(e){}
@@ -16272,7 +16443,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a3e697c86.js", "expedition": "assets/js/grp-expedition.0fa2ff5b43.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.c805574bd9.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.aaf66a80d8.js", "expedition": "assets/js/grp-expedition.0fa2ff5b43.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -22457,6 +22628,7 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){}
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit) mapsk3PayOwed(); }catch(e){}
+  try{ if(!tutPhase && !conquestLayoutEdit) freePacksPayOwed(); }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){}
@@ -48388,7 +48560,10 @@ function rollConquestPackDrops(node, isFirstClear){
   try{ const fx = factionTrackOnWin(node, isFirstClear); if(fx.length) out.cards = (out.cards || []).concat(fx); }catch(e){}
   return out;
 }
-const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery'};
+const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery', 25:'rimefire', 30:'rimefire', 35:'gloomroot', 40:'gloomroot'};
+function freePacksPayOwed(){ const done = loadConquestProgress().completed || [], f = loadDialogueFlags(), mains = mainConquestMaps();
+  const due = [25, 30, 35, 40].filter(n=> mains[n] && !f['boss:pack' + n] && done.includes(conquestNodeId(mains[n].id, mapRewardNodeKey(mains[n]))));
+  due.forEach(n=>{ setDialogueFlag('boss:pack' + n, true); holdPackForArmoury({kind:'free', id:MAP_FREE_PACKS[n]}); }); return due.length; }
 const FREE_PACKS_KEY = 'bramblewood_free_packs_v1';
 function loadFreePacks(){ try{ const o = JSON.parse(localStorage.getItem(FREE_PACKS_KEY)||'{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function saveFreePacks(o){ try{ localStorage.setItem(FREE_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
@@ -48444,6 +48619,7 @@ function grantMapFreePack(mapId, nodeKey, isFirstClear){
   const pid = MAP_FREE_PACKS[idx], map = mainConquestMaps()[idx];
   if(mapRewardNodeKey(map) === nodeKey) try{ lastMapEndPacks = grantMapEndPacks(idx); }catch(e){ lastMapEndPacks = null; }
   if(!pid || mapRewardNodeKey(map) !== nodeKey) return null;
+  if(idx > 20) setDialogueFlag('boss:pack' + idx, true);
   grantFreePack(pid, 1);
   return pid;
 }

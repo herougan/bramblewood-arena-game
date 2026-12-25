@@ -12,11 +12,18 @@ var WAY_MOVES = { // [keyframes, ms, sound]; the hero's own way in
   flutter:[[{transform:'translate(150px,-240px) rotate(18deg)', opacity:0}, {transform:'translate(-60px,-120px) rotate(-14deg)', opacity:1, offset:.45}, {transform:'translate(26px,-36px) rotate(8deg)', offset:.75}, {transform:'none'}], 680, 'featherFlutter'],
   roll:   [[{transform:'translateX(-75vw) rotate(-3deg)'}, {transform:'translateX(-28vw) translateY(-7px) rotate(2deg)', offset:.45}, {transform:'translateX(-9vw) rotate(-2deg)', offset:.75}, {transform:'none'}], 680, 'merchantBell'],
   peek:   [[{transform:'translateY(70px) scale(.3)', opacity:0}, {transform:'translateY(18px) scale(.6)', opacity:1, offset:.45}, {transform:'translateY(-12px) scale(1.06)', offset:.8}, {transform:'none'}], 640, 'bubble'],
+  // 2026-12-25 (MAPS2238): what the octopus shows, the trebuchet's arm, the quarry roof
+  bow:    [[{transform:'none'}, {transform:'scale(1.12,.6)', offset:.4}, {transform:'scale(1.12,.6)', offset:.62}, {transform:'none'}], 690, 'bubble'],
+  wave:   [[{transform:'none'}, {transform:'rotate(17deg)', offset:.2}, {transform:'rotate(-15deg)', offset:.5}, {transform:'rotate(12deg)', offset:.76}, {transform:'none'}], 690, 'bubble'],
+  spin:   [[{transform:'none'}, {transform:'scaleX(-1)', offset:.25}, {transform:'none', offset:.5}, {transform:'scaleX(-1)', offset:.75}, {transform:'none'}], 690, 'bubble'],
+  lob:    [[{transform:'none'}, {transform:'rotate(-9deg)', offset:.3}, {transform:'rotate(13deg) translateY(-12px)', offset:.48}, {transform:'rotate(-3deg)', offset:.75}, {transform:'none'}], 640, 'crateThunk'],
+  jolt:   [[{transform:'none'}, {transform:'translate(-14px,6px)', offset:.2}, {transform:'translate(12px,-4px)', offset:.45}, {transform:'translate(-7px,3px)', offset:.7}, {transform:'none'}], 520, 'crateThunk'],
   leap:   [[{transform:'translate(85vw,-70px) rotate(24deg) scale(.6)', opacity:1}, {transform:'translate(-14px,0) rotate(-7deg) scale(1.18)', offset:.6}, {transform:'none'}], 420, ''],
 };
 // who leads and how: a stop with no row here hops up from the grass
 var WAY_CURIO = {signpost:'sidle', scarecrow:'sway', beehive:'sway', crab:'sidle', lantern:'glow', ashcairn:'glow', peddler:'roll', echo:'glow', glowpool:'glow', baobab:'sway', icefish:'splash', shell:'glow', wreck:'sway', wisp:'glow',
-  anvil:'drop', eyrie:'sway', banner:'sway', kelpknot:'splash', thread:'drop', cartwheel:'roll', wolfsbane:'sidle', glassrose:'glow'};
+  anvil:'drop', eyrie:'sway', banner:'sway', kelpknot:'splash', thread:'drop', cartwheel:'roll', wolfsbane:'sidle', glassrose:'glow',
+  'open-ocean-hermit-crab':'sidle', 'electric-ray':'glow', 'courier-pigeon':'flutter', pool:'glow', 'ammonite-fossil':'glow', 'snow-owl-sentinel':'flutter', 'octopus-tactician':'peek', 'garden-tiger-moth':'wave', 'slow-loris':'peek', 'trebuchet-crew':'sway', 'snow-ermine':'sidle', 'snow-leopard':'glow'};
 var WAY_SPOT = {backpack:'flutter', fieldkit:'drop', shop:'roll', shop2:'roll', shop3:'roll', shop4:'roll', shop5:'roll', hamper:'roll', wanderer:'sidle', market:'drop', codex:'flutter', gauntlet:'drop', raid:'sway', nest:'sway', forge:'glow'};
 var WAY_SMALL = ['lantern', 'shell', 'beehive', 'wisp', 'thread', 'bottle']; // things you could pick up stay smaller than people
 var wayOpenNow = null;
@@ -49,7 +56,7 @@ function wayStyle(){
 .way-say{display:flex; align-items:center; gap:12px; min-height:122px;} .way-say.is-plain{justify-content:center; text-align:center; min-height:76px;}
 .way-say img{flex:none; width:72px; height:72px; object-fit:contain; object-position:50% 100%; image-rendering:pixelated;}
 .way-say img.is-round{width:60px; height:60px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px #e0b85a;}
-.way-say p{margin:0; font-size:18px; line-height:1.4;}
+.way-say p{margin:0; font-size:18px; line-height:1.4;} .way-say.is-plain p{text-wrap:balance;}
 .way-say b{display:block; font:800 15px/1.3 'Baloo 2',system-ui,sans-serif; color:#ffd56e;}
 .way-gift{display:flex; justify-content:center; text-align:center; gap:20px; margin:0; font:800 22px/1.2 'Baloo 2',system-ui,sans-serif; color:#ffd56e;}
 .way-acts{display:flex; flex-direction:column; gap:8px;}
@@ -58,6 +65,11 @@ function wayStyle(){
 .way-go:active{transform:translateY(3px); box-shadow:0 1px 0 #a06e16;}
 .way-alt{min-height:44px; background:none; color:#ffe9bd; font-size:15px;}
 .way-go:focus-visible, .way-alt:focus-visible, .way-x:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
+.way-even{min-height:48px; padding:8px 18px; border:0; border-radius:16px; background:rgba(255,233,189,.17); color:#ffe9bd; font:800 17px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;} /* 2026-12-25 (MAPS2238): choices of equal weight, none lit */
+.way-even:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
+.way-stage > .way-strew{bottom:-10px; width:min(94vw, 460px); transform:translateX(-50%); display:flex; justify-content:space-between;} .way-strew svg{display:block; width:34px; height:34px;} .way-strew span:nth-child(odd){transform:translateY(7px) rotate(38deg);} .way-strew span:nth-child(even){transform:rotate(-24deg);}
+.way-stage > .way-prop{position:absolute; bottom:0; max-width:none; image-rendering:pixelated;}
+.way-scene.is-dim .way-hero{filter:brightness(.42);} .way-scene.is-dim .way-light{opacity:0;}
 @media (min-width:900px){ .way-stage{height:min(40vh, 380px);} .way-foot{padding-bottom:40px;} .way-scene::after{content:''; position:absolute; inset:auto 0 0; height:46%; pointer-events:none; background:radial-gradient(ellipse 46% 100% at 50% 100%, rgba(14,9,5,.55), rgba(14,9,5,0));} }
 @media (max-height:640px){ .way-stage{height:26vh;} .way-foot{gap:8px; padding-top:12px;} .way-say{min-height:72px;} }
 /* the Ambush: no button, no place to rest, straight into the fight */
@@ -113,7 +125,7 @@ function wayScene(o){
   let end = wayMove(scr, o.move);
   scr.addEventListener('pointerdown', ()=>{ end(); });
   scr.addEventListener('click', e=>{ if(e.target.closest('button')) return; const only = scr.querySelectorAll('.way-acts button'); if(only.length === 1) only[0].click(); }); // a tap anywhere turns the page while there is nothing to choose
-  const S = {scr, close, open: ()=> !gone, gift: g=> wayCount(scr, g),
+  const S = {scr, close, tell, open: ()=> !gone, gift: g=> wayCount(scr, g), move: m=>{ end = wayMove(scr, m); },
     hero(art, move){ const h = scr.querySelector('.way-hero'); if(h) h.outerHTML = wayHero(art, ''); end = wayMove(scr, move); },
     ask(line, choices){
       if(gone) return Promise.resolve(-1);
@@ -122,31 +134,60 @@ function wayScene(o){
         const same = o.art && line.who && wayArtUrl(line.who) === wayArtUrl(o.art); // who speaks already stands there: no second picture
         say.innerHTML = `${pt && pt.src && !same ? `<img class="${pt.cut ? '' : 'is-round'}" src="${escapeAttr(pt.src)}" alt="">` : ''}<p>${sp ? `<b>${escapeHtml(sp.name)}</b>` : ''}<span>${escapeHtml(line.text)}</span></p>`;
         if(!pzCalm() && say.animate) say.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); }
-      acts.innerHTML = choices.map((c, i)=> `<button type="button" class="${i ? 'way-alt' : 'way-go'}">${escapeHtml(c)}</button>`).join('');
+      acts.innerHTML = choices.map((c, i)=> `<button type="button" class="${line.even && choices.length > 1 ? 'way-even' : i ? 'way-alt' : 'way-go'}">${escapeHtml(c)}</button>`).join('');
       const bs = [...acts.children]; bs.forEach((b, i)=> b.onclick = ()=>{ bs.forEach(x=> x.onclick = null); tell(i); }); scr.focus({preventScroll:true});
       return new Promise(r=>{ done = r; });
     }};
   wayOpenNow = S; return S;
 }
 // a conversation of DIALOGUES, played in the scene. Resolves to {replies, act, left}: the act (a place to go) waits for the caller; left = the player closed it early.
-async function wayTalk(S, id, last, onReply){
-  const L = (dialogueScript(id) || {lines:[]}).lines, at = {}, replies = []; let act = null, offered = false, i = 0, guard = 0; // offered: a reply could take you there
+// c (2026-12-25, MAPS2238): the discovery it belongs to, for the fields only its lines use (see cur_mfs_pup in arena_app.js); stay = it is not over yet
+async function wayTalk(S, id, last, onReply, c){
+  const all = (dialogueScript(id) || {lines:[]}).lines, done = all.findIndex(l=> l.label === '@done'), L = done < 0 ? all : all.slice(0, done), at = {}, replies = [], used = new Set(); let act = null, offered = false, stay = false, i = 0, guard = 0; // offered: a reply could take you there
   L.forEach((l, k)=>{ if(l.label) at[l.label] = k; });
+  if(c){ const st = String(loadDialogueFlags()['cur:' + c.key] || ''); i = at['@' + (st[0] === '?' ? (curioIf(st.slice(1)) ? 'ready' : 'wait') : st)] || 0; }
   const after = (l, k)=> l.goto === '__end' ? L.length : l.goto && at[l.goto] != null ? at[l.goto] : k + 1;
-  while(i < L.length && guard++ < 50){
-    const l = L[i]; if(l.act) act = l.act;
-    const ops = l.options, n = after(l, i), pick = await S.ask(l, ops ? ops.map(o=> o.label) : [n < L.length ? 'Next' : offered && !act ? TX('ui.way-back') : last]);
-    if(pick < 0) return {replies, act:null, left:true};
+  while(i < L.length && guard++ < 200){
+    const l = L[i]; if(l.when && !curioIf(l.when)){ i++; continue; }
+    if(l.act) act = l.act; stay = !!l.stay; wayKeep(c, l.keep); const endLine = c ? wayLine(S, l, c) : null;
+    const ops = l.options && l.options.filter(o=> !used.has(o.label)), n = after(l, i), say = l.text && l.text.includes('{') ? Object.assign({}, l, {text:_t(l.text, {maps:mapsPassed() + 1, fights:(loadConquestProgress().completed || []).length})}) : l;
+    const asked = S.ask(say, ops ? ops.map(o=> o.label) : [n < L.length ? 'Next' : offered && !act ? TX('ui.way-back') : last]), stop = endLine && endLine(), pick = await asked, dark = stop && stop();
+    if(pick === -2){ i = at[l.wait[1]]; continue; } // nobody tapped
+    if(pick < 0) return {replies, act:null, left:true, stay};
+    if(ops && c){ const o = ops[pick]; if(o.once) used.add(o.label);
+      if(o.cost && !wayCost(S, o.cost)){ i = at[o.poor]; continue; }
+      wayKeep(c, o.keep); if(o.done) setDialogueFlag('seen:' + c.dialogue, true); if(dark && o.dark){ i = at[o.dark]; continue; } }
     if(ops){ const o = ops[pick]; offered = offered || ops.some(x=> x.act); replies.push(o.label); if(o.act) act = o.act; if(onReply) onReply(o.label, S); i = o.goto && at[o.goto] != null ? at[o.goto] : i + 1; } else i = n;
   }
-  return {replies, act, left:false, declined:offered && !act};
+  return {replies, act, left:false, stay, declined:offered && !act};
+}
+// ---- 2026-12-25 (MAPS2238): what a discovery's line does beside being read
+function wayKeep(c, v){ if(c && v) setDialogueFlag('cur:' + c.key, v.replace(/wins\+(\d+)/, (m, n)=> 'wins=' + ((loadLifetimeStats().wins || 0) + +n))); }
+function wayLook(S, c, l){ const p = c.paint && c.paint[loadDialogueFlags()['cur:' + c.key]], stage = S.scr.querySelector('.way-stage'), old = stage.querySelector('.way-prop'); let h = S.scr.querySelector('.way-hero');
+  if(p && h && !String(h.src).includes(p)){ h.outerHTML = wayHero(p, c.icon); h = S.scr.querySelector('.way-hero'); } if(old) old.remove();
+  const pr = c.prop && !(c.prop.gone && curioIf(c.prop.gone)) && c.prop; if(pr) stage.insertAdjacentHTML('beforeend', `<img class="way-prop" src="${escapeAttr(wayArtUrl(pr.art))}" alt="" style="${pr.css}">`);
+  if(h) h.style.cssText = (pzCalm() ? '' : 'transition:clip-path .5s ease-out, opacity .4s, transform .4s;') + (pr && pr.hero || '') + (l && l.look || ''); return h; } // its paint, the thing beside it, and the line's own look (far off, half uncovered, gone)
+function wayCost(S, cost){ const ks = Object.keys(cost); if(ks.some(k=> (myCurrencies[k] || 0) < cost[k])) return false; ks.forEach(k=> myCurrencies[k] -= cost[k]); saveCurrencies(); S.gift(ks.map(k=> `${CURRENCY_META[k].glyph} −${cost[k]}`)); return true; }
+// the picture, the gift (once: the talk only plays while it is unseen, and paying marks it seen); returns the start of the line's clock, which returns its stop (true = it stopped in the dark)
+function wayLine(S, l, c){
+  if(l.hero) S.hero(l.hero, l.move || 'hop'); else if(l.move) S.move(l.move);
+  const h = wayLook(S, c, l), stage = S.scr.querySelector('.way-stage'), old = stage.querySelector('.way-strew'); if(old) old.remove();
+  if(l.strew) stage.insertAdjacentHTML('beforeend', `<i class="way-strew">${`<span>${CURRENCY_META.gold.glyph}</span>`.repeat(l.strew)}</i>`);
+  if(l.gift && !S.paid){ S.paid = true; setDialogueFlag('seen:' + c.dialogue, true); Object.keys(l.gift).forEach(k=> grantCurrency(k, l.gift[k])); S.gift(Object.keys(l.gift).map(k=> `${CURRENCY_META[k].glyph} +${l.gift[k]}`)); }
+  if(!l.wait && !l.blink) return null;
+  return ()=>{ let t = 0, dark = false;
+    if(l.wait){ t = setTimeout(()=> S.tell(-2), l.wait[0]); if(h && !pzCalm()) h.animate([{transform:'scale(.45)'}, {transform:'scale(.45)', offset:.2}, {transform:'none'}], {duration:l.wait[0], easing:'steps(9)'}); } // it comes nearer, a hop at a time
+    if(l.blink){ S.scr.classList.add('is-lit'); t = setInterval(()=>{ dark = !dark; S.scr.classList.toggle('is-lit', !dark); S.scr.classList.toggle('is-dim', dark); const p = S.scr.querySelector('.way-say span'); if(p) p.textContent = _t(dark ? l.dark : l.text); }, l.blink); }
+    return ()=>{ clearTimeout(t); clearInterval(t); S.scr.classList.remove('is-dim'); if(h) h.getAnimations().forEach(a=> a.cancel()); return dark; }; };
 }
 
 // ---- the stops
 async function wayCurio(c, el){
-  const seen = !!loadDialogueFlags()['seen:' + c.dialogue], S = wayScene({map:c.map, art:c.key, word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]});
-  if(seen){ await S.ask({text:_t(CURIO_AFTER[Math.floor(Math.random() * CURIO_AFTER.length)])}, [TX('ui.way-back')]); return S.close(); }
-  const r = await wayTalk(S, c.dialogue, TX('ui.way-back')); S.close(); if(r.left) return;
+  const flag = k=> loadDialogueFlags()[k + c[k === 'seen:' ? 'dialogue' : 'key']], isSeen = ()=> !!flag('seen:'), seen = isSeen(), was = flag('cur:'), S = wayScene({map:c.map, art:curioArt(c), word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]}); wayLook(S, c);
+  if(seen){ const own = (dialogueScript(c.dialogue) || {lines:[]}).lines.find(l=> l.label === '@done' && curioIf(l.when)); if(own) wayLine(S, own, c); // MAPS2238: it remembers you
+    await S.ask(own || {text:_t(CURIO_AFTER[Math.floor(Math.random() * CURIO_AFTER.length)])}, [TX('ui.way-back')]); return S.close(); }
+  const r = await wayTalk(S, c.dialogue, TX('ui.way-back'), null, c); S.close(); if((c.then || c.at || c.paint || r.stay) && (isSeen() || flag('cur:') !== was) && currentTab === 'play' && !(matchState && !matchState.over)) renderPlay(); // it stands there as you left it
+  if(!isSeen() && (r.left || r.stay)) return;
   setDialogueFlag('seen:' + c.dialogue, true); if(el && el.isConnected){ fadeNewBang(el); el.classList.add('is-done'); }
   if(r.act) return performDialogueAct(r.act);
   if(HIDDEN_SKIRMISHES.some(h=> (h.reveal || {}).curiosity === c.dialogue)) renderPlay(); // the fight it reveals lands on the map now, not on the next visit

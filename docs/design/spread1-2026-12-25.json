@@ -4372,7 +4372,7 @@
     "Look closer"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4405,7 +4405,7 @@
     "Paths"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4439,7 +4439,7 @@
     "Who goes there?"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 3,
@@ -4471,8 +4471,8 @@
     "Drill"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
-   "freePack": null,
+   "curiosities": 1,
+   "freePack": "rimefire",
    "fights": {
     "skirmish": 4,
     "elite": 2,
@@ -4505,7 +4505,7 @@
     "Paths"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4540,7 +4540,7 @@
     "Next round"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4574,7 +4574,7 @@
     "Look closer"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4606,7 +4606,7 @@
     "Drill"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 2,
@@ -4639,8 +4639,8 @@
     "Who goes there?"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
-   "freePack": null,
+   "curiosities": 1,
+   "freePack": "rimefire",
    "fights": {
     "skirmish": 4,
     "elite": 2,
@@ -4673,7 +4673,7 @@
     "Look closer"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4709,7 +4709,7 @@
     "Drill"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4741,7 +4741,7 @@
     "Who goes there?"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4773,7 +4773,7 @@
     "Next round"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4808,8 +4808,8 @@
     "Paths"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
-   "freePack": null,
+   "curiosities": 1,
+   "freePack": "gloomroot",
    "fights": {
     "skirmish": 4,
     "elite": 2,
@@ -4842,7 +4842,7 @@
     "Look closer"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 4,
@@ -4873,7 +4873,7 @@
     "Paths"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 5,
@@ -4906,7 +4906,7 @@
     "Next round"
    ],
    "puzzleFirst": [],
-   "curiosities": 0,
+   "curiosities": 1,
    "freePack": null,
    "fights": {
     "skirmish": 3,
@@ -4978,7 +4978,7 @@
    ],
    "puzzleFirst": [],
    "curiosities": 1,
-   "freePack": null,
+   "freePack": "gloomroot",
    "fights": {
     "skirmish": 4,
     "elite": 4,
@@ -5400,15 +5400,10 @@
   ],
   "skills": [],
   "anything": [],
-  "curiosities": [
-   [
-    22,
-    38
-   ]
-  ],
+  "curiosities": [],
   "freePacks": [
    [
-    21,
+    41,
     49
    ]
   ],
@@ -6083,177 +6078,177 @@
    {
     "id": "game",
     "meet": {
-     "shop": 74.7,
-     "forge": 60.2,
-     "lab": 59.4,
-     "altar": 60.8,
-     "camp": 60,
-     "temple": 38.5
+     "shop": 75.7,
+     "forge": 75.7,
+     "lab": 75.5,
+     "altar": 75.8,
+     "camp": 75.7,
+     "temple": 75.6
     },
-    "distinct": 3.54,
+    "distinct": 4.54,
     "slots": 5.94,
-    "repeat": 56.4,
-    "shopBy3": 55.8,
+    "repeat": 0,
+    "shopBy3": 46.7,
     "byRound": [
      {
-      "shop": 25.2,
-      "forge": 15.2,
-      "lab": 16.1,
+      "shop": 16.6,
+      "forge": 16.8,
+      "lab": 16.8,
       "altar": 17.3,
-      "camp": 17.1,
-      "temple": 9.2
+      "camp": 16.6,
+      "temple": 16
      },
      {
-      "shop": 24.7,
-      "forge": 18.2,
-      "lab": 16.5,
-      "altar": 16.4,
-      "camp": 15.9,
-      "temple": 8.2
-     },
-     {
-      "shop": 25.9,
-      "forge": 17.6,
-      "lab": 16.3,
-      "altar": 16.9,
-      "camp": 16.8,
-      "temple": 6.7
-     },
-     {
-      "shop": 25.9,
-      "forge": 17.6,
-      "lab": 17.9,
-      "altar": 16.1,
-      "camp": 16.3,
-      "temple": 6.2
-     },
-     {
-      "shop": 26.1,
-      "forge": 16.4,
-      "lab": 16.3,
-      "altar": 18.7,
-      "camp": 17.5,
-      "temple": 5
-     },
-     {
-      "shop": 27.4,
-      "forge": 15,
-      "lab": 15.1,
-      "altar": 16.1,
-      "camp": 17,
-      "temple": 9.3
-     },
-     {
-      "shop": 25.8,
-      "forge": 15.7,
-      "lab": 16.7,
-      "altar": 16.4,
+      "shop": 17,
+      "forge": 16.9,
+      "lab": 15.8,
+      "altar": 15.9,
       "camp": 17.2,
-      "temple": 8.2
+      "temple": 17.2
      },
      {
-      "shop": 26.3,
+      "shop": 16.3,
       "forge": 17.1,
       "lab": 16.9,
-      "altar": 16.9,
+      "altar": 17.5,
       "camp": 16.1,
-      "temple": 6.8
+      "temple": 16.2
      },
      {
-      "shop": 26.1,
-      "forge": 16.4,
-      "lab": 16.6,
-      "altar": 17.4,
-      "camp": 17.3,
-      "temple": 6.2
+      "shop": 17.3,
+      "forge": 15.4,
+      "lab": 16.9,
+      "altar": 15.9,
+      "camp": 16.9,
+      "temple": 17.4
      },
      {
-      "shop": 24.4,
+      "shop": 17.8,
       "forge": 17.4,
-      "lab": 17.6,
-      "altar": 17.9,
-      "camp": 17,
-      "temple": 5.7
+      "lab": 15.2,
+      "altar": 17.4,
+      "camp": 15.6,
+      "temple": 16.7
      },
      {
-      "shop": 24.5,
-      "forge": 16.7,
-      "lab": 18,
-      "altar": 16.1,
-      "camp": 16.4,
-      "temple": 8.3
-     },
-     {
-      "shop": 26.4,
-      "forge": 17.1,
-      "lab": 15.7,
-      "altar": 16.7,
-      "camp": 17.1,
-      "temple": 6.9
-     },
-     {
-      "shop": 24.9,
-      "forge": 16.5,
-      "lab": 17.3,
-      "altar": 17.3,
-      "camp": 17.2,
-      "temple": 6.8
-     },
-     {
-      "shop": 26,
-      "forge": 17.9,
-      "lab": 16.9,
-      "altar": 17.7,
-      "camp": 16.1,
-      "temple": 5.5
-     },
-     {
-      "shop": 26.1,
-      "forge": 17.9,
-      "lab": 17.3,
-      "altar": 16.6,
-      "camp": 17,
-      "temple": 5
-     },
-     {
-      "shop": 25.8,
-      "forge": 15.3,
+      "shop": 15.6,
+      "forge": 17.6,
       "lab": 16.1,
-      "altar": 16.7,
-      "camp": 18.3,
-      "temple": 7.8
+      "altar": 17.4,
+      "camp": 17.2,
+      "temple": 16.1
      },
      {
-      "shop": 24.9,
-      "forge": 17.7,
+      "shop": 17.9,
+      "forge": 16.1,
+      "lab": 17.6,
+      "altar": 16,
+      "camp": 16.8,
+      "temple": 15.7
+     },
+     {
+      "shop": 16.6,
+      "forge": 16.7,
+      "lab": 16.1,
+      "altar": 18.5,
+      "camp": 16.4,
+      "temple": 15.7
+     },
+     {
+      "shop": 16.5,
+      "forge": 16.8,
+      "lab": 16.4,
+      "altar": 16.1,
+      "camp": 17.6,
+      "temple": 16.7
+     },
+     {
+      "shop": 18.4,
+      "forge": 17.1,
+      "lab": 16.7,
+      "altar": 16.3,
+      "camp": 16.7,
+      "temple": 14.8
+     },
+     {
+      "shop": 18.1,
+      "forge": 16.6,
       "lab": 16.9,
-      "altar": 16.8,
-      "camp": 16.1,
-      "temple": 7.5
+      "altar": 15.3,
+      "camp": 16.4,
+      "temple": 16.7
      },
      {
-      "shop": 25.4,
+      "shop": 17.3,
+      "forge": 16,
+      "lab": 17,
+      "altar": 16.4,
+      "camp": 16.7,
+      "temple": 16.6
+     },
+     {
+      "shop": 15.8,
+      "forge": 17.6,
+      "lab": 15.8,
+      "altar": 18.4,
+      "camp": 14.9,
+      "temple": 17.6
+     },
+     {
+      "shop": 15.8,
       "forge": 16.4,
       "lab": 17.1,
-      "altar": 17.5,
-      "camp": 16.9,
-      "temple": 6.8
+      "altar": 15.8,
+      "camp": 17.6,
+      "temple": 17.3
      },
      {
-      "shop": 25.3,
-      "forge": 16.9,
+      "shop": 17.2,
+      "forge": 15.8,
+      "lab": 16.3,
+      "altar": 18.1,
+      "camp": 16.1,
+      "temple": 16.6
+     },
+     {
+      "shop": 15.7,
+      "forge": 17.7,
       "lab": 16.9,
-      "altar": 17.6,
-      "camp": 17.3,
-      "temple": 6
+      "altar": 15.6,
+      "camp": 18,
+      "temple": 16.2
      },
      {
-      "shop": 23.9,
+      "shop": 16.9,
       "forge": 16.6,
-      "lab": 18.4,
+      "lab": 15.1,
       "altar": 17.6,
-      "camp": 17.7,
-      "temple": 5.8
+      "camp": 15.5,
+      "temple": 18.2
+     },
+     {
+      "shop": 16.9,
+      "forge": 17.2,
+      "lab": 15.4,
+      "altar": 16.4,
+      "camp": 17.4,
+      "temple": 16.6
+     },
+     {
+      "shop": 18.2,
+      "forge": 16.5,
+      "lab": 16.9,
+      "altar": 16.9,
+      "camp": 15.2,
+      "temple": 16.2
+     },
+     {
+      "shop": 16.6,
+      "forge": 16.6,
+      "lab": 17.7,
+      "altar": 16.6,
+      "camp": 16.8,
+      "temple": 15.8
      }
     ]
    },
@@ -6974,12 +6969,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 25.2,
-     "forge": 15.2,
-     "lab": 16.1,
+     "shop": 16.6,
+     "forge": 16.8,
+     "lab": 16.8,
      "altar": 17.3,
-     "camp": 17.1,
-     "temple": 9.2
+     "camp": 16.6,
+     "temple": 16
     }
    },
    {
@@ -6989,12 +6984,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 24.7,
-     "forge": 18.2,
-     "lab": 16.5,
-     "altar": 16.4,
-     "camp": 15.9,
-     "temple": 8.2
+     "shop": 17,
+     "forge": 16.9,
+     "lab": 15.8,
+     "altar": 15.9,
+     "camp": 17.2,
+     "temple": 17.2
     }
    },
    {
@@ -7004,12 +6999,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 25.9,
-     "forge": 17.6,
-     "lab": 16.3,
-     "altar": 16.9,
-     "camp": 16.8,
-     "temple": 6.7
+     "shop": 16.3,
+     "forge": 17.1,
+     "lab": 16.9,
+     "altar": 17.5,
+     "camp": 16.1,
+     "temple": 16.2
     }
    },
    {
@@ -7019,12 +7014,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 25.9,
-     "forge": 17.6,
-     "lab": 17.9,
-     "altar": 16.1,
-     "camp": 16.3,
-     "temple": 6.2
+     "shop": 17.3,
+     "forge": 15.4,
+     "lab": 16.9,
+     "altar": 15.9,
+     "camp": 16.9,
+     "temple": 17.4
     }
    },
    {
@@ -7034,12 +7029,12 @@
     "boss": true,
     "mission": false,
     "act": {
-     "shop": 26.1,
-     "forge": 16.4,
-     "lab": 16.3,
-     "altar": 18.7,
-     "camp": 17.5,
-     "temple": 5
+     "shop": 17.8,
+     "forge": 17.4,
+     "lab": 15.2,
+     "altar": 17.4,
+     "camp": 15.6,
+     "temple": 16.7
     }
    },
    {
@@ -7049,12 +7044,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 27.4,
-     "forge": 15,
-     "lab": 15.1,
-     "altar": 16.1,
-     "camp": 17,
-     "temple": 9.3
+     "shop": 15.6,
+     "forge": 17.6,
+     "lab": 16.1,
+     "altar": 17.4,
+     "camp": 17.2,
+     "temple": 16.1
     }
    },
    {
@@ -7064,12 +7059,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 25.8,
-     "forge": 15.7,
-     "lab": 16.7,
-     "altar": 16.4,
-     "camp": 17.2,
-     "temple": 8.2
+     "shop": 17.9,
+     "forge": 16.1,
+     "lab": 17.6,
+     "altar": 16,
+     "camp": 16.8,
+     "temple": 15.7
     }
    },
    {
@@ -7079,12 +7074,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 26.3,
-     "forge": 17.1,
-     "lab": 16.9,
-     "altar": 16.9,
-     "camp": 16.1,
-     "temple": 6.8
+     "shop": 16.6,
+     "forge": 16.7,
+     "lab": 16.1,
+     "altar": 18.5,
+     "camp": 16.4,
+     "temple": 15.7
     }
    },
    {
@@ -7094,12 +7089,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 26.1,
-     "forge": 16.4,
-     "lab": 16.6,
-     "altar": 17.4,
-     "camp": 17.3,
-     "temple": 6.2
+     "shop": 16.5,
+     "forge": 16.8,
+     "lab": 16.4,
+     "altar": 16.1,
+     "camp": 17.6,
+     "temple": 16.7
     }
    },
    {
@@ -7109,12 +7104,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 24.4,
-     "forge": 17.4,
-     "lab": 17.6,
-     "altar": 17.9,
-     "camp": 17,
-     "temple": 5.7
+     "shop": 18.4,
+     "forge": 17.1,
+     "lab": 16.7,
+     "altar": 16.3,
+     "camp": 16.7,
+     "temple": 14.8
     }
    },
    {
@@ -7124,12 +7119,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 24.5,
-     "forge": 16.7,
-     "lab": 18,
-     "altar": 16.1,
+     "shop": 18.1,
+     "forge": 16.6,
+     "lab": 16.9,
+     "altar": 15.3,
      "camp": 16.4,
-     "temple": 8.3
+     "temple": 16.7
     }
    },
    {
@@ -7139,12 +7134,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 26.4,
-     "forge": 17.1,
-     "lab": 15.7,
-     "altar": 16.7,
-     "camp": 17.1,
-     "temple": 6.9
+     "shop": 17.3,
+     "forge": 16,
+     "lab": 17,
+     "altar": 16.4,
+     "camp": 16.7,
+     "temple": 16.6
     }
    },
    {
@@ -7154,12 +7149,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 24.9,
-     "forge": 16.5,
-     "lab": 17.3,
-     "altar": 17.3,
-     "camp": 17.2,
-     "temple": 6.8
+     "shop": 15.8,
+     "forge": 17.6,
+     "lab": 15.8,
+     "altar": 18.4,
+     "camp": 14.9,
+     "temple": 17.6
     }
    },
    {
@@ -7169,12 +7164,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 26,
-     "forge": 17.9,
-     "lab": 16.9,
-     "altar": 17.7,
-     "camp": 16.1,
-     "temple": 5.5
+     "shop": 15.8,
+     "forge": 16.4,
+     "lab": 17.1,
+     "altar": 15.8,
+     "camp": 17.6,
+     "temple": 17.3
     }
    },
    {
@@ -7184,12 +7179,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 26.1,
-     "forge": 17.9,
-     "lab": 17.3,
-     "altar": 16.6,
-     "camp": 17,
-     "temple": 5
+     "shop": 17.2,
+     "forge": 15.8,
+     "lab": 16.3,
+     "altar": 18.1,
+     "camp": 16.1,
+     "temple": 16.6
     }
    },
    {
@@ -7199,12 +7194,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 25.8,
-     "forge": 15.3,
-     "lab": 16.1,
-     "altar": 16.7,
-     "camp": 18.3,
-     "temple": 7.8
+     "shop": 15.7,
+     "forge": 17.7,
+     "lab": 16.9,
+     "altar": 15.6,
+     "camp": 18,
+     "temple": 16.2
     }
    },
    {
@@ -7214,12 +7209,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 24.9,
-     "forge": 17.7,
-     "lab": 16.9,
-     "altar": 16.8,
-     "camp": 16.1,
-     "temple": 7.5
+     "shop": 16.9,
+     "forge": 16.6,
+     "lab": 15.1,
+     "altar": 17.6,
+     "camp": 15.5,
+     "temple": 18.2
     }
    },
    {
@@ -7229,12 +7224,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 25.4,
-     "forge": 16.4,
-     "lab": 17.1,
-     "altar": 17.5,
-     "camp": 16.9,
-     "temple": 6.8
+     "shop": 16.9,
+     "forge": 17.2,
+     "lab": 15.4,
+     "altar": 16.4,
+     "camp": 17.4,
+     "temple": 16.6
     }
    },
    {
@@ -7244,12 +7239,12 @@
     "boss": false,
     "mission": false,
     "act": {
-     "shop": 25.3,
-     "forge": 16.9,
+     "shop": 18.2,
+     "forge": 16.5,
      "lab": 16.9,
-     "altar": 17.6,
-     "camp": 17.3,
-     "temple": 6
+     "altar": 16.9,
+     "camp": 15.2,
+     "temple": 16.2
     }
    },
    {
@@ -7259,12 +7254,12 @@
     "boss": false,
     "mission": true,
     "act": {
-     "shop": 23.9,
+     "shop": 16.6,
      "forge": 16.6,
-     "lab": 18.4,
-     "altar": 17.6,
-     "camp": 17.7,
-     "temple": 5.8
+     "lab": 17.7,
+     "altar": 16.6,
+     "camp": 16.8,
+     "temple": 15.8
     }
    }
   ],
