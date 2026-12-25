@@ -19,7 +19,7 @@ const seeded = s=> ()=>{ s = (s * 1103515245 + 12345) % 2147483648; return s / 2
 
 // ---- catalogue
 ok(Object.keys(CAT.categories).length === 27, '27 categories (' + Object.keys(CAT.categories).length + ')');
-ok(items.length === 424, '424 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2) (' + items.length + ')');
+ok(items.length === 425, '425 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2, + the raid title, RAIDPOLISH1) (' + items.length + ')');
 ok(new Set(items.map(i=> i.id)).size === items.length, 'item ids are unique');
 const KINDS = Object.keys(CAT.sourceKinds);
 ok(items.every(i=> i.source && typeof i.source.kind === 'string' && KINDS.includes(i.source.kind)), 'every item has exactly one source of a known kind');
@@ -131,7 +131,7 @@ async function browser(){
     const c = await b.newContext({viewport: {width: 390, height: 844}}), pg = await c.newPage();
     pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2500);
-    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 424"), 'the page loads the catalogue');
+    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 425"), 'the page loads the catalogue');
     // a first clear of Map 3 (its last fight) opens the pack and queues the reveal
     const pack = await pg.evaluate(`(()=>{ const map = CONQUEST_MAPS.find(m=> m.id === mapIdAt(3)); const fights = map.nodes.filter(n=> n.kind !== 'tutorial' && baseKind(n.kind||'') !== 'raidboss' && !(n.chance > 0) && !n.secret && !n.ambush);
       fights.slice(0, -1).forEach(n=> completeConquestNode({mapId: map.id, nodeId: n.key, kind: n.kind}, 'B'));
