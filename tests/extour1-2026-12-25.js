@@ -80,9 +80,11 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
       const s = await look(); ok(s.shown.length <= 1 && !s.over.length, `${w} ${tab}: then the banner, or nothing where there is no room (${JSON.stringify(s)})`);
       await pg.evaluate(()=> hideSignInBanner());
     }
-    await pg.evaluate(()=>{ switchTab('play'); startConquestMatch('m1', '0-2'); }); await pg.waitForTimeout(6000);
+    // a map fight, on a clean page (as tools/shot.py opens one): the run above leaves its own saves behind
+    await pg.evaluate(()=>{ localStorage.clear(); }); await pg.reload(); await pg.waitForTimeout(2500);
+    const got = await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_faction', 'otters'); switchTab('play'); return String(startConquestMatch('m1', '0-1', {skipEnergyCost: true})); }); await pg.waitForTimeout(6000);
     const on = await pg.evaluate(()=>{ hideCoachTip(); return {fight: !!matchState && !matchState.over, win: [...document.querySelectorAll('.modal-overlay:not([hidden]), .vs-screen, .toast')].map(e=> (e.id || e.className) + ': ' + e.textContent.trim().slice(0, 60))}; });
-    ok(on.fight, `${w}: a map fight is on (${JSON.stringify(on.win)})`);
+    ok(on.fight, `${w}: a map fight is on (${got} ${JSON.stringify(on.win)})`);
     await stack('fight', false);
     await pg.evaluate(()=>{ matchState = null; });
     await pg.evaluate(()=>{ startTutorialMatch(1); }); await pg.waitForTimeout(2500);
