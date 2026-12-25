@@ -47,7 +47,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     pg.setDefaultTimeout(20000);
     await pg.goto(url, {waitUntil: 'load', timeout: 90000}); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2000);
     // the road written into the save pays owed packs and lines at once: keep those windows out of the way
-    await pg.evaluate(()=>{ queuePackReveal = ()=>{}; }); // 2026-12-25 (MAPACT1): never opened; removed from the page below, a pack window leaves its key handler behind, which eats Escape and the phone's Back
+    await pg.evaluate(()=>{ queuePackReveal = ()=>{}; window.__swapOffer = maybeOfferDeckSwap; maybeOfferDeckSwap = ()=>{}; }); // 2026-12-25 (MAPACT1): never opened; removed from the page below, a pack window leaves its key handler behind, which eats Escape and the phone's Back
     await pg.addStyleTag({content: '#packOpenOverlay, body:not(.pz-test-dock) #dialogueDock, .modal-overlay, .cine-overlay, .bw-sheet-wrap{display:none !important} body{pointer-events:auto !important}'});
     await pg.evaluate(()=> setInterval(()=> document.querySelectorAll('.pack-open-overlay, .bw-sheet-wrap').forEach(e=>{ e.remove(); document.body.classList.remove('pg-pack-open'); document.documentElement.classList.remove('po2-open');
       [...document.body.children].forEach(x=> x.inert = false); /* the pack window leaves the rest of the page inert */ }), 200));
@@ -101,6 +101,8 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await shot('who-clue3');
     await pg.locator('.pz-x').click(); await tap('.pz-stop', 'the riddle stop again');
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
+    await pg.evaluate(()=>{ pendingDeckSwap = [{id: 'pigeon-peon', forced: true}]; window.__swapOffer(); }); await pg.waitForTimeout(300);
+    ok(await pg.evaluate(()=>{ const held = pendingDeckSwap.length === 1 && !document.getElementById('deckSwapOverlay'); pendingDeckSwap = []; return held; }), tag + ': a card swap offer waits while the riddle is open');
     await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); // 2026-12-25 (MAPACT1)
     ok(await pg.evaluate(()=> !document.getElementById('pzScreen') && currentTab === 'play'), tag + ': the phone\'s Back closes the riddle and stays on the map'); await tap('.pz-stop', 'the riddle stop after Back'); await pg.waitForSelector('#pzScreen');
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
