@@ -21,7 +21,7 @@ for(const m of maps){ const b = BEATS[m], big = m % 7 === 0; total += b.who.leng
   ok(big ? b.who.length >= 4 && b.who.length <= 6 : b.who.length <= 2, `Map ${m}: ${b.who.length} lines`);
   if(big){ ok(b.short.length === 2 && b.short[0] < b.short[1] && b.short[1] < b.who.length, `Map ${m}: two lines for Short`); ok(fs.existsSync(path.join(ROOT, b.bg)), `Map ${m}: its picture ${b.bg}`); }
   else ok(!b.bg && !b.short, `Map ${m}: a small beat has no picture`);
-  b.who.forEach(([who], i)=>{ const k = 'ui.s2-' + m + 'abcdef'[i], t = tx(k);
+  b.who.forEach(([who, k], i)=>{ const t = tx(k); ok(k === 'ui.s2-' + m + 'abcdef'[i], k + ' is its own line');
     ok(t && t.length < 90, `${k}: ${t && t.length} characters`); if(!t) return;
     ok(packs.every(p=> typeof p[t] === 'string' && p[t]), k + ' in the 12 packs');
     ok(cut[who] && (cut[who].file || cut[who].source) && fs.existsSync(path.join(ROOT, cut[who].file || cut[who].source)) || fs.existsSync(path.join(ROOT, 'art/cards', who + '.png')), `${who} has a portrait`);

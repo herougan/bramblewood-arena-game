@@ -1,34 +1,34 @@
 // 2026-12-25 (package STORY2, owner 12-25 11:16: "Implement a story that doesnt perturb too much. Maybe small ones scattered every 3, bug ones every 7"):
 // "Where did the river go?", 21 beats along Maps 3-49 (docs/design/story2-2026-12-25.md). Loaded on first use (assemble_arena.py writes assets/js/grp-story2.<hash>.js,
-// ensureGroup('story2')); when a beat is due is decided in arena_app.js (STORY2 block). A line's text is TX('ui.s2-<map><a..f>'); who: [speaker, mood?] per line;
+// ensureGroup('story2')); when a beat is due is decided in arena_app.js (STORY2 block). who: [speaker, text key, mood?] per line;
 // short: the two lines the Short setting keeps; bg: the map's own battle picture behind the big scenes.
 (function(root){
 'use strict';
 const BEATS = {
-  3: {who:[['mouse'], ['traveller']]},
-  6: {who:[['frog']]},
-  7: {who:[['shieldback'], ['vesper'], ['shieldback','ask'], ['vesper'], ['traveller'], ['traveller']], short:[0, 1], bg:artUrl('tentative/bg-m8')},
-  9: {who:[['mole']]},
-  12: {who:[['heron'], ['traveller']]},
-  14: {who:[['swiftpaw'], ['vesper'], ['swiftpaw'], ['vesper'], ['swiftpaw'], ['vesper']], short:[0, 3], bg:artUrl('tentative/bg-m2')},
-  15: {who:[['traveller']]},
-  18: {who:[['aurelia'], ['traveller']]},
-  21: {who:[['shieldback'], ['swiftpaw'], ['wandering-mage'], ['vesper'], ['shieldback']], short:[1, 4], bg:artUrl('tentative/bg-mt')},
-  24: {who:[['mouse']]},
-  27: {who:[['beetle']]},
-  28: {who:[['whisper'], ['swiftpaw'], ['wandering-mage'], ['whisper','whisper'], ['swiftpaw'], ['wandering-mage']], short:[0, 3], bg:artUrl('tentative/bg-mpc')},
-  30: {who:[['peddler']]},
-  33: {who:[['otternarian']]},
-  35: {who:[['swiftpaw','whisper'], ['vesper'], ['wandering-mage'], ['vesper'], ['wandering-mage'], ['swiftpaw']], short:[0, 2], bg:artUrl('tentative/bg-msf')},
-  36: {who:[['mole']]},
-  39: {who:[['aurelia'], ['shieldback']]},
-  42: {who:[['swiftpaw'], ['aurelia'], ['shieldback','sad'], ['aurelia','sad'], ['shieldback'], ['wandering-mage']], short:[0, 4], bg:artUrl('battlefields/m24')},
-  45: {who:[['wandering-mage','whisper']]},
-  48: {who:[['mole'], ['traveller']]},
-  49: {who:[['traveller'], ['wandering-mage'], ['swiftpaw'], ['vesper'], ['wandering-mage','whisper'], ['traveller']], short:[2, 5], bg:artUrl('battlefields/mo')},
+  3: {who:[['mouse','ui.s2-3a'], ['traveller','ui.s2-3b']]},
+  6: {who:[['frog','ui.s2-6a']]},
+  7: {who:[['shieldback','ui.s2-7a'], ['vesper','ui.s2-7b'], ['shieldback','ui.s2-7c','ask'], ['vesper','ui.s2-7d'], ['traveller','ui.s2-7e'], ['traveller','ui.s2-7f']], short:[0, 1], bg:artUrl('tentative/bg-m8')},
+  9: {who:[['mole','ui.s2-9a']]},
+  12: {who:[['heron','ui.s2-12a'], ['traveller','ui.s2-12b']]},
+  14: {who:[['swiftpaw','ui.s2-14a'], ['vesper','ui.s2-14b'], ['swiftpaw','ui.s2-14c'], ['vesper','ui.s2-14d'], ['swiftpaw','ui.s2-14e'], ['vesper','ui.s2-14f']], short:[0, 3], bg:artUrl('tentative/bg-m2')},
+  15: {who:[['traveller','ui.s2-15a']]},
+  18: {who:[['aurelia','ui.s2-18a'], ['traveller','ui.s2-18b']]},
+  21: {who:[['shieldback','ui.s2-21a'], ['swiftpaw','ui.s2-21b'], ['wandering-mage','ui.s2-21c'], ['vesper','ui.s2-21d'], ['shieldback','ui.s2-21e']], short:[1, 4], bg:artUrl('tentative/bg-mt')},
+  24: {who:[['mouse','ui.s2-24a']]},
+  27: {who:[['beetle','ui.s2-27a']]},
+  28: {who:[['whisper','ui.s2-28a'], ['swiftpaw','ui.s2-28b'], ['wandering-mage','ui.s2-28c'], ['whisper','ui.s2-28d','whisper'], ['swiftpaw','ui.s2-28e'], ['wandering-mage','ui.s2-28f']], short:[0, 3], bg:artUrl('tentative/bg-mpc')},
+  30: {who:[['peddler','ui.s2-30a']]},
+  33: {who:[['otternarian','ui.s2-33a']]},
+  35: {who:[['swiftpaw','ui.s2-35a','whisper'], ['vesper','ui.s2-35b'], ['wandering-mage','ui.s2-35c'], ['vesper','ui.s2-35d'], ['wandering-mage','ui.s2-35e'], ['swiftpaw','ui.s2-35f']], short:[0, 2], bg:artUrl('tentative/bg-msf')},
+  36: {who:[['mole','ui.s2-36a']]},
+  39: {who:[['aurelia','ui.s2-39a'], ['shieldback','ui.s2-39b']]},
+  42: {who:[['swiftpaw','ui.s2-42a'], ['aurelia','ui.s2-42b'], ['shieldback','ui.s2-42c','sad'], ['aurelia','ui.s2-42d','sad'], ['shieldback','ui.s2-42e'], ['wandering-mage','ui.s2-42f']], short:[0, 4], bg:artUrl('battlefields/m24')},
+  45: {who:[['wandering-mage','ui.s2-45a','whisper']]},
+  48: {who:[['mole','ui.s2-48a'], ['traveller','ui.s2-48b']]},
+  49: {who:[['traveller','ui.s2-49a'], ['wandering-mage','ui.s2-49b'], ['swiftpaw','ui.s2-49c'], ['vesper','ui.s2-49d'], ['wandering-mage','ui.s2-49e','whisper'], ['traveller','ui.s2-49f']], short:[2, 5], bg:artUrl('battlefields/mo')},
 };
 function lines(n, short){
-  const b = BEATS[n], all = b.who.map(([who, mood], i)=> ({who, mood, text: TX('ui.s2-' + n + 'abcdef'[i])}));
+  const b = BEATS[n], all = b.who.map(([who, k, mood])=> ({who, mood, text: TX(k)}));
   return (short && b.short ? b.short.map(i=> all[i]) : all).filter(l=> l.text && l.text.indexOf('ui.s2-') !== 0); // a text that did not load shows nothing
 }
 // the big-portrait stage: every big beat, and any beat replayed from the list
