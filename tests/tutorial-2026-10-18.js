@@ -45,7 +45,7 @@ ok(/\.splash\.fs-zoom\{[^}]*pointer-events:none/.test(tpl), 'the fading picker l
 // --- 4. greener tutorial board
 const bmc = fnSrc('battlefieldMapClass');
 ok(/m\.mode === 'tutorial'\) return 'bf-tutorial'/.test(bmc), 'a tutorial fight gets the bf-tutorial board');
-ok(/\.battlefield\.bf-tutorial\{background:[^}]*#8fd16a[^}]*\}/.test(tpl), 'bf-tutorial is tinted green');
+ok(/\.battlefield\.bf-tutorial\{background:#4f6b30;\}/.test(tpl) && /\.battlefield\.bf-tutorial::before\{[^}]*border:5px solid/.test(tpl), 'bf-tutorial is a fenced yard on grass green'); // 2026-12-25 (TESTDEBT8): UISWARM1 tutorial's training yard (CHANGELOG) took the plain green tint's place
 { // with no map and no override, a tutorial match is bf-tutorial; a Conquest fight on m1 is not
   const f = new Function('loadBattlefieldBgOverride', 'MAP_BATTLEFIELD_CLASS', 'MAP_ART_IDS', 'raidGroundOf', 'ARENA_FIGHT_MODES', 'sceneCls', 'art19Cls', bmc + '\nreturn battlefieldMapClass;')( // 2026-12-02: UIFX1 added art19Cls // 2026-11-28 (ONBOARD3): SCENES1 added sceneCls to the function
     ()=> 'auto', {m1:'map-m1'}, new Set(['m1']), ()=> null, new Set(), ()=> '', (id)=> '');

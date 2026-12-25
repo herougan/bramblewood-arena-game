@@ -3,6 +3,17 @@
 - **Decisions (DONE):** RAIDBAL2-1 to -3. The road check's three Deep Dark rows move up; no other fight changed.
 - **Code:** `floors[i].turns`, `CoopM.partTurns`; `TOWER_SHIELDS`, `TOWER_RESEED`; tool `tools/raidbal2/sim_2026_12_25.js` (locally, or on GitHub with `.github/workflows/raidbal2-sim.yml`).
 - **Tests:** coop2 and guild-skills read the built scripts when run on their own; coop2's host-gone block plays on the long limit; pins in mp1 and dungeon1. The unused text "Part {n}" is gone.
+## 2026-12-25 Package RANK2: rank and Elo, shown and working (gate G6)
+- **Players:** one ladder everywhere: ten tiers from Acorn to Starwood, Evergreen above. Three stranger fights place you (a fourth when they disagree). After a fight the results show the points up or down and why (win, climb help, high tier, bonus, protected), and a new tier gets its moment. Ranking: placement progress, points to the next tier, the last fight, your group and the world board. The Expedition has its own rank on its profile and at a run's end; it never resets.
+- Tiers have hex emblems; a new month says where it moved you; an unfinished fight is told, never a silent loss.
+- **Until the SQL is applied** the rank is kept on the device (and your save); the boards say they are not open yet. The old top 50 list is gone: it sorted by the old rating.
+- **Server (PROPOSED, NOT RUN):** `supabase/proposed/20261225_rank2.sql` + rollback, local proof `rank2-check/check_local.sh`, security note `rank2-2026-12-25.md`: results counted once, no points from the client, monthly soft reset, groups of 30. Live Ranked is wired but off until fights are replayed.
+- **Code:** `bramblewood-rank-ui.js` (new), `bramblewood-rank.js` now in the page; opponents are picked near your rank. Decisions RANK2-1 (waits on "apply it"), RANK2-2..6 DONE. **Test:** `tests/rank2-2026-12-25.js`; shots `docs/screens/rank2/`.
+## 2026-12-25 Package TESTDEBT8: the CI failures after RELEASE1225B
+- **Players:** Effects Low and None apply from the start again (since BATTLE1 their styles were off after every load until the setting was changed). A map's boss reveal waits for its NPC lines to finish, however long they take. On a phone the hand's card names sit under the cost pip, not behind it. 14 emoji draw in the game's own sets again (🤍 on the Expedition result).
+- **Code:** `fxLevelShown` (a read above `let matchState`), `mapBossWire`, `afterPlayerActionCore` (a fight left mid-turn never plays the next one's Turn 1), `playDialogue` (the scene ends before the tip's redraw); five unused Expedition texts removed (12 packs).
+- **Tests** re-pointed to changes made on purpose: mx and bal3 (RAIDPOLISH1-1, -3), conq1 and nav6 (MAPUI1), nav3 (UISWARM1-HOME, BATCHFIX2), lvl11 (UISWARM1 card detail), tutorial (UISWARM1 tutorial), keywords (BATTLE1's Finish), cspenf1 (EXSHELL1's load group), ui1 (PROFILE2-1), uiux1e (a full phone hand sits in the middle; new check for the leftover round).
+- **Not reproduced:** uiux1e's board 9 px off centre at 1920; cause unknown.
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.
