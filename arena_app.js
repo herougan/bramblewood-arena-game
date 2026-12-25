@@ -31764,7 +31764,7 @@ function cqMapPillMount(mainEl, label, map){
   lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: map ? `${n0 == null ? '' : n0 + ' '}${map.name}` : label}))}"><span>${head0}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote" title="${escapeAttr(note)}">${escapeHtml(note)}</button>` : ''}</div>`);
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
-  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn').forEach(x=> row.appendChild(x));
+  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
   cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
@@ -31773,7 +31773,7 @@ function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), ctr = rect('#n5Ctrls') || rect('.topbar'), wide = innerWidth >= 900;
-  const left = wide && tabs && tabs.left < lay.left + 80 ? tabs.right + 12 : lay.left + 10;
+  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
@@ -31806,6 +31806,7 @@ function cqMapMenu(pill){
   });
   const nt = row.querySelector('.cq-note'); // 2026-12-25 (MAPUI1): where the bar has no room for the description (phones), it is in the list, under this map's row
   if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'}); // over the pill
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation(); /* 2026-12-24 (NAV6): not the map's arrow travel */ const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });
   if(cur){ const tail = document.createElement('i'); tail.style.cssText = `flex:none; height:${Math.max(0, menu.clientHeight - (menu.scrollHeight - cur.offsetTop))}px`; menu.appendChild(tail); menu.scrollTop = cur.offsetTop; cur.focus({preventScroll: true}); }
@@ -32674,7 +32675,6 @@ function renderConquestSubTab(body){
   }
   const trailOn = mapTrailOn(map); // 2026-12-19 (UIUX1-D2)
   let positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
-  const genDecor = generatedMapDecor(map, positions);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
   // 2026-12-19 (UIUX1-D2, owner pick: board 7, fog of war): only the stop(s) to fight now and the ones they open show; the rest of the trail is under fog (the boss keeps his own mist). Not in the layout editor, Admin Mode, the tutorial phase, or the endless / tower / daily / side maps.
   const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
@@ -32683,6 +32683,7 @@ function renderConquestSubTab(body){
   const fogN = fogged.filter(Boolean).length;
   if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss)); // 2026-12-25 (MAPUI1)
   if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340)); // 2026-12-25 (MAPUI1)
+  const genDecor = generatedMapDecor(map, positions); // after the stops have moved, so no tree lands on one
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
