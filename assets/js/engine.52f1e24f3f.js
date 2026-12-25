@@ -10906,7 +10906,7 @@ if(root) root.BramblewoodCoop = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 (function(root){
 'use strict';
-const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks']);
+const COSMETIC = new Set(['flavor', 'art', 'arts', 'icon', 'uuid', 'numericId', 'locked', 'source', 'lore', 'credit', 'artCredit', 'level', 'barks', 'creatorNote']);
 function stableStringify(v){
   if(v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
   if(Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
@@ -25672,7 +25672,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba96903d0c", "es": "assets/lang/es.js?v=a03eb54b2f", "fr": "assets/lang/fr.js?v=84d68e9132", "id": "assets/lang/id.js?v=f83f75da5a", "it": "assets/lang/it.js?v=8991e1355c", "ja": "assets/lang/ja.js?v=20e349bf26", "ko": "assets/lang/ko.js?v=82870bd387", "pt": "assets/lang/pt.js?v=974e5d3ac0", "ta": "assets/lang/ta.js?v=8cdd224879", "tl": "assets/lang/tl.js?v=f7f52a144e", "zh-Hans": "assets/lang/zh-Hans.js?v=2c57ecbb3e", "zh-Hant": "assets/lang/zh-Hant.js?v=a3942d25ab"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b787f66588", "es": "assets/lang/es.js?v=d415bf515a", "fr": "assets/lang/fr.js?v=eed335c8bb", "id": "assets/lang/id.js?v=3d87329c5a", "it": "assets/lang/it.js?v=0c9e04905a", "ja": "assets/lang/ja.js?v=52dda3964e", "ko": "assets/lang/ko.js?v=c6f2c8e347", "pt": "assets/lang/pt.js?v=935465c3f8", "ta": "assets/lang/ta.js?v=146d2f2592", "tl": "assets/lang/tl.js?v=5965f458f6", "zh-Hans": "assets/lang/zh-Hans.js?v=59bce1a214", "zh-Hant": "assets/lang/zh-Hant.js?v=81df28e753"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26441,7 +26441,6 @@ const TEXT =  {
   "ui.nest-upg-btn": "🔨 Build the next nest",
   "ui.nest-upg-all": "All nests are built.",
   "ui.upg-sum-title": "⬆️ Upgrades",
-  "ui.upg-sum-sub": "Each place keeps its upgrades in its own Upgrades tab.",
   "ui.upg-sum-steps": "{n}/{of} upgrades",
   "ui.upg-sum-ready": "one is ready",
   "ui.upg-sum-open": "Open its Upgrades tab",
@@ -31483,6 +31482,30 @@ const TEXT =  {
   "ui.cos2-cat-ex-tally": "Win tallies",
   "ui.cos2-cat-ex-stamp": "Run stamps",
   "ui.cos2-cat-ex-badge-frame": "Level frames",
+  "ui.pz-codex-tab": "Puzzles",
+  "ui.pz-home": "A new puzzle on {map}.",
+  "ui.pz-found": "{what}! {n} of {m}.",
+  "ui.pz-chip-aria": "{n} of {m} found",
+  "ui.pz-glint": "Something glints here",
+  "ui.pz-decoy": "{name}: not that one.",
+  "ui.pz-clue-closeup": "Close-up",
+  "ui.pz-clue-words": "Its words",
+  "ui.pz-clue-skills": "Its skills",
+  "ui.pz-no-skills": "No skills.",
+  "ui.pz-answer-now": "Answer now:",
+  "ui.pz-next-clue": "Next clue",
+  "ui.pz-name-it": "Name it right",
+  "ui.pz-wrong": "Not {name}.",
+  "ui.pz-solved": "Solved!",
+  "ui.pz-got": "{name} joins your collection.",
+  "ui.pz-reward": "{rarity} card",
+  "ui.pz-from": "A puzzle reward",
+  "ui.pz-stars": "{n} of 3 stars",
+  "ui.pz-count": "Solved {n} of {m}",
+  "ui.pz-map-head": "Map {n} · {name}",
+  "ui.pz-locked": "Not found yet",
+  "ui.pz-go": "Go",
+  "ui.pz-close": "Close",
   "ui.ex-op-drill": "Drill",
   "ui.ex-op-drill-d": "A card gets +{n}/+{n} next match.",
   "ui.ex-op-tales": "Tales",
@@ -31501,7 +31524,12 @@ const TEXT =  {
   "ui.uiswarm1-rank-ladder": "Rank tiers",
   "ui.uiswarm1-rank-top50": "Top 50",
   "ui.uiswarm1-rank-guest": "Guest: not on the board",
-  "ui.uiswarm1-rank-signin": "Sign in"
+  "ui.uiswarm1-rank-signin": "Sign in",
+  "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
+  "ui.pf-others": "How others see you",
+  "ui.pf-signin": "Sign in to save your progress",
+  "ui.pf-signout": "Sign out",
+  "ui.pf-logout": "Log out of this device"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
