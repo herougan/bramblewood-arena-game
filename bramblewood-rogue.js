@@ -49,12 +49,13 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 18-74% of the time, about half on
   // average (every road boss measured; Maps 9-23 were won 70-98%, Maps 8, 35 and one of 40 80-89% in the leagues); HEAL the match wins that give a heart back;
-  // the stage's bots are of the skills FIRST through round EARLY, EASY at a record under LOW of its matches, else BOT_SKILL (every foe of a live run is a bot today);
+  // FOES the skills of a stage's bots (every foe of a live run is a bot today): the first list through round EARLY, then by the record both hold: under RECORD[0] of its
+  // matches won, under RECORD[1], above; the bots of the first LONE rounds bring no leader;
   // START_SPAN how much wider than the six offered the window of alike starting cards is; BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
   // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3, reinforce:5, anoint:2, tales:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3, 6], START_SPAN:2, FLOOR:[10, 8], BOTS:6, EARLY:3, FIRST:[0, 0, 0, 0, 0, 0], LOW:0.6, EASY:[0, 0, 1, 0, 0, 1],
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3, 6], START_SPAN:2, FLOOR:[10, 8], BOTS:6, EARLY:3, LONE:1, FOES:[[0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1], [1, 2, 0, 2, 1, 0], [3, 2, 1, 3, 2, 2]], RECORD:[0.5, 0.7],
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:8}, hearthstone:{winHeal:0, hp:13, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:10}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:8}, sunstone:{hp:8}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:3}, copperBell:{hp:3}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:6}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:12}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:15}, elderBark:{hp:12}},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
@@ -899,18 +900,19 @@ function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n 
   return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
 // A bot's run up to round r's match with exactly w wins (the others draws past 2 losses, so it never falls), on the day's structure; null if no such record.
 // Bots are seeded by (day, r, w, i): every player that day meets the same fill. Remembered per ctx.
-const BOTS = new WeakMap(), BOT_SKILL = [3, 2, 1, 3, 2, 2]; // EXLOOP1: the skills of a stage's bots, so a day's foes vary
-const foeSkills = (r, w)=> r <= EX.L5.EARLY ? EX.L5.FIRST : w < EX.L5.LOW * (r - 1) ? EX.L5.EASY : BOT_SKILL; // EXBAL2: a new or losing run meets bots that build as beginners do
+const BOTS = new WeakMap();
+// EXBAL2 (2026-12-25): the skills a run's foes are dealt from: beginners first, then bots as good as the record they share with the run
+const foeSkills = (r, w)=>{ const F = EX.L5.FOES, R = EX.L5.RECORD, x = w / Math.max(1, r - 1); return r <= EX.L5.EARLY ? F[0] : x < R[0] ? F[1] : x < R[1] ? F[2] : F[3]; };
 function botSnap(ctx, day, r, w, i, loop){ // EXLOOP1: loop, a loop 5 bot, of the skill its place in the pool gives it
   // EXRULES1 (2026-12-25): with BOSS.COUNTS the boss is a match, so past it a record may hold r wins at round r (the boss won); its result is planned first
   const cnt = EX.BOSS.COUNTS && r > EX.BOSS.AFTER; if(!(r >= 1) || !(w >= 0) || w > r - 1 + (cnt ? 1 : 0)) return null;
-  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|') + (loop ? '|5' : ''), skill = loop ? foeSkills(r, w)[i % EX.L5.BOTS] : 0; BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
+  const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|') + (loop ? '|5' : ''), skill = loop ? foeSkills(r, w)[i % EX.L5.BOTS] : 0, lone = loop && r <= EX.L5.LONE; BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
   const bw = cnt && (w > r - 1 || (w > 0 && rngFor('bot|' + key, 'boss')() < 0.45));
   const run = newRun('bot|' + key, null, 0, loop ? LOOP_V : ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
   let lost = 0, out = null;
   for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
     if(p.k !== 'fight'){ if(!botAnswer(ctx, run, skill)) break; continue; }
-    if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
+    if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}, lone ? {leader: null} : {}); break; }
     const res = p.kind === 'boss' ? (cnt ? (bw ? true : lost < 2 ? (lost++, false) : 'draw') : rngFor('bot|' + key, 'boss')() < 0.45) : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
     if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
   memo.set(key, out); return out;
@@ -1123,7 +1125,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
-Object.assign(api, {fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
+Object.assign(api, {fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {bossFight, meets, healsNext, foeSkills}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
