@@ -33,7 +33,7 @@ async def main():
         txt = await pg.evaluate("document.querySelector('.pf-wallet [data-cur-kind=dust]').textContent")
         ok('560' in txt, f'the pill shows the new balance ({txt.strip()!r})')
         await pg.evaluate("myCurrencies.gold = 0; saveCurrencies(true); try{ switchTab('inventory'); }catch(e){} renderInventory();"); await pg.wait_for_timeout(500)
-        g = await pg.evaluate("(()=>{ const el = document.querySelector('#view-inventory [data-cur-kind=gold]'); if(!el) return null; el.click(); return [myCurrencies.gold, el.querySelector('.inv-n').textContent]; })()")
+        g = await pg.evaluate("(()=>{ const el = document.querySelector('.inv-bag [data-cur-kind=gold]'); if(!el) return null; el.click(); return [myCurrencies.gold, el.querySelector('.inv-n').textContent]; })()")
         ok(g == [100, '100'], f'the Inventory wallet: 0 -> 100 ({g})')
         # the Ambush leaves 3-2 open
         st = await pg.evaluate("""(()=>{ const am = ambushMap(); saveAmbushState({triggered: Date.now(), foe: 'hummingbirds', pos: {x: 62, y: 74}}); applyNodeEdits();
