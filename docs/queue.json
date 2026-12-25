@@ -3262,6 +3262,20 @@
    "updated": "2026-12-25T16:42:11",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VFXREEL1",
+   "kind": "package",
+   "branch": "vfxreel1",
+   "worktree": "/home/claude/wt-vfxreel1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T17:26:04",
+   "updated": "2026-12-25T17:26:04",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
