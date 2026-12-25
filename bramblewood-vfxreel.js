@@ -14,13 +14,13 @@ const BEAT = 500, FLAG_KEY = 'bramblewood_vfxreel_flags_v1', BEST = 14; // ms a 
 const CHAPTERS = [
   {k:'foils', name:'Foils and finishes', chip:'✨ Foils', areas:['foil', 'card-treatment'], floors:['m11', 'm7', 'mr'], beats:3},
   {k:'rarities', name:'Rarities', chip:'💎 Rarities', areas:['pack-card-open'], floors:['mu', 'mk', 'm3'], beats:3},
-  {k:'skills', name:'Skills', chip:'⚔️ Skills', areas:['combat-attack', 'combat-skill', 'status', 'skill', 'fx7'], floors:['m1', 'mf', 'mq', 'mw', 'mt', 'm2'], beats:3},
+  {k:'skills', name:'Skills', chip:'⚔️ Skills', areas:['combat-attack', 'combat-skill', 'status', 'skill', 'fx7', 'fx10'], floors:['m1', 'mf', 'mq', 'mw', 'mt', 'm2'], beats:3},
   {k:'fields', name:'Fields and weather', chip:'🌧️ Fields', areas:['field', 'weather-time', 'darkness-light', 'world-ambience'], floors:['m6', 'md', 'mb', 'm5', 'm7', 'mw'], beats:3},
   {k:'big', name:'Big moments', chip:'👑 Big', areas:[], floors:['m3', 'mh', 'm8', 'm11'], beats:5}, // and every area no other chapter names
-  {k:'units', name:'Skins and unit effects', chip:'🦊 Units', areas:['death', 'summon-spawn', 'summon'], floors:['mc', 'mo', 'my', 'mp'], beats:3},
+  {k:'units', name:'Skins and unit effects', chip:'🦊 Units', areas:['death', 'summon-spawn', 'summon', 'creature'], floors:['mc', 'mo', 'my', 'mp'], beats:3},
   {k:'text', name:'Text effects', chip:'🔤 Text', areas:['ui-feedback', 'tutorial-dialogue'], floors:['ml', 'm4', 'mj'], beats:3},
 ];
-const chapterOf = (id, area)=> /^map-title-/.test(id) ? 'text' : /^p3-/.test(id) ? 'units' : (CHAPTERS.find(c=> c.areas.includes(area)) || CHAPTERS[4]).k;
+const chapterOf = (id, area)=> /^(map-title-|fun-vfx[cd]-text|fun-text)/.test(id) ? 'text' : /^p3-/.test(id) ? 'units' : (CHAPTERS.find(c=> c.areas.includes(area)) || CHAPTERS[4]).k;
 const failed = new Map(); // id -> message: an effect that threw is skipped and listed, the reel goes on
 const fail = (id, e)=>{ if(!failed.has(id)) failed.set(id, String((e && e.message) || e).slice(0, 160)); };
 const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -76,7 +76,8 @@ function gridOf(ids){ return async ctx=>{
     const mine = [from, from, from], foe = [me, me, me], c = Object.create(ctx, {board:{value:{mine, foe, el:ctx.root, castleMine:from, castleFoe:me, field:me, hand:[], hud:me}}, cards:{value:[$('.card-tile', me)]}, reelGrid:{value:true}});
     return ctx.wait(i*70).then(()=> liveLook(rec).raw(c)).catch(e=> console.warn('[reel grid] ' + id, e.message)); })); }; }
 const GRID = {
-  skills: ['sk-cleave', 'sk-poison', 'sk-freeze', 'sk-thorns', 'sk-heal', 'sk-earthquake', 'sk-shock', 'sk-bleed', 'sk-stun'],
+  skills: ['st-poison-apply', 'st-freeze-apply', 'sk-heal-generic', 'st-shock-apply', 'sk-fireball', 'sk-bloom', 'st-bleed-apply', 'sk-shield-up', 'st-petrified-apply'],
+  big: ['death-burn', 'death-cold', 'death-lightning', 'death-poison', 'death-explode', 'death-petrified', 'death-psychic', 'death-water', 'death-leader'],
 };
 function buildOwn(){
   lists.finishes().forEach((f, i)=> own('reel-fin-' + f, finName(f) + ' foil', 'foils', async ctx=>{ const h = heroes(), s = cardsOn(ctx, [foilTile(h[(i*7) % h.length], f)]); try{ SoundKit.gold && i % 4 === 0 && SoundKit.gold(); }catch(e){} await hand(ctx, s.map(x=> $('.card-tile', x))); }));
@@ -97,19 +98,22 @@ function buildOwn(){
   far.forEach(k=> own('reel-far-' + k, words(k) + ' farewell', 'units', async ctx=>{ const s = cardsOn(ctx, [unitTile(pool[(k.length*2) % pool.length])]); await V.cardFarewell(s[0], k); await ctx.wait(500); }));
   own('reel-grid-units', 'Nine arrivals', 'units', async ctx=>{ const s = cardsOn(ctx, pick(pool, 9, 9).map(d=> unitTile(d))); s.forEach((x, i)=>{ ctx.gsap.from(x, {y:-160, opacity:0, duration:.35, delay:i*.07, ease:'power3.in'}); ctx.wait(i*70 + 350).then(()=> V.cardArrival(x, arr[i % arr.length])); }); await ctx.wait(2200); }, {grid:true});
   own('reel-grid-skills', 'Nine skills at once', 'skills', gridOf(GRID.skills), {grid:true});
-  own('reel-grid-big', 'Everything at once', 'big', ctx=> gridOf(GRID.big || GRID.skills)(ctx), {grid:true});
+  own('reel-grid-big', 'Nine falls at once', 'big', gridOf(GRID.big), {grid:true});
 }
 
 // ---------------- the list ----------------
 // The look that plays: the one the game shows (its label says live / now), else the first that is not an old or cut-down take.
 function liveLook(rec){ const v = rec.variants, bad = /\b(old|before|retired|effects low|reduced motion|proposal|lab only)\b/i;
   return v.find(x=> /\b(live|now)\b/i.test(x.label) && !bad.test(x.label)) || v.find(x=> !bad.test(x.label)) || v[0]; }
+// Live or lab only, as the lab has it: the inventory's status, or for a demo without a row there, whether its registration names where the game plays it.
+const inGame = r=> r.entry.status ? r.entry.status === 'live' : !!r.inGameHook && !/not hooked/i.test(r.inGameHook);
 let ITEMS = [], noDemo = [];
 function buildList(){
-  ITEMS = L.list().filter(r=> r.entry.status !== 'retired' && !r.entry.future).map(r=>{ const e = r.entry, own = e.area === 'reel';
-    return {id:r.id, name:e.name, chapter:own ? e.reel : chapterOf(r.id, e.area), lab:e.status !== 'live' && e.status != null, pr:own ? 0 : e.priority || 2, grid:!!e.grid, own, rec:r}; });
+  const covered = new Set(lists.finishes().map(f=> f.replace('holo-', 'foil-'))); // the lab's small copy of a finish: the reel's own big card shows it
+  ITEMS = L.list().filter(r=> r.entry.status !== 'retired' && !covered.has(r.id)).map(r=>{ const e = r.entry, own = e.area === 'reel';
+    return {id:r.id, name:e.name, chapter:own ? e.reel : chapterOf(r.id, e.area), lab:!inGame(r), pr:own ? 0 : e.priority || 2, grid:!!e.grid, own, rec:r}; });
   const at = k=> CHAPTERS.findIndex(c=> c.k === k);
-  ITEMS.sort((a, b)=> at(a.chapter) - at(b.chapter) || a.grid - b.grid || b.own - a.own || a.pr - b.pr);
+  ITEMS.sort((a, b)=> at(a.chapter) - at(b.chapter) || a.grid - b.grid || b.own - a.own || a.lab - b.lab || a.pr - b.pr);
   noDemo = L.inventory.filter(e=> e.status === 'live' && !L.get(e.id)).map(e=> ({id:e.id, name:e.name}));
 }
 // The Best of tour: a spread of each chapter, its finale last. Every item is in the chapter's own run (its chip) and in search.
