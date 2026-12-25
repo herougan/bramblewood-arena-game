@@ -1,100 +1,1623 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-16). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-25). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
 
-**SKALIGN1-1. Fork premieres on Map 16, but Fork is for octopi only** · Decide · Balance · asked 2026-12-16
+**CRITC1-2. The home tip says S is the rarest Rank** · Choose · Texts · asked 2026-12-25
+- The home tip reads "Your best clear on each fight earns a Rank. S is the rarest." Elite and boss fights also give SS and SSS (conquestRankFor), so the tip is wrong. It reads as rules wording, so it waits for you.
+  - a) "... earns a Rank, up to SSS on elite and boss fights."
+  - b) "... earns a Rank. SSS is the rarest."
+  - c) Keep it
+- **Default:** a) "... earns a Rank, up to SSS on elite and boss fights."
+
+**FACTIONKIT1-2. Apply the Hummingbirds' new starting slots to the live tutorial row?** · Approve · Road · asked 2026-12-25
+- The code's starting deck now gives Hummingbird players the Duelist Cadet, the Talon Skirmisher and the Violet Vane Fletcher (FACTIONKIT1-1). The live '__cfg:tutorial' row overrides the code, so live players keep Mosswing, Crimson Recruit and Cobalt Fledgling until the SQL runs. It backs the row up first and only changes starterHummingbirds. The gap it narrows: Map 0 29.9 / 28.4 -> 22.0 / 24.2, Maps 0-4 19.1 / 18.2 -> 17.0 / 18.3 (no change on 9100); FACTIONKIT2 closes it. Say "apply it" to run it.
+  - a) Apply it
+  - b) Keep the live row as it is
+- **Default:** a
+
+**ARTFIX1-1. Art fixes: trimmed grey frames, backdrops behind cut-out cards** · Choose · Art · asked 2026-12-25
+- Baked-in grey frames trimmed on 31 battle floors and 10 scene halves; 85 card portraits with see-through or flat grey backgrounds got backdrops painted from our own battle art (some only an edge repair). No new generations. Art QA fails: cards 41 -> 6, floors 19 -> 2, scenes 6 -> 0. Your 11-13 rule says card art changes only when rejected, so it waits on its branch, not in the batch.
+  - a) All of it
+  - b) Floors and scenes only
+  - c) None
+- **Default:** b) Floors and scenes only
+
+**LABDOD1-ART-1. Art for the six Expedition activities** · Choose · Art · asked 2026-12-25
+- About 10 candidates each, shown inside the activity screen at phone size, all made from the game's own art (no credits used). Picks: Lab 2 (Newt Doctor's mushroom cave), Forge 3 (Smelter Mole at the anvil), Altar 1 (standing stones), Campfire 2 (salamander lights the fire), Shop 2 (riverside peddler), Temple 1 (sunken ruins). A real lab interior doesn't exist yet: worth one new picture later.
+  - a) The six picks
+  - b) Other numbers per activity (say which)
+- **Default:** a) The six picks
+
+**SPREAD1-2. Skill forms that show up before your table's map** · Decide · Skills · asked 2026-12-25
+- Trigger forms and Level skills show a skill family early: Earthworm's Regenerate at Level 1 (Map 0; your row 23), Driftwood Crab's Lumber when attacked (Delivery, Map 2; your 4), Cicada's Level 5 Shield (Map 8; your 12), Grey Squirrel's spawn-a-card (Spawn, Map 11; your 15), plus Fruit Bat's damage and Cape Buffalo Bulwark's grant. They make Maps 11 and 27 show 5 new skills (cap 4).
+  - a) Forms ride free, like keyword lights
+  - b) Claude moves those cards to your rows' maps (deck swaps, road check)
+  - c) Your rows move to where the cards are
+- **Default:** a
+
+**SPREAD1-3. 20 skills a player meets on one map, never again** · Decide · Cards · asked 2026-12-25
+- No later list up to Map 49 carries Rampart, Poison Powder, Sonar, Ink, Herbalist, Desperado, Twin Shot, Devour, Bulwark, Counterattack, Fortify, Sharpen, Chained, Relict, Tiny, Endurance, Earthquake, Huge, Refining or Stun after the map that premieres it. A second home is an existing carrier on a later list that fits its biome (your picks).
+  - a) Claude proposes a second home each, for your look in the hub
+  - b) Leave them biome-only
+  - c) Only the Maps 0-20 ones
+- **Default:** a
+
+**CARDNAME1-1. How a card's name looks on the card** · Choose · UI · asked 2026-12-25
+- Ten looks for the name on the card, each shown on a Common, a Rare, a Legendary and a long name at card, hand and Detail size. Recommended 2, the foot scroll: keeps the parchment, the cost / wait pips can't squeeze it (today Irradiated Couatl shrinks to 2.7 px text), and the creature's head stays clear. The naming guide (3 rules, 10 example renames) is in the doc; renames stay proposals.
+  - 1 Top scroll
+  - 2 Foot scroll (recommended)
+  - 3 Ribbon
+  - 4 Engraved
+  - 5 Field note
+  - 6 Tab
+  - 7 Spine
+  - 8 Header bar
+  - 9 Title + animal
+  - 10 Bare
+- **Default:** 2 Foot scroll (recommended)
+
+**GUESTDECK3-4. Boss cards for 30-7 and 37-7; who leads 36-3** · Choose · Road · asked 2026-12-25
+- No list card reaches three Maps 21-40 fights. 30-7 The Tar Monarch (68%, target 28): the unplaced Stonedrop Vulture x2 reads 30.3 / 31.5, but its Archer has no Map 30 row (a To remove tile). 37-7 The Fjord Lord (43-47%, target 21) needs a boss card. 36-3 Scrap Yard (100%, target 53): not its fields (home kinds: 96-99%) but its Forge leader and finch; Toppled Tower's cards, fields and Stag Beetle leader read 57 there.
+  - a) Archer on Map 30's row and the Vulture on the Tar Pits list; a new Fjord boss card; the Stag Beetle leads 36-3
+  - b) New boss cards for both maps; 36-3 waits
+  - c) Leave all three
+- **Default:** a) Archer on Map 30's row and the Vulture on the Tar Pits list; a new Fjord boss card; the Stag Beetle leads 36-3
+
+**TESTDEBT5-1. Fight codes in The Long Burrow and The Undercroft** · Choose · Maps · asked 2026-12-24
+- Their floors read 33-LB-n and 25-UC-n: MAPS2 kept each dungeon's difficulty number (Map 33, Map 25). Every other fight code starts with its map's number (MAPORDER1-B), and the dungeons sit under Maps 9 and 46 now. tests/node-ids fails on 100 floor codes.
+  - a) codes follow the host map: 9-LB-n, 46-UC-n (saves keep their keys)
+  - b) keep 33-LB-n / 25-UC-n; the test reads the dungeon's own number
+- **Default:** a) codes follow the host map: 9-LB-n, 46-UC-n (saves keep their keys)
+
+**ANNOUNCE1-6. "Announce me": on for everyone by default?** · Choose · Social · asked 2026-12-24
+- When a player finds a Rare+ card or takes one to Level 10, others see their name and the card. Names are already public on the leaderboard; the first announcement shows a note with the switch. My pick: a. b is the stricter privacy default (EU privacy-by-default leans that way) but leaves the Home ticker nearly empty.
+  - a) Everyone signed in sees it (switch to turn off)
+  - b) Friends only by default
+  - c) Off until the player turns it on
+- **Default:** a
+
+**EXART1-1. Artefact icons: which tier frame** · Choose · Modes · asked 2026-12-25
+- 111 artefacts are bare emoji today. Ten tier frames on the canvas, each with 12 artefacts at 96 and 48 px. Pick: wax seals; tier shows as colour and 1-5 dots.
+  - a) 1. Wax seals
+  - b) 2. Framed plaques
+  - c) Another (say the number)
+- **Default:** a
+
+**EXART1-2. The day's twist: which look** · Choose · Modes · asked 2026-12-25
+- Ten looks for the ten daily twists, on the Expedition home. Pick: hanging banner, one colour per twist, no extra box.
+  - a) 2. Hanging banner
+  - b) 5. Scene card
+  - c) Another (say the number)
+- **Default:** a
+
+**EXART1-3. Art for the 27 Expedition unlocks** · Choose · Economy · asked 2026-12-25
+- Ten looks each for card backs, the board frame, emotes, decor and pets, from game art and emoji. Picks: caravan window backs, full wall of cubbies, speech-bubble emotes, white-sticker decor, emoji pets with a face badge. The picks board shows all 27.
+  - a) As the picks board
+  - b) Change some (say category and number)
+- **Default:** a
+
+**EXART1-4. Rank emblems for the 11 tiers** · Choose · PvP · asked 2026-12-25
+- Ten emblem sets covering the five new tiers and the six old ones. Pick: hexes, the shape ranks already use; it reads at 24 px. Shared with RANK2.
+  - a) 1. Hexes
+  - b) 8. Creature of the rank
+  - c) Another (say the number)
+- **Default:** a
+
+**RANK1-N. Names: four new tiers and the top band** · Choose · PvP · asked 2026-12-24
+- The ladder keeps Sprout, Sapling, Thicket, Heartwood, Elderwood and Starwood in order and adds Acorn (Tier 1), Grove (5), Ironbark (8) and Moonwood (9); the top-N band above Starwood is Evergreen ('Evergreen #12'). Keep these, or rename any?
+  - a) Keep these names
+  - b) Rename (say which)
+- **Default:** a
+
+**RANK1-5. Expedition: the record ramp against 'we mostly fight within our tier'** · Choose · Modes · asked 2026-12-24
+- Your items 3 and 4 pull apart. Fair in-tier fights leave few runs at 10 wins and many early exits; drawing early fights from lower tiers fixes that but leaves fewer fights in your tier. Sim, your settled rank (fights in your tier / runs reaching 10 / under 5 wins). My pick: a. Caveat: these assume you beat a saved run of an equal player 65% of the time; the Expedition sim since measured 54%, so every row's reach-10 is lower and under-5 higher (with no ramp: 12-15% reach 10, 60-67% under 5).
+  - a) Wins 0-2 two tiers below, 3-4 one below: 34% / 30% / 13%
+  - b) One tier below for wins 0-2 only: 50% / 22% / 29%
+  - c) No ramp: 75% / 17% / 42%
+- **Default:** a
+
+**SKSPACE1-1. The shape ladder under the new-skill limit** · Rule · Skills · asked 2026-12-24
+- Your shapes: Arrow 1, Bolt 2, Dart 3, Blast 4, Beam 5. Beam has no family: only the Galactic Condor's Position Beam action (a line from its lane, takes a damage type). Proposal: (1) a new element on a shape players know is a kind and rides free under PREMDENSITY-1; a new shape or family counts. (2) Beam becomes one family with element kinds, premiered once in Maps 50-60 (the magic band) on long-Wait rares: a line hit is a big, visible forecast.
+  - a) Both
+  - b) Kinds ride free; Beam later
+  - c) Every kind counts as a new skill
+- **Default:** a
+
+**SKSPACE1-2. Thin skill names become plain effects** · Design · Skills · asked 2026-12-24
+- Twelve names wrap one trigger and action or repeat another skill: Tribute (= Prospecting), Rend (= Fragile), Sprout, Landslide, Spawner, Progeny (their braced forms are already on cards), and Pack Howl, Kin Rally, Gash, Render, Assault, Temper. Proposal: their cards read as plain lines ("When you play a Wolf: the enemy facing it Bleeds 1"); rules and prices unchanged. Frees Maps 43 and 49's premiere slots and Map 54's plan for new families.
+  - a) All twelve
+  - b) The six duplicates only
+  - c) Keep the names
+- **Default:** a
+
+**SKSPACE1-3. A unit that answers forecasts by itself** · Design · Skills · asked 2026-12-24
+- Answers from hand exist (Delay, Stun, Darts, Tsunami), but no unit on the board reacts when an enemy readies or is played, except with damage (Ambush, Trap). The On Enemy Ready hook is built, on no card. Proposal: one family, e.g. when the enemy facing it becomes Ready, that unit gets +1 Wait (once a round). Public, so both sides plan around it (feelings F3, F4). Premiere in Maps 50-60; a mongoose. Name yours (parked: Reflex, Instinct).
+  - a) Premiere in Maps 50-60
+  - b) After Map 60
+  - c) No
+- **Default:** a
+
+**SKSPACE1-4. Answers to holds: Wakeful as a family** · Design · Skills · asked 2026-12-24
+- Holds are dense (16 named: Stun, Web, Strangle, Blind, Absolute Zero, the Powders and Darts ...); answers are nearly absent: Wakeful (Sleep only) is on no card, and Cleanse takes debuffs, not holds. Proposal: Wakeful takes kinds, Wakeful – {Stun, Sleep, Frozen ...}, plus one form that sheds one hold from an ally beside it each turn. No new name. Premiere in Maps 50-60, where holds stack. Example: honey badger, oxpecker.
+  - a) Kinds and the ally form
+  - b) Kinds on itself only
+  - c) No
+- **Default:** a
+
+**SKSPACE1-5. Skills that pressure the enemy's economy** · Design · Skills · asked 2026-12-24
+- Settled rule (rules 10-19 SK2b): costly cards need an economy the opponent can attack. Only Pickpocket's fallback and Plunder (Gold) touch it. Proposal: one family with two kinds, both public: its hits on the bramble burn N Lumber; or while it stands, the enemy's first card each turn costs 1 more. Stone and Metal decks of Maps 41+ then plan around it. Premiere in Maps 61-80. Example: leafcutter ant, toll goose.
+  - a) Burn on bramble hits
+  - b) The tax while it stands
+  - c) One family, both kinds
+  - d) No
+- **Default:** c
+
+**MATDROP-1. Should normal fights drop materia?** · Decide · Economy · asked 2026-12-24
+- Crafting would open with the Scrap Yard around Map 45. Recommended a: from Map 45 each biome drops one common materia (Frog Tongue in Sable Swampmire, Feather Down on Gannet Cliffs) on 35% of skirmish wins, replays included; rare materia stays in dungeon chests and bosses. LOOT1's kill drops come to about a tenth of a skirmish win.
+  - a) Yes, from Map 45
+  - b) Yes, from Map 0, kept as Codex collectibles; nothing spends them until Map 45
+  - c) No: materia stays with dungeons, bosses and LOOT1's rare kill drops
+- **Default:** a
+
+**MAPSK3-STARTERS. Slow and Regenerate on the starters, before Map 23** · Decide · Maps · asked 2026-12-24
+- MAPSK3 moved Slow and Regenerate to Map 23, but two starters every player owns still show them from Map 0: Garden Snail (Slow at Level 1) and your Earthworm (Regenerate from Level 4). Recommended a: starters are the player's own deck, so they stay. Teatime Toad (Mystery pack, from Map 10) also keeps Regenerate.
+  - a) Leave both starters as they are
+  - b) Garden Snail drops Slow; Earthworm keeps Regenerate
+  - c) Both drop them (Earthworm is your card: name its new Level 4 skill)
+- **Default:** a
+
+**DAUNT-DECAY-1. When do Render's weakness counters fall off?** · Decide · Rules · asked 2026-12-24
+- Your example reads: weakness counters "slowly decreasing by 1 at the end of every turn", Attack reduced by the count. In the engine, on-hit Daunt already lasts until the end of next round, but Render's counters fall off only when the unit swings, shoots or deals skill damage (or a Cleanse). The new texts follow the engine. Recommended a; b is an engine change plus a road measure.
+  - a) Keep: Render's counters fall off each time the unit acts
+  - b) Your example: Render's counters also lose 1 at the end of every round
+- **Default:** a
+
+**MAPRM2-HOME. Which map premieres the 7 skills that now have no card in play?** · Decide · Cards · asked 2026-12-24
+- Archer, Bloodlust, On Hit Embolden, On Hit Enfeeble, Molting, Storm and Unearth (Frostbite left the list: FROSTBITE2 made it Frost-Bite, Map 22): no map row or Special column takes them, so their cards are off the maps. Your 10-16 rule wants one card for every skill. a) name a map for each. b) retire them. c) Special / event cards only.
+  - a) name a map each
+  - b) retire them
+  - c) Special / event cards only
+- **Default:** a
+
+**EXA-Q4. What stays free beside the USD 9.99 Ascend unlock** · Decide · Economy · asked 2026-12-24
+- Real money is your call. Recommended a: 20-round runs free for everyone (signed up or not, after the tutorial, as your 12-16 goal says); the unlock adds Endless and the three extra starters. Nothing is sold yet.
+  - a) 20 rounds free; Endless + 3 extra starters unlock
+  - b) Act 1 (5 rounds) free as the demo; the rest unlocks
+  - c) Everything free; cosmetics only
+- **Default:** a
+
+**KEYWORD-DMG1. A plain damage action: Arrow, a plain Bolt, or a new word** · Decide · Rules · asked 2026-12-23
+- Arrow and Bolt are shots: Guardian and Taunt redirect them, on-hit riders follow them, and arrows can miss in the dark; Arrow goes after the swings, Bolt before. A plain damage word would be a third kind that no dodge or redirect touches. Recommended a: no new word; On Play + Bolt covers it.
+  - a) Plain Bolt N (no element): a shot at Speed 2, like the other Bolts
+  - b) Arrow N on its trigger (On Play, Arrow N) and nothing new
+  - c) A new word, Strike N (or Inflict Damage): sure damage no shot rule touches, for rarer cards
+  - d) Both a and c
+- **Default:** a
+
+## Decided
+
+**TESTFIX-1. No Rare in Map 5's fight 3** · Decide · Balance · asked 2026-12-25 · decided a
+- df3's rule (no Rare before Map 10) caught a Rare in 5-3's deck. Swap: -1 Cottonmouth Matriarch, -2 Planarian, +2 Nutria Reedcutter, +1 Constrictor (all in the map's pool; still 17 cards; Cottonmouth still leads off-deck per SKLEAD1). 400 games: 71.3 / 70.5 (seeds 7300 / 9100) vs target 68.
+  - a) The swap
+  - b) Another deck
+- **Default:** a) The swap
+- **Outcome:** a, 2026-12-25
+
+**CRITC1-1. One word for the main mode: road** · Decide · UI · asked 2026-12-25 · decided a
+- Its fights and map are the "road"; "Exploration" only titles the home box; "skirmish" only means a map's side fight (N-SK). Reason: five names for one mode. December 2026's Trail Tree reuses December 2027's Hearth and Holly set (no other four Expedition items are free), so whoever earns it in 2026 gets nothing new in December 2027.
+  - a) Road
+
+**GUESTDECK4-2. Maps 25-49 retuned to the PG reference: swaps on 26 fights** · Decide · Road · asked 2026-12-25 · decided a
+- The PG decks moved Maps 25-49 (in band / within 10 / beyond 20, 7300; 9100) from 161/164/7; 153/159/10 to 75/95/29; 82/95/31, mostly easier (5 Common copies). Five trial rounds (one-move swaps on each fight's pool, grown decks; Shield only for 30+), picked on 7300, kept when 9100 closed 2+: 26 fights. Now 92/113/13; 98/111/13. 24-4 (within 20: 53 / 48.8, target 67.2) was retuned too and landed in band (67.8 / 69.5): kept. Fourteen stay too easy, three of them GUESTDECK3-4's boss fights.
+  - a) Apply the 26 swaps
+  - b) Keep the decks
+- **Default:** a
+- **Outcome:** skirmish_pass apply --fixes=guestdeck4/fixes (26 rows). 1-2 also takes 2 Meadow Rabbits for 2 Honey Bees so its Meadow Dash field fits a card again (the PG Fave decks hold no Rabbit): 79 -> 79.3 / 78.8 (guestdeck4/fixes-meadowdash). Follow-up GUESTDECK5 for the 14 easy fights.
+
+**GUESTDECK4-1. Every reference set walks the honest player** · Decide · Road · asked 2026-12-25 · decided a
+- BAL24, REF6, prog, Fave, Maps 25-49's road decks and the Maps 41-60 series reference were built from the pre-PG walk (every Base card owned). All now walk PG (GUESTDECK1-1). Fave and REF6 also take the player's own faction cards: the PG walk's Map 0 holds 14 other cards. The series reference loses the Yeti Chieftain leader and the Owl Fletcher / Chough (Rivergate Tribune leads): its 8 decks read 76.5-64.4 on Maps 41-49 (were 85.2-81.3). Maps 25-40's new decks use 5 Common copies and read easier.
+  - a) Rebuild every set on the PG walk
+  - b) Keep the legacy sets beside the PG road
+- **Default:** a
+- **Outcome:** Sets rebuilt; REF_DECK_SETS baked; REF6's strength measure re-run on GitHub (run 51677232948, docs/balance/ref6/ref6-gd4.json, 25 maps complete, strengths stored, labels baked).
+
+**FACTIONKIT1-1. The Hummingbirds' start: flying Base cards in their slots; the rest of the gap is Attack** · Decide · Road · asked 2026-12-25 · decided a
+- Hummingbird decks read 19.1 / 18.2 points under the Otters on Maps 0-4 (seeds 7300 / 9100), Map 0 29.9 / 28.4. Swapping the six tutorial cards showed the cause: two Rivergate Recruits (3/8) close Map 0 alone; no Hummingbird card at Map 0's budget has 3 Attack, and every Hummingbird tutorial mix read the same. Their three Base slots now hold the Duelist Cadet, the Talon Skirmisher (Diurnal 2/4s) and the Violet Vane Fletcher: Map 0's gap 22.0 / 24.2, Maps 0-4 17.0 / 18.3.
+  - a) Flying Base cards in the slots now; a 3-Attack card in FACTIONKIT2
+  - b) Keep the old slots
+- **Default:** a
+- **Outcome:** TUTORIAL_CFG_DEFAULT / STARTER_CFG_DEFAULT starterHummingbirds; the live tutorial row waits on FACTIONKIT1-2 (supabase/proposed/20261225_factionkit1_tutorial_hummingbirds.sql, not applied). Follow-up FACTIONKIT2.
+
+**FK2FIX-1. Crab Shells off Map 9's fight 5** · Decide · Balance · asked 2026-12-25 · decided a
+- GUESTDECK2 swapped 9-5's last Crab (Ironclaw Fiddler) for the Electric Catfish, so the Crab Shells field fit no card in the fight's CPU deck, the Map reference or the Fave decks (FIELDKINDS2's fits-no-card rule). Field removed from 9-5; no deck or card change. Road check for 9-5 rides the next road measure.
+  - a) Remove the field
+  - b) Put a Crab back in 9-5's deck
+- **Default:** a) Remove the field
+- **Outcome:** a, 2026-12-25
+
+**PUZZLECORE-1. Puzzle cards that a fight now pays, and Map 27's waiting card** · Decide · Design · asked 2026-12-25 · decided a
+- Two PUZZLE1 cards are now fight rewards: Steppe Saiga (Map 38's fight 6) and Sulfur Vent Crab (Map 45's fight 5), so puzzles cannot pay them. Map 22's Look closer pays the Frost Hare Sprinter instead (Evasive, Frostbite: a tundra hare, off the lists since MAPRM2). Map 27's Next round pays the Meerkat Sentry (Embolden, its own skill; off the lists since MAPRM2) while the Trickster Fox waits. Map 25's drill pays none until a reef card is free.
+  - a) As above
+  - b) Leave all three without a card until JUNIOR1
+- **Default:** a
+- **Outcome:** In canonical/puzzles.json; tests/puzzle-core-2026-12-25.js checks every reward is a pool card, premiered and once.
+
+**PUZZLECORE-2. Puzzle rules: when one opens, the stars, the card** · Decide · Design · asked 2026-12-25 · decided a
+- A puzzle opens on the first clear of the fight that premieres what it teaches. The card pays on the first solve, once; stars are pride only. Stars: Look closer 3, one less a decoy tapped; Who goes there? 4 minus clues and wrong names; Paths 3 at par taps, 2 within twice par; Next round 3 on the first try, 2 on the second; Drill a win, plus one by the round limit, plus one with the named card alive. Every solve gets at least 1.
+  - a) As above
+  - b) Stars gate the card (3 stars to get it)
+- **Default:** a
+- **Outcome:** bramblewood-puzzle.js score / record; the junior achievements read counts().
+
+**EXPASYNC5L2-1. Trail Tree and Unlocks page layout** · Decide · Expedition · asked 
+- Built the two plain lists from Expedition 6A (Tree 4, Unlocks 1). The home has no extra button (his 12-24 17:09: just Start a run): tap the Level bar to open the Trail Tree; Unlocks is its second tab. The Wardrobe opens from Unlocks.
+- **Outcome:** Built 12-25 (Claude); say the board number to swap.
+
+**SPREAD1-1. Map 21 opens 6 places at once; Maps 22-30 open none** · Decide · Maps · asked 2026-12-25 · decided a
+- Map 21 opens 6 new places; Maps 22-30 none. Stomping Grounds to Map 23 (Tide Pools), Test Lab to Map 28 (Painted Canyon). Measured new things: Map 21 12 to 10 (4 places), Map 23 3, Map 28 4; the 22-30 gap closes. Rejected: Test Lab 27 (7 things, 2 new skills in its first fight), 26 (6), 23 (empty stretch 25-30); Stomping Grounds 24 (6 things).
+  - a) Move both
+  - b) Stomping Grounds only
+  - c) Keep Map 21 as it is
+- **Default:** a
+- **Outcome:** Decided; the FEATURE_SPOTS change waits for the arena_app.js lane (item SPREAD1-APP).
+
+**GUESTDECK3-1. Stuck fights: change the gimmick that made them hard, not Health** · Decide · Road · asked 2026-12-25 · decided a
+- Fields swapped inside each map's own pool: 2-3 Tide -> Tide-spout, 9-4 Darkness -> Echoes, 9-6 Darkness -> Stalactites, 11-3 Spring Rain -> Windy, 3-4 Spring Rain off (the Storm alone) + homeNightRaid; caveArmor off 9-7; the cove Tide off the Grotto Keeper (2-A-4); Darkness for Pitch Black on 9-B-2 / 9-B-4. 400 games (7300; 9100): 2-3 31.5 -> 72.3; 28.8 -> 70.3. 9-4 54.5 -> 76; 51 -> 79.3. 9-6 40 -> 62.5; 32.3 -> 65.8. 11-3 54.5 -> 78.8; 55.5 -> 77.5. 9-B-4 37.8 -> 22.3; 44.5 -> 28.3.
+  - a) Apply the field changes
+  - b) Keep the old fields
+- **Default:** a
+- **Outcome:** Applied (docs/design/field3-2026-12-01.json, docs/balance/fieldkinds2m/placement.json -> tools/field3_apply.py; arena_app.js rules on 2-B-4, 10-B-2, 10-B-4).
+
+**GUESTDECK3-2. Shield, Health and swaps on top of the fields** · Decide · Road · asked 2026-12-25 · decided a
+- Three trial rounds on 7300 (about 700 decks), kept when 9100 closed 2+. 2-5 Shield 8 -> 0, Health 17 -> 15 (its floor): 15.8 -> 32.5; 14 -> 29. 24-4 Shield 2x and a swap: 52.3 -> 41.3; 58 -> 47.8. Swaps: 3-4 63.8; 58.8 (target 60), 19-1 73.8; 66, 9-7 44.3; 42.3. 2-A-4: the Octopus Tactician still leads, its deck copy goes (CONTENT12-2): 51.8; 55.5 (target 67.5). Still out: 19-1, 9-7, 2-A-4 (their leaders and 19-1's Sandstorm, kept, are the hard part).
+  - a) Apply the picks
+  - b) Keep the old decks
+- **Default:** a
+- **Outcome:** Applied (skirmish_pass apply --fixes=guestdeck3/fixes-1, fixes-2).
+
+**GUESTDECK3-3. A later fight may field a reward card the player already earned** · Decide · Road · asked 2026-12-25 · decided a
+- The 'another fight's reward' rule keeps unearned cards out of CPU decks. A card on a fight's own list that an earlier fight already paid may now be fielded. Used twice: 9-B-2 takes 2 Blind Cave Fish (9-B-1's, the fight before; Nocturnal sees in its dark): 86.3 -> 44; 87.3 -> 44.3 (target 50.3). 37-7 takes one Greenland Shark and one Walrus Icebreaker (Map 22's, on the Frozen Fjord list): 50.5 -> 43.3; 58.8 -> 47 (target 21.3).
+  - a) Allow earned reward cards in later fights on their list
+  - b) Keep the rule strict
+- **Default:** a
+- **Outcome:** Applied to 10-B-2 and 72-7 (fixes-1).
+
+**EXA-28. Expedition: Auto-play allowed; the menu box is the Expedition** · Decide · Modes · asked 2026-12-24 · decided a
+- A run is up to 15 matches, so Auto-play is allowed in Expedition matches (plan 1b). The main menu's box was 'Ascend' over 'Expedition'; it now reads Expedition, with the run you left (round, wins) or the day's twist and when it changes.
+  - a) As built
+  - b) No Auto-play in runs
+- **Default:** a
+- **Outcome:** Auto-play on in v 4 matches; box renamed (EXA-Q3).
+
+**EXA-27. Expedition: the simple screens (until the owner picks)** · Decide · Modes · asked 2026-12-24 · decided a
+- From the round-3 boards, the plainest of each: Home 1 (your player card with the Expedition Level, the day's twist and 'Changes in', first-play x2, Start, the last run), Leader 4 (four columns, locked ones black with their task), Cards 1 (the 9 shown, pick 3 of 6), Track 6 (one HUD strip: hearts, wins of 10, Shells, round, missions as chips), Boss 4 (goal checklist), End 4 (one big number), History 4 (wins strip) with the run list. Tutorial lines retold for v 4.
+  - a) As built
+  - b) Another board per screen
+- **Default:** a
+- **Outcome:** Built; the owner's picks replace them.
+
+**EXA-26. Expedition: the old map run only finishes** · Decide · Modes · asked 2026-12-24 · decided a
+- Every new run is the v 4 round track. A run saved on the old map (v 2) still continues on its map, stops and fights until it ends. The v 2 starter pick, the daily button, the old front page and the old end screen are gone; the run model keeps v 2 for those saves.
+  - a) Finish old runs only
+  - b) Keep v 2 as a second mode
+- **Default:** a
+- **Outcome:** v 2 screens kept for a live v 2 save; starter, daily, front and end removed.
+
+**EXA-25. Expedition: casual matching, bots until the server pool** · Decide · Modes · asked 2026-12-24 · decided a
+- Runs start casual: the foe is any saved run of the round, newest likeliest (RANK1's casual pick), set once and saved before the match. With no server pool yet (EXPASYNC7), every foe is a seeded bot walk of the day, shown as "A Wanderer" (EXA-6). Ranked runs wait for the rank to ship in the page.
+  - a) Casual now, ranked with the rank
+  - b) Ranked now (closest record)
+- **Default:** a
+- **Outcome:** Casual (ranked: false); bots only until EXPASYNC7.
+
+**GUESTDECK2-1. Maps 0-24's reference deck: a collection a player really holds** · Decide · Road · asked 2026-12-24 · decided a
+- The walk gives no Base card unless handed out, the real 14-card start, the tutorial's 3 + 3 faction cards, one copy a reward, the copy ladder, and reward cards at a mid player's rank (A on skirmishes, B on elites and bosses: their median win leaves 73-80% / 65-74% Health). Decks: 6 of 10 Otter walks hold the cards; a signed-in player buys packs from Map 5. Map 0 plays its 20-card collection. The old decks shared 0-2 of 20 copies (Maps 1-21). Road before retune: 73/84/70 (7300), 69/79/66 (9100) of 190, was 178/184/2, 175/183/3.
+  - a) The PG walk's decks (decks --pool=walk)
+  - b) Keep the old decks
+- **Default:** a
+- **Outcome:** Baked into WINRATE_REF_DECKS; docs/evaluation-protocol.md section 2.
+
+**GUESTDECK2-2. One faction on the road's yardstick; the Hummingbirds start weaker** · Decide · Road · asked 2026-12-24 · decided a
+- Hummingbird decks built the same way read 6 points under the Otters' over Maps 0-24 and 17 under on Maps 0-4 (Map 0: 39% vs 69%; Map 3: 28% vs 62%). One road serves both, so it stays tuned on the Otters (the side every reference set walks); the gap is the starting kit's, not the fights'. Follow-up item FACTIONKIT1: lift the Hummingbirds' start and tutorial cards, then re-measure.
+  - a) Tune on the Otters, fix the Hummingbirds' kit next
+  - b) Tune on the weaker side
+  - c) Tune on the mean
+- **Default:** a
+- **Outcome:** Item FACTIONKIT1.
+
+**GUESTDECK2-3. 121 road fights retuned to the new reference** · Decide · Road · asked 2026-12-24 · decided a
+- Three trial rounds on GitHub (7,968 decks on 7300: one-move swaps, multi-move decks, then Shield / Health where 30+ remained), picked on 7300, kept when 9100 closed 2+. Swaps on 121 fights; Health 15 -> 9 on 2-3, 19-1, 19-4, Shield to 0 on 19-4 and 14-5 (story floor: 55% of own Health, an elite or boss not under its map's sturdiest skirmish). Maps 0-24 (7300; 9100): 73/84/70 -> 168/172/10; 69/79/66 -> 157/167/12. Still out: 2-3, 2-A-4, 9-7, 9-6, 19-1, 2-5, 9-4, 11-3 (hard), 3-4, 9-B-2, 24-4, 9-B-4 (easy).
+  - a) Apply the 121 fights
+  - b) Keep the old decks
+- **Default:** a
+- **Outcome:** Applied (skirmish_pass apply --fixes=guestdeck2/fixes).
+
+**TESTDEBT5-2. Bolas Spider 3/8: no longer a twin of the Gallery Orb-weaver** · Decide · Balance · asked 2026-12-24 · decided a
+- MAPSK3 gave the Bolas Spider Constrict 1 at 2/11, the Gallery Orb-weaver's exact line (CONTENT11-1: no two in-play cards share a line). The bola hits harder: 3/8, the same 3A+H (17, 88% of N). One road fight fields it: 14-A-2 (Strangler Arch, x3), to road-check.
+  - a) Bolas Spider 3/8
+  - b) leave the twin
+- **Default:** a) Bolas Spider 3/8
+- **Outcome:** Applied (canonical/cards.json). The Slow-worm / Rivergate Recruit twin (3/8 vanilla, MAPSK3) is left to BAL1224, which is tuning Map 1's fights where the Slow-worm plays.
+
+**TESTDEBT5-3. Five first clears paid parked or doubled cards** · Decide · Economy · asked 2026-12-24 · decided a
+- MAPRM2-11 parked Pack Mule, Meerkat Sentry and Frost Hare, but 20-1, 65-1 and 72-5 still paid them as first-clear pack cards; 69-2 paid the Pangolin Roller, now 69-3's own reward; 30-1 paid the Spectral Tarsier, already 28-5's. Now: Mountain Hare, Dhole Runner, Frozen Mammoth Calf, Raptor Fossil, Night Monkey Lookout (same rarity where one is left, in the fight's deck or new on the map).
+  - a) re-point the five
+  - b) leave them
+- **Default:** a) re-point the five
+- **Outcome:** Applied (arena_app.js SKIRMISH_FIRST_PACK_CARDS).
+
+**TESTDEBT5-4. Barrow Leech Bat: Leech made it a three-skill card** · Decide · Balance · asked 2026-12-24 · decided a
+- MAPSK3-7 gave it Leech for Map 7 beside Parasite and Nocturnal 1: 3 skills, over the two-skill rule (HB2-1, 2.5 with BAL34-2 a). It plays in 12 road fights, so the change waits for the road package.
+  - a) drop Nocturnal 1, keep Parasite + Leech, re-fit, road-check
+  - b) name it a thematic exception
+- **Default:** a) drop Nocturnal 1, keep Parasite + Leech, re-fit, road-check
+- **Outcome:** Not built yet: after BAL1224 (action item TESTDEBT5-B4).
+
+**TESTDEBT5-5. Devilry cards before Map 66 (TESTDEBT4-B13)** · Decide · Balance · asked 2026-12-24 · decided a
+- SKMAP1-CARDS made Tithe Collector, Flagellant Vulture and Fruit Bat Familiar skill carriers on Maps 26-48 lists and 12 road decks; the archetype gates say Devilry from Map 66 (Ecclesia 77). The owner's Glowworm Cluster (NOC7, his 11-22 call) is his own exception.
+  - a) swap them off those lists and decks for plain carriers of the same skills
+  - b) strip their archetype costs and keep them
+  - c) open the gate earlier
+- **Default:** a) swap them off those lists and decks for plain carriers of the same skills
+- **Outcome:** Not built yet: lists and decks, after BAL1224 (action item TESTDEBT5-B5).
+
+**TESTDEBT5-6. Two first clears paid nothing (30-5, 20-A-1)** · Decide · Economy · asked 2026-12-24 · decided a
+- MAPRM2-12 left them without a first-clear card (no fitting pack card was free). RW3's rule (owner on GD2-4: a skirmish always gives something) pays that season's pack: a free Gloomroot pack on each (Maps 53 and 55; Gloomroot from Map 32, as 20-A-2 and 20-A-5).
+  - a) the season's pack (RW3)
+  - b) leave them empty
+- **Default:** a) the season's pack (RW3)
+- **Outcome:** Applied (arena_app.js SKIRMISH_FIRST_PACKS).
+
+**GUESTDECK1-1. The road's new-player deck becomes one a player can build** · Decide · Balance · asked 2026-12-24 · decided a
+- Maps 0-24's reference decks predate PG (10-23): every Base card counted as owned, 4 copies of each one-copy reward. A new player holds 2-3 of their 20 copies on Maps 1-5, and nobody holds Bee Drone (x4 on Maps 1-21). A real collection's best deck misses 20 of Maps 0-5's 33 fights by 20+ points (too hard). Chosen: fix the walk, rebuild Maps 0-24's reference from it, retune what comes out too hard (Shield / Health may drop where swaps can't close a 30+ gap).
+  - a) Rebuild the reference from the real collection, then retune
+  - b) Give the reference cards earlier
+  - c) Soften fights against the old deck
+
+**BAL1224-1. The road after RELEASE1224: 19 fights retuned** · Decide · Road · asked 2026-12-24 · decided a
+- Three trial rounds (3,724 decks: swaps, multi-move decks, decks grown toward 20, Shields up to 2x the rule), picked on 7300, kept when 9100 closed 2+. Maps 0-20 swaps only. Grown: 39-7 (10 -> 14), 43-1, 43-A-5, 46-4; Shield 2x: 27-7, 45-4, 45-6. 69-2 and 27-6 lose off-pool cards. In band / within 10 / beyond 20 (7300; 9100): Maps 0-20 133/138/0 -> 134/139/0; 128/136/0 -> 131/138/0. Maps 21-40 126/129/4 -> 129/133/3; 124/125/3 -> 129/130/3. Maps 41-49 56/56/7 -> 56/56/4; 49/54/10 -> 49/54/7.
+  - a) Apply the 19 fights
+  - b) Keep the old decks
+- **Default:** a
+- **Outcome:** Applied.
+
+**BAL1224-2. Three fights no deck in their lists can reach** · Decide · Road · asked 2026-12-24 · decided a
+- 36-3 Scrap Yard (100%, target 53): every legal deck reads 99.8-100; even the Siege Master's deck reads 90 there. Its fields lack the home-side kind the map's other skirmishes have (Toppled Tower's deck reads 99 there, 72 under Toppled Tower's fields; 100-game probes). 30-7 The Tar Monarch (68%, target 28): every legal move makes it easier. 37-7 The Fjord Lord (51 / 59%, target 21): the whale-family and reuse rules keep the strong cards out. Decks stay; next: 71-3's fields, boss cards on the Tar Pits / Fjord lists (BAL1224-NEXT).
+  - a) Decks stay; fields and list cards next
+  - b) Health or level per fight (against BAL19-1 / BAL2-1)
+- **Default:** a
+- **Outcome:** Recorded; BAL1224-NEXT in action items.
+
+**ANNOUNCE1-1. Which card events are announced** · Decide · Social · asked 2026-12-24 · decided a
+- The first copy of a Rare or better card (293 cards) from a pack, reward, the Nest or a map; a Rare or better card's best copy reaching Level 10 or Limit Break (11). Never second copies, market buys, admin / tutorial / starter grants, Easter eggs, cards no player can own or a guest's collection arriving at sign-up. The boards' 'Level 15, 20' do not exist (cap 10 + Limit Break); the server accepts 10 and 11 only.
+  - a) Rare+ found, Rare+ to Level 10 / Limit Break
+  - b) Epic+ only
+- **Default:** a
+
+**ANNOUNCE1-2. Alt art and Expedition leaders announced** · Decide · Social · asked 2026-12-24 · decided a
+- Every alt art earned (all are earned, ALTART1-1). Expedition leaders only behind a real task: Wolfsbane Alpha, Wandering Mage, Legate of Rivergate, Yeti Chieftain; not the free Traveller or Gold-throat Elder (one finished run).
+  - a) All alt art, 4 task leaders
+  - b) Cards only
+- **Default:** a
+
+**ANNOUNCE1-3. How often a player is announced** · Decide · Social · asked 2026-12-24 · decided a
+- Server: 3 a day per player, each event once ever; above 240 an hour for everyone, new rows go to friends only. Client: a pack sends only its rarest event; the ticker shows one line per player a day (the rarest), rotating every 20 s, never in a fight.
+  - a) 3 a day stored, 1 a day on the ticker
+  - b) 1 a day stored
+- **Default:** a
+
+**ANNOUNCE1-4. How long news is kept** · Decide · Social · asked 2026-12-24 · decided a
+- 7 days, cleared by each new row (no scheduler on the project). A keys-only ledger stops repeats and is deleted with the account. Turning the switch off hides a player's past rows at once; they can delete their own; admins can delete any.
+  - a) 7 days
+  - b) 30 days
+- **Default:** a
+
+**ANNOUNCE1-5. Who reads news, and how it arrives** · Decide · Supabase · asked 2026-12-24 · decided a
+- Signed-in accounts read (not guest sessions); a block either way hides that player's news. Polled, not realtime: once when Home opens and every 90 s while Home shows and the tab is visible (about 2 requests a second at 200 players); realtime would recheck the read rule per subscriber per row and spend NET1-2's connection budget.
+  - a) Signed-in, polled
+  - b) Everyone, realtime
+- **Default:** a
+
+**ANNOUNCE1-7. Flagged players are not announced** · Decide · Social · asked 2026-12-24 · decided a
+- A player with a cheat flag (from the game's integrity checks or a server guard) in the last 7 days gets no announcements; the event is dropped, not queued. Announcements are a perk, and a faked save is the main way to post a false one.
+  - a) Hold 7 days after a flag
+  - b) No hold
+- **Default:** a
+
+**RANK1-1. One rank system for the three PvP kinds** · Decide · PvP · asked 2026-12-24 · decided a
+- Your 17:09 note read as: Collection PvP (Standard shares its ladder), Live Ranked and the Expedition. One ladder and one set of rules; each kind keeps its own points and settings (K, lean, reset). Live stays casual until fights are replayed (MODES1-3 a); the module is ready for it.
+  - a) One system, a rank per kind
+  - b) One shared rank for all three
+- **Default:** a
+
+**RANK1-2. Ranks: the result formula and the climb drift** · Decide · PvP · asked 2026-12-24 · decided a
+- A game moves your points by K (S - E) - 0.5, E from your rank and the opponent's only: the population nets -0.5 a game. Then your climb drift -10 -8 -5 -2 0 1 1 1 2 2, read as the win share needed against your own tier to climb: 0, 10, 25, 40, 50, 55, 55, 55, 60, 60%. K 25. Sim: no active player in Tier 1.
+  - a) As described
+  - b) Half-strength drift
+- **Default:** a
+
+**RANK1-3. Placement: 3 games, a final 4th, capped at Tier 5** · Decide · PvP · asked 2026-12-24 · decided a
+- Shown '?'. Three games, each against your current estimate. A 4th 'final' game when the 2nd and 3rd results split (WWL, WLW, LWL, LLW; about half of players); in the Expedition when the three runs' wins are 5+ apart. Placed at the estimate, never above Grove (Tier 5). Sim: within a tier of the settled rank for 45-50% at once; half are within a tier after 5 games.
+  - a) As described
+  - b) Always 4 games
+- **Default:** a
+
+**RANK1-4. Soft display for the bottom 45% of placements** · Decide · PvP · asked 2026-12-24 · decided a
+- Placements under the kind's 45th percentile (refit monthly; now Collection 415, Live 422, Expedition 366 points) show plain Acorn with no step; the real points are kept and used. The first time the hidden step moves, up or down, the real tier and step appear as a rank-up. Sim: the reveal comes after 1-2 games; 25-41% of reveals were a hidden step down.
+  - a) As described
+  - b) Show the real rank at once
+- **Default:** a
+
+**RANK1-6. Expedition fights: the 30% target needs a human edge over the CPU pilot** · Decide · Modes · asked 2026-12-24 · decided a
+- Matched snapshots pull every fight toward 50%, where only about 5% of runs reach 10. With the ramp (RANK1-5 a), the 30% at your rank holds if a human beats a CPU-played snapshot of an equal player about 65% of the time (62%: 25% reach 10, 16% under 5). EXPASYNC34's whole-loop sim measures it; if it is lower, the ramp takes one more step down.
+  - a) Measure in EXPASYNC34, tune the ramp
+  - b) Tune the snapshot's CPU level instead
+- **Default:** a
+- **Outcome:** Measured by EXPASYNC4-SIM (12-24): the sim AI beats the CPU 54% on equal decks, not 65%. In the pilot world 12-15% reach 10 wins, 60-67% end under 5. At an assumed 65-68% edge, 29% reach 10. Snapshots at CPU level 1 were no easier (b ruled out). The ramp step is due in the rank package; the live edge comes with EXPASYNC7.
+
+**RANK1-7. Weekly refit of the async kinds' lean** · Decide · PvP · asked 2026-12-24 · decided a
+- Live results sum to -1 a game by construction. Collection strangers and Expedition snapshots give no points back, so the server refits each kind's lean weekly (half a step toward a -0.5 net). Without it the sim's Collection net was -1.3 a game. Fitted: Collection edge 0.043, Expedition par fight 0.696. Sim nets: Collection -0.52, Live -0.50, Expedition -0.38.
+  - a) Weekly refit on the server
+  - b) Fixed constants, refit by hand
+- **Default:** a
+
+**RANK1-8. Rank guards against 'anti-dopamine'** · Decide · PvP · asked 2026-12-24 · decided a
+- Floors at Tiers 2-4 once reached in a month (a Tier 5 floor piled 44% at Grove); a 3-game shield after a promotion; the shown tier holds until you are 5 steps under it; from the 3rd win in a row +half a step below Tier 8; after the reset wins count double until a tier under last month; an Expedition run moves you down 2 steps at most. Sim: 0.14-0.17 shown tier drops a week (Expedition 0.02).
+  - a) As described
+  - b) No hold (more shown drops)
+- **Default:** a
+
+**RANK1-9. Monthly soft reset details** · Decide · PvP · asked 2026-12-24 · decided a
+- Your map: 8-10 to Grove (5), 6-7 to Thicket (4), 5 to 3, 4 to 2, 3 to 1, 1-2 to placement; Evergreen to Grove 10. Order inside a band is kept. A missed month resets once more (Starwood away 3 months lands in Acorn). The Expedition never resets. Sim: actives from Tier 3+ are back within a tier in 3 days (12 games) at the median; 95-96% within 14 days.
+  - a) As described
+  - b) One reset however long you were away
+- **Default:** a
+
+**RANK1-10. Matchmaking inside your tier; the casual pool** · Decide · PvP · asked 2026-12-24 · decided a
+- Collection strangers: your tier 75%, the tiers either side 25%. Live: your tier, widening at 15 and 30 s, a stranger ghost at 45 s (MODES1). Casual: a hidden plain Elo (K 24, never shown); the casual Expedition fights a random saved run of the same stage, newer runs likelier (half the weight every 3 days), all ranks.
+  - a) As described
+  - b) Casual matched by the hidden rating too
+- **Default:** a
+
+**RANK1-11. Ladder rewards and rank achievements** · Decide · Economy · asked 2026-12-24 · decided a
+- Each 1v1 kind pays a month-end track by your peak tier: 10 to 200 Laurels in all, plus that month's own card back (Thicket), frame (Heartwood), gilded back (Ironbark), title (Starwood) and crest (Evergreen), never re-issued. Three fun tasks a month pay a row each. Reaching a tier the first time gives its cosmetic once (PERSONAL1's items with their map gates). Expedition: XP and its own cosmetics; its monthly tree fills from what you earn there (EXPUNLOCK1).
+  - a) As described
+  - b) Pay by end-of-month tier
+- **Default:** a
+
+**EXU-1. Expedition XP and Fresh Tracks (the only daily)** · Decide · Economy · asked 2026-12-24 · decided b
+- A finished run pays 100 XP, each match win 50, each boss goal 25, each mission 15, a won run 200; a left run only its wins, goals and missions. Fresh Tracks, the only daily: the day's first finished run earns double; a run left early never spends it. No streak, nothing lost for a missed day. XP and Levels are cosmetic only: no currency, card or pack leaves the mode (ECON2B-1).
+  - a) The day's first run, however it ended (the model's firstPlayOfDay)
+  - b) The day's first finished run (a left run never spends it)
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-2. Expedition Level 1-100: the curve** · Decide · Economy · asked 2026-12-24 · decided a
+- XP per level: 200, rising by 50 to Level 19 (1,100), then 1,150 rising by 10 (1,940 at Level 99); 135,950 to Level 100. At a 50% match win rate (339 XP a run): about 5 months at 10 runs a week, 14 at 3. At your 30%-clear target (68% wins, 545 XP a run): about 3 and 9 months. The curve is retuned from the measure once RANK1 and E3 land.
+  - a) As built
+  - b) A shorter track: Level 100 in about 3 months at 10 runs a week
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-3. An item on every Expedition level** · Decide · Economy · asked 2026-12-24 · decided a
+- 99 cosmetic items on Levels 2-100: profile items in PERSONAL1's categories (titles, avatars, banners, borders, name effects, decor, pets, emotes, card backs, stings; worn in the RPG too) and four Expedition looks (heart tokens, win tally, run stamp, the Level frame on the profile card). Rarity follows the Level band, Unique at 100. No road item moves; ids and names clear of the catalogue.
+  - a) As built
+  - b) An item every 2 levels, XP-only levels between
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-4. Expedition leaders: unlock order and tasks** · Decide · Modes · asked 2026-12-24 · decided a
+- Wandering Traveller from the start; Gold-throat Elder after one finished run (your rule); Wolfsbane Alpha at 12 match wins; Wandering Mage at 8 finished runs; Legate of Rivergate at 7 wins in one run; Yeti Chieftain for a won run. The pick shows 4 columns: your unlocked leaders in the day's order, then black slots showing their task and progress, never their skills.
+  - a) As built
+  - b) Leaders open by Expedition Level instead of tasks
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-5. Expedition card bundles locked behind tasks** · Decide · Modes · asked 2026-12-24 · decided a
+- 30 cards with skills a new player has not met are locked in 10 themed bundles of 3 (Powders, Stealth, Pickpocket, Strangle, Carnage, Ink and Sonar, Spawners, Bloom, Siege, Twin Strike), opened by finished runs, match wins, boss goals, missions and best runs (2 runs up to 60 wins). Never a starter's card, a leader or an Act 1 card. Opponents' cards always show in full in a fight.
+  - a) As built
+  - b) No locked cards: leaders only
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-6. Expedition achievements and badges** · Decide · Modes · asked 2026-12-24 · decided a
+- 31 badges unique to the mode, bronze / silver / gold paying 100 / 250 / 500 XP; 8 also pay an item (the four Ledger milestones keep their ids). Pinnable on the shared profile card beside the RPG's. Fun ones: Ten for Ten, Commoner's Crown, Every Weather, By a Whisker.
+  - a) As built
+  - b) Badges only, no XP
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-7. The Expedition's last run and history** · Decide · UI · asked 2026-12-24 · decided a
+- The home shows the last run (leader, result stamp, wins and losses, hearts, twist, boss goals, missions, XP with its parts, what it opened); the history keeps the last 30 runs and lifetime bests. Its own save key with a cloud merge (counters the larger, the history by run id).
+  - a) As built
+  - b) Keep the last 10 runs
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-8. The monthly Trail Tree of the Expedition rank series** · Decide · Economy · asked 2026-12-24 · decided a
+- The Expedition rank never resets, so its monthly tree fills from that month's play: marks (1 a win, 2 a finished run) light a 10-node trunk (XP; the month's title, heart tokens and banner at nodes 4, 7 and 10); 3 branches of 2 tasks open along it (200 XP each); the crown (the trunk and 4 tasks) gives the month's crown item. 12 themed months set for 2027; two months in a row share no task.
+  - a) As built
+  - b) The tree from the rank held at the month's end
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**EXU-9. Readings EXPUNLOCK1 builds on** · Decide · Modes · asked 2026-12-24 · decided a
+- From the coordinator's reading of your 17:09 message: the Expedition rank never resets, so the monthly tree fills from the month's Expedition play, not from the rank; Expedition ranks pay only XP and unique cosmetics (addXp takes RANK1's rewards); "win the round" is a run that reaches 10 wins (the clear in XP, achievements and the Yeti Chieftain's task).
+  - a) As read
+- **Default:** a
+- **Outcome:** Built as data and a pure module (canonical/expedition-progress.json, bramblewood-exprogress.js; tests/expunlock1-2026-12-24.js); the page wires it in EXPASYNC5L. Design: docs/design/expunlock1-2026-12-24.md.
+
+**TESTFIX1224-1. Expedition starters after MAPSK3** · Decide · Balance · asked 2026-12-24 · decided a
+- Grass Snake, Great Skua and Hawk Arrowkeeper left the Maps 1-6 lists. Riverbank: Lotus Frog for the Snake (river, Wet). Skyward: two more Razorbills for the Skuas, a second Eagle Sharpshooter for the Hawk (flying archer). Not measured in play.
+  - a) Lotus Frog; two more Razorbills; a second Eagle Sharpshooter (done)
+- **Outcome:** a: same theme and role, all on Maps 1-6. Card values unchanged.
+
+**FROSTBITE2-1. Frost-Bite works on cold ground only** · Decide · Skills · asked 2026-12-24 · decided a
+- Your Frost-Bite: while the field is cold (Frigid, Hail, Freezing, the map's frost, a tundra or frostfire map, Winter) the holder's physical swings deal ice damage, so each hit Freezes the target for the round, puts out Burn and leaves it Wet (existing rules, no new damage maths). Elsewhere they stay physical: the engine has no cold-field bonus, so an always-cold swing would be stronger everywhere, not on ice maps. Cold Resist halves it and never Freezes.
+  - a) Cold ground only
+  - b) Always cold
+- **Default:** a
+- **Outcome:** Built (engine attackDmgType); tests/frostbite2-2026-12-24.js.
+
+**FROSTBITE2-2. Old Frostbite retired; its key holds Frost-Bite** · Decide · Skills · asked 2026-12-24 · decided a
+- Frostbite N (+N/+N each time the frost chills it) is gone. The key frostbite now means Frost-Bite, so saves, cloud edits, the hub and the Codex load with no migration (a stored number reads as on). The fights' field rule Frostbite (an enemy the frost chills gains +N/+N; 17-5 to 17-8, 17-H) is a field, not the skill, and stays.
+  - a) As built
+  - b) Retire or rename the field rule too
+- **Default:** a
+- **Outcome:** Built; Frost Hare Sprinter (unplaced) reads as Frost-Bite.
+
+**FROSTBITE2-3. Permafrost holds a Freeze for 1 round** · Decide · Rules · asked 2026-12-24 · decided a
+- Your Permafrost: a Frozen unit with it doesn't thaw at the round's end for 1 round (no melt, no Wait tick), then thaws as usual, and can't get Permafrost again for the next 2 rounds (review 12-24: a lone Ice Blast locked its target for good; now it swings every 4th round, base every 2nd). Fire thaws it at once; Cleanse removes the Permafrost. Shown as a deep-blue rim and a 🧊1 chip.
+  - a) 1 round
+  - b) 2 rounds
+  - c) Until fire or Cleanse
+- **Default:** a
+- **Outcome:** Built (engine endOfRoundUpkeep, SK1_CLEANSE, the fire thaw).
+
+**FROSTBITE2-4. Ice Blast gives Permafrost to its main target** · Decide · Skills · asked 2026-12-24 · decided a
+- Ice Blast (Map 38: Permafrost Mammoth, Avalanche Bear) gives Permafrost to the unit its bolt hits head-on only when that hit Froze it (not one already Frozen), so Permafrost premieres on Map 38. Absolute Zero was the other choice, but its only card (Ice Fish) is on no map list. Main target only keeps the change small: Ice Blast measured 10.2 to 11.0, inside its interval, price kept at 10.
+  - a) Main target
+  - b) Every unit the blast Freezes
+  - c) Absolute Zero instead
+- **Default:** a
+- **Outcome:** Built; 113 card-matrix duels of the two cards change (not accepted).
+
+**FROSTBITE2-5. Frost-Bite's price and its two cards** · Decide · Cards · asked 2026-12-24 · decided a
+- Frost-Bite costs 1.2 (Map 22 measure, 800 fights: 1.21 [0.82, 2.34]; nothing off cold ground). Snow Petrel (Ice Bolt + Frost-Bite): Level 10 +2 Health becomes +1. Frostbitten Wolverine (Twin Strike + Frost-Bite): 2/11 back to 2/10, as MAPRM2-CARDS' stand-in for Frostbite goes. Both inside the budget band. Frost-Bite rides along on Map 22 (its Special column, so no To remove tile).
+  - a) As built
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied to canonical/cards.json and canonical/skill-costs.json; the road check is next.
+
+**ALTART1-1. Alt art: how it is stored and earned** · Decide · Art · asked 2026-12-24 · decided a
+- A new portrait of the same creature, kept as a card-skin cosmetic with an art path (no new data file). Earned only: Expedition levels, ladder months, achievements, card milestones, cosmetic packs.
+  - a) Extend the card-skin items
+  - b) A new alt-art file
+- **Default:** a
+- **Outcome:** Code package still to do.
+
+**ALTART1-2. First eight alt arts** · Choose · Art · asked 2026-12-24 · decided a
+- Traveller, Otter Centurion, Gannet Queen, Barn Owl, Cape Buffalo, Dormouse, Banana Slug, Carp. Three are PixelLab; five are NightCafe (PixelLab's month ran out) and look smoother.
+  - a) Keep all eight
+  - b) Redo the NightCafe five after PixelLab resets
+- **Default:** a
+- **Outcome:** In art/alt/, not yet in the game.
+
+**EXA-BOSS. The boss after round 5: does it cost a heart, does it count?** · Decide · Modes · asked 2026-12-24 · decided b
+- Goals only: a lost boss costs no heart and a won one is not a win toward 10. Same seeds, policy bots (days 840-851, 288 runs each): goals only, 10 wins 17%, mean wins 3.66; counting it, 14% and 3.55 (the boss is won 58%, so a lost heart weighs more than the win). Counting also left the bot fill with no record of r wins at round r, so a ranked pool came up empty; fixed, so a stays a one-line switch.
+  - a) Like any fight
+  - b) Goals only: no heart, no win
+- **Default:** b
+- **Outcome:** EX.BOSS.COUNTS stays false. botSnap now handles COUNTS true (tests/expasync2b).
+
+**EXA-CAMP. What the Campfire's Rest does** · Decide · Modes · asked 2026-12-24 · decided a
+- Rest stays +10 Health for your bramble next match. A v 4 Campfire now offers Rest and 2 of 4: Cook (+3 max Health), Kindle (remove a card), Drill (a card +1/+1 next match), Tales (your 🐚 missions swapped). Next match against Rest (271 visits, match points): Drill -0.9, best of its visit 44%; Cook -4.8; Tales -8.0; Kindle -10.8. Drill on two cards read +4.6 and pushed Rest out. Scout left out: v 4 already shows the foe's army and the boss's goals. b: a heart is worth about a win (EXA-ALTAR6), so Rest would always win.
+  - a) Rest = +10 bramble Health next fight
+  - b) Rest = a heart back once a run
+  - c) No Rest; the other choices only
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests rogue2 4b, expasync2b, labdod1). Was always Cook + Kindle; 6 different pairs in 50 seeds now.
+
+**EXA-ALTAR6. An Altar trade: a heart for a top artefact?** · Decide · Modes · asked 2026-12-24 · decided b
+- No heart-for-artefact trade. A heart is worth about one win: starting on 2 hearts instead of 3 (same seeds, 288 policy runs) gave mean wins 2.50 against 3.66 and 10 wins 10% against 17%. A Tier 3 artefact is worth a few points of one match (LABDOD1: Blessing +2.0, Blood Price's next-act artefact -0.9 after its cost), so the trade would be a trap, and hearts stay lives, not a currency.
+  - a) Yes, add the trade
+  - b) No
+- **Default:** b
+- **Outcome:** Not built.
+
+**AI2-1. Switch the balance tools to the sim AI (level 3)?** · Decide · Balance · asked 2026-12-24 · decided b
+- Level 3 beats level 2 54% (2,000 games) and costs about x2 a seat. Decided: level 3 scores skill prices and the deck optimizer, as the owner asked ("skill balancing and deck balancing scoring"); the road keeps its level-1 reference player, since it models a person, not a sim. The first priced run after the merge re-measures skill prices once.
+  - a) Switch all tools in one re-measure batch
+  - b) Skill prices only (pipeline --ai 3)
+  - c) Keep level 1 / 2; level 3 for spot checks
+- **Default:** a
+
+**EXA-Q3. The async mode's name** · Decide · Modes · asked 2026-12-24 · decided 2026-12-24
+- Owner 12-24 16:08: the mode is called Expedition for now, so players who want async battles don't mistake it for the RPG mode.
+  - a) As stated
+- **Default:** a
+- **Outcome:** Owner 12-24 16:08: the mode is called Expedition for now, so players who want async battles don't mistake it for the RPG mode.
+
+**EXA-10. Expedition: 3 hearts** · Decide · Modes · asked 2026-12-24 · decided a
+- A run has 3 hearts. A lost match costs one; a draw costs nothing and is not a win; 0 hearts ends the run. A fall after the 10th win keeps the clear. Replaces the Heart of 50 and the stakes (EXA-1, EXA-8).
+  - a) 3 hearts, draws free
+  - b) Draws cost a heart
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-11. Expedition: won at 10 match wins** · Decide · Modes · asked 2026-12-24 · decided a
+- A run is won at 10 match wins, then Rest here (cleared) or Endless (more rounds on the same hearts; round 100 is the hard stop). The boss is not a match and does not count. Score: 1,000 a win, 300 a boss goal met, 200 a mission, 100 a heart left.
+  - a) 10 wins, then Rest or Endless
+  - b) 10 wins ends the run
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-12. Expedition: the 3rd-win heal** · Decide · Modes · asked 2026-12-24 · decided a
+- One heart back on the 3rd match win, once a run, never above 3 (a run still at 3 hearts gains nothing). "The 3rd match win" reads as once; EX.HEAL_EVERY = 3 makes it every 3rd win (one line).
+  - a) Once, on the 3rd win
+  - b) Every 3rd win
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5. 2026-12-25: every 3rd win measured (EXA-47), not adopted; this rule stands.
+
+**EXA-13. Expedition: the boss between rounds 5 and 6** · Decide · Modes · asked 2026-12-24 · decided a
+- After round 5's pick: a CPU boss, the day's road boss from Maps 5-8, with 3 of 7 goals read from the fight (3+ units alive, lose no unit, a kill by round 2, 5 kills, bramble loses 10 or less, last 8 rounds, win by round 8). Each goal met: an artefact pick a band up, won or lost; a win adds a boon. Default: goals only, so a loss costs no heart and a win does not count toward the 10; EX.BOSS.COUNTS = true makes it a match. Your call EXA-BOSS is pending.
+  - a) Goals only (default)
+  - b) Counts as a match: a loss costs a heart, a win counts
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-14. Expedition: missions** · Decide · Modes · asked 2026-12-24 · decided a
+- Start with 2 (1 primary, 1 secondary). A met mission leaves at once, pays (primary: an artefact pick; secondary: 30 Shells) and is replaced as the next fight starts. Every 2 fights (the boss counts) a top-up fills a slot that is neither held nor owed, so never more than 3. A new mission is a primary when none is held. Primaries: win 3, 12 kills, play 20 cards, 4 artefacts, a 16-card army; secondaries: one fight's feat or 100 Shells.
+  - a) As built
+  - b) Missions checked only at the run's end
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-15. Expedition: one activity after every round** · Decide · Modes · asked 2026-12-24 · decided a
+- No doors to choose: after every round one activity by weight: Shop 3, Forge 2, Laboratory 2, Altar 2, Campfire 2, Temple 1; the day's featured activity counts double; the Temple at most once in 5 rounds. After round 5 it follows the boss. The card pick (one of 3, or pass for 10 Shells) still comes after every fight, first.
+  - a) One activity a round, by weight
+  - b) Keep 1 of 2 doors
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5. 2026-12-25: superseded by EXA-40 (the bag): no weights, no featured double, no 'Temple at most once in 5 rounds'; the Temple is now met in 78% of runs against 34% (policy league, days 740-744).
+
+**EXA-16. Expedition: the start (leader, then 3 of 6)** · Decide · Modes · asked 2026-12-24 · decided a
+- Pick 1 of 4 leaders: Natural Leaders, Rare to Super Rare (Legate of Rivergate, Wandering Traveller, Gold-throat Elder, Yeti Chieftain, Wolfsbane Alpha, Wandering Mage; the day offers 4). Each brings its starter's 9 Commons as the fixed base. Then take 3 of 6 Commons (up to 3 of them the starter's own spare copies, the rest from Maps 1-6). 12 cards, floor 12; the leader sits beside them.
+  - a) As built
+  - b) The 3 picked cards from any rarity
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-17. Expedition: what the day fixes, what the run draws** · Decide · Modes · asked 2026-12-24 · decided a
+- Your 16:17 rule ("random seed per day, choices are fixed, options and cards you see are random"), read as: the day fixes the structure for every run that day (the twist, the 4 leaders, the activity after each round, the boss and its goals); each run's own seed draws what the picks show (starting cards, card picks, activity options, Shop stock, missions). The daily run keeps one seed, so it is the same run for everyone.
+  - a) The day fixes structure; the run draws offers
+  - b) The day fixes everything
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-18. Expedition: Health effects build your bramble; Rest is +10 next fight** · Decide · Modes · asked 2026-12-24 · decided a
+- With hearts, Health effects act on your fight bramble: max Health gains (artefacts, Temper, Plating, Cook, Essence), costs (Drain, Reagent, Blood Price) and heals (Grace, after-win heals) change the Health it starts every fight with: 14 + round, plus the run's Health above or below 50, never under 14. The Campfire's Rest gives +10 Health for the next fight only; its other choices stay the v0.2 ones. Only the 3rd win returns a heart. Your call EXA-CAMP is pending.
+  - a) As built (Rest: +10 next fight)
+  - b) Rest returns a heart
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-19. Expedition: every card at Level 10** · Decide · Modes · asked 2026-12-24 · decided a
+- Your 16:17 rule: every Expedition card plays at its Level 10 form, so a run keeps no levels. Train, Catalyst, Anneal, Tithe and the 5 level-only artefacts are not offered there; Merge (a copy onto its twin) gives +1/+1 instead of a level, at most 3 times a card. Card details in the mode show no level (EXPASYNC5).
+  - a) As built
+  - b) Merge removed
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-20. Expedition: a leader's rarity is your mastery** · Decide · Modes · asked 2026-12-24 · decided a
+- A leader's shown rarity comes from your record with it, not the card: points = runs + 3 x medals (a medal: a run won with that leader). Common 0, Uncommon 2, Rare 5, Very Rare 9, Super Rare 14, Epic 20, Heroic 28, Unique 40 (10 won runs). The card plays the same; the record merges across devices.
+  - a) This ladder
+  - b) Medals only (wins with the leader)
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 4 runs; tests/expasync2b-2026-12-24.js). The app still starts v 2 map runs until EXPASYNC4-5.
+
+**EXA-21. Expedition: the pool, the pick and the bots** · Decide · Modes · asked 2026-12-24 · decided a
+- Ranked: each round you meet a snapshot of another run at your round, within 2 wins and 1 tier (closest record first, a player before a bot), never the same owner twice, picked once. Casual (your 17:09 rule): any snapshot at that round, the newest likeliest. With fewer than 12 in reach, bots fill: runs seeded by day, round, record and slot, so everyone that day meets the same fill. Snapshots carry their choice log and are replayed before use.
+  - a) As built
+  - b) Bots only until the pool is large
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js: snapshotOf, checkSnap, botSnap, poolFor, pickFoe, setFoe, league; tests/expasync3-2026-12-24.js). Live rows wait for EXPASYNC7's SQL.
+
+**EXA-22. Expedition: how a fight is built** · Decide · Modes · asked 2026-12-24 · decided a
+- Both armies fight as Level 10 cards with all their run upgrades. Each leader waits in reserve and comes out when paid for. Both brambles start at 14 + round, plus their own Health effects, less the other side's Moat. The field is the round's road map plus both sides' fields; Day against Night cancels. The CPU plays snapshots and the boss at level 2. The boss is its road fight with its deck at Level 10 (at its road level it was won 96%).
+  - a) As built
+  - b) The boss at its road level
+- **Default:** a
+- **Outcome:** Built headless (tools/rogue/fight.js, tests/expasync4-2026-12-24.js); the page copies it in EXPASYNC5L.
+
+**EXA-23. Expedition: the boss comes from Maps 8-13 (was 5-8)** · Decide · Modes · asked 2026-12-24 · decided a
+- At Level 10, the Maps 5-8 bosses were won 64% (E3 wants 35-55%). The Maps 8-13 bosses were won 51% in the boss bench and 45-52% in leagues, with a goal met in 83-88% (E3: at least 70%). Each boss differs a lot (Map 8 19%, Map 11 90%), which gives each day its own boss. The goal numbers stay as they are.
+  - a) Maps 8-13
+  - b) Maps 10-13 (about 43%)
+  - c) Keep Maps 5-8
+- **Default:** a
+- **Outcome:** EX.BOSS.MAPS [8, 13] in bramblewood-rogue.js. EXA-13's "Maps 5-8" now reads 8-13.
+
+**EXA-24. Expedition: bramble Health stays 14 + round** · Decide · Modes · asked 2026-12-24 · decided a
+- Measured in the pilot world (120 runs each). Starting at 10, 12 or 18 made fights last 7.9, 8.2 or 9.1 rounds (8.6 at 14). Each reached 10 wins less often: 12%, 10% and 13% (15% at 14). A lower start shortens a fight by less than a round, so it is not the fix for E2's round time.
+  - a) Keep 14 + round (cap 40)
+  - b) 10 + round (cap 30)
+- **Default:** a
+- **Outcome:** No change (EX.RD.HP [14, 40]).
+
+**EXA-35. Expedition: each leader brings its own 9 Commons** · Decide · Modes · asked 2026-12-24 · decided a
+- On their starters' bases the leader decided the run: mean wins Elder 6.4, Wolfsbane 5.0, Yeti 4.3, Legate 2.8, Mage 2.2, Traveller 0.8. The leader cards stay as they are; their bases change. The Elder keeps one bird (Esprit grows with every bird played); Yeti half Riverbank, half Skyward; Wolfsbane the bog's smallest; the Traveller cheap Commons from farther roads; the Mage the Skyward's with a Gale Swift; Legate keeps the Riverbank's. After: 3.1 to 4.3 (field 3.66), reach 10 3-8% (field 6%).
+  - a) Each leader's own base
+  - b) The starters' bases (the leader decides the run)
+- **Default:** a
+- **Outcome:** LEADER_BASE in bramblewood-rogue.js (snapshot rules RV 2). Boss won 59% -> 47% (fewer strong decks reach it); a won run 38 -> 40 min.
+
+**EXA-36. Expedition: Traveller +6, Wolfsbane -10 bramble Health** · Decide · Modes · asked 2026-12-24 · decided a
+- No base evened these two alone: in duels Wolfsbane won 59-67% on any base, the Traveller 17-50%. A run's Health starts at 50 plus the leader's number, so the Traveller's bramble starts every fight 6 higher and Wolfsbane's up to 10 lower (never under 14, so the cut grows with the round). After: Traveller 4.2, Wolfsbane 4.0 mean wins (field 3.66).
+  - a) +6 / -10
+  - b) Bases only
+- **Default:** a
+- **Outcome:** LEADER_HP in bramblewood-rogue.js.
+
+**EXA-40. Expedition: the activity after each round comes from a bag, never twice in a row** · Decide · Modes · asked 2026-12-25 · decided a
+- SPREAD1: today the Temple is met in 38.5% of runs and 56% of runs meet one activity twice in a row. Now each round deals the next activity from a shuffled bag of the six plus the day's featured one, never the one just met. Model (2,000 days): every activity in about 76% of runs, 4.5 of 6 a run. League (policy bots, days 740-744, 120 runs each): reach 10 21% / 20%, mean wins 3.78 / 3.91, boss won 72% / 71% (bag / weights): wins and clears hold.
+  - a) The bag
+  - b) The weights (Shop 3, Temple 1, featured x2)
+- **Default:** a
+- **Outcome:** EX.RD.BAG in bramblewood-rogue.js (bagFor); snapshot rules RV 3, so older logs leave the pool. tests/expasync2b: never twice in a row, all six by round 7.
+
+**EXA-41. Expedition: card lists stay by act (a map a round measured, not adopted)** · Decide · Modes · asked 2026-12-25 · decided a
+- SPREAD1 asked whether round r should deal cards from Maps 1 to 5 + r, so round 6 stops bringing 24 new skill families at once. Same league: reach 10 18% / 20% alone, 17% / 21% with the bag; mean wins 3.81 / 3.91 and 3.57 / 3.78. No gain beyond noise, and every round's offers would change. Kept off; EX.RD.GROW = 5 turns it on.
+  - a) By act (as today)
+  - b) A map a round
+- **Default:** a
+- **Outcome:** Measured with a switch (RD.GROW), then the switch was taken out (review 12-25); the numbers are in docs/balance/rogue/labdod1-results-2026-12-25.txt.
+
+**EXA-42. Expedition Laboratory: Reagent costs 4 Health (was 8); the rest stays** · Decide · Modes · asked 2026-12-25 · decided a
+- 579 visits on the real engine, each option against Walk on, the next match against the league's own snapshots (points of a match): Stabilise +5.5, Splice +4.8, Stimulant +4.5, Clone +4.4, Distil +1.8 (plus 40 Shells), Mutate +1.1, Transmute 0.0, Culture -0.4, Reagent -1.4 (Tier 1 -3.2). None was the best of its visit more than 48% of the time. At 8 Health alone (437 visits) Reagent read -1.8 (Tier 1 -4.0), the one option worse than leaving; at 4 it reads 0.0 (31 visits).
+  - a) Reagent 4
+  - b) Reagent 8
+- **Default:** a
+- **Outcome:** EX.ACT.reagent = 4, for every run (saved v 2 runs and the admin run too: their saves are state, not replays).
+
+**EXA-43. Expedition Forge: Whetstone once a run, Enhance doubled, no Fletch or Mend** · Decide · Modes · asked 2026-12-25 · decided a
+- 221 visits: Whetstone +12.6 (the best of its visit 57%, taken 98%), Sharpen +6.9, Hone +6.1, Tech +5.1, Temper +4.1 (Mend 0.0: a v 4 bramble's Health is full), Plating +3.4, Reinforce +3.3, Enhance +0.1, Fletch -2.5. Now Whetstone once a run, Enhance's skills x2 (Shield 3, Armour stays 1), Temper never Mend, Fletch not offered (Reach read -2.8 over 104 visits). After (138 visits): Enhance +7.3, Whetstone +10.0 (best 43%).
+  - a) As changed
+  - b) As before
+- **Default:** a
+- **Outcome:** v 4 runs only: Whetstone once (EX.ACT.whet), Temper never Mend, no Fletch (V4_OUT). Every run: ENHANCE (saved v 2 runs and the admin run too; nothing breaks, their saves are state, not replays).
+
+**EXA-44. Expedition Altar and Campfire: Devour rounds down, Cook +3** · Decide · Modes · asked 2026-12-25 · decided a
+- Altar, 348 visits: Devour +16.5 (the best of its visit 65%; every copy of the fed card gains), Grace +6.7, Offering +5.0, Drain +4.1, Anoint +2.6, Blessing +2.0, Essence +1.5, Vigil +0.5, Meltdown +0.5, Vow 0.0 (picks only), Blood Price -0.9. Devour's half now rounds down: +14.0 against +16.2 on the same 45 visits. Campfire: Cook's +5 every match beat Rest's +10 for one; a point of Health is worth about 0.6 points of a match, so Cook +3 is about Rest over the 3-4 matches left.
+  - a) As changed
+  - b) As before (Devour rounds up, Cook 5)
+- **Default:** a
+- **Outcome:** v 4 runs only: Devour rounds down. Every run: EX.ACT.cook = 3 (saved v 2 runs too). Rest stays +10 (EXA-CAMP is yours).
+
+**EXA-45. Expedition Temple: no Cold Welcome, Moat 20%; the Shop stays** · Decide · Modes · asked 2026-12-25 · decided a
+- Temple, 165 visits: Cold Welcome (every enemy unit +1 Wait, every match) +25.8, the best of its visit 86%. It leaves v 4 Temple offers (Frost Charm and Eclipse Stone keep it; a run that laid it keeps it). Deep Moat at 10% read -0.8; at 20% +5.3. After (102 visits) no field is the best more than 56%. Clear Skies, Still Air and Sea Spray read 0 on the round maps (6, 13, 20): a follow-up. Shop, 173 visits: boon +2.4, artefact +1.5, Trim -0.4, a card -0.5.
+  - a) As changed
+  - b) As before
+- **Default:** a
+- **Outcome:** v 4 runs only: no Cold Welcome (V4_OUT). Every run: TEMPLE.moat 20% (saved v 2 runs too).
+
+**EXA-46. Expedition: the sim bots pick by a policy, not at random** · Decide · Modes · asked 2026-12-25 · decided a
+- tools/rogue/policy.js answers each pick one step ahead on a state value (the army's Level 10 copies, bramble Health, per-match effects, Shells). The same 120 seeds played by both answerers (days 700-704, casual leagues): mean wins 3.85 against 2.13 for the model's random bot, reach 10 21% against 1%, 59% of 352 head-to-head matches. Its weights won head-to-head leagues against three variants. The game's bot ghosts still pick at random: a follow-up (it makes the bot fill harder).
+  - a) The policy for the sim bots
+  - b) Random picks
+- **Default:** a
+- **Outcome:** tools/rogue/policy.js; league(..., {answer}) in tools/rogue/sim.js; async.js --policy.
+
+**EXA-47. Expedition: a heart back every 3rd win (measured, not adopted)** · Decide · Modes · asked 2026-12-25 · decided b
+- Taking Cold Welcome out (EXA-45) dropped the runs that had it: in the policy world 10 wins fell 19% -> 13% and mean wins 3.66 -> 3.44 (same seeds, 240 runs); with it back, 23%. Whetstone twice changed nothing. A heart back on every 3rd win (3, 6, 9; never above 3) gave 19% and 3.60. Not adopted: a silent rule, and it touches EXA-CAMP, the owner's open call. Reach 10 goes to EXBAL2.
+  - a) Every 3rd win
+  - b) The 3rd win once (EXA-12)
+- **Default:** b
+- **Outcome:** Measured, not adopted: a silent rule and it touches EXA-CAMP, the owner's open call; handed to EXBAL2. EX.HEAL_EVERY stays 0; RV stays 3 (the bag needs it).
+
+**PREMDENSITY-1. New skills per map after Map 40** · Rule · Maps · asked 2026-12-24 · decided 2026-12-24
+- Your rule: from Map 40 on, new (premier) skills drop to under 1 a map on average; after Map 60, about 3-5 new skills per 20 maps. The Maps 41+ planner and the premier table follow it; the hub's Premier skills tab shows the count per band.
+  - a) As stated
+- **Default:** a
+- **Outcome:** Owner's rule, recorded.
+
+**MAPSK3-8. The road after the skill moves: 13 fights retuned** · Decide · Road · asked 2026-12-24 · decided a
+- The moves left 13 fights out on a seed, the owner-card moves 3 more (2-5, 3-5, 5-7); retuned with decks from their own lists (Shields: 33-5 and 3-5 to 2x their rule, 9-A-4 back to its rule, 2-5 to 2x its Map 2 rule), picked on 7300, kept when 9100 closed 2+. Batch head -> now, 7300 / 9100: Maps 0-20 131/137/0 -> 133/138/0, 129/136/0 -> 128/136/0; 21-40 127/131/4 -> 127/130/4, 123/126/3 -> 124/126/3; 41-49 52/54/5 -> 54/54/6, 45/52/8 -> 47/51/9. Still out: 33-5 +15/+19, 33-3 +10, 3-5 +10 and 9-5 -8 (9100), 46-10 +21.
+  - a) Apply the fixes
+  - b) Leave the road as the moves left it
+- **Default:** a
+- **Outcome:** Applied through skirmish_pass apply; no new deck-rule break (skir1, chk41, lead, K14).
+
+**MAPSK3-1. Pebble Beach is Map 2, Clovermead Map 3** · Decide · Maps · asked 2026-12-24 · decided a
+- Done as asked: the CONQUEST_MAPS order and the unlock chain (Thistlewood, Pebble Beach, Clovermead, Lilypad Reach); saves keep every map they had open, and a save that cleared Clovermead but not Pebble Beach gets Map 3's free pack and the first egg once. Skill rows, lists, fields, story lines and fight codes follow the maps. Guardian premieres after Pebble Beach now: Fiddler Crab Swarm takes Swarm (stats refit); your Old Shell keeps Guardian and moves to Clovermead (3-5); the Green Sea Turtle leads 2-5.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-2. Thanatosis premieres on Map 49 with the Grass Snake** · Decide · Cards · asked 2026-12-24 · decided a
+- Reserved for Maps 41+: the Grass Snake keeps its play-dead design and leaves Maps 4, 12 and 14 for The Old Bramble (Map 49, already on its list; a pack card there, one copy in 49-2's deck). Lilypad Reach: the Green Frog leads 4-4 and is 4-1's first-clear pack card; the PRO decks before Map 49 play the frog.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-3. Dogfighter premieres on Map 38, The Frozen Crown** · Decide · Cards · asked 2026-12-24 · decided a
+- 7 of its 19 cards are birds. Your Hawk Arrowkeeper keeps Dogfighter and its numbers and moves there as a pack card, with the Great Skua (Alpine Swift already has it). Map 5's fights and PRO decks play the Eagle Sharpshooter or Cormorants for the hawk and Razorbills for the skua; the Razorbill is 5-7's first-clear card. Archerfish swaps Dogfighter for Keen Sense (it aims through the water's bend).
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-4. Slow joins Regenerate on Map 23, The Tide Pools** · Decide · Cards · asked 2026-12-24 · decided a
+- Your line read "Slow and Regenerate (e.g. 23)": Map 23 had 2 premieres, now 3. Sea Cucumber and Sea Hare, slow tide-pool animals, take Slow; heavy animals with heavy weapons can carry it from there (Ancient Sloth Titan, Map 40). The Tar Pits were weighed: none of its cards could take it without a redesign. Map 1: Slow-worm plain; Hazel Coppice Diurnal. The base Garden Snail keeps Slow.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-5. Daunt is on no card** · Decide · Cards · asked 2026-12-24 · decided a
+- Off Map 28's row. Golden Eagle: Daunt 2 -> Pounce 2 (its stoop, as before CARDFIXB). White Dragon (your card), Lurking Dread, Ashmantle Fiend and Sphinx, all unplaced, carry Weaken at the same number: the dragon still saps Attack, only the skill's name changes. The engine rule stays, unused.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-6. Tangle premieres on Map 33, Kelp Forest** · Decide · Cards · asked 2026-12-24 · decided a
+- No kelp map in 41+. Kelpborn Otter and Selkie Wavebinder take Tangle (stats refit). Before Map 33 the hold stays as Constrict, the same family without the bind: Velvet Worm and Bolas Spider (Map 18), Quicksand Queen (Map 20). The Sunken Grove side row features nothing now.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPSK3-7. Keen Sense on Map 9, Leech back to Map 7** · Decide · Cards · asked 2026-12-24 · decided a
+- Caves & Alcoves: Cave Olm and Quarry Mole take Keen Sense (both in its decks; the Star-nosed Mole was tried first, but without Swift the player decks holding it lost 5-7 points in Death Valley). Sable Swampmire: Barrow Leech Bat takes Leech; the Lamprey (Leech, once in your Map 7 picks) joins the list, 2/7 -> 2/6 for Map 7's budget.
+  - a) As done
+  - b) Undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**EXA-1. Async Expedition: 20 rounds with Heart left is the win** · Decide · Modes · asked 2026-12-24 · decided a
+- A run is 20 rounds. Losses are allowed: each costs the Heart the round's stake, and the Heart at 0 ends the run. Finishing round 20 with Heart left is the win (a clear: the week's card pick, the clear unlock), then Endless or Rest here. One constant holds the rule, EX.LOSS_LIMIT (0 = this reading); 1 or 3 gives EXA-Q1's other readings.
+  - a) 20 rounds with Heart left; losses allowed
+  - b) Every fight must be won
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 3 runs). EXA-Q1, the owner's call, can overrule it. Superseded by EXA-10 / EXA-11 (EXPASYNC2B: 3 hearts, 10 match wins).
+
+**EXA-2. Fights start fresh; the Heart carries over** · Decide · Modes · asked 2026-12-24 · decided a
+- A saved opponent cannot arrive hurt, so both brambles start each fight fresh at 14 + round Health (cap 40). What carries through the run is the Heart (50, the run's Health): a loss costs the stake, a draw half, a win nothing. Max Health, heals, Rest, Cook, Plating, Essence, Blood Price, Drain, Reagent and Grace keep acting on the Heart; Shield and Armour act on the fight.
+  - a) A run-long Heart; fresh fights
+  - b) Carry the fight's Health (snapshots arrive full)
+- **Default:** a
+- **Outcome:** Built in the model (EXPASYNC2); the fight side in EXPASYNC4.
+
+**EXA-3. Clashing Temple fields cancel** · Decide · Modes · asked 2026-12-24 · decided a
+- Each fighter brings its own Temple fields; the act's road field applies too. A Day field against a Night field cancels out, so neither phase wins by default. A model rule in fieldRules.
+  - a) Day against Night cancels
+  - b) The defender's field wins
+- **Default:** a
+- **Outcome:** Planned: EXPASYNC4 builds it with the mirrored fields.
+
+**EXA-4. A card pick after every fight; a win picks a band up** · Decide · Modes · asked 2026-12-24 · decided a
+- Matched opponents pull everyone toward 50%, so a loss must not start a spiral. Every fight, won or lost, ends with a pick of 3 (or Skip, +10 Shells). A loss draws Common / Uncommon (10% a slot Rare); a win draws Uncommon / Rare. Shells are 12 + round either way, so a faked win buys little.
+  - a) A pick after every fight, a win one band up
+  - b) A pick after wins only
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 3 runs).
+
+**EXA-5. The daily plays bots** · Decide · Modes · asked 2026-12-24 · decided a
+- The daily run gives everyone the same seed, starter, doors and bot opponents, so daily scores compare fairly. Normal runs meet real player snapshots; a shared seed plays bots and is unscored.
+  - a) The daily plays bots
+  - b) The daily meets real snapshots
+- **Default:** a
+- **Outcome:** Seed and doors built (the doors depend on the seed alone); bots in EXPASYNC3.
+
+**EXA-6. Opponents: real snapshots, honest bot fill** · Decide · Modes · asked 2026-12-24 · decided a
+- Each round you face another player's saved run at the same round and record (within 0, then 1, then 2 wins). With fewer than 12 in reach, seeded bot walks of the same model fill the pool, shown as "a Wanderer", never as a player. Champions are the pool's best record; a bot champion is 10% stronger. The pick is saved, so a reload never picks again.
+  - a) Snapshots first, labelled bots fill
+  - b) Bots only until the pool is large
+- **Default:** a
+- **Outcome:** Planned: EXPASYNC3 (pool, bots), EXPASYNC7 (live rows).
+
+**EXA-7. The round track: acts of 5, 2 doors, champions** · Decide · Modes · asked 2026-12-24 · decided a
+- 20 rounds in 4 acts of 5. After rounds 1-4 of an act: 1 of 2 doors by weight (Shop 3, Forge 2, Laboratory 2, Altar 2, Temple 1), never twice the same, the Temple at most once an act. Round 5 of each act is a champion: the army +1 level win or lose, a prize (artefact 1 of 3, a band up after a win, and a boon), then the Campfire. Events and elites go; the Peddler is the Shop.
+  - a) Acts of 5, 2 doors, champions
+  - b) Keep the 3-act lane map
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js, v 3 runs); a v 2 save keeps its map. Superseded by EXA-13 / EXA-15 (EXPASYNC2B: the boss after round 5, one activity a round).
+
+**EXA-8. The stake by act; Endless after a win** · Decide · Modes · asked 2026-12-24 · decided a
+- The Heart is 50. A loss costs 5 / 8 / 11 / 14 by act, a draw half. After a won run: Endless or Rest here. Endless adds 2 to the stake every 5 rounds, keeps a champion every 5th round and stops at round 100. Score: 1,000 a round survived, 100 a win, plus the Heart left. First numbers; EXPASYNC4's sim tunes them.
+  - a) Stake 5 / 8 / 11 / 14, Endless +2 per 5 rounds
+  - b) One flat stake
+- **Default:** a
+- **Outcome:** Built (bramblewood-rogue.js); Endless beyond its first rounds (bot strength, best round, Ledger) in EXPASYNC8. Superseded by EXA-10 / EXA-11 (EXPASYNC2B: hearts, no stakes).
+
+**EXA-9. Combos: Merge, Graft, Bonds; no engine rule** · Decide · Modes · asked 2026-12-24 · decided a
+- Merge: at any stop, drop a copy onto its twin; it leaves and every copy gains a level (above the floor, up to Level 10). Graft: a card takes another's best skill (they share a type; a measured pair earns a Combo stamp). Bonds: army counts light thresholds (Venom 3/6, Sky 3/6, Swarm 4/8, a tribe 3), with four catalyst artefacts. All from skills the engine has.
+  - a) Merge, Graft, Bonds on existing skills
+  - b) Merge only
+- **Default:** a
+- **Outcome:** Merge built (EXPASYNC2); Graft, Bonds and catalysts in EXPASYNC6. Merge in a v 4 run gives +1/+1 (EXA-19: no levels).
+
+**MAPRM2-CARDS-1. Snow Petrel and Frostbitten Wolverine: Frostbite's power back as numbers** · Decide · Cards · asked 2026-12-24 · decided a
+- Frostbite (0.3 budget points) grew chilled units +2/+2 on cold maps. Snow Petrel: Levels 1-5 unchanged (Map 22 plays it at Lv 4-5); Level 6 Ice Bolt 3 and +2 Health, 7 +1 Attack, 10 Ice Bolt 4 and +2 Health (78-97% of N). Wolverine: 2/11, Level 6 3/14 (90-99% of N); that moves 37-6 2-4 points. Its new ice skill waits for your Frost-Bite (a later engine package).
+  - a) Numbers inside N
+  - b) Leave them
+- **Default:** a
+- **Outcome:** Applied to canonical/cards.json; both cards inside the budget band.
+
+**MAPRM2-CARDS-2. 12 themed cards join the Special lists of Maps 37, 41, 43 and 45** · Decide · Road · asked 2026-12-24 · decided a
+- CPU decks only (Special: no pack, Yes pick or first-map change), each from an earlier map: Frozen Fjord and Wolfsbane Tundra (its Ice Floes too) Orca Vanguard, Humpback Elder; Goldfeather Siege Marching Elephant, Trebuchet Crew, Badger Sapper, Armored Mastiff, Cataphract Destrier; Rimefire Springs Alpine Avalanche, Magma Titan, Eyrie Warden. Deck-rule breaks 4 fewer, none new.
+  - a) Add them
+  - b) Keep the lists
+- **Default:** a
+- **Outcome:** Applied. A carried card plays one copy a deck (K14), but the Marching Elephant plays 3 in 41-3 (0 -> 3) and 41-5 (2 -> 3): its source says Map 41 (m23), so K14 counts it as Map 41's own, though players first get it on Map 32.
+
+**MAPRM2-CARDS-3. 7 road decks retuned on the new cards** · Decide · Road · asked 2026-12-24 · decided a
+- Swaps only (size, leaders, first clears and Shields kept), 1,424 trial decks over three rounds, picked on 7300, kept when 9100 closed 2+: 41-3, 41-5, 43-4, 43-6, 43-A-5, 45-4, 45-6. Maps 0-20 identical; Maps 21-40 main 126/131/4 -> 127/131/4 (7300: 28-4 into band through the petrel in Map 28's player deck), 123/126/3 unchanged (9100); Maps 41-49 51/54/8 -> 54/56/6, 48/52/11 -> 46/54/9 (two 9100 fights 0.1-0.2 over their band edge).
+  - a) Apply the 7 decks
+  - b) Leave the decks
+- **Default:** a
+- **Outcome:** Applied through skirmish_pass apply. No new deck-rule break (chk41 Maps 21-49); off-pool copies checked by hand (TRIALS-COPIES1).
+
+**MAPRM2-CARDS-4. Fights still over 10 off after MAPRM2-CARDS** · Decide · Road · asked 2026-12-24 · decided a
+- 7300 / 9100: 37-7 +29/+38, 41-5 +29/+31, 45-3 +26/+25, 45-6 +25/+28, 45-2 +24/+24, 43-A-5 +20/+23, 43-1 +20/+20, 41-4 +19/+22, 46-10 +19/+20, 45-4 +18/+19, 30-1 +16/+18, 45-1 +11/+15, 43-A-2 +12/+18, 43-A-4 +15/+14, 45-7 +14/+14, 43-6 +8/+16. Swaps cannot close them: K14 lets carried cards in one copy each, the wolverine is 24-4's reward (only 37-6 fields it), 37-7 sits at its 2x Shield. Next lever: decks grown toward 20 cards (ROADFIX8-1 a) or Shields on Maps 43-45.
+  - a) Leave them for a growth / Shield package
+- **Default:** a
+- **Outcome:** Recorded; action item MAPRM2-GROW1.
+
+**MAPRM2-ROAD-1. The road after MAPRM2: 33 fights retuned** · Decide · Road · asked 2026-12-24 · decided a
+- MAPRM2's swaps and redesigns (Frostbite gone from Snow Petrel and Frostbitten Wolverine; Pack Mule, Sworn Shieldbearer, Eurasian Bittern, Egyptian Vulture, Meerkat Sentry off their maps) moved 30+ Maps 21-49 fights, most too easy. 33 fights changed: 32 decks from their own lists, 9 Shields. Picked on 7300, kept when 9100 closed 2+. Maps 21-40 main 108/115/14 -> 126/131/4 (7300), 107/110/11 -> 123/126/3 (9100); Maps 41-49 48/50/13 -> 51/54/8, 45/49/15 -> 48/52/11. Maps 0-20 identical. Review: 41-5 lost its off-pool third Marching Elephant (Meerkats in; 84.3 / 89.5, runs 51490188157 / 51490192761).
+  - a) Apply the 33 fixes
+  - b) Leave the road as MAPRM2 left it
+- **Default:** a
+- **Outcome:** Applied (arena_app.js road decks and Shields via skirmish_pass apply). No card changed; To remove tiles 0 / 0.
+
+**MAPRM2-ROAD-2. Shields up to 2x the rule on Maps 21-40 too** · Decide · Road · asked 2026-12-24 · decided a
+- Nine fights take a thicker Shield, at most 2x the rule as ROAD4160-C-1 allowed on Maps 41-49: 30-7, 37-7, 9-B-2, 9-B-4, 41-3, 41-4, 41-6 at 2x, 30-1 at 1.5x, and 40-9 drops its override (15 of 120) to play its rule. A Shield alone moves these fights 1-8 points; all but 40-9 ride with a deck swap.
+  - a) Up to 2x the rule
+  - b) No Shield above the rule on Maps 21-40
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-ROAD-3. Fights MAPRM2 moved that stay out of band** · Decide · Road · asked 2026-12-24 · decided a
+- After four trial rounds (4,359 decks) these stay over 10 off on a seed: 37-7 The Fjord Lord (+29/+38), 41-5 (+31/+36), 43-A-5 (+28/+35), 45-3 (+26/+25), 41-4 (+19/+22), 46-10 (+18/+20), 30-1 (+16/+18), 45-7 (+16/+19), 43-A-2 (+14/+19), 45-1 (+12/+16), 41-3 (+9/+13). Their lists hold nothing stronger and Map 41's reuse line caps Village Miller and Raccoon Bandit. Next lever: numbers for the two cards that lost Frostbite without stats back (Snow Petrel, Frostbitten Wolverine), or stronger cards on Maps 37, 43-A and 45.
+  - a) Leave them for the card pass / the Maps 41+ rethink
+  - b) Lift Snow Petrel and Frostbitten Wolverine now
+- **Default:** a
+- **Outcome:** Open fights listed; no change.
+
+**MAPRM2-PICKS0. Your 12-04 Map 0 picks folded into the canonical file** · Decide · Maps · asked 2026-12-24 · decided 2026-12-24
+- Your newer Map 0 picks (live row, 12-04: Soldier Ant and Springtail Hopper Yes, Bee Sentry No, Hedgerow Shrew not picked) were never folded; canonical/map-picks.json had your 12-01 set. Folded them, without Bee Forager (Flying is To remove on Map 0, your 12-24 ask). The live row is cleared at the next release (backed up first), so the live Admin view keeps your picks until then.
+
+**MAPRM2-1. Redesign: Dhole Matriarch** · Decide · Cards · asked 2026-12-24 · decided a
+- Pack Leader is on no map row; her whistle now Intimidates (Map 18 row). 5/18 -> 5/15.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-2. Redesign: Snow Petrel** · Decide · Cards · asked 2026-12-24 · decided a
+- Frostbite is on no map row; its Ice bolt (Map 22 row) stays. 1/6 -> 1/6.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-3. Redesign: Frostbitten Wolverine** · Decide · Cards · asked 2026-12-24 · decided a
+- Frostbite is on no map row; Twin Strike stays. 2/10 -> 2/10.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-4. Redesign: Musk Ox Calf** · Decide · Cards · asked 2026-12-24 · decided a
+- Frostbite is on no map row; Armor and Hatchling stay. 3/10 -> 3/10.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-5. Redesign: Meerkat** · Decide · Cards · asked 2026-12-24 · decided a
+- Darksight is on no map row; plain Keen Sense (Map 12 row) instead. 3/11 -> 3/11.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-6. Redesign: Yeti Tracker** · Decide · Cards · asked 2026-12-24 · decided a
+- True Sight is on no map row; the Bola (Map 43 row) grows instead. 3/8 -> 3/6.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-7. Redesign: Stripeleg Okapi** · Decide · Cards · asked 2026-12-24 · decided a
+- Confuse is on no map row; Momentum (Map 53 row) instead. 4/16 -> 4/16.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-8. Redesign: Hazel Coppice** · Decide · Cards · asked 2026-12-24 · decided a
+- the plant that takes Hedgehog Scout's place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed). 0/14 -> 1/6.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-9. Eagle-Owl Quartermaster moves to Eyrie Heights** · Decide · Cards · asked 2026-12-24 · decided a
+- Map 46's Special column has Fletcher. It leaves Maps 24 and 41 (howdah scouts there: Firetail Trickster, Mangrove Kingfisher); first clear moves to 11-2. Skills unchanged.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-10. Blue-ringed Octopus premieres in the Sea Grotto** · Decide · Cards · asked 2026-12-24 · decided a
+- Map 14's Special column has Octolash. First clear moves to 4-4; 3/8 -> 3/7 for the earlier map. The Tide Pools get a Beluga; the Open Blue keeps the octopus. Octopus Tactician stays in the Kelp Forest.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-11. 13 cards unplaced: no map row takes a skill of theirs** · Decide · Cards · asked 2026-12-24 · decided a
+- Booming Bittern, Box Turtle, Red-billed Chough, Sworn Shieldbearer, Yeti Chieftain, Pack Mule, Static Fennec, Mole-rat Digger, Egyptian Vulture, Piranha Shoal, Mad Hatterpillar, Meerkat Sentry and Frost Hare leave their maps' lists, decks and rewards, skills unchanged. See MAPRM2-HOME.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-12. Replacements: same rarity; three first clears left empty** · Decide · Cards · asked 2026-12-24 · decided a
+- Each gap gets a same-rarity card without a new skill (plan doc). First clears pass to Saiga (21-6) and Pangolin Roller (69-3). 62-7, 30-5 and 20-A-1 now give no card: no fitting card there is free of the shop packs and safe.
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-13. Thunder Lizard off Storm Night and the Volcano; 20-1 gets the Fire-chaser Beetle** · Decide · Cards · asked 2026-12-24 · decided a
+- Thunder Lizard stays on the Volcano Lair side list (refit for the earlier map: 7/22 -> 7/20). Pack Mule's copies in Silverback Watch become Fire-chaser Beetles, so the first fight of Map 40 shows one new skill (Refining).
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**MAPRM2-14. Hedgehog Scout to Windfall Orchard; Hazel Coppice takes its place** · Decide · Cards · asked 2026-12-24 · decided a
+- Hedgehog Scout: Map 1 -> Map 11 (pack card). Hazel Coppice is Map 1's Regenerate plant (0 cost 1/6, not a Structure, the Thistle Baron's first clear, new flavour line). This puts Regenerate, your Map 23 pick, on Map 1 too; Map 1's row has 5 skills (P4 says 1-4 premieres).
+  - a) as done
+  - b) undo
+- **Default:** a
+- **Outcome:** Applied.
+
+**CHESTVID1-1. Which chest openings to build for each chest size** · Pick · VFX · asked 2026-12-24 · decided 2026-12-24
+- 18 clips sent (12 chests, 6 dopamine moments). Recommended a, then build in this order: 12's hit-stop and ring as every chest's big-win layer; 02's item roll inside the CHEST3 grid; 11's edge glow; 01's near-miss for the rarest slot; D1 superbonk in fights.
+  - a) Wooden: 12 card fan · Iron-Bound: 02 grid + 11 glow · Gilded: 02 grid + 01 near-miss + god rays · Bramble: 02 grid + 03 ladder + petal storm
+  - b) Your own picks per size (name the clip numbers)
+- **Default:** a
+- **Outcome:** Owner 12-24 15:49: the gilded chest (clip 02, the grid) is his favourite, with changes: slots inside the chest, no slot count, only slots that appear, rarity pings that slow near their target and tease; built as CHEST4.
+
+**LOOT1-1. Kill drops: how much, how often** · Decide · Economy · asked 2026-12-24
+- Map fights only (not the tutorial, Admin tests, cleared Spire floors, co-op, raids, PvP or the Expedition). Each enemy unit that falls drops loot 30% of the time: 1-2 Maple Leaves; 1 drop in 200 also an Iron Shard; 6 drops a fight at most; kept win or lose; paid in the browser (inside the currency guard's per-write cap; no SQL needed).
+
+**CHEST4-1. Chest slot show: the readings Claude made** · Decide · UI · asked 2026-12-24
+- "Higher rarities at the start": the grid ends highest first (top-left); Epic+ slots start mixed in the first cells and slide into order; the rest come sorted. The chest's seam and rays take the chest's own colour (they no longer leak the top rarity before the climb). A fight's Materia now shows in its chest. "Unique" read as another word in 10 packs (7 "own", 3 "exclusive": an admin tag's sense); now the rarity name.
+
+**EXA-Q1. What "beat 20 rounds" means in the async Expedition** · Decide · Modes · asked 2026-12-24 · decided 2026-12-24
+- Each round is one fight against another player's saved run. A run-long Health (working name Heart, 50) loses a stake on each loss (5 / 8 / 11 / 14 by act). Recommended a: losses are allowed, and a run that finishes round 20 with Heart left is a win; Endless follows.
+  - a) Play all 20 rounds with Heart left (losses allowed)
+  - b) Win 20 fights in a row (one loss ends the run)
+  - c) Win 20 fights, a few lives (e.g. 3 losses end the run)
+- **Default:** a
+- **Outcome:** Owner 12-24 16:08: 3 hearts; a run is won at 10 match wins; draws don't count; 1 heart back on the 3rd win (EXPASYNC2B).
+
+**SKMEASURE3-1. 9 skill prices from 800-fight readings; Ambush true priced as 3** · Decide · Balance · asked 2026-12-24 · decided a
+- 63 readings re-measured at 800 fights on today's game. 9 prices set: Fire Dart, Fire Arrow, Embolden, Enfeeble, Harden (N 2 reads as N 1), Gash, Coffee, Herbalist, On Ready buff pair x2.85. Ambush true is written Ambush 3 (no fight change); Subterraneaner goes 1% over N, listed, no refit. Still refused: Ambush, Trap, Brittle, Bounty, Kin Rally (curves the tool cannot draw). 15 readings still wide. Zero-priced: grant Flying needs a row (about 1.18), Bloodlust a hand value; Chained and Shield are budget terms (chainedMult, shieldPerHealth).
+  - a) apply the 9 the tool sets and write Ambush true as 3
+  - b) prices only
+  - c) none
+- **Default:** a
+- **Outcome:** Applied (canonical/skill-costs.json, canonical/cards.json); follow-ups in action item SKMEASURE4.
+
+**SKMEASURE2-1. 19 skill prices from the last 105 unmeasured skills** · Decide · Balance · asked 2026-12-23 · decided c
+- 105 queued skills read at 400 fights (bramble 15). The price tool now fits each entry on all its readings and refuses a move any reading misses; wide readings wait for 800 fights. 19 entries set, largest: Petrify x1 -> x7.44 (read 5.06 vs 0.68), Absolute Zero 1 -> 9.04, Tsunami 10.76 x N^0.15, On Spawn damage pair x3.91, Unearth 2.5 -> 4.18, Bola's Pin 2 -> 3.26. Refused (readings disagree): Ambush, Bounty, Kin Rally, Fire Dart, On Death damage and 7 more. Held: Injured (owner-set), On Ready buff; Meld unchanged. Five cards over band, not re-fit (SKMEASURE3).
+  - a) the first run's 31 (each entry fitted on the new readings only)
+  - b) none
+  - c) all but Injured (the corrected re-run: 19)
+- **Default:** c
+- **Outcome:** Applied (canonical/skill-costs.json).
+
+**CARDSTAT2-1. Armor shields and the green / red look** · Decide · UI · asked 2026-12-23 · decided a
+- Shields between Attack and Health: own cream, added green with a +, lowered red and cracked; from 5 one shield and a number. Magic Armor: violet with a diamond. Numbers are cream, green with a small triangle up when higher, red with one down when lower. Wait is a countdown, not coloured. A Shield's blue and lethal Poison's green keep their look.
+  - a) as built
+  - b) change a shade or mark
+- **Default:** a
+- **Outcome:** Built (arena_app.js, arena_template.html).
+
+**MAPDUNGEON-1. Dungeons sit inside maps, never take a map's place** · Rule · Maps · asked 2026-12-23 · decided 2026-12-23
+- The Babel Spire is found on Map 50; Map 50 itself is a map of its own. Daily dungeons, Murgle Mayhem, the Long Burrow and the Undercroft open from their maps too.
+- **Outcome:** Owner 12-23 16:01: "Note Babel Spire can be found in 50. But the map itself IS NOT the Babel Spire. Daily dungeons etc are only dungeons within the map. Never the map itself. Babel Spire, Murgle etc. are like that". Build: MAP50-SLOT, with the Maps 50+ design.
+
+**ROAD4160-D-1. Maps 41-49 fourth round: 9 fixes; six fights stay too easy** · Decide · Road · asked 2026-12-23 · decided a
+- Levers ROAD4160-C left: decks grown toward 20 (ROADFIX8-1 a) moved the stuck fights 0-2 points, 46-10 6; Health back 0-3; lifting Frostmoon Howler and Cinder Stoker (CARDS4160 rule) 0-2, dropped. Rimefire's and Wolfsbane's other cards play in Maps 0-40 fights. Applied: seven growths or Shields, 49-3 Health back, Trickster Fox into 43-3 (Scurry debuts there again). Still beyond 20: 45-2, 45-4, 45-6, 43-4, 43-6, 46-4 (43-1 on 9100). 7300 55/58/7 -> 56/59/6; 9100 49/55/8 -> 53/56/7.
+  - a) Apply the 9 fixes, no card change
+  - b) Also lift the two cards
+- **Default:** a
+- **Outcome:** Applied (arena_app.js road decks via skirmish_pass apply). Next lever: stronger cards on those maps' lists, with the owner's rethink of Maps 41+ (12-23).
+
+**ROAD4160-C-1. Maps 41-49 third round: 46 deck swaps, one Shield-only fix** · Decide · Road · asked 2026-12-23 · decided a
+- Maps 41-49 third round on the series line: 46 deck swaps, one Shield-only fix (47-3), 20 Shields at 1.5-2x the rule. Widened: a card may bring any skill already premiered (SKSPREAD2 on 41-49); seven maps hold a card in one fight over the reuse line (SKIR3 slack). 22-6, 17-6, 17-7 lose off-pool cards. Each fix closed its gap 2+ on 7300 and 9100 (44-3: 11100), except rule fix 45-6. Scurry now debuts in 43-8: Trickster Fox kept in 43-4 read 97.8 / 97. In band / within 10 / beyond 20: 7300 24/27/26 -> 55/58/7, 9100 27/28/28 -> 49/55/8.
+  - a) Apply the 47 fixes and the seven map slacks
+  - b) Swaps inside the old rules only
+- **Default:** a
+- **Outcome:** Applied (arena_app.js road decks via skirmish_pass apply; docs/balance/skir3/slack-2026-11-12.json).
+
+**SKMEASURE1-1. Three skill prices from the first five unmeasured skills** · Decide · Balance · asked 2026-12-23 · decided a
+- The five most-carried skills without a bramble-15 measure, read at 400-1,000 fights. Outside their 95% intervals and set: Ambush 0.59 -> 0.30 (Ambush 1 read 0.30 [0.17, 0.57] @400), On Attacked +1 Health pair x1 -> x2.64 (read 2.50 [1.67, 2.90] @700 vs 0.95), On Death draw pair x1 -> x0.63 (read 2.05 [1.15, 2.51] @1,000 vs 3.28). Mimic kept (inside); Sweep kept (a canon anchor). No card left its budget band. 105 items left (TESTDEBT4-B3).
+  - a) the three
+  - b) none
+- **Default:** a
+- **Outcome:** Applied (canonical/skill-costs.json).
+
+**PRICESTEP1-1. Four skill prices from 400+ fight readings; Esprit's Health kept** · Decide · Balance · asked 2026-12-23 · decided a
+- The fixed price step read REPRICE1219's five readings against today's prices; the three 200-fight ones re-measured at 400 (the protocol). Outside their 95% intervals and set: Daunt 1.72 -> 2.14 (Daunt 2 2.56 -> 3.18; read 3.18 @400), Daunt (lasting) 2.64 -> 2.97 (read 2.98 @400), Kin Rally 1 3.19 -> 2.60 (read 2.60 @400), Water Bolt 1 3.39 -> 4.05 (read 4.05 @1,000). Esprit's Health reads 0.24 [0, 0.50] against 0.88: kept at 1.1, the rule for a skill that reads nothing on vanilla carriers (it needs Kin arrivals). No card left its budget band.
+  - a) the four, Esprit's Health kept
+  - b) the five
+- **Default:** a
+- **Outcome:** Applied (canonical/skill-costs.json).
+
+**SUBDROP1-1. Clan tokens and boosters** · Decide · Economy · asked 2026-12-23
+- Seven clans on Maps 0-60 drop tokens on their home maps (15-75% a won marked fight; repeats capped at 3 a day). 5 tokens open a 3-card booster of that clan's exclusives, in the Forge. No Leaves or Dust in or out; cards can't be melted.
+
+**LORE0100-1. A rare word for the devils' side, as Ecclesia is for the holy** · Decide · Lore · asked 2026-12-23 · decided 2026-12-23
+- Devilry still begins on Map 66; this only picks the word.
+  - a) Goetia: the old grimoire art of calling up demons
+  - b) Diablerie: devilry and black sorcery
+  - c) Pandaemonium: Milton's capital of Hell, where all demons meet
+  - d) Malebolge: Dante's pit of evil ditches in Hell
+- **Default:** a
+- **Outcome:** Owner 12-23 15:02: "Considering Maleficia as the counterpart name to Ecclesia, instead of devilry." Cults later: a Maleficia cult 70+, an Ecclesia cabal 80+ (docs/lore-bible.md).
+
+**LVLCAP1-1. Level tables of the cards over the caps: 22 re-fit, 41 listed** · Decide · Balance · asked 2026-12-19
+- 63 cards sat over a cap at Levels 2-10. Table-only re-fits (fit_2026_12_03.js --keep-printed, Level 1 unchanged) exist for 51; all 51 took Maps 0-40 from 277 to 265 fights in band (seed 7300), 268 to 263 (9100). The 22 that no road deck plays leave every row the same and are applied. The other 29, 9 with no fit and 3 first on Maps 41+ are listed per level in the lvl10 test (KNOWN_OVER). None is an owner card.
+- **Outcome:** Applied (canonical/cards.json levelBonus of 22 cards).
+
+**MENUFRAME-1. How the main menu frames Exploration and Ascend** · Decide · UI · asked 2026-12-23 · decided 2026-12-23
+- Recommended a: Exploration is the big panel with its one-tap Fight; Ascend sits beside it, always clickable, with Play Demo and the USD 9.99 full roguelite.
+  - a) Exploration first, Ascend beside it
+  - b) two equal doors
+  - c) one Play, then choose
+  - d) mode tabs or switch
+- **Default:** a
+- **Outcome:** Claude, on the owner's 12-23 15:02 ask for a central main menu: built as a (Exploration first, Ascend beside it; board "Menu 3"), the recommended option. Reversible: pick another board and it is rebuilt.
+
+**ROAD4160-B-1. Maps 41-49 second round: 21 CPU deck swaps** · Decide · Road · asked 2026-12-19
+- Swaps only (leaders, first-clear cards, size and Shields kept). Since REWARDS4160 three picks broke a rule: 48-5 keeps Buzzed Chipmunk (Elephant out instead); 45-7 and 45-8 take Cinder Stoker for Sulfur Vent Crab (both 22-5 exclusives). Every swap closes its gap by 2+ on seeds 7300 and 9100. Maps 41-49 (72 fights; in band / within 10 / beyond 20): 7300 17/20/32 -> 24/27/26, 9100 19/21/33 -> 27/28/28. Maps 0-40 rows unchanged.
+- **Outcome:** Applied (arena_app.js road decks via skirmish_pass apply).
+
+**REWARDS4160-1. Maps 41-56 pay a first clear; one exclusive card a map** · Decide · Economy · asked 2026-12-19 · decided a
+- Maps 48 (mcm 26-1/2/3) and 53 (msn 30-1/2/3) paid nothing: each fight now pays a pack card of its deck (Crown Pretender, not the Devilry Tithe Collector). Six maps lacked a skirmish-exclusive: Common Eider (43, 17-2), Badger Berserker (44, 17-A-3), Sulfur Vent Crab (45, 22-5), Buzzed Chipmunk (48, 26-5), Static Fennec (53, 30-5), Salp (56, 10-A-2): cards of the map's list in the fight's deck, moved to a map source. Nothing invented; decks, Shields and Maps 0-40 untouched.
+  - a) as built
+  - b) other cards
+- **Default:** a
+- **Outcome:** Applied (canonical/cards.json, arena_app.js).
+
+**REPRICE1219-1. Six skill prices from the batch re-measure, not the price step's 121** · Decide · Balance · asked 2026-12-19 · decided a
+- The price step re-derives prices from October's base, undoing PRICE6: of its 121 moves, 32 touch no card, 61 sit inside their readings. The other 28 re-measured after DEATH0: six still off and set: Prepare 2 -> 0.48, Tiny 4.17 -> 2.59 (PRICE2-2 b priced it on cost-0 cards; both cost 1 Lumber since BALROAD3), Fortify 9.06 -> 11.19, Hype 2.25 -> 3.01, Sturdy 2.81 -> 3.41, Thorns 2.7 -> 2.78 (Thorns 2: 4.83 -> 5.10, DEATH0). Daunt, Kin Rally, Esprit's Health, Water Bolt read off too; the step cannot write them: left for its fix.
+  - a) the six
+  - b) all 121
+- **Default:** a
+- **Outcome:** Applied (canonical/skill-costs.json).
+
+**REPRICE1219-2. Cards the new prices pushed over** · Decide · Balance · asked 2026-12-19 · decided a
+- Fortify 11.19: Shieldbearer Hound 4/16 -> 4/14 (pipeline), Great Gate 0/18 -> 0/15 (3 Health, a wall: over the 2-point auto limit); Shellwright Apprentice held at 2/6 (106% of N; Fortify's lower bound fits it, and 2/4 would change its shape in the Maps 22+ reference decks; already on the known list). Hype 3.01: Crimson Wing Drumcaller 2/9 -> 2/8 (the tests' budget view). Road: no fight left its band; 32-5 came in.
+  - a) as listed
+  - b) Shellwright Apprentice 2/4 too
+- **Default:** a
+- **Outcome:** Applied (canonical/cards.json).
+
+**REPRICE1219-3. Map 40's first fight shows Loyal, Huge later** · Decide · Road · asked 2026-12-19 · decided a
+- 20-1 showed two new skills (Loyal, Huge) once CARDFIX-B took Loyal off the Snow Ibex. Its Rimeheart Colossus (Huge) became a Snow Owl Sentinel (no new skill): A 58.5 -> 56.3, B 58.8 -> 57.5 (target 54.2). Taking the four Pack Mules (Loyal) out instead read 100 and 96.8: the fight needs them. Huge is still met on Map 40, later.
+  - a) Colossus out
+  - b) Pack Mules out
+- **Default:** a
+- **Outcome:** Applied (arena_app.js 20-1 deck); skspread2 FIRST[40] back to 1.
+
+**DEATH0-1. A unit at 0 Health dies as the next event** · Decide · Battle rules · asked 2026-12-19 · decided a
+- Your rule: "If a creature reaches 0hp or below (e.g. during the simulation), it dying is queued as next 'event'." Built: nothing later saves it (Health gained before its death check does not count; Sap after Thorns no longer brings an attacker back); a poison, burn, field or shot victim dies straight after that tick or shot, not after every other unit's. One blow striking several (Sweep, an area skill) is one event. Endurance, Thanatosis and Undead still act at the fall.
+  - a) As built
+  - b) Also split one blow's several targets into separate deaths
+- **Default:** a
+- **Outcome:** Built in DEATH0; review fixes (12-19): the coin holder's side ticks and dies first (COIN1), the weather, volcano and hazard loops settle per unit too. Road Maps 0-40 (400 games, 7300 / 9100, runs 50397287462 / 50397301611 vs the batch base): in band Main 0-20 133 -> 131 / 128 -> 129, Main 21-40 125 -> 124 / 120 -> 120, beyond 20 unchanged; over 5 points only 35-4 (7300 50.0 -> 44.3, in band) and 22-1 (9100 72.5 -> 79.8, nearer its band).
+
+**POWDER2-1. Powders reach the three enemies in front** · Decide · Battle rules · asked 2026-12-19 · decided a
+- Your rule (12-19 02:58): "Powder attacks btw, are different from bolts - they attack surrounding enemies. (aka front 3)". Built: each turn a powder puffs at every enemy unit in its lane and the lane either side, the one facing it first; none there, one puff at the nearest (as before). An area: Taunt and Guardian don't pull the puffs. Each puff can still be dodged (Evasive, the dark, Helmet, Reflect). Sleep / Poison / Stun N on each target, as before.
+  - a) Keep
+  - b) Change the shape (say how)
+- **Default:** a
+- **Outcome:** Prices re-measured (pipeline, 200 fights each): Sleeping Powder 4.42 -> 8.69, Poison Powder 2.94^1.24 -> 5.46^1.04, Paralysis Powder 5.99^0.24 -> 10.18^0.19. Re-fit: Amber Cicada 4/13 -> 4/11, Nightshade Moth 1/5 -> 1/3, Puffball 1/4 -> 1/3 (POWDER2-2 for two more). Road (Maps 0-40, 400 games, after the re-fit): in band 7300 267 -> 261, 9100 255 -> 248; Map 8 fights 6-15 points harder (5-6 under band), 10-4 / 10-7 over band; listed for BALWALL1.
+
+**POWDER2-2. Clouded Yellow and Garden Tiger Moth: 1/1, held over budget** · Decide · Balance · asked 2026-12-19 · decided a
+- Paralysis Powder reaching three enemies (10.18) leaves no stat line in budget for these two Map 10 commons. Wait 1 fitted (93-94% of N) but put 10-4, 10-5 and 10-7 out of band (10-7 58 vs 30-49); Lumber 1 was worse. 1/1 at Wait 0 keeps Map 10 in band (10-7 42.5 / 40.8, target 40) at 108% / 119% of N; card power about 73 (Common band 35-60).
+  - a) 1/1, held over budget (road first)
+  - b) Wait 1 (in budget; Map 10 too easy)
+  - c) CPU deck swaps on Map 10 (tried 3 sets: none closed 10-7)
+- **Default:** a
+- **Outcome:** Applied in canonical/cards.json; skills kept.
+
+**POWDER2-3. Fungus Gnat 1/1 and one Spore Drift swap** · Decide · Balance · asked 2026-12-19 · decided a
+- Fungus Gnat (Poison Powder 1, in every Map 8 fight) put Map 8 6-15 points under its bands once its puff reached three. 1/2 -> 1/1 (70% of N, card power 62.7, in band) brings all of Map 8 back but Spore Drift (8-1) on seed 9100; its deck takes Corpse Flower Beetle +1 for Earthworm (the curve tool, deck rules kept): 9100 77.5 -> 82.5, 7300 88.5. Wait 1 for Fungus Gnat was tried: weaker (card power 38) and 8-3 stayed out.
+  - a) 1/1 and the swap
+  - b) Wait 1
+- **Default:** a
+- **Outcome:** Applied (canonical/cards.json, arena_app.js 7-1 deck).
+
+**BALWALL1-1. A deck swap may bring a skill the player met on an earlier map** · Decide · Road · asked 2026-12-19 · decided a
+- BALLIST1-4 let a met skill come into a fight with a new list card. BALWALL1 reads it for any list card in a deck swap: a skill first on a road list before the map may come in; skills not met yet still may not. skir1's rules (the reuse line, families, the map's mix) now also hold on Maps 21-40. 17 of the 18 swaps bring a met skill.
+  - a) Met skills may come in with any swap
+  - b) Only with new list cards
+- **Default:** a
+- **Outcome:** The rule check on all 18 swaps: no new skir1 break (Maps 21-40 fights with one 135 -> 129); philosophy check and skspread2 unchanged.
+
+**BALWALL1-2. Maps 21-40: 18 fight decks swapped** · Decide · Road · asked 2026-12-19 · decided a
+- Legal swaps from each fight's list (leaders, first-clear cards and size kept; no Shield, Health, level or card change; field kinds as placed). Each kept move closed its gap by 2+ on seed 9100 after it was picked on 7300 (30-1's second pick on a new seed, 13100). 39-7's pick broke Map 39's Rare share and was dropped. Maps 21-40 main in band / within 10 / beyond 20: 7300 115/118/10 -> 125/130/3; 9100 110/113/11 -> 120/124/3; fresh 191919 106/113/9 -> 113/123/3. Maps 0-20 rows unchanged.
+  - a) Apply the 18 (docs/balance/balwall1/apply.sh)
+  - b) Leave the decks
+- **Default:** a
+- **Outcome:** E.g. 32-6 83 -> 53, 36-2 87 -> 59, 26-6 81 -> 54, 21-4 46 -> 70, 23-7 19 -> 40. Maps 30 / 32 mean gap +14 / +11 -> +9 / +5. Applied on balwall1 with apply.sh.
+
+**BALWALL1-3. Eight Maps 21-40 fights stay off target: accepted for now** · Decide · Road · asked 2026-12-19 · decided a
+- No lever left in the rules: 30-7 (boss, 75 vs 28), 36-3 (100 vs 53), 39-7 (75 vs 32; its best swap broke the Rare share), side 9-B-2 / 9-B-4 hold Maps 0-20 cards no lift may touch and their legal swaps close little; 22-1 (73 vs 88, too hard), 28-3 and 31-2 have no closing swap. Lifts on their first-met cards push neighbours too hard (Flagellant Vulture) or have no room.
+  - a) Accept for now
+  - b) Redesign those fights' lists or kept cards
+- **Default:** a
+- **Outcome:** Recorded with BALROAD16-3 / BALROAD15-4; the next lever is the kept cards (leaders, first-clear cards) of 36-3 and 30-7.
+
+**FIELDKINDS2-2. Field kinds in the game: names, wording, what shows** · Decide · Battle rules · asked 2026-12-18 · decided a
+- Placement A is in the game. Each kind has a name and a one-line rule ("Fortified: Enemy units gain +1 Armor.", "Beaver Dams: Beavers get 1 Lumber on spawn."; the Beaver line is yours word for word; "Enemy units gain +1 Armor" puts your "opposing field gets +1 def" in the game's words). Its Environment card says what it does from the start (no "?"), since a deck is built for it. A weather or tide kind shows only where it can happen. Kinds that fit no card were taken off 24 fights (Map 0, Map 6 and 5 others); results unchanged.
+  - a) Keep
+  - b) Rename or reword some (say which)
+  - c) Hide them until first seen, as other fields
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything"): a) names and wording are drafts in bramblewood-texts.js ui.fk-*; Tagalog, Tamil, Japanese and Korean need a native read.
+
+**CARDS4160-1. Maps 46-49: 10 cards first met there lifted a little** · Decide · Cards · asked 2026-12-18 · decided a
+- BALROAD16's rule: N x (1 + 0.004 x (map - 20)), at most +15% of 3A+H at every level, numbers only, each within N. Bamboo Pit Viper 3/10 -> 3/12, Bamboo Rat 4/11 -> 4/14, Rainmaker Frog 4/12 -> 4/15, Red Panda 3/9 -> 3/11, Takin 4/16 -> 5/17, Crown Pretender 3/11 -> 4/11, Drongo Mocker 4/12 -> 4/15, Yeti (46-10's leader) 6/24 -> 7/27, Great Horned Owl 4/12 -> 4/15, Beetle Grunt 2/6 -> 2/7. None is in Maps 0-40 content.
+  - a) Keep the 10
+  - b) Revert
+- **Default:** a
+- **Outcome:** Maps 41-49 in band / within 10 / beyond 20: 7300 18/22/34 -> 19/24/32, 9100 16/19/32 -> 18/22/30, fresh 17031219 15/16/34 -> 17/18/33; no fight under its band; Maps 0-40 rows identical (9100). Runs 50332798139 / 50332828344 / 50332869151 (base C 50330230723). On refit.roadLifts. After CARDFIXB (12-18, runs 50344548939 / 50344554711 / 50344559907 + 50348396522 / 50348401631 / 50348407028, Golden Eagle Diver 2/6, no lift: 87% of N is inside the band; a 2/8 lift pushed 46-5 over): Maps 41-49 in band 7300 19 -> 18, 9100 19 -> 19, 17031219 17 -> 16; 46-5 sits 2 points over its band (7300 76.8, 17031219 76.5) with Golden Eagle Diver minus Pounce (2/6); Maps 0-40: 9100 215 -> 213 in band (19-5, 20-6, 9-A-4 within 5 points, one seed each).
+
+**CARDS4160-2. Carrion Fly Swarm and Tusked Vanguard back in their band** · Decide · Cards · asked 2026-12-18 · decided a
+- Both first met on Map 49, under the 60% floor (55% and 50% of N). The pipeline refit had no rule-clean proposal (Carrion 1/2 -> 1/3 flagged: it changes body shape). BUDGET3's smallest fit instead: Carrion Fly Swarm 1/2 -> 2/2 (89% of N), Tusked Vanguard 2/8 -> 3/9 (64%). Skills kept. On the road 49-2 and 49-3 got closer; 49-4 and 47-3 stay in band or closer. Card power not measured yet (the box was busy).
+  - a) Fit both
+  - b) Leave them under the floor
+- **Default:** a
+- **Outcome:** Measured with CARDS4160-1 (same runs). Follow-up: card power at Map 49 (tools/card_balance.js --only, as BUDGET11).
+
+**CARDS4160-3. Lifts left out; 18 fights still 30+ over** · Decide · Cards · asked 2026-12-18 · decided a
+- Measured, dropped: Caddisfly Casemaker took 42-4 and 42-6 under their bands; Elephant with Drongo Mocker took 48-3 under; Iron Warden, four Map 41 cards, Common Eider, Frostmoon Howler, Sulfur Vent Crab, Strangler Vine, Firetail Trickster moved nothing. Not lifted: owner cards (Tardigrade, Peregrine Stooper, Shoal Shark: numbers kept), Pack 1-3 extras (Woodland Brawler, 47-7's leader), cards in the too-hard 43-8 / 41-6. Still far (3-seed mean): 47-7 +53, 48-6 +46, 46-10 +41, mostly Maps 13-32 cards.
+  - a) As above
+  - b) Lift owner cards too
+- **Default:** a
+- **Outcome:** Next levers: deck swaps that bring Maps 41-49 cards into those decks, or their fields.
+
+**FIELDKINDS2-1. Field kinds on Maps 21-40: the full placement (A)** · Decide · Road · asked 2026-12-18 · decided a
+- Two placements measured (Map reference, seeds 7300 / 9100). A: one-sided kinds on 21-40 fights above band, both-sides kinds where harmless; Maps 21-40 66 -> 112 of 139 in band, beyond 20 47 -> 10; decks built for fun read as walls on Maps 26, 28, 35, 37, 39, 40 (2-6% wins). B (gentle): 83 in band, the too-easy maps stay too easy. Maps 0-20 133/142 either way.
+  - a) A: full
+  - b) B: gentle
+  - c) Hold both
+- **Default:** a
+- **Outcome:** Placement in docs/balance/fieldkinds2m/placement.json; applied by FIELDKINDS2 (texts, Environment rows, log lines).
+
+**ROAD4160-1. Maps 41-60: no series-wide lever (Shield rule or enemy level)** · Decide · Road · asked 2026-12-18 · decided a
+- Measured on Maps 41 and 44 (15 fights, seed 7300, 400 games) against the series reference. A series Shield rule x1.5 / x2 / x3 moved fights at most 7.5 points (mean gap 27.2 -> 26.2 / 25.3 / 24.6). Enemy level +1 moved 0-15 (most Map 44 fights 0). +3 moved up to 35 (mean gap 20.7), but means Lv 9-10, the schedule's Map 80-100 levels, against BAL2-1 and the owner's 12-17 reversal (BALROAD14-1), and it sank 41-6 to 11%. Deck swaps moved more.
+  - a) No series lever: swaps now, card numbers next
+  - b) Enemy level +3 on Maps 41-60
+  - c) Shield rule x3 on Maps 41-60
+- **Default:** a
+- **Outcome:** No lever in the proposals; the next lever for the bulk is card numbers (CARDS4160).
+
+**ROAD4160-2. Maps 41-49: 32 fights get a new deck or Shield (proposal)** · Decide · Road · asked 2026-12-18 · decided a
+- Two rounds of legal swaps (seed 7300). Rules: leaders, first-clear cards and size kept; no skill new to a fight; the reuse line; no new deck-rule break. Wolfsbane's too-easy fights may also move their Shield toward the rule. 38 picks went to seed 9100 and 32 closed their gap by 2+. In band / within 10 / beyond 20 (challenge fights 10 lower, DF3-1): 7300 4/8/45 -> 18/22/34; 9100 6/9/43 -> 16/19/32; fresh 6/9/45 -> 19/24/34 (plain line: 5/9/44 -> 16/20/34, 7/10/42 -> 15/19/32, 7/10/44 -> 17/23/34).
+  - a) Apply the 32 (docs/balance/road4160/apply.sh)
+  - b) Leave Maps 41-49 as they are
+- **Default:** a
+- **Outcome:** Proposal: docs/balance/road4160/fixes.jsonl and decks-41-49-2026-12-18.json; applied when arena_app.js is free.
+
+**ROAD4160-3. Three too-hard fights: 41-6 Shield to 0, 43-8 one swap, 43-3 no legal move** · Decide · Road · asked 2026-12-18 · decided a
+- 41-6 The Elephant Line: Shield 62 -> 0 (ROADFIX8-2) takes it from 29% to 48% (3-seed mean, target 59); no legal swap did better. 43-8 The Walrus Icebreaker: an Arctic Tern becomes a Yeti Tracker, 16% -> 21.5% (target 34.5); its Shield is already 0 and its Health cut. 43-3 Snowshoe Line stays at 59% (target 71): every move adds a skill or breaks K14. All three stay 3-5 points under their bands; card numbers or their fields are left.
+  - a) As above
+  - b) Lower their Health too
+- **Default:** a
+- **Outcome:** In docs/balance/road4160/fixes.jsonl (41-6, 43-8); 43-3 left for CARDS4160.
+
+**ROAD4160-4. Maps 41-56 Map reference decks: not rebuilt** · Decide · Road · asked 2026-12-18 · decided a
+- With the series patch, skirmish_pass plays the Maps 21-40 best decks on every fight of Maps 41-60. So the stale per-map decks of 12-03 no longer set any road number there, and rebuilding them would not move ROAD4160. They still feed the skirmish editor's win-rate panel on Maps 41-56 and 10 stale lines of the winrate-panel test. Next: the panel plays the series set on 41-60, or labels its deck (REF4160 item 6).
+  - a) Not rebuilt; the panel item stays open
+  - b) Rebuild them now
+- **Default:** a
+- **Outcome:** No change; the panel item stays open.
+
+**FIELDKINDS1-1. Field effects: two new kinds, as data** · Decide · Battle rules · asked 2026-12-18 · decided a
+- Your 12-18: "create asymetric symetric effects AND complete asymetric effects like opposing field gets +1 def". Built: a fight can list field kinds, each for both sides (touching only cards of a family, biome, skill or element, e.g. "Beavers get 1 Lumber on spawn") or one side ("Enemy units gain +1 Armor"). 17 + 12 in the catalogue, on no map yet. A placement is proposed (trivial Maps 25, 26, 30, 32, 36 first). The wording is yours to change.
+  - a) Keep the two kinds as data; place after review
+  - b) Change the catalogue first
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything"): a) the engine runs both kinds from data (spawn, round, hit, aura hooks); nothing changes in any fight until a placement package lists them. The wording and the picks per map are drafts in the design doc.
+
+**MAPS4060-1. Map 41-49 lists: 5-7 own cards** · Decide · Road · asked 2026-12-18 · decided a
+- Own cards 5-7 a map (THEME6-1 asks 5; Eyrie, Bamboo, Market and the Old Bramble carry 6 for their premieres, Goldfeather Keep 7 because three of its own cards are rewards). Carried cards 16 a map; off-biome cards leave, every one stays on an earlier list. The Undercroft's endless list drops 6 cards.
+  - a) Apply
+  - b) Leave as is
+- **Default:** a
+- **Outcome:** Lists in canonical/map-pools.json; 72 fights re-decked, 0 skir1 breaks. Ice Crevasse Wolf, Trickster Fox, Buzzed Chipmunk and Musk Ox Calf lose the unattainable flag (now on their own lists). Yeti Tracker gets a pack source (tier 4, m6) and loses awaitingSource; Crown Pretender, Praying Mantis Striker and Sulfur Vent Crab lose the stale flag. Dung Beetle (Decay premiere) source m10 tier 6; was under its band at Map 46 (12.8 of N 24.8), 1/4 -> 2/4 (15.8). 2026-12-18 (TESTFIX1218C): the Root Gate (mo 0-B-3) first-clear card was the Stoat, off this list now; it pays the fight's showcase Carrion-fly Swarm, an own rare of the map (same rarity share).
+
+**MAPS4060-2. Map 41-49 premieres** · Decide · Road · asked 2026-12-18 · decided a
+- Built skills on each map's own cards: Decay and Backstab (Eyrie), Pack Howl and Bola (Wolfsbane), Electricity (Ice Hollow), Heat (Rimefire), Rainmaker (Bamboo), Pitchfork (Siege), Hoard, Stem, Armourer (Keep), Usurper, Coffee (Market), Assault (Old Bramble). Frostbite and Loyal stay riders; Dictator and King stay boss skills.
+  - a) Apply
+  - b) Leave as is
+- **Default:** a
+- **Outcome:** canonical/map-skills.json rows, MAP_FOCUS_SKILLS regenerated.
+
+**MAPS4060-3. War Elephant and Lone Grey Wolf leave fights; 23-8 and 11-5 leaders** · Decide · Road · asked 2026-12-18 · decided a
+- Both stay first-clear rewards, in no deck. 23-8 is led by the Marshal and Triumvirate (Dictator); 11-5 West Ledge by the Peregrine Stooper in place of a second eagle. 11 Auto-led fights get their leader pinned as showcase.
+  - a) Apply
+  - b) Leave as is
+- **Default:** a
+- **Outcome:** P2 clean on 41-49.
+
+**MAPS4060-4. Shields back on the rule on Maps 41-49** · Decide · Road · asked 2026-12-18 · decided a
+- Clearing every Shield override on the 72 fights would raise 53 to the rule, lower 12 and leave 7 unchanged (none above the rule). Wolfsbane's 8 keep theirs (+1.7 with them, -18.5 on the rule), so 64 are cleared: 45 raised, 12 lowered, 7 unchanged. Lowered later only where measured too hard (ROADFIX8-2).
+  - a) Apply
+  - b) Leave as is
+- **Default:** a
+- **Outcome:** Old values kept in docs/design/maps4060-decks-41-49-2026-12-18.json (shieldWas).
+
+**REF4160-1. Maps 41-60 series line: drop 5 points across the series, not 10** · Decide · Road · asked 2026-12-18 · decided a
+- The Maps 21-40 best decks (8, Lv 7.5) win 85% on Maps 41-49 with their Yeti Chieftain leader, 77% without; the Map 40 road deck (no leader) wins 72%, about 0.26 logits less. The draft's 28% last boss would read about 23% for that deck: under the owner's 30% 'super difficult' example, and his drop should be 'slight'. Line: first 80 -> 75, last 55 -> 50, mini-boss 45 -> 40, boss 35 -> 30, green +/-8. Not applied (patch only).
+  - a) Drop 5 points across the series
+  - b) Keep the draft (10 points)
+- **Default:** a
+- **Outcome:** Proposal: docs/balance/ref4160/series-line-41-60.patch; ROAD4160 applies it.
+
+**SERIES1-1. From Map 41, balance series by series against the previous series' best decks** · Decide · Road · asked 2026-12-18 · decided b
+- Owner: Maps 0-20 as is; each later series of 20 is measured against the best decks from the series before (41-60 against 21-40's), so the target steps up a bit at each new series and falls only slightly across its 20 maps. Maps 0-40 unchanged for now. Draft line for 41-60 (best deck of Maps 21-40's cards, fixed): first skirmish 80 -> 70%, last 55 -> 45%, mini-boss 45 -> 38%, boss 35 -> 28%, green +/-8.
+  - a) This draft line
+  - b) Gentler: 5 points across the series
+- **Default:** a
+- **Outcome:** Line: REF4160-1 (patch, not applied)
+
+**EVAL2-1. A second difficulty reading: the Fave set, 8 player-like decks a map** · Decide · Road · asked 2026-12-18 · decided a
+- Owner 12-18: players build decks they like, not optimised ones. Per map, 8 decks from BAL24's walk collections, one theme each (a tribe, a keyword, a biome, or a showy rare card plus friends) picked by a seeded liking; the theme's cards newest first, most copies, to 20, topped up with the newest other cards; the theme's best leader. No optimiser. Map reference level. Data: docs/balance/eval2/fave-decks.json.
+  - a) Report the Fave set beside the Map reference (the headline and tuning target stay)
+  - b) Make the Fave set the headline
+- **Default:** a
+- **Outcome:** Where for-fun players stand: Fave mean win rate Maps 0-20 main 33.5% (Map reference 70.5%), Maps 21-40 main 17% (Map reference 68%), seeds 11900 / 13100, 400 games a fight.
+
+**EVAL2-2. Fave reading line: flat 54 / 22 / 15 / 10, where for-fun players stand on the tuned road** · Decide · Road · asked 2026-12-18 · decided a
+- The anchors read where for-fun players stand on the owner-tuned Maps 0-20: first skirmish 54%, last 22%, boss 10% (8.9-9.9 by seed), mini-boss 15% (halfway, none measured). Band +/- 8, the same at every map. A reading beside the road curve; it drives no retune. Flag: trivial when the Map reference wins over 90% (a boss over 70%).
+  - a) 54 / 22 / 15 / 10 as a reading, no retune
+  - b) 65 / 50 / 40 / 30, and ease Maps 0-20
+- **Default:** a
+- **Outcome:** In band / within 10 / beyond 20 (seed 13100; 11900): Maps 0-20 main 49 / 69 / 28 (50 / 67 / 28) of 142; Maps 21-40 main 19 / 33 / 79 (18 / 31 / 76) of 139, mean gap -16.7: for-fun players find Maps 21-40 harder than Maps 0-20. Trivial: 19 (14 first skirmishes) and 33.
+
+**EVAL2-3. Field bite: what each field costs an unprepared deck, and what preparing gains** · Decide · Road · asked 2026-12-18 · decided a
+- Each field fight plays every Fave deck as built, with the field taken out, prepared (counter cards to half the deck from what the player holds) and prepared with the field out. Bite under 8 points: defanged even unprepared. Field-specific counterplay under 5: no counterplay. A measure only: fields change in FIELDKINDS1 (owner 12-18).
+  - a) Measure and flag, change nothing here
+  - b) Strengthen fields now
+- **Default:** a
+- **Outcome:** Seed 13100: every hazard bites under 8 (heat +1.7 over 45 fights, darkness +5.6, Sulphur Fumes +2.5, cold -2.5, poison -3.3, Haunted -5.7). Counterplay only in darkness (+18) and Fumes (+9); poison counterplay -2.3 (prepared decks hold about 3 poison-proof copies by Maps 6-8). 9 boons: risingTide, emberBorn, venomGlands, blindFury bite 9-18; hiveChorus, snowVeil, skyAmbush, sandVeil, secondBurrow 0-4.9 (1-2 fights each).
+
+**BUDGET11-1. Cinder Stoker: 1/6 -> 1/7, held under the budget floor** · Decide · Cards · asked 2026-12-18 · decided a
+- MAPS3 moved its first map 21 -> 45, so 1/6 read 53% of its budget (floor 60%). Not your card. Card power at Map 45 (400 games): 32.5%, weak (band 35-60). 1/7 reads 46.3%, in band, 58% of budget. The floor needs 1/8 (+22%), past the 15% lift cap, and card power is already in band: held there (refit.heldUnder).
+  - a) 1/7, held under
+  - b) 1/8 to the floor
+  - c) Keep 1/6
+- **Default:** a
+- **Outcome:** 1/7 (Level 10 2/11). No road fight holds it; it plays in the Map 45 / 54 PRO decks.
+
+**BUDGET11-2. Glass Frog: held at 3/6** · Decide · Cards · asked 2026-12-18 · decided a
+- MAPS3 moved its first map 32 -> 52 (52% of budget). Not your card. Card power at Map 52: 37.5%, in band. 3/8 reads 62.8% (strong); 3/7 reads 56.8%, but on the road (seed 7300, 400 games) Map 52's seven fights got 3.6 points easier on average, and they are already too easy. Held at 3/6 (refit.heldUnder). The budget misses it because Guardian is priced 0.
+  - a) Hold 3/6
+  - b) 3/7
+  - c) 3/9 to the floor
+- **Default:** a
+- **Outcome:** 3/6 unchanged; Map 52 rows as measured on the base (run 50224472851).
+
+**BUDGET11-3. Red Panda: 3/8 -> 3/9, back in its band** · Decide · Cards · asked 2026-12-18 · decided a
+- MAPS3 moved its first map 21 -> 47 (58% of budget). Not your card. Card power at Map 47: 42.3%, weak (uncommon band 45-68). 3/9 (+6% of 3A+H) reads 53.5%, in band, at 60.4% of budget.
+  - a) 3/9
+  - b) Keep 3/8
+- **Default:** a
+- **Outcome:** 3/9 (Level 10 4/13); inside both bands. No road, reference or PRO deck holds it.
+
+**BUDGET11-4. Salp: held at 2/7** · Decide · Cards · asked 2026-12-18 · decided a
+- MAPS3 moved its first map 43 -> 56 (56% of budget). Not your card. Card power at Map 56: 67.5%, strong (band 35-60). The test deck holds 8 Salps and Swarm gains Attack per ally of its own species, so the test overrates it; the budget underrates it. Neither supports a change: held (refit.heldUnder).
+  - a) Hold 2/7
+  - b) 2/9 to the floor
+- **Default:** a
+- **Outcome:** 2/7 unchanged.
+
+**BUDGET11-5. The seven fossils: weak on purpose, one family rule** · Decide · Cards · asked 2026-12-18 · decided a
+- Sabre-tooth, Dire Wolf, Trilobite, Ammonite, Raptor, Megalodon and Mammoth fossils are your intended-weak Excavate cards (12-13), already on the owner-card list. Card power is 7-11 against about 35 expected (Sabre-tooth fresh, 12.4%; the rest cached). Held. One rule settles budget2: an owner card tagged Fossil may sit under the band (under-only, tested).
+  - a) Hold, one family rule
+  - b) Fit them to the budget
+- **Default:** a
+- **Outcome:** Unchanged. budget2 now reads refit.heldUnder (tests/lib/known-out-of-band.js) and skips Fossil owner cards; both exemptions are under-only and probed, so a card re-fit over N goes red. 35/35 (33 plus the two new checks, run 12-18).
+
+**BALLIST1-1. Storm Reef (Map 25) gets the Leopard Seal and the Narwhal; six decks use them** · Decide · Road · asked 2026-12-18 · decided a
+- Lever 3 for the weak Maps 25-36. The Leopard Seal (from Map 33) and the Narwhal (from a Map 43 side map) are now first met on Storm Reef (Pack 4, Maps 21-31; budget from Map 21, 87-97% of N). Six Storm Reef decks take them; both cards stay on their later lists, no numbers change.
+  - a) Add both and re-deck six fights
+  - b) Leave Map 25 as weak
+- **Default:** a
+- **Outcome:** Map 25 mean gap +25 -> +13 on three seeds; 25-1 and 25-6 in band (B 96.5 -> 79.8, 84 -> 56).
+
+**BALLIST1-2. Copper Quarry 26-4 and two Watchtowers decks** · Decide · Road · asked 2026-12-18 · decided a
+- 26-4 Pickaxe Row: four Badger Sappers for four Marmot Stonecutters. The Snowy Owl (snow-owl-sentinel) joins the Watchtowers list (from Map 38, same pack, budget and copy rules unchanged) for one copy in 32-1 The Ford and 32-6 The Wall Walk.
+  - a) Apply all three
+  - b) 26-4 only
+- **Default:** a
+- **Outcome:** B 9100: 26-4 95 -> 85.3, 32-1 97.5 -> 95.5, 32-6 98.3 -> 94.8 (still far over target).
+
+**BALLIST1-3. Maps 26, 27, 30, 32, 36 stay too easy: list lever spent** · Decide · Road · asked 2026-12-18 · decided a
+- No natural card for their lists moves their worst fights: even four copies of the strongest legal card leave 30-7 and 36-5 at 98-100%. The Egyptian Vulture on Map 36 helped 36-7 (52 -> 31) but would break the map-unique copy rule in four Map 38 fights: left out. Recorded as BALROAD16-3; next comes a better difficulty measure.
+  - a) Accept as weak
+  - b) Re-deck Map 38 to free the vulture
+- **Default:** a
+- **Outcome:** Tried and dropped: Eyrie Warden, War Panther, Woodland Brawler, Alpha Howler, Quillback Elder, Colossal Squid, Musk Ox Matriarch, Tunnel Wyrm.
+
+**BALLIST1-4. A skill the player has already met may come into a fight with a new list card** · Decide · Road · asked 2026-12-18 · decided a
+- The Leopard Seal's Ambush premiered earlier on the road (Map 6), so it is not new to the player at Map 25 and may appear in Storm Reef's fights. The "no skill new to the fight" rule keeps holding for skills a player has not met yet.
+  - a) Allow met skills with new list cards
+  - b) Keep every fight's skills as they were
+- **Default:** a
+- **Outcome:** Ambush in 25-1, 25-2, 25-3, 25-5, 25-6, 25-7.
+
+**BUDGETSTALE1-1. Fruit Bat Familiar: re-fit 4/12 -> 4/11 at its true map (21)** · Decide · Cards · asked 2026-12-18 · decided a
+- Fruit Bat Familiar is on The Deep Dark list (Map 21) since SKALIGN2, but its budget read Map 32 (card-obtain-maps.json was stale; regenerated, 6 cards moved). At Map 21, 4/12 is 100.2% of its budget. Card power at Map 21 (400 games): 36.1 vs 37.9 expected, on the fit line, so no test reason to keep it over; not your card. Skills unchanged.
+  - a) Re-fit 4/11 (96% of budget)
+  - b) Hold 4/12 on the owner-card list
+- **Default:** a
+- **Outcome:** 4/11, card power 35.2 (in its band). Road, seed 9100, 400 games: 35-5 Moonlit Boughs 70.3 -> 71.8 (noise; already too easy before), the other 6 Cenote fights identical; no fight changes band.
+
+**BALROAD15-1. Maps 38-40 lists: 6 old cards out, 5 biome cards in** · Decide · Cards · asked 2026-12-17 · decided a
+- Out (old Maps 5-20 cards no fight there used): Pika (38), Horned Lizard, Elderhorn Monarch (39), Bombardier Beetle, Quivered Eagle, Black Widow (40). In (same biome, first met Maps 30-45): Snowy Owl (38, 40), Salamander Pyromancer, Cassowary (39), Gaur, Cape Buffalo (40). No card numbers changed. Snowy Owl moves Pack 6 -> 5 (from Map 32, was 43); Salamander Pyromancer and Cassowary are first listed on 39 (was 40).
+  - a) Keep
+  - b) Revert
+- **Default:** a
+- **Outcome:** Decks use them in 40-3, 40-7, 40-10 and 39-6.
+
+**BALROAD15-2. Maps 38-40: 16 decks re-picked from their lists** · Decide · Road · asked 2026-12-17 · decided a
+- Two rounds of legal swaps (leaders, first-clear cards, sizes kept; no skill new to a fight; no Shield or level change). 16 of 17 picks closed their gap by 2+ points on seed 9100. 40-3 took Salamander Pyromancer for a Scree Goat so its deck keeps a quarter Rare or better.
+  - a) Keep the 16
+  - b) Keep none
+- **Default:** a
+- **Outcome:** B 9100: 38-3 94.5 -> 65.5, 38-2 87.8 -> 73.3, 38-4 68.5 -> 53.8, 40-7 65.0 -> 47.0, 40-10 79.0 -> 68.5, 39-3 70.3 -> 58.0. Fresh seed 13302492, map means 38 / 39 / 40: +34 / +33 / +33 -> +23 / +30 / +27.
+
+**BALROAD15-3. Maps 25-36: deck round keeps 6 swaps** · Decide · Road · asked 2026-12-17 · decided a
+- 51 out-of-band fights of Maps 25-36 tried new legal decks on seed 7300 (same rules as above). 12 picks went to seed 9100 and 6 closed their gap by 2+ points: 26-7, 30-3, 31-4, 33-2, 34-6, 36-6.
+  - a) Keep the 6
+  - b) Keep none
+- **Default:** a
+- **Outcome:** B 9100: 26-7 72.8 -> 58.0, 31-4 69.3 -> 52.5, 33-2 85.5 -> 78.0, 30-3 87.8 -> 81.8, 34-6 34.3 -> 39.0, 36-6 48.0 -> 45.8.
+
+**BALROAD16-1. Maps 26, 27, 35, 36: 12 cards first met there lifted a little** · Decide · Road · asked 2026-12-18 · decided a
+- Owner 12-17: overbalance the cards there a bit. Each lift scales with the map: N x (1 + 0.004 x (map - 20)), at most +15% of 3A+H and inside that scale at every level, numbers only. Kept only where the map's gaps closed on both seeds. E.g. Chained Binturong 5/13 -> 5/17, Strangler Fig Sapling 4/15 -> 5/16, Marsh Gas Toad 4/12 -> 4/14. Lifts on Maps 25, 28, 32, 34 moved nothing or the wrong way: left out.
+  - a) Lift the 12
+  - b) No lifts
+- **Default:** a
+- **Outcome:** B 9100: 35-6 51.0 -> 36.5 (target 38), 35-7 85.8 -> 84.5, 36-6 45.8 -> 36.0, 27-7 60.5 -> 52.3, 26-1 91.0 -> 83.8 (Map 35 and 27 re-read after the every-level cap, runs 50166545554 / 50166575566).
+
+**BALROAD16-2. Two decks: 31-6 easier, 35-3 back on target** · Decide · Road · asked 2026-12-18 · decided a
+- 31-6 The Sleeper's Hall was too hard (29-31%, target 44): one Night Watchman for one Trilobite Fossil. 35-3 Hollow Trunk got too hard from the Cenote lifts: two Slow Loris for two Paper Wasps. Leaders, first-clear cards and sizes kept; no skill new to either fight.
+  - a) Both swaps
+  - b) Keep the decks
+- **Default:** a
+- **Outcome:** 31-6 A / B / fresh 28.8 / 31.3 / 31.0 -> 38.5 / 44.3 / 40.0; 35-3 (with the lifts) 40.0 / 44.5 -> 54.8 / 53.8, fresh 51.8 (target 55).
+
+**BALROAD16-3. Maps 25, 26, 27, 32, 36 stay too easy: accepted as weak** · Decide · Road · asked 2026-12-18 · decided a
+- Their decks hold Maps 0-20 cards no lift may touch, and no skill-legal swap or list card helps (a list trial moved nothing). A Map 10 deck at their level still wins 11-31 points over target on average. Recorded, not pushed further, as BALROAD15-4. Also 28-4, 30-6, 30-7, 31-2, 35-7.
+  - a) Accept as weak
+  - b) Redesign those maps' lists
+- **Default:** a
+- **Outcome:** Map 10 yardstick (seed 9100): map means 25 +18.9, 26 +16.3, 27 +22.6, 32 +31.3, 36 +11.3.
+
+**BALROAD16-4. Road-lift cards get their own list, not the owner-card list** · Decide · Balance · asked 2026-12-18 · decided a
+- Coordinator on RETRO1: refit.ownerCards holds only the owner's own cards. Cards lifted above N on purpose for the road go on refit.roadLifts (card, map, reason, package); the pipeline refit and budget fits leave them, and budget2 / card-pass read them as known. BALROAD14's 17 moved there from ownerCards (99 -> 82), with BALROAD16's 9 over N.
+  - a) Own list
+  - b) Keep them on ownerCards
+- **Default:** a
+- **Outcome:** Package tests show the same failing lines as base; card-pass passes.
+
+**TUT2SLOTH-1. Ancient Sloth Titan: Level 1 back inside its budget** · Decide · Balance · asked 2026-12-18 · decided a
+- BALROAD14's lift (8/28 -> 9/32) left Level 1 at 100.7% of N (Map 40), failing tut2's Slow check. Not an owner card. Its card power is weak (34.2%, band 35-60), and Map 40 is far too easy, so no real cut: Level 1 9/31 (99.1%), +2 Health at Level 2, Levels 2-10 unchanged.
+  - a) Move the point to Level 2
+  - b) Cut Health at every level
+  - c) Hold 9/32
+- **Default:** a
+- **Outcome:** tut2 79/79; Map 40 (GitHub, 400 games, seed 7300) row for row unchanged; card power unchanged.
+
+**BALROAD15-4. Maps 38 and 40 stay too easy: accepted as weak** · Decide · Road · asked 2026-12-17 · decided a
+- Owner 12-17: late maps may be weak, the player deck gets very strong; compare with a Map 10 deck at their level. After the lists and decks a Map 10 deck still beats Maps 38 and 40 by about 28 points over target on average (Map 39 +4, fine). No legal swap is left for 38-6, 39-7, 40-1, 40-2, 40-4. Recorded, not pushed further; the next lever is card numbers.
+  - a) Accept as weak
+  - b) Lift the Maps 38-40 cards further
+- **Default:** a
+- **Outcome:** Map 10 yardstick (400 games, seed 9100): Maps 38 / 39 / 40 +32 / +7 / +33 -> +28 / +4 / +28; 9 of 23 fights in band (was 5).
+
+**DECKS3-1. Your 12 new decks replace your 10 "Claude" decks ("apply it")** · Approve · Supabase · asked 2026-12-17 · decided a
+- Built from your cards and your 28 brambles, all at Level 6, 896 games each: 89-98% wins; no leader or bramble on more than 3. The SQL backs up your 10 "Claude N" decks, removes them and adds the 12. Your own 9 decks stay. Reviewed: legal against your collection, a second run changes nothing, a rollback restores the 10. Player data, so it waits for your "apply it".
+  - a) Apply it
+  - b) Not yet
+- **Default:** a
+
+**PREMIER2-1. Every Maps 0-40 map premieres a skill, none more than 4 (Volcano Lair: PREMIER2-2)** · Decide · Balance · asked 2026-12-16 · decided b
+- Today the 7 side maps that open by Map 40 premiere nothing on your sheet (no row), and Maps 21 and 24 premiere 5. None of your picks move: Owl Sentinel 21→22 (Expose, Prepare), Golden Eagle off 24 (Daunt premieres on 28), with deck swaps. New side rows name a skill first met there: Glimmer Depths Electricity, Deep Dark Inherent Darkness, Mycelium Deep Poison Barbs + Fire Bolt, Grotto Stealth, Sunken Grove Tangle. Main rows keep theirs (NEW! counts main maps, your 11-08 rule).
+  - a) Apply the Maps 21-40 part now (road check), the 0-20 side rows after your look
+  - b) Apply all of it now
+  - c) Keep the sheet as it is
+- **Default:** a
+
+**PREMIER2-2. Three skills new to Maps 0-40, for the side maps** · Decide · Skills · asked 2026-12-16 · decided b
+- Existing rules, on no Maps 0-40 list yet. Earthquake on the Volcano Lair: your Map 40 ride-along; the Thunder Lizard joins its list; nothing met by Map 40 can premiere there otherwise. Darksight on Smugglers' Grotto, the road's first dark map. Immunity on the Sunken Grove, whose fights all run Swamp Fever (Immunity blocks it). Darksight and Immunity need a carrier in your card pass (e.g. Raccoon Nightcrew, Muskrat); they would replace Stealth and Tangle there.
+  - a) All three
+  - b) Earthquake only
+  - c) None: the Volcano Lair keeps no premiere
+- **Default:** a
+
+**ROGUE4-1. Expedition numbers: bramble Health and foe strength** · Decide · Modes · asked 2026-12-16 · decided a
+- The whole-run sim (900 first runs on the real engine) cleared Act 1 9% of the time with road-strength foes and 40 Health: the 16-card starters lose outright. Foes now bring a share of their road strength (Attack, Health, bramble): fights 80%, elites 72/75/75% by act, bosses 75/70/68%, rivals 75%; the bramble has 50 Health. Act 1 66%, full clear 26%, 7 fights, 23 min (spec 60-70%, 20-30%, 6-7, 20-24). Shells and prices stay as the spec (a Peddler visit buys about one thing).
+  - a) The shares and 50 Health above
+  - b) Road-strength foes, stronger starters only (stage 6)
+- **Default:** a
+
+**ROGUE4-2. Expedition: a fight closed mid-way** · Rule · Modes · asked 2026-12-16 · decided a
+- A refresh or a closed tab mid-fight must not let a player fight a stop again. One rule: a started fight goes on from its saved board (the resume save every fight keeps); if that save is gone (another fight replaced it, or 3 days passed), it counts as lost. A draw also ends the run (it is not a win).
+  - a) Resume from the save, else lost
+  - b) Always lost
+  - c) Fight the stop again
+- **Default:** a
+
+**SKALIGN1-1. Fork premieres on Map 16, but Fork is for octopi only** · Decide · Balance · asked 2026-12-16 · decided c
 - Your sheet premieres Fork on Map 16 (The Long Grass) and no card there is an octopus. SKMAP1-2 a (12-14) kept Fork octopus-only and left Map 16 without a carrier. Built and measured: Pronghorn Racer + Fork leaves the road unchanged (Swift stays its Level 1 skill). Not applied. Default c.
   - a) Pronghorn Racer gets Fork
   - b) An octopus joins The Long Grass list
   - c) Fork leaves Map 16's sheet row and premieres where an octopus is (Map 14)
 - **Default:** c
 
-**SKALIGN1-2. 11 skills first appear on a map but are on no sheet row** · Decide · Skills · asked 2026-12-16
+**SKALIGN1-2. 11 skills first appear on a map but are on no sheet row** · Decide · Skills · asked 2026-12-16 · decided b
 - These skills first appear on these maps' cards, but your Maps 0-40 sheet (canonical/map-skills.json) has no row for them: Map 14 Leader, Map 18 Pack Leader, Map 22 Frostbite, 23 Octolash, 24 Fletcher, 27 Embolden Hit, 28 Loyal, 30 Enfeeble Hit, 31 Unearth, 38 Archer and Herbalist. The panel shows them as "to remove". For each: add it to the sheet on that map, or take it off those cards in your card pass.
   - a) Add them all to the sheet where they appear
   - b) I'll decide per skill in my card pass
 - **Default:** b
 
-**CPULUMBER1-2. Auto-play: win more, or see the big leader more often?** · Choose · Battle · asked 2026-12-16
-- Your 11-02 ask (FIX6): leaders like the Drowned Matriarch should get played. FIX6 saved Lumber up to 2 turns; a 3-4 Lumber leader then landed in about 1 game in 3 and those decks won 13-15%. Now Auto-play pitches for a leader only when that pitch pays for it: dragon decks win about 44%, but the leader lands in about 1 game in 11 (round 6). No tested middle rule kept the wins. The lasting fix is leader prices (LEADSKILL1).
-  - a) Keep the new rule (shipped).
-  - b) Back to FIX6's 2-turn save.
+**PUZZLE1-1. Puzzles: which five kinds?** · Decide · Design · asked 2026-12-16 · decided a
+- Your three: 🔍 Look closer (tap things hidden in the map picture), 🎖️ Drill (a set deck against a set foe and field), 🧩 Paths (tap tiles to turn them until water, light or rails join). Mine: 🔮 Next round (a frozen board; tap what happens, the engine checks) and 🦉 Who goes there? (name a creature from a close-up, its words, its skills). Boards: docs/design/puzzle1-mock/sheet-390.webp.
+  - a) These five
+  - b) Next round becomes One move (find the winning play)
+  - c) Who goes there? becomes Whose tracks? (needs new art)
 - **Default:** a
 
-**ROGUE2-1. Expedition (roguelite): the run map's shape?** · Choose · Modes · asked 2026-12-16
-- Claude's pick, built first: lanes, 3 acts of 3 lanes x 4 rows, move to the same or a neighbouring lane, boss on top, one act per phone screen. The spec lists all 10 shapes with a line each (section 3 and its appendix). Pick another and stage 2 changes the map generator only.
-  - a) Lanes (built)
-  - b) Doors
-  - c) Fixed line
-  - d) Y-road
-  - e) Mini Conquest maps
-  - f) Endless climb
-  - g) Hub and spokes
-  - h) Territory
-  - i) Map cards
-  - j) Board game
+**PUZZLE1-2. Puzzles: where they go in World 1** · Decide · Design · asked 2026-12-16 · decided a
+- 43 puzzles: one on each of Maps 1-40, a second on the finales 20 and 40, one on The Glimmer Depths. At most 2 a map, no kind on neighbouring maps, none on Map 0. Each sits beside the skill or field it teaches (the lantern-beam Paths on Caves & Alcoves, for Illuminate). Firsts: Look closer Map 1, Who goes there? 2, Paths 3, Next round 4, Drill 6.
+  - a) As planned (43)
+  - b) Lighter: every second map (about 22)
+  - c) Start after the first boss (Map 6 on)
 - **Default:** a
 
-**ROGUE2-2. Expedition: how does a run's 16-card army start?** · Choose · Modes · asked 2026-12-16
-- Claude's pick, built first: three themed starters (Riverbank, Skyward, Bogland; Maps 1-6 cards, Level 1, each wins Act 1's first fight 85-90%), three more unlocked in the Ledger. The other 9 options are in the spec (section 2 and its appendix).
-  - a) Three themed (built)
-  - b) Draft
-  - c) Your own deck
-  - d) Tutorial side + random
-  - e) Spirit families
-  - f) Daily fixed
-  - g) 8 fixed + 8 drafted
-  - h) Random with re-rolls
-  - i) Archetype starters
-  - j) 10 cards + 6 picks
+**PUZZLE1-3. The World 1 reward pool: the split** · Decide · Rewards · asked 2026-12-16 · decided a
+- 189 cards no source gives. 59 are natural animals whose skills are all on the Maps 0-40 premier sheet: 42 go to puzzles (Marshal Tuskwell, Epic, on Map 40), 17 to junior achievements (The Bushmaster, Unique, for finding every hidden thing). 53 wait on your skill call; 77 stay out (not natural animals, spells, field cards). 12 card ideas for you fill the gaps.
+  - a) This split
+  - b) All 59 to puzzles; juniors pay Leaves and Dust
+  - c) a), and you review the 53
 - **Default:** a
 
-**ROGUE2-3. Expedition: Awakening names and wording (yours)** · Name · Skills · asked 2026-12-16
-- The run's strongest rewards (BOON1 Awakenings: you pick a trigger and an effect for a card) are your skills' territory. Stage 2-7 build without them (relics reuse the 19 Wildpaths perks, boons reuse run-only card copies); stage 8 adds Awakenings once you name them. The spec's section 6 lists the triggers and effects with placeholder names.
-  - a) I'll name them later; build the rest
-  - b) Use the placeholder names for now
+**PUZZLE1-4. Faction cards: the stacking rule, in your words** · Confirm · Rewards · asked 2026-12-16 · decided a
+- Your words (12-16 22:39): "The 2nd faction pool only unlocks at Map 41 onwards. If somehow the player fully unlocks the pool, the rewards stack up first, until they unlock it at 41." Today a faction card the pool cannot give is skipped or swapped for another card. Proposed player line: "Faction cards waiting: 3. They come with your next faction cards, on Map 41 at the latest."
+  - a) Any faction draw that finds nothing waits, paid with the next release
+  - b) Only once World 1's pool is empty
+  - c) a), and faction packs wait unopened too
 - **Default:** a
-
-**PERFTEL1-1. Player-side speed data: apply the perf_events table ("apply it")** · Approve · Supabase · asked 2026-12-16
-- The hub's Live tab has no player-side speed numbers (page load, pack open, screen switch). supabase/proposed/perftel1-2026-12-16.sql adds one table the game's browsers insert timing rows into (no e-mail, IP or account id; 60 rows an hour per browser, 1,200 an hour overall); only admins read it. Once applied, the client beacon ships and the Live cards fill. Separate and yours: Vercel Web Analytics and Speed Insights are off on the project (an account setting).
-  - a) Apply it; the beacon ships next.
-  - b) Not yet.
-- **Default:** a
-
-**SECREV2-1. Security review: database limits and your account steps ("apply it")** · Approve · Supabase · asked 2026-12-16
-- supabase/proposed/secrev2-2026-12-16.sql: name length cap; limits on rows anyone can add (guest feedback, match logs, decks, refused saves, guilds); removes write grants the no-session role never needs; private live-match and invite channels (inert until a client update). Players see nothing. Your steps: turn on leaked-password protection (Auth > Passwords), MFA on both admin accounts, and say whether to enforce the CSP (report-only since October). Your e-mail was in the public repo: removed from the files, still in git history.
-  - a) Apply it all; I do the account steps.
-  - b) Apply S1-S3 only (S4 with its client package).
-  - c) Not yet.
-- **Default:** a
-
-**IMPROVE1-2. Where did you hear "4 horsemen of Claude"?** · Decide · Workflow · asked 2026-12-14
-- Your 15:09 ask names "the 4 horsemen of claude". No source was found; the best guess is skills, subagents, hooks and MCP, which AGENTTOOLS1 and HOOKS1 already cover. Only you know where the phrase came from.
-  - a) Tell me where (a link, a video or a name)
-  - b) Drop it; the guess is fine
-- **Default:** b
-
-**PIXELLAB-1. Top up PixelLab for the scene-art run? (a purchase: yours only)** · Decide · Art · asked 2026-12-14
-- The scene-art run (ARTRUN1) redraws about 120 pictures for 41 maps: floors, backgrounds, map art. PixelLab is spent; your free Gemini and ChatGPT limits give about 5 pictures a day, so Maps 0-20 floors take about two weeks and all 41 maps about six. Claude never buys; a top-up is yours alone.
-  - a) Stay on the free limits (floors for Maps 0-20 first)
-  - b) I top up PixelLab (Claude then uses it through your Chrome)
-- **Default:** a
-
-**BALROAD5-3. Three too-hard fights only a lower bramble Health reaches** · Decide · Road · asked 2026-12-15
-- No deck from their own lists reaches the band (weakest legal decks 22-44%). Lower Health would (200 games): 17-7 The Cheetah Matriarch 44 -> 62% (target 60), 3-A-4 The Grotto Keeper 16.5 -> 46.5% (67.5), 3-A-5 Bubble Beast 40.5 -> 61% (60). Your 11-04 rule: no lower bramble Health. BALROAD6 tried fields and a side-map deck rule; none works alone. BALROAD7's random deck search found none either.
-  - a) These three cuts as exceptions: 17-7 Health 5 -> 3, 3-A-4 12 -> 3, 3-A-5 15 -> 9
-  - b) Leave them too hard
-- **Default:** a
-
-**BUGSWEEP1-1. Should your own heals skip your Undead units?** · Rule · Battle rules · asked 2026-12-16
-- A heal hurts an Undead unit (ENG26). Heals that pick a random hurt ally (your bramble's mend, Nurse, Herb Refinery) can pick your own Undead and hurt or kill it. The fuzzer saw a bramble kill its own Ashbone Ghoul. Heals that hit everyone (Spring Rain) are not asked about.
-  - a) Picked heals skip your Undead units (they still hurt an enemy's)
-  - b) Keep it: any heal hurts any Undead
-- **Default:** a
-
-## Decided
 
 **ECON2B-1. What an Expedition run pays into the main game** · Decide · Economy · asked 2026-12-16 · decided k
 - Shells, run cards and boons stay in the run (ROGUE2). Guests can play it, so any Leaves, Dust or cards would be a farm. My pick: the day's first finished run gives 20 Trek points (40 for a full clear; at most 8 tiers a month, about 120 Leaves, 120 Dust, 1-2 packs), and Ledger milestones give card backs, frames and titles.
@@ -112,7 +1635,7 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 - **Default:** b
 
 **ECON2B-2. Idle Dust: a player who keeps one deck holds 19.9k spare on day 30** · Decide · Economy · asked 2026-12-16 · decided b
-- Sim, free casual player: 19.9k Dust idle on day 30 against a 12.2k Forge bill; a player who rebuilds every map needs all of it (22.6k). Nothing but levels spends Dust before Map 24. My pick: Foil and Hex finishes open with the Forge (Map 11) at 400 Dust + 200 Leaves and 600 + 300 (was 220 + 550 and 330 + 825, Map 24): idle Dust 19.9k -> 2.0k, pace and cover unchanged.
+- Sim, free casual player: 19.9k Dust idle on day 30 against a 12.2k Forge bill; a player who rebuilds every map needs all of it (22.6k). Nothing but levels spends Dust before Map 24. My pick: Foil and Hex finishes open with the Forge (Map 11) at 400 Dust + 200 Leaves and 430 + 300 (was 220 + 550 and 330 + 825, Map 24): idle Dust 19.9k -> 2.0k, pace and cover unchanged.
   - a) Nothing: it banks for Maps 21-30
   - b) Foil and Hex from Map 11, priced in Dust
   - c) Half the first-clear Dust before Map 11 paid as Leaves
@@ -152,12 +1675,84 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** CPU-LUMBER1 2026-12-16: bramblewood-engine.js aiLeaderToGather; the road is unchanged (the Map reference deals no leader; the CPU keeps LEAD-4).
 
+**CPULUMBER1-2. Auto-play: win more, or see the big leader more often?** · Choose · Battle · asked 2026-12-16 · decided a
+- Your 11-02 ask (FIX6): leaders like the Drowned Matriarch should get played. FIX6 saved Lumber up to 2 turns; a 3-4 Lumber leader then landed in about 1 game in 3 and those decks won 13-15%. Now Auto-play pitches for a leader only when that pitch pays for it: dragon decks win about 44%, but the leader lands in about 1 game in 11 (round 6). No tested middle rule kept the wins. The lasting fix is leader prices (LEADSKILL1).
+  - a) Keep the new rule (shipped).
+  - b) Back to FIX6's 2-turn save.
+- **Default:** a
+
+**ROGUE2-1. Expedition (roguelite): the run map's shape?** · Choose · Modes · asked 2026-12-16 · decided a
+- Claude's pick, built first: lanes, 3 acts of 3 lanes x 4 rows, move to the same or a neighbouring lane, boss on top, one act per phone screen. The spec lists all 10 shapes with a line each (section 3 and its appendix). Pick another and stage 2 changes the map generator only.
+  - a) Lanes (built)
+  - b) Doors
+  - c) Fixed line
+  - d) Y-road
+  - e) Mini Conquest maps
+  - f) Endless climb
+  - g) Hub and spokes
+  - h) Territory
+  - i) Map cards
+  - j) Board game
+- **Default:** a
+
+**ROGUE2-2. Expedition: how does a run's 16-card army start?** · Choose · Modes · asked 2026-12-16 · decided a
+- Claude's pick, built first: three themed starters (Riverbank, Skyward, Bogland; Maps 1-6 cards, Level 1, each wins Act 1's first fight 85-90%), three more unlocked in the Ledger. The other 9 options are in the spec (section 2 and its appendix).
+  - a) Three themed (built)
+  - b) Draft
+  - c) Your own deck
+  - d) Tutorial side + random
+  - e) Spirit families
+  - f) Daily fixed
+  - g) 8 fixed + 8 drafted
+  - h) Random with re-rolls
+  - i) Archetype starters
+  - j) 10 cards + 6 picks
+- **Default:** a
+
+**ROGUE2-3. Expedition: Awakening names and wording (yours)** · Name · Skills · asked 2026-12-16 · decided b
+- The run's strongest rewards (BOON1 Awakenings: you pick a trigger and an effect for a card) are your skills' territory. Stage 2-7 build without them (relics reuse the 19 Wildpaths perks, boons reuse run-only card copies); stage 8 adds Awakenings once you name them. The spec's section 6 lists the triggers and effects with placeholder names.
+  - a) I'll name them later; build the rest
+  - b) Use the placeholder names for now
+- **Default:** a
+
+**PERFTEL1-1. Player-side speed data: apply the perf_events table ("apply it")** · Approve · Supabase · asked 2026-12-16 · decided apply
+- The hub's Live tab has no player-side speed numbers (page load, pack open, screen switch). supabase/proposed/perftel1-2026-12-16.sql adds one table the game's browsers insert timing rows into (no e-mail, IP or account id; 60 rows an hour per browser, 1,200 an hour overall); only admins read it. Once applied, the client beacon ships and the Live cards fill. Separate and yours: Vercel Web Analytics and Speed Insights are off on the project (an account setting). Stays yours: a new table is a schema change, which waits for your "apply it" (CLAUDE.md hard rule).
+  - a) Apply it; the beacon ships next.
+  - b) Not yet.
+- **Default:** a
+
+**SECREV2-1. Security review: database limits and your account steps ("apply it")** · Approve · Supabase · asked 2026-12-16 · decided a
+- supabase/proposed/secrev2-2026-12-16.sql: name length cap; limits on rows anyone can add (guest feedback, match logs, decks, refused saves, guilds); removes write grants the no-session role never needs; private live-match and invite channels (inert until a client update). Players see nothing. Your steps: turn on leaked-password protection (Auth > Passwords), MFA on both admin accounts, and say whether to enforce the CSP (report-only since October). Your e-mail was in the public repo: removed from the files, still in git history. Stays yours: security SQL (grants, policies) and your account settings (CLAUDE.md hard rules).
+  - a) Apply it all; I do the account steps.
+  - b) Apply S1-S3 only (S4 with its client package).
+  - c) Not yet.
+- **Default:** a
+
+**SECREV3-1. Market, raid shards and ranked: three server fixes ("apply it")** · Approve · Supabase · asked 2026-12-16 · decided apply
+- supabase/proposed/secrev3-2026-12-16.sql: a listed card leaves your collection on the server until it sells, is cancelled or expires after 14 days (now one card can back 20 listings). Raid trophy shards get an hourly cap (2,000), plus a fix: a raid's shards past 200 never reach the server today (blossoms past 2,000 the same). Ranked: a result the other side reports before your match ended can be disputed (no rating change). Tested on a local copy. Apply at least a day after the client release (older open tabs). Stays yours: security SQL on player data and rewards (hard rule).
+  - a) Apply it all, a day after the client release
+  - b) Apply the shard and blossom fix (E2) only
+  - c) Not yet
+- **Default:** a
+
 **TESTDEBT2-1. Two challenge skirmishes back to back on Maps 9 and 10** · Decide · Road · asked 2026-12-16 · decided a
 - DF3 placed one challenge skirmish every two maps. Your MAPS2 order (12-12) moved Caves & Alcoves from Map 33 to Map 9, so its 8-5 (Blind Fury) now sits beside Briar Garden's 12-3 (Second Burrow) on Map 10.
   - a) Keep both where the order put them; the test names 8-5 as the one exception
   - b) Drop the challenge from one of them and re-tune that fight
 - **Default:** a
 - **Outcome:** TESTDEBT2 2026-12-16: tests/df3-2026-10-24.js counts every other pair as before.
+
+**IMPROVE1-2. Where did you hear "4 horsemen of Claude"?** · Decide · Workflow · asked 2026-12-14 · decided b
+- Your 15:09 ask names "the 4 horsemen of claude". No source was found; the best guess is skills, subagents, hooks and MCP, which AGENTTOOLS1 and HOOKS1 already cover. Only you know where the phrase came from.
+  - a) Tell me where (a link, a video or a name)
+  - b) Drop it; the guess is fine
+- **Default:** b
+
+**PIXELLAB-1. Top up PixelLab for the scene-art run? (a purchase: yours only)** · Decide · Art · asked 2026-12-14 · decided b
+- The scene-art run (ARTRUN1) redraws about 120 pictures for 41 maps: floors, backgrounds, map art. PixelLab is spent; your free Gemini and ChatGPT limits give about 5 pictures a day, so Maps 0-20 floors take about two weeks and all 41 maps about six. Claude never buys; a top-up is yours alone. Stays yours: Claude never buys (CLAUDE.md hard rule); the free limits run meanwhile.
+  - a) Stay on the free limits (floors for Maps 0-20 first)
+  - b) I top up PixelLab (Claude then uses it through your Chrome)
+- **Default:** a
 
 **FREELV-1. Enhanced copies are never extras; inherited levels count** · Rule · Forge · asked 2026-12-15
 - Owner 17:59: "the disenchant extra copies button should only destroy extra copies past the max limit of that card ... Never destroy enhanced copies." Owner 19:17, on copies whose levels were inherited at the 10-18 switch to per-copy levels: "They count as enhanced. And they count as individually enhanced cards, not spurious grandfathered-in enhancements." A copy above its starting level is never taken by Disenchant extras, Fuse all extras or a melt's extras; melting it refunds its levels.
@@ -177,6 +1772,135 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Leave them
 - **Default:** a
 - **Outcome:** BALROAD7 2026-12-16: road balroad7-2 main 132 / 132 / 0, side 8 / 9 / 2.
+
+**BALROAD9-1. The road is tuned on one seed set and reported on another** · Decide · Road · asked 2026-12-16 · decided a
+- BALROAD5-8 tuned and reported on the same 200 games: 132 fights in band; 400 games on fresh seeds read 114. Now each fight plays 400 games: tune on seeds 7300, accept on 9100 (2+ points closer), and each package reports from its own fresh seed, read once at the end. The push-to-main measure plays a new seed every run, so its readings move by about 2-3 fights.
+  - a) Three seed sets of 400 games: tune, accept, report
+  - b) One seed set of 200 games, as before
+- **Default:** a
+- **Outcome:** BALROAD9 2026-12-16: 47 road decks retuned; Maps 0-20 main fights on its held-out seed (11900) 114 -> 128 in band, 130 -> 133 within 10, 0 beyond 20; side 12 / 12 / 1 (unchanged). Review reverted 10-5 and 11-4 (each gave another fight's reward card a copy).
+
+**BALROAD9-2. Road fights the swap rules cannot bring into band** · Decide · Road · asked 2026-12-16 · decided a
+- Steps, two steps and 24 random legal decks each left these out. Too easy, a stronger card on their list would move them: 1-1, 1-2, 2-2, 2-4, 6-2, 6-3, 4-5, 11-4. Too hard: 4-1 (a weaker card on its list), 17-1 (one point short). Side 3-A-1 / 3-A-2: lists of 2-3 cards. 17-7, 3-A-4, 3-A-5: only a lower Health (BALROAD5-3, your 11-04 rule).
+  - a) Leave them; change their lists in a later package
+  - b) Raise Shields (within 2x the rule) on the too-easy ones now
+- **Default:** a
+- **Outcome:** BALROAD9 2026-12-16: left as they are; list changes for Maps 1-2, 6 and side 3 are the next road lever.
+
+**BALROAD11-1. Maps 21-40 road, round 1: 19 fights retuned** · Decide · Road · asked 2026-12-17 · decided a
+- First tuning of the Maps 21-40 road (owner 12-16 22:50). A scan of 1591 deck and Shield trials (seed 7300, 400 games) found a better deck for 125 fights, but 103 of them add skills to the fight or put a rare card into more fights of its map, against the owner's 23:47 rules. Only the 21 clean ones were tried on seed 9100; 19 closed the gap by 2+ points and were applied (7 by Shield toward the rule, 12 by deck swaps).
+  - a) Apply only rule-clean moves; the rest waits for PHIL1's checks
+  - b) Apply every move that passes on 9100
+- **Default:** a
+- **Outcome:** Seed 9100, main 139 fights: 16 -> 24 in band, 21 -> 30 within 10, 90 -> 84 beyond 20; side 8: 4 / 6 / 2 -> 5 / 6 / 2. Seed 7300: 14 / 18 / 85 -> 25 / 29 / 80. Not yet read on a held-out seed.
+
+**BALROAD11-2. Maps 22-37 reference decks: rebuild them for the current map order?** · Decide · Road · asked 2026-12-17 · decided a
+- Maps 21-40 are measured against only three reference decks. Maps 22-23 use the Map 21 deck, and Maps 24-37 all use the Map 24 deck. That deck holds cards a player first gets on Maps 27-36, because it was built for the map order before MAPS3. The road matches this: Maps 22-23 are too hard, and Maps 25-38 are mostly too easy. Rebuilding the decks would move most fights, so it belongs before the card and deck passes.
+  - a) Rebuild Maps 22-37's reference decks on the current order first, then tune
+  - b) Keep the three decks; tune the fights to them
+- **Default:** a
+- **Outcome:** Maps 22-37 rebuilt from the cards the BAL24 walk players hold there (skirmish_pass decks --pool=walk, GitHub run 49860044876; docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json), baked into WINRATE_REF_DECKS. Maps 21 and 38-40 keep theirs.
+
+**BALROAD11-3. Maps 21-40 road, rounds 2-7: decks under the owner's rules** · Decide · Road · asked 2026-12-17 · decided a
+- After the reference rebuild, the scan kept the owner's rules: no skill new to a fight, and no animal repeated in a deck unless it is the fight's theme. Trials played 100 games on seed 7300 first; survivors played 400, and each pick was accepted on a B seed (9100, or 13100 / 15100 / 17100 for a fight already tried there). Round 1's 21-3 Shield and 23-2 swap were undone.
+  - a) Deck swaps only inside the rules
+  - b) Allow new skills where the gap is large
+- **Default:** a
+- **Outcome:** Held-out seed 211111 (400 games, run 49903284204), Maps 21-40 main 139: 35 in band / 37 within 10 / 81 beyond 20 (78 too easy); side 8: 2 / 2 / 4. Same seed, Maps 0-20 main 130 / 136 / 0, side 14 / 14 / 1 (unchanged). 84 decks moved in rounds 2-7; philosophy check 21-40 clean.
+
+**BALROAD11-4. Maps 22-37 are too easy because their cards are weaker than the player's** · Decide · Road · asked 2026-12-17 · decided a
+- Against the rebuilt reference decks, about 80 Maps 21-40 fights win 90-100%. A player there still fights with the best rewards of Maps 0-21 (Otter Centurion, Rivergate Toll-keeper), and the 21-40 list cards are weaker. Deck swaps cannot close this. Two enemy levels more moved win rates only 10 points (14 -> 19 in band). The 21-40 lists need stronger numbers.
+  - a) Card pass: raise the numbers of the 21-40 list cards, measured map by map
+  - b) Raise the Maps 21-40 enemy levels further
+  - c) Lower the 21-40 curve targets
+- **Default:** a
+- **Outcome:** BALROAD12: 95 list cards lifted inside the budget band (106, then 11 put back in review as Maps 0-20 content: tutorial decks, Pack 2 / 3 extras), owner cards untouched. Seed 9100: Maps 21-40 main 32 -> 44 in band; held-out seed 291111: 48 / 57 / 53, Maps 0-20 128 / 135 / 0. The premise was half wrong: the Maps 22-37 references held Map 41-44 faction cards (BALROAD12-1).
+
+**BALROAD12-1. Maps 22-37 reference decks held cards a player gets only on Maps 41-44** · Decide · Road · asked 2026-12-17 · decided a
+- The reference player's faction draws ignored the rule that a faction card enters the pool on its map, and its starter still held the Otter Centurion (now a Map 43 card). So Maps 22-37 were measured against 3-11 copies of Otter Centurion, Rivergate Toll-keeper and other Map 41-44 cards. The walk now follows the game; Maps 22-37 reference decks were rebuilt.
+  - a) Fix the reference player and rebuild Maps 22-37 references
+  - b) Keep the old references
+- **Default:** a
+- **Outcome:** Seed 9100: Maps 21-40 main 33 / 36 / 82 -> 32 / 37 / 77 (too easy 79 -> 66, too hard 3 -> 11); Maps 0-20 unchanged.
+
+**BALROAD12-2. Maps 21-40 card pass: lift inside the budget band, chosen card by card** · Decide · Road · asked 2026-12-17 · decided a
+- Lifting every weak 21-40 list card made seven maps too hard, so the cards were chosen by measure: about 92%, then about 98% of N; 11 that are also Maps 0-20 content were put back. A further lift to 100% moved nothing. 38 fights stay 20+ too easy (Maps 25, 26, 28, 30, 32, 35, 36, 38) and 12 too hard (Map 29 most): no in-band number reaches them.
+  - a) Next: refill the 21-40 decks from the lifted lists, then enemy levels for the maps still too easy
+  - b) Lift cards past the budget band
+  - c) Lower those maps' targets
+- **Default:** a
+- **Outcome:** After the review (11 cards put back): held-out seed 291111 (run 49927415066) Maps 21-40 main 48 / 57 / 53 (41 too easy, 12 too hard), side 3 / 3 / 4; Maps 0-20 main 128 / 135 / 0, side 14 / 14 / 1; tutorial T-3 / T-4 / T-5 as before. Seed 251111 before the review read 55 / 60 / 50.
+
+**BALROAD13-1. Maps 21-40 road: 41 fight decks refilled from the lifted lists** · Decide · Road · asked 2026-12-17 · decided a
+- The Maps 21-40 decks were picked before BALROAD12 lifted their list cards. 109 fights tried 721 legal decks (leaders, first-clear cards and sizes kept, no skill new to a fight, fossils kept), 100 games then 400 on seed 7300; 49 picks went to seed 9100 and 42 closed their gap by 2+ points; 9-B-4 broke the map-unique card rule (K14) and was put back.
+  - a) Keep the 41
+  - b) Keep none
+- **Default:** a
+- **Outcome:** Maps 21-40 main on B 36 / 43 / 71 -> 56 / 61 / 63; fresh seed 11319158 (run 49957880368) 52 / 60 / 59, side 4 / 4 / 3. Maps 0-20 fresh 132 / 132 / 0, side 14 / 14 / 1.
+
+**BALROAD13-2. Maps 38-40 reference decks rebuilt; those maps are far too easy** · Decide · Road · asked 2026-12-17 · decided a
+- The Maps 38-40 reference decks were Map 21 players (built before MAPS3 moved old Maps 19-21 there). Rebuilt on the walk like Maps 22-37, they win 17-64 points more: 21 of 23 fights are now 20+ too easy (were 10 in band). Deck swaps cannot close that; the lever is the 38-40 lists or enemy levels.
+  - a) Keep the honest references; fix 38-40 by lists / levels next
+  - b) Put the old references back
+- **Default:** a
+- **Outcome:** Fresh seed: Maps 38 / 39 / 40 mean +41 / +40 / +39 points, 0 of 23 in band.
+
+**RAIDRETUNE1-1. Goliath raid back to target at the Map 21 gate: part Shields** · Decide · Raid · asked 2026-12-17 · decided a
+- The card lift made the Goliath's parts easier (Map 21 reference: left 95%, right 68%, tail 91%, core 87%; targets 60 / 40). Each part now has its own Shield (left 250, right 80, tail 190, core 700, raids.json units); it falls with the raid as before. The 13 rotating raid bosses all win 89-100% and have no target yet, so they were measured only.
+  - a) Part Shields
+  - b) Stronger part decks
+  - c) Leave it
+- **Default:** a
+- **Outcome:** Check on fresh games (150 a part, run 49936787015): 62.7 / 61.3 / 61.3 / 42.7%.
+
+**BALROAD14-1. Maps 38-40: own Enemy levels (reversed by the owner)** · Decide · Road · asked 2026-12-17 · decided b
+- Maps 38-40 hold old Maps 19-21 cards and won about 40 points over target. BALROAD14 first gave 27 fights their own Enemy level (6.35-10, schedule 6-7). The owner reversed it on 12-17: levels follow the schedule (BAL2-1 holds); lift the cards there a bit instead, and read those maps against a Map 10 deck too.
+  - a) Own levels
+  - b) Schedule levels; lift the 38-40 cards a little (BALROAD14-4)
+- **Default:** b
+- **Outcome:** All 27 levels back to the schedule; tests bal3 as before.
+
+**BALROAD14-4. Maps 38-40: 26 list cards lifted a little** · Decide · Cards · asked 2026-12-17 · decided a
+- Owner 12-17: overbalance the Maps 38-40 cards a bit. 26 cards in those decks (none in Maps 0-20 content) got BUFF1's fit to 1.08 x N, at most +15% of 3A+H; numbers only, no new skill (Ember Revenant's Level 7 Pounce and Pierce 3 -> 4). E.g. Glacier Yak 5/18 -> 5/20, Deep Cave Troll 5/15 -> 5/19, Ember Revenant 5/14 -> 6/15, Granite Ox Golem 7/26 -> 8/27. 17 sit 101-108% of N (owner-card list).
+  - a) Keep
+  - b) Revert
+- **Default:** a
+- **Outcome:** Fresh 13512347: Maps 38 / 39 / 40 +33 / +33 / +34 (batch about +40). Map 10 deck at their levels: +35 / +12 / +34 -> +32 / +7 / +33.
+
+**BALROAD14-5. Maps 38-40: 7 deck swaps and 4 biome cards on the lists (Shields as before)** · Decide · Road · asked 2026-12-17 · decided a
+- With the levels back, Shields above the rule came back out (owner rule B10: no new Shield overrides for difficulty; above-rule Shields are his call). 7 Maps 38-40 fights keep a swap inside the skirmish rules, read on seed 9100 without the Shield: 38-2, 40-4, 40-7, 40-8, 40-10, 40-A-2, 40-A-4. Ember Revenant, Scree Goat, Cave Pseudoscorpion and Vampire Bat join the Map 40 / 40-A lists; their skills are already in those fights.
+  - a) Keep the 7
+  - b) Keep none
+- **Default:** a
+- **Outcome:** B 9100 (batch Shields): 38-2 91.8 -> 87.8, 40-4 91.3 -> 81.3, 40-7 78.0 -> 65.0, 40-8 85.8 -> 58.0, 40-10 87.0 -> 79.0, 40-A-2 99.0 -> 95.3, 40-A-4 88.0 -> 79.3. 40-9 and the other 19 fights as on batch.
+
+**BALROAD14-2. Map 29's two elites: no Shield** · Decide · Road · asked 2026-12-17 · decided a
+- 29-3 Ghost Well and 29-4 Bleached Ribs won about 30% against targets of 62.5% and 54.6%; their small lists had no legal weaker swap and a lower level changes nothing (their cards start at Level 5). Their Shield goes to 0 (the rule is 22), and 29-3 also swaps one Porcupine Roller for a Macaque.
+  - a) Shield 0
+  - b) Leave them too hard
+- **Default:** a
+- **Outcome:** B 9100: 29-3 32.8 -> 51.0 (still 11 under), 29-4 29.8 -> 47.5 (in band).
+
+**BALROAD14-3. Maps 25-36: a second deck round keeps 5 swaps** · Decide · Road · asked 2026-12-17 · decided a
+- 50 out-of-band fights of Maps 25-36 tried 213 legal decks on seed 7300 (no skill new to a fight, leaders, first-clear cards and sizes kept). 9 picks went to seed 9100 and 5 closed their gap by 2+ points (31-4, 35-2, 35-5, 36-7 and Map 29 above). Swaps barely move Maps 25, 26, 30, 32 and 36: they need the Maps 38-40 levers next.
+  - a) Keep the 5
+  - b) Keep none
+- **Default:** a
+- **Outcome:** 31-4 34.3 -> 69.3 (target 56.1), 35-2 51.5 -> 65.5, 35-5 72.8 -> 70.3, 36-7 57.8 -> 50.0 on B 9100.
+
+**BALROAD10-1. Road fights near a band edge moved toward the centre** · Decide · Road · asked 2026-12-17 · decided a
+- Two fresh seeds read 129 and 123 of 142 in band: about ten fights flip with the seed. 50 fights sat out or within 3 points of an edge. Moves scanned on seeds 7300 (400 games), estimated from both fresh seeds, accepted on 9100 or a second seed 9200 (2+ points closer): 10 swaps and 8 Shields within 2x the rule (down on too-hard 20-2 / 20-4).
+  - a) Keep the accepted moves
+  - b) Swaps only
+- **Default:** a
+- **Outcome:** BALROAD10 2026-12-17: applied (docs/balance/balroad10-fixes-r1/-r2.jsonl). Still out on both seeds, no swap or Shield reaches them: 1-1, 1-2, 2-2, 2-4, 6-2, 6-3 (too easy), 4-1, 17-1, 17-7 (too hard).
+
+**BALROAD10-2. Smugglers' Grotto gets the Oystercatcher on its list** · Decide · Road · asked 2026-12-17 · decided a
+- Side 3's fights played too hard with the Grotto's six cards: 3-A-1 / 3-A-2 on the low edge, 3-A-5 out. The Oystercatcher, a Pebble Beach pack card (the parent map's own; its first map stays 3), replaces a Hermit Crab or a Limpet in four decks. Seeds 9100: 3-A-1 80.8 -> 93, 3-A-2 73.8 -> 85, 3-A-5 42 -> 53.3, 3-A-4 17 -> 23.8.
+  - a) Add it to the list and the four decks
+  - b) Leave the list
+- **Default:** a
+- **Outcome:** BALROAD10 2026-12-17: canonical/map-pools.json mb / mg + oystercatcher (dated _changes line); decks in docs/balance/balroad10-fixes-r3.jsonl.
 
 **BALROAD8-1. The Mycelium Deep (side 8) gets stronger cards on its list** · Decide · Road · asked 2026-12-16 · decided a
 - Side 8 opens after Map 10, so the Map 10 deck met only Map 8 cards: all five fights played too easy, even at 2x Shield. Stronger themed cards a Map 10 player has already met can join its list (their first map stays the same).
@@ -219,6 +1943,12 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Swaps only
 - **Default:** a
 - **Outcome:** BALROAD5 2026-12-15: road balroad5-3 numbers in the CHANGELOG entry.
+
+**BALROAD5-3. Three too-hard fights only a lower bramble Health reaches** · Decide · Road · asked 2026-12-15 · decided a
+- No deck from their own lists reaches the band (weakest legal decks 22-44%). Lower Health would (200 games): 17-7 The Cheetah Matriarch 44 -> 62% (target 60), 3-A-4 The Grotto Keeper 16.5 -> 46.5% (67.5), 3-A-5 Bubble Beast 40.5 -> 61% (60). Your 11-04 rule: no lower bramble Health. BALROAD6 tried fields and a side-map deck rule; none works alone. BALROAD7's random deck search found none either.
+  - a) These three cuts as exceptions: 17-7 Health 5 -> 3, 3-A-4 12 -> 3, 3-A-5 15 -> 9
+  - b) Leave them too hard
+- **Default:** a
 
 **PRICE6-1. Cards the new skill prices push over, beyond the auto re-fit** · Decide · Balance · asked 2026-12-15 · decided a
 - Measured at 1,000 fights, Plunder (Lumber) is 4.76 (priced 1, a Gold guess), Draw on Play 1 5.45 (2.58), Parasite -1.61 (-2.66). Six cards went over their cap by more than the re-fit applies alone (2 points, same body shape).
@@ -614,6 +2344,9 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Take them off; 9-2 gets another reward
 - **Default:** b
 
+**FIXB-DATA-1. Card placements the test triage asked for** · Decide · Cards · asked 2026-12-18
+- Decided by Claude (balance and placement are his calls). Pack tiers follow PACK_SCHEDULE (Map 13 is Pack 3). Ember Revenant: a list card of m3 (Map 39), Pack 5, flag cleared. Cottontail: no pack source (REWARD3), stays on Windfall Orchard's list (road decks 25-1 / 25-2 field it). Caiman Hatchling: off Gatorback Swamp again (TESTDEBT1-1). Archerfish, Owl Sentinel, Permafrost Mammoth, Fiddler Crab Swarm stay listed, each with a statusWhy. B9 reward slots left for a package that owns arena_app.js (re-filling releases cards that fail budget). Reverse any by saying so.
+
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09 · decided superseded
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
   - a) Apply all
@@ -715,6 +2448,10 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - e) Camp Hub
   - f) Card Table
 - **Default:** d
+
+**UIUX1A-1. Shell: layout A is the default; the bar's tabs** · Decide · UI · asked 2026-12-18 · decided a
+- Layout A (Rail + Sheet) is the default; B and C stay in Settings for one release. Phone bar: Home, Map, Camp, Shop, More (Codex, Arena, Dungeons, Profile, Settings in More's sheet). Rail from 768 px: Home, Map, Codex, Camp, Shop, Arena, Dungeons, with Profile and Settings at the foot.
+- **Default:** a
 
 **AIPIPE1-1. Bug tracker for the code agents** · Decide · Tech · asked 2026-12-09 · decided a
 - You mentioned Jira. GitHub Issues is free and already holds the repo; an agent triages each issue into a package. Jira's free plan needs an account you would create.
@@ -9870,6 +11607,176 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 - The Map reference decks of Maps 1, 6, 7 and 9-21 held cards first owned later (Common Starfish and Peregrine Falcon after SKPREM1, Barn Owl, Blue-ringed Octopus, Strangler Fig, Soldier Ant; Map 9 a late map's whole deck since MAPS2).
   - a) Swap only the stale cards for the best owned card (Map 9 rebuilt), then re-tune the road
   - b) Rebuild every deck with the search
+- **Default:** a
+
+**BUGSWEEP1-1. Should your own heals skip your Undead units?** · Rule · Battle rules · asked 2026-12-16 · decided a
+- A heal hurts an Undead unit (ENG26). Heals that pick a random hurt ally (your bramble's mend, Nurse, Herb Refinery) can pick your own Undead and hurt or kill it. The fuzzer saw a bramble kill its own Ashbone Ghoul. Heals that hit everyone (Spring Rain) are not asked about.
+  - a) Picked heals skip your Undead units (they still hurt an enemy's)
+  - b) Keep it: any heal hurts any Undead
+- **Default:** a
+
+**SAVEFAST1-1. Faster progress saves: one database function ("apply it")** · Approve · Supabase · asked 2026-12-16 · decided a
+- supabase/proposed/savefast1-2026-12-16.sql adds progress_patch_v2: a save sends only the keys that changed (a fight about 25 KB instead of an 84 KB upload plus a 45 KB read). It runs as the player, so the existing rules and the shrink guard still apply. It writes only if no other device saved since. No table or row changes; tested on a local copy; rollback is one line. The game works without it (whole blob, one request).
+  - a) Apply it
+  - b) Not yet
+- **Default:** a
+
+**SAVEFAST1-2. Results screen: no "Saving…" wait for the server's reward** · Decide · UI / UX · asked 2026-12-16 · decided 2026-12-16
+- After a signed-in Conquest win, the results' buttons and Quit stayed locked until the server confirmed the currency reward (often 1-3 s, up to 15 s). Now they wait only for the game's own instant record; the server's share arrives in the background, paid once, with a toast if the amount differs. Melt and fuse wait at most 2 s for their check against your other devices. Past that, or offline, the spend goes on, so a copy just spent on another device can pay twice.
+  - a) Wait only for the local record
+  - b) Keep waiting for the server
+- **Default:** a
+- **Outcome:** Decided by Claude (UI / UX is Claude's, owner 12-16 08:20; objective B6 "0 blocking waits"): a). One result per match (ED #9) still holds: the match is marked resolved when it is decided.
+
+**SAVEFAST1-3. Server region: 240 ms per request from Singapore** · Decide · Supabase · asked 2026-12-16 · decided a
+- Every request costs at least about 240 ms from Singapore: the database is in US East (us-east-1). Code cannot remove that. Moving it near Singapore needs a new Supabase project, a copy of all data and a switch of the game's address. It would cut most requests to under 100 ms for players in Asia. It would be slower for players in America or Europe.
+  - a) Not now: decide once we know where players are
+  - b) Plan a move to Singapore
+- **Default:** a
+
+**UIPICK1-1. Home: which directions** · Choose · UI · asked 2026-12-16 · decided 1, 7, 8, 10
+- Ten Home directions on the canvas (Home v2).
+  - Your picks
+
+**UIPICK1-2. Conquest map: direction and the boss** · Choose · UI · asked 2026-12-16 · decided 1 + boss behaviour
+- Ten map directions (Map v2).
+  - Your pick
+
+**UIPICK1-3. Battle board: keep today's, hand like v2 2** · Choose · UI · asked 2026-12-16 · decided today's board, hand like 2
+- Ten battle board directions (Battle v2).
+  - Your pick
+
+**UIPICK1-4. Deck list and deck editor: two pages; Suggest swap** · Choose · UI · asked 2026-12-16 · decided two pages + Suggest swap
+- The deck editor and the list of decks share one page today.
+  - Your call
+
+**PHIL1-1. Tide and Natural Leader: count 0 or half?** · Decide · Cards · asked 2026-12-16 · decided c
+- Your 23:47: "Tide and Natural leader don't count for much." Today the card editor and budget count Tide 0.5 and Natural Leader 1. The new check counts both 0. On Maps 0-40 (466 list cards) no card is over 3 skills either way; 10 sit at 3 (11 with today's count).
+  - a) Both count 0 everywhere (editor, budget count, checks)
+  - b) Both count half
+  - c) Checks only; the editor keeps today's count
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything. It will go by me in the end anyway."): c) the checks count Tide and Natural Leader 0; the card editor and the budget keep today's count. His words say they barely count, no Maps 0-40 card crosses 3 under any reading, and this moves no budget or card number.
+
+**PHIL1-2. One animal twice on a map: where is the line?** · Decide · Map lists · asked 2026-12-16 · decided a
+- Your 23:47: "Not suddenly too much of special animals or archetypal units (like why are there two war elephants on the war map!)". The check flags one animal on 2+ special cards (Very Rare+, war or monster tags, leaders) in a map's fights or list, or on 4+ list cards. Maps 0-20: 7; 21-40: 3. The War Elephants are Map 41 (23-8).
+  - a) This line; fix Maps 21-40 in the card pass, 0-20 stays
+  - b) Stricter: 3+ cards of one animal on a list
+  - c) Looser: special cards only
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything. It will go by me in the end anyway."): a) this line; Maps 21-40 are fixed in the card pass, Maps 0-20 stay (his 'Map0-20 should be fine').
+
+**PHIL1-3. Optimised decks: how often may one leader repeat?** · Decide · Balance · asked 2026-12-16 · decided a
+- Your 23:47: most of your 10 optimised decks lead with the Thistle Baron (7 of 10). The optimiser picked each deck's best leader on its own; 8 of the Baron's 11 wins were within noise of another leader. Proposed: one leader on at most 3 of 10 decks, the next-best leader within noise taking the rest.
+  - a) At most 3 of 10 decks a leader
+  - b) At most half
+  - c) No cap; report only
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything. It will go by me in the end anyway."): a) at most 3 of 10 decks per leader, for account and optimised deck sets (tools/philosophy/check.js P3 flags over 30%); the reference ladder is reported, not judged: it models a player who leads with his best leader.
+
+**SKALIGN2-1. Maps 21-40 premiere layout applied (rows for Maps 21, 22, 24, 28 and the Glimmer Depths and Deep Dark)** · Decide · Balance · asked 2026-12-17 · decided a
+- PREMIER2-1 a: Expose and Prepare premiere on Map 22, Daunt on Map 28. Owl Sentinel moves 21 to 22, Golden Eagle to Eagle Diver on 24, Fruit-bat Familiar joins the Deep Dark. P4 now has no Maps 21-40 map outside 1-4. The Maps 0-20 side rows (Grotto, Sunken Grove, Mycelium Deep) wait for the morning.
+  - a) as done
+  - b) apply the 0-20 side rows too
+- **Default:** a
+
+**SKALIGN2-2. P2 repeats on Maps 26, 30, 40 and the Map 38 list fixed for variety** · Decide · Balance · asked 2026-12-17 · decided a
+- Map 26: Quarry Mole off the list (3 moles). Map 30: Flagellant Vulture to Booming Bittern in 68-4/6/7. Map 40: elite 20-5 led by Obsidian Scorpion, not Deep Cave Troll. Map 38: Marsh Mallow Hare, Newt Doctor, Cave Warlord out for Musk Ox Matriarch, Frost Thistle Lynx, Saiga (tundra, new species). Details in docs/design/skalign2-2026-12-17.md.
+  - a) as done
+- **Default:** a
+
+**BIGITEMS1-1. Talking screen: which of the 10 options?** · Decide · UI · asked 2026-12-17 · decided a
+- Your 12-16 23:04: characters talk, blown up on screen. Ten options are in the plan's section 1.6. The pick: a big cut-out portrait slides in over the live map or board (Hades), with a name plate and one text box; speaker lit, listener dimmed (Fire Emblem); a shout card for a boss's first line (Ace Attorney); in-fight lines stay bubbles.
+  - a) 2, Hades (with 1, 4 and 8 / 10 borrowed)
+  - b) 1, Fire Emblem busts over a dimmed scene
+  - c) 9, sprites standing in the scene (Octopath)
+  - d) another of the 10
+- **Default:** a
+
+**BIGITEMS1-2. Story portraits: cut-out card art, a framed fallback, busts later** · Decide · Art · asked 2026-12-17 · decided a
+- rembg (MIT, installs with pip; already used by ART20) cut 5 of 11 speaker pictures cleanly here with its two models (Shieldback, Swiftpaw, the Traveller, Croaker, Brother Ripple). Small birds, the mole, Burdock and the heron failed. Plan: tools/art/cutout.py runs both models, scores each mask, writes art/portraits/; a failed cut shows the card art in a framed window; busts for the 9 core characters come later (prompts keep a background, then cut). A card's own art is never replaced.
+  - a) as above
+  - b) dedicated art only
+  - c) framed card art only, no cut-outs
+- **Default:** a
+
+**BIGITEMS1-3. Story pacing and skip rules** · Decide · UI · asked 2026-12-17 · decided a
+- Nothing before the first fight. Each scene plays once (replay later from a Story so far shelf). An arrival is 2 lines, a boss 3 at most, a bark in a fight 6 words at most; at most 2 big-screen moments a map and 50 lines in the first hour. A tap completes the line, the next goes on, Skip and Esc end it. A setting: Full / Short / Off. Inside a fight only bubbles; questions stay in the dock.
+  - a) these rules
+  - b) looser: more lines per moment
+  - c) stricter: Short by default
+- **Default:** a
+
+**BIGITEMS1-4. 3D in the game: CSS 3D now, three.js not now** · Decide · UI · asked 2026-12-17 · decided a
+- Card tilt exists already. New: a rare card's first reveal pops out of its frame, and a boss's first meeting steps out of depth, both CSS 3D (0 kB, compositor only). three.js r187 measured here: 133-190 kB gzip plus a second WebGL context, on a first screen already 4.6 MB. The fight board is never tilted. Answers 3D1-1's 'not now' for in-game 3D; Blender clips stay for marketing.
+  - a) CSS 3D for the two moments; three.js not now
+  - b) a three.js trial for the boss intro
+  - c) no 3D
+- **Default:** a
+
+**BIGITEMS1-5. Music: what plays where, free sources only** · Decide · Audio · asked 2026-12-17 · decided a
+- Menu (Grieg) and camp (Satie) pre-rendered; each Maps 0-20 map plays its own MUSIC7 theme (about 0.3 MB, only the current one loads); fights on the live CC0 sampler play the map theme's fight version (Mozart where none); bosses keep the Mountain King plus a sting; raids get Saint-Saëns' Aquarium; the Expedition one original theme; the story screen a short motif per people. Sources: public-domain pieces in our arrangements, CC0 VSCO-2-CE samples, the MIT FluidR3Mono SoundFont, our own themes.
+  - a) this plan
+  - b) keep the Songbook only
+  - c) map themes only, fights unchanged
+- **Default:** a
+
+**BIGITEMS1-6. Cinematic board effects in real fights** · Decide · UI · asked 2026-12-17 · decided a
+- FX8's 11 sequences (meteor, eclipse, lightning, tidal wave, earthquake, eruption, blizzard, aurora, wildfire, swarm, stampede) are built and in the Effects Lab, but no fight plays them. Plan: each plays on the skill or field that owns it; the full sequence the first time a player sees it, then the 1.6x faster Low cut; none above 1x speed; the omen starts when the effect is one round away (Wait 1), as a forecast. A look only: no rule changes.
+  - a) as above
+  - b) full length every time
+  - c) Effects Lab only
+- **Default:** a
+
+**BIGITEMS1-7. Character voices: babble, no text-to-speech** · Decide · Audio · asked 2026-12-17 · decided a
+- Speakers keep StoryUI's babble (one syllable a word, in their people's voice), plus a motif per people on the big screen. Text-to-speech would need 12 languages, voices that suit animals, and page weight; a cloned real voice is out.
+  - a) babble and motifs
+  - b) a text-to-speech narrator for the tutorial
+  - c) both
+- **Default:** a
+
+**BIGITEMS1-8. A plot thread behind the Maps 0-20 bosses?** · Decide · Content · asked 2026-12-17 · decided d
+- STORY2 gives every Maps 0-20 ender lines of its own. Should one of the plot's characters stand behind several of them, so the road builds toward Map 20 (the lore bible's dragon thread)? Names and plot are yours. Until you answer, each boss stands alone and STORY2 writes no thread.
+  - a) none: each boss stands alone
+  - b) Warlord Vesper sends some of them
+  - c) Whisper-of-Ash, hinting at the dragons
+  - d) your own idea
+- **Default:** a
+
+**LEAD1-1. Natural leaders on Maps 0-40: which 3-4 stay?** · Decide · Cards · asked 2026-12-17 · decided a
+- Your 12-17 08:22: "lower the amount of natural leaders from Map0-40 to about 3-4". 12 could be had by Map 40. Kept: Wandering Traveller (start), Legate of Rivergate / Gold-throat Elder (Map 14, one per faction: your LEAD-NAT-1 pair, the factions' Loyal cards lean on them), Yeti Chieftain (Map 40, The Sundered Peak). Wandering Mage keeps it for the story (no source yet). Old Shell, Old Snapjaw, Heron Hag, Echo Matriarch, Drowned Matriarch, Reef Admiral, Pride Queen and Alpha Howler lose the passive and stay on their maps; any card may still lead a CPU fight.
+  - a) Traveller, the faction pair, Yeti Chieftain
+  - b) Traveller, Old Shell, the faction pair
+  - c) Traveller, Echo Matriarch, Pride Queen, Yeti Chieftain
+- **Default:** a
+- **Outcome:** Claude decided (owner 12-16 23:51: "you can change almost everything. It will go by me in the end anyway."): a) one early, one middle (a player holds his own side's), one late; different animals (rat, otter / hummingbird, yeti). Road check of the 8 maps involved: 60 of 61 fights identical, 17-8 32.5 -> 30 (green). Three of the 8 carry your edits: Old Shell and Echo Matriarch are your cards (your live edits gave them Natural Leader), and Heron Hag has your 11-07 edit. Say the word and any of them leads again.
+
+**UIFILTER1-1. Filters: icons and the frequent flow** · Decide · UI · asked 2026-12-18
+- Filter and option rows are walls of text chips. Owner: make your own choices.
+  - Your call
+
+**CARDFIXB-1. Third skills trimmed; three kept as thematic exceptions** · Decide · Cards · asked 2026-12-18
+- 12 of 15 three-skill cards lost one skill and were re-fitted.
+
+**CARDFIXB-2. Cave Pseudoscorpion: 145% of N holds the road up** · Decide · Balance · asked 2026-12-18
+- Cave Pseudoscorpion 3/9 is 145% of N. It is in the player's reference decks on Maps 22-40 and is an enemy on Maps 8-9. Fitting it to 1/5 or 2/5 moves 10-15 points off about 40 fights (GitHub measure, seeds 7300 / 9100).
+
+**FIELDFIX1-1. Road fields: one of its own per map, none before its skill** · Decide · Balance · asked 2026-12-19
+- Your rules (a field of its own on every map; no field naming a skill before its premiere) failed on Maps 0-40. Departures from your TILES1 picks: Twilight (your Map 1 star) to Restless Sky; Sulphur Fumes off 9, Undergrowth off 10, Fern Thicket off 12 (named later skills); Wolf Howl off the Taiga (to Map 27); Volcano on 39 and Lava Spout on 36, not your 39 / 40 stars.
+
+**CHEST3-1. Which chest a dungeon reward opens, and where none** · Decide · UI · asked 2026-12-19
+- Four chest kinds (Wooden 1x3, Iron-Bound 2x3, Gilded 3x4, Bramble 4x4) need a pick rule; some reward paths are not dungeons.
+
+**ROGUE7-1. Roguelite v0.2: artefact names, activity options and four readings** · Decide · Modes · asked 2026-12-23 · decided a
+- 111 artefacts (T1 33, T2 27, T3 22, T4 17, T5 12) and the six activities are built under Claude's names and wording. Readings: the Campfire's Rest is one of its three choices, not a free heal on top; the Shop always sells 3 cards, Trim and an artefact, 3 more cards (40%) and Lean Army (35%) at random; the Temple lays one field a visit for the run; Tech is one module a card (fit, swap, strip), conventional enhancements stack.
+  - a) As built
+  - b) Rename or re-read any of them (say which)
+- **Default:** a
+
+**ROGUE7-2. Expedition foe shares after artefacts and activities** · Decide · Modes · asked 2026-12-23 · decided a
+- The artefacts and activities made Acts 2-3 easy: 1,350 runs gave Act 1 67%, a full clear 33% (Act 3 boss won 90%), against ROGUE4-1's 66% and 26%. Foes now bring: fights 80/80/84% of road strength by act, elites 72/77/80%, bosses 78/74/78%, rivals 75%; Health 50, activities unchanged. On fresh seeds (2 x 450 runs): Act 1 69% and 66%, clear 26% and 26%; 7 fights and 21.5 min for a clear.
+  - a) The shares above
+  - b) Keep ROGUE4-1's shares and weaken the strongest activities
 - **Default:** a
 
 ## Stated rules · 2026-10-21

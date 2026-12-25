@@ -1,3 +1,14 @@
+## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
+- **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
+- **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).
+- **Code:** the screens (`bramblewood-puzzle-ui.js`) and `canonical/puzzles.json` are the lazy group `puzzle` (assets/js/grp-puzzle, cut by `assemble_arena.py`); the app script keeps only the module and the hooks. Test `tests/puzzle2-2026-12-25.js`.
+
+## 2026-12-25 Package CLEANUP1-P1: 1.66 M characters off the app script
+- **Players:** no visible change; the game's main script is 18% smaller (8,983,288 -> 7,322,804 characters, ceiling 9,000,000).
+- **Admin:** the dated designer notes (991 cards) are a lazy `card-notes` data file (`bwData`). The card editor waits for it; the card detail opens at once and adds the note when it arrives. The editor writes a note only when its box was changed, and a live row saved without one gets it back, so a late or failed load never blanks a note.
+- **Card-data hash changed once** (016418801d36 -> 8b619ac4e834) with no card value changed: `creatorNote` is in `COSMETIC` (`bramblewood-integrity.js`), so notes that load later cannot move the hash. The `fold_server_overrides_*` tools read cards.json and skip `creatorNote`: unaffected.
+- **Build:** tables baked by `assemble_arena.py` are compact JSON; a dead first `raid_bosses_literal` is gone. `BW_INLINE=1` keeps the notes inline.
+- **Tests:** new `tests/cleanup1p1-2026-12-25.js`; content19, deck1 and ui24 read compact JSON.
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).
@@ -9,6 +20,10 @@
 - **Players:** phone: the deck is one swipeable row (▾ shows all), the head is compact, only Search and Filters above the cards (sort, kind, level, art size, copy limits inside). PC: deck left, cards right. An empty search offers Clear search; no "Hold Shift" on touch.
 - **Removed:** Manage decks (the back arrow), Add cards button and heading, the how-to line. Delete and New deck are icons.
 - **Decisions (DONE, reversible):** UISWARM1-EDITOR-1..3. Doc `docs/design/uiswarm1/editor.md`; test `tests/uiswarm1-editor-2026-12-25.js`; shots `docs/screens/uiswarm1/editor-*`.
+## 2026-12-25 Package PROFILE2: a calmer Profile
+- **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
+- **Cut** (PROFILE2-1, reversible): the three stat tiles, captions, Hobby, the second Sign out, the empty match log.
+- **Shots:** `docs/screens/profile2/`.
 
 ## 2026-12-25 Package CRIT1-2 EXLEAK2: "Card Collector" counts the cards you own
 - **Players:** the "Own 50 / 100 / 200 cards" achievements (Card Collector, Bramble Archivist, Complete the Codex) count the cards you own (unlocked or held copies). They fired after one Expedition match, whose Level 10 copies (`'<id>~rg10~ex'` / `'~exf'`) were counted, and for a new guest right after Tutorial I, because the 48 cards that ship unlocked counted though nobody owns them (same cause: the count read "not locked", not ownership). The Profile's showcase list offers only owned cards (it listed those copies too). The Deck tab no longer opens over a live fight (QA check).

@@ -192,5 +192,5 @@ const keys = new Set(P.flatMap(p=> [p.title, p.line, p.tip].concat(p.kind === 'l
 const noText = [...keys].filter(k=> !TEXT[k]), noPack = [...keys].filter(k=> TEXT[k] && LANGS.some(l=> !packs[l][TEXT[k]])).map(k=> k);
 ok(keys.size === 163 && !noText.length && !noPack.length, `${keys.size} puzzle texts (titles, lines, tips, kinds, find labels) in the TEXT table and all 12 packs` + (noText.length || noPack.length ? ': ' + noText.concat(noPack).slice(0, 8).join(', ') : ''));
 const asm = fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8');
-ok(/var __PUZZLES__ = " \+ _page_json\("canonical\/puzzles\.json"/.test(asm) && asm.includes('"bramblewood-puzzle.js"'), 'the build loads canonical/puzzles.json as __PUZZLES__ and bramblewood-puzzle.js (assemble_arena.py)');
+ok(/BramblewoodPuzzle\.setData\(" \+ _page_json\("canonical\/puzzles\.json"/.test(asm) && asm.includes('"bramblewood-puzzle.js"'), 'the build loads bramblewood-puzzle.js and gives it canonical/puzzles.json through setData (assemble_arena.py; PUZZLE2: in the lazy group)');
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);
