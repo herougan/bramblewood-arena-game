@@ -3,10 +3,10 @@
  "who": "never reads, taps the brightest button (phone)",
  "simulated": true,
  "speed": 4,
- "end": "out of time",
+ "end": "gave up on m1:0-3:Farm Raid after 12 losses in a row",
  "steps": {
   "title": {
-   "min": 0.2744666666666667,
+   "min": 0.2733333333333333,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,41 +14,48 @@
    "lost": 0
   },
   "faction": {
-   "min": 0.1028,
+   "min": 0.16166666666666665,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
    "fights": 1,
-   "lost": 0,
-   "scrolls": 24
+   "lost": 0
   },
   "tutorial 1": {
-   "min": 0.9434666666666667,
-   "taps": 7,
-   "nothing": 0,
-   "dead": 1,
-   "fights": 0,
-   "lost": 0,
-   "popups": 1
-  },
-  "after tutorial 1": {
-   "min": 0.03693333333333333,
-   "taps": 1,
+   "min": 0.7274666666666666,
+   "taps": 6,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
    "lost": 0
   },
-  "map 0": {
-   "min": 43.23540000000017,
-   "taps": 190,
+  "after tutorial 1": {
+   "min": 0.29153333333333337,
+   "taps": 5,
    "nothing": 0,
-   "dead": 74,
-   "fights": 9,
-   "lost": 6,
-   "popups": 61,
-   "offSlots": 32,
-   "scrolls": 192
+   "dead": 0,
+   "fights": 1,
+   "lost": 0
+  },
+  "tutorial 2": {
+   "min": 1.3666666666666667,
+   "taps": 8,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0,
+   "offSlots": 1
+  },
+  "map 0": {
+   "min": 72.95606666666697,
+   "taps": 255,
+   "nothing": 3,
+   "dead": 27,
+   "fights": 16,
+   "lost": 14,
+   "scrolls": 1,
+   "offSlots": 74,
+   "refused": 7
   }
  },
  "fights": [
@@ -58,8 +65,8 @@
    "step": "tutorial 1",
    "res": "won",
    "rounds": 3,
-   "min": 0.94,
-   "taps": 7,
+   "min": 0.73,
+   "taps": 6,
    "me": "8/8",
    "foe": "0/5",
    "noPlay": 0,
@@ -70,17 +77,17 @@
   {
    "n": 2,
    "node": "tutorial 2",
-   "step": "map 0",
+   "step": "tutorial 2",
    "res": "won",
-   "rounds": 7,
-   "min": 2.95,
-   "taps": 16,
-   "me": "5/9",
+   "rounds": 5,
+   "min": 1.37,
+   "taps": 8,
+   "me": "7/9",
    "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "Duckling 16",
-    "Pond Duck 6"
+    "Duckling 10",
+    "Minnow 6"
    ]
   },
   {
@@ -88,15 +95,15 @@
    "node": "m1:0-1:Pond Patrol",
    "step": "map 0",
    "res": "won",
-   "rounds": 5,
-   "min": 1.68,
-   "taps": 8,
-   "me": "15/15",
+   "rounds": 7,
+   "min": 1.57,
+   "taps": 7,
+   "me": "13/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Rock Pigeon 6",
-    "Cottontail 4"
+    "Minnow 8",
+    "Rock Pigeon 8"
    ]
   },
   {
@@ -104,211 +111,339 @@
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 7,
-   "min": 2.81,
+   "rounds": 11,
+   "min": 3.61,
    "taps": 11,
    "me": "0/15",
-   "foe": "6/6",
+   "foe": "2/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 39",
-    "Ant Scout 15"
+    "Honey Bee 58",
+    "Chipmunk 44"
    ],
-   "why": "most damage: Honey Bee 39, Ant Scout 15"
+   "why": "most damage: Honey Bee 58, Chipmunk 44"
   },
   {
    "n": 5,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 12,
-   "min": 6.53,
-   "taps": 28,
+   "rounds": 10,
+   "min": 3.01,
+   "taps": 10,
    "me": "0/15",
-   "foe": "3/6",
+   "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 53",
-    "Brown Trout 32"
+    "Honey Bee 47",
+    "Brown Trout 26"
    ],
-   "why": "most damage: Honey Bee 53, Brown Trout 32"
+   "why": "most damage: Honey Bee 47, Brown Trout 26"
   },
   {
    "n": 6,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
-   "res": "lost",
-   "rounds": 10,
-   "min": 4.81,
-   "taps": 19,
-   "me": "0/15",
-   "foe": "6/6",
-   "noPlay": 0,
-   "top": [
-    "Honey Bee 34",
-    "House Cat 28"
-   ],
-   "why": "most damage: Honey Bee 34, House Cat 28"
-  },
-  {
-   "n": 7,
-   "node": "m1:0-2:Thicket Swarm",
-   "step": "map 0",
    "res": "won",
-   "rounds": 5,
-   "min": 2.49,
-   "taps": 11,
-   "me": "12/15",
+   "rounds": 10,
+   "min": 3.38,
+   "taps": 12,
+   "me": "10/15",
    "foe": "0/6",
    "noPlay": 0,
    "top": [
-    "House Cat 10",
-    "Honey Bee 4"
+    "Chipmunk 32",
+    "Ant Scout 19"
    ]
+  },
+  {
+   "n": 7,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.44,
+   "taps": 13,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 55",
+    "Common Shrew 36"
+   ],
+   "why": "most damage: Ant Scout 55, Common Shrew 36"
   },
   {
    "n": 8,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
-   "rounds": 9,
-   "min": 4.89,
-   "taps": 21,
+   "rounds": 17,
+   "min": 6.71,
+   "taps": 22,
    "me": "0/15",
-   "foe": "12/12",
+   "foe": "9/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 32",
-    "Farm Dog 26"
+    "Farm Dog 106",
+    "Ant Scout 43"
    ],
-   "why": "most damage: Ant Scout 32, Farm Dog 26"
+   "why": "most damage: Farm Dog 106, Ant Scout 43"
   },
   {
    "n": 9,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
-   "rounds": 10,
-   "min": 5.61,
-   "taps": 22,
+   "rounds": 12,
+   "min": 4.67,
+   "taps": 14,
    "me": "0/15",
    "foe": "12/12",
    "noPlay": 0,
    "top": [
-    "Ant Scout 38",
-    "Common Shrew 32"
+    "Farm Dog 64",
+    "Ant Scout 33"
    ],
-   "why": "most damage: Ant Scout 38, Common Shrew 32"
+   "why": "most damage: Farm Dog 64, Ant Scout 33"
   },
   {
    "n": 10,
    "node": "m1:0-3:Farm Raid",
    "step": "map 0",
    "res": "lost",
+   "rounds": 11,
+   "min": 4.29,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 24",
+    "Ant Scout 23"
+   ],
+   "why": "most damage: Farm Dog 24, Ant Scout 23"
+  },
+  {
+   "n": 11,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 13,
+   "min": 4.86,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 50",
+    "Common Shrew 32"
+   ],
+   "why": "most damage: Farm Dog 50, Common Shrew 32"
+  },
+  {
+   "n": 12,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
    "rounds": 12,
-   "min": 5.98,
-   "taps": 21,
+   "min": 5.8,
+   "taps": 23,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 40",
+    "Ant Scout 30"
+   ],
+   "why": "most damage: Farm Dog 40, Ant Scout 30"
+  },
+  {
+   "n": 13,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.05,
+   "taps": 13,
    "me": "0/15",
    "foe": "10/12",
    "noPlay": 0,
    "top": [
-    "Farm Dog 46",
-    "Ant Scout 30"
+    "Farm Dog 44",
+    "Chipmunk 20"
    ],
-   "why": "most damage: Farm Dog 46, Ant Scout 30"
+   "why": "most damage: Farm Dog 44, Chipmunk 20"
+  },
+  {
+   "n": 14,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 4.51,
+   "taps": 14,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 46",
+    "House Cat 34"
+   ],
+   "why": "most damage: Farm Dog 46, House Cat 34"
+  },
+  {
+   "n": 15,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.05,
+   "taps": 13,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 34",
+    "Chipmunk 24"
+   ],
+   "why": "most damage: Farm Dog 34, Chipmunk 24"
+  },
+  {
+   "n": 16,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 14,
+   "min": 5.19,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 43",
+    "Farm Dog 40"
+   ],
+   "why": "most damage: Ant Scout 43, Farm Dog 40"
+  },
+  {
+   "n": 17,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 13,
+   "min": 4.88,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "7/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 30",
+    "Common Shrew 26"
+   ],
+   "why": "most damage: Farm Dog 30, Common Shrew 26"
+  },
+  {
+   "n": 18,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 13,
+   "min": 5.77,
+   "taps": 21,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Common Shrew 44",
+    "Ant Scout 28"
+   ],
+   "why": "most damage: Common Shrew 44, Ant Scout 28"
   }
  ],
  "events": [
   {
-   "step": "tutorial 1",
-   "kind": "nothing for 8 s",
-   "what": "tap on empty ground, to close a card pop-up",
-   "shot": "skimmer-01-dead-empty.jpg"
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on card Pond Duck to slot 0",
-   "shot": "skimmer-02-dead-card.jpg"
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Pond Duck to slot 0; let go over #npcPromptOverlay; on screen: Wandering Traveller Good first fight. The road ahead is toug; [null,null,null,nu",
-   "shot": "skimmer-03-card-did-not-land.jpg"
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on empty ground, to close a card pop-up",
-   "shot": null,
-   "n": 60
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on card Acorn Chipmunk to slot 0",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Acorn Chipmunk to slot 0; let go over coach-tip:Initiative: whoever hold; on screen: Initiative: whoever holds the coin hits first. It swaps ev",
-   "shot": null
+   "step": "tutorial 2",
+   "kind": "slot off the screen",
+   "what": "1 of 2 free slots cannot be reached at 390 px",
+   "shot": "skimmer-01-slot-off-screen.jpg"
   },
   {
    "step": "map 0",
    "kind": "slot off the screen",
    "what": "1 of 2 free slots cannot be reached at 390 px",
-   "shot": "skimmer-04-slot-off-screen.jpg",
-   "n": 31
+   "shot": null,
+   "n": 71
   },
   {
    "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Duck Paddler to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: Wait: rounds until this card can attack. It goes down by 1 e; [null,false",
-   "shot": null,
-   "n": 3
+   "kind": "slot off the screen",
+   "what": "2 of 4 free slots cannot be reached at 390 px",
+   "shot": null
   },
   {
    "step": "map 0",
    "kind": "slot off the screen",
    "what": "1 of 3 free slots cannot be reached at 390 px",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "nothing for 8 s",
+   "what": "tap on #n3fSpeed \"Playback speed\"",
+   "shot": "skimmer-02-dead-n3fSpeed.jpg",
+   "n": 26
+  },
+  {
+   "step": "map 0",
+   "kind": "hit nothing",
+   "what": "aimed at #n3fPass \"PASS\"",
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Common Carp to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: Swarm:",
+   "shot": "skimmer-03-card-did-not-land.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Burrow Rabbit to slot -4; let go over w2cell=1:s-4,slot=-4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: Wet:",
    "shot": null
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Shell-Cracker to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: Wait: rounds until this card can attack. It goes down by 1 e; [null,fals",
+   "what": "touch drag: card Brown Trout to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: Foragi",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
    "kind": "nothing for 8 s",
-   "what": "tap on #n3fSpeed \"Playback speed\"",
-   "shot": "skimmer-05-dead-n3fSpeed.jpg",
-   "n": 12
+   "what": "tap on card leader to slot -5",
+   "shot": "skimmer-04-dead-card.jpg"
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Shell-Cracker to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: Wet: takes 1 more from lightning, which runs on to Wet neigh; [null,fals",
+   "what": "touch drag: card Shell-Cracker to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: Fora",
    "shot": null,
-   "n": 3
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Minnow to slot -4; let go over w2cell=1:s-4,slot=-4; on screen: Foraging: +N Berry each turn. 3 Berries heal your most hurt ; [null,false,null,",
-   "shot": null,
-   "n": 3
+   "n": 2
   }
  ],
  "dialogs": {
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 1.4,
+   "sec": 1.8,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|Drag a card onto the field.": {
+   "n": 1,
+   "sec": 7.8,
    "words": 6,
    "step": "tutorial 1"
   },
@@ -319,133 +454,136 @@
    "step": "tutorial 1"
   },
   "toast|Effects lowered for smoother play": {
-   "n": 1,
-   "sec": 11.2,
+   "n": 2,
+   "sec": 9.7,
    "words": 5,
    "step": "tutorial 1"
   },
   "tip|⏭ Done? Press Pass to end your turn.": {
    "n": 1,
-   "sec": 1,
+   "sec": 5.9,
    "words": 8,
    "step": "tutorial 1"
   },
   "tip|Cards hit the card in front of them. No card in front? They ": {
    "n": 1,
-   "sec": 0.9,
+   "sec": 1,
    "words": 18,
    "step": "tutorial 1"
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 4.1,
+   "sec": 4.2,
    "words": 87,
-   "step": "map 0"
+   "step": "after tutorial 1"
   },
   "tip|Tap T-#, then press Fight.": {
    "n": 1,
-   "sec": 1.2,
+   "sec": 1.3,
    "words": 5,
-   "step": "map 0"
-  },
-  "tip|Press Fight.": {
-   "n": 1,
-   "sec": 1.6,
-   "words": 2,
-   "step": "map 0"
+   "step": "after tutorial 1"
   },
   "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
    "n": 1,
-   "sec": 1.8,
+   "sec": 1.7,
    "words": 25,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Drag your leader onto the field.": {
    "n": 1,
-   "sec": 24.2,
+   "sec": 9.2,
    "words": 6,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
    "n": 1,
-   "sec": 0.9,
+   "sec": 1,
    "words": 13,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Watch it go down by # next round.": {
    "n": 1,
-   "sec": 1.1,
+   "sec": 7.1,
    "words": 8,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
    "n": 1,
    "sec": 1,
    "words": 13,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Wait: rounds until this card can attack. It goes down by # e": {
-   "n": 5,
-   "sec": 1096.3,
+   "n": 9,
+   "sec": 1863.8,
    "words": 16,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
    "n": 1,
-   "sec": 12.8,
+   "sec": 4.6,
    "words": 27,
    "step": "map 0"
   },
-  "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
+  "toast|Win #-# and #-# to open your Camp. Each fight costs Energy.": {
    "n": 1,
    "sec": 2.5,
-   "words": 14,
+   "words": 12,
+   "step": "map 0"
+  },
+  "toast|Fights cost Energy (# back every # min). Road is your map, T": {
+   "n": 1,
+   "sec": 4.1,
+   "words": 17,
+   "step": "map 0"
+  },
+  "toast|# card added to your collection.": {
+   "n": 1,
+   "sec": 4.8,
+   "words": 6,
+   "step": "map 0"
+  },
+  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
+   "n": 4,
+   "sec": 1071.6,
+   "words": 16,
    "step": "map 0"
   },
   "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
    "n": 1,
-   "sec": 159.9,
+   "sec": 383.3,
    "words": 14,
    "step": "map 0"
   },
   "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
-   "n": 2,
-   "sec": 515.4,
+   "n": 3,
+   "sec": 732.5,
    "words": 20,
-   "step": "map 0"
-  },
-  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
-   "n": 1,
-   "sec": 303.7,
-   "words": 16,
    "step": "map 0"
   }
  },
- "errors": [
-  "map 0: Unable to preventDefault inside passive event listener due to target being treated as passive. See https://www.chromestatus.com/feature/5093566007214080",
-  "map 0: Unable to preventDefault inside passive event listener due to target being treated as passive. See https://www.chromestatus.com/feature/5093566007214080"
- ],
+ "errors": [],
  "english": [],
  "places": {
   "page title": 2,
-  "page home": 2,
+  "page home": 1,
   "page faction": 1,
   "page fight": 5,
-  "page play:conquest": 10,
-  "page results": 10,
+  "page play:conquest": 21,
+  "page results": 17,
   "page starter": 3,
   "page npc": 1,
-  "page versus": 9
+  "page versus": 21
  },
  "shots": [
   {
-   "kind": "dead empty",
-   "f": "skimmer-01-dead-empty.jpg",
-   "step": "tutorial 1"
+   "kind": "slot off screen",
+   "f": "skimmer-01-slot-off-screen.jpg",
+   "step": "tutorial 2"
   },
   {
-   "kind": "dead card",
-   "f": "skimmer-02-dead-card.jpg",
+   "kind": "dead #n3fSpeed",
+   "f": "skimmer-02-dead-n3fSpeed.jpg",
    "step": "map 0"
   },
   {
@@ -454,20 +592,15 @@
    "step": "map 0"
   },
   {
-   "kind": "slot off screen",
-   "f": "skimmer-04-slot-off-screen.jpg",
-   "step": "map 0"
-  },
-  {
-   "kind": "dead #n3fSpeed",
-   "f": "skimmer-05-dead-n3fSpeed.jpg",
+   "kind": "dead card",
+   "f": "skimmer-04-dead-card.jpg",
    "step": "map 0"
   },
   {
    "kind": "end map 0",
-   "f": "skimmer-06-end-map-0.jpg",
+   "f": "skimmer-05-end-map-0.jpg",
    "step": "map 0"
   }
  ],
- "real": 720
+ "real": 1141
 }

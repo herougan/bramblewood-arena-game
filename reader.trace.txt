@@ -1,183 +1,573 @@
-11:48:24 [title] title: #loginNameInput "Thistle"
-11:48:46 [title] title: #loginSubmitBtn "Enter the Grove"
-11:48:48 [faction] home: #startBtn "▶ Start"
-11:49:06 [faction] faction: #factionRandomBtn "Random Let the river decide"
-11:49:31 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:49:42 [tutorial 1] fight: card Pond Duck to slot 0
-11:50:04 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:50:14 [tutorial 1] fight: card Duckling to slot -1
-11:50:25 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:50:37 [tutorial 1] fight: card Minnow to slot -2
-11:51:11 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
-11:51:21 [map 0] starter: #ssAdd "Take my deck"
-11:51:50 [map 0] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
-11:51:53 [map 0] play:conquest: #cnpFightBtn "Fight"
-11:51:55 [map 0] fight: card Pond Duck to slot 0
-11:52:26 [map 0] npc: #npcPromptOk "Okay"
-11:52:43 [map 0] fight: card leader to slot 0
-11:53:02 [map 0] fight: btn:Next ▶ "Next ▶"
-11:53:12 [map 0] fight: card Pond Duck to slot -1
-11:53:29 [map 0] fight: card Pond Duck to slot 1
-11:53:53 [map 0] fight: btn:Next ▶ "Next ▶"
-11:53:58 [map 0] fight: card Pond Duck to slot 1
-11:54:09 [map 0] fight: btn:Got it "Got it"
-11:54:17 [map 0] fight: card Acorn Chipmunk to slot -2
-11:54:36 [map 0] fight: card Minnow to slot -3
-11:54:56 [map 0] results: #wlPrimaryBtn "Claim Rewards"
-11:54:59 [map 0] starter: #ssAdd "Add to deck"
-11:55:20 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
-11:55:36 [map 0] fight: card leader to slot 0
-11:55:59 [map 0] fight: card Common Carp to slot -1
-11:56:16 [map 0] fight: card Rivergate Recruit to slot -2
-11:56:34 [map 0] fight: card Minnow to slot -3
-11:56:54 [map 0] fight: card Rock Pigeon to slot -4
-11:57:21 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
-11:57:28 [map 0] fight: card leader to slot 0
-11:57:48 [map 0] fight: btn:Got it "Got it"
-11:57:53 [map 0] fight: card Shell-Cracker to slot -1
-11:58:05 [map 0] fight: btn:Got it "Got it"
-11:58:12 [map 0] fight: card Rivergate Recruit to slot -2
-11:58:31 [map 0] fight: card Shell-Cracker to slot -3
-11:58:53 [map 0] fight: card Common Carp to slot 1
-11:59:18 [map 0] fight: card Meadow Frog to slot 2
-11:59:29 [map 0] fight: btn:Got it "Got it"
-11:59:34 [map 0] play:conquest: #n3fPass "PASS"
-11:59:36 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
-11:59:50 [map 0] fight: card leader to slot 0
-12:00:14 [map 0] fight: card Burrow Rabbit to slot -1
-12:00:26 [map 0] fight: btn:Got it "Got it"
-12:00:32 [map 0] fight: card Shell-Cracker to slot 1
-12:00:52 [map 0] fight: card Farm Dog to slot -2
-12:01:17 [map 0] fight: card Common Carp to slot -3
-12:01:41 [map 0] fight: card Otter Ferryman to slot -4
-12:02:08 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:21 [map 0] fight: btn:Got it "Got it"
-12:02:25 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:36 [map 0] fight: card Rivergate Recruit to slot -5
-12:02:48 [map 0] fight: pitch Brown Trout
-12:02:58 [map 0] fight: #n3fPass "PASS"
-12:03:24 [map 0] fight: card Rivergate Recruit to slot 2
-12:03:53 [map 0] fight: card Shell-Cracker to slot -5
-12:04:05 [map 0] fight: card Shell-Cracker to slot -5
-12:04:16 [map 0] fight: card Shell-Cracker to slot -5
-12:04:28 [map 0] fight: pitch Minnow
-12:04:39 [map 0] fight: #n3fPass "PASS"
-12:05:07 [map 0] fight: card Shell-Cracker to slot -5
-12:05:19 [map 0] fight: card Shell-Cracker to slot -5
-12:05:30 [map 0] fight: card Shell-Cracker to slot -5
-12:05:42 [map 0] fight: pitch Fleetfoot'd
-12:05:53 [map 0] fight: #n3fPass "PASS"
-12:06:23 [map 0] fight: card Shell-Cracker to slot -5
-12:06:35 [map 0] fight: card Shell-Cracker to slot -5
-12:06:48 [map 0] fight: card Shell-Cracker to slot -5
-12:07:00 [map 0] fight: pitch Rock Pigeon
-12:07:10 [map 0] fight: #n3fPass "PASS"
-12:07:43 [map 0] fight: card Shell-Cracker to slot 3
-12:08:05 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:08:18 [map 0] fight: card leader to slot 0
-12:08:42 [map 0] fight: card Rivergate Recruit to slot -1
-12:08:59 [map 0] fight: card Otter Ferryman to slot -2
-12:09:20 [map 0] fight: card Otter Kit to slot -3
-12:09:43 [map 0] fight: card Harvest Mouse to slot -4
-12:10:10 [map 0] fight: card Rock Pigeon to slot -5
-12:10:23 [map 0] fight: card Rock Pigeon to slot -5
-12:10:35 [map 0] fight: card Rock Pigeon to slot -5
-12:10:47 [map 0] fight: pitch Honey Bee
-12:10:57 [map 0] fight: #n3fPass "PASS"
-12:11:21 [map 0] fight: card Burrow Rabbit to slot -5
-12:11:32 [map 0] fight: card Burrow Rabbit to slot -5
-12:11:44 [map 0] fight: card Burrow Rabbit to slot -5
-12:11:55 [map 0] fight: pitch Rock Pigeon
-12:12:06 [map 0] fight: #n3fPass "PASS"
-12:12:31 [map 0] fight: card Burrow Rabbit to slot -5
-12:12:42 [map 0] fight: card Burrow Rabbit to slot -5
-12:12:54 [map 0] fight: card Burrow Rabbit to slot -5
-12:13:05 [map 0] fight: pitch Meadow Frog
-12:13:16 [map 0] fight: #n3fPass "PASS"
-12:13:43 [map 0] fight: card Burrow Rabbit to slot -5
-12:13:56 [map 0] fight: card Burrow Rabbit to slot -5
-12:14:08 [map 0] fight: card Burrow Rabbit to slot -5
-12:14:21 [map 0] fight: pitch Minnow
-12:14:33 [map 0] fight: #n3fPass "PASS"
-12:14:59 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:15:06 [map 0] fight: card Rivergate Recruit to slot 0
-12:15:27 [map 0] fight: card leader to slot -1
-12:15:47 [map 0] fight: card Rivergate Recruit to slot -2
-12:16:06 [map 0] fight: card Farm Dog to slot -3
-12:16:28 [map 0] fight: card Shell-Cracker to slot -4
-12:16:54 [map 0] fight: card Meadow Frog to slot -5
-12:17:06 [map 0] fight: card Meadow Frog to slot -5
-12:17:19 [map 0] fight: card Meadow Frog to slot -5
-12:17:31 [map 0] fight: pitch Meadow Frog
-12:17:42 [map 0] fight: #n3fPass "PASS"
-12:18:04 [map 0] fight: card Otter Ferryman to slot -5
-12:18:15 [map 0] fight: card Otter Ferryman to slot -5
-12:18:27 [map 0] fight: card Otter Ferryman to slot -5
-12:18:38 [map 0] fight: pitch Brown Trout
-12:18:49 [map 0] fight: #n3fPass "PASS"
-12:19:13 [map 0] fight: card Otter Ferryman to slot 1
-12:19:40 [map 0] fight: card Fleetfoot'd to slot -5
-12:19:51 [map 0] fight: card Fleetfoot'd to slot -5
-12:20:03 [map 0] fight: card Fleetfoot'd to slot -5
-12:20:14 [map 0] fight: pitch Fleetfoot'd
-12:20:25 [map 0] fight: #n3fPass "PASS"
-12:20:51 [map 0] fight: card Burrow Rabbit to slot 2
-12:21:19 [map 0] fight: card Shell-Cracker to slot -5
-12:21:32 [map 0] fight: card Shell-Cracker to slot -5
-12:21:44 [map 0] fight: card Shell-Cracker to slot -5
-12:21:56 [map 0] fight: pitch Otter Kit
-12:22:07 [map 0] fight: #n3fPass "PASS"
-12:22:35 [map 0] fight: card Shell-Cracker to slot -5
-12:22:47 [map 0] fight: card Shell-Cracker to slot -5
-12:23:00 [map 0] fight: card Shell-Cracker to slot -5
-12:23:12 [map 0] fight: pitch Rock Pigeon
-12:23:23 [map 0] fight: #n3fPass "PASS"
-12:23:54 [map 0] fight: card Shell-Cracker to slot -5
-12:24:08 [map 0] fight: card Shell-Cracker to slot -5
-12:24:21 [map 0] fight: card Shell-Cracker to slot -5
-12:24:33 [map 0] fight: pitch Chipmunk
-12:24:45 [map 0] fight: #n3fPass "PASS"
-12:25:01 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:25:14 [map 0] fight: card Rivergate Recruit to slot 0
-12:25:38 [map 0] fight: card leader to slot -1
-12:25:57 [map 0] fight: card Farm Dog to slot -2
-12:26:18 [map 0] fight: card Shell-Cracker to slot -3
-12:26:40 [map 0] fight: card Otter Ferryman to slot -4
-12:27:05 [map 0] fight: card Rivergate Recruit to slot -5
-12:27:17 [map 0] fight: card Rivergate Recruit to slot -5
-12:27:29 [map 0] fight: card Rivergate Recruit to slot -5
-12:27:41 [map 0] fight: pitch Minnow
-12:27:51 [map 0] fight: #n3fPass "PASS"
-12:28:13 [map 0] fight: card Rivergate Recruit to slot -5
-12:28:24 [map 0] fight: card Rivergate Recruit to slot -5
-12:28:35 [map 0] fight: card Rivergate Recruit to slot -5
-12:28:47 [map 0] fight: pitch Honey Bee
-12:28:58 [map 0] fight: #n3fPass "PASS"
-12:29:20 [map 0] fight: card Rivergate Recruit to slot -5
-12:29:31 [map 0] fight: card Rivergate Recruit to slot -5
-12:29:43 [map 0] fight: card Rivergate Recruit to slot -5
-12:29:54 [map 0] fight: pitch Otter Kit
-12:30:04 [map 0] fight: #n3fPass "PASS"
-12:30:28 [map 0] fight: card Rivergate Recruit to slot -5
-12:30:39 [map 0] fight: card Rivergate Recruit to slot -5
-12:30:50 [map 0] fight: card Rivergate Recruit to slot -5
-12:31:02 [map 0] fight: pitch Sheep
-12:31:12 [map 0] fight: #n3fPass "PASS"
-12:31:37 [map 0] fight: card Rivergate Recruit to slot -5
-12:31:48 [map 0] fight: card Rivergate Recruit to slot -5
-12:32:00 [map 0] fight: card Rivergate Recruit to slot -5
-12:32:11 [map 0] fight: pitch Brown Trout
-12:32:22 [map 0] fight: #n3fPass "PASS"
-12:32:48 [map 0] fight: card Rivergate Recruit to slot -5
-12:33:00 [map 0] fight: card Rivergate Recruit to slot -5
-12:33:11 [map 0] fight: card Rivergate Recruit to slot -5
-12:33:24 [map 0] fight: pitch Meadow Frog
-12:33:35 [map 0] fight: #n3fPass "PASS"
-12:34:03 [map 0] fight: card Rivergate Recruit to slot -5
-12:34:17 [map 0] fight: card Rivergate Recruit to slot -5
-12:34:31 [map 0] fight: card Rivergate Recruit to slot -5
-12:34:45 [map 0] fight: pitch Rock Pigeon
-12:34:57 [map 0] fight: #n3fPass "PASS"
-12:35:13 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:35:27 [map 0] fight: card leader to slot 0
-12:35:52 [map 0] fight: card Common Carp to slot -1
+13:39:10 [title] title: #loginNameInput "Burrow Pip"
+13:39:34 [title] title: #loginSubmitBtn "Enter the Grove"
+13:39:35 [faction] home: #startBtn "▶ Start"
+13:39:54 [faction] faction: #factionRandomBtn "Random Let the river decide"
+13:40:07 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:40:36 [tutorial 1] fight: card Pond Duck to slot 0
+13:40:45 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:41:04 [tutorial 1] fight: card Duckling to slot -1
+13:41:15 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:41:39 [tutorial 1] fight: card Minnow to slot -2
+13:42:08 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
+13:42:21 [after tutorial 1] starter: #ssAdd "Take my deck"
+13:42:54 [after tutorial 1] play:conquest: n3=road "Map"
+13:42:56 [after tutorial 1] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
+13:43:00 [after tutorial 1] play:conquest: #cnpFightBtn "Fight"
+13:43:19 [tutorial 2] npc: #npcPromptOk "Okay"
+13:43:52 [tutorial 2] fight: card leader to slot 0
+13:44:03 [tutorial 2] fight: btn:Next ▶ "Next ▶"
+13:44:31 [tutorial 2] fight: card Pond Duck to slot -1
+13:45:01 [tutorial 2] fight: btn:Next ▶ "Next ▶"
+13:45:14 [tutorial 2] fight: card Pond Duck to slot 1
+13:45:26 [tutorial 2] fight: btn:Got it "Got it"
+13:45:47 [tutorial 2] fight: card Acorn Chipmunk to slot -2
+13:46:22 [tutorial 2] fight: card Minnow to slot -3
+13:46:49 [map 0] results: #wlPrimaryBtn "Claim Rewards"
+13:46:52 [map 0] starter: #ssAdd "Add to deck"
+13:47:08 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
+13:47:42 [map 0] fight: card Rivergate Recruit to slot 0
+13:48:07 [map 0] fight: card leader to slot -1
+13:48:35 [map 0] fight: card Otter Kit to slot -2
+13:49:06 [map 0] fight: card Burrow Rabbit to slot -3
+13:49:39 [map 0] fight: card Harvest Mouse to slot 0
+13:50:12 [map 0] fight: card Fleetfoot'd to slot -1
+13:50:24 [map 0] fight: btn:Got it "Got it"
+13:50:44 [map 0] fight: card Farm Dog to slot 0
+13:50:54 [map 0] fight: btn:Got it "Got it"
+13:51:03 [map 0] play:conquest: #n3fPass "PASS"
+13:51:06 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
+13:51:35 [map 0] fight: card Rivergate Recruit to slot 0
+13:51:46 [map 0] fight: btn:Got it "Got it"
+13:52:01 [map 0] fight: card leader to slot -1
+13:52:10 [map 0] fight: btn:Got it "Got it"
+13:52:28 [map 0] fight: card Meadow Frog to slot -2
+13:53:02 [map 0] fight: card Otter Ferryman to slot -3
+13:53:19 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
+13:53:42 [map 0] fight: card Rivergate Recruit to slot 0
+13:53:45 [map 0] fight: btn:Got it "Got it"
+13:53:59 [map 0] fight: card Rivergate Recruit to slot -1
+13:54:18 [map 0] fight: card leader to slot -2
+13:54:41 [map 0] fight: card Farm Dog to slot -3
+13:55:05 [map 0] fight: card Shell-Cracker to slot -4
+13:55:33 [map 0] fight: card Otter Ferryman to slot -5
+13:55:47 [map 0] fight: card Otter Ferryman to slot 1
+13:56:15 [map 0] fight: card Shell-Cracker to slot -5
+13:56:19 [map 0] fight: btn:Got it "Got it"
+13:56:31 [map 0] fight: card Shell-Cracker to slot 2
+13:57:00 [map 0] fight: card Common Carp to slot -5
+13:57:12 [map 0] fight: card Common Carp to slot 3
+13:57:42 [map 0] fight: card Shell-Cracker to slot -5
+13:57:54 [map 0] fight: card Shell-Cracker to slot 4
+13:58:26 [map 0] fight: card Minnow to slot -5
+13:58:38 [map 0] fight: card Minnow to slot 5
+13:58:50 [map 0] fight: pitch Minnow
+13:59:01 [map 0] fight: #n3fPass "PASS"
+13:59:16 [map 0] play:conquest: #n3fPass "PASS"
+13:59:18 [map 0] results: #wlNextBattleBtn "Next: Shrike's Vanguard"
+13:59:29 [map 0] fight: btn:Got it "Got it"
+13:59:53 [map 0] fight: card leader to slot 0
+14:00:08 [map 0] fight: card Burrow Rabbit to slot -1
+14:00:29 [map 0] fight: card Rivergate Recruit to slot -2
+14:00:32 [map 0] fight: btn:Got it "Got it"
+14:00:47 [map 0] fight: card Shell-Cracker to slot -3
+14:01:10 [map 0] fight: card Rivergate Recruit to slot 0
+14:01:33 [map 0] fight: card Shell-Cracker to slot -4
+14:01:56 [map 0] fight: card Shell-Cracker to slot -5
+14:02:08 [map 0] fight: card Shell-Cracker to slot 1
+14:02:35 [map 0] fight: card Fleetfoot'd to slot 0
+14:02:47 [map 1] play:conquest: #n3fPass "PASS"
+14:03:01 [map 1] results: #wlQuitBtn "Back to the map"
+14:03:04 [map 1] play:conquest: #mapDockFight "Fight · 1⚡"
+14:03:22 [map 1] pack: the pack's tear strip
+14:03:38 [map 1] pack: a pack card
+14:03:40 [map 1] pack: a pack card
+14:03:41 [map 1] pack: a pack card
+14:03:48 [map 1] pack: #poDone "Done"
+14:03:49 [map 1] pack: the pack's tear strip
+14:03:54 [map 1] pack: a pack card
+14:03:55 [map 1] pack: a pack card
+14:04:00 [map 1] pack: #poDone "Done"
+14:04:01 [map 1] play:conquest: #dsKeep "Keep my deck"
+14:04:05 [map 1] play:conquest: #dsKeep "Keep my deck"
+14:04:06 [map 1] play:conquest: #dsKeep "Keep my deck"
+14:04:10 [map 1] play:conquest: #mapDockFight "Fight · 1⚡"
+14:04:15 [map 1] fight: btn:Got it "Got it"
+14:04:38 [map 1] fight: card leader to slot 0
+14:04:54 [map 1] fight: card Rock Pigeon to slot -1
+14:05:13 [map 1] fight: card Rivergate Recruit to slot -2
+14:05:18 [map 1] fight: btn:Got it "Got it"
+14:05:34 [map 1] fight: card Farm Dog to slot -1
+14:05:38 [map 1] fight: btn:Got it "Got it"
+14:05:57 [map 1] fight: card Chipmunk to slot 0
+14:06:20 [map 1] fight: card Shell-Cracker to slot 1
+14:06:45 [map 1] fight: card Minnow to slot 2
+14:07:09 [map 1] fight: card Common Carp to slot -3
+14:07:28 [map 1] results: #wlNextBattleBtn "Next: Cricket Chorus"
+14:07:51 [map 1] fight: card leader to slot 0
+14:08:08 [map 1] fight: card Burrow Rabbit to slot -1
+14:08:25 [map 1] fight: card Common Carp to slot -2
+14:08:46 [map 1] fight: card Shell-Cracker to slot -3
+14:08:50 [map 1] fight: btn:Got it "Got it"
+14:09:09 [map 1] fight: card Fleetfoot'd to slot -1
+14:09:31 [map 1] fight: card Rivergate Recruit to slot 1
+14:09:55 [map 1] fight: card Shell-Cracker to slot 0
+14:10:05 [map 1] play:conquest: #n3fPass "PASS"
+14:10:08 [map 1] results: #wlNextBattleBtn "Next: Sapper Hedge"
+14:10:30 [map 1] fight: card leader to slot 0
+14:10:50 [map 1] fight: card Otter Ferryman to slot -1
+14:11:08 [map 1] fight: card Minnow to slot -2
+14:11:30 [map 1] fight: card Shell-Cracker to slot -3
+14:11:53 [map 1] fight: card Rivergate Recruit to slot -4
+14:12:19 [map 1] fight: card Rivergate Recruit to slot 1
+14:12:37 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:12:58 [map 1] fight: card Rivergate Recruit to slot 0
+14:13:13 [map 1] fight: card leader to slot -1
+14:13:32 [map 1] fight: card Shell-Cracker to slot -2
+14:13:52 [map 1] fight: card Rivergate Recruit to slot -3
+14:14:16 [map 1] fight: card Farm Dog to slot -4
+14:14:43 [map 1] fight: card Shell-Cracker to slot -5
+14:14:55 [map 1] fight: card Shell-Cracker to slot 1
+14:15:22 [map 1] fight: card Otter Ferryman to slot -5
+14:15:34 [map 1] fight: card Otter Ferryman to slot 2
+14:16:03 [map 1] fight: card Rock Pigeon to slot 0
+14:16:34 [map 1] fight: card Common Carp to slot -1
+14:17:09 [map 1] fight: card Chipmunk to slot 0
+14:18:02 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:18:25 [map 1] fight: card leader to slot 0
+14:18:41 [map 1] fight: card Farm Dog to slot -1
+14:19:01 [map 1] fight: card Common Carp to slot 1
+14:19:24 [map 1] fight: card Shell-Cracker to slot -2
+14:19:48 [map 1] fight: card Otter Kit to slot -3
+14:20:13 [map 1] fight: card Minnow to slot -4
+14:20:42 [map 1] fight: card Fleetfoot'd to slot -5
+14:20:54 [map 1] fight: card Fleetfoot'd to slot 2
+14:21:25 [map 1] fight: card Chipmunk to slot -3
+14:22:26 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:22:47 [map 1] fight: card leader to slot 0
+14:23:03 [map 1] fight: card Shell-Cracker to slot -1
+14:23:21 [map 1] fight: card Otter Ferryman to slot -2
+14:23:43 [map 1] fight: card Farm Dog to slot -3
+14:24:07 [map 1] fight: card Burrow Rabbit to slot -4
+14:24:33 [map 1] fight: card Shell-Cracker to slot -5
+14:24:45 [map 1] fight: card Shell-Cracker to slot 1
+14:25:15 [map 1] fight: card Brown Trout to slot -1
+14:25:44 [map 1] fight: card Rock Pigeon to slot 0
+14:26:18 [map 1] fight: card Rivergate Recruit to slot -3
+14:27:11 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:27:32 [map 1] fight: card leader to slot 0
+14:27:47 [map 1] fight: card Rivergate Recruit to slot -1
+14:28:07 [map 1] fight: card Common Carp to slot -2
+14:28:29 [map 1] fight: card Shell-Cracker to slot -3
+14:28:52 [map 1] fight: card Burrow Rabbit to slot -4
+14:29:16 [map 1] fight: card Shell-Cracker to slot -5
+14:29:28 [map 1] fight: card Shell-Cracker to slot 1
+14:29:54 [map 1] results: #wlNextBattleBtn "Next: The Thistle Baron"
+14:29:56 [map 1] swap: nav=out,dir=1 "Next deck card"
+14:30:21 [map 1] swap: nav=in,dir=1 "Next card"
+14:30:34 [map 1] swap: #dsKeep "Keep my deck"
+14:30:52 [map 1] fight: card Rivergate Recruit to slot 0
+14:31:09 [map 1] fight: card leader to slot -1
+14:31:29 [map 1] fight: card Rivergate Recruit to slot -2
+14:31:33 [map 1] fight: btn:Okay "Okay"
+14:31:49 [map 1] fight: card Rivergate Recruit to slot 1
+14:32:07 [map 1] fight: card Burrow Rabbit to slot 0
+14:32:29 [map 1] fight: card Shell-Cracker to slot 2
+14:32:54 [map 1] fight: card Otter Kit to slot 0
+14:33:18 [map 1] fight: card Duck Paddler to slot 0
+14:34:11 [map 1] results: #wlQuitBtn "Back to the map"
+14:34:23 [map 1] swap: nav=out,dir=1 "Next deck card"
+14:34:36 [map 1] swap: nav=in,dir=1 "Next card"
+14:34:38 [map 1] swap: #dsKeep "Keep my deck"
+14:34:40 [map 1] play:conquest: #mapDockFight "Fight · 2⚡"
+14:35:01 [map 1] fight: card leader to slot 0
+14:35:17 [map 1] fight: card Common Carp to slot -1
+14:35:36 [map 1] fight: card Burrow Rabbit to slot -2
+14:35:58 [map 1] fight: card Duck Paddler to slot 0
+14:36:22 [map 1] fight: card Shell-Cracker to slot -1
+14:37:17 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:37:38 [map 1] fight: card Rivergate Recruit to slot 0
+14:37:55 [map 1] fight: card leader to slot -1
+14:38:15 [map 1] fight: card Common Carp to slot -2
+14:38:33 [map 1] fight: card Burrow Rabbit to slot 0
+14:38:56 [map 1] fight: card Shell-Cracker to slot -3
+14:39:23 [map 1] fight: card Shell-Cracker to slot 0
+14:39:48 [map 1] fight: card Farm Dog to slot -1
+14:40:17 [map 1] fight: card Duck Paddler to slot 0
+14:41:16 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:41:36 [map 1] fight: card leader to slot 0
+14:41:54 [map 1] fight: card Otter Ferryman to slot -1
+14:42:13 [map 1] fight: card Duck Paddler to slot 0
+14:42:18 [map 1] fight: btn:Got it "Got it"
+14:42:35 [map 1] fight: card Farm Dog to slot -1
+14:42:57 [map 1] fight: card Shell-Cracker to slot 0
+14:43:20 [map 1] fight: card Fleetfoot'd to slot -2
+14:43:45 [map 1] fight: card Harvest Mouse to slot 0
+14:44:44 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:45:05 [map 1] fight: card leader to slot 0
+14:45:23 [map 1] fight: card Common Carp to slot -1
+14:45:44 [map 1] fight: card Farm Dog to slot 0
+14:46:04 [map 1] fight: card Shell-Cracker to slot 1
+14:46:26 [map 1] fight: card Shell-Cracker to slot -2
+14:46:52 [map 1] fight: card Shell-Cracker to slot 0
+14:47:16 [map 1] fight: card Otter Ferryman to slot -3
+14:47:41 [map 1] fight: card Fleetfoot'd to slot -2
+14:48:38 [map 1] results: #wlPrimaryBtn "↻ Try again"
+14:48:59 [map 1] fight: card leader to slot 0
+14:49:14 [map 1] fight: card Rivergate Recruit to slot -1
+14:49:31 [map 1] fight: card Common Carp to slot -2
+14:49:51 [map 1] fight: card Meadow Frog to slot 0
+14:50:15 [map 1] fight: card Brown Trout to slot 0
+14:50:40 [map 1] fight: card Shell-Cracker to slot 0
+16:31:07 [map 1] home: #homeChipClaim "4 ready to claim"
+16:31:09 [map 1] achievements: achv=first_win "Claim"
+16:31:23 [map 1] achievements: achv=conquest_5 "Claim"
+16:31:28 [map 1] achievements: achv=streak_5 "Claim"
+16:31:30 [map 1] achievements: achv=conquest_map "Claim"
+16:31:37 [map 1] achievements: achvFilter=done "Claimed 4"
+16:31:42 [map 1] achievements: n3=road "Map"
+16:31:44 [map 1] play:conquest: n3=camp "Camp"
+16:31:46 [map 1] deck: editdeck=c0ea3434-3ed4-44bc-821c-ae6dac939cc3 "Main deck: Edit Deck 1"
+16:32:04 [map 1] deck: #deckSwapBtn "⇄ Suggest swap"
+16:32:07 [map 1] window:: ds=swap "Swap"
+16:32:23 [map 1] window:: x= "Close"
+16:32:36 [map 1] deck: #deckSaveBtn "Save deck"
+16:32:39 [map 1] deck: n3=road "Map"
+16:32:47 [map 1] play:conquest: #mapDockFight "Fight · 2⚡"
+16:33:10 [map 1] fight: card leader to slot 0
+16:33:27 [map 1] fight: card Shell-Cracker to slot -1
+16:33:47 [map 1] fight: card Burrow Rabbit to slot -2
+16:34:09 [map 1] fight: card Rivergate Recruit to slot 0
+16:34:30 [map 1] fight: card Brown Trout to slot 1
+16:34:57 [map 1] fight: card Shell-Cracker to slot 0
+16:35:55 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:36:16 [map 1] fight: card leader to slot 0
+16:36:34 [map 1] fight: card Farm Dog to slot -1
+16:36:53 [map 1] fight: card Farm Dog to slot -2
+16:37:16 [map 1] fight: card Shell-Cracker to slot 0
+16:37:40 [map 1] fight: card Minnow to slot 0
+16:38:03 [map 1] fight: card Otter Kit to slot 0
+16:39:00 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:39:21 [map 1] fight: card leader to slot 0
+16:39:38 [map 1] fight: card Farm Dog to slot -1
+16:39:57 [map 1] fight: card Shell-Cracker to slot 1
+16:40:21 [map 1] fight: card Shell-Cracker to slot 0
+16:40:45 [map 1] fight: card Otter Ferryman to slot 1
+16:41:09 [map 1] fight: card Common Carp to slot 0
+16:41:36 [map 1] fight: card Meadow Frog to slot 2
+16:42:40 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:43:01 [map 1] fight: card leader to slot 0
+16:43:19 [map 1] fight: card Burrow Rabbit to slot -1
+16:43:37 [map 1] fight: card Otter Ferryman to slot 0
+16:43:56 [map 1] fight: card Harvest Mouse to slot -2
+16:44:20 [map 1] fight: card Shell-Cracker to slot -1
+16:44:46 [map 1] fight: card Farm Dog to slot 0
+16:45:42 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:46:02 [map 1] fight: card Rivergate Recruit to slot 0
+16:46:18 [map 1] fight: card leader to slot -1
+16:46:36 [map 1] fight: card Farm Dog to slot -2
+16:46:58 [map 1] fight: card Otter Ferryman to slot 0
+16:47:21 [map 1] fight: card Common Carp to slot 0
+16:47:46 [map 1] fight: card Farm Dog to slot 0
+16:48:42 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:49:03 [map 1] fight: card leader to slot 0
+16:49:20 [map 1] fight: card Shell-Cracker to slot -1
+16:49:41 [map 1] fight: card Rivergate Recruit to slot -2
+16:50:01 [map 1] fight: card Shell-Cracker to slot 0
+16:50:27 [map 1] fight: card Burrow Rabbit to slot 0
+16:50:50 [map 1] fight: card Otter Ferryman to slot 1
+16:51:17 [map 1] fight: card Rock Pigeon to slot 0
+16:51:46 [map 1] fight: card Farm Dog to slot 0
+16:52:43 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:53:04 [map 1] fight: card leader to slot 0
+16:53:22 [map 1] fight: card Farm Dog to slot -1
+16:53:42 [map 1] fight: card Shell-Cracker to slot 0
+16:54:02 [map 1] fight: card Burrow Rabbit to slot 0
+16:54:24 [map 1] fight: card Otter Ferryman to slot -2
+16:54:48 [map 1] fight: card Shell-Cracker to slot 0
+16:55:15 [map 1] fight: card Shell-Cracker to slot -3
+16:55:44 [map 1] fight: card Minnow to slot -2
+16:56:38 [map 1] results: #wlPrimaryBtn "↻ Try again"
+16:56:59 [map 1] fight: card leader to slot 0
+16:57:19 [map 1] fight: card Burrow Rabbit to slot -1
+16:57:38 [map 1] fight: card Shell-Cracker to slot 0
+16:57:58 [map 1] fight: card Farm Dog to slot 1
+16:58:20 [map 1] fight: card Shell-Cracker to slot 0
+16:58:42 [map 1] fight: card Sheep to slot 2
+16:59:07 [map 1] fight: card Shell-Cracker to slot 2
+16:59:34 [map 1] fight: card Rivergate Recruit to slot 0
+16:59:58 [map 1] fight: card Minnow to slot -1
+17:00:56 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:01:17 [map 1] fight: card leader to slot 0
+17:01:35 [map 1] fight: card Rivergate Recruit to slot -1
+17:01:54 [map 1] fight: card Farm Dog to slot 0
+17:02:15 [map 1] fight: card Shell-Cracker to slot -2
+17:02:38 [map 1] fight: card Rivergate Recruit to slot -3
+17:02:59 [map 1] fight: card Shell-Cracker to slot 1
+17:03:25 [map 1] fight: card Otter Ferryman to slot 0
+17:03:50 [map 1] fight: card Burrow Rabbit to slot -4
+17:04:16 [map 1] fight: card Sheep to slot -1
+17:04:46 [map 1] fight: card Rock Pigeon to slot -2
+17:05:15 [map 1] fight: card Chipmunk to slot 0
+17:05:32 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:05:53 [map 1] fight: card leader to slot 0
+17:06:09 [map 1] fight: card Shell-Cracker to slot -1
+17:06:27 [map 1] fight: card Shell-Cracker to slot -2
+17:06:48 [map 1] fight: card Shell-Cracker to slot 0
+17:07:14 [map 1] fight: card Rivergate Recruit to slot 0
+17:07:37 [map 1] fight: card Farm Dog to slot -1
+17:07:47 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:08:08 [map 1] fight: card Rivergate Recruit to slot 0
+17:08:24 [map 1] fight: card leader to slot -1
+17:08:44 [map 1] fight: card Farm Dog to slot -2
+17:09:03 [map 1] fight: card Shell-Cracker to slot 0
+17:09:28 [map 1] fight: card Shell-Cracker to slot 1
+17:09:55 [map 1] fight: card Rivergate Recruit to slot 0
+17:10:20 [map 1] fight: card Otter Ferryman to slot 1
+17:10:45 [map 1] fight: card Rock Pigeon to slot 0
+17:10:57 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:11:18 [map 1] fight: card leader to slot 0
+17:11:36 [map 1] fight: card Farm Dog to slot -1
+17:11:55 [map 1] fight: card Common Carp to slot 0
+17:12:16 [map 1] fight: card Shell-Cracker to slot -2
+17:12:36 [map 1] fight: card Shell-Cracker to slot 0
+17:12:59 [map 1] fight: card Otter Ferryman to slot -2
+17:13:25 [map 1] fight: card Rivergate Recruit to slot 0
+17:14:19 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:14:40 [map 1] fight: card Rivergate Recruit to slot 0
+17:14:57 [map 1] fight: card leader to slot -1
+17:15:17 [map 1] fight: card Farm Dog to slot 0
+17:15:39 [map 1] fight: card Shell-Cracker to slot -2
+17:16:02 [map 1] fight: card Shell-Cracker to slot -3
+17:16:28 [map 1] fight: card Shell-Cracker to slot 0
+17:16:55 [map 1] fight: card Farm Dog to slot -4
+17:17:25 [map 1] fight: card Common Carp to slot -3
+17:18:22 [map 1] results: #wlPrimaryBtn "↻ Try again"
+17:18:43 [map 1] fight: card Rivergate Recruit to slot 0
+17:18:58 [map 1] fight: card leader to slot -1
+17:19:19 [map 1] fight: card Common Carp to slot 1
+17:19:41 [map 1] fight: card Farm Dog to slot 0
+17:20:06 [map 1] fight: card Shell-Cracker to slot -1
+17:20:31 [map 1] fight: card Fleetfoot'd to slot 0
+19:00:54 [map 1] home: #homeExploreBtn "Exploration Thistlewood Burrow Line"
+19:00:56 [map 1] play:conquest: n3=camp "Camp"
+19:00:58 [map 1] deck: editdeck=c0ea3434-3ed4-44bc-821c-ae6dac939cc3 "Main deck: Edit Deck 1"
+19:01:08 [map 1] deck: #deckSwapBtn "⇄ Suggest swap"
+19:01:11 [map 1] window:: ds=swap "Swap"
+19:01:20 [map 1] window:: x= "Close"
+19:01:33 [map 1] deck: #deckSaveBtn "Save deck"
+19:01:36 [map 1] deck: n3=road "Map"
+19:01:39 [map 1] story: sty-stg-skip:Skip "Skip"
+19:01:41 [map 1] play:conquest: #mapDockFight "Fight · 2⚡"
+19:02:03 [map 1] fight: card leader to slot 0
+19:02:20 [map 1] fight: card Farm Dog to slot -1
+19:02:41 [map 1] fight: card Shell-Cracker to slot -2
+19:03:04 [map 1] fight: card Shell-Cracker to slot -3
+19:03:28 [map 1] fight: card Farm Dog to slot -4
+19:03:58 [map 1] fight: card Harvest Mouse to slot -5
+19:04:12 [map 1] fight: card Harvest Mouse to slot 1
+19:04:43 [map 1] fight: card Burrow Rabbit to slot -5
+19:04:56 [map 1] fight: card Burrow Rabbit to slot 2
+19:05:26 [map 1] fight: card Common Carp to slot -3
+19:06:25 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:06:47 [map 1] fight: card Rivergate Recruit to slot 0
+19:07:04 [map 1] fight: card leader to slot -1
+19:07:24 [map 1] fight: card Common Carp to slot -2
+19:07:43 [map 1] fight: card Burrow Rabbit to slot -3
+19:08:06 [map 1] fight: card Shell-Cracker to slot -4
+19:08:33 [map 1] fight: card Shell-Cracker to slot -5
+19:08:48 [map 1] fight: card Shell-Cracker to slot 1
+19:09:17 [map 1] fight: card Otter Ferryman to slot -5
+19:09:30 [map 1] fight: card Otter Ferryman to slot 2
+19:10:00 [map 1] fight: card Otter Kit to slot -5
+19:10:14 [map 1] fight: card Otter Kit to slot 3
+19:10:46 [map 1] fight: card Rock Pigeon to slot -5
+19:10:59 [map 1] fight: card Rock Pigeon to slot 4
+19:11:26 [map 1] play:conquest: #n3fPass "PASS"
+19:11:29 [map 1] results: #wlNextBattleBtn "Next: The Thistle Baron"
+19:11:56 [map 1] fight: card leader to slot 0
+19:12:12 [map 1] fight: card Farm Dog to slot -1
+19:12:32 [map 1] fight: card Rivergate Recruit to slot -2
+19:12:55 [map 1] fight: card Farm Dog to slot 0
+19:13:19 [map 1] fight: card Shell-Cracker to slot 0
+19:13:41 [map 1] fight: card Shell-Cracker to slot 0
+19:14:06 [map 1] fight: card Common Carp to slot 0
+19:14:28 [map 1] fight: card Burrow Rabbit to slot 1
+19:15:25 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:15:46 [map 1] fight: card Rivergate Recruit to slot 0
+19:16:03 [map 1] fight: card leader to slot -1
+19:16:23 [map 1] fight: card Farm Dog to slot 0
+19:16:44 [map 1] fight: card Rivergate Recruit to slot 0
+19:17:05 [map 1] fight: card Farm Dog to slot -2
+19:17:32 [map 1] fight: card Shell-Cracker to slot 0
+19:18:33 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:18:54 [map 1] fight: card leader to slot 0
+19:19:11 [map 1] fight: card Rivergate Recruit to slot -1
+19:19:31 [map 1] fight: card Farm Dog to slot -2
+19:19:52 [map 1] fight: card Burrow Rabbit to slot 0
+19:20:16 [map 1] fight: card Shell-Cracker to slot -3
+19:20:42 [map 1] fight: card Fleetfoot'd to slot 0
+19:21:08 [map 1] fight: card Otter Ferryman to slot 0
+19:21:33 [map 1] fight: card Rivergate Recruit to slot 1
+19:22:01 [map 1] fight: card Rock Pigeon to slot 0
+19:22:57 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:23:17 [map 1] fight: card leader to slot 0
+19:23:36 [map 1] fight: card Rivergate Recruit to slot -1
+19:23:55 [map 1] fight: card Shell-Cracker to slot 0
+19:24:16 [map 1] fight: card Rivergate Recruit to slot 1
+19:24:39 [map 1] fight: card Common Carp to slot 0
+19:25:03 [map 1] fight: card Farm Dog to slot -1
+19:25:30 [map 1] fight: card Shell-Cracker to slot 0
+19:25:49 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:26:10 [map 1] fight: card leader to slot 0
+19:26:29 [map 1] fight: card Shell-Cracker to slot -1
+19:26:48 [map 1] fight: card Rivergate Recruit to slot 0
+19:27:07 [map 1] fight: card Burrow Rabbit to slot -2
+19:27:31 [map 1] fight: card Shell-Cracker to slot 0
+19:27:55 [map 1] fight: card Rivergate Recruit to slot 1
+19:28:23 [map 1] fight: card Shell-Cracker to slot -1
+19:28:51 [map 1] fight: card Otter Ferryman to slot -2
+19:29:44 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:30:05 [map 1] fight: card leader to slot 0
+19:30:24 [map 1] fight: card Rivergate Recruit to slot -1
+19:30:45 [map 1] fight: card Farm Dog to slot 0
+19:31:06 [map 1] fight: card Burrow Rabbit to slot 1
+19:31:30 [map 1] fight: card Shell-Cracker to slot 0
+19:31:55 [map 1] fight: card Rivergate Recruit to slot 2
+19:32:19 [map 1] fight: card Shell-Cracker to slot 0
+19:32:46 [map 1] fight: card Otter Ferryman to slot -2
+19:33:46 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:34:07 [map 1] fight: card leader to slot 0
+19:34:24 [map 1] fight: card Farm Dog to slot -1
+19:34:44 [map 1] fight: card Common Carp to slot -2
+19:35:05 [map 1] fight: card Farm Dog to slot 0
+19:35:29 [map 1] fight: card Burrow Rabbit to slot 0
+19:35:54 [map 1] fight: card Rivergate Recruit to slot 0
+19:36:05 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:36:26 [map 1] fight: card leader to slot 0
+19:36:42 [map 1] fight: card Farm Dog to slot -1
+19:37:00 [map 1] fight: card Farm Dog to slot -2
+19:37:22 [map 1] fight: card Burrow Rabbit to slot 0
+19:37:45 [map 1] fight: card Shell-Cracker to slot -2
+19:38:10 [map 1] fight: card Shell-Cracker to slot 0
+19:38:34 [map 1] fight: card Otter Ferryman to slot 0
+19:38:59 [map 1] fight: card Harvest Mouse to slot -1
+19:39:50 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:40:11 [map 1] fight: card Rivergate Recruit to slot 0
+19:40:25 [map 1] fight: card leader to slot -1
+19:40:44 [map 1] fight: card Farm Dog to slot -2
+19:41:05 [map 1] fight: card Shell-Cracker to slot 0
+19:41:29 [map 1] fight: card Otter Ferryman to slot 0
+19:41:55 [map 1] fight: card Harvest Mouse to slot 0
+19:42:22 [map 1] fight: card Otter Kit to slot 0
+19:42:33 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:42:54 [map 1] fight: card leader to slot 0
+19:43:12 [map 1] fight: card Rivergate Recruit to slot -1
+19:43:34 [map 1] fight: card Farm Dog to slot 0
+19:43:55 [map 1] fight: card Farm Dog to slot 1
+19:44:18 [map 1] fight: card Farm Dog to slot 0
+19:44:44 [map 1] fight: card Rivergate Recruit to slot 0
+19:45:09 [map 1] fight: card Common Carp to slot 2
+19:45:37 [map 1] fight: card Shell-Cracker to slot 0
+19:46:32 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:46:53 [map 1] fight: card leader to slot 0
+19:47:12 [map 1] fight: card Otter Ferryman to slot -1
+19:47:30 [map 1] fight: card Shell-Cracker to slot 0
+19:47:52 [map 1] fight: card Farm Dog to slot 1
+19:48:15 [map 1] fight: card Minnow to slot 0
+19:48:39 [map 1] fight: card Common Carp to slot 0
+19:49:04 [map 1] fight: card Rivergate Recruit to slot -1
+19:49:31 [map 1] fight: card Shell-Cracker to slot 0
+19:50:25 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:50:47 [map 1] fight: card leader to slot 0
+19:51:04 [map 1] fight: card Farm Dog to slot -1
+19:51:24 [map 1] fight: card Farm Dog to slot -2
+19:51:47 [map 1] fight: card Harvest Mouse to slot 0
+19:52:10 [map 1] fight: card Rivergate Recruit to slot 0
+19:52:34 [map 1] fight: card Common Carp to slot -1
+19:52:59 [map 1] fight: card Burrow Rabbit to slot 0
+19:53:52 [map 1] results: #wlPrimaryBtn "↻ Try again"
+19:54:13 [map 1] fight: card leader to slot 0
+19:54:31 [map 1] fight: card Farm Dog to slot -1
+19:54:52 [map 1] fight: card Farm Dog to slot -2
+19:55:14 [map 1] fight: card Otter Ferryman to slot 0
+19:55:38 [map 1] fight: card Harvest Mouse to slot -1
+19:56:01 [map 1] fight: card Shell-Cracker to slot 0
+19:56:25 [map 1] fight: card Rivergate Recruit to slot 1
+19:56:51 [map 1] fight: card Shell-Cracker to slot 0
+19:57:16 [map 1] fight: card Burrow Rabbit to slot 0
+21:37:44 [map 1] home: #homeExploreBtn "Exploration Thistlewood The Thistle Baron"
+21:37:47 [map 1] play:conquest: n3=camp "Camp"
+21:37:49 [map 1] deck: editdeck=c0ea3434-3ed4-44bc-821c-ae6dac939cc3 "Main deck: Edit Deck 1"
+21:37:59 [map 1] deck: #deckSwapBtn "⇄ Suggest swap"
+21:38:02 [map 1] window:: ds=swap "Swap"
+21:38:11 [map 1] window:: x= "Close"
+21:38:24 [map 1] deck: #deckSaveBtn "Save deck"
+21:38:26 [map 1] deck: n3=road "Map"
+21:38:30 [map 1] story: sty-stg-skip:Skip "Skip"
+21:38:32 [map 1] play:conquest: #mapDockFight "Fight · 2⚡"
+21:38:55 [map 1] fight: card leader to slot 0
+21:39:12 [map 1] fight: card Farm Dog to slot -1
+21:39:33 [map 1] fight: card Common Carp to slot -2
+21:39:55 [map 1] fight: card Farm Dog to slot -1
+21:40:17 [map 1] fight: card Farm Dog to slot 0
+21:40:42 [map 1] fight: card Shell-Cracker to slot -2
+21:41:09 [map 1] fight: card Rock Pigeon to slot 0
+21:41:38 [map 1] fight: card Shell-Cracker to slot 0
+21:42:32 [map 1] results: #wlPrimaryBtn "↻ Try again"
+21:42:54 [map 1] fight: card Rivergate Recruit to slot 0
+21:43:09 [map 1] fight: card leader to slot -1
+21:43:30 [map 1] fight: card Common Carp to slot 1
+21:43:50 [map 1] fight: card Shell-Cracker to slot 0
+21:44:13 [map 1] fight: card Shell-Cracker to slot 0
+21:44:38 [map 1] fight: card Shell-Cracker to slot 0
+21:45:06 [map 1] fight: card Farm Dog to slot 0
+21:46:00 [map 1] results: #wlPrimaryBtn "↻ Try again"
+21:46:21 [map 1] fight: card leader to slot 0
+21:46:39 [map 1] fight: card Farm Dog to slot -1
+21:46:59 [map 1] fight: card Rivergate Recruit to slot 0
+21:47:21 [map 1] fight: card Burrow Rabbit to slot -2
+21:47:44 [map 1] fight: card Brown Trout to slot 0
+21:48:08 [map 1] fight: card Shell-Cracker to slot 0
+21:48:32 [map 1] fight: card Shell-Cracker to slot 1
+21:49:01 [map 1] fight: card Farm Dog to slot 0
+21:49:28 [map 1] fight: card Meadow Frog to slot -1
+21:50:22 [map 1] results: #wlPrimaryBtn "↻ Try again"
+21:50:44 [map 1] fight: card leader to slot 0
+21:51:02 [map 1] fight: card Shell-Cracker to slot -1
+21:51:21 [map 1] fight: card Rivergate Recruit to slot 0
+21:51:43 [map 1] fight: card Otter Ferryman to slot -2
+21:52:05 [map 1] fight: card Burrow Rabbit to slot 0
+21:52:28 [map 1] fight: card Otter Kit to slot -3
+21:52:55 [map 1] fight: card Fleetfoot'd to slot 0
+21:53:20 [map 1] fight: card Farm Dog to slot -1
+21:53:48 [map 1] fight: card Harvest Mouse to slot 1
+21:54:46 [map 1] results: #wlPrimaryBtn "↻ Try again"
+21:55:08 [map 1] fight: card Rivergate Recruit to slot 0
+21:55:23 [map 1] fight: card leader to slot -1
+21:55:41 [map 1] fight: card Rivergate Recruit to slot -2
+21:56:00 [map 1] fight: card Farm Dog to slot 0
+21:56:25 [map 1] fight: card Shell-Cracker to slot 0
+21:56:49 [map 1] fight: card Shell-Cracker to slot 0
+21:57:44 [map 1] results: #wlPrimaryBtn "↻ Try again"
+21:58:05 [map 1] fight: card leader to slot 0
+21:58:21 [map 1] fight: card Shell-Cracker to slot -1
+21:58:41 [map 1] fight: card Rivergate Recruit to slot -2
+21:59:01 [map 1] fight: card Farm Dog to slot 0
+21:59:23 [map 1] fight: card Farm Dog to slot 0
+21:59:47 [map 1] fight: card Rivergate Recruit to slot 0
+22:00:12 [map 1] fight: card Shell-Cracker to slot -1
+22:01:14 [map 1] results: #wlPrimaryBtn "↻ Try again"
+22:01:35 [map 1] fight: card leader to slot 0
+22:01:53 [map 1] fight: card Farm Dog to slot -1
+22:02:14 [map 1] fight: card Burrow Rabbit to slot 0
+22:02:34 [map 1] fight: card Shell-Cracker to slot -1
+22:02:56 [map 1] fight: card Farm Dog to slot 0
+22:03:19 [map 1] fight: card Farm Dog to slot 0
+22:03:43 [map 1] fight: card Farm Dog to slot 1
+22:04:39 [map 1] results: #wlPrimaryBtn "↻ Try again"
+22:05:00 [map 1] fight: card leader to slot 0
+22:05:19 [map 1] fight: card Farm Dog to slot -1
+22:05:39 [map 1] fight: card Rivergate Recruit to slot 0
+22:05:59 [map 1] fight: card Farm Dog to slot 1
+22:06:23 [map 1] fight: card Farm Dog to slot 0
+22:06:48 [map 1] fight: card Farm Dog to slot -1

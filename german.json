@@ -3,10 +3,10 @@
  "who": "plays in German (phone)",
  "simulated": true,
  "speed": 4,
- "end": "out of time",
+ "end": "gave up on m1:0-3:Farm Raid after 18 losses in a row",
  "steps": {
   "title": {
-   "min": 0.489,
+   "min": 0.5154,
    "taps": 2,
    "nothing": 0,
    "dead": 0,
@@ -14,16 +14,15 @@
    "lost": 0
   },
   "faction": {
-   "min": 2.5402666666666667,
+   "min": 2.733,
    "taps": 2,
    "nothing": 1,
    "dead": 0,
    "fights": 1,
-   "lost": 0,
-   "scrolls": 12
+   "lost": 0
   },
   "tutorial 1": {
-   "min": 1.2292,
+   "min": 1.4655999999999996,
    "taps": 6,
    "nothing": 0,
    "dead": 0,
@@ -31,23 +30,32 @@
    "lost": 0
   },
   "after tutorial 1": {
-   "min": 0.19013333333333332,
-   "taps": 1,
+   "min": 0.9949333333333333,
+   "taps": 5,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 1,
+   "lost": 0
+  },
+  "tutorial 2": {
+   "min": 2.2944666666666644,
+   "taps": 9,
    "nothing": 0,
    "dead": 0,
    "fights": 0,
-   "lost": 0
+   "lost": 0,
+   "offSlots": 1
   },
   "map 0": {
-   "min": 41.28793333333352,
-   "taps": 185,
-   "nothing": 0,
-   "dead": 48,
-   "fights": 9,
-   "lost": 7,
-   "popups": 48,
-   "offSlots": 25,
-   "scrolls": 108
+   "min": 130.27593333333465,
+   "taps": 447,
+   "nothing": 2,
+   "dead": 0,
+   "fights": 28,
+   "lost": 26,
+   "scrolls": 1,
+   "refused": 58,
+   "offSlots": 149
   }
  },
  "fights": [
@@ -57,7 +65,7 @@
    "step": "tutorial 1",
    "res": "won",
    "rounds": 3,
-   "min": 1.23,
+   "min": 1.47,
    "taps": 6,
    "me": "8/8",
    "foe": "0/5",
@@ -69,11 +77,11 @@
   {
    "n": 2,
    "node": "tutorial 2",
-   "step": "map 0",
+   "step": "tutorial 2",
    "res": "won",
    "rounds": 5,
-   "min": 2.9,
-   "taps": 13,
+   "min": 2.29,
+   "taps": 9,
    "me": "7/9",
    "foe": "0/6",
    "noPlay": 0,
@@ -87,15 +95,15 @@
    "node": "m1:0-1:Pond Patrol",
    "step": "map 0",
    "res": "won",
-   "rounds": 6,
-   "min": 2.62,
-   "taps": 15,
-   "me": "13/15",
+   "rounds": 5,
+   "min": 1.55,
+   "taps": 6,
+   "me": "15/15",
    "foe": "0/5",
    "noPlay": 0,
    "top": [
-    "Minnow 10",
-    "Rock Pigeon 6"
+    "Minnow 6",
+    "Rock Pigeon 4"
    ]
   },
   {
@@ -103,17 +111,17 @@
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 6,
-   "min": 2.3,
-   "taps": 10,
+   "rounds": 10,
+   "min": 3.83,
+   "taps": 15,
    "me": "0/15",
-   "foe": "4/6",
+   "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 74",
-    "Ant Scout 5"
+    "Ant Scout 50",
+    "Honey Bee 24"
    ],
-   "why": "most damage: Honey Bee 74, Ant Scout 5"
+   "why": "most damage: Ant Scout 50, Honey Bee 24"
   },
   {
    "n": 5,
@@ -121,108 +129,447 @@
    "step": "map 0",
    "res": "lost",
    "rounds": 10,
-   "min": 5.38,
-   "taps": 21,
+   "min": 3.81,
+   "taps": 12,
    "me": "0/15",
-   "foe": "6/6",
+   "foe": "4/6",
    "noPlay": 0,
    "top": [
-    "Ant Scout 49",
-    "House Cat 30"
+    "Honey Bee 57",
+    "Ant Scout 28"
    ],
-   "why": "most damage: Ant Scout 49, House Cat 30"
+   "why": "most damage: Honey Bee 57, Ant Scout 28"
   },
   {
    "n": 6,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 6,
-   "min": 3.45,
-   "taps": 15,
+   "rounds": 11,
+   "min": 4.4,
+   "taps": 14,
    "me": "0/15",
-   "foe": "4/6",
+   "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 56",
-    "Brown Trout 8"
+    "Honey Bee 30",
+    "Chipmunk 30"
    ],
-   "why": "most damage: Honey Bee 56, Brown Trout 8"
+   "why": "most damage: Honey Bee 30, Chipmunk 30"
   },
   {
    "n": 7,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 9,
-   "min": 4.97,
-   "taps": 19,
+   "rounds": 10,
+   "min": 4.1,
+   "taps": 14,
    "me": "0/15",
    "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Ant Scout 48",
-    "Honey Bee 33"
+    "Ant Scout 34",
+    "Honey Bee 30"
    ],
-   "why": "most damage: Ant Scout 48, Honey Bee 33"
+   "why": "most damage: Ant Scout 34, Honey Bee 30"
   },
   {
    "n": 8,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 7,
-   "min": 4.69,
-   "taps": 24,
+   "rounds": 10,
+   "min": 3.98,
+   "taps": 13,
    "me": "0/15",
    "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 32",
-    "Chipmunk 16"
+    "Ant Scout 77",
+    "House Cat 18"
    ],
-   "why": "most damage: Honey Bee 32, Chipmunk 16"
+   "why": "most damage: Ant Scout 77, House Cat 18"
   },
   {
    "n": 9,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 9,
-   "min": 4.48,
-   "taps": 17,
+   "rounds": 10,
+   "min": 4.19,
+   "taps": 15,
    "me": "0/15",
-   "foe": "2/6",
+   "foe": "6/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 40",
-    "House Cat 18"
+    "Honey Bee 41",
+    "Chipmunk 26"
    ],
-   "why": "most damage: Honey Bee 40, House Cat 18"
+   "why": "most damage: Honey Bee 41, Chipmunk 26"
   },
   {
    "n": 10,
    "node": "m1:0-2:Thicket Swarm",
    "step": "map 0",
    "res": "lost",
-   "rounds": 10,
-   "min": 5.48,
-   "taps": 22,
+   "rounds": 9,
+   "min": 3.98,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "6/6",
+   "noPlay": 0,
+   "top": [
+    "Honey Bee 36",
+    "House Cat 28"
+   ],
+   "why": "most damage: Honey Bee 36, House Cat 28"
+  },
+  {
+   "n": 11,
+   "node": "m1:0-2:Thicket Swarm",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.29,
+   "taps": 12,
    "me": "0/15",
    "foe": "4/6",
    "noPlay": 0,
    "top": [
-    "Honey Bee 36",
-    "Brown Trout 24"
+    "Honey Bee 35",
+    "Brown Trout 28"
    ],
-   "why": "most damage: Honey Bee 36, Brown Trout 24"
+   "why": "most damage: Honey Bee 35, Brown Trout 28"
+  },
+  {
+   "n": 12,
+   "node": "m1:0-2:Thicket Swarm",
+   "step": "map 0",
+   "res": "won",
+   "rounds": 8,
+   "min": 2.86,
+   "taps": 10,
+   "me": "13/15",
+   "foe": "0/6",
+   "noPlay": 0,
+   "top": [
+    "Brown Trout 26",
+    "House Cat 14"
+   ]
+  },
+  {
+   "n": 13,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.41,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 50",
+    "House Cat 20"
+   ],
+   "why": "most damage: Farm Dog 50, House Cat 20"
+  },
+  {
+   "n": 14,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 5.6,
+   "taps": 18,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 44",
+    "Common Shrew 24"
+   ],
+   "why": "most damage: Farm Dog 44, Common Shrew 24"
+  },
+  {
+   "n": 15,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 5.51,
+   "taps": 17,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 38",
+    "Common Shrew 30"
+   ],
+   "why": "most damage: Farm Dog 38, Common Shrew 30"
+  },
+  {
+   "n": 16,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 13,
+   "min": 6.7,
+   "taps": 20,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 52",
+    "House Cat 40"
+   ],
+   "why": "most damage: Farm Dog 52, House Cat 40"
+  },
+  {
+   "n": 17,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 5.58,
+   "taps": 17,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 37",
+    "Farm Dog 34"
+   ],
+   "why": "most damage: Ant Scout 37, Farm Dog 34"
+  },
+  {
+   "n": 18,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 4.75,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 30",
+    "Common Shrew 20"
+   ],
+   "why": "most damage: Farm Dog 30, Common Shrew 20"
+  },
+  {
+   "n": 19,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.57,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 45",
+    "Common Shrew 30"
+   ],
+   "why": "most damage: Ant Scout 45, Common Shrew 30"
+  },
+  {
+   "n": 20,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.51,
+   "taps": 14,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 24",
+    "Common Shrew 18"
+   ],
+   "why": "most damage: Farm Dog 24, Common Shrew 18"
+  },
+  {
+   "n": 21,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.71,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 50",
+    "House Cat 22"
+   ],
+   "why": "most damage: Ant Scout 50, House Cat 22"
+  },
+  {
+   "n": 22,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.18,
+   "taps": 13,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 47",
+    "Farm Dog 38"
+   ],
+   "why": "most damage: Ant Scout 47, Farm Dog 38"
+  },
+  {
+   "n": 23,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.42,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 54",
+    "Common Shrew 28"
+   ],
+   "why": "most damage: Farm Dog 54, Common Shrew 28"
+  },
+  {
+   "n": 24,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 9,
+   "min": 4.06,
+   "taps": 14,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 36",
+    "Ant Scout 19"
+   ],
+   "why": "most damage: Farm Dog 36, Ant Scout 19"
+  },
+  {
+   "n": 25,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 11,
+   "min": 5.22,
+   "taps": 18,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Chipmunk 30",
+    "Farm Dog 28"
+   ],
+   "why": "most damage: Chipmunk 30, Farm Dog 28"
+  },
+  {
+   "n": 26,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 5.79,
+   "taps": 17,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Common Shrew 38",
+    "Farm Dog 36"
+   ],
+   "why": "most damage: Common Shrew 38, Farm Dog 36"
+  },
+  {
+   "n": 27,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 12,
+   "min": 5.46,
+   "taps": 17,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Farm Dog 36",
+    "Common Shrew 28"
+   ],
+   "why": "most damage: Farm Dog 36, Common Shrew 28"
+  },
+  {
+   "n": 28,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 9,
+   "min": 3.91,
+   "taps": 13,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 45",
+    "Farm Dog 24"
+   ],
+   "why": "most damage: Ant Scout 45, Farm Dog 24"
+  },
+  {
+   "n": 29,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.54,
+   "taps": 16,
+   "me": "0/15",
+   "foe": "12/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 40",
+    "Common Shrew 22"
+   ],
+   "why": "most damage: Ant Scout 40, Common Shrew 22"
+  },
+  {
+   "n": 30,
+   "node": "m1:0-3:Farm Raid",
+   "step": "map 0",
+   "res": "lost",
+   "rounds": 10,
+   "min": 4.38,
+   "taps": 15,
+   "me": "0/15",
+   "foe": "10/12",
+   "noPlay": 0,
+   "top": [
+    "Ant Scout 45",
+    "Farm Dog 30"
+   ],
+   "why": "most damage: Ant Scout 45, Farm Dog 30"
   }
  ],
  "events": [
   {
    "step": "title",
    "kind": "no language choice",
-   "what": "the title offers no language (browser de-DE); controls: Mossy Pip | Enter the Grove | Sign in | Skip to content",
+   "what": "the title offers no language (browser de-DE); controls: Burrow Pip | Enter the Grove | Sign in | Skip to content",
    "shot": "german-02-title-language.jpg"
   },
   {
@@ -231,194 +578,383 @@
    "what": "aimed at #n3fPass \"PASS\""
   },
   {
+   "step": "tutorial 2",
+   "kind": "slot off the screen",
+   "what": "1 of 2 free slots cannot be reached at 390 px",
+   "shot": "german-03-slot-off-screen.jpg"
+  },
+  {
    "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on card Pond Duck to slot 0",
-   "shot": "german-04-dead-card.jpg"
+   "kind": "hit nothing",
+   "what": "aimed at sty-stg-skip:Skip \"Skip\""
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Pond Duck to slot 0; let go over #npcPromptOverlay; on screen: Wandering Traveller Good first fight. The road ahead is toug; [null,null,null,nu",
-   "shot": "german-05-card-did-not-land.jpg"
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on card Pond Duck to slot 1",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Pond Duck to slot 1; let go over coach-shield:; on screen: Initiative: whoever holds the coin hits first. It swaps ever; [null,null,null,null,f",
-   "shot": null
-  },
-  {
-   "step": "map 0",
-   "kind": "nothing for 8 s",
-   "what": "tap on empty ground, to close a card pop-up",
-   "shot": "german-06-dead-empty.jpg",
-   "n": 46
+   "what": "touch drag: card Minnow to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": "german-04-card-did-not-land.jpg",
+   "n": 2
   },
   {
    "step": "map 0",
    "kind": "slot off the screen",
    "what": "1 of 2 free slots cannot be reached at 390 px",
-   "shot": "german-07-slot-off-screen.jpg",
-   "n": 18
+   "shot": null,
+   "n": 148
+  },
+  {
+   "step": "map 0",
+   "kind": "hit nothing",
+   "what": "aimed at #n3fPass \"PASS\""
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Harvest Mouse to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,null,null,null,false]",
-   "shot": null,
-   "n": 3
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Sunthroat Courier to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
-   "shot": null,
-   "n": 4
-  },
-  {
-   "step": "map 0",
-   "kind": "slot off the screen",
-   "what": "1 of 3 free slots cannot be reached at 390 px",
-   "shot": null,
-   "n": 7
-  },
-  {
-   "step": "map 0",
-   "kind": "card did not land",
-   "what": "touch drag: card Farm Dog to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "what": "touch drag: card Sunthroat Courier to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
    "shot": null,
    "n": 9
   },
   {
    "step": "map 0",
+   "kind": "slot off the screen",
+   "what": "1 of 4 free slots cannot be reached at 390 px",
+   "shot": null
+  },
+  {
+   "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Chipmunk to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "what": "touch drag: card Brown Trout to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Meadow Frog to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Meadow Frog to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "what": "touch drag: card Sunthroat Courier to slot -4; let go over w2cell=1:s-4,slot=-4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 4
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Rock Pigeon to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Meadow Frog to slot -4; let go over w2cell=1:s-4,slot=-4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
    "shot": null,
    "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Minnow to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
   },
   {
    "step": "map 0",
    "kind": "would stop here",
    "what": "6 losses in a row on m1:0-2:Thicket Swarm",
-   "shot": "german-09-would-stop-m1-0-2-Thicket-Swarm.jpg"
+   "shot": "german-05-would-stop-m1-0-2-Thicket-Swarm.jpg"
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Nectar Sipper to slot -5; let go over w2cell=1:s-5,slot=-5; on screen: ; [null,false,null,null,false]",
+   "what": "touch drag: card Harvest Mouse to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Meadow Frog to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Nectar Sipper to slot -4; let go over w2cell=1:s-4,slot=-4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Brown Trout to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Sunthroat Courier to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
    "shot": null,
    "n": 3
   },
   {
    "step": "map 0",
    "kind": "card did not land",
-   "what": "touch drag: card Common Carp to slot -3; let go over w2cell=1:s-3,slot=-3; on screen: ; [null,false,null,null,false]",
+   "what": "touch drag: card Nectar Sipper to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Burrow Rabbit to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Chipmunk to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Farm Dog to slot 5; let go over w2cell=1:s5,slot=5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Sunthroat Courier to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Duck Paddler to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Nectar Sipper to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Burrow Rabbit to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
    "shot": null,
    "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Brown Trout to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "out of Energy",
+   "what": "1 of 2 needed after 20 fights",
+   "shot": "german-06-energy.jpg"
+  },
+  {
+   "step": "map 0",
+   "kind": "left",
+   "what": "out of Energy: away 100 min"
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Nectar Sipper to slot -3; let go over w2cell=1:s-3,slot=-3; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 3
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Common Carp to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null,
+   "n": 2
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Rock Pigeon to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Harvest Mouse to slot -5; let go over w2cell=1:s-5,slot=-5; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
+  },
+  {
+   "step": "map 0",
+   "kind": "card did not land",
+   "what": "touch drag: card Chipmunk to slot 4; let go over w2cell=1:s4,slot=4; the game got: dragstart, drop on #battlefieldEl (refused), dragend; on screen: ",
+   "shot": null
   }
  ],
  "dialogs": {
   "toast|The river chose the Hummingbirds.": {
    "n": 1,
-   "sec": 17.4,
+   "sec": 17.3,
    "words": 5,
    "step": "faction"
   },
   "tip|These are your cards. Next ▶": {
    "n": 1,
-   "sec": 8.8,
+   "sec": 9,
+   "words": 6,
+   "step": "tutorial 1"
+  },
+  "tip|Drag a card onto the field.": {
+   "n": 1,
+   "sec": 18.3,
    "words": 6,
    "step": "tutorial 1"
   },
   "tip|The enemy Bramble. Break it to win. Next ▶": {
    "n": 1,
-   "sec": 3.4,
+   "sec": 3.5,
    "words": 9,
    "step": "tutorial 1"
   },
   "toast|Effects lowered for smoother play": {
    "n": 1,
-   "sec": 15.8,
+   "sec": 11.3,
    "words": 5,
+   "step": "tutorial 1"
+  },
+  "tip|⏭ Done? Press Pass to end your turn.": {
+   "n": 1,
+   "sec": 5.3,
+   "words": 8,
    "step": "tutorial 1"
   },
   "tip|Cards hit the card in front of them. No card in front? They ": {
    "n": 1,
-   "sec": 5.5,
+   "sec": 5.6,
    "words": 18,
    "step": "tutorial 1"
   },
   "modal|TUTORIAL COMPLETE Your first deck These # go with you # # ×#": {
    "n": 1,
-   "sec": 32.2,
+   "sec": 32.1,
    "words": 88,
-   "step": "map 0"
+   "step": "after tutorial 1"
   },
   "tip|Tap T-#, then press Fight.": {
    "n": 1,
-   "sec": 5.3,
+   "sec": 5.5,
    "words": 5,
-   "step": "map 0"
+   "step": "after tutorial 1"
   },
   "tip|Press Fight.": {
    "n": 1,
-   "sec": 4.8,
+   "sec": 5.1,
    "words": 2,
-   "step": "map 0"
+   "step": "after tutorial 1"
   },
   "npc-prompt|Wandering Traveller Good first fight. The road ahead is toug": {
    "n": 1,
-   "sec": 17.4,
+   "sec": 17.2,
    "words": 25,
-   "step": "map 0"
+   "step": "tutorial 2"
+  },
+  "tip|Drag your leader onto the field.": {
+   "n": 1,
+   "sec": 13.4,
+   "words": 6,
+   "step": "tutorial 2"
   },
   "tip|Your leader has to Wait. It attacks when this reaches #. Nex": {
    "n": 1,
-   "sec": 4.2,
+   "sec": 4.3,
    "words": 13,
-   "step": "map 0"
+   "step": "tutorial 2"
+  },
+  "tip|Watch it go down by # next round.": {
+   "n": 1,
+   "sec": 9.2,
+   "words": 8,
+   "step": "tutorial 2"
   },
   "tip|Initiative: whoever holds the coin hits first. It swaps ever": {
    "n": 1,
    "sec": 4.3,
    "words": 13,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "tip|Wait: rounds until this card can attack. It goes down by # e": {
    "n": 1,
-   "sec": 5.1,
+   "sec": 10.6,
    "words": 16,
-   "step": "map 0"
+   "step": "tutorial 2"
   },
   "modal|TUTORIAL REWARD # more cards! They join your deck and your c": {
    "n": 1,
-   "sec": 25.5,
+   "sec": 18.1,
    "words": 29,
+   "step": "map 0"
+  },
+  "toast|Fights cost Energy (# back every # min). Road is your map, T": {
+   "n": 1,
+   "sec": 29.7,
+   "words": 17,
+   "step": "map 0"
+  },
+  "sty-stg-box|The Wandering Traveller That's everything I can teach you on": {
+   "n": 1,
+   "sec": 29.7,
+   "words": 14,
    "step": "map 0"
   },
   "dialogueLines|HIGH MARSHAL SHIELDBACK Training is over. No more stopping t": {
    "n": 1,
-   "sec": 9.1,
+   "sec": 9.3,
    "words": 14,
+   "step": "map 0"
+  },
+  "toast|You rescued a little beast baby. It's safe in your Nest now.": {
+   "n": 1,
+   "sec": 5.4,
+   "words": 12,
+   "step": "map 0"
+  },
+  "toast|# card added to your collection.": {
+   "n": 1,
+   "sec": 6.7,
+   "words": 6,
+   "step": "map 0"
+  },
+  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
+   "n": 1,
+   "sec": 4.7,
+   "words": 14,
+   "step": "map 0"
+  },
+  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
+   "n": 1,
+   "sec": 11.9,
+   "words": 20,
+   "step": "map 0"
+  },
+  "tip|Flying: Dodges half of all attacks from units without Flying": {
+   "n": 1,
+   "sec": 4,
+   "words": 12,
    "step": "map 0"
   },
   "tip|You can hold # cards. Extra cards turn into Lumber. Got it": {
    "n": 1,
-   "sec": 4,
+   "sec": 10.1,
    "words": 12,
    "step": "map 0"
   },
@@ -428,28 +964,10 @@
    "words": 9,
    "step": "map 0"
   },
-  "toast|# card added to your collection.": {
+  "tip|Foraging: +N Berry each turn. # Berries heal your most hurt ": {
    "n": 1,
-   "sec": 7.1,
-   "words": 6,
-   "step": "map 0"
-  },
-  "tip|Swarm: +# Attack for every ally that shares a type with it. ": {
-   "n": 1,
-   "sec": 4.6,
-   "words": 14,
-   "step": "map 0"
-  },
-  "tip|Wet: takes # more from lightning, which runs on to Wet neigh": {
-   "n": 1,
-   "sec": 6.3,
-   "words": 20,
-   "step": "map 0"
-  },
-  "tip|Flying: Dodges half of all attacks from units without Flying": {
-   "n": 1,
-   "sec": 4.1,
-   "words": 12,
+   "sec": 5.1,
+   "words": 16,
    "step": "map 0"
   }
  },
@@ -458,42 +976,56 @@
   {
    "screen": "title",
    "step": "title",
-   "text": "Draft a woodland warband. Outwit your foe, lane by lane. Burn their bramble to the ground."
+   "text": "Draft a woodland warband. Outwit your foe, lane by lane. Burn their bramble to the ground.",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "Enter the Grove"
+   "text": "Enter the Grove",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to syn"
+   "text": "No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to syn",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "Free to play · No install · Runs right in your browser"
+   "text": "Free to play · No install · Runs right in your browser",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "PvP tickets come back one an hour, up to 10."
+   "text": "Quests come in tiers: claim one to reveal the next.",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "Skip to content"
+   "text": "Skip to content",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there."
+   "text": "Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.",
+   "before": true
   },
   {
    "screen": "title",
    "step": "title",
-   "text": "Drop a card on the Graveyard for +1 Lumber, once per turn."
+   "text": "From turn 20 it’s sudden death: any hit kills, and any bramble hit ends it.",
+   "before": true
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Summoned tokens shatter instead of falling: they were never really there.",
+   "before": true
   },
   {
    "screen": "faction",
@@ -523,7 +1055,7 @@
   {
    "screen": "faction",
    "step": "faction",
-   "text": "Quests come in tiers: claim one to reveal the next."
+   "text": "Out of moves? Many rivals surrender, but bosses never do."
   },
   {
    "screen": "faction",
@@ -534,6 +1066,11 @@
    "screen": "faction",
    "step": "faction",
    "text": "These are your cards."
+  },
+  {
+   "screen": "fight",
+   "step": "tutorial 1",
+   "text": "Drag a card onto the field."
   },
   {
    "screen": "fight",
@@ -552,27 +1089,27 @@
   },
   {
    "screen": "starter",
-   "step": "map 0",
+   "step": "after tutorial 1",
    "text": "Your first deck"
   },
   {
    "screen": "starter",
-   "step": "map 0",
+   "step": "after tutorial 1",
    "text": "These 17 go with you"
   },
   {
    "screen": "starter",
-   "step": "map 0",
+   "step": "after tutorial 1",
    "text": "XP raises your Level. You earn it in fights."
   },
   {
    "screen": "npc",
-   "step": "map 0",
+   "step": "tutorial 2",
    "text": "Good first fight. The road ahead is tougher, and safer walked by two. Call me onto the field when you need me."
   },
   {
    "screen": "results",
-   "step": "map 0",
+   "step": "after tutorial 1",
    "text": "That's everything. The training wheels are off now: from here, fights don't stop to explain."
   },
   {
@@ -586,14 +1123,19 @@
    "text": "Add to deck"
   },
   {
-   "screen": "play:conquest",
+   "screen": "story",
    "step": "map 0",
    "text": "Clear Pond Patrol to reveal more"
   },
   {
-   "screen": "play:conquest",
+   "screen": "story",
    "step": "map 0",
    "text": "Fight 1 of 4 ·"
+  },
+  {
+   "screen": "results",
+   "step": "map 0",
+   "text": "An egg! You'll need a nest to hatch it!"
   },
   {
    "screen": "results",
@@ -603,29 +1145,47 @@
   {
    "screen": "results",
    "step": "map 0",
-   "text": "You were overrun early. Cheaper cards and a"
+   "text": "Your cards barely reached their bramble. Try a deck with more attack, or"
   },
   {
    "screen": "results",
    "step": "map 0",
-   "text": "or two will hold the line while your big hitters wind up."
+   "text": "and"
   },
   {
    "screen": "results",
    "step": "map 0",
-   "text": "“I cannot tell a lie: that was a bad Wait 3.”"
+   "text": "“Ask not what your deck can do for you. Ask what you can cut from it.”"
+  },
+  {
+   "screen": "home",
+   "step": "map 0",
+   "text": "Your best clear on each fight earns a Rank. S is the rarest."
+  },
+  {
+   "screen": "home",
+   "step": "map 0",
+   "text": "Sign in to keep your progress safe and play online."
+  },
+  {
+   "screen": "home",
+   "step": "map 0",
+   "text": "Sign in with Google"
   }
  ],
  "places": {
   "page title": 2,
   "lang": "set",
   "page faction": 2,
-  "page fight": 11,
-  "page play:conquest": 8,
-  "page results": 10,
+  "page fight": 12,
+  "page play:conquest": 26,
+  "page results": 28,
   "page starter": 3,
   "page npc": 1,
-  "page versus": 11
+  "page story": 1,
+  "page versus": 36,
+  "energy": 1,
+  "page home": 1
  },
  "shots": [
   {
@@ -639,45 +1199,25 @@
    "step": "title"
   },
   {
-   "kind": "english faction",
-   "f": "german-03-english-faction.jpg",
-   "step": "faction"
-  },
-  {
-   "kind": "dead card",
-   "f": "german-04-dead-card.jpg",
-   "step": "map 0"
+   "kind": "slot off screen",
+   "f": "german-03-slot-off-screen.jpg",
+   "step": "tutorial 2"
   },
   {
    "kind": "card did not land",
-   "f": "german-05-card-did-not-land.jpg",
-   "step": "map 0"
-  },
-  {
-   "kind": "dead empty",
-   "f": "german-06-dead-empty.jpg",
-   "step": "map 0"
-  },
-  {
-   "kind": "slot off screen",
-   "f": "german-07-slot-off-screen.jpg",
-   "step": "map 0"
-  },
-  {
-   "kind": "english play:conquest",
-   "f": "german-08-english-play-conquest.jpg",
+   "f": "german-04-card-did-not-land.jpg",
    "step": "map 0"
   },
   {
    "kind": "would stop m1:0-2:Thicket Swarm",
-   "f": "german-09-would-stop-m1-0-2-Thicket-Swarm.jpg",
+   "f": "german-05-would-stop-m1-0-2-Thicket-Swarm.jpg",
    "step": "map 0"
   },
   {
-   "kind": "end map 0",
-   "f": "german-10-end-map-0.jpg",
+   "kind": "energy",
+   "f": "german-06-energy.jpg",
    "step": "map 0"
   }
  ],
- "real": 722
+ "real": 2082
 }

@@ -1,196 +1,471 @@
-11:49:13 [title] title: #loginNameInput "Mossy Pip"
-11:49:37 [title] title: #loginSubmitBtn "Enter the Grove"
-11:51:46 [faction] faction: #factionRandomBtn "Random Let the river decide"
-11:51:57 [faction] faction: #n3fPass "PASS"
-11:52:14 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:52:23 [tutorial 1] fight: card Pond Duck to slot 0
-11:52:39 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:52:48 [tutorial 1] fight: card Duckling to slot -1
-11:53:00 [tutorial 1] fight: btn:Next ▶ "Next ▶"
-11:53:11 [tutorial 1] fight: card Minnow to slot -2
-11:53:47 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
-11:53:59 [map 0] starter: #ssAdd "Take my deck"
-11:54:31 [map 0] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
-11:54:36 [map 0] play:conquest: #cnpFightBtn "Fight"
-11:54:41 [map 0] fight: card Pond Duck to slot 0
-11:55:09 [map 0] npc: #npcPromptOk "Okay"
-11:55:26 [map 0] fight: card leader to slot 0
-11:55:39 [map 0] fight: btn:Next ▶ "Next ▶"
-11:55:48 [map 0] fight: card Pond Duck to slot -1
-11:56:03 [map 0] fight: empty ground, to close a card pop-up
-11:56:03 [map 0] fight: card Pond Duck to slot 1
-11:56:25 [map 0] fight: btn:Next ▶ "Next ▶"
-11:56:30 [map 0] fight: card Pond Duck to slot 1
-11:56:39 [map 0] fight: btn:Got it "Got it"
-11:56:47 [map 0] fight: card Acorn Chipmunk to slot -2
-11:57:04 [map 0] fight: empty ground, to close a card pop-up
-11:57:04 [map 0] fight: card Minnow to slot 2
-11:57:35 [map 0] results: #wlPrimaryBtn "Claim Rewards"
-11:57:40 [map 0] starter: #ssAdd "Add to deck"
-11:58:05 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
-11:58:26 [map 0] fight: card leader to slot 0
-11:58:43 [map 0] fight: empty ground, to close a card pop-up
-11:58:43 [map 0] fight: card Common Carp to slot -1
-11:59:09 [map 0] fight: empty ground, to close a card pop-up
-11:59:09 [map 0] fight: card Brown Trout to slot -2
-11:59:38 [map 0] fight: empty ground, to close a card pop-up
-11:59:38 [map 0] fight: card Harvest Mouse to slot -3
-12:00:01 [map 0] fight: card Harvest Mouse to slot -3
-12:00:09 [map 0] fight: card Harvest Mouse to slot -3
-12:00:18 [map 0] fight: #n3fPass "PASS"
-12:00:31 [map 0] fight: empty ground, to close a card pop-up
-12:00:31 [map 0] fight: card Harvest Mouse to slot 1
-12:00:42 [map 0] fight: btn:Got it "Got it"
-12:00:49 [map 0] fight: card Meadow Frog to slot 2
-12:00:59 [map 0] fight: btn:Got it "Got it"
-12:01:03 [map 0] play:conquest: #n3fPass "PASS"
-12:01:05 [map 0] results: #wlNextBattleBtn "Next: Thicket Swarm"
-12:01:26 [map 0] fight: card leader to slot 0
-12:01:38 [map 0] fight: btn:Got it "Got it"
-12:01:44 [map 0] fight: card Minnow to slot -1
-12:01:54 [map 0] fight: btn:Got it "Got it"
-12:02:00 [map 0] fight: card Chipmunk to slot -2
-12:02:17 [map 0] fight: empty ground, to close a card pop-up
-12:02:17 [map 0] fight: card Brown Trout to slot 1
-12:02:50 [map 0] fight: empty ground, to close a card pop-up
-12:02:50 [map 0] fight: card Farm Dog to slot -2
-12:03:22 [map 0] fight: card Harvest Mouse to slot 0
-12:03:44 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:04:02 [map 0] fight: card leader to slot 0
-12:04:20 [map 0] fight: empty ground, to close a card pop-up
-12:04:20 [map 0] fight: card Burrow Rabbit to slot -1
-12:04:48 [map 0] fight: empty ground, to close a card pop-up
-12:04:48 [map 0] fight: card Brown Trout to slot -2
-12:05:18 [map 0] fight: empty ground, to close a card pop-up
-12:05:18 [map 0] fight: card Sunthroat Courier to slot -3
-12:05:40 [map 0] fight: card Sunthroat Courier to slot -3
-12:05:49 [map 0] fight: card Sunthroat Courier to slot -3
-12:05:59 [map 0] fight: pitch Honey Bee
-12:06:07 [map 0] fight: #n3fPass "PASS"
-12:06:22 [map 0] fight: card Harvest Mouse to slot 1
-12:06:43 [map 0] fight: empty ground, to close a card pop-up
-12:06:43 [map 0] fight: card Minnow to slot 2
-12:07:19 [map 0] fight: empty ground, to close a card pop-up
-12:07:19 [map 0] fight: card Common Carp to slot -3
-12:07:57 [map 0] fight: empty ground, to close a card pop-up
-12:07:57 [map 0] fight: card Sunthroat Courier to slot 3
-12:08:19 [map 0] fight: btn:Got it "Got it"
-12:08:36 [map 0] fight: card Sunthroat Courier to slot -4
-12:09:06 [map 0] fight: card Nectar Sipper to slot 4
-12:09:25 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:09:41 [map 0] fight: card leader to slot 0
-12:09:59 [map 0] fight: empty ground, to close a card pop-up
-12:09:59 [map 0] fight: card Rock Pigeon to slot -1
-12:10:27 [map 0] fight: empty ground, to close a card pop-up
-12:10:27 [map 0] fight: card Harvest Mouse to slot -2
-12:10:57 [map 0] fight: empty ground, to close a card pop-up
-12:10:57 [map 0] fight: card Brown Trout to slot 1
-12:11:31 [map 0] fight: empty ground, to close a card pop-up
-12:11:31 [map 0] fight: card Sunthroat Courier to slot -2
-12:12:04 [map 0] fight: empty ground, to close a card pop-up
-12:12:04 [map 0] fight: card Farm Dog to slot -3
-12:12:25 [map 0] fight: card Farm Dog to slot -3
-12:12:34 [map 0] fight: card Farm Dog to slot -3
-12:12:43 [map 0] fight: pitch Sunfeather Scout
-12:12:51 [map 0] fight: #n3fPass "PASS"
-12:13:08 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:13:21 [map 0] fight: card leader to slot 0
-12:13:39 [map 0] fight: empty ground, to close a card pop-up
-12:13:39 [map 0] fight: card Common Carp to slot -1
-12:14:06 [map 0] fight: empty ground, to close a card pop-up
-12:14:06 [map 0] fight: card Brown Trout to slot -2
-12:14:36 [map 0] fight: empty ground, to close a card pop-up
-12:14:36 [map 0] fight: card Chipmunk to slot -3
-12:14:58 [map 0] fight: card Chipmunk to slot -3
-12:15:07 [map 0] fight: card Chipmunk to slot -3
-12:15:16 [map 0] fight: pitch Violet Vane Fletcher
-12:15:24 [map 0] fight: #n3fPass "PASS"
-12:15:39 [map 0] fight: card Chipmunk to slot 1
-12:15:59 [map 0] fight: empty ground, to close a card pop-up
-12:15:59 [map 0] fight: card Meadow Frog to slot 2
-12:16:35 [map 0] fight: empty ground, to close a card pop-up
-12:16:35 [map 0] fight: card Rock Pigeon to slot 3
-12:17:12 [map 0] fight: empty ground, to close a card pop-up
-12:17:12 [map 0] fight: card Burrow Rabbit to slot -3
-12:17:54 [map 0] fight: card Sunthroat Courier to slot -1
-12:18:19 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:18:32 [map 0] fight: card leader to slot 0
-12:18:50 [map 0] fight: empty ground, to close a card pop-up
-12:18:50 [map 0] fight: card Sunthroat Courier to slot -1
-12:19:17 [map 0] fight: empty ground, to close a card pop-up
-12:19:17 [map 0] fight: card Sunthroat Courier to slot -2
-12:19:47 [map 0] fight: empty ground, to close a card pop-up
-12:19:47 [map 0] fight: card Meadow Frog to slot -3
-12:20:09 [map 0] fight: card Meadow Frog to slot -3
-12:20:18 [map 0] fight: card Meadow Frog to slot -3
-12:20:27 [map 0] fight: pitch Violet Vane Fletcher
-12:20:35 [map 0] fight: #n3fPass "PASS"
-12:20:49 [map 0] fight: empty ground, to close a card pop-up
-12:20:49 [map 0] fight: card Farm Dog to slot -3
-12:21:11 [map 0] fight: card Farm Dog to slot -3
-12:21:20 [map 0] fight: card Farm Dog to slot -3
-12:21:29 [map 0] fight: pitch Cobalt Talon Skirmisher
-12:21:37 [map 0] fight: #n3fPass "PASS"
-12:21:53 [map 0] fight: card Farm Dog to slot -3
-12:22:02 [map 0] fight: card Farm Dog to slot -3
-12:22:11 [map 0] fight: card Farm Dog to slot -3
-12:22:20 [map 0] fight: pitch Sunfeather Scout
-12:22:29 [map 0] fight: #n3fPass "PASS"
-12:22:46 [map 0] fight: empty ground, to close a card pop-up
-12:22:46 [map 0] fight: card Common Carp to slot -3
-12:23:23 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:23:30 [map 0] fight: card leader to slot 0
-12:23:48 [map 0] fight: empty ground, to close a card pop-up
-12:23:48 [map 0] fight: card Chipmunk to slot -1
-12:24:16 [map 0] fight: empty ground, to close a card pop-up
-12:24:16 [map 0] fight: card Minnow to slot 1
-12:24:46 [map 0] fight: empty ground, to close a card pop-up
-12:24:46 [map 0] fight: card Harvest Mouse to slot 2
-12:25:18 [map 0] fight: empty ground, to close a card pop-up
-12:25:18 [map 0] fight: card Sunthroat Courier to slot -2
-12:25:51 [map 0] fight: empty ground, to close a card pop-up
-12:25:51 [map 0] fight: pitch Honey Bee
-12:26:13 [map 0] fight: #n3fPass "PASS"
-12:26:31 [map 0] fight: empty ground, to close a card pop-up
-12:26:31 [map 0] fight: card Meadow Frog to slot -3
-12:27:07 [map 0] fight: empty ground, to close a card pop-up
-12:27:07 [map 0] fight: card Sunthroat Courier to slot 3
-12:27:45 [map 0] fight: card Rock Pigeon to slot 4
-12:28:10 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:28:14 [map 0] fight: card leader to slot 0
-12:28:33 [map 0] fight: empty ground, to close a card pop-up
-12:28:33 [map 0] fight: card Burrow Rabbit to slot -1
-12:29:00 [map 0] fight: empty ground, to close a card pop-up
-12:29:00 [map 0] fight: card Chipmunk to slot -2
-12:29:29 [map 0] fight: empty ground, to close a card pop-up
-12:29:29 [map 0] fight: card Minnow to slot 1
-12:30:00 [map 0] fight: empty ground, to close a card pop-up
-12:30:00 [map 0] fight: card Brown Trout to slot 2
-12:30:33 [map 0] fight: empty ground, to close a card pop-up
-12:30:33 [map 0] fight: pitch Violet Vane Fletcher
-12:30:54 [map 0] fight: #n3fPass "PASS"
-12:31:12 [map 0] fight: empty ground, to close a card pop-up
-12:31:12 [map 0] fight: card Farm Dog to slot -3
-12:31:48 [map 0] fight: empty ground, to close a card pop-up
-12:31:48 [map 0] fight: card Sunthroat Courier to slot 3
-12:32:28 [map 0] fight: card Common Carp to slot -4
-12:32:54 [map 0] fight: card Nectar Sipper to slot -5
-12:33:04 [map 0] fight: card Nectar Sipper to slot -5
-12:33:14 [map 0] fight: card Nectar Sipper to slot -5
-12:33:24 [map 0] fight: pitch Crimson Wing Duelist Cadet
-12:33:33 [map 0] fight: #n3fPass "PASS"
-12:33:54 [map 0] results: #wlPrimaryBtn "↻ Try again"
-12:34:01 [map 0] fight: card leader to slot 0
-12:34:19 [map 0] fight: empty ground, to close a card pop-up
-12:34:19 [map 0] fight: card Burrow Rabbit to slot -1
-12:34:47 [map 0] fight: empty ground, to close a card pop-up
-12:34:47 [map 0] fight: card Sunthroat Courier to slot -2
-12:35:17 [map 0] fight: empty ground, to close a card pop-up
-12:35:17 [map 0] fight: card Common Carp to slot -3
-12:35:38 [map 0] fight: card Common Carp to slot -3
-12:35:47 [map 0] fight: card Common Carp to slot -3
-12:35:56 [map 0] fight: pitch Cobalt Talon Skirmisher
-12:36:04 [map 0] fight: #n3fPass "PASS"
-12:36:19 [map 0] fight: card Common Carp to slot 1
-12:36:39 [map 0] fight: empty ground, to close a card pop-up
-12:36:39 [map 0] fight: card Sunthroat Courier to slot -3
+13:39:07 [title] title: #loginNameInput "Burrow Pip"
+13:39:34 [title] title: #loginSubmitBtn "Enter the Grove"
+13:41:42 [faction] faction: #factionRandomBtn "Random Let the river decide"
+13:41:54 [faction] faction: #n3fPass "PASS"
+13:42:11 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:42:42 [tutorial 1] fight: card Pond Duck to slot 0
+13:42:49 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:43:05 [tutorial 1] fight: card Duckling to slot -1
+13:43:11 [tutorial 1] fight: btn:Next ▶ "Next ▶"
+13:43:28 [tutorial 1] fight: card Minnow to slot -2
+13:43:50 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
+13:44:02 [after tutorial 1] starter: #ssAdd "Take my deck"
+13:44:34 [after tutorial 1] play:conquest: lkey=tutorial2,nodekey=tutorial2 "Tutorial II"
+13:44:39 [after tutorial 1] play:conquest: #cnpFightBtn "Fight"
+13:44:53 [tutorial 2] npc: #npcPromptOk "Okay"
+13:45:26 [tutorial 2] fight: card leader to slot 0
+13:45:31 [tutorial 2] fight: btn:Next ▶ "Next ▶"
+13:45:49 [tutorial 2] fight: card Pond Duck to slot -1
+13:46:04 [tutorial 2] fight: btn:Next ▶ "Next ▶"
+13:46:13 [tutorial 2] fight: card Pond Duck to slot 1
+13:46:18 [tutorial 2] fight: btn:Got it "Got it"
+13:46:30 [tutorial 2] fight: card Acorn Chipmunk to slot -2
+13:46:48 [tutorial 2] fight: card Minnow to slot 2
+13:47:02 [after tutorial 1] results: #wlPrimaryBtn "Claim Rewards"
+13:47:08 [map 0] starter: #ssAdd "Add to deck"
+13:47:26 [map 0] story: sty-stg-skip:Skip "Skip"
+13:47:55 [map 0] play:conquest: #mapDockFight "Fight · 1⚡"
+13:48:24 [map 0] fight: card leader to slot 0
+13:48:38 [map 0] fight: card Common Carp to slot -1
+13:48:52 [map 0] fight: card Brown Trout to slot -2
+13:49:09 [map 0] fight: card Minnow to slot -3
+13:49:19 [map 0] fight: card Minnow to slot 1
+13:49:37 [map 0] fight: card Harvest Mouse to slot 2
+13:49:49 [map 0] play:conquest: #n3fPass "PASS"
+13:49:54 [map 0] results: #wlQuitBtn "Back to the map"
+13:50:01 [map 0] play:conquest: #mapDockFight "Fight · 2⚡"
+13:50:17 [map 0] fight: card leader to slot 0
+13:50:23 [map 0] fight: btn:Got it "Got it"
+13:50:32 [map 0] fight: card Rock Pigeon to slot -1
+13:50:38 [map 0] fight: btn:Got it "Got it"
+13:50:48 [map 0] fight: card Sunthroat Courier to slot -2
+13:50:54 [map 0] fight: btn:Got it "Got it"
+13:51:07 [map 0] fight: card Sunthroat Courier to slot -3
+13:51:16 [map 0] fight: card Sunthroat Courier to slot 1
+13:51:36 [map 0] fight: card Brown Trout to slot 2
+13:51:59 [map 0] fight: #n3fPass "PASS"
+13:52:17 [map 0] fight: card Harvest Mouse to slot 2
+13:52:23 [map 0] fight: btn:Got it "Got it"
+13:52:41 [map 0] fight: card Minnow to slot 3
+13:53:07 [map 0] fight: card Nectar Sipper to slot 2
+13:53:35 [map 0] fight: card Chipmunk to slot 2
+13:54:01 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:54:20 [map 0] fight: card leader to slot 0
+13:54:35 [map 0] fight: card Farm Dog to slot -1
+13:54:50 [map 0] fight: card Meadow Frog to slot 1
+13:54:56 [map 0] fight: btn:Got it "Got it"
+13:55:09 [map 0] fight: card Rock Pigeon to slot -2
+13:55:29 [map 0] fight: card Sunthroat Courier to slot 2
+13:55:52 [map 0] fight: pitch Crimson Wing Duelist Cadet
+13:56:01 [map 0] fight: #n3fPass "PASS"
+13:56:19 [map 0] fight: card Common Carp to slot -3
+13:56:44 [map 0] fight: card Harvest Mouse to slot 3
+13:57:11 [map 0] fight: card Sunthroat Courier to slot -4
+13:57:40 [map 0] fight: card Burrow Rabbit to slot -3
+13:58:00 [map 0] results: #wlPrimaryBtn "↻ Try again"
+13:58:16 [map 0] fight: card leader to slot 0
+13:58:30 [map 0] fight: card Farm Dog to slot -1
+13:58:47 [map 0] fight: card Harvest Mouse to slot -2
+13:59:05 [map 0] fight: card Brown Trout to slot -3
+13:59:15 [map 0] fight: card Brown Trout to slot 1
+13:59:35 [map 0] fight: card Chipmunk to slot 2
+13:59:57 [map 0] fight: pitch Violet Vane Fletcher
+14:00:05 [map 0] fight: #n3fPass "PASS"
+14:00:24 [map 0] fight: card Rock Pigeon to slot -3
+14:00:48 [map 0] fight: card Minnow to slot 3
+14:01:15 [map 0] fight: card Sunthroat Courier to slot -4
+14:01:44 [map 0] fight: card Meadow Frog to slot 4
+14:02:15 [map 0] fight: pitch Nectar Sipper
+14:02:24 [map 0] fight: #n3fPass "PASS"
+14:02:32 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:02:45 [map 0] fight: card leader to slot 0
+14:03:00 [map 0] fight: card Farm Dog to slot -1
+14:03:16 [map 0] fight: card Minnow to slot -2
+14:03:34 [map 0] fight: card Meadow Frog to slot -3
+14:03:43 [map 0] fight: card Meadow Frog to slot 1
+14:04:03 [map 0] fight: card Rock Pigeon to slot 2
+14:04:24 [map 0] fight: pitch Sunfeather Scout
+14:04:32 [map 0] fight: #n3fPass "PASS"
+14:04:51 [map 0] fight: card Sunthroat Courier to slot -3
+14:05:14 [map 0] fight: card Sunthroat Courier to slot -4
+14:05:24 [map 0] fight: pitch Crimson Wing Duelist Cadet
+14:05:33 [map 0] fight: #n3fPass "PASS"
+14:05:54 [map 0] fight: card Chipmunk to slot 3
+14:06:20 [map 0] fight: card Sunthroat Courier to slot 3
+14:06:46 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:06:59 [map 0] fight: card leader to slot 0
+14:07:13 [map 0] fight: card Chipmunk to slot -1
+14:07:29 [map 0] fight: card Meadow Frog to slot -2
+14:07:47 [map 0] fight: card Sunthroat Courier to slot -3
+14:07:56 [map 0] fight: card Sunthroat Courier to slot 1
+14:08:17 [map 0] fight: card Sunthroat Courier to slot 2
+14:08:39 [map 0] fight: pitch Nectar Sipper
+14:08:47 [map 0] fight: #n3fPass "PASS"
+14:09:06 [map 0] fight: card Common Carp to slot -2
+14:09:30 [map 0] fight: card Minnow to slot 3
+14:09:56 [map 0] fight: card Rock Pigeon to slot 4
+14:10:24 [map 0] fight: card Duck Paddler to slot 0
+14:10:30 [map 0] fight: btn:Got it "Got it"
+14:10:51 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:11:04 [map 0] fight: card leader to slot 0
+14:11:19 [map 0] fight: card Sunthroat Courier to slot -1
+14:11:34 [map 0] fight: card Harvest Mouse to slot -2
+14:11:53 [map 0] fight: card Rock Pigeon to slot -3
+14:12:03 [map 0] fight: card Rock Pigeon to slot 1
+14:12:23 [map 0] fight: card Nectar Sipper to slot 2
+14:12:46 [map 0] fight: pitch Honey Bee
+14:12:54 [map 0] fight: #n3fPass "PASS"
+14:13:13 [map 0] fight: card Burrow Rabbit to slot -3
+14:13:38 [map 0] fight: card Meadow Frog to slot -4
+14:13:48 [map 0] fight: pitch Cobalt Talon Skirmisher
+14:13:57 [map 0] fight: #n3fPass "PASS"
+14:14:19 [map 0] fight: card Meadow Frog to slot -4
+14:14:46 [map 0] fight: card Minnow to slot -5
+14:14:57 [map 0] fight: card Minnow to slot 1
+14:15:10 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:15:24 [map 0] fight: card leader to slot 0
+14:15:38 [map 0] fight: card Minnow to slot -1
+14:15:54 [map 0] fight: card Brown Trout to slot -2
+14:16:13 [map 0] fight: card Harvest Mouse to slot -3
+14:16:22 [map 0] fight: card Harvest Mouse to slot 1
+14:16:43 [map 0] fight: card Sunthroat Courier to slot 2
+14:17:04 [map 0] fight: pitch Honey Bee
+14:17:13 [map 0] fight: #n3fPass "PASS"
+14:17:32 [map 0] fight: card Common Carp to slot 3
+14:17:57 [map 0] fight: card Meadow Frog to slot 4
+14:18:07 [map 0] fight: pitch Nectar Sipper
+14:18:16 [map 0] fight: #n3fPass "PASS"
+14:18:37 [map 0] fight: card Meadow Frog to slot 4
+14:18:47 [map 0] fight: pitch Meadow Frog
+14:18:56 [map 0] fight: #n3fPass "PASS"
+14:19:14 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:19:28 [map 0] fight: card leader to slot 0
+14:19:42 [map 0] fight: card Chipmunk to slot -1
+14:19:57 [map 0] fight: card Sunthroat Courier to slot -2
+14:20:15 [map 0] fight: card Sunthroat Courier to slot 1
+14:20:33 [map 0] fight: card Nectar Sipper to slot 2
+14:20:54 [map 0] fight: card Burrow Rabbit to slot -3
+14:21:18 [map 0] fight: card Brown Trout to slot 3
+14:21:42 [map 0] fight: pitch Honey Bee
+14:21:51 [map 0] fight: #n3fPass "PASS"
+14:22:12 [map 0] fight: card Farm Dog to slot -4
+14:22:40 [map 0] fight: card Rock Pigeon to slot 4
+14:23:10 [map 0] fight: card Minnow to slot 4
+14:23:39 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:23:52 [map 0] fight: card leader to slot 0
+14:24:07 [map 0] fight: card Chipmunk to slot -1
+14:24:23 [map 0] fight: card Common Carp to slot -2
+14:24:41 [map 0] fight: card Meadow Frog to slot -3
+14:24:51 [map 0] fight: card Meadow Frog to slot 1
+14:25:10 [map 0] fight: card Burrow Rabbit to slot 2
+14:25:33 [map 0] fight: pitch Nectar Sipper
+14:25:42 [map 0] fight: #n3fPass "PASS"
+14:26:00 [map 0] fight: card Brown Trout to slot -3
+14:26:25 [map 0] fight: card Harvest Mouse to slot -4
+14:26:41 [map 0] results: #wlNextBattleBtn "Next: Farm Raid"
+14:26:56 [map 0] fight: card leader to slot 0
+14:27:09 [map 0] fight: card Burrow Rabbit to slot -1
+14:27:25 [map 0] fight: card Chipmunk to slot -2
+14:27:45 [map 0] fight: card Sunthroat Courier to slot -3
+14:27:55 [map 0] fight: card Sunthroat Courier to slot 1
+14:28:16 [map 0] fight: card Rock Pigeon to slot 2
+14:28:39 [map 0] fight: pitch Sunfeather Scout
+14:28:47 [map 0] fight: #n3fPass "PASS"
+14:29:07 [map 0] fight: card Meadow Frog to slot -3
+14:29:34 [map 0] fight: card Nectar Sipper to slot -4
+14:29:43 [map 0] fight: pitch Honey Bee
+14:29:52 [map 0] fight: #n3fPass "PASS"
+14:30:15 [map 0] fight: card Common Carp to slot -4
+14:30:45 [map 0] fight: card Brown Trout to slot -5
+14:30:55 [map 0] fight: pitch Nectar Sipper
+14:31:04 [map 0] fight: #n3fPass "PASS"
+14:31:15 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:31:28 [map 0] fight: card leader to slot 0
+14:31:43 [map 0] fight: card Common Carp to slot -1
+14:31:59 [map 0] fight: card Minnow to slot -2
+14:32:18 [map 0] fight: card Sunthroat Courier to slot -3
+14:32:28 [map 0] fight: card Sunthroat Courier to slot 1
+14:32:49 [map 0] fight: card Sunthroat Courier to slot 2
+14:33:11 [map 0] fight: pitch Sunfeather Scout
+14:33:20 [map 0] fight: #n3fPass "PASS"
+14:33:40 [map 0] fight: card Burrow Rabbit to slot 3
+14:34:07 [map 0] fight: card Harvest Mouse to slot -3
+14:34:37 [map 0] fight: card Chipmunk to slot -4
+14:35:07 [map 0] fight: card Sunthroat Courier to slot -5
+14:35:17 [map 0] fight: pitch Violet Vane Fletcher
+14:35:26 [map 0] fight: #n3fPass "PASS"
+14:35:54 [map 0] fight: card Sunthroat Courier to slot 4
+14:36:28 [map 0] fight: card Nectar Sipper to slot -5
+14:36:39 [map 0] fight: pitch Honey Bee
+14:36:49 [map 0] fight: #n3fPass "PASS"
+14:36:59 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:37:13 [map 0] fight: card leader to slot 0
+14:37:25 [map 0] fight: card Chipmunk to slot -1
+14:37:42 [map 0] fight: card Sunthroat Courier to slot -2
+14:38:02 [map 0] fight: card Rock Pigeon to slot -3
+14:38:12 [map 0] fight: card Rock Pigeon to slot 1
+14:38:34 [map 0] fight: card Sunthroat Courier to slot 2
+14:38:57 [map 0] fight: pitch Honey Bee
+14:39:06 [map 0] fight: #n3fPass "PASS"
+14:39:26 [map 0] fight: card Common Carp to slot 3
+14:39:53 [map 0] fight: card Nectar Sipper to slot -3
+14:40:21 [map 0] fight: card Duck Paddler to slot -4
+14:40:52 [map 0] fight: card Burrow Rabbit to slot -5
+14:41:03 [map 0] fight: pitch Crimson Wing Duelist Cadet
+14:41:12 [map 0] fight: #n3fPass "PASS"
+14:41:40 [map 0] fight: card Burrow Rabbit to slot 4
+14:42:16 [map 0] fight: pitch Sunfeather Scout
+14:42:28 [map 0] fight: #n3fPass "PASS"
+14:42:38 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:42:53 [map 0] fight: card leader to slot 0
+14:43:07 [map 0] fight: card Burrow Rabbit to slot -1
+14:43:23 [map 0] fight: card Common Carp to slot -2
+14:43:41 [map 0] fight: card Chipmunk to slot -3
+14:43:51 [map 0] fight: card Chipmunk to slot 1
+14:44:13 [map 0] fight: card Meadow Frog to slot 2
+14:44:37 [map 0] fight: card Minnow to slot -3
+14:45:03 [map 0] fight: card Brown Trout to slot 3
+14:45:30 [map 0] fight: pitch Honey Bee
+14:45:38 [map 0] fight: #n3fPass "PASS"
+14:46:03 [map 0] fight: card Sunthroat Courier to slot 4
+14:46:34 [map 0] fight: card Sunthroat Courier to slot -4
+14:47:06 [map 0] fight: pitch Nectar Sipper
+14:47:15 [map 0] fight: #n3fPass "PASS"
+14:47:45 [map 0] fight: card Farm Dog to slot 5
+14:47:55 [map 0] fight: pitch Nectar Sipper
+14:48:04 [map 0] fight: #n3fPass "PASS"
+14:48:37 [map 0] fight: card Farm Dog to slot 5
+14:48:50 [map 0] fight: pitch Crimson Wing Duelist Cadet
+14:49:01 [map 0] fight: #n3fPass "PASS"
+14:49:29 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:49:44 [map 0] fight: card leader to slot 0
+14:49:59 [map 0] fight: card Harvest Mouse to slot -1
+14:50:15 [map 0] fight: card Common Carp to slot -2
+14:50:33 [map 0] fight: card Brown Trout to slot -3
+14:50:43 [map 0] fight: card Brown Trout to slot 1
+14:51:04 [map 0] fight: card Sunthroat Courier to slot 2
+14:51:26 [map 0] fight: pitch Nectar Sipper
+14:51:35 [map 0] fight: #n3fPass "PASS"
+14:51:55 [map 0] fight: card Sunthroat Courier to slot 3
+14:52:20 [map 0] fight: card Sunthroat Courier to slot 4
+14:52:29 [map 0] fight: pitch Cobalt Talon Skirmisher
+14:52:38 [map 0] fight: #n3fPass "PASS"
+14:53:01 [map 0] fight: card Farm Dog to slot -3
+14:53:30 [map 0] fight: card Rock Pigeon to slot -4
+14:54:02 [map 0] fight: card Sunthroat Courier to slot 4
+14:54:36 [map 0] fight: pitch Nectar Sipper
+14:54:45 [map 0] fight: #n3fPass "PASS"
+14:55:13 [map 0] results: #wlPrimaryBtn "↻ Try again"
+14:55:28 [map 0] fight: card leader to slot 0
+14:55:41 [map 0] fight: card Burrow Rabbit to slot -1
+14:55:57 [map 0] fight: card Minnow to slot -2
+14:56:16 [map 0] fight: card Sunthroat Courier to slot -3
+14:56:26 [map 0] fight: card Sunthroat Courier to slot 1
+14:56:48 [map 0] fight: card Nectar Sipper to slot 2
+14:57:10 [map 0] fight: pitch Crimson Wing Duelist Cadet
+14:57:18 [map 0] fight: #n3fPass "PASS"
+14:57:39 [map 0] fight: card Common Carp to slot 3
+14:58:05 [map 0] fight: card Duck Paddler to slot 4
+14:58:15 [map 0] fight: pitch Honey Bee
+14:58:23 [map 0] fight: #n3fPass "PASS"
+14:58:47 [map 0] fight: card Brown Trout to slot -3
+14:59:17 [map 0] fight: card Sunthroat Courier to slot -4
+14:59:51 [map 0] fight: card Nectar Sipper to slot 4
+15:00:05 [map 0] results: #wlPrimaryBtn "↻ Try again"
+15:00:18 [map 0] fight: card leader to slot 0
+15:00:34 [map 0] fight: card Meadow Frog to slot -1
+15:00:51 [map 0] fight: card Brown Trout to slot -2
+15:01:10 [map 0] fight: card Sunthroat Courier to slot -3
+15:01:20 [map 0] fight: card Sunthroat Courier to slot 1
+15:01:41 [map 0] fight: card Sunthroat Courier to slot 2
+15:02:04 [map 0] fight: pitch Cobalt Talon Skirmisher
+15:02:13 [map 0] fight: #n3fPass "PASS"
+15:02:34 [map 0] fight: card Chipmunk to slot 3
+15:03:00 [map 0] fight: card Nectar Sipper to slot 4
+15:03:10 [map 0] fight: pitch Nectar Sipper
+15:03:19 [map 0] fight: #n3fPass "PASS"
+15:03:43 [map 0] fight: card Burrow Rabbit to slot 4
+15:03:53 [map 0] fight: pitch Sunfeather Scout
+15:04:02 [map 0] fight: #n3fPass "PASS"
+15:04:29 [map 0] fight: card Burrow Rabbit to slot 4
+15:04:44 [map 0] results: #wlPrimaryBtn "↻ Try again"
+15:04:58 [map 0] fight: card leader to slot 0
+15:05:11 [map 0] fight: card Chipmunk to slot -1
+15:05:27 [map 0] fight: card Nectar Sipper to slot -2
+15:05:47 [map 0] fight: card Sunthroat Courier to slot -3
+15:05:57 [map 0] fight: card Sunthroat Courier to slot 1
+15:06:17 [map 0] fight: card Farm Dog to slot 2
+15:06:41 [map 0] fight: pitch Honey Bee
+15:06:50 [map 0] fight: #n3fPass "PASS"
+15:07:11 [map 0] fight: card Harvest Mouse to slot 3
+15:07:38 [map 0] fight: card Brown Trout to slot 4
+15:07:48 [map 0] fight: pitch Cobalt Talon Skirmisher
+15:07:57 [map 0] fight: #n3fPass "PASS"
+15:08:21 [map 0] fight: card Brown Trout to slot -3
+15:08:51 [map 0] fight: card Minnow to slot -4
+16:49:33 [map 0] home: #homeExploreBtn "Exploration Bramblewood Outskirts Farm Raid"
+16:49:44 [map 0] play:conquest: #mapDockFight "Fight · 2⚡"
+16:49:59 [map 0] fight: card leader to slot 0
+16:50:14 [map 0] fight: card Burrow Rabbit to slot -1
+16:50:30 [map 0] fight: card Brown Trout to slot -2
+16:50:50 [map 0] fight: card Nectar Sipper to slot -3
+16:51:00 [map 0] fight: card Nectar Sipper to slot 1
+16:51:21 [map 0] fight: card Meadow Frog to slot 2
+16:51:44 [map 0] fight: pitch Honey Bee
+16:51:52 [map 0] fight: #n3fPass "PASS"
+16:52:13 [map 0] fight: card Sunthroat Courier to slot 3
+16:52:40 [map 0] fight: card Common Carp to slot 4
+16:52:49 [map 0] fight: pitch Violet Vane Fletcher
+16:52:58 [map 0] fight: #n3fPass "PASS"
+16:53:21 [map 0] fight: card Common Carp to slot 4
+16:53:31 [map 0] fight: pitch Crimson Wing Duelist Cadet
+16:53:39 [map 0] fight: #n3fPass "PASS"
+16:54:05 [map 0] fight: card Common Carp to slot -3
+16:54:36 [map 0] results: #wlPrimaryBtn "↻ Try again"
+16:54:50 [map 0] fight: card leader to slot 0
+16:55:04 [map 0] fight: card Meadow Frog to slot -1
+16:55:21 [map 0] fight: card Sunthroat Courier to slot -2
+16:55:38 [map 0] fight: card Brown Trout to slot -3
+16:55:49 [map 0] fight: card Brown Trout to slot 1
+16:56:10 [map 0] fight: card Farm Dog to slot 2
+16:56:33 [map 0] fight: pitch Cobalt Talon Skirmisher
+16:56:42 [map 0] fight: #n3fPass "PASS"
+16:57:02 [map 0] fight: card Common Carp to slot -3
+16:57:29 [map 0] fight: card Minnow to slot 3
+16:57:57 [map 0] fight: card Sunthroat Courier to slot -4
+16:58:29 [map 0] fight: card Rock Pigeon to slot -5
+16:58:40 [map 0] fight: card Rock Pigeon to slot 3
+16:58:55 [map 0] results: #wlPrimaryBtn "↻ Try again"
+16:59:08 [map 0] fight: card leader to slot 0
+16:59:23 [map 0] fight: card Common Carp to slot -1
+16:59:39 [map 0] fight: card Farm Dog to slot -2
+16:59:58 [map 0] fight: card Minnow to slot -3
+17:00:09 [map 0] fight: card Minnow to slot 1
+17:00:30 [map 0] fight: card Sunthroat Courier to slot 2
+17:00:51 [map 0] fight: pitch Honey Bee
+17:00:59 [map 0] fight: #n3fPass "PASS"
+17:01:20 [map 0] fight: card Burrow Rabbit to slot -3
+17:01:46 [map 0] fight: card Meadow Frog to slot -4
+17:01:56 [map 0] fight: pitch Nectar Sipper
+17:02:04 [map 0] fight: #n3fPass "PASS"
+17:02:28 [map 0] fight: card Meadow Frog to slot -4
+17:02:37 [map 0] fight: pitch Sunfeather Scout
+17:02:46 [map 0] fight: #n3fPass "PASS"
+17:03:11 [map 0] fight: card Meadow Frog to slot -4
+17:03:25 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:03:38 [map 0] fight: card leader to slot 0
+17:03:53 [map 0] fight: card Rock Pigeon to slot -1
+17:04:09 [map 0] fight: card Minnow to slot -2
+17:04:28 [map 0] fight: card Brown Trout to slot -3
+17:04:38 [map 0] fight: card Brown Trout to slot 1
+17:04:59 [map 0] fight: card Sunthroat Courier to slot -3
+17:05:09 [map 0] fight: pitch Nectar Sipper
+17:05:17 [map 0] fight: #n3fPass "PASS"
+17:05:35 [map 0] fight: card Sunthroat Courier to slot -3
+17:05:45 [map 0] fight: pitch Nectar Sipper
+17:05:54 [map 0] fight: #n3fPass "PASS"
+17:06:13 [map 0] fight: card Harvest Mouse to slot -3
+17:06:39 [map 0] fight: card Meadow Frog to slot 2
+17:07:07 [map 0] fight: card Chipmunk to slot -4
+17:07:34 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:07:47 [map 0] fight: card leader to slot 0
+17:08:03 [map 0] fight: card Farm Dog to slot -1
+17:08:21 [map 0] fight: card Chipmunk to slot 1
+17:08:40 [map 0] fight: card Meadow Frog to slot -2
+17:09:02 [map 0] fight: card Rock Pigeon to slot 2
+17:09:25 [map 0] fight: pitch Nectar Sipper
+17:09:33 [map 0] fight: #n3fPass "PASS"
+17:09:53 [map 0] fight: card Harvest Mouse to slot -3
+17:10:19 [map 0] fight: card Sunthroat Courier to slot -4
+17:10:29 [map 0] fight: pitch Violet Vane Fletcher
+17:10:37 [map 0] fight: #n3fPass "PASS"
+17:11:00 [map 0] fight: card Sunthroat Courier to slot -4
+17:11:28 [map 0] fight: card Sunthroat Courier to slot -5
+17:11:39 [map 0] fight: pitch Sunfeather Scout
+17:11:48 [map 0] fight: #n3fPass "PASS"
+17:12:15 [map 0] fight: card Burrow Rabbit to slot -5
+17:12:31 [map 0] fight: pitch Crimson Wing Duelist Cadet
+17:12:44 [map 0] fight: #n3fPass "PASS"
+17:12:55 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:13:10 [map 0] fight: card leader to slot 0
+17:13:25 [map 0] fight: card Rock Pigeon to slot -1
+17:13:42 [map 0] fight: card Sunthroat Courier to slot -2
+17:14:02 [map 0] fight: card Chipmunk to slot -3
+17:14:13 [map 0] fight: card Chipmunk to slot 1
+17:14:34 [map 0] fight: card Sunthroat Courier to slot 2
+17:14:57 [map 0] fight: pitch Nectar Sipper
+17:15:05 [map 0] fight: #n3fPass "PASS"
+17:15:25 [map 0] fight: card Minnow to slot -3
+17:15:52 [map 0] fight: card Meadow Frog to slot 3
+17:16:20 [map 0] fight: card Farm Dog to slot 4
+17:16:51 [map 0] fight: card Sunthroat Courier to slot -4
+17:17:24 [map 0] fight: pitch Honey Bee
+17:17:34 [map 0] fight: #n3fPass "PASS"
+17:18:03 [map 0] fight: card Harvest Mouse to slot -5
+17:18:14 [map 0] fight: pitch Nectar Sipper
+17:18:23 [map 0] fight: #n3fPass "PASS"
+17:18:52 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:19:07 [map 0] fight: card leader to slot 0
+17:19:22 [map 0] fight: card Chipmunk to slot -1
+17:19:39 [map 0] fight: card Brown Trout to slot -2
+17:19:57 [map 0] fight: card Nectar Sipper to slot -3
+17:20:08 [map 0] fight: card Nectar Sipper to slot 1
+17:20:29 [map 0] fight: card Nectar Sipper to slot 2
+17:20:52 [map 0] fight: pitch Honey Bee
+17:21:01 [map 0] fight: #n3fPass "PASS"
+17:21:21 [map 0] fight: card Meadow Frog to slot -3
+17:21:48 [map 0] fight: card Harvest Mouse to slot 3
+17:22:16 [map 0] fight: card Common Carp to slot -4
+17:22:46 [map 0] fight: card Sunthroat Courier to slot 4
+17:23:19 [map 0] fight: pitch Cobalt Talon Skirmisher
+17:23:28 [map 0] fight: #n3fPass "PASS"
+17:23:58 [map 0] fight: card Sunthroat Courier to slot -5
+17:24:09 [map 0] fight: pitch Violet Vane Fletcher
+17:24:18 [map 0] fight: #n3fPass "PASS"
+17:24:29 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:24:45 [map 0] fight: card leader to slot 0
+17:24:59 [map 0] fight: card Common Carp to slot -1
+17:25:15 [map 0] fight: card Brown Trout to slot -2
+17:25:33 [map 0] fight: card Nectar Sipper to slot -3
+17:25:44 [map 0] fight: card Nectar Sipper to slot 1
+17:26:06 [map 0] fight: card Sunthroat Courier to slot 2
+17:26:30 [map 0] fight: pitch Honey Bee
+17:26:38 [map 0] fight: #n3fPass "PASS"
+17:26:59 [map 0] fight: card Rock Pigeon to slot 3
+17:27:26 [map 0] fight: card Chipmunk to slot 4
+17:27:35 [map 0] fight: pitch Crimson Wing Duelist Cadet
+17:27:44 [map 0] fight: #n3fPass "PASS"
+17:28:07 [map 0] fight: card Chipmunk to slot -3
+17:28:34 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:28:47 [map 0] fight: card leader to slot 0
+17:29:02 [map 0] fight: card Common Carp to slot -1
+17:29:18 [map 0] fight: card Harvest Mouse to slot -2
+17:29:37 [map 0] fight: card Meadow Frog to slot -3
+17:29:48 [map 0] fight: card Meadow Frog to slot 1
+17:30:09 [map 0] fight: card Sunthroat Courier to slot 2
+17:30:33 [map 0] fight: pitch Honey Bee
+17:30:42 [map 0] fight: #n3fPass "PASS"
+17:31:02 [map 0] fight: card Chipmunk to slot -3
+17:31:29 [map 0] fight: card Sunthroat Courier to slot -4
+17:31:38 [map 0] fight: pitch Cobalt Talon Skirmisher
+17:31:48 [map 0] fight: #n3fPass "PASS"
+17:32:11 [map 0] fight: card Sunthroat Courier to slot -4
+17:32:21 [map 0] fight: pitch Crimson Wing Duelist Cadet
+17:32:30 [map 0] fight: #n3fPass "PASS"
+17:32:56 [map 0] fight: card Sunthroat Courier to slot -4
+17:33:14 [map 0] results: #wlPrimaryBtn "↻ Try again"
+17:33:27 [map 0] fight: card leader to slot 0
+17:33:42 [map 0] fight: card Harvest Mouse to slot -1
+17:33:58 [map 0] fight: card Chipmunk to slot -2
+17:34:16 [map 0] fight: card Sunthroat Courier to slot 1
+17:34:37 [map 0] fight: card Farm Dog to slot 2
+17:34:59 [map 0] fight: pitch Honey Bee
+17:35:08 [map 0] fight: #n3fPass "PASS"
+17:35:29 [map 0] fight: card Sunthroat Courier to slot 3
+17:35:56 [map 0] fight: card Burrow Rabbit to slot 4
+17:36:06 [map 0] fight: pitch Nectar Sipper
+17:36:14 [map 0] fight: #n3fPass "PASS"
+17:36:38 [map 0] fight: card Burrow Rabbit to slot 4
+17:36:48 [map 0] fight: pitch Violet Vane Fletcher
+17:36:57 [map 0] fight: #n3fPass "PASS"
+17:37:23 [map 0] fight: card Burrow Rabbit to slot -3
