@@ -95,7 +95,6 @@
  "a new skill to pick": "bagong kakayahang pipiliin",
  "A new title to show under your name — pick it in Profile → Your character.": "Bagong titulong ipapakita sa ilalim ng pangalan mo — piliin ito sa Profile → Ang karakter mo.",
  "A normal fight with a friend: each of you holds a row on one board, and you may also play into your ally's row, adjacent to one of your units.": "Isang normal na laban kasama ang kaibigan: may tig-isang hanay kayo sa iisang board, at puwede ka ring maglaro sa hanay ng kakampi mo, sa puwestong katabi ng isa sa mga unit mo.",
- "A notices and above · finished weekly tiers": "Mga paskil na A pataas · natapos na lingguhang antas",
  "A pack after Map 20 (not on sale yet)": "Isang pack pagkatapos ng Map 20 (hindi pa ibinebenta)",
  "A Parasite hooks onto an enemy unit in your reach.": "Kumakabit ang Parasito sa kalabang yunit na abot mo.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "Isang sangang binabad sa alkitran na hindi kailanman tuluyang namamatay. Ang may hawak nito ay nakakakita, at nakikita.",
@@ -2900,7 +2899,6 @@
  "Upgrades": "Mga upgrade",
  "Use": "Gamitin",
  "Use a Raid Ticket ({n} left)": "Gumamit ng Raid Ticket ({n} natitira)",
- "use one for an extra raid fight": "gamitin para sa isa pang laban sa raid",
  "Use one for an extra raid fight, even past {cap} tickets.": "Gamitin para sa isa pang laban sa raid, kahit lampas sa {cap} ticket.",
  "Use {n} ⚡ Energy on Conquest fights": "Gumamit ng {n} ⚡ Enerhiya sa mga laban sa Pananakop",
  "Use {n} 🎟️ PvP tickets": "Gumamit ng {n} 🎟️ PvP ticket",
@@ -7203,8 +7201,6 @@
  "You have used {max} items this fight. The kit opens again next fight.": "Nagamit mo na ang {max} item sa labang ito. Magbubukas muli ang kit sa susunod na laban.",
  "{n}/{max} used this fight": "{n}/{max} nagamit sa labang ito",
  "{max} items a fight.": "{max} item bawat laban.",
- "{max} items a fight · up to {cap} of each": "{max} item bawat laban · hanggang {cap} sa bawat isa",
- "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Sa laban, pindutin ang 🎒 sa tabi ng iyong Kahoy para gumamit ng isa. {max} item bawat laban (isa pa laban sa boss na nagbibigay ng item), at hindi nito nagagamit ang iyong tira.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Maglaro ng card, umatake, at unti-untiin ang Dawag ng kalaban. Ipapaliwanag ang mga bagong ideya pagdating mo sa mga ito sa laban.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Mas malaki ang bayad sa mas mahihirap na laban. Mas malaki ang gantimpala ng Elite at boss kaysa sa karaniwang laban.",
  "New region on the road: {blurb}": "Bagong rehiyon sa Daan: {blurb}",
@@ -7237,5 +7233,6 @@
  "The Temple blesses the ground of every match to come.": "Binabasbasan ng Templo ang lupa ng bawat susunod na laban.",
  "Tap your Level to open the Trail Tree.": "I-tap ang Antas mo para buksan ang Puno ng Landas.",
  "Meet {n} boss goals": "Abutin ang {n} layunin ng boss",
- "Complete {n} missions": "Tapusin ang {n} misyon"
+ "Complete {n} missions": "Tapusin ang {n} misyon",
+ "Use with 🎒 in a fight.": "Gamitin gamit ang 🎒 sa laban."
 }

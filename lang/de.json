@@ -95,7 +95,6 @@
  "a new skill to pick": "eine neue Fähigkeit zur Auswahl",
  "A new title to show under your name — pick it in Profile → Your character.": "Ein neuer Titel unter deinem Namen — wähle ihn unter Profil → Dein Charakter.",
  "A normal fight with a friend: each of you holds a row on one board, and you may also play into your ally's row, adjacent to one of your units.": "Ein normaler Kampf mit einem Freund: Jeder hält eine Reihe auf demselben Brett, und du darfst auch in die Reihe deines Verbündeten spielen, auf ein an eine deiner Einheiten angrenzendes Feld.",
- "A notices and above · finished weekly tiers": "Aushänge ab A · abgeschlossene Wochenstufen",
  "A pack after Map 20 (not on sale yet)": "Ein Päckchen nach Karte 20 (noch nicht im Verkauf)",
  "A Parasite hooks onto an enemy unit in your reach.": "Ein Parasit heftet sich an eine gegnerische Einheit in deiner Reichweite.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "Ein pechgetränkter Ast, der nie ganz erlischt. Wer ihn hält, sieht und wird gesehen.",
@@ -2898,7 +2897,6 @@
  "Upgrades": "Verbesserungen",
  "Use": "Benutzen",
  "Use a Raid Ticket ({n} left)": "Raid-Ticket einlösen (noch {n})",
- "use one for an extra raid fight": "für einen zusätzlichen Raid-Kampf",
  "Use one for an extra raid fight, even past {cap} tickets.": "Für einen zusätzlichen Raid-Kampf, auch über {cap} Tickets hinaus.",
  "Use {n} ⚡ Energy on Conquest fights": "Verbrauche {n} ⚡ Energie in Eroberungskämpfen",
  "Use {n} 🎟️ PvP tickets": "Verbrauche {n} 🎟️ PvP-Tickets",
@@ -7203,8 +7201,6 @@
  "You have used {max} items this fight. The kit opens again next fight.": "Du hast in diesem Kampf {max} Gegenstände benutzt. Die Ausrüstung öffnet sich im nächsten wieder.",
  "{n}/{max} used this fight": "{n}/{max} in diesem Kampf benutzt",
  "{max} items a fight.": "{max} Gegenstände pro Kampf.",
- "{max} items a fight · up to {cap} of each": "{max} Gegenstände pro Kampf · bis zu {cap} von jedem",
- "In a fight, press 🎒 beside your Lumber to use one. {max} items a fight (one more against a boss that grants an item), and they don't use your play.": "Drücke im Kampf 🎒 neben deinem Holz, um einen zu benutzen. {max} Gegenstände pro Kampf (einer mehr gegen einen Boss, der einen Gegenstand gewährt), und sie verbrauchen deinen Zug nicht.",
  "Play cards, attack, and chip away at the enemy Bramble. New ideas get explained as you meet them in your fights.": "Spiel Karten, greif an und zermürbe die gegnerische Dornenhecke. Neues wird erklärt, sobald du ihm in deinen Kämpfen begegnest.",
  "Tougher fights pay more. Elites and bosses give bigger rewards than plain fights.": "Härtere Kämpfe zahlen mehr. Elite und Bosse geben größere Belohnungen als normale Kämpfe.",
  "New region on the road: {blurb}": "Neue Region am Weg: {blurb}",
@@ -7237,5 +7233,6 @@
  "The Temple blesses the ground of every match to come.": "Der Tempel segnet den Boden jedes kommenden Matches.",
  "Tap your Level to open the Trail Tree.": "Tippe auf deine Stufe, um den Pfadbaum zu öffnen.",
  "Meet {n} boss goals": "Erfülle {n} Bossziele",
- "Complete {n} missions": "Schließe {n} Missionen ab"
+ "Complete {n} missions": "Schließe {n} Missionen ab",
+ "Use with 🎒 in a fight.": "Im Kampf mit 🎒 benutzen."
 }

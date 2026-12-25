@@ -65839,7 +65839,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   if(!useRaidTicketItem()){ denyShake(b); showToast(TX('toast.raid-ticket-none'), 'error'); return; }
   try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('toast.raid-ticket-used', {n: currentRaidPoints()}), 'ok');
-  if(b.closest('#view-inventory')) renderInventory();
+  if(b.closest('.inv-bag')) renderInventory();
   else { const body = document.getElementById('playSubBody'); if(body && playSubTab === 'raid' && !matchState) renderRaidSubTab(body); }
 });
 // On the Shop's shelf once the Raid tab is open; one a buy, buying stops at RAID_TICKET_ITEM_CAP held.
@@ -66054,49 +66054,51 @@ function invVisible(items, seen){
     else if(it.count > 0 || st > 0) out.push(Object.assign({isNew:false}, it)); });
   return {list: out, changed};
 }
+// 2026-12-25 (UISWARM1, owner 12-23 "never be a full page"; board d3c-inv-2): the Chest is a drawer with a belt of pouches; the tapped one unrolls an item window.
+let invSel = null;
+function openInventory(){
+  if(!tabOpen('inventory') || tutorialGateBlocks('inventory')){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; }
+  const el = document.createElement('div'); el.className = 'inv-bag'; invSel = null;
+  bwSheet({title: TX('ui.nav4-chest'), body: el, onOpen: ov=> ov.classList.add('inv-ov')});
+  renderInventory();
+}
 function renderInventory(){
-  const root = document.getElementById('view-inventory'); if(!root) return;
+  const root = document.querySelector('.inv-bag'); if(!root) return;
   const invSeen = loadInvSeen(); let invSeenChanged = false;
   const shown = (items, sk)=>{ const r = invVisible(items.map(it=> Object.assign({}, it, {key: sk + ':' + it.key})), invSeen); if(r.changed) invSeenChanged = true; return r.list; };
-  const defs = getCardDefs(), n = nestState(), st = materiaStore(); // unopened packs left the shelf 2026-10-14 (they open at once)
-  const cell = (icon, count, label, sub)=> `<div class="inv-cell"><span class="inv-ico">${icon}</span><b class="inv-n">${count}</b><span class="inv-label">${escapeHtml(label)}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
-  // Materia in square slots (2026-10-12, user: "Materia should use square slots. Then its the icon, with a x4 on the btm right.
-  // Hovering over it gives you the name of the item").
-  const slot = (icon, count, name, sub, isNew)=> `<div class="inv-slot ${count ? '' : 'is-empty'} ${isNew ? 'is-new' : ''}" tabindex="0" title="${escapeAttr(name + (sub ? ' · ' + sub : '') + (count ? '' : ' · none left'))}" aria-label="${escapeAttr(name + ': ' + count + (isNew ? ', new' : ''))}"><span class="inv-slot-ico">${icon}</span>${count ? `<b class="inv-slot-n">×${count}</b>` : ''}${isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</div>`;
-  const slots = (list, none)=> list.length ? list.map(it=> slot(it.icon, it.count, it.name, it.sub, it.isNew)).join('') : `<p class="panel-sub inv-none">${none}</p>`;
-  const mat = slots(shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, sub:''})), 'mat'), 'No Materia yet. It comes from duplicates and the road.');
-  const nestCells = Object.keys(NEST_TYPES).map(t=>{ const k = n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length; return k ? cell(NEST_TYPES[t].icon, k, NEST_TYPES[t].name, 'eggs &amp; babies') : ''; }).join('');
-  const crystals = slots(shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', sub:'for Enchanting'})), 'cry'), 'No crystals yet.');
-  const wallet = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> cell(CURRENCY_META[k].glyph, myCurrencies[k]||0, CURRENCY_META[k].label, '').replace('<div class="inv-cell">', `<div class="inv-cell" data-cur-kind="${k}">`)).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
-  // 2026-10-15 (user: "The first 'explanation card' in inventory does not need to be included. Self explanatory." and "Don't show
-  // the 'Scale trail' in inventory."): the heading card is a screen-reader heading only, and the Scale Trail is off the shelf.
-  root.innerHTML = `<div class="inv-page">
-    <h2 class="sr-only">🎒 Inventory</h2>
-    ${featureUnlockedSafe('fieldkit') ? (()=>{ const ic = loadItems().counts;
-      // 2026-10-14 (user: "the field kit subtext 'in a fight against...' -> say skirmish instead, and leave some margin between it
-      // and the item slots"): skirmish wording; the note sits under the slots with its own top margin (.inv-kit-note).
-      const kit = shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, name:d.name, sub:d.desc})), 'kit');
-      // 2026-10-17 (user: "The field kit card itself can also have a pack."): the Field kit is a card with the traveller's satchel
-      // (pixel art, .inv-kit-pack) beside the slots, and it says where items come from (2026-10-23, EB: 2% per ⚡ a Conquest win, at most 3 a day).
-      const left = skirmishKitLeftToday();
-      return `<section class="panel inv-sec inv-kit"><div class="inv-kit-pack" aria-hidden="true"></div><div class="inv-kit-body"><h3>🎒 Field kit <small>${escapeHtml(TX('ui.kit-inv-head', {max: KIT_USES_PER_FIGHT, cap: ITEM_CAP})) /* 2026-10-18 (package Z): two a skirmish */}</small></h3>
-      <div class="inv-slots">${slots(kit, 'Nothing in the kit yet. Win a Conquest fight to find one.')}</div>
-      <p class="panel-sub inv-kit-note">${escapeHtml(TX('ui.kit-inv-note', {max: KIT_USES_PER_FIGHT}))}</p>
-      <p class="panel-sub inv-kit-src">${escapeHtml(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}))} <b class="inv-kit-left ${left ? '' : 'is-done'}">${escapeHtml(left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done'))}</b> · ${escapeHtml(TX('ui.eb-kit-more'))}</p></div></section>`; })() : ''}
-    ${(()=>{ const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', sub:'+' + ENERGY_CAPSULE_AMOUNT + ' Energy'}], 'en'); return cap.length ? `<section class="panel inv-sec"><h3>🔋 Energy capsules <small>tap ⚡ Energy to use one (+${ENERGY_CAPSULE_AMOUNT})</small></h3><div class="inv-slots">${slots(cap, '')}</div></section>` : ''; })()}
-    ${(()=>{ /* 2026-10-18 (guild rename): Rename Tickets, once you've held one */ const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, sub:RENAME_TICKET.desc},
-      {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), sub:TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})},
-      {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), sub:TX('ui.tu2-bonus-ticket-desc')}], 'tk'); // 2026-10-21 (package RK): + the Raid Ticket, with its Use button // 2026-10-23 (TU2): + the Bonus Raid Ticket
-      const notes = [tk.some(t=> t.key === 'tk:rename') ? TX('ui.rename-ticket-inv-note') : '', tk.some(t=> t.key === 'tk:raid' || t.key === 'tk:raidbonus') ? TX('ui.raid-ticket-inv-note') : ''].filter(Boolean).join(' · ');
-      return tk.length ? `<section class="panel inv-sec"><h3>🎫 Tickets <small>${escapeHtml(notes)}</small></h3><div class="inv-slots">${slots(tk, '')}</div>${raidTicketUseBtnHTML('rk-inv-use')}</section>` : ''; })()}
-    <section class="panel inv-sec"><h3>💠 Materia <button type="button" class="btn small" data-inv-go="smith">⚒️ Blacksmith</button></h3><div class="inv-slots">${mat}</div></section>
-    <section class="panel inv-sec"><h3>🪺 In the Nest ${featureUnlockedSafe('nest') ? '<button type="button" class="btn small" data-inv-go="nest">🪺 Nest</button>' /* 2026-10-17 (user): "🪺 Nest", like "⚒️ Blacksmith" */ : `<small>🔒 the Nest opens on Map ${(FEATURE_SPOTS.find(x=> x.key === 'nest') || {mapNumber:4}).mapNumber}</small>`}</h3>${featureUnlockedSafe('nest') || !nestCells ? '' : `<p class="panel-sub">${escapeHtml(eggNeedsNestNote())}</p>`}<div class="inv-grid">${nestCells || '<p class="panel-sub">No eggs or babies right now.</p>'}</div></section>
-    <section class="panel inv-sec"><h3>💎 Enchant crystals <button type="button" class="btn small" data-inv-go="enchant">💎 Enchant</button></h3><div class="inv-slots">${crystals}</div></section>
-    <section class="panel inv-sec"><h3>👛 Wallet</h3><div class="inv-grid">${wallet}</div></section>
-  </div>`;
+  const defs = getCardDefs(), n = nestState(), st = materiaStore();
+  const go = (key, label)=> `<button type="button" class="btn small primary" data-inv-go="${key}">${label}</button>`, line = t=> `<p>${escapeHtml(t)}</p>`;
+  const belts = [];
+  if(featureUnlockedSafe('fieldkit')){
+    const ic = loadItems().counts, left = skirmishKitLeftToday();
+    const use = line(TX('ui.uiswarm1-inv-use')) + line(TX('ui.eb-kit-src', {pct: Math.round(KIT_DROP_PER_ENERGY * 100), n: SKIRMISH_KIT_PER_DAY}) + ' ' + (left ? TX('ui.eb-kit-left', {n: left}) : TX('ui.eb-kit-done')));
+    belts.push(['🎒 Field kit', shown(Object.entries(ITEM_DEFS).map(([id, d])=> ({key:id, icon:d.icon, count:ic[id]||0, of:ITEM_CAP, name:d.name, html: line(d.desc) + use})), 'kit')]);
+  }
+  const cap = shown([{key:'capsule', icon:'🔋', count:energyCapsules(), name:'Energy capsule', html: line('+' + ENERGY_CAPSULE_AMOUNT + ' Energy') + line('tap ⚡ Energy to use one')}], 'en');
+  const tk = shown([{key:'rename', icon:RENAME_TICKET.icon, count:renameTickets(), name:RENAME_TICKET.name, html: line(RENAME_TICKET.desc)},
+    {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
+    {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
+  belts.push(['🎫 Tickets', cap.concat(tk)]);
+  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, html: go('smith', '⚒️ Blacksmith')})), 'mat');
+  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', html: line('for Enchanting') + go('enchant', '💎 Enchant')})), 'cry');
+  belts.push(['💠 Materia', mat.concat(cry)]);
+  const nest = featureUnlockedSafe('nest') ? go('nest', '🪺 Nest') : line(eggNeedsNestNote());
+  belts.push(['🪺 In the Nest', Object.keys(NEST_TYPES).map(t=> ({key:'egg:' + t, icon:NEST_TYPES[t].icon, count:n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length, name:NEST_TYPES[t].name, html: line('eggs & babies') + nest})).filter(it=> it.count)]);
+  const items = belts.flatMap(b=> b[1]);
+  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span><b class="inv-slot-n" aria-hidden="true">${it.count}</b>${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
+  const coins = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> `<span class="inv-cell" data-cur-kind="${k}" title="${escapeAttr(CURRENCY_META[k].label)}" aria-label="${escapeAttr(CURRENCY_META[k].label)}">${CURRENCY_META[k].glyph} <b class="inv-n">${myCurrencies[k]||0}</b></span>`).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
+  root.innerHTML = `<div class="inv-win" aria-live="polite"></div>
+    ${belts.filter(b=> b[1].length).map(b=> `<div class="inv-belt" role="group" aria-label="${escapeAttr(b[0])}">${b[1].map(pouch).join('')}</div>`).join('') || '<p class="inv-none">Nothing in the kit yet. Win a Conquest fight to find one.</p>'}
+    <div class="inv-coins">${coins}</div>`;
   if(invSeenChanged) saveInvSeen(invSeen);
-  root.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
-    if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); });
+  const win = root.querySelector('.inv-win');
+  const open = key=>{ const it = items.find(x=> x.key === key); invSel = it ? key : null;
+    root.querySelectorAll('[data-inv]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.inv === invSel)));
+    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3><b>${it.count}${it.of ? ' / ' + it.of : ''}</b>${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
+    win.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
+      if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); }); };
+  root.querySelectorAll('[data-inv]').forEach(b=> b.onclick = ()=> open(b.dataset.inv));
+  open(invSel);
 }
 // ---- Wildpaths (2026-10-11, user: "JUST for PVE - im thinking of a PASSIVE SKILL system also. for now, maybe just keep
 // that idea in mind, create the page for it, create the logo for it, and put it somewhere. It is a scrawling path, like
@@ -71814,6 +71816,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
+  if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
@@ -71881,7 +71884,6 @@ function switchTab(tab, covered){
   document.getElementById('view-ranking').hidden = tab!=='ranking';
   { const va = document.getElementById('view-achievements'); if(va) va.hidden = tab!=='achievements'; }
   { const vp = document.getElementById('view-paths'); if(vp) vp.hidden = tab!=='paths'; }
-  { const vi = document.getElementById('view-inventory'); if(vi) vi.hidden = tab!=='inventory'; }
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
@@ -71908,7 +71910,6 @@ function switchTab(tab, covered){
   if(tab==='profile') safeRender('Profile', renderProfile);
   if(tab==='ranking') safeRender('Ranking', renderRanking);
   if(tab==='achievements') safeRender('Achievements', renderAchievementsPage);
-  if(tab==='inventory') safeRender('Inventory', renderInventory);
   if(tab==='trail') safeRender('Trail', renderTrailPage); // 2026-10-26 (package RES4)
   // 2026-10-17 (user: "Stomping Grounds default: On load, load the main screen, not the last seen card."): coming in from another page
   // always opens the Stomping Grounds at its front (the top of the page, the Hero Hall), with no card close-up left open over it.
