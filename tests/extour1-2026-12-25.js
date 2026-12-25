@@ -86,6 +86,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     // a tutorial fight with the coach tips muted (a tip would hold the stack): a fresh save has no legal map deck
     ok(await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_faction', 'otters'); localStorage.setItem('bramblewood_arena_tutorial_done', '1'); showCoachTip = ()=>{}; startTutorialMatch(1); return !!matchState && !matchState.over; }), `${w}: a fight is on`); await pg.waitForTimeout(3000);
     await pg.evaluate(()=>{ hideCoachTip(); document.querySelectorAll('.coach-tip').forEach(e=> e.remove()); storyClearDock(); dialogueQueue = Promise.resolve(); dialoguesPending.clear(); }); await pg.waitForTimeout(600);
+    await pg.evaluate(()=>{ DIALOGUES.xtAsk = {lines: [{who: 'traveller', text: 'Well?', options: [{label: 'Yes'}]}]}; }); // the reload dropped it
     await stack('fight', false);
     await pg.evaluate(()=>{ matchState = null; });
     await pg.evaluate(()=>{ startTutorialMatch(1); }); await pg.waitForTimeout(2500);
