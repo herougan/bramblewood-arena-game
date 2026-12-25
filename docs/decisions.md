@@ -4,12 +4,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25
-- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
-  - a) From 2 ready at any map
-  - b) Keep it on Map 15
-- **Default:** a) From 2 ready at any map
-
 **CRITC1-2. The home tip says S is the rarest Rank** · Choose · Texts · asked 2026-12-25
 - The home tip reads "Your best clear on each fight earns a Rank. S is the rarest." Elite and boss fights also give SS and SSS (conquestRankFor), so the tip is wrong. It reads as rules wording, so it waits for you.
   - a) "... earns a Rank, up to SSS on elite and boss fights."
@@ -204,6 +198,39 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**RAIDPOLISH1-1. Goliath parts back to 60 / 40** · Decide · Balance · asked 2026-12-25 · decided a
+- Targets: 60% an outer part, 40% the Core (RAIDBAL1-1). At the Map 21 deck the outer parts had drifted to 90-96%; the Core held at 40%. New part Shields: left 555 (was 250), right 400 (80), tail 580 (190), Core 700 unchanged. 240 fresh fights a part: 60 / 59 / 62 / 41%.
+  - a) The new Shields
+  - b) Keep the old ones
+- **Default:** a) The new Shields
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-2. Tidelock Vault back to about half cleared** · Decide · Balance · asked 2026-12-25 · decided a
+- MP1-1 set a full clear at about 50% on Auto. Card changes since took it to 97-98% (200 runs each, Map 16 deck). Every part's bramble is x2.85 (137 / 148 / 120 / 142 / 160) and the CPU ally's deck is stage 1 (was 2): about 62% solo and 46% as two (640 runs each). A run lasts about 50 rounds (was 30).
+  - a) x2.85 and a stage-1 ally
+  - b) Keep it easy
+- **Default:** a) x2.85 and a stage-1 ally
+- **Outcome:** a, 2026-12-25
+
+**RAIDPOLISH1-3. The Deep Dark at the strength of the map that opens it** · Decide · Balance · asked 2026-12-25 · decided a
+- The raid's gate opens after Map 21 (OWN-1119-1: Map 21 strength), but its four fights still counted as Map 36, so a Map 22 deck won 22 / 4 / 4 / 5% and the raid was shut until about Map 36. They count as Map 22 now: no Shield, enemy Level 1 (the boss 3); decks, fields and bramble Health unchanged (Health is not a lever past Map 1, BAL19-1). 200 fights each: 49 / 42 / 29 / 39%.
+  - a) Map 22 strength (OWN-1119-1)
+  - b) Keep Map 36 and open the raid later
+- **Default:** a) Map 22 strength (OWN-1119-1)
+- **Outcome:** a, 2026-12-25
+
+**UISWARM1-EDITOR-1. Deck editor layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- On a phone the deck is one swipeable row (▾ shows all 20) and the bramble, leader and name sit side by side, so cards to add show on the first screen. On PC the deck is left, cards right. No tabs: they would hide the pool. Full-art cards stay the default (your 12-23 words), not Compact.
+- **Default:** built
+
+**UISWARM1-EDITOR-2. Deck editor filters and search** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Only Search and Filters show; sort, kind, level, art size and copy limits are in the Filters panel. Touch screens say 'Show copy limits', not 'Hold Shift'. An empty search offers Clear search. The − button moved to the card's lower left.
+- **Default:** built
+
+**UISWARM1-EDITOR-3. Deck editor duplicates removed** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
+- Removed: the Add cards button and heading (the search says it) and the how-to paragraph. Manage decks is now a ☰ list icon (the back arrow is hidden on Camp). Delete and New deck are icons with labels for screen readers.
+- **Default:** built
+
 **UISWARM1-TUTORIAL-1. The tutorial field** · Decide · UI · asked 2026-12-25 · decided a
 - Board "Tutorial field 1": a fenced training yard with straw targets and a "Training yard" sign, drawn in CSS. Reversible.
   - a) Training yard
@@ -271,6 +298,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Hide until Step 8 is built
 - **Default:** a
 - **Outcome:** Claude's pick; hiding it is one line.
+
+**UISWARM1-ACHIEVEMENTS-1. When should Claim all open?** · Choose · UI · asked 2026-12-25 · decided b
+- You asked on 11-24 for Claim all to open on a quiet map (Map 15). A new player with six ready achievements sits through six ceremonies until then. Claim all plays one ceremony for all of them. Recommended: open it from 2 ready at any map.
+  - a) From 2 ready at any map
+  - b) Keep it on Map 15
+- **Default:** a) From 2 ready at any map
 
 **UISWARM1-ACHIEVEMENTS-2. Achievements without boxes** · Decide · UI · asked 2026-12-25 · decided a
 - Tiles lose their boxes (only claimable ones are tinted), the ring is a count, the duplicate faction-card pill and 'Card reward' label go, cosmetic rewards show as icons. Board 5's squares and rows stay.
