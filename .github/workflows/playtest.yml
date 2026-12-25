@@ -1,0 +1,64 @@
+# 2026-12-25 (package PLAYTEST1): the simulated players (tools/playtest/play.js; simulations, not people) on GitHub's runners, one job per
+# persona, at most 60 minutes each. A push to the branch playtest1 that touches tools/playtest/run.json starts it (workflow_dispatch needs the
+# file on main): run.json says who plays, for how long, and whether they go on from the last run's save. The results (JSON, the tap trace, the
+# save, JPEGs) go to the branch playtest1-results in one commit; the logs are in the job output. Nothing is deployed, no database is touched.
+name: Playtest (simulated)
+on:
+  push:
+    branches: [playtest1]
+    paths: ['tools/playtest/run.json']
+permissions:
+  contents: write
+concurrency:
+  group: playtest
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      cfg: ${{ steps.c.outputs.cfg }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools/playtest, sparse-checkout-cone-mode: false}
+      - id: c
+        run: echo "cfg=$(jq -c . tools/playtest/run.json)" >> "$GITHUB_OUTPUT"
+  play:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        persona: ${{ fromJson(needs.plan.outputs.cfg).personas }}
+    env:
+      CFG: ${{ needs.plan.outputs.cfg }}
+      WHO: ${{ matrix.persona }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install -g --no-fund --no-audit playwright@1.56.0
+          sudo -E "$(npm root -g)/playwright/cli.js" install-deps chromium >/dev/null; "$(npm root -g)/playwright/cli.js" install chromium
+      - name: Play
+        run: |
+          mkdir -p out
+          if [ "$(jq -r .resume <<<"$CFG")" = true ] && git fetch -q --depth 1 origin playtest1-results; then
+            for f in $(git ls-tree --name-only FETCH_HEAD | grep "^$WHO[.-]"); do git show "FETCH_HEAD:$f" > "out/$f"; done; fi
+          node tools/playtest/play.js --persona "$WHO" --out out --minutes "$(jq -r .minutes <<<"$CFG")" --speed "$(jq -r .speed <<<"$CFG")" --to "$(jq -r .to <<<"$CFG")" --shots "$(jq -r .shots <<<"$CFG")"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'playtest-${{ matrix.persona }}', path: out/, if-no-files-found: ignore}
+  collect:
+    needs: play
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: playtest-*, path: new, merge-multiple: true}
+      - env:
+          URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          git clone -q --depth 1 --branch playtest1-results "$URL" r || { git init -q r; git -C r checkout -q --orphan playtest1-results; git -C r remote add origin "$URL"; }
+          for f in new/*.json; do p=$(basename "$f" .json); p=${p%.state}; rm -f r/"$p"-*.jpg r/"$p".*; done
+          cp new/* r/; cd r; git add -A; git -c user.name=playtest -c user.email=noreply@github.com commit -qm "Simulated playtest results (${GITHUB_SHA::7})"; git push -q origin HEAD:playtest1-results
