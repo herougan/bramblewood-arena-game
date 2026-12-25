@@ -948,7 +948,7 @@ function readEditorFormIntoCard(){
   c.resist = [];
   c.tags = c.tags || [];
   c.flavor = document.getElementById('fFlavor').value.trim();
-  { const n = document.getElementById('fCreatorNote').value.trim(); if(n || bwDataReady('card-notes')) c.creatorNote = n; }
+  { const el = document.getElementById('fCreatorNote'); if(el.value !== el.defaultValue) c.creatorNote = el.value.trim(); }
   const bounty = Number(document.getElementById('fBounty').value)||0;
   const bountyStone = Number(document.getElementById('fBountyStone').value)||0;
   const bountyMetal = Number(document.getElementById('fBountyMetal').value)||0;
