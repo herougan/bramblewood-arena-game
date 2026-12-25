@@ -2982,6 +2982,20 @@
    "updated": "2026-12-25T10:34:52",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PUZZLE2",
+   "kind": "package",
+   "branch": "puzzle2",
+   "worktree": "/home/claude/wt-puzzle2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T11:44:32",
+   "updated": "2026-12-25T11:44:33",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

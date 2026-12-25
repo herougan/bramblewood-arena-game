@@ -47,6 +47,12 @@ if ((conflicted)); then
     python3 tools/code_map.py >/dev/null && git add -- docs/code-map.md docs/guides/arena-app-index.md || { echo "code_map.py FAILED: fix the cause, then rerun this script to resume"; exit 7; }
   fi
 fi
+if [ "${MERGE_MORE:-}" = 1 ]; then # 2026-12-25 (UISWARM1): more branches follow, the last merge builds once for all of them
+  if git rev-parse -q --verify MERGE_HEAD >/dev/null; then git commit -q -m "Merge ${MERGE_TITLE:-$B}${COMMIT_TRAILER:+
+
+$COMMIT_TRAILER}"; fi
+  echo "merged $B, NOT built: the next merge without MERGE_MORE builds"; exit 0
+fi
 # 2026-12-18 (SHRINK4): a branch cut before the flip can bring a data-URI art back; this turns it into art/cards/<id>.png (a no-op when none)
 python3 tools/card_art.py --migrate || { echo "card_art --migrate FAILED"; exit 4; }
 node tools/merge/prune_ui_lang.js
