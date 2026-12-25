@@ -64,7 +64,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
         await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> !document.getElementById('settingsPanel').hidden), tag + 'avatar menu: Settings opens');
         await pg.evaluate(()=> document.getElementById('settingsBtn').click());
         const seq = [['road', "currentTab === 'play' && playSubTab === 'conquest'"], ['camp', "currentTab === 'deck'"], ['shop', "currentTab === 'shop'"], ['home', "currentTab === 'home'"]]; // 2026-12-25 (UISWARM1-HOME, owner 10:38: the title logo is the way to the main menu)
-        for(const [k, cond] of seq){ await pg.click(k === 'home' ? '#brandHomeBtn' : `#nav3Tabs [data-n3="${k}"]`); await pg.waitForTimeout(900); ok(await pg.evaluate(cond), tag + 'tab ' + k + ' goes there'); ok(await pg.evaluate(`document.querySelector('#nav3Tabs [data-n3="${k}"]').classList.contains('is-here')`), tag + 'tab ' + k + ' is raised there'); }
+        for(const [k, cond] of seq){ await pg.click(k === 'home' ? '#brandHomeBtn' : `#nav3Tabs [data-n3="${k}"]`); await pg.waitForTimeout(900); ok(await pg.evaluate(cond), tag + 'tab ' + k + ' goes there'); if(k !== 'home') /* 2026-12-25 (TESTDEBT8): no Home tab in any nav (CHANGELOG UISWARM1-HOME, owner 10:38); the logo goes there */ ok(await pg.evaluate(`document.querySelector('#nav3Tabs [data-n3="${k}"]').classList.contains('is-here')`), tag + 'tab ' + k + ' is raised there'); }
       } else {
         for(const id of ['energyPill', 'accountChip']) ok(await pg.evaluate(vis('#' + id)), tag + id + ' in the bar');
       }
