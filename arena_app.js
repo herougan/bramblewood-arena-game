@@ -28173,7 +28173,18 @@ const TOWER_POOLS = {
 };
 // Lumber sources for the tower (2026-10-17): the Nautilus Drifter (Rare: +1 Lumber each time it is Ready, Bounty 1) and the Gilded
 // Swan Knight (Super Rare: Bounty 2). See towerFloorDeck.
-const TOWER_RESEED = {}; // a floor whose picks came out too strong draws again (RAIDBAL2, 2026-12-25)
+// 2026-12-25 (RAIDBAL2-3): the rating alone did not order the floors. With Map 50's Shield on every floor, the Map 50 reference deck won 0% on
+// floors 43 and 50 and 98% on floor 8. Now each floor has its own Shield (raw units, floors 1-10 a row), fitted from 60-game sweeps to a slow climb:
+// 64% on floor 1 down to 52% on floor 49, and 44% down to 34% on the tenth floors. Five floors no Shield could bring there draw their cards again.
+// Measure again after card changes: tools/raidbal2/sim_2026_12_25.js.
+const TOWER_RESEED = {3: 'c', 8: 'c', 40: 'b', 43: 'c', 45: 'd'};
+const TOWER_SHIELDS = [
+  0, 10, 40, 130, 10, 70, 150, 160, 70, 50,
+  10, 10, 100, 30, 300, 210, 310, 210, 300, 190,
+  150, 50, 290, 200, 190, 180, 270, 200, 180, 230,
+  140, 210, 170, 190, 250, 80, 100, 110, 40, 80,
+  80, 40, 110, 110, 90, 30, 100, 40, 20, 30,
+];
 const TOWER_LUMBER_POOL = ['nautilus-drifter', 'gilded-swan-knight'];
 // A Lumber source (2026-10-17): +Lumber on arrival or when Ready, Bounty, or a trigger that gains Lumber.
 function isLumberSource(d){ const e = (d && d.effects) || {}; if(e.onSpawnGold || e.onReadyGold || e.bounty || e.stockpile) return true;
@@ -28240,7 +28251,7 @@ function buildTower(){
   for(let f = 1; f <= TOWER_FLOORS; f++){
     const boss = f % 10 === 0, t = towerFloorDeck(f);
     nodes.push({key:fk(f), kind: boss ? 'boss' : 'elite', name: boss ? `The Spire Keeper, floor ${f}` : `The Babel Spire, floor ${f}`, icon: boss ? '👑' : '🗼',
-      deck: t.deck, cardLevels: t.levels, levelCap: TOWER_LEVEL_CAP, tower: true, towerBR: t.target, hqHp: 260 + f*6 + (boss ? 40 : 0), floor: f, code: `50-TW-${f}` /* 2026-11-30 (MAPORDER1-B): Map 50's code; keys stay 20-TW-n */,
+      deck: t.deck, cardLevels: t.levels, levelCap: TOWER_LEVEL_CAP, tower: true, towerBR: t.target, hqHp: 260 + f*6 + (boss ? 40 : 0), shieldOverride: TOWER_SHIELDS[f - 1], floor: f, code: `50-TW-${f}` /* 2026-11-30 (MAPORDER1-B): Map 50's code; keys stay 20-TW-n */,
       flavor: boss ? 'Every tenth floor, something that has never come down waits at the top of the stair.' : 'Each floor is a little higher, and everyone on it has been waiting a little longer.',
       requires: f === 1 ? [] : [fk(f-1)], rewards:{first:{gold: 60 + f*6 + (boss ? 120 : 0), dust: 15 + f*2 + (boss ? 40 : 0)}},
       fixedPos:{x: [50, 64, 50, 36][f % 4], y: +(98 - (f - 1) * (96 / (TOWER_FLOORS - 1))).toFixed(2)}});
