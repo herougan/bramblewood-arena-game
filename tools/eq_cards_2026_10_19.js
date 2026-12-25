@@ -11,6 +11,7 @@
 //             turn's play and leaves no body is worth about half a unit).
 //   node tools/eq_cards_2026_10_19.js          -> the table (and docs/balance/eq-cards-2026-10-19.json for the apply step)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const RT = require('./card_retune_2026_10_19.js'), T = RT.T, SC = RT.SC;

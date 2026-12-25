@@ -15,6 +15,7 @@
 //   node tools/thematic_pass_2026_10_19.js tunegi [--write]   measures package GI's example cards and steps them into their rarity band
 // tools/skirmish_pass.js curve asks offThemeFor() before it moves a card into a fight, so a retune keeps the themes.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const APP = path.join(ROOT, 'arena_app.js'), CARDS = path.join(ROOT, 'canonical', 'cards.json');

@@ -498,7 +498,7 @@
     animation:overdrawGain 1.2s ease-out forwards;}
   @keyframes overdrawGain{0%{opacity:0; transform:translate(-50%,-30%) scale(.7);} 20%{opacity:1; transform:translate(-50%,-60%) scale(1.1);} 100%{opacity:0; transform:translate(-50%,-160%) scale(1);}}
   /* Sign-in reminder banner (2026-10-02): slim strip at the top, non-blocking, two choices. */
-  .signin-banner{position:fixed; top:10px; left:50%; transform:translate(-50%,-140%); z-index:1050; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;
+  .signin-banner{position:fixed; top:10px; left:50%; transform:translate(-50%,-140%); z-index:590; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;
     max-width:min(96vw,760px); width:max-content; padding:8px 10px 8px 14px; border-radius:14px; background:#20281b; color:#f4efdc; border:1px solid #4a3f2c; box-shadow:0 8px 28px rgba(0,0,0,.4);
     font-size:13.5px; font-weight:700; transition:transform .35s cubic-bezier(.2,.9,.25,1);}
   .signin-banner.show{transform:translate(-50%,0);}
@@ -4867,7 +4867,6 @@
      removes space-between's room to spread anything AFTER it too — so Home, Settings, and the
      user/db pills now pack together, flush against the right edge, while the brand mark stays
      pinned left. */
-  #homeNavBtn{margin-left:auto;}
 
   /* ---- Deck menu (2026-09-20) ---- */
   .deck-menu-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 380px),1fr)); gap:14px; margin:14px 0;}
@@ -4882,7 +4881,6 @@
   .deck-pill-count.ok{color:var(--health); border-color:var(--health);}
   .deck-menu-card-actions{display:flex; flex-wrap:wrap; gap:6px;}
   /* Deck import/export codes (2026-09-21) */
-  .deck-menu-bottom-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;}
 
   /* ---- Shop (2026-09-20) ---- */
   .shop-pack-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:14px; margin:14px 0;}
@@ -4944,29 +4942,19 @@
      --ink-muted palette) so this reads as part of the same Profile page, not a bolted-on system.
      The progress bar reuses the exact .castle-hp-bar/.castle-hp-fill pattern (rounded track,
      solid fill, width-driven), just under a new class name since this isn't HP. */
-  .achv-list{display:flex; flex-direction:column; gap:10px;}
-  .achv-row{display:flex; align-items:center; gap:12px; background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; padding:10px 12px;}
-  .achv-row.claimed{opacity:.72;}
-  .achv-ico{font-size:24px; flex-shrink:0; width:32px; text-align:center;}
   .achv-body{flex:1; min-width:0;}
   .achv-title{font-family:'Baloo 2'; font-weight:700; font-size:14px;}
   .achv-desc{font-size:12px; color:var(--ink-muted); margin-top:1px;}
   .achv-bar{width:100%; height:6px; border-radius:4px; background:rgba(0,0,0,.18); overflow:hidden; margin-top:6px;}
-  .achv-fill{height:100%; background:var(--accent-strong); transition:width .3s ease;}
   .achv-progress{font-size:10.5px; color:var(--ink-muted); margin-top:2px; font-variant-numeric:tabular-nums;}
-  .achv-action{flex-shrink:0; display:flex; flex-direction:column; align-items:flex-end; gap:4px;}
   .achv-claim-btn{white-space:nowrap;}
-  .achv-claimed-badge{font-size:11px; font-weight:700; color:var(--health, #3f5c3a); text-transform:uppercase; letter-spacing:.03em;}
   .achv-reward-preview{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
   .achv-reward-preview .hud-pill{font-size:10.5px; padding:2px 6px;}
   /* 2026-10-12 (user: "Upgrade the Achievements page"): a progress ring, filters, groups and medal tiles */
   .achievements-panel{--achv-bronze-a:#e7b384; --achv-bronze-b:#8a5332; --achv-silver-a:#eef1f5; --achv-silver-b:#8c97a6; --achv-gold-a:#ffe49a; --achv-gold-b:#b8862a; --achv-dragon-a:#ffb08a; --achv-dragon-b:#9b2a18;}
-  .achv-head{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:12px;}
-  .achv-head-txt{flex:1; min-width:180px;} .achv-head-txt h2{margin:0;}
-  .achv-ring{--p:0; width:68px; height:68px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; position:relative;
-    background:conic-gradient(var(--accent-strong) calc(var(--p)*1%), rgba(127,127,127,.22) 0);}
-  .achv-ring::before{content:''; position:absolute; inset:7px; border-radius:50%; background:var(--surface);}
-  .achv-ring > span{position:relative; display:flex; flex-direction:column; align-items:center; line-height:1; font-family:'Baloo 2';} .achv-ring b{font-size:22px;} .achv-ring small{font-size:10.5px; opacity:.7; margin-top:2px; font-variant-numeric:tabular-nums;}
+  .achv-head{display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:8px;} .achv-head h2{margin:0;}
+  .achv-count{font:800 14px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); font-variant-numeric:tabular-nums;} .achv-claim-btn-all{margin-left:auto;} .achv-claim-btn-all[aria-disabled]{opacity:.6;} /* 2026-12-25 (UISWARM1): no ring box; Claim all is dimmed before Map 15 */
+  .bramble-codex-card .card-tile{cursor:default;} /* 2026-12-25 (CRIT2-6): a bramble tile does not open, so it does not point */
   /* 2026-12-23 (OWNER1223-ACHV2): not cards: squares (two or more across) on narrow screens, two columns of rows from 820 px */
   .achv-bar-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
   .achv-filters{display:flex; gap:6px;}
@@ -4974,9 +4962,9 @@
   .achv-f small{opacity:.8; font-variant-numeric:tabular-nums;} .achv-f.is-on small{opacity:.95;} /* 2026-12-16 (package A11Y2): the count on the lit filter was 3.1:1 */ .achv-f.is-on{background:var(--accent-strong); border-color:var(--accent-strong); color:#fff;}
   .achv-f:focus-visible{outline:2px solid var(--accent-strong); outline-offset:2px;}
   .achv-picks{display:flex; gap:6px; flex:1 1 240px; min-width:0;}
-  .achv-sel{flex:1 1 0; min-width:0; min-height:44px; padding:0 10px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:700 13px 'Baloo 2',system-ui,sans-serif;}
+  .achv-sel{flex:1 1 0; min-width:0; min-height:44px; padding:0 4px; border:0; border-bottom:1px solid var(--surface-border); border-radius:0; background:transparent; color:var(--ink); font:700 13px 'Baloo 2',system-ui,sans-serif;}
   .achv-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px;}
-  .achv-tile{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; aspect-ratio:1; padding:12px 8px; border-radius:14px; background:var(--surface-2); min-width:0;}
+  .achv-tile{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; aspect-ratio:1; padding:12px 8px; border-radius:14px; min-width:0;}
   .achv-tile .achv-body{width:100%; min-width:0;} .achv-tile .achv-title{display:block; font-family:'Baloo 2'; font-size:15px; line-height:1.2; text-wrap:balance;}
   .achv-tile .achv-desc{margin:2px 0 0; font-size:12px; color:var(--ink-muted);}
   .achv-meter{display:flex; align-items:center; gap:6px; margin-top:6px; justify-content:center;} .achv-meter .achv-bar{flex:1; margin:0;}
@@ -4986,29 +4974,19 @@
   .achv-tile .achv-reward-preview .hud-pill{background:none; border:0; box-shadow:none; padding:0; font-size:12px; gap:3px;} /* one line of icons and numbers, no pills */
   html #appWrap .achievements-panel .achv-f{min-height:40px;}
   html #appWrap .achievements-panel :is(.achv-sel, .achv-claim-btn){min-height:44px !important;} /* over the game's 40 px select rule; the state chips keep the shared chip height (uxb) */
+  html #appWrap .achievements-panel select.achv-sel{border:0 !important; border-bottom:1px solid var(--surface-border) !important; border-radius:0 !important; background-color:transparent !important; box-shadow:none !important;} /* 2026-12-25 (UISWARM1): underlined, not boxed */
   .achv-medal{width:52px; height:52px; border-radius:50%; display:grid; place-items:center; position:relative; font-size:24px;
     background:radial-gradient(circle at 35% 30%, var(--m-a), var(--m-b)); box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.18);}
   .achv-tile.tier-1{--m-a:var(--achv-bronze-a); --m-b:var(--achv-bronze-b);} .achv-tile.tier-2{--m-a:var(--achv-silver-a); --m-b:var(--achv-silver-b);}
   .achv-tile.tier-3{--m-a:var(--achv-gold-a); --m-b:var(--achv-gold-b);} .achv-tile.tier-4{--m-a:var(--achv-dragon-a); --m-b:var(--achv-dragon-b);}
   .achv-tile.is-locked .achv-medal{filter:grayscale(1) brightness(.85); opacity:.6;} .achv-tile.is-going .achv-medal{filter:grayscale(.55);}
-  .achv-tile.is-ready{box-shadow:inset 0 0 0 2px var(--accent-strong);}
+  .achv-tile.is-ready{background:color-mix(in srgb,var(--accent-strong) 9%,transparent);} /* 2026-12-25 (UISWARM1): a tint, not a box; only what can be claimed is framed */
   .achv-tile.is-ready .achv-medal{animation:achvGlow 1.8s ease-in-out infinite;}
   @keyframes achvGlow{0%,100%{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,210,90,.0);} 50%{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 0 14px 4px rgba(255,210,90,.55);}}
   /* 2026-11-08 (package UI36): the card chips on the rows that give a card; 2026-11-26 (FIXPACK1): the button is Claim all (gold when something is ready, dashed when not or locked) */
-  .achv-cardbtn{display:flex; align-items:center; gap:10px; width:100%; margin:0 0 12px; padding:12px 16px; border-radius:14px; border:2px solid #d9a93a; cursor:pointer; font:inherit; color:#3a2200; text-align:left;
-    background:linear-gradient(135deg,#ffe49a,#f0b84a); box-shadow:0 2px 0 #b8862a, 0 6px 16px rgba(240,184,74,.3);}
-  .achv-cardbtn .acb-ico{font-size:24px; line-height:1;} .achv-cardbtn .acb-txt{font-family:'Baloo 2'; font-weight:800; font-size:17px; flex:1; min-width:0;}
-  .achv-cardbtn .acb-n{padding:2px 10px; border-radius:999px; background:#3a2200; color:#ffe49a; font:800 14px/1.4 'Baloo 2',system-ui,sans-serif; font-variant-numeric:tabular-nums;}
-  .achv-cardbtn .acb-ready{font-weight:800; font-size:12px; color:#7a1d00;}
-  .achv-cardbtn:disabled{background:transparent; color:inherit; box-shadow:none; border-style:dashed; border-color:#d9a93a; cursor:default; opacity:.75;}
-  .achv-cardbtn:disabled .acb-n{background:#ffd56e; color:#3a2200;} .achv-cardbtn:disabled .acb-ready{color:var(--accent-strong);}
-  .achv-cardbtn.has-ready{animation:achvGlow 1.8s ease-in-out infinite;}
-  .achv-cardbtn:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
-  .achv-cards{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-top:6px;} .achv-cards-lbl{font-size:12px; font-weight:800;} .achv-cards-row{display:inline-flex; gap:4px; flex-wrap:wrap; min-width:0;}
+  .achv-cards{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-top:6px;} .achv-cards-row{display:inline-flex; gap:4px; flex-wrap:wrap; min-width:0;}
   .achv-cards .card-chip{padding-right:0; max-width:none;} .achv-cards .card-chip.is-mystery{opacity:.92;} .achv-cards .card-chip .cc-nm{display:none;}
-  .achv-tile.has-card.is-card-hot{background:linear-gradient(135deg,color-mix(in srgb,#ffd56e 22%,var(--surface-2)),var(--surface-2));}
-  .achv-tile.has-card.is-ready{box-shadow:inset 0 0 0 2px #d9a93a, 0 0 16px rgba(240,184,74,.45);}
-  .achv-tile.has-card.is-claimed .achv-cards{opacity:.85;}
+  .achv-tile.is-claimed .achv-cards{opacity:.85;} .achv-reward-preview .cos2-achv-chip{border:0;}
   .achv-tile .achv-cards{margin:0; justify-content:center;}
   .achv-tile.is-claimed{opacity:.8;} .achv-stamp{position:absolute; right:-4px; bottom:-4px; width:22px; height:22px; border-radius:50%; background:var(--health, #3f5c3a); color:#fff; font-style:normal; font-size:13px; display:grid; place-items:center; border:2px solid var(--surface-2);}
   .achv-tile .achv-bar{height:6px; border-radius:4px; background:rgba(127,127,127,.25); overflow:hidden; margin-top:0;} .achv-tile .achv-bar i{display:block; height:100%; background:var(--accent-strong); border-radius:inherit;}
@@ -5016,11 +4994,12 @@
   .achv-medal{flex-shrink:0;}
   @media (min-width:900px){ /* rows */
     .achv-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:16px;}
-    .achv-tile{display:grid; grid-template-columns:52px minmax(0, 1fr); grid-template-rows:auto 1fr; column-gap:12px; text-align:left; aspect-ratio:auto; align-content:start;}
+    .achv-tile{display:grid; grid-template-columns:52px minmax(0, 1fr); grid-template-rows:auto 1fr; column-gap:12px; text-align:left; aspect-ratio:auto; align-content:start; border-radius:0; border-bottom:1px solid var(--surface-border); padding:14px 8px;}
     .achv-medal{grid-row:1 / span 2; align-self:start;}
     .achv-meter{justify-content:flex-start;} .achv-foot{grid-column:2; flex-direction:row; flex-wrap:wrap; gap:6px 10px; margin-top:0;}
     .achv-foot .achv-reward-preview, .achv-tile .achv-cards{justify-content:flex-start;} .achv-foot .achv-claim-btn{margin-left:auto;}
   }
+  @media (max-width:899px){ .achv-tile .achv-reward-preview, .achv-tile .achv-cards, .achv-tile .achv-cards-row{display:contents;} .achv-foot{flex-flow:row wrap; justify-content:center; align-items:center; gap:4px 8px;} .achv-foot .achv-claim-btn{flex:0 0 100%;} } /* 2026-12-25 (UISWARM1): one wrapping line of reward icons and cards */
   @media (max-width:560px){ .achv-medal{width:44px; height:44px; font-size:20px;}
     body[data-tab="achievements"] #appWrap .content-wrap{width:100%; max-width:100%; margin-left:0; margin-right:0;} .panel.achievements-panel{padding:14px 10px;}
     .achv-tile{padding:10px 6px;} .achv-sel{padding:0 8px;} }
@@ -5572,11 +5551,33 @@
      rank-table recipe — same visual language as .raid-attempt-row above (a themed game already
      has an established "info row" look), just generalized to any player-vs-value table. */
   .panel-sub-inline{font-weight:400; font-size:12.5px; color:var(--ink-muted);}
-  .rank-me-row{display:flex; gap:10px; margin-top:14px;}
-  .rank-me-tile{flex:1; background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; padding:12px 14px; text-align:center;}
-  .rank-me-label{font-size:11px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:.04em;}
-  .rank-me-value{font-family:'Baloo 2',sans-serif; font-size:22px; font-weight:800; margin-top:2px;}
-  .rank-guest-note{color:var(--accent); margin-top:10px;}
+  /* 2026-12-25 (package UISWARM1-RANKING): one wood scene; the tiers are painted maps, the top 3 stand on a podium */
+  .uwr{display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px; padding:12px; border-radius:18px; background:var(--page-wood); color:var(--page-ink); text-align:left;}
+  .uwr-side{flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:10px;} .uwr-board{flex:1.5 1 260px; min-width:0;}
+  .uwr-you{display:flex; flex-direction:column; align-items:center; gap:4px; padding:18px 14px 14px; border-radius:14px; text-align:center; font-weight:800; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(rgba(14,10,6,.25), rgba(14,10,6,.8)), var(--map-art) center / cover;}
+  .uwr-you h2{margin:0; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff;}
+  .uwr-bar{width:min(220px,100%); height:8px; border-radius:8px; overflow:hidden; background:rgba(0,0,0,.6);} .uwr-bar i{display:block; height:100%; background:var(--accent);}
+  .uwr-you .btn{margin-top:8px; min-height:44px; text-shadow:none;}
+  .uwr ol{list-style:none; margin:0; padding:0;}
+  .uwr-ladder{display:flex; flex-direction:column; gap:3px;}
+  .uwr-ladder li{display:flex; justify-content:space-between; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.5)), var(--map-art) center / cover;}
+  .uwr-ladder li.is-me{box-shadow:inset 0 0 0 3px #f4b73c; height:56px; font-size:18px;} .uwr-ladder li.is-me b::before{content:'▶ '; color:#f4b73c;}
+  .uwr h3{margin:0 0 8px; font:800 18px 'Baloo 2',system-ui,sans-serif; color:inherit;}
+  .uwr-guest{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; font-size:13px;}
+  .uwr ol.uwr-podium{display:flex; align-items:flex-end; gap:6px; margin-bottom:8px;}
+  .uwr-podium li{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; line-height:1.2; min-height:128px; padding:6px 4px; border-radius:12px 12px 0 0; background:rgba(255,226,170,.14); border-top:3px solid #c9a25e;}
+  .uwr-podium li:first-child{order:2; min-height:148px; border-top-color:#f4b73c;} .uwr-podium li:nth-child(3){order:3; min-height:116px;}
+  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
+  .uwr-list li{display:grid; grid-template-columns:28px 22px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
+  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .uwr-dot{display:block; width:22px; height:22px; border-radius:6px; background:var(--map-art) center / cover;}
+  .uwr li.is-me{background:rgba(244,183,60,.24);}
+  .uwr-me p:first-child{display:flex; gap:10px; align-items:center; margin:0; min-height:40px; padding:0 12px; border-radius:10px; background:rgba(244,183,60,.24);} .uwr-me em{font-style:normal;} .uwr-me span{flex:1; font-weight:800;} .uwr-me .uwr-guest{margin:8px 0 0;} .uwr-guest .btn{min-height:44px;}
+  .uwr .empty-hint{color:var(--page-ink);}
+  .uwr-ladder small{padding:1px 7px; border-radius:8px; background:rgba(14,10,6,.8); text-shadow:none;} .uwr-ladder small:empty{display:none;}
+  /* phone: one column, you and the podium before the tier ladder */
+  @media (max-width:820px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
+    .uwr-you{order:1;} .uwr-me{order:2;} .uwr h3{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr-ladder{order:5;} .uwr ol.uwr-list{order:6;} }
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
   .rank-row.rank-row-head{font-weight:700; color:var(--ink-muted); font-size:11px; text-transform:uppercase; letter-spacing:.03em; background:none;}
@@ -6556,7 +6557,6 @@
   .conquest-main{position:relative;}
   /* D13 world atlas: every map as a compass diamond on one winding trail (lazy-filled cards). */
   /* Conquest HUD in the map (2026-10-08, see placeConquestHud). */
-  .brand#brandHomeBtn{cursor:pointer;} .brand#brandHomeBtn:hover .mark{transform:rotate(-12deg) scale(1.08);} .brand#brandHomeBtn .mark{display:inline-block; transition:transform .2s;}
   #appWrap.cq-hud:not(.in-match) #view-play{position:relative;}
   #appWrap.cq-hud:not(.in-match) #view-play .play-subtabs-actions{position:absolute; z-index:20; top:calc(var(--cq-top, 0px) + 12px); right:104px; display:flex; align-items:center; gap:6px; margin:0;}
   #appWrap.cq-hud:not(.in-match) #view-play .play-subtabs-actions .home-nav-btn{font-size:0; width:38px; height:38px; padding:0; display:flex; align-items:center; justify-content:center; gap:0;} /* gap:0 (2026-10-10): the hidden label's gap pushed the house off centre */ /* icon only, beside the compass */
@@ -7209,7 +7209,6 @@
   .qn-modal{max-width:min(980px, 96vw) !important; width:min(980px, 96vw); padding:18px 18px 20px !important; background:linear-gradient(180deg,#5a3d22,#3f2a16) !important; color:#fbf1dc; border:3px solid #2e1d0e !important; box-shadow:inset 0 0 0 4px #7a5530, 0 30px 70px rgba(0,0,0,.55) !important;}
   .qn-head h2{color:#fff1d0 !important; font:900 26px 'Baloo 2',system-ui,sans-serif !important;}
   .qn-head .modal-close-btn{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.3);}
-  .qn-sub{margin:-4px 0 12px; font-size:13px; color:#e9d6b2;}
   .qn-cork{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; padding:16px; border-radius:10px;
     background:radial-gradient(circle at 20% 30%, rgba(0,0,0,.08) 0 1.5px, transparent 2px) 0 0/11px 11px, radial-gradient(circle at 70% 60%, rgba(255,255,255,.07) 0 1px, transparent 1.5px) 0 0/7px 7px, linear-gradient(135deg,#c79a5b,#b0824a);
     box-shadow:inset 0 2px 10px rgba(0,0,0,.35);}
@@ -7257,8 +7256,6 @@
   .qn-qrow .qn-prog b{min-width:34px; text-align:right;} .qn-qrow.is-done{box-shadow:0 0 0 2px #7bbf5a inset;} .qn-qrow.is-done .qn-prog b{color:#3f8a2a;}
   @media (max-width:560px){ .qn-qlist{grid-template-columns:1fr;} .qn-qrow{grid-template-columns:auto 1fr 88px;} .qn-qrow .qn-qk{display:none;} }
   .qn-flash{animation:qnFlash 1s ease;} @keyframes qnFlash{30%{filter:brightness(1.25) drop-shadow(0 0 10px rgba(255,220,140,.8));}}
-  .qn-medals-moved{margin:12px 0 0; font-size:12.5px; color:#e9d6b2; display:flex; align-items:center; gap:6px; justify-content:flex-end;}
-  .qn-medals-moved .btn{color:#fff1d0; border-color:rgba(255,241,208,.4);}
   .pf-medals h3{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;} .pf-medals h3 small{font-weight:600; font-size:12px; opacity:.75;}
   .pf-medals .pf-medal-case{padding:10px; border-radius:12px; background:linear-gradient(180deg,#5a3d22,#3f2a16); box-shadow:inset 0 0 0 2px #7a5530;}
   @media (prefers-reduced-motion: reduce){ .qn-flash{animation:none;} }
@@ -8230,6 +8227,12 @@
   .ss-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0; max-height:52vh; overflow:auto; padding:6px;}
   .ss-card{position:relative; width:82px;} .ss-card .card-tile{width:100% !important; pointer-events:none;}
   .ss-bonus{font-size:13px; color:var(--ink-muted);}
+  /* 2026-12-25 (UISWARM1, CRIT1-4): the first deck names every card, and sits above the sign-in strip */
+  .tut-reward.is-first-deck{z-index:1060;}
+  .is-first-deck .ss-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(56px, 1fr)); align-items:start; gap:10px 6px; max-height:56vh;}
+  .is-first-deck .ss-card{width:100%; max-width:82px; justify-self:center;}
+  .ss-face{display:block; position:relative;}
+  .ss-name{display:block; margin-top:16px; font:800 10px/1.15 'Baloo 2',system-ui,sans-serif; overflow-wrap:anywhere;}
   .ss-foot{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:8px;}
   .ss-deckbox{display:flex; flex-direction:column; align-items:center; justify-content:center; width:70px; height:88px; border-radius:10px; font-size:26px;
     background:repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 6px, transparent 6px 13px), #2f5b3a; border:2px solid #d7b46a; color:#fff;}
@@ -8992,7 +8995,6 @@
       var(--forge-art, none) center top/max(100%, 1000px) auto no-repeat, #2b2320; image-rendering:pixelated;}
   #view-forge.forge-scene > *{image-rendering:auto;}
   .anvil-art{width:192px; height:120px; justify-content:flex-end; background:var(--anvil-art, none) center bottom/contain no-repeat; image-rendering:pixelated; filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));}
-  .anvil-art span{display:none !important;}
   #view-forge.forge-scene::after{content:attr(data-sign); position:absolute; top:16px; left:50%; transform:translateX(-50%) rotate(-1deg); z-index:2; pointer-events:none; white-space:nowrap;
     font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; letter-spacing:.04em; color:#f6e3c0; padding:4px 16px; border-radius:6px;
     background:linear-gradient(180deg,#5a5a60,#3a3a40); border:2px solid #222; box-shadow:0 6px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2);}
@@ -9112,11 +9114,9 @@
   @keyframes heroRing{0%{transform:scale(.6) rotate(0); opacity:0;} 25%{opacity:1;} 100%{transform:scale(1.25) rotate(200deg); opacity:0;}}
   @keyframes heroLift{0%{transform:none;} 30%{transform:translateY(-10px) scale(1.05); filter:brightness(1.35);} 100%{transform:none; filter:none;}}
   .forge-materia-bench{display:flex; align-items:center; gap:12px; margin:10px 0 14px; padding:10px 14px; border-radius:14px; background:linear-gradient(90deg,rgba(120,70,160,.28),rgba(60,30,20,.25)); border:1px solid rgba(200,160,255,.35); color:#f6e7cf;}
-  .forge-materia-bench .hero-materia span{color:#f6e7cf; border-color:rgba(255,255,255,.25);}
   .fmb-icon{font-size:28px; filter:drop-shadow(0 0 6px rgba(190,140,255,.8));}
   .fmb-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
   .fmb-text small{opacity:.85;}
-  .fmb-text .hero-materia span{padding:2px 8px; font-size:12px; background:rgba(255,255,255,.18);}
   @media (max-width:560px){ .forge-materia-bench{flex-wrap:wrap;} }
   @media (max-width:899px){ .hero-cols{grid-template-columns:1fr;} }
   @media (max-width:560px){
@@ -9391,18 +9391,21 @@
   #rowMine.turn-glow{animation:turnGlow 1.8s ease-out;}
   @keyframes turnGlow{0%{box-shadow:inset 0 0 0 0 rgba(255,215,122,0);} 25%{box-shadow:inset 0 -40px 60px -30px rgba(255,215,122,.55);} 100%{box-shadow:inset 0 0 0 0 rgba(255,215,122,0);}}
   /* ---- Forge rework (2026-10-03) ---- */
-  .forge-hero{position:relative; overflow:hidden; border-radius:16px; padding:18px 20px; margin-bottom:14px; color:#f6e7cf; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:flex-end; justify-content:space-between;
-    background:radial-gradient(ellipse 70% 120% at 50% 130%, rgba(255,120,30,.55) 0%, rgba(160,50,10,.35) 35%, transparent 70%),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 26px), repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 52px),
-      linear-gradient(180deg, #3b3430 0%, #2a2421 60%, #241c18 100%); border:1px solid #5a4636; box-shadow:inset 0 -20px 40px -20px rgba(255,120,30,.5);}
-  .forge-hero h2{color:#ffd9a8; text-shadow:0 2px 0 rgba(0,0,0,.5); margin:0 0 4px;}
-  .forge-hero p{margin:0; max-width:56ch; font-size:14px; opacity:.9;}
-  .forge-hero-text, .forge-wallet{position:relative; z-index:1;}
-  .forge-wallet{display:flex; gap:8px; flex-wrap:wrap;}
+  /* 2026-12-25 (UISWARM1-FORGE): the Forge is one dark room in both themes (the dark tokens), no boxes on the brick. */
+  #view-forge.forge-scene{--bg:#141d12; --surface:#26211a; --surface-2:#332c21; --surface-3:#3d3323; --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b; --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --attack:#e17564; --health:#82c25f; --danger:#e17564; --gold-soft:#3a301a; color:var(--ink);}
+  #view-forge .forge-wallet{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; color:#f6e7cf;}
+  #view-forge .forge-toolbar{display:block;} #view-forge .forge-toolbar .ib-primary{flex:1 1 auto; order:0;} #view-forge .forge-toolbar .ib-search-open .ib-primary{display:none;}
+  #view-forge .forge-chip{min-height:44px;} #view-forge .forge-toolbar .forge-chips{gap:3px;} #view-forge .forge-toolbar .ib-icons{gap:0;}
+  #view-forge .forge-chip.on{color:var(--accent-ink);}
+  #view-forge .stamina-panel{background:none; border:0; box-shadow:none; color:var(--ink);}
+  .fg-tags{display:flex; flex-wrap:wrap; gap:6px 8px; justify-content:center; align-items:center;}
+  .fg-tag{display:inline-flex; align-items:center; gap:4px; padding:3px 9px 3px 16px; min-height:26px; background:#efe2bd; color:#2a1c08; border-right:6px solid var(--band); border-radius:2px 5px 5px 2px; clip-path:polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); font:800 14px 'Baloo 2',system-ui,sans-serif; position:relative;}
+  .fg-tag i{font-style:normal;} .fg-tag::before{content:''; position:absolute; left:7px; top:50%; width:4px; height:4px; margin-top:-2px; border-radius:50%; background:#2b2320;}
+  .fg-tag.short{outline:2px dashed #b3261e; outline-offset:-3px;}
+  .fg-tags .sm-mats-hint{flex-basis:100%; text-align:center;}
+  #view-forge .forge-pool.pool-grid{padding-left:8px; padding-bottom:22px; row-gap:24px;} /* skill badges and level tags hang under the tile */
+  #view-forge .sm-recipe .sm-ico{border-bottom:3px solid var(--band);}
   .forge-coin{display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,210,160,.35); font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; font-variant-numeric:tabular-nums;}
-  .forge-embers{position:absolute; inset:0; pointer-events:none;}
-  .forge-embers i{position:absolute; bottom:-6px; left:var(--x); width:4px; height:4px; border-radius:50%; background:#ffb15c; box-shadow:0 0 6px 2px rgba(255,140,40,.8); animation:emberRise var(--d) linear var(--delay) infinite; opacity:0;}
-  @keyframes emberRise{0%{transform:translate(0,0); opacity:0;} 10%{opacity:1;} 100%{transform:translate(18px,-150px); opacity:0;}}
   .forge-layout{grid-template-columns:minmax(0,1fr) 320px;}
   .forge-toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;}
   .forge-search{flex:1 1 160px; min-width:0; padding:7px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--bg); color:var(--ink); font:inherit;}
@@ -9421,10 +9424,6 @@
   .anvil-stage .card-tile.forge-preview, .anvil-stage .flip3d-stage{width:var(--card-full-w);} /* 2026-10-30 (CS-B): the anvil's card is Full (was 140px) */
   .forge-glow{position:absolute; left:50%; bottom:18px; width:220px; height:120px; transform:translateX(-50%); background:radial-gradient(ellipse at 50% 80%, rgba(255,140,50,.35), transparent 70%); pointer-events:none; transition:opacity .3s; opacity:.6;}
   .anvil-art{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; margin:0 auto; width:180px;}
-  .anvil-art span{display:block; background:linear-gradient(180deg,#6b6f78,#3a3d44 70%,#2a2c31); box-shadow:inset 0 2px 0 rgba(255,255,255,.25);}
-  .anvil-top{width:180px; height:22px; border-radius:6px 30px 8px 8px;}
-  .anvil-waist{width:70px; height:22px;}
-  .anvil-foot{width:130px; height:14px; border-radius:4px 4px 8px 8px;}
   .forge-anvil-empty{padding:12px 4px 4px;} .forge-anvil-empty p{color:var(--ink-muted); margin:12px 0 10px;}
   .forge-hammer{position:absolute; top:6px; left:50%; font-size:46px; z-index:4; opacity:0; transform-origin:85% 85%; pointer-events:none; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));}
   .anvil-stage.is-hot .card-tile{filter:sepia(.6) saturate(2.2) hue-rotate(-18deg) brightness(1.15); box-shadow:0 0 0 3px rgba(255,140,40,.9), 0 0 28px 6px rgba(255,110,30,.7); transition:filter .35s, box-shadow .35s;}
@@ -9471,10 +9470,6 @@
   .forge-stat.atk{color:var(--attack);} .forge-stat.hp{color:var(--health);}
   .forge-stat .fs-arrow{opacity:.5; font-size:14px;}
   .forge-stat .fs-next.up{color:#3f9b4c;} .forge-stat .fs-next small{font-size:11px; margin-left:2px;}
-  .forge-cost-row{display:flex; justify-content:center; gap:8px; margin:6px 0 10px;}
-  .forge-cost{padding:4px 10px; border-radius:999px; font:800 13px 'Baloo 2',system-ui,sans-serif; border:1px solid var(--surface-border); background:var(--surface-2); display:inline-flex; align-items:center; gap:4px;}
-  .forge-cost.short{border-color:var(--danger); color:var(--danger);}
-  .forge-cost small{font-weight:600; opacity:.8;}
   .forge-act{width:100%; font-size:15px;}
   .forge-act[aria-disabled="true"]{opacity:.55;}
   .forge-note{font-size:12.5px; color:var(--ink-muted); margin:6px 0;}
@@ -9492,7 +9487,7 @@
   .forge-medal.next{opacity:1; border-style:dashed; border-color:#ff9b4a;}
   .fm-ico{font-size:22px;} .fm-name{font:800 12px 'Baloo 2',system-ui,sans-serif;} .fm-state{font-size:10.5px; color:var(--ink-muted);}
   @media (max-width:560px){ .forge-anvil{position:static; order:-1;} .forge-layout{display:flex; flex-direction:column;} }
-  @media (prefers-reduced-motion: reduce){ .forge-embers{display:none;} .forge-pips i.next{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .forge-pips i.next{animation:none;} }
   .coach-tip.nudge{animation:coachNudge .35s ease;}
   @keyframes coachNudge{20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(3px);}}
   .home-tutorial-lock{margin:14px auto 0; max-width:34ch; text-align:center; color:#f6e7cf; background:rgba(0,0,0,.35); padding:8px 14px; border-radius:12px; font-size:14px;}
@@ -10206,10 +10201,6 @@
   .stamina-panel h3{margin:0 0 4px; font-size:16px; display:flex; gap:8px; align-items:baseline;} .stamina-panel h3 b{font-size:18px;}
   .stamina-panel .wp-stam-pips i:not(.on){background:rgba(120,80,30,.15); box-shadow:inset 0 0 0 1px rgba(120,80,30,.3);}
   .stamina-panel p{margin:0 0 8px; font-size:13px; opacity:.85;} .stamina-panel .wp-stam-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-  /* 2026-10-15: the Camp's door to the Tavern */
-  .camp-tavern-door{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px auto 6px; max-width:560px; padding:10px 14px; border-radius:12px; background:linear-gradient(135deg, rgba(92,52,20,.92), rgba(60,32,12,.92)); color:#fbe8cf; border:1px solid rgba(255,190,110,.45); box-shadow:0 2px 8px rgba(0,0,0,.25);}
-  .camp-tavern-door .ctd-ico{font-size:30px; line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}
-  .camp-tavern-door .ctd-txt{display:flex; flex-direction:column; flex:1 1 200px; min-width:0;} .camp-tavern-door .ctd-txt b{font:800 16px/1.2 'Baloo 2',system-ui,sans-serif; color:#ffd58a;} .camp-tavern-door .ctd-txt small{font-size:12.5px; opacity:.95;}
   /* Tavern recruit (2026-10-15) */
   .tavern-recruit{margin:14px auto 6px; max-width:560px; padding:12px 14px; border-radius:12px; background:rgba(255,248,230,.9); color:#3b2a14; border:1px solid rgba(120,80,30,.25);}
   .tavern-recruit h3{margin:0 0 4px; font-size:16px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;} .tavern-recruit h3 small{font-weight:600; font-size:12px; opacity:.8;}
@@ -11920,7 +11911,6 @@ body.cq-opening .map-trail-svg{display:none !important;}
 .ds-slot-pips i.on{border-style:solid; border-color:#c9a25a; background:rgba(240,196,76,.25);} .ds-slot-pips i.is-used{border-style:solid; border-color:#a7731f; background:#e0a92c;}
 .deck-slot-panel.is-ping{animation:dsSlotPing 1s ease 2;}
 @keyframes dsSlotPing{0%,100%{box-shadow:inset 0 0 0 1px rgba(138,90,32,.18);} 50%{box-shadow:inset 0 0 0 1px rgba(138,90,32,.18), 0 0 0 3px #f0c44c, 0 0 18px rgba(240,196,76,.7);}}
-#newDeckBtn.is-slot-full{opacity:.7;}
 @media (prefers-reduced-motion: reduce){ .deck-slot-panel.is-ping{animation:none; box-shadow:0 0 0 3px #f0c44c;} }
 .lp-item.is-locked{opacity:.45; filter:grayscale(.7); cursor:not-allowed;}
 
@@ -11997,7 +11987,7 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs):not(.in-match) #view-play{pa
 .community-tabs .community-title{color:#ffe9b0; text-shadow:0 1px 2px rgba(0,0,0,.6);}
 @media (max-width:560px){ .community-tabs{flex-wrap:wrap; justify-content:center; row-gap:6px;} }
 #view-codex .section-divider > .st-sub{color:#e9dcc0;}
-@media (max-width:560px){ .forge-modes{max-width:calc(100vw - 24px); overflow-x:auto; scrollbar-width:none; justify-content:flex-start;} .forge-modes > *{flex-shrink:0;} }
+@media (max-width:560px){ .forge-modes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px; width:auto; border-radius:14px;} .forge-mode{display:flex; flex-direction:column; align-items:center; gap:0; padding:5px 2px; min-height:48px; font-size:12px; border-radius:10px; overflow-wrap:anywhere;} .forge-mode .fg-mi{font-size:19px;} .forge-mode{font-size:11.5px;} #view-forge .forge-toolbar .fg-wide{display:none;} #view-forge .forge-toolbar .ib-btn{width:40px;} #view-forge .forge-toolbar :is(.forge-chip, #forgeFuseAllBtn){padding-left:8px; padding-right:8px;} }
 /* 2026-10-13 UI audit: on small cards the skill badges sat on top of the Attack and Health numbers; they lift above the
    stat row instead and shrink a little. */
 @container (max-width: 96px){
@@ -12492,11 +12482,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #forgePool.pool-grid, #codexGrid.grid-view:not(.full-art){--cs-gap:10px; grid-template-columns:repeat(auto-fill, var(--card-full-col)); justify-content:center; column-gap:var(--cs-gap);}
 /* On a phone the browsing screens use the whole width (the content column is 80% wide everywhere, 312 of 390px, which left room for
    4 cards of only 68px). */
-@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market):not([hidden])){max-width:none;}
+@media (max-width:560px){ .content-wrap:has(> :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village):not([hidden])){max-width:none;}
   /* and the frames around their grids are thinner, so a phone's 4 Full cards come out at about 80px (the 86px of CS-3 needs the grid to
      run edge to edge) */
-  :is(#view-codex, #view-deck, #view-nest, #view-market){padding-left:0; padding-right:0;}
-  :is(#view-codex, #view-deck, #view-nest, #view-market) .panel{padding-left:10px; padding-right:10px;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village){padding-left:0; padding-right:0;}
+  :is(#view-codex, #view-deck, #view-nest, #view-market, #view-village) .panel{padding-left:10px; padding-right:10px;}
   #myDeckPool{padding-right:4px;} #forgePool.pool-grid{padding-left:2px; padding-right:2px;}
   .modal-overlay:has(> :is(.deck-popup, .nest-picker, .ro-deck-modal)){padding-left:6px; padding-right:6px;}
   .modal:is(.deck-popup, .nest-picker, .ro-deck-modal){padding-left:10px; padding-right:10px; width:100%; max-width:none;}
@@ -13051,22 +13041,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .skirmish-editor .se-dg-wave{padding:3px 8px; border-radius:8px; background:rgba(120,90,160,.14); border:1px solid rgba(120,90,160,.3);}
   .skirmish-editor .se-dg-wave.is-last{background:rgba(160,60,60,.16); border-color:rgba(160,60,60,.4);}
   .skirmish-editor .se-dg-waves i{opacity:.5; font-style:normal;}
-  /* Faction packs (2026-10-11) */
-  .fp-shelf{max-width:980px; margin:14px auto 0;}
-  .fp-shelf h3{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px;}
-  .fp-food{margin-left:auto; font-size:13px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(214,160,40,.16); border:1px solid rgba(214,160,40,.4);}
-  .fp-subs{margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:15px;} .fp-subs small{font-size:12px; opacity:.75; margin-left:4px;} .fp-sub{opacity:.45;} .fp-sub.got{opacity:1;} /* 2026-10-11: subfactions collected */
-  .fp-row{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px dashed rgba(120,90,50,.3);}
-  .fp-pack{position:relative; width:46px; height:62px; border-radius:6px 6px 8px 8px; background:linear-gradient(160deg, color-mix(in srgb, var(--tint) 75%, #fff) 0%, var(--tint) 55%, color-mix(in srgb, var(--tint) 70%, #000) 100%);
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.25); display:grid; place-items:center;}
-  .fp-ico{font-size:24px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
-  .fp-n{position:absolute; right:-8px; top:-8px; font-size:11px; padding:1px 6px; border-radius:999px; background:#2b1d10; color:#ffe9b8;}
-  .fp-text{display:flex; flex-direction:column; gap:2px; min-width:0;}
-  .fp-text small{opacity:.85; line-height:1.35;}
-  .fp-how{opacity:.7 !important;}
-  .fp-acts{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;}
-  .fp-none{font-size:13px; opacity:.6; align-self:center;}
-  @media (max-width:560px){ .fp-row{grid-template-columns:auto 1fr;} .fp-acts{grid-column:1/-1; justify-content:flex-start;} }
   /* Pitch already used this turn (2026-10-11): the yield shows red and struck through */
   #graveyardDragTip.is-spent, .pitch-badge.is-spent{background:linear-gradient(180deg,#7a2020,#4a1010) !important; border-color:#ff8a8a !important; box-shadow:0 0 0 2px rgba(255,90,90,.35), 0 10px 24px rgba(0,0,0,.5) !important;}
   #graveyardDragTip.is-spent b, .pitch-badge.is-spent b{text-decoration:line-through; text-decoration-thickness:3px; color:#ffd0d0;}
@@ -13239,8 +13213,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .sm-sparks i{position:absolute; width:4px; height:4px; border-radius:50%; background:#ffd36b; box-shadow:0 0 6px #ff9a3d, 0 0 12px #ff6a1a; animation:smSpark var(--t) ease-out forwards;}
   @keyframes smSpark{from{transform:translate(0,0); opacity:1;} to{transform:translate(var(--dx), var(--dy)); opacity:0;}}
   .sm-needs{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
-  .sm-need{padding:3px 10px; border-radius:999px; border:1px solid var(--surface-border); font-size:13px;}
-  .sm-need.ok{border-color:#6fbf4a; background:rgba(111,191,74,.12);} .sm-need.short{border-color:#c75a4a; background:rgba(199,90,74,.1);}
   .sm-fuse{padding:12px 14px;} .sm-fuse h3{margin:0 0 4px;}
   .sm-fuse-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
   .sm-fuse-btn{padding:5px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(0,0,0,.03)); cursor:pointer;}
@@ -13248,6 +13220,19 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .card-tile .eq-stats .atk, .card-tile .eq-stats .hp{opacity:.95;}
   @media (prefers-reduced-motion: reduce){ .sm-sparks i{animation:none; display:none;} }
   /* Inventory (2026-10-11) */
+  /* 2026-12-25 (UISWARM1-VILLAGE): the Village is its picture: no panel; the view scrolls by finger once the map outgrows it */
+  .vl{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:62vh; padding-top:8px;}
+  .vl-view{overflow:auto; overscroll-behavior:contain; scrollbar-width:none; /* the picture's edges fade into the page */
+    --vl-x:linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); --vl-y:linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    -webkit-mask:var(--vl-x), var(--vl-y); -webkit-mask-composite:source-in; mask:var(--vl-x), var(--vl-y); mask-composite:intersect;}
+  .vl-map{position:relative; overflow:hidden;}
+  .vl-map img{position:absolute; max-width:none;}
+  .vl .vl-b{position:absolute; display:block; margin:0; padding:0; border:0; min-width:0; min-height:0; box-shadow:none; background-color:transparent; background-repeat:no-repeat; font-style:normal;}
+  .vl .vl-door{cursor:pointer;}
+  .vl-door span{position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); white-space:nowrap; padding:1px 8px; border-radius:999px; background:var(--surface); color:var(--ink); font-size:.75rem; font-weight:800;}
+  .vl-door:hover span, .vl-door:focus-visible span{background:var(--accent); color:var(--accent-ink);}
+  .vl-line{margin:0; color:var(--page-ink); font-weight:700;}
+  .vl i.vl-b{pointer-events:none;}
   /* 2026-12-25 (UISWARM1): the Chest drawer's art (tools/art/make_inventory_art.py) */
   :root{ --inv-satchel: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABnklEQVR42mNgoDFgJEaRrJT0f1xyj589ZaTIAlkp6f9mmtJY5UJdjRlKJ23CawkTKYZLJmWgGM7AwMDQneeH14eMxBh+6vpTBod0D4abx28xPL90j4GBgYFBd/0SuNrLgTE4fcFEjOEMDAwMB2buYGBgYGDw725mYGBgYHBnYIGrN9OUxukLFmyGd+f5MVg7WqCIV+04xHDz+C2GjaW1WH0MddB/dJ/gjIOj+0+g8GE+cEj3YGBgYGDYyfAHLgfzJcEgQg4amA9wWYQOTl1/ijWomAglU/SgIjujyUpJ/681lqNK7m0++wieqjAi+cHbz1QtKphoXRah+GDnt78MDJxcDOrfv2EoLF2Vz8DAwMDw+vBFBgYGBoYFkw9gqLnJyQVlvcduQYebPMPZh58ZVt+E8JEten34IkPlnFMMDAwMDO0pZlgNDlUXwki2LFgLMahCbBbhM5ionIzPIGSXI4KDhDjA5RMGBgaGc4fv4JQb0FSE1QIjWxWyaII5eV++FcP+I0+ompMZ0Qs7SosLZMOx1mj4qj9iAKFGANUBABU/mkPpvoHEAAAAAElFTkSuQmCC); --inv-planks: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABIUlEQVR42mMMstP7zzCAgOX1+y8Ygs/efWGQEuKhjwOIUfTjF4TmYKOexTAzmfAp8gh0gluMy/IfvxCGkQJgZuINgR3r9xFlECUhx0LL+CUmypgYBhgwKkuLDWw21FeWGNAQYPn2/RdVDLr97B2DqpQQyfrITgNvP/1iePvpF8VqmUgxCBkI87ExCPNhJnNbTxui1TIwMDCw4JKAuRxmALHg8PYj1CuKSbGYXDBaDrCQk3Wo6gAuTrYBs/zi3RfEpYHHL78wPH75haqWP375hUGIhwfiAGMHM7yKZcV5GGTFeajqOFlxHoZ3X75AsuHZA6fI9gkuh8EcR0gNTdsD+CweLQeGbnuA3Hp/+LUHAsKdiK4tadIeILXeH20PDNpyAACuKnH/nQHoCAAAAABJRU5ErkJggg==); --inv-garland: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAAAw0lEQVR42mNgGIkgtjH5P4zNREgBtSyCgZyl81DEmMw8bP8jY3QFxDiMGItgYEp0EuPN47cYYPYxohty8/gtrJabxSYyfLxzlGFx/VxGdIuwiTMwMDCYedhidcSpHYfhalEcwK9izTAlOokRm+9wOezUjsOMxFgEMwfdoSwwBkRiLlZLnNddYnBmYGBIuHiaEUuw/ydk0QJ90/97GRgY+FWsGdDtYCKUkGAGIVsOA/wq1ii+RBbHZg566I6CUcDAwMAAANDSZyCa/yNVAAAAAElFTkSuQmCC); }
   .inv-ov .bw-sheet{background:linear-gradient(rgba(18,10,6,.45), rgba(18,10,6,.7)), var(--inv-planks) 0 0 / 128px 128px, var(--page-wood); image-rendering:pixelated; color:var(--page-ink);}
@@ -13485,18 +13470,15 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .forge-upgrade .fu-gate{opacity:1 !important; color:#ffe3b0;}
   .forge-modes{background:rgba(18,10,4,.92) !important; box-shadow:0 2px 10px rgba(0,0,0,.4);}
   .forge-mode{color:#fff1d8 !important; text-shadow:0 1px 1px rgba(0,0,0,.6);} .forge-mode.on{color:#2b1406 !important; text-shadow:none;}
-  .forge-hero{text-shadow:0 1px 2px rgba(0,0,0,.75);} .forge-hero p{opacity:1 !important; color:#fbecd6;}
-  .forge-hero .forge-embers{opacity:.6;}
   #view-forge.forge-scene > p, #view-forge.forge-scene > .panel-sub, #view-forge.forge-scene > small, #view-forge.forge-scene .sm-mats-hint{background:rgba(22,12,5,.88); color:#fbecd6; padding:4px 10px; border-radius:10px; text-shadow:none;}
   #view-forge.forge-scene .sm-mats{background:rgba(22,12,5,.88); color:#fbecd6; border-radius:12px;}
   /* 2026-10-15 (user: "The blacksmith fonts are not contrasting against their backgrounds."): buttons don't inherit the page's ink,
      so the recipe names, the needs and the fuse buttons read black on the dark theme's panels; everything here takes the theme ink,
      and the small print is full strength (the muted ink, not a faded one). The Materia strip sits on its own solid dark bar. */
-  #view-forge .sm-recipe, #view-forge .sm-fuse-btn, #view-forge .sm-need{color:var(--ink);}
+  #view-forge .sm-recipe, #view-forge .sm-fuse-btn{color:var(--ink);}
   #view-forge .sm-recipe b{color:var(--ink);}
   #view-forge .sm-recipe small, #view-forge .sm-fuse-btn small{opacity:1; color:var(--ink-muted);}
   #view-forge .sm-recipe.on{background:color-mix(in srgb, #d08a3a 16%, var(--surface));}
-  #view-forge .sm-need.ok{color:color-mix(in srgb, #3f8f22 70%, var(--ink));} #view-forge .sm-need.short{color:color-mix(in srgb, #c0392b 60%, var(--ink));}
   #view-forge .sm-mat{background:rgba(255,236,205,.1); border-color:rgba(255,196,130,.45); color:#fbecd6;}
   #view-forge .sm-mat small{opacity:1; color:#f2dcbc;} #view-forge .sm-mat b{color:#ffd69a;}
   #view-forge .sm-mats-hint{opacity:1;}
@@ -14946,10 +14928,15 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .dmp-type-emo{font-size:18px; line-height:1.05;}
 .ne-main-tag{display:inline-flex; flex-direction:column; align-items:center; line-height:1.1; padding:3px 12px;} .ne-main-tag small{font:700 10.5px 'Nunito',system-ui,sans-serif; opacity:.85;}
 /* 2026-12-23 (package DECK2): the deck list (board 22.4: a tile grid; swipe or ⋯ for Share / Delete) and the editor's swap. */
-.dl-page{display:flex; flex-direction:column; gap:12px; background:var(--surface); color:var(--ink); border-radius:16px; padding:12px;}
-.dl-head h2{margin:0;}
-.dl-list{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;}
-.dl-list .dmp-btn.ne-slot{width:100%; height:auto; min-height:150px;}
+/* 2026-12-25 (UISWARM1): tiles straight on the tent; no panel round them */
+.dl-page{display:flex; flex-direction:column; gap:12px; width:100%; max-width:1000px; margin:0 auto;}
+.dl-head h2{margin:0; color:var(--page-ink);}
+.dl-list{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; color:var(--ink);}
+.dl-list .dmp-btn.ne-slot{width:100%; height:auto; min-height:150px; padding:0 26px;}
+.dl-list .deck-slot-panel{display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; margin:0; min-height:150px; text-align:center; background:var(--surface); border:2px dashed var(--surface-border); border-radius:16px;}
+.dl-list .deck-slot-panel:not(.is-ping){box-shadow:none;}
+.dl-list .deck-slot-panel .wp-stam-row, .dl-list .deck-slot-panel .btn{justify-content:center; white-space:normal;}
+.camp-tavern-door{display:block; margin:14px auto 0; min-height:44px; padding:0 14px; border:0; background:none; color:var(--page-ink); font:800 16px 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .dl-row{position:relative; overflow:hidden; min-width:0; border-radius:16px; border:2px solid var(--surface-border);}
 .dl-row.is-main{border-color:var(--accent-strong);}
 .dl-acts{position:absolute; inset:0 0 0 auto; width:96px; display:flex; flex-direction:column; visibility:hidden;}
@@ -14972,6 +14959,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .dl-more{right:2px; bottom:2px;}
 @media (hover:none){ .dl-more:not(:focus-visible){opacity:0; pointer-events:none;} }
 @media (min-width:900px){ .dl-list{grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));} }
+@media (max-width:560px){ .dl-list .deck-slot-panel .bc-sep{display:none;} }
 .deck-do{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px;}
 .deck-add-head{margin:14px 0 2px; font-size:17px; scroll-margin-top:130px;} .deck-add-help{margin:0 0 8px;}
 #myDeckPool.pool-grid:not(.ui35-cmp){--card-full-col:min(200px, calc((100% - var(--cs-gap)) / 2));} /* cards being considered, in big view: 2 across on a phone */
@@ -15837,7 +15825,9 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 @container (max-width: 54px){ .card-tile > .nm.nm-long{display:none !important;} }
 @container (max-width: 66px){ .card-tile > .nm.nm-xlong{display:none !important;} }
 html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars:10 4 4;} /* a word wider than the card breaks at a hyphen point where the browser knows the language */
-.card-tile > .nm .nmt{min-width:0; overflow-wrap:break-word; word-break:normal;
+/* 2026-12-25 (TESTDEBT7): Chromium 141 on Linux rounds glyph advances to whole px ("Alley" 9.3px drew 22px in a 21px scroll and broke mid-word; CI, not Chromium 159).
+   geometricPrecision lays the name out at its true widths, which the fit measures. */
+.card-tile > .nm .nmt{text-rendering:geometricPrecision; min-width:0; overflow-wrap:break-word; word-break:normal;
   font-size:max(9px, min(calc(1em * var(--nm-s, 1)), calc(max(var(--nm-room), min(var(--nm-over), var(--cw) - 2 * var(--nm-padx))) / var(--nm-lw, 6))));}
 .card-tile.locked > .nm{filter:none;}
 /* ===== 2026-11-04 (package UI19): the Card editor, compacted (owner 23:01: "Compactify as much as you can", less margin under section titles) ===== */
@@ -16344,7 +16334,7 @@ body.bw-in-match .signin-banner{display:none;}
   .codex-sub-tabs::-webkit-scrollbar{display:none;} .codex-sub-tabs > *{flex:none;}
   .ux-cx-kinds{flex-wrap:nowrap; margin-bottom:6px;} .ux-cx-kinds .ux-cx-level{flex:none;}
   #view-codex #codexResultCount{display:none;}
-  .achv-head{gap:8px; margin-bottom:6px;} .achv-head-txt{min-width:0;} .achv-cardbtn{margin-bottom:6px; padding:8px 12px;} .achv-bar-row{margin-bottom:8px;}
+  .achv-head{margin-bottom:4px;} .achv-bar-row{margin-bottom:8px;}
 }
 /* 2026-11-26 (UISWEEP2, owner 11-24 22:29 #14): the Arena's nav (Ranked | Casual | Multiplayer) is one pill track on the sand, and every control sits inside one tent panel (.ar3-tent): chips, the PvP pair, the mode tiles. The Practice page uses the same tent. */
 .ar3-scene .pl2-arena-tabs{align-self:center; margin:0; gap:2px; padding:3px; border-radius:999px; background:rgba(22,12,5,.78); border:1px solid rgba(255,220,150,.32); box-shadow:0 3px 8px rgba(0,0,0,.25); max-width:100%; overflow-x:auto; scrollbar-width:none;}
@@ -16358,6 +16348,15 @@ body.bw-in-match .signin-banner{display:none;}
 .ar3-tent .ar3-mode{flex:1 1 140px; max-width:220px;}
 .ar3-tent .ar3-pvp-note{margin:0; background:transparent; color:var(--ink-muted);}
 @media (max-width:560px){ .ar3-tent{gap:8px; padding:10px 8px;} .ar3-tent .ar3-chips{gap:6px;} .ar3-tent .ar3-deckchip{order:3; flex:1 1 100%; justify-content:center;} .ar3-tent .ar3-pvp{gap:8px;} .ar3-scene .pl2-arena-tabs .tab-btn{padding:5px 12px;} }
+/* 2026-12-25 (package UISWARM1-RANKING): the Arena landing has no boxed panels; controls and fields stand on the sand */
+.uwr-arena > .ar3-tent, .uwr-arena > .ar3-today{background:none; border:0; box-shadow:none; padding:0; color:#fbecd6;}
+.uwr-arena .ar3-today :is(h3, .ar3-today-when, .ar3-fname, .ar3-classic), .uwr-arena .ar3-tent .ar3-pvp-note{color:#fbecd6; text-shadow:0 1px 3px #000;}
+.uwr-arena .ar3-tent .ar3-mode{flex:0 1 260px; max-width:none; flex-direction:row; gap:8px; min-height:48px; padding:6px 14px;}
+/* status row: rank and tickets first on a phone (the rest scrolls); the deck's line takes its own row on a desktop, so nothing wraps alone */
+.uwr-arena .ar3-chip-btn[data-uwr-go]{min-height:44px; order:-2;} .uwr-arena .ar3-tk{order:-1;}
+.uwr-arena .ar3-tent .ar3-deckchip{order:3; flex-basis:100%; justify-content:center; background:none; border:0; padding:0;}
+.uwr-arena > .ar3-shelf{background:none; border:0; box-shadow:none; padding:0; color:#fbecd6;} .uwr-arena .ar3-shelf :is(h3, p, .panel-sub){color:#fbecd6; text-shadow:0 1px 3px #000;} .uwr-arena .ar3-shelf .cos2-tile{color:var(--ink);} .uwr-arena .ar3-shelf .cos2-tile.is-locked{opacity:.85;}
+@media (max-width:560px){ #appWrap .ar3-scene.uwr-arena{padding-top:34px; --match-card-w:100px; --match-card-h:125px;} .uwr-arena .ar3-fields{gap:10px 8px;} }
 
 /* 2026-11-27 (UISWEEP3, UISWEEP-1 / STATE2-1/2): ONE bar on every page except the fight HUD: back first, the page's own buttons (the slot), then the fixed core Home, Map, Settings, Energy, Account. On Play it floats over the map where the old cluster was. */
 .topbar{flex-wrap:nowrap; justify-content:flex-end; margin-bottom:12px;}
@@ -16525,7 +16524,7 @@ html[data-layout] .topbar{pointer-events:auto; max-width:1220px; margin:6px auto
 html[data-layout] .topbar .page-back-bar, html[data-layout] #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents !important;}
 html[data-layout] .topbar::after{display:none !important;}
 html[data-layout] .topbar .pb-title{display:block !important; order:5; flex:1 1 0; min-width:0;}
-html[data-layout] .topbar .pb-back{order:1; margin:0 !important;} html[data-layout] #homeNavBtn{order:2} html[data-layout] #ui14MapNavBtn{order:3} html[data-layout] #dungeonKeyBtnTop{order:4}
+html[data-layout] .topbar .pb-back{order:1; margin:0 !important;} html[data-layout] #ui14MapNavBtn{order:3} html[data-layout] #dungeonKeyBtnTop{order:4}
 html[data-layout] .topbar .energy-pill{order:6} html[data-layout] #nav3Coins{order:7} html[data-layout] .topbar .account-chip{order:8} html[data-layout] .topbar .settings-wrap{order:9}
 html[data-layout] .topbar .user-pill, html[data-layout] .topbar .db-pill{order:10}
 html[data-layout] #appWrap .topbar .pb-shortcuts{order:20; flex:0 1 100%; justify-content:flex-start; margin:0; max-width:100%;}
@@ -16539,7 +16538,7 @@ html[data-layout] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play
 html[data-layout="B"] #appWrap:not(.in-match) .codex-sub-tabs{position:sticky; top:calc(var(--nav2-bar-h, 52px) + env(safe-area-inset-top, 0px) + 12px); z-index:60;}
 /* C: a back button in the same corner on every page, no tab bar; the hub's tiles are bigger */
 html[data-layout="C"] #appWrap:not(.tab-home) #nav3Back{display:inline-flex; order:1; align-items:center; justify-content:center; width:44px; height:44px; font-size:28px; line-height:1; padding:0 0 3px; border-radius:50%; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); cursor:pointer;}
-html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #homeNavBtn, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
+html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
 html[data-layout="C"] #appWrap.tab-home .home-grid .home-tile{min-height:132px;}
 /* A: no top bar (NAV5, owner 2026-12-23: "Just the controls hanging at the top is okay"): the controls float at the top right, the page's title and sub-nav scroll with the page; a bottom tab bar on a phone, a side rail from 768 px */
 html[data-layout="A"] .topbar-wrap{position:absolute !important; padding-left:max(10px, env(safe-area-inset-left, 0px)) !important; padding-right:max(10px, env(safe-area-inset-right, 0px)) !important;}
@@ -16550,12 +16549,12 @@ html[data-layout="A"] .topbar::before{display:none;}
 html[data-layout="A"] .topbar::after{display:none !important;}
 html[data-layout="A"] #n5Ctrls{position:fixed; z-index:2; top:calc(4px + env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); display:flex; align-items:center; gap:6px; min-height:44px;}
 html[data-layout="A"] #n5Ctrls > :not(#nav3Avatar){box-shadow:0 3px 10px rgba(0,0,0,.3);}
-html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 214px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
+html[data-layout="A"] #appWrap .topbar .pb-title{flex:0 1 auto !important; margin-right:auto; max-width:calc(100% - 264px); min-height:28px; line-height:20px !important; padding:4px 12px; border-radius:999px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.22); pointer-events:auto;}
 html[data-layout="A"] body[data-tab="home"]{--n3-rail:0px;}
 html[data-layout="A"] body[data-tab="home"] #nav3Tabs{display:none;}
 html[data-layout="A"] body[data-tab="home"] .wrap{padding-bottom:34px;}
 html[data-layout="A"] body[data-tab="home"] .signin-banner{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important;}
-html[data-layout="A"] #homeNavBtn, html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
+html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
 html[data-layout="A"] .topbar .settings-wrap{position:static; order:9; width:0; height:0;}
 html[data-layout="A"] #nav3Coins{display:inline-flex; height:34px;} html[data-layout="A"] #nav3Coins svg{width:16px; height:16px;}
 html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
@@ -16634,7 +16633,7 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
 }
 @media (min-width:1200px){
   html[data-layout="A"]{--n3-rail:224px;}
-  html[data-layout="A"] #nav3Tabs::before{content:'Bramblewood'; display:block; position:absolute; top:12px; left:20px; font:800 20px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
+  html[data-layout="A"] body #brandHomeBtn{flex-direction:row; justify-content:flex-start; gap:8px; top:2px; left:8px; width:calc(var(--n3-rail) - 16px); padding:0 12px; font-size:21px;} /* 2026-12-25 (UISWARM1-HOME): the rail's wordmark is the button (was text) */
   html[data-layout="A"] #nav3Tabs button{flex-direction:row; justify-content:flex-start; gap:14px; padding:0 18px; min-height:52px; font-size:15px;}
 }
 /* 2026-12-18 (UIUX1-A): phone bar = Home, Map, Camp, Shop, More; the rail (768 px up) = the Tier 1 places, Profile and Settings at the foot */
@@ -16794,9 +16793,16 @@ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{
 html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;}
 @media (min-width:768px){ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:12px; left:calc(var(--n3-rail) + 12px);} html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:24px !important; left:calc(50% + var(--n3-rail) / 2);} }
 @media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
-/* Tier 2 (UIFILTER1-1 rule 5): icons, the active one labelled; the full name stays in aria-label and title */
-html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc:not(.is-here) b{display:none;}
+/* 2026-12-25 (UISWARM1-HOME, CRIT2-10): every sub-tab is named: beside its icon from 900 px, under it below that */
+@media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-shortcuts{flex:0 1 auto; justify-content:center;} html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 0; flex-direction:column; gap:1px; min-width:44px; max-width:76px; padding:4px 1px; border-radius:14px; white-space:normal; text-align:center;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:10px; line-height:1.1;} }
 html[data-layout="A"] #appWrap .pb-shortcuts .pb-sc{min-width:44px; justify-content:center;}
+/* 2026-12-25 (UISWARM1-HOME): the title logo, top left (the head of the rail on a wide layout A) */
+.brand-home{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:none; box-sizing:border-box; min-width:44px; height:44px; padding:0; border:1px solid var(--surface-border); border-radius:999px; background:var(--surface); color:var(--ink); font:18px 'MedievalSharp', serif; cursor:pointer; pointer-events:auto;}
+.brand-home span{font-size:22px; line-height:1;} .brand-home b{display:none; font-weight:400;}
+.brand-home:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
+html[data-layout] #brandHomeBtn{order:0;} body[data-tab="home"] #brandHomeBtn{display:none;}
+@media (min-width:900px){ .brand-home{padding:0 14px 0 10px;} .brand-home b{display:inline;} }
+@media (min-width:768px){ html[data-layout="A"] .topbar-wrap{z-index:97 !important;} html[data-layout="A"] #brandHomeBtn{position:fixed; top:4px; left:4px; width:calc(var(--n3-rail) - 8px); height:56px; flex-direction:column; gap:0; padding:0; border:0; border-radius:12px; background:none; font-size:12.5px;} html[data-layout="A"] #brandHomeBtn b{display:block;} }
 /* A and C in fights: the HUD's quick actions move to one bottom bar (the real buttons stay, hidden, and get clicked) */
 html[data-layout="B"] #appWrap.in-match .top-row-controls > .btn, html[data-layout="B"] #appWrap.in-match .top-row-controls .settings-btn{min-width:40px; height:40px;}
 html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-end; gap:6px;}
@@ -16831,14 +16837,13 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 .nav4-tier1{display:flex; align-items:center; gap:6px; flex:1 1 0; min-width:72px; order:2; overflow-x:auto; scrollbar-width:none; padding:2px 0;}
 .nav4-tier1::-webkit-scrollbar{display:none;} .nav4-tier1 > *{flex:0 0 auto; order:0 !important;}
 .nav4-tier1 .home-nav-btn.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
-.nav4-tier1 > #homeNavBtn{position:sticky; left:0; z-index:1;} /* 2026-12-07 (TESTFIX33): on a phone the row scrolled the 🏠 off screen (Map at 360 px, Arena / Raid at 390); it stays pinned at the row's start */
 .nav4-tier1 .nav4-t1[hidden]{display:none !important;}
 @media (max-width:560px){ html[data-layout="B"] .topbar .pb-title{display:none !important;} .nav4-tier1{gap:4px;} } /* the current page's name rides on its button (aria-label); the row scrolls */
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
 /* 2026-12-23 (FIXB-UI1, B41): layout B on a phone: the Tier 1 places shared a ~115 px scroller with the core, so the 🗺️ scrolled off the left edge. The core is one row (back, 🏠, 🗺️, Energy, 👤, ⚙️); the places wrap to their own row under it */
 @media (max-width:560px){
   html[data-layout="B"] .topbar .nav4-tier1{display:contents;}
-  html[data-layout="B"] .topbar #homeNavBtn{order:2 !important;} html[data-layout="B"] .topbar #ui14MapNavBtn{order:3 !important;}
+  html[data-layout="B"] .topbar #ui14MapNavBtn{order:3 !important;}
   html[data-layout="B"] .topbar .nav4-tier1 > .nav4-t1, html[data-layout="B"] .topbar #dungeonKeyBtnTop{order:13 !important;}
   html[data-layout="B"] #appWrap .topbar::after{content:''; display:block !important; order:12; flex:0 0 100%; height:0;} /* the line break between them (#appWrap: over the has-many break at order 8) */
 }
@@ -16855,13 +16860,13 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
 .n5-h{font:800 26px/1.1 'Baloo 2', system-ui, sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.8);}
 .n5-sub{font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;}
 .n5-box .home-tutorial-lock{margin:0; color:inherit;}
-.n5-dest{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;}
-.n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 2px; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); box-shadow:0 3px 0 var(--surface-border); cursor:pointer;}
-.n5-go span{font-size:28px; line-height:1;} .n5-go b{max-width:100%; overflow-wrap:anywhere; text-align:center; font:800 13px/1.15 'Baloo 2', system-ui, sans-serif;}
+.n5-dest{display:grid; grid-template-columns:repeat(5, auto); justify-content:space-between; gap:3px;} /* 2026-12-25 (UISWARM1-HOME): a column is as wide as its name, so no name breaks */
+.n5-go{min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:6px 0; border:0; border-radius:14px; background:none; color:var(--page-ink); text-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer;}
+.n5-go .area-sprite{width:clamp(44px, 13.5vw, 56px); height:clamp(44px, 13.5vw, 56px); object-fit:cover; image-rendering:pixelated; border-radius:12px;} .n5-go > span{font-size:36px; line-height:56px;} .n5-go b{white-space:nowrap; font:800 clamp(10px, 2.7vw, 14px)/1.15 'Baloo 2', system-ui, sans-serif;}
 .n5-go.is-locked{opacity:.5;}
 .n5-ascend.is-locked{box-shadow:inset 0 0 0 600px rgba(0,0,0,.55);} /* 2026-12-23 (POLISH1223): the Expedition is still closed */
 .n5-go:focus-visible, .n5-box:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
-@media (hover:hover){ .n5-go:hover{background:var(--surface-2);} .n5-box:not(.is-locked):hover{transform:translateY(-4px); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 10px 24px -4px var(--accent);} }
+@media (hover:hover){ .n5-go:hover{background:rgba(255,255,255,.14);} .n5-box:not(.is-locked):hover{transform:translateY(-4px); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 10px 24px -4px var(--accent);} }
 .n5-box:not(.is-locked):active{transform:translateY(-1px) scale(.99); box-shadow:inset 0 -110px 70px -20px rgba(0,0,0,.8), 0 4px 14px -2px var(--accent);}
 @media (prefers-reduced-motion:reduce){ .n5-box{transition:none;} .n5-box:not(.is-locked):hover, .n5-box:not(.is-locked):active{transform:none;} }
 .n5-foot{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;} .n5-foot .hv2-chips{display:contents;}
@@ -16869,14 +16874,14 @@ html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a p
   .n5-menu{grid-template-columns:minmax(0, 2.6fr) minmax(220px, 1fr); column-gap:16px;}
   .n5-box{min-height:300px;}
   .n5-dest, .n5-foot{grid-column:1 / -1;}
-  .n5-dest{grid-template-columns:repeat(8, minmax(0, 1fr));}
-  .n5-go{min-height:96px;} .n5-go span{font-size:34px;}
+  .n5-dest{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:16px;}
+  .n5-go{padding:0;} .n5-go .area-sprite{width:100%; height:132px; border-radius:16px;}
 }
 @media (max-width:560px){ /* the whole menu on one phone screen: the title is for screen readers, the flavour line waits on the map, Ascend is a slim row */
   #view-home .home-menu.is-hv2.is-n5{margin-top:0;} #view-home .home-menu.is-n5 .home-menu-title{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
   .n5-menu{gap:8px;} .n5-h{font-size:22px;}
   .n5-box.n5-ascend{min-height:120px;}
-  .n5-go{min-height:64px;} .n5-go span{font-size:24px;}
+  .n5-go{min-height:64px; padding:0;}
 }
 /* NAV5:END */
 /* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
@@ -16892,6 +16897,42 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs){scroll-snap-type:x proximity; scroll-padding-inline:12px;} #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs) > *{scroll-snap-align:center;}
 .shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
 @media (max-width:560px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
+/* 2026-12-25 (package UISWARM1-SHOP, boards d3d-shop "Shop 2. The stall front" and shop-notes; owner 12-25: no boxes; CRIT2-4): goods hang from rails, one dark shopkeeper window at the thumb, the pack summary readable at 390. */
+#view-shop.cart-scene > .panel:not(.shop-reveal-panel), #view-shop .shop-pack-grid > .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fbf0d5;}
+#view-shop.cart-scene > .panel{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 10px;}
+#view-shop .panel > .shop-guest-cta, #view-shop .panel > .ui29-shop-bar{flex:1 0 100%; justify-content:center; background:none; border:0; padding:4px 0; margin:0; color:#fbf0d5;}
+#view-shop .uxd-info{margin:0; order:2;} #view-shop .uxd-info > summary{color:#fbf0d5;} #view-shop .uxd-info > summary span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);} #view-shop .uxd-info[open]{flex:1 0 100%;} #view-shop .uxd-info .panel-sub{color:#fbf0d5;}
+#view-shop .forge-currency-row{margin:0;} #view-shop .forge-currency-row > .forge-cur-gold{display:none;} /* the bar above shows Maple Leaves */
+#view-shop .shelf-row{display:flex; flex-direction:column; margin-bottom:18px;} #view-shop .shelf-row.is-stepped{display:grid;}
+#view-shop .shelf-plank{order:-1; height:9px; margin-bottom:14px;} #view-shop .shelf-plank::before, #view-shop .shelf-plank::after, #view-shop .shelf-prop{display:none;}
+#view-shop .shelf-item::before{left:calc(50% - 1px); right:auto; width:2px; top:-14px; bottom:auto; height:22px; border-radius:0; background:#6a4122; z-index:-1; transform:none; opacity:1;}
+#view-shop .shelf-items{align-items:flex-start; min-height:0;}
+#view-shop .shelf-tape{max-width:118px; white-space:normal; text-align:center;}
+#view-shop .shop-stall{position:sticky; bottom:8px; z-index:8; padding-top:30px;}
+#view-shop .shop-keeper{position:absolute; left:14px; top:0; width:38px; line-height:0;} #view-shop .shop-keeper svg{width:100%; height:auto;}
+#view-shop.cart-scene .shop-counter{margin:0; padding:12px 14px; border:3px solid #f2e3bd; border-radius:12px; background:#2e1f14; color:#fbf0d5; box-shadow:0 0 0 2px #1a110a, 0 10px 24px rgba(0,0,0,.45);}
+#view-shop .shop-counter::after{content:none;} #view-shop.cart-scene .shop-counter{grid-template-columns:1fr auto;} #view-shop .shop-counter .counter-goods{display:none;} /* the pack already hangs above */ #view-shop .shop-counter .pq-opt:not(.is-on){color:#fbf0d5;}
+#view-shop .shop-counter:has(.btn-price) .sd-price:not(:has(small)){display:none;} .btn-price{display:inline-block; margin-left:4px; padding:0 8px; border-radius:999px; background:#fbf0d5; color:#3a2200;} .btn-price img, .btn-price svg{vertical-align:-2px;}
+#view-shop .shop-counter .pq-opt{min-width:44px; min-height:44px;}
+#view-shop .shop-pack-grid > .panel .panel-sub{color:#fbf0d5; text-align:center;}
+#view-shop .wander-card{flex-wrap:nowrap; background:none; border:0; justify-content:center; padding:4px 0; color:#fbf0d5;} #view-shop .wander-card .wc-body{flex:0 1 auto;}
+#view-shop .cd-folk{display:none;}
+#packOpenOverlay .po2-sum-grid{row-gap:50px; padding-bottom:44px;}
+#packOpenOverlay .po2-sum-card .po2-new-tag{top:calc(100% + 12px) !important; left:6px; right:auto; translate:0 0; rotate:0deg;}
+#packOpenOverlay .po2-sum-card .po2-new-tag.ui23-late{left:auto; right:6px;}
+#packOpenOverlay .po2-sum-card .po2-x{top:calc(100% + 22px); right:auto; left:50%; translate:-50% 0;}
+#packOpenOverlay .po2-summary:not(.po2-all) .pack-open-foot{background:none; -webkit-backdrop-filter:none; backdrop-filter:none;}
+@media (max-width:560px){
+  #view-shop .shelf-items{gap:4px;} #view-shop .shelf-tape{max-width:100px; font-size:13px;}
+  #view-shop .shop-stall{bottom:calc(62px + env(safe-area-inset-bottom));}
+  #view-shop.cart-scene .shop-counter{grid-template-columns:1fr; gap:6px; padding:8px 10px;}
+  #view-shop .panel:has(.shop-guest-cta) .forge-currency-row{display:none;} #view-shop .panel > .shop-guest-cta{flex:1 1 0;} /* a guest's top is one line, so row 2 still shows */
+  #view-shop .shelf-row{margin-bottom:8px;} #view-shop .shop-stall{padding-top:0;} #view-shop .shop-keeper{left:18px; top:auto; bottom:13px; width:32px; z-index:1;} #view-shop .shop-counter .counter-act{padding-left:44px;}
+  #view-shop .shop-counter .counter-info{flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:0 8px; font-size:12px; line-height:1.3;} #view-shop .shop-counter:has([data-buypack]) .sd-price{display:none;}
+  #packOpenOverlay .po2-sum-grid.is-balanced{max-width:100%; column-gap:10px;}
+  #packOpenOverlay .po2-sum-grid .po2-sum-card{--card-full-w:min(112px, calc((94vw - 50px) / 3)); --card-full-col:var(--card-full-w); width:var(--card-full-w) !important;}
+  #packOpenOverlay .po2-summary:not(.po2-all) .pack-open-foot{margin-top:24px;}
+}
 /* UXD:END */
 /* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
 @media (max-width:560px){
@@ -17330,6 +17371,8 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
   <div class="topbar-wrap">
   <div class="topbar">
     <!-- 2026-11-27 (UISWEEP3, UISWEEP-1): one bar on every page: back first, the page's own buttons (#pageBackBar, filled by refreshPageBar), then the fixed core Home, Map, Settings, Energy, Account. The acorn brand tile and the 💬 button left the bar (Feedback is a row in Settings). -->
+    <!-- 2026-12-25 (UISWARM1-HOME, owner 10:38): the title logo opens the main menu; no Main Menu / Home item in any nav -->
+    <button type="button" class="brand-home" id="brandHomeBtn" title="Main Menu" aria-label="Main Menu"><span aria-hidden="true">🌰</span><b aria-hidden="true">Bramblewood</b></button>
     <div class="page-back-bar dock-left" id="pageBackBar" hidden></div>
     <!-- 2026-09-20, per explicit request ("Have a 'Home' landing page... contains the Play,
          Deck, Codex"): navigation between sections now happens from the Home menu itself (see
@@ -17337,7 +17380,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
          strip is gone — this single Home button is the one persistent way back to that menu from
          anywhere else in the app. Hidden while already on Home (see switchTab()). -->
     <!-- 2026-10-24 (package NE, owner 17:34 #21: "Home is reduced to just an icon as well"): the 🏠 alone; its name stays in title / aria-label. -->
-    <nav class="nav4-tier1" id="nav4Tier1" aria-label="Main"><button class="home-nav-btn ne-home-icon" id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠</span></button>
+    <nav class="nav4-tier1" id="nav4Tier1" aria-label="Main">
     <!-- 2026-11-02 (package UI14, owner JJ16: "feature pages (Codex etc.): a top-right nav button straight to the conquest map"): 🗺️ beside 🏠; ui14SyncMapNav() in arena_app.js. -->
     <button class="home-nav-btn ne-home-icon ui14-map-nav" id="ui14MapNavBtn" type="button" title="Conquest map" aria-label="Conquest map" hidden><span class="tab-emoji" aria-hidden="true">🗺️</span></button>
     <!-- 2026-10-16 (user: "the daily dungeon key logo visible in small beside HOME and ARENA ... (same throughout)"): the 🗝️ Dungeons key
@@ -17488,6 +17531,7 @@ html:is([data-hand="down"], .bw-resolving) #appWrap.in-match:not(.mb2-raid) .bot
   <div id="view-trail" hidden></div>
   <div id="view-stomp" hidden></div>
   <div id="view-guild" hidden></div>
+  <div id="view-village" hidden></div>
   <div id="view-admin" hidden></div>
   </div>
 </div>

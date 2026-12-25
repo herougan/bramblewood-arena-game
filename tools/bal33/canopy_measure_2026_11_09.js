@@ -4,6 +4,7 @@
 // Bower, same Health, that the BAL33 rule does not mute). Prints a row a fight; --out writes the rows as JSON.
 //   node tools/bal33/canopy_measure_2026_11_09.js [games=200] [--codes 14-A-1,..] [--shipped] [--out docs/balance/bal33/<file>.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = L.G;

@@ -5,6 +5,7 @@
 // 'SKIR1' (the tests read it as "searched by SKIR1's tool") and add source.run 'SKIR3'; their history entry and note name SKIR3. Same commands:
 //   node tools/skir3/refdecks_2026_11_12.js plan|run --kind bpro|pro|wpro|apply [--dry]|check  --maps mr,mu,...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), Module = require('module');
 const FILE = path.join(__dirname, '..', 'skir1', 'refdecks_2026_11_11.js');
 let src = fs.readFileSync(FILE, 'utf8');

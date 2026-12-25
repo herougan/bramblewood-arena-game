@@ -49,6 +49,7 @@
 //   the full report (how to rate a card added after the run: tests/cardpow1-2026-11-16.js asks for it); --shard=K/N splits a run over runners
 //   (tools/cardpow1/merge_ci_2026_11_16.js folds the shards' progress lines). Map 0 cards the game hands out are in the Maps 0-20 scope now.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));

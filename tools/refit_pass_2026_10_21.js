@@ -9,6 +9,7 @@
 // 2026-10-22 (package BF7): the caps come from tools/skill_costs.js budget(), which calls bramblewood-budget.js capScores (the half-miss
 // x1.5 on the stats only, Fragile x0.7 on both left sides), so this re-fit follows the current rule; --note="..." sets the dated note.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const NOTE = ((process.argv.find(a=> a.startsWith('--note=')) || '').slice(7)) || '2026-10-21 human pass I (owner\'s hub skill costs)';
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');

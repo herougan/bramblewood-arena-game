@@ -11,6 +11,7 @@
 //            (docs/balance/rogue/explead1-league-2026-12-24.txt); the activity-weight proposals are modelled here (bramblewood-rogue.js is not changed).
 //   node tools/spread1/spread_2026_12_25.js [--days 0-1999] [--p 0.52] [--move stomp:24,testlab:27] [--write]   (--write: docs/design/spread1-2026-12-25.json and the md's generated block)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), vm = require('vm'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i < 0 ? d : process.argv[i + 1]; }, WRITE = process.argv.includes('--write');

@@ -6,6 +6,7 @@
 // Cards the bench cannot field (tools/balance/contribution.js fieldable: leaders, spells) are listed apart.
 //   node tools/cardpow4/select_2026_12_04.js   -> docs/balance/cardpow4/cards.json (ids, groups) and a one-line summary
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('../budget3/lib_2026_12_03.js');
 const ctx = L.load(), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
 const BL = require('../bench/lib.js'), gm = BL.O.loadGame(L.ROOT);

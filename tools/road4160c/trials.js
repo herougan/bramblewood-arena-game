@@ -19,6 +19,7 @@
 //   fixes --picks picks.json --a <A rows> --b <B rows> --base-b <B base rows> --out <fixes.jsonl> [--tag text]   picks whose B closes 2+ ->
 //         rows for `node tools/skirmish_pass.js apply --fixes=<path under docs/balance, no .jsonl>`
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };

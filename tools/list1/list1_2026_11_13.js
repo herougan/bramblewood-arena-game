@@ -11,6 +11,7 @@
 // after. Baby cards never count. Record: docs/balance/list1/list1-2026-11-13.json.
 //   node tools/list1/list1_2026_11_13.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const DRY = process.argv.includes('--dry');

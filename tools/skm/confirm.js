@@ -8,6 +8,7 @@
 // whose ruler the prices were set in). A method reads cheap / dear when its value is 25%+ of max(1, |price|) off the price AND its 95%
 // interval excludes the price. A flag is confirmed when the pipeline and 2+ of the other three read it the flagged way, and none the other.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const S = require('./lib.js'), R = require('./registry.js');
 const DIR = path.join(S.ROOT, 'docs', 'balance', 'skm'), RES = path.join(DIR, 'results');

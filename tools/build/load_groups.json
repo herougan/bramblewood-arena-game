@@ -16,9 +16,12 @@
    "renderStatBudget"
   ],
   "expedition": [
-      "renderExpeditionSubTab"
-    ],
-    "pack": [
+   "renderExpeditionSubTab"
+  ],
+  "village": [
+   "renderVillage"
+  ],
+  "pack": [
    "openPackAnimation"
   ]
  },

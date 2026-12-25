@@ -9,6 +9,7 @@
 //   deck  --code X --deck '{"id":k,...}' [--games 400] [--seed0 9100]   one deck read
 // rows -> docs/balance/whatif3/moves-2026-11-14.jsonl (in the copy)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.join(ROOT, 'docs', 'balance', 'whatif3');
 require('../side2/holds_2026_11_13.js').patch();

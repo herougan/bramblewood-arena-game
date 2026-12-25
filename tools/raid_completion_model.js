@@ -14,6 +14,7 @@
 //   node tools/raid_completion_model.js cycle [--in FILE[,FILE2]] [--cycles 200] [--players 30,50,100,150,200,250] [--scale 0|1]
 //     [--floor 30] [--standins 12] [--rate 0.35,0.85] [--bars 1000,10000,50000] [--target 0.5,0.2,0.01] [--target-elig 0.98,0.6,0.01] [--json]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const arg = (k, d)=>{ const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };

@@ -7,6 +7,7 @@
 // docs/balance/price3b/conditional-<ctx>.json.
 //   node tools/price3b/conditional_2026_12_05.js <shield|heal|stone|uranium> [--fights 1000]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'bench', 'lib.js')), C = require(path.join(ROOT, 'tools', 'skill_canon_2026_10_31.js'));
 const P = require('./pools_2026_12_05.js');

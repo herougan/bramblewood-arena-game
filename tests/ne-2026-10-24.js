@@ -92,7 +92,7 @@ ok(/neSlotJustOpened = Date\.now\(\)/.test(fnSrc('wireDeckSlots')) && /@keyframe
 // ---- #21
 // 2026-11-17 (package NAV1, owner 23:43: "Conquest map ... don't need to include it in the camp nav bar. The top right mini circular nav bar is sufficient"): the topbar's round 🗺️
 ok(!/\{key:'map', icon:'🗺️'/.test(src) && /id="ui14MapNavBtn"/.test(tpl) && /playSubTab = 'conquest';/.test(fnSrc('ui14GoToMap')), '#21 the Conquest map is the round 🗺️ at the top right (NAV1: off the Camp bar)');
-ok(/id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠<\/span><\/button>/.test(tpl), '#21 Home is just the icon');
+ok(!/id="homeNavBtn"/.test(tpl) && /id="brandHomeBtn"/.test(tpl), '#21 no Home button: the title logo goes there'); // 2026-12-25 (UISWARM1-HOME, owner 10:38: the title logo is the way to the main menu)
 // ---- #12
 ok(/fromCodex \? neCodexCopiesHTML\(defId\)/.test(fnSrc('openCardDetail')) && /forgeCopyTreatment\(c\)/.test(fnSrc('neCodexCopiesHTML')) && /ne-cx-lv/.test(fnSrc('neCodexCopiesHTML')), '#12 the Codex detail shows each copy as a card, by treatment, with its level');
 ok(/openCardDetail\(defId, \{copy: b\.dataset\.neCxCopy/.test(fnSrc('openCardDetail')) && /\.ne-cx-lv\{position:absolute/.test(tpl), '#12 each copy shows its level; a tap opens that copy (CARD2, owner 12-23)');

@@ -25,6 +25,7 @@
 // noise, so "true" SD = sqrt(observed variance - mean noise variance), and the "est." p10 / p90 shrink the observed ones toward the mean by
 // true SD / observed SD (the empirical-Bayes estimate of the decks' own spread).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const LA = require('./ladder.js');
 const ROOT = path.resolve(__dirname, '..', '..'), VERSION = '1.0.0 (2026-11-11, REF6)', SEED0 = 5300;

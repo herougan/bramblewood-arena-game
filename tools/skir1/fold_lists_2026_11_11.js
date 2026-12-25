@@ -11,6 +11,7 @@
 // reason. Only the repo source is written (canonical/map-pools.json); the live `__cfg:map-pools:*` rows are server data and are not touched.
 //   node tools/skir1/fold_lists_2026_11_11.js [--dry]   -> canonical/map-pools.json + docs/balance/skir1/lists-2026-11-11.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));

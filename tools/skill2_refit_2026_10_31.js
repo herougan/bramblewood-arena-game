@@ -17,6 +17,7 @@
 //   - DECK1-1: the Quartermaster, Ashbone Ghoul, Wolf Spider Mother and Grave-Grin Hyena: their skills re-priced (Fletcher, Remember and its
 //     On Death → Exile self, Brood, Executioner); the re-fit then trims them like any card the new prices push over.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const BASE = process.env.SKILL2_BASE || '641db7a8'; // the batch (batch-1023e) as merged, before SKILL2

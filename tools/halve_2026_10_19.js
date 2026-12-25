@@ -19,6 +19,7 @@
 //   node tools/halve_2026_10_19.js apply   -> canonical/cards.json
 //   node tools/halve_2026_10_19.js doc     -> docs/balance/halve-2026-10-19.md
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), R = require('./card_retune_2026_10_19.js'), SC = R.SC;
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), PLAN_FILE = path.join(ROOT, 'docs', 'balance', 'halve-plan-2026-10-19.json');

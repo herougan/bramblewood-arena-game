@@ -16,6 +16,7 @@
 //        margin) at `games` is confirmed at 400 games; else the nearest that improves by 5+ points. docs/balance/card-pass-<tag>.s<k>.jsonl
 //   node tools/card_pass_2026_10_19.js rows --tag=t     merges a tag's shards and prints a summary
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));

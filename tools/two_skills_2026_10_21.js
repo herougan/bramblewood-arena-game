@@ -17,6 +17,7 @@
 // (tools/tr_cards_2026_10_21.js); the JSON above is BF5's record and was not re-planned. The Swordbill Challenger (Flying + Taunt +
 // Counterattack) counts two now, so it is no longer a named exception.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), B = require(path.join(ROOT, 'bramblewood-budget.js')), R = require('./card_retune_2026_10_19.js');
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json'), OUT = path.join(ROOT, 'docs', 'balance', 'two-skills-2026-10-21.json');

@@ -10,6 +10,7 @@
 //        deck's lowest-score other card; --param base: the fight as built (for a fresh-seed base)
 // Rows -> docs/balance/ref7/walls-2026-11-14.jsonl (one a variant). Seeds: the road measure's (9100 + 37g); --seed0 5100 for a fresh check.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.join(ROOT, 'docs', 'balance', 'ref7', 'walls-2026-11-14.jsonl');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;

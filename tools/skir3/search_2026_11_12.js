@@ -8,6 +8,7 @@
 // tools/skir3/decks_2026_11_12.js fitapply --dir <dir>.
 //   node tools/skir3/search_2026_11_12.js --codes 7-6,19-1 [--n 40] [--dir search] [--slack 0]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const ARGV = process.argv.splice(2, process.argv.length, 'lib'); // build_2026_11_11.js and fit_2026_11_11.js run a command on load: a neutral one

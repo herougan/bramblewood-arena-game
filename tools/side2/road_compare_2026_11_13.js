@@ -3,6 +3,7 @@
 // of the same fights (the fights that left the band: before green, now out by more than the 400-game noise).
 //   node tools/side2/road_compare_2026_11_13.js <after tag> [<before tag>] [--side|--main] [--out docs/balance/side2/road-<tag>.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), tags = a.filter(x => !x.startsWith('--')), outArg = (a.find(x => x.startsWith('--out=')) || '').slice(6);

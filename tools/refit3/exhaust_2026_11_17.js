@@ -6,6 +6,7 @@
 // --max if more), the --mid nearest at --gm, the --top nearest at --g2 on --seed2 (the live deck too). The result line goes to --accept.
 //   node tools/refit3/exhaust_2026_11_17.js --code 2-B-1 [--fx f.jsonl] [--accept f.jsonl] [--g1 20] [--gm 80] [--g2 300] [--max 2500]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const X = require('../legal1/lib_legal_2026_11_15.js'), L = X.L, G = X.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

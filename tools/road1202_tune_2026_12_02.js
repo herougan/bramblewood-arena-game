@@ -10,6 +10,7 @@
 // Kept fixes go to docs/balance/<fixes>.jsonl (skirmish_pass apply's format); every fight tried to <fixes>-log.jsonl.
 //   node tools/road1202_tune_2026_12_02.js --from=post1202d --fixes=road1202-r1 [--gap=10] [shard nshards]   (shards split by map)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 // --fields (ROADFIX8-2 a "soften their fields"): the trials need the app's own FIELD3 table in hand, so lib_bramble's read of canonical/map-fields.json

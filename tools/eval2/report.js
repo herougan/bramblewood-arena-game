@@ -8,6 +8,7 @@
 // the side map's step (ROAD_CURVE_SIDE_DR logits a map ahead, as the road curve), plus its own offset from the road curve (a challenge's -10,
 // a curveTarget, Map 0's boss +5). Flat at every map. Band +/- 8. A reading, not a target (owner 12-18). Flag: trivial when the Map reference wins over 90% (a boss over 70%).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };

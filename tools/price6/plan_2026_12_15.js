@@ -9,6 +9,7 @@
 // that reads nothing (every reading <= 0.3) is kept; canon anchors are kept (they set the ruler). Context-priced entries (resource makers:
 // Delivery, Plunder's resource, Lumber gains priced by lumberGainS) and half-miss qualities (a budget constant) are listed, not set.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const keys = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).map(x => typeof x === 'string' ? x : x.key), since = arg('since') || '2026-12-15T06:40:00Z';

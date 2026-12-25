@@ -21,6 +21,7 @@
 //     resource (stone / metal costs), cost generators + payoff (economy), high cost (big), a swarm of the cheapest cards, the list's main skill
 //     family; at most 3, then `open` (the strongest deck at least 6 copies from the focused ones).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), T3 = require('../bench/deck.js');

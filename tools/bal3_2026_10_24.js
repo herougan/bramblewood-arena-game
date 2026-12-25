@@ -7,6 +7,7 @@
 //        the before / after table of Maps 0-24 (and the Pale Desert) from two `measure` files: docs/balance/bal3-road-2026-10-24.json + .md.
 //        A challenge skirmish counts against its road-curve target minus 10 (DF3-1); every other fight against the game's band.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), APP = path.join(ROOT, 'arena_app.js'), OUT = path.join(ROOT, 'docs', 'balance');
 const argv = process.argv.slice(2), CMD = argv[0];

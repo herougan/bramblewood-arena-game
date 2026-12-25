@@ -9,6 +9,7 @@
 //   node tools/skir2/search_2026_11_11.js run --codes 7-6,2-1 [--n 40 --g1 40 --g2 120 --top 4] [--dir search]  -> docs/balance/skir2/<dir>/<code>.json
 //   (apply with tools/skir2/decks_2026_11_11.js fitapply --dir <dir>: the result has the fit's shape)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 // SKIR1's build and fit run their own command line when loaded: load them with an inert one
