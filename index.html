@@ -1053,7 +1053,7 @@
   @media (min-width:561px) and (max-width: 1199px){
     #appWrap.in-match{--mc-min:92px;}
     #appWrap.in-match .hand-strip{flex-wrap:nowrap;}
-    #appWrap.in-match .battlefield{--mc-k:1.15;}
+    #appWrap.in-match, #appWrap.in-match .battlefield{--mc-k:1.15;}
   }
   @media (min-width: 1700px) and (min-height: 950px){
     #appWrap.in-match .content-wrap{max-width:min(2300px, 94vw);}
@@ -13019,7 +13019,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #fightRailL{position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:28px; pointer-events:none; white-space:nowrap; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
 #fightRailL .fr-side{display:flex; align-items:center; gap:6px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--health);}
 #fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-chip i{font-style:normal; margin-right:1px;} #fightRailL em{font-style:normal; color:var(--ink-muted); font-size:10px; text-transform:uppercase;}
-@media (max-width:560px){ #fightRailL{gap:10px; font-size:11px;} #fightRailL .fr-side{gap:4px; padding:1px 5px;} #fightRailL em{font-size:8.5px;} }
+@media (max-width:560px){ #fightRailL{left:calc(50% + 18px); gap:4px; font-size:11px;} #fightRailL .fr-side{gap:3px; padding:1px 4px;} #fightRailL em{font-size:8px;} }
 #nav3FightBar{gap:6px;}
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
