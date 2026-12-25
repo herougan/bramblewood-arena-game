@@ -24,7 +24,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
   ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
   // 2026-12-25 (LABDOD1-SIM, measured by tools/rogue/labdod.js): reagent 8 -> 4 (EXA-42) and cook 5 -> 3 (EXA-44), for every run; whet: the Whetstones a v 4
-  // run may take (EXA-43). 2026-12-25 (EXRULES1, EXA-CAMP): drill, the +n/+n a Campfire's Drill gives two cards for the next match.
+  // run may take (EXA-43). 2026-12-25 (EXRULES1, EXA-CAMP): drill, the +n/+n a Campfire's Drill gives a card for the next match.
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
   // a fight, won or lost; both brambles start at HP[0] + r (cap HP[1]); a run stops at round STOP. First numbers: EXPASYNC4's sim tunes them.
   // EXPASYNC2B (2026-12-24, owner 12-24 16:08; EXA-10..19): one activity after every round by weight ACTS (the day's featured one FEATURE times);
@@ -358,11 +358,11 @@ const OPT = {
   train:{need:2, go:(ctx, run, o, ids)=>{ ids.forEach(id=> run.levels[id]++); return true; }},
   cook:{need:0, go:(ctx, run)=>{ run.maxHp += EX.ACT.cook; run.hp += EX.ACT.cook; return true; }},
   kindle:{need:1, ok:(ctx, run)=> above(run), go:(ctx, run, o, [id])=> removeCard(run, id)},
-  // EXRULES1 (2026-12-25, EXA-CAMP; DESIGN5 Campfire boards): Drill, two units +drill/+drill for the next match; Tales, every secondary mission for a new
-  // one (never the one it was; the primary stays)
-  drill:{need:2, can:(ctx, run, o, id)=>{ const d = ctx.defs[id] || {}; return d.attack != null || d.health != null; },
+  // EXRULES1 (2026-12-25, EXA-CAMP; DESIGN5 Campfire boards): Drill, a unit +drill/+drill for the next match (labdod.js probe, 271 visits: -0.9 against Rest;
+  // two cards were +4.6 and pushed Rest out); Tales, every secondary mission for a new one (never the one it was; the primary stays)
+  drill:{need:1, ok:(ctx, run)=> run.v === ROUND_V, can:(ctx, run, o, id)=>{ const d = ctx.defs[id] || {}; return d.attack != null || d.health != null; },
     go:(ctx, run, o, ids)=>{ ids.forEach(id=>{ const p = patchOf(run, id); p.drill = (p.drill | 0) + EX.ACT.drill; }); return true; }},
-  tales:{need:0, ok:(ctx, run)=> (run.missions || []).some(m=> own(MISSIONS, m.id) && !MISSIONS[m.id].p),
+  tales:{need:0, ok:(ctx, run)=> run.v === ROUND_V && (run.missions || []).some(m=> own(MISSIONS, m.id) && !MISSIONS[m.id].p),
     go:(ctx, run)=>{ const old = run.missions.filter(m=> !MISSIONS[m.id].p).map(m=> m.id); run.missions = run.missions.filter(m=> MISSIONS[m.id].p);
       old.forEach(()=>{ const held = run.missions.map(m=> m.id), ids = Object.keys(MISSIONS).filter(id=> !MISSIONS[id].p && !held.includes(id) && !old.includes(id));
         if(ids.length) run.missions.push({id: pickOf(ids, rngFor(run.seed, 'mission', run.given++)), got: 0}); });
@@ -687,14 +687,16 @@ function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n 
 // Bots are seeded by (day, r, w, i): every player that day meets the same fill. Remembered per ctx.
 const BOTS = new WeakMap();
 function botSnap(ctx, day, r, w, i){
-  if(!(r >= 1) || !(w >= 0) || w > r - 1) return null;
+  // EXRULES1 (2026-12-25): with BOSS.COUNTS the boss is a match, so past it a record may hold r wins at round r (the boss won); its result is planned first
+  const cnt = EX.BOSS.COUNTS && r > EX.BOSS.AFTER; if(!(r >= 1) || !(w >= 0) || w > r - 1 + (cnt ? 1 : 0)) return null;
   const memo = BOTS.get(ctx) || new Map(), key = [day, r, w, i].join('|'); BOTS.set(ctx, memo); if(memo.has(key)) return memo.get(key);
-  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w));
+  const bw = cnt && (w > r - 1 || (w > 0 && rngFor('bot|' + key, 'boss')() < 0.45));
+  const run = newRun('bot|' + key, null, 0, ROUND_V, day), wins = new Set(shuffle(Array.from({length: r - 1}, (_, k)=> k + 1), rngFor('bot|' + key, 'plan')).slice(0, w - (bw ? 1 : 0)));
   let lost = 0, out = null;
   for(let g = 0; g < 3000 && !run.over && !out; g++){ const p = run.pending;
     if(p.k !== 'fight'){ if(!botAnswer(ctx, run)) break; continue; }
     if(p.kind === 'fight' && p.r === r){ out = Object.assign(snapshotOf(run), {bot: true}); break; }
-    const res = p.kind === 'boss' ? rngFor('bot|' + key, 'boss')() < 0.45 : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
+    const res = p.kind === 'boss' ? (cnt ? (bw ? true : lost < 2 ? (lost++, false) : 'draw') : rngFor('bot|' + key, 'boss')() < 0.45) : wins.has(p.r) ? true : lost < 2 ? (lost++, false) : 'draw';
     if(!fightDone(ctx, run, res, 0, 0, botFacts(run, res === true))) break; }
   memo.set(key, out); return out;
 }

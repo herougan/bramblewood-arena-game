@@ -5707,7 +5707,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-cat-ex-stamp": "Run stamps",
   "ui.cos2-cat-ex-badge-frame": "Level frames",
   "ui.ex-op-drill": "Drill",
-  "ui.ex-op-drill-d": "Two cards get +{n}/+{n} next match.",
+  "ui.ex-op-drill-d": "A card gets +{n}/+{n} next match.",
   "ui.ex-op-tales": "Tales",
   "ui.ex-op-tales-d": "Swap your 🐚 missions for new ones.",
   "ui.ex-tut-lab": "The Laboratory bends a card: a new skill, a copy, or a rarer card.",

@@ -178,7 +178,12 @@ function walk(seed, day, pr, o){
   settle(bare, true); eq(bare.boss.met, [], 'a boss fight without facts meets no goal');
   const keep = EX.BOSS.COUNTS, cw = clone(five); try{ EX.BOSS.COUNTS = true; settle(heart, false, none); ok(heart.hearts === h0 - 1 && heart.losses === five.losses + 1, 'COUNTS true: a lost boss costs a heart like a match');
     settle(cw, true, hit); ok(cw.wins === w0 + 1 && cw.boss.met.length === met.length, 'COUNTS true: a won boss counts toward the 10; its goals pay the same'); } finally { EX.BOSS.COUNTS = keep; }
-  ok(EX.BOSS.COUNTS === false, 'the default: the boss is goals only');
+  ok(EX.BOSS.COUNTS === false, 'the default: the boss is goals only (decided 12-25, EXA-BOSS)');
+  // 2026-12-25 (EXRULES1): with COUNTS true a record may hold r wins at round r past the boss; the bot fill makes one (it gave none, so a ranked pool came up empty)
+  { const keep2 = EX.BOSS.COUNTS; try{ EX.BOSS.COUNTS = true; const cx = {defs, road: ctx.road}, s7 = R.botSnap(cx, 433, 7, 7, 0), s6 = R.botSnap(cx, 433, 7, 6, 1);
+      ok(!!s7 && s7.wins === 7 && s7.round === 7 && !!s6 && s6.wins === 6, 'COUNTS true: bots with 7 wins and 6 wins at round 7 (' + (s7 && s7.wins) + ', ' + (s6 && s6.wins) + ')');
+      ok(!R.botSnap(cx, 433, 4, 4, 0), 'COUNTS true: before the boss, still at most r - 1 wins'); } finally { EX.BOSS.COUNTS = keep2; } }
+  ok(!R.botSnap({defs, road: ctx.road}, 433, 7, 7, 0), 'goals only: no record of 7 wins at round 7');
   ok(won.pending.next.k === 'open' && won.pending.next.a === R.activityFor(day, 5), 'after the boss: round 5\'s activity');
   toFight(won); ok(won.pending.k === 'fight' && won.pending.kind === 'fight' && won.round === 6, 'then round 6');
   for(let r = 6; r <= 11 && !won.over && won.pending.k === 'fight'; r++){ settle(won, true, FACT()); ok(won.pending.k === 'end' || !(won.pending.next && won.pending.next.kind === 'boss'), 'no second boss (round ' + r + ')'); if(won.pending.k !== 'end') toFight(won); }

@@ -16,19 +16,19 @@
    "ko": "훈련"
   },
   "ui.ex-op-drill-d": {
-   "en": "Two cards get +{n}/+{n} next match.",
-   "fr": "Deux cartes gagnent +{n}/+{n} au prochain match.",
-   "de": "Zwei Karten erhalten +{n}/+{n} im nächsten Match.",
-   "es": "Dos cartas ganan +{n}/+{n} en el próximo duelo.",
-   "it": "Due carte ottengono +{n}/+{n} nella prossima partita.",
-   "pt": "Duas cartas ganham +{n}/+{n} na próxima partida.",
-   "tl": "+{n}/+{n} sa dalawang baraha sa susunod na laban.",
-   "ta": "அடுத்த போட்டியில் இரண்டு அட்டைகளுக்கு +{n}/+{n}.",
-   "id": "Dua kartu dapat +{n}/+{n} di laga berikutnya.",
-   "zh-Hans": "下一场对局两张卡 +{n}/+{n}。",
-   "zh-Hant": "下一場對局兩張卡 +{n}/+{n}。",
-   "ja": "次の対戦でカード2枚に+{n}/+{n}。",
-   "ko": "다음 대전에서 카드 두 장 +{n}/+{n}."
+   "en": "A card gets +{n}/+{n} next match.",
+   "fr": "Une carte gagne +{n}/+{n} au prochain match.",
+   "de": "Eine Karte erhält +{n}/+{n} im nächsten Match.",
+   "es": "Una carta gana +{n}/+{n} en el próximo duelo.",
+   "it": "Una carta ottiene +{n}/+{n} nella prossima partita.",
+   "pt": "Uma carta ganha +{n}/+{n} na próxima partida.",
+   "tl": "+{n}/+{n} sa isang baraha sa susunod na laban.",
+   "ta": "அடுத்த போட்டியில் ஒரு அட்டைக்கு +{n}/+{n}.",
+   "id": "Satu kartu dapat +{n}/+{n} di laga berikutnya.",
+   "zh-Hans": "下一场对局一张卡 +{n}/+{n}。",
+   "zh-Hant": "下一場對局一張卡 +{n}/+{n}。",
+   "ja": "次の対戦でカード1枚に+{n}/+{n}。",
+   "ko": "다음 대전에서 카드 한 장 +{n}/+{n}."
   },
   "ui.ex-op-tales": {
    "en": "Tales",
