@@ -42,7 +42,7 @@ SCREENS = {
     'home': S("switchTab('home')", 'renderHome', r'\.home-', 'home'),
     'map': S(play('conquest'), 'renderConquestSubTab', r'\.cq-', 'map map-node'),
     'worldmap': S("playSubTab='conquest'; switchTab('play'); conquestWorldView=true; renderPlay()", 'renderConquestWorld', r'\.wm-', 'map-world'),
-    'fight': S("switchTab('play'); startConquestMatch('m1','0-2')", 'renderMatchUI', r'\.hand-strip', 'fight battle'),
+    'fight': S("switchTab('play'); startConquestMatch('m1','0-2',{skipEnergyCost:true,noOpener:true,refSet:'ladder'})", 'renderMatchUI', r'\.hand-strip', 'fight battle'),
     'codex-cards': S(codex('browse'), 'renderCodex renderCodexGrid', r'\.cx-', 'codex codex-cards'),
     'codex-skills': S(codex('skills'), 'renderSkillBook', r'\.sb-', 'codex-skills'),
     'codex-maps': S(codex('maps'), 'mapCodexHTML', r'\.mc-', 'codex-maps'),
@@ -77,7 +77,8 @@ SCREENS = {
 
 # (screen or '*', rule, regex on the element's name, why it stays). Keep it short; every row needs a reason.
 EXCEPT = [
-    ('*', 'small', r'(card-tile|board-card|hq-tile)', 'card-face text is drawn at card scale (style guide section 2)'),
+    ('*', 'small', r'(card-tile|board-card|hq-tile|div\.nm|div\.stats)', 'card-face text is drawn at card scale (style guide section 2)'),
+    ('*', 'small', r'compass', 'the N on a drawn compass is decoration'),
 ]
 
 PROBE = r"""(rootSel) => {
@@ -128,6 +129,12 @@ PROBE = r"""(rootSel) => {
 
   // text: size, cut, contrast
   const cv = document.createElement('canvas'); cv.width = cv.height = 1; const cx2 = cv.getContext('2d', {willReadFrequently: true});
+  for (const el of scope.querySelectorAll('select')) {   // a chosen option wider than its box is cut with no sign in the DOM
+    if (!vis(el) || !el.selectedOptions[0]) continue;
+    const s = getComputedStyle(el); cx2.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - (s.appearance === 'none' ? 0 : 16);
+    if (cx2.measureText(el.selectedOptions[0].textContent.trim()).width > room + 2) add('cut', el, 'chosen option does not fit');
+  }
   const rgba = c => { cx2.clearRect(0, 0, 1, 1); cx2.fillStyle = c; cx2.fillRect(0, 0, 1, 1); const d = cx2.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const lum = c => [0, 1, 2].reduce((s, i) => { const v = c[i] / 255; return s + [.2126, .7152, .0722][i] * (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); }, 0);
   const over = (top, under) => [0, 1, 2].map(i => top[i] * top[3] + under[i] * (1 - top[3]));
@@ -258,7 +265,7 @@ async def check(names, widths, langs, page_file):
                         if not page_file:
                             await pg.evaluate("(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} })()")
                             await pg.evaluate(f"(async()=>{{ {s['js']} }})()")
-                            await pg.wait_for_timeout(2500 if n == 'fight' else 1500)
+                            await pg.wait_for_timeout(6000 if n == 'fight' else 1500)
                         pic = os.path.join(OUT, f'{n}-{w}-{lang}.png')
                         await pg.screenshot(path=pic, animations='disabled', timeout=120000)
                         got = await pg.evaluate(PROBE, s['root'])
@@ -323,6 +330,7 @@ def main():
     if a.md:
         results = {n: json.load(open(os.path.join(OUT, n + '.json'))) for n in SCREENS if os.path.exists(os.path.join(OUT, n + '.json'))}
         levels = json.load(open(a.levels)) if a.levels else {}
+        for n, res in results.items(): res['findings'] = [f for f in res['findings'] if not excused(n, f)]  # an exception added after the run
         parts = [table(results, levels), '', '## Faulty elements (first 6 per rule and screen)']
         for n, res in sorted(results.items()):
             parts.append(f'\n### {n}')
