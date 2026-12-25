@@ -1,3 +1,8 @@
+## 2026-12-25 Package MAPACT1: the small stops on the road
+- **Players:** every small stop on the road map has its own picture standing on the ground (52 new ones, cut from the game's art) and opens in one painted scene of the map you are on: who you met, one line, one bright button, the reward right there. Riddles, finds, the well, the small cave, the note, the kit, merchants, the courier, favours, the Ambush and places that open. Each has one small moment (the owl's stone lights up, the merchant rolls in, the raider leaps out). A finished stop turns small and grey.
+- **Players:** someone with a favour to ask now stands by your pawn on the map; they no longer talk over the results.
+- **No** reward, chance, price or fight changed. Decisions MAPACT1-1..3 (DONE, reversible). Catalogue: `docs/design/mapact1-2026-12-25.md`.
+- **Code:** `bramblewood-wayside-ui.js` (lazy group `puzzle`), `tools/art/wayside_cut.py`, `art/wayside/`. Test: `tests/mapact1-2026-12-25.js`.
 ## 2026-12-25 Package UISWARM1-VILLAGE: the Village page
 - **Players:** after Map 11 a Village entry appears in the Camp row. It opens a painted village: at first the town hall and the nest house, fitted to the screen; more buildings at Maps 13, 15 and 20, and a map to drag with a finger. The nest house, market and forge open the Nest, Shop and Forge. One line says which map grows it next. Look only: no Koin, costs or timers (Step 8).
 - **Decisions (DONE, reversible):** UISWARM1-VILLAGE-1, -2. Record and missing art: `docs/design/uiswarm1/village.md`.
