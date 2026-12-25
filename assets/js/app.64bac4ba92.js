@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '967b76138b14', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
+const BUILD_ID = '55b164f21279', BUILD_CARD_HASH = '016418801d36557333ba9f667805d5e6913e93d720e80f0eaec3a218410533fd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21479,14 +21479,31 @@ let cqNoteFolded = null;
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
-  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '';
-  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote">${escapeHtml(note)}</button>` : ''}</div>`);
-  mainEl.classList.toggle('has-note', !!map);
-  const b = lay.querySelector('#cqMapPill'), row = b.parentElement, bar = document.querySelector('.topbar-wrap');
-  const head = ()=>{ const last = row.querySelector('.cq-note:not(.is-gone)') || b; mainEl.style.setProperty('--cq-head', Math.round(row.offsetTop + last.offsetTop + last.offsetHeight - mainEl.offsetTop + 8) + 'px'); };
-  row.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 4) + 'px';
-  head(); b.onclick = ()=> cqMapMenu(b);
-  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); head(); setTimeout(()=> n.remove(), reducedMotion() ? 0 : 350); };
+  const note = map && map.blurb && cqNoteFolded !== map.id ? map.blurb : '', n0 = map ? mapNumberOf(map.id) : null;
+  const head0 = map ? `${n0 == null ? '' : `<b class="cq-n">${n0}</b> `}${escapeHtml(map.icon || '')} ${escapeHtml(map.name)}` : escapeHtml(label);
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: map ? `${n0 == null ? '' : n0 + ' '}${map.name}` : label}))}"><span>${head0}</span> <i aria-hidden="true">▾</i></button>${note ? `<button type="button" class="cq-note" id="cqMapNote" title="${escapeAttr(note)}">${escapeHtml(note)}</button>` : ''}</div>`);
+  mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
+  const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
+  mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn').forEach(x=> row.appendChild(x));
+  cqBarPlace(mainEl, row); b.onclick = ()=> cqMapMenu(b);
+  const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
+}
+function cqBarPlace(mainEl, row){
+  if(!row.isConnected) return;
+  const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
+  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), ctr = rect('#n5Ctrls') || rect('.topbar'), strip = rect('#conquestMapList'), wide = innerWidth >= 900;
+  const left = wide && tabs && tabs.left < lay.left + 80 ? tabs.right + 12 : lay.left + 10;
+  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const top = wide ? 6 : Math.max(0, ...[tabs, ctr, strip && strip.width > lay.width / 2 ? strip : null].map(r=> r ? r.bottom : 0)) + 6;
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  row.classList.toggle('is-tight', wide && right - left < 500);
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+}
+window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
+function mapCentred(pos, shown){
+  const on = pos.filter((p, i)=> p && shown(i)); if(!on.length) return pos;
+  const mid = k=> (Math.min(...on.map(p=> p[k])) + Math.max(...on.map(p=> p[k]))) / 2, dx = 50 - mid('x'), dy = 50 - mid('y');
+  return pos.map(p=> p && Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x + dx)), y: Math.min(95, Math.max(5, p.y + dy))}));
 }
 function cqMapMenu(pill){
   const row = pill.parentElement, list = document.getElementById('conquestMapList'); if(!list || row.querySelector('.cq-map-menu')) return;
@@ -21497,7 +21514,10 @@ function cqMapMenu(pill){
   list.querySelectorAll('.conquest-map-item').forEach(chip=>{
     const here = chip.classList.contains('selected'), locked = chip.classList.contains('locked'), it = document.createElement('button'), q = c=> (chip.querySelector(c) || {}).textContent || '';
     it.type = 'button'; it.className = 'cq-row' + (here ? ' is-here' : '') + (locked ? ' is-locked' : ''); it.setAttribute('role', 'menuitem'); if(chip.dataset.mapid) it.dataset.mapid = chip.dataset.mapid;
-    it.textContent = here ? pill.querySelector('span').textContent + ' ▴' : `${locked ? '🔒' : q('.cmi-ico')} ${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}`.trim();
+    const num = q('.cmi-num'), ico = chip.querySelector('.cmi-ico');
+    if(num) it.insertAdjacentHTML('beforeend', `<b class="cq-n">${num}</b>`);
+    if(ico) it.append(...ico.cloneNode(true).childNodes, ' ');
+    it.append(`${q('.cmi-name')}${chip.classList.contains('is-cleared') ? ' ✓' : ''}${here ? ' ▴' : ''}`);
     if(chip.title) it.title = chip.title; if(here){ it.setAttribute('aria-current', 'true'); cur = it; } if(locked) it.setAttribute('aria-disabled', 'true');
     it.onclick = ()=>{ if(locked){ denyShake(it); showToast(chip.title, 'warn'); return; } close(here); if(!here) chip.click(); };
     menu.appendChild(it);
@@ -22175,13 +22195,14 @@ function renderConquestSubTab(body){
     return;
   }
   const trailOn = mapTrailOn(map);
-  const positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
+  let positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
   const genDecor = generatedMapDecor(map, positions);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
   const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss));
   const nodeIndexByKey = {}; map.nodes.forEach((n,i)=>{ nodeIndexByKey[n.key]=i; });
   const edgeLines = [], trailGrads = [];
   const tutPhase = map.id === 'm1' && !loadTutorial2Done() && !conquestLayoutEdit;
@@ -22303,13 +22324,12 @@ ${fogHTML}
     const prev = map.sub ? parentMap : main[idx-1], next = map.sub ? null : main[idx+1];
     const canvasEl = document.getElementById('conquestCanvas');
     const edgeNum = m=> m.sub ? '' : `<em class="we-n tier-${tierNum(mapNumberOf(m.id))}" aria-hidden="true">${mapNumberOf(m.id)}</em>`;
-    const hereN = mapNumberOf(map.id), hereT = tierNum(hereN);
     const edge = (m, side)=>{ if(!m) return ''; const open = isMapUnlocked(m, progress), lbl = (map.sub ? 'Climb back out to ' : side==='left' ? 'Back to ' : 'On to ') + m.name + (open ? '' : ' (locked)');
       const editing = !!(conquestLayoutEdit || conquestLinkEdit);
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right') + (hereN == null ? '' : `<div class="world-edge-here tier-${hereT}" role="status" aria-label="${escapeAttr(TX('ui.mapsk-map', {n: hereN}) + (hereT === 3 ? '' : ' · ' + TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1')))}"><b>${escapeHtml(TX('ui.mapsk-map', {n: hereN}))}</b>${hereT === 3 ? '' : `<span>${escapeHtml(TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}</span>`}</div>`));
+      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       let sx = null, sy = null, st = 0;
       canvasEl.addEventListener('pointerdown', e=>{ sx = null; if(conquestLayoutEdit || e.pointerType !== 'touch' || e.target.closest('button, [data-node], .map-node, .map-node-panel, a, input')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); });

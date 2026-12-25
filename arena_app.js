@@ -31752,7 +31752,7 @@ function cqMapPillMount(mainEl, label, map){
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
-  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#view-play .play-subtabs-row'), ctr = rect('#n5Ctrls') || rect('.topbar'), strip = rect('#conquestMapList'), wide = innerWidth >= 900;
+  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), ctr = rect('#n5Ctrls') || rect('.topbar'), strip = rect('#conquestMapList'), wide = innerWidth >= 900;
   const left = wide && tabs && tabs.left < lay.left + 80 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr, strip && strip.width > lay.width / 2 ? strip : null].map(r=> r ? r.bottom : 0)) + 6;
