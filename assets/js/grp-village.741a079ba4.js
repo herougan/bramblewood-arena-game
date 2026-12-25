@@ -5,14 +5,14 @@ function renderVillage(){
   const view = root.querySelector('.vl-view'), map = root.querySelector('.vl-map');
   const [cx, cy, cw, ch] = [[290, 340, 720, 420], [290, 340, 720, 420], [80, 220, 1520, 600], [0, 0, 1600, 900], [0, 0, 1600, 900]][stage];
   const W = root.querySelector('.vl').clientWidth || 360, H = Math.max(300, Math.min(720, innerHeight * .66));
-  const s = stage < 2 ? Math.min(W / cw, H / ch) : Math.max(W / cw, H / ch);
+  const s = stage < 2 ? Math.min(W / cw, H / ch) : W < 560 ? Math.max(W / cw, H / ch) : W / cw;
   map.style.cssText = `width:${cw * s}px;height:${ch * s}px`;
   view.style.cssText = `width:${Math.min(W, cw * s)}px;height:${ch * s}px`;
   map.firstElementChild.style.cssText = `width:${1600 * s}px;left:${-cx * s}px;top:${-cy * s}px`;
   const door = k=> PAGE_SHORTCUTS.find(x=> x.key === k);
   [[1, 318, 596, 116, 116, 'nest', TX('ui.place-nest')], [2, 630, 430, 115, 125], [2, 445, 635, 112, 115], [2, 1120, 600, 480, 185], [2, 1440, 466, 145, 145],
    [3, 645, 575, 125, 130, 'shop', _t('Shop')], [3, 528, 515, 115, 140], [3, 955, 395, 117, 140], [3, 440, 495, 88, 118],
-   [4, 105, 575, 140, 130, 'forge', TX('ui.place-forge')], [4, 755, 265, 190, 258], [4, 1072, 365, 160, 170], [4, 1448, 325, 120, 141], [4, 950, 620, 200, 110]]
+   [4, 105, 575, 140, 130, 'forge', TX('ui.place-forge')], [4, 755, 265, 190, 258], [4, 1072, 365, 160, 170], [4, 1448, 325, 120, 141], [2, 950, 620, 200, 110]  ]
   .forEach(([from, x, y, w, h, k, name])=>{
     if(from > stage && !(from === 1 && k)) return;
     const go = k && (k === 'shop' ? (tabOpen('shop') ? ()=> switchTab('shop') : null) : door(k) && door(k).open() ? door(k).go : null);
