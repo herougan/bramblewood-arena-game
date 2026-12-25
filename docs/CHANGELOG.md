@@ -1,3 +1,8 @@
+## 2026-12-25 TESTDEBT7: the CI fails after RELEASE1225
+- **Card names on a slow connection**: a name drawn before the card font arrived kept a too-small width estimate and could break mid-word; it is now sized again when the font is in.
+- Repo 500 -> 437 MB: old balance rows gzipped (read as before), 25 uncited screenshot folders removed.
+- chestname1 waits for the chest to be gone; perf1205c takes the best of 3 tint steps (same 60 limit).
+
 ## 2026-12-25 Package EXRULES1: the Campfire's choices, the Expedition's open rules, Devour at Level 10
 - **Players (v 4 runs):** a Campfire offers Rest and 2 of Cook, Kindle, Drill (a card +1/+1 next match) and Tales (your 🐚 missions swapped for new ones); it was always Cook and Kindle. Devour gives half the Attack and Health the given-up card's tile shows (its Level 10 form with its add-ons); it read the Level 1 stats. The Traveller speaks a first-visit tip for the Laboratory, Forge, Altar and Temple, and after a first run "Tap your Level to open the Trail Tree" (SELF1-7 TREETIP). The Unlocks page's boss-goal and mission tasks read "Meet {n} boss goals" / "Complete {n} missions" (were raw keys; critic 3). Texts in 12 packs (Tagalog, Tamil, Japanese, Korean are drafts).
 - **Decisions (DONE, reversible):** EXA-CAMP a (Rest +10 next match; the 2 of 4 above), EXA-BOSS b (the boss is goals only), EXA-ALTAR6 b (no heart for an artefact).

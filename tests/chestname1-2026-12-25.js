@@ -61,8 +61,10 @@ const apart = a=> a.every((x, i)=> a.every((y, j)=> j <= i || x.box[2] <= y.box[
         await pg.keyboard.press('Tab'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
         ok(await pg.evaluate(()=> !document.getElementById('cardDetailOverlay').hidden), `${t}: Tab and Enter open a card too`);
         await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-        await pg.locator('.fxv-chest-go').click(); await pg.waitForTimeout(600);
-        ok(await pg.evaluate(()=> !document.querySelector('.fxv-chest') && ![...document.body.children].some(e=> e.inert)), `${t}: Collect closes the chest, nothing left inert`);
+        // 2026-12-25 (TESTDEBT7): the close is a 180 ms fade with a 420 ms fallback timer; a busy runner overran the old fixed 600 ms. Wait for the state.
+        await pg.locator('.fxv-chest-go').click();
+        const gone = await pg.waitForFunction(()=> !document.querySelector('.fxv-chest') && ![...document.body.children].some(e=> e.inert), null, {timeout: 10000}).then(()=> true, ()=> false);
+        ok(gone, `${t}: Collect closes the chest, nothing left inert (${gone ? '' : await pg.evaluate(()=> JSON.stringify([!!document.querySelector('.fxv-chest'), [...document.body.children].filter(e=> e.inert).map(e=> e.id || e.className)]))})`);
       }
       await pg.close();
     }
