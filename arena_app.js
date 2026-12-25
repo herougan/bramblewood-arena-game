@@ -21487,6 +21487,160 @@ const DIALOGUES = {
     {who:'swiftpaw', text:'And then left it there?'},
     {who:'traveller', text:'The bite says it\'s lead under the gold. Even the Magnate\'s coins wear armour.'},
   ]},
+  // 2026-12-25 (package MAPS2238, SPREAD1-CUR): the discoveries of Maps 22-38 (docs/design/maps2238-2026-12-25.md), played in the wayside scene. Beside the usual fields a line may carry
+  // when (curioIf), keep (remembered as flag cur:<key>; '?cond' = come back when it holds), gift (paid once), hero / move / look (the picture; look = css), wait [ms, label] (nobody taps), blink ms + dark
+  // (the light goes out and on), even (equal choices), stay (not over yet); an option may carry cost + poor, once, keep, done, dark. '@<state>' opens a later visit, '@done' lines answer afterwards.
+  cur_mfs_pup: {lines:[
+    {text:'A seal pup lies on the slush, ten steps away.', look:'height:45%'},
+    {text:'Stand still, and it may come to you.', wait:[6000, 'near'], options:[{label:'Step closer', goto:'gone'}]},
+    {label:'gone', text:'It slides under the ice. Further out, a small nose comes up to see if you are still there.', look:'opacity:0; transform:translateY(50%)', stay:true, goto:'__end'},
+    {label:'near', text:'It comes all the way over, sniffs your boot and leaves a fish on it.', gift:{kibble:2}},
+    {label:'@done', text:'The pup opens one eye, sees that it is you, and goes back to sleep.'},
+  ]},
+  cur_mtp_hermit: {lines:[
+    {text:'This hermit crab has outgrown its shell. Three empty ones lie beside the pool.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'tall', text:'Too heavy. It takes two steps and tips over backwards.', goto:'again'},
+    {label:'crack', text:'The next wave comes straight in through the crack.', goto:'again'},
+    {label:'again', text:'It climbs out and looks at the others.', even:true, options:[{label:'The tall one', goto:'tall', once:true}, {label:'The cracked one', goto:'crack', once:true}, {label:'The blue one', goto:'blue'}]},
+    {label:'blue', text:'It turns round twice inside and settles. Fifteen Leaves were stuck in the old shell, and it leaves them to you.', hero:'salvager-hermit-crab', gift:{gold:15}},
+    {label:'@done', text:'The crab still lives in the blue shell. It has put a bit of seaweed on the roof.'},
+  ]},
+  cur_mv_notice: {lines:[
+    {text:'A notice is nailed to the post. The drawing is poor, but it is you. Reward: 12 Leaves.'},
+    {label:'ask', who:'smoke-raccoon', text:'Have you seen this one?', options:[{label:'That is me.', goto:'me'}, {label:'Never seen them.', goto:'no', keep:'lied'}]},
+    {label:'no', who:'smoke-raccoon', text:'Pity. Keep your eyes open.', stay:true, goto:'__end'},
+    {label:'@lied', text:'The notice has a new drawing. It is very good.', goto:'ask'},
+    {label:'me', who:'smoke-raccoon', text:'Then the Leaves are yours. It never says who has to bring you in.', gift:{gold:12}},
+    {label:'@done', text:'Your notice is gone. The wood is paler where it hung.'},
+  ]},
+  cur_msr_ray: {lines:[
+    {text:'A ray lies half buried in the sand, on top of somebody\'s purse. It crackles, goes dark, and crackles again.'},
+    {label:'reach', text:'It crackles.', dark:'It lies dark.', blink:1400, options:[{label:'Reach in', goto:'zap', dark:'got'}]},
+    {label:'zap', text:'It stings right up to the elbow. The ray did warn you.', goto:'reach'},
+    {label:'got', text:'You have the purse before the ray wakes. Twenty Leaves, and only a little wet.', gift:{gold:20}},
+    {label:'@done', text:'The ray lights up once as you pass. You take it as a greeting.'},
+  ]},
+  cur_mcq_seam: {lines:[
+    {who:'prospector-mole', text:'There is copper behind this stone. Tap it out, and listen to the roof.', options:[{label:'Tap the wall', goto:'t1'}]},
+    {label:'t1', text:'A green flake drops into your hand. The roof is quiet.', even:true, options:[{label:'Tap again', goto:'t2'}, {label:'Stop here', goto:'s1'}]},
+    {label:'t2', text:'Two more flakes. Somewhere above you, a pebble rolls.', even:true, options:[{label:'Tap again', goto:'t3'}, {label:'Stop here', goto:'s2'}]},
+    {label:'t3', text:'A whole handful. Fine dust runs down the wall.', even:true, options:[{label:'Tap again', goto:'t4'}, {label:'Stop here', goto:'s3'}]},
+    {label:'t4', text:'The roof comes down. The mole pulls you out by the sleeve, and most of the copper stays inside.', move:'jolt', gift:{dust:5}, goto:'__end'},
+    {label:'s1', who:'prospector-mole', text:'Good ears.', gift:{dust:10}, goto:'__end'},
+    {label:'s2', who:'prospector-mole', text:'Good ears.', gift:{dust:20}, goto:'__end'},
+    {label:'s3', who:'prospector-mole', text:'Good ears.', gift:{dust:30}, goto:'__end'},
+    {label:'@done', text:'New timber holds the roof up. The mole lifts its cap to you.'},
+  ]},
+  cur_mbs_pigeon: {lines:[
+    {who:'courier-pigeon', text:'I fly over anything, but not over this field. Both sides throw things.'},
+    {who:'courier-pigeon', text:'This letter is for the Watchtowers, for the one who keeps time in the fog. Will you walk it there?', options:[{label:'I will take it.', goto:'take'}, {label:'Not today.', goto:'no'}]},
+    {label:'no', who:'courier-pigeon', text:'I will wait here.', stay:true, goto:'__end'},
+    {label:'take', text:'The letter weighs almost nothing. The wax is still soft.', even:true, options:[{label:'Put it away', goto:'away', keep:'sealed', done:true}, {label:'Read it', goto:'read', keep:'open', done:true}]},
+    {label:'away', text:'You put it in the inside pocket, where it stays dry.', goto:'__end'},
+    {label:'read', text:'“In fog I follow your drum. Then I know which way home is.” The wax will not close again.'},
+    {label:'@done', when:'seen:cur_mrf_lookout', text:'The pigeon is asleep, with its head under its wing.'},
+    {label:'@done', who:'courier-pigeon', text:'The Watchtowers lie further along the road. There is no hurry.'},
+  ]},
+  cur_mpc_lizard: {lines:[
+    {text:'Travellers have left clay by the painted wall. A pale lizard sits next to the pots and holds out one foot.', even:true, options:[{label:'Red clay', goto:'on', keep:'red', done:true}, {label:'Yellow clay', goto:'on', keep:'yellow', done:true}, {label:'Blue clay', goto:'on', keep:'blue', done:true}]},
+    {label:'on', text:'It looks at itself from every side. Then it walks off very slowly, so that everybody can see.', move:'hop'},
+    {label:'@done', text:'It has not washed since.'},
+  ]},
+  cur_mdv_water: {lines:[
+    {text:'There is water out on the salt, shining. It cannot be far.', look:'height:60%', options:[{label:'Walk to it', goto:'w1', keep:'1'}]},
+    {label:'w1', text:'You walk for an hour. The water has moved, and it still looks close.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@1', text:'Here it is again, just as bright.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w2', keep:'2'}, {label:'Stand still', goto:'still'}]},
+    {label:'w2', text:'You cross your own footprints. The water is shining over there now.', look:'height:60%; opacity:.55', stay:true, goto:'__end'},
+    {label:'@2', text:'It shines a little further on, as before.', look:'height:60%', even:true, options:[{label:'Walk to it', goto:'w1', keep:'1'}, {label:'Stand still', goto:'still'}]},
+    {label:'still', text:'The shine fades. Right beside you an oryx is digging, and its hole fills with real water.', hero:'pale-oryx', move:'glow'},
+    {text:'You drink together. It leaves you half of the roots.', gift:{kibble:2}},
+    {label:'@done', text:'The hole is still wet. Small tracks lead to it from every side.'},
+  ]},
+  cur_mtr_beetle: {lines:[
+    {text:'A beetle is stuck in the tar, up to its knees.'},
+    {who:'carrion-beetle', text:'Good day. Ten Leaves, laid end to end, would just about reach me.', options:[{label:'Lay down 10 Leaves', goto:'laid', cost:{gold:10}, poor:'poor', keep:'?wins+3'}, {label:'I need them.', goto:'no'}]},
+    {label:'poor', text:'You count what you have. It is less than ten.', stay:true, goto:'__end'},
+    {label:'no', who:'carrion-beetle', text:'Of course. I am in no hurry.', stay:true, goto:'__end'},
+    {label:'laid', text:'It walks across, one Leaf at a time, and wipes its feet on the last one.', move:'sidle', stay:true, goto:'__end'},
+    {label:'@wait', text:'Ten Leaves lie across the tar, with small footprints on them.', stay:true, goto:'__end'},
+    {label:'@ready', who:'carrion-beetle', text:'There you are. I buried something for you, so that nobody else would find it.', gift:{dust:30, kibble:1}},
+    {label:'@done', text:'The Leaves are still there. Other beetles use them now.'},
+  ]},
+  cur_mbc_shell: {lines:[
+    {text:'Something round shows in the canyon wall, no bigger than a coin. Somebody left a brush on the ledge.', look:'clip-path:circle(13% at 50% 55%)', options:[{label:'Brush the stone', goto:'b1'}]},
+    {label:'b1', text:'The curve goes on.', look:'clip-path:circle(26% at 50% 55%)', options:[{label:'Brush the stone', goto:'b2'}]},
+    {label:'b2', text:'And on. It is as big as a plate now.', look:'clip-path:circle(42% at 50% 55%)', options:[{label:'Brush the stone', goto:'b3'}]},
+    {label:'b3', text:'A shell from the sea, as tall as you are, in a dry wall. You keep the dust you brushed off.', look:'clip-path:circle(100% at 50% 55%)', gift:{dust:25}},
+    {label:'@done', text:'The great shell stands free in the wall. Somebody has hung up the brush.'},
+  ]},
+  cur_mrf_lookout: {lines:[
+    {when:'!cur:courier-pigeon', who:'snow-owl-sentinel', text:'No post today either. It comes in over the Border Skirmish, when it comes.', keep:'?cur:courier-pigeon', stay:true, goto:'__end'},
+    {who:'snow-owl-sentinel', text:'Post? Which door is it for?'},
+    {label:'ask', text:'The letter says: for the one who keeps time in the fog.', even:true, options:[{label:'Gate Tower', goto:'gate', once:true}, {label:'The Lookout Stair', goto:'stair', once:true}, {label:'Drum Tower', goto:'drum'}]},
+    {label:'gate', text:'The gatekeeper holds it up to the light and gives it back. Not here.', goto:'ask'},
+    {label:'stair', text:'Forty steps up, and a lookout who has nobody to write to. Not here.', goto:'ask'},
+    {label:'drum', when:'cur:courier-pigeon=open', text:'The drummer looks at the broken wax, then at you, and thanks you anyway.', gift:{gold:10}, goto:'__end'},
+    {text:'The drummer reads it twice. That evening the drum goes on a little longer than it has to.', gift:{gold:25}},
+    {label:'@done', text:'The drum is going. The owl nods along when it thinks that nobody is looking.'},
+  ]},
+  cur_mkf_octopus: {lines:[
+    {text:'You lean in to look. The octopus leans in too.'},
+    {label:'r1', text:'It bows.', move:'bow'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You wave', goto:'x1'}, {label:'You bow', goto:'r2'}, {label:'You spin', goto:'x1'}]},
+    {label:'x1', text:'It shows you again, slowly.', goto:'r1'},
+    {label:'r2', text:'It waves.', move:'wave'},
+    {text:'It spins.', move:'spin'},
+    {text:'Then it waits. It is your turn.', even:true, options:[{label:'You spin', goto:'x2'}, {label:'You bow', goto:'x2'}, {label:'You wave', goto:'a3'}]},
+    {label:'a3', text:'And then?', even:true, options:[{label:'You bow', goto:'x2'}, {label:'You spin', goto:'win'}, {label:'You wave', goto:'x2'}]},
+    {label:'x2', text:'It shows you again, slowly.', goto:'r2'},
+    {label:'win', text:'It claps with six arms. With the other two it lifts a stone, and there are fifteen Leaves under it.', move:'hop', gift:{gold:15}},
+    {label:'@done', text:'The octopus sees you first, and bows.', move:'bow'},
+  ]},
+  cur_mdd_moth: {lines:[
+    {text:'A moth hangs in the web beside the path. The spider has not eaten for a week, and it has seen you looking.', even:true, options:[{label:'Free the moth', goto:'moth', keep:'moth', done:true}, {label:'Leave it to the spider', goto:'spider', keep:'spider', done:true}]},
+    {label:'moth', text:'It goes up into the dark and leaves gold dust all over your sleeve.', hero:'garden-tiger-moth', move:'flutter', gift:{dust:20}, goto:'__end'},
+    {label:'spider', text:'The spider nods. It cuts down a parcel that it has no use for, and there are fifteen Leaves in it.', move:'bow', gift:{gold:15}},
+    {label:'@done', when:'cur:glimmer-spider=moth', text:'The web hangs two trees further on now. The spider does not say hello.'},
+    {label:'@done', text:'The spider lifts one leg as you pass. It looks well.'},
+  ]},
+  cur_msf_loris: {lines:[
+    {text:'The loris holds both hands over its mouth. It knows something, and it is trying hard not to say it.'},
+    {who:'slow-loris', text:'I start at the top and climb down all my life. In the end I hold up the tree that held me. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'sun', text:'It shakes its head. Sunbeams are gone by evening.', goto:'ask'},
+    {label:'rain', text:'It shakes its head. Rain holds nothing up.', goto:'ask'},
+    {label:'ask', who:'slow-loris', text:'Look at the roots. What am I?', even:true, options:[{label:'A sunbeam', goto:'sun', once:true}, {label:'The rain', goto:'rain', once:true}, {label:'The strangler fig', goto:'fig'}]},
+    {label:'fig', text:'It drops its hands and laughs without a sound. Then it shares its figs with you.', move:'hop', gift:{kibble:3}},
+    {label:'@done', text:'The loris puts a finger to its lips. You both know.'},
+  ]},
+  cur_mbk_trebuchet: {lines:[
+    {text:'The siege ended last spring. Nobody told the beavers, and their trebuchet is still loaded.'},
+    {who:'trebuchet-crew', text:'We only need someone to say the word.', even:true, options:[{label:'Let it fly.', goto:'fly', keep:'fly', done:true}, {label:'It is over. Go home.', goto:'home', keep:'home', done:true}]},
+    {label:'fly', text:'The stone goes up over the ruins and the hills, and out of sight to the north.', move:'lob'},
+    {text:'Everybody listens. After a long time, far away, there is a splash.', goto:'__end'},
+    {label:'home', text:'They lift the stone out together and set it down gently. One of them gives you a share of the last pay.', gift:{gold:10}},
+    {label:'@done', when:'cur:trebuchet-crew=fly', text:'The beavers are looking for another stone. They take their time.'},
+    {label:'@done', text:'There is washing on the trebuchet. It makes a good line.'},
+  ]},
+  cur_mfj_ermine: {lines:[
+    {when:'cur:trebuchet-crew=fly', text:'There is a big round hole in the ice, with chips of stone all around it. It was not there last week.'},
+    {text:'An ermine pushes a flat stone across the ice to you. It sits down on the far side and waits.', even:true, options:[{label:'A small push', goto:'small', once:true}, {label:'A firm push', goto:'firm', once:true}, {label:'With all your strength', goto:'hard'}]},
+    {label:'small', text:'It stops halfway. The ermine walks out and pushes it back to you.', goto:'again'},
+    {label:'firm', text:'It stops at the ermine\'s paws. The ermine seems to have hoped for more.', goto:'again'},
+    {label:'again', text:'The stone is back at your feet.', even:true, options:[{label:'A small push', goto:'small', once:true}, {label:'A firm push', goto:'firm', once:true}, {label:'With all your strength', goto:'hard'}]},
+    {label:'hard', text:'The ermine jumps on and rides it all the way to the shore. It comes back with a fish for you.', move:'roll', gift:{kibble:2}},
+    {label:'@done', text:'The ermine has found a bigger stone.'},
+  ]},
+  cur_m21_seat: {lines:[
+    {text:'A snow leopard sits at the edge of the path and looks down. It moves over to make room.', options:[{label:'Sit down', goto:'sit'}]},
+    {label:'sit', text:'The whole road lies below you: {maps} maps, {fights} fights.'},
+    {when:'cur:horned-lizard', text:'On a red wall, somebody small is still showing off a new colour.'},
+    {when:'seen:cur_mtr_beetle', text:'On the tar, beetles are crossing over on your Leaves.'},
+    {when:'seen:cur_mrf_lookout', text:'Down at the towers, the drum is going.'},
+    {when:'cur:glimmer-spider=moth', text:'Above the jungle, something with gold wings goes by.'},
+    {when:'cur:trebuchet-crew=fly', text:'And out on the fjord, there is one round hole in the ice.'},
+    {text:'The leopard says nothing, and leans against you a little. It is warm.'},
+    {label:'@done', text:'Your place at the edge is still warm.'},
+  ]},
   boss_banter: {lines:[
     {who:'shieldback', text:'That one doesn\'t surrender. Don\'t wait for it to.'},
     {who:'swiftpaw', text:'Then we make it a short conversation.'},
@@ -21742,7 +21896,7 @@ function openDialogueEditor(){
     ov.querySelector('[data-de-close]').onclick = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
     const save = async ()=>{ const base = DIALOGUES[cur], ed = {};
       base.lines.forEach((l, i)=>{ const t = ov.querySelector(`[data-de-text="${i}"]`).value, w = ov.querySelector(`[data-de-who="${i}"]`).value; const e = {};
-        if(t !== l.text) e.text = t; if(w !== l.who) e.who = w;
+        if(t !== l.text) e.text = t; if(w !== (l.who||'')) e.who = w;
         (l.options||[]).forEach((op, k)=>{ const v = ov.querySelector(`[data-de-opt="${i}:${k}"]`).value; if(v !== op.label){ e.options = e.options || {}; e.options[k] = v; } });
         if(Object.keys(e).length) ed[i] = e; });
       if(Object.keys(ed).length) dialogueEdits[cur] = ed; else delete dialogueEdits[cur]; saveDialogueEdits();
@@ -22609,14 +22763,35 @@ const MAP_CURIOSITIES = [
   {key:'kettle', map:'m22', icon:'♨️', name:'A kettle on a steam vent', x:48, y:52, dialogue:'cur_m22_kettle'},
   {key:'payroll', map:'m23', icon:'📜', name:'A muddy pay-roll', x:84, y:86, dialogue:'cur_m23_payroll'},
   {key:'coin', map:'m24', icon:'🪙', name:'A bitten gold coin', x:88, y:86, dialogue:'cur_m24_coin'},
+  // 2026-12-25 (package MAPS2238): one discovery on each of Maps 22-38, named after the card its picture is cut from. then = the picture once it is over; at = where it stands after its
+  // first and second move; tint = its colour by what you chose
+  {key:'harp-seal-pup', map:'mfs', icon:'🦭', name:'A seal pup', x:62, y:52, dialogue:'cur_mfs_pup'},
+  {key:'open-ocean-hermit-crab', map:'mtp', icon:'🐚', name:'A crab between homes', x:52, y:52, dialogue:'cur_mtp_hermit', then:'salvager-hermit-crab'},
+  {key:'smoke-raccoon', map:'mv', icon:'📜', name:'A wanted notice', x:60, y:86, dialogue:'cur_mv_notice'},
+  {key:'electric-ray', map:'msr', icon:'⚡', name:'A ray on a purse', x:12, y:30, dialogue:'cur_msr_ray'},
+  {key:'prospector-mole', map:'mcq', icon:'⛏️', name:'A loose seam', x:64, y:52, dialogue:'cur_mcq_seam'},
+  {key:'courier-pigeon', map:'mbs', icon:'✉️', name:'A pigeon with a letter', x:44, y:52, dialogue:'cur_mbs_pigeon'},
+  {key:'horned-lizard', map:'mpc', icon:'🦎', name:'A pale lizard', x:66, y:52, dialogue:'cur_mpc_lizard', tint:{red:'sepia(1) saturate(6) hue-rotate(-38deg) brightness(.72)', yellow:'sepia(1) saturate(5) hue-rotate(2deg) brightness(.95)', blue:'sepia(1) saturate(4) hue-rotate(172deg) brightness(.8)'}},
+  {key:'pool', map:'mdv', icon:'💧', name:'Water, far off', x:62, y:52, dialogue:'cur_mdv_water', then:'pale-oryx', at:[{x:12, y:36}, {x:38, y:54}]},
+  {key:'carrion-beetle', map:'mtr', icon:'🪲', name:'A beetle in the tar', x:12, y:32, dialogue:'cur_mtr_beetle'},
+  {key:'ammonite-fossil', map:'mbc', icon:'🐚', name:'A curve in the rock', x:66, y:52, dialogue:'cur_mbc_shell'},
+  {key:'snow-owl-sentinel', map:'mrf', icon:'🦉', name:'A lookout waiting for post', x:64, y:52, dialogue:'cur_mrf_lookout'},
+  {key:'octopus-tactician', map:'mkf', icon:'🐙', name:'An octopus who copies', x:74, y:52, dialogue:'cur_mkf_octopus'},
+  {key:'glimmer-spider', map:'mdd', icon:'🕸️', name:'A moth in a web', x:50, y:52, dialogue:'cur_mdd_moth'},
+  {key:'slow-loris', map:'msf', icon:'🤫', name:'A loris with a secret', x:12, y:32, dialogue:'cur_msf_loris'},
+  {key:'trebuchet-crew', map:'mbk', icon:'🪨', name:'A loaded trebuchet', x:52, y:50, dialogue:'cur_mbk_trebuchet'},
+  {key:'snow-ermine', map:'mfj', icon:'🥌', name:'An ermine and a flat stone', x:62, y:50, dialogue:'cur_mfj_ermine'},
+  {key:'snow-leopard', map:'m21', icon:'🏔️', name:'A seat at the edge', x:26, y:86, dialogue:'cur_m21_seat'},
 ];
 const CURIO_AFTER = ['It\'s just as you left it.', 'Nothing new here. Yet.', 'You give it another look. Still curious.'];
+// 2026-12-25 (MAPS2238): a discovery's condition: 'flag' (set), 'flag=value', 'wins=N' (matches won in all), '!' in front turns it round
+function curioIf(c){ if(!c) return true; if(c[0] === '!') return !curioIf(c.slice(1)); const [k, v] = c.split('='); if(k === 'wins') return (loadLifetimeStats().wins || 0) >= +v; const f = loadDialogueFlags()[k]; return v === undefined ? !!f : f === v; }
 function mapCuriositiesHTML(map){
   const flags = loadDialogueFlags();
   const gate = c=> c.after !== undefined ? c.after : firstFightKey(map);
-  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const p = decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
+  return MAP_CURIOSITIES.filter(c=> c.map === map.id && decorShown(map.id, '~cur:' + c.key, gate(c))).map(c=>{ const seen = !!flags['seen:' + c.dialogue]; const st = String(flags['cur:' + c.key] || ''), waits = !seen && st[0] === '?' && !curioIf(st.slice(1)) /* nothing new until it holds */, p = (c.at && c.at[st - 1]) || decorPos(map.id, '~cur:' + c.key, {x:c.x, y:c.y});
     const gated = !decorRevealed(map.id, '~cur:' + c.key, gate(c));
-    return `<button type="button" class="map-curio ${seen ? 'is-done' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true">${waySpriteHTML(c.key, c.icon)}</span>${seen ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
+    return `<button type="button" class="map-curio ${seen ? 'is-done' : waits ? '' : 'is-new'} ${gated ? 'is-gated' : ''}" data-curio="${c.key}" data-lkey="~cur:${c.key}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(c.name + decorGateNote(map, '~cur:' + c.key, gate(c)))}" aria-label="${escapeAttr(c.name)}"><span class="mcu-ico" aria-hidden="true"${c.tint && c.tint[st] ? ` style="filter:${c.tint[st]}"` : ''}>${waySpriteHTML(seen && c.then || c.key, c.icon)}</span>${seen || waits ? '' : '<span class="map-spot-new">!</span>'}</button>`; }).join('');
 }
 // 2026-10-25 (package FIX3, G20, owner: "After Map 10, the submap on Map 0 should give a tooltip on click, not dialogue"): once Map 10 is
 // cleared, Map 0's talking spots (the signpost, the old well) answer a tap with a short tip (their name), never a conversation, seen or not.
@@ -32990,6 +33165,7 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){} // 2026-12-18 (UIUX1-D): before the travel starts, so the reveal waits on it
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(!tutPhase && !conquestLayoutEdit) mapsk3PayOwed(); }catch(e){} // 2026-12-24 (MAPSK3 review): Map 3's pack and the first egg a save from before the Maps 2 / 3 swap is owed (held, released below)
+  try{ if(!tutPhase && !conquestLayoutEdit) freePacksPayOwed(); }catch(e){} // 2026-12-25 (MAPS2238)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){} // 2026-12-17 (STORY1-LINES): a map's own people and its guide speak once, in the dock, after the title card
@@ -68702,7 +68878,12 @@ function rollConquestPackDrops(node, isFirstClear){
 // Pack A = Hedgerow Pouch, B = Tidemire Chest, C = Highcrest Case. Granted on the first clear of that map's boss (or its
 // last fight, on a map without one) and kept unopened under Your packs in the Shop. They open for free whether or not that
 // pack is on sale yet: a free pack is the taste before the merchant shows up.
-const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery'};
+// 2026-12-25 (MAPS2238, decision SPREAD1-PACK): the boss maps after 20 pay one too, their own series: Pack 4 on 25 and 30, Pack 5 on 35 and 40.
+const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery', 25:'rimefire', 30:'rimefire', 35:'gloomroot', 40:'gloomroot'};
+// A save that beat one of these four bosses before the packs came gets the same pack on its next map screen, once (flag boss:pack<n>, which the boss's own first clear sets too; true wins between devices)
+function freePacksPayOwed(){ const done = loadConquestProgress().completed || [], f = loadDialogueFlags(), mains = mainConquestMaps();
+  const due = [25, 30, 35, 40].filter(n=> mains[n] && !f['boss:pack' + n] && done.includes(conquestNodeId(mains[n].id, mapRewardNodeKey(mains[n]))));
+  due.forEach(n=>{ setDialogueFlag('boss:pack' + n, true); holdPackForArmoury({kind:'free', id:MAP_FREE_PACKS[n]}); }); return due.length; }
 const FREE_PACKS_KEY = 'bramblewood_free_packs_v1';
 function loadFreePacks(){ try{ const o = JSON.parse(localStorage.getItem(FREE_PACKS_KEY)||'{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function saveFreePacks(o){ try{ localStorage.setItem(FREE_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
@@ -68771,6 +68952,7 @@ function grantMapFreePack(mapId, nodeKey, isFirstClear){
   const pid = MAP_FREE_PACKS[idx], map = mainConquestMaps()[idx];
   if(mapRewardNodeKey(map) === nodeKey) try{ lastMapEndPacks = grantMapEndPacks(idx); }catch(e){ lastMapEndPacks = null; } // RW5
   if(!pid || mapRewardNodeKey(map) !== nodeKey) return null;
+  if(idx > 20) setDialogueFlag('boss:pack' + idx, true); // MAPS2238: freePacksPayOwed never pays it again
   grantFreePack(pid, 1);
   return pid;
 }

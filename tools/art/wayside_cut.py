@@ -5,7 +5,7 @@ python3 tools/art/wayside_cut.py [--sheet out.png] [--models dir] [names...]
   models: u2net.onnx and isnet-general-use.onnx (rembg's GitHub release files, as tools/art/cutout.py), default ~/.u2net
 
 Row: name: (source, how, crop, extra). how: 'u' u2net, 'i' isnet, 'a' the source's own alpha, 'g' grabCut inside the crop. crop: x0,y0,x1,y1 in source px (a card: on a 128 px grid).
-extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, corner / glare / path = drop the bright scrap beside or behind it, glass = pale tint. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
+extra: big = keep only the largest body, sky = drop light blue between antlers, fill = close holes, corner / glare / path = drop the bright scrap beside or behind it, glass = pale tint, pale = no colour of its own (the game tints it). how 'c': the grey water inside the crop. Writes art/wayside/<name>.png: trimmed, 1 px warm outline, palette PNG.
 """
 import argparse, os
 import numpy as np
@@ -21,6 +21,11 @@ T = {
  'icefish': ('ice-fish', 'u', None, 'big'), 'shell': ('moonshell-snail', 'u', None, 'big'), 'wreck': ('barnacle-fortress', 'u', None, 'big'), 'wisp': ('marsh-wisp', 'u', None, 'big'), 'anvil': ('tempering-stone', 'u', None, 'big'),
  'bones': ('bone-diviner', 'u'), 'kelpknot': ('kelpborn-otter', 'u'), 'thread': ('gallery-orb-weaver', 'u', None, 'big'), 'cartwheel': ('pack-mule', 'i', None, 'big'), 'antler': ('ur-elk', 'u', None, 'big', 'sky'),
  'wolfsbane': ('wolfsbane-harrier', 'u'), 'glassrose': ('rafflesia', 'u', None, 'big', 'glass'), 'kettle': ('teatime-toad', 'u', None, 'big'), 'payroll': ('magnate-duck', 'u'), 'coin': ('golden-magpie', 'u'),
+ # 2026-12-25 (MAPS2238): the discoveries of Maps 22-38, each named after the card it is cut from
+ 'harp-seal-pup': ('harp-seal-pup', 'u', None, 'big'), 'open-ocean-hermit-crab': ('open-ocean-hermit-crab', 'u', None, 'big'), 'salvager-hermit-crab': ('salvager-hermit-crab', 'u', None, 'big'), 'smoke-raccoon': ('smoke-raccoon', 'u', None, 'big'),
+ 'electric-ray': ('electric-ray', 'u', None, 'big'), 'prospector-mole': ('prospector-mole', 'u', None, 'big'), 'courier-pigeon': ('courier-pigeon', 'u', None, 'big'), 'horned-lizard': ('horned-lizard', 'u', None, 'big', 'pale'), 'pool': ('spring-rain', 'c', (15, 87, 108, 112), 'big'),
+ 'pale-oryx': ('pale-oryx', 'u', None, 'big'), 'carrion-beetle': ('carrion-beetle', 'u', None, 'big'), 'ammonite-fossil': ('ammonite-fossil', 'u', None, 'big'), 'snow-owl-sentinel': ('snow-owl-sentinel', 'i', None, 'big'), 'octopus-tactician': ('octopus-tactician', 'u', None, 'big'),
+ 'glimmer-spider': ('glimmer-spider', 'i', None, 'big'), 'garden-tiger-moth': ('garden-tiger-moth', 'i', None, 'big'), 'slow-loris': ('slow-loris', 'u', None, 'big'), 'trebuchet-crew': ('trebuchet-crew', 'i', None, 'big'), 'snow-ermine': ('snow-ermine', 'u', None, 'big'), 'snow-leopard': ('snow-leopard', 'i', None, 'big'),
  # the well, the small cave, the courier, the riddle, the wandering merchants, the Ambush
  'well': (SCENE, 'g', (808, 590, 892, 708), 'big', 'path'), 'dweller': ('tiny-cave-dweller', 'u'), 'courier': ('art/npc/mouse.png', 'g', (26, 18, 102, 122), 'big', 'glare'), 'owl': ('vigil-owl', 'i', None, 'big'),
  'marrow': ('elder-tortoise', 'u'), 'juniper': ('cunning-vixen', 'u'), 'bristle': ('parish-sergeant', 'i'), 'raider-bird': ('crimson-wing-duelist-cadet', 'u'), 'raider-otter': ('otter-centurion', 'u'),
@@ -52,7 +57,7 @@ def cut(name, d):
     if how == 'g':
         im = im.crop(crop); m = grab(im)
     else:
-        m = net(im, how, d) if how != 'a' else np.asarray(im)[..., 3] > 127
+        q = np.asarray(im).astype(int); m = net(im, how, d) if how in 'ui' else q[..., 3] > 127 if how == 'a' else (np.ptp(q[..., :3], 2) < 44) & (q[..., 2] >= q[..., 0] - 2) & (q[..., :3].mean(2) > 96)
         if crop: k = np.zeros_like(m); k[crop[1]:crop[3], crop[0]:crop[2]] = True; m = m & k
     lab, n = ndi.label(m, np.ones((3, 3))); size = ndi.sum(m, lab, range(1, n + 1))
     m = np.isin(lab, [int(np.argmax(size)) + 1] if 'big' in ex else [i + 1 for i, s in enumerate(size) if s >= .006 * size.max()])
@@ -65,6 +70,8 @@ def cut(name, d):
     if 'glare' in ex: m &= ~((a[..., 0] > 205) & (a[..., 1] > 185) & (np.arange(a.shape[0])[:, None] < .4 * a.shape[0])); m = ndi.binary_opening(m) | (m & (np.arange(a.shape[0])[:, None] > .4 * a.shape[0]))
     if 'path' in ex: m &= ~((a[..., 0] > 200) & (a[..., 1] > 175) & (a[..., 2] > 120)) # the pale road seen between the posts
     if 'fill' in ex: m = ndi.binary_fill_holes(m)
+    if how == 'c': m = ndi.binary_fill_holes(m); a[..., :3] = np.clip(a[..., :3] * [.72, 1.02, 1.3], 0, 255) # rain water, a little bluer
+    if 'pale' in ex: a[..., :3] = np.clip(70 + a[..., :3].mean(2, keepdims=True) * 1.35 * [1, .97, .9], 0, 255)
     if 'glass' in ex:
         L = a[..., :3].mean(2) / 255; a[..., :3] = np.clip(np.stack([120 + 150 * L, 150 + 170 * L, 190 + 120 * L], -1), 0, 255)
     a[..., 3] = m * 255

@@ -1123,7 +1123,7 @@ function openDialogueEditor(){
     ov.querySelector('[data-de-close]').onclick = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
     const save = async ()=>{ const base = DIALOGUES[cur], ed = {};
       base.lines.forEach((l, i)=>{ const t = ov.querySelector(`[data-de-text="${i}"]`).value, w = ov.querySelector(`[data-de-who="${i}"]`).value; const e = {};
-        if(t !== l.text) e.text = t; if(w !== l.who) e.who = w;
+        if(t !== l.text) e.text = t; if(w !== (l.who||'')) e.who = w;
         (l.options||[]).forEach((op, k)=>{ const v = ov.querySelector(`[data-de-opt="${i}:${k}"]`).value; if(v !== op.label){ e.options = e.options || {}; e.options[k] = v; } });
         if(Object.keys(e).length) ed[i] = e; });
       if(Object.keys(ed).length) dialogueEdits[cur] = ed; else delete dialogueEdits[cur]; saveDialogueEdits();
