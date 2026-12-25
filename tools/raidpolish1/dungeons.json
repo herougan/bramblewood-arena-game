@@ -11,14 +11,14 @@
 "deck": "ref16"
 },
 {
-"id": "vault-solo-mtp50",
+"id": "vault-solo-ref30",
 "coop": "solo",
-"deck": "mt:50"
+"deck": "ref30"
 },
 {
-"id": "vault-duo-mtp50",
+"id": "vault-duo-ref30",
 "coop": "duo",
-"deck": "mt:50"
+"deck": "ref30"
 },
 {
 "id": "vault-solo-ref21",
