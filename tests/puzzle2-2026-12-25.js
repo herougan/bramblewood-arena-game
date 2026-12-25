@@ -54,7 +54,9 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     // a map marker: assert the finger would reach it (hit test), then send the click (Playwright's own click was flaky on the moving map)
     const tap = async (sel, what)=>{ const el = pg.locator(sel).first(); await el.waitFor();
       const hit = await el.evaluate(e=>{ const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest('button') === e ? '' : (t ? t.tagName + '.' + t.className : 'off screen') + ' at ' + Math.round(r.left) + ',' + Math.round(r.top); });
-      ok(hit === '', tag + ': ' + what + ' can be tapped (' + hit + ')'); await el.dispatchEvent('click'); };
+      ok(hit === '', tag + ': ' + what + ' can be tapped (' + hit + ')');
+      // a map's own lines play in the hidden dock and would block the tap, as in play (checked on its own below): end them first
+      await pg.evaluate(()=>{ dialogueEpoch++; dialoguesPending.clear(); }); await el.dispatchEvent('click'); };
     const shot = async name=>{ if(!SHOTS) return; await pg.waitForTimeout(500); await pg.screenshot({path: path.join(SHOTS, name + '-' + tag + '.png'), animations: 'disabled', timeout: 120000}); };
     ok(!reqs.some(u=> /grp-puzzle/.test(u)), tag + ': cold boot fetches no puzzle group');
     await pg.evaluate(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); });
