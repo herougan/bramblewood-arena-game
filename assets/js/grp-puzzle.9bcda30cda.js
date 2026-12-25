@@ -29,33 +29,34 @@ function pzStyle(){
 @keyframes pzShake{0%,100%{translate:0;} 25%{translate:-5px;} 75%{translate:5px;}}
 .pz-chip{pointer-events:auto; align-self:flex-end; display:flex; align-items:center; gap:6px; min-height:36px; padding:4px 14px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
 .pz-chip b{letter-spacing:2px; color:var(--accent);}
-.map-spot.pz-stop.is-solved .map-spot-ico{opacity:.75; box-shadow:0 4px 10px rgba(0,0,0,.4);}
-.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));}
-.pz-screen > *{width:100%; max-width:460px; flex:none;}
-.pz-head{display:flex; justify-content:space-between; align-items:center; gap:8px;}
-.pz-x{width:44px; height:44px; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-size:18px; cursor:pointer;}
-.pz-where{font-size:13px; font-weight:800; color:var(--ink-muted);}
-.pz-screen h2{margin:0; text-align:center; font-size:22px;}
-.pz-line{margin:0; text-align:center; color:var(--ink-muted);}
+.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; overscroll-behavior:contain; background:#140f0a; color:#fff4dc; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:10px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing:border-box;}
+.pz-screen > .way-bg, .pz-screen > .way-shade{position:fixed;}
+.pz-screen > :not(i){position:relative; z-index:1; width:100%; max-width:460px; flex:none;}
+.pz-screen > .pz-x{position:fixed; z-index:3; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; width:44px;}
+.pz-x{height:44px; padding:0; border-radius:50%; border:0; background:rgba(20,14,9,.78); color:#fff4dc; font:800 18px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+.pz-screen h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.pz-watch{position:relative; display:flex; justify-content:center; align-items:flex-end;}
+.pz-watch .way-hero{position:absolute; left:max(0px, calc(50% - 205px)); bottom:-6px; height:132px; width:auto; z-index:2;}
+.pz-watch .way-light{position:absolute; left:50%; bottom:-60px; pointer-events:none;}
 .pz-lenses{display:flex; justify-content:center; gap:12px;}
-.pz-lens{width:min(240px, 62vw); aspect-ratio:1; border-radius:50%; border:6px solid var(--accent); background-color:var(--surface-2); background-repeat:no-repeat; box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 0 30px rgba(0,0,0,.5);}
-.pz-lenses.is-two .pz-lens{width:min(180px, 42vw);}
-.pz-lens.is-out{transition:background-size .9s ease-out, background-position .9s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
-.pz-clues{display:flex; justify-content:center; gap:6px; flex-wrap:wrap;}
-.pz-clue{padding:5px 12px; border-radius:999px; border:1px solid var(--surface-border); font-size:13px; font-weight:800; color:var(--ink-muted);}
-.pz-clue.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
-.pz-text{background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:8px 12px; font-size:14px;}
-.pz-text q{font-style:italic;}
-.pz-bar{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:14px;}
-.pz-stars i{font-style:normal; color:var(--surface-border); font-size:17px;}
-.pz-stars i.on{color:var(--accent);}
+.pz-lens{width:min(230px, 58vw, 30vh); aspect-ratio:1; border-radius:50%; border:5px solid #f0b93f; background-color:#2a2118; background-repeat:no-repeat; image-rendering:pixelated; box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.5);}
+.pz-lenses.is-two .pz-lens{width:min(170px, 40vw, 26vh);}
+.pz-lens.is-out{transition:background-size .65s ease-out, background-position .65s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
+.pz-text{text-align:center; font-size:15px; line-height:1.45; text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.pz-text q{font-style:italic; font-size:18px;}
+.pz-bar{display:flex; justify-content:center; align-items:center; gap:16px; min-height:44px; font:800 18px/1.2 'Baloo 2',system-ui,sans-serif;}
+.pz-stars i{font-style:normal; color:rgba(255,244,220,.28); font-size:22px;}
+.pz-stars i.on{color:#ffd56e;}
+.pz-book .pz-stars i{color:var(--surface-border); font-size:17px;} .pz-book .pz-stars i.on{color:var(--accent);}
+.pz-screen .pz-more{min-height:44px; padding:6px 16px; border:0; border-radius:14px; background:#f0b93f; color:#2b1a08; box-shadow:0 3px 0 #a06e16;}
 .pz-names{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-.pz-name{min-height:54px; padding:6px 8px; display:flex; flex-direction:column; justify-content:center; text-align:left; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
+.pz-name{min-height:54px; padding:6px 10px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:14px; border:0; background:rgba(255,244,220,.94); color:#2b1a08; font:800 15px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .pz-name:disabled{opacity:.4; cursor:default; text-decoration:line-through;}
-.pz-name.is-right{opacity:1; text-decoration:none; box-shadow:0 0 0 3px var(--accent);}
-.pz-pay{display:flex; align-items:center; gap:10px; font-size:14px;}
-.pz-back{flex:none; width:34px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--ink-muted); background:var(--surface-2); border:3px solid var(--rim, var(--surface-border));}
-.pz-pay b{display:block;} .pz-pay small{color:var(--ink-muted);}
+.pz-name.is-right{opacity:1; text-decoration:none; background:#f0b93f;}
+.pz-name:focus-visible, .pz-screen .pz-more:focus-visible, .pz-x:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
+.way-finds{position:relative; z-index:1; display:flex; justify-content:center; align-items:flex-end; gap:14px; padding-bottom:12px;}
+.way-finds img{width:104px; height:104px; border-radius:50%; object-fit:cover; image-rendering:pixelated; box-shadow:0 0 0 4px #f0b93f, 0 8px 18px rgba(0,0,0,.5);}
+.way-finds span{width:104px; font-size:76px; line-height:104px; text-align:center;}
 .pz-book{display:flex; flex-direction:column; gap:6px; max-width:760px; margin:0 auto;}
 .pz-book h3{margin:12px 0 0; font-size:14px; color:var(--page-ink);}
 .pz-count{text-align:center; font-weight:800; margin:0; color:var(--page-ink);}
@@ -75,6 +76,8 @@ function pzSolve(p, result){
   if(!out.solved) return Promise.resolve(out);
   pzStore(save);
   try{ livePushProgress(false); }catch(e){}
+  if(p.kind === 'look'){ if(out.reward) try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
+    return wayFinds(p, out.stars).then(()=> out.reward ? playRewardReveal({rewardCardIds: [out.reward]}) : null).then(()=> out); }
   if(!out.reward){ showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
   try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
   return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); return out; });
@@ -87,7 +90,8 @@ function pzMapMount(map, canvas, body){
   const done = pzDone(), save = pzLoad();
   const here = BramblewoodPuzzle.forMap(map.id).filter(p=> PZ_BUILT.includes(p.kind) && BramblewoodPuzzle.isOpen(p, done));
   here.forEach(p=> p.kind === 'look' ? pzGlints(p, canvas, save) : pzStop(p, canvas, save, body));
-  if(here.length) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms));
+  wayGiver(map, canvas);
+  if(canvas.querySelector('.pz-stop, .pz-glint')) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms));
 }
 function pzStop(p, canvas, save, body){
   const at = canvas.querySelector(`.map-node[data-lkey="${CSS.escape(p.after || '')}"]`);
@@ -96,7 +100,7 @@ function pzStop(p, canvas, save, body){
   b.type = 'button'; b.className = 'map-spot pz-stop ' + (solved ? 'is-open is-solved' : 'is-new');
   b.style.left = Math.max(8, Math.min(92, x0 + (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - 12)) + '%';
   b.dataset.pz = p.id; b.setAttribute('aria-label', TX(p.title) + ' · ' + TX('ui.pz-kind-' + p.kind));
-  b.innerHTML = `<span class="map-spot-ico">${PZ_ICON[p.kind]}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
+  b.innerHTML = `<span class="map-spot-ico">${waySpriteHTML('owl', PZ_ICON[p.kind])}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
   b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
   canvas.appendChild(b);
 }
@@ -168,7 +172,7 @@ function pzRiddle(p, onClose){
   const c = p.content, defs = getCardDefs(), answer = defs[c.answer]; if(!answer) return;
   const t = PZ_TRY[p.id] || (PZ_TRY[p.id] = {}); t.clues = t.clues || 1; t.wrong = t.wrong || [];
   let solved = !!pzLoad().s[p.id];
-  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
+  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; wayStyle(); scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
   const back = document.activeElement;
   const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
   const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
@@ -183,16 +187,14 @@ function pzRiddle(p, onClose){
   const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
   const draw = ()=>{
     const left = Math.max(1, 4 - t.clues - t.wrong.length), saved = pzLoad(), entry = saved.s[p.id];
-    scr.innerHTML = `<div class="pz-head"><button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button><span class="pz-where">${escapeHtml(pzMapName(p.mapId))}</span></div>
-      <h2>${PZ_ICON.who} ${escapeHtml(TX('ui.pz-kind-who'))}</h2>
-      <p class="pz-line">${escapeHtml(TX(p.line))}</p>
-      ${lenses(solved)}
-      <div class="pz-clues">${c.clues.map((k, i)=> `<span class="pz-clue${i < t.clues || solved ? ' on' : ''}">${escapeHtml(TX('ui.pz-clue-' + k))}</span>`).join('')}</div>
+    scr.innerHTML = `${wayBackHTML(p.mapId)}<button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>
+      <h2>${escapeHtml(TX('ui.pz-kind-who'))}</h2>
+      <div class="pz-watch"><i class="way-light" aria-hidden="true"></i>${wayHero('owl', '')}${lenses(solved)}</div>
+      ${t.clues < 2 && !solved ? `<p class="pz-text">${escapeHtml(TX(p.line))}</p>` : ''}
       ${c.clues.slice(1, solved ? c.clues.length : t.clues).map(clueText).join('')}
-      <div class="pz-bar">${solved ? `<span>${escapeHtml(TX('ui.pz-solved'))} ${pzStars(entry ? entry.stars : 1)}</span>` : `<span>${escapeHtml(TX('ui.pz-answer-now'))} ${pzStars(left)}</span>${t.clues < c.clues.length ? `<button type="button" class="btn small pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}`}</div>
+      <div class="pz-bar">${pzStars(solved ? (entry ? entry.stars : 1) : left)}${!solved && t.clues < c.clues.length ? `<button type="button" class="pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}</div>
       <div class="pz-names">${c.names.map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
-        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}><span><span aria-hidden="true">${escapeHtml(d.icon || '')}</span> ${escapeHtml(_t(d.name))}</span></button>`; }).join('')}</div>
-      ${solved || !p.reward ? '' : `<div class="pz-pay"><span class="pz-back" aria-hidden="true">?</span><span><b>${escapeHtml(TX('ui.pz-name-it'))}</b></span></div>`}`;
+        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}>${escapeHtml(_t(d.name))}</button>`; }).join('')}</div>`;
     scr.querySelector('.pz-x').onclick = close;
     const more = scr.querySelector('.pz-more'); if(more) more.onclick = ()=>{ t.clues++; draw(); };
     scr.querySelectorAll('[data-name]').forEach(b=> b.onclick = ()=>{
@@ -200,7 +202,8 @@ function pzRiddle(p, onClose){
       if(id !== c.answer){ t.wrong.push(id); draw(); showToast(TX('ui.pz-wrong', {name: _t(defs[id].name)}), 'info'); return; }
       solved = true; const clues = t.clues, wrong = t.wrong.length; draw();
       const out = scr.querySelectorAll('.pz-lens.is-out'); out.forEach(el=> el.classList.remove('is-out')); void scr.offsetWidth; out.forEach(el=> el.classList.add('is-out'));
-      setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 950);
+      wayMove(scr, 'glow');
+      setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 700);
     });
     focusNext();
   };
@@ -227,4 +230,210 @@ function pzCodex(body){
     return `${head}<div class="pz-row is-${r.state}" data-row="${escapeAttr(r.id)}"><i aria-hidden="true">${r.state === 'locked' ? '🔒' : PZ_ICON[r.kind]}</i><span><b>${escapeHtml(r.title ? TX(r.title) : kind)}</b><small>${escapeHtml(sub)}</small></span>${r.state === 'solved' ? pzStars(r.stars) : r.state === 'open' ? `<button type="button" class="btn small" data-go="${escapeAttr(r.mapId)}">${escapeHtml(TX('ui.pz-go'))}</button>` : ''}</div>`;
   }).join('')}</div>`;
   body.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = 'conquest'; conquestWorldView = false; conquestSelectedMap = b.dataset.go; conquestSelectedNodeKey = null; switchTab('play'); }));
+}
+var WAY_MOVES = {
+  hop:    [[{transform:'translateY(0) scale(.7,.5)', opacity:0}, {transform:'translateY(-34px) scale(.96,1.08)', opacity:1, offset:.5}, {transform:'none'}], 460, 'crateThunk'],
+  sway:   [[{transform:'rotate(-11deg)'}, {transform:'rotate(8deg)', offset:.4}, {transform:'rotate(-4deg)', offset:.72}, {transform:'none'}], 640, 'branchRustle'],
+  glow:   [[{transform:'scale(.94)', opacity:.25}, {transform:'scale(1.04)', opacity:1, offset:.6}, {transform:'none'}], 640, 'crystalTing'],
+  sidle:  [[{transform:'translateX(-120px)', opacity:0}, {transform:'translateX(16px)', opacity:1, offset:.6}, {transform:'translateX(-6px)', offset:.8}, {transform:'none'}], 560, 'bushRustle'],
+  splash: [[{transform:'translateY(60px) rotate(-10deg)', opacity:0}, {transform:'translateY(-26px) rotate(6deg)', opacity:1, offset:.55}, {transform:'none'}], 600, 'drip'],
+  drop:   [[{transform:'translateY(-320px)', opacity:1}, {transform:'translateY(0) scale(1.1,.86)', offset:.62}, {transform:'translateY(-10px) scale(.98,1.03)', offset:.8}, {transform:'none'}], 520, 'crateThunk'],
+  flutter:[[{transform:'translate(150px,-240px) rotate(18deg)', opacity:0}, {transform:'translate(-60px,-120px) rotate(-14deg)', opacity:1, offset:.45}, {transform:'translate(26px,-36px) rotate(8deg)', offset:.75}, {transform:'none'}], 680, 'featherFlutter'],
+  roll:   [[{transform:'translateX(-75vw) rotate(-3deg)'}, {transform:'translateX(-28vw) translateY(-7px) rotate(2deg)', offset:.45}, {transform:'translateX(-9vw) rotate(-2deg)', offset:.75}, {transform:'none'}], 680, 'merchantBell'],
+  peek:   [[{transform:'translateY(70px) scale(.3)', opacity:0}, {transform:'translateY(18px) scale(.6)', opacity:1, offset:.45}, {transform:'translateY(-12px) scale(1.06)', offset:.8}, {transform:'none'}], 640, 'bubble'],
+  leap:   [[{transform:'translate(85vw,-70px) rotate(24deg) scale(.6)', opacity:1}, {transform:'translate(-14px,0) rotate(-7deg) scale(1.18)', offset:.6}, {transform:'none'}], 420, ''],
+};
+var WAY_CURIO = {signpost:'sidle', scarecrow:'sway', beehive:'sway', crab:'sidle', lantern:'glow', ashcairn:'glow', peddler:'roll', echo:'glow', glowpool:'glow', baobab:'sway', icefish:'splash', shell:'glow', wreck:'sway', wisp:'glow',
+  anvil:'drop', eyrie:'sway', banner:'sway', kelpknot:'splash', thread:'drop', cartwheel:'roll', wolfsbane:'sidle', glassrose:'glow'};
+var WAY_SPOT = {backpack:'flutter', fieldkit:'drop', shop:'roll', shop2:'roll', shop3:'roll', shop4:'roll', shop5:'roll', hamper:'roll', wanderer:'sidle', market:'drop', codex:'flutter', gauntlet:'drop', raid:'sway', nest:'sway', forge:'glow'};
+var wayOpenNow = null;
+function wayStyle(){
+  if(document.getElementById('wayStyle')) return;
+  const s = document.createElement('style'); s.id = 'wayStyle';
+  s.textContent = `
+.way-scene{position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; overflow:hidden; background:#140f0a; color:#fff4dc; padding:0;}
+.way-scene[hidden]{display:none;}
+.way-bg{position:absolute; inset:0; background:var(--way-bg) center 40% / cover no-repeat #2a2118; image-rendering:pixelated;}
+.way-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,9,5,.42) 0, rgba(14,9,5,0) 16%, rgba(14,9,5,0) 40%, rgba(14,9,5,.8) 66%, rgba(14,9,5,.95) 100%);}
+:root[data-theme="dark"] .way-bg{filter:brightness(.72);}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .way-bg{filter:brightness(.72);} }
+.way-x{position:absolute; z-index:3; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgba(20,14,9,.78); color:#fff4dc; font:800 18px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+.way-stage{position:relative; z-index:1; flex:0 0 auto; width:100%; height:clamp(170px, 34vh, 330px); display:flex; align-items:flex-end; justify-content:center; pointer-events:none;}
+.way-stage > i{position:absolute; left:50%; pointer-events:none;}
+.way-under{bottom:-9px; width:210px; height:26px; margin-left:-105px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.58), rgba(0,0,0,0));}
+.way-light{bottom:-30px; width:380px; height:380px; margin-left:-190px; border-radius:50%; opacity:0; background:radial-gradient(closest-side, rgba(255,226,150,.75), rgba(255,200,100,.28) 45%, rgba(255,190,90,0));}
+.way-scene.is-lit .way-light{opacity:.8;}
+.way-ring{bottom:-12px; width:170px; height:44px; margin-left:-85px; border-radius:50%; border:3px solid rgba(220,244,255,.85); opacity:0;}
+.way-hero{position:relative; height:100%; max-width:min(82vw, 440px); object-fit:contain; object-position:50% 100%; image-rendering:pixelated; transform-origin:50% 100%;}
+.way-hero.is-word{height:auto; font-size:120px; line-height:1.2;}
+.way-foot{position:relative; z-index:2; width:100%; max-width:480px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:20px 20px calc(24px + env(safe-area-inset-bottom, 0px));}
+.way-foot h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff4dc; text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.way-say{display:flex; align-items:center; gap:12px; min-height:92px;}
+.way-say img{flex:none; width:72px; height:72px; object-fit:contain; object-position:50% 100%; image-rendering:pixelated;}
+.way-say img.is-round{width:60px; height:60px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px #e0b85a;}
+.way-say p{margin:0; font-size:18px; line-height:1.4;}
+.way-say b{display:block; font:800 15px/1.3 'Baloo 2',system-ui,sans-serif; color:#ffd56e;}
+.way-gift{display:flex; justify-content:center; gap:20px; margin:0; font:800 22px/1.2 'Baloo 2',system-ui,sans-serif; color:#ffd56e;}
+.way-acts{display:flex; flex-direction:column; gap:8px;}
+.way-go, .way-alt{min-height:52px; padding:8px 18px; border:0; border-radius:16px; font:800 18px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+.way-go{background:#f0b93f; color:#2b1a08; box-shadow:0 4px 0 #a06e16;}
+.way-go:active{transform:translateY(3px); box-shadow:0 1px 0 #a06e16;}
+.way-alt{min-height:44px; background:none; color:#ffe9bd; font-size:15px;}
+.way-go:focus-visible, .way-alt:focus-visible, .way-x:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
+@media (min-width:900px){ .way-stage{height:min(40vh, 380px);} .way-foot{padding-bottom:40px;} .way-scene::after{content:''; position:absolute; inset:auto 0 0; height:46%; pointer-events:none; background:radial-gradient(ellipse 46% 100% at 50% 100%, rgba(14,9,5,.55), rgba(14,9,5,0));} }
+@media (max-height:640px){ .way-stage{height:26vh;} .way-foot{gap:8px; padding-top:12px;} .way-say{min-height:72px;} }
+/* the Ambush: no button, no place to rest, straight into the fight */
+.way-scene.is-ambush .way-shade{background:radial-gradient(circle at 50% 42%, rgba(120,16,8,0) 25%, rgba(70,8,4,.82) 100%);}
+.way-scene.is-ambush{justify-content:center;} .way-scene.is-ambush .way-foot{align-items:center; text-align:center; padding-bottom:12vh;} .way-scene.is-ambush h2{font-size:40px; color:#ffdf8a;}
+.way-scene.is-ambush p{margin:0; font-size:18px;} .way-scene.is-ambush small{font-size:15px; color:#ffe9bd;}
+.way-scene.is-out{opacity:0; transition:opacity .25s;}
+/* the wandering merchant: his barrow is the scene (openWandererDeal keeps its own rows and buttons) */
+.way-scene .npc-prompt{position:relative; z-index:2; display:block; width:100%; max-width:480px; box-sizing:border-box; padding:16px 20px calc(24px + env(safe-area-inset-bottom, 0px)); border-radius:0; background:none; color:#fff4dc; box-shadow:none; animation:none;}
+.way-scene .npc-name{display:block; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif;} .way-scene .npc-prompt p{margin:8px 0; text-align:center; font-size:18px;}
+.way-scene .wd-offer{display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; margin:0; padding:10px 0; border-radius:0; background:none; border-top:1px solid rgba(255,233,189,.22);}
+.way-scene .wd-price{font-size:15px;} .way-scene .wd-offer .btn{grid-column:2; grid-row:1 / span 2; align-self:center; margin:0; min-height:48px;}
+.way-scene .wd-offer .btn.primary{background:#f0b93f; color:#2b1a08; border:0; box-shadow:0 4px 0 #a06e16;}
+.way-scene .wd-have{text-align:center; margin:4px 0 8px; font-size:14px;} .way-scene .wd-actions{justify-content:center;} .way-scene .wd-actions .btn{min-height:44px; background:none; border:0; box-shadow:none; color:#ffe9bd; font-size:15px;}
+`;
+  document.head.appendChild(s);
+}
+function wayBg(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), pick = [mapId, MAP_ART_ALIAS[mapId], m && m.parent, 'm1'].find(x=> x && ART19_BF.has(x)); return artUrl('battlefields/' + pick); }
+function wayHero(art, word){ const src = wayArtUrl(art); return src ? `<img class="way-hero" src="${escapeAttr(src)}" alt="" data-fb="${escapeAttr(word || '')}" onerror="const s=document.createElement('span');s.className='way-hero is-word';s.textContent=this.dataset.fb;this.replaceWith(s)">` : `<span class="way-hero is-word" aria-hidden="true">${escapeHtml(word || '✨')}</span>`; }
+function wayStageHTML(art, word){ return `<div class="way-stage" aria-hidden="true"><i class="way-light"></i><i class="way-ring"></i><i class="way-ring"></i><i class="way-under"></i>${wayHero(art, word)}</div>`; }
+function wayBackHTML(mapId){ return `<i class="way-bg" style="--way-bg:url('${escapeAttr(wayBg(mapId))}')"></i><i class="way-shade"></i>`; }
+function wayMove(scr, move){
+  const m = WAY_MOVES[move] || WAY_MOVES.hop, hero = scr.querySelector('.way-hero'), runs = [];
+  if(move === 'glow') scr.classList.add('is-lit');
+  try{ if(m[2] && SoundKit[m[2]]) SoundKit[m[2]](); }catch(e){}
+  if(pzCalm() || !hero || !hero.animate) return ()=>{};
+  runs.push(hero.animate(m[0], {duration:m[1], easing:'cubic-bezier(.3,.7,.3,1)'}));
+  if(move === 'glow') runs.push(scr.querySelector('.way-light').animate([{opacity:0, transform:'scale(.3)'}, {opacity:1, transform:'scale(1.1)', offset:.6}, {opacity:.8, transform:'none'}], {duration:m[1]}));
+  if(move === 'splash' || move === 'drop' || move === 'hop') scr.querySelectorAll('.way-ring').forEach((r, i)=> runs.push(r.animate([{opacity:0, transform:'scale(.2)'}, {opacity:.9, transform:'scale(.6)', offset:.3}, {opacity:0, transform:'scale(1.7)'}], {duration:420, delay:move === 'splash' ? 40 + i * 130 : 220 + i * 40})));
+  if(move === 'leap') runs.push(scr.querySelector('.way-bg').animate([{transform:'none'}, {transform:'translate(-9px,5px) scale(1.03)', offset:.62}, {transform:'translate(6px,-4px) scale(1.03)', offset:.78}, {transform:'none'}], {duration:560}));
+  return ()=> runs.forEach(a=>{ try{ a.finish(); }catch(e){} });
+}
+function wayCount(scr, gifts){
+  const g = scr.querySelector('.way-gift'); if(!g || !gifts || !gifts.length) return;
+  g.hidden = false; g.innerHTML = gifts.map(x=> `<span>${x}</span>`).join('');
+  if(!pzCalm()) g.querySelectorAll('span').forEach((x, i)=> x.animate([{transform:'translateY(-60px) scale(.3)', opacity:0}, {transform:'translateY(4px) scale(1.25)', opacity:1, offset:.6}, {transform:'none'}], {duration:420, delay:i * 80, fill:'backwards', easing:'cubic-bezier(.3,.7,.3,1)'}));
+  try{ SoundKit.coinRegister(); }catch(e){}
+}
+function wayScene(o){
+  wayStyle(); if(wayOpenNow) wayOpenNow.close();
+  const scr = document.createElement('div'), back = document.activeElement; let done = null, gone = false;
+  scr.className = 'way-scene'; scr.dataset.move = o.move || 'hop'; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', o.name);
+  scr.innerHTML = `${wayBackHTML(o.map)}<button type="button" class="way-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>${wayStageHTML(o.art, o.word)}
+    <div class="way-foot"><h2>${escapeHtml(o.name)}</h2><div class="way-say" aria-live="polite" hidden></div><p class="way-gift" hidden></p><div class="way-acts"></div></div>`;
+  const tell = k=>{ const d = done; done = null; if(d) d(k); };
+  const close = ()=>{ if(gone) return; gone = true; wayOpenNow = null; document.removeEventListener('keydown', onKey, true); clearInterval(watch); scr.remove(); document.body.classList.remove('pz-open'); try{ back && back.isConnected && back.focus({preventScroll:true}); }catch(e){} tell(-1); };
+  const onKey = e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } else if(e.key === 'Tab'){ const f = [...scr.querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); (f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length] || f[0]).focus(); } };
+  const tab0 = currentTab, watch = setInterval(()=>{ if(currentTab !== tab0 || (matchState && !matchState.over)) close(); }, 300);
+  document.body.appendChild(scr); document.body.classList.add('pz-open'); document.addEventListener('keydown', onKey, true);
+  scr.querySelector('.way-x').onclick = close;
+  let end = wayMove(scr, o.move);
+  scr.addEventListener('pointerdown', ()=>{ end(); });
+  scr.addEventListener('click', e=>{ if(e.target.closest('button')) return; const only = scr.querySelectorAll('.way-acts button'); if(only.length === 1) only[0].click(); });
+  const S = {scr, close, open: ()=> !gone, gift: g=> wayCount(scr, g),
+    hero(art, move){ const h = scr.querySelector('.way-hero'); if(h) h.outerHTML = wayHero(art, ''); end = wayMove(scr, move); },
+    ask(line, choices){
+      if(gone) return Promise.resolve(-1);
+      const say = scr.querySelector('.way-say'), acts = scr.querySelector('.way-acts');
+      say.hidden = !line; if(line){ const sp = line.who ? speakerFor(line.who) : null, d = sp && sp.card && getCardDefs()[sp.card], pt = sp && window.StoryUI && StoryUI.portrait ? StoryUI.portrait(line.who, sp.art || (d && d.art)) : null;
+        say.innerHTML = `${pt && pt.src ? `<img class="${pt.cut ? '' : 'is-round'}" src="${escapeAttr(pt.src)}" alt="">` : ''}<p>${sp ? `<b>${escapeHtml(sp.name)}</b>` : ''}<span>${escapeHtml(line.text)}</span></p>`;
+        if(!pzCalm() && say.animate) say.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); }
+      acts.innerHTML = choices.map((c, i)=> `<button type="button" class="${i ? 'way-alt' : 'way-go'}">${escapeHtml(c)}</button>`).join('');
+      const bs = [...acts.children]; bs.forEach((b, i)=> b.onclick = ()=>{ bs.forEach(x=> x.onclick = null); tell(i); }); bs[0].focus({preventScroll:true});
+      return new Promise(r=>{ done = r; });
+    }};
+  wayOpenNow = S; return S;
+}
+async function wayTalk(S, id, last, onReply){
+  const L = (dialogueScript(id) || {lines:[]}).lines, at = {}, replies = []; let act = null, i = 0, guard = 0;
+  L.forEach((l, k)=>{ if(l.label) at[l.label] = k; });
+  const after = (l, k)=> l.goto === '__end' ? L.length : l.goto && at[l.goto] != null ? at[l.goto] : k + 1;
+  while(i < L.length && guard++ < 50){
+    const l = L[i]; if(l.act) act = l.act;
+    const ops = l.options, n = after(l, i), pick = await S.ask(l, ops ? ops.map(o=> o.label) : [n >= L.length ? last : 'Next']);
+    if(pick < 0) return {replies, act:null, left:true};
+    if(ops){ const o = ops[pick]; replies.push(o.label); if(o.act) act = o.act; if(onReply) onReply(o.label, S); i = o.goto && at[o.goto] != null ? at[o.goto] : i + 1; } else i = n;
+  }
+  return {replies, act, left:false};
+}
+async function wayCurio(c, el){
+  const seen = !!loadDialogueFlags()['seen:' + c.dialogue], S = wayScene({map:c.map, art:c.key, word:c.icon, name:_t(c.name), move:WAY_CURIO[c.key]});
+  if(seen){ await S.ask({text:_t(CURIO_AFTER[Math.floor(Math.random() * CURIO_AFTER.length)])}, [TX('ui.way-back')]); return S.close(); }
+  const r = await wayTalk(S, c.dialogue, TX('ui.way-back')); S.close(); if(r.left) return;
+  setDialogueFlag('seen:' + c.dialogue, true); if(el && el.isConnected){ fadeNewBang(el); el.classList.add('is-done'); }
+  if(r.act) return performDialogueAct(r.act);
+  if(HIDDEN_SKIRMISHES.some(h=> (h.reveal || {}).curiosity === c.dialogue)) renderPlay();
+}
+async function wayWell(el){
+  const S = wayScene({map:'m1', art:'well', word:'🪣', name:TX('ui.fix3-old-well'), move:'splash'});
+  if(loadDialogueFlags()['seen:well_m1']){ await S.ask({text:TX('toast.the-water-is-still-something-down')}, [TX('ui.way-back')]); return S.close(); }
+  let paid = false;
+  const r = await wayTalk(S, 'well_m1', TX('ui.way-back'), label=>{ if(label !== 'Toss in a leaf.' || paid) return; paid = true; setDialogueFlag('seen:well_m1', true);
+    grantCurrency('gold', 25); saveCurrencies(); S.gift([mapleLeafIconHTML() + ' +25']); wayMove(S.scr, 'splash'); });
+  S.close(); if(r.left && !paid) return;
+  setDialogueFlag('seen:well_m1', true); if(el && el.isConnected){ fadeNewBang(el); el.classList.add('is-done'); }
+}
+async function waySmallCave(el){
+  const S = wayScene({map:'m2', art:'cave', word:'🕳️', name:_t('A small cave'), move:'glow'}), n = ()=> Number(loadDialogueFlags()['cave_m2_talks'] || 0);
+  if(n() >= CAVE_M2_LINES.length){ S.hero('dweller', 'peek'); await S.ask({text:_t('The cave dweller waves its little shell at you.')}, [TX('ui.way-back')]); return S.close(); }
+  while(S.open()){
+    const k = n(), last = k + 1 === CAVE_M2_LINES.length; setDialogueFlag('cave_m2_talks', k + 1); if(el && el.isConnected) fadeNewBang(el);
+    if(last){ unlockCardForPlayer('tiny-cave-dweller', 'secret'); if(el && el.isConnected){ el.classList.remove('is-new'); el.classList.add('is-done'); } S.hero('dweller', 'peek'); S.gift([TX('toast.tiny-cave-dweller-joined-your-nest')]); }
+    const pick = await S.ask({text:_t(CAVE_M2_LINES[k])}, last ? [TX('ui.way-back')] : [TX('ui.way-closer'), TX('ui.way-back')]);
+    if(last || pick !== 0) break; try{ SoundKit.drip(); }catch(e){}
+  }
+  S.close();
+}
+async function wayCourier(id, mapId, el){
+  const pack = getShopPacks().find(p=> p.id === id) || {};
+  const S = wayScene({map:mapId, art:'courier', word:'🐭', name:_t(pack.name || ''), move:'drop'});
+  const pick = await S.ask({who:'mouse', text:TX('ui.way-delivery')}, [TX('ui.way-open')]); S.close();
+  if(pick === 0 && openFreePack(id) && el && el.isConnected) el.remove();
+}
+async function waySpot(sp, gifts){
+  const S = wayScene({map:sp.map, art:sp.key, word:sp.icon, name:_t(sp.name), move:WAY_SPOT[sp.key]});
+  if(gifts) S.gift(gifts);
+  const r = DIALOGUES[sp.dialogue] ? await wayTalk(S, sp.dialogue, TX('ui.way-in')) : {left:(await S.ask(null, [TX('ui.way-in')])) < 0};
+  S.close(); if(sp.dialogue) setDialogueFlag('seen:' + sp.dialogue, true);
+  if(!r.left) sp.go();
+}
+function wayGiver(map, canvas){
+  if(!errandsOpen()) return; const e = loadErrands(), o = e.offers.find(x=> !x.met), t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
+  const pawn = canvas.querySelector('.map-pawn'), sp = speakerFor(t.who), b = document.createElement('button');
+  b.type = 'button'; b.className = 'map-spot pz-stop way-giver is-new'; b.setAttribute('aria-label', _t(sp.name));
+  b.style.left = Math.max(10, Math.min(90, (pawn ? parseFloat(pawn.style.left) || 50 : 50) + 12)) + '%'; b.style.top = Math.max(12, Math.min(88, pawn ? parseFloat(pawn.style.top) || 50 : 50)) + '%';
+  b.innerHTML = `<span class="map-spot-ico">${waySpriteHTML(t.who, sp.icon)}</span><span class="map-spot-new">!</span>`;
+  b.onclick = ev=>{ ev.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit || mapTileBlocked(b)) return; wayErrand(t, map.id).then(ok=>{ if(ok && b.isConnected) b.remove(); }); };
+  canvas.appendChild(b);
+}
+async function wayErrand(t, mapId){
+  errandScript(t);
+  const S = wayScene({map:mapId, art:t.who, word:speakerFor(t.who).icon, name:_t(t.title), move:'sidle'}), rw = errandReward(t);
+  S.gift([`✨ ${rw.dust}`, `${mapleLeafIconHTML()} ${rw.gold}`].concat(t.shard ? [escapeHtml(_t((getCardDefs()['iron-shard'] || {}).name || ''))] : []));
+  const r = await wayTalk(S, 'errand:' + t.id, TX('ui.way-back'), label=>{ if(label === 'I’ll do it.' && acceptErrand(t.id)) wayMove(S.scr, 'hop'); });
+  S.close(); if(!r.replies.length) return false;
+  const e = loadErrands(); e.offers.forEach(x=>{ if(x.tid === t.id) x.met = true; }); saveErrands(e); return true;
+}
+function wayBarrow(ov, w){
+  wayStyle(); ov.classList.add('way-scene'); ov.querySelectorAll('.way-bg, .way-shade, .way-stage, .way-x').forEach(x=> x.remove());
+  const face = ov.querySelector('.npc-face'); if(face) face.remove();
+  ov.insertAdjacentHTML('afterbegin', `${wayBackHTML(w.mapId)}<button type="button" class="way-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>${wayStageHTML(w.id, w.icon)}`);
+  ov.querySelector('.way-x').onclick = ()=> ov.querySelector('[data-wd-close]').click(); wayMove(ov, 'roll');
+}
+function wayAmbush(el, hb, mapId){
+  wayStyle(); if(!el.isConnected) return; const card = el.querySelector('.ambush-pop-card'); el.classList.add('way-scene', 'is-ambush');
+  el.innerHTML = `${wayBackHTML(mapId)}${wayStageHTML(hb ? 'raider-bird' : 'raider-otter', hb ? '🐦' : '🦦')}<div class="way-foot">${card ? [...card.children].filter(x=> !x.classList.contains('ambush-pop-ico')).map(x=> x.outerHTML.replace(/^<h3>(.*)<\/h3>$/, '<h2>$1</h2>')).join('') : ''}</div>`;
+  wayMove(el, 'leap');
+}
+async function wayFinds(p, stars){
+  const glints = p.content.glints.filter(g=> !g.decoy), S = wayScene({map:p.mapId, art:'', word:'', name:TX(p.title), move:'hop'}), stage = S.scr.querySelector('.way-stage');
+  stage.querySelector('.way-hero').remove(); S.scr.classList.add('is-lit');
+  stage.insertAdjacentHTML('beforeend', `<div class="way-finds">${glints.map(pzGlintArt).join('')}</div>`);
+  if(!pzCalm()) stage.querySelectorAll('.way-finds > *').forEach((x, i)=> x.animate([{transform:`translate(${(i - 1) * 150}px,-220px) scale(.4)`, opacity:0}, {transform:'translateY(6px) scale(1.12)', opacity:1, offset:.7}, {transform:'none'}], {duration:420, delay:i * 90, fill:'backwards', easing:'cubic-bezier(.3,.7,.3,1)'}));
+  try{ SoundKit.crystalTing(); }catch(e){}
+  S.gift([pzStars(stars)]);
+  await S.ask({text:TX(p.tip)}, [p.reward ? TX('ui.way-take') : TX('ui.way-back')]); S.close();
 }

@@ -16,7 +16,7 @@ SCENE, BLD = 'art/village/scene.webp', 'art/village/buildings.webp'
 T = {
  # map curiosities (MAP_CURIOSITIES)
  'signpost': ('sergeant-bramblefox', 'i'), 'scarecrow': ('straw-training-dummy', 'u', (78, 0, 128, 128), 'big'), 'beehive': ('nest', 'u', (50, 0, 128, 54), 'big'),
- 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'i', (39, 72, 63, 112), 'big'), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
+ 'bottle': ('shell-drop-gull', 'i'), 'crab': ('driftwood-crab', 'u'), 'lantern': ('parish-sergeant', 'i', (39, 72, 55, 93), 'big'), 'ashcairn': (BLD, 'a', (443, 494, 534, 588), 'big'),
  'peddler': ('ore-smelter-mole', 'u'), 'echo': ('torch', 'u', None, 'big'), 'glowpool': ('glowworm-cluster', 'u'), 'baobab': ('old-willow-of-the-ford', 'u'), 'drum': ('rivergate-drummer', 'u'),
  'icefish': ('ice-fish', 'u', None, 'big'), 'shell': ('moonshell-snail', 'u', None, 'big'), 'wreck': ('barnacle-fortress', 'u', None, 'big'), 'wisp': ('marsh-wisp', 'u', None, 'big'), 'anvil': ('tempering-stone', 'u', None, 'big'),
  'bones': ('bone-diviner', 'u'), 'kelpknot': ('kelpborn-otter', 'u'), 'thread': ('gallery-orb-weaver', 'u', None, 'big'), 'cartwheel': ('pack-mule', 'i', None, 'big'), 'antler': ('ur-elk', 'u', None, 'big', 'sky'),

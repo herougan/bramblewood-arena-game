@@ -7237,12 +7237,8 @@
  "Something glints here": "这里有东西在闪",
  "{name}: not that one.": "{name}：不是这个。",
  "Close-up": "特写",
- "Its words": "它的话",
- "Its skills": "它的技能",
  "No skills.": "没有技能。",
- "Answer now:": "现在回答：",
  "Next clue": "下一条线索",
- "Name it right": "说对名字",
  "Not {name}.": "不是{name}。",
  "Solved!": "解开了！",
  "A {rarity} card": "一张{rarity}卡牌",
@@ -7269,5 +7265,11 @@
  "Top 50": "前 50 名",
  "Guest: not on the board": "游客：不上榜",
  "Win Map {n} to grow": "赢下地图 {n} 即可扩建",
- "Village": "村庄"
+ "Village": "村庄",
+ "Back to the road": "回到路上",
+ "Lean closer": "再靠近些",
+ "Open it": "打开",
+ "Let’s go": "走吧",
+ "Take it": "收下",
+ "Delivery! With the compliments of the road.": "送货啦！大路送你的礼物。"
 }

@@ -7237,12 +7237,8 @@
  "Something glints here": "何かが光っている",
  "{name}: not that one.": "{name}：それではない。",
  "Close-up": "クローズアップ",
- "Its words": "そのことば",
- "Its skills": "そのスキル",
  "No skills.": "スキルなし。",
- "Answer now:": "今答えると：",
  "Next clue": "次のヒント",
- "Name it right": "名前を当てよう",
  "Not {name}.": "{name}ではない。",
  "Solved!": "解けた！",
  "A {rarity} card": "{rarity}カード1枚",
@@ -7269,5 +7265,11 @@
  "Top 50": "トップ50",
  "Guest: not on the board": "ゲスト：ランキング対象外",
  "Win Map {n} to grow": "マップ{n}に勝つと広がる",
- "Village": "村"
+ "Village": "村",
+ "Back to the road": "道に戻る",
+ "Lean closer": "のぞきこむ",
+ "Open it": "開ける",
+ "Let’s go": "行こう",
+ "Take it": "受け取る",
+ "Delivery! With the compliments of the road.": "お届けもの！街道からの贈りものです。"
 }

@@ -7236,12 +7236,8 @@
  "Something glints here": "May kumikinang dito",
  "{name}: not that one.": "{name}: hindi iyan.",
  "Close-up": "Malapitan",
- "Its words": "Mga salita nito",
- "Its skills": "Mga kakayahan nito",
  "No skills.": "Walang kakayahan.",
- "Answer now:": "Sumagot na:",
  "Next clue": "Susunod na pahiwatig",
- "Name it right": "Pangalanan nang tama",
  "Not {name}.": "Hindi {name}.",
  "Solved!": "Nalutas!",
  "A {rarity} card": "Isang {rarity} na baraha",
@@ -7268,5 +7264,11 @@
  "Top 50": "Nangungunang 50",
  "Guest: not on the board": "Bisita: wala sa talaan",
  "Win Map {n} to grow": "Ipanalo ang Mapa {n} para lumago",
- "Village": "Nayon"
+ "Village": "Nayon",
+ "Back to the road": "Balik sa daan",
+ "Lean closer": "Lumapit pa",
+ "Open it": "Buksan",
+ "Let’s go": "Tara na",
+ "Take it": "Kunin",
+ "Delivery! With the compliments of the road.": "Delivery! Handog ng daan."
 }

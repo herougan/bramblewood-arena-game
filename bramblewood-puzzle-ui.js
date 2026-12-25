@@ -34,33 +34,34 @@ function pzStyle(){
 @keyframes pzShake{0%,100%{translate:0;} 25%{translate:-5px;} 75%{translate:5px;}}
 .pz-chip{pointer-events:auto; align-self:flex-end; display:flex; align-items:center; gap:6px; min-height:36px; padding:4px 14px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
 .pz-chip b{letter-spacing:2px; color:var(--accent);}
-.map-spot.pz-stop.is-solved .map-spot-ico{opacity:.75; box-shadow:0 4px 10px rgba(0,0,0,.4);}
-.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));}
-.pz-screen > *{width:100%; max-width:460px; flex:none;}
-.pz-head{display:flex; justify-content:space-between; align-items:center; gap:8px;}
-.pz-x{width:44px; height:44px; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-size:18px; cursor:pointer;}
-.pz-where{font-size:13px; font-weight:800; color:var(--ink-muted);}
-.pz-screen h2{margin:0; text-align:center; font-size:22px;}
-.pz-line{margin:0; text-align:center; color:var(--ink-muted);}
+.pz-screen{position:fixed; inset:0; z-index:1200; overflow-y:auto; overscroll-behavior:contain; background:#140f0a; color:#fff4dc; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:10px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing:border-box;}
+.pz-screen > .way-bg, .pz-screen > .way-shade{position:fixed;}
+.pz-screen > :not(i){position:relative; z-index:1; width:100%; max-width:460px; flex:none;}
+.pz-screen > .pz-x{position:fixed; z-index:3; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; width:44px;}
+.pz-x{height:44px; padding:0; border-radius:50%; border:0; background:rgba(20,14,9,.78); color:#fff4dc; font:800 18px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+.pz-screen h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.pz-watch{position:relative; display:flex; justify-content:center; align-items:flex-end;}
+.pz-watch .way-hero{position:absolute; left:max(0px, calc(50% - 205px)); bottom:-6px; height:132px; width:auto; z-index:2;}
+.pz-watch .way-light{position:absolute; left:50%; bottom:-60px; pointer-events:none;}
 .pz-lenses{display:flex; justify-content:center; gap:12px;}
-.pz-lens{width:min(240px, 62vw); aspect-ratio:1; border-radius:50%; border:6px solid var(--accent); background-color:var(--surface-2); background-repeat:no-repeat; box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 0 30px rgba(0,0,0,.5);}
-.pz-lenses.is-two .pz-lens{width:min(180px, 42vw);}
-.pz-lens.is-out{transition:background-size .9s ease-out, background-position .9s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
-.pz-clues{display:flex; justify-content:center; gap:6px; flex-wrap:wrap;}
-.pz-clue{padding:5px 12px; border-radius:999px; border:1px solid var(--surface-border); font-size:13px; font-weight:800; color:var(--ink-muted);}
-.pz-clue.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
-.pz-text{background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:8px 12px; font-size:14px;}
-.pz-text q{font-style:italic;}
-.pz-bar{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:14px;}
-.pz-stars i{font-style:normal; color:var(--surface-border); font-size:17px;}
-.pz-stars i.on{color:var(--accent);}
+.pz-lens{width:min(230px, 58vw, 30vh); aspect-ratio:1; border-radius:50%; border:5px solid #f0b93f; background-color:#2a2118; background-repeat:no-repeat; image-rendering:pixelated; box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.5);}
+.pz-lenses.is-two .pz-lens{width:min(170px, 40vw, 26vh);}
+.pz-lens.is-out{transition:background-size .65s ease-out, background-position .65s ease-out; background-size:100% auto !important; background-position:50% 50% !important;}
+.pz-text{text-align:center; font-size:15px; line-height:1.45; text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.pz-text q{font-style:italic; font-size:18px;}
+.pz-bar{display:flex; justify-content:center; align-items:center; gap:16px; min-height:44px; font:800 18px/1.2 'Baloo 2',system-ui,sans-serif;}
+.pz-stars i{font-style:normal; color:rgba(255,244,220,.28); font-size:22px;}
+.pz-stars i.on{color:#ffd56e;}
+.pz-book .pz-stars i{color:var(--surface-border); font-size:17px;} .pz-book .pz-stars i.on{color:var(--accent);}
+.pz-screen .pz-more{min-height:44px; padding:6px 16px; border:0; border-radius:14px; background:#f0b93f; color:#2b1a08; box-shadow:0 3px 0 #a06e16;}
 .pz-names{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-.pz-name{min-height:54px; padding:6px 8px; display:flex; flex-direction:column; justify-content:center; text-align:left; border-radius:14px; border:1px solid var(--surface-border); background:var(--surface); color:var(--ink); font-weight:800; font-size:14px; cursor:pointer;}
+.pz-name{min-height:54px; padding:6px 10px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:14px; border:0; background:rgba(255,244,220,.94); color:#2b1a08; font:800 15px/1.2 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .pz-name:disabled{opacity:.4; cursor:default; text-decoration:line-through;}
-.pz-name.is-right{opacity:1; text-decoration:none; box-shadow:0 0 0 3px var(--accent);}
-.pz-pay{display:flex; align-items:center; gap:10px; font-size:14px;}
-.pz-back{flex:none; width:34px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--ink-muted); background:var(--surface-2); border:3px solid var(--rim, var(--surface-border));}
-.pz-pay b{display:block;} .pz-pay small{color:var(--ink-muted);}
+.pz-name.is-right{opacity:1; text-decoration:none; background:#f0b93f;}
+.pz-name:focus-visible, .pz-screen .pz-more:focus-visible, .pz-x:focus-visible{outline:3px solid #fff4dc; outline-offset:2px;}
+.way-finds{position:relative; z-index:1; display:flex; justify-content:center; align-items:flex-end; gap:14px; padding-bottom:12px;}
+.way-finds img{width:104px; height:104px; border-radius:50%; object-fit:cover; image-rendering:pixelated; box-shadow:0 0 0 4px #f0b93f, 0 8px 18px rgba(0,0,0,.5);}
+.way-finds span{width:104px; font-size:76px; line-height:104px; text-align:center;}
 .pz-book{display:flex; flex-direction:column; gap:6px; max-width:760px; margin:0 auto;}
 .pz-book h3{margin:12px 0 0; font-size:14px; color:var(--page-ink);}
 .pz-count{text-align:center; font-weight:800; margin:0; color:var(--page-ink);}
@@ -82,6 +83,8 @@ function pzSolve(p, result){
   if(!out.solved) return Promise.resolve(out);
   pzStore(save);
   try{ livePushProgress(false); }catch(e){}
+  if(p.kind === 'look'){ if(out.reward) try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); } // paid first: closing the scene never loses the card
+    return wayFinds(p, out.stars).then(()=> out.reward ? playRewardReveal({rewardCardIds: [out.reward]}) : null).then(()=> out); }
   if(!out.reward){ showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
   try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
   return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); return out; });
@@ -96,7 +99,8 @@ function pzMapMount(map, canvas, body){
   const done = pzDone(), save = pzLoad();
   const here = BramblewoodPuzzle.forMap(map.id).filter(p=> PZ_BUILT.includes(p.kind) && BramblewoodPuzzle.isOpen(p, done));
   here.forEach(p=> p.kind === 'look' ? pzGlints(p, canvas, save) : pzStop(p, canvas, save, body));
-  if(here.length) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms)); // after the map's own stops have settled, and again for a late sign-in banner
+  wayGiver(map, canvas); // 2026-12-25 (MAPACT1): somebody with a favour to ask
+  if(canvas.querySelector('.pz-stop, .pz-glint')) [1100, 3200].forEach(ms=> setTimeout(()=>{ if(canvas.isConnected) pzClear(canvas); }, ms)); // after the map's own stops have settled, and again for a late sign-in banner
 }
 function pzStop(p, canvas, save, body){
   const at = canvas.querySelector(`.map-node[data-lkey="${CSS.escape(p.after || '')}"]`);
@@ -105,7 +109,7 @@ function pzStop(p, canvas, save, body){
   b.type = 'button'; b.className = 'map-spot pz-stop ' + (solved ? 'is-open is-solved' : 'is-new');
   b.style.left = Math.max(8, Math.min(92, x0 + (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - 12)) + '%';
   b.dataset.pz = p.id; b.setAttribute('aria-label', TX(p.title) + ' · ' + TX('ui.pz-kind-' + p.kind));
-  b.innerHTML = `<span class="map-spot-ico">${PZ_ICON[p.kind]}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
+  b.innerHTML = `<span class="map-spot-ico">${waySpriteHTML('owl', PZ_ICON[p.kind])}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
   b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
   canvas.appendChild(b);
 }
@@ -180,7 +184,7 @@ function pzRiddle(p, onClose){
   const c = p.content, defs = getCardDefs(), answer = defs[c.answer]; if(!answer) return;
   const t = PZ_TRY[p.id] || (PZ_TRY[p.id] = {}); t.clues = t.clues || 1; t.wrong = t.wrong || [];
   let solved = !!pzLoad().s[p.id];
-  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
+  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen'; wayStyle(); scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX('ui.pz-kind-who'));
   const back = document.activeElement;
   const close = ()=>{ if(!scr.isConnected) return; scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', onKey); try{ back && back.focus && back.focus({preventScroll: true}); }catch(e){} if(onClose) onClose(); };
   const onKey = e=>{ if(e.key === 'Escape' && !document.querySelector('.rr-stage')) close(); };
@@ -195,16 +199,14 @@ function pzRiddle(p, onClose){
   const focusNext = ()=>{ const el = scr.querySelector('.pz-more') || scr.querySelector('.pz-name:not(:disabled)') || scr.querySelector('.pz-x'); if(el) el.focus({preventScroll: true}); };
   const draw = ()=>{
     const left = Math.max(1, 4 - t.clues - t.wrong.length), saved = pzLoad(), entry = saved.s[p.id];
-    scr.innerHTML = `<div class="pz-head"><button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button><span class="pz-where">${escapeHtml(pzMapName(p.mapId))}</span></div>
-      <h2>${PZ_ICON.who} ${escapeHtml(TX('ui.pz-kind-who'))}</h2>
-      <p class="pz-line">${escapeHtml(TX(p.line))}</p>
-      ${lenses(solved)}
-      <div class="pz-clues">${c.clues.map((k, i)=> `<span class="pz-clue${i < t.clues || solved ? ' on' : ''}">${escapeHtml(TX('ui.pz-clue-' + k))}</span>`).join('')}</div>
+    scr.innerHTML = `${wayBackHTML(p.mapId)}<button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>
+      <h2>${escapeHtml(TX('ui.pz-kind-who'))}</h2>
+      <div class="pz-watch"><i class="way-light" aria-hidden="true"></i>${wayHero('owl', '')}${lenses(solved)}</div>
+      ${t.clues < 2 && !solved ? `<p class="pz-text">${escapeHtml(TX(p.line))}</p>` : ''}
       ${c.clues.slice(1, solved ? c.clues.length : t.clues).map(clueText).join('')}
-      <div class="pz-bar">${solved ? `<span>${escapeHtml(TX('ui.pz-solved'))} ${pzStars(entry ? entry.stars : 1)}</span>` : `<span>${escapeHtml(TX('ui.pz-answer-now'))} ${pzStars(left)}</span>${t.clues < c.clues.length ? `<button type="button" class="btn small pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}`}</div>
+      <div class="pz-bar">${pzStars(solved ? (entry ? entry.stars : 1) : left)}${!solved && t.clues < c.clues.length ? `<button type="button" class="pz-more">${escapeHtml(TX('ui.pz-next-clue'))}</button>` : ''}</div>
       <div class="pz-names">${c.names.map(id=>{ const d = defs[id]; if(!d) return ''; const right = solved && id === c.answer;
-        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}><span><span aria-hidden="true">${escapeHtml(d.icon || '')}</span> ${escapeHtml(_t(d.name))}</span></button>`; }).join('')}</div>
-      ${solved || !p.reward ? '' : `<div class="pz-pay"><span class="pz-back" aria-hidden="true">?</span><span><b>${escapeHtml(TX('ui.pz-name-it'))}</b></span></div>`}`;
+        return `<button type="button" class="pz-name${right ? ' is-right' : ''}" data-name="${escapeAttr(id)}"${solved || t.wrong.includes(id) ? ' disabled' : ''}>${escapeHtml(_t(d.name))}</button>`; }).join('')}</div>`;
     scr.querySelector('.pz-x').onclick = close;
     const more = scr.querySelector('.pz-more'); if(more) more.onclick = ()=>{ t.clues++; draw(); };
     scr.querySelectorAll('[data-name]').forEach(b=> b.onclick = ()=>{
@@ -213,7 +215,8 @@ function pzRiddle(p, onClose){
       solved = true; const clues = t.clues, wrong = t.wrong.length; draw();
       // the zoom-out: draw() starts it zoomed out already, so set the crop back for one frame and let it travel
       const out = scr.querySelectorAll('.pz-lens.is-out'); out.forEach(el=> el.classList.remove('is-out')); void scr.offsetWidth; out.forEach(el=> el.classList.add('is-out'));
-      setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 950);
+      wayMove(scr, 'glow'); // the owl's stone lights up
+      setTimeout(()=> pzSolve(p, {answer: id, clues, wrong}).then(()=>{ if(scr.isConnected) draw(); }), pzCalm() ? 0 : 700);
     });
     focusNext();
   };

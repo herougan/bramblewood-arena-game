@@ -616,10 +616,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "toast.your-main-deck-has-cards-it-2": "Your main deck has {v1} cards. It needs exactly {DECK_SIZE} before queueing. Open Deck from Home to adjust it.",
   "dialog.your-opponent-left-the-match": "Your opponent left the match.",
   "toast.this-browser": "(this browser)",
-  "toast.in-the-pack-3-kibble-and": "🎒 In the pack: 🦴 3 Kibble and ✨ 40 Dust.",
   "toast.tiny-cave-dweller-joined-your-nest": "🐚 Tiny Cave Dweller joined your Nest, gold shell and all.",
   "toast.the-water-is-still-something-down": "💧 The water is still. Something down there remembers you.",
-  "toast.a-leaf-floats-back-up-with": "🍁 A leaf floats back up… with friends. +25 Maple Leaves.",
   "toast.level": "⭐ Level {after}!{v2}",
   "toast.xp": "✨ +{total} XP — {v2}",
   "toast.field-kit": "🎒 Field kit: {v1}",
@@ -692,7 +690,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.tower-refunded": "⚡ {n} Energy refunded: a lost Spire floor costs nothing.",
   "results.tower-replay": "A cleared Spire floor: free to fight again, no reward.",
   "toast.dust-maple-leaves": "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}",
-  "toast.errand-taken": "📌 Quest taken: {label}",
   "dialog.abandon-this-run-you-keep-the": "Abandon this run? You keep the rewards for the wins so far.",
   "results.vs": "VS",
   "results.rounds": "{rounds} rounds{v2}{v3}",
@@ -5701,12 +5698,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-glint": "Something glints here",
   "ui.pz-decoy": "{name}: not that one.",
   "ui.pz-clue-closeup": "Close-up",
-  "ui.pz-clue-words": "Its words",
-  "ui.pz-clue-skills": "Its skills",
   "ui.pz-no-skills": "No skills.",
-  "ui.pz-answer-now": "Answer now:",
   "ui.pz-next-clue": "Next clue",
-  "ui.pz-name-it": "Name it right",
   "ui.pz-wrong": "Not {name}.",
   "ui.pz-solved": "Solved!",
   "ui.pz-got": "{name} joins your collection.",
@@ -5752,7 +5745,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
-  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.way-back": "Back to the road",
+  "ui.way-closer": "Lean closer",
+  "ui.way-open": "Open it",
+  "ui.way-in": "Let’s go",
+  "ui.way-take": "Take it",
+  "ui.way-delivery": "Delivery! With the compliments of the road."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

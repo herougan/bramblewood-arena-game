@@ -7237,12 +7237,8 @@
  "Something glints here": "Algo brilha aqui",
  "{name}: not that one.": "{name}: esse não.",
  "Close-up": "Close",
- "Its words": "Suas palavras",
- "Its skills": "Suas habilidades",
  "No skills.": "Sem habilidades.",
- "Answer now:": "Responda já:",
  "Next clue": "Próxima pista",
- "Name it right": "Acerte o nome",
  "Not {name}.": "Não é {name}.",
  "Solved!": "Resolvido!",
  "A {rarity} card": "Uma carta {rarity}",
@@ -7269,5 +7265,11 @@
  "Top 50": "Top 50",
  "Guest: not on the board": "Convidado: fora do placar",
  "Win Map {n} to grow": "Vença o mapa {n} para crescer",
- "Village": "Aldeia"
+ "Village": "Aldeia",
+ "Back to the road": "Voltar à estrada",
+ "Lean closer": "Chegar mais perto",
+ "Open it": "Abrir",
+ "Let’s go": "Vamos lá",
+ "Take it": "Pegar",
+ "Delivery! With the compliments of the road.": "Entrega! Com os cumprimentos da estrada."
 }

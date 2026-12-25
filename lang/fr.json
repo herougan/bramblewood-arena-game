@@ -7237,12 +7237,8 @@
  "Something glints here": "Quelque chose brille ici",
  "{name}: not that one.": "{name} : pas celui-là.",
  "Close-up": "Gros plan",
- "Its words": "Ses mots",
- "Its skills": "Ses talents",
  "No skills.": "Aucun talent.",
- "Answer now:": "Répondre maintenant :",
  "Next clue": "Indice suivant",
- "Name it right": "Trouve son nom",
  "Not {name}.": "Ce n’est pas {name}.",
  "Solved!": "Résolu !",
  "A {rarity} card": "Une carte {rarity}",
@@ -7269,5 +7265,11 @@
  "Top 50": "Top 50",
  "Guest: not on the board": "Invité : hors classement",
  "Win Map {n} to grow": "Gagne la carte {n} pour grandir",
- "Village": "Village"
+ "Village": "Village",
+ "Back to the road": "Reprendre la route",
+ "Lean closer": "Se pencher",
+ "Open it": "Ouvrir",
+ "Let’s go": "Allons-y",
+ "Take it": "Prendre",
+ "Delivery! With the compliments of the road.": "Livraison ! Avec les compliments de la route."
 }

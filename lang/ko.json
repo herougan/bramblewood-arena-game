@@ -7238,12 +7238,8 @@
  "Something glints here": "여기서 뭔가 반짝여요",
  "{name}: not that one.": "{name}: 그건 아니에요.",
  "Close-up": "클로즈업",
- "Its words": "그의 말",
- "Its skills": "그의 기술",
  "No skills.": "기술 없음.",
- "Answer now:": "지금 답하면:",
  "Next clue": "다음 단서",
- "Name it right": "이름을 맞히세요",
  "Not {name}.": "{name}은(는) 아니에요.",
  "Solved!": "해결!",
  "A {rarity} card": "{rarity} 카드 1장",
@@ -7270,5 +7266,11 @@
  "Top 50": "상위 50명",
  "Guest: not on the board": "게스트: 순위표 제외",
  "Win Map {n} to grow": "지도 {n}에서 이기면 커져요",
- "Village": "마을"
+ "Village": "마을",
+ "Back to the road": "길로 돌아가기",
+ "Lean closer": "더 가까이",
+ "Open it": "열기",
+ "Let’s go": "가자",
+ "Take it": "받기",
+ "Delivery! With the compliments of the road.": "배달이요! 길이 보내는 선물이에요."
 }
