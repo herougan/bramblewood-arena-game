@@ -11,6 +11,7 @@
 // decks it fights. Every set is shown; the price uses all decks pooled (a player's card meets road decks, a CPU card meets the player's).
 //   node tools/bal32/deck_share_2026_11_09.js -> docs/balance/bal32/deck-share-2026-11-09.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G, BB = require(path.join(ROOT, 'bramblewood-budget.js'));
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));

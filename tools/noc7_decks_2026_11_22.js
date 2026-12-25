@@ -5,6 +5,7 @@
 // docs/balance/ref/ref-ladder.json, ref5-prog.json, canonical/pvp-test-decks.json (+ its deck code), the Thistle Baron road deck (arena_app.js 1-5).
 //   node tools/noc7_decks_2026_11_22.js [--apply]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), APPLY = process.argv.includes('--apply');
 const O = require('./opt/deckopt.js'), D1 = require('./opt/deck1_2026_10_30.js'), SC = require('./skill_costs.js'), PL = require('./pvp1/lib.js');
 const T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));

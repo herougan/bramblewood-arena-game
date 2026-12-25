@@ -4,6 +4,7 @@
 // legal deck still more than 20 points too hard, or no legal deck at all), without --skip. Prints a comma list of fight codes for --only=.
 //   node tools/bal16/tune_list_2026_11_05.js --from bal16-mid [--weak bal16-weak] [--min 10] [--skip 2-4]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), R = require('./road_totals_2026_11_05.js');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

@@ -3,6 +3,7 @@
 // --min points (default 10), the in band / within 10 / beyond 20 counts of each, and the named cards' fights (--cards a,b: their deck holds one).
 //   node tools/price2/road_diff_2026_12_13.js <tagA> <tagB> [--min 10] [--cards a,b]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const [ta, tb] = process.argv.slice(2), arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const min = +(arg('min') || 10), cards = (arg('cards') || '').split(',').filter(Boolean);

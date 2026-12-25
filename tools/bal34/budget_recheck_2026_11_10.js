@@ -7,6 +7,7 @@
 //      scope: canonical/card-obtain-maps.json map <= 20, plus unlisted faction, Starter and Base cards) now over 2, with the old count beside it.
 //   node tools/bal34/budget_recheck_2026_11_10.js <base checkout dir>   -> docs/balance/bal34/budget-recheck-2026-11-10.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), BASE = process.argv[2];
 if(!BASE || !fs.existsSync(path.join(BASE, 'bramblewood-budget.js'))){ console.error('usage: node tools/bal34/budget_recheck_2026_11_10.js <base checkout dir>'); process.exit(2); }

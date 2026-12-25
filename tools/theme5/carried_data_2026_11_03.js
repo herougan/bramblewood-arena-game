@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-11-03 (package THEME5, owner 11-03 09:39: "open Map 11+ to have +1 carried ... Map 21+ has -1 unique, they will have +2 carried ...
 // Submaps will have +1 carried as well"): READ-ONLY helper for the carried-card proposal (docs/balance/theme5/carried-proposal-2026-11-03.md).
 // Writes nothing outside docs/balance/theme5/. Per map list (main maps and side maps; not the tutorial lists, endless dungeons or tower):

@@ -4,6 +4,7 @@
 // again at --games on a screen seed (not a verify seed). Prints them nearest first; --out appends the in-band ones as fix lines.
 //   node tools/refit3/harvest_2026_11_17.js --codes 11-9,12-4 [--per 8] [--games 400] [--seed 95100] [--fx f.jsonl] [--out f.jsonl]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const X = require('../legal1/lib_legal_2026_11_15.js'), L = X.L, G = X.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

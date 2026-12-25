@@ -19,6 +19,7 @@
 //   - decks: only stage A moves deck copies (a removed card's copies to the nearest card of the fight's list, BAL9's distance); stage B's cuts
 //     leave the decks to BAL16
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 if (process.argv.includes('--flags')) { // node tools/content10/apply_2026_11_05.js --flags   (after --apply and the obtain-maps step: a fresh read of the files)

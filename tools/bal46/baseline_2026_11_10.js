@@ -4,6 +4,7 @@
 // Output docs/balance/bal46/baseline-2026-11-10.json.
 //   node tools/bal46/baseline_2026_11_10.js --codes 20-A-1,5-A-2,...
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 require('./boon_expand_2026_11_10.js'); // BAL42: the boon check reads the expanded defs (FIX12)
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), T = require('../bal35/road_tune_2026_11_10.js'), SP = require('../bal35/road_space_2026_11_10.js');

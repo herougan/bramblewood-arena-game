@@ -7,6 +7,7 @@
 // A sim design's primary method plays stages of paired fights per skill and stops when the 95% half-width is under 10% of the estimate or at
 // the design's cap; its other estimators read the same games (M = the primary's stopping point for that skill).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const S = require('./lib.js'), R = require('./registry.js');
 const OUT = path.join(S.ROOT, 'docs', 'balance', 'skm', 'results');

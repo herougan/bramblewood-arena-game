@@ -33,6 +33,12 @@
 - **Players:** no hero box or cream panels; all 8 Forge tabs show at 390; All / Ready stay out and search, sort, deck, Levelled and Max sit behind icons and Disenchant sits under the cards; materia are paper tags (rarity band, count); the Blacksmith lists ready recipes first with what the others lack; "First Steps in the Forge" (and Levelled) need a card above its starting level. No cost or economy change.
 - **Doc:** `docs/design/uiswarm1/forge.md`; decisions UISWARM1-FORGE-1, -2.
 - **Tests:** new `tests/uiswarm1-forge-2026-12-25.js`; `uxd` re-pointed to the icon bar.
+## 2026-12-25 TESTDEBT7: the CI fails after RELEASE1225
+- **Card names on a slow connection**: a name drawn before the card font arrived kept a too-small width estimate and could break mid-word; it is now sized again when the font is in.
+- Repo 500 -> 437 MB: old balance rows gzipped (read as before), 25 uncited screenshot folders removed.
+- chestname1 waits for the chest to be gone; perf1205c takes the best of 3 tint steps (same 60 limit).
+
+
 ## 2026-12-25 Package PUZZLE2: puzzles on the road (Look closer and Who goes there?)
 - **Players:** after the fight that teaches it, a map now hides glints to tap (12 Look closer) or shows a 🦉 riddle stop (8 Who goes there?): a close-up, then its words, then its skills. The first solve pays its card once with the reward reveal. Codex > 🧩 Puzzles lists them without spoilers; Home says once when one opens. 12 languages.
 - **Not yet:** Paths, Next round and Drill (PUZZLE3 / 4; hidden), day / night / Fog glint variants, `source.kind: 'puzzle'` in the card data (the app grants through its own `puzzle` source).

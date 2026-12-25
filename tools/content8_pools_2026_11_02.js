@@ -5,6 +5,7 @@
 // pack card is not, so they are listed from their baked pool files.
 //   node tools/content8_pools_2026_11_02.js
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const O = require('./opt/deckopt.js'), IDS = ['moon-jelly', 'lions-mane-jelly', 'supernova-jelly'];

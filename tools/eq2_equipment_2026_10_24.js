@@ -6,6 +6,7 @@
 // Uncommon pieces into the room durability frees).
 //   node tools/eq2_equipment_2026_10_24.js   -> the table and docs/balance/eq2-equipment-2026-10-24.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');

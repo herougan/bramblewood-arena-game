@@ -24,6 +24,7 @@
 //             at 1, 2 and 3 (in --duo a pair takes each skill's first value); otherwise the value most live cards print.
 //   --jobs    worker threads (the games are dealt out in chunks; the result is the same for any --jobs).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;

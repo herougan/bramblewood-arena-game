@@ -1,4 +1,5 @@
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // SPEED1 (2026-10-31): the `test` step: node tests/run.js --smoke, then the balance --only set (config.json test.balanceOnly).
 //   run.sh test [--only 'regex'] [--no-smoke] [--full]
 // Counts passed / failed / cached from the runner's own summary line; a failing test that is in config.json test.knownFailures is reported

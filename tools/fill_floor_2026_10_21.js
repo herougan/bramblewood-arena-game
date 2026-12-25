@@ -7,6 +7,7 @@
 //   node tools/fill_floor_2026_10_21.js          dry run (prints the moves)
 //   node tools/fill_floor_2026_10_21.js apply    writes canonical/cards.json (attack, health, a creatorNote line)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SC = require('./card_retune_2026_10_19.js').SC;

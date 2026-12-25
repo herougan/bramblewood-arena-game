@@ -7,6 +7,7 @@
 //                                                    see DECK_FIXES (hand-picked swaps, theme kept) and the battle rating before / after
 //   node tools/bal2_2026_10_24.js table              enemy levels per fight, Maps 0-24 and the side maps (old schedule -> new)
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G;

@@ -3,6 +3,7 @@
 // tools/bal16/road_totals_2026_11_05.js counts them: green band (target +/- 8), within 10, beyond 20; and the fights that moved 10+ points.
 //   node tools/content12_road_compare_2026_11_06.js <before-tag> <after-tag>
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const rows = tag=>{ const by = {}; fs.readFileSync(path.join(ROOT, 'docs', 'balance', `skirmish-pass-${tag}.jsonl`), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)).forEach(r=>{ by[r.map + ':' + r.key] = r; });

@@ -5,6 +5,7 @@
 // Health), and a plain bramble. No variant ships: the Bower's ability is the owner's (CONTENT18-3).
 //   node tools/bal28/canopy_bower_2026_11_08.js [games=200] -> docs/balance/bal28/canopy-bower-2026-11-08.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = L.G;

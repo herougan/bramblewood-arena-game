@@ -4,6 +4,7 @@
 // tests/bal42-pins-2026-11-10.json (the applied fights as arena_app.js now has them).
 //   node tools/bal42/summary_2026_11_10.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance', 'bal42'), DIRS = ['exhaust', 'exhaust-r2', 'tune', 'tune-r2', 'pick'];
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');

@@ -7,6 +7,7 @@
 // and the effective-Health factor 1 / (1 - that share) the price is fitted to (tools/eng10_skill_costs_2026_10_26.py).
 //   node tools/eng10_armor_hits_2026_10_26.js [--games 1000] [--seed 1]   writes docs/balance/eng10-armor-hits-2026-10-26.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

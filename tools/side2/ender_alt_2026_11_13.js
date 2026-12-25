@@ -4,6 +4,7 @@
 // games) against the eased SK deck as it stands; the nearer to the target is kept (--write), both reads recorded.
 //   node tools/side2/ender_alt_2026_11_13.js 10-A-5,18-A-9,20-B-4 [--write]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), APP = path.join(ROOT, 'arena_app.js');
 require('./holds_2026_11_13.js').patch(); // round 2: LIST1's held cards stay out of side fights' pools

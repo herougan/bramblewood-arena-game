@@ -1,7 +1,0 @@
-Map 2 Pebble Beach: collection 59 copies / 38 cards; deck 1x fleetfootd, 1x glintsnatch-magpie, 5x rivergate-recruit, 1x soldier-ant, 1x stable-colt, 3x hedgerow-shrew, 1x mole-cricket-megaphone, 1x slow-worm, 1x opossum-faker, 2x farm-dog, 1x cricket-drummer, 1x otter-ferryman, 1x truffle-piglet
-  2-1 Rock Pool Raiders (skirmish): best 26%  ref 90%  guest 39%  target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":4}
-  2-2 Gull Gang (skirmish): best 45%  ref 79%  guest 9%  target {"curve":true,"t":0.8,"lo":0.7200000000000001,"hi":0.88,"role":"skirmish","pos":2,"of":4}
-  2-3 Hermit Row (skirmish): best 10%  ref 73%  guest 3%  target {"curve":true,"t":0.7,"lo":0.62,"hi":0.7799999999999999,"role":"skirmish","pos":3,"of":4}
-  2-4 Pelican Point (skirmish): best 22%  ref 58%  guest 4%  target {"curve":true,"t":0.6,"lo":0.52,"hi":0.6799999999999999,"role":"skirmish","pos":4,"of":4}
-  2-5 The Old Shell (elite): best 6%  ref 45%  guest 0%  target {"curve":true,"t":0.4,"lo":0.3,"hi":0.49,"role":"boss"}
-  search 837s, total 1012s

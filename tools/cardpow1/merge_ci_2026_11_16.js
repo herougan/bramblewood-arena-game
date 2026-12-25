@@ -4,6 +4,7 @@
 // `node tools/card_balance.js --v3 --scope=all --resume --report-only` writes the report (or a later stage resumes from it).
 //   node tools/cardpow1/merge_ci_2026_11_16.js <run-id> [<run-id> ...]   (reads `gh run view <id> --log`; the file's own lines are kept)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), PROG = path.join(ROOT, 'docs', 'balance', 'bal25', 'card-power-progress.jsonl');
 const ids = process.argv.slice(2); if (!ids.length) { console.error('usage: merge_ci_2026_11_16.js <run-id> ...'); process.exit(2); }

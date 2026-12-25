@@ -5,6 +5,7 @@
 // BAL46: the brief's count: rows with !side && !endless && mapNo <= 20, in band = green === 'green'.
 //   node tools/bal46/main_totals_2026_11_10.js bal45w400 bal46w400
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const rowsOf = tag => { const by = {};

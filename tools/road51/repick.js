@@ -18,6 +18,7 @@
 //   node tools/road51/repick.js --from=<tag>[,<tag>] --codes=12-4,11-7 [--games=100] [--seed=6100] [--fixes=road51-r1-fixes] [--screen=24] [--sgames=40]
 //        [--steps=4] [--confirm=3] [--tag='2026-12-04 (ROAD52)']   (--tag, 2026-12-04 ROAD52: the date and package the note starts with)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;

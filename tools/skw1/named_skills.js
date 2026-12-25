@@ -6,6 +6,7 @@
 // (bramblewood-budget.js PARAMS, *Grant braces) and not the raw `triggers` list (custom triggers carry no name; counted apart).
 //   node tools/skw1/named_skills.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..');
 const O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js'));

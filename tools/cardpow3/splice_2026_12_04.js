@@ -5,6 +5,7 @@
 // "extra" (out of the pool and the fit), "for its budget" read on the new fit (expected = a + b x N, the fit's printed a and b).
 //   node tools/cardpow3/splice_2026_12_04.js <card-power.json before the re-rate>
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), FILE = path.join(ROOT, 'docs/balance/bal25/card-power.json');
 const cur = JSON.parse(fs.readFileSync(FILE, 'utf8')), prev = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));

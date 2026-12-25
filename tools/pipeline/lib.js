@@ -1,4 +1,5 @@
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // SPEED1 (2026-10-31): shared helpers of the balance pipeline (tools/pipeline/run.sh <step>).
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');

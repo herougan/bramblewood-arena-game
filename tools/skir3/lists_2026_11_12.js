@@ -17,6 +17,7 @@
 // canonical/card-obtain-maps.json (tools/forge_curve_2026_10_19.js maps), docs/balance/skir3/lists-2026-11-12.json (the record, drops with reasons).
 //   node tools/skir3/lists_2026_11_12.js [--dry]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const DRY = process.argv.includes('--dry');

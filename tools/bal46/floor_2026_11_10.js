@@ -6,6 +6,7 @@
 // (9100 + 37g) against the fight as it stands. Output docs/balance/bal46/floor/<code>.json; a pick is applied through ./pick (--deck).
 //   node tools/bal46/floor_2026_11_10.js --code 7-6 [--g1 60] [--top 16] [--final 4]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 require('./boon_expand_2026_11_10.js');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), T = require('../bal35/road_tune_2026_11_10.js'), SP = require('../bal35/road_space_2026_11_10.js');

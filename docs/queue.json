@@ -3164,6 +3164,34 @@
    "updated": "2026-12-25T14:29:23",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UISWARM1-FORGE",
+   "kind": "package",
+   "branch": "ui-forge",
+   "worktree": "/home/claude/wt-ui-forge",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T14:33:52",
+   "updated": "2026-12-25T14:33:52",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT7",
+   "kind": "package",
+   "branch": "testdebt7",
+   "worktree": "/home/claude/wt-testdebt7",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-25T14:34:01",
+   "updated": "2026-12-25T14:34:01",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

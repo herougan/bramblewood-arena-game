@@ -6,6 +6,7 @@
 // docs/balance/bal28/canopy-levers-2026-11-08.json.
 //   node tools/bal28/canopy_levers_2026_11_08.js [games=40] [--codes 14-A-1,...] [--only 'label,label']
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = L.G;

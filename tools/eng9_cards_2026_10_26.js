@@ -9,6 +9,7 @@
 //   node tools/eng9_cards_2026_10_26.js <skill-costs-before.json> <cards-before.json>          dry run
 //   node tools/eng9_cards_2026_10_26.js <skill-costs-before.json> <cards-before.json> apply    writes canonical/cards.json + docs/balance/eng9-refit-2026-10-26.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js'), BB = require('../bramblewood-budget.js');
 const NOTE = '2026-10-26 (package ENG9)';

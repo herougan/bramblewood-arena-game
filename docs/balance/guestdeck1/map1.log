@@ -1,7 +1,0 @@
-Map 1 Thistlewood: collection 39 copies / 23 cards; deck 1x fleetfootd, 4x rivergate-recruit, 3x otter-ferryman, 3x hedgerow-shrew, 1x burrow-rabbit, 1x duck-paddler, 1x river-carp, 3x great-crested-grebe, 1x crossed-eyes, 2x farm-dog
-  1-1 Hedgerow Scouts (skirmish): best 98%  ref 100%  guest 94%  target {"curve":true,"t":0.9,"lo":0.8200000000000001,"hi":0.98,"role":"skirmish","pos":1,"of":4}
-  1-2 Cricket Chorus (skirmish): best 79%  ref 95%  guest 60%  target {"curve":true,"t":0.8,"lo":0.7200000000000001,"hi":0.88,"role":"skirmish","pos":2,"of":4}
-  1-3 Burrow Line (skirmish): best 47%  ref 81%  guest 10%  target {"curve":true,"t":0.85,"lo":0.77,"hi":0.9299999999999999,"role":"skirmish","pos":3,"of":4}
-  1-4 Sapper Hedge (skirmish): best 36%  ref 84%  guest 12%  target {"curve":true,"t":0.8,"lo":0.7200000000000001,"hi":0.88,"role":"skirmish","pos":4,"of":4}
-  1-5 The Thistle Baron (elite): best 9%  ref 38%  guest 3%  target {"curve":true,"t":0.4,"lo":0.3,"hi":0.49,"role":"boss"}
-  search 309s, total 406s

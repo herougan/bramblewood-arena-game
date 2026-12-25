@@ -21,6 +21,7 @@
 // at or below 60% of N) gets BUDGET2's fit. Left alone and listed: eggs and equipment (priced their own way), the Dragons and the owner's
 // named cards (tools/pipeline/config.json refit.ownerCards), cards whose creatorNote says the owner set them, and cards no stat change fits.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 process.env.SKILL2_MISSMULT = process.env.SKILL2_MISSMULT || '1';
 process.env.SKILL2_NO_NAMED = '1';
 const fs = require('fs'), path = require('path'), cp = require('child_process');

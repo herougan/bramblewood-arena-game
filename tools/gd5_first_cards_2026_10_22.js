@@ -16,6 +16,7 @@
 //    map}), the road's rarity cap for the map holding (roadRarityOk), plain (no skills) on Maps 0-1 (PLAIN_REWARDS_UPTO_MAP), not used by
 //    another fight of the map; one that fights in that skirmish's enemy deck first, then the lowest rarity, then the pool's order.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const APP = path.join(ROOT, 'arena_app.js');

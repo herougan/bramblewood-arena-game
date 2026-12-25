@@ -9,6 +9,7 @@
 // docs/balance/bal37/pick/<code>.json in the tuner's format (apply: node tools/bal37/apply_2026_11_10.js --dir pick).
 //   node tools/bal37/pick_2026_11_10.js --code 20-4 --deck '{"a":5,...}' [--leaders obsidian-scorpion] [--shield 20]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), T = require('../bal35/road_tune_2026_11_10.js');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
