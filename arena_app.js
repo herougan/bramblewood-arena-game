@@ -31642,7 +31642,7 @@ function gdRenderCoopBar(){
   const waitingFor = room.seats.map((x, i)=> i).filter(i=> !CoopM.seatDone(T, i) && room.seats[i] && !room.seats[i].cpu && room.seats[i].connected !== false && i !== m.coop.seat);
   const myDone = gdMyDone(m), pend = Object.values(S.pending).length;
   const line = m.resolving ? '' : pend && !CoopM.seatDone(T, m.coop.seat) ? TX('ui.coop2-pending') : myDone ? (waitingFor.length ? TX('ui.coop2-waiting', {names: waitingFor.map(gdSeatName).join(', ')}) : '') : TX('ui.coop2-your-turn');
-  const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))} · ${escapeHtml(TX('ui.u3-turn', {n: Math.max(1, T.round - (T.partStart || 1) + 1) + '/' + CoopM.partTurns(T.typeId, T.floorIdx)})) /* RAIDBAL2 (2026-12-25): on a phone the bar covers the turn pill */}</span>`; // DUNGEON1: which part of the run
+  const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(TX('ui.u3-turn', {n: Math.max(1, T.round - (T.partStart || 1) + 1) + '/' + CoopM.partTurns(T.typeId, T.floorIdx)})) /* RAIDBAL2 (2026-12-25): on a phone the bar covers the turn pill and cuts a long line, so the turn comes before the name */} · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))}</span>`; // DUNGEON1: which part of the run
   bar.innerHTML = `<span class="coop-chips">${part}${chips}</span>${line ? `<small class="coop-line">${escapeHtml(line)}</small>` : ''}`;
 }
 // My claims waiting in their slots: the card, dimmed and locked, until the host's act lands it (or it comes back to my hand)
