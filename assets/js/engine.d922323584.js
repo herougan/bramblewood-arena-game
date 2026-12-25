@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2ffddfb7ad", "es": "assets/lang/es.js?v=a90e5e9f44", "fr": "assets/lang/fr.js?v=3578487126", "id": "assets/lang/id.js?v=d95514a39c", "it": "assets/lang/it.js?v=2540450cb4", "ja": "assets/lang/ja.js?v=fc9e281c8d", "ko": "assets/lang/ko.js?v=58a38ecb0b", "pt": "assets/lang/pt.js?v=39b895eced", "ta": "assets/lang/ta.js?v=6e7a5f5ef6", "tl": "assets/lang/tl.js?v=9cef06a01c", "zh-Hans": "assets/lang/zh-Hans.js?v=2ddc166dbf", "zh-Hant": "assets/lang/zh-Hant.js?v=666995f3d1"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=97355189a5", "es": "assets/lang/es.js?v=b42650dc12", "fr": "assets/lang/fr.js?v=20a1542d7b", "id": "assets/lang/id.js?v=4bc5b63172", "it": "assets/lang/it.js?v=91010ffca7", "ja": "assets/lang/ja.js?v=f39985e45a", "ko": "assets/lang/ko.js?v=62cf74653c", "pt": "assets/lang/pt.js?v=d1c6ab24ed", "ta": "assets/lang/ta.js?v=d5d80ed7c2", "tl": "assets/lang/tl.js?v=366720f49f", "zh-Hans": "assets/lang/zh-Hans.js?v=2616b058bd", "zh-Hant": "assets/lang/zh-Hant.js?v=f1f2a692ba"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31552,12 +31552,10 @@ const TEXT =  {
   "ui.uisw1-ground-meadow": "Meadow",
   "ui.uisw1-ground-marsh": "Marsh",
   "ui.uisw1-ground-mountain": "Mountain",
-  "ui.uiswarm1-rank-rating": "Rating {n}",
   "ui.uiswarm1-rank-next": "{n} to {tier}",
   "ui.uiswarm1-rank-top": "Top tier",
   "ui.uiswarm1-rank-play": "Play ranked",
   "ui.uiswarm1-rank-ladder": "Rank tiers",
-  "ui.uiswarm1-rank-top50": "Top 50",
   "ui.uiswarm1-rank-guest": "Guest: not on the board",
   "ui.uiswarm1-rank-signin": "Sign in",
   "ui.pz-offline": "Puzzles need a connection the first time. Try again soon.",
