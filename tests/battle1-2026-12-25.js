@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2026-12-25 (package BATTLE1): CRIT3-4 (Finish when neither side has a card left; same result as playing it out; Auto on an Expedition match is 3x)
-// and CRIT1-8 (no foe chip beside yours on a phone). Card sizes and the hand's pose: tests/uiux1e.
+// CRIT1-8 (both sides named on the centre strip) and the card-sized brambles. Card sizes and the hand's pose: tests/uiux1e.
 'use strict';
 const path = require('path'), ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
@@ -17,7 +17,7 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
       await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
       await pg.evaluate("window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); 1"); await pg.waitForTimeout(4000);
       await pg.evaluate(SET); await pg.waitForTimeout(150);
-      const ui = await pg.evaluate("({label: document.getElementById('skipZone').textContent.trim(), foe: document.querySelectorAll('.fr-foe').length, mine: document.querySelectorAll('.fr-me').length})");
+      const ui = await pg.evaluate("({label: document.getElementById('skipZone').textContent.trim(), sides: [...document.querySelectorAll('#fightRailL .fr-side > em')].map(e=> e.textContent), mid: Math.abs(document.getElementById('fightRailL').getBoundingClientRect().top + 8 - document.querySelector('.battlefield-divider').getBoundingClientRect().top), castle: document.querySelector('[data-hq="A"]').offsetWidth, card: document.querySelector('.board-card').offsetWidth})");
       const t0 = Date.now();
       if(finish) await pg.evaluate("fightPassEl().click()");
       else await pg.evaluate("setInterval(()=>{ if(matchState && !matchState.over && !matchState.resolving) skipTurn(); }, 300); 1"); // played out, Pass by Pass
@@ -25,7 +25,8 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
       await ctx.close(); return {ui, ms, end, errs}; };
     const f = await run(true), p = await run(false);
     ok(f.ui.label.startsWith('⏩'), 'no card left on either side: Pass reads Finish (' + f.ui.label + ')');
-    ok(f.ui.foe === 0 && f.ui.mine === 1, 'a phone fight shows your chips only ' + JSON.stringify(f.ui));
+    ok(f.ui.sides.length === 2 && f.ui.sides[0] !== f.ui.sides[1] && f.ui.mid < 12, 'the centre strip names both sides on the middle line ' + JSON.stringify(f.ui));
+    ok(Math.abs(f.ui.castle - f.ui.card) <= 2, 'the bramble is as big as a card ' + JSON.stringify(f.ui));
     ok(f.ms < 3000, 'Finish reaches the result in under 3 s (' + f.ms + ' ms; played out ' + p.ms + ' ms)');
     ok(JSON.stringify(f.end) === JSON.stringify(p.end), 'the same result as playing it out ' + JSON.stringify([f.end, p.end]));
     ok(!f.errs.length && !p.errs.length, 'no page error ' + f.errs.concat(p.errs).join('; '));

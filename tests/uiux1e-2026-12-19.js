@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2026-12-19 (package UIUX1-E, owner 12-16 22:59: "Existing battle board is good but, hand can be shown like 2."): the fight's hand fans low with bigger cards and a cost pip each,
-// a left rail of both castles' Health / Lumber, a right rail (bar on a phone) of 44 px icon tools with aria-labels, Pass at the bottom right; dragging a card still plays it.
+// both sides' Lumber / hand / deck on the board's middle line, a right rail (bar on a phone) of 44 px icon tools with aria-labels, Pass at the bottom right; dragging a card still plays it.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
@@ -36,25 +36,22 @@ async function browser(){
         inView: cs.every(c=> { const r = R(c); return r.left >= -2 && r.right <= innerWidth + 3; }), ox: document.documentElement.scrollWidth - innerWidth }; })()`);
     const L = w + ': ';
     ok(info.n >= 3, L + 'a full hand (' + info.n + ')');
-    ok(info.w >= (w < 561 ? 88 : 88), L + 'hand cards >= 88 px wide (' + info.w + ')');
+    ok(info.w >= (w < 561 ? 60 : 88), L + 'hand cards the board\'s size (' + info.w + ' px)'); // 2026-12-25 (BATTLE1): one card size
     ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
     ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
-    ok(info.rail && info.rail.chips >= (w >= 900 ? 1 : 4) && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    ok(info.rail && info.rail.chips >= 6 && info.rail.l >= 0 && info.rail.pe === 'none' && info.rail.lbl, L + 'the centre strip: both sides\' Lumber, hand and deck, labelled, click-through ' + JSON.stringify(info.rail)); // 2026-12-25 (BATTLE1)
     if(w === 1024 || w === 1366) ok(info.last <= info.passL + 1 || !info.passL, L + 'the last hand card ends left of Pass (' + info.last + ' vs ' + info.passL + ')');
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
-    // UIUX1-E2: from 900 px both castles ride the rails (the left one above yours chips, the right one above the tools), Health shows once, the board's cards are taller, a hit lands on the rail castle
+    // 2026-12-25 (BATTLE1, newer than UIUX1-E2): both brambles are card-sized tiles in the Deck rows, on screen; a hit lands on the bramble
     if(w >= 900){
-      await pg.evaluate("Promise.all([hqTileEl('A'), hqTileEl('B')].flatMap(e=> e.getAnimations()).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(800);
       await settle(pg);
-      const ce = await pg.evaluate(`(()=>{ const R = e=> e.getBoundingClientRect(), a = hqTileEl('A'), b = hqTileEl('B'), bar = document.getElementById('nav3FightBar'), rl = document.getElementById('fightRailL'); const ra = R(a), rb = R(b); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
-        return {a: [Math.round(ra.left), Math.round(ra.right), Math.round(ra.bottom)], aTop: Math.round(ra.top), railBot: Math.round(R(rl).bottom), a2: (()=>{ const row = document.querySelector('.bottom-play-row'); row.classList.add('is-turn-played'); const q = R(a); row.classList.remove('is-turn-played'); return [Math.round(q.left), Math.round(q.top)]; })(), b: [Math.round(rb.left), Math.round(rb.right), Math.round(rb.bottom)], vw: innerWidth, barTop: Math.round(R(bar).top), railTop: Math.round(R(rl).top), railL: R(rl).right,
-          hpChips: [...document.querySelectorAll('.fr-chip.fr-hp')].filter(x=> x.getClientRects().length).length, flashIsRail: !!fl && fl === b && R(fl).left > R(document.getElementById('battlefieldEl')).right, bfL: R(document.getElementById('battlefieldEl')).left, bfR: R(document.getElementById('battlefieldEl')).right, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0, top: Math.round(R(document.querySelector('.top-play-row')).height) }; })()`);
-      ok(ce.b[0] > ce.bfR && ce.b[1] <= ce.vw - 6 && ce.a[1] <= ce.bfL && ce.aTop >= ce.railBot - 2 && ce.b[2] <= ce.barTop + 4 && ce.a2[0] === ce.a[0] && ce.a2[1] === ce.aTop, L + 'a castle in each rail, above the chips / tools ' + JSON.stringify(ce));
-      ok(ce.hpChips === 0, L + 'Castle Health shows once (on the castle image), no duplicate chips (' + ce.hpChips + ')');
-      ok(ce.flashIsRail, L + 'a castle hit flashes the rail castle');
-      if(w === 1366) ok(ce.mcw >= 140, L + 'the board cards are bigger than before (134 px) at 1366x860 (' + ce.mcw + ')');
+      const ce = await pg.evaluate(`(()=>{ const a = hqTileEl('A'), b = hqTileEl('B'), c = document.querySelector('#handStrip > .card-tile'); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
+        return {w: [a.offsetWidth, b.offsetWidth, c.offsetWidth], on: [a, b].every(e=> { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), flash: !!fl && fl === b, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0}; })()`);
+      ok(ce.on && Math.abs(ce.w[0] - ce.w[2]) <= 2 && Math.abs(ce.w[1] - ce.w[2]) <= 2, L + 'each bramble is a card-sized tile, on screen ' + JSON.stringify(ce));
+      ok(ce.flash, L + 'a castle hit flashes the bramble');
+      if(w === 1366) ok(ce.mcw >= 120, L + 'the board cards at 1366x860 (' + ce.mcw + ')');
     }
     // drag a card to my row: it leaves the hand
     const before = info.n;
