@@ -290,4 +290,4 @@ if (require.main === module) {
   if (c === 'gen') cmdGen(); else if (c === 'run') cmdRun(); else if (c === 'sum') cmdSum(argv.slice(1).filter(x => !x.startsWith('--'))); else if (c === 'pick') cmdPick(); else if (c === 'fixes') cmdFixes(); else if (c === 'final') cmdFinal();
   else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }
 }
-module.exports = { trialNode, legal, legalSet };
+module.exports = { trialNode, legal, legalSet, moves, rules, mapDecks }; // + the last three: 2026-12-25 (BALROAD17, tools/balroad17/tune.js)

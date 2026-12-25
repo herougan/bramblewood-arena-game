@@ -1,0 +1,763 @@
+{
+ "md:18-1": {
+  "code": "19-1",
+  "map": "md",
+  "key": "18-1",
+  "deck0": {
+   "armadillo-guard": 3,
+   "dune-jackal": 4,
+   "frillneck-duelist": 4,
+   "roadrunner-courier": 4,
+   "worker-ant": 1,
+   "badger-lumberjack": 1
+  },
+  "deck": {
+   "dune-jackal": 4,
+   "frillneck-duelist": 4,
+   "roadrunner-courier": 4,
+   "worker-ant": 1,
+   "badger-lumberjack": 1,
+   "caustic-scorpion": 3
+  },
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "a0": 69.9,
+  "why": "armadillo-guard -3 / caustic-scorpion +3",
+  "round": 2,
+  "start": 72,
+  "a": 77,
+  "stuck": "best of 24: 77 caustic-scorpion -3 / armadillo-guard +3",
+  "done": true
+ },
+ "mtg:25-7": {
+  "code": "11-7",
+  "map": "mtg",
+  "key": "25-7",
+  "deck0": {
+   "roe-deer": 1,
+   "stag-knight": 3,
+   "swamp-rabbit": 3,
+   "talon-archer": 2,
+   "common-wasp": 4,
+   "bee-sentry": 3,
+   "nectar-vintner": 4
+  },
+  "deck": {
+   "roe-deer": 1,
+   "swamp-rabbit": 3,
+   "talon-archer": 2,
+   "common-wasp": 4,
+   "bee-sentry": 3,
+   "nectar-vintner": 4,
+   "dormouse": 3
+  },
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "a0": 23.9,
+  "why": "stag-knight -3 / dormouse +3",
+  "round": 1,
+  "start": 26,
+  "a": 39,
+  "done": true
+ },
+ "m5:14-1": {
+  "code": "17-1",
+  "map": "m5",
+  "key": "14-1",
+  "deck0": {
+   "howdah-archers": 3,
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 3,
+   "hoopoe-herald": 3,
+   "siege-rhino": 2
+  },
+  "deck": {
+   "howdah-archers": 3,
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 3,
+   "hoopoe-herald": 3,
+   "siege-rhino": 2
+  },
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "a0": 71.55,
+  "why": "",
+  "round": 1,
+  "start": 67,
+  "a": 67,
+  "stuck": "best of 10: 68 crocodile-ambusher -1 / grizzly-vanguard +1",
+  "done": true
+ },
+ "m5:14-2": {
+  "code": "17-2",
+  "map": "m5",
+  "key": "14-2",
+  "deck0": {
+   "dust-hyena": 2,
+   "skull-vulture": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 2,
+   "acacia-giraffe": 4,
+   "siege-rhino": 2
+  },
+  "deck": {
+   "dust-hyena": 2,
+   "skull-vulture": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 2,
+   "acacia-giraffe": 4,
+   "siege-rhino": 2
+  },
+  "target": 85,
+  "lo": 77,
+  "hi": 93,
+  "a0": 67.05,
+  "why": "",
+  "round": 1,
+  "start": 72,
+  "a": 72,
+  "stuck": "best of 16: 71 dust-hyena -1 / stoat-cutthroat +1",
+  "done": true
+ },
+ "mg:2-B-4": {
+  "code": "2-A-4",
+  "map": "mg",
+  "key": "2-B-4",
+  "deck0": {
+   "pincushion-urchin": 2,
+   "limpet-clinger": 4,
+   "raccoon-nightcrew": 1,
+   "oystercatcher": 4,
+   "open-ocean-hermit-crab": 3
+  },
+  "deck": {
+   "pincushion-urchin": 4,
+   "limpet-clinger": 4,
+   "raccoon-nightcrew": 1,
+   "oystercatcher": 4,
+   "open-ocean-hermit-crab": 1
+  },
+  "target": 67.5,
+  "lo": 59.5,
+  "hi": 75.5,
+  "a0": 53.65,
+  "why": "open-ocean-hermit-crab -2 / pincushion-urchin +2",
+  "round": 2,
+  "start": 50,
+  "a": 57,
+  "stuck": "best of 23: 50 pincushion-urchin -2 / open-ocean-hermit-crab +2",
+  "done": true
+ },
+ "m4:8-7": {
+  "code": "9-7",
+  "map": "m4",
+  "key": "8-7",
+  "deck0": {
+   "vampire-bat": 1,
+   "giant-cave-huntsman": 1,
+   "hawthorn-shieldbug": 1,
+   "gallery-orb-weaver": 3,
+   "cave-olm": 4,
+   "cinder-gecko": 3,
+   "cave-cricket": 1
+  },
+  "deck": {
+   "vampire-bat": 1,
+   "giant-cave-huntsman": 2,
+   "hawthorn-shieldbug": 1,
+   "gallery-orb-weaver": 2,
+   "cave-olm": 4,
+   "cinder-gecko": 3,
+   "cave-cricket": 1
+  },
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "a0": 43.3,
+  "why": "gallery-orb-weaver -1 / giant-cave-huntsman +1",
+  "round": 2,
+  "start": 50,
+  "a": 54,
+  "stuck": "best of 48: 52 hawthorn-shieldbug -1 / giant-cave-huntsman +1",
+  "done": true
+ },
+ "mf:1-5": {
+  "code": "1-5",
+  "map": "mf",
+  "key": "1-5",
+  "deck0": {
+   "thistle-baron": 1,
+   "jackrabbit-sprinter": 1,
+   "opossum-faker": 2,
+   "hazel-coppice": 4,
+   "honey-bee": 4,
+   "mole-cricket-megaphone": 4,
+   "bramble-sprout": 4
+  },
+  "deck": {
+   "thistle-baron": 1,
+   "jackrabbit-sprinter": 1,
+   "opossum-faker": 2,
+   "hazel-coppice": 4,
+   "honey-bee": 4,
+   "mole-cricket-megaphone": 4,
+   "bramble-sprout": 4
+  },
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "a0": 27.3,
+  "why": "",
+  "round": 2,
+  "start": 33,
+  "a": 33,
+  "stuck": "best of 24: 29 honey-bee -1 / opossum-faker +1",
+  "done": true
+ },
+ "md:18-3": {
+  "code": "19-3",
+  "map": "md",
+  "key": "18-3",
+  "deck0": {
+   "antlion-pit": 1,
+   "badger-lumberjack": 1,
+   "gallery-orb-weaver": 4,
+   "worker-ant": 1,
+   "dune-jackal": 4,
+   "chuckwalla-waterbearer": 4
+  },
+  "deck": {
+   "antlion-pit": 1,
+   "badger-lumberjack": 1,
+   "gallery-orb-weaver": 4,
+   "worker-ant": 1,
+   "dune-jackal": 4,
+   "chuckwalla-waterbearer": 4
+  },
+  "target": 78,
+  "lo": 70,
+  "hi": 86,
+  "a0": 62.15,
+  "why": "",
+  "round": 2,
+  "start": 64,
+  "a": 64,
+  "stuck": "best of 31: 59 gallery-orb-weaver -1 / antlion-pit +1",
+  "done": true
+ },
+ "m1:0-1": {
+  "code": "0-1",
+  "map": "m1",
+  "key": "0-1",
+  "deck0": {
+   "chipmunk-forager": 3,
+   "cottontail": 4,
+   "crossed-eyes": 4,
+   "earthworm": 4,
+   "elder-willow": 1,
+   "silver-minnow": 4
+  },
+  "deck": {
+   "cottontail": 4,
+   "crossed-eyes": 4,
+   "earthworm": 4,
+   "elder-willow": 1,
+   "silver-minnow": 4,
+   "farm-dog": 3
+  },
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "a0": 99.9,
+  "why": "chipmunk-forager -3 / farm-dog +3",
+  "round": 2,
+  "start": 100,
+  "a": 97,
+  "stuck": "best of 21: 97 silver-minnow -1 / farm-dog +1",
+  "done": true
+ },
+ "mc:3-7": {
+  "code": "5-7",
+  "map": "mc",
+  "key": "3-7",
+  "deck0": {
+   "gannet-nestweaver": 3,
+   "puffin-diver": 4,
+   "grey-seal-bull": 4,
+   "kittiwake-flock": 4,
+   "gull-thief": 4
+  },
+  "deck": {
+   "gannet-nestweaver": 3,
+   "puffin-diver": 4,
+   "grey-seal-bull": 4,
+   "kittiwake-flock": 4,
+   "gull-thief": 4
+  },
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "a0": 30.25,
+  "why": "",
+  "round": 1,
+  "start": 34,
+  "a": 34,
+  "stuck": "best of 23: 35 gull-thief -4 / cormorant +4",
+  "done": true
+ },
+ "mb:2-5": {
+  "code": "2-5",
+  "map": "mb",
+  "key": "2-5",
+  "deck0": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 2,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1
+  },
+  "deck": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 2,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1
+  },
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "a0": 30.75,
+  "why": "",
+  "round": 0,
+  "start": 40,
+  "a": 40,
+  "done": true
+ },
+ "m4:8-1": {
+  "code": "9-1",
+  "map": "m4",
+  "key": "8-1",
+  "deck0": {
+   "cave-cricket": 1,
+   "gallery-orb-weaver": 4,
+   "glow-worm": 1,
+   "quarry-mole": 4,
+   "cinder-gecko": 2,
+   "stalactite-golem": 4
+  },
+  "deck": {
+   "cave-cricket": 1,
+   "gallery-orb-weaver": 4,
+   "glow-worm": 1,
+   "quarry-mole": 4,
+   "stalactite-golem": 4,
+   "cave-olm": 2
+  },
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "a0": 76.9,
+  "why": "cinder-gecko -2 / cave-olm +2",
+  "round": 2,
+  "start": 76,
+  "a": 79,
+  "stuck": "best of 35: 81 cave-olm -1 / cave-cricket +1",
+  "done": true
+ },
+ "mf:1-3": {
+  "code": "1-3",
+  "map": "mf",
+  "key": "1-3",
+  "deck0": {
+   "hedgerow-shrew": 4,
+   "bramble-sprout": 4,
+   "soldier-ant": 1,
+   "honey-bee": 4,
+   "meadow-rabbit": 4,
+   "slow-worm": 3
+  },
+  "deck": {
+   "hedgerow-shrew": 4,
+   "bramble-sprout": 3,
+   "soldier-ant": 1,
+   "honey-bee": 4,
+   "meadow-rabbit": 4,
+   "slow-worm": 4
+  },
+  "target": 85,
+  "lo": 77,
+  "hi": 93,
+  "a0": 76,
+  "why": "bramble-sprout -1 / slow-worm +1",
+  "round": 2,
+  "start": 75,
+  "a": 78,
+  "stuck": "best of 21: 77 hedgerow-shrew -1 / bramble-sprout +1",
+  "done": true
+ },
+ "m5:14-3": {
+  "code": "17-3",
+  "map": "m5",
+  "key": "14-3",
+  "deck0": {
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "grizzly-vanguard": 1,
+   "marula-monkey": 4,
+   "spitting-cobra": 1,
+   "marula-elephant": 4
+  },
+  "deck": {
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "grizzly-vanguard": 1,
+   "marula-monkey": 4,
+   "marula-elephant": 4,
+   "siege-rhino": 1
+  },
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "a0": 69.55,
+  "why": "spitting-cobra -1 / siege-rhino +1",
+  "round": 1,
+  "start": 72,
+  "a": 76,
+  "done": true
+ },
+ "md:18-7": {
+  "code": "19-7",
+  "map": "md",
+  "key": "18-7",
+  "deck0": {
+   "sand-widow": 4,
+   "dust-devil-kestrel": 1,
+   "caustic-scorpion": 3,
+   "dune-jackal": 4,
+   "ant-scout": 1,
+   "chuckwalla-waterbearer": 4,
+   "bombardier-beetle": 1
+  },
+  "deck": {
+   "sand-widow": 4,
+   "dust-devil-kestrel": 1,
+   "caustic-scorpion": 3,
+   "dune-jackal": 4,
+   "ant-scout": 1,
+   "chuckwalla-waterbearer": 4,
+   "bombardier-beetle": 1
+  },
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "a0": 31,
+  "why": "",
+  "round": 0,
+  "start": 38,
+  "a": 38,
+  "done": true
+ },
+ "mq:1-A-2": {
+  "code": "3-2",
+  "map": "mq",
+  "key": "1-A-2",
+  "deck0": {
+   "courier-pigeon": 1,
+   "rodent-king": 1,
+   "jay-pilferer": 3,
+   "red-backed-salamander": 4,
+   "terrier-pup": 1,
+   "cottontail": 1
+  },
+  "deck": {
+   "courier-pigeon": 1,
+   "rodent-king": 1,
+   "jay-pilferer": 3,
+   "red-backed-salamander": 4,
+   "terrier-pup": 1,
+   "cottontail": 1
+  },
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "a0": 87.65,
+  "why": "",
+  "round": 1,
+  "start": 88,
+  "a": 88,
+  "stuck": "best of 38: 88 red-backed-salamander -1 / courier-pigeon +1",
+  "done": true
+ },
+ "mk:9-3": {
+  "code": "13-3",
+  "map": "mk",
+  "key": "9-3",
+  "deck0": {
+   "leafy-sea-dragon": 4,
+   "fishing-cat": 3,
+   "anhinga-spearbird": 1,
+   "sawfish": 3,
+   "mangrove-manatee": 1
+  },
+  "deck": {
+   "leafy-sea-dragon": 4,
+   "fishing-cat": 3,
+   "anhinga-spearbird": 1,
+   "sawfish": 2,
+   "mangrove-manatee": 1,
+   "nutria-reedcutter": 1
+  },
+  "target": 78,
+  "lo": 70,
+  "hi": 86,
+  "a0": 85.75,
+  "why": "sawfish -1 / nutria-reedcutter +1",
+  "round": 1,
+  "start": 85,
+  "a": 77,
+  "done": true
+ },
+ "mw:5-1": {
+  "code": "6-1",
+  "map": "mw",
+  "key": "5-1",
+  "deck0": {
+   "bog-leech": 4,
+   "fire-ant-raft": 2,
+   "nutria-reedcutter": 4,
+   "planarian-splitter": 2,
+   "muskrat-reedgatherer": 1
+  },
+  "deck": {
+   "bog-leech": 4,
+   "fire-ant-raft": 2,
+   "nutria-reedcutter": 4,
+   "planarian-splitter": 2,
+   "muskrat-reedgatherer": 1
+  },
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "a0": 82.5,
+  "why": "Shield 6 -> 0 (rule 6)",
+  "round": 1,
+  "start": 82,
+  "a": 92,
+  "shieldOverride": 0,
+  "done": true
+ },
+ "m8:6-7": {
+  "code": "7-7",
+  "map": "m8",
+  "key": "6-7",
+  "deck0": {
+   "constrictor-coil": 4,
+   "trident-caiman": 3,
+   "barrow-leech-bat": 2,
+   "mosquito-cloud": 3,
+   "matamata": 3
+  },
+  "deck": {
+   "constrictor-coil": 4,
+   "trident-caiman": 3,
+   "barrow-leech-bat": 2,
+   "mosquito-cloud": 3,
+   "matamata": 3
+  },
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "a0": 52.9,
+  "why": "",
+  "round": 0,
+  "start": 58,
+  "a": 58,
+  "done": true
+ },
+ "mpd:18-A-4": {
+  "code": "20-4",
+  "map": "mpd",
+  "key": "18-A-4",
+  "deck0": {
+   "dune-packrat": 3,
+   "dune-jackal": 2,
+   "horned-lizard": 4,
+   "pale-oryx": 3,
+   "caustic-scorpion": 1,
+   "fennec-fox": 2
+  },
+  "deck": {
+   "dune-packrat": 3,
+   "dune-jackal": 2,
+   "horned-lizard": 4,
+   "pale-oryx": 3,
+   "caustic-scorpion": 1,
+   "fennec-fox": 2
+  },
+  "target": 77.1,
+  "lo": 69.1,
+  "hi": 85.1,
+  "a0": 84.75,
+  "why": "",
+  "round": 0,
+  "start": 81,
+  "a": 81,
+  "done": true
+ },
+ "mg:2-B-3": {
+  "code": "2-A-3",
+  "map": "mg",
+  "key": "2-B-3",
+  "deck0": {
+   "pincushion-urchin": 4,
+   "limpet-clinger": 2,
+   "open-ocean-hermit-crab": 1,
+   "raccoon-nightcrew": 4
+  },
+  "deck": {
+   "pincushion-urchin": 4,
+   "limpet-clinger": 2,
+   "open-ocean-hermit-crab": 2,
+   "raccoon-nightcrew": 3
+  },
+  "target": 75,
+  "lo": 67,
+  "hi": 83,
+  "a0": 67.4,
+  "why": "raccoon-nightcrew -1 / open-ocean-hermit-crab +1",
+  "round": 1,
+  "start": 64,
+  "a": 73,
+  "done": true
+ },
+ "ms:5-A-3": {
+  "code": "6-A-3",
+  "map": "ms",
+  "key": "5-A-3",
+  "deck0": {
+   "newt-doctor": 4,
+   "bog-leech": 1,
+   "river-carp": 3,
+   "velvet-worm": 3,
+   "nutria-reedcutter": 1
+  },
+  "deck": {
+   "newt-doctor": 4,
+   "bog-leech": 1,
+   "river-carp": 3,
+   "velvet-worm": 3,
+   "nutria-reedcutter": 1
+  },
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "a0": 67.05,
+  "why": "",
+  "round": 1,
+  "start": 67,
+  "a": 67,
+  "stuck": "best of 49: 69 nutria-reedcutter -1 / constrictor-coil +1",
+  "done": true
+ },
+ "mz:7-A-2": {
+  "code": "8-A-2",
+  "map": "mz",
+  "key": "7-A-2",
+  "deck0": {
+   "fungus-gnat-cloud": 4,
+   "bombardier-beetle": 2,
+   "fire-salamander": 4,
+   "cave-cricket": 1,
+   "plague-gnat-cloud": 1,
+   "fungal-colossus": 4
+  },
+  "deck": {
+   "fungus-gnat-cloud": 4,
+   "bombardier-beetle": 2,
+   "fire-salamander": 4,
+   "cave-cricket": 1,
+   "plague-gnat-cloud": 1,
+   "fungal-colossus": 4
+  },
+  "target": 70,
+  "lo": 62,
+  "hi": 78,
+  "a0": 63.4,
+  "why": "",
+  "round": 0,
+  "start": 72,
+  "a": 72,
+  "done": true
+ },
+ "m5:14-7": {
+  "code": "17-7",
+  "map": "m5",
+  "key": "14-7",
+  "deck0": {
+   "acacia-giraffe": 4,
+   "dust-hyena": 1,
+   "savanna-cheetah": 2,
+   "skull-vulture": 3,
+   "grizzly-vanguard": 1,
+   "crocodile-ambusher": 1,
+   "plains-zebra": 4
+  },
+  "deck": {
+   "acacia-giraffe": 4,
+   "dust-hyena": 1,
+   "savanna-cheetah": 2,
+   "skull-vulture": 3,
+   "grizzly-vanguard": 1,
+   "crocodile-ambusher": 1,
+   "plains-zebra": 4
+  },
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "a0": 64.5,
+  "why": "",
+  "round": 0,
+  "start": 62,
+  "a": 62,
+  "done": true
+ },
+ "mtg:25-5": {
+  "code": "11-5",
+  "map": "mtg",
+  "key": "25-5",
+  "deck0": {
+   "talon-archer": 1,
+   "antler-skirmisher": 3,
+   "buck-brawler": 4,
+   "roe-deer": 3,
+   "seed-cache-squirrel": 4,
+   "bee-forager": 4
+  },
+  "deck": {
+   "talon-archer": 1,
+   "antler-skirmisher": 3,
+   "buck-brawler": 4,
+   "roe-deer": 3,
+   "seed-cache-squirrel": 4,
+   "bee-forager": 4
+  },
+  "target": 66,
+  "lo": 58,
+  "hi": 74,
+  "a0": 59.05,
+  "why": "",
+  "round": 0,
+  "start": 62,
+  "a": 62,
+  "done": true
+ }
+}
