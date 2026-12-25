@@ -12,6 +12,12 @@ Boards on the table: `d3c-inv-1..4-{m,pc}.dc.html` and `inventory-notes.dc.html`
 | Board's "Pack it" (load an item for the next fight) | d3c-inv boards | not built: a new mechanic, not a UI change (UISWARM1-INVENTORY-3) | left |
 | Drawn item and pouch art | boards | no art exists: emoji icons, CSS pouches | missing art |
 
+Cut with the how-to text and headings (no longer shown in the Chest):
+- the +1 item against a boss that grants one (the fight's 🎒 popover still says it);
+- the other field kit sources, A notices and above and finished weekly tiers;
+- the empty-shelf notes (no Materia, no crystals, no eggs or babies): an empty group has no belt;
+- the locked-Nest note when you hold no eggs (with eggs, it is in their item window).
+
 Missing art: 7 kit items, Energy capsule, 3 tickets, 7 Materia, 4 crystals, 6 egg types, one leather pouch and flap.
 
 Shots: `docs/screens/uiswarm1/inventory-{before,after}-{390,1366}.webp`, `-after-*-dark`, `inventory-item-after-*` (a pouch tapped). The drawer is wood in both themes.
