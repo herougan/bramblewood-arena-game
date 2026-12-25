@@ -13406,14 +13406,14 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   /* 2026-12-25 (UISWARM1-NEST, boards Nest v2 1 "Nest scene" + D3 "Nest 2"): the chosen ground is the page; one big nest, the rest in a row */
   #view-nest .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fff3d6;}
   .nest-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;}
-  #view-nest .ne-wallet{margin:0;} #view-nest .ne-wallet-k{display:none;}
-  .nest-grounds{display:flex; gap:8px; margin-left:auto;}
-  .nest-grounds button{width:44px; height:44px; border-radius:50%; border:3px solid rgba(255,243,214,.5); background-size:cover; image-rendering:pixelated; box-shadow:0 4px 10px rgba(0,0,0,.4); padding:0; cursor:pointer;}
+  #view-nest .ne-wallet{margin:0; gap:4px; flex-wrap:nowrap;} #view-nest .ne-wallet-k{display:none;} #view-nest .ne-wallet .cur-pill{color:var(--ink); padding:3px 7px;}
+  .nest-grounds{display:flex; gap:6px; margin-left:auto;}
+  .nest-grounds button{width:40px; height:40px; border-radius:50%; border:3px solid rgba(255,243,214,.5); background-size:cover; image-rendering:pixelated; box-shadow:0 4px 10px rgba(0,0,0,.4); padding:0; cursor:pointer;}
   .nest-grounds button[aria-pressed="true"]{border-color:#e9b44c; box-shadow:0 0 0 3px #e9b44c;}
-  .hatch-nests{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 8px; padding:4px 0 30px;}
-  .hay-nest{position:relative; width:84px; height:76px; border:0; padding:0; background:none; font:inherit; color:inherit; cursor:default; display:flex; align-items:center; justify-content:center;}
+  .hatch-nests{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 4px; padding:0 0 30px;}
+  .hay-nest{position:relative; width:68px; height:64px; border:0; padding:0; background:none; font:inherit; color:inherit; cursor:default; display:flex; align-items:center; justify-content:center;}
   .hay-nest .hay{position:absolute; inset:0; background:url(art/areas/nest.png) center/contain no-repeat; image-rendering:pixelated; filter:drop-shadow(0 8px 8px rgba(0,0,0,.55));}
-  .hay-nest.is-hero{order:-1; flex:0 0 100%; height:clamp(210px, 38vh, 320px); margin-bottom:26px;}
+  .hay-nest.is-hero{order:-1; flex:0 0 100%; height:clamp(190px, 30vh, 300px); margin-bottom:20px;}
   .hay-nest .nest-thing{position:relative; font-size:22px; animation:eggWobble 3.2s ease-in-out infinite;}
   .hay-nest.is-hero .nest-thing{font-size:clamp(56px, 10vh, 80px);}
   .nest-pic{width:1.7em; height:1.7em; object-fit:cover; image-rendering:pixelated; border-radius:50%; vertical-align:middle; box-shadow:0 0 0 2px rgba(255,248,225,.9); background:#fff7de;} /* BGROLL1: tentative art 2026-12-15 */
@@ -13424,16 +13424,17 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .hay-nest .nest-time{position:absolute; bottom:-18px; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:999px; background:rgba(40,28,14,.88); color:#fff3d6; white-space:nowrap;}
   .hay-nest.is-hero .nest-time{bottom:-26px; min-width:220px; font:800 20px/1.2 'Baloo 2',system-ui,sans-serif; padding:10px 24px; border-radius:14px;}
   .hay-nest .nest-ring{position:absolute; top:0; bottom:0; left:50%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:conic-gradient(rgba(233,180,76,.95) calc(var(--p) * 1%), transparent 0); -webkit-mask:radial-gradient(circle closest-side, transparent 92%, #000 93%); mask:radial-gradient(circle closest-side, transparent 92%, #000 93%); pointer-events:none;}
+  .hay-nest.is-ready .nest-ring{display:none;}
   .hay-nest.is-empty{cursor:pointer;}
   .hay-nest.is-empty .hay{filter:brightness(.6) saturate(.5);}
   .hay-nest .nest-plus{position:absolute; display:grid; place-items:center; width:46%; aspect-ratio:1; max-width:110px; border-radius:50%; background:rgba(30,20,10,.92); font-size:22px;}
   .hay-nest.is-hero .nest-plus{font-size:52px;}
   .hay-nest.is-hero.is-empty .nest-time, .hay-nest.is-ready .nest-time{background:#e9b44c; color:#3a2a14;}
   /* 2026-10-16: nests not built yet (NEST_UNLOCKS); 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow */
-  .hay-nest.is-locked{width:56px; cursor:pointer;}
-  .hay-nest.is-shadow .hay{filter:brightness(0) !important; opacity:.3 !important;}
-  .hay-nest.is-shadow.is-next .hay{opacity:.5 !important;}
-  .hay-nest.is-buildable{width:84px;}
+  .hay-nest.is-locked{width:40px; height:44px; cursor:pointer;}
+  .hay-nest.is-shadow .hay{filter:brightness(0) !important; opacity:.55 !important;}
+  .hay-nest.is-shadow.is-next .hay{opacity:.75 !important;}
+  .hay-nest.is-buildable{width:68px; height:64px;}
   .hay-nest.is-buildable .hay{filter:brightness(.45) saturate(.5);}
   .hay-nest.is-buildable .nest-lock{position:relative; font-size:22px; animation:readyHop 1.4s ease-in-out infinite;}
   .hay-nest.is-buildable .nest-cost{background:#e9b44c; color:#3a2a14; display:inline-flex; align-items:center; gap:3px;}
@@ -13446,11 +13447,12 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .hatch-side{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;}
   .nest-chip{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px; padding:0 14px; border:0; border-radius:22px; background:rgba(30,20,10,.82); color:#fff3d6; font:800 14px 'Nunito',system-ui,sans-serif; cursor:pointer; list-style:none;}
   span.nest-chip{cursor:default;} summary.nest-chip::-webkit-details-marker{display:none;}
+  .nest-chip .nurse-chip{position:static;}
   .nest-more[open]{flex-basis:100%; text-align:center;} .nest-more > div{margin-top:8px; padding:12px 16px; border-radius:16px; background:rgba(30,20,10,.9); text-align:left;}
   .nest-more small, .hatch-help, .hatch-wait{display:block; margin:0 0 8px; font-size:13.5px; line-height:1.45;}
   #nestUpgradesTab{background:var(--surface); color:var(--ink); border-radius:18px; padding:4px 14px; max-width:640px; margin:12px auto;}
   #nestUpgradesTab > *{background:none; border:0; box-shadow:none; color:inherit; padding-left:0; padding-right:0;} #nestUpgradesTab > * + *{border-top:1px solid var(--surface-border); border-radius:0;}
-  #nestUpgradesTab .forge-upgrade b{color:inherit;}
+  #nestUpgradesTab .nest-build-row{background:none !important; color:inherit !important;} #nestUpgradesTab .forge-upgrade b{color:inherit;}
   .nest-picker .np-item{border-color:transparent; background:none;} .nest-picker .np-ico .nest-pic{width:3em; height:3em;}
   @media (prefers-reduced-motion: reduce){ .hay-nest .nest-thing, .hay-nest .nest-lock{animation:none !important;} }
   /* 2026-10-14 (fifth pass): board sweeps for Tornado / Avalanche / Tsunami, red Dragon Lightning, Wither smoke, egg cracks. */
