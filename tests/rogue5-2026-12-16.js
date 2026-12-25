@@ -56,6 +56,7 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     await pg.locator('#wlPrimaryBtn').click(); await pg.waitForTimeout(800);
     ok(await screen() === 'steps', w + ' px: Continue opens the Expedition on the pick'); await look('reward');
     await pg.locator('.ex-offer').first().click(); await pg.waitForTimeout(300);
+    await pg.locator('[data-ex="swap"][data-v=""]').click(); await pg.waitForTimeout(600); // 2026-12-25 (EXLOOP1-UI): Keep all, then the Shop
     s = await save(); ok(['camp', 'shop', 'act'].includes(await screen()) && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 13, w + ' px: taking a card joins the army (13) and opens the round\'s activity (' + await screen() + ')');
     ok(await pg.evaluate(()=> JSON.stringify(myCurrencies)) === before, w + ' px: no main-game currency moved'); await look('activity');
     // sign-up: the key rides the progress blob and a merge with an account blob without a run keeps it

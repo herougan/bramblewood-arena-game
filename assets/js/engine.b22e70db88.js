@@ -25685,7 +25685,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=162c03be5d", "es": "assets/lang/es.js?v=2f9ef9df64", "fr": "assets/lang/fr.js?v=14c9118644", "id": "assets/lang/id.js?v=4501632bb5", "it": "assets/lang/it.js?v=1c3e782aaf", "ja": "assets/lang/ja.js?v=a071acd98a", "ko": "assets/lang/ko.js?v=456121b490", "pt": "assets/lang/pt.js?v=0fc8bbfc8f", "ta": "assets/lang/ta.js?v=ef28d769da", "tl": "assets/lang/tl.js?v=4eb7a0c26a", "zh-Hans": "assets/lang/zh-Hans.js?v=7df773b53e", "zh-Hant": "assets/lang/zh-Hant.js?v=34a0fbd901"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=475ce46ffe", "es": "assets/lang/es.js?v=5fa3714ad6", "fr": "assets/lang/fr.js?v=86700e973d", "id": "assets/lang/id.js?v=75195c83cc", "it": "assets/lang/it.js?v=f235d33c87", "ja": "assets/lang/ja.js?v=8c6fb45cc1", "ko": "assets/lang/ko.js?v=d39187da80", "pt": "assets/lang/pt.js?v=a1402184f1", "ta": "assets/lang/ta.js?v=510424cc32", "tl": "assets/lang/tl.js?v=8028bc07da", "zh-Hans": "assets/lang/zh-Hans.js?v=a13ebc9cd5", "zh-Hant": "assets/lang/zh-Hant.js?v=42b6353875"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31518,6 +31518,31 @@ const TEXT =  {
   "ui.ex4-task-goals": "Meet {n} boss goals",
   "ui.ex4-task-missions": "Complete {n} missions",
   "ui.uiswarm1-raid-later": "In a later update",
+  "ui.exs-profile": "Profile",
+  "ui.exs-edit": "Edit card",
+  "ui.exs-looks": "Looks",
+  "ui.exs-bramble": "Bramble Health next match: {n}",
+  "ui.exs-ten-d": "The clear is yours. Endless can’t lose it.",
+  "ui.exs-res-w": "+1 win · {n}/{max}",
+  "ui.exs-res-l": "−1 heart · {n}/{max} wins",
+  "ui.exs-res-d": "No heart lost · {n}/{max} wins",
+  "ui.exs-tip": "Merge twins in your army for +1/+1.",
+  "ui.exs-off": "{n} Shells off at every Shop",
+  "ui.exs-cash": "instead",
+  "ui.exs-reroll": "Reroll",
+  "ui.exs-hold": "Hold for the next Shop",
+  "ui.exs-held": "Held",
+  "ui.exs-enter": "Enter",
+  "ui.exs-done": "Done",
+  "ui.exs-then": "then {name}",
+  "ui.exs-swap": "Tap a card to swap it out, or keep all.",
+  "ui.exs-keep": "Keep all",
+  "ui.exs-run": "For the rest of the run",
+  "ui.exs-next": "Next match only",
+  "ui.exs-floor": "Your army is at its minimum of {n} cards",
+  "ui.exs-none": "No card can take this now",
+  "ui.exs-heart-back": "+1 heart",
+  "ui.exs-heart-next": "Win this one for a heart back.",
   "ui.rp1-raid-fight": "Raid fight",
   "ui.rp1-dungeon-run": "Dungeon run",
   "ui.rp1-replace-title": "Leave your paused fight?",
@@ -31548,7 +31573,12 @@ const TEXT =  {
   "ui.pf-signout": "Sign out",
   "ui.pf-logout": "Log out of this device",
   "ui.uiswarm1-rank-you": "You",
-  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight."
+  "ui.uiswarm1-inv-use": "Use with 🎒 in a fight.",
+  "ui.exs-hp": "Not enough Health",
+  "ui.exs-sold": "Sold",
+  "ui.exs-dear": "Not enough Shells",
+  "ui.exs-cant": "No room for it",
+  "ui.exs-back-shop": "Back to the Shop"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

@@ -15,6 +15,9 @@
    "openTutorialEditor",
    "renderStatBudget"
   ],
+  "expedition": [
+   "renderExpeditionSubTab"
+  ],
   "village": [
    "renderVillage"
   ],

@@ -1,0 +1,9 @@
+{
+ "tx": {
+  "ui.exs-hp": {"en":"Not enough Health","fr":"Pas assez de santé","de":"Nicht genug Lebenspunkte","es":"No hay suficiente salud","it":"Salute insufficiente","pt":"Vida insuficiente","tl":"Kulang ang Health","ta":"போதுமான உயிர் இல்லை","id":"Kesehatan tidak cukup","zh-Hans":"生命不足","zh-Hant":"生命不足","ja":"体力が足りない","ko":"체력 부족"},
+  "ui.exs-sold": {"en":"Sold","fr":"Vendu","de":"Verkauft","es":"Vendido","it":"Venduto","pt":"Vendido","tl":"Nabenta","ta":"விற்றது","id":"Terjual","zh-Hans":"已售出","zh-Hant":"已售出","ja":"売り切れ","ko":"판매됨"},
+  "ui.exs-dear": {"en":"Not enough Shells","fr":"Pas assez de coquillages","de":"Nicht genug Muscheln","es":"No hay suficientes conchas","it":"Conchiglie insufficienti","pt":"Conchas insuficientes","tl":"Kulang ang Shells","ta":"போதுமான சங்குகள் இல்லை","id":"Shell tidak cukup","zh-Hans":"贝壳不足","zh-Hant":"貝殼不足","ja":"貝がらが足りない","ko":"조개 부족"},
+  "ui.exs-cant": {"en":"No room for it","fr":"Pas de place","de":"Kein Platz dafür","es":"No hay sitio","it":"Non c'è posto","pt":"Sem espaço","tl":"Wala nang puwang","ta":"இடம் இல்லை","id":"Tidak ada tempat","zh-Hans":"放不下了","zh-Hant":"放不下了","ja":"空きがない","ko":"자리가 없음"},
+  "ui.exs-back-shop": {"en":"Back to the Shop","fr":"Retour à la boutique","de":"Zurück zum Laden","es":"Volver a la tienda","it":"Torna al negozio","pt":"Voltar à loja","tl":"Bumalik sa Shop","ta":"கடைக்குத் திரும்பு","id":"Kembali ke toko","zh-Hans":"回到商店","zh-Hant":"回到商店","ja":"お店にもどる","ko":"상점으로 돌아가기"}
+ }
+}
