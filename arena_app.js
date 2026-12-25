@@ -16703,7 +16703,7 @@ function loadRatingLocal(){
   return RANK_MEAN;
 }
 let myRating = loadRatingLocal();
-function saveRatingLocal(){ const was = loadRatingLocal(); try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); try{ dopaRankNote(was, myRating); }catch(e){} } // 2026-12-23 (package DOPA1): a climb's moment
+function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); } // 2026-12-25 (RANK2): the climb's moment follows the rank (rankMoment), not this Elo
 // A raid trophy shard map, cleaned (2026-10-19, package RC): {raidId: whole n >= 0}; anything else is dropped.
 function raidShardsClean(v){ const out = {}; if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach(k=>{ const n = Math.floor(Number(v[k])); if(k && n > 0 && isFinite(n)) out[String(k).slice(0, 64)] = n; }); return out; }
 function loadCurrencies(){
@@ -25576,7 +25576,8 @@ function xpMilestones(){
   if(loadTutorialDone()) out.push({id:'tutorial', xp:100, label:'Finished the tutorial'});
   const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length;
   [[10,150],[25,300],[50,600],[100,1000],[200,2000]].forEach(([n,xp])=>{ if(owned>=n) out.push({id:'col:'+n, xp, label:`Collected ${n} cards`}); });
-  [[1550,300],[1650,600],[1800,1000],[2000,2000],[2200,3000]].forEach(([r,xp])=>{ if(myRating>=r) out.push({id:'rank:'+r, xp, label:`Reached rating ${r}`}); });
+  // 2026-12-25 (RANK2): five tiers in place of five old ratings (their ids kept, so nothing is paid twice)
+  [[1550,300,'Heartwood'],[1650,600,'Elderwood'],[1800,1000,'Ironbark'],[2000,2000,'Moonwood'],[2200,3000,'Starwood']].forEach(([r,xp,t])=>{ if(rankAtLeastName(t)) out.push({id:'rank:'+r, xp, label:`Reached ${t}`}); });
   const st = loadLifetimeStats();
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
@@ -25610,7 +25611,6 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_RANK_KEY = 'bramblewood_rank_best_v1'; // the highest ranked tier reached: only its first reach gets the big moment
 const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
@@ -25648,18 +25648,11 @@ function dopaPump(){
   const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
   const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
 }
-// a rating change (saveRatingLocal): a climb at the end of a fight, not a rating a sign-in brought
-function dopaRankNote(before, after){
-  const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !m.over || !isFinite(before) || !isFinite(after)) return;
-  if(m.dopaRank) return; m.dopaRank = 1; // 2026-12-23 (DOPA1 review): each fight saves its rating once; a later save (a sign-in's cloud pull) is not its climb
-  const a = rankForRating(before), b = rankForRating(after), step = (b.tierIndex - a.tierIndex)*5 + (b.sub - a.sub);
-  let best = NaN; try{ best = parseInt(localStorage.getItem(DOPA_RANK_KEY), 10); }catch(e){}
-  if(!isFinite(best)) best = a.tierIndex;
-  try{ localStorage.setItem(DOPA_RANK_KEY, String(Math.max(best, b.tierIndex))); }catch(e){}
-  if(step <= 0) return;
+// a climb at the end of a fight or a run. 2026-12-25 (RANK2): from rankMoment (a, b = {tierIndex, sub, subs, tier, label}); big = a tier's first reach
+function dopaRankNote(a, b, big){
   const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
   if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
-  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: b.tierIndex > best, level, labels}));
+  dopaQueue('rank', ()=> FX.V.rankUp({from: a, to: b, big: !!big, level, labels}));
 }
 // achievements ready to claim that nobody announced yet (the milestone check after a save)
 function dopaAchvCheck(){
@@ -26881,21 +26874,21 @@ function pvpCandidates(std){
 function pickPvpStranger(seed, std){
   let recent = []; try{ recent = JSON.parse(localStorage.getItem(PVP_RECENT_KEY)||'[]'); }catch(e){}
   const lvl = std ? (deckPowerLevel(std, null) || 1) : myPvpDeckLevel();
-  const res = Ghosts.matchPvp({rating: myRating, deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
+  const res = Ghosts.matchPvp({rating: rankPoolRating() /* RANK2 (2026-12-25): near your rank; in placement near its next guess */, deckLevel: lvl}, pvpCandidates(std ? true : false), seed, recent);
   if(res.opponent){ recent = [res.opponent.owner].concat(recent.filter(o=> o!==res.opponent.owner)).slice(0, 5); try{ localStorage.setItem(PVP_RECENT_KEY, JSON.stringify(recent)); }catch(e){} }
   return res;
 }
 function pvpOpponentPool(){ return {decks: pvpCandidates()}; } // kept for older callers/tests
 function recordMyPvpDeck(stdDeck){
   if(!Ghosts) return;
-  const tier = Ghosts.tierIndexForRating(myRating);
+  const mine = rankPoolRating(), tier = Ghosts.tierIndexForRating(mine); // RANK2
   if(stdDeck){ // 2026-10-23 (package RW3, AR-1): your Standard deck joins the Standard pool only
-    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: Math.round(myRating), deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
+    const se = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, stdDeck), leaders: [], stage: tier, rating: mine, deckLevel: deckPowerLevel(stdDeck, null) || 1, at: Date.now(), source:'player', format:'standard'};
     try{ localStorage.setItem(PVP_STD_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpStdDecks(), se, 200))); }catch(e){}
     livePushGhost('pvp', PVP_STD_STAGE + tier, {deck: se.deck, rating: se.rating, deckLevel: se.deckLevel, format:'standard'});
     return;
   }
-  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: Math.round(myRating), deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
+  const entry = {owner: myGhostOwnerId(), name: (myProfile && myProfile.name) || 'You', avatar: loadAvatar(), deck: Object.assign({}, myDeckCounts), leaders: deckLeaderIds(), stage: tier, rating: mine, deckLevel: myPvpDeckLevel(), at: Date.now(), source:'player'};
   try{ localStorage.setItem(PVP_DECKS_KEY, JSON.stringify(Ghosts.recordAsyncGhost(loadPvpDecks(), entry, 200))); }catch(e){}
   livePushGhost('pvp', tier, {deck: entry.deck, rating: entry.rating, deckLevel: entry.deckLevel});
 }
@@ -26906,7 +26899,7 @@ function pvpTileHTML(){
     ${pvpPortentHTML()}
     <span class="amb-ico">⚔️</span><span class="amb-lbl">PvP</span>
     <span class="amb-sub">A stranger's deck from your tier</span>
-    <span class="async-run-line">🏅 ${escapeHtml(rankForRating(myRating).label)} · rating ${Math.round(myRating)} · your deck Lv ${myPvpDeckLevel()}</span>
+    <span class="async-run-line">🏅 ${escapeHtml(rankLabel('collection'))} · your deck Lv ${myPvpDeckLevel()}</span>
     <span class="async-run-line"><b>${left}/${PVP_TICKETS_PER_DAY}</b>🎟️${nx==null ? '' : ` ${clockText(nx)}`}</span>
   </button>`;
 }
@@ -26914,9 +26907,11 @@ function settlePvpAfterMatch(m){
   const won = m.winner===1;
   // Elo against the stranger's own rating (async: only your rating moves).
   const oppRating = (m.pvpGhost && m.pvpGhost.rating) || Ghosts.tierMidRating(Ghosts.tierIndexForRating(myRating));
-  const { newRating, delta } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
+  const { newRating } = Ghosts.eloUpdate(myRating, oppRating, won, m.winner===0);
   myRating = newRating; saveRatingLocal(); cloudPushRating();
-  m.pvpRatingDelta = delta;
+  // 2026-12-25 (RANK2): the rank is worked out apart from this Elo (which still sorts old decks and earns the rating milestones)
+  try{ m.rankOut = rankFinish('collection', matchUidOf(m), won ? 1 : m.winner === 0 ? 0 : -1, rankFromRating(oppRating), out=>{ m.rankOut = out; m.pvpRatingDelta = out.d || 0; if(matchState === m) document.querySelectorAll('.winloss-card .rank2-res').forEach(e=>{ e.innerHTML = rankOutHTML(out); }); }); }catch(e){ m.rankOut = null; console.warn('rank', e); } // the rewards below are paid whatever happens here
+  m.pvpRatingDelta = (m.rankOut || {}).d || 0;
   // Deliberately low raw rewards (MASTER item 10): the big rewards come from quests.
   // 2026-10-10 (user: "a new material gained from arena fights (PVP). Dust and leaves gained should be minimal. Dust
   // should be 0-1, most of the time 0. Leaves should be <5"): Laurels are the Arena's own reward.
@@ -27088,7 +27083,7 @@ function wireArenaFieldShowcase(root){
   if(!root._ar3Outside){ root._ar3Outside = true; document.addEventListener('pointerdown', e=>{ if(!root.isConnected) return; if(!(e.target.closest && e.target.closest('[data-ar3-field]'))) root.querySelectorAll('[data-ar3-field].is-open').forEach(el=>{ el.classList.remove('is-open'); el.setAttribute('aria-expanded', 'false'); }); }, true); }
 }
 function arenaPvpPairHTML(){
-  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), rk = rankForRating(myRating), sd = loadStandardDeck(), sdN = deckTotal(sd);
+  const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), sd = loadStandardDeck(), sdN = deckTotal(sd);
   const tk = `<span class="ar3-tk" title="${escapeAttr(TX('ui.ar-tickets-tip', {cap: PVP_TICKETS_PER_DAY}))}"><b>${left}/${PVP_TICKETS_PER_DAY}</b> 🎟️${nx == null ? '' : ` <small>+1 ${clockText(nx)}</small>`}</span>`;
   return `<div class="ar3-pvp" role="group" aria-label="PvP">
     <div class="ar3-pvp-row">
@@ -27097,7 +27092,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
-    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="Your Arena rank (from your PvP rating)">🏅 <b>${escapeHtml(rk.label)}</b> <small>${Math.round(myRating)}</small></button>
+    <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="${escapeAttr(_t('Ranking'))}">🏅 <b>${escapeHtml(rankLabel('collection'))}</b></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
 }
@@ -37212,6 +37207,7 @@ function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta); // the runs before this one (finishRun counts it next)
   const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
+  rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
   expCosSync(p); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
@@ -37400,6 +37396,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
+  rankOpen('expedition', run.id); // 2026-12-25 (RANK2)
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -43110,7 +43107,7 @@ function startMatchInner(mode, opts, standardDeck){
   if(mode==='pvp'){
     if(!Ghosts) return;
     if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; } // 2026-10-21 (package AR): a refused Standard PvP leaves the format off
-    asyncStage = pvpStageForRating(myRating);
+    asyncStage = pvpStageForRating(rankPoolRating());
     try{ fxHook('pvpTicketUsed'); }catch(e){} // 2026-10-15 batch F: the ticket tears
     try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){} // 2026-11-19 (package REL2): no NPC bubble over the first PvP board
     setDialogueFlag('rel2_pvp_seen', true);
@@ -43173,6 +43170,7 @@ function startMatchInner(mode, opts, standardDeck){
     // never retroactively changes an in-progress match. leaderUid is set once the leader is
     // actually summoned onto the board; null before that and if no leader was ever chosen.
     standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
+  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null); // 2026-12-25 (RANK2)
   lastBoardSig = {1:null, 2:null}; // fresh match, fresh board — never let a stale signature from a previous match skip a real render
   knownBoardUids = new Set(); // fresh match — uids reset with it, so no carried-over "already seen" state either
   if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
@@ -43182,7 +43180,7 @@ function startMatchInner(mode, opts, standardDeck){
     const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
     const opp = mode==='pc'
       ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
-      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankForRating(asyncGhost.rating).label} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
+      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
       : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
     if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
     matchState.opponentName = opp.name;
@@ -53881,7 +53879,7 @@ const AVATAR_TITLES = [
   {id:'skirmisher', label:'Skirmisher', hint:'Win your first Conquest fight', unlocked:()=> (loadConquestProgress().completed||[]).some(id=> !/tutorial/.test(id))},
   {id:'trailblazer', label:'Trailblazer', hint:'Clear the Bramblewood Outskirts', unlocked:()=> conquestMapCleared('m1')},
   {id:'collector', label:'Collector', hint:'Own 50 different cards', unlocked:()=> Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length>=50},
-  {id:'raider', label:'Raider', hint:'Reach Rating 1600', unlocked:()=> myRating>=1600},
+  {id:'raider', label:'Raider', hint:'Reach the Elderwood rank', unlocked:()=> rankAtLeastName('Elderwood') || myRating>=1600 /* earned under the old rating: kept */},
   {id:'warden', label:'Warden of the Grove', hint:'Clear Caves & Alcoves', unlocked:()=> conquestMapCleared('m4')},
   {id:'champion', label:'Champion of Bramblewood', hint:'Win the whole campaign', unlocked:()=> conquestMapCleared('m11')},
 ];
@@ -54029,9 +54027,8 @@ function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{
 // what the unlock checks read from the game (one progress read per call)
 function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
-  const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
-    rankAtLeast: r=> tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    rankAtLeast: rankAtLeastName, // 2026-12-25 (RANK2): a new player's old 1500 read as Heartwood
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
@@ -54151,7 +54148,7 @@ function cos2StatValue(id){
     case 'highestMap': { const n = cos2HighestMap(); return n >= 0 ? _t('Map {n}', {n}) : '-'; }
     case 'favouriteCard': { const c = COS.topOf(st.cardUse); return c && defs[c] ? _t(defs[c].name) : '-'; }
     case 'favouriteTribe': { const t = COS.topOf(st.tribeWins); return t ? t.charAt(0).toUpperCase() + t.slice(1) : '-'; }
-    case 'arenaRating': return num(myRating);
+    case 'arenaRating': return rankLabel('collection'); // 2026-12-25 (RANK2): the rank, not the old rating
     case 'bestStreak': return num(Math.max(ms.bestWinStreak || 0, st.bestStreak));
     default: return num(st[id]);
   }
@@ -55427,11 +55424,10 @@ function liveResultHTML(m){
   if(m.mode!=='liveRanked') return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
-      <span class="conquest-rank-badge" title="${escapeAttr(TX('results.your-ranked-tier-after-this-match'))}">${m.liveRankAfter.label}</span>
-      <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>
       ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}` : note ? `
       <span class="hud-pill" role="status">${TX(note)}</span>` : `
-      <span class="hud-pill" title="${escapeAttr(TX('results.your-rating-was-updated-server-side'))}">${TX('results.rating-updated-check-ranking-for-your')}</span>`}
+      <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>`}
     </div>`;
 }
 function matchStatsHTML(m){
@@ -55483,7 +55479,7 @@ function matchStatsHTML(m){
   // own gauntlet branch above).
   const pReward = m.pvpRewardEarned;
   const pvpHTML = (m.mode==='pvp' && pReward) ? `<div class="winloss-conquest-rewards">
-      <span class="hud-pill ${m.pvpRatingDelta>=0?'raid-rating-up':'raid-rating-down'}">${TX('results.rating-2', {v1: m.pvpRatingDelta>=0?'▲':'▼', pvpRatingDelta: Math.abs(m.pvpRatingDelta)})}</span>
+      <div class="rank2-res">${rankOutHTML(m.rankOut)}</div>
       <span class="hud-pill forge-cur-gold">${TX('results.maple-leaves', {mapleLeafIconHTML: mapleLeafIconHTML(), v2: rewardCountSpan(pReward.gold)})}</span>
       ${pReward.laurels ? `<span class="hud-pill cur-laurels" title="${escapeAttr(TX('results.laurels-earned-only-in-arena-fights'))}">${TX('results.laurels', {v1: rewardCountSpan(pReward.laurels)})}</span>` : ''}
       ${pReward.dust ? `<span class="hud-pill forge-cur-dust">${TX('results.dust', {v1: rewardCountSpan(pReward.dust)})}</span>` : ''}
@@ -69425,53 +69421,7 @@ function netErrorHTML(what, retryName, retryFn){
 }
 // The message an error carries, for the toast after a failed write the player asked for (else a plain "try again").
 function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
-let cloudLeaderboard = null; // top 50 profiles by rating, newest fetch wins; null = not loaded yet
-let cloudLeaderboardError = false; // 2026-10-18 (R3-WP3): the last load failed: shown as an error + Retry, not "no players yet"
-async function loadLeaderboard(){
-  if(!sbClient){ setTimeout(()=>{ if(sbClient) loadLeaderboard(); }, 1500); return; } // initCloudSync() may not have finished yet
-  try{
-    const { data, error } = await sbClient.from('profiles').select('id, display_name, rating').order('rating', {ascending:false}).limit(50);
-    if(error) throw error;
-    cloudLeaderboard = data || []; cloudLeaderboardError = false;
-  }catch(e){ cloudLeaderboard = []; cloudLeaderboardError = true; }
-  if(currentTab==='ranking') renderRanking();
-}
-// 2026-12-25 (package UISWARM1-RANKING): the owner's mix of "podium" and "tier ladder" (12-23); each tier is a painted map, no boxed panels
-const UWR_PLACE = ['m1','mtg','msf','mdd','mfj','mz'];
-function uwrFrom(i){ return i ? RANK_MEAN + RANK_Z_EDGES[i-1] * RANK_SD : 0; } // the lowest rating of tier i (rankForRating's own edges)
-function renderRanking(){
-  const root = document.getElementById('view-ranking'), my = rankForRating(myRating), i = my.tierIndex, r = Math.round(myRating), next = RANK_TIERS[i+1];
-  const lo = i ? uwrFrom(i) : uwrFrom(1) - .75 * RANK_SD, pct = next ? Math.max(4, Math.min(100, (myRating - lo) / (uwrFrom(i+1) - lo) * 100)) : 100;
-  const at = (cloudLeaderboard || []).findIndex(x=> cloudUserId && x.id === cloudUserId);
-  root.innerHTML = `<div class="uwr">
-    <div class="uwr-side">
-      <section class="uwr-you map-theme-${UWR_PLACE[i]}">
-        <h2>${escapeHtml(my.label)}</h2><b aria-label="${escapeAttr(TX('ui.uiswarm1-rank-rating', {n: r}))}">${r}</b>
-        <span class="uwr-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span>
-        <span>${escapeHtml(next ? TX('ui.uiswarm1-rank-next', {n: Math.ceil(uwrFrom(i+1) - myRating), tier: _t(next)}) : TX('ui.uiswarm1-rank-top'))}</span>
-        <button type="button" class="btn primary" id="uwrPlay">⚔️ ${escapeHtml(TX('ui.uiswarm1-rank-play'))}</button>
-      </section>
-      <div class="uwr-me"><p><em>${at < 0 ? '–' : '#' + (at+1)}</em><span>${escapeHtml(TX('ui.uiswarm1-rank-you'))}</span><b>${r}</b></p>${isSignedIn() ? '' : `<p class="uwr-guest">${escapeHtml(TX('ui.uiswarm1-rank-guest'))} <button type="button" class="btn small" id="uwrSignIn">${escapeHtml(TX('ui.uiswarm1-rank-signin'))}</button></p>`}</div>
-      <ol class="uwr-ladder" aria-label="${escapeAttr(TX('ui.uiswarm1-rank-ladder'))}">${RANK_TIERS.map((t,k)=> `<li class="map-theme-${UWR_PLACE[k]}${k===i ? ' is-me' : k<i ? ' is-past' : ''}"${k===i ? ' aria-current="true"' : ''}><b>${escapeHtml(t)}</b><small>${k ? uwrFrom(k) + '+' : ''}</small></li>`).reverse().join('')}</ol>
-    </div>
-    <section class="uwr-board">
-      <h3>🌍 ${escapeHtml(TX('ui.uiswarm1-rank-top50'))}</h3>
-      <div id="leaderboardBody">${cloudLeaderboard===null ? '<div class="empty-hint">Loading leaderboard…</div>'
-        : cloudLeaderboardError ? netErrorHTML(TX('net.leaderboard-failed'), 'leaderboard', ()=>{ cloudLeaderboard = null; cloudLeaderboardError = false; renderRanking(); })
-        : leaderboardTableHTML(cloudLeaderboard)}</div>
-    </section>
-  </div>`;
-  document.getElementById('uwrPlay').onclick = ()=>{ pl2ArenaPane = 'modes'; playSubTab = 'arena'; switchTab('play'); };
-  const si = document.getElementById('uwrSignIn'); if(si) si.onclick = async ()=>{ try{ await cloudSignInWithGoogle(); }catch(err){ showToast(authErrorText(err), 'error'); } };
-  if(cloudLeaderboard===null) loadLeaderboard();
-}
-function leaderboardTableHTML(rows){
-  // 2026-10-18 (R3-WP3): Online Raid is hidden (ONLINE_RAID_VISIBLE), so point at the rated fights that exist: Arena PvP and Ranked Live.
-  if(!rows.length) return `<div class="empty-hint">${ONLINE_RAID_VISIBLE ? 'No ranked players yet — be the first! Fight an Online Raid boss to get on the board.' : escapeHtml(TX('ui.no-ranked-players-yet'))}</div>`;
-  const li = (p, k)=>{ const t = rankForRating(p.rating), me = cloudUserId && p.id===cloudUserId;
-    return `<li class="${me ? 'is-me' : ''}"><em>${k < 3 ? ['🥇','🥈','🥉'][k] : k+1}</em><i class="uwr-dot map-theme-${UWR_PLACE[t.tierIndex]}" role="img" title="${escapeAttr(t.label)}" aria-label="${escapeAttr(t.label)}"></i><span translate="no">${escapeHtml(p.display_name||'Woodland Warrior')}</span><b>${Math.round(p.rating)}</b></li>`; };
-  return `<ol class="uwr-podium">${rows.slice(0,3).map(li).join('')}</ol><ol class="uwr-list" start="4">${rows.slice(3).map((p,k)=> li(p, k+3)).join('')}</ol>`;
-}
+// 2026-12-25 (package RANK2): the page (renderRanking), its boards and the ranks' own save are in bramblewood-rank-ui.js
 
 /* ============================================================
    Guilds (#278). Minimal v1: create a guild (name/tag/icon), browse and join an existing one,
@@ -69935,13 +69885,12 @@ function guildBrowseListHTML(list){
 // the banner a rival gets for you — avatar, name, title, rank — over your active deck's showcase.
 function playerPreviewHTML(){
   const d = myDecks.find(x=> x.id===activeDeckId) || myDecks[0];
-  const rank = rankForRating(myRating);
   return `<div class="player-preview-panel">
     <div class="pp-card">
       <div class="pp-banner ui16-pp" ${ui16LookAttrs(loadAvatar()) /* UI16 (2026-11-02, note 1): your player card, as rivals see it */}>
         <div class="pp-avatar">${avatarHTML(loadAvatar(), 60)}</div>
         <div class="pp-who"><div class="pp-name ui16-name">${ui16NameHTML(loadAvatar(), myProfile ? myProfile.name : 'Guest')}</div><div class="pp-title">${escapeHtml(avatarTitleLabel(loadAvatar()))}</div></div>
-        <span class="conquest-rank-badge pp-rank">${rank.label}</span>
+        <span class="conquest-rank-badge pp-rank">${escapeHtml(rankLabel('collection'))}</span>
       </div>
       ${d ? deckShowcaseHTML(d) : '<p class="panel-sub">No deck yet.</p>'}
       ${tabOpen('deck') ? '<button type="button" class="btn small" id="ppEditDeckBtn">🃏 Edit this deck</button>' : ''}
@@ -70370,7 +70319,7 @@ function renderTrailPage(){
 }
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500); // a new month's leftovers are paid soon after start-up
 function profileHeroHTML(){
-  const av = loadAvatar(), L = playerLevelInfo(), rank = rankForRating(myRating);
+  const av = loadAvatar(), L = playerLevelInfo();
   const name = myProfile ? myProfile.name : 'Guest';
   return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2) */}
     <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
@@ -70382,8 +70331,8 @@ function profileHeroHTML(){
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
       ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
     </div>
-    <div class="pf-rank" title="Rating ${Math.round(myRating)} · ${ONLINE_RAID_VISIBLE ? 'From Online Raid and Ranked results' : escapeAttr(TX('ui.rank-from-pvp-ranked'))}">
-      <span class="conquest-rank-badge">${rank.label}</span>
+    <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
+      <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>
     </div>
     ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
   </section>`;

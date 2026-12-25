@@ -78,6 +78,7 @@ async function browser(){
         expedition:"(()=>{ expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); expeditionUpdate(s=>{ s.run.pending = {k:'fight', foe:{ghost:1}, seed:5}; return true; }); return startExpeditionFight(); })()",
         raid:"(()=>{ isSignedIn = ()=> true; myCurrencies.raidPoints = 10; deckSizeOkOrWarn = ()=> true; cloudRaidBosses = [{id:'bx', name:'Bx', stats:{hqHp:60, deck:window.__bwMainDeck()}}]; return startRaidMatch('bx'); })()"};
       await pg.evaluate("window.dialogueReadMs = ()=> 600000; DIALOGUES.ss_d = {lines:[{who:'shieldback', text:'Dock one.'}, {who:'swiftpaw', text:'Dock two.'}]};");
+      await pg.evaluate("ensureGroup('expedition')"); await pg.waitForFunction("typeof expeditionStartRun === 'function'", null, {timeout: 20000}); // 2026-12-25 (RANK2): EXSHELL1 moved the Expedition's screens into a file loaded on first use
       for(const [k, code] of Object.entries(routes)){
         await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
         await stage(pg); await pg.evaluate(code); const s = await up(pg), m = await pg.evaluate('!!matchState');

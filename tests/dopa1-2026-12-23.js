@@ -21,7 +21,7 @@ const V = rd('bramblewood-fx-v.js'), F = rd('bramblewood-fx-f.js'), app = rd('ar
   ['rareRise', 'leaderSlam', 'heroLevel', 'unlockChime', 'achievement', 'shelfPick', 'pickup', 'lootPop'].forEach(c=> ok(new RegExp(`S\\([^;]*'${c}'`).test(sec), `cue ${c} (an existing one)`)); }
 const blk = app.slice(app.indexOf('// DOPA1:BEGIN'), app.indexOf('// DOPA1:END'));
 ok(blk.length > 1000 && ['function dopaRankNote', 'function dopaAchvCheck', 'function dopaItemGot', 'function dopaQueue', 'function dopaFree'].every(k=> blk.includes(k)), 'the DOPA1 block in arena_app.js');
-ok(/function saveRatingLocal\(\)\{ const was = loadRatingLocal\(\);[^\n]*dopaRankNote\(was, myRating\)/.test(app), 'saveRatingLocal tells dopaRankNote the rating before and after');
+ok(!/dopaRankNote/.test(app.split('function saveRatingLocal')[1].split('\n')[0]) && /dopaRankNote\(as\(b\), as\(a\), /.test(fs.readFileSync(path.join(ROOT, 'bramblewood-rank-ui.js'), 'utf8')), 'the moment follows the rank (rankMoment), not the old Elo'); // 2026-12-25 (RANK2)
 ok(/milestoneCheckTimer = setTimeout\(\(\)=>\{ try\{ checkXpMilestones\(\); \}catch\(e\)\{\} try\{ dopaAchvCheck\(\); \}catch\(e\)\{\}/.test(app), 'the milestone check also looks for new achievements');
 ok(/if\(got\.length\) dopaItemGot\(got, 1200\);/.test(app) && !/if\(got\.length\) setTimeout\(\(\)=>\{ try\{ showToast\(TX\('toast\.field-kit'/.test(app), 'grantKitItems: the moment (dopaItemGot), not the toast');
 ok(/add\(c=> c\.querySelector\('\.rw-kit:not\(\.rw-token\)'\), el=>\{ const V = root\.FX && root\.FX\.V; if\(V && V\.itemGet\)/.test(F) && /M\.achvUnlocked\(el\); later\(\(\)=> env\.sound\('achievement'\), 650\);/.test(F), 'results: a kit item found springs out of its chip; the achievement medal has its chime');
@@ -43,8 +43,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 // the three moments as the game starts them; each returns its state right after the call (and how long the call took)
 const RUN = `window.__m = {
-  big: o=> FX.V.rankUp(Object.assign({from: rankForRating(1480), to: rankForRating(1520), big: true, labels: {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')}}, o)),
-  small: o=> FX.V.rankUp(Object.assign({from: rankForRating(1560), to: rankForRating(1600), labels: {title: TX('ui.dopa1-rank-up')}}, o)),
+  big: o=> FX.V.rankUp(Object.assign({from: {tierIndex: 3, sub: 10, subs: 10, tier: 'Thicket', label: 'Thicket 10'}, to: {tierIndex: 4, sub: 1, subs: 10, tier: 'Grove', label: 'Grove 1'}, big: true, labels: {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')}}, o)),
+  small: o=> FX.V.rankUp(Object.assign({from: {tierIndex: 5, sub: 2, subs: 10, tier: 'Heartwood', label: 'Heartwood 2'}, to: {tierIndex: 5, sub: 3, subs: 10, tier: 'Heartwood', label: 'Heartwood 3'}, labels: {title: TX('ui.dopa1-rank-up')}}, o)),
   achv: o=> FX.V.achvPop([{icon: '🗂️', title: 'Card Collector', tier: 1}, {icon: '🏆', title: 'Battle-Hardened', tier: 3}], Object.assign({labels: {head: TX('ui.dopa1-achv')}}, o)),
   item: o=> FX.V.itemGet(['firepot', 'honeycake'].map(id=> ({icon: ITEM_DEFS[id].icon, name: ITEM_DEFS[id].name, color: ITEM_TINT[id]})), Object.assign({at: {x: 195, y: 520}}, o)) };
   dopaQ.length = 0; FX.V.dopaStop(); localStorage.setItem(ACHV_ANNOUNCED_KEY, JSON.stringify(ACHIEVEMENT_DEFS.map(d=> d.id))); // nothing of the page's own queued
@@ -98,30 +98,23 @@ const RUN = `window.__m = {
       ok(end.x && end.x.shown && !end.open && !end.dom, 'item get: plays to its end and removes itself'); }
     // d. the wiring: a climb after a fight
     { const w = await pg.evaluate(async()=>{ const seen = []; const o = FX.V.rankUp; FX.V.rankUp = x=>{ seen.push(x.big ? 'big' : 'small'); return Promise.resolve(); };
-        const wait = ()=> new Promise(r=> setTimeout(r, 900)); localStorage.removeItem('bramblewood_rank_best_v1');
-        const climb = async(a, c, over)=>{ matchState = over === false ? null : {over: true}; myRating = a; localStorage.setItem('bramblewood_arena_rating', String(a)); myRating = c; saveRatingLocal(); await wait(); };
-        await climb(1560, 1600); const s1 = seen.slice();          // Heartwood 2 -> 3: a sub-rank
-        await climb(1480, 1520); const s2 = seen.slice();          // Thicket 5 -> Heartwood 1, first reach of Heartwood (the best was Heartwood from the start: not first)
-        localStorage.setItem('bramblewood_rank_best_v1', '2');
-        await climb(1480, 1520); const s3 = seen.slice();          // first reach now
-        await climb(1480, 1520); const s4 = seen.slice();          // again: small
-        await climb(1600, 1560); const s5 = seen.slice();          // a drop: nothing
-        await climb(1480, 1700, false); const s6 = seen.slice();   // a sign-in's rating (no fight over): nothing
-        FX.V.rankUp = o; matchState = null; return {s1, s2, s3, s4, s5, s6, best: localStorage.getItem('bramblewood_rank_best_v1')}; });
-      ok(w.s1.join() === 'small', 'a sub-rank climb after a fight: the small moment ' + w.s1);
-      ok(w.s2.join() === 'small,small', 'a tier reached before (the best seeded from the rating before): small ' + w.s2);
+        const wait = ()=> new Promise(r=> setTimeout(r, 900)); // 2026-12-25 (RANK2): climbs through rankMoment: b / a the ranks before and after, best the highest reached
+        const at = (lv, step)=> ({lv, tier: lv, step}), climb = async(b, a, best)=>{ rankMoment({b, a, best}); await wait(); };
+        await climb(at(6, 2), at(6, 3), 6); const s1 = seen.slice(); await climb(at(4, 10), at(5, 1), 6); const s2 = seen.slice(); await climb(at(4, 10), at(5, 1), 4); const s3 = seen.slice();
+        await climb(at(6, 3), at(6, 2), 6); await climb(at(6, 3), at(6, 3), 6); const s4 = seen.slice(); await climb({lv: 0, n: 2, max: 3}, at(5, 3), 0); const s5 = seen.slice();
+        FX.V.rankUp = o; return {s1, s2, s3, s4, s5}; });
+      ok(w.s1.join() === 'small', 'a step up: the small moment ' + w.s1);
+      ok(w.s2.join() === 'small,small', 'a tier reached before: small ' + w.s2);
       ok(w.s3.join() === 'small,small,big', 'a tier\'s first reach: the big moment ' + w.s3);
-      ok(w.s4.join() === 'small,small,big,small' && w.s5.length === 4 && w.s6.length === 4, `again: small; a drop or a sign-in's rating: none (${w.s4} | ${w.s5.length} | ${w.s6.length})`);
-      ok(w.best === '3', 'the best tier is kept (' + w.best + ')'); }
+      ok(w.s4.length === 3, 'a drop or no move: none ' + w.s4); ok(w.s5.join() === 'small,small,big,big', 'placement done: the big moment ' + w.s5); }
     // d2. 2026-12-23 (DOPA1 review): one rank-up per fight (a sign-in's cloud pull while its results are up plays none); "Claim all" makes one item moment
     { const g = await pg.evaluate(async()=>{ const seen = []; const o = FX.V.rankUp; FX.V.rankUp = x=>{ seen.push(1); return Promise.resolve(); };
-        matchState = {over: true}; localStorage.setItem('bramblewood_arena_rating', '1560'); myRating = 1600; saveRatingLocal();
-        myRating = 1700; saveRatingLocal(); await new Promise(r=> setTimeout(r, 900)); FX.V.rankUp = o; matchState = null;
+        matchState = {over: true}; myRating = 1600; saveRatingLocal(); myRating = 1700; saveRatingLocal(); await new Promise(r=> setTimeout(r, 900)); FX.V.rankUp = o; matchState = null;
         const calls = []; const oi = FX.V.itemGet; FX.V.itemGet = (l)=>{ calls.push(l.length); return Promise.resolve(); };
         const ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov);
         dopaItemGot(['firepot'], 0); dopaItemGot(['honeycake'], 0); dopaItemGot(['scoutmap'], 0); await new Promise(r=> setTimeout(r, 300)); ov.remove();
         await new Promise(r=> setTimeout(r, 900)); FX.V.itemGet = oi; return {ranks: seen.length, calls}; });
-      ok(g.ranks === 1, 'a second rating save in the same fight plays no second rank-up (' + g.ranks + ')');
+      ok(g.ranks === 0, 'saving the old Elo plays no rank-up (' + g.ranks + ')');
       ok(g.calls.length === 1 && g.calls[0] === 3, 'three claims at once: one item moment (' + JSON.stringify(g.calls) + ')'); }
     // e. a rank-up at the end of a fight waits for the results to have shown for a moment; nothing plays over the pack opener
     { const r = await pg.evaluate(async()=>{ document.body.classList.add('bw-in-match'); const card = document.createElement('div'); card.className = 'winloss-card'; card.style.cssText = 'position:fixed; left:10px; top:10px; width:50px; height:50px';
@@ -145,7 +138,7 @@ const RUN = `window.__m = {
       ok(k.got === 2 && k.kind === 'itemGet' && k.names === 2, 'a notice\'s two kit items: the pack moment with both names ' + JSON.stringify(k)); }
     // g. Effects None: no moment, the old toast (rank, achievement, items)
     { const t = await pg.evaluate(async()=>{ localStorage.setItem('bramblewood_fx_level', 'none'); const toasts = []; const o = window.showToast; window.showToast = (m)=> toasts.push(String(m));
-        matchState = {over: true}; localStorage.setItem('bramblewood_arena_rating', '1560'); myRating = 1600; saveRatingLocal();
+        rankMoment({b: {lv: 6, tier: 6, step: 2}, a: {lv: 6, tier: 6, step: 3}, best: 6});
         localStorage.setItem(ACHV_ANNOUNCED_KEY, '[]'); dopaAchvCheck(); dopaItemGot(['firepot'], 0); await new Promise(r=> setTimeout(r, 500));
         window.showToast = o; matchState = null; localStorage.setItem('bramblewood_fx_level', 'high'); return {toasts, open: FX.V.dopaState().open}; });
       const ready = await pg.evaluate(()=> ACHIEVEMENT_DEFS.filter(d=> achievementStatus(d, achievementContext()).claimable).length);
