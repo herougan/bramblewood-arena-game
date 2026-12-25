@@ -102,6 +102,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.waitForTimeout(3200); await shot('who-reveal'); await pg.mouse.click(5, 300); await pg.waitForTimeout(1200);
     await shot('who-solved');
+    ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.locator('.toast').filter({hasText: 'Abbey Goose'}).count() === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)
     ok(await has(pg, 'abbey-goose') && await copies(pg, 'abbey-goose') === 1 && (await save(pg)).s['w1-mq-who'].stars === 1, tag + ': Abbey Goose once, one star after a wrong name and three clues');
     await pg.locator('.pz-x').click(); await pg.waitForTimeout(1500);
     ok(await pg.locator('.pz-stop.is-solved').count() === 1, tag + ': the stop stays, ticked');

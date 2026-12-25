@@ -42,6 +42,8 @@ function wayStyle(){
 .way-hero.is-small{height:62%;}
 .way-hero.is-word{height:auto; font-size:120px; line-height:1.2;}
 .way-foot{position:relative; z-index:2; width:100%; max-width:480px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:20px 20px calc(24px + env(safe-area-inset-bottom, 0px));}
+.way-foot::before, .way-scene .npc-prompt::before{content:''; position:absolute; z-index:-1; inset:-16px -100vw 0; pointer-events:none; background:linear-gradient(180deg, rgba(14,9,5,0), rgba(14,9,5,.84) 36px, rgba(14,9,5,.94));} /* the words never sit on the art, whatever their length */
+.way-scene.is-ambush .way-foot::before{background:linear-gradient(180deg, rgba(48,6,3,0), rgba(48,6,3,.84) 36px, rgba(30,4,2,.94)); bottom:-50vh;}
 .way-foot h2{margin:0; text-align:center; font:800 30px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff4dc; text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .way-say{display:flex; align-items:center; gap:12px; min-height:122px;} .way-say.is-plain{justify-content:center; text-align:center; min-height:76px;}
 .way-say img{flex:none; width:72px; height:72px; object-fit:contain; object-position:50% 100%; image-rendering:pixelated;}
@@ -116,7 +118,8 @@ function wayScene(o){
       if(gone) return Promise.resolve(-1);
       const say = scr.querySelector('.way-say'), acts = scr.querySelector('.way-acts');
       say.hidden = !line; if(line){ say.classList.toggle('is-plain', !line.who); const sp = line.who ? speakerFor(line.who) : null, d = sp && sp.card && getCardDefs()[sp.card], pt = sp && window.StoryUI && StoryUI.portrait ? StoryUI.portrait(line.who, sp.art || (d && d.art)) : null;
-        say.innerHTML = `${pt && pt.src ? `<img class="${pt.cut ? '' : 'is-round'}" src="${escapeAttr(pt.src)}" alt="">` : ''}<p>${sp ? `<b>${escapeHtml(sp.name)}</b>` : ''}<span>${escapeHtml(line.text)}</span></p>`;
+        const same = o.art && line.who && wayArtUrl(line.who) === wayArtUrl(o.art); // who speaks already stands there: no second picture
+        say.innerHTML = `${pt && pt.src && !same ? `<img class="${pt.cut ? '' : 'is-round'}" src="${escapeAttr(pt.src)}" alt="">` : ''}<p>${sp ? `<b>${escapeHtml(sp.name)}</b>` : ''}<span>${escapeHtml(line.text)}</span></p>`;
         if(!pzCalm() && say.animate) say.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); }
       acts.innerHTML = choices.map((c, i)=> `<button type="button" class="${i ? 'way-alt' : 'way-go'}">${escapeHtml(c)}</button>`).join('');
       const bs = [...acts.children]; bs.forEach((b, i)=> b.onclick = ()=>{ bs.forEach(x=> x.onclick = null); tell(i); }); scr.focus({preventScroll:true});

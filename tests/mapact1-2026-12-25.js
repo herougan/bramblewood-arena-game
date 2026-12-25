@@ -61,7 +61,7 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
     await go('m2'); await tap('#mapCave'); await next(); await next(); await next(0);
     ok(await pg.evaluate(()=> myUnlockedCardIds.has('tiny-cave-dweller') && loadDialogueFlags().cave_m2_talks === 4), tag + ': the fourth look brings the Tiny Cave Dweller'); await finish();
 
-    await pg.evaluate(()=>{ saveErrands({active: [], offers: [], done: 0, offerDay: localDayKey()}); maybeOfferErrand(true); }); await go('mf'); await tap('.way-giver'); await next(0);
+    await pg.evaluate(()=>{ saveErrands({active: [], offers: [], done: 0, offerDay: localDayKey()}); maybeOfferErrand(true); }); await go('mf'); await tap('.way-giver'); ok(await pg.locator('.way-hero').count() === 1 && await pg.locator('.way-say img').count() === 0, tag + ': who asks is shown once'); await next(0);
     ok(await pg.evaluate(()=> loadErrands().active.length === 1 && !loadErrands().offers.length), tag + ': "I\'ll do it" starts the errand'); await finish(); await pg.waitForTimeout(300);
     ok(await pg.locator('.way-giver').count() === 0, tag + ': the asker leaves the map');
 
