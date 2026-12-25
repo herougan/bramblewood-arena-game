@@ -1,0 +1,298 @@
+{
+"variants": [
+{
+"id": "vault-solo-ref16",
+"coop": "solo",
+"deck": "ref16"
+},
+{
+"id": "vault-duo-ref16",
+"coop": "duo",
+"deck": "ref16"
+},
+{
+"id": "vault-solo-ref30",
+"coop": "solo",
+"deck": "ref30"
+},
+{
+"id": "vault-duo-ref30",
+"coop": "duo",
+"deck": "ref30"
+},
+{
+"id": "vault-solo-ref21",
+"coop": "solo",
+"deck": "ref21"
+},
+{
+"id": "vault-duo-ref21",
+"coop": "duo",
+"deck": "ref21"
+},
+{
+"id": "mm-01-map11",
+"map": "mm",
+"floor": 1,
+"deck": 11
+},
+{
+"id": "mm-01-map16",
+"map": "mm",
+"floor": 1,
+"deck": 16
+},
+{
+"id": "mm-01-map21",
+"map": "mm",
+"floor": 1,
+"deck": 21
+},
+{
+"id": "mm-01-map30",
+"map": "mm",
+"floor": 1,
+"deck": 30
+},
+{
+"id": "mm-01-map40",
+"map": "mm",
+"floor": 1,
+"deck": 40
+},
+{
+"id": "mm-02-map11",
+"map": "mm",
+"floor": 2,
+"deck": 11
+},
+{
+"id": "mm-02-map16",
+"map": "mm",
+"floor": 2,
+"deck": 16
+},
+{
+"id": "mm-02-map21",
+"map": "mm",
+"floor": 2,
+"deck": 21
+},
+{
+"id": "mm-02-map30",
+"map": "mm",
+"floor": 2,
+"deck": 30
+},
+{
+"id": "mm-02-map40",
+"map": "mm",
+"floor": 2,
+"deck": 40
+},
+{
+"id": "mm-05-map11",
+"map": "mm",
+"floor": 5,
+"deck": 11
+},
+{
+"id": "mm-05-map16",
+"map": "mm",
+"floor": 5,
+"deck": 16
+},
+{
+"id": "mm-05-map21",
+"map": "mm",
+"floor": 5,
+"deck": 21
+},
+{
+"id": "mm-05-map30",
+"map": "mm",
+"floor": 5,
+"deck": 30
+},
+{
+"id": "mm-05-map40",
+"map": "mm",
+"floor": 5,
+"deck": 40
+},
+{
+"id": "mm-10-map11",
+"map": "mm",
+"floor": 10,
+"deck": 11
+},
+{
+"id": "mm-10-map16",
+"map": "mm",
+"floor": 10,
+"deck": 16
+},
+{
+"id": "mm-10-map21",
+"map": "mm",
+"floor": 10,
+"deck": 21
+},
+{
+"id": "mm-10-map30",
+"map": "mm",
+"floor": 10,
+"deck": 30
+},
+{
+"id": "mm-10-map40",
+"map": "mm",
+"floor": 10,
+"deck": 40
+},
+{
+"id": "mm-15-map16",
+"map": "mm",
+"floor": 15,
+"deck": 16
+},
+{
+"id": "mm-15-map21",
+"map": "mm",
+"floor": 15,
+"deck": 21
+},
+{
+"id": "mm-15-map30",
+"map": "mm",
+"floor": 15,
+"deck": 30
+},
+{
+"id": "mm-15-map40",
+"map": "mm",
+"floor": 15,
+"deck": 40
+},
+{
+"id": "mm-20-map16",
+"map": "mm",
+"floor": 20,
+"deck": 16
+},
+{
+"id": "mm-20-map21",
+"map": "mm",
+"floor": 20,
+"deck": 21
+},
+{
+"id": "mm-20-map30",
+"map": "mm",
+"floor": 20,
+"deck": 30
+},
+{
+"id": "mm-20-map40",
+"map": "mm",
+"floor": 20,
+"deck": 40
+},
+{
+"id": "mm-30-map16",
+"map": "mm",
+"floor": 30,
+"deck": 16
+},
+{
+"id": "mm-30-map21",
+"map": "mm",
+"floor": 30,
+"deck": 21
+},
+{
+"id": "mm-30-map30",
+"map": "mm",
+"floor": 30,
+"deck": 30
+},
+{
+"id": "mm-30-map40",
+"map": "mm",
+"floor": 30,
+"deck": 40
+},
+{
+"id": "mm-40-map16",
+"map": "mm",
+"floor": 40,
+"deck": 16
+},
+{
+"id": "mm-40-map21",
+"map": "mm",
+"floor": 40,
+"deck": 21
+},
+{
+"id": "mm-40-map30",
+"map": "mm",
+"floor": 40,
+"deck": 30
+},
+{
+"id": "mm-40-map40",
+"map": "mm",
+"floor": 40,
+"deck": 40
+},
+{
+"id": "mm-50-map16",
+"map": "mm",
+"floor": 50,
+"deck": 16
+},
+{
+"id": "mm-50-map21",
+"map": "mm",
+"floor": 50,
+"deck": 21
+},
+{
+"id": "mm-50-map30",
+"map": "mm",
+"floor": 50,
+"deck": 30
+},
+{
+"id": "mm-50-map40",
+"map": "mm",
+"floor": 50,
+"deck": 40
+},
+{
+"id": "mjd-10-B-1-map22",
+"map": "mjd",
+"key": "10-B-1",
+"deck": 22
+},
+{
+"id": "mjd-10-B-2-map22",
+"map": "mjd",
+"key": "10-B-2",
+"deck": 22
+},
+{
+"id": "mjd-10-B-3-map22",
+"map": "mjd",
+"key": "10-B-3",
+"deck": 22
+},
+{
+"id": "mjd-10-B-4-map22",
+"map": "mjd",
+"key": "10-B-4",
+"deck": 22
+}
+]
+}

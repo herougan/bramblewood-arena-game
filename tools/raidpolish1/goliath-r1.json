@@ -1,0 +1,131 @@
+{
+"decks": [
+"21"
+],
+"variants": [
+{
+"id": "base"
+},
+{
+"id": "left-400",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 400
+}
+}
+},
+{
+"id": "left-520",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 520
+}
+}
+},
+{
+"id": "left-640",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 640
+}
+}
+},
+{
+"id": "right-250",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 250
+}
+}
+},
+{
+"id": "right-350",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 350
+}
+}
+},
+{
+"id": "right-450",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 450
+}
+}
+},
+{
+"id": "tail-300",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 300
+}
+}
+},
+{
+"id": "tail-400",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 400
+}
+}
+},
+{
+"id": "tail-500",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 500
+}
+}
+},
+{
+"id": "core-600",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 600
+}
+}
+},
+{
+"id": "core-650",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 650
+}
+}
+}
+]
+}

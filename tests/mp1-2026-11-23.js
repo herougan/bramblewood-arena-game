@@ -20,8 +20,8 @@ function fnSrc(name){
 }
 
 // ---- 1. constants
-ok(C.DUNGEONS.hollow.floors.map(f=> f.castle).join('/') === '48/52/42/50/56', '1 the vault\'s part brambles are 48 / 52 / 42 / 50 / 56 (MP1-1 a, x2)');
-ok(/Ghosts\.generateGhostDeck\(defs, 2, /.test(fnSrc('gdFillerDeck')), '1 the CPU ally plays a stage-2 ghost deck (MP1-1 a)');
+ok(C.DUNGEONS.hollow.floors.map(f=> f.castle).join('/') === '137/148/120/142/160', '1 the vault\'s part brambles are 137 / 148 / 120 / 142 / 160 (RAIDPOLISH1-2; were MP1-1 a\'s 48 / 52 / 42 / 50 / 56)');
+ok(/Ghosts\.generateGhostDeck\(defs, 1 /.test(fnSrc('gdFillerDeck')), '1 the CPU ally plays a stage-1 ghost deck (RAIDPOLISH1-2; was 2)');
 ok(/const RAID_ATTEMPT_PAY = \{goldPer: 24, dustPer: 95\};/.test(app), '1 a raid fight pays 24 / 95 raid damage per Leaf / per 3 Dust (MP1 #6)');
 ok(/const GD_FULL_PAY_PER_DAY = 1, GD_REPEAT_PAY_MULT = 0\.2, GD_DUO_PAY_MULT = 1\.25,/.test(app), '1 the vault pay constants 1 / 0.2 / 1.25 (MP1-2 a)');
 
