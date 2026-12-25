@@ -3,6 +3,7 @@
 //   node tools/ref7/ladder100_diff_2026_11_14.js <before.json> [after.json, default docs/balance/ref6/ladder-100.json] [--json out.json]
 // Per map: decks changed (of 100), different decks before -> after, mean copies changed per changed deck, cards gained / lost most often.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const ji = process.argv.indexOf('--json'), a = process.argv.slice(2).filter((x, i, v) => !x.startsWith('--') && v[i - 1] !== '--json');
 const B = JSON.parse(fs.readFileSync(a[0], 'utf8')), A = JSON.parse(fs.readFileSync(a[1] || path.join(ROOT, 'docs/balance/ref6/ladder-100.json'), 'utf8'));

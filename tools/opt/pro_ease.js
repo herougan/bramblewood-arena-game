@@ -16,6 +16,7 @@
 // "Too easy": a reference wins more than --easy (0.85). Output: docs/balance/pro-ease-<tag>.json (one row per pairing + a per-map summary
 // with the pool facts: the map's rarity cap and its own pool size, map-true and bpro).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs');
 const O = require('./deckopt.js'), P = require('./pro_skirmishes.js'), RP = require('./ref_pool.js');
 const VERSION = '1.0.0 (2026-10-25, PREF)';

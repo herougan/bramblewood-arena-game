@@ -19,6 +19,7 @@
 // N^pow line per level. Bodies: Attack 1, the middle and the most (L1 1/20 4/11 7/2, L5 1/24 4/15 8/3), not the ladder's every spread
 // (7 / 8): cut for time on shared cores (2026-11-08); --bodies all restores the ladder's set. Nothing is written to canonical/.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os');
 const C = require('./common.js'), ROOT = C.ROOT, OUT = path.join(ROOT, 'docs', 'balance', 'bal31');
 const VERSION = '1.0.0 (2026-11-08, BAL31)', SPEED = 85, NS = [1, 2, 3], MAX_BODIES = 8;

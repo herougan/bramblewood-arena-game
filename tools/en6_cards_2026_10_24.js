@@ -7,6 +7,7 @@
 //       use keeps the card's Attack; a cut of more than a quarter of 2A + H is held and listed. Every card named here is re-fitted (placed or
 //       not); other cards only when they are band cards. Writes docs/balance/en6-refit-2026-10-24.json.
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js'), BB = require('../bramblewood-budget.js');

@@ -7,6 +7,7 @@
 //     unless the fight keeps the card (its first-clear card, leader or showcase: the owner's rewards stay until he re-points them).
 //   node tools/side2/holds_2026_11_13.js strip
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const FOLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'list1', 'fold-2026-11-13.json'), 'utf8'));

@@ -9,6 +9,7 @@
 //   node tools/cardpow4/fit_2026_12_04.js [--l1 <bench-contrib json>] [--l10 <bench-contrib json>]   (default: the largest stage on file)
 //   [--out <file>] (default docs/balance/cardpow4/fit-2026-12-04.json; --l10 none for Level 1 alone) and a summary
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L3 = require('../budget3/lib_2026_12_03.js');
 const args = process.argv.slice(2), opt = k=> args.includes(k) ? args[args.indexOf(k) + 1] : null, ROOT = L3.ROOT, OUT = path.join(ROOT, 'docs/balance/cardpow4');
 const ctx = L3.load(), cards = L3.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c])), sel = L3.J('docs/balance/cardpow4/cards.json');

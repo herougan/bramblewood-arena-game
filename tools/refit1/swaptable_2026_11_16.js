@@ -5,6 +5,7 @@
 // the largest move, and on which side it sits (enemy deck / leader / the reference deck). Writes markdown to stdout and JSON to --json.
 //   node tools/refit1/swaptable_2026_11_16.js --groups <groups.jsonl> --attr <attr.json> [--json out.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const rows = f => fs.readFileSync(path.resolve(ROOT, f), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);

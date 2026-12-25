@@ -12,6 +12,7 @@
 // the result is then read on the road measure's seeds (9100 + 37g) at 40 and 200 games.
 //   node tools/bal18/tune_2a7_2026_11_05.js [--games 40] [--steps 12] [--out docs/balance/bal18/tune-2a7-2026-11-05.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const B = require('../lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, LP = require('../lib_map_pools.js'), K = require('../bal7_k14_decks_2026_10_28.js');

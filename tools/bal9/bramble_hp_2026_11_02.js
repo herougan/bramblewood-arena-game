@@ -11,6 +11,7 @@
 //   node tools/bal9/bramble_hp_2026_11_02.js --skill stealth [--cards a,b] [--games 400] [--hp 15,30] [--home]
 //     -> docs/balance/bal11/bramble-hp-<skill>-2026-11-02.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..', '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

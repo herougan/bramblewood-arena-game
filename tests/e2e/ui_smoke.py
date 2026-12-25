@@ -83,6 +83,7 @@ async def main():
         check(await pg.evaluate("![...document.querySelectorAll('#nestGrid [data-defid=\"bee-drone\"]')].length"), 'the Nest should list only Level 0 recruits (a Level 3 Bee Drone stays out)')
         await pg.evaluate("switchTab('deck'); 1"); await pg.wait_for_timeout(300)
         if await pg.query_selector('#deckLevelFilter'):
+            await pg.click('#dkFiltersBtn')
             await pg.select_option('#deckLevelFilter', '3'); await pg.wait_for_timeout(200)
             check(await pg.evaluate("document.getElementById('myDeckPool').classList.contains('show-levels')"), 'deck pool should show levels when the level filter is on')
         # 4: pack opening

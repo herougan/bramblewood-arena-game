@@ -24,6 +24,7 @@
 // maps a few skirmishes are built around a two-card combo of the map's list (COMBOS below): both cards at the copies given, the rest filled by
 // the rule above. No hint, no reward.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('../bal9/lib_bal9.js'), ROOT = L.ROOT;
 const { G, D, LP, pools } = L.game();

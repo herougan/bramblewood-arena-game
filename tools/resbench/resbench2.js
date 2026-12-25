@@ -13,6 +13,7 @@
 //   node tools/resbench/resbench2.js run --games 800 --shard 0/2      # resumable; progress saved every minute
 //   node tools/resbench/resbench2.js report [--md <file>]             # -> docs/balance/resbench/resbench2-<date>.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const R1 = require('./resbench.js');
 const O = require(path.join(__dirname, '..', 'opt', 'deckopt.js'));

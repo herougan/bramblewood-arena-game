@@ -11,6 +11,7 @@
 // Skirmish decks are not touched. Writes docs/balance/fin2-shield-refit-2026-10-26.json with every move.
 //   node tools/fin2_shield_refit_2026_10_26.js [apply]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const SC = require('./skill_costs.js'), BB = require('../bramblewood-budget.js');
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8'));

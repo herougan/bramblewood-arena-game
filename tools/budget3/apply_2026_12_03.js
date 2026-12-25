@@ -11,6 +11,7 @@
 //   gets a dated "BUDGET3 re-fit" line at the end of its creatorNote.
 // Formats kept: cards.json as Python's json.dumps(indent 2, ASCII); skill-costs.json one entry a line (tools/skill2_apply_2026_10_31.js writeSkills).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2), DRY = args.includes('--dry');

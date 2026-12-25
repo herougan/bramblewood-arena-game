@@ -7,6 +7,7 @@
 // Measurement only: bramblewood-budget.js THR_UPTIME.carnage takes the list by hand.
 //   node tools/eng24_carnage_uptime_2026_11_04.js [--games 1500] [--seed 1] [--dry]   writes docs/balance/eng24-carnage-uptime-2026-11-04.json
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js')), E = H.Engine;
 const argv = process.argv.slice(2), opt = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

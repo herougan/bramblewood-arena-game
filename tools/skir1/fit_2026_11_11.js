@@ -13,6 +13,7 @@
 //   node tools/skir1/fit_2026_11_11.js run --codes 0-1,... [--shard 0 --shards 2] [--from skir1b400] [--dir fit]   -> docs/balance/skir1/<dir>/<code>.json
 //   node tools/skir1/fit_2026_11_11.js apply [--dir fit] [--codes ...]                                              writes the kept picks into arena_app.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('./lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;

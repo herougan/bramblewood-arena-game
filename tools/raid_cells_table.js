@@ -3,6 +3,7 @@
 // damage (RaidM.contributionFor: x the rank, a win 1,000 x the rank), the win share and the survival share.
 //   node tools/raid_cells_table.js [FILE (tools/raid_completion_model.js measure's JSON)] [--md]
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const R = require(path.join(ROOT, 'bramblewood-raid.js')), def = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'raids.json'), 'utf8'))[0];

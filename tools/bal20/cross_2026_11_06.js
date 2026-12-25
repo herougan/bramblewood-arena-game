@@ -4,6 +4,7 @@
 // Diagnostics only. Road seeds (9100 + 37g), the Map reference, no leader for your seat. Also the Canopy fights against the Map 14 reference deck.
 //   node tools/bal20/cross_2026_11_06.js [--games 100]  -> docs/balance/bal20/cross-2026-11-06.json
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const a = process.argv.slice(2), GAMES = +(a[a.indexOf('--games') + 1] || 100) || 100;

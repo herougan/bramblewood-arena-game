@@ -33,6 +33,7 @@
 // Nothing is written to canonical/skill-costs.json: a price change stays the owner's call. Games are cached (tools/bench/lib.js, keyed by
 // the game's fingerprint), so a stopped run resumes where it stopped; --hours H stops starting new work after H hours (segments).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'docs', 'balance', 'skill-ladder'), TAG = 'ladder';
 const VERSION = '2.0.0 (2026-11-07, BAL23)';

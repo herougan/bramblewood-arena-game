@@ -25,6 +25,7 @@
 //   node tools/lead_2026_10_23.js apply                  writes the picks into arena_app.js's CONQUEST_MAPS lines
 //   node tools/lead_2026_10_23.js check                  every elite+ fight has its leader(s), BR within 5% of the saved "before", the ladder
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const B = require('./lib_bramble.js'), G = B.G;

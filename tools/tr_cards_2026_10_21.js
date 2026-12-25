@@ -12,6 +12,7 @@
 //   node tools/tr_cards_2026_10_21.js plan|apply   (apply writes canonical/cards.json; then re-fit by formula:
 //   node tools/bf6_rederive_2026_10_21.js plan && node tools/bf6_rederive_2026_10_21.js apply --only=<the ids it prints> --note="...")
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), B = require(path.join(ROOT, 'bramblewood-budget.js'));
 const CARDS_FILE = path.join(ROOT, 'canonical', 'cards.json');

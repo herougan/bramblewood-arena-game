@@ -103,7 +103,7 @@ ok(/faction2Drawable\(/.test(fnSrc('factionGrowth')) && /factionTakeOut\(st, pic
 ok(/fp\.kind === 'faction'/.test(fnSrc('rollFactionPackCards')) && /faction2Draw\(st, own, rnd, map, owed, got\)/.test(fnSrc('rollFactionPackCards')), '3. a faction pack\'s cards are pool draws (counted by factionTakeOut)');
 ok(/factionTrackOnWin\(node, isFirstClear\)/.test(fnSrc('rollConquestPackDrops')) && /faction2TrackGrant\(/.test(fnSrc('rollConquestPackDrops')), '3. skirmish progress: the map milestone (the track step) and every everyWins-th first clear');
 ok(/achievementFactionCards\(id\)/.test(fnSrc('claimAchievement')) && /grantFactionRewardCards\(fn\)/.test(fnSrc('claimAchievement')) && Object.keys(T.FACTION_REWARD_TRACK.achievements).every(id=> new RegExp(`id:'${id}'`).test(src)), '3. the listed achievements drop faction cards (and exist)');
-ok(/achievementFactionChipHTML\(achvId\)/.test(fnSrc('achievementRewardChipsHTML')), '3. the achievement shows its faction cards');
+ok(/ui36CardsRowHTML\(def, st\)/.test(fnSrc('achievementsPanelHTML')) && /achievementFactionCards\(def\.id\)/.test(fnSrc('ui36AchvCardCount')), '3. the achievement shows its faction cards');
 // ---- 4. the start
 // 2026-11-19 (DEC20-SKILLS, owner DATAFIX-2 a: "Keep the lists' cards, retire the plain rule"): the Map 0-1 rewards are the lists' cards (4 slots,
 // with skills); the pins of 8 plain rewards, Map 1's one Lumber card and a card from every Map 0-1 fight are retired.

@@ -5,6 +5,7 @@
 // node tools/hub/map_skill_table.js; node tools/mapswap1_suggest.js; repeat until the swaps file shows nothing to apply (a moved card can surface a To remove on its other lists).
 // The ops it applied are kept in docs/design/mapexec1-ops-2026-11-25.json (the SQL and the file notes are written from that list, so a rerun changes nothing).
 'use strict';
+require('./lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const {normalizeEntry} = require('./lib_map_pools.js'), {serialize} = require('./fold_map_pools.js');
 const ROOT = path.join(__dirname, '..'), POOLS = path.join(ROOT, 'canonical', 'map-pools.json'), SW = path.join(ROOT, 'canonical', 'map-swap-suggestions.json'), OPS = path.join(ROOT, 'docs', 'design', 'mapexec1-ops-2026-11-25.json');

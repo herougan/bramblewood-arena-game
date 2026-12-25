@@ -3,6 +3,7 @@
 // (tools/budget3/lib_2026_12_03.js), counted by scope: Maps 0-50 creatures in play, Maps 51+, out of play (unplaced), not creatures.
 //   node tools/budget3/measure_2026_12_03.js [--out docs/balance/budget3/<name>.json]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), L = require('./lib_2026_12_03.js');
 const args = process.argv.slice(2), out = args.includes('--out') ? path.resolve(args[args.indexOf('--out') + 1]) : null;
 const ctx = L.load(), cards = L.J('canonical/cards.json'), rows = L.measure(ctx, cards), counts = L.counts(rows);

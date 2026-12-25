@@ -2,6 +2,7 @@
 // 2026-11-16 (package LAB1, owner: "an exe programme i can run on my macbook that summarises ALL simulation & optimisation runs"):
 // Bramblewood Lab. No command: opens the web UI. Commands run headless (see `lab help`). README.md has the owner's guide.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), cp = require('child_process');
 // Behind an HTTPS proxy (a CI or a company network) Node's fetch needs NODE_USE_ENV_PROXY, read at start: run once more with it.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {

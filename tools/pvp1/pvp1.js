@@ -17,6 +17,7 @@
 // its leader) and the late maps' PRO-1 decks (canonical/pro-skirmishes.json), each as PvP deals it. Variety: two decks share at most 10 of
 // their 20 copies (else the later deck re-seeds).
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const L = require('./lib.js');
 const ROOT = L.ROOT, OUT = path.join(ROOT, 'canonical', 'pvp-test-decks.json'), RAW = path.join(ROOT, 'docs', 'balance', 'pvp1-2026-11-06.json'), MD = path.join(ROOT, 'docs', 'balance', 'pvp1-2026-11-06.md');

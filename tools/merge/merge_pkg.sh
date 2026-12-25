@@ -7,6 +7,7 @@
 #   regenerated (2026-11-11, TOOLS1): docs/code-map.md, docs/guides/arena-app-index.md, by `python3 tools/code_map.py` once the rest is merged
 #   translation packs (3-way by key): lang/*.json, lang/ui/*.json
 #   card data: canonical/cards.json, 3-way per card and per field (tools/merge/merge_cards.py)
+#   decisions: docs/decisions.json, both sides' decisions (tools/merge/merge_decisions.py)
 #   keep both sides: docs/CHANGELOG.md, tests/run-all.sh, and keys both sides appended to bramblewood-texts.js's TEXT table
 # After the rebuild it checks the JSON files parse and that card ids and numericIds are unique (parallel packages have collided).
 # Before merging (2026-12-15, AGENT2): tools/hooks/guard.py --branch (exit 9: a token / credentials file, or a .js that does not parse) and
@@ -38,6 +39,7 @@ if ((conflicted)); then
       docs/CHANGELOG.md|tests/run-all.sh) python3 tools/merge/union.py "$f" >/dev/null ;;
       canonical/cards.json) python3 tools/merge/merge_cards.py || { manual+=("$f"); continue; } ;;
       bramblewood-texts.js) python3 tools/merge/union_texts.py >/dev/null && node -e "global.window=global;require('./bramblewood-texts.js')" || { manual+=("$f"); continue; } ;;
+      docs/decisions.json) python3 tools/merge/merge_decisions.py || { manual+=("$f"); continue; } ;;
       *) manual+=("$f"); continue ;;
     esac
     git add -- "$f"
@@ -47,6 +49,7 @@ if ((conflicted)); then
     python3 tools/code_map.py >/dev/null && git add -- docs/code-map.md docs/guides/arena-app-index.md || { echo "code_map.py FAILED: fix the cause, then rerun this script to resume"; exit 7; }
   fi
 fi
+python3 tools/merge/merge_decisions.py && git add -- docs/decisions.json # a decision filed under "rules" moves to "items"
 if [ "${MERGE_MORE:-}" = 1 ]; then # 2026-12-25 (UISWARM1): more branches follow, the last merge builds once for all of them
   if git rev-parse -q --verify MERGE_HEAD >/dev/null; then git commit -q -m "Merge ${MERGE_TITLE:-$B}${COMMIT_TRAILER:+
 

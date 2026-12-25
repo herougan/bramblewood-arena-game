@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 // 2026-11-03 (package THEME5, owner 11-03 09:39: "If we have 3, we can scatter 3 of these slightly down-tuned peak deck strategies in 3
 // skirmishes then the rest we have a random and weaker blend"): READ-ONLY plan for the later deck-optimisation step (nothing is applied).
 // Per map list: the 3 strategies (the proposed THEME5 archetypes first, then the map's BPRO decks by rank, then its PRO decks, each a

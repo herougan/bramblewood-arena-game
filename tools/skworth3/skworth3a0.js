@@ -13,6 +13,7 @@
 //     the 2 carriers +1 Attack, +2 Health, both).
 //   node tools/skworth3/skworth3a0.js plan | run --games 1200 --shard 0/2 | report
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const O = require(path.join(ROOT, 'tools', 'opt', 'deckopt.js'));

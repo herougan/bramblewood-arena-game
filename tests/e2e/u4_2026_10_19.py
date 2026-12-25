@@ -102,7 +102,7 @@ async def cluster_part(b, w, h, phone):
         # 2026-11-27 (TESTFIX13): the floating cluster is the one top bar now (UISWEEP3): the page's slot (Arena where it shows, Forge, ...) first, then the fixed core 🏠, 🗺️ (off on the map itself), ⚙️, Energy, 👤
         r = await pg.evaluate("""(()=>{ const cl = document.querySelector('.topbar'); if(!cl) return null;
           const vis = e=> e && e.getClientRects().length && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden';
-          const kids = [...cl.querySelectorAll('.pb-back, .pb-sc, #homeNavBtn, #ui14MapNavBtn, #dungeonKeyBtnTop, #settingsBtn, #energyPill, #accountChip')].filter(vis).map(q=>{ const r = q.getBoundingClientRect(); return {id: q.id || q.className, l:r.left, r:r.right, t:r.top, b:r.bottom, here: q.classList.contains('is-here')}; });
+          const kids = [...cl.querySelectorAll('.pb-back, .pb-sc, #brandHomeBtn, #ui14MapNavBtn, #dungeonKeyBtnTop, #settingsBtn, #energyPill, #accountChip')].filter(vis).map(q=>{ const r = q.getBoundingClientRect(); return {id: q.id || q.className, l:r.left, r:r.right, t:r.top, b:r.bottom, here: q.classList.contains('is-here')}; });
           let scroller = null; for(let a = cl; a && a !== document.body; a = a.parentElement){ const o = getComputedStyle(a).overflowX; if((o === 'auto' || o === 'scroll') && a.scrollWidth > a.clientWidth + 1){ scroller = a.className || a.id; break; } }
           const f = document.getElementById('forgeNavBtnPlay');
           return {kids, scroller, vw: document.documentElement.clientWidth, forgeEmoji: f && (f.querySelector('span img') ? f.querySelector('span img').getAttribute('alt') : f.querySelector('span').textContent.trim()), forgeLabel: f && f.getAttribute('aria-label'), sub: playSubTab}; })()""")  # sub: the page may fall back (Dungeons not open -> the map)
@@ -110,10 +110,10 @@ async def cluster_part(b, w, h, phone):
         if not r: continue
         ids = [k['id'] for k in r['kids']]
         # 2026-12-06 (NAV4): the row's buttons (.pb-sc, no ids) sit with the bar; the Forge is a Camp Grounds button (checked below)
-        core = ids[ids.index('homeNavBtn'):] if 'homeNavBtn' in ids else []
-        check(core[:1] == ['homeNavBtn'] and [c for c in core if c in ('settingsBtn', 'energyPill', 'accountChip')] == ['settingsBtn', 'energyPill', 'accountChip'], f'{tag} {tab}: the core is Home, Map, Settings, Energy, Account in that order ({core})')
+        core = ids[ids.index('brandHomeBtn'):] if 'brandHomeBtn' in ids else []
+        check(core[:1] == ['brandHomeBtn'] and [c for c in core if c in ('settingsBtn', 'energyPill', 'accountChip')] == ['settingsBtn', 'energyPill', 'accountChip'], f'{tag} {tab}: the core is Home, Map, Settings, Energy, Account in that order ({core})')
         check('ui14MapNavBtn' in ids and [k['here'] for k in r['kids'] if k['id'] == 'ui14MapNavBtn'] == [r['sub'] == 'conquest'], f'{tag} {tab}: 🗺️ is in the core on every page, filled (is-here) only on the map itself (sub {r["sub"]}, {ids})')
-        btns = [k for k in r['kids'] if k['id'] in ('homeNavBtn', 'settingsBtn')]
+        btns = [k for k in r['kids'] if k['id'] in ('brandHomeBtn', 'settingsBtn')]
         check(all(k['l'] >= 0 and k['r'] <= r['vw'] + 0.5 for k in r['kids']), f'{tag} {tab}: the whole bar is on screen ({[(k["id"], round(k["l"]), round(k["r"])) for k in r["kids"]]})')
         check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids'] if 'pb-sc' not in k['id'] and k['id'] != 'dungeonKeyBtnTop'}) == 1,  # 2026-12-23 (FIXB-UI1): on a phone the 🗝️ is on the places row under the core (B41)
               f'{tag} {tab}: every button of the top row shares one line ({[(k["id"], k["t"]) for k in btns]})')

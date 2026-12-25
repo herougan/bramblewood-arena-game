@@ -7,6 +7,7 @@
 //     reads BALREL1 projected with: allfix final / final2 seed sets, and SIDE4P's / SIDE3P's fresh reads).
 //   node tools/legal1/project_2026_11_15.js --fixes docs/balance/legal1/legal1-fixes.jsonl --measure a.jsonl,b.jsonl,c.jsonl [--before]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
 const X = require('./lib_legal_2026_11_15.js'), L = X.L, G = X.G;
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };

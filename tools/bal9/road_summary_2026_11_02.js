@@ -4,6 +4,7 @@
 // (docs/evaluation-protocol.md section 3: within 5 ideal, 5-10, 10-15, 15-20, beyond 20 unacceptable).
 //   node tools/bal9/road_summary_2026_11_02.js <tag> [<tag2>] [--md out.md] [--json out.json]   (a second tag prints before -> after)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2), tags = args.filter(a => !a.startsWith('--') && !/\.(md|json)$/.test(a));

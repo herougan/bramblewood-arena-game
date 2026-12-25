@@ -10,6 +10,7 @@
 // 2026-12-24 (package LOOT1): kill drops are (source 'kills'): the game's LOOT1 table x the enemy units a road fight kills (A.killsPerFight), on
 // every try of a road fight, a repeat and a Murgle floor, won or lost.
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, DEFS = B.CARD_DEFS_BASELINE;
