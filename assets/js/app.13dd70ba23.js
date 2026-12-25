@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f55a32f9d8f2', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5e2e45917713', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -52079,7 +52079,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   FOE:{fight:[0.8, 0.8, 0.84], elite:[0.72, 0.77, 0.8], boss:[0.78, 0.74, 0.78], rival:0.75},
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:6, drain:9, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
   RD:{ACT:5, SHELLS:12, HP:[14, 40], ROAD:[6, 13, 20, 20], ACTS:{shop:3, forge:2, lab:2, altar:2, camp:2, temple:1}, FEATURE:2, MERGE_MAX:3, STOP:100, REST:10,
     BAG:true},
   HEARTS:3, WIN:10, HEAL_AT:3, HEAL_EVERY:0,
@@ -52087,7 +52087,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   MISSION:{EVERY:2, MAX:3, SHELLS:30},
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[8, 24, 28, 30, 34, 35, 37, 38, 40], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
@@ -52155,17 +52155,17 @@ const RELICS = ART_ROWS.map(a=> a[0]);
 const LEVEL_ONLY = new Set(RELICS.filter(id=>{ const k = Object.keys(ARTS[id].fx); return k.length && k.every(x=> x === 'lvAll' || x === 'lvRand'); }));
 const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const V4_OUT = ['coldWelcome', 'fletch'];
-const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit'  ];
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit', 'compress'  ];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
   guards:{me:1, on:'aura', match:{keyword:['guardian']}, armor:1}, raptors:{me:1, on:'aura', match:{keyword:['flying']}, atk:1},
   chill:{me:0, on:'spawn', wait:1}, sting:{me:0, on:'round', every:2, dmg:1}, wetFoe:{me:0, on:'spawn', status:{wet:1}}};
 const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
-const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:8}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:8}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
+const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:10}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:12}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1, sh:8}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
   hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards', sh:5}},
   coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:30}},
-  vanguard:{c:'deploy', i:'🚩', fx:{draw:2, sh:6}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2, sh:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:2}}};
+  vanguard:{c:'deploy', i:'🚩', fx:{draw:2, sh:12}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2, sh:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:2}}};
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
 const MUTATE = {armor:1, thorns:3, evasive:true, poison:2, bleed:2, regen:2, reach:true, guardian:true};
@@ -52708,7 +52708,7 @@ function feats(ctx, run, L){
   if(ph === 'day') put('ph_day', x.diurnal || 0); if(ph === 'night') put('ph_night', x.nocturnal || 0); if(L.some(f=> f.tide)) put('ph_tide', x.tide || 0);
   (run.relics || []).forEach(id=>{ if(own(PERK_TOP, id)) put('p_' + id, 1); }); if(run.leader) put('l_' + run.leader, 1);
   return x; }
-const BOT = {W:  {"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.45,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.32,"armor":0.75,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":1.15,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.6,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.47,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.03,"p_r1":0.26,"b_lumber":0.14,"arrow":0.48,"bleed":0.49,"fk_tithe":0.1,"b_foeHp":0.11,"b_draw":0.02,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.5,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07} ,
+const BOT = {W:  {"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.45,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.32,"armor":0.75,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":1.15,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.6,"b_foeHand":0.42,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.47,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.03,"p_r1":0.26,"b_lumber":0.14,"arrow":0.48,"bleed":0.49,"fk_tithe":0.1,"b_foeHp":0.11,"b_draw":0.02,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.5,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07} ,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.15, scout: 0.1, winHeal: 0, rest: 0.005},
   LEAD: 1, LOOK: 2, PLAIN: 15,
   LEFT: 1, ONE: {1: 0.5, 2: 0.3, 3: 0.22}, MIS: {flawless: 0.09, crowd: 0.66, quick: 0.12, firstStrike: 0.02, bulwark: 0.28, hoard: 0.05}};

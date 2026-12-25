@@ -24,7 +24,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // ROGUE7 (2026-12-23): artefact tiers by act (weights T1..T5; a boss draws as the next act), prices by tier, the activities' offer sizes and numbers
   TIER_ODDS:[[62, 28, 9, 1, 0], [30, 40, 22, 7, 1], [10, 28, 35, 21, 6], [0, 15, 35, 35, 15]], ART_PRICE:[80, 110, 150, 200, 260],
   ACT_N:{lab:2, forge:3, altar:2, temple:3, camp:2}, SHOP:{more:0.4, lean:0.35, leanPrice:60}, ARM_CAP:3, FOE_HP_CAP:40, FOE_HAND_CAP:2, PRICE_CAP:50,
-  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:8, drain:12, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
+  ACT:{distil:40, strip:25, tithe:60, reagent:4, bloodPrice:6, drain:9, essence:8, plating:8, cook:3, catalyst:3, grace:0.5, whet:1, drill:1},
   // 2026-12-25 (LABDOD1-SIM, measured by tools/rogue/labdod.js): reagent 8 -> 4 (EXA-42) and cook 5 -> 3 (EXA-44), for every run; whet: the Whetstones a v 4
   // run may take (EXA-43). 2026-12-25 (EXRULES1, EXA-CAMP): drill, the +n/+n a Campfire's Drill gives a card for the next match.
   // EXPASYNC2 (2026-12-24, plan 1a-1e): rounds in blocks of ACT (the act sets the card lists, the artefact odds row and the CPU's road map ROAD); SHELLS + r
@@ -47,12 +47,12 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   START:{CHARS:4, BASE:9, OFFER:6, PICK:3, OWN:3},
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
-  // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-65% of the time (every road boss
-  // measured; Maps 9-23 were won 70-98%); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
+  // EXBAL2 (2026-12-25, docs/balance/rogue/exbal2-results-2026-12-25.txt): BOSS the maps whose road boss strong bots beat 28-58% of the time (every road boss
+  // measured, 40 bot armies each; Maps 9-23 were won 70-98%, Map 8 and one of Map 40 80-89% in the league); BOON a price each; FLOOR [an army's floor at the start, the least]; FX what an artefact also does (or 0: no longer) in
   // a loop run, where no Health is lost between matches; ACT_N a system's options where not EX.ACT_N; ART_OUT never offered.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
   L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 5, 7, 9, 12], BOON:{hearty:5, flying:3, thorns:3, armor:3, poison:2}, TRIM:1, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:5, HOARD:10, ACT:{distil:2, strip:2, cook:8, drill:3}, REST:20,
-    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[8, 24, 28, 30, 34, 35, 37, 38, 40], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
+    HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 35, 36, 37, 38, 39], BOSS_UP:0, FLOOR:[10, 8], BOTS:6,
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:9}, hearthstone:{winHeal:0, hp:10, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:7}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:6}, sunstone:{hp:4}, waxSeal:{hp:7}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:5}, oldMap:{hp:4}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:4}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:9}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:17}, elderBark:{hp:12}},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5'],
@@ -144,7 +144,7 @@ const NO_LEVEL = ['train', 'catalyst', 'anneal', 'tithe'];
 const V4_OUT = ['coldWelcome', 'fletch'];
 // EXLOOP1 (2026-12-25): nor in a loop 5 run: options strong bots took 0-4% of the time they were offered (Clear Sky, Still Air, Sea Spray, Culture, Strip; Kindle, which
 // the swap and Trim do better) and the free Whetstone (taken 100%; it stays an artefact).
-const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit' /* EXBAL2: 0-3% */];
+const LOOP_OUT = ['clearSky', 'stillAir', 'seaSpray', 'culture', 'strip', 'kindle', 'whet', 'refit', 'compress' /* EXBAL2: 0-3% */];
 const TARGETS = ['deck', 'bramble', 'cards', 'player', 'field'];
 // The field kinds artefacts and the Temple lay (engine FIELD_KINDS entry shapes); me: 1 your side, 0 the foe's.
 const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, armour:{me:1, on:'aura', armor:1}, tithe:{me:1, on:'round', every:3, lumber:1},
@@ -152,11 +152,11 @@ const FK = {mend:{me:1, on:'round', heal:1}, hardy:{me:1, on:'spawn', hp:1}, arm
   chill:{me:0, on:'spawn', wait:1}, sting:{me:0, on:'round', every:2, dmg:1}, wetFoe:{me:0, on:'spawn', status:{wet:1}}};
 const fkId = k=> 'ex' + k[0].toUpperCase() + k.slice(1);
 // Temple (Field Enhancer): one field a visit for every fight to come, 3 of these from different groups (terrain, environment, field-wide buffs, hazards, deployment).
-const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:8}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:8}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
+const TEMPLE = {sunlit:{c:'terrain', i:'☀️', fx:{phase:'day', sh:10}}, moonlit:{c:'terrain', i:'🌙', fx:{phase:'night', sh:12}}, clearSky:{c:'terrain', i:'🌤️', fx:{clear:1}}, stillAir:{c:'terrain', i:'🍃', fx:{calm:1}},
   highWater:{c:'env', i:'🌊', fx:{tide:1, sh:8}}, mendingGround:{c:'env', i:'💚', fx:{fk:'mend'}}, seaSpray:{c:'env', i:'💧', fx:{fk:'wetFoe'}},
   hardyGround:{c:'buff', i:'🌱', fx:{fk:'hardy'}}, raptorRoost:{c:'buff', i:'🦅', fx:{fk:'raptors'}}, bulwarks:{c:'buff', i:'🛡️', fx:{fk:'guards', sh:5}},
   coldWelcome:{c:'hazard', i:'🥶', fx:{fk:'chill'}}, nettles:{c:'hazard', i:'🌿', fx:{fk:'sting'}}, moat:{c:'hazard', i:'🏰', fx:{foeHp:30}}, // EXBAL2: was 20; 2026-12-25 (LABDOD1-SIM, EXA-45): was 10 (every run)
-  vanguard:{c:'deploy', i:'🚩', fx:{draw:2, sh:6}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2, sh:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:2}}};
+  vanguard:{c:'deploy', i:'🚩', fx:{draw:2, sh:12}}, supplyCache:{c:'deploy', i:'🪵', fx:{lumber:2, sh:2}}, ambushGround:{c:'deploy', i:'🎯', fx:{foeHand:1}}, warChest:{c:'deploy', i:'💰', fx:{fk:'tithe', lumber:2}}};
 // Card add-ons: Tech (one module a card, the Forge fits, swaps or strips it), the Laboratory's mutations and the Forge's enhancements (they stack).
 const TECH = {barkPlate:{armor:2}, briarCoil:{thorns:3}, spyglass:{reach:true}, gliderWings:{flying:true}, venomNeedle:{poison:2}, sawEdge:{bleed:2},
   clockHeart:{endurance:true}, mirrorCloak:{evasive:true}, twinGears:{twinStrike:true}};
@@ -807,7 +807,7 @@ function feats(ctx, run, L){ // (oneShare and left are defined with BOT below)
 // BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
 // RUN what a run-long effect's unit is worth, LEAD the spread that keeps leaders mixed, LOOK the visits it imagines of each way out, NOISE a skill's misreading (skill 2).
-const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.45,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.32,"armor":0.75,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":1.15,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.6,"b_foeHand":0.31,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.47,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.03,"p_r1":0.26,"b_lumber":0.14,"arrow":0.48,"bleed":0.49,"fk_tithe":0.1,"b_foeHp":0.11,"b_draw":0.02,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.5,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
+const BOT = {W: /*BOT-W*/{"atk":1.38,"atk2":-0.09,"wait":-1.38,"bHp":0.35,"fk_chill":1.43,"flying":1.15,"thorns":0.45,"l_wandering-traveller":-0.57,"hp":0.18,"speed":1.77,"poison":0.32,"armor":0.75,"cost2":-1.4,"fk_raptors":1.05,"fk_mend":0.53,"body":0.21,"fk_sting":0.52,"cost":-0.81,"l_wolfsbane-alpha":0.48,"endurance":1.15,"evasive":1.21,"b_arm":0.37,"parasite":-1.77,"p_t1":0.63,"inspiring":0.73,"twinStrike":0.6,"b_foeHand":0.42,"fk_hardy":0.36,"l_yeti-chieftain":0.27,"l_legate-of-rivergate":0.31,"other":0.46,"shield":0.47,"l_wandering-mage":-0.27,"ambush":0.64,"b_sh":0.03,"p_r1":0.26,"b_lumber":0.14,"arrow":0.48,"bleed":0.49,"fk_tithe":0.1,"b_foeHp":0.11,"b_draw":0.02,"swarm":0.59,"pierce":-0.11,"n2":0.01,"fk_guards":0.68,"p_r4":0.27,"ph_day":0.84,"strangle":0.61,"fk_armour":0.3,"p_b2":0.19,"ph_tide":0.24,"n":-0.04,"pounce":0.32,"p_t4":0.19,"p_r6":0.19,"stealth":1.76,"trig":0.35,"sweep":1.06,"wait2":-0.08,"regen":0.5,"p_b1":0.16,"p_r2":0.12,"nocturnal":0.48,"tide":0.1,"p_r5":0.12,"p_t3":0.12,"sap":-1.09,"p_t7":0.31,"l_gold-throat-elder":0.05,"fk_wetFoe":-0.09,"diurnal":0.11,"p_b7":0.14,"p_b5":0.07}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.15, scout: 0.1, winHeal: 0, rest: 0.005},
   LEAD: 1, LOOK: 2, PLAIN: 15,
   // EXBAL2: W's endurance, armor, poison, regen, shield, thorns, twinStrike, Lumber, cards and Shield set to what an option truly adds (loop5.js probe).
