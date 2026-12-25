@@ -8773,7 +8773,7 @@ function fxLevelSetting(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
-function fxLevelShown(){ if(typeof matchState !== 'undefined' && matchState && matchState.finishing) return 'none'; /* CRIT3-4: Finish draws no effects */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function fxLevelShown(){ try{ if(matchState && matchState.finishing) return 'none'; }catch(e){} /* CRIT3-4: Finish draws no effects. 2026-12-25 (TESTDEBT8): caught, because the call at load runs above "let matchState", where even typeof throws; html[data-fx] was then never set and the Low / None styles were off until the setting was changed */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
@@ -21865,7 +21865,7 @@ function playDialogue(id, opts){
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } } }; // 2026-11-13 (UIFX3): the scene ends with its conversation; 2026-12-25 (TESTDEBT8): before the tip's redraw, so an error there never leaves it up
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -32584,7 +32584,7 @@ function mapBossWire(map, body, fresh){
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
-    if(mapBossBusy()){ if(++tries < 60) return setTimeout(go, 400); return; } // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
+    if(mapBossBusy()){ if(dialoguesPending.size || ++tries < 60) return setTimeout(go, 400); return; } // 2026-12-25 (TESTDEBT8): NPC lines are not counted (their clocks hold under a window since UISWARM1 tutorial, so three lines can outlast 24 s and the reveal was lost); they always end, and leaving the map ends this wait. // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the seen-write is its own function (lagscan reviewed: once for each map)
   setTimeout(go, 700);
 }
@@ -43357,6 +43357,7 @@ async function afterPlayerActionCore(m, actingPid, opts){
     // just long enough for the just-played card's own landing-impact flourish to register
     // before combat starts, not a second full pacing delay layered on top of it.
     await sleep(180);
+    if(matchState !== m) return; // 2026-12-25 (TESTDEBT8): another fight began during these waits; its first round must not play by itself
     await resolveRound();
     return;
   }

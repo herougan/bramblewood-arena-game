@@ -64,7 +64,7 @@ ok(maxOf({admin: true}) === 11, '4. Admin Mode: every level to 11');
 ok(/\[data-cdlv\]/.test(app) && /function card2LevelsHTML/.test(app), '4. the Codex card view carries the toggle');
 ok(/function eng28LaterSkillsHTML\(d\)\{\s*try\{ const tip = TX\('ui\.lvl11-grows'\)/.test(app), '4. the hover\'s "?" chips read "Will learn another skill as it grows"');
 ok(!/lvl11GrowsChipHTML/.test(app), '4. no "?" chip on the card face (UIQ2 2026-11-21, owner: no mystery-skill context pip; the hover line says it)');
-ok(/<h3>Abilities<\/h3>\$\{abilityHTML\}\$\{eng28LaterSkillsHTML\(d\)/.test(app), '4. the Codex card view lists them under Abilities');
+ok(/<h3 class="sr-only">Abilities<\/h3>\$\{abilityHTML\}\$\{eng28LaterSkillsHTML\(d\)/.test(app), '4. the Codex card view lists them under Abilities'); // 2026-12-25 (TESTDEBT8): the heading is for screen readers only (CHANGELOG UISWARM1 card detail); the rows still show
 ok(/tokenDef: id=> \(typeof liveCards/.test(app), '4. the card editor\'s budget sees the grown token (sbCanon tokenDef)');
 { const rows = new Function('copyBaseDef', 'cardBaseLevel', 'ui18CardSkillKeys', LB.grab('lvl11LaterRows') + '\nreturn lvl11LaterRows;')(()=> null, ()=> 1, d=> Object.keys(d.levelSkills).flatMap(L=> Object.keys(d.levelSkills[L]).map(k=> ({key: k, lvl: +L}))));
   ok(rows({id: 'x', level: 1, levelSkills: {3: {armor: 1}}}).length === 1 && rows({id: 'x', level: 3, levelSkills: {3: {armor: 1}}}).length === 0, '4. a skill shows as "?" below its level and normally from it'); }
