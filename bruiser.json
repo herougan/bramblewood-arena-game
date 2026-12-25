@@ -1,0 +1,33 @@
+{
+ "persona": "bruiser",
+ "who": "plays only the strongest card (desktop)",
+ "simulated": true,
+ "speed": 4,
+ "end": "driver error: Error: page.evaluate: TypeError: __pt.owner is not a function at eval (eval at evaluate (:290:30), <anonymous>:1:17) at UtilityScript.evaluate (<anonymous>:292:",
+ "steps": {
+  "title": {
+   "min": 0.5158666666666667,
+   "taps": 9,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  }
+ },
+ "fights": [],
+ "events": [],
+ "dialogs": {},
+ "errors": [],
+ "english": [],
+ "places": {
+  "page title": 9
+ },
+ "shots": [
+  {
+   "kind": "end title",
+   "f": "bruiser-01-end-title.jpg",
+   "step": "title"
+  }
+ ],
+ "real": 11
+}

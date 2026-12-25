@@ -1,0 +1,92 @@
+{
+ "persona": "german",
+ "who": "plays in German (phone)",
+ "simulated": true,
+ "speed": 4,
+ "end": "driver error: Error: page.evaluate: TypeError: __pt.owner is not a function at eval (eval at evaluate (:290:30), <anonymous>:1:17) at UtilityScript.evaluate (<anonymous>:292:",
+ "steps": {
+  "title": {
+   "min": 0.8419333333333333,
+   "taps": 9,
+   "nothing": 0,
+   "dead": 0,
+   "fights": 0,
+   "lost": 0
+  }
+ },
+ "fights": [],
+ "events": [
+  {
+   "step": "title",
+   "kind": "no language choice",
+   "what": "the title offers no language (browser de-DE); controls: Thistle | Enter the Grove | Sign in | Skip to content",
+   "shot": "german-02-title-language.jpg"
+  }
+ ],
+ "dialogs": {},
+ "errors": [],
+ "english": [
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Draft a woodland warband. Outwit your foe, lane by lane. Burn their bramble to the ground."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Enter the Grove"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to syn"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Free to play · No install · Runs right in your browser"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Skip to content"
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "Build your own Hero card in Deck → Hero, all the way to level 100."
+  },
+  {
+   "screen": "title",
+   "step": "title",
+   "text": "More opens up as you cross the map: look for ! icons."
+  }
+ ],
+ "places": {
+  "page title": 9,
+  "lang": "no"
+ },
+ "shots": [
+  {
+   "kind": "english title",
+   "f": "german-01-english-title.jpg",
+   "step": "title"
+  },
+  {
+   "kind": "title language",
+   "f": "german-02-title-language.jpg",
+   "step": "title"
+  },
+  {
+   "kind": "end title",
+   "f": "german-03-end-title.jpg",
+   "step": "title"
+  }
+ ],
+ "real": 18
+}
