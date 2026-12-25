@@ -12553,16 +12553,11 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .bk-body{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:12px; scrollbar-width:thin; touch-action:pan-y; /* 2026-10-19 (package CX): a page that scrolls inside used to take a sideways swipe as its own pan (pointercancel), so the swipe didn't turn */}
 .bk-measure{position:absolute; visibility:hidden; pointer-events:none; left:0; top:0; height:auto; overflow:visible; flex:none;}
 .bk-foot{width:fit-content; margin:0 auto; padding-left:12px; padding-right:12px; background:var(--surface); border-radius:999px; /* 2026-12-16 (package A11Y2): the page number sat on the wood at 2.3:1; now on a pill */ text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); padding:4px 12px; margin-top:8px; min-height:20px;}
-.bk-title{margin:4px 0 6px; font:400 30px/1.1 'MedievalSharp','Baloo 2',serif; text-align:center; color:var(--ink);}
 .bk-intro{margin:0 0 6px; font-size:14px; color:var(--ink-muted); text-align:center;}
-.bk-toc{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:4px;}
-.bk-toc-row{display:flex; align-items:baseline; gap:8px; width:100%; padding:8px 6px; border:0; border-radius:8px; background:transparent; color:var(--ink); font:700 16px/1.3 'Baloo 2',system-ui,sans-serif; text-align:left; cursor:pointer;}
-.bk-toc-row:hover, .bk-toc-row:focus-visible{background:color-mix(in srgb, var(--surface-border) 30%, transparent);}
-.bk-toc-row small{font-weight:600; color:var(--ink-muted); font-size:12.5px;}
-.bk-toc-row i{flex:1 1 auto; border-bottom:2px dotted color-mix(in srgb, var(--ink-soft) 60%, transparent); transform:translateY(-4px);}
-.bk-az-h{margin:14px 0 6px; font:400 16px/1.2 'MedievalSharp','Baloo 2',serif; text-align:center; color:var(--ink-muted);}
-.bk-az{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
-.bk-az button{min-width:36px; min-height:36px; border-radius:8px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:800 14px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
+/* 2026-12-25 (UISWARM1-CODEX-1): the strip scrolls sideways, never wraps */
+.bk-az{flex:0 1 auto; max-width:100%; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;}
+.bk-az:empty{display:none;}
+.bk-az button{flex:none; min-width:36px; min-height:36px; border-radius:8px; border:0; background:var(--surface-2); color:var(--ink); font:800 14px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer;}
 .bk-az button:hover, .bk-az button:focus-visible{background:var(--surface-3);}
 .bk-ch{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0; padding-bottom:4px; font:400 21px/1.2 'MedievalSharp','Baloo 2',serif; color:var(--accent-strong); border-bottom:2px solid color-mix(in srgb, var(--accent) 40%, transparent);}
 .bk-ch small{font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted);}
@@ -14885,7 +14880,7 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .ux2-brambles .u3-bramble-abs{margin:6px 0 4px; padding-left:0; list-style:none; font-size:12px; text-align:left;}
 .ux2-br-empty{flex:1 1 100%; text-align:center; padding:28px 12px; color:var(--ink-muted); border:1.5px dashed var(--surface-border); border-radius:14px;}
 .ux2-br-empty p{margin:0 0 10px;}
-@media (max-width:560px){ .ux2-brambles .ux2-br-bar input[type="search"]{flex:1 1 100%;} .ux2-brambles .ux2-br-bar select{flex:1 1 45%; min-width:0;} .ux2-brambles .bramble-codex-card{min-width:140px;} }
+@media (max-width:560px){ .ux2-brambles .ux2-br-bar input[type="search"]{flex:1 1 100%;} .ux2-brambles .ux2-br-bar select{flex:1 1 28%; min-width:0; padding-left:6px; padding-right:2px; font-size:12px;} /* 2026-12-25 (UISWARM1-CODEX-3): three filters in one row */ .ux2-brambles .bramble-codex-card{min-width:140px;} }
 </style>
 <style id="u4Styles">
 /* Package U4 (2026-10-19, owner 23:20: "The show unseen and all by ID, -> should show a tick or not if enabled or not - can't tell.").
