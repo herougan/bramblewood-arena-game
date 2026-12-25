@@ -21530,7 +21530,7 @@ function stackFree(el, b){ // the top at which box b crosses no control, or null
 function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const r = n.getBoundingClientRect(), off = inner ? inner.offsetTop : 0, b = {left: r.left, right: r.right, top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
