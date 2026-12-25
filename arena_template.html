@@ -15105,6 +15105,8 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 /* 2026-12-25 (UISWARM1, CRIT2-1): a phone shows the pool on the first screen (compact head, the deck one swipeable row); two panes from 900px */
 html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top:0;}
 .deck-count-row #deckSwapBtn{margin-left:auto;}
+.deck-count-row .deck-savebar:not(.is-dirty){display:none;}
+.deck-toolbar .cf-bar{flex:0 0 auto;} .deck-toolbar .cf-bar:has(.cf-panel:not([hidden]), .cx-skill-active:not([hidden])){flex-basis:100%;}
 #deckAllBtn{display:none;} #deckAllBtn[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink);}
 #view-deck .cf-panel .ui35-view{align-self:center;}
 .de-deck, .de-pool{min-width:0;}
@@ -15114,7 +15116,9 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
   .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
   #view-deck .deck-switch-row{margin-bottom:8px;}
   .deck-switch-row .play-subtabs-actions{width:auto; margin-left:auto;} .deck-switch-row .play-subtabs-actions .btn{flex:0 0 auto; min-width:44px;}
-  #deckAllBtn{display:inline-flex;}
+  #deckAllBtn{display:inline-flex;} .deck-count-row #deckSwapBtn{padding-left:9px; padding-right:9px; font-size:12px;}
+  .deck-toolbar{margin-bottom:4px;} #view-deck .deck-toolbar #deckSearch{flex:1 1 150px; min-width:0;}
+  #myDeckList.deck-list-mini:not(.is-all){padding-bottom:16px; margin-bottom:8px;}
   #myDeckList.deck-list-mini:not(.is-all){flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; justify-content:flex-start;}
   #myDeckList.deck-list-mini:not(.is-all) > .dchip{flex:0 0 auto;}
 }

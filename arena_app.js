@@ -42776,7 +42776,6 @@ function logRaidAttempt(boss, won, rounds, damageDealt){
 // sort the cards in the deck or the selection by cost, attack, health, wait"). Every card you own shows as a stack whose
 // depth is how many copies you have; a deck may use up to that many (and its rarity limit), whatever your other decks use.
 // Base cards are unlimited. The deck itself shows as small card stacks with ×N.
-let deckStackTreatments = (()=>{ try{ return localStorage.getItem('bramblewood_deck_stackfx') !== 'apart'; }catch(e){ return true; } })();
 // 2026-10-23 (package PG, owner items 6, 8, 10: "only 1 copy each! You only gain the remaining copies as you move forward in the game"):
 // Base and starter cards are no longer free and unlimited. Before, every basic / starter / tutorial-reward card (cardSourceOf kind 'base')
 // was "owned" by everyone and had Infinity copies, so a new account's deck builder listed ~40 cards it was never given and let any of them
