@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '282abed4518d', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '2fc4e0b6c136', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -53506,17 +53506,19 @@ function rankTake(kind, s, d){
   if(d.state) s[kind] = d.state; delete rankHomeAt[kind]; return rankLast(kind, s, out);
 }
 const rankLast = (kind, s, out)=>{ out.m = rankMonth(); s.last[kind] = out; return out; };
-const rankStarts = {};
+const rankStarts = {}, rankQ = {}, rankEnded = new Set();
 function rankOpen(kind, id, opponent, wins){
   const ref = rankRef(id), was = rankLoad().open[kind]; if(!ref || was && was.ref === ref && was.how === 'open') return Promise.resolve();
-  return rankStarts[ref] || (rankStarts[ref] = rankOpenNow(kind, ref, opponent, wins).catch(()=>{}).then(()=>{ delete rankStarts[ref]; }));
+  return rankStarts[ref] || (rankStarts[ref] = rankLine(kind, ()=> rankOpenNow(kind, ref, opponent, wins).catch(()=>{}).then(()=>{ delete rankStarts[ref]; rankEnded.delete(ref); })));
 }
+const rankLine = (kind, job)=> rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(job, job);
 async function rankOpenNow(kind, ref, opponent, wins){
+  if(rankEnded.has(ref)) return;
   const put = (how, d)=>{ const s = rankLoad(), o = s.open[kind]; if(o && o.ref === ref) o.how = how; if(d){ s.srv = 1; if(d.state) s[kind] = d.state; if(d.gone) rankGone(kind, s, d.gone); } rankSave(s); };
   await rankFlush(kind);
   { const s = rankLoad(); s.open[kind] = {ref, how: isSignedIn() && !rankMissing ? 'ask' : 'local'}; rankSave(s); }
-  if(!rankOnline()) return; if(rankLoad().wait[kind]) return put('fail');
-  const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null, p_wins: Math.max(0, Math.min(10, wins | 0))});
+  if(!rankOnline()) return; if(rankLoad().wait[kind] || rankEnded.has(ref) || wins >= 10) return put(rankLoad().srv ? 'fail' : 'local');
+  const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null, p_wins: Math.max(0, wins | 0)});
   if(!d.err) put('open', d); else if(rankMissing) put('local');
 }
 function rankGone(kind, s, g){
@@ -53526,7 +53528,8 @@ function rankGone(kind, s, g){
 function rankFinish(kind, id, outcome, oppPts, done){
   const ref = rankRef(id), s = rankLoad(), o = s.open[kind], how = o && o.ref === ref ? o.how : s.srv ? 'fail' : 'local', keep = out=>{ rankLast(kind, s, out); rankSave(s); return out; };
   if(rankStarts[ref]){
-    if(o && o.ref === ref) o.out = outcome; const now = keep({note: 'counting'}); rankStarts[ref].then(()=>{ const a = rankFinish(kind, id, outcome, oppPts, done); if(a.note !== 'counting' && done) done(a); }); return now; }
+    rankEnded.add(ref); if(o && o.ref === ref) o.out = outcome; const now = keep({note: 'counting'}), st = rankStarts[ref];
+    rankLine(kind, ()=> st.then(()=> new Promise(res=>{ const end = a=>{ try{ if(done) done(a); }catch(e){} res(); }, a = rankFinish(kind, id, outcome, oppPts, end); if(a.note !== 'counting') end(a); }))); return now; }
   if(o && o.ref === ref) delete s.open[kind];
   const local = s=>{
     if(kind === 'collection' && !outcome){ rankLast(kind, s, {note: 'draw'}); rankSave(s); return s.last[kind]; }
@@ -53537,11 +53540,12 @@ function rankFinish(kind, id, outcome, oppPts, done){
   if(how === 'fail' || s.wait[kind] && s.wait[kind].ref !== ref) return keep({note: 'offline'});
   if(!rankOnline() && !s.srv) return local(s);
   s.wait[kind] = {ref, outcome}; if(!rankOnline()) return keep({note: 'wait'}); const now = keep({note: 'counting'});
-  rankCall('rank_report', {p_kind: kind, p_ref: ref, p_outcome: outcome}).then(d=>{ const s2 = rankLoad(); let a;
+  const sent = rankCall('rank_report', {p_kind: kind, p_ref: ref, p_outcome: outcome}).then(d=>{ const s2 = rankLoad(); let a;
     if(d.err && s2.srv && !rankMissing){ a = s2.wait[kind] && s2.wait[kind].ref === ref ? rankLast(kind, s2, {note: 'wait'}) : s2.last[kind]; rankSave(s2); return done(a); }
     if(!rankWaitDone(kind, s2, ref)) return done(s2.last[kind]);
     if(rankMissing || d.err || d.status === 'unknown' && !s2.srv) return done(local(s2));
-    a = rankTake(kind, s2, d); rankSave(s2); if(a.a) rankMoment(a); done(a); });
+    a = rankTake(kind, s2, d); rankSave(s2); if(a.a) rankMoment(a); done(a); }).catch(()=>{});
+  rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(()=> sent);
   return now;
 }
 function rankOut(kind, st0, st1, r){

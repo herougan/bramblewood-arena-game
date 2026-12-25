@@ -73,17 +73,20 @@ function rankTake(kind, s, d){
 const rankLast = (kind, s, out)=>{ out.m = rankMonth(); s.last[kind] = out; return out; };
 // A rated fight or run begins (called again for the same one: no harm; wins: a run already under way). how: 'open' on the server, 'local' = this
 // device's rank, 'ask' = no answer came, so the server may or may not have opened it (the report asks), 'fail' = never sent: it does not count.
-const rankStarts = {}; // ref -> the start on its way: a fight that ends first waits for it
+// One line a kind (rankQ): a start waits for that kind's start and report before it, so the server never sees a new fight while the last is open.
+const rankStarts = {}, rankQ = {}, rankEnded = new Set(); // rankStarts: ref -> the start on its way, a fight that ends first waits for it; rankEnded: over before its start was sent, so it is not sent
 function rankOpen(kind, id, opponent, wins){
   const ref = rankRef(id), was = rankLoad().open[kind]; if(!ref || was && was.ref === ref && was.how === 'open') return Promise.resolve();
-  return rankStarts[ref] || (rankStarts[ref] = rankOpenNow(kind, ref, opponent, wins).catch(()=>{}).then(()=>{ delete rankStarts[ref]; }));
+  return rankStarts[ref] || (rankStarts[ref] = rankLine(kind, ()=> rankOpenNow(kind, ref, opponent, wins).catch(()=>{}).then(()=>{ delete rankStarts[ref]; rankEnded.delete(ref); })));
 }
+const rankLine = (kind, job)=> rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(job, job);
 async function rankOpenNow(kind, ref, opponent, wins){
+  if(rankEnded.has(ref)) return;
   const put = (how, d)=>{ const s = rankLoad(), o = s.open[kind]; if(o && o.ref === ref) o.how = how; if(d){ s.srv = 1; if(d.state) s[kind] = d.state; if(d.gone) rankGone(kind, s, d.gone); } rankSave(s); }; // d.state: the server's rank is what this fight starts from (a device rank gives way here)
   await rankFlush(kind); // first: a finished one may still sit in open
   { const s = rankLoad(); s.open[kind] = {ref, how: isSignedIn() && !rankMissing ? 'ask' : 'local'}; rankSave(s); }
-  if(!rankOnline()) return; if(rankLoad().wait[kind]) return put('fail'); // the one before is still unsent: starting now would turn it into a loss
-  const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null, p_wins: Math.max(0, Math.min(10, wins | 0))});
+  if(!rankOnline()) return; if(rankLoad().wait[kind] || rankEnded.has(ref) || wins >= 10) return put(rankLoad().srv ? 'fail' : 'local'); // the one before is still unsent: starting now would turn it into a loss
+  const d = await rankCall('rank_start', {p_kind: kind, p_ref: ref, p_opponent: /^[0-9a-f-]{36}$/i.test(opponent || '') ? opponent : null, p_wins: Math.max(0, wins | 0)});
   if(!d.err) put('open', d); else if(rankMissing) put('local');
 }
 // The fight before this one was left unfinished: say what the server did with it (3 a month are free, then each is a loss)
@@ -95,7 +98,8 @@ function rankGone(kind, s, g){
 function rankFinish(kind, id, outcome, oppPts, done){
   const ref = rankRef(id), s = rankLoad(), o = s.open[kind], how = o && o.ref === ref ? o.how : s.srv ? 'fail' : 'local', keep = out=>{ rankLast(kind, s, out); rankSave(s); return out; };
   if(rankStarts[ref]){ // ended before the server answered its start: wait for that answer
-    if(o && o.ref === ref) o.out = outcome; const now = keep({note: 'counting'}); rankStarts[ref].then(()=>{ const a = rankFinish(kind, id, outcome, oppPts, done); if(a.note !== 'counting' && done) done(a); }); return now; }
+    rankEnded.add(ref); if(o && o.ref === ref) o.out = outcome; const now = keep({note: 'counting'}), st = rankStarts[ref];
+    rankLine(kind, ()=> st.then(()=> new Promise(res=>{ const end = a=>{ try{ if(done) done(a); }catch(e){} res(); }, a = rankFinish(kind, id, outcome, oppPts, end); if(a.note !== 'counting') end(a); }))); return now; }
   if(o && o.ref === ref) delete s.open[kind];
   const local = s=>{ // this device's own rank
     if(kind === 'collection' && !outcome){ rankLast(kind, s, {note: 'draw'}); rankSave(s); return s.last[kind]; }
@@ -106,11 +110,12 @@ function rankFinish(kind, id, outcome, oppPts, done){
   if(how === 'fail' || s.wait[kind] && s.wait[kind].ref !== ref) return keep({note: 'offline'}); // an unsent result keeps its place
   if(!rankOnline() && !s.srv) return local(s);
   s.wait[kind] = {ref, outcome}; if(!rankOnline()) return keep({note: 'wait'}); const now = keep({note: 'counting'}); // kept until the server has it: a closed page loses nothing
-  rankCall('rank_report', {p_kind: kind, p_ref: ref, p_outcome: outcome}).then(d=>{ const s2 = rankLoad(); let a;
+  const sent = rankCall('rank_report', {p_kind: kind, p_ref: ref, p_outcome: outcome}).then(d=>{ const s2 = rankLoad(); let a;
     if(d.err && s2.srv && !rankMissing){ a = s2.wait[kind] && s2.wait[kind].ref === ref ? rankLast(kind, s2, {note: 'wait'}) : s2.last[kind]; rankSave(s2); return done(a); }
     if(!rankWaitDone(kind, s2, ref)) return done(s2.last[kind]); // sent by the flush meanwhile
     if(rankMissing || d.err || d.status === 'unknown' && !s2.srv) return done(local(s2)); // no server after all
-    a = rankTake(kind, s2, d); rankSave(s2); if(a.a) rankMoment(a); done(a); });
+    a = rankTake(kind, s2, d); rankSave(s2); if(a.a) rankMoment(a); done(a); }).catch(()=>{});
+  rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(()=> sent); // the next start waits for this report
   return now;
 }
 // what a result did, small enough to save: b / a = the rank before and after, d = points, why = [[reason, points]] adding up to d

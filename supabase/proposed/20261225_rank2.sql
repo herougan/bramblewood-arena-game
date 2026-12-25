@@ -64,7 +64,7 @@ create table if not exists public.rank_events (
   kind text not null check (kind in ('collection', 'live', 'expedition')),
   ref text not null check (ref ~ '^[A-Za-z0-9_-]{4,64}$'),       -- the client's match / run id, or the live match's
   opp_pts double precision not null,                             -- fixed by the server at the start
-  wins0 smallint not null default 0 check (wins0 between 0 and 10), -- a run already under way when it was opened: its wins then (its time counts from there)
+  wins0 smallint not null default 0 check (wins0 between 0 and 9), -- a run already under way when it was opened: its wins then (its time counts from there)
   status text not null default 'open' check (status in ('open', 'done', 'lapsed')),
   result jsonb,
   opened_at timestamptz not null default now(),
@@ -261,7 +261,12 @@ begin
   select cfg, limits into c, l from public.rank_config where id = 1;
   got := case when r.day = today then r.day_gain else 0 end;
   o := public.rank_apply(c, r.state, p_rec || jsonb_build_object('room', (l ->> 'dayCap')::float8 - got)); s := o -> 'state'; got := got + coalesce((o ->> 'delta')::float8, 0);
-  if got > (l ->> 'dayFlag')::float8 then perform public.cheat2_server_flag(p_uid, 'rank-climb', jsonb_build_object('kind', p_kind, 'day', round(got), 'pts', round((s ->> 'pts')::float8))); end if;
+  if got > (l ->> 'dayFlag')::float8 then   -- a strong player just after a monthly reset gets here honestly: won / lost, bonus (the reset's double wins) and wins0 (run wins claimed at the start) tell them apart
+    perform public.cheat2_server_flag(p_uid, 'rank-climb', (select jsonb_build_object('kind', p_kind, 'day', round(got), 'pts', round((s ->> 'pts')::float8), 'bonus', (r.state ->> 'bonusUntil')::float8 > 0,
+        'won', count(*) filter (where (e.result ->> 'delta')::float8 > 0) + case when (o ->> 'delta')::float8 > 0 then 1 else 0 end, 'lost', count(*) filter (where (e.result ->> 'delta')::float8 < 0) + case when (o ->> 'delta')::float8 < 0 then 1 else 0 end,
+        'wins0', coalesce(sum(e.wins0), 0) + coalesce((p_rec ->> 'wins0')::int, 0))
+      from public.rank_events e where e.profile_id = p_uid and e.kind = p_kind and e.status <> 'open' and e.closed_at >= today::timestamp at time zone 'utc'));
+  end if;
   sh := o -> 'after'; on_board := (sh ->> 'lv')::int > 0 and not (sh ? 'soft');
   if g is null and on_board and (c #>> array['kinds', p_kind, 'resets'])::boolean then
     perform pg_advisory_xact_lock(hashtext('rank_groups:' || p_kind));   -- two players never take the same last seat
@@ -299,7 +304,7 @@ declare u uuid := public.rank_who(); c jsonb; l jsonb; r public.player_ranks; e 
 begin
   if p_kind is null or p_kind not in ('collection', 'expedition') then raise exception 'unknown rank kind'; end if;   -- Live comes from its match row only
   if p_ref is null or p_ref !~ '^[A-Za-z0-9_-]{4,64}$' then raise exception 'bad ref'; end if;
-  if p_wins is null or p_wins not between 0 and 10 or (p_kind = 'collection' and p_wins <> 0) then raise exception 'bad wins'; end if;
+  if p_wins is null or p_wins not between 0 and 9 or (p_kind = 'collection' and p_wins <> 0) then raise exception 'bad wins'; end if;   -- a run with 10 is over: it starts no fight
   select cfg, limits into c, l from public.rank_config where id = 1;
   r := public.rank_row(u, p_kind);   -- the row's lock makes this player's calls one at a time
   select * into e from public.rank_events where profile_id = u and kind = p_kind and ref = p_ref;
@@ -331,10 +336,10 @@ begin
   secs := extract(epoch from now() - e.opened_at);
   if secs > (l -> 'openH' ->> p_kind)::float8 * 3600 then o := '{"refused":"late"}'::jsonb;   -- finished, only too late: closed, no points either way
   elsif (p_kind = 'collection' and p_outcome = 1 and secs < (l ->> 'winSec')::float8) or (p_kind = 'expedition' and secs < (p_outcome - e.wins0) * (l ->> 'runSec')::float8) then
-    perform public.cheat2_server_flag(u, 'rank-fast', jsonb_build_object('kind', p_kind, 'outcome', p_outcome, 'secs', round(secs)));
+    perform public.cheat2_server_flag(u, 'rank-fast', jsonb_build_object('kind', p_kind, 'outcome', p_outcome, 'wins0', e.wins0, 'secs', round(secs)));
     o := '{"refused":"fast"}'::jsonb;
   elsif p_kind = 'collection' and p_outcome = 0 then o := '{"draw":true}'::jsonb;   -- a draw moves nothing
-  else o := public.rank_write(u, p_kind, case when p_kind = 'collection' then jsonb_build_object('s', greatest(0, p_outcome), 'opp', e.opp_pts) else jsonb_build_object('wins', p_outcome, 'opp', e.opp_pts) end); end if;
+  else o := public.rank_write(u, p_kind, case when p_kind = 'collection' then jsonb_build_object('s', greatest(0, p_outcome), 'opp', e.opp_pts) else jsonb_build_object('wins', p_outcome, 'opp', e.opp_pts, 'wins0', e.wins0) end); end if;
   update public.rank_events set status = 'done', closed_at = now(), result = o - 'state' where id = e.id;
   return jsonb_build_object('status', 'done', 'state', r.state) || o;
 end $$;

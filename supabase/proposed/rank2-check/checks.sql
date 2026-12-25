@@ -75,6 +75,14 @@ begin
   end loop;
   select count(*) into f from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000009'; perform pg_temp.t(f = 0 and capped = 0, 'an honest player with 34 fights a day at 53% for 30 days: never flagged, never capped', f || ' flags, ' || capped || ' capped');
 end $$;
+do $$   -- a strong player just after a reset: honest, and the flag says enough to see it
+declare a jsonb; n int := 0;
+begin
+  insert into public.player_ranks (profile_id, kind, season, state, pts, listed) values ('00000000-0000-0000-0000-000000000020', 'collection', public.rank_month(), public.rank_new((select cfg from public.rank_config), 'collection', public.rank_month()) || '{"pts":455,"placement":null,"held":5,"floor":300,"bonusUntil":755}', 455, true);
+  perform setseed(0.1); perform public.as_user(20);
+  while a is null and n < 340 loop n := n + 1; if n % 34 = 0 then perform pg_temp.next_day(); end if; perform pg_temp.fight('strong-' || n, case when random() < 0.72 then 1 else -1 end); select detail into a from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000020' and kind = 'rank-climb' limit 1; end loop;
+  perform pg_temp.t(a is not null and (a ->> 'won')::int > 0 and (a ->> 'lost')::int > 0 and a ? 'bonus', 'a flagged honest climb shows its losses and the reset bonus', a::text); raise notice 'ok  its flag: %', a;
+end $$;
 do $$   -- a run already under way when the server first hears of it
 declare a jsonb; f int;
 begin
@@ -82,9 +90,15 @@ begin
   perform public.rank_start('expedition', 'run-under-way', null, 7); perform pg_temp.age(70); a := public.rank_report('expedition', 'run-under-way', 9);
   perform pg_temp.t(a -> 'refused' is null and jsonb_array_length((pg_temp.st(18, 'expedition')).state #> '{placement,games}') = 1 and (select count(*) from public.cheat_flags) = f, 'a run opened at 7 wins and ended at 9 a minute later counts, no flag', a::text);
   perform public.rank_start('expedition', 'run-too-quick', null, 7); a := public.rank_report('expedition', 'run-too-quick', 9); perform pg_temp.t(a ->> 'refused' = 'fast', 'its later wins still need their time', a::text);
+  perform pg_temp.t((select detail ->> 'wins0' from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000018' and kind = 'rank-fast') = '7', 'the flag says how many wins the run claimed at its start');
+  perform pg_temp.t(pg_temp.fails($q$select public.rank_start('expedition', 'run-ten', null, 10)$q$) like '%bad wins%', 'a run with 10 wins is over: it starts no fight');
+  insert into public.player_ranks (profile_id, kind, season, state, pts, listed) values ('00000000-0000-0000-0000-000000000019', 'expedition', public.rank_month(), public.rank_new((select cfg from public.rank_config), 'expedition', public.rank_month()) || '{"pts":155,"placement":null,"held":2}', 155, true);
+  perform public.as_user(19); for i in 1 .. 15 loop perform public.rank_start('expedition', 'instant-' || i, null, 9); perform pg_temp.age(31); perform public.rank_report('expedition', 'instant-' || i, 10); end loop;
+  select detail into a from public.cheat_flags where user_id = '00000000-0000-0000-0000-000000000019' and kind = 'rank-climb' limit 1;
+  perform pg_temp.t((a ->> 'wins0')::int >= 90 and (a ->> 'lost')::int = 0 and (a ->> 'won')::int * 9 = (a ->> 'wins0')::int, 'instant Expedition wins leave a trace: the claimed wins are in the climb flag', a::text);
   perform pg_temp.t(pg_temp.fails($q$select public.rank_start('collection', 'game-wins', null, 3)$q$) like '%bad wins%', 'a fight has no wins at its start');
 end $$;
-delete from public.player_ranks where profile_id in ('00000000-0000-0000-0000-000000000006', '00000000-0000-0000-0000-000000000007', '00000000-0000-0000-0000-000000000008', '00000000-0000-0000-0000-000000000009'); delete from public.rank_groups;
+delete from public.player_ranks where profile_id in ('00000000-0000-0000-0000-000000000006', '00000000-0000-0000-0000-000000000007', '00000000-0000-0000-0000-000000000008', '00000000-0000-0000-0000-000000000009', '00000000-0000-0000-0000-000000000019', '00000000-0000-0000-0000-000000000020'); delete from public.rank_groups;
 do $$   -- the month, the boards, the groups
 declare r public.player_ranks; a jsonb; prev text := to_char((now() at time zone 'utc') - interval '1 month', 'YYYY-MM'); n int; p float8;
 begin
