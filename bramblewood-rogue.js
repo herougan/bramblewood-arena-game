@@ -48,7 +48,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   // EXLOOP1 (2026-12-25): loop 5's own numbers, in small whole Shells. INCOME a fight by act, won or lost; CASH for passing a card pick; CARD by rarity rank;
   // ART by tier; BANDS the Shop's three cards' rarity ranks by act; OFF_CAP the most Shells off a Shop; ACT, HOARD and MISSION in place of the old amounts.
   // HOLD a held item's charge; BOTS the bots a stage's pool is filled to; WAYS the systems the next fight's exit offers.
-  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[4, 6, 8, 11, 14], BOON:4, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2}, BOTS:6,
+  L5:{INCOME:[3, 3, 4, 4], CASH:1, CARD:[2, 2, 3, 4, 5], ART:[3, 5, 7, 9, 12], BOON:3, TRIM:2, REROLL:1, OFF_CAP:4, WAYS:2, MISSION:3, HOARD:10, ACT:{distil:2, strip:2}, BOTS:6,
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
 const isLoop = run=> !!run && run.loop === LOOP_V;
@@ -576,6 +576,11 @@ function systemsFor(day, b){
 // The ways out of this Shop: the day's pair for after the next fight, never the system just here; one more with the run's scout.
 function pathFor(run){ const b = run.fights + 1, n = EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0), pair = systemsFor(run.day, b).filter(x=> x !== run.sys);
   return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> x !== run.sys && !pair.includes(x))).slice(0, n); }
+// A card taken or bought may take another's place (out: one copy leaves), so an army can grow better without growing (EXLOOP1-2: 40,000 bot fights, a new card
+// added to 12 is worth 0.00 log odds on average, in the worst one's place 0.13-0.5; adding alone made passing right 97% of the time).
+function swapTargets(ctx, run, id){ return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
+function takeCard(ctx, run, id, out){ if(out == null){ if(!canAdd(ctx, run, id)) return false; } else if(!swapTargets(ctx, run, id).includes(out)) return false; else dropOne(run, out); addCard(run, id); return true; }
+const canTake = (ctx, run, id)=> canAdd(ctx, run, id) || swapTargets(ctx, run, id).length > 0;
 const artTier = id=> own(ARTS, id) ? ARTS[id].t : 1;
 const fullPrice = (ctx, it)=>{ const L = EX.L5; return it.t === 'card' ? L.CARD[Math.min(L.CARD.length, Math.max(1, rk(ctx, it.id))) - 1] : it.t === 'relic' ? L.ART[artTier(it.id) - 1] : it.t === 'boon' ? L.BOON : L.TRIM; };
 const priceNow = (p, it)=> Math.max(1, it.price - (p.off || 0));
@@ -591,7 +596,7 @@ function openShop(ctx, run){
   const boss = run.round === EX.BOSS.AFTER && !run.boss;
   return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
 function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
-  return it.t === 'card' ? canAdd(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
+  return it.t === 'card' ? canTake(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
 // What the Shop screen draws (the Shop waiting, or the one behind the system being visited).
 function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
   return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
@@ -606,7 +611,7 @@ function chooseLoopShop(ctx, run, p, c){
     const old = p.stock.filter((it, i)=> it.t !== 'trim' && (i === p.held || p.sold.includes(i))).map(it=> it.id).filter(Boolean), fresh = goods(ctx, run, p.rolls, old);
     p.stock = p.stock.map((it, i)=>{ if(it.t === 'trim' || i === p.held || p.sold.includes(i)) return it; const k = fresh.findIndex(x=> x.t === it.t); return k < 0 ? it : fresh.splice(k, 1)[0]; }); return true; }
   if(!canBuy(ctx, run, p, c.buy)) return false; const it = p.stock[c.buy], price = priceNow(p, it);
-  if(it.t === 'card') addCard(run, it.id); else if(it.t === 'relic') gainArt(ctx, run, it.id); else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; } else if(!removeCard(run, c.card)) return false;
+  if(it.t === 'card'){ if(!takeCard(ctx, run, it.id, c.card)) return false; } else if(it.t === 'relic') gainArt(ctx, run, it.id); else if(it.t === 'boon'){ if(!applyBoon(ctx, run, it.o)) return false; } else if(!removeCard(run, c.card)) return false;
   run.shells -= price; p.off -= it.price - price; p.sold.push(c.buy); if(p.held === c.buy) p.held = null; return true;
 }
 // A starter's base: its Commons, one copy each, then second copies in its list's order, up to BASE.
@@ -782,7 +787,7 @@ function feats(ctx, run){
 // BOT.W: a feature's worth in log odds of a match; the rest are plain numbers (tuned by leagues, tools/rogue/loop5.js): SH a Shell now, SH2 one past SAVE,
 // ROLL the most rerolls a Shop, KEEP the Shells kept back from a reroll, HOLD the least gain worth holding, MERGE the least a Merge must add,
 // RUN what a run-long effect's unit is worth, SYS a system's worth as a way out, NOISE a skill's misreading (skill 2).
-const BOT = {W: /*BOT-W*/{"atk":0.72,"wait":-1.09,"cost":-1.67,"armor":0.46,"bHp":0.29,"hp":0.08,"poison":0.63,"flying":1.22,"b_arm":0.37,"fk_mend":0.67,"fk_sting":0.58,"fk_chill":1.19,"l_wolfsbane-alpha":0.46,"fk_tithe":0.51,"thorns":0.6,"pierce":-0.27,"b_foeHand":0.43,"other":0.56,"p_t1":1.01,"twinStrike":0.32,"l_wandering-traveller":-0.23,"b_lumber":0.34,"fk_raptors":1.25,"speed":0.97,"l_gold-throat-elder":-0.22,"p_b1":0.75,"body":0.04,"l_yeti-chieftain":0.24,"b_sh":0.04,"l_legate-of-rivergate":0.21,"b_draw":0.28,"fk_hardy":0.26,"inspiring":0.39,"pounce":0.59,"evasive":1.86,"parasite":0.77,"l_wandering-mage":-0.16,"b_foeHp":0.09,"fk_guards":0.68,"strangle":0.49,"regen":0.6,"bleed":0.82,"ambush":0.4,"p_r1":0.31,"trig":0.59,"stealth":2.75,"shield":0.34,"fk_armour":0.57,"p_r2":0.28,"p_r5":0.27,"p_t4":0.25,"diurnal":-0.27,"tide":0.14,"ph_tide":0.21,"p_b7":0.46,"endurance":1.1,"ph_day":0.6,"p_b2":0.19,"swarm":-0.33,"p_r7":0.35,"guardian":0.21,"p_r6":0.15,"sweep":1.08,"arrow":0.14,"p_r4":0.15,"intimidate":1.77,"sap":-1.42,"p_t3":0.11,"p_b5":0.1,"p_b4":-0.1}/*BOT-W*/,
+const BOT = {W: /*BOT-W*/{"atk":1.24,"atk2":-0.08,"wait":-1.46,"bHp":0.35,"fk_chill":1.31,"hp":0.19,"cost":-1.07,"l_wandering-traveller":-0.57,"thorns":0.53,"poison":0.51,"flying":0.98,"speed":1.73,"body":0.25,"fk_mend":0.53,"fk_raptors":1.13,"cost2":-1.22,"armor":0.52,"fk_sting":0.53,"evasive":1.24,"b_arm":0.4,"parasite":-1.78,"l_wolfsbane-alpha":0.44,"p_t1":0.67,"n":-0.18,"endurance":2.05,"inspiring":0.8,"l_yeti-chieftain":0.34,"n2":0.03,"b_foeHand":0.29,"pierce":-0.23,"twinStrike":0.29,"fk_hardy":0.35,"b_sh":0.04,"l_legate-of-rivergate":0.26,"bleed":0.58,"other":0.4,"swarm":0.85,"l_wandering-mage":-0.23,"fk_tithe":0.21,"b_draw":0.21,"shield":0.25,"ambush":0.6,"b_lumber":0.16,"arrow":0.46,"p_r1":0.22,"p_b2":0.29,"fk_armour":0.39,"b_foeHp":0.09,"strangle":0.53,"p_r4":0.23,"p_t4":0.18,"p_r6":0.22,"fk_guards":0.74,"diurnal":-0.27,"trig":0.4,"ph_day":0.61,"sweep":1.58,"ph_tide":0.25,"p_r5":0.14,"tide":0.14,"pounce":0.28,"guardian":0.34,"p_b1":0.13,"regen":0.18,"stealth":1.35,"p_t3":0.11,"fk_wetFoe":-0.1,"hp2":-0.01,"p_b5":0.1,"p_r2":0.05,"nocturnal":0.31,"p_t6":0.1,"reach":0.81,"keenSense":-0.48}/*BOT-W*/,
   SH: 0.06, SH2: 0.03, SAVE: 8, ROLL: 2, KEEP: 2, HOLD: 0.1, MERGE: 0.02, NOISE: 0.12, RUN: {picks: 0.12, off: 0.15, options: 0.1, winShells: 0.25, skip: 0.06, scout: 0.03, winHeal: 0.005, rest: 0.005},
   SYS: {lab: 0.1, forge: 0.15, altar: 0.15, camp: 0.05, temple: 0.12}};
 function worth(ctx, run){ const x = feats(ctx, run), L = fxList(run); let v = 0; Object.keys(x).forEach(k=>{ v += (BOT.W[k] || 0) * x[k]; });
@@ -796,11 +801,14 @@ function answersOf(ctx, run){
   const opt = (o, key)=>{ if(!optOk(ctx, run, o)) return; const need = own(OPT, o.id) ? OPT[o.id].need : 0;
     if(!need) out.push({pick: key}); else if(need === 1) optTargets(ctx, run, o, 0).forEach(id=> out.push({pick: key, card: id}));
     else optTargets(ctx, run, o, 0).forEach(a=> optTargets(ctx, run, o, 1).filter(b=> b !== a).forEach(b=> out.push({pick: key, cards: [a, b]}))); };
+  let weak = null; // a new card's place: as one more, or for one of the two least missed
+  const card = (id, c)=>{ if(canAdd(ctx, run, id)) out.push(c); weak = weak || cardsOf(run).map(x=>{ const y = lite(run); dropOne(y, x); return [x, worth(ctx, y)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(x=> x[0]);
+    const to = swapTargets(ctx, run, id); weak.filter(x=> to.includes(x)).slice(0, 2).forEach(x=> out.push(Object.assign({card: x}, c))); };
   if(p.k === 'leader') p.o.forEach((x, i)=> out.push({pick: i}));
-  else if(p.k === 'steps'){ p.steps[0].o.forEach((x, i)=> out.push({pick: i})); out.push({skip: true}); }
+  else if(p.k === 'steps'){ p.steps[0].o.forEach((x, i)=> p.steps[0].t === 'card' ? card(x, {pick: i}) : out.push({pick: i})); out.push({skip: true}); }
   else if(p.k === 'camp'){ out.push({pick: 'rest'}); p.o.forEach(o=> opt(o, o.id)); }
   else if(p.k === 'act'){ p.o.forEach(opt); out.push({leave: true}); }
-  else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else out.push({buy: i}); });
+  else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else if(it.t === 'card') card(it.id, {buy: i}); else out.push({buy: i}); });
   return out; }
 // An answer's worth: the run after it, against the run now. null: the model refuses it.
 function gainOf(ctx, run, c, v0){ const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
@@ -826,7 +834,7 @@ function loopAnswer(ctx, run, skill){
   const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); if(b && b.v > 0 && ch(b.c)) return true;
   if(!strong) return ch({leave: true, path: Math.floor(r() * p.path.length)});
   // what it cannot pay for yet: the good it would gain most from, held (one Shop's income away) and saved for
-  const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const v = gainOf(ctx, x0, {buy: i}, worth(ctx, x0)); return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
+  const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const w0 = worth(ctx, x0), vs = (it.t === 'card' ? answersOf(ctx, x0).filter(c=> c.buy === i) : [{buy: i}]).map(c=> gainOf(ctx, x0, c, w0)).filter(v=> v != null); const v = vs.length ? Math.max(...vs) : null; return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
   if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
   if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
   return ch({leave: true, path: p.path.map((s, i)=> [BOT.SYS[s] || 0, i]).sort((a, z)=> z[0] - a[0] || a[1] - z[1])[0][1]});
@@ -925,7 +933,7 @@ function chooseStep(ctx, run, p, c){
   const s = p.steps[0], o = item(s.o, c.pick);
   if(c.skip){ if(s.t === 'card') run.shells += cashOut(run); }
   else if(o === undefined) return false;
-  else if(s.t === 'card'){ if(!canAdd(ctx, run, o)) return false; addCard(run, o); }
+  else if(s.t === 'card'){ if(isLoop(run) ? !takeCard(ctx, run, o, c.card) : !canAdd(ctx, run, o)) return false; if(!isLoop(run)) addCard(run, o); }
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
   else if(s.t === 'relic'){ if(!gainArt(ctx, run, o)) return false; }
   else if(s.t === 'shape'){ if(!applyShape(ctx, run, o, c.card)) return false; }
@@ -1054,6 +1062,6 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
-Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, missionOf, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
+Object.assign(api, {LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, missionOf, swapTargets, BOT, BOT_SKILL, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
