@@ -1,7 +1,7 @@
 # Raids and dungeons, flow by flow (RAIDPOLISH1, 2026-12-25, release gate G2)
 
 Evidence: **B** = browser run, `tests/e2e/raidpolish1_2026_12_25.js <group>`; **H** = headless, `tests/raidpolish1-2026-12-25.js` or the test named; **S** = simulated fights (table below); **R** = read in the code only.
-"Fixed" = it was broken until this package. BROWSER_STATUS
+"Fixed" = it was broken until this package. Finished runs, all local on 2026-12-25: raid 23/23 and coop 19/19 at 1366 and at 390; climb 12/12 and waves 12/12 at 1366 only (on the build before the last review fixes). No browser run finished on GitHub.
 
 | Kind (who can enter) | Enter | Play | Win | Lose | Leave | Reload | Reward once |
 |---|---|---|---|---|---|---|---|
@@ -21,23 +21,26 @@ Evidence: **B** = browser run, `tests/e2e/raidpolish1_2026_12_25.js <group>`; **
 ## Fixed (items 2, 3 and 4 reproduced on the old code: 2 fights counted 1,200 for 600 damage, a fallen raid paid the held share, a guest's fights gave no claim)
 1. **A raid fight or a solo dungeon run was lost by a reload or Quit** (ticket or Energy, damage, parts won), while the dialog promised "you can continue". Both now wait under Continue. Another fight asks before it replaces them.
 2. **A raid's claim counted your sent fights twice** (once from the server, once from the device): tier, total rank and the 3-fight bar were too high.
-3. **A raid that fell last week paid as one that held**: last week's list was never read. The claim now waits for it; if the server does not answer, this device's own fights decide.
+3. **A raid that fell last week paid as one that held**: last week's list was never read. The claim now waits for it. A dropped request is asked again (a minute apart at least); only after three failures do this device's own fights decide.
 4. **Fights from before you signed in were not yours** after signing in, so their damage and claim were lost.
 5. **The "Goliath-Slayer" title was shown as won but never given.** It is in the Wardrobe now. Earlier winners cannot be found from the save.
 6. **Leaving a dungeon run paid nothing for the parts won.** It pays the same share as a lost run; with none won the Energy comes back. A run pays once, also after leaving and coming back by the code.
 7. **A wave dungeon forgot its brambles on a reload.**
 8. **Any fight picked up after a reload** could give a new card the id of one on the board, and the Tide and the night began over (`engine.resumeAt`).
-9. **An invite to a room with a 4 or 5 character code was dropped.**
+9. **A raid fight that ended after the week turned counted nowhere** (sent to the old week, its time past that week's end). It counts for the new week's raid now, on the part you fought. The ticket was already paid.
+10. **An invite to a room with a 4 or 5 character code was dropped.**
 
 ## Win rates (GitHub runs, Auto, the map's reference deck)
 | Fight | Target | Before | After | Games |
 |---|---|---|---|---|
 | Goliath: left / right / tail / Core, Map 21 deck | 60 / 60 / 60 / 40 | 93 / 96 / 90 / 40 | **60 / 59 / 62 / 41** | 120, then 240 fresh |
 | Tidelock Vault, all 5 parts, Map 16 deck, solo / two | about 50 | 98 / 99 | **62 / 46** | 200, then 640 pooled |
-| The Deep Dark 1-4, Map 22 deck | about 64 / 50 / 37 / 22-40 | 22 / 4 / 4 / 5 | **69 / 54 / 45 / 37** | 100, then 240 fresh |
+| The Deep Dark 1-4, Map 22 deck | about 64 / 50 / 37 / 22-40 | 22 / 4 / 4 / 5 | **49 / 42 / 29 / 39** | 100, then 200 fresh |
 | Murgle floor 1 / 10 at Map 11; floor 20 / 50 at Map 30 | none set | 91 / 56; 93 / 85 | unchanged | 100 |
 
-- Decisions RAIDPOLISH1-1 to -3 (DONE). Numbers only: Shields, brambles, enemy Level, the CPU ally's stage.
+- GitHub runs (gauntlet.yml). Goliath: before 51720481711, trials 51721263289 and 51721937333, final 51728272286. Vault, Murgle, Deep Dark before: 51721266166. Vault trials 51722933130, 51723683991, 51726981591, 51728260352, final 51731542348 (the pooled 640 = the last three with the shipped numbers). Deep Dark trials 51723683991, 51726981591, 51728260352; its **after** row is a local run (`locked.sh --class sim`, `gh_dungeons_2026_12_25.js`, 200 games a fight, seed 50000) on the shipped numbers.
+- The Deep Dark's levers are Shield 0 and enemy Level (1 on the first three, 3 on the boss). A first version also cut three brambles (69 / 54 / 45 / 37%); there was no strong reason for it and Health is not a lever past Map 1 (BAL19-1, the owner's 11-04 rule), so it went. Its third fight (29%) is now harder than its boss; that is a deck matter for the road tuning (four deck swaps tried locally were all worse).
+- Decisions RAIDPOLISH1-1 to -3 (DONE). Numbers only: Shields, the vault's brambles (its own lever since MP1-1), enemy Level, the CPU ally's stage.
 - Still outside: with a Map 21 deck the vault is cleared 72-76%; a vault run is about 50 rounds (was 30), so watch its length. A battered Goliath part (40% left) falls almost every time, by design (it weakens).
 - Not measured: the Spire (its decks are built in the page, the tool sees no floors), the Mire Warren, the hidden dungeons, a human player.
 
