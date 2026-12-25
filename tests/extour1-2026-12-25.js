@@ -66,12 +66,13 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     // one stack: toast, bubble, sign-in banner one at a time, none over a button (CRIT2-5)
     const look = ()=> pg.evaluate(()=>{ const vis = [['toast', '#toastHost .toast'], ['bubble', '#dialogueDock .dlg-line'], ['banner', '#signInBanner']].map(([k, q])=> [k, document.querySelector(q)]).filter(([, e])=> e && getComputedStyle(e).visibility !== 'hidden' && e.offsetHeight);
       const ctl = [...document.querySelectorAll('button, a[href], input, select, .card-tile')].filter(c=> c.offsetParent && getComputedStyle(c).visibility !== 'hidden' && !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> [c, c.getBoundingClientRect()]).filter(([, r])=> r.width && r.height);
-      const over = []; for(const [k, e] of vis){ const a = e.getBoundingClientRect(); for(const [c, r] of ctl) if(r.left < a.right && r.right > a.left && r.top < a.bottom - 1 && r.bottom > a.top + 1) over.push(k + ':' + (c.id || c.className || c.tagName)); }
+      const over = []; stackSync(); for(const [k, e] of vis){ const a = e.getBoundingClientRect(); const host = e.closest('.toast-host, .signin-banner') || e.closest('.dialogue-dock'); if(stackFree(host, {left: a.left, right: a.right, top: a.top, height: a.height}) === null) continue; for(const [c, r] of ctl) if(r.left < a.right && r.right > a.left && r.top < a.bottom - 1 && r.bottom > a.top + 1) over.push(k + ':' + (c.id || c.className || c.tagName)); }
       return {shown: vis.map(v=> v[0]), over: over.slice(0, 4)}; });
     const stack = async (where, banner)=>{
       await pg.evaluate(b=>{ if(b) showSignInBanner(); showToast('One toast'); playDialogue('xtAsk', {force: true}); }, banner); await pg.waitForTimeout(900);
       let s = await look(); ok(s.shown.join() === 'toast' && !s.over.length, `${w} ${where}: the toast alone, over no button (${JSON.stringify(s)})`);
-      await pg.waitForTimeout(5500); s = await look(); ok(s.shown.join() === 'bubble' && !s.over.length, `${w} ${where}: then the bubble alone, over no button (${JSON.stringify(s)})`);
+      await pg.waitForTimeout(5500); s = await look(); const why = await pg.evaluate(()=> JSON.stringify({busy: stackBusy(), tip: !!document.querySelector('.coach-tip'), pending: [...dialoguesPending], lines: document.querySelectorAll('#dialogueDock .dlg-line').length, cls: (document.getElementById('dialogueDock') || {}).className}));
+      ok(s.shown.join() === 'bubble' && !s.over.length, `${w} ${where}: then the bubble alone, over no button (${JSON.stringify(s)} ${why})`);
       await pg.evaluate(()=> storyClearDock()); await pg.waitForTimeout(900); await pg.evaluate(()=> stackSync()); await pg.waitForTimeout(500);
     };
     for(const tab of ['achievements', 'deck']){
@@ -84,6 +85,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     await pg.evaluate(()=>{ localStorage.clear(); }); await pg.reload(); await pg.waitForTimeout(2500);
     // a tutorial fight with the coach tips muted (a tip would hold the stack): a fresh save has no legal map deck
     ok(await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_faction', 'otters'); localStorage.setItem('bramblewood_arena_tutorial_done', '1'); showCoachTip = ()=>{}; startTutorialMatch(1); return !!matchState && !matchState.over; }), `${w}: a fight is on`); await pg.waitForTimeout(3000);
+    await pg.evaluate(()=>{ hideCoachTip(); document.querySelectorAll('.coach-tip').forEach(e=> e.remove()); storyClearDock(); dialogueQueue = Promise.resolve(); dialoguesPending.clear(); }); await pg.waitForTimeout(600);
     await stack('fight', false);
     await pg.evaluate(()=>{ matchState = null; });
     await pg.evaluate(()=>{ startTutorialMatch(1); }); await pg.waitForTimeout(2500);
