@@ -31750,7 +31750,7 @@ function cqMapPillMount(mainEl, label, map){
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
   mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
-  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500) /* 2026-12-25 (BATCHFIX2): the Road tabs join the top bar after this */; b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
 // PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
@@ -67544,7 +67544,7 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); } // 2026-12-06 (NAV4): the title is the Tier 1 page's name on every page (the Forge read "Codex": it is drawn in the Codex view)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
-try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
 //  - The street (#marketStreet, a fixed layer behind the page, shown only on the Shop): timber shopfronts with arched doors (one ajar
@@ -68129,7 +68129,7 @@ function renderNest(){
   // i need to see how much i hold. e.g. in the nest"): the wallet row (neWalletHTML) under the title, on both tabs.
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(${artUrl('battlefields/' + NEST_GROUNDS[g][0])})`; // 2026-12-25 (BATCHFIX2): through artUrl, as every run-time art/ URL
   root.style.setProperty('--ground', art(ground));
   root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
       <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>

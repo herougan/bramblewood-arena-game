@@ -5576,7 +5576,7 @@
   .uwr .empty-hint{color:var(--page-ink);}
   .uwr-ladder small{padding:1px 7px; border-radius:8px; background:rgba(14,10,6,.8); text-shadow:none;} .uwr-ladder small:empty{display:none;}
   /* phone: one column, you and the podium before the tier ladder */
-  @media (max-width:900px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
+  @media (max-width:899px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
     .uwr-you{order:1;} .uwr-me{order:2;} .uwr h3{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr-ladder{order:5;} .uwr ol.uwr-list{order:6;} }
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
@@ -15048,7 +15048,7 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 .de-deck, .de-pool{min-width:0;}
 @media (min-width:900px){ .deckbuilder-panel{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; align-items:start;} .deck-top{grid-column:1/-1;} }
 @media (max-width:560px){
-  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:10px; margin-bottom:8px;}
+  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:4px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
   .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
   #view-deck .deck-switch-row{margin-bottom:8px;}
   .deck-switch-row .play-subtabs-actions{width:auto; margin-left:auto;} .deck-switch-row .play-subtabs-actions .btn{flex:0 0 auto; min-width:44px;}
@@ -17011,6 +17011,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 #view-shop.cart-scene > .panel:not(.shop-reveal-panel), #view-shop .shop-pack-grid > .panel{background:none; border:0; box-shadow:none; padding:0; margin:0; color:#fbf0d5;}
 #view-shop.cart-scene > .panel{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 10px;}
 #view-shop .panel > .shop-guest-cta, #view-shop .panel > .ui29-shop-bar{flex:1 0 100%; justify-content:center; background:none; border:0; padding:4px 0; margin:0; color:#fbf0d5;}
+#view-shop .panel > .shop-guest-cta > span{background:rgba(20,12,6,.55); border-radius:999px; padding:4px 10px;} /* 2026-12-25 (BATCHFIX2): 3.7:1 on the stall */
 #view-shop .uxd-info{margin:0; order:2;} #view-shop .uxd-info > summary{color:#fbf0d5;} #view-shop .uxd-info > summary span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);} #view-shop .uxd-info[open]{flex:1 0 100%;} #view-shop .uxd-info .panel-sub{color:#fbf0d5;}
 #view-shop .forge-currency-row{margin:0;} #view-shop .forge-currency-row > .forge-cur-gold{display:none;} /* the bar above shows Maple Leaves */
 #view-shop .shelf-row{display:flex; flex-direction:column; margin-bottom:18px;} #view-shop .shelf-row.is-stepped{display:grid;}
@@ -17035,6 +17036,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (max-width:560px){
   #view-shop .shelf-items{gap:4px;} #view-shop .shelf-tape{max-width:100px; font-size:13px;}
   #view-shop .shop-stall{bottom:calc(62px + env(safe-area-inset-bottom));}
+  #view-shop.cart-scene .shop-counter{box-shadow:0 0 0 2px #1a110a, 0 -6px 18px rgba(0,0,0,.45);} /* 2026-12-25 (BATCHFIX2): a bottom sheet casts upward; downward it darkened the goods' tags to 1.4:1 */
   #view-shop.cart-scene .shop-counter{grid-template-columns:1fr; gap:6px; padding:8px 10px;}
   #view-shop .panel:has(.shop-guest-cta) .forge-currency-row{display:none;} #view-shop .panel > .shop-guest-cta{flex:1 1 0;} /* a guest's top is one line, so row 2 still shows */
   #view-shop .shelf-row{margin-bottom:8px;} #view-shop .shop-stall{padding-top:0;} #view-shop .shop-keeper{left:18px; top:auto; bottom:13px; width:32px; z-index:1;} #view-shop .shop-counter .counter-act{padding-left:44px;}
