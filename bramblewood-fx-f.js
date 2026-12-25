@@ -1774,9 +1774,7 @@ H.dialogueLine = (lineEl, line, id, env)=>{ if(!lineEl || !medOK(env)) return; l
 H.dialogueAfk = (lineEl, env)=>{ if(lineEl && medOK(env)) M.afkLine(lineEl); };
 H.dialogueAct = (act, env)=>{ if(medOK(env)) M.dialogueAct(document.getElementById('dialogueDock')); };
 H.curioBubble = (el, env)=>{ if(el && lowOK(env)) M.curioBubble(el); };
-H.errandOffer = (tid, env)=>{ if(medOK(env)) later(()=> M.errandOffer(document.querySelector('#dialogueDock .dlg-line:last-child') || document.getElementById('dialogueDock')), 500); };
 H.noticeSwap = (rect, env)=>{ if(rect && medOK(env)) M.noticeSwap(rect); };
-H.wandererDeal = (el, env)=>{ if(el && medOK(env)) M.wandererDeal(el); };
 H.questProgress = (counter, n, env)=>{ const b = document.getElementById('homeQuestsBtn'); if(visible(b) && medOK(env)) M.questProgress(b); };
 H.heldPacks = (n, env)=>{ if(n > 0 && medOK(env)) later(()=> M.heldPacks($('.map-spot[data-spot="deck"]'), {count:n}), 200); };
 H.pvpTicketUsed = (env)=>{ if(medOK(env)) M.pvpTicket(null, {at:{x:VW()/2, y:VH()*.22}}); };

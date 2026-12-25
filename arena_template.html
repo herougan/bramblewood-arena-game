@@ -5562,24 +5562,32 @@
   .uwr-you .btn{margin-top:8px; min-height:44px; text-shadow:none;}
   .uwr ol{list-style:none; margin:0; padding:0;}
   .uwr-ladder{display:flex; flex-direction:column; gap:3px;}
-  .uwr-ladder li{display:flex; justify-content:space-between; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.5)), var(--map-art) center / cover;}
+  .uwr-ladder li b{flex:1;} .uwr-ladder li{display:flex; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; color:#fff; text-shadow:0 1px 3px #000; image-rendering:pixelated; background:linear-gradient(90deg, rgba(14,10,6,.8), rgba(14,10,6,.5)), var(--map-art) center / cover;}
   .uwr-ladder li.is-me{box-shadow:inset 0 0 0 3px #f4b73c; height:56px; font-size:18px;} .uwr-ladder li.is-me b::before{content:'▶ '; color:#f4b73c;}
-  .uwr h3{margin:0 0 8px; font:800 18px 'Baloo 2',system-ui,sans-serif; color:inherit;}
   .uwr-guest{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; font-size:13px;}
   .uwr ol.uwr-podium{display:flex; align-items:flex-end; gap:6px; margin-bottom:8px;}
   .uwr-podium li{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; line-height:1.2; min-height:128px; padding:6px 4px; border-radius:12px 12px 0 0; background:rgba(255,226,170,.14); border-top:3px solid #c9a25e;}
   .uwr-podium li:first-child{order:2; min-height:148px; border-top-color:#f4b73c;} .uwr-podium li:nth-child(3){order:3; min-height:116px;}
-  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
-  .uwr-list li{display:grid; grid-template-columns:28px 22px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
-  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .uwr-dot{display:block; width:22px; height:22px; border-radius:6px; background:var(--map-art) center / cover;}
+  .uwr-podium em{font-size:24px; font-style:normal;} .uwr-podium li > span{flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; font-size:13px;}
+  .uwr-list li{display:grid; grid-template-columns:28px 24px 1fr auto; align-items:center; gap:8px; min-height:36px; padding:0 8px; font-size:14px; border-bottom:1px solid rgba(255,226,170,.16);}
+  .uwr-list em{font-style:normal; opacity:.75;} .uwr-list li > span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .uwr li.is-me{background:rgba(244,183,60,.24);}
-  .uwr-me p:first-child{display:flex; gap:10px; align-items:center; margin:0; min-height:40px; padding:0 12px; border-radius:10px; background:rgba(244,183,60,.24);} .uwr-me em{font-style:normal;} .uwr-me span{flex:1; font-weight:800;} .uwr-me .uwr-guest{margin:8px 0 0;} .uwr-guest .btn{min-height:44px;}
+  .uwr-me > p{display:flex; gap:10px; align-items:center; margin:0; min-height:40px; padding:0 12px; border-radius:10px; background:rgba(244,183,60,.24);} .uwr-me em{font-style:normal;} .uwr-me span{flex:1; font-weight:800;} .uwr-me .uwr-guest{margin:8px 0 0;} .uwr .uwr-guest .btn{min-height:44px; height:44px;}
   .uwr .empty-hint{color:var(--page-ink);}
+  /* 2026-12-25 (package RANK2): placement pips, a result's line and why, the board's two tabs, the Expedition's rank */
+  .rank2-pips{display:inline-flex; gap:6px; vertical-align:middle;} .rank2-pips i{width:14px; height:16px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:rgba(140,120,90,.55);} .rank2-pips i.on{background:#f4b73c;}
+  .rank2-out{display:inline-flex; align-items:center; gap:8px; font-weight:800;} .rank2-why{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 12px; font-size:13px; font-weight:600; opacity:.9;}
+  .rank2-res{display:flex; flex-direction:column; align-items:center; gap:4px; flex-basis:100%; min-height:24px;} .rank2-last{margin-top:6px;} .rank2-last .rank2-out > b, .rank2-last .rank2-out > .rank2-hex{display:none;}
+  .rank2-d.raid-rating-up, .rank2-last .raid-rating-up, .rank2-res .raid-rating-up{color:#8ee79a;} .rank2-d.raid-rating-down, .rank2-last .raid-rating-down, .rank2-res .raid-rating-down{color:#ffab9d;}
+  .rank2-hex{--w:24px; position:relative; flex:none; display:inline-grid; place-items:center; width:var(--w); height:calc(var(--w)*1.12); font-style:normal; text-shadow:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:#2b1709;}
+  .rank2-hex::before{content:''; position:absolute; inset:calc(var(--w)*.06); clip-path:inherit; background:radial-gradient(circle at 50% 30%, #fffbe8 0, var(--c) 38%, var(--d) 100%);} .rank2-hex > span{position:relative; font-size:calc(var(--w)*.52); line-height:1;}
+  .uwr-ladder .rank2-hex{--w:32px;} .uwr-podium .rank2-hex{--w:36px;} .uwr-you h2{display:flex; align-items:center; justify-content:center; gap:10px;} .uwr-you h2 .rank2-hex{--w:44px;} .rank2-foot{margin:2px 0 0; text-align:center; font-size:13px; opacity:.85;}
+  .rank2-tabs{display:flex; gap:8px; margin-bottom:10px;} .rank2-tabs .btn{flex:1 1 auto; min-height:44px; padding-inline:8px; white-space:nowrap;} .uwr-you small{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; opacity:.95; margin-top:4px;}
+  .rank2-ex{display:flex; align-items:center; justify-content:center; gap:12px; padding:4px 0; text-shadow:0 1px 4px #000;} .rank2-ex .rank2-hex{--w:44px;} .rank2-ex > span:not(.rank2-pips){display:flex; flex-direction:column; align-items:flex-start;} .rank2-ex b{font:800 19px 'Baloo 2',system-ui,sans-serif;} .rank2-ex small{font-size:13px;}
   .uwr-ladder small{padding:1px 7px; border-radius:8px; background:rgba(14,10,6,.8); text-shadow:none;} .uwr-ladder small:empty{display:none;}
   /* phone: one column, you and the podium before the tier ladder */
   @media (max-width:899px){ .uwr{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px;} .uwr-side, .uwr-board, .uwr #leaderboardBody{display:contents;}
-    .uwr-you{order:1;} .uwr-me{order:2;} .uwr h3{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr-ladder{order:5;} .uwr ol.uwr-list{order:6;} }
+    .uwr-you{order:1;} .uwr-me{order:2;} .rank2-tabs{order:3; margin:0;} .uwr ol.uwr-podium{order:4; margin:0;} .uwr .empty-hint{order:4;} .uwr ol.uwr-list{order:5;} .uwr-ladder{order:6;} .rank2-foot{order:7;} }
   .rank-table{display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto;}
   .rank-row{display:grid; grid-template-columns:32px 1fr 110px 80px; align-items:center; gap:8px; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);}
   .rank-row.rank-row-head{font-weight:700; color:var(--ink-muted); font-size:11px; text-transform:uppercase; letter-spacing:.03em; background:none;}
@@ -8042,8 +8050,8 @@
   @keyframes eggWobble{0%,80%,100%{transform:rotate(0);} 85%{transform:rotate(-8deg);} 90%{transform:rotate(7deg);} 95%{transform:rotate(-4deg);}}
   /* The small cave in Sunken Hollow (talk to it a few times). */
   /* Map curiosities (2026-10-12): a small round marker with the thing's emoji; a "!" until first visited. */
-  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer; animation:courierBob 2.4s ease-in-out infinite;}
-  .map-courier .mco-who{font-size:30px; line-height:1; filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));} .map-courier .mco-pack{position:absolute; right:-6px; bottom:-2px; font-size:18px; filter:drop-shadow(0 0 4px rgba(255,230,150,.95));}
+  .map-courier{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer;}
+  .map-courier .mco-who{line-height:1;}
   .map-courier .map-spot-new{position:absolute; top:-8px; left:-4px;}
   /* 2026-10-24 (package RW6, owner 12:02): a PRO fight on the map in Admin Mode: a gold trophy diamond with its N-PRO-k label, apart from the round fight nodes. */
   .map-pro{position:absolute; transform:translate(-50%,-50%); z-index:6; display:flex; flex-direction:column; align-items:center; gap:1px; padding:0; border:0; background:none; cursor:pointer;}
@@ -8060,7 +8068,6 @@
   .bal24-winline .bal24-pill{margin-top:0;}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .bal24-winline .bal24-band{color:#8fd694;} :root:not([data-theme="light"]) .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;} }
   :root[data-theme="dark"] .bal24-winline .bal24-band{color:#8fd694;} :root[data-theme="dark"] .bal24-winline[data-band="out"] .bal24-band{color:#ff9a8f;}
-  @keyframes courierBob{0%,100%{translate:0 0;} 50%{translate:0 -4px;}} @media (prefers-reduced-motion: reduce){ .map-courier{animation:none;} }
   .map-curio{position:absolute; transform:translate(-50%,-50%); z-index:6; width:38px; height:38px; padding:0; border-radius:50%; border:2px solid rgba(255,240,205,.8); background:radial-gradient(circle at 35% 30%, rgba(255,250,235,.95), rgba(222,206,170,.92)); box-shadow:0 4px 10px rgba(0,0,0,.35); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .15s ease;}
   .map-curio:hover{transform:translate(-50%,-50%) scale(1.1);} .map-curio .mcu-ico{font-size:19px; line-height:1;}
   .map-curio .map-spot-new{position:absolute; top:-8px; right:-8px;}
@@ -8161,7 +8168,6 @@
   @keyframes mscGlow{0%,100%{opacity:.75;} 50%{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .map-subcave .msc-ico{animation:none;} }
   .map-cave:hover .mc-mouth{box-shadow:inset 0 3px 4px rgba(0,0,0,.7), 0 0 10px rgba(255,214,120,.35);}
-  .map-cave.is-done .mc-mouth::after{content:'🐚'; position:absolute; left:50%; top:3px; transform:translateX(-50%); font-size:11px;}
   /* Skirmish Armour on a castle: a blue bar over the Health bar and a 🔷 count. */
   .castle-hp-bar-oncard{position:absolute;} .castle-hp-bar-oncard-shield{position:absolute; left:0; top:0; bottom:0; background:linear-gradient(180deg,#9fd0ff,#3d8bea); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); transition:width .3s ease;}
   .card-tile .castle-shield{position:absolute; z-index:4; left:clamp(3px, 6cqw, 10px); bottom:clamp(3px, 4cqw, 8px); font:800 clamp(10px, 13cqw, 17px)/1.1 'Baloo 2',system-ui,sans-serif; color:#cfe8ff; padding:.02em .3em 0; border-radius:.38em;
@@ -8207,18 +8213,8 @@
   .shop-bundle small.sb-off{display:block; font-size:9.5px; font-weight:800; color:#2f7a3a; line-height:1;}
   /* the old well on the Outskirts (2026-10-08) */
   .map-well{position:absolute; transform:translate(-50%,-50%); z-index:6; width:44px; height:52px; padding:0; border:0; background:none; cursor:pointer;}
-  .map-well .mw-ring{position:absolute; left:4px; right:4px; bottom:2px; height:18px; border-radius:50%/40%; background:repeating-linear-gradient(90deg, #8a8f96 0 7px, #6c7178 7px 8px, #9aa0a6 8px 14px, #6c7178 14px 15px); box-shadow:inset 0 -4px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.35);}
-  .map-well .mw-ring::after{content:''; position:absolute; left:5px; right:5px; top:2px; height:7px; border-radius:50%; background:radial-gradient(ellipse at 50% 40%, #6fb6d9, #24506a); }
-  .map-well .mw-posts{position:absolute; left:8px; right:8px; bottom:12px; height:26px; border-left:3px solid #6b4423; border-right:3px solid #6b4423;}
-  .map-well .mw-roof{position:absolute; left:2px; right:2px; top:4px; height:12px; background:linear-gradient(180deg,#a0522d,#7a3b1d); clip-path:polygon(50% 0, 100% 100%, 0 100%); filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));}
-  .map-well .mw-bucket{position:absolute; left:50%; top:20px; width:8px; height:7px; margin-left:-4px; background:#8b5a2b; border-radius:0 0 2px 2px; animation:mwSwing 3s ease-in-out infinite; transform-origin:50% -6px;}
-  .map-well .mw-bucket::before{content:''; position:absolute; left:3px; top:-6px; width:1px; height:6px; background:#ddd;}
-  @keyframes mwSwing{50%{rotate:8deg;}}
   .map-well .map-spot-new{position:absolute; top:-8px; right:-6px;}
   .map-well:hover{filter:brightness(1.12);} .map-well:focus-visible{outline:3px solid #ffd98a; outline-offset:3px; border-radius:8px;}
-  .map-well.is-rippling .mw-ring::after{animation:mwRipple 1.2s ease-out;}
-  @keyframes mwRipple{30%{box-shadow:0 0 0 3px rgba(190,230,255,.8);} 100%{box-shadow:0 0 0 8px rgba(190,230,255,0);}}
-  @media (prefers-reduced-motion:reduce){ .map-well .mw-bucket{animation:none;} }
   /* map dialogue sits clear of the map rail and HUD (2026-10-08 playtest) */
   /* 2026-10-14 (user: "Move the NPC dialogue further to the left abit more, like 8%."): as far left as it goes without covering
      the map list (220px wide): 62px, about 5% of a 1280px window (a full 8% would sit on the map tabs). */
@@ -10744,12 +10740,11 @@
   /* Wandering merchant (2026-10-10): a barrow parked somewhere on one map each day, and its stall in the Shops page. */
   .map-wanderer{position:absolute; transform:translate(-50%,-50%); z-index:6; width:46px; height:46px; border-radius:50%; border:2px solid #e9b44c; cursor:pointer;
     background:radial-gradient(circle at 50% 38%, #6b4a26, #3a2512); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 4px rgba(233,180,76,.18); display:grid; place-items:center; padding:0;
-    animation:wanderBob 3.2s ease-in-out infinite;}
-  .map-wanderer .mwd-ico{font-size:24px; line-height:1;} .map-wanderer .mwd-pack{position:absolute; right:-6px; bottom:-4px; font-size:15px; filter:drop-shadow(0 1px 0 rgba(0,0,0,.5));}
+}
+  .map-wanderer .mwd-ico{font-size:24px; line-height:1;}
   .map-wanderer .map-spot-new{position:absolute; top:-8px; right:-6px;}
   .map-wanderer:hover, .map-wanderer:focus-visible{box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 0 6px rgba(233,180,76,.35);}
   .map-wanderer.is-found{border-color:#ffd56e;}
-  @keyframes wanderBob{0%,100%{transform:translate(-50%,-50%) rotate(-3deg);} 50%{transform:translate(-50%,-56%) rotate(3deg);}}
   .wander-card{display:flex; align-items:center; gap:12px; margin:10px 0 2px; padding:10px 12px; border-radius:14px; border:2px solid #e9b44c;
     background:linear-gradient(180deg,#4a3018,#2c1c0c); color:#f3e3bf;}
   .wander-card.is-unknown{border-style:dashed; border-color:rgba(233,180,76,.55); background:linear-gradient(180deg,#3a2614,#24170a);}
@@ -10760,7 +10755,7 @@
   .wander-card.is-fresh{animation:wanderFresh 1.2s ease 2;}
   @keyframes wanderFresh{50%{box-shadow:0 0 0 4px rgba(255,213,110,.5), 0 0 24px rgba(255,213,110,.45);}}
   @media (max-width:560px){ .wander-card{flex-wrap:wrap;} .wander-card .btn{width:100%;} }
-  @media (prefers-reduced-motion: reduce){ .map-wanderer, .wander-card.is-fresh{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .wander-card.is-fresh{animation:none;} }
 
   /* Sub-map exit (2026-10-10): daylight spilling out of the cave mouth, a slow breathing shine. */
   .map-subexit{width:72px; height:52px;}
@@ -10787,6 +10782,19 @@
   .map-wanderer{background:none !important; border:0 !important; box-shadow:none !important;}
   .map-wanderer .mwd-ico{font-size:30px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .map-spot.is-unknown .map-spot-ico{background:none !important; box-shadow:none !important; color:rgba(255,248,230,.75); text-shadow:0 2px 4px rgba(0,0,0,.7);}
+  /* 2026-12-25 (package MAPACT1): every small stop is its own picture standing on the ground (waySpriteHTML), 52 px tall on a soft shadow, a 48 px tap; once done it settles back, paler and smaller */
+  .way-sprite{display:block; width:auto; height:auto; max-width:60px; max-height:54px; object-fit:contain; pointer-events:none;}
+  .map-curio, .map-well, #mapCave, .map-courier, .map-wanderer{width:52px; height:54px; display:flex; align-items:flex-end; justify-content:center; animation:none; border-radius:0;}
+  .map-curio::before, .map-well::before, #mapCave::before, .map-courier::before, .map-wanderer::before, .map-spot .map-spot-ico:has(.way-sprite)::before{content:''; position:absolute; left:50%; bottom:-5px; width:46px; height:12px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0));}
+  .map-spot .map-spot-ico:has(.way-sprite){position:relative; width:46px; height:46px; align-items:flex-end; filter:none !important;} .map-spot .way-sprite{max-width:52px; max-height:50px; flex:none;} /* the box keeps its old 46 px (nav6: neighbours stay clear), the picture stands a little taller */
+  .map-curio .mcu-ico, .map-wanderer .mwd-ico, .map-courier .mco-who{position:relative; line-height:1; filter:none;}
+  .map-well .way-sprite, #mapCave .way-sprite{position:relative;}
+  .map-curio.is-new .mcu-ico, .map-well.is-new .way-sprite, #mapCave.is-new .way-sprite, .map-wanderer:not(.is-found) .mwd-ico, .map-courier .mco-who, .map-spot.is-new .map-spot-ico .way-sprite{animation:wayStir 3.6s ease-in-out infinite; transform-origin:50% 100%;}
+  .map-curio.is-done, .map-well.is-done, #mapCave.is-done, .map-spot.pz-stop.is-solved .map-spot-ico{opacity:.72;} .map-curio.is-done .way-sprite, .map-well.is-done .way-sprite, .map-spot.pz-stop.is-solved .way-sprite{max-width:44px; max-height:40px; filter:grayscale(.65);}
+  .map-curio .map-spot-new, .map-well .map-spot-new, #mapCave .map-spot-new, .map-courier .map-spot-new, .map-wanderer .map-spot-new{position:absolute; top:-8px; right:-4px; left:auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#d64545; color:#fff; font-weight:900; font-size:13px;}
+  @keyframes wayStir{0%,72%,100%{transform:none;} 78%{transform:scale(1.05,.93);} 86%{transform:translateY(-7px) scale(.97,1.05);} 94%{transform:scale(1.03,.97);}}
+  @media (prefers-reduced-motion: reduce){ .map-curio .mcu-ico, .map-well .way-sprite, #mapCave .way-sprite, .map-wanderer .mwd-ico, .map-courier .mco-who, .map-spot .way-sprite{animation:none !important;} }
+  html[data-fx="none"] .way-sprite, html[data-fx="none"] .mcu-ico, html[data-fx="none"] .mwd-ico, html[data-fx="none"] .mco-who{animation:none !important;}
 
   /* 2026-10-10 (user): the map's prev/next arrows sit in the very bottom corners, clear of the skirmish detail card. */
   .world-edge{bottom:0 !important; z-index:8 !important;}
@@ -14152,6 +14160,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .pro-editor .pro-row{padding:4px 0;}
 .wl-pro-note{margin:6px 0 0; font-size:13px; font-weight:700; color:#e7c66a;}
 /* 2026-12-17 (STORY1-LINES): the Thistle Baron's (and the hedgehog's) first results lines: a portrait chip, no stage */
+.s2-row{display:flex; flex-wrap:wrap; gap:8px;} /* 2026-12-25 (STORY2): the "Story so far" list */
 .s1l-res{display:flex; flex-direction:column; gap:6px; margin:8px auto 0; max-width:420px; text-align:left;}
 .s1l-chip{display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:12px; background:rgba(0,0,0,.28); color:inherit;}
 .s1l-chip .dlg-portrait{width:56px; height:56px;} .s1l-chip .dlg-portrait-ico{font-size:32px;}
@@ -17168,7 +17177,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 @media (max-width:560px){
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > :is(#handStrip, #leaderWidgetWrap){--match-card-w:clamp(62px, var(--mb2-bw, 75px), 92px); --match-card-h:calc(var(--match-card-w) * 1.25);} /* 2026-12-25 (BATTLE1): the hand is the board's card size */
   /* the hand and leader keep their names at that size, under the cost pip, on two lines; room below for the skill chips */
-  #appWrap.in-match:not(.mb2-raid) :is(#handStrip, #leaderWidgetWrap) .card-tile .nm{display:block !important; margin-top:10px; white-space:normal; overflow:visible; font-size:8px; line-height:1.1; min-height:0; text-align:center;}
+  #appWrap.in-match:not(.mb2-raid) :is(#handStrip, #leaderWidgetWrap) .card-tile .nm{display:block !important; margin-top:10px !important; /* 2026-12-25 (TESTDEBT8): the base .nm rule's !important won (3 px), so the cost pip hid the first letters */ white-space:normal; overflow:visible; font-size:8px; line-height:1.1; min-height:0; text-align:center;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-bottom:14px !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{padding-top:0 !important; padding-bottom:8px !important; margin-bottom:-2px !important;} /* no top padding, the board gets the height */
   #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important;} #handStrip .card-tile .costbadge{left:-4px !important;} /* 2026-12-23 (BATTLE2): a left on the Wait badge stretched it across the card */

@@ -59,7 +59,7 @@ ok(/DARK_LEVEL_NAME = \{dark:'Darkness', pitch:'Pitch Black'/.test(src) && !/'Pi
 // 2026-10-15 (later): reversed by the user ("The effect is 'Mist' -> Shows a '?'"); see keywords-2026-10-15b.js.
 ok(/function fieldUnrevealedMap\(mapId\)\{ try\{ return mapId != null && mapNumberOf\(mapId\) === 0;/.test(src), '8. Map 0 is still told apart (its field effects now stay "?")');
 ok(/const MISTY_TEXT = 'There is no day\/night cycle\.'/.test(src) && !/No day or night; the mist shifts/.test(src), '8. Misty says what it does'); // 2026-10-15 wording (Mist card)
-ok(/gsap\.globalTimeline\.timeScale\(1\); gsap\.ticker\.lagSmoothing\(m && m\.resolving \? 0 : 500, 33\)/.test(src), '4. the fight speed is applied once (no GSAP slow-down on top)');
+ok(/gsap\.globalTimeline\.timeScale\(m && m\.finishing \? 20 : 1\); gsap\.ticker\.lagSmoothing\(m && m\.resolving \? 0 : 500, 33\)/.test(src), '4. the fight speed is applied once (no GSAP slow-down on top)'); // 2026-12-25 (TESTDEBT8): x20 only while Finish runs (CHANGELOG BATTLE1 (2)); every played speed stays at 1
 ok(/if\(ev\.type==='death' && ev\.uid!=null && m\._pendingImpacts && m\._pendingImpacts\[String\(ev\.uid\)\]\)/.test(src), '4. a death waits for its killing blow to land');
 ok(/if\(!m\.replayCards\[u\] && !\['left','center','right'\]\.some\(ln=> \(m\.players\[pid\]\.row\[ln\]\|\|\[\]\)\.some\(c=> c\.uid===u\)\)\)\{/.test(src), '4. a token spawned and killed in one round still shows (so the blow that kills it lands on something)');
 ok(/const SKIRMISH_CURVE_SIMS = 30;/.test(src) && /skirmishCurveSimCache\.get\(sig\)/.test(src), '7. Check the whole map: 30 fights a skirmish, cached, a skirmish per tick');

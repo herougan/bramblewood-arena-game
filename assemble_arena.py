@@ -55,6 +55,7 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8")
 # Its "#!" line is dropped; its command-line part only runs under node.
 _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
+_story2_src = open(SCRATCH + "bramblewood-story2.js", encoding="utf-8").read()  # 2026-12-25 (package STORY2): the road's story beats, a file of their own fetched when one is due (ensureGroup('story2'))
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
@@ -71,15 +72,18 @@ app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, sepa
 # 2026-12-25 (package PUZZLE2): the module stays in the app script (the save merge runs at boot); the data and the screens (bramblewood-puzzle-ui.js)
 # are cut out below into the lazy group `puzzle`
 app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
-app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
+app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-wayside-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
+# 2026-12-25 (package RANK2): the rank rules (BramblewoodRank, canonical/ranks.json without its note) and their page
+app_src += "\nwindow.BRAMBLEWOOD_RANKS = " + _page_json("canonical/ranks.json", ("note",)) + ";\n" + open(SCRATCH + "bramblewood-rank.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-rank-ui.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8").read()  # 2026-12-25 (EXSHELL1): the Expedition's screens; split_groups cuts them into the 'expedition' group
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 app_src += "\n" + open(SCRATCH + "bramblewood-village.js", encoding="utf-8").read()  # 2026-12-25 (UISWARM1-VILLAGE): leaves the app script again as group "village" (tools/build/load_groups.json)
 app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
+if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>
@@ -176,7 +180,7 @@ if app_src.count("__EMOJI_SET_URLS__") != 1: raise SystemExit("Expected exactly 
 # so a replaced picture is refetched at once instead of after the week's cache. Others (maps, npc, raids, frames, cards) already go through asset_url.
 import glob
 app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
-    for d in ("areas", "areas/tiles", "battlefields", "boardframes", "grounds", "tentative") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
+    for d in ("areas", "areas/tiles", "battlefields", "boardframes", "grounds", "tentative", "wayside") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 
 def emoji_atlases():
@@ -456,6 +460,7 @@ def _path_art_any(rel):
     return asset_url(rel[len("art/"):], open(fp, "rb").read(), "image/svg+xml" if rel.endswith(".svg") else "image/png")
 app_src = _re.sub(r"art:'(art/raids/[a-z0-9_-]+\.(?:svg|png))'", lambda m: "art:'%s'" % _path_art_any(m.group(1)), app_src)
 app_src = sub_once(app_src, "__RAID_BOSSES__", raid_bosses_literal)
+app_src = sub_once(app_src, "__STORY2_SIZES__", json.dumps({n: z for n, z in _re.findall(r"(?m)^  (\d+): \{size:'(small|big)'", _story2_src)}))  # 2026-12-25 (STORY2): which maps have a beat
 # 2026-10-21 (package CX5): the canonical skill-cost table the hub folds into (tools/hub/apply_skill_costs.js), read by SkillCosts.make
 # 2026-12-07 (package AUDIT2): the shipped build keeps this table (426 KB) and REF_DECK_SETS (346 KB) out of the app script; see the data files below
 _skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
@@ -772,12 +777,13 @@ if not INLINE:
     _pa, _pb = _app_text.index("/*BW-PUZZLE-START*/"), _app_text.index("/*BW-PUZZLE-END*/")
     _pz_text = _app_text[_pa:_pb]; _app_text = _app_text[:_pa] + _app_text[_pb:]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text)
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
+    _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
     # 2026-12-25 (package VFXREEL1): the Admin effects reel (tools/build/vfxreel.py), fetched only when an admin opens it from Home
     import sys as _sysvr; _sysvr.path.insert(0, SCRATCH + "tools/build")
