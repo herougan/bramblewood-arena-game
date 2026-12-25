@@ -43,17 +43,18 @@ const DUNGEONS = {
     healthScale: [1, 1.7, 2.3, 2.8],
     // 2026-11-23 (package MP1, decision MP1-1 a: "about 50% full clear"): every part's bramble x2 (was 24 / 26 / 21 / 25 / 28). Map 16 decks
     // on Auto cleared all 5 parts 73% of the time, parts 1-4 95-100%; x2 measured 49% (docs/design/mp1-2026-11-23.md).
-    // 2026-12-25 (RAIDPOLISH1-2): x2.85 (was 48 / 52 / 42 / 50 / 56): Auto cleared all five in 97-98% of 200 runs again; now about 62% solo, 46% as two.
+    // 2026-12-25 (RAIDBAL2-1): weaker brambles, each part with its own turn limit (`turns`; the raid's 20 otherwise). RAIDPOLISH1-2's x2.85 brambles (137 / 148 / 120 / 142 / 160)
+    // gave the same odds in runs of about 50 rounds.
     floors: [
-      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 137,
+      {key: 'roost', nameKey: 'ui.ar3-floor-roost', icon: '🦇', castle: 62, turns: 12,
         deck: {'baby-bat': 4, 'cave-swiftlet': 3, 'vampire-bat': 3, 'cave-flitter': 3, 'upside-down-bat': 3, 'voltwing-bat': 2, 'fruit-bat-familiar': 2}},
-      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 148,
+      {key: 'galleries', nameKey: 'ui.ar3-floor-galleries', icon: '⛏️', castle: 68, turns: 8,
         deck: {'quarry-mole': 4, 'star-nosed-mole': 3, 'ore-smelter-mole': 3, 'cave-cricket': 3, 'cave-centipede': 3, 'tiny-cave-dweller': 2, 'deep-cave-troll': 2}},
-      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 120,
+      {key: 'pools', nameKey: 'ui.ar3-floor-pools', icon: '🦎', castle: 55, turns: 7,
         deck: {'cave-olm': 3, 'alpine-salamander': 3, 'fire-salamander': 3, 'glimmer-spider': 3, 'glowworm-cluster': 2, 'whip-spider': 2, 'velvet-worm': 2, 'magma-salamander': 2}},
-      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 142, // DUNGEON1: the fifth part (eels and lungfish on the way down)
+      {key: 'stair', nameKey: 'ui.dungeon1-part-stair', icon: '🐟', castle: 65, turns: 7, // DUNGEON1: the fifth part (eels and lungfish on the way down)
         deck: {'conger-eel': 3, 'riptide-eel': 3, 'bog-lungfish': 3, 'cave-olm': 3, 'glimmer-spider': 2, 'whip-spider': 2, 'coral-current-eel': 2, 'voltaic-eel': 2}},
-      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 160, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
+      {key: 'matriarch', nameKey: 'ui.ar3-floor-matriarch', icon: '👑', castle: 73, turns: 8, boss: {base: 'cave-warlord', nameKey: 'ui.ar3-boss-name', hpMult: 1.25, atkAdd: 0},
         deck: {'giant-cave-huntsman': 2, 'wolf-spider-mother': 2, 'trapdoor-spider': 2, 'deep-cave-troll': 2, 'glowing-gecko': 3, 'hollow-oath-keeper': 3, 'cave-bat-swarm': 2, 'arc-bat': 2, 'irradiated-glow-wyrm': 2}},
     ],
     // the raid's scoring (RaidM.contributionFor): bramble damage x perInFightHp, capped; a fallen bramble scores overwhelmCap; the rank
