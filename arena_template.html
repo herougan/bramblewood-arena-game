@@ -9413,7 +9413,9 @@
   .fg-tags{display:flex; flex-wrap:wrap; gap:6px 8px; justify-content:center; align-items:center;}
   .fg-tag{display:inline-flex; align-items:center; gap:4px; padding:3px 9px 3px 16px; min-height:26px; background:#efe2bd; color:#2a1c08; border-right:6px solid var(--band); border-radius:2px 5px 5px 2px; clip-path:polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); font:800 14px 'Baloo 2',system-ui,sans-serif; position:relative;}
   .fg-tag i{font-style:normal;} .fg-tag::before{content:''; position:absolute; left:7px; top:50%; width:4px; height:4px; margin-top:-2px; border-radius:50%; background:#2b2320;}
-  .fg-tag.short{opacity:.6; outline:2px dashed var(--danger); outline-offset:-3px;}
+  .fg-tag.short{outline:2px dashed #b3261e; outline-offset:-3px;}
+  .fg-tags .sm-mats-hint{flex-basis:100%; text-align:center;}
+  #view-forge .forge-pool.pool-grid{padding-left:8px; padding-bottom:22px; row-gap:24px;} /* skill badges and level tags hang under the tile */
   #view-forge .sm-recipe .sm-ico{border-bottom:3px solid var(--band);}
   .forge-coin{display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,210,160,.35); font-family:'Baloo 2',system-ui,sans-serif; font-weight:800; font-size:15px; font-variant-numeric:tabular-nums;}
   .forge-layout{grid-template-columns:minmax(0,1fr) 320px;}
@@ -13334,8 +13336,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .sm-sparks i{position:absolute; width:4px; height:4px; border-radius:50%; background:#ffd36b; box-shadow:0 0 6px #ff9a3d, 0 0 12px #ff6a1a; animation:smSpark var(--t) ease-out forwards;}
   @keyframes smSpark{from{transform:translate(0,0); opacity:1;} to{transform:translate(var(--dx), var(--dy)); opacity:0;}}
   .sm-needs{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
-  .sm-need{padding:3px 10px; border-radius:999px; border:1px solid var(--surface-border); font-size:13px;}
-  .sm-need.ok{border-color:#6fbf4a; background:rgba(111,191,74,.12);} .sm-need.short{border-color:#c75a4a; background:rgba(199,90,74,.1);}
   .sm-fuse{padding:12px 14px;} .sm-fuse h3{margin:0 0 4px;}
   .sm-fuse-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
   .sm-fuse-btn{padding:5px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(0,0,0,.03)); cursor:pointer;}
@@ -13578,11 +13578,10 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   /* 2026-10-15 (user: "The blacksmith fonts are not contrasting against their backgrounds."): buttons don't inherit the page's ink,
      so the recipe names, the needs and the fuse buttons read black on the dark theme's panels; everything here takes the theme ink,
      and the small print is full strength (the muted ink, not a faded one). The Materia strip sits on its own solid dark bar. */
-  #view-forge .sm-recipe, #view-forge .sm-fuse-btn, #view-forge .sm-need{color:var(--ink);}
+  #view-forge .sm-recipe, #view-forge .sm-fuse-btn{color:var(--ink);}
   #view-forge .sm-recipe b{color:var(--ink);}
   #view-forge .sm-recipe small, #view-forge .sm-fuse-btn small{opacity:1; color:var(--ink-muted);}
   #view-forge .sm-recipe.on{background:color-mix(in srgb, #d08a3a 16%, var(--surface));}
-  #view-forge .sm-need.ok{color:color-mix(in srgb, #3f8f22 70%, var(--ink));} #view-forge .sm-need.short{color:color-mix(in srgb, #c0392b 60%, var(--ink));}
   #view-forge .sm-mat{background:rgba(255,236,205,.1); border-color:rgba(255,196,130,.45); color:#fbecd6;}
   #view-forge .sm-mat small{opacity:1; color:#f2dcbc;} #view-forge .sm-mat b{color:#ffd69a;}
   #view-forge .sm-mats-hint{opacity:1;}
