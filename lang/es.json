@@ -7264,5 +7264,6 @@
  "Show the whole deck": "Ver todo el mazo",
  "No card matches “{q}”": "Ninguna carta coincide con «{q}»",
  "Clear search": "Borrar búsqueda",
- "Show copy limits": "Ver límites de copias"
+ "Show copy limits": "Ver límites de copias",
+ "Search cards": "Buscar cartas"
 }

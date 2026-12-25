@@ -13,7 +13,8 @@
 | Empty search names the query, with Clear search | CRIT2-1 | pick (-2) | built |
 | − moves off the card name | CRIT2-1 | pick (-2) | built |
 | PC: deck left, cards right | plan p23-02 ("both panes side by side") | pick (-1) | built |
-| Drop "Manage decks" (the ↩ does it), "Add cards" button and heading, help paragraph | duplicates | pick (-3) | built |
+| "Manage decks" becomes a ☰ list icon (layout A hides ↩ on Camp) | review | pick (-3) | built |
+| Drop the "Add cards" button and heading, help paragraph; search says "Search cards" | duplicates | pick (-3) | built |
 | Delete and New deck as icons | fewer words | pick (-3) | built |
 | Stats toggle above the deck, default off; simple Suggest swap; big-view candidates | owner 12-23 | decided | kept |
 | Compact (3 a row) as the phone default | CRIT2-1 | not built: owner 12-23 "big-view are the best" | dropped |

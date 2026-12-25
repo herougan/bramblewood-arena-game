@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-ok(!/deckManageBtn|deckFindBtn|deckAddHead/.test(app), 'the duplicate buttons and the pool heading are gone');
+ok(!/deckManageBtn|deckFindBtn|deckAddHead/.test(app) && /id="deckListBtn"/.test(app), 'the duplicate buttons are gone; the list button stays');
 ok(/tests\/uiswarm1-editor-2026-12-25\.js/.test(fs.readFileSync(path.join(ROOT, 'tests/run-all.sh'), 'utf8')), 'in run-all.sh');
 
 async function browser(){
@@ -32,6 +32,8 @@ async function browser(){
     ok(await pg.evaluate("['dkSort','deckKindFilter','deckLevelFilter','neShiftHint'].every(i=> document.getElementById(i).getClientRects().length) && !/Shift/.test(document.getElementById('neShiftHint').textContent)"), 'Filters holds sort, kind, level and copy limits, with no Shift on touch');
     await pg.fill('#deckSearch', 'zzzz'); await pg.click('#deckClearBtn'); await pg.waitForTimeout(300);
     ok(await pg.evaluate("!document.getElementById('deckSearch').value && !!document.querySelector('#myDeckPool .card-tile')"), 'Clear search brings the cards back');
+    await pg.click('#deckListBtn'); await pg.waitForTimeout(600); // layout A hides the bar's back on Camp
+    ok(await pg.evaluate("!!document.querySelector('#deckMenuGrid .dl-row') && !document.getElementById('deckBuilderBody')"), 'the deck list is reachable from the editor');
     await c.close();
   } finally { await b.close(); srv.close(); }
   ok(!errs.length, 'no page errors (' + errs.slice(0, 2).join(' | ') + ')');

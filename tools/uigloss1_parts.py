@@ -71,9 +71,9 @@ SCREENS = [
     ('Deck tile', 'deck row', '.dl-row', 0), ('Deck face', 'leader, cards, Bramble', '.dl-four', 0), ('Main deck star', '', '.dl-star', 0), ('Deck menu', 'three dots', '.dl-more', 0), ('Deck meta', 'card count, power', '.dl-meta', 0),
     ('Leader line', '', '.dl-lead', 0), ('New deck', '', '#newDeckBtn', 0), ('Import code', '', '#importDeckCodeBtn', 0), ('Deck slots panel', '', '#campDeckSlots', 0), ('Tavern door', '', '.camp-tavern-door', 0)]},
   {'key': 'editor', 'code': 'EDIT', 'title': 'Deck editor', 'go': ["switchTab('deck'); deckSubTab='list'; deckShowList=false; renderDeckSection()"], 'parts': NAV + [
-    ('Deck switcher', 'deck chips', '.deck-switcher', 0), ('Main deck tag', '', '.deck-main-tag', 0), ('Manage decks', 'back to the list', '#deckManageBtn', 0), ('Delete', '', '#deckDeleteBtn', 0),
+    ('Deck switcher', 'deck chips', '.deck-switcher', 0), ('Main deck tag', '', '.deck-main-tag', 0), ('My decks', 'back to the list', '#deckListBtn', 0), ('Delete', '', '#deckDeleteBtn', 0),
     ('Hero banner', 'deck top', '#deckHeroBanner', 0), ('Bramble slot', 'castle pick', '.dt-slot', 0), ('Leader slot', '', '.dt-slot', 1), ('Deck name', '', '.dt-info h2', 0), ('Stats button', '', '.dt-stats-btn', 0),
-    ('Deck count', 'size pill', '.deck-count-line', 0), ('Save bar', '', '#deckSaveBar', 0), ('Add cards', 'Collection', '#deckFindBtn', 0), ('Suggest swap', '', '#deckSwapBtn', 0),
+    ('Deck count', 'size pill', '.deck-count-line', 0), ('Save bar', '', '#deckSaveBar', 0), ('Search cards', 'Collection', '#deckSearch', 0), ('Suggest swap', '', '#deckSwapBtn', 0),
     ('Card stack', 'deck stack, copies', '.deck-stack', 0), ('Copy count', 'x2 badge', '.ps-count', 0), ('Remove button', 'minus', '.dchip-minus', 0)]},
   {'key': 'shop', 'code': 'SHOP', 'title': 'Shop', 'go': ["switchTab('shop')"], 'parts': NAV + PILLS + [
     ('Info line', 'fold-out help', '.uxd-info', 0), ('Sign-in card', '', '.shop-guest-cta', 0), ('Currency row', 'wallet', '#shopCurrencyRow', 0), ('Shelf', 'pack grid', '#shopPackGrid', 0),

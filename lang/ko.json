@@ -7266,5 +7266,6 @@
  "Show the whole deck": "덱 전체 보기",
  "No card matches “{q}”": "“{q}”에 맞는 카드가 없습니다",
  "Clear search": "검색 지우기",
- "Show copy limits": "장수 제한 보기"
+ "Show copy limits": "장수 제한 보기",
+ "Search cards": "카드 검색"
 }

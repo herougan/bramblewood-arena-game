@@ -7265,5 +7265,6 @@
  "Show the whole deck": "顯示整個牌組",
  "No card matches “{q}”": "沒有符合「{q}」的卡牌",
  "Clear search": "清除搜尋",
- "Show copy limits": "顯示張數上限"
+ "Show copy limits": "顯示張數上限",
+ "Search cards": "搜尋卡牌"
 }

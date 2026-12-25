@@ -7265,5 +7265,6 @@
  "Show the whole deck": "Voir tout le deck",
  "No card matches “{q}”": "Aucune carte pour « {q} »",
  "Clear search": "Effacer la recherche",
- "Show copy limits": "Voir les limites de copies"
+ "Show copy limits": "Voir les limites de copies",
+ "Search cards": "Chercher des cartes"
 }

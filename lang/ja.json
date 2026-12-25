@@ -7265,5 +7265,6 @@
  "Show the whole deck": "デッキ全体を表示",
  "No card matches “{q}”": "「{q}」に合うカードはありません",
  "Clear search": "検索を消す",
- "Show copy limits": "枚数の上限を表示"
+ "Show copy limits": "枚数の上限を表示",
+ "Search cards": "カードを検索"
 }

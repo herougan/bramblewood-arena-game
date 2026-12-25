@@ -4794,7 +4794,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.deck2-edit": "Edit",
   "ui.deck2-more": "Share or delete {name}",
   "ui.deck2-stats": "Stats",
-  "ui.deck2-add-cards": "Add cards",
+  "ui.deck2-add-cards": "Search cards",
   "ui.deck2-suggest": "Suggest swap",
   "ui.deck2-suggest-for": "Suggest a swap for {name}",
   "ui.deck2-out": "Out",

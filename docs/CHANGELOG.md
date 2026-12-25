@@ -18,7 +18,7 @@
 - **Tests:** rogue2 (4b: the v 4 Campfire), expasync2b (6 Campfire pairs in 50 seeds; the COUNTS bot fill), labdod1 (Devour pinned at Level 10, Drill, Tales, RV 4), rogue6 (activity and Trail Tree tips).
 ## 2026-12-25 Package UISWARM1 editor (CRIT2-1): the cards to add are on the phone's first screen
 - **Players:** phone: the deck is one swipeable row (▾ shows all), the head is compact, only Search and Filters above the cards (sort, kind, level, art size, copy limits inside). PC: deck left, cards right. An empty search offers Clear search; no "Hold Shift" on touch.
-- **Removed:** Manage decks (the back arrow), Add cards button and heading, the how-to line. Delete and New deck are icons.
+- **Removed:** Add cards button and heading, the how-to line. My decks (☰), Delete and New deck are icons.
 - **Decisions (DONE, reversible):** UISWARM1-EDITOR-1..3. Doc `docs/design/uiswarm1/editor.md`; test `tests/uiswarm1-editor-2026-12-25.js`; shots `docs/screens/uiswarm1/editor-*`.
 ## 2026-12-25 Package PROFILE2: a calmer Profile
 - **Players:** your card sits on your map's scenery with the level road under it; one sheet of rows below (wallet icons, collection, achievements, upgrades, medals); account, birthday, tutorials and sign out fold into one line; "How others see you" opens the rivals' view.
