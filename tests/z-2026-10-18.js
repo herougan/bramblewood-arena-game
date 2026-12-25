@@ -136,7 +136,7 @@ ok(/const energyCost = (?:selectedNode\.virtual|\(selectedNode\.virtual \|\| sel
 
 // ---- 4. texts, packs, the ads page
 const KEYS = ['ui.kit-pill-title', 'ui.kit-pill-aria', 'ui.kit-spent', 'ui.kit-head-sub', 'ui.kit-boss-bonus', 'toast.kit-limit', /* 'results.kit-boss-item' went 2026-10-23 (UI4) */ 'ui.node-grants-item',
-  'ui.kit-inv-head', 'ui.kit-inv-note', 'ui.kit-shop-rule', 'ui.dungeon-sweep', 'ui.premium-badge', 'ui.dungeon-sweep-locked', 'ui.dungeon-sweep-tip',
+  'ui.kit-shop-rule', 'ui.dungeon-sweep', 'ui.premium-badge', 'ui.dungeon-sweep-locked', 'ui.dungeon-sweep-tip',
   'ui.tower-free-tag', 'ui.tower-cost-refund', 'ui.tower-cost-free', 'ui.tower-rule', 'ui.tower-summit-free', 'results.tower-refunded', 'results.tower-replay'];
 KEYS.forEach(k=> ok(typeof TEXT[k] === 'string' && src.includes(`'${k}'`), `4. ${k} is a TX key the code uses`));
 ok(!('toast.one-item-a-skirmish' in TEXT), '4. the retired "One item a skirmish." key is gone');
