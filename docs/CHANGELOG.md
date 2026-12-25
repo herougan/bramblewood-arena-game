@@ -1,3 +1,8 @@
+## 2026-12-25 Package VFXREEL1: the Admin effects reel
+- **Admins:** Home has an "Effects reel" button. It opens a dark stage that plays the game's own effects by itself, 1.5 seconds each: foils, rarities, skills, fields and weather, big moments, skins and units, text. It starts with a short tour, nine at once at the end of each chapter; a chapter chip plays the whole chapter.
+- **Controls:** play, next and previous (also swipe and arrow keys), loop, 0.5x / 1x / 2x, sound, search, and a flag for keep / change / kill with a Copy button (kept on the device). Tap the stage to hold an effect and replay it.
+- **Players:** nothing. No button, and the script is not fetched.
+- **Code:** `bramblewood-vfxreel.js` and `tools/build/vfxreel.py` (load group "vfxreel": the Effects Lab's list and demos, so a new lab effect is in the reel at the next build). Test: `tests/vfxreel1-2026-12-25.js`. Decision VFXREEL1-1.
 ## 2026-12-25 Package UISWARM1-RAID: the Raid and Dungeons pages
 - **Players:** each raid is one large scene with its boss, Health and a Fight button. The raids still to come are silhouettes ("In a later update"), not blurred black boxes (CRIT2-9). The raid screen and Dungeons have no boxes inside boxes and fewer words.
 - Decisions UISWARM1-RAID-1..3; catalogue `docs/design/uiswarm1/raid.md`.
