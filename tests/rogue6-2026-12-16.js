@@ -54,7 +54,7 @@ const TK = 'bramblewood_ex_tut_v1';
     // moment 6 and 7: put the run at a Reward, then at its End
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ const r = s.run; r.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(r.army).slice(0, 3)}]}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); });
     ok(await ask(pg, await T(pg, 'ui.ex-tut-6')), w + ' px: line 6 on the first reward'); if(shot) await pg.screenshot({path: path.join(shot, 'tut6-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
-    for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: []}"], ['event', "{k: 'act', a: 'lab', o: []}"] /* a v 4 activity speaks the 'event' line */]){
+    for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: [], path: [], sys: 'forge', used: true, held: null, rolls: 0}"], ['event', "{k: 'act', a: 'lab', o: []}"] /* a v 4 activity speaks the 'event' line */]){
       await pg.evaluate(p=>{ expeditionUpdate(s=>{ s.run.pending = JSON.parse(p); s.run.over = null; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }, pend.replace(/'/g, '"').replace(/([{,]\s*)(\w+):/g, '$1"$2":'));
       ok(await ask(pg, await T(pg, 'ui.ex-tut-' + k)), w + ' px: the first ' + k + ' speaks its own line'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-' + k + '-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0); }
     for(const a of ['forge', 'temple']){ // EXRULES1: an activity after the Merge line speaks its own tip

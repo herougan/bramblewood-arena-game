@@ -8773,7 +8773,7 @@ function fxLevelSetting(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return reduce ? 'low' : lowPower ? 'med' : 'high';
 }
-function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function fxLevelShown(){ if(typeof matchState !== 'undefined' && matchState && matchState.finishing) return 'none'; /* CRIT3-4: Finish draws no effects */ const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
@@ -10555,7 +10555,7 @@ function battlefieldMapClass(m){
   // 2026-10-13 (UI audit: the Arena's board was a flat grey box): fights off the map borrow a map's ground, picked once per match.
   if(!mapId && m && m.mode !== 'tutorial'){ if(!m.bfMapId){ const ids = Object.keys(MAP_BATTLEFIELD_CLASS).filter(id=> MAP_ART_IDS.has(id) && id !== 'marena' && id !== 'mabyss'); m.bfMapId = ids.length ? ids[Math.floor(Math.random()*ids.length)] : null; } mapId = m.bfMapId; }
   const cls = (mapId && MAP_BATTLEFIELD_CLASS[mapId]) || '';
-  if(!cls && m && m.mode === 'tutorial') return 'bf-tutorial'; // 2026-10-18 (owner: "Make the tutorial background a bit greener"): a fresh-green tint (CSS)
+  if(!cls && m && m.mode === 'tutorial') return 'bf-tutorial'; // 2026-12-25 (UISWARM1, board "Tutorial field 1"): a fenced training yard with straw targets (CSS)
   return cls && MAP_ART_IDS.has((typeof MAP_ART_ALIAS !== 'undefined' && MAP_ART_ALIAS[mapId]) || mapId) ? cls + ' has-floor-art' + art19Cls(mapId, m) : cls;
 }
 // 2026-09-29, per explicit request ("change its helper text from 'Not drafted, not bought' to a
@@ -10682,7 +10682,7 @@ function nmHTML(name, costParts, wait){ const eng = name; name = nmShown(name); 
   // .nm-long: a third line in the 43px of text a 59px tile has (4.7em); .nm-xlong: a fourth in the 63px of a phone tile (7em). The CSS hides them there.
   const words = String(name || '').split(/\s+|(?<=-)/).filter(Boolean).map(nmWidthEm);
   const lines = room=>{ let n = 0, run = room; for(const e of words){ if(run + .25 + e <= room) run += .25 + e; else { n += Math.ceil(e / room) || 1; run = e % room || room; } } return n; };
-  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(7) > 3 || words.some(e=> e > 7) ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"` /* typeof: ui19 runs nmHTML alone */} style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
+  return `<div class="nm${lines(4.7) > 2 || words.some(e=> e > 4.7) ? ' nm-long' : ''}${lines(6.9) > 3 ? ' nm-xlong' : ''}"${typeof nmFontOk === 'undefined' || nmFontOk ? '' : ` data-est="${escapeAttr(eng)}"` /* typeof: ui19 runs nmHTML alone */} style="${st}"><span class="nmt"${sc < 1 ? ` style="--nm-s:${sc}"` : ''}>${escapeHtml(eng)}</span></div>`; }
 // CARDSTAT2:BEGIN (2026-12-23, owner 15:02: "Green = amended value, higher; Red = amended value, lower"; Armor is shields between Attack and Health)
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
@@ -15607,7 +15607,8 @@ function refreshAccountUI(){
 }
 // 2026-10-18 (WP4): Home's Profile tile (#homeProfileBtn) is no longer drawn, so refreshAccountUI's branch for it and
 // homeProfileBtnInner() went.
-function showToast(message, kind){
+function showToast(message, kind, held){
+  if(!/error|warn/.test(kind || '') && (held || 0) < 8 && document.querySelector('.coach-tip')){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; } // 2026-12-25 (CRIT2-5): one at a time, a guide tip first
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
   // 2026-10-07 playtest: over the results screen, toasts sat on top of Next / Play again. They go to the top while it's up.
@@ -15622,8 +15623,8 @@ function showToast(message, kind){
   while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){} // 2026-10-15 batch F: a glint, and the big moments that are still toasts get theirs
-  requestAnimationFrame(()=> t.classList.add('show'));
-  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=> t.remove(), 400); }, 4500);
+  requestAnimationFrame(()=> t.classList.add('show')); stackSync();
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); }, 400); }, 4500);
 }
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
@@ -16648,7 +16649,7 @@ function showSignInBanner(){
   document.body.appendChild(bar);
   // 2026-12-16 (package UISWEEP4): the page keeps room under its last button for the banner (CSS reads --signin-h), so the banner covers nothing
   document.body.classList.add('has-signin-banner'); document.body.style.setProperty('--signin-h', (bar.offsetHeight + 90) + 'px');
-  requestAnimationFrame(()=> bar.classList.add('show'));
+  requestAnimationFrame(()=> bar.classList.add('show')); stackSync();
   try{ fxHook('banner', bar); }catch(e){} // 2026-10-15 batch F
   document.getElementById('signInBannerLater').addEventListener('click', ()=>{ try{ sessionStorage.setItem('bw_signin_later', '1'); }catch(e){} hideSignInBanner(); });
   document.getElementById('signInBannerGoogle').addEventListener('click', async ()=>{
@@ -16656,7 +16657,7 @@ function showSignInBanner(){
     catch(err){ showToast((err && err.message) || TX('toast.google-sign-in-failed-try-again'), 'error'); }
   });
 }
-function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); }
+function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); stackLater(); }
 
 // ---- Ranked ladder ----
 // "Based off the Normal distribution curve, so not too many players are in one segment" (explicit
@@ -20180,7 +20181,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="de-pool">
       <div class="codex-toolbar deck-toolbar">
-        <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
+        <input data-text-filter autocomplete="off" id="deckSearch" type="search" placeholder="🔍 ${escapeAttr(TX('ui.deck2-add-cards'))}" aria-label="${escapeAttr(TX('ui.deck2-add-cards'))}">
         ${cfBarHTML(deckCfState, 'dk', defs) /* 2026-10-21 (package TX, owner: "every filter power in codex to be in the deck editors"): types (with the hierarchy), animal, phylum, rarity, archetype, skills and groups, sorts both ways */}
         <select id="deckKindFilter"><option value="">All kinds</option><option>Structure</option><option>Unit</option></select>
         <select id="deckLevelFilter" title="Card level — levels only show while this filter is on"><option value="">Any level</option><option value="1">Lv 1+</option><option value="3">Lv 3+</option><option value="5">Lv 5+</option><option value="10">Lv 10+</option><option value="sort">Sort by level</option></select>
@@ -21518,7 +21519,32 @@ function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialog
 // 2026-12-18 (STORYSAFE1): a fight starting by any route (every starter calls this before it sets matchState) closes the stage first and the dock's lines too; the stage never sits over a board
 function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
 let dialogueAdvance = null; // ends the current wait early; resolves true when it was a tap
-function dialogueWait(ms){ return new Promise(res=>{ let t = 0; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); }; t = setTimeout(()=> done(false), ms); dialogueAdvance = done; }); }
+function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
+  const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
+// 2026-12-25 (UISWARM1, CRIT2-5): toasts, guide bubbles and the sign-in banner are one stack: one at a time (toast, then bubble, then banner), none over a button
+function stackFree(el, b){ // the top at which box b crosses no control, or null
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
+  for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
+  return null;
+}
+function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
+  el.style.removeProperty('top'); el.style.removeProperty('bottom');
+  const n = inner || el; if(!n.offsetHeight) return true;
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight}, y = stackFree(el, b);
+  if(y === null) return false;
+  if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
+  return true;
+}
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay)')].some(o=> o.getClientRects().length); }
+function stackSync(){ try{
+  const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
+  if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
+  if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
+  if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
+}catch(e){} }
+function dlgHeld(){ stackSync(); return stackBusy(); }
+var stackQueued = 0; function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
+if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));
 function loadDialogueFlags(){ try{ return JSON.parse(localStorage.getItem(DIALOGUE_FLAGS_KEY)||'{}') || {}; }catch(e){ return {}; } }
 function setDialogueFlag(k, v){ const f = loadDialogueFlags(); f[k] = v; try{ localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){} }
 let dialogueQueue = Promise.resolve();
@@ -21546,6 +21572,7 @@ function dialogueDock(){
     dock.classList.toggle('is-collapsed', dialogueDockCollapsed);
     const lines = dock.querySelector('.dlg-lines');
     new MutationObserver(muts=>{
+      stackLater();
       dock.classList.toggle('has-lines', lines.children.length > 0);
       const max = dialogueMaxLines(); while(lines.children.length > max) lines.firstElementChild.remove();
       // The chip counts unread conversations, not lines (2026-10-13, user: "the counter keeps going up"), and clears once they end.
@@ -21727,6 +21754,10 @@ function openDialogueEditor(){
   };
   paint();
 }
+// 2026-12-25 (UISWARM1, CRIT1-1): a coach tip (the Expedition tour) sits at the top and the screen starts under it, so it covers nothing; it leaves with its screen, no reply bubble, no idle line
+const dlgTipKey = ()=>{ const s = document.querySelector('#playSubBody [data-screen]'); return [currentTab, playSubTab, s ? s.dataset.screen : '', !!matchState && !matchState.over].join(); };
+function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'); if(!d) return; d.classList.toggle('is-tip', on); if(on){ d.style.removeProperty('top'); d.style.removeProperty('bottom'); } document.body.classList.toggle('dlg-tip', on);
+  if(on && !d._ro){ d._ro = new ResizeObserver(()=> document.body.style.setProperty('--dlg-tip-h', Math.ceil(d.getBoundingClientRect().bottom) + 'px')); d._ro.observe(d); } }
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -21737,7 +21768,9 @@ function playDialogue(id, opts){
   // again"): reminders that fire every turn or every fight now speak once and then stay quiet.
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
+  const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); }); // the screen is read once this render is over
   const run0 = async ()=>{
+    if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7)); /* never shown: its screen asks again */ if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     // 2026-12-18 (STORYSAFE1): 'seen' is written when the beat finishes or is skipped, not when it starts: a refresh or a closed tab mid-beat plays it once more next time
@@ -21746,6 +21779,7 @@ function playDialogue(id, opts){
     if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; } // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
+    if(tip) dlgTipPlace(true);
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
     const replies = [];
     const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
@@ -21758,6 +21792,8 @@ function playDialogue(id, opts){
       const b = document.createElement('div');
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
+      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250); // 2026-12-25: added once it can be seen, so a screen reader hears it
+      if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
       // 2026-11-13 (package UIFX3): the story staging (bramblewood-ui-story.js) owns the entrance, the typing, the mood and the scene
@@ -21776,13 +21812,18 @@ function playDialogue(id, opts){
           const ring = row.querySelector('circle'), num = row.querySelector('.dlg-timer b');
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
-          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement) || dlgHeld(); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
             if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; } /* 2026-12-18 (STORYSAFE1): a fight or a tab change ends the question */ const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
         if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; } // 2026-12-18 (STORYSAFE1): cut off mid-question: no AFK line over the next screen
         // 2026-10-12 (user: "If the player doesn't interact, the NPC says they'll go for now and come back later. Don't penalise
         // AFK players"): no answer ends the scene kindly, nothing is decided for you, and it plays again next time.
+        if(tip){
+          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
+          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
+        }
         if(!choice){
           b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
           const bye = document.createElement('div'); bye.className = 'dlg-line';
@@ -21790,7 +21831,7 @@ function playDialogue(id, opts){
           dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'}); // 2026-11-13 (UIFX3)
           try{ fxHook('dialogueAfk', bye); }catch(e){} // 2026-10-15 batch F
           while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          await sleep(2600);
+          await dialogueWait(2600);
           Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
           if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
           return {replies, afk:true};
@@ -21819,12 +21860,12 @@ function playDialogue(id, opts){
       i = next;
     }
     const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
-    if(whole) await sleep(1800 * dialogueSpeedMul()); // the last line's time on screen follows the dialogue speed too (2026-10-17)
+    if(whole && !tip) await dialogueWait(1800 * dialogueSpeedMul()); // the last line's time on screen follows the dialogue speed too (2026-10-17)
     Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -26935,6 +26976,7 @@ function saveResumeSnapshot(){
     // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
+    if(m.finishing) snap.speedMult = m._finishSpeed; // 2026-12-25 (BATTLE1): Finish's 20x is never saved
     localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
@@ -31067,14 +31109,13 @@ function groupDungeonCardHTML(id){
   const last = dg.floors[dg.floors.length - 1];
   const inv = (GD.invites || []).slice(0, 3).map(i=> `<p class="dg-sub gd-invite-line">✉️ ${escapeHtml(TX('ui.ar3-invited', {name: i.name || 'Player'}))} <button type="button" class="btn small primary" data-gd-open="join" data-code="${escapeAttr(i.code)}">${escapeHtml(TX('ui.ar3-join'))}</button></p>`).join('');
   return `<div class="dg-card dg-group dg1-card" data-gd-type="${escapeAttr(id)}">${dg.preview ? `<span class="dg-admin-tag">🛠️ ${escapeHtml(TX('ui.dungeon1-preview'))}</span>` : ''}<div class="dg-diamond map-theme-marena">${compassDiamondSVG('dg-group-' + id, false)}<span class="wd-ico">${dg.icon}</span></div>
-    <div class="dg-body"><b class="dg-name">${dg.icon} ${escapeHtml(gdThemedName(dg.id))}</b><small class="res3-gd-where">${escapeHtml(TX(last.nameKey))}</small>
+    <div class="dg-body"><b class="dg-name">${escapeHtml(gdThemedName(dg.id))}</b><small class="res3-gd-where">${escapeHtml(TX(last.nameKey))}</small>
       <p class="dg-sub">${escapeHtml(TX(dg.blurbKey || 'ui.coop2-group-sub'))}</p>
-      <p class="dg-sub gd-facts">${escapeHtml(TX('ui.coop2-group-facts', {floors: dg.floors.length, n: dg.players, energy: gdCost()}))}</p><p class="dg-sub">${gdPayLineHTML()}</p>
+      <p class="dg-sub gd-facts">${escapeHtml(TX('ui.coop2-group-facts', {floors: dg.floors.length, energy: gdCost()}))}</p><p class="dg-sub">${gdPayLineHTML()}</p>
       <p class="dg-sub gd-people-line">${(()=>{ const c = mine ? gdRoomCounts() : null; return c ? gdPeopleHTML(c) : gdPeopleHTML({fixed: true, size: dg.players}); })()}</p>${GD.s && !mine ? '' : inv}
       ${GD.s ? (mine ? `<div class="dg-acts"><button type="button" class="btn primary" data-gd-open="show">👥 ${escapeHtml(TX('ui.ar3-room-title', {code: GD.code}))}</button></div>` : '') : `<div class="dg-acts gd-acts">
         <button type="button" class="btn primary" data-gd-open="solo" data-gd-type="${escapeAttr(id)}">▶ ${escapeHtml(TX('ui.up1-play'))}</button>
         <button type="button" class="btn" data-gd-open="private" data-gd-type="${escapeAttr(id)}">🔒 ${escapeHtml(TX('ui.up1-private'))}</button>
-         /* 2026-11-28 (UIPOLISH1 #10): Play and Private (the room code, Host or Join, is in the Private window) */
         ${signed ? `<label class="gd-local-opt"><input type="checkbox" id="gdLocalOpt"> ${escapeHtml(TX('ui.ar3-local-opt'))}</label>` : ''}</div>`}</div></div>`;
 }
 document.addEventListener('click', e=>{
@@ -31688,7 +31729,6 @@ function renderDungeonsSubTab(body){
     const parent = CONQUEST_MAPS.find(m=> m.id === map.parent);
     return `<div class="dg-card ${open ? '' : 'is-locked'} ${preview ? 'is-preview' : ''}">${preview ? '<span class="dg-admin-tag" title="Players see a &quot;Coming soon&quot; slot here until it is released">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-${map.id}">${compassDiamondSVG('dg-' + map.id, !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
       <div class="dg-body"><b class="dg-name">${escapeHtml(map.name)}</b><span class="dg-where">Map ${dd.mapNumber}${parent ? ' · ' + escapeHtml(parent.name) : ''}</span>
-        <p class="dg-sub">${escapeHtml(map.blurb || '')}</p>
         ${open ? `<div class="dg-floor"><span class="wc-bar"><span style="width:${f.total ? Math.round(100 * f.done / f.total) : 0}%"></span></span><span><b>Floor ${Math.min(f.total, f.done + 1)}</b> / ${f.total}${best ? ` · best: floor ${best}` : ''}</span></div>
           <div class="dg-acts"><button type="button" class="btn primary" data-dungeon-go="${map.id}">${preview ? '🛠️ Open (admin)' : s.n > 0 ? (run ? '🗝️ Keep climbing' : '🗝️ Enter') : '🗺️ Look at the map'}</button>${dungeonSweepBtnHTML(map) /* 2026-10-18 (package Z): premium Sweep */}${run ? `<span class="dg-run">${f.done} cleared this climb</span>` : ''}</div>
           ${s.n > 0 ? '' : `<p class="dg-sub dg-nokeys" role="note">🗝️ ${escapeHtml(dungeonNoKeysText()) /* 2026-10-18 (package DK): why there is no fighting today */}</p>`}`
@@ -31700,8 +31740,8 @@ function renderDungeonsSubTab(body){
   body.innerHTML = `<div class="panel dungeons-panel">
     <div class="dg-head"><h2>🗝️ ${escapeHtml(dungeonTabLabel(progress)) /* 2026-10-16 (user: "...once you unlock the 2nd, it just says Daily Dungeons") */}</h2><p class="panel-sub">${escapeHtml(daily ? TX('ui.dungeons-sub') : TX('ui.coop2-tab-sub')) /* 2026-10-18 (package DK); AR3; COOP2 (2026-10-28): one board */}</p></div>
     ${daily ? `<div class="dg-tickets" title="${escapeAttr(dungeonKeyRuleText())}">
-      <span class="dg-tix">${Array.from({length: Math.max(dungeonKeyCap(), s.n)}, (_, i)=> `<i class="${i < s.n ? 'on' : ''}">🗝️</i>`).join('')}</span>
-      <span>${escapeHtml(TX('ui.dungeon-keys-row', {n: s.n, cap: dungeonKeyCap(), h}))}</span></div>` : ''}
+      <span class="dg-tix" role="img" aria-label="${s.n}/${dungeonKeyCap()} 🗝️">${Array.from({length: Math.max(dungeonKeyCap(), s.n)}, (_, i)=> `<i class="${i < s.n ? 'on' : ''}">🗝️</i>`).join('')}</span>
+      <span>${escapeHtml(TX('ui.dungeon-keys-row', {h}))}</span></div>` : ''}
     <div class="dg-list">${daily ? cards : ''}${groupDungeonCardsHTML() /* DUNGEON1 */}</div>
     ${towerCardHTML(progress)}
   </div>`;
@@ -31754,10 +31794,9 @@ function towerCardHTML(progress){
             <button type="button" class="btn primary" data-tower-replay title="${escapeAttr(TX('ui.tower-cost-free'))}">🔁 Fight it again</button><span class="dg-tower-cost is-free">${escapeHtml(TX('ui.tower-free-tag'))}</span></div>`
     : `<div class="dg-floor"><span class="wc-bar"><span style="width:${Math.round(100 * f.done / f.total)}%"></span></span><span><b>Floor ${Math.min(f.total, f.done + 1)}</b> / ${f.total} · ⚔ ${br}</span></div>
           <div class="dg-acts"><button type="button" class="btn primary" data-dungeon-go="tw">${unlocked ? (f.done ? '▶ Keep climbing' : '🗼 Enter') : '🛠️ Open (admin)'}</button>${next ? `<span class="dg-tower-cost">${escapeHtml(TX('ui.tower-cost-refund', {n: nodeEnergyCost(map, next) || 1}))}</span>` : '' /* 2026-10-18 (package Z) */}</div>`;
-  return `<div class="dg-tower-head"><h3>${map.icon} ${escapeHtml(map.name)}</h3><p class="panel-sub">No tickets. It starts at a battle rating of ${TOWER_BR_START} and every floor is ${TOWER_BR_STEP} higher; its cards go past Level 10, up to ${TOWER_LEVEL_CAP}.</p><p class="panel-sub dg-tower-rule">${escapeHtml(TX('ui.tower-rule')) /* 2026-10-18 (package Z) */}</p></div>
-    <div class="dg-list"><div class="dg-card dg-tower ${open ? '' : 'is-locked'}">${!unlocked && admin ? '<span class="dg-admin-tag" title="Players open it by clearing Map 20">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-tw">${compassDiamondSVG('dg-tw', !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
+  return `<div class="dg-list"><div class="dg-card dg-tower ${open ? '' : 'is-locked'}">${!unlocked && admin ? '<span class="dg-admin-tag" title="Players open it by clearing Map 20">🛠️ Admin preview</span>' : ''}<div class="dg-diamond map-theme-tw">${compassDiamondSVG('dg-tw', !open)}<span class="wd-ico">${open ? map.icon : '🔒'}</span></div>
       <div class="dg-body"><b class="dg-name">${escapeHtml(map.name)}</b><span class="dg-where">Map 20 · The Sundered Peak</span>
-        <p class="dg-sub">${escapeHtml(map.blurb)}</p>
+        <p class="dg-sub dg-tower-rule">${escapeHtml(TX('ui.tower-rule')) /* 2026-10-18 (package Z) */}</p>
         ${open ? climb
         : `<p class="dg-sub">🔒 Clear the Sundered Peak (Map 20) to open it.</p>`}</div></div></div>`;
 }
@@ -31802,7 +31841,7 @@ function cqMapPillMount(mainEl, label, map){
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
   mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
-  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); b.onclick = ()=> cqMapMenu(b);
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500) /* 2026-12-25 (BATCHFIX2): the Road tabs join the top bar after this */; b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
 // PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
@@ -31812,10 +31851,12 @@ function cqBarPlace(mainEl, row){
   const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
   const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
   const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
+  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0; // 2026-12-25 (BATCHFIX2): never above the top bar with its Road tabs (68 px), which may not be filled yet here
   const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom, wide && tabs ? tabs.bottom : 0) - mainEl.getBoundingClientRect().top + 8) + 'px');
+  // 2026-12-25 (BATCHFIX2): at 900 px+ the pane is the whole screen, so the floor ignores its top, which an entrance animation can move
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top, barB) + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 // 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
@@ -32933,7 +32974,7 @@ ${fogHTML}
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ spreadMapSpots(cv); mapLandmarksOffStops(cv); } }, t)); }catch(e){} // 2026-12-24 (NAV6): after the label fit, stops that share a corner stand apart and landmarks keep off fights and the fog note; twice, both settle late
+  try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ cv.classList.add('spots-still'); spreadMapSpots(cv); mapLandmarksOffStops(cv); void cv.offsetWidth; cv.classList.remove('spots-still'); } }, t)); }catch(e){} // 2026-12-25 (BATCHFIX2): no slide while placing, or the second pass measures a stop where it no longer is // 2026-12-24 (NAV6): after the label fit, stops that share a corner stand apart and landmarks keep off fights and the fog note; twice, both settle late
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
@@ -33798,17 +33839,17 @@ function raidHubCardHTML(def){
   const pct = st.total ? Math.ceil(st.remaining / st.total * 100) : 0;
   const status = st.defeated ? raidRespawnHTML(def, st, null, 'rh-status')
     : `<span class="rh-status"><span class="rh-hp" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, st.fraction * 100)).toFixed(1)}%"></span></span><b>${pct}%</b> ${escapeHtml(TX('ui.raid-hub-hp-left'))}</span>`;
-  const mine = p.fights ? raidParticipationText(p) : TX('ui.raid-hub-not-yet');
-  return `<button type="button" class="rh-card${st.defeated ? ' is-down' : ''}${p.participant ? ' is-in' : ''}" data-raid-open="${escapeAttr(def.id)}" aria-label="${escapeAttr(TX('ui.raid-hub-open', {name: def.name || def.id}))}">
+  const costs = (def.parts || []).map(x=> RaidM.attemptCost(def, x.id, st.stage)), en = costs.map(c=> c.energy), lo = Math.min(...en), hi = Math.max(...en); // parts differ in Energy
+  return `<button type="button" class="rh-card${st.defeated ? ' is-down' : ''}${p.participant ? ' is-in' : ''} map-theme-${escapeAttr(raidGroundOf({raidDef: def}))}" data-raid-open="${escapeAttr(def.id)}" aria-label="${escapeAttr(TX('ui.raid-hub-open', {name: def.name || def.id}))}">
     <span class="rh-art">${raidBossIconHTML(def, def.icon || '🐙')}</span>
     <span class="rh-body">
       <span class="rh-name"><b>${escapeHtml(def.name || def.id)}</b>${st.stage && !st.defeated ? ` <span class="r2-stage">${escapeHtml(st.stage.name)}</span>` : ''}</span>
       ${status}
-      <span class="rh-me"><small>${escapeHtml(TX('ui.raid-taking-part'))}</small> ${escapeHtml(mine)}</span>
+      ${p.fights ? `<span class="rh-me"><small>${escapeHtml(TX('ui.raid-taking-part'))}</small> ${escapeHtml(raidParticipationText(p))}</span>` : ''}
       ${p.fights ? `<span class="rh-rank">${raidTotalRankBadgeHTML(p.damage, {none: true})}${(()=>{ const nx = RaidM.raidTotalRankNext(p.damage); return nx ? ` <small>${escapeHtml(TX('ui.raid-total-rank-next', {n: Math.round(nx.need).toLocaleString(raidLocale()), nextRank: nx.rank}))}</small>` : ''; })()}</span>` : '' /* 2026-10-21 (package RK): your total raid rank, live */}
       <span class="rh-tags">${st.instance > 1 ? `<span class="rh-tag">${escapeHtml(TX('ui.raid-instance', {n: st.instance}))}</span>` : ''}${raidAutoOpen(def) ? `<span class="rh-tag is-auto">🤖 ${escapeHtml(TX('ui.raid-auto-open'))}</span>` : ''}</span>
     </span>
-    <span class="rh-go" aria-hidden="true">›</span></button>`;
+    ${st.defeated ? '' : `<span class="rh-go" aria-hidden="true">⚔️ ${escapeHtml(TX('ui.raid2-fight'))} · ${costs[0].tickets} 🎫 ${lo === hi ? lo : lo + '–' + hi} ⚡</span>`}</button>`;
 }
 // RAIDPOLISH1 (2026-12-25): last week's attempts, once, when you fought in it and its reward is still open
 function raidLastCycle(def, cyc){ const c = cyc - 1; if(raidRowsRead(def, c) === 'yes' || !raidOwnAttempts(def, c).length) return Promise.resolve(false); // after a failed read too: liveRefreshRaidParts keeps its 60 s between tries
@@ -33817,9 +33858,8 @@ function raidHubHTML(){
   const live = liveRaidDefs(), tickets = currentRaidPoints(), next = msUntilNextRaidPointTick();
   live.forEach(def=>{ const c = RaidM.cycleOf(Date.now()); Promise.all([liveRefreshRaidParts(def.id, c), raidLastCycle(def, c)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid-hub')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); });
   const claims = live.map(def=> ({def, list: raidClaimsFor(def)})).filter(x=> x.list.length);
-  return `<div class="panel raid-hub">
+  return `<div class="raid-hub">
     <div class="rh-head"><h2>🐙 ${escapeHtml(TX('ui.raid-hub-title'))}</h2>${raidTicketChipHTML(tickets, next)}</div>
-    <p class="panel-sub">${escapeHtml(TX('ui.raid-hub-sub', {cap: RAID_POINTS_MAX}))}</p>
     ${tickets <= 0 ? `<p class="r3-hint r3-no-tickets" role="status">${escapeHtml(raidNoTicketsText())}</p>` : ''}
     ${raidTicketsHeld() /* 2026-10-23 (TU2) */ ? `<p class="r3-hint rk-use-row">${raidTicketUseBtnHTML()}</p>` : '' /* 2026-10-21 (package RK): Raid Tickets, past the cap too */}
     ${adminModeEnabled ? adminRaidTicketsHTML('hub') : '' /* 2026-10-21 (package AR): admin raid tickets */}
@@ -33846,8 +33886,7 @@ function raidPanelHTML(){
   const claims = raidClaimsFor(def);
   // 2026-10-19 (package RO): tickets, this life's participation, your instance, Auto, and each part's own Energy
   const tickets = currentRaidPoints(), tkNext = msUntilNextRaidPointTick(), part = RaidM.participationOf(def, st, me), pr = part.rules;
-  const costOf = id=> RaidM.attemptCost(def, id, st.stage), openCosts = st.parts.filter(ps=> !ps.locked && !ps.defeated).map(ps=> costOf(ps.id).energy);
-  const enLo = openCosts.length ? Math.min(...openCosts) : 0, enHi = openCosts.length ? Math.max(...openCosts) : 0, tkCost = costOf((st.parts[0] || {}).id).tickets;
+  const costOf = id=> RaidM.attemptCost(def, id, st.stage), tkCost = costOf((st.parts[0] || {}).id).tickets;
   const noTickets = tkCost > 0 && tickets < tkCost;
   const cost = def.cost || {}, sc = def.scoring || {}, rw = def.rewards || {}, G = CURRENCY_META.gold.glyph;
   const pct = st.total ? Math.ceil(st.remaining / st.total * 100) : 0, ground = raidGroundOf({raidDef: def});
@@ -33878,14 +33917,13 @@ function raidPanelHTML(){
           <div class="r2-total"><div class="raid-boss-hp-bar r3-hp"><div class="raid-boss-hp-bar-fill" style="width:${Math.round(st.fraction*100)}%"></div></div>
             <span class="r2-total-line"><span>🐙 <b>${Math.ceil(st.remaining).toLocaleString(raidLocale())}</b> / ${st.total.toLocaleString(raidLocale())}</span>${st.defeated ? raidRespawnHTML(def, st) /* 2026-10-19 (owner 23:19): down, it says when it returns */ : `<span class="r2-days">⏳ ${daysLeft}d</span>`}</span></div>
           <div class="r3-mine" role="group" title="${escapeAttr(TX('ui.raid-total-rank-tip', {n: Math.round(mine).toLocaleString(raidLocale()), next: raidRankNext}))}">${myRaidRank ? `<span class="rank-hex rank-${escapeAttr(myRaidRank)}" aria-label="${escapeAttr(TX('ui.raid-total-rank', {raidRank: myRaidRank}))}"><i></i><b>${escapeHtml(myRaidRank)}</b></span>` : ''}<span class="r3-mine-dmg"><b>${Math.round(mine).toLocaleString(raidLocale())}</b><small>${escapeHtml(TX('ui.raid2-damage'))}</small></span></div>
+          ${raidTicketChipHTML(tickets, tkNext)}
         </div>
       </div>
       ${adminModeEnabled ? `<div class="r3-admin"><button type="button" class="btn small" id="raidEditBtn">✏️ Edit raid</button><button type="button" class="btn small" data-raid-admin-dmg="0.1" title="Admin: take 10% of the boss's total Health off its open parts">💥 Deal 10%</button><button type="button" class="btn small" data-raid-admin-dmg="0.5" title="Admin: take 50% of the boss's total Health off its open parts">💥 Deal 50%</button><button type="button" class="btn small" data-raid-restart title="${escapeAttr(TX('ui.raid-restart-tip'))}">${escapeHtml(TX('ui.raid-restart'))}</button></div>` : ''}
     </div>
     ${claims.map((c,i)=> raidClaimRowHTML(c, i)).join('')}
     <div class="r3-me" role="group">
-      ${raidTicketChipHTML(tickets, tkNext)}
-      <span class="r3-chip"><small>${escapeHtml(TX('ui.raid-fight-costs'))}</small><b>${tkCost} 🎫 + ${enLo === enHi ? enLo : enLo + '–' + enHi} ⚡</b></span>
       ${st.instance > 1 ? `<span class="r3-chip r3-inst" title="${escapeAttr(TX('ui.raid-instance-tip'))}"><small>${escapeHtml(TX('ui.raid-instance-label'))}</small><b>${st.instance}</b></span>` : ''}
       ${raidAutoOpen(def) ? `<span class="r3-chip r3-auto"><small>🤖</small><b>${escapeHtml(TX('ui.raid-auto-open'))}</b></span>` : ''}
       ${(()=>{ /* 2026-10-19 (guild skills): "Guild: +12% bramble Health" */ let t = ''; try{ t = guildRaidBonusText(); }catch(e){} return t ? `<span class="r3-chip gsk-raid" title="${escapeAttr(t)}"><small>🌳</small><b>${escapeHtml(t)}</b></span>` : ''; })()}
@@ -35272,27 +35310,12 @@ function renderRaidSubTab(body){
   // normal 1220px content column.
   const wrapEl = document.getElementById('appWrap');
   if(wrapEl) wrapEl.classList.remove('wide-map'); // same column as Arena/Conquest (2026-10-03)
-  // 2026-09-29, per explicit request ("Remove 'Conquest Replays'."): the "Raid Bosses you've
-  // permanently unlocked by beating them once in Conquest — replay them any time" section used to
-  // render here, between Online Raid and Coming Up. Removed outright — replaying an unlocked
-  // Conquest raid boss is still fully possible the normal way (open that map, select the node,
-  // Fight), it just no longer duplicates itself as a second list on this tab. Removing it also
-  // satisfies the very next ask ("the coming up section should come right after") for free —
-  // with this gone, Coming Up is now the section directly after Online Raid's own boss list.
-  const liveRaids = RaidM ? liveRaidDefs() : [];
   body.innerHTML = `
     ${(RaidM && activeRaidDef()) ? (raidView === 'raid' ? raidPanelHTML() : raidHubHTML()) : offlineRaidPanelHTML() /* 2026-10-19 (package RO): the raids hub, then a raid */}
     ${ONLINE_RAID_VISIBLE ? `<details class="online-raid-details"><summary>🌐 Online Raid (needs sign-in)</summary><div id="onlineRaidBody"></div></details>` : ''}
-    <div class="panel raid-preview-panel"><h2>🔮 Coming Up</h2><p class="panel-sub">More Raid Bosses are waiting further out in Conquest. Beat their map to unlock the real fight.</p>
-      <div class="conquest-nodes">${RAID_PREVIEWS.map(p=>`
-        <div class="conquest-node raid-preview-card" title="Unlock this by pushing further in Conquest">
-          <div class="cn-ico">${p.icon}</div>
-          <div class="cn-kind">👑 Raid Boss</div>
-          <div class="cn-name">${p.name}</div>
-          <div class="rp-blurb">${p.blurb}</div>
-          <div class="rp-lock">🔒 Coming Soon</div>
-        </div>`).join('')}</div>
-    </div>`;
+    <section class="rh-later"><h3>${escapeHtml(TX('ui.uiswarm1-raid-later'))}</h3>
+      <ul>${RAID_PREVIEWS.map(p=> `<li title="${escapeAttr(p.blurb)}"><i aria-hidden="true">${p.icon}</i><span>${p.name}</span></li>`).join('')}</ul>
+    </section>`; // 2026-12-25 (UISWARM1, CRIT2-9): silhouettes on the wood; the blurred black boxes read as failed images
   // Online Raid (backend-driven, open to everyone — see its own block's comment above) renders
   // into its own sub-container so this whole function can stay the single source of truth for the
   // Raid tab's layout without the two systems' render logic getting tangled together.
@@ -37302,6 +37325,9 @@ function settleExpeditionFight(m){
   return (m.rogueResult = out);
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
+// 2026-12-25 (package EXSHELL1, CRIT1-5): the hearts left and the wins of 10, and after a loss one tip that belongs to a run (no deck to rework)
+function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && m.rogue.kind !== 'boss' ? expeditionLoad().run : null; if(!run) return ''; const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
+  return `<p class="ex4-res" role="status"><span aria-hidden="true">${'❤️'.repeat(run.hearts)}${'🤍'.repeat(Math.max(0, max - run.hearts))}</span> ${escapeHtml(TX('ui.exs-res-' + k, {n: run.wins, max: BramblewoodRogue.EX.WIN}))}</p>${k === 'l' && !run.over ? `<p class="ex4-restip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.exs-tip'))}</p>` : ''}${run.healed ? `<p class="ex4-restip">❤️ ${escapeHtml(TX('ui.exs-heart-back'))}</p>` : ''}`; } // 2026-12-25 (EXLOOP1 review): a heart that came back is said here
 function expeditionDecideNow(m){
   if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
   const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
@@ -37437,230 +37463,9 @@ const bwExpedition = {
 };
 try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
 // ROGUE2_FIGHT:END
-// ROGUE2_UI:BEGIN (2026-12-16, package ROGUE5): the Expedition's screens on the run model; every change goes through expeditionUpdate, so the save is written after each stop.
-// The screen follows the saved run (a reload or a cloud merge lands on the same one); expView only holds the pages that are not the run's own.
+// ROGUE2_UI (2026-12-16, ROGUE5) / EXSHELL1 (2026-12-25): the Expedition's screens are bramblewood-expedition-ui.js (a load-on-first-use group, tools/build/load_groups.json); only the hooks other code needs at once stay here.
 let expView = 'front', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); } // after Tutorial Part 1, signed in or not (spec 8)
-function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
-  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'}; // ROGUE7 (2026-12-23): + the activities
-function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
-function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
-// ROGUE7 (2026-12-23, OWNER1223-ROGUE2): an artefact's look: icon, name, its effect lines (one TX text each, so each translates), rarity and tier.
-// The four first relics keep their texts; a perk artefact reads as its Wildpaths perk.
-function expRelicInfo(id){
-  const R = BramblewoodRogue, a = Object.prototype.hasOwnProperty.call(R.ARTS, id) ? R.ARTS[id] : {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: String(id), lines: [], r: a.r, t: a.t};
-  const old = {oldMap: 'oldmap', satchel: 'satchel', mossyStone: 'moss', purse: 'purse'}[id];
-  if(old){ out.name = TX('ui.ex-r-' + old); out.lines = [TX('ui.ex-r-' + old + '-d')]; }
-  else if(Object.prototype.hasOwnProperty.call(R.PERK_TOP, id)){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
-  else if(a.i){ out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
-  out.desc = out.lines.join(' · ');
-  return out;
-}
-const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);
-function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
-function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
-// The fx language as lines a player reads (bramblewood-rogue.js ROGUE7 lists the keys).
-function expFxLines(fx){
-  const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
-  ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
-  ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
-  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX('ui.ex-r-oldmap-d'));
-  if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
-  [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
-  const m = fx.army; if(m){ const who = expWhoText(m.f);
-    if(m.atk && m.hp) out.push(TX('ui.ex-fx-army-ah', {who, n: m.atk, v: m.hp})); else if(m.atk) out.push(TX('ui.ex-fx-army-a', {who, n: m.atk})); else if(m.hp) out.push(TX('ui.ex-fx-army-h', {who, n: m.hp}));
-    Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
-  return out;
-}
-function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
-function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
-function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
-  return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}><i aria-hidden="true">${a.icon}</i><span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
-// FIELDKINDS1 rows for the run's fields in a fight (icon and card colour; words: TX ui.fk-ex<Kind>-name / ui.fk-ex<Kind>)
-try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
-  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
-function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {}; // o.pop: the id the card pop reads (EXPASYNC5L: a v 4 card's Level 10 copy)
-  return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''}${o.pop ? ` data-defid="${escapeAttr(o.pop)}"` : ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}</${o.tag || 'span'}>`; }
-function expArmyHTML(run, defs, sel){ return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: sel ? 'button' : 'span', attrs: sel ? `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"` : '', sel: sel && expSelect.ids.includes(id)})).join('')}</div>`; }
-function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
-  return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
-    <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
-    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
-}
-// ROGUE7 (2026-12-23): what the run carries besides cards: artefacts (rarity colour, tap for the effect), the Temple's fields, the Forge's Bramble stats
-function expKitHTML(run){
-  const R = BramblewoodRogue, fm = R.fightMods(run), chip = (icon, name, tip, style)=> `<span class="ex-relic" ${style || ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(name + ': ' + tip)}"><i aria-hidden="true">${icon}</i>${escapeHtml(name)}</span>`;
-  const arts = run.relics.map(id=>{ const a = expRelicInfo(id); return chip(a.icon, a.name, a.desc, expRarityStyle(a.r)); }).join('');
-  const fields = (run.field || []).filter(id=> R.TEMPLE[id]).map(id=> chip(R.TEMPLE[id].i, TX('ui.ex-op-' + id), expFxLines(R.TEMPLE[id].fx).join(' · '))).join('');
-  const br = [fm.arm ? TX('ui.ex-fx-arm', {n: fm.arm}) : '', fm.sh ? TX('ui.ex-fx-sh', {n: fm.sh}) : '', R.brOf(run).mend ? TX('ui.ex-fx-winHeal', {n: R.brOf(run).mend}) : ''].filter(Boolean);
-  return (arts ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-artefacts'))}</p><div class="ex-relics">${arts}</div>` : '') + (fields ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex-fields'))}</p><div class="ex-relics">${fields}</div>` : '')
-    + (br.length ? `<p class="ex-chips">${br.map(t=> `<span class="ex-chip">🌿 ${escapeHtml(t)}</span>`).join('')}</p>` : '');
-}
-function expTile(id, defs, run, attrs, label){ const v4 = expIsV4(run), d = v4 ? expV4Def(id, run) : defs[id]; if(!d) return ''; if(v4 && !label) return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}</button>`; // EXPASYNC5L: a v 4 card, its Level 10 form, no level shown
-  return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
-const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
-// The map is drawn here and nowhere else (ROGUE2-1: lanes); a different shape replaces expMapHTML and reachable() only.
-function expMapHTML(run){
-  const R = BramblewoodRogue, map = R.makeMap(run.seed, run.v)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
-  const at = (r, l)=> r === 4 ? [50, Y[4]] : [X[l], Y[r]], went = (r, l)=> path[r - 1] === String(l);
-  let lines = '', nodes = '';
-  for(let r = 1; r < 4; r++) for(let l = 0; l < 3; l++) [l - 1, l, l + 1].filter(n=> n >= 0 && n < 3).forEach(n=>{
-    if(r === 3 && n !== l) return; const a = at(r, l), b = at(r + 1, r === 3 ? 1 : n), on = went(r, l) && (r === 3 ? true : went(r + 1, n));
-    lines += `<line class="${on ? 'went' : ''}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; });
-  for(let r = 1; r <= 4; r++) for(let l = 0; l < 3; l++){
-    if(r === 4 && l !== 1) continue; const kind = r === 4 ? 'boss' : map[r - 1][l], p = at(r, l), nextOk = reach.some(s=> s.row === r && s.lane === (r === 4 ? 1 : l)), done = r <= path.length && went(r, l);
-    const cls = `ex-n ${kind === 'boss' ? 'boss' : ''} ${done ? 'done' : nextOk ? 'next' : 'dim'}`, name = expKindText(kind), st = `left:${p[0]}%;top:${p[1]}%`;
-    nodes += nextOk ? `<button type="button" class="${cls}" style="${st}" data-ex="enter" data-v="${r === 4 ? 1 : l}" aria-label="${escapeAttr(TX('ui.ex-stop-aria', {kind: name, row: r}))}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></button>`
-      : `<span class="${cls}" style="${st}" role="img" aria-label="${escapeAttr(name)}"><i aria-hidden="true">${EXP_ICON[kind]}</i><span class="ex-s">${escapeHtml(name)}</span></span>`; }
-  return `<div class="ex-board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div>
-    <p class="ex-legend">${['fight', 'elite', 'event', 'lab', 'forge', 'altar', 'temple', 'peddler', 'camp', 'boss'].filter(k=> k === 'boss' || map.some(row=> row.includes(k))).map(k=> `<span class="ex-chip">${EXP_ICON[k]} ${escapeHtml(expKindText(k))}</span>`).join('')}</p>`; // ROGUE7 (2026-12-23): only this act's kinds
-}
-function expHandoffHTML(run){
-  const p = run.pending, foe = expeditionFoeNode(run), defs = referenceBaseDefs(), rule = expeditionFightRule(run, loadResumeSnapshot()), name = foe ? foe.node.name : expKindText(p.kind);
-  let old = ''; if(foe && BramblewoodRogue.fxSum(run, 'scout') > 0 && foe.node.deck){ // ROGUE7 (2026-12-23): the Old Map and the Star Map (fx scout)
-    const ids = Object.keys(foe.node.deck); // Old Map: the foe's deck, read from its node (not from expeditionFightSetup, which resets the match cards)
-    old = `<p class="ex-sub">${escapeHtml(TX('ui.ex-oldmap'))}</p><div class="ex-thumbs">${ids.sort().map(id=> expThumb(id, defs, {n: foe.node.deck[id]})).join('')}</div>`; }
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.kind] || '⚔️'}</div><h2>${escapeHtml(name)}</h2><p class="ex-sub">${escapeHtml(expKindText(p.kind))} · ${escapeHtml(TX('ui.ex-act', {n: run.act}))}</p>${old}
-    ${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-cutshort'))}</p>` : ''}${expTipHTML(run.done)}
-    <button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.ex-tobattle'))}</button></div>`;
-}
-function expSelectHTML(run, defs){
-  const need = expSelect.need, R = BramblewoodRogue, opt = expSelect.opt; // ROGUE7 (2026-12-23): an activity's option names the cards each pick may take (optTargets)
-  const pool = opt ? [...new Set(R.optTargets(expeditionCtx(), run, opt, Math.min(expSelect.ids.length, need - 1)).concat(expSelect.ids))] : expSelect.only ? Object.keys(run.army).filter(id=> run.army[id] >= 2) : Object.keys(run.army);
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-choose-n', {n: need}))}</h2>${opt && opt.id === 'devour' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-devour-hint'))}</p>` : ''}<div class="ex-thumbs">${pool.sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: 'button', attrs: `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"`, sel: expSelect.ids.includes(id), pop: expIsV4(run) ? expV4Id(id, run) : null})).join('')}</div>
-    <div class="ex-row"><button type="button" class="btn ghost" data-ex="selcancel">${escapeHtml(TX('ui.ex-cancel'))}</button><button type="button" class="btn primary" data-ex="selok" ${expSelect.ids.length === need ? '' : 'disabled'}>${escapeHtml(TX('ui.ex-confirm'))}</button></div></div>`;
-}
-function expStepHTML(run, defs){
-  const s = run.pending.steps[0], R = BramblewoodRogue;
-  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
-    <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
-  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
-  if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-art'))}</h2><div class="ex-list">${s.o.map((id, i)=> expArtLine(id, `data-ex="choose" ${expC({pick: i})}`)).join('')}</div></div>`;
-  return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
-}
-function expOutcomeText(o){ const out = [];
-  if(o.fight) out.push(TX('ui.ex-o-fight')); if(o.shells) out.push(o.shells < 0 ? TX('ui.ex-o-pay', {n: -o.shells}) : TX('ui.ex-o-gain', {n: o.shells})); if(o.hp) out.push(o.hp < 0 ? TX('ui.ex-o-lose', {n: -o.hp}) : TX('ui.ex-o-heal', {n: o.hp}));
-  return out.length ? out.join(' · ') : TX('ui.ex-o-walk'); }
-function expEventHTML(run){
-  const R = BramblewoodRogue, id = run.pending.id, e = R.EVENTS.find(x=> x.id === id) || R.EVENTS[0];
-  const story = id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b>${escapeHtml(expOutcomeText(o))}</b></span></button>`).join('')}</div></div>`;
-}
-// ROGUE7 (2026-12-23, owner v0.2 Campfire): Rest always, and the two of Train, Cook and Kindle this camp offers (a camp saved before: Train)
-function expCampHTML(run){
-  const R = BramblewoodRogue, heal = Math.min(run.maxHp - run.hp, Math.round(run.maxHp * R.EX.REST) + R.fxSum(run, 'rest')), n = Math.min(R.EX.TRAIN, Object.keys(run.army).length);
-  const offers = Array.isArray(run.pending.o) ? run.pending.o : [{id: 'train'}];
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🔥</div><h2>${escapeHtml(TX('ui.ex-k-camp'))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-camp-d'))}</p><div class="ex-list">
-    <button type="button" class="ex-line" data-ex="choose" ${expC({pick: 'rest'})}><i aria-hidden="true">🛏️</i><span><b>${escapeHtml(TX('ui.ex-rest'))}</b><span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-rest-d', {n: R.EX.RD.REST + R.fxSum(run, 'rest')}) /* EXPASYNC5L: the next match's bramble */ : TX('ui.ex-heal', {n: heal}))}</span></span></button>
-    ${offers.map(o=> o.id === 'train' ? `<button type="button" class="ex-line" data-ex="train" data-need="${n}"><i aria-hidden="true">📈</i><span><b>${escapeHtml(TX('ui.ex-train'))}</b><span class="ex-s">${escapeHtml(TX('ui.ex-train-d', {n}))}</span></span></button>` : expOptLine(run, o, o.id)).join('')}</div></div>`;
-}
-// ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
-const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
-  temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
-  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'}; // EXRULES1 (2026-12-25): + the v 4 Campfire's Drill and Tales
-function expOptText(run, o){
-  const R = BramblewoodRogue, X = R.EX.ACT, id = o.id, name = TX('ui.ex-op-' + id), art = x=> x ? expRelicInfo(x).name : '', defs = referenceBaseDefs();
-  if(R.TEMPLE[id]) return {name, lines: expFxLines(R.TEMPLE[id].fx), tag: TX('ui.ex-c-' + R.TEMPLE[id].c)};
-  const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', 3]}[id];
-  const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
-  const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
-    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X.catalyst}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X.plating}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X.cook})
-    : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X.grace))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
-    : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
-    : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
-    : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X[id] || 0})
-    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X[id]}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
-  const lines = [line]; if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
-  return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
-}
-function expOptLine(run, o, v){
-  const R = BramblewoodRogue, t = expOptText(run, o), can = R.optOk(expeditionCtx(), run, o), icon = R.TEMPLE[o.id] ? R.TEMPLE[o.id].i : EXP_OPT_ICON[o.id] || '✨';
-  return `<button type="button" class="ex-line" data-ex="opt" data-v="${escapeAttr(String(v))}" ${can ? '' : 'disabled'}><i aria-hidden="true">${icon}</i><span><b>${escapeHtml(t.name)}${t.tag ? ` <span class="ex-chip ex-tag">${escapeHtml(t.tag)}</span>` : ''}</b>${expArtLines(t.lines)}</span></button>`;
-}
-// ROGUE7 (2026-12-23): the Laboratory, Forge, Altar and Temple: the visit's options, or walk on
-function expActHTML(run){
-  const p = run.pending;
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">${EXP_ICON[p.a] || '✨'}</div><h2>${escapeHtml(expKindText(p.a))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex-' + p.a + '-d'))}</p>
-    <div class="ex-list">${p.o.map((o, i)=> expOptLine(run, o, i)).join('')}</div>
-    <button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button></div>`;
-}
-function expShopHTML(run, defs){
-  const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor, leanOk = run.floor > R.EX.MIN_FLOOR;
-  return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk) || (it.t === 'lean' && !leanOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
-      const a = `data-ex="${it.t === 'trim' ? 'trim' : 'choose'}" ${it.t === 'trim' ? `data-v="${i}"` : expC({buy: i})} ${off ? 'disabled' : ''}`;
-      if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(expIsV4(run) ? expV4Def(it.id, run) : defs[it.id], {inPlay: true})}${price}</button>`; // EXPASYNC5L: a v 4 card's Level 10 form
-      if(it.t === 'boon') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}>${expThumb(it.o.card, defs, {pop: expIsV4(run) ? expV4Id(it.o.card, run) : null})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
-      if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text ex-art${sold ? ' sold' : ''}" ${expRarityStyle(r.r)} ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}${price}</button>`; } // ROGUE7: an artefact, its rarity colour and effect
-      if(it.t === 'lean') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(TX('ui.ex-s-lean-d'))}"><i class="ex-ico" aria-hidden="true">🪶</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-lean'))}</span><span class="ex-s">${escapeHtml(TX('ui.ex-s-lean-d'))}</span>${price}</button>`; // ROGUE7 (owner v0.2 Shop): reduce the minimum deck size
-      return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
-    <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
-}
-function renderExpeditionSubTab(body){
-  if(!body || typeof BramblewoodRogue === 'undefined') return;
-  const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
-  expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } }; // a cloud merge redraws the open screen
-  if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st); // 2026-12-24 (EXPASYNC5L): the v 4 home and screens; a v 2 run in progress finishes on these (its map, stops and fights)
-  let html, hud = '';
-  { hud = expHudHTML(run); const p = run.pending;
-    html = expSelect ? expSelectHTML(run, defs) : !p ? `<div class="panel ex-mapwrap">${expMapHTML(run)}</div>` : p.k === 'fight' ? expHandoffHTML(run) : p.k === 'steps' ? expStepHTML(run, defs) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, defs) : p.k === 'act' ? expActHTML(run) : expEventHTML(run); }
-  body.innerHTML = `<div class="ex ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${expView === 'play' && run ? (run.over ? 'end' : run.pending ? run.pending.k : 'map') : expView}">${hud}${html}</div>`;
-  body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
-  expTutMoment(run, expView);
-}
-function expeditionFail(){ showToast(TX('ui.ex-cant'), 'warn'); }
-// One change at a time through expeditionUpdate; a refused move (the model's false) leaves the save as it was.
-function expeditionDo(fn){ const R = BramblewoodRogue, ctx = expeditionCtx(); const ok = expeditionUpdate(s=> s.run && !!fn(R, ctx, s.run, s)); if(!ok) expeditionFail(); return !!ok; }
-function expeditionStartRun(make){
-  const R = BramblewoodRogue, now = Date.now();
-  expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); if(!s.run.counted) expeditionCount(s); } s.run = make(R, now); return true; }); // EXPASYNC5L: a left v 4 run counts its XP too
-  try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(e){} // the old run's paused fight goes with it
-  expView = 'play'; expSelect = null; expArmyOpen = false;
-}
-function expeditionAct(a, b){
-  const R = BramblewoodRogue, v = b.dataset.v, body = document.getElementById('playSubBody'), live = (()=>{ const r = expeditionLoad().run; return !!r && !r.over; })(), draw = ()=> renderExpeditionSubTab(body);
-  if(a === 'front'){ expView = 'front'; expSelect = null; }
-  else if(a === 'leave'){ expView = 'front'; expSelect = null; expArmyOpen = false; }
-  else if(a === 'continue'){ expView = 'play'; }
-  else if(a === 'army'){ expArmyOpen = !expArmyOpen; }
-  else if(a === 'new'){ // EXPASYNC5L: every new run is v 4 (the day's structure, the leaders and cards you have open); the v 2 starter pick and daily are gone
-    const go = ()=>{ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'), day = dungeonDayIndex(), unlocked = expUnlocked(expeditionLoad().meta);
-      expeditionStartRun((R2, now)=> R2.newRun(seed, null, now, R2.ROUND_V, day, {unlocked, ranked: false})); expLeaderSel = 0; expStartSel = []; draw(); };
-    if(live){ bwConfirm({title: TX('ui.ex-abandon-title'), body: TX('ui.ex-abandon-body'), okLabel: TX('ui.ex-new'), focusCancel: true}).then(ok=>{ if(ok) go(); }); return; } // a run in progress is left behind only after a yes
-    go(); return;
-  }
-  else if(a === 'replay'){ expTutReplay(); return; }
-  else if(a === 'lsel'){ expLeaderSel = Number(v) | 0; }
-  else if(a === 'lead'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick: expLeaderSel}, Date.now()))) return draw(); expStartSel = []; }
-  else if(a === 'spick'){ const i = expStartSel.indexOf(v); if(i >= 0) expStartSel.splice(i, 1); else if(expStartSel.length < R.EX.START.PICK) expStartSel.push(v);
-    if(expStartSel.length === R.EX.START.PICK){ draw(); const go = document.querySelector('#playSubBody [data-ex="setout"]'); if(go && go.scrollIntoView) go.scrollIntoView({block: 'nearest'}); return; } } // the 3rd pick brings Set out into view
-  else if(a === 'setout'){ const ids = expStartSel.slice(); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {cards: ids}, Date.now()))) return draw(); expStartSel = []; }
-  else if(a === 'merge'){ if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {merge: v}, Date.now()))) return draw(); showToast(TX('ui.ex4-merged', {name: (referenceBaseDefs()[v] || {}).name || v}), 'good'); }
-  else if(a === 'history' || a === 'tree' || a === 'unlocks'){ expView = a; expSelect = null; }
-  else if(a === 'wardrobe'){ cos2OpenWardrobe('title'); return; } // 2026-12-25 (EXPASYNC5L-2): the shared card's looks, without leaving the mode
-  else if(a === 'menu'){ expView = 'front'; homeGo('home'); return; } // EXPASYNC5L: the Expedition's own tree leads back to the Main Menu
-  else if(a === 'enter'){ expeditionDo((R2, ctx, run)=> R2.enter(ctx, run, Number(v), Date.now())); }
-  else if(a === 'fight'){ const r = startExpeditionFight(); if(r === 'started' || r === 'resumed') return; if(!r) showToast(TX('ui.ex-cant'), 'warn'); }
-  else if(a === 'choose'){ let c = null; try{ c = JSON.parse(b.dataset.c); }catch(e){} if(!c || !expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
-  else if(a === 'shape'){ const k = b.dataset.k; expSelect = {need: 1, ids: [], only: k === 'prime', c: {pick: Number(v)}, key: 'card'}; }
-  else if(a === 'trim'){ expSelect = {need: 1, ids: [], c: {buy: Number(v)}, key: 'card'}; }
-  else if(a === 'train'){ expSelect = {need: Number(b.dataset.need), ids: [], c: {pick: 'train'}, key: 'cards'}; }
-  else if(a === 'opt'){ // ROGUE7 (2026-12-23): an activity's option (or a camp's Cook / Kindle): done now, or its cards picked first
-    const p = (expeditionLoad().run || {}).pending, camp = p && p.k === 'camp', o = !p ? null : camp ? (p.o || []).find(x=> x.id === v) : (p.o || [])[Number(v)];
-    if(!o) return draw(); const need = R.OPT[o.id] ? R.OPT[o.id].need : 0, pick = camp ? o.id : Number(v);
-    if(need){ expSelect = {need, ids: [], c: {pick}, key: need === 1 ? 'card' : 'cards', opt: o}; return draw(); }
-    if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, {pick}, Date.now()))) return draw();
-    if(o.id === 'temper') showToast(o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + o.s, {n: R.BR_UP[o.s]}), 'good'); // the random stat, shown
-  }
-  else if(a === 'selcard'){ const i = expSelect.ids.indexOf(v); if(i >= 0) expSelect.ids.splice(i, 1); else if(expSelect.need === 1) expSelect.ids = [v]; else if(expSelect.ids.length < expSelect.need) expSelect.ids.push(v); }
-  else if(a === 'selcancel'){ expSelect = null; }
-  else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
-  else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  draw();
-}
 // ROGUE5 (2026-12-16): another fight may not quietly replace a paused Expedition fight (it would count as lost): ask first; true = asked, the caller stops and go() runs on OK.
 let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
 function expeditionGuardStart(go){
@@ -37670,237 +37475,9 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-// ROGUE6 (2026-12-16): the Expedition's own tutorial, spoken in the dialogue dock by the Wandering Traveller: seven one-tap lines (spec 9, about 29 s read), one more each for the first camp, Peddler and event,
-// "Skip tips" on every step, shown once per player. The flag rides the progress blob (guest or account) and merges to "seen anywhere" / "off anywhere".
 const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
-function expTutLoad(){ try{ const t = JSON.parse(localStorage.getItem(EXP_TUT_KEY) || '{}') || {}; return {seen: t.seen && typeof t.seen === 'object' ? t.seen : {}, off: t.off ? 1 : 0}; }catch(e){ return {seen: {}, off: 0}; } }
-function expTutSave(t){ try{ localStorage.setItem(EXP_TUT_KEY, JSON.stringify(t)); }catch(e){} }
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
-function expTutLine(k){ return {who: 'traveller', text: TX('ui.ex-tut-' + k)}; }
-function expTutAsk(line){ return Object.assign({}, line, {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip')}]}); }
-let expTutOpen = null; const expTutAsked = new Set(); // the line now on screen unanswered ('replay' for the tour); the lines asked this session (an unanswered one waits for a reload)
-function expTutTap(e){ // the tap itself writes the flag (not the end of the line, 2.8 s later), so going on at once cannot play the next line
-  const btn = e.target.closest && e.target.closest('.dlg-reply'); if(!btn || !expTutOpen) return; const k = expTutOpen;
-  document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); if(k === 'replay') return;
-  expTutOpen = null; const n = expTutLoad(); if(btn.textContent.trim() === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
-}
-function expTutPlay(k, opts){
-  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k] || expTutAsked.has(k) || expTutOpen || matchState) return;
-  expTutAsked.add(k); expTutOpen = k; DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]}; // built now so it speaks the page's language
-  const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
-  const end = ()=>{ if(expTutOpen === k) expTutOpen = null; document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); };
-  const q0 = dialogueQueue; playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
-  // 2026-12-16 (TESTFIX1216E): lit as the line shows, once (was a 200 ms poll for 10 s, a LAGSCAN1 finding; a dialogue queued ahead can wait 30 s for its reply):
-  // the line starts when the queue before it settles, and playDialogue's run puts the reply row in the dock before its first await, so this reaction (registered after it) sees it
-  if(opts.hl) q0.then(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(pill && expTutOpen === k && document.querySelector('#dialogueDock .dlg-reply')) pill.classList.add('ex-hl'); });
-}
-function expTutMoment(run, view){
-  if(typeof playDialogue !== 'function' || expTutLoad().off) return;
-  const R = BramblewoodRogue, t = expTutLoad(), p = run && run.pending;
-  if(view === 'starter') return expTutPlay('2');
-  if(view === 'front' || !run) return expTutPlay('1');
-  if(run.over) return expTutPlay('7');
-  if(p){ const s = p.k === 'steps' ? p.steps[0] : null;
-    return p.k === 'fight' ? expTutPlay('5', {hl: 1}) : s && s.t === 'card' ? expTutPlay('6') : p.k === 'camp' ? expTutPlay('camp') : p.k === 'shop' ? expTutPlay('shop') : p.k === 'event' ? expTutPlay('event') : undefined; }
-  if(!t.seen['3']) return expTutPlay('3');
-  if(R.reachable(run).some(x=> x.kind === 'elite')) expTutPlay('4');
-}
-function expTutReplay(){ // How it works: all seven again, flags untouched; Skip tips ends the replay at the closing line
-  DIALOGUES['ex-tut:replay'] = {lines: EXP_TUT_LINES.map(k=> Object.assign(expTutAsk(expTutLine(k)), {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip'), goto: 'end'}]})).concat([Object.assign(expTutLine('bye'), {label: 'end'})])};
-  if(expTutOpen) return; expTutOpen = 'replay'; const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
-  const end = ()=>{ expTutOpen = null; }; playDialogue('ex-tut:replay', {force: true, expand: true, onDone: end, onAfk: end});
-}
-function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.ex-tip-' + (1 + Math.abs(i | 0) % EXP_TIPS)))}</p>`; }
-// EXPASYNC5L:BEGIN (2026-12-24, packages EXPASYNC5 + EXPASYNC5L; owner 12-24 16:17 and 17:09 items 8b, 9): the v 4 Expedition's own screens. Home: Start a run
-// (or Continue), the day's twist and when it changes, the first-play x2, the Expedition Level, your player card, the last run and its history; a run:
-// the leader pick (4, locked ones black), 3 of 6 starting cards, the HUD (hearts, wins of 10, missions, the twist), the match, pick or pass, the round's
-// activity, the boss and its goals, the run's end (XP, Level, unlocks). Cards show their Level 10 form and no level (owner 16:17). A v 2 run in progress
-// finishes on the old screens above; every new run is v 4.
-let expLeaderSel = 0, expStartSel = [];
-function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
-// The progress save (bramblewood-exprogress.js); the first read counts the runs finished before it existed (no XP, EXU design section 8).
-function expProgressLoad(meta){ const P = BramblewoodExProgress; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){} const p = P.parse(raw); if(raw == null && meta) P.catchUp(p, meta); return p; }
-// What the player has open (leaders, card bundles) as the model's allow-lists; the pool is every card the four acts deal.
-function expUnlocked(meta){ const R = BramblewoodRogue, ctx = expeditionCtx(), pool = [];
-  for(let a = 1; a <= R.EX.TIER_ODDS.length; a++) pool.push(...R.cardPool(ctx, a)); return BramblewoodExProgress.unlockedFor(expProgressLoad(meta), pool); }
-// A card as a run fights it: its Level 10 form with the run's add-ons, drawn without a level.
-// Registered as '<id>~rg10~ex' ('~exf': the foe's) outside a match, so the card pop (data-defid) reads the same Level 10 card; a fight resets the overlay.
-function expV4Id(id, side, tag){ const base = referenceBaseDefs(); if(matchState || !base[id]) return id; const tmp = {};
-  expeditionArmyDeck(Object.assign(expV4Side(side || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), base, tmp);
-  const d = Object.values(tmp)[0]; if(!d) return id; const xid = d.id + (tag || '~ex'), o = Object.assign({}, d, {id: xid});
-  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; invalidateCardDefs(); }
-  return xid; }
-function expV4Def(id, run){ const x = expV4Id(id, run); return getCardDefs()[x] || referenceBaseDefs()[id]; } // registered before the defs are read (a first render showed the base card)
-function expV4Tile(id, run, attrs, sel){ const d = expV4Def(id, run); if(!d) return ''; return `<button type="button" class="ex-offer${sel ? ' sel' : ''}" ${attrs} aria-pressed="${!!sel}">${cardTileHTML(d, {inPlay: true})}</button>`; }
-const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};
-function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
-function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }
-function expHearts(n){ const max = BramblewoodRogue.EX.HEARTS, g = expLook('ex-heart'); return `<span class="ex4-hearts" role="img" aria-label="${escapeAttr(TX('ui.ex4-hearts-aria', {n, max}))}">${g.repeat(Math.max(0, n))}<span class="ex5-spent">${g.repeat(Math.max(0, max - n))}</span></span>`; }
-const expS = n=> n === 1 ? '' : 's'; // the English plural ({s}); the packs leave it out
-function expResultText(over, wins){ return over === 'cleared' ? TX('ui.ex4-res-won', {n: wins}) : over === 'left' ? TX('ui.ex4-res-left', {n: wins, s: expS(wins)}) : TX('ui.ex4-res-fell', {n: wins, s: expS(wins)}); }
-// 2026-12-25 (EXPASYNC5L-2): the worn win tally, ten marks (the wins drawn in full)
-function expTallyHTML(wins){ const g = expLook('ex-tally'), max = BramblewoodRogue.EX.WIN; return `<span class="ex5-tally" aria-hidden="true">${g.repeat(Math.min(max, wins))}<span class="ex5-spent">${g.repeat(Math.max(0, max - wins))}</span></span>`; }
-function expLevelHTML(p, tap){ const L = BramblewoodExProgress.levelOf(p.xp), pct = L.need ? Math.round(100 * L.into / L.need) : 100;
-  const tag = tap ? 'button' : 'div'; // 2026-12-25 (EXPASYNC5L-2): on the home the bar itself opens the Trail Tree (owner 12-24 17:09: no button but Start a run)
-  return `<${tag} class="ex4-lv${tap ? ` ex5-tap" type="button" data-ex="tree" aria-label="${escapeAttr(TX('ui.ex5-tree') + ': ' + TX('ui.res3-lt-level', {n: L.level}))}` : ''}"><b><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></${tag}>`; }
-// Your player card as the RPG shows it (border, font, name with its title), with the Expedition Level under the name.
-function expMeHTML(p){ const av = loadAvatar();
-  return `<div class="ex4-me ui14-vs-card" ${ui16LookAttrs(av, ['border', 'font'])}>${avatarHTML(av, 48)}<div class="ex4-me-t"><div class="ui16-name">${ui16NameHTML(av, myProfile && myProfile.name ? myProfile.name : TX('ui.nv-vs-you'))}</div>${expLevelHTML(p, true)}${cos2PinnedBadgesHTML(cos2Ctx(), p) /* 2026-12-25 (EXPASYNC5L-2) */}</div></div>`; }
-function expRecHTML(r, big){ const defs = referenceBaseDefs(), lead = r.leader && defs[r.leader];
-  return `<div class="ex4-rec${big ? ' big' : ''}">${lead ? expThumb(r.leader, defs, {pop: expV4Id(r.leader)}) : ''}<span><b>${escapeHtml(expResultText(r.over, r.wins))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></div>`; }
-function expV4HomeHTML(st){
-  const R = BramblewoodRogue, run = st.run, live = !!run && !run.over, day = dungeonDayIndex(), p = expProgressLoad(st.meta), tw = expTwistInfo(R.dayOf(day).twist), defs = referenceBaseDefs();
-  const fresh = p.freshDay < day, last = p.hist[0];
-  return `<div class="ex-top ex4-top"><button type="button" class="ex-x" data-ex="menu" aria-label="${escapeAttr(TX('ui.nav4-main-menu'))}" title="${escapeAttr(TX('ui.nav4-main-menu'))}">🏠</button><button type="button" class="ex-x" data-ex="replay" aria-label="${escapeAttr(TX('ui.ex-how'))}" title="${escapeAttr(TX('ui.ex-how'))}">ⓘ</button></div>
-    <div class="panel ex-center ex4-home">${expMeHTML(p)}
-    <div class="ex4-day"><i aria-hidden="true">${tw.icon}</i><span><b>${escapeHtml(tw.name)}</b><small>${escapeHtml(tw.lines.join(' · '))}</small></span><em>${escapeHtml(expChangesIn())}</em></div>
-    <p class="ex4-fresh${fresh ? ' on' : ''}">${escapeHtml(fresh ? TX('ui.ex4-fresh-on') : TX('ui.ex4-fresh-off'))}</p>
-    ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))}<span class="ex-s">${escapeHtml(expIsV4(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN}) : TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) /* a v 2 run finishes on its map */)}</span></button>`
-      : `<button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button>`}</div>
-    ${last ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex4-last'))}</h2>${expRecHTML(last, true)}<button type="button" class="btn ghost small" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div>` : ''}`;
-}
-function expHistoryHTML(st){
-  const p = expProgressLoad(st.meta), hist = p.hist, top = Math.max(BramblewoodRogue.EX.WIN, ...hist.map(r=> r.wins));
-  const strip = hist.length ? `<div class="ex4-sky" role="img" aria-label="${escapeAttr(TX('ui.ex4-sky-aria', {n: hist.length}))}">${hist.slice().reverse().map(r=> `<i class="${r.cleared ? 'won' : ''}" style="height:${Math.max(6, Math.round(100 * r.wins / top))}%" title="${escapeAttr(expResultText(r.over, r.wins))}"></i>`).join('')}</div>` : '';
-  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-history'))}</h2></div>
-    <div class="panel"><p class="ex-chips"><span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex4-runs', {n: p.n.finished, s: expS(p.n.finished)}))}</span><span class="ex-chip">👑 ${escapeHtml(TX('ui.ex-clears', {n: p.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex4-best', {n: p.n.bestWins, s: expS(p.n.bestWins)}))}</span></p>${strip}</div>
-    <div class="panel ex4-hist">${hist.length ? hist.map(r=> expRecHTML(r)).join('') : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-none'))}</p>`}</div>`;
-}
-function expV4LeaderHTML(run, st){
-  const R = BramblewoodRogue, P = BramblewoodExProgress, o = run.pending.o, defs = referenceBaseDefs(), p = expProgressLoad(st.meta);
-  if(!(expLeaderSel >= 0 && expLeaderSel < o.length)) expLeaderSel = 0;
-  const locked = P.leaderRoster(p).filter(x=> !x.unlocked && !o.includes(x.id)).slice(0, Math.max(0, R.EX.START.CHARS - o.length));
-  const cols = o.map((id, i)=>{ const m = R.mastery(st.meta, id), name = (defs[id] || {}).name || id;
-    return `<button type="button" class="ex4-lead${i === expLeaderSel ? ' sel' : ''}" data-ex="lsel" data-v="${i}" aria-pressed="${i === expLeaderSel}" ${expRarityStyle(m.rarity)}>${cardTileHTML(expV4Def(id, run), {inPlay: true})}<span class="ex-s ex-rar">${escapeHtml(TX('ui.ex4-mastery', {r: rarityLabelOf(m.rarity)}))}</span></button>`; }).join('')
-    + locked.map(x=> `<div class="ex4-lead locked" role="img" aria-label="${escapeAttr(TX('ui.ex4-locked') + ': ' + TX('ui.ex4-task-' + x.task.n, {n: x.need, s: expS(x.need)}))}"><span class="ex4-sil" aria-hidden="true">🔒</span><span class="ex-s">${escapeHtml(TX('ui.ex4-task-' + x.task.n, {n: x.need, s: expS(x.need)}))}</span><span class="ex-s"><b>${Math.min(x.have, x.need)} / ${x.need}</b></span></div>`).join('');
-  const lid = o[expLeaderSel], name = (defs[lid] || {}).name || lid, base = Object.prototype.hasOwnProperty.call(R.LEADER_BASE || {}, lid) ? R.LEADER_BASE[lid] : R.baseOf(expeditionCtx(), R.LEADERS[lid]); // EXPLEAD1: each leader's own 9
-  return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(TX('ui.ex4-leader-title'))}</h2></div>
-    <div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-leader-d'))}</p><div class="ex4-leads">${cols}</div>
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name}))}</p><div class="ex-thumbs ex4-base">${Object.keys(base).sort().map(id=> expThumb(id, defs, {n: base[id], pop: expV4Id(id, run)})).join('')}</div>
-    <button type="button" class="btn primary big" data-ex="lead">${escapeHtml(TX('ui.ex4-lead-with', {name}))}</button></div>`;
-}
-function expV4StartHTML(run){
-  const R = BramblewoodRogue, defs = referenceBaseDefs(), o = run.pending.o, need = R.EX.START.PICK; expStartSel = expStartSel.filter(id=> o.includes(id));
-  const left = need - expStartSel.length;
-  return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex4-start-title', {n: need}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-comes', {name: (defs[run.leader] || {}).name || run.leader}))}</p>
-    <div class="ex-thumbs ex4-base">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})).join('')}</div>
-    <div class="ex-offers">${o.map(id=> expV4Tile(id, run, `data-ex="spick" data-v="${escapeAttr(id)}" aria-label="${escapeAttr((defs[id] || {}).name || id)}"`, expStartSel.includes(id))).join('')}</div>
-    <button type="button" class="btn primary big" data-ex="setout" ${left ? 'disabled' : ''}>${escapeHtml(left ? TX('ui.ex4-more', {n: left}) : TX('ui.ex4-setout'))}</button></div>`;
-}
-const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
-function expMissionHTML(run, m){ const R = BramblewoodRogue, M = R.MISSIONS[m.id]; if(!M) return '';
-  const n = expMissionN(M), got = M.sum ? Math.min(n, m.got | 0) : M.state === 'arts' ? run.relics.length : M.state === 'army' ? R.armySize(run) : M.state === 'shells' ? run.shells : null;
-  const pay = M.p ? '🏺' : '🐚' + R.EX.MISSION.SHELLS, text = TX('ui.ex4-m-' + m.id, {n});
-  return `<span class="ex4-ms${M.p ? ' p' : ''}" title="${escapeAttr(M.p ? TX('ui.ex4-m-pays-art') : TX('ui.ex4-m-pays-shells', {n: R.EX.MISSION.SHELLS}))}"><span>${escapeHtml(text)}</span>${got != null ? `<b>${Math.min(got, n)}/${n}</b>` : ''}<i aria-hidden="true">${pay}</i></span>`; }
-function expV4HudHTML(run){
-  const R = BramblewoodRogue, n = R.armySize(run), tw = expTwistInfo(run.twist);
-  return `<div class="ex-hud ex4-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill">${expHearts(run.hearts)}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex4-wins-aria', {n: run.wins, max: R.EX.WIN}))}">🏆 <b>${run.wins}</b>/${R.EX.WIN}</span>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
-    <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n} · 🏺 ${run.relics.length}</button>
-    <span class="ex-act" title="${escapeAttr(tw.name + ': ' + tw.lines.join(' · '))}">${tw.icon} ${escapeHtml(TX('ui.ex4-round', {n: run.round}))}</span></div>
-    ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}
-    ${expArmyOpen ? `<div class="ex-army panel">${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
-}
-// The army with Merge (a copy onto its twin, +1/+1, at any stop above the floor).
-function expV4ArmyHTML(run){ const R = BramblewoodRogue, defs = referenceBaseDefs(), stop = run.pending && run.pending.k !== 'fight' && run.pending.k !== 'leader' && run.pending.k !== 'start';
-  const can = id=> stop && run.army[id] >= 2 && R.armySize(run) > run.floor && ((run.patches[id] || {}).merged | 0) < R.EX.RD.MERGE_MAX;
-  return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> can(id) ? `<span class="ex4-mg">${expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})}<button type="button" class="btn small" data-ex="merge" data-v="${escapeAttr(id)}" aria-label="${escapeAttr(TX('ui.ex4-merge-aria', {name: (defs[id] || {}).name || id}))}">${escapeHtml(TX('ui.ex4-merge'))}</button></span>` : expThumb(id, defs, {n: run.army[id], pop: expV4Id(id, run)})).join('')}</div>`; }
-function expBossName(p){ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id), n = m && (m.nodes || []).find(x=> x.key === p.foe.node); return n ? n.name : TX('ui.ex-k-boss'); }
-function expV4FightHTML(run){
-  const R = BramblewoodRogue, p = run.pending, boss = p.kind === 'boss', rule = expeditionFightRule(run, loadResumeSnapshot()), defs = referenceBaseDefs(), f = p.foe || {};
-  const btn = `<button type="button" class="btn primary big" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.pro-fight'))}</button>${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex4-cutshort'))}</p>` : ''}`;
-  if(boss) return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">👑</div><h2>${escapeHtml(expBossName(p))}</h2><p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
-    <div class="ex-list ex4-goals"><p class="ex-kit-h">${escapeHtml(TX('ui.ex4-goals'))}</p>${(p.goals || []).map(g=>{ const G = R.GOALS[g] || {}; return `<div class="ex-line"><i aria-hidden="true">🎯</i><span><b>${escapeHtml(TX('ui.ex4-g-' + g, {min: G.min, max: G.max}))}</b><span class="ex-s">${escapeHtml(TX('ui.ex4-g-pays'))}</span></span></div>`; }).join('')}</div>${btn}</div>`;
-  const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
-  return `<div class="panel ex-center"><p class="ex-sub">${escapeHtml(TX('ui.ex4-round', {n: p.r}))}</p><h2>${escapeHtml(expFoeName(f))}</h2>
-    <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
-    ${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-stake'))}</p>${btn}</div>`;
-}
-function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
-  return `<p class="ex4-last ${c}">${escapeHtml(TX('ui.ex4-last-' + c))}</p>`; }
-function expV4EndOfferHTML(run){ const R = BramblewoodRogue;
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🏔️</div><h2>${escapeHtml(TX('ui.ex4-ten', {n: R.EX.WIN}))}</h2><p class="ex-sub">${escapeHtml(TX('ui.ex4-ten-d'))}</p>
-    <button type="button" class="btn primary big" data-ex="choose" ${expC({pick: 'rest'})}>${escapeHtml(TX('ui.ex4-rest-here'))}</button><button type="button" class="btn" data-ex="choose" ${expC({pick: 'endless'})}>${escapeHtml(TX('ui.ex4-endless'))}</button></div>`; }
-function expV4EndHTML(run, st){
-  const R = BramblewoodRogue, g = expProgOf(run), defs = referenceBaseDefs(), title = run.over === 'cleared' ? TX('ui.ex-end-cleared') : run.over === 'left' ? TX('ui.ex-end-left') : TX('ui.ex4-end-fell');
-  const gotLead = g && g.leaders.length ? g.leaders.map(id=> `<span class="ex-chip on">🔓 ${escapeHtml((defs[id] || {}).name || id)}</span>`).join('') : '';
-  const ach = g && g.ach.length ? g.ach.map(id=> (BramblewoodExProgress.DATA.achievements.find(a=> a.id === id) || {})).filter(a=> a.id).map(a=> `<span class="ex-chip on" title="${escapeAttr(_t(a.desc || ''))}">${escapeHtml(a.icon)} ${escapeHtml(_t(a.name))}</span>`).join('') : '';
-  const lv = g ? `<p class="ex4-xpline"><b>${escapeHtml(TX('ui.rel3-xp', {n: g.xp}))}</b>${g.fresh ? ` <span class="ex-chip on">${escapeHtml(TX('ui.ex4-fresh-tag'))}</span>` : ''}</p><p class="ex-sub">${escapeHtml(g.to > g.from ? TX('ui.ex4-level-up', {a: g.from, b: g.to}) : TX('ui.res3-lt-level', {n: g.to}))}</p>` : '';
-  const more = g ? [g.bundles.length ? TX('ui.ex4-new-cards', {n: g.bundles.length, s: expS(g.bundles.length)}) : '', g.items ? TX('ui.ex4-new-looks', {n: g.items, s: expS(g.items)}) : ''].filter(Boolean).map(t=> `<span class="ex-chip on">✨ ${escapeHtml(t)}</span>`).join('') : '';
-  return `<div class="panel ex-center ex4-end"><p class="ex4-big">${run.wins}</p><p class="ex4-big-l">${escapeHtml(TX('ui.ex4-wins-of', {max: R.EX.WIN}))}</p><h2 class="ex5-stamp"><span aria-hidden="true">${escapeHtml(expLook('ex-stamp'))}</span> ${escapeHtml(title)}</h2>${expTallyHTML(run.wins)}
-    <p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>
-    ${lv}${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
-    <button type="button" class="btn primary big" data-ex="new">${escapeHtml(TX('ui.ex4-start'))}</button><div class="ex-row"><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex4-home'))}</button><button type="button" class="btn" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div></div>${expWeekPickHTML(st.meta)}`;
-}
-// A saved run's end tally, checked (a cloud copy may carry anything): lists stay lists, numbers numbers.
-function expProgOf(run){ const g = run && run.prog; if(!g || typeof g !== 'object') return null; const L = a=> Array.isArray(a) ? a.filter(x=> typeof x === 'string') : [], N = x=> Math.max(0, Number(x) || 0);
-  return {xp: N(g.xp), fresh: !!g.fresh, from: N(g.from), to: N(g.to), leaders: L(g.leaders), bundles: L(g.bundles), ach: L(g.ach), items: N(g.items)}; }
-// ECON2B-1's weekly card pick (a won run's army, 1 of 3), on the end screen only (owner 17:09: the home shows only Start a run).
-function expWeekPickHTML(meta){ const defs = referenceBaseDefs(), p = meta && meta.pick; if(!p || !Array.isArray(p.o)) return '';
-  return `<div class="panel ex-center"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${p.o.map((id, i)=> defs[id] ? `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>` : '').join('')}</div></div>`; }
-// 2026-12-25 (EXPASYNC5L-2) (owner 12-24 17:09 items 9-10; Expedition 6A boards Tree 4 and Unlocks 1, the two plain lists): the month's Trail Tree and the unlocks.
-function expPageTop(title){ return `<div class="ex-top"><button type="button" class="ex-x" data-ex="front" aria-label="${escapeAttr(TX('ui.ex-back'))}">✕</button><h2>${escapeHtml(title)}</h2></div>`; }
-function expTabsHTML(on){ return `<div class="ex5-tabs">${['tree', 'unlocks'].map(k=> `<button type="button" class="btn small${k === on ? ' primary' : ''}" data-ex="${k}" aria-pressed="${k === on}">${escapeHtml(TX('ui.ex5-' + k))}</button>`).join('')}</div>`; }
-function expItemName(id){ const it = COS.item(id); return it ? _t(it.name) : ''; }
-function expItemRow(icon, name, sub, done, extra){ return `<div class="ex5-row${done ? ' done' : ''}${extra || ''}"><i aria-hidden="true">${escapeHtml(icon)}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span><em>${done ? '✓' : ''}</em></div>`; }
-const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;
-function expTreeHTML(st){
-  const P = BramblewoodExProgress, day = dungeonDayIndex(), t = P.treeView(expProgressLoad(st.meta), day), at = new Date(day * 864e5);
-  const left = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + 1, 0)).getUTCDate() - at.getUTCDate() + 1, next = t.trunk.find(n=> !n.done);
-  const pay = (item, xp)=> item ? {icon: (COS.item(item) || {}).glyph || '🎁', name: expItemName(item), sub: TX(COS2_CAT_TX[COS.item(item).category]) + ' · +' + xp + ' XP'} : {icon: '✨', name: TX('ui.rel3-xp', {n: xp}), sub: ''};
-  const trunk = t.trunk.map(n=>{ const r = pay(n.item, n.xp); return expItemRow(r.icon, r.name, [TX('ui.ex5-marks', {n: n.at}), r.sub].filter(Boolean).join(' · '), n.done); }).join('');
-  const tasks = t.tasks.map(k=> `<div class="ex5-row${k.done ? ' done' : ''}${k.open ? '' : ' shut'}"><i aria-hidden="true">${k.done ? '✅' : k.open ? '🎯' : '🔒'}</i><span><b>${escapeHtml(_t(k.name))}</b><small>${escapeHtml(_t(k.desc))}${k.open ? '' : ' · ' + escapeHtml(TX('ui.ex5-opens', {n: P.DATA.tree.trunk[P.DATA.tree.branches[k.branch].opens - 1].at}))}</small>${k.done ? '' : expBarHTML(k.have, k.need)}</span><em>${k.done ? '✓' : k.have + '/' + k.need}</em></div>`).join('');
-  const C = P.DATA.tree.crown, crownWhat = t.crown.item ? expItemName(t.crown.item) : TX('ui.rel3-xp', {n: C.xp});
-  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('tree')
-    + `<div class="panel">${t.theme ? `<h2>${escapeHtml(_t(t.theme))}</h2>` : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-days', {n: left, s: expS(left)}))}</p>
-      <p class="ex5-marksline"><b>${t.marks}</b> ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - t.marks}) : TX('ui.ex5-full'))}</p>${next ? expBarHTML(t.marks, next.at) : ''}<p class="ex-sub">${escapeHtml(TX('ui.ex5-how'))}</p>${trunk}</div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-tasks'))}</h2>${tasks}${expItemRow('👑', crownWhat, TX('ui.ex5-crown', {n: P.DATA.tree.trunk[C.trunk - 1].at, k: C.tasks}), t.crown.done, ' crown')}</div>`;
-}
-function expUnlocksHTML(st){
-  const P = BramblewoodExProgress, p = expProgressLoad(st.meta), defs = referenceBaseDefs(), L = P.levelOf(p.xp).level;
-  const coming = P.DATA.items.filter(it=> it.source.from === 'level' && it.source.level > L).sort((a, b)=> a.source.level - b.source.level).slice(0, 3);
-  const task = t=> TX('ui.ex4-task-' + t.n, {n: t.at, s: expS(t.at)});
-  const lock = (name, t, have, need)=> `<div class="ex5-lock" role="img" aria-label="${escapeAttr(TX('ui.ex4-locked') + ': ' + task(t) + ' ' + have + '/' + need)}"><span aria-hidden="true">🔒</span></div><b>${escapeHtml(name)}</b><small>${escapeHtml(task(t))} · ${Math.min(have, need)}/${need}</small>`;
-  const leaders = P.leaderRoster(p).map(x=> `<div class="ex5-cell">${x.unlocked ? `${expThumb(x.id, defs, {pop: expV4Id(x.id)})}<b>${escapeHtml((defs[x.id] || {}).name || x.id)}</b>` : lock('', x.task, x.have, x.need)}</div>`).join('');
-  const bundles = P.bundlesView(p).map(b=> `<div class="ex5-cell">${b.unlocked ? `<div class="ex-thumbs">${b.cards.map(id=> expThumb(id, defs, {pop: expV4Id(id)})).join('')}</div><b>${escapeHtml(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''))}</b>` : lock(_t((P.DATA.bundles.find(x=> x.id === b.id) || {}).name || ''), b.task, b.have, b.need)}</div>`).join('');
-  const ach = P.achievementsView(p, {}), got = ach.filter(a=> a.done).length;
-  const badges = ach.map(a=> `<div class="ex5-row badge${a.done ? ' done' : ''}"><i aria-hidden="true">${escapeHtml(a.icon)}</i><span><b>${escapeHtml(_t(a.name))}</b><small>${escapeHtml(_t(a.desc))}${a.item ? ' · 🎁 ' + escapeHtml(expItemName(a.item)) : ''}</small></span><em>${a.done ? '✓' : a.need > 1 ? a.have + '/' + a.need : ''}</em></div>`).join('');
-  return expPageTop(TX('ui.ex5-tree')) + expTabsHTML('unlocks')
-    + `<div class="panel">${expLevelHTML(p)}${coming.length ? `<p class="ex-kit-h">${escapeHtml(TX('ui.ex5-coming'))}</p>${coming.map(it=>{ const c = COS.item(it.id); return c ? expItemRow(c.glyph, _t(c.name), TX('ui.ex5-lv', {n: it.source.level}) + ' · ' + TX(COS2_CAT_TX[c.category]), false) : ''; }).join('')}` : ''}
-      <button type="button" class="btn small cos2-wardrobe-btn" data-ex="wardrobe">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-leaders'))}</h2><div class="ex5-grid">${leaders}</div></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-cards'))}</h2><div class="ex5-grid">${bundles}</div></div>
-    <div class="panel"><h2>${escapeHtml(TX('ui.ex5-badges', {n: got, max: ach.length}))}</h2>${badges}</div>`;
-}
-function renderExpedition4(body, st){
-  const run = st.run, v4 = expIsV4(run), live = v4 && !run.over; let html, hud = '', scr;
-  expCosSync(); // 2026-12-25 (EXPASYNC5L-2)
-  if(expView === 'history'){ html = expHistoryHTML(st); scr = 'history'; }
-  else if(expView === 'tree'){ html = expTreeHTML(st); scr = 'tree'; }
-  else if(expView === 'unlocks'){ html = expUnlocksHTML(st); scr = 'unlocks'; }
-  else if(expView === 'play' && v4 && run.over){ html = expV4EndHTML(run, st); scr = 'end'; }
-  else if(expView === 'play' && live){ const p = run.pending; scr = p.k === 'end' ? 'ten' : p.k;
-    if(p.k === 'fight' && p.kind === 'fight' && !p.foe && expeditionV4Foe(run.id)) return renderExpedition4(body, expeditionLoad());
-    if(p.k !== 'leader' && p.k !== 'start') hud = expV4HudHTML(run);
-    html = expSelect ? expSelectHTML(run, referenceBaseDefs()) : p.k === 'leader' ? expV4LeaderHTML(run, st) : p.k === 'start' ? expV4StartHTML(run) : p.k === 'fight' ? expV4FightHTML(run)
-      : p.k === 'end' ? expV4EndOfferHTML(run) : (p.k === 'steps' ? expV4LastHTML(run) + expStepHTML(run, referenceBaseDefs()) : p.k === 'camp' ? expCampHTML(run) : p.k === 'shop' ? expShopHTML(run, referenceBaseDefs()) : expActHTML(run)); }
-  else { html = expV4HomeHTML(st); scr = 'front'; }
-  body.innerHTML = `<div class="ex ex4 ${live && expView === 'play' ? 'ex-run' : ''}" data-screen="${scr}">${hud}${html}</div>`;
-  body.onclick = e=>{ const b = e.target.closest('[data-ex]'); if(b && !b.disabled) expeditionAct(b.dataset.ex, b); };
-  expTutMoment4(run, scr);
-}
-// The run's tutorial (the Traveller, one tap a line, once each; spec 9's dock): the home, the leader, the start, the first match, the first pick, an activity, the boss, the end.
-function expTutMoment4(run, scr){
-  if(typeof playDialogue !== 'function' || expTutLoad().off || expView === 'history' || expView === 'tree' || expView === 'unlocks') return;
-  const seen = expTutLoad().seen, k = {front: seen['7'] ? 'tree' : '1', leader: '2', start: '3', fight: run && run.pending && run.pending.kind === 'boss' ? '4' : '5', steps: run && run.pending && run.pending.steps && run.pending.steps[0].t === 'card' ? '6' : null, end: '7', camp: 'camp', shop: 'shop', act: seen.event && run && run.pending ? run.pending.a : 'event'}[scr]; // EXRULES1 (2026-12-25): after the Merge line, each activity's own tip on its first visit; after a first run, the Trail Tree tip on the home
-  if(k) expTutPlay(k, {hl: k === '5'});
-}
-// EXPASYNC5L:END
-// ROGUE2_UI:END
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
 // skirmish — your banner on the left, the rival's on the right, a line of trash talk, then the
 // board. Bosses get a longer, heavier entrance. Tap anywhere to skip. A rival always says the same
@@ -44648,7 +44225,7 @@ function renderMatchUI(){
       <div class="battlefield-inner" id="battlefieldInner" style="${(()=>{ const t = battlefieldTransformCSS(); return t ? `transform:${t}` : ''; })()}">
         ${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resEnemy2" data-respid="2" data-resrow="2"></div>` : ''}${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' /* 2026-10-30 (package COOP3, W10): a group dungeon's rows are drawn at full size (CSS .coop-rows); the vault's own middle row hides while empty */ : ''}" id="resEnemy1" data-respid="2" data-resrow="1"></div>` : ''}
         <div class="board-row enemy" id="rowEnemy"></div>
-        <div class="battlefield-divider">${bfPillsHTML(m) /* 2026-10-14: the phase/tide/wind pills ride the board's middle line, left, where no card ever stands */}</div>
+        <div class="battlefield-divider"${isTutorial ? ` data-yard="${escapeAttr(TX('ui.tut-yard'))}"` : ''}>${bfPillsHTML(m) /* 2026-10-14: the phase/tide/wind pills ride the board's middle line, left, where no card ever stands */}</div>
         <div class="board-row mine" id="rowMine"></div>
         ${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine1" data-respid="1" data-resrow="1"></div>` : ''}${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row mine${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resMine2" data-respid="1" data-resrow="2"></div>` : ''}
       </div>
@@ -44740,7 +44317,7 @@ function renderMatchUI(){
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
-        ${(!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
@@ -45110,7 +44687,7 @@ function maybeAutoSkip(){
     // in the vs-PC pass-and-play handoff window) may have done something in the meantime.
     if(curMe.playedThisTurn || hasAnyMeaningfulAction(cur, curMe)) return;
     skipTurn();
-  }, 500);
+  }, m.finishing ? 0 : 500);
 }
 // Drag-and-drop turn actions (2026-09-13): drag a hand card onto Left/Right/Discard,
 // or tap a card to "arm" it (m.selectedUid) then tap a zone — same fallback pattern
@@ -45277,7 +44854,7 @@ function wireDropZones(){
     discardZone.addEventListener('mouseleave', ()=> hideResourceTip());
   }
   const skipZone = document.getElementById('skipZone');
-  if(skipZone) skipZone.addEventListener('click', skipTurn);
+  if(skipZone) skipZone.addEventListener('click', ()=>{ const m2 = matchState; if(m2 && battle1CanFinish(m2)) battle1Finishing(m2, true); skipTurn(); });
   // Battle Log collapse toggle (2026-09-25) — direct classList/text flip, deliberately NOT a
   // renderPlay()/renderMatchUI() call: a full re-render rebuilds this whole template from scratch,
   // including a fresh empty #battleLog div, which would wipe whatever log lines renderLogLine has
@@ -45528,7 +45105,9 @@ function updateControlsDisabled(){
   // (2026-10-18, WP4: the Left/Right drop buttons #dropLeft/#dropRight are no longer drawn; their toggle went.)
   const discardEl = document.getElementById('dropDiscard'); if(discardEl){ discardEl.classList.toggle('disabled', me.discardUsedThisTurn || m.resolving || !pitchAllowedIn(m)); if(!pitchAllowedIn(m)) discardEl.removeAttribute('title'); }
   document.body.classList.toggle('pitch-locked', !pitchAllowedIn(m));
-  const skipEl = document.getElementById('skipZone'); if(skipEl) skipEl.classList.toggle('disabled', m.resolving || !!(m.coop && gdMyDone(m))); // + COOP2: my seat is done this turn
+  const skipEl = document.getElementById('skipZone'), fin = battle1CanFinish(m); if(skipEl) skipEl.classList.toggle('disabled', !fin && (m.resolving || !!(m.coop && gdMyDone(m)))); // + COOP2: my seat is done this turn
+  if(m.finishing && !fin && !m.over) battle1Finishing(m, false);
+  if(skipEl && fin && !skipEl.dataset.finish){ skipEl.dataset.finish = '1'; skipEl.textContent = '⏩ ' + TX('ui.battle1-finish'); skipEl.title = TX('ui.battle1-finish'); try{ nav3FightSync(); }catch(e){} }
   // Keep the direct-to-battlefield drop target (wired in wireDropZones above) gated the same
   // way as the dedicated Left/Right buttons — same underlying rule (already played this turn,
   // or the round is mid-resolve), just applied to whichever row is currently this player's own.
@@ -45614,7 +45193,7 @@ function speedLockedHints(){
 // itself came last with nothing left to hit (just the squash). The speed is now applied once, through the durations, so GSAP stays at 1.
 // GSAP's lag smoothing is also off while a round plays, so a long frame (a phone, a heavy shader) can't leave the lunges behind the
 // timer-driven numbers and deaths either.
-function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(m && m.finishing ? 20 : 1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true; /* RW5 */ try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function speedFallback(keep, steps){ return steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); } // 2026-12-19 (UIUX1-E): a kept speed that left the cycle (4x once 5x opens) falls back to the nearest slower one; unit-tested
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
@@ -49920,6 +49499,7 @@ function ui16PitchToGrave(m, tile, ev){
 }
 async function autoplayStep(){
   const m = matchState; if(!m || !m.autoplay || m.over || m.resolving || m._autoBusy || m.awaitingPass || m._alliesOpening) return; // ENG51: never before a raid's allies open
+  if(m.mode === 'rogue' && !m._auto3){ m._auto3 = true; m.speedMult = Math.max(3, m.speedMult || 1); } // 2026-12-25 (CRIT3-4): an Expedition match on Auto runs at 3x
   if(m.coop) return gdAutoStep(m); // COOP2 had no Auto in a group dungeon; 2026-10-30 (package COOP3, W6): my seat's turn, as a claim
   if(document.querySelector('.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])')) return;
   m._autoBusy = true;
@@ -50131,7 +49711,7 @@ function centreFieldInFs(){
     // RES3_FIT_MAX) until the match fills the window's height. Each pass moves the scale by target / height (the height grows a little less
     // than the cards, so it settles from either side) and asks for one more pass until the change is under 1.5%.
     if(desk && window.innerWidth >= 1200 && !gm){ // + COOP3: a group dungeon fits by --gd-k above
-      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 28) / Math.max(1, contentH)));
+      const s0 = parseFloat(wrap.style.getPropertyValue('--res3-fit')) || 1, s1 = Math.max(1, Math.min(RES3_FIT_MAX, s0 * (vh - 44 /* 2026-12-25 (BATTLE1): the hand no longer sinks, its badges need the room */) / Math.max(1, contentH)));
       if(Math.abs(s1 - s0) > 0.015 && (centreFieldInFs._fitN = (centreFieldInFs._fitN || 0) + 1) < 12){ wrap.style.setProperty('--res3-fit', s1.toFixed(3)); requestAnimationFrame(()=> centreFieldInFs()); return; }
       centreFieldInFs._fitN = 0;
     }
@@ -50143,6 +49723,11 @@ function centreFieldInFs(){
 }
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); }); // RES3 (2026-10-26, G10): a resize fits the match again (+ COOP3's --gd-k)
+// 2026-12-25 (CRIT3-4): neither side has a card left, so the rest is only the replay: Finish passes on with no waits or effects (same rounds, same result)
+// finishing runs the rest at 20x with no waits or effects; it ends before the drops and rewards (and if a card turns up), and never reaches the resume save
+function battle1Finishing(m, on){ if(!!m.finishing === on) return; if(on){ m._finishSpeed = m.speedMult; m.speedMult = 20; } else m.speedMult = m._finishSpeed; m.finishing = on; syncFightTimeScale(m); }
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+  && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
@@ -52642,6 +52227,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
+  if(m.over) battle1Finishing(m, false);
   if(m.over && m.loot1 && !m.loot1.paid){ try{ await loot1Gather(m); }catch(e){ console.warn('loot1', e); } if(matchState !== m) return; } // 2026-12-24 (package LOOT1): the magnet gathers the fight's drops, won or lost; a Quit during it ends here
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1
@@ -52714,7 +52300,7 @@ async function roundEndSettle(m){
   try{ roundEndClear(); }catch(e){}
   const pause = roundEndPauseMs(m); if(pause > 0 && matchState === m) await sleep(pause);
 }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function sleep(ms){ return new Promise(r=>setTimeout(r, typeof matchState !== 'undefined' && matchState && matchState.finishing ? 0 : ms)); }
 // Card drag trail (2026-10-06, effects "Coming next"): a faint sparkle trail follows a hand card
 // while it's dragged. Throttled to one sparkle per 40 ms and at most 14 alive; none with reduced motion.
 // 2026-10-08 (user: "dragging a card over your hand then releasing it makes the card hang. It
@@ -54067,7 +53653,7 @@ function showCoachTip(tip, anchorEl){
     coachShield.addEventListener('click', ()=>{ b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
     document.body.appendChild(coachShield);
   }
-  document.body.appendChild(b);
+  document.body.appendChild(b); stackLater();
   if(tip.id === 'pl-need'){ const z = document.getElementById('dropDiscard'); if(z && !z.querySelector('.pitch-nudge')){ const t = document.createElement('span'); t.className = 'pitch-nudge'; t.setAttribute('aria-hidden', 'true'); t.textContent = TX('ui.onboard3-pitch'); z.appendChild(t); } } // 2026-11-28 (package ONBOARD3, fix 6): name the drop zone while the pitch lesson is up
   // Spotlight (2026-10-12, user: "During the tutorial, darken the screen, and point using a mouse or red markers to where
   // they should click"): guided steps dim everything but their target and point at it with a bobbing red marker. Neither
@@ -54261,7 +53847,7 @@ function hideCoachTip(){
   document.querySelectorAll('.coach-also').forEach(e=> e.classList.remove('coach-anchor', 'coach-also')); // 2026-11-19 (package REL3)
   if(coachOpen.fadeT) clearTimeout(coachOpen.fadeT);
   document.querySelectorAll('.pitch-nudge').forEach(e=> e.remove()); // ONBOARD3 (fix 6)
-  coachOpen = null;
+  coachOpen = null; stackLater();
   // 2026-10-31 (package UI12, GG1): a timed tutorial tip waits a moment after the tip before it; look again once that time is up
   coachLastClosedAt = Date.now();
   try{ if(matchState && matchState.mode === 'tutorial'){ const m = matchState; setTimeout(()=>{ if(matchState === m && !m.over && !coachOpen) maybeShowCoachTip(); }, COACH_TIMED_GAP_MS + 60); } }catch(e){}
@@ -54658,23 +54244,28 @@ function cos2OpenWardrobe(tab){
   ov.hidden = false; cos2RenderWardrobe();
   setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
 }
-function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); else if(currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(document.getElementById('playSubBody')); }
+function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); }
+// 2026-12-25 (package EXSHELL1): the wardrobe also sits inside the Expedition's profile (#cos2Inline, its data-cats), without the window around it
+function cos2Host(){ const o = document.getElementById('cos2Overlay'); return o && !o.hidden ? o : document.getElementById('cos2Inline'); }
 function cos2RenderWardrobe(){
-  const ov = document.getElementById('cos2Overlay'); if(!ov || ov.hidden) return;
+  const ov = cos2Host(); if(!ov || ov.hidden) return;
+  const inline = ov.id === 'cos2Inline', order = inline ? ov.dataset.cats.split(' ') : COS2_CAT_ORDER; if(!order.includes(cos2Tab)) cos2Tab = order[0];
   const ctx = cos2Ctx(), c = COS.load(), av = loadAvatar(), cats = COS.catalogue.categories, keepX = (ov.querySelector('.cos2-tabs') || {}).scrollLeft || 0;
-  const tabs = COS2_CAT_ORDER.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items, own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
+  const show = it=> !inline || COS.isOwned(it.id, c) || (it.source || {}).kind === 'expedition'; // 2026-12-25 (EXLOOP1 review)
+  const tabs = order.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items.filter(show), own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
     return `<button type="button" class="cos2-tab${on ? ' is-on' : ''}${nw ? ' has-new' : ''}" role="tab" aria-selected="${on}" data-cos2-tab="${cat}"><span aria-hidden="true">${cat === 'profile' ? '📇' : escapeHtml(cats[cat].glyph)}</span><b>${escapeHtml(TX(COS2_CAT_TX[cat]))}</b>${cat === 'profile' ? '' : `<small>${own}/${items.length}</small>`}</button>`; }).join('');
-  ov.innerHTML = `<div class="modal cos2-modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}">
-    <button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
+  const pcard = ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'}), top = document.querySelector('.ex6-card'); if(inline && top) top.innerHTML = pcard;
+  ov.innerHTML = `<div class="modal cos2-modal"${inline ? '' : ` role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}"`}>
+    ${inline ? '' : `<button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
     <h3 class="cos2-h">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</h3>
-    <div class="cos2-preview">${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'})}</div>
+    <div class="cos2-preview">${pcard}</div>`}
     <div class="cos2-tabs" role="tablist">${tabs}</div>
-    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx) : cos2GridHTML(cos2Tab, c, ctx)}</div></div>`;
+    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx, inline) : cos2GridHTML(cos2Tab, c, ctx, show)}</div></div>`;
   const row = ov.querySelector('.cos2-tabs'); if(row){ row.scrollLeft = keepX; syncSubtabsFade(row); }
   if(cos2Tab !== 'profile') COS.markSeen(cats[cos2Tab].items.map(it=> it.id));
 }
-function cos2GridHTML(cat, c, ctx){
-  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor';
+function cos2GridHTML(cat, c, ctx, show){
+  const items = COS.catalogue.categories[cat].items.filter(show || (()=> true)), isDecor = cat === 'decor';
   // 2026-12-02 (package PERSONAL3): every card wears its own skin; a finish counts only once picked (none: each copy's own)
   const worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : cat === 'card-skin' ? items.filter(it=> COS.worn(COS.skinSlot(it.card), c) === it.id).map(it=> it.id) : cat === 'foil' ? [c.worn.foil] : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
   const slots = isDecor ? `<div class="cos2-slots">${COS2_DECOR.map((s, i)=>{ const open = COS.slotOpen(s, ctx), w = COS.item(COS.worn(s, c)), spec = (COS.slots().find(x=> x.id === s) || {}).unlock, on = s === cos2DecorSlot;
@@ -54684,7 +54275,7 @@ function cos2GridHTML(cat, c, ctx){
     return `<button type="button" class="cos2-tile${own ? '' : ' is-locked'}${on ? ' is-on' : ''}${nw ? ' is-new' : ''}${it.id === cos2Sel ? ' is-sel' : ''}" data-cos-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" aria-pressed="${on}">
       <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(_t(it.name))}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
   const sel = cos2Sel ? COS.item(cos2Sel) : null;
-  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
+  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) && !document.getElementById('cos2Inline') ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
   return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}${cat === 'name-effect' ? cos2GradPickerHTML(c) : ''}`;
 }
 // 2026-12-02 (package UIQUICK3, owner: "the colour within each letter itself follows a gradient we can pick"): 2-3 stops and four presets for a gradient name effect
@@ -54698,11 +54289,12 @@ function cos2GradPickerHTML(c){
     <button type="button" class="btn small" data-cos2-greset ${cur ? '' : 'disabled'}>${escapeHtml(TX('ui.uq3-grad-reset'))}</button></div>`;
 }
 function cos2SetGrad(g){ COS.setProfile({nameGrad: g}); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
-function cos2ProfileTabHTML(ctx){
+function cos2ProfileTabHTML(ctx, inline){ // inline: the Expedition's card editor, its own badges only (2026-12-25, EXLOOP1 review)
   const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
-  const claimed = cos2EarnedBadges(expProgPeek()), shownB = prof.badges.filter(id=> claimed.some(d=> d.id === id)).length; // 2026-12-25 (EXPASYNC5L-2): Expedition badges too
+  const claimed = cos2EarnedBadges(expProgPeek()).filter(d=> !inline || /^ex:/.test(d.id)), shownB = prof.badges.filter(id=> claimed.some(d=> d.id === id)).length; // 2026-12-25 (EXPASYNC5L-2): Expedition badges too
   const badges = claimed.length ? claimed.map(d=>{ const on = prof.badges.includes(d.id);
     return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-badge="${escapeAttr(d.id)}" aria-pressed="${on}" ${!on && shownB >= nB ? 'disabled' : ''}><span aria-hidden="true">${escapeHtml(d.icon || '🏅')}</span> ${escapeHtml(_t(d.title))}</button>`; }).join('') : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-badges-none'))}</p>`;
+  if(inline) return `<h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-badges'))} <small>${Math.min(shownB, nB)}/${nB}</small></h4><div class="cos2-picks">${badges}</div>`;
   const openIds = PU.stats.filter(s=> COS.unlocked(s.unlock, ctx)).map(s=> s.id), shownL = prof.statLines.filter(id=> openIds.includes(id)).length;
   const stats = PU.stats.map(s=>{ const open = openIds.includes(s.id), on = open && prof.statLines.includes(s.id);
     return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-stat="${s.id}" aria-pressed="${on}" ${!open || (!on && shownL >= nL) ? 'disabled' : ''}>${open ? '' : '🔒 '}${escapeHtml(TX(COS2_STAT_TX[s.id]))}${open ? '' : ` <small>${escapeHtml(cos2HintText(s.unlock))}</small>`}</button>`; }).join('');
@@ -54715,7 +54307,7 @@ function cos2ProfileTabHTML(ctx){
     <label class="cos2-check">${escapeHtml(TX('ui.cos2-showcase'))} <select data-cos2-showcase ${scOpen ? '' : 'disabled'}><option value="">${escapeHtml(TX('ui.cos2-none'))}</option>${owned.map(id=> `<option value="${escapeAttr(id)}"${prof.showcaseCard === id ? ' selected' : ''}>${escapeHtml(defs[id].name)}</option>`).join('')}</select>${scOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(scSpec))}</small>`}</label>`;
 }
 function cos2WardrobeClick(e){
-  const ov = document.getElementById('cos2Overlay'); if(e.target === ov){ cos2CloseWardrobe(); return; }
+  const ov = cos2Host(); if(ov && ov.id === 'cos2Overlay' && e.target === ov){ cos2CloseWardrobe(); return; }
   const b = e.target.closest('button'); if(!b || b.disabled) return;
   if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
   if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
@@ -65687,6 +65279,17 @@ function nav5Wire(root){
     const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); });
 }
 // NAV5:END
+// 2026-12-25 (package VFXREEL1, owner 15:54: "For admins only ... a rapid vfx feature of our foil treatments, rarity treatments, all our effects ...
+// accessible from the main menu"): one Admin button on Home; the reel is its own script (bramblewood-vfxreel.js, tools/build/vfxreel.py), fetched on the tap.
+function adminReelBtn(root){
+  const host = adminModeEnabled && (root.querySelector('.n5-foot') || root.querySelector('.home-menu')); if(!host) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hv2-chip'; b.id = 'adminReelBtn'; b.translate = false;
+  b.innerHTML = '<span aria-hidden="true">🎬</span><b>Effects reel</b>'; b.addEventListener('click', adminReelOpen); host.appendChild(b);
+}
+function adminReelOpen(){
+  if(!adminModeEnabled) return Promise.resolve();
+  return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
+}
 function renderHome(){
   const root = document.getElementById('view-home');
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
@@ -65704,7 +65307,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  nav5Wire(root);
+  nav5Wire(root); adminReelBtn(root);
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
@@ -67370,7 +66973,7 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'}, // 2026-12-06 (NAV4): the deck page's own My Decks | Simulator row is this row's now
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏡', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
+  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
 ];
 // 2026-12-25 (UISWARM1-VILLAGE): 0 until Map 11 (the estate) is cleared, then a step each at Maps 13, 15 and 20
 function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
@@ -67536,28 +67139,27 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-19 (UIUX1-E, E2): the left rail: Lumber / Energy chips (a phone: both castles' Health too; from 900 px the castles are images in the rails, see the UIUX1E2 CSS) and the rails' board-edge offsets; read-only, so it never blocks a drag
+// 2026-12-25 (BATTLE1, board "Brambles as big as cards, centre strip with pips"): the brambles are card tiles in the Deck rows; hand, deck and Lumber sit on the
+// board's middle line, yours left of centre and the enemy's right, justified outwards (was a left rail). Also keeps the tools' rail at the board's edge.
 function fightRailSync(){
-  let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
-  if(!on){ if(r) r.hidden = true; return; }
-  if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', _t('Castle')); document.body.appendChild(r); }
-  const me = viewerHandPid(m), foe = me === 1 ? 2 : 1, hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
-  const chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
-    return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
-  const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
-  r.hidden = false; handCentre();
-  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the rails, castles and hand follow the frame when the fit widens it
-  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); } // 2026-12-19 (UIUX1-E2): the rails and castles sit beside the board, never further than the window allows
-  if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
-  r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
+  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
+  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
+  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
+  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
+    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
+  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
+  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
+  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  handCentre();
+  const bf = document.getElementById('battlefieldEl');
+  if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the tools and hand follow the frame when the fit widens it
+  { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; document.documentElement.style.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px'); }; mk(); requestAnimationFrame(mk); }
 }
-// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; risen over the hand or while touched, retreated over the board; CSS retreats it in the battle
+// HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; a few px up over the hand or while touched, a few px down over the board and in the battle (BATTLE1, 2026-12-25)
 function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
   const strip = document.getElementById('handStrip'), bf = document.getElementById('battlefieldEl'); if(!strip || !bf || !document.body.classList.contains('bw-in-match')) return null;
   const at = el=>{ let x = 0, y = 0; for(let e = el; e; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {l: x - scrollX, t: y - scrollY, r: x - scrollX + el.offsetWidth, b: y - scrollY + el.offsetHeight}; };
-  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 7.5; // the stylesheet's angle (a card's computed one is mid-transition after a render)
+  const fanDeg = parseFloat(getComputedStyle(strip).getPropertyValue('--fan-deg')) || 4; // the stylesheet's angle (a card's computed one is mid-transition after a render)
   const s = at(strip), cs = [...strip.querySelectorAll(':scope > .card-tile')].map(c=>{ const q = at(c), lean = Math.sin((parseFloat(c.style.getPropertyValue('--fan')) || 0) * fanDeg * Math.PI / 180) * (q.b - q.t) / 2, x = -strip.scrollLeft; return {l: Math.max(s.l, q.l + x) + lean, r: Math.min(s.r, q.r + x) + lean, t: q.t, b: q.b}; }); // the fan leans a card's middle sideways
   const own = [...strip.querySelectorAll(':scope > .card-tile')], cardsW = own.length ? own[own.length - 1].offsetLeft + own[own.length - 1].offsetWidth - own[0].offsetLeft : 0;
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
@@ -67569,7 +67171,8 @@ function handCentre(again){
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
-  const room = 2 * Math.min(g.bfC - left, limit - g.bfC) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
+  const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
+    room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
   if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
   if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
@@ -67579,7 +67182,7 @@ function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
   const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
-  const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
+  const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
 if(typeof document !== 'undefined'){
@@ -67615,7 +67218,7 @@ function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); } // 2026-12-06 (NAV4): the title is the Tier 1 page's name on every page (the Forge read "Codex": it is drawn in the Codex view)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
-try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
 //  - The street (#marketStreet, a fixed layer behind the page, shown only on the Shop): timber shopfronts with arched doors (one ajar
@@ -68200,7 +67803,7 @@ function renderNest(){
   // i need to see how much i hold. e.g. in the nest"): the wallet row (neWalletHTML) under the title, on both tabs.
   if(nestTab === 'recruits'){ nestTab = 'eggs'; nestOpenYoungOnce = true; }
   if(nestTab !== 'upgrades') nestTab = 'eggs';
-  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(art/battlefields/${NEST_GROUNDS[g][0]}.png)`;
+  const ground = NEST_GROUNDS[nestState().ground] ? nestState().ground : 'meadow', art = g=> `url(${artUrl('battlefields/' + NEST_GROUNDS[g][0])})`; // 2026-12-25 (BATCHFIX2): through artUrl, as every run-time art/ URL
   root.style.setProperty('--ground', art(ground));
   root.innerHTML = `<div class="panel"><h2 class="sr-only">🪺 The Nest</h2>
       <div class="nest-top">${neWalletHTML(['gold', 'dust', 'kibble'])}<div class="nest-grounds">${Object.keys(NEST_GROUNDS).map(g=> `<button type="button" data-ground="${g}" aria-pressed="${g === ground}" aria-label="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" title="${escapeAttr(TX(NEST_GROUNDS[g][1]))}" style="background-image:${art(g)}"></button>`).join('')}</div></div>

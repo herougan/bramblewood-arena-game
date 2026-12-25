@@ -43,9 +43,11 @@ const SCREENS = {home: "switchTab('home')", codex: "codexSubTab='browse'; switch
       for(const js of ["codexSubTab='browse'; switchTab('codex'); setTimeout(()=>document.querySelector('[data-ib=filters]').click(), 400) /* 2026-12-18 (UIUX1-B): the kind chips live in the filter sheet */", "bwSheetClose(); codexSubTab='forge'; switchTab('codex')", "switchTab('achievements')"]){
         await pg.evaluate(`(async()=>{ ${js} })()`); await pg.waitForTimeout(1500);
         const r = await pg.evaluate(()=>[...document.querySelectorAll('.chip')].filter(e=> e.getBoundingClientRect().width > 2 && !e.closest('.forge-modes,.facility-tabs,.ux-cx-level')).map(e=>{ const s = getComputedStyle(e), sel = e.matches('.on,.is-on,[aria-pressed="true"]');
-          return {h: e.closest('.bw-sheet') ? 40 /* 2026-12-18: the sheet's list rows are 44 px by design */ : Math.round(e.getBoundingClientRect().height), fs: s.fontSize, br: s.borderTopLeftRadius, sel, bg: sel ? s.backgroundColor : '', c: sel ? s.color : ''}; }));
-        ok(r.length >= 3, js + ': chips shown (' + r.length + ')');
-        for(const c of r){ seen.h = seen.h || {}; seen.h[c.h >= 40 && c.h <= 41 ? 40 : c.h] = 1; seen.fs = seen.fs || {}; seen.fs[c.fs] = 1; if(c.sel){ seen.bg = seen.bg || {}; seen.bg[c.bg + '/' + c.c] = 1; } } }
+          // 2026-12-25 (BATCHFIX2): the Forge is one dark room in both themes (UISWARM1-FORGE), so "the same look" is each chip wearing its own scope's --accent / --accent-ink
+          const pr = document.createElement('i'); pr.style.cssText = 'background:var(--accent);color:var(--accent-ink)'; e.parentElement.appendChild(pr); const want = getComputedStyle(pr), own = sel && s.backgroundColor === want.backgroundColor && s.color === want.color; pr.remove();
+          return {h: e.closest('.bw-sheet') ? 40 /* 2026-12-18: the sheet's list rows are 44 px by design */ : Math.round(e.getBoundingClientRect().height), fs: s.fontSize, br: s.borderTopLeftRadius, sel, own, bg: sel ? s.backgroundColor : '', c: sel ? s.color : ''}; }));
+        ok(r.length >= (/'forge'/.test(js) ? 2 : 3), js + ': chips shown (' + r.length + ')'); // 2026-12-25 (BATCHFIX2): UIFILTER1-1, the Forge keeps one primary control (All / Ready); the rest moved to its icon bar
+        for(const c of r){ seen.h = seen.h || {}; seen.h[c.h >= 40 && c.h <= 41 ? 40 : c.h] = 1; seen.fs = seen.fs || {}; seen.fs[c.fs] = 1; if(c.sel){ seen.bg = seen.bg || {}; seen.bg[c.own ? 'accent' : c.bg + '/' + c.c] = 1; } } }
       ok(Object.keys(seen.h).length === 1 && Object.keys(seen.fs).length === 1, 'chips on the Codex, Forge and Achievements share one height and font size (' + Object.keys(seen.h) + ' / ' + Object.keys(seen.fs) + ')');
       ok(seen.bg && Object.keys(seen.bg).length === 1, 'a selected chip looks the same everywhere (' + Object.keys(seen.bg || {}).join(' ; ') + ')');
       await pg.close(); }

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // 2026-12-19 (package UIUX1-E, owner 12-16 22:59: "Existing battle board is good but, hand can be shown like 2."): the fight's hand fans low with bigger cards and a cost pip each,
-// a left rail of both castles' Health / Lumber, a right rail (bar on a phone) of 44 px icon tools with aria-labels, Pass at the bottom right; dragging a card still plays it.
+// both sides' Lumber / hand / deck on the board's middle line, a right rail (bar on a phone) of 44 px icon tools with aria-labels, Pass at the bottom right; dragging a card still plays it.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 ok(!/setInterval\([^\n]*fightRailSync/.test(app) && !/\n  lean = null;/.test(app), 'no 400 ms rail timer; the camera rests on the units');
-ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand is 92 px wide cards');
+ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:clamp\(62px, var\(--mb2-bw, 75px\), 92px\)/.test(tpl), 'the phone hand is the board\'s card size');
 { const fb = new Function(app.match(/function speedFallback[^\n]*/)[0].replace(/\/\/.*$/, '') + '; return speedFallback;')(); // a kept 4x with 5x open falls back to 3x
   ok(fb(4, [1, 1.5, 2, 3, 5, 0.5]) === 3 && fb(5, [1, 5]) === 5 && fb(6, [1, 1.5]) === 1.5, 'saved-speed fallback: 4x with 5x open gives 3x'); }
 ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
@@ -36,25 +36,22 @@ async function browser(){
         inView: cs.every(c=> { const r = R(c); return r.left >= -2 && r.right <= innerWidth + 3; }), ox: document.documentElement.scrollWidth - innerWidth }; })()`);
     const L = w + ': ';
     ok(info.n >= 3, L + 'a full hand (' + info.n + ')');
-    ok(info.w >= (w < 561 ? 88 : 88), L + 'hand cards >= 88 px wide (' + info.w + ')');
+    ok(info.w >= (w < 561 ? 60 : 88), L + 'hand cards the board\'s size (' + info.w + ' px)'); // 2026-12-25 (BATTLE1): one card size
     ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
     ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
-    ok(info.rail && info.rail.chips >= (w >= 900 ? 1 : 4) && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    ok(info.rail && info.rail.chips >= 6 && info.rail.l >= 0 && info.rail.pe === 'none' && info.rail.lbl, L + 'the centre strip: both sides\' Lumber, hand and deck, labelled, click-through ' + JSON.stringify(info.rail)); // 2026-12-25 (BATTLE1)
     if(w === 1024 || w === 1366) ok(info.last <= info.passL + 1 || !info.passL, L + 'the last hand card ends left of Pass (' + info.last + ' vs ' + info.passL + ')');
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
-    // UIUX1-E2: from 900 px both castles ride the rails (the left one above yours chips, the right one above the tools), Health shows once, the board's cards are taller, a hit lands on the rail castle
+    // 2026-12-25 (BATTLE1, newer than UIUX1-E2): both brambles are card-sized tiles in the Deck rows, on screen; a hit lands on the bramble
     if(w >= 900){
-      await pg.evaluate("Promise.all([hqTileEl('A'), hqTileEl('B')].flatMap(e=> e.getAnimations()).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(800);
       await settle(pg);
-      const ce = await pg.evaluate(`(()=>{ const R = e=> e.getBoundingClientRect(), a = hqTileEl('A'), b = hqTileEl('B'), bar = document.getElementById('nav3FightBar'), rl = document.getElementById('fightRailL'); const ra = R(a), rb = R(b); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
-        return {a: [Math.round(ra.left), Math.round(ra.right), Math.round(ra.bottom)], aTop: Math.round(ra.top), railBot: Math.round(R(rl).bottom), a2: (()=>{ const row = document.querySelector('.bottom-play-row'); row.classList.add('is-turn-played'); const q = R(a); row.classList.remove('is-turn-played'); return [Math.round(q.left), Math.round(q.top)]; })(), b: [Math.round(rb.left), Math.round(rb.right), Math.round(rb.bottom)], vw: innerWidth, barTop: Math.round(R(bar).top), railTop: Math.round(R(rl).top), railL: R(rl).right,
-          hpChips: [...document.querySelectorAll('.fr-chip.fr-hp')].filter(x=> x.getClientRects().length).length, flashIsRail: !!fl && fl === b && R(fl).left > R(document.getElementById('battlefieldEl')).right, bfL: R(document.getElementById('battlefieldEl')).left, bfR: R(document.getElementById('battlefieldEl')).right, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0, top: Math.round(R(document.querySelector('.top-play-row')).height) }; })()`);
-      ok(ce.b[0] > ce.bfR && ce.b[1] <= ce.vw - 6 && ce.a[1] <= ce.bfL && ce.aTop >= ce.railBot - 2 && ce.b[2] <= ce.barTop + 4 && ce.a2[0] === ce.a[0] && ce.a2[1] === ce.aTop, L + 'a castle in each rail, above the chips / tools ' + JSON.stringify(ce));
-      ok(ce.hpChips === 0, L + 'Castle Health shows once (on the castle image), no duplicate chips (' + ce.hpChips + ')');
-      ok(ce.flashIsRail, L + 'a castle hit flashes the rail castle');
-      if(w === 1366) ok(ce.mcw >= 140, L + 'the board cards are bigger than before (134 px) at 1366x860 (' + ce.mcw + ')');
+      const ce = await pg.evaluate(`(()=>{ const a = hqTileEl('A'), b = hqTileEl('B'), c = document.querySelector('#handStrip > .card-tile'); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
+        return {w: [a.offsetWidth, b.offsetWidth, c.offsetWidth], on: [a, b].every(e=> { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), flash: !!fl && fl === b, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0}; })()`);
+      ok(ce.on && Math.abs(ce.w[0] - ce.w[2]) <= 2 && Math.abs(ce.w[1] - ce.w[2]) <= 2, L + 'each bramble is a card-sized tile, on screen ' + JSON.stringify(ce));
+      ok(ce.flash, L + 'a castle hit flashes the bramble');
+      if(w === 1366) ok(ce.mcw >= 120, L + 'the board cards at 1366x860 (' + ce.mcw + ')');
     }
     // drag a card to my row: it leaves the hand
     const before = info.n;
@@ -88,14 +85,15 @@ async function browser(){
         const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
         const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
         const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right)), pitch = cs.length ? (rx - lx - cs[0].width) / (Math.max(${n}, 2) - 1) : 0;
-        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, pan: document.getElementById('battlefieldEl').classList.contains('pannable'), bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
+        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: 0, strip: [...document.querySelectorAll('#fightRailL .fr-side')].reduce((n, s)=>{ const a = s.getBoundingClientRect(); return n + [...document.querySelectorAll('.board-card[data-uid], .battlefield-divider > :not(#fightRailL)')].filter(e=>{ const b = e.getBoundingClientRect(); return b.width && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1; }).length; }, 0), railR: rr ? rr.getBoundingClientRect().left : innerWidth, pan: document.getElementById('battlefieldEl').classList.contains('pannable'), bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
       const b7 = await pg.evaluate(board(7)), b10 = await pg.evaluate(board(10));
       ok(b7.n >= 14 && b10.n >= 20, L + 'boards built (' + b7.n + ', ' + b10.n + ')');
       ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
-      ok(b7.bl >= b7.railL - 1 && b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({l: b7.bl, rl: b7.railL, r: b7.br, rr: b7.railR}) + ')');
+      ok(b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({r: b7.br, rr: b7.railR}) + ')');
+      ok(b7.strip === 0, L + 'the centre strip covers no card and no pill on the middle line (' + b7.strip + ')');
       ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
       // 2026-12-23 (BATTLE2): the max zoom-out: 10 a side (11 columns) frames 9, the outer units are cut at the frame, cards keep a 9-column size
-      ok(b10.w <= b7.w * 1.015 /* RES3 settles the window fit within 1.5% between two renders */ && b10.bw / b10.pitch >= 8.6 && (b10.bw / b10.pitch <= 9.9 || b10.minVis >= 0.99) && b10.minVis < 0.9 && b10.pan, L + '10 a side: the zoom stops at 9 columns, the rest covered, the board pans (' + (b10.bw / b10.pitch).toFixed(2) + ' columns, seen ' + b10.minVis.toFixed(2) + ', pan ' + b10.pan + ', card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
+      ok(b10.w <= b7.w * 1.015 /* RES3 settles the window fit within 1.5% between two renders */ && b10.bw / b10.pitch >= 8.6 && (b10.bw / b10.pitch <= 9.9 || b10.minVis >= 0.99) && (b10.minVis >= 0.99 /* 2026-12-25 (BATTLE1): the shared size is smaller, all 10 can fit */ || (b10.minVis < 0.9 && b10.pan)), L + '10 a side: the zoom stops at 9 columns, the rest covered, the board pans (' + (b10.bw / b10.pitch).toFixed(2) + ' columns, seen ' + b10.minVis.toFixed(2) + ', pan ' + b10.pan + ', card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
     }
     // ---- 2026-12-23 (BATTLE2): hand one size, centred on the board, its poses; every tool acts; field layers under the cards; nothing off the frame's edge
     await pg.mouse.move(2, h - 2); await pg.evaluate("document.documentElement.classList.remove('bw-resolving'); adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7')"); // a fresh fight: the drag above set a round going
@@ -103,20 +101,28 @@ async function browser(){
     const HAND = `(()=>{ const lw = document.querySelector('#leaderWidgetWrap'), cs = [...document.querySelectorAll('#handStrip > .card-tile')], all = cs.concat(lw ? [lw.querySelector('.card-tile')] : []), bf = document.getElementById('battlefieldEl').getBoundingClientRect(), lr = lw.getBoundingClientRect(), last = cs[cs.length - 1].getBoundingClientRect();
       return {sizes: [...new Set(all.map(c=> c.offsetWidth + 'x' + c.offsetHeight))], dc: (lr.left + (last.left + last.right) / 2 + cs[0].offsetWidth / 2) / 2 - (bf.left + bf.right) / 2, pose: document.documentElement.dataset.hand || '', ty: parseFloat((getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0), sh: document.documentElement.scrollHeight - innerHeight, dbg: [document.documentElement.style.cssText.slice(0, 40), Math.round(bf.left), Math.round(lr.left), cs.map(c=> Math.round(c.getBoundingClientRect().left)), Math.round(handBox().l), Math.round(handBox().r)]}; })()`;
     const pose = async ()=>{ await pg.evaluate("new Promise(f=> requestAnimationFrame(()=> requestAnimationFrame(f)))"); await pg.evaluate("Promise.all(document.getElementById('handStrip').getAnimations({subtree: true}).filter(a=> a.effect.getComputedTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{})))"); await pg.waitForTimeout(400); return pg.evaluate(HAND); };
+    await pg.waitForFunction("!document.documentElement.classList.contains('bw-resolving')", null, {timeout: 60000}).catch(()=>{}); // a slow runner still plays the opening upkeep
     await settle(pg); const h0 = await pose();
     ok(h0.sizes.length === 1, L + 'every hand card, the leader too, is one size ' + h0.sizes);
-    ok(Math.abs(h0.dc) <= 2, L + 'the hand is centred on the board (' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
+    // 2026-12-25 (BATTLE1, owner: "make all the cards the same size"): hand = board (from 900 px the Deck and Environment too), no card faded
+    const bs = await pg.evaluate(`(()=>{ const wh = s=> [...document.querySelectorAll(s)].filter(e=> e.getClientRects().length).map(e=> e.offsetWidth), hand = wh('#handStrip > .card-tile'); return {hand: hand[0], others: wh('.board-row > .board-card' + (innerWidth >= 900 ? ', .env-card, #deckWidgetBottom, .graveyard-pile' : '')), faded: [...document.querySelectorAll('#handStrip > .card-tile:not(.unplayable)')].filter(c=> +getComputedStyle(c).opacity < 1).length}; })()`);
+    ok(bs.others.every(x=> Math.abs(x - bs.hand) <= 2) && bs.faded === 0, L + 'the hand is the board\'s card size, no playable card faded ' + JSON.stringify(bs));
+    const fit = await pg.evaluate(`(()=>{ const g = handBox(), own = [...document.querySelectorAll('#handStrip > .card-tile')], p = document.getElementById('n3fPass'), pr = p && p.getClientRects().length ? p.getBoundingClientRect() : null;
+      const same = r=> r.top < g.strip.b && r.bottom > g.strip.t; let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(e=>{ const r = e.getBoundingClientRect(); if(same(r) && r.right < g.bfC) left = Math.max(left, r.right + 6); });
+      const limit = pr && same(pr) && pr.left > g.bfC ? pr.left - 6 : document.documentElement.clientWidth - 4, need = own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW);
+      return need <= 2 * Math.min(g.bfC - left, limit - g.bfC); })()`);
+    ok(fit ? Math.abs(h0.dc) <= 2 : h0.dc > 0, L + 'the hand is centred on the board; off centre (to the right) only when it does not fit (fits ' + fit + ', ' + h0.dc.toFixed(1) + ' px) ' + JSON.stringify(h0.dbg));
     const hb = await pg.evaluate("(()=>{ const g = handBox(), dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0; return {x: (g.l + g.r) / 2 + dx, y: g.t + g.h * .6, over: (g.bfB - 60), gap: g.bfB + 6}; })()");
-    const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y < -5 : ${sign} > 0 ? y > 20 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
+    const rest = sign=> pg.waitForFunction(`(()=>{ const y = parseFloat(getComputedStyle(document.getElementById('handStrip')).translate.split(' ')[1]) || 0; return ${sign} < 0 ? y <= -3 : ${sign} > 0 ? y >= 3 : y === 0; })()`, null, {timeout: 8000}).catch(()=>{}); // a loaded box draws frames late
     await pg.mouse.move(hb.x, hb.y); await rest(-1); const h1 = await pose();
     await pg.mouse.move(w / 2, hb.over - 40); await rest(1); const h2 = await pose();
     await pg.mouse.move(w < 900 ? w / 2 : 2, w < 900 ? hb.gap : h - 2); await rest(0); const h3 = await pose();
-    ok(h1.pose === 'up' && h1.ty < -5 && h2.pose === 'down' && h2.ty > 20 && h3.pose === '' && h3.ty === 0, L + 'hover: risen over the hand, retreated over the board, neutral otherwise ' + JSON.stringify([h1.pose, h1.ty, h2.pose, h2.ty, h3.pose]));
+    ok(h1.pose === 'up' && h1.ty <= -3 && h1.ty >= -8 && h2.pose === 'down' && h2.ty >= 3 && h2.ty <= 8 && h3.pose === '' && h3.ty === 0, L + 'hover: a few px up over the hand, a few px down over the board, neutral otherwise ' + JSON.stringify([h1.pose, h1.ty, h2.pose, h2.ty, h3.pose]));
     ok(h2.sh <= h0.sh + 1, L + 'a retreated hand adds no page scroll (' + h0.sh + ' -> ' + h2.sh + ')');
     const t = await pg.evaluate("(()=>{ const c = document.querySelector('#handStrip > .card-tile'), ev = n=> { const e = new Event(n, {bubbles: true}), p = [{clientX: 5, clientY: 5, identifier: 1, target: c}]; Object.defineProperties(e, {touches: {value: n === 'touchend' ? [] : p}, changedTouches: {value: p}}); c.dispatchEvent(e); }; ev('touchstart'); const a = document.documentElement.dataset.hand; ev('touchend'); return [a, document.documentElement.dataset.hand || '']; })()");
     ok(t[0] === 'up' && t[1] === '', L + 'touch: risen only while a hand card is touched ' + JSON.stringify(t));
     await pg.evaluate("document.documentElement.classList.add('bw-resolving')"); await pg.mouse.move(hb.x, hb.y); await rest(1); const h4 = await pose();
-    ok(h4.ty > 20, L + 'retreated during the battle, even under the pointer (' + h4.ty + ')');
+    ok(h4.ty >= 3 && h4.ty <= 8, L + 'a few px down during the battle, even under the pointer (' + h4.ty + ')');
     await pg.evaluate("document.documentElement.classList.remove('bw-resolving')"); await pg.mouse.move(2, h - 2);
     const fx = await pg.evaluate(`(()=>{ const bf = document.getElementById('battlefieldEl'), inner = document.getElementById('battlefieldInner'), z = c=>{ const e = document.createElement('div'); e.className = c; bf.appendChild(e); const v = +getComputedStyle(e).zIndex || 0; e.remove(); return v; }; SkillFX.cloudShadows(bf, true);
       const o = {inner: +getComputedStyle(inner).zIndex, under: ['field-fx field-fog', 'field-fx field-heat', 'field-snow', 'dark-veil', 'sky-fx', 'night-veil', 'tide-scene', 'bf-cave-lamp', 'cold-wave', 'raid-tide-crest', 'fxb-flayer', 'fxv-field', 'night-cursor-light', 'w2-clouds is-under'].map(c=> [c, z(c)]), over: getComputedStyle(bf.querySelector(':scope > .w2-clouds:not(.is-under)')).zIndex}; SkillFX.cloudShadows(bf, false); o.left = bf.querySelectorAll(':scope > .w2-clouds').length; return o; })()`);

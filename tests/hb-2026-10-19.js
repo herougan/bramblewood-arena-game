@@ -19,7 +19,7 @@ let pass = 0, fail = 0; const ok = (c, m)=>{ if(c) pass++; else { fail++; consol
 
 // ---------- 1. the apply tool on a temp tree ----------
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'hb-'));
-['tools/hub/apply_balance_edits.js', 'bramblewood-budget.js', 'canonical/skill-costs.json', 'canonical/cards.json', 'canonical/raids.json', 'canonical/raid-bosses.json', 'canonical/special-monsters.json']
+['tools/hub/apply_balance_edits.js', 'tools/lib/gzfs.js', 'bramblewood-budget.js', 'canonical/skill-costs.json', 'canonical/cards.json', 'canonical/raids.json', 'canonical/raid-bosses.json', 'canonical/special-monsters.json']
   .forEach(f=>{ fs.mkdirSync(path.dirname(path.join(T, f)), {recursive: true}); fs.copyFileSync(path.join(ROOT, f), path.join(T, f)); });
 fs.mkdirSync(path.join(T, 'docs', 'balance'), {recursive: true});
 const raids0 = JSON.parse(fs.readFileSync(path.join(T, 'canonical/raids.json'), 'utf8')), rb0 = JSON.parse(fs.readFileSync(path.join(T, 'canonical/raid-bosses.json'), 'utf8'));

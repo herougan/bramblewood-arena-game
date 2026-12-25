@@ -1,0 +1,166 @@
+  /* ROGUE2_UI (2026-12-16, package ROGUE5): the Expedition's screens; tokens only */
+  .ex{display:flex; flex-direction:column; gap:12px; width:min(560px,100%); margin:0 auto; padding-bottom:24px;} .ex .panel{margin:0;}
+  .ex h1, .ex h2{margin:0; font-family:'Baloo 2';} .ex h2{font-size:18px;} .ex-title{font-size:30px;}
+  .ex-center{display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;} .ex-center .btn{width:100%; max-width:380px;} .ex-center .btn .ex-s{display:block; font-weight:500; font-size:12px; color:var(--ink-muted);}
+  .ex-center .btn.primary .ex-s{color:var(--accent-ink);} .ex-big{font-size:44px; line-height:1;} .ex-sub{margin:0; font-size:13px; color:var(--ink-muted);} .ex-tip{margin:0; font-size:13px; color:var(--ink-muted);} .ex-pill.ex-hl{outline:2px solid var(--accent); outline-offset:2px;} /* 2026-12-16 (ROGUE6): a tip line; the ❤ lit while the Traveller talks about it */ .ex-story{margin:0; font-size:16px;} .ex-score{margin:0; font-family:'Baloo 2'; font-size:22px;}
+  .ex-hud{display:flex; align-items:center; gap:6px; flex-wrap:wrap;} .ex-act{margin-left:auto; font:700 13px 'Baloo 2'; color:var(--page-ink);}
+  .ex-pill, .ex-x{display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink); font:700 14px 'Baloo 2';}
+  button.ex-pill, .ex-x{cursor:pointer;} .ex-x{width:36px; justify-content:center; padding:0;} .ex-pill b{color:var(--health);}
+  .ex-top{display:flex; align-items:center; gap:10px; color:var(--page-ink);} .ex-top h2{color:var(--page-ink);} .ex-army{display:flex; flex-direction:column; gap:8px;}
+  .ex-relics, .ex-chips, .ex-legend{display:flex; flex-wrap:wrap; gap:6px; margin:0; justify-content:center;} .ex-center .ex-chips{justify-content:center;}
+  .ex-relic, .ex-chip{display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); font:700 12px 'Baloo 2'; color:var(--ink);}
+  .ex-chip.on{background:var(--accent); border-color:var(--accent-strong); color:var(--accent-ink);}
+  .ex-thumbs{display:flex; flex-wrap:wrap; gap:6px;} .ex-starter .ex-thumbs{pointer-events:none;}
+  .ex-th{position:relative; width:46px; height:46px; flex:none; border-radius:8px; border:2px solid var(--surface-border); background:var(--surface-2); padding:0; overflow:hidden; display:block;}
+  .ex-th i{position:absolute; inset:0; background:center/contain no-repeat; image-rendering:pixelated;} button.ex-th{cursor:pointer;} .ex-th.sel{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent);}
+  .ex-th b{position:absolute; right:1px; bottom:0; font:800 11px 'Baloo 2'; color:var(--ink); background:var(--surface); border-radius:6px; padding:0 3px;}
+  .ex-th em{position:absolute; left:1px; top:0; font:800 10px 'Baloo 2'; font-style:normal; color:var(--accent-ink); background:var(--accent); border-radius:6px; padding:0 4px;}
+  .ex-starter{display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:100%; text-align:left; cursor:pointer; color:var(--ink); font:inherit;} .ex-starter b{font:800 18px 'Baloo 2';} .ex-starter .ex-s{color:var(--ink-muted);}
+  .ex-starter.sel{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent);} .ex-lock{opacity:.7;}
+  .ex-offer .card-tile{margin-bottom:10px;} .ex-offers{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:10px 0;}
+  .ex-offer{display:flex; flex-direction:column; align-items:center; gap:4px; width:112px; min-height:44px; padding:6px; border-radius:12px; background:var(--surface-2); border:2px solid var(--surface-border); color:var(--ink); cursor:pointer; font:inherit;}
+  .ex-offer:hover:not(:disabled), .ex-offer:focus-visible{border-color:var(--accent);} .ex-offer:disabled{opacity:.5; cursor:not-allowed;} .ex-offer.sold{opacity:.35;}
+  .ex-offer .ex-s{font-size:12px; color:var(--ink-muted);} .ex-offer .ex-boon, .ex-line .ex-s.ex-boon{font-weight:700; color:var(--ink);} .ex-price{font-weight:700;} .ex-ico{font-size:30px; font-style:normal;} .ex-text{justify-content:center; min-height:96px;}
+  .ex-list{display:flex; flex-direction:column; gap:8px; width:100%; margin:6px 0;} .ex-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .ex-line{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:10px 14px; border-radius:12px; background:var(--surface-2); border:2px solid var(--surface-border); color:var(--ink); cursor:pointer; text-align:left; font:inherit;}
+  .ex-line:hover:not(:disabled), .ex-line:focus-visible{border-color:var(--accent);} .ex-line:disabled{opacity:.5; cursor:not-allowed;} .ex-line i{font-style:normal; font-size:26px;} .ex-line > span{display:flex; flex-direction:column;} .ex-line .ex-s{color:var(--ink-muted); font-size:12px;}
+  /* ROGUE7 (2026-12-23, OWNER1223-ROGUE2): artefacts wear their rarity colour (a left edge, the rarity line), option tags, the kit headings */
+  .ex-art{border-left:6px solid var(--ex-rar, var(--surface-border));} .ex-line.ex-art .ex-rar{color:var(--ink); font-weight:700;} .ex-relic[style*="--ex-rar"]{border-color:var(--ex-rar); box-shadow:inset 3px 0 0 var(--ex-rar);}
+  .ex-line b .ex-tag{padding:0 8px; font-size:11px; margin-left:4px; vertical-align:middle;} .ex-kit-h{margin:4px 0; font:700 12px 'Baloo 2'; color:var(--ink-muted); text-align:left;}
+  .ex-offer.ex-art{border-left-width:6px;} .ex-offer .ex-s + .ex-s{line-height:1.25;}
+  .ex-mapwrap{padding:10px;} .ex-board{position:relative; height:clamp(380px,62vh,520px); border-radius:12px; background:var(--surface-2);}
+  .ex-board svg{position:absolute; inset:0; width:100%; height:100%;} .ex-board line{stroke:var(--ink-soft); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke;} .ex-board line.went{stroke:var(--accent); stroke-dasharray:none;}
+  .ex-n{position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; display:grid; place-items:center; font-size:25px; background:var(--surface); border:3px solid var(--surface-border); color:var(--ink); padding:0; font-family:inherit;}
+  .ex-n .ex-s{position:absolute; top:100%; margin-top:2px; white-space:nowrap; font:700 11px 'Baloo 2'; color:var(--ink);} .ex-n.boss{width:72px; height:72px; margin:-36px 0 0 -36px; font-size:34px; border-color:var(--attack);}
+  .ex-n i{font-style:normal;} .ex-n.done i, .ex-n.dim i{opacity:.5;} .ex-n.done{border-color:var(--accent);} .ex-n.next{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent); cursor:pointer; animation:exPulse 1.6s ease-in-out infinite;}
+  @keyframes exPulse{50%{transform:scale(1.08);}} @media (prefers-reduced-motion: reduce){ .ex-n.next{animation:none;} }
+  .ex-how summary{cursor:pointer; font:700 15px 'Baloo 2';} .ex-how ol{margin:8px 0 0; padding-left:20px; font-size:14px; color:var(--ink-muted);} .ex-how li{margin:4px 0;}
+  @media (max-width:560px){ .ex-title{font-size:26px;} .ex-offer{width:calc(50% - 8px); max-width:140px;} .ex-board{height:clamp(360px,58vh,520px);} }
+  /* 2026-12-24 (EXPASYNC5L): the v 4 Expedition: home (your card, the day, Start), the leader pick, the start cards, the HUD's hearts and missions, the end's big number */
+  .ex4-lv{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 8px; font-size:12px; color:var(--ink-muted);} .ex4-lv b{color:var(--ink); font:700 13px 'Baloo 2';} .ex4-lv small{grid-column:2; font-size:11px;}
+  .ex4-bar{display:block; height:8px; border-radius:99px; background:var(--surface); border:1px solid var(--surface-border); overflow:hidden;} .ex4-bar i{display:block; height:100%; background:var(--accent);}
+  .ex4-day{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:center; width:100%; max-width:380px; text-align:left;} .ex4-day > i{grid-row:span 2; font-size:34px; font-style:normal;}
+  .ex4-day b{font:700 17px 'Baloo 2'; color:var(--ink);} .ex4-day small{display:block; font-size:13px; color:var(--ink-muted);} .ex4-day em{grid-column:2; font:600 12px 'Baloo 2'; font-style:normal; color:var(--ink-muted);}
+  .ex4-fresh{margin:0; font:700 13px 'Baloo 2'; color:var(--ink-muted);} .ex4-fresh.on{color:var(--health);}
+  .ex4-rec{display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--surface-border); text-align:left;} .ex4-rec:last-child{border-bottom:0;}
+  .ex4-rec > span:not(.ex-th){display:flex; flex-direction:column; flex:1; min-width:0;} .ex4-rec b{font:700 14px 'Baloo 2';} .ex4-rec small{font-size:12px; color:var(--ink-muted);} .ex4-rec em{font:700 13px 'Baloo 2'; font-style:normal; color:var(--clear-ink); white-space:nowrap;}
+  .ex4-rec.big b{font-size:16px;} .ex4-hist{max-height:60vh; overflow:auto;}
+  .ex4-sky{display:flex; align-items:flex-end; gap:3px; height:64px; margin-top:8px; padding:4px; border-radius:10px; background:var(--surface-2);} .ex4-sky i{flex:1; max-width:14px; border-radius:3px 3px 0 0; background:var(--ink-soft);} .ex4-sky i.won{background:var(--accent);}
+  .ex4-leads{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; width:100%;}
+  .ex4-lead{display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:6px 4px; border-radius:12px; background:var(--surface-2); border:3px solid var(--ex-rar, var(--surface-border)); color:var(--ink); cursor:pointer; font:inherit;}
+  .ex4-lead .card-tile{max-width:100%; margin-bottom:10px;} /* its chip row hangs below the card */ .ex4-lead.sel{box-shadow:0 0 0 3px var(--accent);} .ex4-lead .ex-s{font-size:11px; line-height:1.2; color:var(--ink-muted);} .ex4-lead .ex-rar{font-weight:700; color:var(--ink);}
+  .ex4-lead.locked{cursor:default; background:var(--card-edge); border-color:var(--banner-2); color:var(--banner-ink); justify-content:center;} .ex4-lead.locked .ex-s{color:var(--banner-ink);} .ex4-sil{font-size:34px; filter:grayscale(1);}
+  .ex-offer.sel{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent);} .ex4-base{justify-content:center;} .ex4-foe{justify-content:center;}
+  .ex4-hearts{letter-spacing:1px; font-size:15px;} .ex4-mss{display:flex; flex-wrap:wrap; gap:6px;}
+  .ex4-ms{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:4px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--surface-border); font:600 12px 'Baloo 2'; color:var(--ink);}
+  .ex4-ms.p{border-color:var(--accent);} .ex4-ms b{font-weight:800;} .ex4-ms i{font-style:normal;}
+  .ex4-mg{display:inline-flex; flex-direction:column; align-items:center; gap:2px;} .ex4-mg .btn{padding:2px 6px; font-size:11px; min-height:0;}
+  .ex4-vs{display:flex; align-items:center; gap:8px; font:700 14px 'Baloo 2';} .ex4-goals .ex-line{cursor:default;}
+  .ex4-last{margin:0; padding:6px 12px; border-radius:10px; font:700 14px 'Baloo 2'; text-align:center; background:var(--surface); border:1px solid var(--surface-border);} .ex4-last.w{border-color:var(--accent);} .ex4-last.l{border-color:var(--attack);}
+  .ex4-big{margin:0; font:800 72px/1 'Baloo 2'; color:var(--ink);} .ex4-big-l{margin:0; font:800 15px 'Baloo 2'; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted);} .ex4-xpline{margin:0; font:700 18px 'Baloo 2';}
+  .ex4-end .ex-row .btn{width:auto; flex:1; max-width:186px;}
+  /* 2026-12-25 (package EXPASYNC5L-2): the Trail Tree and Unlocks pages, and the Expedition looks (heart tokens, tally, stamp, Level frame) */
+  .ex5-tabs{display:flex; gap:8px; justify-content:center;} .ex5-tap{width:100%; min-height:44px; padding:2px 0; border:0; background:none; text-align:left; font-family:inherit; cursor:pointer;} .ex5-tap > b::after{content:' ›';} .ex5-spent{opacity:.28; filter:grayscale(1);} .ex5-tally{font-size:15px; letter-spacing:2px; max-width:100%;}
+  .ex5-row{display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--surface-border); text-align:left;} .ex5-row:last-child{border-bottom:0;}
+  .ex5-row > i{flex:none; width:32px; text-align:center; font-size:22px; font-style:normal;} .ex5-row > span{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0;} .ex5-row b{font:700 14px 'Baloo 2';} .ex5-row small{font-size:12px; color:var(--ink-muted);}
+  .ex5-row > em{flex:none; font:700 13px 'Baloo 2'; font-style:normal; color:var(--ink-muted);} .ex5-row.done > em{color:var(--health);} .ex5-row.shut > i, .ex5-row.badge:not(.done) > i{opacity:.45; filter:grayscale(1);}
+  .ex5-marksline{margin:6px 0; font:700 14px 'Baloo 2';} .ex5-marksline b{font-size:28px;}
+  .ex5-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:10px; margin-top:8px;}
+  .ex5-cell{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; text-align:center;} .ex5-cell b{font:700 12px 'Baloo 2';} .ex5-cell small{font-size:11px; color:var(--ink-muted);} .ex5-cell .ex-thumbs{justify-content:center; gap:2px;} .ex5-cell .ex-thumbs .ex-th{width:32px; height:32px;}
+  .ex5-row + .cos2-wardrobe-btn{margin-top:10px;}
+  .ex5-lock{display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:8px; background:var(--card-edge); border:2px solid var(--banner-2); font-size:20px;}
+  /* owner 12-24 16:17: no card level and no "learns at a higher level" in the Expedition (every card is its Level 10 form), on its screens, its card pop and its fights */
+  body.ex4-fight .levelbadge, body.ex4-fight .c2-lv, body.ex4-fight .c2-levels, body.ex4-fight .eng28-later-row,
+  body.play-ex .levelbadge, body.play-ex .c2-lv, body.play-ex .c2-levels, body.play-ex .eng28-later-row{display:none;}
+  /* owner 12-24 16:08: the four leaders side by side on a phone, dragged left to right */
+  @media (max-width:560px){ .ex4-leads{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px;} .ex4-lead{flex:0 0 42%; scroll-snap-align:start;} .ex4-big{font-size:60px;} }
+  /* 2026-12-25 (package EXSHELL1, owner 09:50 "its own self contained game ... Just profile", 09:56 "no more boxy UI", "proper art assets at every corner"): one night-trail
+     look in both themes (the round-3 / round-4 boards): the screen's painting behind, text on the ground, hairlines in place of panels, gold for the one action. Match screens keep theirs. */
+  body.play-ex:not(.bw-in-match){--bg:#17100a; --surface:#241a11; --surface-2:#2e2216; --surface-3:#3a2c1c; --surface-border:rgba(248,238,219,.17); --ink:#f8eedb; --ink-muted:#d9cba6; --ink-soft:#a8987a;
+    --accent:#f4b73c; --accent-strong:#d9971c; --accent-ink:#2a1804; --page-ink:#f8eedb; --clear-ink:#9bd67f; --health:#ff7a6b; --n3-rail:0px; isolation:isolate; background:var(--bg) !important; color:var(--ink);}
+  body.play-ex:not(.bw-in-match) :is(.topbar-wrap, #pageBackBar, #nav3Tabs, .signin-banner, .play-subtabs-row){display:none !important;}
+  body.play-ex:not(.bw-in-match) :is(.content-wrap, #view-play, #playSubBody, .app-wrap){background:transparent; border:0; box-shadow:none;}
+  body.play-ex:not(.bw-in-match)::before{content:''; position:fixed; z-index:-1; left:0; top:0; width:100%; height:58vh; pointer-events:none; image-rendering:pixelated;
+    background:linear-gradient(rgba(23,16,10,var(--ex-dim,0)), rgba(23,16,10,var(--ex-dim,0))), linear-gradient(180deg, rgba(23,16,10,.45) 0, rgba(23,16,10,.05) 22%, rgba(23,16,10,.55) 70%, var(--bg) 100%), var(--ex-art, none) center 40%/cover no-repeat, var(--bg);}
+  .ex{position:relative; padding:0 4px 32px; width:min(520px,100%);} .ex .panel{background:none; border:0; box-shadow:none; border-radius:0; padding:0;}
+  .ex .panel + .panel{border-top:1px solid var(--surface-border); padding-top:14px; margin-top:8px;}
+  .ex h2{font-size:24px; line-height:1.15; text-shadow:0 2px 6px rgba(0,0,0,.75);} .ex-sub{color:var(--ink-muted);}
+  .ex-head{display:flex; align-items:center; gap:8px; min-height:46px;} .ex-head h1{flex:1; min-width:0; margin:0; font:800 20px 'Baloo 2'; text-shadow:0 2px 6px rgba(0,0,0,.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .ex-gap{flex:1;}
+  .ex-x, .ex-pill{background:rgba(20,14,8,.8); border:0; height:44px; color:var(--ink);} .ex-x{width:44px; flex:none; justify-content:center; font-size:19px;} .ex-pill{height:34px; padding:0 11px;} button.ex-pill{min-height:44px; height:44px;}
+  .ex-me{display:inline-flex; align-items:center; gap:7px; flex:none; height:44px; padding:0 12px 0 3px; border:0; border-radius:999px; background:rgba(20,14,8,.8); color:var(--ink); font:800 15px 'Baloo 2'; cursor:pointer;} .ex-me small{color:var(--accent); font:800 11px 'Baloo 2';}
+  .ex-hud .ex-me{margin-left:auto; padding-right:3px;} .ex-hud .ex-me > span:last-child{display:none;} .ex-hud{row-gap:6px;} .ex-act{color:var(--ink); text-shadow:0 1px 4px #000;}
+  .ex-hero{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; text-align:center; min-height:150px; padding-top:8px;} .ex-hero.tall{min-height:30vh;}
+  .ex-hero h2{font-size:32px;} .ex-hero p{margin:0; font-size:14px; color:var(--ink-muted); text-shadow:0 1px 4px #000;}
+  .ex-host{width:92px; height:92px; flex:none; border-radius:50%; border:3px solid var(--accent); background:var(--surface) center/cover no-repeat; image-rendering:pixelated; box-shadow:0 6px 18px rgba(0,0,0,.55);}
+  .ex-center{gap:12px;} .ex .btn{background:none; border:0; box-shadow:none; color:var(--ink); text-decoration:underline; text-underline-offset:3px; min-height:44px;}
+  .ex .btn.primary{background:var(--accent); color:var(--accent-ink); text-decoration:none; border-radius:14px; box-shadow:0 4px 0 var(--accent-strong); font-size:18px;} .ex .btn.primary:disabled{opacity:.45;}
+  .ex .btn.primary.big{width:100%; max-width:380px; min-height:52px;}
+  /* rows, not boxes */
+  .ex-list{gap:0;} .ex-line{background:none; border:0; border-top:1px solid var(--surface-border); border-radius:0; min-height:66px; padding:10px 12px;} .ex-line b{font:800 17px 'Baloo 2';} .ex-line .ex-s{font-size:13px;}
+  .ex-line:hover:not(:disabled), .ex-line:focus-visible{background:linear-gradient(90deg, rgba(244,183,60,.22), rgba(244,183,60,0)); box-shadow:inset 4px 0 0 var(--accent);} .ex-line i{width:36px; flex:none; text-align:center;}
+  .ex-line.ex-art{border-left:0; box-shadow:inset 4px 0 0 var(--ex-rar, transparent);} .ex-line b .ex-tag{background:none; border:0; color:var(--accent); padding:0 4px;} .ex4-goals .ex-line:hover{background:none; box-shadow:none;}
+  .ex-offer, .ex4-lead{background:none; border:0; border-radius:14px; padding:4px;} .ex-offer:hover:not(:disabled), .ex-offer:focus-visible, .ex4-lead:not(.locked):hover{background:rgba(244,183,60,.14);}
+  .ex-offer.sel, .ex4-lead.sel{box-shadow:none; background:rgba(244,183,60,.2); outline:3px solid var(--accent);} .ex-offer.ex-art{border-left:0;} .ex-offer .ex-ico{font-size:40px;} .ex-offer .ex-s{color:var(--ink-muted);} .ex-offer .ex-price{color:var(--accent); font-size:14px;}
+  .ex4-lead.locked{background:rgba(10,7,4,.72); border:0; color:var(--ink-muted);} .ex4-lead.locked .ex-s{color:var(--ink-muted);}
+  .ex-chip, .ex-relic{background:rgba(20,14,8,.8); border:0;} .ex-chip.on{background:var(--accent); color:var(--accent-ink);} button.ex-chip{min-height:44px; padding:0 14px; cursor:pointer;}
+  .ex-army{background:var(--surface) !important; border-radius:16px !important; padding:12px !important; border:0;}
+  .ex4-mss{justify-content:center; gap:4px 16px;} .ex4-ms, .ex4-ms.p{background:none; border:0; padding:2px 0; text-shadow:0 1px 4px #000;}
+  .ex4-last{background:none; border:0; font-size:16px; text-shadow:0 1px 4px #000;} .ex4-last.w{color:var(--accent);} .ex4-did{margin:0; text-align:center; font:700 14px 'Baloo 2'; color:var(--clear-ink); text-shadow:0 1px 4px #000;}
+  .ex4-day{grid-template-columns:auto 1fr; margin:0 auto;} .ex4-fresh.on{color:var(--clear-ink);}
+  .ex4-lv{width:100%; max-width:380px; margin:0 auto; color:var(--ink-muted);} .ex4-lv b{color:var(--clear-ink);} .ex4-lv .ex4-bar i{background:var(--clear-ink);} /* CRIT1-10: the Expedition Level wears its own colour, not the main Level's gold */
+  .ex4-bar{background:rgba(20,14,8,.8); border:0;}
+  .ex4-rec{width:100%; border:0; background:none; color:inherit; font-family:inherit; cursor:pointer; padding:10px 0; min-height:56px;} .ex4-hist .ex4-rec{cursor:default; border-bottom:1px solid var(--surface-border);} .ex4-rec em{color:var(--clear-ink);}
+  .ex4-sky{background:none; border-bottom:1px solid var(--surface-border); border-radius:0;} .ex4-hist{max-height:none;}
+  .ex4-vs{justify-content:center;} .ex4-mg .btn{text-decoration:none; background:var(--accent); color:var(--accent-ink); border-radius:8px; min-height:32px;}
+  .ex5-tabs{gap:28px;} .ex .ex5-tabs .btn{background:none; box-shadow:none; color:var(--ink-muted); text-decoration:none; font-size:16px; border-bottom:3px solid transparent; border-radius:0;} .ex .ex5-tabs .btn.primary{background:none; box-shadow:none; color:var(--ink); border-bottom:3px solid var(--accent); border-radius:0;}
+  .ex5-lock{background:rgba(10,7,4,.8); border:0; border-radius:50%;} .ex .ex5-tap{text-decoration:none; background:none;}
+  /* CRIT1-3: every thumbnail is named, under the picture */
+  .ex-th{width:60px; height:auto; border:0; border-radius:8px; background:none; overflow:visible; display:flex; flex-direction:column; align-items:center; color:var(--ink);}
+  .ex-th i{position:static; width:52px; height:52px; flex:none; border-radius:10px; background-color:var(--surface-2);} .ex-th b{top:35px; bottom:auto; right:2px; background:rgba(20,14,8,.85);} .ex-th u{text-decoration:none; font:700 10px/1.15 'Baloo 2'; max-width:100%; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-top:2px; overflow-wrap:anywhere; text-shadow:0 1px 3px #000;}
+  .ex-th.sel{box-shadow:none;} .ex-th.sel i{outline:3px solid var(--accent);} .ex-thumbs{justify-content:center; align-items:flex-start; gap:6px 4px;}
+  .ex5-cell .ex-thumbs .ex-th{width:34px; height:auto;} .ex5-cell .ex-thumbs .ex-th i{width:32px; height:32px;} .ex5-cell .ex-thumbs .ex-th u{display:none;}
+  /* the profile (profile and wardrobe in one, the card editor a page of it) */
+  .ex6-card{display:flex; justify-content:center;} .ex6-card .ui16-pcard, .ex6-card .cos2-pcard{max-width:100%;}
+  .ex6-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;} .ex6-badge{width:52px; height:52px; display:grid; place-items:center; border-radius:50%; font-size:26px; background:var(--surface-2); border:2px solid var(--accent); padding:0; color:var(--ink); cursor:pointer;} .ex6-badge.off{border-color:transparent; opacity:.4; filter:grayscale(1);}
+  .ex .cos2-inline .cos2-modal{position:static; background:none; border:0; box-shadow:none; padding:0; margin:0; width:100%; max-width:none; max-height:none; overflow:visible; color:var(--ink);}
+  .ex .cos2-inline .cos2-preview{display:none;} .ex .cos2-inline .cos2-tile{background:rgba(20,14,8,.7); border-color:transparent;} .ex .cos2-inline .cos2-tile.is-on{border-color:var(--accent);}
+  @media (min-width:820px){
+    body.play-ex:not(.bw-in-match)::before{width:58vw; height:100%; background:linear-gradient(rgba(23,16,10,var(--ex-dim,0)), rgba(23,16,10,var(--ex-dim,0))), linear-gradient(90deg, rgba(23,16,10,.1) 55%, var(--bg) 100%), var(--ex-art, none) center/cover no-repeat, var(--bg);}
+    body.play-ex:not(.bw-in-match) .content-wrap{max-width:none; width:100%;}
+    .ex{width:min(540px, 42vw); margin:0 3vw 0 auto;} .ex-hero{min-height:120px;} .ex-hero.tall{min-height:22vh;}
+  }
+  .ex4-res{margin:6px 0; font:800 17px 'Baloo 2';} .ex4-restip{margin:0 0 8px; font-size:13px; color:var(--ink-muted);} .ex4-rec .ex-th{width:52px;} .ex4-rec .ex-th u{display:none;} .ex4-marks{font-size:15px;} .ex4-end .ex-chips{gap:8px;}
+  .ex .cos2-inline .cos2-pick{border:0; background:rgba(20,14,8,.7); color:var(--ink);} .ex .cos2-inline .cos2-pick.is-on{background:var(--accent); color:var(--accent-ink);}
+  .ex-logo{display:inline-flex; align-items:center; gap:7px; flex:none; min-width:44px; height:44px; padding:0 4px; border:0; background:none; color:var(--ink); cursor:pointer; font:800 17px 'Baloo 2'; text-shadow:0 2px 6px rgba(0,0,0,.8);} .ex-logo span{font-size:26px; transition:transform .2s;} .ex-logo:hover span{transform:rotate(-12deg) scale(1.08);} @media (prefers-reduced-motion: reduce){ .ex-logo span{transition:none;} }
+  body.ex4-fight #cardPop .cp-lv, body.play-ex #cardPop .cp-lv{display:none !important;} /* the card pop's own level chip (its ID rule outweighed the line above) */
+  /* 2026-12-25 (package EXLOOP1-UI): the Shop that drops over the scene: the system's splash first, then its banner; goods, the two ways out */
+  .ex7-shop{position:relative; display:flex; flex-direction:column; gap:10px;} .ex7-shop.drop{animation:ex7Drop .5s cubic-bezier(.2,1.25,.35,1) both;} .ex7-shop.roll{animation:ex7Roll .27s ease-in forwards;}
+  @keyframes ex7Drop{from{transform:translateY(-105%); opacity:0;} 30%{opacity:1;} to{transform:none;}} @keyframes ex7Roll{to{transform:translateY(-70%); opacity:0;}}
+  .ex7-sys, .ex7-splash{border:0; cursor:pointer; color:var(--ink); font-family:inherit; image-rendering:pixelated; background:linear-gradient(90deg, rgba(20,14,8,.85), rgba(20,14,8,.25)), var(--ex7-art) center/cover;}
+  .ex7-sys{display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:6px 14px; border-radius:16px; text-align:left;} .ex7-sys .ex-host{width:48px; height:48px;} .ex7-sys b{flex:1; font:800 22px 'Baloo 2'; text-shadow:0 2px 6px #000;}
+  .ex7-sys span{font:800 15px 'Baloo 2'; color:var(--accent); text-shadow:0 1px 4px #000;} .ex7-sys.used{cursor:default; filter:grayscale(.9) brightness(.65);}
+  .ex7-splash{position:absolute; inset:0; z-index:40; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:18px; background:linear-gradient(rgba(20,14,8,.15), rgba(20,14,8,.7)), var(--ex7-art) center/cover; animation:ex7Splash 1.35s ease .15s both;}
+  .ex7-splash .ex-host{width:150px; height:150px;} .ex7-splash h2{font-size:38px !important;}
+  @keyframes ex7Splash{0%{opacity:0; clip-path:inset(0 0 0 0 round 18px);} 14%, 66%{opacity:1; clip-path:inset(0 0 0 0 round 18px);} 100%{opacity:0; clip-path:inset(0 0 calc(100% - 64px) 0 round 16px); visibility:hidden;}}
+  .ex7-goods{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px 6px; align-items:start;} .ex7-good{position:relative; grid-column:span 2; display:flex; justify-content:center; min-width:0;} .ex7-good.wide{grid-column:span 3;}
+  .ex7-good .ex-offer{width:100%; max-width:none; padding:2px; min-height:0;} .ex7-good .ex-offer .card-tile{max-width:100%;} .ex7-good .ex-text{justify-content:flex-start;} .ex7-good .ex-offer .ex-ico{font-size:32px;} .ex7-good.sold{opacity:.4;} .ex-price s{color:var(--ink-soft);}
+  /* 2026-12-25 (EXLOOP1-UI): the three reward cards stay in one row on a phone */
+  .ex7-reward .ex-offers{flex-wrap:nowrap; gap:8px;} .ex7-reward .ex-offer{flex:1 1 0; min-width:0; width:auto; max-width:128px; padding:2px;} .ex7-reward .ex-offer .card-tile{max-width:100%;}
+  .ex7-good{flex-direction:column; align-items:center;} .ex7-under{display:flex; align-items:center; justify-content:center; gap:2px;} .ex7-hold{width:44px; height:44px; flex:none; border:0; background:none; font-size:17px; cursor:pointer; opacity:.4; filter:grayscale(1);} .ex7-hold[aria-pressed="true"]{opacity:1; filter:none;}
+  .ex7-tools{gap:18px;} .ex7-tools .btn{font-size:14px;}
+  .ex7-ways{display:flex; gap:10px;} .ex .ex7-ways .btn.primary{flex:1; min-width:0; min-height:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15;} .ex7-ways small{font:700 12px 'Baloo 2';}
+  .ex .btn.ex7-cash{font-size:16px; color:var(--accent);} .ex7-why{color:var(--attack) !important;} .ex7-span{color:var(--ink-soft) !important;} .ex4-last span{color:var(--health);}
+
+  /* 2026-12-25 (EXLOOP1 review): one HUD row, words on a soft dark ground, no leaves or stars over them, buttons that look like buttons */
+  body.play-ex:not(.bw-in-match) :is(#autumnWeatherLayer, #autumnWeatherLayerMid, #autumnWeatherLayerBack, #starFallLayer){display:none !important;}
+  .ex.ex-run{isolation:isolate;} .ex.ex-run::before{content:''; position:absolute; z-index:-1; inset:0 -10px; background:rgba(20,14,8,.62); filter:blur(16px); pointer-events:none;}
+  .ex4-hud{flex-wrap:nowrap; gap:5px;} .ex4-hud .ex7-army{margin-left:auto;} .ex7-drawer{display:flex; align-items:center; justify-content:space-between; gap:8px;} .ex7-drawer .ex-act{margin:0;}
+  .ex .ex7-hold{opacity:.85; border-radius:50%; background:rgba(20,14,8,.85); width:40px; height:40px;} .ex .ex7-hold[aria-pressed="true"]{opacity:1; background:var(--accent); filter:none;}
+  .ex7-good .ex7-why{font:700 11px 'Baloo 2'; text-align:center;} .ex7-good.sold{opacity:.6;} .ex7-heart{margin:0; text-align:center;}
+  .ex7-good .ex-th{width:104px;} .ex7-good .ex-th u{overflow-wrap:normal; word-break:normal;}
+  .ex .ex7-tools .btn, .ex .btn.ex7-cash{text-decoration:none; background:rgba(20,14,8,.85); border-radius:999px; padding:0 16px; box-shadow:inset 0 0 0 2px var(--surface-border);}
+  .ex-head h1{white-space:normal; font-size:18px; line-height:1.15;}
+  .ex4-mg{align-self:stretch; justify-content:space-between;} .ex4-mg .btn{width:60px;}
+  @media (max-width:560px){ .ex4-leads{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); overflow:visible;} .ex4-lead{min-width:0;} .ex4-hud .ex-x{width:40px;} .ex4-hud .ex-pill{padding:0 7px; font-size:13px;} .ex4-hud .ex4-hearts{font-size:12px; letter-spacing:0;} .ex4-hud .ex7-army > span{display:none;} }
+  @media (min-width:820px){ .ex.ex-run{width:min(720px, 54vw);} .ex7-reward .ex-offer{max-width:170px;} }
+  .ex .ex-th{width:68px;} .ex .ex-th u{font-size:9px; overflow-wrap:normal; word-break:normal;} .ex .ex7-good .ex-th{width:104px;} .ex .ex7-good .ex-th u{font-size:10px;} /* a long name is not broken mid-word */

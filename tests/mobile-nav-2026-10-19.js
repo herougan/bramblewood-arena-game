@@ -72,7 +72,7 @@ async function browser(){
       const m = await pg.evaluate(MEASURE), tag = `${w}x${h} admin ${admin ? 'on' : 'off'}${imm ? ', full screen' : ''}`;
       ok(m.fs && !m.hit.length, `B1. ${tag}: no buttons overlap (${m.hit.join(', ')})`);
       ok(m.fs && m.world && Math.abs(m.fs.t - m.world.t) < 2 && m.fs.l > m.world.l, `B1. ${tag}: ⛶ on the 🧭 row, right of it`);
-      ok(!admin || (m.admin && m.admin.t >= m.fs.b - 1 && Math.abs(m.admin.l - m.fs.l) < 2), `B1. ${tag}: 🚨 under ⛶`);
+      ok(!admin || (m.admin && Math.abs(m.admin.t - m.fs.t) < 2 && m.admin.r <= m.fs.l + 1), `B1. ${tag}: 🚨 on the ⛶ row, left of it`); // 2026-12-25 (BATCHFIX2): MAPUI1 put the map's buttons on the name's row in the top bar (was: 🚨 under ⛶)
       ok(m.home && m.inside, `B2. ${tag}: a 🏠 is on screen, every button inside the viewport`);
     }
     // the full-screen map's 🏠 goes Home and leaves full screen

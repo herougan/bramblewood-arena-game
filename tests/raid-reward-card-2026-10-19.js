@@ -135,6 +135,8 @@ async function browser(){
         if(st === 'rr') revealed = true; if(st === 'done') break; await pg.waitForTimeout(250); }
       ok(revealed, `B@${w}. results: the reward reveal flips Honeyjoe Brewer in`);
       await pg.waitForTimeout(3000);
+      // 2026-12-25: the tile scales in; on a loaded machine it was still growing (25-34 px of 84) after 3 s
+      await pg.waitForFunction("(()=>{ const t = document.querySelector('.winloss-card .rw3-card .card-tile'); return !!t && t.getBoundingClientRect().width >= 60; })()", null, {timeout: 20000}).catch(()=>{});
       const rs = await pg.evaluate(cardRead('.winloss-card .rw3-card'));
       ok(rs.length === 1 && rs[0].id === 'honeyjoe-brewer' && rs[0].w >= 60, `B@${w}. results: the dropped card shows as its tile (${JSON.stringify(rs.map(r=> [r.id, r.w]))})`);
       ok(rs[0] && /Honeyjoe Brewer/.test(rs[0].text) && /Uncommon/.test(rs[0].text) && /Pack card/.test(rs[0].text) && /Tap to see the card/.test(rs[0].label || ''), `B@${w}. results: full name, rarity, "Pack card", the tap label (${rs[0] && rs[0].text})`);
