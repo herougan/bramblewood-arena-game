@@ -17,7 +17,7 @@ if(!SHOTS || SHOTS === 'after'){
   ok(!/\.pitch-callout/.test(tpl) && /\.battlefield > \.bn-host\{/.test(tpl), 'the old pitch banner CSS is gone, the lane has its own');
   for(const f of ['night-falls', 'day-breaks', 'your-leader-is-caged-on-the', 'eq-hz-no', 'ui.coop2-unsupported', 'the-mountain-settles-and-comets-will'])
     ok(new RegExp(`battleToast\\([^\\n]*${f.replace(/\./g, '\\.')}`).test(src) && !new RegExp(`showToast\\([^\\n]*${f.replace(/\./g, '\\.')}`).test(src), `${f}: goes to the lane`);
-  ok(/try\{ battleNoticeClear\(\); \}catch\(e\)\{\}/.test(src), 'endMatch clears the lane');
+  ok(/try\{ battleNoticeClear\(\);[^{}]*\}catch\(e\)\{\}/.test(src) /* 2026-12-25 (TESTFIX-NIGHT): EXPASYNC5L drops ex4-fight in the same try */, 'endMatch clears the lane');
   ok(/^## 2026-11-16 \(package UX6/m.test(fs.readFileSync(path.join(ROOT, 'docs', 'CHANGELOG.md'), 'utf8')), 'CHANGELOG entry');
 }
 async function browser(){

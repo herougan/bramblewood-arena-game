@@ -62,3 +62,5 @@
 - 09:08 EXRULES1 finished -> package review (may ride the release if SHIP).
 - 09:27 EXRULES1 merged (smoke 4 passed 3 cached; 7 Expedition tests fresh; headroom 26,524). CRIT1-2 (release blocker) and CHESTNAME1 finished -> both in quick review. Matrix 173 -> 181.
 - 09:40 CRIT1-2 + CHESTNAME1 merged (both review SHIP); release tests running. Owner 09:35: continue.
+- 10:34 RELEASE1225 live (c2b210224, canary PASS). TESTFIX-NIGHT merged (review: add the 5-3 decision -> TESTFIX-1 DONE; smoke ok; the fixed tests 8 passed fresh). CLEANUP1 audit merged (2.29 M chars removable); CLEANUP1-P1 running. Hub build failed on CRITC1-1's dict options -> fixed; rebuild running. Card matrix golden updated (84 diffs, all Bolas Spider 2/11 -> 3/8).
+- 11:01 agent check: 22 agents alive, none stalled; 16 browser batches queue for the ui lock (the bottleneck). Hub updated. CI on the release read.

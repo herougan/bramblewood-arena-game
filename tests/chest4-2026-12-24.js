@@ -152,7 +152,7 @@ const deaths = (k, o)=> Array.from({length: k}, (_, i)=> Object.assign({type: 'd
     // b. the sounds: a wooden chest in real time; each reveal at the plan's pitch, lowest first
     const snd = await pg.evaluate(async()=>{ const S = SoundKit, log = []; FX.V.sound('lootPop', 0); await new Promise(r=> setTimeout(r, 50)); const keep = S.chestReveal; S.chestReveal = (r, m)=> log.push([r, m]);
       const items = [chest1Item('🍁', 'common', 40, 'Leaves'), chest1Item('✨', 'rare', 12, 'Dust'), chest1Item('🍂', 'uncommon', 3, 'Gold Leaves')]; items.slots = true;
-      const pr = FX.V.chestSlots(items, {kind: 'wood', level: 'high', dwell: 0, seed: 4, labels: __lab}), p = FX.V.chestState().plan; for(let i = 0; i < 60 && log.length < 3; i++) await new Promise(r=> setTimeout(r, i ? 100 : p.settle)); FX.V.chestStop(); await pr; S.chestReveal = keep;
+      const pr = FX.V.chestSlots(items, {kind: 'wood', level: 'high', dwell: 0, seed: 4, labels: __lab}), p = FX.V.chestState().plan; for(let i = 0; i < 300 && log.length < 3; i++) /* 2026-12-25 (TESTFIX-NIGHT, CHEST4-FLAKE): timers run late on a loaded 2-core runner; ends at the third sound */ await new Promise(r=> setTimeout(r, i ? 100 : p.settle)); FX.V.chestStop(); await pr; S.chestReveal = keep;
       return {log, want: p.flips.map((t, i)=> [t, p.ranks[i], p.pitch[i]]).sort((a, b)=> a[0] - b[0]).map(x=> [x[1], x[2]])}; });
     ok(JSON.stringify(snd.log) === JSON.stringify(snd.want) && snd.log.map(x=> x[0]).join() === '0,1,2', `the reveals ring lowest first at the plan's pitches (${JSON.stringify(snd.log)})`);
     // c. Esc / tap: skip to all shown and sorted, then close; Collect closes; nothing left
