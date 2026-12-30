@@ -4,6 +4,7 @@
 - **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay), and new near-isometric map art where the old one was flat noise. Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
 - **Card packs:** 15 wrapper pictures and a sample set of parts for an opening animation, not wired in yet (`docs/art/art33-2026-12-30.md`).
 - **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+- The new map art is not used on the five derived maps (Murgle Mayhem, Glimmer Depths, Sunken Grove, Scout Camp, Volcano Lair: `assemble_arena.py` draws their own), so those files were dropped.
 - Maps wearing the new map art carry no sway copies and no tap spots (crystal, water, bush and tree sounds): the old spots were placed on the old pictures.
 
 ## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
