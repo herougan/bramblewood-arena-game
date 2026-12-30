@@ -4,7 +4,8 @@ pictures of this package. Prompts and picks: PROMPTS, read from art33_prompts.js
 ({key: {size, prompt, pick, note}}; key = <kind>-<id>[...]). Source files: <src>/<key>.png, as the site returned them.
     python3 tools/art/art33_import_2026_12_30.py --src /home/claude/art33/raw [keys]
 Kinds: floor-<map> -> art/grounds/<map>.png (m1 m4 m7: art/tentative/floor-<map>.png), bg-<map> -> art/tentative/bg-<map>.png,
-map-<map> -> art/tentative/map-<map>.png, card-<id> -> art/cards/<id>.png. Scene pictures: 64 colours at most.
+map-<map> -> art/tentative/map-<map>.png, card-<id> -> art/cards/<id>.png. Scene pictures: 64 colours at most;
+floors brighter than 165 mean luma are dimmed to 160.
 """
 import argparse, io, json, os, sys
 from PIL import Image
@@ -36,6 +37,10 @@ def place(key, src):
     else:
         rel = 'art/tentative/%s-%s.png' % (kind, ident)
     im = Image.open(raw).convert('RGB')
+    if kind == 'floor':  # 2026-12-30: a floor brighter than 165 mean luma is dimmed to 160, so white numbers and pale cards stay readable
+        luma = sum(i * n for i, n in enumerate(im.convert('L').histogram())) / (im.width * im.height)
+        if luma > 165:
+            im = im.point(lambda v: round(v * 160 / luma))
     if len(im.getcolors(im.width * im.height)) > 64:
         im = im.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     else:

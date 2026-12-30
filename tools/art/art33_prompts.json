@@ -5,25 +5,25 @@
   "size": "344x192"
  },
  "bg-m11": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of the broken crown of a volcanic peak, lava streams, black crags and a smoky crimson sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, black basalt and crimson with lava orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-m2": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a flooded sea grotto lit blue from below, rock dens, stalactites and rippling water light. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, sapphire and teal with coral pink, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-m21": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a mountain summit above a sea of clouds, clear thin air, sharp snowy crags and a deep blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, white and deep sky blue with gold sunlight, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-m3": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of grey ash slopes on a volcano flank, charred trees, smoke and a red glow at the summit. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, ash grey and charcoal with ember red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -39,7 +39,7 @@
   "size": "344x192"
  },
  "bg-m8": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a bayou at night, huge cypress trees, hanging moss, moonlight on water and many fireflies. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, deep blue green and black with firefly yellow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -50,19 +50,19 @@
   "size": "344x192"
  },
  "bg-mbc": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a dry canyon whose walls are full of giant fossil skeletons, a dig site with rope and brushes. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, bone cream and sienna with shadow violet, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mbk": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of an abandoned siege before a broken stone wall, ruined wooden engines, scrap piles and overcast sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, ash brown and grey with acid green, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mbs": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a muddy frontier field between two camps, plain red and blue banners on poles, palisades and a grey sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, mud brown and grey with banner red and blue, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -73,25 +73,25 @@
   "size": "344x192"
  },
  "bg-mcq": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a copper quarry pit with green streaked terraces, timber tunnel entrances and ore carts. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, verdigris and copper brown with lantern orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-md": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of great sand dunes under an orange evening sky, wind-blown crests and a lone rock arch. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, sand gold and burnt orange with violet shadow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mdd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a deep dripping jungle under a closed canopy, huge leaves, silk webs with dew and dim green light. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, deep jungle green and black with dart frog red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mdv": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a blistering salt flat basin far below dark mountains, shimmering heat and a pale sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, bleached tan and salt white with rust red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -102,175 +102,187 @@
   "size": "344x192"
  },
  "bg-mfj": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a frozen fjord, black cliffs over cold dark water, floating ice and a whale spout far off. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, glacier blue and black with pale mint, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mfs": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a frozen beach where slushy grey surf meets ice floes, frosted cliffs and a low winter sun. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, ice blue and grey with pale peach, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mg": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a smugglers' sea cave with stacked barrels and crates, a lantern, turquoise water and a bright cave mouth. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, dark teal and wet stone with lantern amber, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mh": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a sunny glade ringed by thick rose and bramble thickets, a stone arch covered in roses, blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, rose pink and leaf green with cream, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mjd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a flooded black cavern, dark water to the horizon, dripping stalactites and faint pale blue glimmers. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, near black and navy with pale blue, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mk": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a mangrove channel with tall arching roots, clear shallow salt water, a moored little rowboat and hazy sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, olive and aqua with warm sand, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mkf": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of an underwater kelp forest, tall swaying kelp, shafts of green light and small fish. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, kelp green and deep teal with gold light, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-ml": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of rolling plains and farm country, hay bales, a windmill and thatched village far off, big sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, straw gold and field green with sky blue, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mlb": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a huge badger sett, rounded earthen tunnels branching away, roots holding the ceiling, warm light from a hole above. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, clay brown and ochre with warm amber, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mm": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of the bottom of a deep bog sinkhole, steep mossy walls, a circle of sky far above, stagnant green pools. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, bog brown and toxic green with sickly yellow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mn": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a crystal cavern with huge shining gem clusters, rock arches and a mirror pool. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, indigo and slate with amethyst purple, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mp": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a still lily pond with a beaver dam, tall reeds, weeping willows and misty morning light. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, pond green and soft brown with lotus pink, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mpc": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a painted canyon with striped red and ochre walls like layer cake, narrow ledges and blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, terracotta and ochre with turquoise sky, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mpd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a white desert under a blazing white sun, bleached rock shelves, heat haze and no shade. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, bone white and pale tan with sun yellow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mq": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a sunny clover meadow behind low sand dunes, rabbit burrows, split-rail fence and soft clouds. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, clover green and cream with daisy yellow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a grove of gigantic redwood trees, red bark trunks as wide as towers, ferns and light beams. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, redwood red and deep green with gold, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mrf": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a line of tall stone watchtowers with plain banners across a windy frontier ridge. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, stone grey and heather with fire orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-ms": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a sunken forest with tall trees standing deep in still black water, mist and reflections. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, dark green and grey blue with pale gold, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-msf": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a flooded cenote sinkhole, a single beam of sun falling into turquoise water, hanging roots and ferns. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, turquoise and limestone cream with sun gold, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-msr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a reef under a black storm sky, lightning over heaving waves and sharp rocks. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, storm navy and dark teal with electric yellow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mt": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of an endless dark pine taiga at the edge of the snow, frosty hills and a pale sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, pine green and snow blue with pale rose, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mtg": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of an apple orchard in autumn, rows of laden apple trees, a ladder and baskets, golden afternoon. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, leaf green and autumn gold with apple red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mtp": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a shore of many tide pools at low tide, rock shelves, sea stacks and bright surf. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, slate and sea green with starfish orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mtr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of black tar pools under a hazy amber sky, old rib bones surfacing, bare dead trees. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, tar black and umber with hazy amber, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
+ "bg-mtut": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a village training meadow beside a mossy gate, straw dummies, a wooden fence and a friendly morning sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh green and straw gold with banner red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
  "bg-mu": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a damp hollow under old oaks where giant morel mushrooms grow taller than ferns, soft shafts of light. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, warm umber and moss with cream and rust, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mv": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a scouts' camp in a high mountain meadow, canvas tents, a campfire with signal smoke, a wooden notice board without writing. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, meadow green and canvas tan with flame orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mw": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a warm green swamp in daytime, cypress trunks with hanging moss, floating logs and hazy sunlight. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, moss olive and murky teal with yellow green, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
+ "bg-mx": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a vast volcano lair, a lake of lava, black stone columns and a high glowing cavern. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, black and deep red with molten gold, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
  "bg-my": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a rainforest canopy beside a slow river, giant buttress trees, vines and bright orchids, humid light. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, emerald and deep brown with orchid magenta, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "bg-mz": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art eye-level landscape of a deep underground cavern of giant roots and glowing mushrooms, drifting spores. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, dark violet and earth black with cyan glow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -294,32 +306,39 @@
   "size": "344x192"
  },
  "floor-m11": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, cracked dark basalt with faint orange glow in a few cracks. Jagged obsidian rocks and small lava pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, black basalt and crimson with lava orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-m2": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, wet blue-grey grotto stone with shallow water films. Pink coral, anemones, shells and glowing blue pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, sapphire and teal with coral pink, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-m21": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, hard packed summit snow and grey rock. Ice spikes of frozen rime, boulders and snow drifts only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, white and deep sky blue with gold sunlight, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-m3": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, grey volcanic ash ground. Black basalt rocks, small glowing embers and charred stumps only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, ash grey and charcoal with ember red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-m4": {
+  "note": "redo after review: a of two tries",
   "pick": true,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, smooth grey limestone cave floor with shallow flowstone ripples. Small stalagmites, blue glow crystals and little clear water pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate blue and stone grey with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, flat cracked cave stone with irregular natural fissures across it. Faintly glowing blue crystals and small stalagmites casting soft light only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate grey and blue with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-m4_a": {
+  "pick": false,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, flat cracked cave stone with irregular natural fissures across it. Faintly glowing blue crystals and small stalagmites casting soft light only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate grey and blue with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
   "size": "344x192"
  },
  "floor-m5": {
@@ -328,30 +347,43 @@
   "size": "344x192"
  },
  "floor-m8": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dark bayou mud at night with soft moonlit patches. Cypress knees, still water, reeds and tiny glowing fireflies only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep blue green and black with firefly yellow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mb": {
+  "note": "redo after review: b of two tries",
   "pick": true,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, warm pale beach sand with faint wind ripples. Round pebbles, shells, a piece of driftwood and small rock pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, sand cream and sea teal with coral orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, fine shingle of small flat pebbles over damp tan sand, gently banded, in mid tones. Dark wet rocks, rock pools, seaweed and a few shells only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, muted grey brown and soft ochre with sea teal, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-mb_a": {
+  "pick": false,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, a shingle beach, medium toned grey-brown sand crossed by soft bands of many small grey and warm pebbles. Larger round pebbles, shells, driftwood and small rock pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, muted slate grey and warm taupe with coral orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
+ "floor-mb_b": {
+  "pick": false,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, fine shingle of small flat pebbles over damp tan sand, gently banded, in mid tones. Dark wet rocks, rock pools, seaweed and a few shells only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, muted grey brown and soft ochre with sea teal, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
   "size": "344x192"
  },
  "floor-mbc": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, pale dry canyon sandstone floor. Fossil shells set in rock, old ribs half buried and dig stakes with rope only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, bone cream and sienna with shadow violet, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mbk": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, churned earth of an abandoned siege ground. Broken wooden wagon wheels, timber beams, scrap and small green acid puddles only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, ash brown and grey with acid green, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mbs": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, churned muddy field with hoof prints. Splintered fence stakes, torn cloth banners without writing and grass tufts only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, mud brown and grey with banner red and blue, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -362,25 +394,26 @@
   "size": "344x192"
  },
  "floor-mcq": {
-  "pick": false,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, green-stained quarry stone floor. Copper ore rocks, wooden rails, a small ore cart and lanterns only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, verdigris and copper brown with lantern orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, rough uncut quarry earth and rubble dust stained copper green. Copper ore rocks, wooden rails, a small ore cart and lanterns only along the outer edges and corners. The whole middle is one continuous natural surface, flat, even and calm with very little detail. Even soft light from the upper left, verdigris and copper brown with lantern orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-md": {
+  "note": "not imported: a 12-19 ground replaced this floor after the audit",
   "pick": false,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, rippled golden dune sand. Sun-bleached rocks, dry desert shrubs and small bones of driftwood only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, sand gold and burnt orange with violet shadow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mdd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dark jungle leaf litter. Broad leaves, thick roots, red fungi and hanging vines only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep jungle green and black with dart frog red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mdv": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, cracked white salt flat and baked clay. Dark rocks, salt crust ridges and dry twigs only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, bleached tan and salt white with rust red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -391,175 +424,188 @@
   "size": "344x192"
  },
  "floor-mfj": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, blue-white sheet ice with fine cracks. Broken ice shards, black water leads and snow banks only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, glacier blue and black with pale mint, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mfs": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, frozen beach gravel with thin frost. Ice chunks, slushy surf, frosted rocks and driftwood only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, ice blue and grey with pale peach, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mg": {
-  "pick": false,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, damp sand and dark stone floor of a sea cave. Barrels, coiled rope, barnacled rocks and shallow tide water only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, dark teal and wet stone with lantern amber, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, damp dark sand of a sea cave with a few puddle sheens. Barrels, coiled rope, barnacled rocks and shallow tide water only along the outer edges and corners. The whole middle is one continuous natural surface, flat, even and calm with very little detail. Even soft light from the upper left, dark teal and wet sand with lantern amber, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mh": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, sunny grass glade with fallen petals. Bramble thickets with white blossom, wild roses and blackberries only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, rose pink and leaf green with cream, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mjd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, wet black rock floor. Black still water, pale cave crystals and dripping stalagmites only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, near black and navy with pale blue, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mk": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, pale tidal mud with shallow salt water ripples. Arching mangrove roots, seagrass tufts and small shells only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, olive and aqua with warm sand, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mkf": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, pale sea-floor sand with soft water light. Tall green kelp fronds, rocks and sea urchins only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, kelp green and deep teal with gold light, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-ml": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, short golden farm grass with faint worn wagon ruts. Tall grass tufts, wildflowers, a few fence posts and hay only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, straw gold and field green with sky blue, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mlb": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, packed dry clay floor of a great burrow. Twisted roots, small stones and dry grass bedding only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, clay brown and ochre with warm amber, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mm": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, slimy bog peat floor deep in a sinkhole. Stagnant water, sundew plants, rotting stumps and bubbles only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, bog brown and toxic green with sickly yellow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mn": {
-  "pick": false,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, polished dark stone floor flecked with tiny mineral sparkles. Clusters of purple and blue crystals and small stalagmites only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, indigo and slate with amethyst purple, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, smooth dark natural cave rock flecked with tiny mineral sparkles. Clusters of purple and blue crystals and small stalagmites only along the outer edges and corners. The whole middle is one continuous natural surface, flat, even and calm with very little detail. Even soft light from the upper left, indigo and slate with amethyst purple, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mp": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, mossy wet bank earth beside a still pond. Lily pads on water, pink lotus flowers, reeds and gnawed beaver logs only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, pond green and soft brown with lotus pink, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mpc": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, layered red and ochre canyon rock floor. Banded red stones, small cacti and dry brush only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, terracotta and ochre with turquoise sky, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mpd": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, pale white sand and fine cracked salt crust. White rocks, dead grey shrubs and pale pebbles only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, bone white and pale tan with sun yellow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mq": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, a wide clover meadow with tiny white clover flowers. Clover clumps, daisies, smooth stones and a few feathers only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, clover green and cream with daisy yellow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, red-brown forest floor of soft needles and bark. Enormous redwood roots, sword ferns and fallen cones only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, redwood red and deep green with gold, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mrf": {
-  "pick": false,
-  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, worn flagstones and grass. Low stone wall stubs, moss, iron braziers only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, stone grey and heather with fire orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, trampled windy ridge grass and worn bare earth. Broken stone wall stubs, mossy rubble and iron braziers only along the outer edges and corners. The whole middle is one continuous natural surface, flat, even and calm with very little detail. Even soft light from the upper left, stone grey and heather with fire orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-ms": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dark silt and drowned leaf litter. Submerged tree roots, black water, ferns and pale fungus only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, dark green and grey blue with pale gold, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-msf": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, wet pale limestone at the edge of a sinkhole. Turquoise water, ferns, hanging roots and smooth stones only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, turquoise and limestone cream with sun gold, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-msr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dark wet reef rock under shallow water. Jagged coral, foam, kelp and small shells only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, storm navy and dark teal with electric yellow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mt": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, snow-dusted forest floor with brown pine needles showing. Snowy pine branches, pine cones, rocks and drifts only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, pine green and snow blue with pale rose, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mtg": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, orchard grass with a few fallen leaves. Fallen red apples, apple tree roots, wicker baskets and windfall leaves only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, leaf green and autumn gold with apple red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mtp": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, flat tidal rock shelf. Round tide pools with anemones, starfish, green weed and barnacles only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, slate and sea green with starfish orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mtr": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dry brown earth with glossy black tar seeps at the sides. Black bubbling tar pools, old weathered bones and dead branches only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, tar black and umber with hazy amber, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
+ "floor-mtut": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, trampled training-ground grass with sandy patches. Straw practice dummies, wooden fence posts, clover and small stones only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, fresh green and straw gold with banner red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
  "floor-mu": {
+  "note": "not imported: a 12-19 ground replaced this floor after the audit",
   "pick": false,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, soft brown forest humus with scattered leaf litter. Large honeycomb-capped morel mushrooms, small toadstools, moss and acorns only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, warm umber and moss with cream and rust, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mv": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, trampled high meadow grass and bare earth. Rolled bedrolls, wooden crates, rope and small wildflowers only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, meadow green and canvas tan with flame orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mw": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, firm olive swamp mud with patches of duckweed. Murky green water, lily pads, mossy logs, cattails and knobby roots only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, moss olive and murky teal with yellow green, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
+ "floor-mx": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, scorched black cave floor. Lava pools, obsidian columns and piles of old gold only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, black and deep red with molten gold, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
  "floor-my": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, rich dark rainforest earth with small leaves. Huge tropical leaves, hanging vines, orchids and buttress roots only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, emerald and deep brown with orchid magenta, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
  "floor-mz": {
-  "pick": false,
+  "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dark underground soil threaded with pale fine mycelium. Glowing mushrooms, thick roots and puffballs only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, dark violet and earth black with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
@@ -572,7 +618,7 @@
  },
  "pack-bronze": {
   "pick": false,
-  "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a big bramble sprig with ripe red berries and leaves in front of a hedgerow, a sandy beach and white sea cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, moss green and warm cream with berry red, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
+  "prompt": "Pixel art vertical nature scene illustration, a big bramble sprig with huge ripe red berries and broad leaves before a hedgerow, a sandy beach and white sea cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, moss green and warm cream with berry red, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
@@ -596,7 +642,7 @@
  },
  "pack-gold": {
   "pick": false,
-  "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a tall sunlit mountain peak rising over giant redwood trees and a golden savanna with one flat-topped tree. One large clear central motif filling the middle, bold simple shapes readable when very small, golden ochre and sky blue with sunset orange, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
+  "prompt": "Pixel art vertical nature scene illustration, a tall sunlit mountain peak rising high over giant redwood trees and a golden savanna with one flat-topped tree. One large clear central motif filling the middle, bold simple shapes readable when very small, golden ochre and sky blue with sunset orange, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
@@ -614,7 +660,7 @@
  },
  "pack-hummingbird": {
   "pick": false,
-  "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a ruby-throated hummingbird hovering, wings spread, two legs tucked, huge tropical blossoms and painted cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, jewel blue and emerald with crimson, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
+  "prompt": "Pixel art vertical nature scene illustration, a large ruby-throated hummingbird hovering in the middle, wings spread wide, two legs tucked, huge tropical blossoms and painted cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, jewel blue and emerald with crimson, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
@@ -632,7 +678,7 @@
  },
  "pack-rimefire": {
   "pick": false,
-  "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a cluster of tall blue ice crystals before a dark volcano glowing at the summit, snowy pines. One large clear central motif filling the middle, bold simple shapes readable when very small, icy blue and slate with ember orange, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
+  "prompt": "Pixel art vertical nature scene illustration, a cluster of tall blue ice crystals before a dark volcano glowing at the summit, snowy pines. One large clear central motif filling the middle, bold simple shapes readable when very small, icy blue and slate with ember orange, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
