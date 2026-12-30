@@ -1,3 +1,7 @@
+## 2026-12-30 Small fixes before the release (coordinator)
+- The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
+- The sign-in banner: "It's okay" has room for its text again.
+
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
 - **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)

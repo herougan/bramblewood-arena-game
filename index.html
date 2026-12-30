@@ -231,7 +231,7 @@
     font-size:13.5px; font-weight:700; transition:transform .35s cubic-bezier(.2,.9,.25,1);}
   .signin-banner.show{transform:translate(-50%,0);}
   .signin-banner-actions{display:flex; gap:6px;}
-  .signin-banner .btn{white-space:nowrap;}
+  .signin-banner .btn{white-space:nowrap; flex:none;}
   body.has-signin-banner #appWrap:not(.in-match){padding-bottom:var(--signin-h,150px);}
   .signin-banner .btn.ghost{color:#f4efdc; border-color:rgba(255,255,255,.3); background:transparent;}
   .toast-host{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1150; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:min(92vw,440px);}
@@ -11254,6 +11254,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;}
 .dl-blank{border:1px dashed var(--surface-border); border-radius:8px; box-sizing:border-box; background:var(--surface);}
 .dl-meta{display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; font-size:13px; font-weight:700;} .dl-short{font-style:normal; color:var(--attack);}
 .dl-lead{font-size:12px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dl-c .badges{display:none;} @media (hover:hover){ .dl-lead{padding-right:34px;} }
 .dl-star, .dl-more{position:absolute; width:40px; height:40px; padding:0; border:0; background:none; color:var(--ink-muted); font-size:22px; line-height:1; cursor:pointer;}
 .dl-star{top:2px; right:2px;} .dl-star[aria-pressed="true"]{color:var(--accent-strong);}
 .dl-more{right:2px; bottom:2px;}
