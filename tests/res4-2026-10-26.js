@@ -93,7 +93,7 @@ function constSrc(name){ const a = src.indexOf('\nconst ' + name + ' = '); if(a 
 
 // ---------------- texts in 12 packs ----------------
 { const keys = Object.keys(texts.TEXT).filter(k=> /\.res4-/.test(k));
-  ok(keys.length >= 50, 'texts: ' + keys.length + ' RES4 keys');
+  ok(keys.length >= 49, 'texts: ' + keys.length + ' RES4 keys'); // 2026-12-30 (NAVMAP2): one fewer, the tab name "Trek" went
   ok(keys.every(k=> new RegExp("'" + k.replace(/[.-]/g, m=> '\\' + m) + "'").test(src)), 'texts: every RES4 key is used');
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
     const miss = keys.map(k=> texts.TEXT[k]).filter(en=> !(en in pack)); ok(!miss.length, `texts: ${code} has every RES4 text ${miss.slice(0, 3)}`); }); }
