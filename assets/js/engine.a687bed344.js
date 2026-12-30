@@ -6372,7 +6372,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(hook === 'onAttack' && onAttackPhase && !onAttackGoes(t)) return;
       if(s2Skips(boardCard, hook, t, i, extra)) return;
       if(boardCard && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting && !(def.effects && def.effects.primed) && (boardCard.wait>0 || boardCard.stunned || boardCard.frozen>0 || dozing(boardCard))) return;
-      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if(boardCard._every[ek] % Math.round(Number(t.every)) !== 0) return; }
+      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if((boardCard._every[ek] - (t.keyword ? 0 : 1)) % Math.round(Number(t.every)) !== 0) return; }
       if(t.keyword !== 'archer'   && confusedFumbles(boardCard, mySide, events, t.do)) return;
       if(boardCard && slips()){ if(recordEvents && events) events.push({type:'slipFizzle', side:mySide, defId:boardCard.defId, uid:boardCard.uid, what:t.do}); return; }
       if(t.cost === 'burnLumber'){ if(t.once && boardCard && boardCard.firedOnce['once:'+hook+':'+i]) return; if(!pl || !((pl.lumber||0) >= 1)) return; pl.lumber -= 1;
