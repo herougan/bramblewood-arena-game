@@ -13,7 +13,7 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 const SPLASH = "localStorage.setItem('bramblewood_ex_tut_v1','{\"seen\":{},\"off\":1}'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
 const DONE = "localStorage.setItem('bramblewood_arena_tutorial_done','1');";
 const KEY = 'bramblewood_expedition_v1';
-const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-n small, #playSubBody .ex-chip')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-n small, #playSubBody .ex-chip')].filter(e=>{ const r = e.getBoundingClientRect(); if(e.classList.contains('ex8-foot') && document.getElementById('playSubBody').scrollHeight > innerHeight + 1) return false; /* EXLOOK2: the main button stays at the bottom, the page scrolls under it */ return r.width > 0 && r.height > 0; });
   const bad = []; for(let i = 0; i < els.length; i++) for(let j = i + 1; j < els.length; j++){ const a = els[i], b = els[j]; if(a.contains(b) || b.contains(a)) continue;
     const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(), w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
     if(w > 2 && h > 2) bad.push((a.className || a.tagName) + ' x ' + (b.className || b.tagName) + ' ' + Math.round(w) + 'x' + Math.round(h)); }
@@ -44,11 +44,11 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     // 2026-12-24 (EXPASYNC5L): a new run is the v 4 round track: the leader, 3 starting cards, round 1's match, the pick, the round's activity
     await pg.locator('[data-ex="new"]').click(); ok(await screen() === 'leader', w + ' px: Start a run opens the leader pick'); await look('leader');
     await pg.locator('[data-ex="lead"]').click(); ok(await screen() === 'start', w + ' px: the leader taken, the start cards'); await look('start');
-    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await pg.waitForTimeout(300);
+    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await pg.waitForTimeout(200); ok(await screen() === 'way', w + ' px: Set out opens the path map (EXLOOK2)'); await pg.locator('.ex8-n.go').first().click(); await pg.waitForTimeout(300);
     ok(await screen() === 'fight', w + ' px: Set out opens round 1\'s match'); let s = await save();
     ok(s && s.run && s.run.v === 4 && s.run.round === 1 && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 12, w + ' px: the run is saved the moment it starts (12 cards, round 1)'); await look('handoff');
     const before = await pg.evaluate(()=> JSON.stringify(myCurrencies));
-    await pg.locator('[data-ex="fight"]').click(); await pg.waitForTimeout(800);
+    await pg.locator('[data-ex="fight"]').click(); await pg.waitForTimeout(2200); // the coin flip first
     ok(await pg.evaluate(()=> !!matchState && matchState.mode === 'rogue'), w + ' px: the hand-off starts the Expedition fight');
     await pg.evaluate(async()=>{ const m = matchState; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; await resolveRound({manual: true, run: ()=> true}); });
     await pg.waitForSelector('#wlPrimaryBtn', {timeout: 40000}); await pg.waitForTimeout(400);

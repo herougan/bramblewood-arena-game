@@ -27191,7 +27191,7 @@ function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;
     if(matchAlreadyResolved(snap.matchUid)){ clearResumeSnapshot(); return null; } // 2026-10-21 (package ED, owner #9): no Continue into a decided match
-    if(Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
+    if(snap.mode !== 'rogue' /* 2026-12-30 (EXLOOK2): "Saved. Go on any day.": its loss would cost the run a heart */ && Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
@@ -37476,6 +37476,15 @@ function expeditionUpdate(fn){
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
 }
+// 2026-12-30 (EXLOOK2, owner 12-27 21:45 A12): the day's Expedition quests count on the day a thing is done, whatever day the run began. A match left unfinished (given up,
+// or lost with its save) is no match played: only settleExpeditionFight's own results come here.
+const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
+let expQuestMet = []; // said when the match is over on screen: its result is counted before its replay (EXLOOK2 review)
+function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
+  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
+function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + ' XP' + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
@@ -37593,6 +37602,7 @@ function settleExpeditionFight(m){
   expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
     if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, res, hp, Date.now(), facts)) return false;
     out = {won, res, hp: run.hp, over: run.over}; return true; });
+  if(v4 && out && facts && m.endReason !== 'forfeit') expQuestAdd({matches: 1, wins: won ? 1 : 0, kills: facts.kills, cards: facts.played, clean: won && !facts.lost ? 1 : 0, quick: won && facts.turns <= 6 ? 1 : 0});
   return (m.rogueResult = out);
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
@@ -37651,7 +37661,7 @@ function expeditionV4Setup(run){
   invalidateCardDefs();
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: hpOf(fmB, fmA), castle, kind: p.kind,
+  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
     name: boss ? node.name : expFoeName(p.foe), seed: ((p.seed >>> 0) ^ hashStr(String(boss ? 'boss' : p.foe.owner || 'foe'))) >>> 0};
 }
 // Both sides dealt as fight.js deals them: Armour, Shield, Lumber, opening hands (less the other side's smaller hand), perk artefacts; the boss's own bramble.
@@ -37672,9 +37682,9 @@ function expeditionStartV4(runId){
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
   rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
-  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: [], first: f.first}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
-  const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  const players = expeditionV4Deal(engine, f, stats, []); engine.setCoin(f.first); const count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
   rng.round(1); currentMatchSeed = f.seed;
   storyBeforeFight();
   matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
@@ -37747,7 +37757,7 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
+const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'way', '5', '4', '7'] /* EXLOOK2: the map in place of the card pick, which says it itself */, EXP_TIPS = 6;
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
@@ -43538,6 +43548,7 @@ function leaveMatchResumable(){
   // snapshot saved before the round began instead of saving now (2026-10-08 review).
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
   if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
+  if(m && m.mode === 'rogue'){ expView = 'front'; homeGo('play', 'expedition'); showToast(TX('ui.exl-saved'), 'good'); return; } // 2026-12-30 (EXLOOK2, owner A12): save and quit from a match too, to the mode's own title
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
@@ -45644,7 +45655,9 @@ function syncFightBackdrop(m){
   const cssPal = fightPaletteFromCss(bf); _fightPal.set(key, cssPal); apply(cssPal);
   if(art) fightPaletteFromArt(art).then(p=>{ if(p){ _fightPal.set(key, p); if(matchState === m) apply(p); } });
 }
-function initiativeSideOf(m){ if(!m) return null; return m.round%2===0 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
+// EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): who strikes first in a round: the foe in odd rounds, unless an Expedition match's coin flip gave you round 1 (rogue.first).
+function firstPidOf(m, round){ return ((round == null ? m.round : round) % 2 === 0) === !(m.rogue && m.rogue.first === 1) ? 1 : 2; }
+function initiativeSideOf(m){ if(!m) return null; return firstPidOf(m) === 1 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
 function syncInitiativeCoin(){
   const m = matchState, bf = document.getElementById('battlefieldEl');
   if(!bf){ return; }
@@ -51771,7 +51784,7 @@ async function resolveRoundCore(opts){
   // so it lands in your hand as it is drawn; before, the hand only redrew after the round, beside the next turn's draw.
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
-  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
@@ -52190,7 +52203,7 @@ async function resolveRoundCore(opts){
     else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } } // 2026-10-15: your own castle sinks (FX.C)
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
-    m.over = true;
+    m.over = true; expQuestSay();
     try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
@@ -54478,7 +54491,14 @@ function cos2SlotFor(it, ctx){
   return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
 }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+// 2026-12-30 (EXLOOK2, EXART1-3): the Expedition unlocks' own pictures (art/expedition: one strip a kind, in this order); the card backs are .p3b-<slug>
+const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
+  decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],
+  pet: ['pet', 'pack-beetle', 'lantern-moth', 'wandering-tortoise', 'bumblebee', 'fog-owlet']};
+function cos2Art(id){ const [cat, slug] = String(id).split(':'), a = COS2_ART[cat], i = a ? a.indexOf(slug) - 1 : -1; if(cat === 'card-back' && COS.item(id)) return cos2GlyphHTML(COS.item(id)); if(i < 0) return '';
+  return `<i class="cos2-art" aria-hidden="true" style="background-image:url(art/expedition/${a[0]}.webp);background-size:${100 * (a.length - 1)}% 100%;background-position:${a.length > 2 ? 100 * i / (a.length - 2) : 0}% 0"></i>`; }
 function cos2GlyphHTML(it){
+  if(COS2_ART[it.category]) return cos2Art(it.id) || escapeHtml(it.glyph);
   if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
@@ -54516,9 +54536,9 @@ function cos2NameFxHTML(av, name){
 // Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
-  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
   const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
-  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${cos2GlyphHTML(pet)}</span>`);
   return out.join('');
 }
 function cos2StatValue(id){
@@ -62203,7 +62223,7 @@ function renderVfxForEvent(ev){
   // resolves first this round, rather than introducing a second, possibly-drifting source of
   // truth for the same fact.
   if(ev.type==='roundStart'){
-    const firstSide = (ev.round%2===0) ? 'A' : 'B';
+    const firstSide = firstPidOf(matchState || {}, ev.round) === 1 ? 'A' : 'B'; // EXLOOK2 (2026-12-30): an Expedition match's coin flip too
     flagFirstFieldFlash(firstSide);
   }
   if(ev.type==='triggerFired'){ triggerFiredVfx(ev); return; }
@@ -66534,6 +66554,7 @@ const ui51Back = {armed: false,
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
+    if(typeof currentTab !== 'undefined' && currentTab === 'play' && playSubTab === 'expedition' && typeof expeditionBack === 'function' && expeditionBack()){ ui51Back.push(); return; } // 2026-12-30 (EXLOOK2): one page up in the Expedition
     if(pageBackOverride && currentTab === 'deck'){ ui51Back.push(); pageBackOverride(); return; }
     if(currentTab === 'trail'){ ui51Back.push(); ui14GoToMap(); return; } // 2026-12-30 (NAVMAP2): the Trek stands on the road
     try{ history.back(); }catch(e){} } };

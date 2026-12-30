@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_about": "2026-12-24 (package EXPUNLOCK1; docs/design/expunlock1-2026-12-24.md): Expedition progress. XP per run and Fresh Tracks (the only daily), the Level curve 1-100 with an item on every level, leaders and card bundles locked behind tasks, achievements and their badges, the run history, the monthly Trail Tree. Cosmetic only: no currency, card or pack leaves the mode (ECON2B-1); items are earned, never bought (PERSONAL1, SKINS1-1). Rules (rule / task): {n: counter, at} on the lifetime counters (finished, runs, left, wins, clears, goals, missions, fresh, bestWins) or the derived ones (leaders, bundles, twists, clearLeaders); {run: {field: [min, max]}} on one run record; {mastery: rarity} a leader at that mastery (EXA-20, from the caller); {ledger: relics|boons, at} the Ledger counts (from the caller). Tree tasks (a month takes the next 6 of the list, two a branch): {sum: field, n}, {runs: {field: [min, max]}, n} (runs meeting it), {distinct: field, n} (finished runs). Bramblewood-exprogress.js reads this file; its items (ids category:slug, source kind expedition) and the four ex- categories live in canonical/cosmetics.json (EXPASYNC5L-2); this file names them by id.",
+ "_about": "2026-12-24 (package EXPUNLOCK1; docs/design/expunlock1-2026-12-24.md): Expedition progress. XP per run and Fresh Tracks (the first run of a day), three daily quests (quests; 2026-12-30 EXLOOK2: each {id, k: the count it reads, n, xp}), the Level curve 1-100 with an item on every level, leaders and card bundles locked behind tasks, achievements and their badges, the run history, the monthly Trail Tree. Cosmetic only: no currency, card or pack leaves the mode (ECON2B-1); items are earned, never bought (PERSONAL1, SKINS1-1). Rules (rule / task): {n: counter, at} on the lifetime counters (finished, runs, left, wins, clears, goals, missions, fresh, bestWins) or the derived ones (leaders, bundles, twists, clearLeaders); {run: {field: [min, max]}} on one run record; {mastery: rarity} a leader at that mastery (EXA-20, from the caller); {ledger: relics|boons, at} the Ledger counts (from the caller). Tree tasks (a month takes the next 6 of the list, two a branch): {sum: field, n}, {runs: {field: [min, max]}, n} (runs meeting it), {distinct: field, n} (finished runs). Bramblewood-exprogress.js reads this file; its items (ids category:slug, source kind expedition) and the four ex- categories live in canonical/cosmetics.json (EXPASYNC5L-2); this file names them by id.",
  "xp": {
   "finish": 100,
   "win": 50,
@@ -18,6 +18,17 @@
   "name": "Fresh Tracks",
   "line": "Your first finished run of the day earns double XP."
  },
+ "quests": [
+  {"id": "play", "k": "matches", "n": 3, "xp": 80},
+  {"id": "win", "k": "wins", "n": 3, "xp": 120},
+  {"id": "powers", "k": "powers", "n": 3, "xp": 100},
+  {"id": "kills", "k": "kills", "n": 15, "xp": 100},
+  {"id": "quick", "k": "quick", "n": 1, "xp": 120},
+  {"id": "win5", "k": "wins", "n": 5, "xp": 200},
+  {"id": "cards", "k": "cards", "n": 25, "xp": 80},
+  {"id": "clean", "k": "clean", "n": 1, "xp": 150},
+  {"id": "arts", "k": "arts", "n": 2, "xp": 100}
+ ],
  "curve": {
   "max": 100,
   "early": {

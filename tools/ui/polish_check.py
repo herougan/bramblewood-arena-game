@@ -64,7 +64,7 @@ SCREENS = {
     'arena': S(play('arena'), 'renderArenaSubTab', r'\.arena-', 'arena'),
     'practice': S(play('practice'), 'renderPracticeSubTab', r'\.practice-', 'practice'),
     'raid': S(play('raid'), 'renderRaidSubTab', r'\.raid-', 'raid'),
-    'expedition': S(play('expedition'), 'renderExpeditionSubTab', r'\.rg-', 'expedition'),
+    'expedition': S(play('expedition'), 'renderExpeditionSubTab', r'\.ex', 'expedition'),
     'guild': S("switchTab('guild')", 'renderGuild', r'\.guild-', 'guild'),
     'friends': S("switchTab('friends')", 'renderFriends', r'\.friend', 'friends'),
     'market': S("switchTab('market')", 'renderFleaMarket', r'\.market-', 'market'),

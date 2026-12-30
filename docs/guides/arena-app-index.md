@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2011, `escapeAttr` 1465, `getCardDefs` 678, `numOr` 436, `boardCardEl` 395, `showToast` 330, `reducedMotion` 299, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 118, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 91, `denyShake` 88, `conquestNodeId` 88, `isSignedIn` 80, `sleep` 79, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 72, `viewerHandPid` 71, `baseKind` 65, `mainConquestMaps` 64, `findConquestNode` 63, `grantText` 61, `fxLevel` 60, `grantCurrency` 59, `tabOpen` 57, `loadTutorialDone` 56, `loadDialogueFlags` 55, `renderPlay` 54, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 45, `deckTotal` 45, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `setDialogueFlag` 42, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 39, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
+`escapeHtml` 2014, `escapeAttr` 1470, `getCardDefs` 680, `numOr` 436, `boardCardEl` 395, `showToast` 335, `reducedMotion` 300, `floatText` 221, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 126, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 90, `denyShake` 89, `conquestNodeId` 89, `sleep` 80, `isSignedIn` 80, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 72, `viewerHandPid` 71, `mainConquestMaps` 65, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `fxLevel` 61, `grantCurrency` 59, `tabOpen` 57, `loadTutorialDone` 56, `loadDialogueFlags` 56, `renderPlay` 54, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 45, `deckTotal` 45, `setDialogueFlag` 44, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 40, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -105,5 +105,5 @@
 
 ## Saved state
 
-184 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
+186 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
 (docs/guides/networking-api.md).

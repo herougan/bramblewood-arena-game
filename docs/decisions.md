@@ -198,6 +198,64 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**EXBAL2-1. The Expedition boss is a real test** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots beat the old bosses (Maps 14-20) 82% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-40 far less. The day's boss now comes from Maps 24, 30, 34 and 36-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
+  - a) Harder bosses from later maps
+  - b) More boss Health
+  - c) Keep Maps 14-20
+- **Default:** a) Harder bosses from later maps
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-2. A smaller army, so thinning is a choice** · Decide · Balance · asked 2026-12-25 · decided a
+- New runs start with an army floor of 10 (was 12) and the Wax Seal can take it to 8. Splice, Distil, Devour, Essence and Offering, closed at 12, now come up. Wins did not move (5.1 against 5.2, 72-90 runs). Trim costs 1 Shell. Merging copies thins better, so strong bots still skip Trim.
+  - a) Floor 10
+  - b) Floor 12
+- **Default:** a) Floor 10
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-3. Campfire, Laboratory and Altar numbers** · Decide · Balance · asked 2026-12-25 · decided a
+- Drill +3/+3 (was 4), Cook +8 (was 6), Rest +20 as before; Tales also pays 3 Shells; a side mission pays 5 (was 3). The Laboratory and the Altar show 3 options (were 2). Blood Price costs 6 Health (was 8), Drain 9 (was 12). Reinforce gives +5 Health (was 3), Anoint 2 Shield (was 3). Refit, Compress and Vow leave the pool (taken 0-3%).
+  - a) These numbers
+  - b) As before
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-4. Temple fields evened** · Decide · Balance · asked 2026-12-25 · decided a
+- Weak fields bring a little more: Sunlit +10 Shield, Moonlit +11, High Water +8, Bulwarks +5, Vanguard 2 cards and +9, Supply Cache 2 Lumber and +3, War Chest +2 Lumber, Moat 30% and +3. Mending Ground, Nettles, Hardy Ground, Raptor Roost and Ambush Ground are unchanged.
+  - a) Raise the weak ones
+  - b) As before
+- **Default:** a) Raise the weak ones
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-5. Artefacts: no dead ones, no automatic ones** · Decide · Balance · asked 2026-12-25 · decided a
+- Healing after a win did nothing in the Expedition (no Health is lost between matches): those artefacts now give bramble Health, and other weak ones a little too. Strong ones move up a tier (dearer, rarer), and the three shown for a boss goal or a mission are of one tier. Ten perk artefacts leave the pool. Boons: Hearty 5 Shells, Poison 2 (and Poison +2), others 3; Tier 1 artefacts 4.
+  - a) Fix by tier, price and Health
+  - b) As before
+- **Default:** a) Fix by tier, price and Health
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-6. The plain bot plays like a beginner** · Decide · Balance · asked 2026-12-25 · decided a
+- It took every card (23 in the army) and equalled random. Now it goes by rarity and the numbers on the tile, keeps about 15 cards, gives gifts to its biggest card and rests after a loss. Strong and good bots learned one-match effects by hearts left, missions, a third way out, and the true worth of eight skills from paired fights.
+  - a) A sensible beginner
+  - b) Keep it
+- **Default:** a) A sensible beginner
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-7. A second heart back, and a close starting pick** · Decide · Balance · asked 2026-12-25 · decided a
+- A heart now comes back at the 3rd and the 6th match win (was the 3rd only), still never above 3. On the same 120 runs a skill: strong bots reach 10 wins in 27% of runs (was 23%), good ones in 10% (was 7%); the target is 20-30%. The six starting cards are neighbours in strength: at random, a third of them were sure picks and seven were never taken.
+  - a) Hearts back at 3 and 6
+  - b) At 3 only
+  - c) At 3, 6 and 9
+- **Default:** a) Hearts back at 3 and 6
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-8. All cards stay in the Expedition** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots never take about half of the cards they are shown. Leaving the 58 weakest out of the deal was tried: the share stayed the same (81 of 126 cards against 85 of 128), because one of three is taken and only when it beats the army's worst. So every card stays. Closing the gap would need Expedition-only card strengths, which breaks your rule that cards are their Level 10 forms.
+  - a) Keep every card
+  - b) Leave the weakest out
+- **Default:** a) Keep every card
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
 **EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
 - Your bramble never fights below 14 Health, so Drain or Blood Price could cost nothing. New runs close them until the whole price fits; bots follow the same rule. Saved older runs keep the old rule.
   - a: close it
