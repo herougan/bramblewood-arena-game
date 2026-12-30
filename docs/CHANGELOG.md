@@ -1,3 +1,11 @@
+## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
+- **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
+- **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).
+- **Free retries on Maps 0-1:** a fight you lost costs no Energy until you win it or Map 1's boss falls. A lost free try pays nothing (decision FIRSTHOUR1-1).
+- **Keyboard:** the leader has a Tab stop (Enter summons it), and Enter on a slot plays into that slot, so Tutorial II can be finished without a mouse.
+- **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
+- **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
+- **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
@@ -37,6 +45,10 @@
 - **Fight:** the field card's label and the enemy hand count are no longer cut off at the top; on a phone the first hand card and its cost pip are no longer clipped; the free '0' cost is full strength.
 - **Deck editor:** 'Wandering Traveller' shows in full, the card count no longer squeezes into a blob. **Codex:** skill names wrap instead of 'Swar...'; the German bramble filters show whole words.
 - **Toast:** placed with room for its 10 px slide-in, so a slow frame no longer leaves it over a card (extour1).
+## 2026-12-25 Package PLAYTEST1: ten simulated players (tools only)
+- **Players:** nothing changes.
+- **Tools:** `tools/playtest/play.js` plays the built page as one of ten scripted players (`personas.json`) with real taps, drags or keys; `.github/workflows/playtest.yml` runs all ten when `tools/playtest/run.json` changes on the branch `playtest1`. A simulation, not real feedback.
+- **Report:** `docs/design/playtest1-2026-12-25.md`; fixes PT1-1 to PT1-10 in the action items. Known script faults: it hardly edits decks after a loss, and its German / Chinese players stayed in English.
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.

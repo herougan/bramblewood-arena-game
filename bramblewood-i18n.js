@@ -203,7 +203,14 @@ const misses = new Set();
 const originals = new WeakMap();   // text node / element -> {text|attrs} in English
 const wroteAttr = new WeakMap();
 const wrote = new WeakMap();       // text node -> the value this module itself last wrote (so its own edits aren't mistaken for new English)
-function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : 'en'; }catch(e){ return 'en'; } }
+// 2026-12-25 (package FIRSTHOUR1, PT1-8): a browser with nothing of ours saved starts in its own language when the game has it; a player with a
+// save (from before this, or English kept) stays as he was. Read here, before the game writes its first key.
+const FRESH = (()=>{ try{ return !Object.keys(localStorage).some(k=> /^bramblewood_/.test(k)); }catch(e){ return false; } })();
+function browserLang(list){
+  for(const t of list || []){ const x = String(t).toLowerCase(), c = /^zh/.test(x) ? (/hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans') : x.split('-')[0].replace(/^fil$/, 'tl').replace(/^in$/, 'id'); if(LANGS.some(l=> l.code === c)) return c; }
+  return 'en';
+}
+function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : FRESH ? browserLang(navigator.languages || [navigator.language]) : 'en'; }catch(e){ return 'en'; } }
 
 function fill(s, vars){ return vars ? String(s).replace(/\{(\w+)\}/g, (m, k)=> vars[k] != null ? vars[k] : m) : s; }
 function i18(english, vars){

@@ -1953,7 +1953,6 @@
  "Picked both": "Pinili ang dalawa",
  "Picked Hummingbirds": "Pinili ang Hummingbirds",
  "Picked Otters": "Pinili ang Otters",
- "Picking up your unfinished match where you left off.": "Itinutuloy ang hindi mo natapos na laban kung saan ka huminto.",
  "Pickpocket": "Mandurukot",
  "Pike Lancer": "Pike na Lansero",
  "Pill Bug": "Kuto-kuto",
@@ -7409,5 +7408,13 @@
  "Story so far": "Ang kuwento hanggang ngayon",
  "Tap a moment to see it again.": "I-tap ang isang eksena para mapanood muli.",
  "Short scenes": "Maiikling eksena",
- "It lies dark.": "Madilim ito."
+ "It lies dark.": "Madilim ito.",
+ "Let go over the board to play this card.": "Bitawan sa ibabaw ng board para laruin ang card na ito.",
+ "The round is still playing. Try again in a moment.": "Tumatakbo pa ang round. Subukan ulit maya-maya.",
+ "No free slot for this card in your row.": "Walang bakanteng puwesto para sa card na ito sa hanay mo.",
+ "Faster play opens when you win a skirmish on Map 1.": "Magbubukas ang mas mabilis na laro kapag nanalo ka ng sagupaan sa Mapa 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "Balik sa laban, round {n}. Magsisimula ulit ang round na iniwan mo sa gitna.",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Maaga kang nadaig. Maglaro ng card bawat round, at itapat ang pinakamatibay mo sa pinakamalakas nila.",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "Muntik na! Ilabas nang maaga ang pinuno mo: lumalaban siya bawat round na nasa field.",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Halos hindi nakarating ang mga card mo sa dawag nila. Ang unit na walang katapat ang tumatama rito: subukan ang dulo ng hanay mo."
 }

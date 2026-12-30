@@ -22051,7 +22051,7 @@ function storyBossPending(mapId, node){ return !!node && !!storyFightScriptId(ma
 function storyBossStage(mapId, nodeKey, node, opts){
   if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
   if(StoryUI.staging()) return true; // a second press while it plays
-  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
+  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < fightEnergyCost(mapId, node)) return false;
   const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
   storyStagePlay(script, id).then(n=>{ if(n < 0 || (matchState && !matchState.over)) return; // closed by the game (2026-12-18, STORYSAFE1: seen only once it ended) or a fight already runs: no second start
     setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
@@ -22323,7 +22323,7 @@ function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEn
 // still draws it, dimmed and marked "hidden", so it can be placed. Bringing it back: drop mapHidden from its FEATURE_SPOTS row.
 // Its tab follows tabOpen / pl2SpotHidden as before (Admin can still open it from the Play tab).
 function ui6SpotOffMap(sp){ if(!sp || !sp.mapHidden) return false; try{ return !decorEditing(); }catch(e){ return true; } }
-function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); }
+function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); try{ nav3Sync(); }catch(e){} } // 2026-12-25 (FIRSTHOUR1, PT1-9): its bar button opens with it, not at the next page
 function activateSpot(spot, gifts){
   if(spot.needs && !featureUnlocked(spot.needs)) return; // 2026-10-24 (package MAP, owner 13:16 #20)
   const first = !featureUnlocked(spot.key);
@@ -27147,7 +27147,7 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
 const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */, 'raidOffline', 'coop' /* RAIDPOLISH1 (2026-12-25): a raid fight, and a solo Group Dungeon run (gdSaveRun) */]);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUME_FIELDS = ['freeRetry' /* FIRSTHOUR1 (2026-12-25) */, 'matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
@@ -27195,7 +27195,7 @@ function resumeAbandonedMatchNow(){
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
     if(matchState.raidFull && (matchState._alliesOpening || matchState._raidAlliesDue)){ const m = matchState, first = !!m._alliesOpening; m._raidAlliesDue = false; raidAlliesTurn(m, null, first); saveResumeSnapshot(); } // RAIDPOLISH1: saved before the allies' plays of this turn
-    showToast(TX('toast.picking-up-your-unfinished-match-where'));
+    showToast(TX('toast.picking-up-your-unfinished-match-where', {n: matchState.round})); // 2026-12-25 (FIRSTHOUR1, PT1-10): it says which round
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
 }
@@ -31459,7 +31459,7 @@ function gdResumeRun(snap){
     clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
   GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
   GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
-  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where', {n: snap.round}) /* FIRSTHOUR1 */); return true;
 }
 // Leaving a run for good (Forfeit, or Quit in a room with others): the parts already won are paid as for a lost run, none won gives the Energy back.
 function gdLeaveRun(){
@@ -31967,7 +31967,13 @@ function towerFloorCleared(node, progress){
   try{ return (progress || loadConquestProgress()).completed.includes(conquestNodeId('tw', node.key)); }catch(e){ return false; }
 }
 // What a Conquest fight takes from your Energy right now: 0 for a cleared Spire floor, else nodeEnergyCost (at least 1).
-function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
+// 2026-12-25 (package FIRSTHOUR1, PT1-7; decision FIRSTHOUR1-1): until Map 1's boss is beaten, a fight you lost on Maps 0-1 costs nothing to try again.
+// Not a farm: it ends with the win (a first clear, paid once), and a free try that is lost pays nothing (m.freeRetry).
+const FREE_RETRY_KEY = 'bramblewood_free_retry_v1';
+function freeRetryLost(){ try{ return JSON.parse(localStorage.getItem(FREE_RETRY_KEY) || '[]'); }catch(e){ return []; } }
+function freeRetryNote(m){ const c = m.conquestNode, id = conquestNodeId(c.mapId, c.nodeId), n = mainConquestMaps().findIndex(x=> x.id === c.mapId), was = freeRetryLost(); if((n === 0 || n === 1) && !was.includes(id)) try{ localStorage.setItem(FREE_RETRY_KEY, JSON.stringify(was.concat(id))); }catch(e){} }
+function freeRetry(mapOrId, node){ const id = conquestNodeId(mapOrId && mapOrId.id || mapOrId, node.key); return freeRetryLost().includes(id) && mapsPassed() < 1 && !loadConquestProgress().completed.includes(id); }
+function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node) || freeRetry(mapOrId, node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
 // The node panel's cost line on a Spire floor: "⚡ 0 · free · 0 reward" once cleared, "⚡ N · refunded if you lose" before.
 function towerCostNoteHTML(map, node){
   if(!node || !node.tower || node.virtual) return '';
@@ -33270,7 +33276,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     // keyed the same way KIND_LABEL is) -- this tooltip just never surfaced that cost before you
     // committed to it. Skipped for the two virtual tutorial markers (kind:'tutorial') -- they're
     // not fightable nodes and cost nothing.
-    const towerFree = towerFloorCleared(node, progress), energyCost = towerFree ? 0 : nodeEnergyCost(map, node); // 2026-10-18 (package Z): a cleared Spire floor is free
+    const towerFree = towerFloorCleared(node, progress), energyCost = towerFree || node.kind === 'tutorial' ? 0 : fightEnergyCost(map, node); // 2026-10-18 (package Z): a cleared Spire floor is free
     return `<div class="ctt-title"><span class="sk-code">${skirmishCode(map.id, node.key)}</span> ${node.icon} ${node.name}</div>
       <div class="ctt-kind">${KIND_LABEL[node.kind]} · ${castleLineText(node.kind === 'tutorial' ? tutorialSummaryNode(node) : node)}${energyCost?` · ${energyCost}⚡`:''}${towerFree ? ` · ${escapeHtml(TX('ui.tower-free-tag'))}` : ''}</div>
       ${node.flavor?`<div class="ctt-flavor">${node.flavor}</div>`:''}
@@ -37311,10 +37317,10 @@ function startConquestMatch(mapId, nodeKey, opts){
   // -- a normal player always pays here, cost scaled by node kind (see ENERGY_COST).
   // 2026-10-18 (package Z): a cleared Babel Spire floor is free (towerReplay); a new floor's Energy is held (towerEnergyPaid) so a
   // loss can give it back, and it only counts for the "Use N Energy" notice once the floor is won.
-  const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0;
+  const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0, isFreeRetry = false;
   if(!(opts && opts.skipEnergyCost) && !towerReplay){
-    const cost = nodeEnergyCost(mapId, node) || 1;
-    if(!spendEnergy(cost)){
+    const cost = fightEnergyCost(mapId, node); isFreeRetry = !cost; // FIRSTHOUR1 (PT1-7)
+    if(cost && !spendEnergy(cost)){
       energyShortToast(cost);
       return false;
     }
@@ -37373,7 +37379,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     mode:'conquest', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1, aiLevel,
     conquestNode:{mapId, nodeId:nodeKey, kind:node.kind, name:node.name},
     fightSession, transcript: [], dungeonKeyStaked: !!dungeonKeyStaked,
-    towerReplay, towerEnergyPaid, // 2026-10-18 (package Z)
+    towerReplay, towerEnergyPaid, freeRetry: isFreeRetry || undefined, // 2026-10-18 (package Z); FIRSTHOUR1
     energyPaid, // 2026-10-23 (package EB)
     battleMode,
     gladiatorLeaderDefs: battleMode==='gladiator' ? {1: myGlad && myGlad.defId, 2: enemyGlad && enemyGlad.defId} : null,
@@ -43634,7 +43640,7 @@ function leaderWidgetHTML(m){
   // the themed popover alone still names it as the leader via its own tile styling/ribbon.
   // 2026-10-12 (user: "The leader should be greyed out if I don't have enough to cast it").
   const afford = (()=>{ try{ return m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null); }catch(e){ return true; } })();
-  return `<div class="leader-widget summonable ${afford ? '' : 'is-unaffordable'} ${m.tutorialHighlight && m.tutorialHighlight === m.leaderDefId ? 'tut-highlight' : ''}" id="leaderWidget" data-defid="${m.leaderDefId}" draggable="true">
+  return `<div class="leader-widget summonable ${afford ? '' : 'is-unaffordable'} ${m.tutorialHighlight && m.tutorialHighlight === m.leaderDefId ? 'tut-highlight' : ''}" id="leaderWidget" data-defid="${m.leaderDefId}" draggable="true" tabindex="0" role="button" aria-label="${escapeAttr('👑 ' + d.name)}">
     ${cardTileHTML(d, {extraClass:'leader-card-face', inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */})}
     <div class="leader-ribbon">👑${ribbon ? ' ' + ribbon : ''}</div>
   </div>`;
@@ -43679,7 +43685,7 @@ async function attemptSummonLeader(preferredLane){
     // Fixed slots: a dropped leader goes to the requested/nearest legal slot; a plain click picks
     // a random legal slot (the engine re-validates either way).
     const legal = m.engine.legalSlots(me);
-    if(!legal.length){ denyShake(widgetEl); return; }
+    if(!legal.length){ denyShake(widgetEl); battleToast(TX('ui.fh1-row-full'), 'warn', 'drop'); return; }
     lane = (preferredLane!=null && preferredLane!=='') ? preferredLane : legal[Math.floor(Math.random()*legal.length)];
   } else if(preferredLane){
     // Bugfix (2026-09-22, explicit report: "why is my bee knight leader rejecting my drag and
@@ -43710,7 +43716,7 @@ async function attemptSummonLeader(preferredLane){
     if(gc) leaderOrigin = {x:gc.x, y:gc.y, kind:'hand', leader:true, rotate: window.__bwDropTilt != null ? window.__bwDropTilt : undefined, w: window.__bwDropW || (fr && fr.width) || null};
     else if(fr && fr.width) leaderOrigin = {x:fr.left + fr.width/2, y:fr.top + fr.height/2, kind:'hand', leader:true, fromTile:true, w:fr.width}; }catch(e){}
   const ok = m.engine.summonLeader(m.players, m.sideOf, activePid, m.leaderDefId, lane, m.stats, events);
-  if(!ok){ denyShake(widgetEl); return; }
+  if(!ok){ denyShake(widgetEl); battleToast(unplayableReason(me, getCardDefs()[m.leaderDefId]), 'warn', 'drop'); /* FIRSTHOUR1 */ return; }
   const playEv = events.find(ev=>ev.type==='play' && ev.leader);
   if(playEv) m.leaderUid = playEv.uid;
   if(playEv && leaderOrigin) pendingEntranceOrigins.set(String(playEv.uid), leaderOrigin);
@@ -44520,7 +44526,7 @@ function renderMatchUI(){
         ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
           ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -44600,13 +44606,13 @@ function renderMatchUI(){
   if(ffBtn){
     const steps = speedSteps();
     if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && m.speedMult === 1){ const k2 = speedFallback(keep, steps); m.speedMult = k2; /* 2026-12-19 (UIUX1-E): a saved speed no longer in the cycle falls back to the nearest lower one */ } try{ speedUnlockBanner(m, ffBtn); }catch(e){} /* RW5: "2× unlocked!" */ }
-    ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : 'Faster playback opens after your first skirmish';
+    ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : TX('ui.fh1-speed-when');
     if(steps.length < 2) ffBtn.setAttribute('aria-disabled', 'true');
     // 2026-10-14 (user: "I don't know how to go back in speed. it always goes to 5x, then 1x. Include the 0.5x. Anyway, shift click
     // should go back in speed instead."): a click steps forward through the cycle (1× → 1.5× → … → 0.5× → 1×), Shift-click steps
     // back, and on a touch screen a long press (half a second) steps back.
     const stepSpeed = dir=>{
-      const st = speedSteps(); if(st.length < 2){ try{ denyShake(ffBtn); }catch(e){} return; }
+      const st = speedSteps(); if(st.length < 2){ try{ denyShake(ffBtn); }catch(e){} battleToast(TX('ui.fh1-speed-when'), 'info', 'speed'); return; } // 2026-12-25 (FIRSTHOUR1, PT1-6): the reason was only in a hover title
       const idx = st.indexOf(m.speedMult);
       m.speedMult = st[((idx<0?0:idx) + dir + st.length) % st.length];
       ffBtn.innerHTML = ffBtnLabel(m.speedMult);
@@ -44776,7 +44782,7 @@ function renderMatchUI(){
       if(won && conquestSelectedNodeKey === won.nodeId && conquestSelectedMap === won.mapId){ conquestSelectedNodeKey = null; try{ if(currentTab === 'play' && playSubTab === 'conquest') renderConquestSubTab(document.getElementById('playSubBody')); }catch(e){} }
     });
     // 2026-10-04 (D18): a new reward card is only useful once it's in your deck — one tap there.
-    const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+    const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); fix8AutoCamp(); /* FIRSTHOUR1: opens the Camp when it can be and is not yet */ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
     const wlToDeck = document.getElementById('wlToDeckBtn'); if(wlToDeck) wlToDeck.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); showToast(TX('toast.your-new-cards-are-in-the'), 'ok'); });
     // GSAP entrance (2026-09-16, "GSAP-quality" pass): the win/loss modal previously had zero
     // mount animation at all -- it just appeared instantly via innerHTML. Backdrop fades in
@@ -44948,6 +44954,27 @@ function ownRowCenterEmpty(m){
   const pid = viewerHandPid(m);
   return m.players[pid].row.center.length===0;
 }
+function ownRowEl(m){ return m ? document.getElementById(viewerHandPid(m) === 1 ? 'rowMine' : 'rowEnemy') : null; }
+// 2026-12-25 (package FIRSTHOUR1, PT1-2: ten simulated players had 416 cards bounce back without a word): only your row's own band took a drop.
+// Anywhere else on the board the drag now goes on to your row, which snaps it to the nearest free slot; a drop that cannot count says why.
+function heldCardDef(){ const t = document.querySelector('#handStrip .card-tile.dragging, #leaderWidget.dragging'); return t ? getCardDefs()[t.getAttribute('data-defid')] || {} : null; }
+function boardDropWhy(m, d, onBoard, foeHalf){ // a card that needs a target is not placed for you: what it wants, else null
+  if(onBoard && eqIsHazardDef(d)) return TX('toast.eq-hz-no');
+  return onBoard && foeHalf && m.engine.isParasiteDef && m.engine.isParasiteDef(d) ? TX('toast.eq2-para-no') : null;
+}
+function boardDrag(e){
+  const m = matchState, d = m && !m.over ? heldCardDef() : null, bf = document.getElementById('battlefieldEl'), row = ownRowEl(m), el = e.target; if(!d || !bf || !row || !el || !el.closest) return null;
+  const f = bf.getBoundingClientRect(), on = e.clientX > f.left - 24 && e.clientX < f.right + 24 && e.clientY > f.top && e.clientY < f.bottom && !el.closest('#handStrip, #leaderWidgetWrap, .discardzone, .reserve-row');
+  const why = boardDropWhy(m, d, on, e.clientY < f.top + f.height / 2); return {m, d, row, why, send: on && !why && !row.contains(el)};
+}
+function dragToRow(row, type, e){ const ev = new Event(type, {bubbles: true, cancelable: true}); ev.dataTransfer = e.dataTransfer; ev.clientX = e.clientX; ev.clientY = e.clientY; ev.relatedTarget = e.relatedTarget; if(!row.dispatchEvent(ev)) e.preventDefault(); }
+document.addEventListener('dragover', e=>{ const b = boardDrag(e); if(b && b.send) dragToRow(b.row, 'dragover', e); });
+document.addEventListener('dragleave', e=>{ const b = boardDrag(e); if(b && !b.row.contains(e.target)) dragToRow(b.row, 'dragleave', e); });
+document.addEventListener('drop', e=>{
+  if(e.defaultPrevented) return; const b = boardDrag(e); if(!b) return; if(b.send) return dragToRow(b.row, 'drop', e);
+  if(e.target.closest('#handStrip, #leaderWidgetWrap')) return; // put back in the hand
+  const me = b.m.players[viewerHandPid(b.m)]; battleToast(b.m.resolving ? TX('ui.fh1-drop-wait') : me.playedThisTurn ? unplayableReason(me, b.d) : b.why || TX('ui.fh1-drop-board'), 'warn', 'drop');
+});
 function wireDropZones(){
   wireLiveHoverSelfHeal();
   // 2026-10-18 (package C clean-up): the Left/Right .dropzone buttons' wiring (showButtonPreview/clearButtonPreview, their
@@ -45178,7 +45205,7 @@ function wireDropZones(){
         // any tap in your row now plays it on that half (nothing else listens for those taps).
         const rect = ownRow.getBoundingClientRect();
         let side = gravitySideAt(ownRow, e.clientX);
-        if(isSlotMatch(m)){ const t = nearestSlotTarget(ownRow, e.clientX); if(t) side = Number(t.getAttribute('data-slot')); }
+        if(isSlotMatch(m)){ const t = e.target.closest('.slot-target') || nearestSlotTarget(ownRow, e.clientX); if(t) side = Number(t.getAttribute('data-slot')); } // 2026-12-25 (FIRSTHOUR1, PT1-5): Enter on a slot is a click at x = 0: that slot, not the leftmost
         { const onto = e.target && e.target.closest && e.target.closest('.board-card[data-uid]'); if(evolvePlayOnto(m.selectedUid, onto ? Number(onto.getAttribute('data-uid')) : null)) return; } // Package EV (2026-10-21)
         playCardByUid(m.selectedUid, side);
       });
@@ -47290,9 +47317,10 @@ function fitBattlefieldZoomNow(instant){
   const m = matchState, inner0 = document.getElementById('battlefieldInner'), fill = mb2FillMode(m);
   const before = fill && inner0 && m && m._mb2Pitch ? {pitch: m._mb2Pitch, x: battlefieldLeanX + battlefieldPanX, scale: battlefieldScale || 1, cy: battlefieldCenterY, top: inner0.offsetTop} : null;
   fitBattlefieldZoomNowCore(instant);
+  if(holdFrame) holdFrameIn(); // FIRSTHOUR1: a card is still held
   const sp = m && m._mb2Span, inner = document.getElementById('battlefieldInner');
   if(!fill || !sp || !inner) return;
-  if(!instant && before && sp.changed && inner === inner0) mb2FlipReframe(inner, before, {pitch: sp.pitch, x: battlefieldLeanX + battlefieldPanX, top: inner.offsetTop});
+  if(!instant && before && sp.changed && inner === inner0 && !holdFrame) mb2FlipReframe(inner, before, {pitch: sp.pitch, x: battlefieldLeanX + battlefieldPanX, top: inner.offsetTop});
   m._mb2Pitch = sp.pitch; sp.changed = false;
 }
 // The camera's resting pan to the window's middle (slot `mid` to the frame's middle), in screen px; no lean or turn toward the cards.
@@ -48326,10 +48354,25 @@ function bountyHoldingNow(){
 let bwPressedCard = null;
 document.addEventListener('pointerdown', e=>{ bwPressedCard = (e.target && e.target.closest) ? e.target.closest('#handStrip .card-tile.playable, #leaderWidget.summonable') : null; }, true);
 ['pointerup','pointercancel'].forEach(t=> document.addEventListener(t, ()=>{ bwPressedCard = null; }, true));
+// 2026-12-25 (package FIRSTHOUR1, PT1-2): on a phone the next free slot could sit off the frame (UI2 sizes the board for the units). While a card is
+// held the camera pulls back just enough to show every free slot of your row; the usual framing eases back once it is let go.
+let holdFrame = false;
+function holdFrameSync(){ const m = matchState, on = bountyHoldingNow() && isSlotMatch(m) && !m.raidFull && !m.coop; if(on === holdFrame) return; holdFrame = on; if(on) holdFrameIn(); else fitBattlefieldZoom(); }
+function holdFrameIn(){
+  const inner = document.getElementById('battlefieldInner'), bf = document.getElementById('battlefieldEl'), row = ownRowEl(matchState); if(!inner || !bf || !row) return;
+  const was = inner.style.transform, wasT = inner.style.transition; inner.style.transition = 'none'; inner.style.transform = ''; // measured at rest, the camera off
+  const f = bf.getBoundingClientRect(), i = inner.getBoundingClientRect(), mid = i.left + i.width / 2, xs = [...row.querySelectorAll('.slot-target, .board-card[data-uid]')].map(e=> e.getBoundingClientRect());
+  const pad = 6, a = Math.min(...xs.map(r=> r.left)) - mid, b = Math.max(...xs.map(r=> r.right)) - mid, lo = f.left + pad - mid, hi = f.right - pad - mid, S = battlefieldScale || 1, at = battlefieldLeanX + battlefieldPanX;
+  const z = Math.min(S, (hi - lo) / (b - a)), x = Math.max(lo - a * z, Math.min(hi - b * z, at));
+  inner.style.transform = was; void inner.offsetWidth; inner.style.transition = wasT;
+  if(!xs.length || (Math.abs(z - S) < 0.002 && Math.abs(x - at) < 0.5)) return;
+  battlefieldCenterY += inner.offsetHeight * (S - z) / 2; battlefieldScale = z; battlefieldLeanX = x; battlefieldPanX = 0; battlefieldPanLo = Math.min(battlefieldPanLo, x); battlefieldPanHi = Math.max(battlefieldPanHi, x);
+  inner.style.transition = 'transform .16s ease-out'; applyBattlefieldTransform(); clearTimeout(holdFrameIn._t); holdFrameIn._t = setTimeout(()=>{ inner.style.transition = ''; }, 200);
+}
 let bountySyncQueued = false;
 function syncBountyHolding(){
   if(bountySyncQueued) return; bountySyncQueued = true;
-  requestAnimationFrame(()=>{ bountySyncQueued = false; document.body.classList.toggle('bw-holding', bountyHoldingNow()); try{ evoSyncTargets(); }catch(e){} }); // + a held evolute's legal bases (EV, 2026-10-21)
+  requestAnimationFrame(()=>{ bountySyncQueued = false; document.body.classList.toggle('bw-holding', bountyHoldingNow()); try{ evoSyncTargets(); }catch(e){} try{ holdFrameSync(); }catch(e){} }); // + a held evolute's legal bases (EV, 2026-10-21)
 }
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, syncBountyHolding, true));
 let bountyPeekTimer = null;
@@ -49003,7 +49046,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
   if(m.awaitingPass) return; // hand is hidden behind the pass-the-device overlay right now
   if(!(popts && popts.onto != null) && evolvePlayOnto(uid, null)) return; // Package EV (2026-10-21): an evolute goes only onto a lit base (never a slot)
   // 2026-10-16: nothing goes in while the turn is being committed (the cards landing before the round) or during the upkeep
-  if(m._committing || m._upkeep || m._alliesOpening){ denyShake(document.querySelector(`.card-tile[data-handuid="${uid}"]`)); return; }
+  if(m._committing || m._upkeep || m._alliesOpening){ denyShake(document.querySelector(`.card-tile[data-handuid="${uid}"]`)); battleToast(TX('ui.fh1-drop-wait'), 'warn', 'drop'); /* FIRSTHOUR1 */ return; }
   recordFightAction(m, {a:'play', uid, side: side||null});
   if(m.mode==='liveRanked'){
     if(m.liveRole==='peer'){
@@ -49072,7 +49115,8 @@ async function playCardByUid(uid, side, dropPoint, popts){
       // afterPlayerAction): start it now instead of asking for a Pass that used to do nothing.
       if(pl.playedThisTurn && m._needsCommit && !m._committing && !m.resolving && m.mode!=='liveRanked' && m.mode!=='pc'){ afterPlayerAction(activePid); return; }
       const why = pl.playedThisTurn ? (pl.hugeLock ? TX('ui.bloom2-why-huge') /* BLOOM2 (2026-12-12) */ : 'One play per turn. Press Pass turn to fight.')
-        : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.` : null;
+        : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.`
+        : eqIsHazardDef(d) ? TX('toast.eq-hz-no') : d ? (isSlotMatch(m) && !m.engine.legalSlots(pl, hc.defId).length ? TX('ui.fh1-row-full') : unplayableReason(pl, d)) : null; // 2026-12-25 (FIRSTHOUR1): the rest was a silent shake
       if(why && Date.now() - (m._denyToastAt||0) > 2500){ m._denyToastAt = Date.now(); battleToast(why, 'warn'); }
     }catch(e){}
     return;
@@ -52026,7 +52070,7 @@ async function resolveRoundCore(opts){
     // onboarding fight against a fixed Basics-tier opponent isn't a real result and shouldn't
     // pollute the player's actual win/loss ledger.
     if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
-    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
+    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate && !(m.freeRetry && m.winner !== 1)) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){} // 2026-10-21 (package AR): + your deck's name and the format, for the Profile's match log
     }
@@ -52044,7 +52088,7 @@ async function resolveRoundCore(opts){
     }
     // 2026-10-25 (package FIX3, F4, owner #1: "you still get an xp under a loss. (+1 at least)"): a lost or drawn fight gives 1 XP, on the same
     // terms as a win's 3 (not a free Spire replay, a fight already paid out, a PRO fight or an admin test)
-    if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest) awardXp(1);
+    if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest && !m.freeRetry /* FIRSTHOUR1: a free try lost pays nothing */) awardXp(1);
     // Match History / Replay (#254) — same eligibility as recordMatchResult just above (a real
     // personal result, not hot-seat/Conquest/Sandbox/tutorial), but ALSO gated on being signed
     // in (see logMatchHistory's own comment) — unlike the local win/loss ledger, this persists
@@ -52073,7 +52117,7 @@ async function resolveRoundCore(opts){
     }
     try{ if(m.mode==='conquest' && typeof cheat2FightEnd === 'function') cheat2FightEnd(m); }catch(e){} // CHEAT2 (2026-11-16): flags only (before the hand-in, so its record lists them)
     if(m.mode==='conquest' && m.fightSession) setTimeout(()=> handInFight(m), 0);
-    if(m.mode==='conquest' && m.winner!==1 && m.conquestNode && !m.adminTest){ try{ m.conquestRankEarned = lossRankFor(m); }catch(e){} } // F / FF / FFF (2026-10-11)
+    if(m.mode==='conquest' && m.winner!==1 && m.conquestNode && !m.adminTest){ try{ m.conquestRankEarned = lossRankFor(m); }catch(e){} freeRetryNote(m); } // F / FF / FFF (2026-10-11); FIRSTHOUR1: the next try is free
     // Daily dungeons (2026-10-16): a lost or forfeited floor keeps the key and sends the climb back to floor 1 (dungeonRunLost);
     // a won floor moves the best floor up (dungeonFloorWon, below, after the first-clear check has read the best floor).
     // 2026-10-18 (package DK): the key was used when the fight started, so neither gives one back.
@@ -55215,17 +55259,18 @@ function pickNextBattle(m, newFights){
 // Loss tip (2026-10-04, "a tip on loss — like asking you to try to make a new deck"): one short,
 // specific suggestion read off how the match went, plus a button straight into the deck builder.
 // FIX8-4 (ENG24, 2026-11-04): the deck advice needs the Camp (its deck editor); before it opens (it opens by itself after 0-2) the tip is left out
-function eng24DefeatAdviceOk(){ try{ return !!tabOpen('deck'); }catch(e){ return true; } }
+// 2026-12-25 (package FIRSTHOUR1, PT1-3): "opens by itself" waits for the map, so a loss at 0-3 straight after 0-2 had the advice but no way to follow it.
+// As soon as the Camp can be opened (0-1 and 0-2 won) the button is there and opens it; before that the tip is about play.
+function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
 function lossTipHTML(m){
   const enemy = m.players[2].hq, mine = m.players[1].hq;
   const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
-  let tip;
-  if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
+  let tip; const canDeck = eng24DefeatAdviceOk();
+  if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
+  else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
   else if((m.round||0) <= 6) tip = TX('results.you-were-overrun-early-cheaper-cards');
   else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
-  else if(eng24DefeatAdviceOk()) tip = TX('results.try-building-a-new-deck-around');
-  else return ''; // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp
-  const canDeck = tabOpen('deck');
+  else tip = TX('results.try-building-a-new-deck-around'); // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp (canDeck)
   return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
 }
 // Win screen header (2026-10-08, user: "The Hurrah! screen can be improved. +First Clear is blending
@@ -55470,7 +55515,7 @@ function rewardsPanelHTML(m){
   } else (m.unlockedActivities||[]).forEach(a=>{ if(a.mapId){ newMaps.push(a.mapId); return; } openRows.push(`<span class="rw-act" tabindex="0" data-tip="${escapeAttr(a.tip)}">${a.icon} ${escapeHtml(a.label)}</span>`); });
   const mapBanners = newMaps.map(id=> res3MapBannerHTML(id, (m.unlockedFights||[]).filter(f=> f.mapId === id).length)).join('');
   const fightsShown = (m.unlockedFights||[]).filter(f=> !newMaps.includes(f.mapId));
-  const fightRow = fightsShown.length && m.mode!=='tutorial' ? fightsShown.map(f=>{ const n = f.node; const e = nodeEnergyCost(f.mapId, n);
+  const fightRow = fightsShown.length && m.mode!=='tutorial' ? fightsShown.map(f=>{ const n = f.node; const e = n.kind === 'tutorial' ? 0 : fightEnergyCost(f.mapId, n);
       return `<span class="rw-node kind-${n.kind}" tabindex="0" data-tip="${escapeAttr(TX('results.hp', {name: n.name, v2: KIND_LABEL[n.kind]||n.kind, hqHp: skirmishCastle(n).total, v4: e?` · ${e}⚡`:'', v5: n.flavor?'. '+n.flavor:''}))}"><span>${n.icon}</span></span>`; }).join('') : '';
   if(seen.length){
     const defs = getCardDefs(), tiles = seen.filter(id=> defs[id]).map(id=> ({key:id, name:defs[id].name, copy:'', html:`<div class="rw-card is-seen" data-tip="${escapeAttr(TX('results.now-in-your-codex', {v1: escapeAttr(defs[id].name)}))}">${cardTileHTML(defs[id], {inPlay:true, size:'compact' /* 2026-10-30 (CS-B) */})}<span class="rw-new" aria-hidden="true">${TX('results.new')}</span></div>`}));
@@ -55741,7 +55786,7 @@ function uxgBump(k){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || 
 // 2026-12-08 (package A11Y1208): tap-only controls answer Enter / Space (Energy pill, fight stats, landing slots); Escape closes the Energy panel and a passive coach tip (docs/design/a11y-2026-12-08.md)
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-  if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target')){ e.preventDefault(); t.click(); } return; }
+  if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target, #leaderWidget.summonable' /* 2026-12-25 (FIRSTHOUR1, PT1-5): the leader too */)){ e.preventDefault(); t.click(); } return; }
   if(e.key !== 'Escape') return;
   if(document.getElementById('energyPanel')){ closeEnergyPanel(); return; }
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
@@ -67394,7 +67439,7 @@ if(typeof document !== 'undefined'){
 }
 // HANDPOSE:END
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
-  set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
+  set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.setAttribute('aria-disabled', String(!!ff && ff.getAttribute('aria-disabled') === 'true')); /* FIRSTHOUR1: looks locked too */ e.hidden = !ff; });
   try{ fightRailSync(); }catch(e){} set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
   fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } });
   try{ handCentre(); }catch(e){} /* 2026-12-23 (BATTLE2): Pass is in place now, the hand stays clear of it */ }
@@ -71477,7 +71522,7 @@ async function setGameLanguage(code){
   try{ if(!matchState) switchTab(currentTab); else I18nM.translateNow(); }catch(e){}
   if(got !== code) showToast(TX('toast.that-language-isn-t-available-yet'));
 }
-try{ if(I18nM) I18nM._boot(); }catch(e){}
+try{ if(I18nM){ I18nM.onChange(()=> wireLanguageSelects()); /* FIRSTHOUR1: the title's picker shows the language found */ I18nM._boot(); } }catch(e){}
 function placeOverlay(cls, html, ms){
   const f = document.createElement('div'); f.className = cls; f.setAttribute('aria-hidden','true'); f.innerHTML = html || '';
   document.body.appendChild(f); setTimeout(()=> f.remove(), ms || 900);
@@ -71896,6 +71941,8 @@ function renderEntranceAuth(){
     // 2026-10-31 (package UI12, GG3, owner: "after signing in, go straight to the main menu; no second Start press")
     if(signInBtn) signInBtn.addEventListener('click', ()=>{ if(ui12CloudLoading()) return; requireSignIn('to sync your progress', ui12EnterAfterSignIn); });
   }
+  // 2026-12-25 (package FIRSTHOUR1, PT1-8): the language, on the title too
+  if(I18nM){ el.insertAdjacentHTML('beforeend', `<label class="entrance-lang"><span aria-hidden="true">🌐</span><select class="lang-select" aria-label="${escapeAttr(_t('Language'))}"></select></label>`); wireLanguageSelects(); }
   refreshAccountUI();
   ui12RefreshFrontLock();
 }

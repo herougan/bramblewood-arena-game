@@ -1953,7 +1953,6 @@
  "Picked both": "Escolheu ambos",
  "Picked Hummingbirds": "Escolheu Beija-flores",
  "Picked Otters": "Escolheu Lontras",
- "Picking up your unfinished match where you left off.": "A retomar a tua partida por acabar onde a deixaste.",
  "Pickpocket": "Batedor",
  "Pike Lancer": "Lúcio Lanceiro",
  "Pill Bug": "Tatuzinho",
@@ -7410,5 +7409,13 @@
  "Story so far": "A história até aqui",
  "Tap a moment to see it again.": "Toque num momento para revê-lo.",
  "Short scenes": "Cenas curtas",
- "It lies dark.": "Está apagada."
+ "It lies dark.": "Está apagada.",
+ "Let go over the board to play this card.": "Larga sobre o tabuleiro para jogar esta carta.",
+ "The round is still playing. Try again in a moment.": "A ronda ainda decorre. Tenta de novo daqui a pouco.",
+ "No free slot for this card in your row.": "Não há espaço livre para esta carta na tua fila.",
+ "Faster play opens when you win a skirmish on Map 1.": "O jogo rápido abre quando ganhas uma escaramuça no mapa 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "De volta ao combate, ronda {n}. Uma ronda deixada a meio recomeça.",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Foste vencido cedo. Joga uma carta por ronda e põe a mais resistente em frente à mais forte deles.",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "Por pouco! Põe o teu líder cedo em campo: luta em cada ronda que lá estiver.",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "As tuas cartas mal chegaram ao silvado deles. Uma unidade sem ninguém em frente atinge-o: tenta a ponta da tua fila."
 }

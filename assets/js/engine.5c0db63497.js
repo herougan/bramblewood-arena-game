@@ -25686,14 +25686,19 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1bbb5b07a3", "es": "assets/lang/es.js?v=4b55d3d93e", "fr": "assets/lang/fr.js?v=55ee7fd238", "id": "assets/lang/id.js?v=799f3c224f", "it": "assets/lang/it.js?v=2048792065", "ja": "assets/lang/ja.js?v=36e3a22cbc", "ko": "assets/lang/ko.js?v=e570ae70ea", "pt": "assets/lang/pt.js?v=40e743d79b", "ta": "assets/lang/ta.js?v=b8e431f3ae", "tl": "assets/lang/tl.js?v=641de58530", "zh-Hans": "assets/lang/zh-Hans.js?v=af61b0cd09", "zh-Hant": "assets/lang/zh-Hant.js?v=2929c6f0c0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d3f9611c87", "es": "assets/lang/es.js?v=87234b8ff2", "fr": "assets/lang/fr.js?v=f65aa7e85f", "id": "assets/lang/id.js?v=c6e169e598", "it": "assets/lang/it.js?v=1f59f08526", "ja": "assets/lang/ja.js?v=85f79eee3d", "ko": "assets/lang/ko.js?v=c4c6c7c08e", "pt": "assets/lang/pt.js?v=71ea2c0b94", "ta": "assets/lang/ta.js?v=0415207e55", "tl": "assets/lang/tl.js?v=a1406ebb2e", "zh-Hans": "assets/lang/zh-Hans.js?v=8e6d334a29", "zh-Hant": "assets/lang/zh-Hant.js?v=48e0c9b1d7"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
 const originals = new WeakMap();
 const wroteAttr = new WeakMap();
 const wrote = new WeakMap();
-function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : 'en'; }catch(e){ return 'en'; } }
+const FRESH = (()=>{ try{ return !Object.keys(localStorage).some(k=> /^bramblewood_/.test(k)); }catch(e){ return false; } })();
+function browserLang(list){
+  for(const t of list || []){ const x = String(t).toLowerCase(), c = /^zh/.test(x) ? (/hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans') : x.split('-')[0].replace(/^fil$/, 'tl').replace(/^in$/, 'id'); if(LANGS.some(l=> l.code === c)) return c; }
+  return 'en';
+}
+function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : FRESH ? browserLang(navigator.languages || [navigator.language]) : 'en'; }catch(e){ return 'en'; } }
 function fill(s, vars){ return vars ? String(s).replace(/\{(\w+)\}/g, (m, k)=> vars[k] != null ? vars[k] : m) : s; }
 function i18(english, vars){
   if(lang !== 'en' && pack){
@@ -26482,7 +26487,7 @@ const TEXT =  {
   "results.mvp-damage": "· MVP {v1} {v2} ({mvpDamage} damage)",
   "results.watch-the-fight": "▶ Watch the fight",
   "dialog.no-saved-async-arena-match-found": "No saved Async Arena match found.",
-  "toast.picking-up-your-unfinished-match-where": "▶️ Picking up your unfinished match where you left off.",
+  "toast.picking-up-your-unfinished-match-where": "▶️ Back in your fight, at round {n}. A round you left midway starts over.",
   "toast.the-tutorial-marker-can-t-require": "The tutorial marker can’t require anything.",
   "toast.that-would-make-a-loop-already": "That would make a loop: {name} already comes after {name2}.",
   "toast.no-longer-unlocks": "✂ no longer unlocks",
@@ -31599,7 +31604,14 @@ const TEXT =  {
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.fh1-drop-board": "Let go over the board to play this card.",
+  "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
+  "ui.fh1-row-full": "No free slot for this card in your row.",
+  "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
+  "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
+  "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

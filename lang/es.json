@@ -1952,7 +1952,6 @@
  "Picked both": "Eligió ambos",
  "Picked Hummingbirds": "Eligió Colibríes",
  "Picked Otters": "Eligió Nutrias",
- "Picking up your unfinished match where you left off.": "Retomando tu partida sin terminar donde la dejaste.",
  "Pickpocket": "Carterista",
  "Pike Lancer": "Lucio lancero",
  "Pill Bug": "Cochinilla",
@@ -7409,5 +7408,13 @@
  "Story so far": "La historia hasta ahora",
  "Tap a moment to see it again.": "Toca un momento para volver a verlo.",
  "Short scenes": "Escenas cortas",
- "It lies dark.": "Está apagada."
+ "It lies dark.": "Está apagada.",
+ "Let go over the board to play this card.": "Suelta sobre el tablero para jugar esta carta.",
+ "The round is still playing. Try again in a moment.": "La ronda sigue en curso. Inténtalo en un momento.",
+ "No free slot for this card in your row.": "No hay hueco libre para esta carta en tu fila.",
+ "Faster play opens when you win a skirmish on Map 1.": "El juego rápido se abre al ganar una escaramuza en el mapa 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "De vuelta al combate, ronda {n}. Una ronda dejada a medias empieza de nuevo.",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Te arrollaron pronto. Juega una carta cada ronda y pon la más resistente frente a la más fuerte del rival.",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "¡Por poco! Saca pronto a tu líder: lucha cada ronda que está en el campo.",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Tus cartas apenas llegaron a su zarzal. Una unidad sin nadie enfrente lo golpea: prueba el extremo de tu fila."
 }
