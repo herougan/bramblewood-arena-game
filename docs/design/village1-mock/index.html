@@ -73,7 +73,7 @@ const PL = {
   tavern: {n: 'Tavern', key: 'tavern', line: 'Who is around?', rows: [['🍺', 'Recruit', 'A card of your own for a Beer', 14], ['⬆️', 'Upgrades', 'More Energy, more deck slots', 14], ['👥', 'Friends', 'Who is on the road tonight', 14], ['🛡️', 'Guild', 'Fight under one banner', 14]]},
   gate: {n: 'Expedition', line: 'A game of its own', rows: [['🌲', 'Set out', 'A new deck, a new road, every time', 0]]},
   road: {n: 'The road', line: 'Where next?', rows: [['🗺️', 'Road', 'The map you are on', 0], ['🌍', 'World map', 'Every map you have walked', 1]]}};
-const AGES = [['Clearing', 0, 'A fire, a road, room to grow.'], ['Estate', 11, 'The land is yours.'], ['Hamlet', 15, 'Neighbours move in.'], ['Village', 20, 'The whole square is dressed.'], ['Town', 30, 'Ships steer by your light.']], ageOf = map=> AGES.filter(a=> a[1] && map > a[1]).length;
+const AGES = [['Clearing', 0, 'A fire, a road, room to grow.'], ['Estate', 11, 'The land is yours.'], ['Hamlet', 15, 'The first boats come in.'], ['Village', 20, 'The whole square is dressed.'], ['Town', 30, 'Ships steer by your light.']], ageOf = map=> AGES.filter(a=> a[1] && map > a[1]).length;
 // ---- the six states: a map number says what stands. shut: not open yet; ready: won, waiting for the tap; lit: something to collect there now
 const ST = [
   {n: 'First visit', map: 0, f: 'Pond Patrol', i: '1 of 4', e: 1, p: 'p0', shut: ['camp'], wait: 'win 2 fights'},

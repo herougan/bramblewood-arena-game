@@ -2,6 +2,7 @@
 """VILLAGEART1 / VILLAGE1 (2026-12-30): put the village together from the kit and its layout list (art/village/kit/layouts.json).
   python3 tools/art/village_compose.py wide out.png [--map 31] [--scale 3] [--signs]   the picture on Map n
   python3 tools/art/village_compose.py --check                                          the rules, every map, both shapes
+  python3 tools/art/village_compose.py --sheet out.webp                                 four points of the road, PC and phone
 Order: ground, paths, shadows, then the pieces sorted by their foot. Light from the upper left, so shadows are short and fall to the lower right.
 Rules checked: no place overlaps a place or a name tag, tags clear of each other, of the top bar and of the Fight bar, at most 25 pieces."""
 import argparse, itertools, json, math, os, sys
@@ -107,8 +108,16 @@ def signed(shape, m):
     for k, (a, b, c, e) in tags(shape, pieces(shape, m)): d.rounded_rectangle([a * K, b * K, c * K, e * K], 8, fill='#f2e9cf', outline='#2f2013'); d.text(((a + c) / 2 * K, (b + e) / 2 * K), NAMES[k], fill='#2f2013', font=f, anchor='mm')
     x = x1 - 432 / scale(shape) if shape == 'wide' else x0; d.rectangle([x * K, fight * K, x1 * K, y1 * K], fill=(242, 233, 207, 190)); d.rectangle([x0 * K, y0 * K, x1 * K, bar * K], fill=(242, 233, 207, 60)); return im.crop([round(v * K) for v in (x0, y0, x1, y1)])
 
+def sheet(out):  # four points of the road, PC and phone side by side
+    f = ImageFont.load_default(30); cols = [(0, 'The Clearing (start), Camp open'), (9, 'Map 9'), (12, 'The Estate: Map 11 won'), (31, 'The Town: Map 30 won')]; h = VIEW['wide'][1]; o = None
+    for i, (m, n) in enumerate(cols):
+        a, b = signed('wide', m), signed('tall', m); b = b.resize((round(b.width * h / b.height), h), Image.LANCZOS); w = a.width + b.width + 48; o = o or Image.new('RGB', (w * 2, (h + 60) * 2), (47, 32, 19)); x, y = i % 2 * w + 16, i // 2 * (h + 60)
+        ImageDraw.Draw(o).text((x, y + 10), n, fill=(242, 201, 76), font=f); o.paste(a, (x, y + 52)); o.paste(b, (x + a.width + 16, y + 52))
+    o.resize((o.width * 2 // 3, o.height * 2 // 3), Image.LANCZOS).save(out, quality=86, method=6)
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('layout', nargs='?'); ap.add_argument('out', nargs='?'); ap.add_argument('--map', type=int, default=31); ap.add_argument('--scale', type=int, default=3); ap.add_argument('--signs', action='store_true'); ap.add_argument('--check', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('layout', nargs='?'); ap.add_argument('out', nargs='?'); ap.add_argument('--map', type=int, default=31); ap.add_argument('--scale', type=int, default=3); ap.add_argument('--signs', action='store_true'); ap.add_argument('--check', action='store_true'); ap.add_argument('--sheet'); a = ap.parse_args()
+    if a.sheet: sys.exit(sheet(a.sheet))
     if a.check:
         n = 0
         for s, view in ((s, v) for s in VIEWS for v in VIEWS[s]):
