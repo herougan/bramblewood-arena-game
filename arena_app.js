@@ -10531,7 +10531,7 @@ const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw'
 // 2026-12-15 (package BGROLL1): tentative art 2026-12-15 (the owner's later picks swap it; docs/art/bgroll1/README.md): TENT_FLOOR = the pilot top-down floors (art/tentative/floor-<id>.png, wide, replace the square ground);
 // TENT_BG = eye-level battle backgrounds (art/tentative/bg-<id>.png) shown AROUND the board (body.fight-art, syncFightBackdrop); the old floors, grounds and maps stay in art/.
 const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);
-const TENT_BG = new Set(["m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
+const TENT_BG = new Set(["mg","ms","mm","mz","mn","mjd","mlb","mx","mtut" /* 2026-12-30 ART33: the submaps' and tutorial's own eye-level views */,"m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
   if(document.getElementById('art19Css')) return;
