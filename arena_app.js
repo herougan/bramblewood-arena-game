@@ -4064,9 +4064,19 @@ function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adm
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
 function plainSkillDefKeys(){ const n = SKILL_DEFS.length + PASSIVE_DEFS.length; if(plainDefMemo && plainDefMemo.n === n) return plainDefMemo.set;
   const set = new Set(); SKILL_DEFS.concat(PASSIVE_DEFS).forEach(p=>{ if(p && p.key && p.label && !p.retired && !p.get) set.add(p.key); }); plainDefMemo = {n, set}; return set; }
+// 2026-12-30 (package BATTLE3, owner #22): one premiere rule for an enemy card in a map fight. A skill premieres on the first map of the owner's table (MAP_FOCUS_SKILLS),
+// or at its SKILL_REVEAL_MAP row if the table has none; triggers premiere on Map 2. Your own cards are never touched by it (you own them and have read them).
+const BT3_TRIGGER_KEY = /^(triggers|on(Death|Attacked|Spawn|Ready)\w*)$/;
+function premiereMapOf(k){ if(BT3_TRIGGER_KEY.test(k)) return 2; const base = k.replace(/(Grant|Hp)$/, '');
+  for(let n = 0; n < 60; n++){ const row = (mapFocusCfg && mapFocusCfg[n]) || MAP_FOCUS_SKILLS[n]; if(row && row.includes(base)) return n; }
+  return SKILL_REVEAL_MAP[base] ? SKILL_REVEAL_MAP[base].from : 0; }
+const bt3Foe = d=> d && Object.assign({}, d, {_foe: true});
+function bt3Unpremiered(d){ const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(!d._foe || !m || !m.conquestNode || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return [];
+  const n = mapNumberOf(m.conquestNode.mapId); return n == null ? [] : Object.keys(d.effects).filter(k=> skillValOn(d.effects[k]) && premiereMapOf(k) > n); }
 function hiddenSkillsOf(d){ const e = d && d.effects; if(!e) return []; const h = hiddenSkillSet();
   const out = h.size ? [...h].filter(k=> skillValOn(e[k]) || (SKILL_REVEAL_PARTS[k]||[]).some(x=> skillValOn(e[x]))) : [];
-  undiscoveredSkillsOf(d).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
+  undiscoveredSkillsOf(d).concat(bt3Unpremiered(d)).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
 // Per-card / per-field reveal (2026-10-18, package U, user: "I think Quarry mole's effects are '?' until Map 0 is complete." and
 // "Psychic Dampener is ? until you win Map 41+."): a card (canonical/cards.json) or a field effect (FIELD2) can carry
 //   revealAfter: {map:'m1'}   -> until that map is cleared (m1 = Map 0, the Outskirts), or
@@ -8108,15 +8118,16 @@ function eng28LaterSkillsHTML(d){
     const rows = lvl11LaterRows(d); if(!rows.length) return '';
     // UIQ1 (2026-11-20, owner 11-20 00:01): one line, the "?" with its text (the skill stays hidden; Admin Mode names them in the tooltip)
     // UIQ2 (2026-11-21, owner 22:03 #2: "don't say which level, just say, learns a skill at a higher level")
-    const say = TX('ui.uiq1-learns'), t = adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
+    const say = TX('ui.bt3-learns-level', {n: Math.min(...rows.map(x=> x.lvl))}), t = /* BATTLE3 (2026-12-30, owner #22): says which level */ adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
     return `<div class="eng28-later-row"><span class="skill-q eng28-later" title="${escapeAttr(t)}" aria-label="${escapeAttr(say)}">?</span><span class="uiq1-q-text">${escapeHtml(say)}</span></div>`;
   }catch(e){ return ''; }
 }
 function fullCardHTML(defId, liveCard, opts){
   opts = opts || {};
   // 2026-11-07 (package UI24, owner 11-06 23:35 #2): the card editor's preview passes its unsaved draft (opts.draftDef), so the hover details follow the skills being edited
-  const d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId]; // 2026-10-21 (package ED): an enemy card at its fight's level
+  let d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId]; // 2026-10-21 (package ED): an enemy card at its fight's level
   if(!d) return '';
+  if(opts.foe) d = maskHiddenSkills(bt3Foe(d)); // BATTLE3 (2026-12-30)
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null; // ENG28 (2026-11-07, owner 22:16 #4): the printed card, its spent one-shots marked used
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
@@ -8420,7 +8431,7 @@ function castleHoverHTML(hqSide){
       // all skills as is"): a unit on the board shows its card as printed (its Attack and Health at its level, every skill it was printed with);
       // what happened to it in this fight (damage, buffs, statuses, a lost skill) stays on its tile. Only its own hit log is still added.
       const liveForLog = liveCardFromHoverEl(el);
-      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead')) /* 2026-12-19 (PIPS5) */, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
+      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, foe: !!(matchState && el.closest('.board-row.enemy, .grave-peek.is-theirs')), sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead')) /* 2026-12-19 (PIPS5) */, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
       if(!html) return;
       pop.innerHTML = html;
       pop.classList.toggle('show-levels', !!el.closest('.show-levels, #nestGrid, #forgePool'));
@@ -10330,7 +10341,7 @@ function costBadgeParts(d){
   const parts = [];
   // 2026-10-06 (user: "don't show 'Lumber 1' - just drawing 1 lumber is enough"): cost as pips,
   // one log per Lumber (a number only past 4, where pips stop being readable at a glance).
-  if(d.cost>0) parts.push(pipsHTML('🪵', d.cost, 'lumber')); // 2026-09-22: cost is paid in Lumber now, not Gold — see costOfCard's call sites in bramblewood-engine.js
+  if(d.cost>0 && !(d.effects||{}).gorge) parts.push(pipsHTML('🪵', d.cost, 'lumber')); // BATTLE3 (2026-12-30): a card that costs nothing (Gorge) has no pip // 2026-09-22: cost is paid in Lumber now, not Gold — see costOfCard's call sites in bramblewood-engine.js
   if(d.graceCost>0) parts.push(`🕊️${d.graceCost}`);
   if(d.prayerReq>0) parts.push(`🙏${d.prayerReq}`);
   if(d.devilryCost>0) parts.push(`★${d.devilryCost}`);
@@ -10693,19 +10704,19 @@ function hpStatHTML(n, hp, max, own){ const c = hp < max ? 'amend-down' : amendC
 function armorN(v){ return v === true ? 1 : Math.max(0, Math.round(Number(v)||0)); }
 const SHIELD_MARK = {up:'<path class="mk" d="M10 6.5v8M6 10.5h8"/>', down:'<path class="mk" d="M11.5 2 8 9.5l4 2.5-3 8.5"/>', magic:'<path class="mk fill" d="M10 5.5 14 10.5l-4 5-4-5z"/>'};
 function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
-  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.3 18.7 4v6.5c0 5.2-3.6 8.7-8.7 10.3C4.9 19.2 1.3 15.7 1.3 10.5V4z"/>${mark}</svg>`; }
-// up to 4 shields, the added ones green; a lowered count all red; from 5 (or broken to 0) one shield with the number
+  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 3.6V11c0 4.9-3.7 8.2-8.8 10-5.1-1.8-8.8-5.1-8.8-10V3.6z"/><path class="half" d="M10 1.2 18.8 3.6V11c0 4.9-3.700 8.200-8.800 10z"/>${mark}</svg>`; }
+// 2026-12-30 (package BATTLE3, owner #20: "The armor symbol is not clear"): one big two-tone shield with the number on it (none at 1), not a row of tiny ones
 function shieldRunHTML(now, own, magic){
   if(!(now > 0) && !(own > 0)) return '';
-  const c = amendCls(now, own);
+  const c = amendCls(now, own), num = now !== 1;
   const label = magic ? `${TX('ui.skn-magic-armor')} ${now}: ${TX('ui.eng9-magic-armor', {n: now})}` : `${skillDefOf('armor').label} ${now}: ${TX('ui.eng9-armor', {n: now})}`;
-  const body = now >= 5 || now <= 0 ? shieldSVG(c, magic) + `<b class="ar-n${c ? ' ' + c : ''}">${now}</b>` : Array.from({length: now}, (_, i)=> shieldSVG(now < own ? c : i >= own ? 'amend-up' : '', magic)).join('');
-  return `<span class="ar-run${magic ? ' ar-magic' : ''}${now >= 5 || now <= 0 ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${body}</span>`;
+  return `<span class="ar-run${magic ? ' ar-magic' : ''}${num ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${shieldSVG(c, num ? false : magic)}${num ? `<b class="ar-n">${now}</b>` : ''}</span>`;
 }
 function armorRowHTML(now, own, magic, ownMagic){ const h = shieldRunHTML(now, own, false) + shieldRunHTML(magic, ownMagic, true); return h ? `<span class="armor-row">${h}</span>` : ''; }
 // a def's row; live = {armor, magic} from the engine on a board card
 function armorRowOf(d, live){
   const e = (maskHiddenSkills(d).effects) || {}, o = (ownDefOf(d).effects) || {};
+  if(d._foe && ['armor', 'magicArmor'].some(k=> (d.effects||{})[k] && !e[k])) return ''; // BATTLE3 (2026-12-30): a hidden Armor draws no shield
   const own = armorN(o.armor), ownM = armorN(o.magicArmor);
   return armorRowHTML(live ? live.armor : armorN(e.armor), e.armor === undefined && !live ? 0 : own, live ? live.magic : armorN(e.magicArmor), e.magicArmor === undefined && !live ? 0 : ownM);
 }
@@ -11264,7 +11275,7 @@ function abilityBadges(d, bopts){
   if(e.durian){ const db = bopts && bopts.live ? (Number(bopts.live.thornsBonus)||0) : 0; put('durian', `<span class="ab-durian" title="Durian${numOr(e.durian, 1) > 1 ? ' ' + numOr(e.durian, 1) : ''}: 1 in 2 each round it eats one for Thorns +${numOr(e.durian, 1)}${db ? ` (Thorns +${db} so far)` : ''}">${iconHTML('durian', '🌰')}${db ? '+' + db : ''}</span>`); }
   // 2026-10-31 (package UI11, FF1; owner 18:09, correcting Z6 / UI8): on a board card the Shield is this skill chip on the south edge: the 💠 and the number of Shield left
   // (vis3ShieldHTML), shown only while some is left; at 1 the number fades and the icon alone means 1; at 0 the chip is gone. No badge on the east side any more.
-  if(bopts && bopts.live){ const sa = Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
+  if(bopts && bopts.live){ const sa = d._foe && d._hiddenSkills && !e.shield ? 0 : Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
   else if(e.shield && Number(e.shieldArmor) > 0) put('shield', `<span class="ab-unit-shield" title="${escapeAttr(TX('ui.skn-shield-armor') + ' ' + numOr(e.shield, 1) + ': ' + TX('ui.sk-shield-armor', {n: numOr(e.shield, 1), m: Number(e.shieldArmor)}))}">${iconHTML('shieldArmor', SKILL_ICON.shieldArmor)}${n1(numOr(e.shield, 1))}</span>`); // SKFIN (2026-11-19): Armoured Shield, the two stacked shields
   else if(e.shield) put('shield', `<span class="ab-unit-shield" title="Shield ${numOr(e.shield, 1)}: arrives with temporary Health that soaks damage first">${iconHTML('shield', '💠')}${n1(numOr(e.shield, 1))}</span>`);
   // 2026-11-06 (package UI23 #33): the Delivery skills (Delivery, Delivery every turn, Tribe Delivery) are a context pip too: 📦 and the amount
@@ -12633,7 +12644,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
 function openCardDetail(defId, opts){
   opts = opts || {};
   const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
-  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
+  const d = v && v.d && (v.kind === 'unit' /* only an enemy's unit (card2UnitOpts) */ ? maskHiddenSkills(bt3Foe(v.d)) : v.d), overlay = document.getElementById('cardDetailOverlay'); // BATTLE3 (2026-12-30)
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
@@ -44404,7 +44415,7 @@ function renderMatchUI(){
     <div class="top-play-row">
       ${matchCastleTileHTML(castleCharOf(m, 2), (m.resolving && m.displayHqHp && m.displayHqHp.B != null) ? m.displayHqHp.B : p2.hq.hp, p2.hq.maxHp, 'B', topLabel)}
       <div class="deck-widget hq-tile ${(p2.deck||[]).length ? cardBackClass('unit', 2) /* 2026-10-16 (user: "Card backings -> 4 types…"): a mixed pile shows the unit back; 2026-12-02 (PERSONAL3): in its player's worn back */ : 'is-empty'}" id="deckWidgetTop" style="${deckPileStyle((p2.deck||[]).length)}">
-        ${(p2.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p2)}${fieldResSideHTML(m, false)}
         ${enemyHandCountHTML(p2) /* 2026-10-17 (user: "There should be a counter above the enemy's deck that says "5 <Card Emoji>""): their hand size */}
         ${(p2.graveyard||[]).length ? `<button type="button" class="grave-peek-badge" data-grave-peek="2" title="Enemy Graveyard: ${p2.graveyard.length} card${p2.graveyard.length===1?'':'s'}. Tap to see them." aria-label="Enemy Graveyard, ${p2.graveyard.length} cards">💀 ${p2.graveyard.length}</button>` : '' /* 2026-10-15: the opponent's Graveyard, peekable */}
         ${(p2.exile.length>0||p2.echoes>0)?`<div class="removal-badge" role="button" tabindex="0" data-grave-peek="2" title="Removal Zone: ${p2.exile.length} card${p2.exile.length===1?'':'s'}. Echoes: ${p2.echoes||0}.">🌫 ${p2.exile.length}${p2.echoes?` · 🕯️ ${p2.echoes}`:''}</div>`:''}
@@ -44439,13 +44450,12 @@ function renderMatchUI(){
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
       ${/* 2026-12-18 (FIELDPERF2): the snow is 1-3 animated sheets (was 10-29 flakes): each animated element cost a style pass a tick */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
-      ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m) /* ENG23 (2026-11-04) */}</div>
     <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
-        ${(p1.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
         ${(p1.exile.length>0||p1.echoes>0)?`<div class="removal-badge is-mine" role="button" tabindex="0" data-open-exile="1" data-can-cast="${p1.exile.some(e=> m.engine.canCastFromExile && m.engine.canCastFromExile(p1, e.defId)) ? 1 : 0}" title="Removal Zone: ${p1.exile.length} card${p1.exile.length===1?'':'s'}. Echoes: ${p1.echoes||0}.">🌫 ${p1.exile.length}${p1.echoes?` · 🕯️ ${p1.echoes}`:''}</div>`:''}
       </div>
       <div id="leaderWidgetWrap">${leaderWidgetHTML(m)}</div>
@@ -48045,7 +48055,7 @@ function boardCardHTML(c, defs, opts){
   const shinyU = isShinyUnit(matchState, c, opts.pid);
   // Caged Fight (2026-10-10): a cage shows the trapped leader, greyed, behind translucent bars.
   const caged = !!c.cageOf; const cagedDef = caged ? (defs[c.cageOf]||{}) : null;
-  const d = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}); const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
+  const d0 = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}), d = matchState && opts.pid != null && opts.pid !== viewerHandPid(matchState) ? bt3Foe(d0) : d0; /* BATTLE3: an enemy's unpremiered skills read as hidden */ const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
   const [rA, rB] = rarityStops(d.rarity||'common');
   // 2026-10-21 (package FOG): an enemy unit out of the player's reach shows its art and frame; its details are "?" (information only).
   const fogC = caged ? null : fogCardState(matchState, c, d, opts.pid), fog = fogC && fogC.hidden ? fogC : null;
@@ -48691,9 +48701,11 @@ function renderHand(){
     return cardTileHTML(d, {inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */, hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}${lookModeOk(m) ? p3TileCls(hc.defId, 'tile') : '' /* 2026-12-02 (package PERSONAL3) */}`,
       extraAttrs:`tabindex="0" role="button" aria-label="${escapeAttr(d.name+', '+d.attack+' attack, '+d.health+' health'+(whyNot?' — '+whyNot:''))}" draggable="${canDrag}" data-handuid="${hc.uid}"${whyNot?` data-whynot="${escapeAttr(whyNot)}"`:''}`});
   }).join('');
-  // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it) and a cost pip (a free card shows 0)
-  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
-    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
+  // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it). BATTLE3 (2026-12-30, owner: "If the card
+  // doesnt need lumber, DO NOT SHOW (0)"): no "0" pip; a printed cost the fight brings to nothing (Gorge) is shown struck through.
+  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length, defs = getCardDefs();
+    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); const d = defs[el.dataset.defid];
+      if(d && d.cost > 0 && m.engine.costOfCard(el.dataset.defid) === 0) el.insertAdjacentHTML('afterbegin', `<div class="costbadge is-waived" title="${escapeAttr(TX('ui.bt3-cost-waived'))}" aria-label="${escapeAttr(TX('ui.bt3-cost-waived'))}">${pipsHTML('🪵', d.cost, 'lumber')}</div>`); }); }
   try{ handCentre(); }catch(e){} // 2026-12-23 (BATTLE2): the drawn hand is centred on the board before it paints
   ui5TideHandFx(m, strip); // 2026-10-30 (package UI5, W5): red fade-out / green fade-in of a hand card's Tide chip
   applyHandPreviewStats(m, me, strip); // 2026-10-23 (package UI4): blue numbers for what a card would have if played now
@@ -50016,6 +50028,9 @@ function sideResourcePillsHTML(m, p, mine){
   if((p.elementalEnergy||0) > 0) out.push(pill('elementalenergy', 'hudElementalEnergyPill', RESOURCE_TOOLTIP.elementalenergy, `${iconHTML('elemental-energy', '✨')} ${p.elementalEnergy}`));
   return out.join('');
 }
+// 2026-12-30 (package BATTLE3, owner #8): the middle pills are gone; each side's numbers sit on its own deck pile (the count on the pile, Lumber and the rest above it, the enemy's hand on top)
+function deckFaceHTML(p){ const n = (p.deck||[]).length, t = escapeAttr(TX('ui.bt3-deck-n', {n}));
+  return n ? `<div class="ico deck-back-mark">🌰</div><b class="deck-n" title="${t}" aria-label="${t}">${n}</b>` : `<div class="deck-empty-label">Deck<br>Empty</div>`; }
 function fieldResSideHTML(m, mine){
   if(!m || !m.players) return '';
   const mePid = viewerHandPid(m), pid = mine ? mePid : (mePid === 1 ? 2 : 1);
@@ -50024,7 +50039,6 @@ function fieldResSideHTML(m, mine){
   const p = hold ? Object.assign({}, p0, Object.fromEntries(Object.keys(hold).map(k=> [k, Math.max(0, (p0[k]||0) - hold[k])]))) : p0;
   const pills = sideResourcePillsHTML(m, p, mine);
   try{ fxHook('fieldRes', m, pid, p0, mine); }catch(e){} // FX14 (2026-11-17): Barter's Gold and spent Pearls flip out of their pills (FX.H.hooks.fieldRes)
-  // 2026-10-15: the opponent's pills mirror yours on their half of the field (top-left), so they no longer need an "Enemy" tag.
   return mine ? `<div class="field-res mine" id="fieldResMine">${pills}</div>` : `<div class="field-res enemy" id="fieldResEnemy">${pills}</div>`;
 }
 function fieldResourcesHTML(m){ return fieldResSideHTML(m, true) + fieldResSideHTML(m, false); }
@@ -57831,7 +57845,7 @@ function pitchCallout(gains, def){
 // are 5 cards in his hand."): a pill straddling the top edge of their Deck tile.
 function enemyHandCountHTML(p){
   if(!p) return ''; const n = (p.hand || []).length;
-  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} 🃏</span>`;
+  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} ✋</span>`; // BATTLE3: a hand, not a deck (the pile's own number is its deck)
 }
 function updateEnemyHandCount(m){
   const el = document.getElementById('enemyHandCount'); if(!el || !m || !m.players || !m.players[2]) return;
@@ -67382,17 +67396,10 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-25 (BATTLE1, board "Brambles as big as cards, centre strip with pips"): the brambles are card tiles in the Deck rows; hand, deck and Lumber sit on the
-// board's middle line, yours left of centre and the enemy's right, justified outwards (was a left rail). Also keeps the tools' rail at the board's edge.
+// 2026-12-23 (BATTLE2): after each render, centre the hand and keep the tools' rail at the board's edge (BATTLE3 2026-12-30: the middle-line strip is gone)
 function fightRailSync(){
-  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
-  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
-  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
-    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
-  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
-  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
-  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  const m = (typeof matchState !== 'undefined') ? matchState : null;
+  if(!(m && m.players && document.querySelector('#battlefieldEl') && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
   handCentre();
   const bf = document.getElementById('battlefieldEl');
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the tools and hand follow the frame when the fit widens it

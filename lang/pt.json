@@ -4646,7 +4646,6 @@
  "Scared -{n}": "Assustado -{n}",
  "Scared: attacks for {n} less": "Assustado: ataca com {n} a menos",
  "While an ally leader is on the battlefield, it has {skills}.": "Enquanto um líder aliado estiver no campo de batalha, tem {skills}.",
- "Learns a skill at a higher level": "Aprende uma habilidade num nível superior",
  "All cards (0-20)": "Todas as cartas (0-20)",
  "All cards (20-40)": "Todas as cartas (20-40)",
  "Bonus (pack-only)": "Bônus (só pacotes)",
@@ -7417,5 +7416,7 @@
  "Back in your fight, at round {n}. A round you left midway starts over.": "De volta ao combate, ronda {n}. Uma ronda deixada a meio recomeça.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Foste vencido cedo. Joga uma carta por ronda e põe a mais resistente em frente à mais forte deles.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "Por pouco! Põe o teu líder cedo em campo: luta em cada ronda que lá estiver.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "As tuas cartas mal chegaram ao silvado deles. Uma unidade sem ninguém em frente atinge-o: tenta a ponta da tua fila."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "As tuas cartas mal chegaram ao silvado deles. Uma unidade sem ninguém em frente atinge-o: tenta a ponta da tua fila.",
+ "Deck: {n} cards": "Baralho: {n} cartas",
+ "Costs nothing this fight": "Não custa nada nesta luta"
 }

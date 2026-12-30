@@ -4645,7 +4645,6 @@
  "Scared -{n}": "Effrayé -{n}",
  "Scared: attacks for {n} less": "Effrayé : attaque pour {n} de moins",
  "While an ally leader is on the battlefield, it has {skills}.": "Tant qu'un chef allié est sur le champ de bataille, il a {skills}.",
- "Learns a skill at a higher level": "Apprend une compétence à un niveau supérieur",
  "All cards (0-20)": "Toutes les cartes (0-20)",
  "All cards (20-40)": "Toutes les cartes (20-40)",
  "Bonus (pack-only)": "Bonus (packs seulement)",
@@ -7417,5 +7416,7 @@
  "Back in your fight, at round {n}. A round you left midway starts over.": "Retour au combat, manche {n}. Une manche quittée en cours recommence.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Vous avez été débordé tôt. Jouez une carte à chaque manche et placez la plus solide face à leur plus forte.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "Si près ! Sortez votre chef tôt : il combat à chaque manche passée sur le terrain.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Vos cartes ont à peine atteint leur roncier. Une unité sans adversaire en face le frappe : essayez le bout de votre rangée."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Vos cartes ont à peine atteint leur roncier. Une unité sans adversaire en face le frappe : essayez le bout de votre rangée.",
+ "Deck: {n} cards": "Paquet : {n} cartes",
+ "Costs nothing this fight": "Gratuit dans ce combat"
 }

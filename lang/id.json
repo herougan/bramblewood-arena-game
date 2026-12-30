@@ -4646,7 +4646,6 @@
  "Scared -{n}": "Ketakutan -{n}",
  "Scared: attacks for {n} less": "Ketakutan: serangan {n} lebih lemah",
  "While an ally leader is on the battlefield, it has {skills}.": "Selama pemimpin sekutu ada di medan perang, ia punya {skills}.",
- "Learns a skill at a higher level": "Mempelajari kemampuan di level yang lebih tinggi",
  "All cards (0-20)": "Semua kartu (0-20)",
  "All cards (20-40)": "Semua kartu (20-40)",
  "Bonus (pack-only)": "Bonus (khusus pack)",
@@ -7417,5 +7416,7 @@
  "Back in your fight, at round {n}. A round you left midway starts over.": "Kembali bertarung, ronde {n}. Ronde yang ditinggal di tengah dimulai ulang.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Kamu kewalahan sejak awal. Mainkan satu kartu tiap ronde, dan taruh yang paling tangguh di depan kartu terkuat mereka.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "Hampir saja! Turunkan pemimpinmu lebih awal: ia bertarung tiap ronde selama di lapangan.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Kartumu nyaris tak sampai ke semak mereka. Unit tanpa lawan di depannya akan memukulnya: coba ujung barismu."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Kartumu nyaris tak sampai ke semak mereka. Unit tanpa lawan di depannya akan memukulnya: coba ujung barismu.",
+ "Deck: {n} cards": "Deck: {n} kartu",
+ "Costs nothing this fight": "Gratis dalam pertarungan ini"
 }

@@ -4647,7 +4647,6 @@
  "Scared -{n}": "அச்சம் -{n}",
  "Scared: attacks for {n} less": "அச்சம்: {n} குறைவாகத் தாக்கும்",
  "While an ally leader is on the battlefield, it has {skills}.": "நட்புத் தலைவர் போர்க்களத்தில் இருக்கும்வரை, இதற்கு {skills}.",
- "Learns a skill at a higher level": "உயர்ந்த நிலையில் ஒரு திறனைக் கற்கும்",
  "All cards (0-20)": "அனைத்து அட்டைகள் (0-20)",
  "All cards (20-40)": "அனைத்து அட்டைகள் (20-40)",
  "Bonus (pack-only)": "போனஸ் (பேக் மட்டும்)",
@@ -7418,5 +7417,7 @@
  "Back in your fight, at round {n}. A round you left midway starts over.": "மீண்டும் போரில், சுற்று {n}. பாதியில் விட்ட சுற்று மறுபடி தொடங்கும்.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "தொடக்கத்திலேயே வீழ்ந்தீர்கள். ஒவ்வொரு சுற்றிலும் ஓர் அட்டையை விளையாடுங்கள்; உறுதியானதை அவர்களின் வலிமையானதற்கு எதிரே வையுங்கள்.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "மிக அருகில்! தலைவரை முன்னதாகவே இறக்குங்கள்: களத்தில் இருக்கும் ஒவ்வொரு சுற்றிலும் போரிடுவார்.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "உங்கள் அட்டைகள் அவர்களின் முட்புதரை அடையவே இல்லை. எதிரே யாரும் இல்லாத வீரர் அதைத் தாக்குவார்: வரிசையின் ஓரத்தை முயலுங்கள்."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "உங்கள் அட்டைகள் அவர்களின் முட்புதரை அடையவே இல்லை. எதிரே யாரும் இல்லாத வீரர் அதைத் தாக்குவார்: வரிசையின் ஓரத்தை முயலுங்கள்.",
+ "Deck: {n} cards": "தளம்: {n} அட்டைகள்",
+ "Costs nothing this fight": "இந்தச் சண்டையில் செலவு இல்லை"
 }

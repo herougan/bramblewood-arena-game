@@ -1,0 +1,49 @@
+{
+ "tx": {
+  "ui.bt3-learns-level": {
+   "en": "Learns a skill at Level {n}",
+   "fr": "Apprend une compétence au niveau {n}",
+   "de": "Lernt eine Fähigkeit auf Level {n}",
+   "es": "Aprende una habilidad en el nivel {n}",
+   "it": "Impara un’abilità al livello {n}",
+   "pt": "Aprende uma habilidade no nível {n}",
+   "tl": "Matututo ng kakayahan sa Level {n}",
+   "ta": "நிலை {n}-ல் ஒரு திறனைக் கற்கும்",
+   "id": "Mempelajari skill di Level {n}",
+   "zh-Hans": "{n} 级学会一项技能",
+   "zh-Hant": "{n} 級學會一項技能",
+   "ja": "レベル{n}でスキルを習得",
+   "ko": "레벨 {n}에서 스킬을 배움"
+  },
+  "ui.bt3-deck-n": {
+   "en": "Deck: {n} cards",
+   "fr": "Paquet : {n} cartes",
+   "de": "Deck: {n} Karten",
+   "es": "Mazo: {n} cartas",
+   "it": "Mazzo: {n} carte",
+   "pt": "Baralho: {n} cartas",
+   "tl": "Deck: {n} baraha",
+   "ta": "தளம்: {n} அட்டைகள்",
+   "id": "Deck: {n} kartu",
+   "zh-Hans": "牌库：{n} 张",
+   "zh-Hant": "牌庫：{n} 張",
+   "ja": "デッキ：{n}枚",
+   "ko": "덱: {n}장"
+  },
+  "ui.bt3-cost-waived": {
+   "en": "Costs nothing this fight",
+   "fr": "Gratuit dans ce combat",
+   "de": "Kostet in diesem Kampf nichts",
+   "es": "No cuesta nada en este combate",
+   "it": "Gratis in questo scontro",
+   "pt": "Não custa nada nesta luta",
+   "tl": "Libre sa labang ito",
+   "ta": "இந்தச் சண்டையில் செலவு இல்லை",
+   "id": "Gratis dalam pertarungan ini",
+   "zh-Hans": "本场战斗免费",
+   "zh-Hant": "本場戰鬥免費",
+   "ja": "この戦闘ではコストなし",
+   "ko": "이번 전투에서는 비용 없음"
+  }
+ }
+}

@@ -4645,7 +4645,6 @@
  "Scared -{n}": "怯え -{n}",
  "Scared: attacks for {n} less": "怯え：攻撃が{n}減る",
  "While an ally leader is on the battlefield, it has {skills}.": "味方のリーダーが戦場にいる間、{skills}を持つ。",
- "Learns a skill at a higher level": "より高いレベルでスキルを覚える",
  "All cards (0-20)": "全カード (0-20)",
  "All cards (20-40)": "全カード (20-40)",
  "Bonus (pack-only)": "ボーナス（パック限定）",
@@ -7417,5 +7416,7 @@
  "Back in your fight, at round {n}. A round you left midway starts over.": "戦闘に戻りました（ラウンド {n}）。途中で離れたラウンドは最初からです。",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "序盤で押し切られました。毎ラウンド1枚出し、いちばん丈夫なカードを相手の最強の正面に置こう。",
  "So close! Bring out your leader early: it fights every round it is on the field.": "あと少し！リーダーは早めに出そう。場にいる間、毎ラウンド戦います。",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "カードは相手のいばらにほとんど届かなかった。正面に敵がいないユニットはいばらを攻撃します。列の端を試そう。"
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "カードは相手のいばらにほとんど届かなかった。正面に敵がいないユニットはいばらを攻撃します。列の端を試そう。",
+ "Deck: {n} cards": "デッキ：{n}枚",
+ "Costs nothing this fight": "この戦闘ではコストなし"
 }
