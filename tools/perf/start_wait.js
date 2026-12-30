@@ -22,7 +22,10 @@ function body(f, br){ const st = fs.statSync(f), k = f + st.mtimeMs + br; if(!pa
 function serve(state){ const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-cert-')), key = path.join(d, 'k.pem'), crt = path.join(d, 'c.pem');
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', crt, '-days', '2', '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
   const spki = crypto.createHash('sha256').update(new crypto.X509Certificate(fs.readFileSync(crt)).publicKey.export({type: 'spki', format: 'der'})).digest('base64');
-  const s = http2.createSecureServer({key: fs.readFileSync(key), cert: fs.readFileSync(crt), allowHTTP1: true}, (q, r)=>{ const u = new URL(q.url, 'https://x'); let p = decodeURIComponent(u.pathname);
+  const s = http2.createSecureServer({key: fs.readFileSync(key), cert: fs.readFileSync(crt), allowHTTP1: true}, async (q, r)=>{ const u = new URL(q.url, 'https://x'); let p = decodeURIComponent(u.pathname);
+    if(state.on) state.on(q.url); if(state.wait && state.wait(u)) await new Promise(ok=> setTimeout(ok, state.wait(u))); // tests/opt6: a log and a slow answer
+    if(state.miss && state.miss[p] > 0){ state.miss[p]--; r.writeHead(404, {'cache-control': 'public, max-age=31536000, immutable'}); r.end('NOT_FOUND'); return; } // as the live host answers a missing piece
+    if(state.over && state.over[p] != null){ r.writeHead(200, {'content-type': TYPES[path.extname(p)] || TYPES['.html'], 'cache-control': 'no-cache'}); r.end(state.over[p]); return; }
     let cc = 'public, max-age=0, must-revalidate'; for(const h of state.rules){ const v = u.searchParams.has('v'); if(h.re.test(p) && !(h.has && !v) && !(h.missing && v)) cc = h.cc; }
     const f = path.join(state.root, p === '/' ? '/index.html' : p); if(!f.startsWith(state.root) || !fs.existsSync(f) || !fs.statSync(f).isFile()){ r.writeHead(404); r.end(); return; }
     const ext = path.extname(f), br = TEXT.has(ext), b = body(f, br); if(q.headers['if-none-match'] === b.tag){ r.writeHead(304, {etag: b.tag, 'cache-control': cc}); r.end(); return; }
@@ -50,7 +53,8 @@ async function visit(dir, D, sv, returning){
     m.errs = errs; m.rows = rows.map(r=> ({u: r.u.replace(/^https:\/\/localhost:\d+/, '').slice(0, 90), kb: Math.round(r.n / 100) / 10, from: Math.round((r.t0 - t00) * 1000), to: r.t1 ? Math.round(at(r)) : null, cache: !!r.c, p: r.p})); return m;
   }finally{ await cx.close(); } }
 const med = (a, k)=>{ const s = a.map(x=> x[k]).sort((x, y)=> x - y); return s[s.length >> 1]; }, S = ms=> (ms / 1000).toFixed(1).padStart(5) + ' s';
-(async()=>{ const state = {root: ROOT, rules: rules(ROOT)}, sv = await serve(state), out = [];
+module.exports = {serve, rules, pw, EXE};
+if(require.main === module) (async()=>{ const state = {root: ROOT, rules: rules(ROOT)}, sv = await serve(state), out = [];
   for(const f of ['index.html']) body(path.join(ROOT, f), true);
   for(const k of opt('--dev', 'slow,phone,laptop').split(',')){ const D = DEV[k], acc = {first: [], again: [], update: []};
     for(let i = 0; i < RUNS; i++){ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-start-')); state.root = ROOT; state.rules = rules(ROOT);

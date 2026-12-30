@@ -76,7 +76,7 @@ async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} }
   if(!cardDataIntact()){
-    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){}
     return 'corrupt-local';
   }
@@ -90,13 +90,15 @@ async function checkGameVersion(force){
     try{ if(typeof cheat2Clock === 'function') cheat2Clock(Date.parse((r.headers && r.headers.get('date')) || '')); }catch(e){}
     if(r.ok) v = await r.json(); }catch(e){ return null; }
   if(!v || !v.build) return null;
+  if(v.sw === false) bwSwOff();
   if(v.build !== BUILD_ID){
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=> r && r.update()).catch(()=>{}); }catch(e){}
     if(ui27UpdateSettled(v.build)) return 'stale-stamp';
     versionBanner('update', 'A new version of Bramblewood is out.', 'Update', ()=> ui27GoUpdate(v.build));
     return 'outdated';
   }
   if(v.cardHash && v.cardHash !== baselineCardHash()){
-    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'version.json'}); }catch(e){}
     return 'corrupt';
   }
@@ -115,7 +117,7 @@ function getCardDefs0(){
   if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
   const res = buildCardDefs();
   _cardDefsCache = res; _cardDefsSig = sig;
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0;   try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 function _cardDefsExpire(){

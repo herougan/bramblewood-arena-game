@@ -2801,10 +2801,11 @@ function packRarityShares(pack, defs){
   return Object.keys(out).length ? out : null;
 }
 function canAffordPacks(pack, qty){ const c = qty > 1 ? packSetCost(pack, qty) : {gold:(pack.cost.gold||0), gems:(pack.cost.gems||0)}; return (myCurrencies.gold||0) >= c.gold && (myCurrencies.gems||0) >= c.gems; }
+function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); }
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
-  const fpInv = loadFactionPacks(), had = Object.values(fpInv).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0);
-  if(!had) return 0;
+  const fpInv = loadFactionPacks();
+  if(!stashedPacks()) return 0;
   Object.keys(fpInv).forEach(id=>{ let k = fpInv[id]|0; while(k > 0){ const c = creditFactionPack(id); if(!c) break; k--; n++; c.o.results.forEach(r=> names.push(r.id)); } fpInv[id] = k; });
   saveFactionPacks(fpInv);
   const frInv = loadFreePacks();

@@ -1968,9 +1968,11 @@ if(typeof document !== 'undefined'){
     if(aw) mo.observe(aw, {attributes:true, attributeFilter:['class']}); if(document.body) mo.observe(document.body, {attributes:true, attributeFilter:['class']}); }catch(e){} };
   if(document.body) bwWatch(); else document.addEventListener('DOMContentLoaded', bwWatch);
 };
+let bwSwStop = false;;
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';;
 try{ if(typeof location !== 'undefined' && /[?&]v=/.test(location.search) && typeof history !== 'undefined' && history.replaceState){ const u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch(e){};
 if(typeof window !== 'undefined'){
+  window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(bwSwOn), 8000));
   window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=> checkGameVersion(false)), 4000));
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkGameVersion(false); });
   window.addEventListener('focus', ()=>{ if(!document.hidden) checkGameVersion(false); }); window.addEventListener('online', ()=> checkGameVersion(false));
@@ -9020,7 +9022,7 @@ document.addEventListener('click', e=>{
   const r = art.getBoundingClientRect(); if(!r.width) return;
   rewardPackFloat = {rect:{left:r.left, top:r.top, width:r.width, height:r.height}, html: art.outerHTML, at: Date.now()};
 }, true);;
-(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || !packCardPool().length || (!cloudReady && tries < 20)){   if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);;
+(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || (!cloudReady && tries < 20) || (stashedPacks() && !packCardPool().length)){   if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);;
 const FACTION_PACK_REPEAT_CHANCE = 0.05;;
 const TRACK_STAGES = ['common', 'uncommon', 'rare'];;
 const TRACK_LATE = ['veryrare', 'superrare'], TRACK_LATE_MAP = 10;;

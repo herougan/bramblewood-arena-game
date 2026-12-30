@@ -119,6 +119,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
+function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); }
 function codexRevealedForPlayer(id, d){
   if(myUnlockedCardIds && myUnlockedCardIds.has(id)) return true;
   if((myCardCopies[id]||[]).length) return true;
