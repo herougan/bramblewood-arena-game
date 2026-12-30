@@ -7417,7 +7417,14 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Kamu kewalahan sejak awal. Mainkan satu kartu tiap ronde, dan taruh yang paling tangguh di depan kartu terkuat mereka.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "Hampir saja! Turunkan pemimpinmu lebih awal: ia bertarung tiap ronde selama di lapangan.",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Kartumu nyaris tak sampai ke semak mereka. Unit tanpa lawan di depannya akan memukulnya: coba ujung barismu.",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "Hari gajian di Vanguard Shrike! 1 Kayu per sisi tiap 2 ronde. Belanjakan milikmu sebelum mereka.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "Abu-abu: belum dipilih. Ya: di peta ini. Tidak: pindah ke Tidak di peta ini.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Abu-abu: belum dipilih. Ya: tetap di peta ini. Tidak: tidak dibawa ke peta ini.",
+ "Not on this map ({n})": "Tidak di peta ini ({n})",
+ "+ Carry a card": "+ Bawa kartu",
+ "On: {cards}": "Pada: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Kartu tutorial dan dek awal. Peta 0 membawanya.",
+ "Shows as ? until Map {n}": "Tampil sebagai ? sampai Peta {n}",
  "Deck: {n} cards": "Deck: {n} kartu",
- "Costs nothing this fight": "Gratis dalam pertarungan ini",
- "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "Hari gajian di Vanguard Shrike! 1 Kayu per sisi tiap 2 ronde. Belanjakan milikmu sebelum mereka."
+ "Costs nothing this fight": "Gratis dalam pertarungan ini"
 }

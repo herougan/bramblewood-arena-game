@@ -7417,7 +7417,14 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "你很早就被压垮了。每回合都出一张牌，并把最耐打的放在对方最强的牌对面。",
  "So close! Bring out your leader early: it fights every round it is on the field.": "就差一点！早点让领袖上场：只要在场上，每回合都会战斗。",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "你的卡牌几乎没能打到对方的荆棘丛。对面没有敌人的单位会直接攻击它：试试放在你这排的两端。",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "伯劳先锋队发薪日！每 2 回合每方得 1 木材。抢在他们前面花掉你的。",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "灰色：尚未挑选。是：在此地图。否：移入“不在此地图”。",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "灰色：尚未挑选。是：留在此地图。否：不带到此地图。",
+ "Not on this map ({n})": "不在此地图（{n}）",
+ "+ Carry a card": "+ 带入一张卡",
+ "On: {cards}": "所在卡牌：{cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "教程与起始牌组的卡牌。地图 0 会沿用它们。",
+ "Shows as ? until Map {n}": "到地图 {n} 前显示为 ?",
  "Deck: {n} cards": "牌库：{n} 张",
- "Costs nothing this fight": "本场战斗免费",
- "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "伯劳先锋队发薪日！每 2 回合每方得 1 木材。抢在他们前面花掉你的。"
+ "Costs nothing this fight": "本场战斗免费"
 }

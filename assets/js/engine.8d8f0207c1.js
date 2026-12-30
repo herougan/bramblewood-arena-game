@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0e96d4e244", "es": "assets/lang/es.js?v=0134a7d916", "fr": "assets/lang/fr.js?v=82607f4c65", "id": "assets/lang/id.js?v=0b749ca687", "it": "assets/lang/it.js?v=69f1bc236b", "ja": "assets/lang/ja.js?v=ac955a0ae1", "ko": "assets/lang/ko.js?v=86597ba378", "pt": "assets/lang/pt.js?v=ea37472403", "ta": "assets/lang/ta.js?v=cd39a1c6a9", "tl": "assets/lang/tl.js?v=cc062fa979", "zh-Hans": "assets/lang/zh-Hans.js?v=3b6b620ece", "zh-Hant": "assets/lang/zh-Hant.js?v=ffd35db863"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2cfb40fa01", "es": "assets/lang/es.js?v=19c9aab679", "fr": "assets/lang/fr.js?v=f45b7c97e5", "id": "assets/lang/id.js?v=a88e8163c6", "it": "assets/lang/it.js?v=d3a616365a", "ja": "assets/lang/ja.js?v=d153049d7a", "ko": "assets/lang/ko.js?v=afa7c07193", "pt": "assets/lang/pt.js?v=2973803e68", "ta": "assets/lang/ta.js?v=07ba4e42eb", "tl": "assets/lang/tl.js?v=37a60b0cbe", "zh-Hans": "assets/lang/zh-Hans.js?v=0363e7f1c9", "zh-Hant": "assets/lang/zh-Hant.js?v=d6a5eedbe7"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31607,13 +31607,21 @@ const TEXT =  {
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
   "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
   "ui.fh1-drop-board": "Let go over the board to play this card.",
   "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
   "ui.fh1-row-full": "No free slot for this card in your row.",
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

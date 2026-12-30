@@ -7416,7 +7416,14 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Te arrollaron pronto. Juega una carta cada ronda y pon la más resistente frente a la más fuerte del rival.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "¡Por poco! Saca pronto a tu líder: lucha cada ronda que está en el campo.",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Tus cartas apenas llegaron a su zarzal. Una unidad sin nadie enfrente lo golpea: prueba el extremo de tu fila.",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "¡Día de paga en la Vanguardia de Shrike! 1 Madera por bando cada 2 rondas. Gasta la tuya antes que ellos.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "En gris: sin elegir. Sí: en este mapa. No: pasa a Fuera de este mapa.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "En gris: sin elegir. Sí: sigue en este mapa. No: no pasa a este mapa.",
+ "Not on this map ({n})": "Fuera de este mapa ({n})",
+ "+ Carry a card": "+ Traer una carta",
+ "On: {cards}": "En: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Tus cartas del tutorial y de los mazos iniciales. El mapa 0 las hereda.",
+ "Shows as ? until Map {n}": "Se ve como ? hasta el mapa {n}",
  "Deck: {n} cards": "Mazo: {n} cartas",
- "Costs nothing this fight": "No cuesta nada en este combate",
- "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "¡Día de paga en la Vanguardia de Shrike! 1 Madera por bando cada 2 rondas. Gasta la tuya antes que ellos."
+ "Costs nothing this fight": "No cuesta nada en este combate"
 }

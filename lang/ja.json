@@ -7417,7 +7417,14 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "序盤で押し切られました。毎ラウンド1枚出し、いちばん丈夫なカードを相手の最強の正面に置こう。",
  "So close! Bring out your leader early: it fights every round it is on the field.": "あと少し！リーダーは早めに出そう。場にいる間、毎ラウンド戦います。",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "カードは相手のいばらにほとんど届かなかった。正面に敵がいないユニットはいばらを攻撃します。列の端を試そう。",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "モズの先鋒隊は給料日！2ラウンドごとに両陣営へ木材1。相手より先に使おう。",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "灰色：未選択。はい：このマップに入れる。いいえ：「このマップ外」へ移動。",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "灰色：未選択。はい：このマップに残す。いいえ：このマップに持ち越さない。",
+ "Not on this map ({n})": "このマップ外（{n}）",
+ "+ Carry a card": "+ カードを持ち越す",
+ "On: {cards}": "持っているカード：{cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "チュートリアルと初期デッキのカード。マップ0に持ち越されます。",
+ "Shows as ? until Map {n}": "マップ{n}まで「?」表示",
  "Deck: {n} cards": "デッキ：{n}枚",
- "Costs nothing this fight": "この戦闘ではコストなし",
- "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "モズの先鋒隊は給料日！2ラウンドごとに両陣営へ木材1。相手より先に使おう。"
+ "Costs nothing this fight": "この戦闘ではコストなし"
 }

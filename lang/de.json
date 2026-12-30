@@ -7416,7 +7416,14 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Du wurdest früh überrannt. Spiel jede Runde eine Karte und stell deine zäheste ihrer stärksten gegenüber.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "So knapp! Bring deinen Anführer früh ins Spiel: Er kämpft jede Runde mit, die er auf dem Feld steht.",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Deine Karten haben ihre Dornenhecke kaum erreicht. Eine Einheit ohne Gegenüber trifft sie: Versuch es am Ende deiner Reihe.",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "Zahltag bei Shrikes Vorhut! Alle 2 Runden 1 Holz pro Seite. Gib deins vor ihnen aus.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "Grau: noch nicht gewählt. Ja: auf dieser Karte. Nein: wandert zu Nicht auf dieser Karte.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Grau: noch nicht gewählt. Ja: bleibt auf dieser Karte. Nein: nicht übernommen.",
+ "Not on this map ({n})": "Nicht auf dieser Karte ({n})",
+ "+ Carry a card": "+ Karte übernehmen",
+ "On: {cards}": "Auf: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Deine Tutorial- und Startdeck-Karten. Karte 0 übernimmt sie.",
+ "Shows as ? until Map {n}": "Bis Karte {n} als „?“ gezeigt",
  "Deck: {n} cards": "Deck: {n} Karten",
- "Costs nothing this fight": "Kostet in diesem Kampf nichts",
- "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "Zahltag bei Shrikes Vorhut! Alle 2 Runden 1 Holz pro Seite. Gib deins vor ihnen aus."
+ "Costs nothing this fight": "Kostet in diesem Kampf nichts"
 }
