@@ -3,6 +3,7 @@
   "note": "redo after review: a of two tries (morning, poppies)",
   "pick": true,
   "prompt": "Pixel art eye-level landscape of a sunny forest edge in bright morning light, two framing old oaks, a mossy ruined castle tower in the distance, open green meadow with a few red poppies, pale blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh bright leaf green and warm cream with poppy red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "pulled": true,
   "size": "344x192"
  },
  "bg-m11": {
@@ -346,6 +347,7 @@
   "note": "redo after review: a of two tries",
   "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, flat cracked cave stone with irregular natural fissures across it. Faintly glowing blue crystals and small stalagmites casting soft light only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate grey and blue with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
   "size": "344x192"
  },
  "floor-m4_a": {
@@ -375,6 +377,7 @@
   "note": "redo after review: b of two tries",
   "pick": true,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, fine shingle of small flat pebbles over damp tan sand, gently banded, in mid tones. Dark wet rocks, rock pools, seaweed and a few shells only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, muted grey brown and soft ochre with sea teal, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
   "size": "344x192"
  },
  "floor-mb_a": {
@@ -630,8 +633,15 @@
   "size": "344x192"
  },
  "map-m11": {
+  "note": "second try: the first had a white surround",
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a broken volcanic peak crown with lava streams and black obsidian crags, seen from high above at a three-quarter angle a close view where rock and lava run past every border of the picture, dark sky of ash, natural winding shapes and varied height, open calm ground across the middle, black basalt and crimson with lava orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m11_r": {
   "pick": false,
-  "prompt": "Pixel art isometric map illustration of a broken volcanic peak crown with lava streams and black obsidian crags, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, black basalt and crimson with lava orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art isometric map illustration of a broken volcanic peak crown with lava streams and black obsidian crags, seen from high above at a three-quarter angle a close view where rock and lava run past every border of the picture, dark sky of ash, natural winding shapes and varied height, open calm ground across the middle, black basalt and crimson with lava orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
   "pulled": true,
   "size": "384x216"
  },
