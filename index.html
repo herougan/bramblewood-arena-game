@@ -11350,6 +11350,11 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 @media (max-width:560px){
   .rw-panel .rw-cards.res3-fan, .rw-panel.has-split .rw-half-cards .rw-cards.res3-fan{gap:12px 14px !important; padding:12px 10px 8px 4px; max-height:44vh;}
   .rw-panel .res3-fan-won .rw-card, .rw-panel .res3-fan-won .res3-copy, .rw-panel .res3-fan-won .card-tile, .rw-panel.has-split .rw-half-cards .res3-fan-won .rw-card, .rw-panel.has-split .rw-half-cards .res3-fan-won .card-tile{width:var(--card-full-w) !important;}
+  .winloss-card .rw-panel.winloss-conquest-rewards.has-split{grid-template-columns:minmax(0,1fr) !important; gap:10px;}
+  .winloss-card .rw-panel.has-split .rw-half-cards{transform:none;}
+  .winloss-card .rw-panel.has-split .rw-half-side{border-left:0; padding-left:0;}
+  .winloss-card .rw-panel.has-split .rw-half-cards .rw-cards.res3-fan{max-height:none; padding-left:14px; padding-right:14px; column-gap:20px !important;}
+  .rw-panel.has-split .rw-half-cards .res3-fan-won .rw-card, .rw-panel.has-split .rw-half-cards .res3-fan-won .res3-copy, .rw-panel.has-split .rw-half-cards .res3-fan-won .card-tile{width:min(var(--card-full-w), (100cqw - 68px) / 3) !important;}
 }
 .rw-card.res3-nest-card{border-radius:10px; box-shadow:0 0 0 3px #f6c6d8, 0 0 0 5px #7fbf6a, 0 0 18px 6px rgba(255,190,220,.55);}
 .rw-card.res3-nest-card .card-tile{background:linear-gradient(165deg, #fff3f8, #e7f6dc) !important;}
@@ -12464,7 +12469,8 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .rw-new{top:-14px !important; right:-12px !important;} .rw-new.ui23-late{right:auto !important; left:-12px;}
 .po2-new{top:-14% !important;} .po2-new-tag{top:-12px !important;} .po2-new-tag.ui23-late{top:-12px !important; left:auto; right:-6px; translate:0 0;}
 @media (max-width:560px){ .winloss-card.is-tutorial .winloss-actions{position:sticky; bottom:0; z-index:5; margin:6px -6px 0; padding:14px 6px calc(10px + env(safe-area-inset-bottom, 0px)); background:linear-gradient(to top, rgba(24,16,52,.92) 72%, rgba(24,16,52,0));} }
-.winloss-card:has(#wlNextMapBtn) .winloss-actions{position:sticky; bottom:-32px; z-index:5; margin:6px -6px 0; padding:18px 6px 44px; background:linear-gradient(to top, rgba(24,16,52,.95) 78%, rgba(24,16,52,0));}
+.winloss-card:has(#wlNextMapBtn) .winloss-actions{position:sticky; bottom:-32px; z-index:5; margin:6px -6px 0; padding:18px 6px 44px; background:#181034;}
+@media (max-width:560px){ .winloss-card:has(#wlNextMapBtn) .winloss-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:stretch; padding-top:8px; box-shadow:-30px 0 0 #181034, 30px 0 0 #181034;} .winloss-card:has(#wlNextMapBtn) .winloss-actions > .btn{margin:0 !important; width:100%;} }
 body.bw-in-match .signin-banner{display:none;}
 @media (min-width:561px){ body:not(.pg-in-match) .dialogue-dock{top:132px;} }
 @media (max-width:560px){ body:not(.pg-in-match) .dialogue-dock{top:124px;} }
