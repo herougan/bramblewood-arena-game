@@ -1,0 +1,31 @@
+# Where a 10x hides (load, bandwidth, server) and what each platform demands
+
+Owner 12-30 19:06. Read 2026-12-30 (search extracts).
+
+## Load size decides who plays
+- Poki asks for a first download under 8 MB; its guide says 5 MB for a good web game. https://sdk.poki.com/new-requirements · https://developers.poki.com/guide/web-game-engines
+- Poki, 174 games: about 10 MB of first download keeps roughly 0.8 (USA), 0.7 (Egypt), 0.6 (Brazil) of the players who start loading (order as on the slide). https://www.w3.org/2018/12/games-workshop/slides/12-size-matters.pdf
+- One game cut to 6 MB: median load 3.7 s, start-to-play from 50% to 72%. https://poki.com/blog/what-makes-high-quality-browser-game
+- 70% start-to-play is solid, over 80% exceptional. https://poki.com/blog/how-we-made-cannon-clash-load-fast-and-boosted-conversion
+- CrazyGames: first download 50 MB at most, 20 MB for the mobile home page, 250 MB and 1,500 files in all; the biggest win is to shrink, split or defer the first download; land directly in play. https://docs.crazygames.com/requirements/technical/ · https://docs.crazygames.com/resources/getting-to-the-first-frame/
+
+## Server
+- Supabase bills all bytes leaving it: ask for fewer fields, fewer calls, cache. https://supabase.com/kb/troubleshooting/all-about-supabase-egress-a_Sg_e
+- One database region per project; read replicas put reads nearer to players. https://supabase.com/docs/guides/database/replication/read-replicas.md
+- A query across an ocean adds hundreds of ms per round trip; cache what rarely changes at the edge. https://www.prisma.io/blog/make-your-applications-fast-globally.md
+- Warning: a party game sent about 50 million realtime messages in 10 days by broadcasting everything. https://dev.to/yitao/nextjs-15-supabase-i-accidentally-blew-past-my-quota-by-1000-and-how-local-first-saved-it-1leh
+
+## Platforms
+- **Switch:** Nintendo's web framework ended with the Wii U. CrossCode (JavaScript, HTML5) needed a new way: interpreting the JavaScript was too slow, the port slipped from 2019 to July 2020, shipped with slow menus and audio lag, and was patched. https://www.siliconera.com/crosscode-interview-radical-fish-games-on-console-ports-and-whats-next/ · https://nintendoeverything.com/?p=643123 · https://twinfinite.net/news/crosscode-gets-a-new-patch-on-switch-fixes-slow-menus-more/
+- **Huawei:** the Android build works through AppGallery; phones since late 2019 have no Google services, so Google sign-in and Play billing do not work there. HarmonyOS NEXT (mainland China) runs only native apps, no Android ones. https://capgo.app/blog/publish-capacitor-app-on-huawei-appgallery/
+- **PC / Mac:** Electron stays the choice for Steam (docs/platform-roadmap-2026-10-17.md).
+
+## What it means for us
+1. Measure in "script read before play" and "bytes on a second visit", not only in MB downloaded.
+2. One backend, one rules version (`RV`) and one content version for all releases; every client asks "what version?" first and downloads only what changed.
+3. Rules (engine), content (data) and screen (UI) must be three parts. The engine already runs without a browser: that is the part a Switch port can keep.
+4. Sign-in cannot be Google only: email or a device account that can be linked later is needed for Huawei, Switch and web portals.
+5. Everything network-related must degrade to "play on, sync later".
+
+## Not found
+- Nintendo's current terms for web-based games (behind their developer portal; needs the owner's own application).
