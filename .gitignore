@@ -29,3 +29,6 @@ tools/codehealth/node_modules/
 docs/queue.json.lock
 tools/agent/tmp-manifest.json
 tools/agent/tmp-manifest.json.lock
+# 2026-12-31 (OPT1 review): a worktree's node_modules is a symlink; a pattern with a slash misses it, and merge_pkg.sh's add -A took it
+.cache/
+/node_modules

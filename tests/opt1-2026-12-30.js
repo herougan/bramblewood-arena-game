@@ -44,10 +44,38 @@ ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed
       ok(r.cards > 0 && r.tiles > 0 && r.concepts > 0 && r.power && r.pro > 0 && r.fx > 0 && errs.length === 0, url.slice(0, 4) + ': Admin Mode brings the screens and tables ' + JSON.stringify(r) + ' ' + errs.join('|'));
       await ctx.close();
     }
-    // a piece that does not arrive says so, with a way to try again
-    { const ctx = await b.newContext(), pg = await ctx.newPage(); await pg.addInitScript(L.INIT); await pg.route(/appf03\./, r=> r.abort());
-      await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(1500);
-      ok(await pg.locator('#bwPartMissing button').isVisible(), 'a missing piece shows "try again"'); await ctx.close(); }
+    // 2026-12-31 (review): the live host marks its 404 immutable. A server that does the same once (then 200): the cache keeps the 404, so
+    // only another address can get the piece. Both loads of the same browser must start the game, with no note and no reload.
+    { const seen = {}, LOST = [/appf03\./, /assets\/js\/cards\./, /assets\/js\/engine\./, /^\/page0\./, /grp-admin\./, /admin-data\./];
+      const TYPE = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
+      const srv = require('http').createServer((q, res)=>{ const [u, query] = q.url.split('?'), p = u === '/' ? '/index.html' : decodeURIComponent(u), keep = {'cache-control': 'public, max-age=31536000, immutable'};
+        const lost = !query && LOST.some(re=> re.test(p)) && !seen[p]; if(lost){ seen[p] = 1; res.writeHead(404, keep); return res.end(); }
+        fs.readFile.call(fs, path.join(ROOT, p), (e, d)=>{ if(e){ res.writeHead(404); return res.end(); } res.writeHead(200, Object.assign({'content-type': TYPE[path.extname(p)] || 'application/octet-stream'}, p === '/index.html' ? {} : keep)); res.end(d); }); });
+      await new Promise(r=> srv.listen(0, '127.0.0.1', r));
+      const ctx = await b.newContext({viewport: {width: 1200, height: 800}}), pg = await ctx.newPage(), errs = []; let asked = []; await pg.addInitScript(L.INIT); pg.on('pageerror', e=> errs.push(String(e).slice(0, 160))); pg.on('request', r=> asked.push(r.url()));
+      for(const load of ['first', 'second']){ asked = []; await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(3000);
+        const r = await pg.evaluate(async()=>{ adminModeEnabled = true; await pk1OpenMapCards('m1'); return {app: typeof sbClient !== 'undefined' && !!cloudInitPromise, note: !!document.getElementById('bwPartMissing'), cards: document.querySelectorAll('#pk1MapCardsOverlay .vis4-mc-card').length,
+          styled: getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)' || getComputedStyle(document.body).backgroundImage !== 'none'}; });
+        const again = asked.filter(u=> /\?r=\d+$/.test(u)).length;
+        ok(r.app && !r.note && r.cards > 0 && r.styled && again >= (load === 'first' ? LOST.length : 4) && !errs.length, load + ' load with cached 404s: the game starts, ' + again + ' pieces asked under a new address ' + JSON.stringify(r) + ' ' + errs.join('|')); }
+      ok(Object.keys(seen).length === LOST.length, 'each of the six was answered 404 once ' + Object.keys(seen).join(' ')); await ctx.close(); srv.close(); }
+    // lost under both addresses: one reload under "?v=", then the note; no app and no sync; its button keeps the other parameters and the hash
+    for(const piece of [/appf03\./, /assets\/js\/cards\./]){
+      const ctx = await b.newContext(), pg = await ctx.newPage(); let navs = 0; await pg.addInitScript(L.INIT); await pg.route(piece, r=> r.abort());
+      pg.on('framenavigated', f=> { if(f === pg.mainFrame()) navs++; }); await pg.goto('http://127.0.0.1:' + S.port + '/index.html?x=1#h', {waitUntil: 'load'}).catch(()=>{}); await pg.waitForTimeout(3000);
+      const first = pg.url(), note = await pg.locator('#bwPartMissing button').isVisible(), app = await pg.evaluate("(()=>{ try{ return typeof sbClient !== 'undefined' && !!cloudInitPromise; }catch(e){ return false; } })()"), n = navs;
+      await pg.waitForTimeout(20); await pg.locator('#bwPartMissing button').click(); await pg.waitForTimeout(2000);
+      ok(n === 2 && note && !app && /\?x=1&v=\d+#h$/.test(first) && /\?x=1&v=\d+#h$/.test(pg.url()) && pg.url() !== first, piece.source + ': one reload, then "try again", no app ' + JSON.stringify({n, note, app, first, then: pg.url()})); await ctx.close(); }
+    // a lost admin table stops the opener (no window on empty tables) and the next call gets it
+    for(const file of [/admin-data\./, /pro-fights\./]){ const ctx = await b.newContext({viewport: {width: 1200, height: 800}}), pg = await ctx.newPage(); let lost = 0; await pg.addInitScript(L.INIT); await pg.route(file, r=> lost++ < 2 ? r.abort() : r.continue());
+      await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(2500);
+      const r = await pg.evaluate(async()=>{ const o = {}; adminModeEnabled = true; try{ await pk1OpenMapCards('m10'); o.first = 'opened'; }catch(e){ o.first = 'refused'; } o.window = !!document.getElementById('pk1MapCardsOverlay');
+        await pk1OpenMapCards('m10'); o.again = !!document.getElementById('pk1MapCardsOverlay'); return o; });
+      ok(r.first === 'refused' && !r.window && r.again, file.source + ' lost twice: the opener refuses, the next call opens ' + JSON.stringify(r)); await ctx.close(); }
+    // resuming a PRO fight fetches the PRO fights first
+    { const ctx = await b.newContext(), pg = await ctx.newPage(); await pg.addInitScript(L.INIT); await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(2000);
+      const r = await pg.evaluate(async()=>{ const before = bwDataReady('pro-fights'); loadResumeSnapshot = ()=> ({mode: 'conquest', players: {}, conquestNode: {mapId: 'm6', nodeId: '6-PRO-1'}}); const handled = resumeAbandonedMatchNow(); await bwData('pro-fights'); return {before, handled}; });
+      ok(!r.before && r.handled === true, 'a saved PRO fight waits for its data ' + JSON.stringify(r)); await ctx.close(); }
   }catch(e){ ok(false, 'browser run failed: ' + e.message); }
   finally{ await b.close(); S.srv.close(); }
 })().then(()=>{ console.log(fail ? `opt1: ${fail} of ${n} checks failed` : `opt1: ${n} checks passed`); process.exit(fail ? 1 : 0); });

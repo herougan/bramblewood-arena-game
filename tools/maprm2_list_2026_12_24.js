@@ -10,7 +10,8 @@ const ROOT = path.join(__dirname, '..'), OUT = process.argv[2] || path.join(ROOT
   const pw = require('playwright'), b = await pw.chromium.launch(process.env.BW_CHROMIUM ? { executablePath: process.env.BW_CHROMIUM } : {}), p = await b.newPage();
   await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForFunction(() => typeof MAP_FOCUS_SKILLS !== 'undefined' && typeof mpEntry === 'function', null, { timeout: 120000 });
   await p.evaluate(a => { window.__adm = a; }, !!process.env.ADMIN);
-  const res = await p.evaluate(() => {
+  const res = await p.evaluate(async () => {
+    await ensureGroup('admin'); // 2026-12-31 (OPT1): the admin tables and the Map cards window are files of their own
     const admin = !!window.__adm; adminModeEnabled = admin;
     const defs = getCardDefs(), mains = mainConquestMaps().filter(m => !m.reserved), ids = l => (l || []).filter(i => defs[i]);
     const lists = mains.map(m => ({ n: mapNumberOf(m.id), id: m.id, e: mpEntry(m.id) }));

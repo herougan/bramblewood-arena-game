@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>function bwPartMissing(){ if(document.getElementById('bwPartMissing')) return; var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px'; d.innerHTML = '<p>Part of the game did not load.</p><button type="button" style="font:inherit;padding:10px 22px" onclick="location.reload()">Try again</button>'; (document.body || document.documentElement).appendChild(d); }</script>
+<script>addEventListener('load', function(){ if(!window.__bwMissing) try{ sessionStorage.removeItem('bw_piece_retry'); }catch(e){} });
+function bwReload(){ var q = location.search.replace(/([?&])v=\d+(&|$)/, '$1').replace(/[?&]$/, ''); location.replace(location.pathname + q + (q ? '&' : '?') + 'v=' + Date.now() + location.hash); }
+function bwPartMissing(el){ var u = el && (el.getAttribute('src') || el.getAttribute('href'));
+  if(u && u.indexOf('?r=') < 0){ var r = u + '?r=' + Date.now();
+    if(el.tagName === 'LINK'){ el.href = r; return; }
+    try{ var x = new XMLHttpRequest(); x.open('GET', r, false); x.send();
+      if(x.status === 200){ var s = document.createElement('script'); if(el.id){ s.id = el.id; el.removeAttribute('id'); } s.text = x.responseText; el.parentNode.insertBefore(s, el.nextSibling); return; } }catch(e){} }
+  window.__bwMissing = 1; if(document.getElementById('bwPartMissing')) return;
+  try{ if(!sessionStorage.getItem('bw_piece_retry')){ sessionStorage.setItem('bw_piece_retry', '1'); if(sessionStorage.getItem('bw_piece_retry')){ bwReload(); return; } } }catch(e){}
+  var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px';
+  d.innerHTML = '<p>Part of the game did not load.</p><button type="button" style="font:inherit;padding:10px 22px" onclick="bwReload()">Try again</button>';
+  (document.body || document.documentElement).appendChild(d); }</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- 2026-12-01 (package NAV2): viewport-fit=cover so env(safe-area-inset-*) is real on notched phones -->
@@ -9,74 +20,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 2026-10-05: the UI fonts are self-hosted (fonts/, from Fontsource, OFL) so the game looks the same without Google Fonts; Google stays only for the per-language script fonts -->
-<link href="fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="page0.0593619ccb.css" onerror="bwPartMissing()"><style data-vars>.map-theme-m1, .battlefield.map-m1{--map-art:url(assets/maps/m1.png?v=1e78783ac8);}
-.map-theme-m2, .battlefield.map-m2{--map-art:url(assets/maps/m2.png?v=8e2de14af9);}
-.map-theme-m3, .battlefield.map-m3{--map-art:url(assets/maps/m3.png?v=f403315264);}
-.map-theme-m4, .battlefield.map-m4{--map-art:url(assets/maps/m4.png?v=fdfcd6c1ba);}
-.map-theme-m5, .battlefield.map-m5{--map-art:url(assets/maps/m5.png?v=86c0eaa618);}
-.map-theme-m6, .battlefield.map-m6{--map-art:url(assets/maps/m6.png?v=60532010a4);}
-.map-theme-m7, .battlefield.map-m7{--map-art:url(assets/maps/m7.png?v=92e33efc1d);}
-.map-theme-m8, .battlefield.map-m8{--map-art:url(assets/maps/m8.png?v=04e1e1e3d7);}
+<link href="fonts/fonts.css?v=opt3" rel="stylesheet">
+<link rel="stylesheet" href="page0.df03954a27.css" onerror="bwPartMissing(this)"><style data-vars>.map-theme-m1, .battlefield.map-m1{--map-art:url(assets/maps/m1.png?v=1e78783ac8);}
+.map-theme-m2, .battlefield.map-m2{--map-art:url(assets/maps/m2.png?v=977ba26eb2);}
+.map-theme-m3, .battlefield.map-m3{--map-art:url(assets/maps/m3.png?v=c75fc36ea2);}
+.map-theme-m4, .battlefield.map-m4{--map-art:url(assets/maps/m4.png?v=9d929bbcb1);}
+.map-theme-m5, .battlefield.map-m5{--map-art:url(assets/maps/m5.png?v=624ae47620);}
+.map-theme-m6, .battlefield.map-m6{--map-art:url(assets/maps/m6.png?v=1cb2777781);}
+.map-theme-m7, .battlefield.map-m7{--map-art:url(assets/maps/m7.png?v=3e06fc104c);}
+.map-theme-m8, .battlefield.map-m8{--map-art:url(assets/maps/m8.png?v=b910a13836);}
 .map-theme-m9, .battlefield.map-m9{--map-art:url(assets/maps/m9.png?v=484bb383a5);}
-.map-theme-m10, .battlefield.map-m10{--map-art:url(assets/maps/m10.png?v=13dedadcb3);}
-.map-theme-m11, .battlefield.map-m11{--map-art:url(assets/maps/m11.png?v=684d11bdb3);}
-.map-theme-m21, .battlefield.map-m21{--map-art:url(assets/maps/m21.png?v=729fb00f97);}
-.map-theme-m22, .battlefield.map-m22{--map-art:url(assets/maps/m22.png?v=42f2f4a959);}
-.map-theme-m23, .battlefield.map-m23{--map-art:url(assets/maps/m23.png?v=d23f3a0d24);}
-.map-theme-m24, .battlefield.map-m24{--map-art:url(assets/maps/m24.png?v=da24f20ce7);}
+.map-theme-m10, .battlefield.map-m10{--map-art:url(assets/maps/m10.png?v=7c5c531aad);}
+.map-theme-m11, .battlefield.map-m11{--map-art:url(assets/maps/m11.png?v=8012271dc8);}
+.map-theme-m21, .battlefield.map-m21{--map-art:url(assets/maps/m21.png?v=f86c3cbc59);}
+.map-theme-m22, .battlefield.map-m22{--map-art:url(assets/maps/m22.png?v=e3950fbadb);}
+.map-theme-m23, .battlefield.map-m23{--map-art:url(assets/maps/m23.png?v=b498e3eef2);}
+.map-theme-m24, .battlefield.map-m24{--map-art:url(assets/maps/m24.png?v=0fd9cda8fe);}
 .map-theme-mtg, .battlefield.map-mtg{--map-art:url(assets/maps/mtg.png?v=ada572566c);}
-.map-theme-mcm, .battlefield.map-mcm{--map-art:url(assets/maps/mcm.png?v=1fdeb01158);}
-.map-theme-mrf, .battlefield.map-mrf{--map-art:url(assets/maps/mrf.png?v=ba9c65da8b);}
-.map-theme-mdd, .battlefield.map-mdd{--map-art:url(assets/maps/mdd.png?v=ac17061a48);}
-.map-theme-msf, .battlefield.map-msf{--map-art:url(assets/maps/msf.png?v=525d78bfff);}
+.map-theme-mcm, .battlefield.map-mcm{--map-art:url(assets/maps/mcm.png?v=43019e89dd);}
+.map-theme-mrf, .battlefield.map-mrf{--map-art:url(assets/maps/mrf.png?v=b820a3c222);}
+.map-theme-mdd, .battlefield.map-mdd{--map-art:url(assets/maps/mdd.png?v=81a172880e);}
+.map-theme-msf, .battlefield.map-msf{--map-art:url(assets/maps/msf.png?v=406d65b28b);}
 .map-theme-msn, .battlefield.map-msn{--map-art:url(assets/maps/msn.png?v=75994be300);}
-.map-theme-mfs, .battlefield.map-mfs{--map-art:url(assets/maps/mfs.png?v=162ae562b1);}
-.map-theme-mtp, .battlefield.map-mtp{--map-art:url(assets/maps/mtp.png?v=c09ea16283);}
-.map-theme-msr, .battlefield.map-msr{--map-art:url(assets/maps/msr.png?v=70515e1aaf);}
-.map-theme-mcq, .battlefield.map-mcq{--map-art:url(assets/maps/mcq.png?v=9c8e944e6f);}
-.map-theme-mbs, .battlefield.map-mbs{--map-art:url(assets/maps/mbs.png?v=b7ee3b9825);}
+.map-theme-mfs, .battlefield.map-mfs{--map-art:url(assets/maps/mfs.png?v=599e301903);}
+.map-theme-mtp, .battlefield.map-mtp{--map-art:url(assets/maps/mtp.png?v=5fbea3c874);}
+.map-theme-msr, .battlefield.map-msr{--map-art:url(assets/maps/msr.png?v=0558f8ac59);}
+.map-theme-mcq, .battlefield.map-mcq{--map-art:url(assets/maps/mcq.png?v=8160304e5f);}
+.map-theme-mbs, .battlefield.map-mbs{--map-art:url(assets/maps/mbs.png?v=45b0706441);}
 .map-theme-mpc, .battlefield.map-mpc{--map-art:url(assets/maps/mpc.png?v=7d79a15cc2);}
-.map-theme-mdv, .battlefield.map-mdv{--map-art:url(assets/maps/mdv.png?v=40bbad6cd9);}
-.map-theme-mtr, .battlefield.map-mtr{--map-art:url(assets/maps/mtr.png?v=4fa87ec1e6);}
-.map-theme-mbc, .battlefield.map-mbc{--map-art:url(assets/maps/mbc.png?v=d0b7ab6682);}
-.map-theme-mkf, .battlefield.map-mkf{--map-art:url(assets/maps/mkf.png?v=227d35fdb4);}
-.map-theme-mbk, .battlefield.map-mbk{--map-art:url(assets/maps/mbk.png?v=c7c1dc7db2);}
-.map-theme-mfj, .battlefield.map-mfj{--map-art:url(assets/maps/mfj.png?v=63fcabfb25);}
-.map-theme-mf, .battlefield.map-mf{--map-art:url(assets/maps/mf.png?v=1e4094c122);}
-.map-theme-mb, .battlefield.map-mb{--map-art:url(assets/maps/mb.png?v=19b24eae1d);}
-.map-theme-mg, .battlefield.map-mg{--map-art:url(assets/maps/mg.png?v=5184d68d76);}
+.map-theme-mdv, .battlefield.map-mdv{--map-art:url(assets/maps/mdv.png?v=7b9165d355);}
+.map-theme-mtr, .battlefield.map-mtr{--map-art:url(assets/maps/mtr.png?v=d62479796d);}
+.map-theme-mbc, .battlefield.map-mbc{--map-art:url(assets/maps/mbc.png?v=ee8852135c);}
+.map-theme-mkf, .battlefield.map-mkf{--map-art:url(assets/maps/mkf.png?v=f93e14368c);}
+.map-theme-mbk, .battlefield.map-mbk{--map-art:url(assets/maps/mbk.png?v=b1c3c25abd);}
+.map-theme-mfj, .battlefield.map-mfj{--map-art:url(assets/maps/mfj.png?v=d8516721e3);}
+.map-theme-mf, .battlefield.map-mf{--map-art:url(assets/maps/mf.png?v=af2b87a7ff);}
+.map-theme-mb, .battlefield.map-mb{--map-art:url(assets/maps/mb.png?v=12ba30a35c);}
+.map-theme-mg, .battlefield.map-mg{--map-art:url(assets/maps/mg.png?v=f8cfd0a18b);}
 .map-theme-mu, .battlefield.map-mu{--map-art:url(assets/maps/mu.png?v=00465ba436);}
-.map-theme-mp, .battlefield.map-mp{--map-art:url(assets/maps/mp.png?v=49fd3c9f0f);}
-.map-theme-mc, .battlefield.map-mc{--map-art:url(assets/maps/mc.png?v=a444b51610);}
-.map-theme-mw, .battlefield.map-mw{--map-art:url(assets/maps/mw.png?v=16c10aff33);}
+.map-theme-mp, .battlefield.map-mp{--map-art:url(assets/maps/mp.png?v=e21d0173bc);}
+.map-theme-mc, .battlefield.map-mc{--map-art:url(assets/maps/mc.png?v=61dbfa67d4);}
+.map-theme-mw, .battlefield.map-mw{--map-art:url(assets/maps/mw.png?v=365ccdefc0);}
 .map-theme-mk, .battlefield.map-mk{--map-art:url(assets/maps/mk.png?v=032a7b7680);}
-.map-theme-mh, .battlefield.map-mh{--map-art:url(assets/maps/mh.png?v=3d8efdf18d);}
-.map-theme-mr, .battlefield.map-mr{--map-art:url(assets/maps/mr.png?v=cc4f08d36e);}
+.map-theme-mh, .battlefield.map-mh{--map-art:url(assets/maps/mh.png?v=2652794b25);}
+.map-theme-mr, .battlefield.map-mr{--map-art:url(assets/maps/mr.png?v=155dda45f8);}
 .map-theme-ml, .battlefield.map-ml{--map-art:url(assets/maps/ml.png?v=c29e2f888e);}
-.map-theme-mt, .battlefield.map-mt{--map-art:url(assets/maps/mt.png?v=b0c16876b0);}
-.map-theme-md, .battlefield.map-md{--map-art:url(assets/maps/md.png?v=30674675d0);}
-.map-theme-my, .battlefield.map-my{--map-art:url(assets/maps/my.png?v=a5b70ef877);}
+.map-theme-mt, .battlefield.map-mt{--map-art:url(assets/maps/mt.png?v=5fd20367c9);}
+.map-theme-md, .battlefield.map-md{--map-art:url(assets/maps/md.png?v=7a19218a9c);}
+.map-theme-my, .battlefield.map-my{--map-art:url(assets/maps/my.png?v=aca707699a);}
 .map-theme-mq, .battlefield.map-mq{--map-art:url(assets/maps/mq.png?v=42dba7d785);}
-.map-theme-mz, .battlefield.map-mz{--map-art:url(assets/maps/mz.png?v=fb0eb4e34f);}
-.map-theme-me, .battlefield.map-me{--map-art:url(assets/maps/me.png?v=205aeaab5c);}
-.map-theme-mx, .battlefield.map-mx{--map-art:url(assets/maps/mx.png?v=e9ffd51268);}
-.map-theme-ms, .battlefield.map-ms{--map-art:url(assets/maps/ms.png?v=7bbe3e1562);}
-.map-theme-mn, .battlefield.map-mn{--map-art:url(assets/maps/mn.png?v=41f60f8a83);}
-.map-theme-mv, .battlefield.map-mv{--map-art:url(assets/maps/mv.png?v=6e16fbd5fe);}
-.map-theme-mi, .battlefield.map-mi{--map-art:url(assets/maps/mi.png?v=9dcd5f1a92);}
-.map-theme-mo, .battlefield.map-mo{--map-art:url(assets/maps/mo.png?v=8bfbcc1170);}
-.map-theme-mj, .battlefield.map-mj{--map-art:url(assets/maps/mj.png?v=4c22b6aad9);}
-.map-theme-mm, .battlefield.map-mm{--map-art:url(assets/maps/mm.png?v=a6eec7b47d);}
-.map-theme-mdg, .battlefield.map-mdg{--map-art:url(assets/maps/mdg.png?v=cdb0ce0b66);}
-.map-theme-mlb, .battlefield.map-mlb{--map-art:url(assets/maps/mlb.png?v=ea695eb2fe);}
-.map-theme-muc, .battlefield.map-muc{--map-art:url(assets/maps/muc.png?v=778705e1c1);}
+.map-theme-mz, .battlefield.map-mz{--map-art:url(assets/maps/mz.png?v=2bfea58c90);}
+.map-theme-me, .battlefield.map-me{--map-art:url(assets/maps/me.png?v=a86d676b60);}
+.map-theme-mx, .battlefield.map-mx{--map-art:url(assets/maps/mx.png?v=d807e88beb);}
+.map-theme-ms, .battlefield.map-ms{--map-art:url(assets/maps/ms.png?v=4233f6a2b4);}
+.map-theme-mn, .battlefield.map-mn{--map-art:url(assets/maps/mn.png?v=74e8e15e7f);}
+.map-theme-mv, .battlefield.map-mv{--map-art:url(assets/maps/mv.png?v=fc36891e66);}
+.map-theme-mi, .battlefield.map-mi{--map-art:url(assets/maps/mi.png?v=7295a53d8d);}
+.map-theme-mo, .battlefield.map-mo{--map-art:url(assets/maps/mo.png?v=3b73ac1fb9);}
+.map-theme-mj, .battlefield.map-mj{--map-art:url(assets/maps/mj.png?v=84727f3db4);}
+.map-theme-mm, .battlefield.map-mm{--map-art:url(assets/maps/mm.png?v=c04b946969);}
+.map-theme-mdg, .battlefield.map-mdg{--map-art:url(assets/maps/mdg.png?v=d723b4f218);}
+.map-theme-mlb, .battlefield.map-mlb{--map-art:url(assets/maps/mlb.png?v=807d2f571e);}
+.map-theme-muc, .battlefield.map-muc{--map-art:url(assets/maps/muc.png?v=5a706dfb31);}
 .map-theme-mtut, .battlefield.map-mtut{--map-art:url(assets/maps/mtut.png?v=6df3887fc3);}
-.map-theme-marena, .battlefield.map-marena{--map-art:url(assets/maps/marena.png?v=0034076820);}
-.map-theme-mabyss, .battlefield.map-mabyss{--map-art:url(assets/maps/mabyss.png?v=f4a680186e);}
-.map-theme-mpd, .battlefield.map-mpd{--map-art:url(assets/maps/mpd.png?v=e0705e3e29);}
-.map-theme-tw, .battlefield.map-tw{--map-art:url(assets/maps/tw.png?v=5f8943a395);}
-:root{--forge-art:url(assets/forge/bg.png?v=b8c089d162);--anvil-art:url(assets/forge/anvil.png?v=4135c912ea);}
+.map-theme-marena, .battlefield.map-marena{--map-art:url(assets/maps/marena.png?v=3dece737da);}
+.map-theme-mabyss, .battlefield.map-mabyss{--map-art:url(assets/maps/mabyss.png?v=424b46f9b4);}
+.map-theme-mpd, .battlefield.map-mpd{--map-art:url(assets/maps/mpd.png?v=9e18de319d);}
+.map-theme-tw, .battlefield.map-tw{--map-art:url(assets/maps/tw.png?v=b9058492bf);}
+:root{--forge-art:url(assets/forge/bg.png?v=b94a005ddd);--anvil-art:url(assets/forge/anvil.png?v=874418d62b);}
 .battlefield.scene-cave{--scene-bg:url(assets/scenes/cave-bg.webp?v=934881e709);--scene-floor:url(assets/scenes/cave-floor.webp?v=25dce56ef7);}
 .battlefield.scene-kelp{--scene-bg:url(assets/scenes/kelp-bg.webp?v=8a8a5548a7);--scene-floor:url(assets/scenes/kelp-floor.webp?v=cc73c214bb);}
 .battlefield.scene-reef{--scene-bg:url(assets/scenes/reef-bg.webp?v=eef79c0ea2);--scene-floor:url(assets/scenes/reef-floor.webp?v=114e7beebc);}
@@ -118,7 +129,7 @@
     <div class="bwl-step" id="bwLoaderStep">Waking the woods…</div>
   </div>
 </div>
-<link rel="stylesheet" href="page1.dc06d54acc.css" onerror="bwPartMissing()"><style data-vars>:root{--foil-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .52 0 0 0 0 .34 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+<link rel="stylesheet" href="page1.dc06d54acc.css" onerror="bwPartMissing(this)"><style data-vars>:root{--foil-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .52 0 0 0 0 .34 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
   :root{
     --cf-gear:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'><path fill='%2314171a' d='M2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1z'/><path fill='%23aab2bc' d='M2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1z'/><path fill='%234a525c' d='M4 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM4 5h1v1h-1z'/></svg>");
     --cf-rivet:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' width='6' height='6' shape-rendering='crispEdges'><path fill='%2314171a' d='M2 0h1v1h-1zM3 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1z'/><path fill='%237d8790' d='M2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1z'/><path fill='%23d6dde4' d='M2 2h1v1h-1z'/></svg>");
@@ -126,11 +137,11 @@
     --cf-ember:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3' width='3' height='3' shape-rendering='crispEdges'><path fill='%23ff6a1a' d='M1 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1z'/><path fill='%23ffd27a' d='M1 1h1v1h-1z'/></svg>");
     --cf-spiral:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'><path fill='%232a1a16' d='M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM2 8h1v1h-1z'/><path fill='%23f3e6dc' d='M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1z'/><path fill='%239fc8b8' d='M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z'/></svg>");
   }</style>
-<link rel="stylesheet" id="nvStyles" href="page2.836458386f.css" onerror="bwPartMissing()">
-<link rel="stylesheet" id="u3Styles" href="page3.a2bf3cd0df.css" onerror="bwPartMissing()">
-<link rel="stylesheet" id="tsStyles" href="page4.f8569e6fc5.css" onerror="bwPartMissing()">
-<link rel="stylesheet" id="uxStyles" href="page5.61002279bf.css" onerror="bwPartMissing()">
-<link rel="stylesheet" id="u4Styles" href="page6.cb00cbb7d5.css" onerror="bwPartMissing()"><style data-vars>.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
+<link rel="stylesheet" id="nvStyles" href="page2.836458386f.css" onerror="bwPartMissing(this)">
+<link rel="stylesheet" id="u3Styles" href="page3.a2bf3cd0df.css" onerror="bwPartMissing(this)">
+<link rel="stylesheet" id="tsStyles" href="page4.f8569e6fc5.css" onerror="bwPartMissing(this)">
+<link rel="stylesheet" id="uxStyles" href="page5.61002279bf.css" onerror="bwPartMissing(this)">
+<link rel="stylesheet" id="u4Styles" href="page6.cb00cbb7d5.css" onerror="bwPartMissing(this)"><style data-vars>.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
 .p3b-caravan-canvas{--p3b:url("art/expedition/back-caravan-canvas.webp");}
 .p3b-night-caravan{--p3b:url("art/expedition/back-night-caravan.webp");}
 .p3b-five-lanterns{--p3b:url("art/expedition/back-five-lanterns.webp");}</style>
@@ -505,20 +516,20 @@
 <div id="cardDetailOverlay" class="modal-overlay" hidden></div>
 <div id="authGateOverlay" class="modal-overlay" hidden></div>
 
-<script id="bwEngineBlock" src="assets/js/engine.42d2e0c996.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/core.46a284f8d7.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx.bdd761a3e9.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-a.9248711cd6.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-b.616c47d5d9.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-c.0632a4395e.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-d.f087e74736.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-e.6a31d98959.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-f.b103ffc0d0.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-g.6d8186e326.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/fx-h.f0807c925c.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/ui.513f4cd16b.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/texts.b34cf1fc37.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/screens.159132723f.js" onerror="bwPartMissing()"></script>
+<script id="bwEngineBlock" src="assets/js/engine.42d2e0c996.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/core.46a284f8d7.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx.bdd761a3e9.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-a.9248711cd6.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-b.616c47d5d9.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-c.0632a4395e.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-d.f087e74736.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-e.6a31d98959.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-f.b103ffc0d0.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-g.6d8186e326.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx-h.f0807c925c.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/ui.513f4cd16b.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/texts.b34cf1fc37.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/screens.159132723f.js" onerror="bwPartMissing(this)"></script>
 <script>
 // 2026-11-19 (package PERF6): the simulator worker's engine text used to be a second, 1.5 MB JSON-escaped copy of the engine in the page.
 // It is now cut from the engine block above when first asked for (the assembler puts a marker line after the engine's own part).
@@ -537,19 +548,19 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
   document.head.appendChild(s);
 }); };
 </script>
-<script src="assets/js/lib-gsap.96c01b81f4.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/lib-gsap.96c01b81f4.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing(this)"></script>
 <script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){ gsap.registerPlugin(Flip); }</script>
-<script src="assets/js/lib-supabase.84ee9bf456.js" onerror="bwPartMissing()"></script>
-<script id="bwBuild">const BUILD_ID="152959fcbc82",BUILD_CARD_HASH="5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js", "admin-data": "assets/js/admin-data.d14a4442d6.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.652e32779e.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.5419026f14.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"},"cold":["assets/js/appc00.12d6d25e7b.js", "assets/js/appc01.7ebf66ece3.js", "assets/js/appc02.5754aaed61.js", "assets/js/appc03.f57c69a4c4.js", "assets/js/appc04.52cd1cd3a3.js", "assets/js/appc05.add08602c0.js"]};</script><style>.bw-held{opacity:.65;cursor:progress}</style>
-<script src="assets/js/cards.61e3d7b019.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/tables.f2e2238b8d.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/cold-boot.7dcd87d109.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf00.5ec0ea1e02.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf01.fef2b07220.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf02.984c49c57f.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf03.377f7f40de.js" onerror="bwPartMissing()"></script>
-<script id="bwAppBlock" src="assets/js/app.b12c8a2a7b.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/boardfx.a06bdbd648.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/lib-cloud.84ee9bf456.js" onerror="bwPartMissing(this)"></script>
+<script id="bwBuild">const BUILD_ID="06444e599c7c",BUILD_CARD_HASH="5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js", "admin-data": "assets/js/admin-data.d14a4442d6.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.652e32779e.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.5419026f14.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"},"cold":["assets/js/appc00.12d6d25e7b.js", "assets/js/appc01.7ebf66ece3.js", "assets/js/appc02.5754aaed61.js", "assets/js/appc03.f57c69a4c4.js", "assets/js/appc04.52cd1cd3a3.js", "assets/js/appc05.e45dd6ba17.js"]};</script><style>.bw-held{opacity:.65;cursor:progress}</style>
+<script src="assets/js/cards.a0a7be573a.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/tables.6ac790debc.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/cold-boot.defc734675.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf00.5ec0ea1e02.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf01.b0f2447c15.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf02.24d052cafe.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf03.7f500ad317.js" onerror="bwPartMissing(this)"></script>
+<script id="bwAppBlock" src="assets/js/app.770ffb60dc.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/boardfx.a06bdbd648.js" onerror="bwPartMissing(this)"></script>
 </body>
 </html>

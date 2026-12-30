@@ -37,6 +37,7 @@ async def main():
         ctx = await b.new_context(viewport={'width': 1366, 'height': 900}, accept_downloads=True)
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script(SKIP); await pg.goto(url); await pg.wait_for_function("typeof ui37Picks !== 'undefined'", timeout=120000); await pg.wait_for_timeout(1800)  # 2026-11-11 (UI47): wait for the page script (was a fixed sleep: "ui37Picks is not defined")
+        await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
         await pg.evaluate("localStorage.removeItem('bw_ui37_map_picks_v1'); localStorage.removeItem('bw_ui37_view_v1'); for(const k in ui37Picks) delete ui37Picks[k];")
         mains = await pg.evaluate("ui37MapsData().map(m=> ({id: m.id, n: m.n, name: m.name}))")
         L = mains[5]; print('   later map:', L)
@@ -103,6 +104,7 @@ async def main():
             await pg.screenshot(path=os.path.join(OUT, 'earlier-map-flags-1366.png'))
             # reload the page: everything is still there, and the later map now reads the earlier flags
             await pg.reload(); await pg.wait_for_function("typeof ui37Picks !== 'undefined'", timeout=120000); await pg.wait_for_timeout(1800)
+            await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
             await pg.evaluate(E(OPEN % json.dumps(L['id']) + "return 1;"))
             s3 = await pg.evaluate(E(STATE)); ids = lambda k: [x['id'] for x in s3[k]]
             ok(s3['view'] == 'pros', 'after a reload the window opens on Prospects')

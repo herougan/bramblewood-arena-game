@@ -43,7 +43,8 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 (async () => {
   const pw = require('playwright'), b = await pw.chromium.launch(), p = await b.newPage();
   await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForFunction(() => typeof MAP_FOCUS_SKILLS !== 'undefined' && typeof mpEntry === 'function', null, { timeout: 60000 });
-  const G = await p.evaluate(() => {
+  const G = await p.evaluate(async () => {
+    await ensureGroup('admin'); // 2026-12-31 (OPT1): the admin tables and the Map cards window are files of their own
     const defs = getCardDefs(), all = mainConquestMaps(), carry = (d, k) => { const e = (d && d.effects) || {}; return e[k] != null && e[k] !== false && e[k] !== 0; };
     const lists = all.map((m, n) => ({ n, id: m.id, ids: (mpEntry(m.id).cards || []).filter(i => defs[i]), sub: [].concat(...Object.values(mpEntry(m.id).submaps || {}).map(l => l || [])) }));
     const cards = {}; Object.keys(defs).forEach(id => { const d = defs[id]; const bad = !!(d.token || d.test || d.pool || (d.unattainable && !d.awaitingSource) || d.hero || d.derivedFrom || d.cardType || (d.faction && d.faction !== 'base') || cardKindOf(d) === 'baby' || isEasterEgg(d));

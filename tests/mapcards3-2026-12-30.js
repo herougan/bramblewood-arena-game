@@ -21,6 +21,7 @@ async function browser() {
       await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
       await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
       await pg.waitForFunction("typeof switchTab === 'function' && typeof mc3Flag === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+      await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
       const ev = (f, a) => pg.evaluate(f, a);
       // Map 0 with the Bee Forager picked (Flying and Nursing at Level 0, his own pick)
       const m0 = await ev(() => { adminModeEnabled = true; const m = mainConquestMaps().find(x => mapNumberOf(x.id) === 0).id; ui37SetFlag(m, 'bee-forager', 'yes'); pk1OpenMapCards(m); return m; });

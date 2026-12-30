@@ -24,6 +24,7 @@ async function browser(){
     const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 120000});
     await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 120000}); await pg.waitForTimeout(1500);
+    await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
     const r = await pg.evaluate(`(async()=>{
       window.showToast = ()=>{}; adminModeEnabled = true; const id = 'cypress-root-lurker', out = {};
       const chips = ()=> [...document.querySelectorAll('#ceMapChips .ui52-first-map')].map(x=> x.textContent.replace(/[^\\x00-\\x7f]/g, '').replace(/\\s+/g, ' ').trim());

@@ -43,6 +43,7 @@ async function browser() {
     const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 200)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
     // the window's own tiles, as tools/hub/map_skill_table.js reads them
     const T = await pg.evaluate(() => { const defs = getCardDefs(), carry = (d, k) => { const e = (d && d.effects) || {}; return e[k] != null && e[k] !== false && e[k] !== 0; };
       return mainConquestMaps().slice(0, 21).map((m, n) => { const ids = (mpEntry(m.id).cards || []).filter(i => defs[i]); pk1OpenMapCards(m.id);

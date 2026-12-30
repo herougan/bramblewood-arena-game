@@ -13,15 +13,20 @@ function __bwCold(names, urls){
     if(x.status !== 200){ bwPartMissing(); throw new Error('cold file did not load: ' + urls[i]); } (0, eval)(x.responseText + '\n//# sourceURL=' + urls[i]); done[i] = true; arrived(); }
   names.forEach((list, i)=>{ for(const n of list.split(' ')){ const stub = function(){ calls.push(n); console.warn('cold call ' + n); now(i);
         if(window[n] === stub) throw new Error('cold function missing: ' + n); return window[n].apply(this, arguments); }; window[n] = stub; } });
-  // the splash and the side picker are start paths (their functions are all hot): never held
-  function hold(e){ if(e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; const t = e.target;
+  // the splash and the side picker are start paths (their functions are all hot): never held. A click the game makes itself passes too.
+  function hold(e){ if(!e.isTrusted || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; const t = e.target;
     if(!t || !t.closest || t.closest('#splashScreen, #factionScreen, #bwPartMissing, input, textarea, select')) return;
-    e.preventDefault(); e.stopImmediatePropagation(); if(held) held.classList.remove('bw-held'); held = t.closest('button, a, [role=button], [data-tab]') || t; held.classList.add('bw-held'); }
+    e.preventDefault(); e.stopImmediatePropagation(); if(held) held.classList.remove('bw-held'); held = t.closest('button, a, [role=button], [data-tab]') || t; held.classList.add('bw-held'); hurry(); }
   ['click', 'keydown'].forEach(t=> addEventListener(t, hold, true));
-  function add(i, tries){ if(done[i]) return arrived(); const s = document.createElement('script'); s.src = tries ? urls[i] + '?r=' + tries : urls[i]; s.async = false; // a retry under a new address: the live host caches a 404 for good s.fetchPriority = 'high'; // taps wait for it
-    s.onload = ()=>{ done[i] = true; arrived(); }; s.onerror = ()=>{ s.remove(); if(tries < 2) setTimeout(()=> add(i, tries + 1), 1000 * (tries + 1)); else bwPartMissing(); };
+  // Nobody pressing: one file at a time, each in an idle moment, once the loading screen is gone and the first press had its second. A held press
+  // asks for all of them at once.
+  const asked = []; let hurried = false;
+  function add(i, tries){ asked[i] = true; if(done[i]) return arrived(); const s = document.createElement('script'); s.src = tries ? urls[i] + '?r=' + Date.now() : urls[i]; s.async = false; // a retry under a new address: the live host caches a 404 for good
+    s.fetchPriority = hurried ? 'high' : 'low';
+    s.onload = ()=>{ done[i] = true; arrived(); if(!hurried) later(); }; s.onerror = ()=>{ s.remove(); if(tries < 2) setTimeout(()=> add(i, tries + 1), 1000 * (tries + 1)); else bwPartMissing(); };
     document.body.appendChild(s); }
-  // once every hot script has run, so the line is theirs first
-  const go = ()=> urls.forEach((u, i)=> add(i, 0));
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  function later(){ setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=>{ const i = urls.findIndex((u, k)=> !asked[k]); if(!hurried && i >= 0) add(i, 0); }, {timeout: 2000}), 50); }
+  function hurry(){ if(hurried) return; hurried = true; urls.forEach((u, i)=>{ if(!asked[i]) add(i, 0); }); }
+  const wait = ()=>{ if(document.getElementById('bwLoader')) setTimeout(wait, 200); else setTimeout(later, 1500); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wait); else wait();
 }

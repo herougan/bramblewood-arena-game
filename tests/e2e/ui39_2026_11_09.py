@@ -48,6 +48,7 @@ async def main():
         ctx = await b.new_context(viewport={'width': 1366, 'height': 900}, accept_downloads=True)
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script(SKIP); await pg.goto(url); await pg.wait_for_function("typeof ui37Picks !== 'undefined'", timeout=120000); await pg.wait_for_timeout(1800)  # 2026-11-11 (UI47): wait for the page script (was a fixed sleep: "ui37Picks is not defined")
+        await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
         await pg.evaluate("localStorage.removeItem('bw_ui37_map_picks_v1'); for(const k in ui37Picks) delete ui37Picks[k];")
         mains = await pg.evaluate("ui37MapsData().filter(m=> m.n <= 20).map(m=> ({id: m.id, n: m.n, name: m.name}))")
         # 1 every main map 0-20

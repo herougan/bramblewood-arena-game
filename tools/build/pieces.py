@@ -4,7 +4,7 @@ named by their content:
   page<i>.<hash>.css              the style blocks, beside index.html: a relative url() passed through a custom property resolves against the
                                   sheet that uses it, so a sheet in a folder loses the picture. Rules whose custom properties hold a url() stay
                                   inline: ui preload reads them through cssRules, which file:// refuses for a linked sheet
-  assets/js/lib-*.<hash>.js       GSAP, Flip, Supabase
+  assets/js/lib-*.<hash>.js       GSAP, Flip, the database library ("lib-cloud": no vendor word a blocker would match)
   assets/js/engine / core / fx / ui / texts / screens.<hash>.js   the engine block, cut where one source file ends and the next begins
   assets/js/cards / tables.<hash>.js   the app's baked JSON, read with JSON.parse (cheaper than script)
   assets/js/appf<nn>.<hash>.js    the app's top-level functions, a file per hash of the name (tools/build/chunk_app.js): one changed function, one file
@@ -16,13 +16,27 @@ import json, os, re, subprocess, tempfile
 # the engine block's parts, in order: assemble_arena.py marks where each begins with /*BW-PART:<name>*/
 MARK = "/*BW-PART:%s*/"
 CARD_TABLES = ("CARD_DEFS_BASELINE", "CHARACTER_DEFS")
-NOTE = ("<script>function bwPartMissing(){ if(document.getElementById('bwPartMissing')) return; var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); "
-        "d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px'; "
-        "d.innerHTML = '<p>Part of the game did not load.</p><button type=\"button\" style=\"font:inherit;padding:10px 22px\" onclick=\"location.reload()\">Try again</button>'; "
-        "(document.body || document.documentElement).appendChild(d); }</script>\n")
+# 2026-12-31 (OPT1 review): the live host answers a missing piece with a 404 marked immutable for a year, so asking the same address again is
+# no retry. A lost piece is asked once more under "?r=<time>": a script is fetched in place (a synchronous request, run where its tag stood,
+# so the order holds), a sheet gets the new address. Lost again: one reload of the page under "?v=<time>", then the note with a button that
+# does the same. The app's first line stops it when a piece is missing, so nothing syncs a save against half a game.
+GUARD = 'if(window.__bwMissing)throw new Error("a piece of the game did not load");\n'
+NOTE = """<script>addEventListener('load', function(){ if(!window.__bwMissing) try{ sessionStorage.removeItem('bw_piece_retry'); }catch(e){} });
+function bwReload(){ var q = location.search.replace(/([?&])v=\\d+(&|$)/, '$1').replace(/[?&]$/, ''); location.replace(location.pathname + q + (q ? '&' : '?') + 'v=' + Date.now() + location.hash); }
+function bwPartMissing(el){ var u = el && (el.getAttribute('src') || el.getAttribute('href'));
+  if(u && u.indexOf('?r=') < 0){ var r = u + '?r=' + Date.now();
+    if(el.tagName === 'LINK'){ el.href = r; return; }
+    try{ var x = new XMLHttpRequest(); x.open('GET', r, false); x.send();
+      if(x.status === 200){ var s = document.createElement('script'); if(el.id){ s.id = el.id; el.removeAttribute('id'); } s.text = x.responseText; el.parentNode.insertBefore(s, el.nextSibling); return; } }catch(e){} }
+  window.__bwMissing = 1; if(document.getElementById('bwPartMissing')) return;
+  try{ if(!sessionStorage.getItem('bw_piece_retry')){ sessionStorage.setItem('bw_piece_retry', '1'); if(sessionStorage.getItem('bw_piece_retry')){ bwReload(); return; } } }catch(e){}
+  var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px';
+  d.innerHTML = '<p>Part of the game did not load.</p><button type="button" style="font:inherit;padding:10px 22px" onclick="bwReload()">Try again</button>';
+  (document.body || document.documentElement).appendChild(d); }</script>
+"""
 
 def tag(url, ident=""):
-    return '<script%s src="%s" onerror="bwPartMissing()"></script>' % ((' id="%s"' % ident) if ident else "", url)
+    return '<script%s src="%s" onerror="bwPartMissing(this)"></script>' % ((' id="%s"' % ident) if ident else "", url)
 
 def _js_string(s):
     return "'" + s.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("</", "<\\/") + "'"
@@ -82,7 +96,7 @@ def app_tags(app_min, build_tag, others, js_asset, root):
     d = json.loads(r.stdout.decode("utf-8"))
     tags, names, cold = [], [], []
     for name, text in d["files"]:
-        url = js_asset(name, text)
+        url = js_asset(name, GUARD + text if name == "app" else text)
         names.append(name)
         if name.startswith("appc"):
             if text:
@@ -137,6 +151,6 @@ def styles_out(head, asset):
         body = "".join(r for r in rules if not _VAR_URL.search(r))
         url = asset("page%d.%%s.css" % n[0], body.encode("utf-8"))
         n[0] += 1
-        link = '<link rel="stylesheet"%s href="%s" onerror="bwPartMissing()">' % (attrs, url)
+        link = '<link rel="stylesheet"%s href="%s" onerror="bwPartMissing(this)">' % (attrs, url)
         return link + ("<style data-vars>%s</style>" % "".join(keep).strip() if keep else "")
     return re.sub(r"<style([^>]*)>(.*?)</style>", one, head, flags=re.S)

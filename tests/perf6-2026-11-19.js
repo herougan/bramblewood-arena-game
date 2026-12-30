@@ -27,12 +27,12 @@ if(fs.existsSync(builtP)){
 }
 // 2. the art warm-up: held cards first, the rest later and only on a connection that can afford it
 { const i = app.indexOf('function warmCardArt('), f = app.slice(i, app.indexOf('try{ if(typeof window', i));
-  ok(/ownedCount\(id\) > 0 \|\| !!\(myDeckCounts && myDeckCounts\[id\]\)/.test(f) && /setTimeout\(\(\)=>\{ if\(artWarmAffordsAll\(\)\) run\(rest, true\); \}, 8000\)/.test(f), '2. warmCardArt: held cards first, the rest 8 s later if affordable');
+  ok(/if\(myDeckCounts\[id\]\) add\(mine, id\)/.test(f) && /nearMapIds\(\)\.forEach\(m=> mpEntry\(m\)\.cards/.test(f) && /setTimeout\(\(\)=>\{ if\(artWarmAffordsAll\(\)\) run\(rest, true\); \}, 8000\)/.test(f), '2. warmCardArt: the deck first, the near maps\' cards 8 s later if affordable, never the whole list (OPT3, 2026-12-31)');
   const j = app.indexOf('function artWarmAffordsAll('), g = app.slice(j, app.indexOf('function warmCardArt('));
   ok(/saveData/.test(g) && /cellular/.test(g) && /2g\|3g/.test(g) && /pointer: coarse/.test(g), '2. artWarmAffordsAll reads data-saver, cellular, 2g / 3g, and a touch device without the API');
   ok(/document\.hidden/.test(f), '2. no warm-up while the tab is hidden'); }
 // 3. the loader reads --map-art from the style rule's property, not the cssText of every rule
-ok(/r\.style && r\.type === 1\)\{ const pv = r\.style\.getPropertyValue\('--map-art'\)/.test(app), '3. the loader asks a style rule for its --map-art');
+ok(/getComputedStyle\(probe\)\.getPropertyValue\('--map-art'\)/.test(app) && !/document\.styleSheets\]\.forEach/.test(app.slice(app.indexOf('function runLoader'))), '3. the loader asks for the near maps\' --map-art only, never every rule of the page (OPT3, 2026-12-31)');
 // 4. the card-data hash: same digest as Node's, any length
 { const I = require(path.join(ROOT, 'bramblewood-integrity.js'));
   let same = true; for(const k of [0, 1, 7, 8, 9, 55, 56, 64, 1000]){ const s = 'e\u00e9\ud83e\udda6x'.repeat(k); if(I.sha256(s) !== crypto.createHash('sha256').update(s, 'utf8').digest('hex')) same = false; }

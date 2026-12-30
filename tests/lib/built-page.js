@@ -12,7 +12,7 @@ function dataFile(re){ const w = {}; for(const f of js(re)) new Function('window
 // 2026-12-30 (package OPT1): the app script is cut into files (tools/build/pieces.py); this puts it back as one text, with its tables and build id in place
 function appText(opt){
   const O = JSON.parse(real.call(fs, path.join(ROOT, 'tests/lib/built-order.json'), 'utf8')), idx = real.call(fs, path.join(ROOT, 'index.html'), 'utf8');
-  const files = O.files.map(n=>{ const m = idx.match(new RegExp('"assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(m) return text(m[1]); // a cold file (OPT5) is named in __BW_URLS, not by a tag
+  const files = O.files.map(n=>{ const m = idx.match(new RegExp('"assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(m) return text(m[1]).replace(/^if\(window\.__bwMissing\)throw[^\n]*\n/, ''); // a cold file (OPT5) is named in __BW_URLS, not by a tag; 2026-12-31 (OPT1): without the app file's guard line
     if(O.order.some(x=> O.files[x[0]] === n && x[1])) throw new Error('built-page: index.html names no ' + n + ' file (rebuild)'); return ''; });
   const at = files.map(()=> 0); let out = '';
   for(const [i, len] of O.order){ out += files[i].slice(at[i], at[i] + len); at[i] += len + (O.files[i] === 'app' ? 1 : 0); }
@@ -29,9 +29,9 @@ function readBuilt(file){
   if(!/<script id="bwAppBlock" src=/.test(html)) return html;
   const script = t=> '<script>\n' + t + '\n</script>';
   // the style blocks and libraries, back in the page
-  html = html.replace(/<link rel="stylesheet"([^>]*?) href="(page\d+\.[0-9a-f]+\.css)" onerror="bwPartMissing\(\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
+  html = html.replace(/<link rel="stylesheet"([^>]*?) href="(page\d+\.[0-9a-f]+\.css)" onerror="bwPartMissing\(this\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
     (m, attrs, href, v, vars)=> '<style' + attrs + '>' + real.call(fs, path.join(ROOT, href), 'utf8') + (vars || '') + '</style>');
-  html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(\)"><\/script>/g, (m, f)=> script(text(f)));
+  html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(this\)"><\/script>/g, (m, f)=> script(text(f)));
   // the engine block
   const E = /<script id="bwEngineBlock" src="assets\/js\/([^"]+)"[^>]*><\/script>((?:\n<script src="assets\/js\/[^"]+"[^>]*><\/script>)*)/;
   html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).map(text).join('\n') + '\n</script>');

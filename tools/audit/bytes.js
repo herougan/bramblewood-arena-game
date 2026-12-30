@@ -6,6 +6,7 @@ const kind = f=> /^app(f\d+)?\./.test(f) ? 'app' /* 2026-12-30 (OPT1): the app a
 function sizes(){
   const o = {}, idx = L.rawRead.call(fs, path.join(ROOT, 'index.html')); o['index.html'] = idx.length;
   const dir = path.join(ROOT, 'assets/js'); if(fs.existsSync(dir)) for(const f of fs.readdirSync(dir)) { const k = 'assets/js/' + kind(f); o[k] = (o[k] || 0) + fs.statSync(path.join(dir, f)).size; }
+  for(const f of fs.readdirSync(ROOT)) if(/^page\d+\.[0-9a-f]+\.css$/.test(f)) o['page.css'] = (o['page.css'] || 0) + fs.statSync(path.join(ROOT, f)).size; // 2026-12-31 (OPT1 review): the style sheets
   return o;
 }
 function page(){ // what index.html is made of
