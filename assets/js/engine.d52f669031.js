@@ -33029,7 +33029,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
         v += (+a.value || 0) * x; });
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel);
-      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.7) : 1) * Math.pow(mod('musterFit', 0.75), Object.values(t.fit || {}).filter(x=> !/^>=/.test(x)).length);
+      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.42) : 1) * Math.pow(mod('musterFit', 0.65), Object.values(t.fit || {}).filter(x=> !/^>=/.test(x)).length);
       if(t.sub === 'all') v *= mod('subAll', 2);
       if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0);
       if(t.everyone) v *= mod('everyone', 1);
