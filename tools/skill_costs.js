@@ -37,7 +37,7 @@
     return t; }
   const r2 = v=> Math.round(v * 100) / 100;
   const COWER_ARMOR_UPTIME = 0.4; // Cower N's Armor (2026-10-31, package ENG15): see skillCost
-  const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady']; // 2026-10-19 (package TC): triggers that fire at most once anyway; `once` changes nothing
+  const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady', 'onPlay' /* SKILLS3 */]; // 2026-10-19 (package TC): triggers that fire at most once anyway; `once` changes nothing
   const numOf = v=> typeof v === 'number' ? v : (Array.isArray(v) ? v.reduce((a, b)=> a + (+b || 0), 0) : 0);
   // The level the budget uses (card_balance.js since 2026-10-18): rewards 1, Base / Starter / tutorial / quest cards 0.
   function levelOf(d){ const k = d.source && d.source.kind, qs = k === 'quest' || k === 'errand' || k === 'base';

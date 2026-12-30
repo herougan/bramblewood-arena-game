@@ -7503,7 +7503,6 @@
  "Faster play opens when you win a fight on Map 1.": "Il gioco veloce si apre quando vinci uno scontro nella Mappa 1.",
  "Unleash": "Scatenare",
  "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "quando è giocata dalla tua mano; non quando un’abilità la porta in campo (allora scatta solo All’emergere)",
- "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "quando arriva in campo: giocata, radunata, rianimata o evocata come capo; non un’unità generata da un’abilità",
  "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Una carta unità a caso che va bene, dalla tua mano (o da quella nemica, dalla sua parte), arriva in campo senza pagarla. La sua Attesa conta ancora. All’emergere scatta, Scatenare no. Nessuna va bene o nessun posto: niente.",
  "muster {what}": "raduna {what}",
  "the enemy musters {what}": "il nemico raduna {what}",
@@ -7515,5 +7514,8 @@
  "from your hand": "dalla tua mano",
  "the enemy, from its hand": "il nemico, dalla sua mano",
  "{by} musters {name}.": "{by} raduna {name}.",
- "Full Ranks": "Ranghi pieni"
+ "Full Ranks": "Ranghi pieni",
+ "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "quando arriva in campo: giocata, radunata, nata da un uovo o evocata come capo; non un’unità generata o rianimata da un’abilità",
+ "{by} makes the other side muster {name}.": "{by} fa radunare {name} all’altra parte.",
+ "Armor": "Armatura"
 }

@@ -1714,7 +1714,7 @@ function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFast
 // SKILLS3 (2026-12-30, owner 11:47 "Muster - bring card from hand", 17:40 "Muster can choose <Any> as well. Or even let the enemy muster something. Other parameters are by
 // Wait timing (<=, >=, ==), cost, attack, defence, archetype, type, holding a skill."): t.fit = {wait: '<=2', cost, attack, health, armor, type, skill}, none = Any; who 'enemy':
 // the enemy, from its own hand. "Defence" is offered as Health and as Armor.
-const MUSTER_NUMS = {wait:'Wait', cost:'Cost', attack:'Attack', health:'Health', armor:'Armor'}, MUSTER_OPS = {'<=':'≤', '>=':'≥', '==':'='};
+const MUSTER_NUMS = {get wait(){ return TX('ui.mp-wait'); }, get cost(){ return TX('ui.muster-cost'); }, get attack(){ return TX('ui.edit1-attack'); }, get health(){ return TX('ui.edit1-health'); }, get armor(){ return TX('ui.muster-armor'); }}, MUSTER_OPS = {'<=':'≤', '>=':'≥', '==':'='};
 function musterWhat(t){ const f = t.fit || {}, n = Math.max(1, t.count | 0), any = !Object.keys(f).length;
   const conds = Object.keys(MUSTER_NUMS).filter(k=> f[k]).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k]) || []; return `${MUSTER_NUMS[k]} ${MUSTER_OPS[m[1]] || ''} ${m[2] || ''}`; });
   if(f.skill) conds.push((PASSIVE_DEFS.find(p=> p.key === f.skill) || {}).label || f.skill);
@@ -12279,6 +12279,7 @@ function musterFromHand(ev){
   const t = document.querySelector(`.card-tile[data-handuid="${ev.handUid}"]`), r = t && t.getBoundingClientRect();
   const o = r && r.width ? {x: r.left + r.width/2, y: r.top + r.height/2, kind: 'hand', fromTile: true, w: r.width} : spawnerOrigin({side: ev.side});
   if(o) pendingEntranceOrigins.set(String(u), o);
+  if(m.selectedUid === ev.handUid) m.selectedUid = null; // it was armed for a play: it is on the field now
   if(t) t.remove(); // only its own tile: a redraw would also take the next mustered card's away before it flies
   return true;
 }
@@ -56402,7 +56403,7 @@ function logText(ev){
     case 'quiet': return ev.defId ? {cls:'', text:TX('ui.log-quiet-stills', {name: nm(ev.defId)})} : null; // 2026-10-19 (package RV): Quiet Contemplation stopped a doubling or an extra go
     case 'collapseIn': return {cls:'', text:`${nm(ev.defId)} falls into the center from the ${ev.fromSide}. ➡`};
     case 'death': return {cls:'', text:`${nm(ev.defId)} died.`};
-    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : ev.kind === 'muster' ? {cls:'', text:TX('ui.log-muster', {by: ev.byDefId ? nm(ev.byDefId) : '', name: nm(ev.defId)}) + ' 🎺'} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
+    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : ev.kind === 'muster' ? {cls:'', text:TX(ev.nearUid == null ? 'ui.log-muster-foe' : 'ui.log-muster', {by: ev.byDefId ? nm(ev.byDefId) : '', name: nm(ev.defId)}) + ' 🎺'} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
     case 'gold': return {cls:'gold', text:`${nm(ev.defId)} generated +${ev.amount} 🪙.`};
     case 'grace': return {cls:'grace', text:`${nm(ev.defId)} generated +${ev.amount} 🕊️.`};
     case 'devilry': return {cls:'devilry', text:`${nm(ev.defId)} generated +${ev.amount} ★.`};

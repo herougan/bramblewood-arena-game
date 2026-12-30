@@ -7503,7 +7503,6 @@
  "Faster play opens when you win a fight on Map 1.": "Le jeu rapide s’ouvre quand vous gagnez un combat sur la carte 1.",
  "Unleash": "Lâcher",
  "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "quand elle est jouée depuis votre main ; pas quand une capacité l’amène sur le terrain (seul À l’émergence se déclenche alors)",
- "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "à son arrivée sur le terrain : jouée, mobilisée, ranimée ou invoquée comme chef ; pas une unité générée par une capacité",
  "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Une carte unité au hasard qui convient, de votre main (ou de celle de l’ennemi, de son côté), arrive sur le terrain sans être payée. Son Attente compte toujours. À l’émergence se déclenche, pas Lâcher. Aucune ne convient, ou pas de place : rien ne se passe.",
  "muster {what}": "mobilise {what}",
  "the enemy musters {what}": "l’ennemi mobilise {what}",
@@ -7515,5 +7514,8 @@
  "from your hand": "de votre main",
  "the enemy, from its hand": "l’ennemi, de sa main",
  "{by} musters {name}.": "{by} mobilise {name}.",
- "Full Ranks": "Rangs pleins"
+ "Full Ranks": "Rangs pleins",
+ "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "à son arrivée sur le terrain : jouée, mobilisée, éclose d’un œuf ou invoquée comme chef ; pas une unité générée ou ranimée par une capacité",
+ "{by} makes the other side muster {name}.": "{by} fait mobiliser {name} par l’autre camp.",
+ "Armor": "Armure"
 }

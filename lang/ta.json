@@ -7504,7 +7504,6 @@
  "Faster play opens when you win a fight on Map 1.": "வரைபடம் 1-இல் ஒரு போரில் வென்றதும் வேகமான ஆட்டம் திறக்கும்.",
  "Unleash": "கட்டவிழ்",
  "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "உன் கையிலிருந்து விளையாடும்போது; ஒரு திறன் இதைக் களத்துக்குக் கொண்டுவரும்போது அல்ல (அப்போது வெளிப்படும்போது மட்டும் செயல்படும்)",
- "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "இது களத்துக்கு வரும்போது: விளையாடப்பட்டு, திரட்டப்பட்டு, உயிர்ப்பிக்கப்பட்டு அல்லது தலைவராக அழைக்கப்பட்டு; ஒரு திறன் உருவாக்கும் அலகுக்கு அல்ல",
  "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "பொருந்தும் ஓர் அலகு அட்டை, உன் கையிலிருந்து (அல்லது எதிரியின் கையிலிருந்து அவர்கள் பக்கம்), விலையின்றிக் களத்துக்கு வரும். அதன் காத்திருப்பு எண்ணப்படும். வெளிப்படும்போது செயல்படும், கட்டவிழ் செயல்படாது. பொருந்துவது இல்லை அல்லது இடம் இல்லை: எதுவும் நடக்காது.",
  "muster {what}": "{what} திரட்டு",
  "the enemy musters {what}": "எதிரி {what} திரட்டுவார்",
@@ -7516,5 +7515,8 @@
  "from your hand": "உன் கையிலிருந்து",
  "the enemy, from its hand": "எதிரி, தன் கையிலிருந்து",
  "{by} musters {name}.": "{by} {name} ஐத் திரட்டியது.",
- "Full Ranks": "நிறை அணி"
+ "Full Ranks": "நிறை அணி",
+ "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "இது களத்துக்கு வரும்போது: விளையாடப்பட்டு, திரட்டப்பட்டு, முட்டையிலிருந்து பொரிந்து அல்லது தலைவராக அழைக்கப்பட்டு; ஒரு திறன் உருவாக்கும் அல்லது உயிர்ப்பிக்கும் அலகுக்கு அல்ல",
+ "{by} makes the other side muster {name}.": "{by} மறுபக்கத்தை {name} ஐத் திரட்ட வைத்தது.",
+ "Armor": "கவசம்"
 }

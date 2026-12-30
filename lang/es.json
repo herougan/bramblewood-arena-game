@@ -7502,7 +7502,6 @@
  "Faster play opens when you win a fight on Map 1.": "El juego rápido se abre al ganar un combate en el mapa 1.",
  "Unleash": "Desatar",
  "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "al jugarla desde tu mano; no cuando una habilidad la trae al campo (entonces solo se activa Al surgir)",
- "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "al llegar al campo: jugada, reclutada, revivida o invocada como líder; no una unidad generada por una habilidad",
  "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Una carta de unidad al azar que encaje, de tu mano (o de la del enemigo, en su lado), llega al campo sin pagarse. Su Espera sigue contando. Al surgir se activa, Desatar no. Si ninguna encaja o no hay hueco: nada.",
  "muster {what}": "recluta {what}",
  "the enemy musters {what}": "el enemigo recluta {what}",
@@ -7514,5 +7513,8 @@
  "from your hand": "de tu mano",
  "the enemy, from its hand": "el enemigo, de su mano",
  "{by} musters {name}.": "{by} recluta a {name}.",
- "Full Ranks": "Filas completas"
+ "Full Ranks": "Filas completas",
+ "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "al llegar al campo: jugada, reclutada, salida de un huevo o invocada como líder; no una unidad generada o revivida por una habilidad",
+ "{by} makes the other side muster {name}.": "{by} hace que el otro bando reclute a {name}.",
+ "Armor": "Armadura"
 }

@@ -5884,7 +5884,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.mc3-until": "Shows as ? until Map {n}",
   "ui.trg-unleash": "Unleash",
   "ui.trg-unleash-desc": "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)",
-  "ui.trg-emerge-desc": "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns",
+  "ui.trg-emerge-desc": "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives",
   "ui.act-muster": "Muster",
   "ui.act-muster-desc": "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.",
   "ui.act-muster-text": "muster {what}",
@@ -5896,7 +5896,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.muster-n-type": "{n} {type} units",
   "ui.muster-mine": "from your hand",
   "ui.muster-theirs": "the enemy, from its hand",
-  "ui.log-muster": "{by} musters {name}."
+  "ui.log-muster": "{by} musters {name}.",
+  "ui.log-muster-foe": "{by} makes the other side muster {name}.",
+  "ui.muster-cost": "Cost",
+  "ui.muster-armor": "Armor"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

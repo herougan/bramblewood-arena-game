@@ -414,8 +414,8 @@ TRIGGER_KEYS.push('onEnemyEnter', 'perTurn', 'onCharge'); // SKILLS2 (2026-12-30
 // SKILLS2 (2026-12-30): three new triggers (rules: the SKILLS2 block in makeSimEngine). onBramble: its swing or shot hurts the enemy bramble (whose 'own': yours is
 // hurt); onAfflict: an enemy gains a status (status: one of S2_AFFLICT); onLow: its Health first falls to at% (50) or less.
 TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow');
-// SKILLS3 (2026-12-30, owner 11:47 "Unleash - for spawn from hand", 17:40 "Yes."): onPlay (Unleash) fires only for a card played from the hand. On Emerge fires however
-// it arrives (played, mustered, revived, a leader summoned). Muster (the action) never fires Unleash: docs/knowledge/muster-unleash.md.
+// SKILLS3 (2026-12-30, owner 11:47 "Unleash - for spawn from hand", 17:40 "Yes."): onPlay (Unleash) fires only for a card played from the hand. On Emerge fires when it is
+// played, mustered, hatched from an egg or summoned as a leader (not when an ability spawns or revives it). Muster (the action) never fires Unleash: docs/knowledge/muster-unleash.md.
 TRIGGER_KEYS.push('onPlay'); ALWAYS_ON_HOOKS.add('onPlay');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature'); // SK1 (2026-10-19)
 // Package BX (2026-10-21, owner: Stonedrop Vulture "instead has Archer N (Cannot attack, instead Arrow N every action)"): On Action fires
@@ -7722,7 +7722,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // ==== SKILLS3: Muster (rules and sources: docs/knowledge/muster-unleash.md) ====
   // One random unit card among those in pid's hand that fit (the fight's seeded rnd) comes onto pid's own side, its cost not paid, its Wait as printed: the free
-  // slot nearest src (the centre for the other side). It arrived by an effect: On Emerge and On Ally Spawn go off, Unleash and On Ally Played don't, and it uses no
+  // slot nearest src's column in src's own row (the centre of the front for the other side). One rule in every mode: only from the hand of the player who owns the unit; a
+  // raid ally has none, so nothing; a co-op table says whose hand and row it is (opts.musterFrom: {hand, row, seat}, null = the rule here). It arrived by an effect: On Emerge and On Ally Spawn go off, Unleash and On Ally Played don't, and it uses no
   // play. Nothing fits or no free slot: nothing happens (null). A spell, a field, a piece of gear, an evolute or a parasite is no unit to muster.
   // fit: {wait, cost, attack, health, armor: '<=2' | '>=3' | '==0'; type: an archetype or animal type; skill: a skill it holds}, all of them must hold.
   const MUSTER_FITS = {wait: d=> d.wait || 0, cost: (d, id)=> costOfCard(id) + ['stoneCost', 'metalCost', 'uraniumCost', 'graceCost', 'devilryCost'].reduce((a, k)=> a + (Number(d[k]) || 0), 0), attack: d=> d.attack || 0, health: d=> d.health || 0, armor: d=> Number((d.effects || {}).armor) || 0};
@@ -7730,15 +7731,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(f.type && !txIsA(d, f.type)) return false; if(f.skill && !(d.effects && d.effects[f.skill])) return false;
     return Object.keys(MUSTER_FITS).every(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || ''); if(!m) return true; const x = MUSTER_FITS[k](d, id), n = +m[2]; return m[1] === '<=' ? x <= n : m[1] === '>=' ? x >= n : x === n; }); }
   function musterOne(players, sideOf, byPid, pid, src, fit, stats, events){
-    const pl = players[pid]; if(!pl) return null; const legal = id=> slotMode ? legalSlots(pl, id) : [0], own = byPid === pid && src && Number.isInteger(src.slot) && !reserveRowOf(pl, src) ? src.slot : 0;
-    const hc = eng38Pick((pl.hand || []).filter(h=> musterFits(h.defId, fit) && legal(h.defId).length)); if(!hc) return null;
-    pl.hand.splice(pl.hand.indexOf(hc), 1);
+    const pl = players[pid]; if(!pl) return null; const mine = byPid === pid ? src : null, sr = mine && slotMode ? reserveRowOf(pl, mine) : 0,
+      from = (opts.musterFrom && opts.musterFrom(pl, mine, sr)) || {hand: mine && mine.allyOf ? null : pl.hand, row: sr}, r = from.row || 0, own = mine && Number.isInteger(mine.slot) ? mine.slot : 0;
+    const legal = id=> !slotMode ? [0] : r ? Array.from({length: 31}, (_, i)=> own - 15 + i).filter(sl=> freeCellOk(pl, r, sl)) : legalSlots(pl, id);
+    const hc = eng38Pick((from.hand || []).filter(h=> musterFits(h.defId, fit) && legal(h.defId).length)); if(!hc) return null;
+    from.hand.splice(from.hand.indexOf(hc), 1);
     const nc = arrivalBoardCard(players, sideOf, pid, hc, CARD_DEFS[hc.defId], false, events),
-      sl = eng38Best(legal(hc.defId), (a, b)=> Math.abs(a - own) - Math.abs(b - own)), lane = slotMode ? putInSlot(pl, nc, sl) : flankOrShorter(pl, (byPid === pid && src && findCardSide(pl, src.uid)) || 'left');
-    if(!slotMode) pl.row[lane].push(nc);
+      sl = eng38Best(legal(hc.defId), (a, b)=> Math.abs(a - own) - Math.abs(b - own)), lane = r ? null : slotMode ? putInSlot(pl, nc, sl) : flankOrShorter(pl, (mine && findCardSide(pl, mine.uid)) || 'left');
+    if(r) rowPut(pl, r, sl, nc, mine); else if(!slotMode) pl.row[lane].push(nc);
+    if(from.seat != null){ nc.coopSeat = from.seat; if(r) nc.holdRow = true; }
     { const st = ensureStat(stats, sideOf(pid), hc.defId); st.mustered = (st.mustered || 0) + 1; }
-    if(recordEvents && events) events.push({type:'spawn', side:sideOf(pid), defId:hc.defId, count:1, cause:'triggerSpawn', kind:'muster', uids:[nc.uid], handUid:hc.uid, lane, slot:nc.slot, nearUid: src && byPid === pid ? src.uid : null, byUid: src ? src.uid : null, byDefId: src ? src.defId : null});
-    applyOnSpawnEffects(players, sideOf, pid, nc, stats, events);
+    if(recordEvents && events) events.push({type:'spawn', side:sideOf(pid), defId:hc.defId, count:1, cause:'triggerSpawn', kind:'muster', uids:[nc.uid], handUid:hc.uid, lane, row: r || undefined, slot:nc.slot, nearUid: mine ? mine.uid : null, byUid: src ? src.uid : null, byDefId: src ? src.defId : null});
+    nc._readyAtPlay = true; applyOnSpawnEffects(players, sideOf, pid, nc, stats, events); delete nc._readyAtPlay; // a Wait-0 unit's Ready (Fireball, Meteor, On Ready) comes once, at this round's end; the mark goes, so an egg's own hatching still fires them
     if(nc.hp > 0) fireSpawnFamilyTriggers(players, sideOf, pid, nc, stats, events, 'spawned');
     return nc; }
   // A unit put into play by an ability, in the free slot right beside src (open boards; packed rows: the shorter flank).

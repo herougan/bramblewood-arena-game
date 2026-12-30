@@ -7502,7 +7502,6 @@
  "Faster play opens when you win a fight on Map 1.": "Magbubukas ang mas mabilis na laro kapag nanalo ka ng isang laban sa Mapa 1.",
  "Unleash": "Pakawalan",
  "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "kapag nilaro mula sa kamay mo; hindi kapag dinala ito ng kakayahan sa field (Sa Paglitaw lang ang gagana noon)",
- "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "pagdating nito sa field: nilaro, tinipon, binuhay o ipinatawag bilang pinuno; hindi ang yunit na nilikha ng kakayahan",
  "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Isang random na unit card na tugma, mula sa kamay mo (o sa kalaban, sa panig niya), ang papasok sa field nang walang bayad. Bibilang pa rin ang Wait nito. Gagana ang Sa Paglitaw, hindi ang Pakawalan. Walang tugma o bakanteng slot: walang mangyayari.",
  "muster {what}": "tipunin ang {what}",
  "the enemy musters {what}": "titipunin ng kalaban ang {what}",
@@ -7514,5 +7513,8 @@
  "from your hand": "mula sa kamay mo",
  "the enemy, from its hand": "ang kalaban, mula sa kamay niya",
  "{by} musters {name}.": "Tinipon ni {by} si {name}.",
- "Full Ranks": "Punong Hanay"
+ "Full Ranks": "Punong Hanay",
+ "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "pagdating nito sa field: nilaro, tinipon, napisa mula sa itlog o ipinatawag bilang pinuno; hindi ang yunit na nilikha o binuhay ng kakayahan",
+ "{by} makes the other side muster {name}.": "Pinatipon ni {by} sa kabilang panig si {name}.",
+ "Armor": "Baluti"
 }
