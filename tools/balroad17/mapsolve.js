@@ -26,6 +26,8 @@ const nodeOf = b => { const m = G.CONQUEST_MAPS.find(x => x.id === b.map); retur
 const reuse = s => /of the map's fights|the map's decks show/.test(s); // the rules that read the map's other fights
 // ROADFIX8-1 a (owner 12-01): a too-easy fight's deck may grow toward 20 cards from its own list; --grow: gen plays only bigger decks of the too-easy fights
 const GROW = argv.includes('--grow'), MAXN = 20, grown = x => { const z = /^(\d+) cards, not (\d+)$/.exec(x); return !!z && +z[1] > +z[2] && +z[1] <= MAXN; }, easy = b => b.win > b.target + 6;
+// --as 36-3:homeArmor+homeTithe,..: read (and play) these fights as if they already had these field kinds (a fight stuck at 100% teaches nothing)
+const AS = Object.fromEntries((arg('as', '') || '').split(',').filter(Boolean).map(x => { const [c, l] = x.split(':'); return [c, l.split('+')]; })); Object.values(base).forEach(b => { if (AS[b.code]) { PR.MFO.maps[b.map].fights[b.key].rules.fieldKinds = AS[b.code]; b.as = AS[b.code]; } });
 const kindsOf = b => { const f = PR.MFO.maps[b.map] && PR.MFO.maps[b.map].fights[b.key]; return (f && f.rules.fieldKinds) || []; }, kk = a => (a || []).slice().sort().join('+');
 const common = b => ({ map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: b.win });
 
@@ -33,7 +35,7 @@ function gen() {
   const N = +arg('n', 48), out = [];
   for (const [k, b] of Object.entries(base)) { if ((only.length && !only.includes(b.code)) || (GROW && (!easy(b) || size(nodeOf(b).n.deck) >= MAXN))) continue; const { m, n } = nodeOf(b), F = R.fightOf(m, n), decks = T.mapDecks(G, b.map, picks), s = decks[b.key], p = picks[k] || {}, S0 = size(s);
     const was = new Set(R.S.breaks(b.map, b.key, s, decks)), ok = d => !R.S.breaks(b.map, b.key, d, Object.assign({}, decks, { [b.key]: d })).some(x => !was.has(x) && !reuse(x) && !grown(x));
-    const seen = new Set([keyOf(s)]), add = (d, id) => out.push(Object.assign({ id: b.code + '~' + id, why: id === '0' ? 'start' : 'varied', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp }, common(b))); if (!GROW) add(s, '0');
+    const seen = new Set([keyOf(s)]), add = (d, id) => out.push(Object.assign({ id: b.code + '~' + id, why: id === '0' ? 'start' : 'varied', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp, kinds: b.as }, common(b))); if (!GROW) add(s, '0');
     let got = 0, tries = 0; while (got < N && tries++ < 6000) { let d; const S = GROW ? S0 + 1 + Math.floor(rand() * (MAXN - S0)) : S0, far = GROW || got % 3 !== 0;
       if (!far) { d = Object.assign({}, s); for (let j = 0, z = 1 + Math.floor(rand() * 2); j < z; j++) { const mv = T.moves(F, d); if (!mv.length) break; d = pickOf(mv).d; } }
       else { d = GROW && got % 2 ? Object.assign({}, s) : {}; F.keep.forEach((c, id) => { d[id] = Math.max(d[id] || 0, c); }); const want = F.dMin + Math.floor(rand() * (F.dMax - F.dMin + 1)); let g = 0;
@@ -70,6 +72,8 @@ function ridge(obs, ids, prior, lam) { // obs {d, y, w}; y = b0 + sum d[id] * v;
 }
 function fit(mapId, rows) {
   const by = {}; rows.filter(r => r.map === mapId && !(r.kinds && base[r.map + ':' + r.key] && kk(r.kinds) !== kk(kindsOf(base[r.map + ':' + r.key])))).forEach(r => { const p = Math.min(0.97, Math.max(0.03, r.win / 100)); (by[r.map + ':' + r.key + '|' + (r.shieldOverride == null ? '' : r.shieldOverride)] = by[r.map + ':' + r.key + '|' + (r.shieldOverride == null ? '' : r.shieldOverride)] || []).push({ d: r.deck, y: lg(r.win, r.games), w: r.games * p * (1 - p) / 25, win: r.win, n: r.games }); });
+  // the fight as it stands, from the base measures (800 games), so a fight on target is not moved by a trial's noise
+  (maps[mapId] || []).forEach(k => { const b = base[k], p = picks[k] || {}, q = k + '|' + (p.shieldOverride == null ? '' : p.shieldOverride); if (!b.as && !picks[k] && by[q]) { const n = 400 * b.w.length, x = Math.min(0.97, Math.max(0.03, b.win / 100)); by[q].push({ d: nodeOf(b).n.deck, y: lg(b.win, n), w: n * x * (1 - x) / 25, win: b.win, n }); } });
   // the map's shared value: every fight's decks less that fight's mean
   const all = [], ids = new Set(); Object.values(by).forEach(o => { const W = o.reduce((t, x) => t + x.w, 0), my = o.reduce((t, x) => t + x.w * x.y, 0) / W, mean = {}; o.forEach(x => Object.entries(x.d).forEach(([id, c]) => { mean[id] = (mean[id] || 0) + c * x.w / W; ids.add(id); }));
     o.forEach(x => { const d = {}; Object.keys(mean).forEach(id => { d[id] = (x.d[id] || 0) - mean[id]; }); all.push({ d, y: x.y - my, w: x.w }); }); });
@@ -116,9 +120,9 @@ function solve() {
       if (best) found.push(best); }
     found.sort((a, b) => a.l - b.l); const st = fk.reduce((t, k) => t + one(k, start[base[k].key]), 0), uniq = []; found.forEach(f => { const q = fk.map(k => keyOf(f.decks[base[k].key])).join('|'); if (!uniq.some(u => u.q === q)) uniq.push({ q, f }); });
     console.log(`Map ${at(base[fk[0]])} ${mapId}: loss ${st.toFixed(1)} -> ${uniq.map(u => u.f.l.toFixed(1)).join(', ') || 'none legal'}   (fit error ${fk.map(k => mod(k).err.toFixed(1)).join(' ')})`);
-    uniq.slice(0, top).forEach(({ f }, i) => fk.forEach(k => { const b = base[k], d = f.decks[b.key], s = start[b.key], p = picks[k] || {}; const z1 = best1(k, d), kd = z1.o.c ? z1.o.kinds : p.kinds, diff = Object.keys(Object.assign({}, s, d)).map(id => [id, (d[id] || 0) - (s[id] || 0)]).filter(x => x[1]); const kt = z1.o.c ? `; KINDS ${kk(kindsOf(b)) || 'none'} -> ${kk(z1.o.kinds) || 'none'}` : '';
+    uniq.slice(0, top).forEach(({ f }, i) => fk.forEach(k => { const b = base[k], d = f.decks[b.key], s = start[b.key], p = picks[k] || {}; const z1 = best1(k, d), kd = z1.o.c ? z1.o.kinds : b.as || p.kinds, diff = Object.keys(Object.assign({}, s, d)).map(id => [id, (d[id] || 0) - (s[id] || 0)]).filter(x => x[1]); const kt = z1.o.c ? `; KINDS ${kk(kindsOf(b)) || 'none'} -> ${kk(z1.o.kinds) || 'none'}` : '';
       if (!i) console.log(`   ${b.code.padEnd(6)} t ${b.target.toFixed(0)} now ${b.win.toFixed(0)} -> ${z1.w.toFixed(0)}  ${diff.map(([id, c]) => id + ' ' + (c > 0 ? '+' : '') + c).join(', ')}${kt}`);
-      if (diff.length || kt || !i) out.push(Object.assign({ id: `${b.code}~${arg('tag', 's')}${i + 1}`, set: i + 1, why: diff.map(([id, c]) => id + ' ' + (c > 0 ? '+' : '') + c).join(', ') + kt || 'start', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp, kinds: kd }, common(b))); })); }
+      if (diff.length || kt || b.as || !i) out.push(Object.assign({ id: `${b.code}~${arg('tag', 's')}${i + 1}`, set: i + 1, why: diff.map(([id, c]) => id + ' ' + (c > 0 ? '+' : '') + c).join(', ') + kt || 'start', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp, kinds: kd }, common(b))); })); }
   fs.writeFileSync(path.resolve(arg('out')), JSON.stringify({ about: 'BALROAD17 joint decks (tools/balroad17/mapsolve.js solve)', variants: out }) + '\n'); console.log(out.length, 'variants ->', arg('out'));
 }
 
