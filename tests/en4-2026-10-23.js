@@ -97,13 +97,10 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   ok(sc.shorthands.venomPulse.action === 'pulse' && sc.actions.some(a=> a.id === 'pulse' && a.value === 1.3) && sc.actions.some(a=> a.id === 'poisonTick'), 'priced: Pulse = On Hit x Pulse (1.3 a tick); Poison Tick kept for old cards');
   const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/cards.json'), 'utf8'));
   ok(!cards.some(c=> /"poisonTick"/.test(JSON.stringify(c.effects || {}))), 'no card in cards.json uses Poison Tick (nothing to migrate there)');
-  const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), a = app.indexOf('function en4MigrateCard'), b = app.indexOf('function enMigrateCard');
-  const mig = new Function(app.slice(a, b) + '; return en4MigrateCard;')();
-  const m1 = mig({id:'x', effects:{triggers:[{on:'onHit', do:'poisonTick', who:'enemy', sub:'subject', amount:2}, {on:'onDeath', do:'heal', amount:1}]}});
-  const m2 = mig({id:'y', effects:{triggers:[{on:'onSpawn', do:'poisonTick', who:'enemy', sub:'all', amount:1}]}});
-  ok(m1.effects.venomPulse === 2 && m1.effects.triggers.length === 1 && m1.effects.triggers[0].do === 'heal' && m2.effects.triggers[0].do === 'pulse' && m2.effects.triggers[0].amount === 1,
-    `a saved card on Poison Tick migrates to Pulse with the same N (${JSON.stringify(m1.effects)} | ${JSON.stringify(m2.effects)})`);
-  ok(/key:'poisonTick', hidden:true, retired:true/.test(app) && /\{key:'pulse', label:TX\('ui\.act-pulse'\)/.test(app), 'the editor hides Poison Tick and offers Pulse'); }
+  // 2026-12-30 (SKILLS2): the one table of old keys (bramblewood-skillparams.js) reads it; the app's own migration and its hidden editor row are gone
+  const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), m1 = require('../bramblewood-skillparams.js').expand({triggers:[{on:'onHit', do:'poisonTick', who:'enemy', sub:'subject', amount:2}, {on:'onSpawn', do:'poisonTick', who:'enemy', sub:'all', amount:1}]});
+  ok(m1.triggers[0].do === 'pulse' && m1.triggers[0].on === 'onAttack' && m1.triggers[0].amount === 2 && m1.triggers[1].do === 'pulse', `a saved card on Poison Tick reads as Pulse with the same N (${JSON.stringify(m1)})`);
+  ok(!/key:'poisonTick'/.test(app) && /\{key:'pulse', label:TX\('ui\.act-pulse'\)/.test(app), 'the editor offers Pulse only'); }
 { const hasHunter = (()=>{ try{ const {e, P} = mk(); spawn(e, P, 1, 'x-hunt'); const W = spawn(e, P, 2, 'x-wall'); W.gpoison = 5; const h0 = W.hp; const ev = round(e, P); const h = ev.find(x=> x.type === 'hit' && x.targetUid === W.uid); return {dmg: h && h.dmg}; }catch(err){ return {err: String(err)}; } })();
   ok(hasHunter.dmg >= 4, `Hunter (Poisoned) counts Greater Poison (${JSON.stringify(hasHunter)})`); }
 // (Cure runs after the upkeep's ticks: Poison 2 -> 1, Greater Poison 4 stays)

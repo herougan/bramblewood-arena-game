@@ -27,8 +27,8 @@ ok(/const GD_FULL_PAY_PER_DAY = 1, GD_REPEAT_PAY_MULT = 0\.2, GD_DUO_PAY_MULT = 
 
 // ---- 2. PvP vs a stranger
 { const core = app.slice(app.indexOf('\nasync function resolveRoundCore('), app.indexOf('\nasync function resolveRoundCore(') + 20000);
-  ok(/m\.engine\.resolveCombat\(m\.players, m\.sideOf, m\.stats, events, m\.round%2===0 \? 1 : 2\)/.test(core) && !/m\.mode==='pvp' \? 2/.test(app), '2 resolveRound: the first strike alternates in every mode, PvP included (no "stranger every round")');
-  const ini = new Function(fnSrc('initiativeSideOf') + '\nreturn initiativeSideOf;')();
+  ok(/m\.engine\.resolveCombat\(m\.players, m\.sideOf, m\.stats, events, firstPidOf\(m\)\)/.test(core) /* EXLOOK2 (2026-12-30): one helper; only an Expedition match's coin shifts it */ && !/m\.mode==='pvp' \? 2/.test(app), '2 resolveRound: the first strike alternates in every mode, PvP included (no "stranger every round")');
+  const ini = new Function(fnSrc('firstPidOf') + '\n' + fnSrc('initiativeSideOf') + '\nreturn initiativeSideOf;')();
   ok([1, 2, 3, 4].map(r=> ini({mode: 'pvp', round: r})).join('') === 'BABA', '2 the initiative coin in PvP: the stranger (B) in odd rounds, you (A) in even');
   ok(/const second = mode==='pvp' \? 1 : 2; engine\.applySecondPlayerBonus/.test(app), '2 you keep the +1 Shield against a stranger'); }
 

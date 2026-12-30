@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 2026-11-26 (package INSPIRE2 + TEXTFIX1).
+//   2026-12-30 (SKILLS2, owner C-5: "only the first hit of multihit attacks", no area hit): the first hit that lands carries it and spends it. Was, INSPIRE2:
 //   INSPIRE2 (owner 11-24 22:29 #18): Inspiration powers the unit's whole move (its shots and swings in one combat pass): Cleave's side hits,
 //   every Arrow shot, an Archer's arrow, Twin Strike's second swing; it is spent as the pass ends once the move landed a hit; a unit that
 //   did not act (Stunned, Frozen) keeps it; tokens an Inspiring unit gives it after it acted wait for its next move.
@@ -30,7 +31,7 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
 // ---- Arrow: every shot carries it (was: only the swing)
 { const a0 = atBramble('x-bow', 0), a2 = atBramble('x-bow', 2);
   ok(a0.dmg === 7, `Arrow 2 x2 + a 3 swing, no Inspiration: 7 (${a0.dmg})`);
-  ok(a2.dmg === 13, `with Inspiration 2: swing 3+2, two arrows 2+2 each = 13 (was 9) (${a2.dmg})`);
+  ok(a2.dmg === 9, `with Inspiration 2: swing 3+2, then two plain arrows = 9 (SKILLS2) (${a2.dmg})`);
   ok(a2.left === 0 && a2.leftAtk === 0 && a2.spent.length === 1 && a2.spent[0].amount === 2 && a2.spent[0].tokens === 2, 'spent once, after the whole move (one inspiredSpent, +2, 2 tokens)'); }
 // ---- Archer: its arrow carries it, and it is spent (was: no bonus, never spent)
 { const a0 = atBramble('x-archer', 0), a2 = atBramble('x-archer', 2);
@@ -38,7 +39,7 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
   ok(a2.left === 0 && a2.spent.length === 1, 'the Archer spends it on its arrow'); }
 // ---- Twin Strike: both swings carry it (was: the first only)
 { const a0 = atBramble('x-twin', 0), a2 = atBramble('x-twin', 2);
-  ok(a0.dmg === 6 && a2.dmg === 10, `Twin Strike 3: 6 plain, (3+2) x2 = 10 with Inspiration 2 (was 8) (${a0.dmg}, ${a2.dmg})`);
+  ok(a0.dmg === 6 && a2.dmg === 8, `Twin Strike 3: 6 plain, (3+2) + 3 = 8 with Inspiration 2 (SKILLS2) (${a0.dmg}, ${a2.dmg})`);
   ok(a2.left === 0 && a2.spent.length === 1, 'spent once, after the second swing');
   const hits = a2.ev.filter(x=> x.type === 'hitHQ').length, iSp = a2.ev.findIndex(x=> x.kind === 'inspiredSpent'), iLast = a2.ev.map(x=> x.type).lastIndexOf('hitHQ');
   ok(hits === 2 && iSp > iLast, 'the spend comes after both hits'); }
@@ -48,7 +49,7 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
     return {main: (hits.find(x=> !x.sweep) || {}).dmg, side: hits.filter(x=> x.sweep).map(x=> x.dmg), left: A.inspTokens}; };
   const c0 = run(0), c2 = run(2);
   ok(c0.main === 3 && c0.side.length >= 1 && c0.side.every(d=> d === 1), `Cleave 1, no Inspiration: main 3, side 1 (${JSON.stringify(c0)})`);
-  ok(c2.main === 5 && c2.side.length === c0.side.length && c2.side.every(d=> d === 3), `with Inspiration 2: main 5, every side hit 1+2 = 3 (${JSON.stringify(c2)})`);
+  ok(c2.main === 5 && c2.side.length === c0.side.length && c2.side.every(d=> d === 1), `with Inspiration 2: main 5, the side hits stay 1 (SKILLS2) (${JSON.stringify(c2)})`);
   ok(c2.left === 0, 'spent after the cleave'); }
 // ---- did not act: Stunned / Frozen keep it
 { const s = atBramble('x-bow', 2, A=>{ A.stunned = 1; }), f = atBramble('x-hit', 2, A=>{ A.frozen = 1; });
@@ -67,22 +68,22 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
   ok(JSON.stringify(once()) === JSON.stringify(once()), 'a seeded board replays the same'); }
 // ---- the code: what spends it
 { const eng = R('bramblewood-engine.js');
-  ok(!/_inspHit/.test(eng) && /function inspSpendPass\(/.test(eng) && /inspSpendPass\(players, sideOf, events\); \/\/ INSPIRE2/.test(eng), 'the per-swing flag is gone; the pass spends it');
-  ok(/damageCard\(side, sweepN \+ \(a\.att\.inspired\|\|0\), dmgType, null\)/.test(eng), "Cleave's side hit adds it"); }
+  ok(!/_inspHit/.test(eng) && /function inspSpendPass\(/.test(eng), 'the hit spends it; the pass reports it');
+  ok(/damageCard\(side, sweepN, dmgType, null\)/.test(eng), "Cleave's side hit adds none"); }
 { const app = R('arena_app.js'); ok(/rc\.inspTokens = Math\.max\(0, \(rc\.inspTokens\|\|0\) - \(ev\.tokens\|\|0\)\)/.test(app), 'the board takes off what was spent (tokens given after it acted stay on the pip)'); }
 
 // ---- texts: the rule as it reads now, 12 packs
 { const TXT = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
-  ok(/every hit of their next turn/.test(TXT['ui.eng21-sk-inspiring']) && !/next hit/.test(TXT['ui.eng21-sk-inspiring']), 'the skill line: every hit of their next turn');
-  ok(/every hit of its next turn/.test(TXT['ui.eng21-insp-tip']) && /every hit that turn/.test(TXT['ui.eng21-log-insp-spent']), 'the pip tip and the log line');
+  ok(/the first hit they land next/.test(TXT['ui.eng21-sk-inspiring']), 'the skill line: the first hit they land next');
+  ok(/the next hit it lands/.test(TXT['ui.eng21-insp-tip']) && /on that hit/.test(TXT['ui.eng21-log-insp-spent']), 'the pip tip and the log line');
   const codes = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
   codes.forEach(c=>{ const p = J('lang/' + c + '.json'); const miss = ['ui.eng21-sk-inspiring', 'ui.eng21-insp-tip', 'ui.eng21-log-insp-spent'].filter(k=> !p[TXT[k]]); ok(!miss.length, `${c}: translated (${miss.join(', ')})`); }); }
-{ const st = R('docs/project-state.md'); ok(/INSPIRE2/.test(st) && /every hit of the ally's next turn/.test(st), 'project-state has the INSPIRE2 rule'); }
+{ const st = R('docs/project-state.md'); ok(/The first hit that ally lands next carries them all/.test(st), 'project-state has the rule'); }
 
 // ---- TEXTFIX1: triggerPreviewText fills who / sub with the engine's defaults
 { const app = R('arena_app.js'), i = app.indexOf('function triggerPreviewText('); let d = 0, j = app.indexOf('{', i), src = '';
   for(let k = j; k < app.length; k++){ if(app[k] === '{') d++; else if(app[k] === '}' && --d === 0){ src = app.slice(i, k + 1); break; } }
-  const ctx = {TRIGGER_DEFS:[{key:'onReady', label:'On Ready'}, {key:'onSpawn', label:'On Play'}], TRIGGER_ALWAYS_ON:new Set(['onSpawn']),
+  const ctx = {triggerName: t=> ({onReady:'On Ready', onSpawn:'On Play'})[t.on], whoOfAction: t=> t.who || (t.do === 'buff' ? 'self' : 'enemy'), GRANT_ACTS:{}, FLURRY_ACTS_APP:[], TRIGGER_DEFS:[{key:'onReady', label:'On Ready'}, {key:'onSpawn', label:'On Play'}], TRIGGER_ALWAYS_ON:new Set(['onSpawn']),
     ACTION_DEFS:['damage', 'poison', 'buff', 'harden', 'stun', 'exile'].map(k=> ({key:k, label:k})), dmgWord: t=> t === 'physical' ? '' : t + ' ', EN6_BRAMBLE_ACTS:[], TX: k=> k, getCardDefs: ()=> ({})};
   vm.createContext(ctx); vm.runInContext(src + '\nthis.tpt = triggerPreviewText;', ctx); const tpt = ctx.tpt;
   const cards = J('canonical/cards.json'), owl = cards.find(c=> c.id === 'great-horned-owl'), warlord = cards.find(c=> c.id === 'cave-warlord');
@@ -91,7 +92,7 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
   [owl, (warlord && (warlord.effects.triggers || []).some(x=> x.do === 'damage' && !x.who)) ? warlord : warlordForm].forEach(c=>{ const t = c && (c.effects.triggers || []).find(x=> x.do === 'damage' && !x.who); const s = t ? tpt(t) : '';
     ok(t && /deal \d+ damage to an adjacent opponent\.$/.test(s) && !/<<>>/.test(s), `${c ? c.name : '?'}: "${s}"`); });
   ok(/to all opponents/.test(tpt({on:'onSpawn', do:'damage', amount:2, target:'all'})) && /to a random opponent/.test(tpt({on:'onSpawn', do:'damage', amount:2, target:'random'})), 'the old target field reads as the engine reads it (all / random)');
-  ok(/give itself \+1 Attack/.test(tpt({on:'onSpawn', do:'buff', amount:1})) && /stun an adjacent opponent/.test(tpt({on:'onSpawn', do:'stun'})), 'Buff defaults to itself, Stun to the unit facing it');
+  ok(/gain-text/.test(tpt({on:'onSpawn', do:'buff', amount:1})) /* 2026-12-30 (SKILLS2): itself = Gain */ && /stun an adjacent opponent/.test(tpt({on:'onSpawn', do:'stun'})), 'Buff defaults to itself, Stun to the unit facing it');
   ok(/give an ally/.test(tpt({on:'onSpawn', do:'damage', amount:1, who:'ally', sub:'random'})) === false && /to a random ally/.test(tpt({on:'onSpawn', do:'damage', amount:1, who:'ally', sub:'random'})), 'an explicit who / sub is unchanged'); }
 
 console.log(`inspire2-2026-11-26: ${n} checks, ${fail} failure(s)`);

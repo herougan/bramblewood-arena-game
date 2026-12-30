@@ -40,7 +40,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     await step('2', 'leader pick');
     ok(!(await pg.evaluate(t=> document.querySelector('#dialogueDock').textContent.includes(t), await T('ui.ex-tut-1'))), `${w}: line 1 did not follow`);
     await pg.locator('[data-ex="lead"]').click(); await step('3', 'start cards');
-    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await step('5', 'first match');
+    for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await step('way', 'the map'); await pg.locator('.ex8-n.go').first().click(); await step('5', 'first match');
     await put("s.run.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(s.run.army).slice(0, 3)}]};"); await step('6', 'Choose 1');
     await put("s.run.pending = {k: 'act', a: 'lab', o: []};"); await step('event', 'an activity');
     await put("s.run.pending = null; s.run.over = 'fell';"); await step('7', 'run end');

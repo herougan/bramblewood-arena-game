@@ -79,10 +79,10 @@ ok(hitBy('x-kingw') === 5, `#13: a Waiting Majesty unit does nothing (${hitBy('x
   // 2026-11-03 (package FIX7): the prices were re-fit after ENG19 (BAL14 / BAL15 measured: Majesty 3.88, Pearl 2.76 a point; On Play +3 Shield to
   // every ally 6.12, measured 6.08 [5.28, 7.25]); the test pins today's canonical prices (were 3.4, 0.9 and 3.78 by ENG19's 4-round rule)
   ok(SC.cardS({majesty:1}).S === 3.88 && SC.cardS({pearl:1}).S === 2.76, '#13 / #5: Majesty 3.88 and Pearl 2.76 a point in the budget (BAL14 / BAL15)');
-  ok(SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', allies:3}]}).S === 6.12 && !SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', adjacent:1}]}).missing.length, '#15: On Play +3 Shield to every ally prices at 6.12 (BAL15); every group has a price'); }
+  ok(SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', allies:3}]}).S === 5.1 /* 2026-12-30 (SKILLS2): others only, was 6.12 */ && !SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', adjacent:1}]}).missing.length, '#15: On Play +3 Shield to every ally prices at 5.1 (6.12 before, with its own Shield); every group has a price'); }
 { const cards = J('canonical/cards.json'), list = Array.isArray(cards) ? cards : (cards.cards || Object.values(cards)); const s = JSON.stringify(list.map(c=> c.effects || {}));
   // 2026-11-03 (DEC1, ENG19-2): Royal Guard carries On Play +3 Shield to every ally; Majesty is still on no card (ENG19-1)
-  const gs = list.filter(c=> /grantShield/.test(JSON.stringify(c.effects || {}))).map(c=> c.id);
+  const gs = list.filter(c=> /"do":"shield","who":"ally","sub":"(all|beside)"/.test(JSON.stringify(c.effects || {})) && c.id !== 'amber-cicada' /* its Shield was the plain action already */) /* 2026-12-30 (SKILLS2) */.map(c=> c.id);
   // 2026-11-25 (TESTFIX11): CARDVET1a (Hedgehog Matron) and CARDVET1b (Alpine Marmot) gave two more cards an On Play Shield for 2 allies
   ok(!/"majesty"/.test(s) && gs.slice().sort().join() === 'cobalt-talon-captain,common-eider,hedgehog-herbalist,otter-royal-guard' /* 2026-12-08 (TESTFIX39): + BIOME2-C's Common Eider (12-06, the plan's needed card for m6 / mif: the down-lined nest shields its neighbours); 2026-12-16 (TESTDEBT3): - Alpine Marmot, SKMAP1-CARDS (owner 12-12 01:56) made it The Quiet Summit's Hibernate carrier and dropped its arrival Shield (its creatorNote) */, '#13 / #15: Majesty is on no card; Grant Shield on Royal Guard (DEC1, ENG19-2), Hedgehog Matron (CARDVET1a/b; the Alpine Marmot left for Hibernate, SKMAP1-CARDS), the Cobalt Talon Captain (FACTION2, the Royal Guard\'s mirror), the Common Eider (BIOME2-C): ' + gs.join()); }
 
@@ -94,13 +94,13 @@ ok(hitBy('x-kingw') === 5, `#13: a Waiting Majesty unit does nothing (${hitBy('x
 ok(/if\(ev\.pool === 'shell'\) rc\.tempHp = ev\.left;/.test(app), "#14: the replay steps the 💠 number down on Shell's soak");
 
 // ---- #15 Grant Shield ------------------------------------------------------------------------------------------------------
-ok(E.ACTION_KEYS.includes('grantShield'), "#15: 'grantShield' is an action key");
+ok(E.ACTION_KEYS.includes('shield') && !E.ACTION_KEYS.includes('grantShield'), '#15: Grant Shield is the shield action (SKILLS2, 2026-12-30)');
 { const {e, P} = mk(8); const a = spawn(e, P, 1, 'x-wall', 'left'), b = spawn(e, P, 1, 'x-wall', 'right'); const g = spawn(e, P, 1, 'x-gs-all', 'right');
-  ok([a, b, g].every(c=> c.shield === 3), `#15: On Play allies 3: every ally and itself get 3 Shield (${[a, b, g].map(c=> c.shield)})`); }
+  ok([a, b].every(c=> c.shield === 3) && !g.shield, `#15: On Play allies 3: every ally gets 3 Shield, not itself (SKILLS2: Grant is others) (${[a, b, g].map(c=> c.shield)})`); }
 { const {e, P} = mk(9); const a = spawn(e, P, 1, 'x-wall', 'left'); spawn(e, P, 1, 'x-wall', 'right'); const g = spawn(e, P, 1, 'x-gs-adj', 'right');
   const row = P[1].row.left.concat(P[1].row.center, P[1].row.right), i = row.indexOf(g), nb = [row[i - 1], row[i + 1]].filter(Boolean), far = row.filter(c=> c !== g && !nb.includes(c));
   ok(g.shield === 1 && nb.length && nb.every(c=> c.shield === 2) && far.every(c=> !(c.shield > 0)), `#15: amount 1 + adjacent 2: itself 1, its neighbours 2, the rest none (${row.map(c=> c.shield || 0)})`); }
-ok(TXT['ui.eng19-gs-allies'] && /key:'grantShield'/.test(app) && /function eng19GrantShieldText/.test(app), '#15: Grant Shield has its editor entry and texts');
+ok(TXT['ui.act-what-shield'] && /GRANT_SUBS = \['adjacent', 'random', 'furthest', 'beside', 'around', 'all'\]/.test(app), '#15: Grant Shield is Grant, then Shield, with its groups (SKILLS2, 2026-12-30)');
 
 // ---- 22:26 Bloom's tooltip -------------------------------------------------------------------------------------------------
 ['tide', 'ebb', 'night', 'day', 'twilight', 'wind', 'wet', 'dark', 'heat', 'frost', 'fullmoon', 'rain', 'sunny', 'kill'].forEach(k=> ok(TXT['ui.eng19-bc-' + k], `Bloom: condition ${k} has its line`));

@@ -38,11 +38,11 @@ const DEST = ['codex', 'camp', 'shop', 'arena', 'dungeons']; // 2026-12-25 (UISW
       ok(m.side <= 0, tag + 'no sideways scroll');
       // ---- the floating controls: no strip, pills at the top right
       const top = async()=> pg.evaluate(()=>{ const wr = document.querySelector('.topbar-wrap'), s = getComputedStyle(wr), p = getComputedStyle(document.querySelector('.topbar'), '::before');
-        const c = ['#energyPill', '#nav3Coins', '#nav3Avatar'].map(q=>{ const e = document.querySelector(q); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.right), Math.round(r.top), Math.round(r.height)]; });
+        const c = ['#nav3Avatar'].map /* 2026-12-30 (NAVMAP2, owner A5): Energy and Leaves only where they are needed (its own test) */(q=>{ const e = document.querySelector(q); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.right), Math.round(r.top), Math.round(r.height)]; });
         return {bg: s.backgroundColor, border: s.borderBottomWidth, shadow: s.boxShadow, before: p.display, c}; });
       const t = await top();
       ok(t.bg === 'rgba(0, 0, 0, 0)' && t.border === '0px' && t.shadow === 'none' && t.before === 'none', tag + 'no top bar strip (' + [t.bg, t.border, t.shadow, t.before] + ')');
-      ok(t.c.every(Boolean) && w - t.c[2][0] <= 24 && t.c[2][1] <= 16, tag + 'energy, currency and avatar float at the top right (' + JSON.stringify(t.c) + ')');
+      ok(t.c.every(Boolean) && w - t.c[0][0] <= 24 && t.c[0][1] <= 16, tag + 'the avatar floats at the top right (' + JSON.stringify(t.c) + ')');
       // ---- Ascend opens the roguelite
       await pg.click('#homeAscendBtn'); await pg.waitForTimeout(900);
       ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'expedition'), tag + 'Ascend opens the roguelite');
@@ -69,7 +69,7 @@ const DEST = ['codex', 'camp', 'shop', 'arena', 'dungeons']; // 2026-12-25 (UISW
       ok(await pg.evaluate(()=> currentTab === 'shop'), tag + 'a menu button opens its page');
       await pg.close();
     }
-    // ---- 2026-12-23 (POLISH1223): on every page the bar's pills start where the page's content does
+    // ---- 2026-12-30 (NAVMAP2, owner A4 "Standardise to beside the left-nav-pane"): on every page the pills start beside the rail (POLISH1223 had them follow each page's column)
     const TITLE = ["homeGo('codex')", "homeGo('deck')", "switchTab('nest')", "homeGo('shop')", "switchTab('market')", "switchTab('trail')", "switchTab('profile')", "switchTab('achievements')",
       "switchTab('friends')", "switchTab('ranking')", "switchTab('guild')", "playSubTab='conquest'; switchTab('play')"].concat(['arena', 'practice', 'sandbox', 'raid', 'dungeons', 'expedition'].map(s=> `homeGo('play','${s}')`));
     for(const [w, h] of [[900, 800], [1366, 768], [2560, 1300]]){
@@ -80,17 +80,14 @@ const DEST = ['codex', 'camp', 'shop', 'arena', 'dungeons']; // 2026-12-25 (UISW
       const off = []; let measured = 0;
       for(const js of TITLE){
         await pg.evaluate(js); await pg.waitForTimeout(900);
-        const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s), L = e=> e.getBoundingClientRect().left, P = e=> L(e) + parseFloat(getComputedStyle(e).paddingLeft);
-          const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', profile: '.pf'}[currentTab];
-          const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
-            : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
-          const row = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs')].find(e=> e.getClientRects().length && e.getBoundingClientRect().top < 120); // 2026-12-24 (NAV6): the page chip is gone on PC; the pill row under it keeps the line-up
+        const r = await pg.evaluate(()=>{ const L = e=> e.getBoundingClientRect().left, x = document.getElementById('nav3Tabs').getBoundingClientRect().right + 10;
+          const row = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs, .cq-pill-row')].find(e=> e.getClientRects().length && e.getBoundingClientRect().top < 120); // 2026-12-24 (NAV6): the page chip is gone on PC; the pill row under it keeps the line-up
           return {at: currentTab === 'play' ? playSubTab : currentTab, title: row ? L(row) : null, x}; });
         if(r.title !== null) measured++;
         if(r.title !== null && !(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
       }
       console.log(`     [${w}] pill rows measured: ${measured} of ${TITLE.length}`);
-      ok(!off.length && measured >= 16, `[${w}] the pill row lines up with the content on the ${measured} pages that have one (${off.join(', ')})`);
+      ok(!off.length && measured >= 14, `[${w}] the pill row starts beside the rail on the ${measured} pages that have one (${off.join(', ')})`);
       await pg.close();
     }
     // ---- POLISH1223: the closed Ascend and locked places say so; "Main Menu" is layout A's word

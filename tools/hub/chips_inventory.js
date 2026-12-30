@@ -198,8 +198,8 @@ CHIP_FALLBACK.forEach(k => { if (k === 'magic') return; // BX: not drawn
     const name = 'Trigger: ' + pretty(doKeys[0]) + (doKeys.length > 1 ? ' (+' + (doKeys.length - 1) + ' alike)' : '');
     add({id: 'chip:trg-' + doKeys[0], kind: 'chip', key: 'trg-' + doKeys[0], icon: iconNorm(icon), name, meaning: 'a custom trigger that does: ' + doKeys.join(', ') + '. The chip reads "trigger glyph, arrow, ' + icon + '"', shows: ['hand', 'board', 'raid', 'codex'],
       cards: cs.size, examples: sample([...cs]), causedBy: doKeys, source: ['triggerActionEmoji() arena_app.js:' + L(g.at)]}); });
-  const tb = APP.indexOf('function triggerBadges('); const lead = APP.indexOf("const clock = t.on === 'onRoundStart'", tb);
-  [['⚡', 'a custom trigger fires on an event (grey while the card Waits)', null], ['🕐', 'a trigger that fires every round', ['onRoundStart', 'perTurn']], ['🦷', 'a trigger on Sacrifice', ['onSacrifice']], ['♻️', 'a trigger on Pitch', ['onPitch']]].forEach(([g, mean, ons]) => {
+  const tb = APP.indexOf('function triggerBadges('); const lead = APP.indexOf("const clock = t.on === 'perTurn'", tb);
+  [['⚡', 'a custom trigger fires on an event (grey while the card Waits)', null], ['🕐', 'a trigger that fires every round', ['perTurn']], ['🦷', 'a trigger on Sacrifice', ['onSacrifice']], ['♻️', 'a trigger on Pitch', ['onPitch']]].forEach(([g, mean, ons]) => {
     const cs = live.filter(c => ((c.effects || {}).triggers || []).some(t => ons ? ons.includes(t.on) : true)).map(c => c.name);
     add({id: 'chip:lead-' + (ons ? ons[0] : 'any'), kind: 'chip', key: 'lead-' + (ons ? ons[0] : 'any'), icon: g, name: ons ? 'Trigger lead: ' + pretty(ons[0]) : 'Trigger lead: any event', meaning: mean, shows: ['hand', 'board', 'raid', 'codex'], cards: cs.length, examples: sample(cs), causedBy: ons || ['triggers'], source: ['triggerBadges() arena_app.js:' + L(lead > 0 ? lead : tb)]}); }); }
 // other marks that sit on a card face outside the strip

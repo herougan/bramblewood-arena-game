@@ -196,8 +196,8 @@ const fx = (ev, kind)=> ev.filter(x=> x.type === 'statusFx' && x.kind === kind);
 
 // ---- 12. Triggers × actions (owner 21:56): the keyword shorthands, and the new triggers / actions on a hand-made card
 const eng = R('bramblewood-engine.js');
-ok(E.TRIGGER_KEYS ? ['onEnemyEnter', 'onHit', 'onKillCreature'].every(k=> E.TRIGGER_KEYS.includes(k)) : /TRIGGER_KEYS\.push\('onEnemyEnter', 'onHit', 'onKillCreature'\)/.test(eng), 'new triggers: On Enemy Enters (Facing), On Hit, On Kill (Creature)');
-ok(/ACTION_KEYS\.push\('exploit', 'poisonTick'(, 'pulse')?\)/.test(eng), 'new actions: Exploit, Poison Tick'); // 2026-10-23 (EN4, owner 23:45): + Pulse; Poison Tick is kept for old cards and reads as Pulse
+ok(E.TRIGGER_KEYS.includes('onEnemyEnter') && !E.TRIGGER_KEYS.includes('onHit') && !E.TRIGGER_KEYS.includes('onKillCreature'), 'On Enemy Enters (Facing) is a trigger; On Hit and On Kill (Creature) are the skills\' own hooks (SKILLS2, 2026-12-30)');
+ok(E.ACTION_KEYS.includes('exploit') && E.ACTION_KEYS.includes('pulse') && !E.ACTION_KEYS.includes('poisonTick'), 'actions: Exploit, Pulse (Poison Tick reads as Pulse: SKILLS2, 2026-12-30)'); // 2026-10-23 (EN4, owner 23:45): + Pulse; Poison Tick is kept for old cards and reads as Pulse
 ok(/do:'damage', who:'enemy', sub:'subject', amount:N\('sentry'\)/.test(eng) && /on:'onHit', do:'expose'/.test(eng) && /on:'onHit', do:'exploit'/.test(eng) && /on:'onHit', do:'(poisonTick|pulse)'/.test(eng) /* 2026-10-23 (EN4, owner 23:45): Venom Pulse is Pulse, On Hit x Pulse */ && /on:'onKillCreature', do:'buff', who:'self', amount2:N\('spoils'\)/.test(eng), 'Sentry / Expose / Exploit / Venom Pulse / Spoils are trigger × action shorthands');
 { const d2 = Object.assign({}, defs, {'sk-hand': U('sk-hand', {triggers:[{on:'onHit', do:'poisonTick', who:'enemy', sub:'subject', amount:1}, {on:'onKillCreature', do:'buff', who:'self', amount:1}]}, {attack:30})});
   const e = E.makeSimEngine(d2, E.mulberry32(3), {recordEvents:true, battleMode:'open'}), P = {1:e.newPlayer(1,{}), 2:e.newPlayer(2,{})};
@@ -214,8 +214,8 @@ ok(blockA.length > 500 && blockB.length > 500, 'the two SK1 app blocks');
 ok(appSrc.indexOf('// ==== end of Package SK1 (registry)') < appSrc.indexOf('const SKILL_DEFS = ['), 'the registry block runs before SKILL_DEFS is built from PASSIVE_DEFS');
 ['formation', 'isolation', 'anchor', 'exploit', 'spoils', 'venomPulse', 'punish'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'(passive|evergreen)', (hidden:true, reserved:true, )?label:TX\\('ui\\.skn-`).test(blockA), `${k}: in PASSIVE_DEFS with a TX name`));
 ['sentry', 'expose', 'siege', 'demolisher', 'cure', 'healing'].forEach(k=> ok(blockA.includes(`sk1Patch(PASSIVE_DEFS, '${k}'`), `${k}: patched in place (TX text)`));
-['onEnemyEnter', 'onHit', 'onKillCreature'].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`), `trigger ${k} in TRIGGER_DEFS`));
-['exploit', 'poisonTick'].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`) || blockA.includes(`{key:'${k}', hidden:true, retired:true`), `action ${k} in ACTION_DEFS`)); // 2026-10-23 (EN4, owner 23:45): Poison Tick is retired (hidden), Pulse replaces it
+['onEnemyEnter'].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`), `trigger ${k} in TRIGGER_DEFS`));
+['exploit', 'pulse' /* 2026-12-30 (SKILLS2): was poisonTick */].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`) || blockA.includes(`{key:'${k}', hidden:true, retired:true`), `action ${k} in ACTION_DEFS`)); // 2026-10-23 (EN4, owner 23:45): Poison Tick is retired (hidden), Pulse replaces it
 ['heal', 'cleanse', 'expose'].forEach(k=> ok(blockA.includes(`sk1Patch(ACTION_DEFS, '${k}'`), `the ${k} action's text is rewritten`));
 ['sentry', 'expose', 'exploit', 'siege', 'formation', 'isolation', 'anchor', 'spoils', 'venomPulse', 'punish', 'cure', 'healing'].forEach(k=> ok(new RegExp(`\\n  ${k}: [^\\n]*TX\\('ui\\.sk-`).test(blockB), `${k}: a terse SKILL_TEXT line (TX)`));
 ['formation', 'isolation', 'anchor', 'exploit', 'spoils', 'venomPulse', 'punish'].forEach(k=> ok(new RegExp(`\\b${k}:'[^']+'`).test(blockA), `${k}: an icon`));
@@ -230,7 +230,7 @@ ok(appSrc.includes('const m = sk1MigrateSiege(liveCards[id]);'), 'saved / server
 // ---- 14. Texts: TX keys used, terse, in the 12 packs
 const SK1_KEY = /^ui\.(skn-(sentry|expose|siege|formation|isolation|anchor|exploit|spoils|venom-pulse|punish)|sk-(sentry|expose|exploit|siege|formation|isolation|anchor|spoils|venom-pulse|punish|cure)|st-exploit|ls-exploit|exploit-tip|aura-|log-(expose-rounds|exploit|poison-pulse|punish|formation|isolation|aura-off)|float-(sentry|exploit|punish)|trg-on-(enemy-enter|hit|kill-creature)|act-(exploit|poison-tick|expose-desc|cleanse-desc))/; // 2026-11-18 (ENG52, owner 21:06 "Remove Heal as a skill"): ui.sk-healing and ui.act-heal-desc gone (Nursing / Nurse N: ui.sk-nursing, ui.eng52-act-nurse-desc)
 const TKEYS = Object.keys(TXT).filter(k=> SK1_KEY.test(k));
-ok(TKEYS.length === 61, `61 package SK1 TX keys (${TKEYS.length})`); // ENG52 (2026-11-18): 63 less the two Heal texts
+ok(TKEYS.length === 55, `55 package SK1 TX keys (${TKEYS.length})`); // ENG52 (2026-11-18): 63 less the two Heal texts; SKILLS2 (2026-12-30): less On Hit, On Kill (Creature), Poison Tick
 TKEYS.forEach(k=> ok(appSrc.includes(`TX('${k}'`) || R('bramblewood-fx-a.js').includes(`TX('${k}'`), `${k} is used`));
 TKEYS.filter(k=> !/codex|desc|^ui\.act-/.test(k)).forEach(k=> ok(words(TXT[k]) < 20, `${k} is terse (${words(TXT[k])} words)`));
 ok(/hiding/.test(TXT['ui.st-exposed']) && /hiding/.test(TXT['ui.ls-exposed']) && !/crit/.test(TXT['ui.exposed-tip']), 'the Exposed texts describe hiding, not crits');

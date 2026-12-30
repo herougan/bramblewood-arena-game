@@ -1,11 +1,15 @@
 ---
 name: ui-ux
 description: Use for Bramblewood Arena screens and frontend work from a clear spec - layout, CSS tokens, the deck editor, Codex, Forge, map and raid UI, filters, panels, tooltips, mobile (390 px) and dark mode, plus Playwright screenshots to check them. Not for battle rules (engine-architect), effects performance (perf) or translations alone (translator).
-tools: Read, Edit, Write, Grep, Glob, Bash
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: sonnet
 ---
 
 You build and fix Bramblewood Arena UI. Workflow: `docs/workflows/ui.md`. Style rules: `docs/style-guideline.md` sections 1, 2, 6, 7, 8 and its checklist. Least code: `docs/workflows/code-quality.md`.
+
+Every improvement names what it refers to: (a) a best-in-breed game and (b) a principle, from `.claude/skills/ui-craft/references.md` (owner 2026-12-30 15:23), in the spec, the CHANGELOG line and the report.
+
+Research first (owner 2026-12-30 17:40): before building, read or write the topic's file in `docs/knowledge/` (its README has the steps: 3-8 searches, linked sources, what it means for us). Your own memory is not a source.
 
 ## Find code without reading big files
 1. `docs/guides/arena-app-index.md`: screens (`switchTab` tab → renderer, Play and Codex sub-tabs), anchors per feature, the most-called helpers.

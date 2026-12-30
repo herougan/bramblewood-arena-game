@@ -11,7 +11,7 @@ const app = rd('arena_app.js'), tpl = rd('arena_template.html'), html = rd('inde
 const fn = name=>{ const i = app.indexOf('function ' + name + '('); if(i < 0) return ''; const j = app.indexOf('\n}\n', i); return app.slice(i, j + 2); };
 // 1 faction cards
 ok(/d\.faction === 'base'/.test(fn('ui41Allowed')) && /ui41YesAnywhere\(id\)/.test(fn('ui41Allowed')), 'a faction card (faction set, not base) is allowed only when flagged Yes');
-ok(/ok2 = id=> ok\(id\) && ui41Allowed\(id, defs\)/.test(app) && /ui37Split\(top, defs, ok2\)/.test(app) && /ui39ReviewMap\(top, ok2\)/.test(app), 'the window draws with the faction filter (list, Maybe, Claude, fill and review parts)');
+ok(/ok2 = id=> ok\(id\) && \(ui41Allowed\(id, defs\) \|\| ui37Ent\(key\)\.no\.includes\(id\)\)/.test(app) && /ui37Split\(top, defs, ok2\)/.test(app) && /ui39ReviewMap\(top, ok2\)/.test(app), 'the window draws with the faction filter (list, Maybe, Claude, fill and review parts)');
 ok(!/R\.newTarget/.test(fn('ui38Fill')), 'no top-up below the score floor (2026-11-12, UI48 #2)');
 // 2 cap
 const cap = fn('ui41Cap'); ok(/p\.src\.has\('list'\) \|\| (p\.src\.has\('tut'\) \|\| )?(p\.src\.has\('suggest'\) \/\* [^*]*\*\/ \|\| )?(p\.src\.has\('list1'\) \/\* [^*]*\*\/ \|\| )?yes\.has\(p\.id\)/.test(cap) /* 2026-11-10 (UI43): + the tutorial's cards */ && /cnt\[f\] \|\| 0\) >= cap/.test(cap), 'family cap: list cards and Yes cards stay and count first'); // 2026-11-13 TESTFIX3: LIST1 added a list1 (gap pick) term to the fixed set

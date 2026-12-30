@@ -144,8 +144,8 @@ const H_ = k=> k + 'Hit';
 
 // ================= 8. texts, registry, board =================
 { const TX = require('../bramblewood-texts.js').TEXT, app = rd('arena_app.js');
-  ['ui.skn-harden', 'ui.sk-harden', 'ui.sk-harden-codex', 'ui.skn-embolden', 'ui.sk-embolden', 'ui.sk-embolden-codex', 'ui.act-harden', 'ui.act-harden-desc', 'ui.act-harden-text',
-   'ui.act-embolden', 'ui.act-embolden-desc', 'ui.act-embolden-text', 'ui.focus2-hardened-tip', 'ui.focus2-emboldened-tip', 'ui.focus2-log-harden', 'ui.focus2-log-embolden',
+  ['ui.skn-harden', 'ui.sk-harden', 'ui.sk-harden-codex', 'ui.skn-embolden', 'ui.sk-embolden', 'ui.sk-embolden-codex', 'ui.act-harden', 'ui.act-harden-desc',
+   'ui.act-embolden', 'ui.act-embolden-desc', 'ui.act-what-sturdy', 'ui.act-what-mighty', 'ui.act-what-rounds' /* 2026-12-30 (SKILLS2): gain / grant Sturdy for N rounds */, 'ui.focus2-hardened-tip', 'ui.focus2-emboldened-tip', 'ui.focus2-log-harden', 'ui.focus2-log-embolden',
    'ui.focus2-float-harden', 'ui.focus2-float-embolden', 'ui.focus2-st-sturdy', 'ui.focus2-st-mighty'].forEach(k=> ok(typeof TX[k] === 'string' && TX[k].length, `8. text ${k}`));
   ok(['ui.sk-harden', 'ui.sk-embolden', 'ui.sk-enfeeble'].every(k=> TX[k] && TX[k].split(/\s+/).length <= 20), '8. the card lines are under 20 words');
   ok(/rounds?/.test(TX['ui.sk-enfeeble']) && !/token/i.test(TX['ui.sk-enfeeble']) && !/token/i.test(TX['ui.feeble-tip']), '8. Enfeeble reads in rounds, no tokens');

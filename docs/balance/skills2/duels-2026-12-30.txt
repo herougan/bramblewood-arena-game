@@ -1,0 +1,30 @@
+BEFORE
+otter-royal-guard	64.3%	+-5.7
+cobalt-talon-captain	69.0%	+-5.7
+hedgehog-herbalist	43.7%	+-5.7
+common-eider	58.3%	+-5.7
+rafflesia	38.7%	+-5.7
+nightgrazer-tapir	43.7%	+-5.7
+sunspire-chorister	65.7%	+-5.7
+hoopoe-herald + multi-hitters	56.3%	+-5.7
+cricket-drummer + multi-hitters	39.7%	+-5.7
+plain (no change expected)	50.0%	+-5.7
+AFTER
+otter-royal-guard	52.3%	+-5.7
+cobalt-talon-captain	52.3%	+-5.7
+hedgehog-herbalist	42.3%	+-5.7
+common-eider	58.3%	+-5.7
+rafflesia	38.7%	+-5.7
+nightgrazer-tapir	43.7%	+-5.7
+sunspire-chorister	65.7%	+-5.7
+hoopoe-herald + multi-hitters	52.0%	+-5.7
+cricket-drummer + multi-hitters	38.7%	+-5.7
+plain (no change expected)	50.0%	+-5.7
+AFTER+HP
+otter-royal-guard	63.3%	+-5.7
+cobalt-talon-captain	66.7%	+-5.7
+hedgehog-herbalist	43.3%	+-5.7
+common-eider	58.3%	+-5.7
+sunspire-chorister	65.7%	+-5.7
+hoopoe-herald + multi-hitters	52.0%	+-5.7
+plain (no change expected)	50.0%	+-5.7

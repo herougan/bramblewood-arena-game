@@ -50,7 +50,7 @@ function shapedTo(idOrCard) {
 // 2026-12-08 (TESTFIX39): the re-fits after SHAPE1 write the same dated "A/H -> A'/H'" line (ROAD55's "lists travel, then fit" re-fit after MAPORDER3,
 // BIOME2-C's placements, 12-05 / 12-06): a pin on the Level 1 stats accepts the stats the last such line dated 12-04 or later names
 function restatedTo(c) {
-  const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-\d\d \()/).filter(s => /^2026-12-(0[4-9]|[12]\d) \(/.test(s));
+  const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-\d\d \()/).filter(s => /^2026-12-(0[4-9]|[12]\d|3[01]) \(/.test(s));
   const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
   return (!!last && c.attack === +last[3] && c.health === +last[4]) || pipelineRefitTo(c);
 }

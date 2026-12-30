@@ -101,7 +101,7 @@ ok(/\.premium-badge\{/.test(tpl) && /\.dg-sweep\.is-locked/.test(tpl), '2. the b
 // ---- 3. the Babel Spire
 ['towerFloorCleared', 'fightEnergyCost', 'towerCostNoteHTML', 'nodeRewardTier'].forEach(f=> ok(fnSrc(f), `arena_app.js has ${f}`));
 { const done = new Set(['tw:20-TW-1', 'tw:20-TW-2']);
-  const ctx = {TX, escapeHtml: esc, loadConquestProgress: ()=> ({completed:[...done]}), conquestNodeId: (a, b)=> a + ':' + b, nodeEnergyCost: ()=> 9,
+  const ctx = {TX, escapeHtml: esc, loadConquestProgress: ()=> ({completed:[...done]}), conquestNodeId: (a, b)=> a + ':' + b, nodeEnergyCost: ()=> 9, freeRetry: ()=> false /* 2026-12-30: FIRSTHOUR1's free second try, Maps 0-1 only */,
     CONQUEST_NODE_REWARDS: {elite:{first:{gold:100, dust:20}, repeat:{gold:30, dust:5}}}, baseKind: k=> k};
   vm.createContext(ctx); vm.runInContext(['towerFloorCleared', 'fightEnergyCost', 'towerCostNoteHTML', 'nodeRewardTier'].map(fnSrc).join('\n') + '\nthis.T = {towerFloorCleared, fightEnergyCost, towerCostNoteHTML, nodeRewardTier};', ctx);
   const T = ctx.T, f1 = {key:'20-TW-1', tower:true, kind:'elite'}, f3 = {key:'20-TW-3', tower:true, kind:'elite'}, plain = {key:'5-3', kind:'elite'};
@@ -114,12 +114,12 @@ ok(/\.premium-badge\{/.test(tpl) && /\.dg-sweep\.is-locked/.test(tpl), '2. the b
   ok(r.first.gold === 66 && r.repeat.gold === 0 && r.repeat.dust === 0, '3. a Spire floor pays its first clear, and 0 again');
   ok(T.nodeRewardTier(plain).repeat.gold === 30, '3. other fights keep their clear-again reward'); }
 { const s = src.slice(src.indexOf('\nfunction startConquestMatch('), src.indexOf('\nfunction startConquestMatch(') + 40000); // 2026-11-13 TESTFIX3: window 40000 (was 9000), the function grew
-  ok(/const towerReplay = !!node\.tower && towerFloorCleared\(node\); let towerEnergyPaid = 0(, energyPaid = 0)?;/.test(s) /* 2026-10-23 (EB): + energyPaid */ && /if\(!\(opts && opts\.skipEnergyCost\) && !towerReplay\)\{/.test(s), '3. a cleared floor starts without spending Energy');
+  ok(/const towerReplay = !!node\.tower && towerFloorCleared\(node\); let towerEnergyPaid = 0(, energyPaid = 0)?(, isFreeRetry = false)?;/.test(s) /* 2026-10-23 (EB): + energyPaid */ && /if\(!\(opts && opts\.skipEnergyCost\) && !towerReplay\)\{/.test(s), '3. a cleared floor starts without spending Energy');
   ok(/if\(node\.tower\) towerEnergyPaid = cost; else bumpQuestCounter\('energyConquest', cost\);/.test(s) && /towerReplay, towerEnergyPaid,/.test(s), '3. a new floor\'s Energy is held for a refund'); }
 // 2026-10-21 (package TT): package ED's one result per match adds !m.rewardDuplicate to the refund and the rewards (below)
 ok(/if\(m\.mode==='conquest' && m\.winner!==1 && m\.towerEnergyPaid > 0 && !m\.towerRefunded && !m\.rewardDuplicate\)\{ m\.towerRefunded = m\.towerEnergyPaid;(?: \/\/[^\n]*)?\s*try\{ const st = settleEnergy\(\); st\.current \+= m\.towerEnergyPaid; saveEnergyState\(st\);/.test(src), '3. a lost, forfeited or drawn new floor refunds its Energy');
 ok(/if\(m\.mode==='conquest' && m\.winner===1 && m\.conquestNode && !m\.adminTest && m\.towerReplay\)\{/.test(src) && /if\(m\.mode==='conquest' && m\.winner===1 && m\.conquestNode && !m\.adminTest && !m\.towerReplay\)\{\n\s*\/\/ Reward payouts/.test(src), '3. a free replay skips every reward (and keeps its rank)');
-ok(/QUEST_COUNTING_MODES\.has\(m\.mode\) && !m\.towerReplay && !m\.rewardDuplicate(?: && !m\.proFight)?\)\{/ /* 2026-10-24 (PRO) */.test(src) && /!m\.adminTest && !m\.towerReplay && !m\.rewardDuplicate\) heroAwardBattle\(m\)/.test(src), '3. no XP, quests or hero XP on a free replay');
+ok(/QUEST_COUNTING_MODES\.has\(m\.mode\) && !m\.towerReplay && !m\.rewardDuplicate(?: && !m\.proFight)?\)\{/ /* 2026-10-24 (PRO) */.test(src) && /!m\.adminTest && !m\.towerReplay && !m\.rewardDuplicate(?: && !\(m\.freeRetry && m\.winner !== 1\))?\) heroAwardBattle\(m\)/.test(src), '3. no XP, quests or hero XP on a free replay');
 ok(/if\(m\.towerEnergyPaid > 0\) bumpQuestCounter\('energyConquest', m\.towerEnergyPaid\);/.test(src), '3. a won new floor\'s Energy counts for the notice');
 ok(/TX\('results\.tower-refunded', \{n: m\.towerRefunded\}\)/.test(src) && /TX\('results\.tower-replay'\)/.test(src), '3. the results say "refunded" / "no reward"');
 ok(/\$\{done && node\.tower \? ' is-free-replay' : ''/.test(src) && /<span class="map-node-free">\$\{escapeHtml\(TX\('ui\.tower-free-tag'\)\)\}<\/span>/.test(src), '3. cleared floors on the map: blue-grey with "0 reward · free"');

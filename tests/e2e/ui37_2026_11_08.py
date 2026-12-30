@@ -120,9 +120,9 @@ async def main():
         async with pg.expect_download() as dl: await pg.click('[data-ui37-export=csv]')
         d = await dl.value; body = await pg.evaluate("window.__ui37Last.body")
         ok(d.suggested_filename.endswith('.csv') and body.startswith('mapNo,mapId,map,cardId,card,flag,group'), 'Export picks .csv has the header row')
-        # 6 the ‹ › buttons walk the main maps
-        await pg.click('.ui37-go[data-ui37-go]:not([disabled]) >> nth=0'); await pg.wait_for_timeout(500)
-        s4 = await pg.evaluate(E(STATE)); ok(s4['view'] == 'pros' and s4['map'] != s3['map'] if r else True, 'the map buttons load the neighbouring main map in Prospects')
+        # 6 the map dropdown walks the main maps (MAPCARDS3, C-4: was the two arrows)
+        await pg.select_option('#ui39Head [data-mc3-map]', await pg.evaluate("mainConquestMaps().map(m=> m.id).find(id=> mapNumberOf(id) === 2)")); await pg.wait_for_timeout(500)
+        s4 = await pg.evaluate(E(STATE)); ok(s4['view'] == 'pros' and s4['map'] != s3['map'] if r else True, 'the map dropdown loads another main map in Prospects')
         # 7 a submap's window has no Prospects
         sub = await pg.evaluate("(CONQUEST_MAPS.find(m=> m.sub && !m.reserved && m.parent === %s) || CONQUEST_MAPS.find(m=> m.sub && !m.reserved) || {}).id" % json.dumps(L['id']))
         await pg.evaluate(E(OPEN % json.dumps(sub) + "return 1;"))

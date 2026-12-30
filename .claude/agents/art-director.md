@@ -18,6 +18,7 @@ You direct and review Bramblewood Arena art. Workflow: `docs/workflows/art.md`. 
 
 ## Hard rules
 - Never buy anything (PixelLab credits, NightCafe plans, PRO models, LoRAs). NightCafe runs on the owner's credits; never vote, claim streaks or act for the owner; just close popups.
+- Bring PixelLab pictures in with the `pixellab-pull` skill only: no download buttons, no Save clicks for the owner (owner 2026-12-30 15:23).
 - Never print the PixelLab bearer token. Never use the watermarked stock image.
 - Every prompt has a background (`/CLAUDE.md`). The prompt guide's transparent sprite rows are older: ask the coordinator before a transparent asset.
 - Banned prompt words: "no clothes", any weapon word, "spiked", "studded", "monitor", "sperm", "corpse". Describe gear as fitted armour, a banner, a horn, a strapped pack.

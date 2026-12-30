@@ -389,6 +389,7 @@ css('titles', `
 .fxg-tb-tail.l{clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 36% 50%);} .fxg-tb-tail.r{clip-path:polygon(0 0, 100% 0, 64% 50%, 100% 100%, 0 100%);}
 .fxg-tb-name{font:400 var(--fs)/1.1 'MedievalSharp', 'Baloo 2', Georgia, serif; letter-spacing:.02em; white-space:nowrap; text-shadow:0 2px 0 rgba(0,0,0,.5), 0 0 18px var(--glow); perspective:400px;}
 .fxg-tb-shine{position:absolute; inset:0; overflow:hidden; pointer-events:none;} .fxg-tb-shine i{position:absolute; top:-30%; bottom:-30%; width:26%; left:-40%; transform:skewX(-22deg); background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);}
+.fxg-paid{position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px;} .fxg-paid span{display:inline-flex; align-items:center; gap:4px; padding:5px 14px; border-radius:999px; background:rgba(20,14,8,.82); color:#fff3d6; border:1px solid var(--trim); font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;} .fxg-paid svg{width:18px; height:18px;}
 .fxg-sub{position:relative; z-index:2; font:800 max(11px, calc(var(--fs)*.3))/1.2 'Baloo 2', system-ui, sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--ink); text-shadow:0 2px 5px rgba(0,0,0,.9); margin-top:calc(var(--fs)*.3); display:flex; align-items:center; gap:10px; white-space:nowrap;}
 .fxg-sub::before, .fxg-sub::after{content:''; width:calc(var(--fs)*.9); height:2px; background:linear-gradient(90deg, transparent, var(--trim));} .fxg-sub::after{transform:scaleX(-1);}
 .fxg-ti-wrap{position:relative; padding:calc(var(--fs)*.2) calc(var(--fs)*.7);}
@@ -552,10 +553,14 @@ M.mapTitle = function(host, opts){ opts = opts || {}; const g = G(); if(!g) retu
     if(T.veil){ const v = part(L, `left:0; top:0; width:100%; height:100%; background:${T.veil};`); v.classList.add('fxg-veil'); g.fromTo(v, {opacity:0}, {opacity:1, duration:.8}); }
     (PARTICLES[T.p] || PARTICLES.leaves)(L, opts.lite ? 14 : 28, 2800);
     if(opts.grand !== false) (opts.extra || []).concat(T.grand).forEach(n=> GRAND[n] && call(()=> GRAND[n](L, T, {ms:4400, lite:!!opts.lite, delay:n === 'dragonShadow' ? 1200 : 0})));
+    const tag = host && host.querySelector('.map-fog-tag'); if(tag) tag.style.visibility = 'hidden'; // 2026-12-30 (NAVMAP2): "Clear X to reveal more" lay over the card's second line on a phone
     const {tl} = TITLES[style](L, T, Object.assign({name:'Bramblewood'}, opts, {variant: opts.variant !== undefined ? opts.variant : T.variant}));
+    // 2026-12-30 (NAVMAP2, A3): what opening this map paid, on the ribbon's own line
+    if((opts.paid || []).length){ const tt = L.querySelector('.fxg-tt'); tt.insertAdjacentHTML('beforeend', `<div class="fxg-paid">${opts.paid.map(x=> `<span>${x}</span>`).join('')}</div>`);
+      tl.from(tt.querySelectorAll('.fxg-paid span'), {opacity:0, y:12, scale:.6, duration:.4, stagger:.14, ease:'back.out(2.2)'}, 1.1); }
     // a tap anywhere on the host hurries it along (the layer itself never takes the pointer)
     const hurry = ()=> tl.timeScale(14) /* 2026-11-19 (package REL3): a tap skips the card (was x3) */; try{ host && host.addEventListener && host.addEventListener('pointerdown', hurry, {once:true}); }catch(e){}
-    return new Promise(res=>{ tl.eventCallback('onComplete', ()=>{ g.to(L, {opacity:0, duration:.6, onComplete:()=>{ try{ host.removeEventListener('pointerdown', hurry); }catch(e){} done(L); opts.onDone && call(opts.onDone); res(); }}); }); }); };
+    return new Promise(res=>{ tl.eventCallback('onComplete', ()=>{ g.to(L, {opacity:0, duration:.6, onComplete:()=>{ try{ host.removeEventListener('pointerdown', hurry); }catch(e){} if(tag) tag.style.visibility = ''; done(L); opts.onDone && call(opts.onDone); res(); }}); }); }); };
   return opts.delay ? wait(opts.delay).then(go) : go(); };
 // Game hook (2026-10-16): arena_app.js renderConquestSubTab → fxHook('mapTitle', layoutEl, info). Once per map per session,
 // never during a fight; Medium effects and up (High adds the full particle count). Volcano Lair gets the dragon.

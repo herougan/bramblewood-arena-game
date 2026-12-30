@@ -21,7 +21,7 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
     `every in-play skill item measured at bramble 15 (${items.length - left.length} of ${items.length}; left: ${left.slice(0, 5).map(i => i.key).join(', ') || 'none'})`);
   const order = J('docs/balance/bal14/measure-order.json'), adhoc = order.filter(x => typeof x === 'object').map(x => x.key);
   ok(['majesty=1', 'majesty=2', 'pearl=1', 'pearlBed=1', 'dropRoll', 'glean', 'lumberFeast=3'].every(k => adhoc.includes(k) && R['global|' + k] && R['global|' + k].bramble === 15)
-    && Object.keys(R).some(k => /grantShield/.test(k) && R[k].bramble === 15), 'the ENG19 / ENG20 skills on no card measured ad hoc at bramble 15 (Majesty 1 / 2, Pearl, Pearl Bed, Stop Drop and Roll, Glean, Lumber Feast, Grant Shield)');
+    && Object.keys(R).some(k => /onSpawn>shield/.test(k) /* SKILLS2 (12-30): was grantShield */ && R[k].bramble === 15), 'the ENG19 / ENG20 skills on no card measured ad hoc at bramble 15 (Majesty 1 / 2, Pearl, Pearl Bed, Stop Drop and Roll, Glean, Lumber Feast, Grant Shield)');
   ok(['remember=1+T:onDeath>exileSelf', 'remember=2+T:onDeath>exileSelf'].every(k => R['global|' + k] && R['global|' + k].bramble === 15), 'Remember 1 / 2 (once a card, ENG20) measured with its On Death -> Exile self at bramble 15');
   const src = fs.readFileSync(path.join(ROOT, 'tools', 'pipeline', 'measure.js'), 'utf8'); ok(/only-file/.test(src) && /'only-file'/.test(fs.readFileSync(path.join(ROOT, 'tools', 'pipeline', 'run.js'), 'utf8')), 'pipeline measure takes --only-file (an ordered list; trigger keys hold commas)'); }
 

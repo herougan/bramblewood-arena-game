@@ -13,8 +13,8 @@ const app = rd('arena_app.js'), tpl = rd('arena_template.html');
 ok(/\/\/ NAV3:BEGIN[\s\S]*function nav3Layout\(\)[\s\S]*\/\/ NAV3:END/.test(app) && /\/\* NAV3:BEGIN[\s\S]*\/\* NAV3:END \*\//.test(tpl), 'NAV3 blocks in the game and the template');
 ok(/id="layoutSelect"/.test(tpl) && /v === 'B' \|\| v === 'C' \? v : 'A'/.test(app), 'the Settings Layout select; A is the default (UIUX1-A)');
 // 2026-12-18 (FIXB-TOOLS): ui.nav3-cards removed (unused since UIUX1-A)
-{ const T = rd('bramblewood-texts.js'); const keys = ['road', 'layout-a', 'layout-b', 'layout-c', 'quit-again'].map(k=> 'ui.nav3-' + k);
-  ok(keys.every(k=> T.includes('"' + k + '"')), 'the 5 TX keys');
+{ const T = rd('bramblewood-texts.js'); const keys = [/* 2026-12-30 (NAVMAP2): no Road tab any more */ 'layout-a', 'layout-b', 'layout-c', 'quit-again'].map(k=> 'ui.nav3-' + k);
+  ok(keys.every(k=> T.includes('"' + k + '"')), 'the 4 TX keys');
   const en = keys.map(k=> (T.match(new RegExp('"' + k + '": "([^"]*)"')) || [])[1]);
   const bad = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].filter(c=>{ const p = JSON.parse(rd('lang/' + c + '.json')); return !en.every(e=> p[e]); });
   ok(!bad.length, 'every key translated in all 12 packs' + (bad.length ? ' (missing: ' + bad.join(',') + ')' : '')); }
@@ -70,15 +70,15 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       }
       // ---- the Map and its buttons
       await go(pg, "playSubTab = 'conquest'; switchTab('play')");
-      // 2026-12-06 (NAV4): the Map's row holds Road and Trek; Arena and Dungeons are Main Menu pages, the Forge is a Camp Grounds page
-      const mp = await pg.evaluate(()=> ({trek: res4TrailOpen(), trekBtn: !!document.querySelector('#pageBackBar [data-pbsc="trek"]')}));
-      ok(!mp.trek || mp.trekBtn || L === 'C', tag + 'Map: Trek reachable (' + JSON.stringify(mp) + ')');
+      // 2026-12-30 (NAVMAP2, owner A4): the Trek is an icon at the top right, no row of tabs. 2026-12-06 (NAV4): Arena and Dungeons are Main Menu pages, the Forge is a Camp Grounds page
+      const mp = await pg.evaluate(()=> ({trek: res4TrailOpen(), trekBtn: !!document.getElementById('nav3Trek').getClientRects().length}));
+      ok(!mp.trek || mp.trekBtn, tag + 'Map: Trek reachable (' + JSON.stringify(mp) + ')');
       await go(pg, "switchTab('deck')"); ok(await pg.evaluate(()=> !tabOpen('forge') || !!document.querySelector('#pageBackBar [data-pbsc="forge"]')), tag + 'Camp Grounds holds Forge');
       await go(pg, "playSubTab = 'conquest'; switchTab('play')");
       if(L === 'C'){ await go(pg, "switchTab('home')"); ok(await pg.evaluate(()=> !!document.getElementById('homeForgeBtn') || !tabOpen('forge')), tag + 'Home tiles hold Forge'); }
       // ---- the bar is identical across pages (phone)
       const sig = async(js)=>{ await go(pg, js); return pg.evaluate(()=>{ const q = s=>{ const e = document.querySelector(s); if(!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','); };
-        return {wrap: (q('.topbar-wrap') || '').split(',').slice(0, 3).join(','), /* the row of a page's own buttons under the bar may add height */ energy: q('#energyPill'), avatar: q(document.documentElement.dataset.layout === 'A' ? '#nav3Avatar' : '#accountChip'), settings: document.documentElement.dataset.layout === 'A' ? 'n/a' : q('#settingsBtn')}; }); };
+        return {wrap: (q('.topbar-wrap') || '').split(',').slice(0, 3).join(','), /* the row of a page's own buttons under the bar may add height */ energy: document.documentElement.dataset.layout === 'A' ? 'n/a' /* 2026-12-30 (NAVMAP2, owner A5): only where a fight costs some */ : q('#energyPill'), avatar: q(document.documentElement.dataset.layout === 'A' ? '#nav3Avatar' : '#accountChip'), settings: document.documentElement.dataset.layout === 'A' ? 'n/a' : q('#settingsBtn')}; }); };
       const pages = {home: "switchTab('home')", codex: "switchTab('codex')", shop: "switchTab('shop')", profile: "switchTab('profile')", deck: "switchTab('deck')", map: "playSubTab='conquest'; switchTab('play')"};
       const sigs = {}; for(const [k, js] of Object.entries(pages)) sigs[k] = await sig(js);
       const ref = JSON.stringify(sigs.codex); const diff = Object.entries(sigs).filter(([k, v])=> JSON.stringify(v) !== ref).map(([k])=> k);

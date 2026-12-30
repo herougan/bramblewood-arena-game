@@ -123,7 +123,7 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
   ['tornado','avalanche','tsunami','dragonLightning','wither'].forEach(k=>{
     ok(new RegExp(`\\{key:'${k}', category:'(evergreen|passive)'`).test(src), `${k}: a skill def (shows in the editor)`);
     ok(new RegExp(`Object\\.assign\\(SKILL_ICON, \\{[^}]*\\b${k}:`).test(src), `${k}: an icon`);
-    ok(new RegExp(`\\n  ${k}: v=> `).test(src), `${k}: short text`);
+    ok(new RegExp(`(\\n  |, )${k}: v=> `).test(src), `${k}: short text`);
     ok(src.includes(`if(e.${k}) out.push(`) || src.includes(`if(e.${k}) put('${k}'`) /* 2026-12-01 (SKILLVAR1/UIORDER1): chips are drawn through put('key', ...) now, not out.push(...) */, `${k}: a chip on the card`); });
   const icons = (src.match(/Object\.assign\(SKILL_ICON, \{([^}]*)\}\)/) || [])[1] || ''; const mine = [...icons.matchAll(/'([^']+)'/g)].map(x=> x[1]);
   const mainIcons = [...((src.match(/const SKILL_ICON = \{([\s\S]*?)\};/) || [])[1] || '').matchAll(/:'([^']+)'/g)].map(x=> x[1]);

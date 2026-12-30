@@ -25,7 +25,7 @@ ok(/rv2Update\(ov\)/.test(mount), 'a redraw refreshes the Cut / Keep counts');
 // 3 full cards
 const tile = fn('ui37TileHTML');
 ok(/c \? ui39ConceptCardHTML\(c\) : rv \? rv1TileHTML\(rv\.e, rv\.kind, defs, 'cards'\) : ui39PlainTileHTML\(p\.id, defs, p\.why \|\| ''\)/.test(tile), 'a concept card, a review tile, or the plain full card');
-ok(/data-ui37-flag="\$\{k\}"/.test(tile) && /ui37-src is-\$\{s\}/.test(tile) && /ui37-from/.test(tile), "UI38's source pills, the Map N pill and Yes / No on every card");
+ok(/data-ui37-flag="\$\{k\}"/.test(tile) && /'ui37-src is-' \+ s/.test(tile) /* 2026-12-30: MAPCARDS3 draws the pills through short() */ && /ui37-from/.test(tile), "UI38's source pills, the Map N pill and Yes / No on every card");
 ok(!/vis4MapCardTilesHTML\(\[p\.id\], defs, \{power: true/.test(b37) && !/ui38ConceptChipHTML\(c\)/.test(b37), 'no chips in the view');
 const plain = fn('ui39PlainTileHTML');
 ok(/large: true, power: true/.test(plain) && /data-rv-kind="ui39"/.test(plain), 'the plain card is full size, with its power badge (UI51: the card opens the editor)');

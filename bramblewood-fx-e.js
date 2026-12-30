@@ -807,7 +807,6 @@ css('return', `
 .fxe-banner .fb-rib::before{left:-22px; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 30% 50%);} .fxe-banner .fb-rib::after{right:-22px; clip-path:polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%);}
 .fxe-banner .fb-sub{margin-top:6px; font:800 14px/1.2 'Baloo 2',system-ui,sans-serif; color:#fff3d0; text-shadow:0 1px 3px rgba(0,0,0,.85); white-space:nowrap;}
 .fxe-glow{z-index:1205; border-radius:14px; background:radial-gradient(ellipse at 50% 45%, rgba(255,246,210,.55), rgba(255,220,140,.18) 50%, transparent 75%); mix-blend-mode:screen;}
-.fxe-newmap{z-index:1226; font:900 13px/1 'Baloo 2',system-ui,sans-serif; color:#2b1d08; background:#ffe08a; padding:4px 8px; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.4); white-space:nowrap;}
 .fxe-scale{z-index:1240; display:grid; place-items:center; align-content:center; perspective:600px;}
 .fxe-scale::before{content:''; position:absolute; inset:-60px; border-radius:50%; z-index:-1; background:radial-gradient(circle, rgba(20,4,2,.82) 30%, rgba(20,4,2,.5) 55%, transparent 72%);}
 .fxe-scale .fs-s{width:86px; height:100px; border-radius:50% 50% 50% 50% / 38% 38% 62% 62%; position:relative; transform-style:preserve-3d;
@@ -1004,20 +1003,6 @@ M.mapCleared_B = function(canvas, opts){
     .to(ban, {opacity:0, duration:.4}, 2.1));
 };
 css('lantern', `.fxe-lantern{filter:drop-shadow(0 0 10px rgba(255,170,80,.95));} .fxe-crit{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)); text-shadow:none;}`);
-// The next map opens: a dotted trail runs from the boss to the map's edge, the way on bounces and says so.
-M.nextMapUnlocked = function(edge, fromEl){
-  const g = G(); if(!edge || !g) return Promise.resolve();
-  const chip = edge.querySelector('span') || edge, b = centre(edge), a = fromEl ? centre(fromEl) : {x:b.x - 140, y:b.y}, dots = [], n = Math.max(6, Math.min(16, Math.round(Math.hypot(b.x - a.x, b.y - a.y)/22)));
-  for(let i = 1; i < n; i++){ const t = i/n, x = a.x + (b.x - a.x)*t, y = a.y + (b.y - a.y)*t - Math.sin(t*Math.PI)*24; const d = bit(x, y, '', 'fxe-dot'); g.set(d, {xPercent:-50, yPercent:-50, scale:0}); dots.push(d); }
-  const lab = layer('fxe-at fxe-newmap', 'New map!'), cr = (canvasOf(edge) || document.body).getBoundingClientRect(); lab.style.left = Math.max(cr.left + 44, Math.min(cr.right - 44, b.x)) + 'px'; lab.style.top = (b.y - 34) + 'px'; g.set(lab, {xPercent:-50, yPercent:-50, opacity:0});
-  return new Promise(res=> g.timeline({onComplete:()=>{ dots.forEach(d=> d.remove()); lab.remove(); g.set(chip, {clearProps:'transform'}); res(); }})
-    .to(dots, {scale:1, duration:.12, stagger:{each:.06, onStart:()=> sound('pawnStep')}})
-    .add(()=>{ ring(b.x, b.y, '#ffe08a', 90, .7); sound('unlockChime'); })
-    .fromTo(chip, {scale:1}, {scale:1.45, duration:.18, yoyo:true, repeat:3, ease:'power1.inOut'})
-    .to(lab, {opacity:1, y:-6, duration:.3}, '<')
-    .to(dots, {opacity:0, duration:.4, stagger:.02}, '+=.4')
-    .to(lab, {opacity:0, duration:.3}, '<.3'));
-};
 // A Dragon Scale is found (S rank on a glinting fight): the scale flips up, a red glint, the count ticks over.
 M.scaleFound = function(opts){
   opts = opts || {}; const g = G(); if(!g) return Promise.resolve();
@@ -1436,9 +1421,8 @@ function snapshot(canvas, map){
   canvas.querySelectorAll(':scope > .map-node').forEach(n=>{ const k = keyOf(n); if(!k || n.classList.contains('kind-tutorial')) return; all.add(k); if(n.classList.contains('done')) done.add(k); if(!n.classList.contains('map-node-hidden') && !n.classList.contains('is-ambush') && !n.classList.contains('is-jumper')) vis.add(k);
     if(n.querySelector('.map-node-scale.is-found')) scales.add(k); });
   canvas.querySelectorAll('.map-subcave:not(.is-locked)').forEach(e=> subs.add(e.dataset.lkey));
-  const edge = canvas.querySelector('.world-edge-right'), nextOpen = !!(edge && !edge.classList.contains('is-locked'));
   let cleared = false; try{ cleared = typeof conquestMapCleared === 'function' ? conquestMapCleared(map.id) : (all.size > 0 && done.size === all.size); }catch(e){}
-  return {done, vis, all, scales, subs, nextOpen, cleared};
+  return {done, vis, all, scales, subs, cleared};
 }
 // Wait until the map is really in front of the player (no results card, loading veil or dialogue over it), then run.
 function whenMapVisible(fn, tries){
@@ -1462,10 +1446,12 @@ async function playReturn(mapId, d, progress){
     if(!cv.isConnected) return;
     // 2026-10-25 (package PL2, owner 22:28 #8): the fights won since this map was last really in view (arena_app's queue, pl2TakeMapMoments)
     // join the ones this session's diff found; each plays its emblem once. window.__pl2MapReturnBusy holds the XP bar until they are done.
-    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
-    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
+    // 2026-12-30 (NAVMAP2, A3): the next map's lock opens before every reward. The win draws the map twice, and a tap on the stop leaves it: go on only on this map, on the canvas now shown.
     window.__pl2MapReturnBusy = true;
     try{
+    for(let gate; (gate = cv.querySelector('.map-gate.is-opening'));){ await mapGateUnlock(gate); cv = document.getElementById('conquestCanvas'); if(!cv || conquestSelectedMap !== mapId) return; }
+    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
+    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
     hideNew(cv, pend);
     for(const k of doneKeys){ const n = q(cv, k); if(!n) continue; const rank = (progress && progress.ranks ? progress.ranks[conquestIdOf(mapId, k)] : null) || qRank[k] || null;
       // 2026-10-24 (package PL1, owner P24-5): a ranked clear shows the normal emblem (M.nodeRankEmblem), not the red wax seal and its chip
@@ -1479,10 +1465,9 @@ async function playReturn(mapId, d, progress){
       else { showNew(cur, k); popNode(n, G()); } }
     for(const k of d.newScales){ const cur = document.getElementById('conquestCanvas'), n = cur && q(cur, k); if(n){ const c = centre(n); ring(c.x, c.y, '#ff6a3a', 100, .7); burst(c.x, c.y, ['🐉','✨','✨'], {dist:34, dur:.6}); await wait(500); } }
     for(const k of d.newSubs){ const cur = document.getElementById('conquestCanvas'), e = cur && cur.querySelector(`[data-lkey="${k}"]`); if(e) await M.lateSideMap(e); }
-    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
+    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur && conquestSelectedMap === mapId){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
       let name = ''; try{ const m = CONQUEST_MAPS.find(x=> x.id === mapId); name = m ? m.name : ''; }catch(e){}
       await M.mapCleared(cur, {name, critters: mv ? [mv, mv, '🐿️', mv, '🦔', mv] : null}); } }
-    if(d.nextOpen){ const cur = document.getElementById('conquestCanvas'), e = cur && cur.querySelector('.world-edge-right'); if(e){ const boss = cur.querySelector(':scope > .map-node.kind-boss, :scope > .map-node.kind-finalboss'); await M.nextMapUnlocked(e, boss); } }
     } finally { window.__pl2MapReturnBusy = false; }
   });
 }
@@ -1501,12 +1486,13 @@ M.hooks.mapShown = function(host, map, canvas, progress, env){
   const now = snapshot(canvas, map), prev = SEEN[map.id]; SEEN[map.id] = now;
   // 2026-10-25 (package PL2, 22:28 #8): fights won while the map was not in view (queued by arena_app) play here even on a first view this session
   let pendQ = false; try{ pendQ = typeof pl2HasMapMoments === 'function' && pl2HasMapMoments(map.id); }catch(e){}
-  const none = ()=> ({newDone:[], newVis:[], chance:new Set(), newScales:[], newSubs:[], cleared:false, nextOpen:false});
+  pendQ = pendQ || !!canvas.querySelector('.map-gate.is-opening');
+  const none = ()=> ({newDone:[], newVis:[], chance:new Set(), newScales:[], newSubs:[], cleared:false});
   if(!prev){ if(pendQ) playReturn(map.id, none(), progress); return; }
   let d = {newDone:[...now.done].filter(k=> !prev.done.has(k)), newVis:[...now.vis].filter(k=> !prev.vis.has(k) && !now.done.has(k)), chance:new Set([...now.all].filter(k=> !prev.all.has(k))),
-    newScales:[...now.scales].filter(k=> !prev.scales.has(k)), newSubs:[...now.subs].filter(k=> !prev.subs.has(k)), cleared:now.cleared && !prev.cleared, nextOpen:now.nextOpen && !prev.nextOpen};
+    newScales:[...now.scales].filter(k=> !prev.scales.has(k)), newSubs:[...now.subs].filter(k=> !prev.subs.has(k)), cleared:now.cleared && !prev.cleared};
   if(d.newDone.length > 4){ if(!pendQ) return; d = none(); } // a big jump (admin unlocks, a restored save): no fanfare (but the queued wins still play)
-  if(pendQ || d.newDone.length || d.newVis.length || d.newScales.length || d.newSubs.length || d.cleared || d.nextOpen) playReturn(map.id, d, progress);
+  if(pendQ || d.newDone.length || d.newVis.length || d.newScales.length || d.newSubs.length || d.cleared) playReturn(map.id, d, progress);
 };
 const WORLD_KEY = 'bramblewood_fxe_world_v1';
 M.hooks.mapWorldShown = function(mainEl, env){

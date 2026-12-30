@@ -661,9 +661,6 @@ function eng19BloomFillText(bc){ bc = bc || {}; const w = (Array.isArray(bc.when
   const L = Math.max(0, Math.round(Number(bc.lumber) || 0)); if(L) parts.push(TX('ui.eng19-bloom-lumber', {n: L}));
   return TX(bc.mode === 'or' && !L ? 'ui.eng19-bloom-any' : 'ui.eng19-bloom-all', {list: parts.join('; ')}); }
 // ENG19 (2026-11-02, owner #15): Grant Shield's line, its groups in order
-function eng19GrantShieldText(t){ t = t || {}; const out = [];
-  [['amount', 'self'], ['adjacent', 'adjacent'], ['surrounding', 'surrounding'], ['allies', 'allies']].forEach(([f, k])=>{ const n = Number(t[f]); if(n > 0) out.push(TX('ui.eng19-gs-' + k, {n})); });
-  return out.join(', '); }
 function bloomCopyToText(bc){ bc = bc || {}; const w = (Array.isArray(bc.when) ? bc.when : [bc.when]).filter(Boolean).map(k=> k === 'kill' ? 'Kill' : k === 'poisonkill' ? 'Poison kill' /* DAUNT2 */ : k === 'death' ? 'Death' /* CARDNEW3 */ : (BLOOM_COND_NAMES[k] || k)); const L = Math.max(0, Math.round(Number(bc.lumber) || 0));
   return (w.join(bc.mode === 'or' ? ' or ' : ' & ')) + (L ? ` + ${L} Lumber` : ''); }
 function parseBloomCopyText(v){ if(v && typeof v === 'object' && !Array.isArray(v)) return v.when ? v : null;
@@ -1310,7 +1307,7 @@ const PASSIVE_DEFS = [
   {key:'iceArrow', category:'evergreen', label:'Ice Arrow', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 0 (after the swings): shoots an icy arrow for ${v||2} cold damage at the enemy facing it (or the nearest). A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   // 2026-10-17 (user: "First creature to have 2x Arrow 2."): how many Arrow shots the card looses (a skill can't be on a card twice).
   // No line of its own: the Arrow line repeats (War Elephant reads "Arrow 2" twice). Set in the card editor as a number.
-  {key:'arrowCount', category:'evergreen', hidden:true, label:'Arrow Count', kind:'number', min:1, defaultValue:2, desc:v=>`Its Arrow fires ${v||2} times a round, each arrow aimed on its own.`},
+  {key:'arrowCount', category:'evergreen', label:TX('ui.skn-flurry'), kind:'number', min:2, defaultValue:2, desc:v=> TX('ui.sk-flurry-count', {k: numOr(v, 2)}), codexNote:TX('ui.sk-flurry-codex')}, // SKILLS2 (2026-12-30): Flurry, was hidden as Arrow Count
   {key:'twinShot', category:'evergreen', label:'Twin Shot', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 0 (after the swings): shoots two arrows for ${v||2} damage each, at two different random enemy units (both at one if there is only one; the bramble if the board is empty). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   {key:'volley', category:'evergreen', label:'Volley', kind:'number', min:1, defaultValue:1, desc:v=>`Every other round while Ready (its first Ready round, then every 2nd), at Speed 0 (after the swings): looses a volley, an arrow for ${v||1} damage at every enemy unit (the bramble if the board is empty). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   // The Bolts (2026-10-15, user: "We need bolts - these might be quite creature-specific. All elemental or status-y. They just
@@ -1572,6 +1569,8 @@ const ACTIVE_PRESETS = [
   {key:'undead', category:'passive', label:TX('ui.eng9-undead-name'), kind:'none', build:()=>({undead:true}), desc:()=> TX('ui.eng9-undead')},
   {key:'thanatosis', category:'passive', label:TX('ui.eng33-thanatosis-name'), kind:'none', build:()=>({thanatosis:true}), desc:()=> TX('ui.eng33-thanatosis'), codexNote:TX('ui.eng33-thanatosis-codex')}, // ENG33 (2026-11-07, owner 11-07 10:25 #12): plays dead once (no death); the ordinary animals that had Undead // 2026-10-19 (package RV, owner 00:19): a true death, then it comes back; ENG9 (2026-10-26, owner #20): it is Undead now (back once, as a token), and Revive N is the graveyard action
 ];
+// SKILLS2 (2026-12-30, owner item 24: "Remove unecessary triggers"; docs/design/skills2-2026-12-30.md a): retired ones no card uses are off the editor, the Codex
+// and the hub; an old card with one still reads and plays. On Hit, On Round Start and On Kill (Creature) read as their survivors (bramblewood-skillparams.js).
 const TRIGGER_DEFS = [
   {key:'onSpawn', label:'On Emerge', desc:'the moment this card is played'},
   // 2026-09-20 correction (found while building Dark Points' "generates N every turn" ability):
@@ -1584,10 +1583,9 @@ const TRIGGER_DEFS = [
   {key:'onReady', label:'On Ready', desc:'the moment this card\'s Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.'},
   {key:'onDeath', label:'On Perish', desc:'the moment this card dies'},
   {key:'onAttacked', label:'On Struck', desc:'every time this card is hit (melee or ranged/skill) and survives'},
-  {key:'onAttack', label:'On Strike', desc:'every time this card commits to attacking this round (before its target resolves)'},
+  {key:'onAttack', label:'On Strike', get desc(){ return TX('ui.trg-strike-desc'); }},
   {key:'onKill', label:'On Kill', desc:'every time this card lands a killing blow in melee combat'},
-  {key:'onRoundStart', label:'On Round Start', desc:'the very start of every round, for as long as this card is on the board'},
-  {key:'onExile', label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
+  {key:'onExile', retired:true, label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
   // onAllySpawn/onEnemySpawn re-scoped (2026-09-27, "Spawn triggers now refer to those spawned
   // from units"): these used to fire whenever a card was played from hand too — now they ONLY
   // fire when another card's ABILITY put a card on the board (the Spawn action, On Death:
@@ -1602,8 +1600,8 @@ const TRIGGER_DEFS = [
   // On Ally/Enemy Ready (2026-09-27, per explicit request: "Then On Ally Ready, On Enemy
   // Ready") — cross-side mirrors of On Ready: fires on every OTHER card (Ally) or every card
   // the opponent controls (Enemy) the moment the READYING card's own Wait first reaches 0.
-  {key:'onAllyReady', label:'On Ally Ready', desc:"every time ANY OTHER card this player controls has its Wait first reach 0 — doesn't fire for this card's own Ready (see On Ready)"},
-  {key:'onEnemyReady', label:'On Enemy Ready', desc:'every time a card the OPPONENT controls has its Wait first reach 0 — the cross-side mirror of On Ally Ready'},
+  {key:'onAllyReady', retired:true, label:'On Ally Ready', desc:"every time ANY OTHER card this player controls has its Wait first reach 0 — doesn't fire for this card's own Ready (see On Ready)"},
+  {key:'onEnemyReady', retired:true, label:'On Enemy Ready', desc:'every time a card the OPPONENT controls has its Wait first reach 0 — the cross-side mirror of On Ally Ready'},
   // On Move (2026-09-27, per explicit request: "Add On Move") — fires on a card the moment
   // its own board position changes because of another card's ability (today: the Swap
   // action repositioning two enemy creatures). Doesn't fire from ordinary board reflow
@@ -1612,16 +1610,15 @@ const TRIGGER_DEFS = [
   // 2026-09-16 batch: seven new hooks. All seven support the optional archetype/type-tag
   // filter (see the card editor's custom-trigger row) — "On Ally Spawn, filtered to Ant" reads
   // as its own trigger in practice even though it's really On Ally Spawn + a condition.
-  // Renamed "Per Turn" -> "On Turn Start" (2026-10-10, user). Its first parameter picks whose turn: both (every
-  // round, the old behaviour), yours or the opponent's. Both sides plan and then resolve together, so "your turn" is
-  // the round where you strike first (initiative alternates every round).
-  {key:'perTurn', label:'Every Turn', desc:"the start of a turn while this card is Ready (Wait 0, not Stunned/Frozen/Asleep/Paralyzed). Pick whose turn: both (every round), yours (the rounds you strike first) or the opponent's (the rounds they strike first)"},
-  {key:'onEnemySpawn', label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
-  {key:'onColumnSpawn', label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
+  // SKILLS2 (2026-12-30, owner item 23: "'On every turn' doesn't have a on your turn vs opposing turn since both turns happen at the same time"): every N
+  // turns (t.every) took the place of the old whose-turn pick.
+  {key:'perTurn', label:'Every Turn', get desc(){ return TX('ui.trg-every-desc'); }},
+  {key:'onEnemySpawn', retired:true, label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
+  {key:'onColumnSpawn', retired:true, label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
   {key:'onAllyDie', label:'On Ally Die', desc:"every time a DIFFERENT card this player controls dies — the flip side of On Perish, which only fires for this card's own death"},
   {key:'onHeal', label:'On Nurse' /* SKFIN (2026-11-19, owner 11-18 23:55: "On Healed / On Heal -> On Nursed / On Nurse"): key unchanged */, desc:'every time this card heals something (including itself, e.g. via Regeneration)'},
   {key:'onHealed', label:'On Nursed' /* SKFIN */, desc:'every time this card is healed, by any source'},
-  {key:'onAllyHealed', label:'On Ally Nursed' /* SKFIN: the same rename, so the three read alike */, desc:'every time a DIFFERENT card this player controls is healed'},
+  {key:'onAllyHealed', retired:true, label:'On Ally Nursed' /* SKFIN: the same rename, so the three read alike */, desc:'every time a DIFFERENT card this player controls is healed'},
   // onDiscard (2026-09-26, "add a new set of basic abilities, triggers, and actions"): the
   // mirror of On Exile for the OTHER way a card leaves the hand without ever touching the
   // board — being pitched/discarded for its resource. Handled entirely client-side inside
@@ -1654,24 +1651,38 @@ const TRIGGER_FAMILIES = [
   {familyKey:'onAlly', label:'On Ally', desc:'something happens to another card THIS PLAYER controls', subs:[
     {key:'onAllyPlayed', sub:'Played'},
     {key:'onAllySpawn', sub:'Spawned'},
-    {key:'onAllyReady', sub:'Ready'},
     {key:'onAllyDie', sub:'Died'},
-    {key:'onAllyHealed', sub:'Nursed'}, // SKFIN (2026-11-19)
   ]},
   {familyKey:'onEnemy', label:'On Enemy', desc:'something happens to a card the OPPONENT controls', subs:[
     {key:'onEnemyPlayed', sub:'Played'},
-    {key:'onEnemySpawn', sub:'Spawned'},
-    {key:'onEnemyReady', sub:'Ready'},
+    {key:'onEnemyEnter', sub:'Enters a slot facing it'},
   ]},
 ];
 function familyOfTriggerKey(key){
   return TRIGGER_FAMILIES.find(f=> f.subs.some(s=>s.key===key));
 }
+const FLURRY_ACTS_APP = ['arrow', 'missile', 'damage']; // the actions a Flurry can repeat (the engine's FLURRY_ACTS)
+// SKILLS2 (2026-12-30): a trigger's own parameters: its pickers (field -> [value, label]) and how its name reads with them ("Every 2 Turns", "On Bramble Struck",
+// "On Affliction (Poison)", "At 25% Health"). One place for the editor, the card line and the tooltip.
+const TRIG_PARAMS = {
+  perTurn: {every: ()=> [['', 'every turn'], ['2', 'every 2 turns'], ['3', 'every 3 turns']]},
+  onBramble: {whose: ()=> [['', "the enemy's"], ['own', 'yours']]},
+  onLow: {at: ()=> [['75', '75%'], ['', '50%'], ['25', '25%']]},
+  onAfflict: {status: ()=> [['', 'any status'], ...['poison', 'bleed', 'burn', 'decay', 'freeze', 'sleep', 'paralyze', 'stun', 'blind', 'confuse', 'shock', 'fragile', 'feeble'].map(k=> [k, trigStatusName(k)])]},
+};
+function trigStatusName(k){ return TX('ui.eng36-st-' + ({poison:'venom', fragile:'brittle'}[k] || k)); }
+function triggerName(t){ const d = TRIGGER_DEFS.find(x=> x.key === (t && t.on)); if(!d) return '';
+  if(t.on === 'onCharge') return `${d.label} ${Math.max(1, Math.floor(Number(t.n) || 1))}`; // SKAUD1: Charge N
+  if(t.on === 'perTurn' && t.every > 1) return TX('ui.trg-every-n', {n: t.every});
+  if(t.on === 'onBramble' && t.whose === 'own') return TX('ui.trg-bramble-own');
+  if(t.on === 'onLow' && t.at && Number(t.at) !== 50) return TX('ui.trg-low-at', {n: t.at});
+  if(t.on === 'onAfflict' && t.status) return TX('ui.trg-afflict-of', {status: trigStatusName(t.status)});
+  return t.filterArchetype ? `${d.label} (${t.filterArchetype} only)` : d.label; }
 // The top-level "On" dropdown's own option list: every family (once each) plus every
 // TRIGGER_DEFS entry that ISN'T inside a family (those stay single, standalone picks).
-function topLevelTriggerOptions(){
+function topLevelTriggerOptions(cur){
   const familyKeys = new Set(TRIGGER_FAMILIES.flatMap(f=>f.subs.map(s=>s.key)));
-  const standalone = TRIGGER_DEFS.filter(t=>!familyKeys.has(t.key)).map(t=>({value:t.key, label:t.label, desc:t.desc}));
+  const standalone = TRIGGER_DEFS.filter(t=>!familyKeys.has(t.key) && (!t.retired || t.key === cur)).map(t=>({value:t.key, label:t.label, desc:t.desc}));
   const families = TRIGGER_FAMILIES.map(f=>({value:f.familyKey, label:f.label, desc:f.desc}));
   return [...standalone, ...families];
 }
@@ -1692,6 +1703,12 @@ function topLevelTriggerOptions(){
 // (e.g. adding 'all') to widen it per-action. whoOptions defaults to ['self','ally','enemy'].
 // 2026-10-18 (user: "Targets: Ally, Enemy, Kin, Any"): the default is now Self / Ally / Opponent / Kin / Any. Kin = your own units
 // that share a Type with this card (never the card itself), the rule Esprit uses; the engine reads it as Ally narrowed to Kin.
+// SKILLS2 (2026-12-30, owner item 24: "differentiate grant and gain. Gain is only ever self. Otherwise, its the same thing - you gain a passive skill w/ selectable
+// params"): the editor's Do list shows Gain (this unit) and Grant (others), then what: stats, Shield, a skill, Sturdy / Mighty for N rounds, extra turns. The stored
+// action keys stay (buff, shield, grant, harden, embolden, grantFastForward); who 'self' is what makes it a Gain.
+const GRANT_SUBS = ['adjacent', 'random', 'furthest', 'beside', 'around', 'all'];
+const GRANT_ACTS = {buff:'stats', shield:'shield', grant:'skill', harden:'sturdy', embolden:'mighty', grantFastForward:'turns'};
+function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy'; }
 const ACTION_DEFS = [
   // 'target' generalized to who/sub (was: random enemy / opposite creature / all enemies only —
   // now also Self/Ally, so e.g. a card can genuinely hit its own HQ... no, itself, or an ally,
@@ -1721,7 +1738,7 @@ const ACTION_DEFS = [
   // single-stat buff, same as before. The 3 canonical cards that used the old self-only actions
   // were migrated to who:'self' with the matching amount field; the 0 that used buffAlly needed
   // no migration.
-  {key:'buff', label:TX('ui.skn-empower') /* DEC20-SKILLS (2026-11-19, owner SKN1-11 a): Empower: {who} {what}; the key stays buff */, fields:['who','sub','targets','amount','amount2'], desc:'Give +Attack/+Health to a target: yourself, an ally, your Kin or an enemy. Effects last for good unless they say "until end of turn".'},
+  {key:'buff', label:TX('ui.skn-empower') /* DEC20-SKILLS (2026-11-19, owner SKN1-11 a): Empower: {who} {what}; the key stays buff */, fields:['who','sub','targets','amount','amount2'], subOptions:GRANT_SUBS, desc:'+Attack / +Health for good.'},
   // Debuff (2026-09-30, generalizes the old Debuff Attack the same way, now also lowering Health
   // — floored at 1, it weakens rather than kills; pair with Deal damage or Exile for an actual
   // kill) so Buff and Debuff are exact mirrors of each other. Self-targeting a debuff always lands
@@ -1757,10 +1774,7 @@ const ACTION_DEFS = [
   {key:'stunPlayer', label:'Player Stun', fields:['count'], desc:"The enemy player skips their turn: they can't play cards until the next round."},
   {key:'cleanse', label:'Cleanse', fields:['amount','who','sub','targets'], desc:"Cleanse N: remove up to N harmful counters from the chosen target (this card by default): a curse on its cell first, then Poison, Bleed, Decay, Corrosion, Scar, Expose and the skip-a-turn statuses. Leave the amount empty to remove everything."},
   // Shield (2026-10-14, user: "As an action - On X, Shield N"): N Shield (temporary Health) on itself, an ally, or every ally (sub All).
-  {key:'shield', label:'Shield', fields:['amount','who','sub','targets'], whoOptions:['self','ally','kin'], subOptions:['adjacent','random','furthest','all'], desc:'Give Shield N: temporary Health that soaks damage before Health does and never comes back once spent (not Armor). This card by default; Ally + All shields every ally, Kin + All every one of your Kin.'},
-  // Grant Shield (ENG19, 2026-11-02, owner 22:15 #15): one number per group (itself / adjacent / around it / every ally), any together. Engine:
-  // the 'grantShield' action; prices: canonical/skill-costs.json grantShield(.adjacent / .surrounding / .allies). On no card yet (decision ENG19-2).
-  {key:'grantShield', get label(){ return TX('ui.eng19-act-grant-shield'); }, fields:['amount', 'gsAdjacent', 'gsSurrounding', 'gsAllies'], get desc(){ return TX('ui.eng19-act-grant-shield-desc'); }},
+  {key:'shield', label:'Shield', fields:['amount','who','sub','targets'], whoOptions:['self','ally','kin'], subOptions:GRANT_SUBS, desc:'Shield N: temporary Health that soaks damage before Health does and never comes back once spent (not Armor).'},
   // Fire on hit (2026-10-16, user: "New action: On Attack, Burn 1 Lumber, Deal N extra fire damage on hit. (Meant for Map 20)").
   // The Burn 1 Lumber step is the trigger's "Pay" field (t.cost = 'burnLumber'), open to every action ("Burn 1 Lumber, Heal ally N").
   {key:'fireHit', label:'Fire on hit', fields:['amount'], desc:"Pair with On Strike: this attack's hit also deals N fire damage to what it hits (a unit, or the bramble)."},
@@ -1772,7 +1786,6 @@ const ACTION_DEFS = [
 ACTION_DEFS.push(
   {key:'duplicate', get label(){ return TX('ui.act3-duplicate'); }, fields:['who','sub'], whoOptions:['self','ally','enemy'], subOptions:['adjacent','random','furthest'], get desc(){ return TX('ui.act3-duplicate-desc'); }},
   {key:'devourGrave', get label(){ return TX('ui.act3-devour-grave'); }, fields:['amount','amount2'], get desc(){ return TX('ui.act3-devour-grave-desc'); }},
-  {key:'buffAll', get label(){ return TX('ui.act3-buff-all'); }, fields:['amount','amount2'], get desc(){ return TX('ui.act3-buff-all-desc'); }},
   {key:'stench', get label(){ return TX('ui.skn-stench'); }, fields:['amount','who','sub'], subOptions:['adjacent','random','all','area'], get desc(){ return TX('ui.act3-stench-desc'); }},
   {key:'silence', get label(){ return TX('ui.skn-silence'); }, fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], get desc(){ return TX('ui.act3-silence-desc'); }},
   {key:'stymie', get label(){ return TX('ui.skn-stymie'); }, fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], get desc(){ return TX('ui.act3-stymie-desc'); }},
@@ -1830,12 +1843,13 @@ PASSIVE_DEFS.push(
 );
 TRIGGER_DEFS.push(
   {key:'onEnemyEnter', label:TX('ui.trg-on-enemy-enter'), desc:TX('ui.trg-on-enemy-enter-desc')},
-  {key:'onHit', label:TX('ui.trg-on-hit'), desc:TX('ui.trg-on-hit-desc')},
-  {key:'onKillCreature', label:TX('ui.trg-on-kill-creature'), desc:TX('ui.trg-on-kill-creature-desc')},
+  // SKILLS2 (2026-12-30, owner item 24: "help me think of 1-3 more useful triggers"; rules in bramblewood-engine.js, the SKILLS2 block; names are proposals)
+  {key:'onBramble', label:TX('ui.trg-bramble'), desc:TX('ui.trg-bramble-desc')},
+  {key:'onAfflict', label:TX('ui.trg-afflict'), desc:TX('ui.trg-afflict-desc')},
+  {key:'onLow', label:TX('ui.trg-low'), desc:TX('ui.trg-low-desc')},
 );
 ACTION_DEFS.push(
   {key:'exploit', label:TX('ui.act-exploit'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-exploit-desc')},
-  {key:'poisonTick', hidden:true, retired:true /* EN4 (2026-10-23, owner 23:45: "No need for Poison Tick, cause you can just do Pulse N"): reads as Pulse; en4MigrateCard moves a card off it */, label:TX('ui.act-poison-tick'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-poison-tick-desc')},
   {key:'pulse', label:TX('ui.act-pulse'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-pulse-desc')}, // EN4 (2026-10-23, owner 23:45): Poison and Bleed tick N times
 );
 sk1Patch(ACTION_DEFS, 'expose', {desc:TX('ui.act-expose-desc')});
@@ -2267,7 +2281,7 @@ ACTION_DEFS.push(
   {key:'rend', label:TX('ui.act-rend'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-rend-desc')},
   {key:'enfeeble', label:TX('ui.act-enfeeble'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-enfeeble-desc')},
   {key:'weaken', label:TX('ui.act-weaken'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-weaken-desc')},
-  {key:'grant', label:TX('ui.act-grant'), fields:['grantSkill','who','sub','targets'], whoOptions:['ally','self','kin'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-grant-desc')});
+  {key:'grant', label:TX('ui.act-grant'), fields:['grantSkill','who','sub','targets'], whoOptions:['ally','self','kin'], subOptions:GRANT_SUBS, desc:TX('ui.act-grant-skill-desc')});
 Object.assign(SKILL_ICON, {paralysisPowder:'⚡', rend:'💔', enfeeble:'🪶', armourer:'⚒️', weaponsmith:'🛠️', guard:'⛑️' /* BALDEC1 */});
 sk1Patch(PASSIVE_DEFS, 'weaken', {codexNote:TX('ui.sk-weaken-codex')}); // BALDEC1 (2026-12-15, decision WEAKEN1-1 a): never below 1 Attack
 // ==== FOCUS2 (2026-11-20, owner 00:39: "regarding our 2x and halvers (4 skills total) - we need 4 skills to apply them"; rules in bramblewood-engine.js
@@ -2279,8 +2293,8 @@ PASSIVE_DEFS.push(
   {key:'embolden', category:'evergreen', label:TX('ui.skn-embolden'), kind:'number', min:1, defaultValue:1, desc:v=> focus2Line('embolden', v), codexNote:TX('ui.sk-embolden-codex')});
 // (SKNEW1, 2026-12-12: Enfeeble's On Hit line is its {when: hit} kind's now, enfeebleHit, in the SKNEW1 block)
 ACTION_DEFS.push(
-  {key:'harden', label:TX('ui.act-harden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-harden-desc')},
-  {key:'embolden', label:TX('ui.act-embolden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-embolden-desc')});
+  {key:'harden', label:TX('ui.act-harden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:GRANT_SUBS, desc:TX('ui.act-harden-desc')},
+  {key:'embolden', label:TX('ui.act-embolden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:GRANT_SUBS, desc:TX('ui.act-embolden-desc')});
 Object.assign(SKILL_ICON, {harden:'🗻', embolden:'💪'}); // neither shared with another skill
 // 2026-11-27 (SKILLS3-B, SKILLS3-10; rules in bramblewood-engine.js SK3B_FORMS, prices in canonical/skill-costs.json): the ⬆️ On Play and 💀 On Death
 // forms of the four status skills, kinds "when" of their family (the label is the skill's name after the trigger's icon). On no card.
@@ -2451,21 +2465,7 @@ function sk1MigrateSiege(c){
 //   GD2-1 (owner: "Spellward."): effects.spellshield -> effects.spellward;
 //   TR-6 (owner: "remove Enraged ... Rage - {...} means the typical effects of Rage, PLUS {...}"): a transform {name:'enraged', gain} ->
 //   Rage plus effects.rageGrant = gain (no gain: plain Rage).
-// EN4 (2026-10-23, owner 23:45: "No need for Poison Tick, cause you can just do Pulse N, default 1."): a card with the retired Poison Tick
-// action moves to Pulse with the same N: an On Hit trigger aimed at the unit it hit becomes the Pulse N keyword, any other becomes the Pulse
-// action (the engine reads an unmoved one as Pulse too).
-function en4MigrateCard(c){
-  const e = c && c.effects, ts = e && Array.isArray(e.triggers) ? e.triggers : null; if(!ts || !ts.some(t=> t && t.do === 'poisonTick')) return c;
-  const ne = Object.assign({}, e), keep = [];
-  ts.forEach(t=>{ if(!t || t.do !== 'poisonTick'){ keep.push(t); return; }
-    const n = Math.max(1, Number(t.amount) || 1);
-    if(t.on === 'onHit' && (t.who || 'enemy') === 'enemy' && t.sub === 'subject' && !t.keyword && ne.venomPulse == null) ne.venomPulse = n;
-    else keep.push(Object.assign({}, t, {do:'pulse'})); });
-  ne.triggers = keep; if(!keep.length) delete ne.triggers;
-  return Object.assign({}, c, {effects: ne});
-}
 function enMigrateCard(c){
-  c = typeof en4MigrateCard === 'function' ? en4MigrateCard(c) : c; // EN4 (2026-10-23)
   const e = c && c.effects; if(!e || !(e.spellshield != null || (e.transform && typeof e.transform === 'object' && e.transform.name === 'enraged'))) return c;
   const ne = Object.assign({}, e);
   if(ne.spellshield != null){ if(ne.spellshield && ne.spellward == null) ne.spellward = ne.spellshield; delete ne.spellshield; }
@@ -2749,7 +2749,7 @@ const ELEMENTAL_STATUS_MAP = [
 // maybeSpeak's card-speech branch) so the two can never drift on trigger names or slot count.
 const CUSTOM_SPEECH_TRIGGERS = [
   {key:'onSpawn', label:'On Emerge'},
-  {key:'onHit', label:'On Hit'},
+  {key:'onHit', label:'On Struck'}, // SKILLS2 (2026-12-30): it is hit, the trigger's word for it
   {key:'onAttack', label:'On Strike'},
   {key:'onDeath', label:'On Perish'},
   {key:'onSkill', label:'On Skill'},
@@ -3393,7 +3393,7 @@ function ui33TriggerGloss(eff, usedFn){
     ts.forEach(t=>{ const tDef = t && TRIGGER_DEFS.find(x=> x.key === t.on); if(!tDef || t.on === 'onSacrifice' || t.on === 'onPitch') return;
       const pv = (()=>{ try{ return triggerPreviewText(t); }catch(e){ return ''; } })(), ci = pv.indexOf(', '), det = ci >= 0 ? pv.slice(ci + 2) : pv; if(!det) return;
       const used = !!(usedFn && usedFn(t)), body = `${escapeHtml(i18nHtmlText(tDef.desc))} — ${escapeHtml(i18nHtmlText(det.replace(/\.$/, '')))}.`;
-      rows.push(`<div class="ui33-trg"><b class="kw kw-term">${escapeHtml(i18nHtmlText(tDef.label))}</b>: ${used ? `<span class="sk-used">${body}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>` : body}</div>`); });
+      rows.push(`<div class="ui33-trg"><b class="kw kw-term">${escapeHtml(i18nHtmlText(triggerName(t)))}</b>: ${used ? `<span class="sk-used">${body}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>` : body}</div>`); });
     return rows;
   }catch(e){ return []; }
 }
@@ -3877,7 +3877,7 @@ Object.assign(SKILL_TEXT, {king: (v, n, e)=> TX('ui.sk-king', {skills: grantText
   tribute: v=> TX('ui.sk-tribute', {n: numOr(v, 1)}), kingSlayer: v=> TX('ui.sk-king-slayer', {n: numOr(v, 1)})});
 { const u0 = SKILL_TEXT.usurper; if(u0) SKILL_TEXT.usurper = (v, n, e)=> u0(v, n, e) + ' ' + TX('ui.sk-usurper-crown'); }
 TRIGGER_DEFS.push({key:'onCharge', label:TX('ui.trg-charge'), desc:TX('ui.sk-charge-clock')}); // SKAUD1 (2026-11-18, owner note "Move it to triggers instead"): Charge N is a trigger line ({on:'onCharge', n})
-TRIGGER_DEFS.push({key:'onEnterSlot', label:TX('ui.trg-enter-slot'), desc:TX('ui.trg-enter-slot-desc')});
+TRIGGER_DEFS.push({key:'onEnterSlot', retired:true, label:TX('ui.trg-enter-slot'), desc:TX('ui.trg-enter-slot-desc')});
 Object.assign(SKILL_TEXT, SK2_LINE); // Package SK2 (2026-10-19): the short card lines (each under 20 words; the rest is the Codex note)
 function numOr(v, d){ return v === true || v == null ? d : (Number(v) || d); }
 // Pounce's amount in words (2026-10-16): "5", "<Att>" (its Attack) or "<Hp>" (its Health); an editor row value [mode, n] too.
@@ -4064,9 +4064,19 @@ function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adm
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
 function plainSkillDefKeys(){ const n = SKILL_DEFS.length + PASSIVE_DEFS.length; if(plainDefMemo && plainDefMemo.n === n) return plainDefMemo.set;
   const set = new Set(); SKILL_DEFS.concat(PASSIVE_DEFS).forEach(p=>{ if(p && p.key && p.label && !p.retired && !p.get) set.add(p.key); }); plainDefMemo = {n, set}; return set; }
+// 2026-12-30 (package BATTLE3, owner #22): one premiere rule for an enemy card in a map fight. A skill premieres on the first map of the owner's table (MAP_FOCUS_SKILLS),
+// or at its SKILL_REVEAL_MAP row if the table has none; triggers premiere on Map 2. Your own cards are never touched by it (you own them and have read them).
+const BT3_TRIGGER_KEY = /^(triggers|on(Death|Attacked|Spawn|Ready)\w*)$/;
+function premiereMapOf(k){ if(BT3_TRIGGER_KEY.test(k)) return 2; const base = k.replace(/(Grant|Hp)$/, '');
+  for(let n = 0; n < 60; n++){ const row = (mapFocusCfg && mapFocusCfg[n]) || MAP_FOCUS_SKILLS[n]; if(row && row.includes(base)) return n; }
+  return SKILL_REVEAL_MAP[base] ? SKILL_REVEAL_MAP[base].from : 0; }
+const bt3Foe = d=> d && Object.assign({}, d, {_foe: true});
+function bt3Unpremiered(d){ const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(!d._foe || !m || !m.conquestNode || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return [];
+  const n = mapNumberOf(m.conquestNode.mapId); return n == null ? [] : Object.keys(d.effects).filter(k=> skillValOn(d.effects[k]) && premiereMapOf(k) > n); }
 function hiddenSkillsOf(d){ const e = d && d.effects; if(!e) return []; const h = hiddenSkillSet();
   const out = h.size ? [...h].filter(k=> skillValOn(e[k]) || (SKILL_REVEAL_PARTS[k]||[]).some(x=> skillValOn(e[x]))) : [];
-  undiscoveredSkillsOf(d).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
+  undiscoveredSkillsOf(d).concat(bt3Unpremiered(d)).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
 // Per-card / per-field reveal (2026-10-18, package U, user: "I think Quarry mole's effects are '?' until Map 0 is complete." and
 // "Psychic Dampener is ? until you win Map 41+."): a card (canonical/cards.json) or a field effect (FIELD2) can carry
 //   revealAfter: {map:'m1'}   -> until that map is cleared (m1 = Map 0, the Outskirts), or
@@ -4183,7 +4193,8 @@ function describeEffects(def, liveCard, opt){
         lines.push(`${ic(p.key)}${p.label}${valSuffix(v)}${br ? ` – ${escapeHtml(TX('ui.en6-bramble'))}` : ''}${tips.map(t=> ` – ${escapeHtml(TX('ui.en7-' + t))}`).join('')} — ${br ? escapeHtml(TX('ui.en6-shot-bramble-line', {n: numOr(v, 1)})) : skillText(p, v, e)}${tips.map(t=> ' ' + escapeHtml(TX('ui.en7-shot-' + t + '-line', {n: Math.max(1, numOr(e[t], 0))}))).join('')}`); return; } }
     if(p.key==='arrowCount') return; // 2026-10-17: read on the Arrow line, which repeats
     if(p.key==='devour') return; // ENG28 (2026-11-07): its editor row is new; its line is the Devour line above
-    if(p.key==='arrow' && Number(e.arrowCount) > 1){ const nA = Math.min(4, Math.round(Number(e.arrowCount))); for(let k = 0; k < nA; k++) lines.push(`${ic('arrow')}${p.label}${valSuffix(v)} — ${k ? 'A second bow on the same back: another arrow, aimed on its own.' : skillText(p, v, e)}`); return; } // "2x Arrow 2" (2026-10-17)
+    if((p.key==='arrow' || p.key==='archer') && Number(e.arrowCount) > 1){ const f = {n: numOr(v, 1), k: Math.min(8, Math.round(Number(e.arrowCount)))}; // SKILLS2 (2026-12-30, owner C-6: "Flurry of Arrows 2 (x5)"); was the Arrow line, repeated
+      lines.push(`${ic(p.key)}${escapeHtml(TX('ui.flurry-arrows', f))} — ${p.key === 'archer' ? escapeHtml(TX('ui.sk-flurry-archer', f)) : escapeHtml(TX('ui.sk-flurry', f))}`); return; }
     // Zeitgeber advanced forms (2026-10-15): "Diurnal – {Evasive, Thorns 1}", "Tide – {+5/+5, Evasive}, {Armor 2}", "Full Moon – {…}".
     if(p.key==='diurnalGrant' || p.key==='nocturnalGrant' || p.key==='fullMoonGrant'){ const g = e[p.key]; const nmZ = p.key==='diurnalGrant' ? 'Diurnal' : p.key==='nocturnalGrant' ? 'Nocturnal' : 'Full Moon';
       const gl = escapeHtml(grantText(g) || 'nothing'); // 2026-10-16 (user: "Don't put {} ... inside"): the picks read in the sentence
@@ -4255,7 +4266,7 @@ function describeEffects(def, liveCard, opt){
   }
   if(e.render) lines.push(e.render.trigger==='onReady' ? `On Ready: lowers the opposing creature's Attack by ${e.render.amount}.` : `${ic('render')}Render${valSuffix(e.render.amount)} — ${SKILL_TEXT.render(e.render.amount)}`); // 2026-10-16 skill audit
   if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
-    const tDef = TRIGGER_DEFS.find(x=>x.key===t.on), aDef = ACTION_DEFS.find(x=>x.key===t.do) || (t.do === 'exileSelf' ? ACTION_DEFS.find(x=>x.key==='exile') : null); // 2026-11-07 (package UI33, owner 23:22): exileSelf (Unremembered Heron) has no ACTION_DEFS row of its own, so its line was dropped
+    const tDef = TRIGGER_DEFS.find(x=>x.key===t.on), aDef = ACTION_DEFS.find(x=>x.key===t.do);
     if(!tDef||!aDef) return;
     // Bugfix 2026-09-30 (explicit report: "(1)/1 should be displayed simply as 1/1"): this used
     // to hand-build its own cruder "Label (amt)/amt2" string here, completely unaware of the
@@ -4286,7 +4297,7 @@ function describeEffects(def, liveCard, opt){
     if(t.count!=null && t.do!=='spawnCard' && t.do!=='drawCard' && !/×\d/.test(detail)) detail = detail.replace(/\.$/, '') + ` ×${t.count}.`;
     if(t.nameMatch) detail = detail.replace(/\.$/, '') + ` — only when the triggering card is named "${t.nameMatch}" (${t.matchMode==='exact'?'exact match':'contains'}).`;
     // 2026-11-27 (SKILLS3-B, SKILLS3-1): On Play, On Death and On Pitch lines lead with their icon (trigLeadIcon); Sacrifice - {} and Scavenge - {} keep their framing
-    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${tDef.label}: ${detail}` : `${tDef.label}: ${detail}`);
+    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
   });
   if(def.dmgType && def.dmgType!=='physical' && !terse) lines.push(`Its attacks deal ${dmgWord(def.dmgType)}damage.`);
   // Resist can live in the legacy top-level array or the new effects.resist box (see
@@ -8108,15 +8119,16 @@ function eng28LaterSkillsHTML(d){
     const rows = lvl11LaterRows(d); if(!rows.length) return '';
     // UIQ1 (2026-11-20, owner 11-20 00:01): one line, the "?" with its text (the skill stays hidden; Admin Mode names them in the tooltip)
     // UIQ2 (2026-11-21, owner 22:03 #2: "don't say which level, just say, learns a skill at a higher level")
-    const say = TX('ui.uiq1-learns'), t = adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
+    const say = TX('ui.bt3-learns-level', {n: Math.min(...rows.map(x=> x.lvl))}), t = /* BATTLE3 (2026-12-30, owner #22): says which level */ adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
     return `<div class="eng28-later-row"><span class="skill-q eng28-later" title="${escapeAttr(t)}" aria-label="${escapeAttr(say)}">?</span><span class="uiq1-q-text">${escapeHtml(say)}</span></div>`;
   }catch(e){ return ''; }
 }
 function fullCardHTML(defId, liveCard, opts){
   opts = opts || {};
   // 2026-11-07 (package UI24, owner 11-06 23:35 #2): the card editor's preview passes its unsaved draft (opts.draftDef), so the hover details follow the skills being edited
-  const d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId]; // 2026-10-21 (package ED): an enemy card at its fight's level
+  let d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId]; // 2026-10-21 (package ED): an enemy card at its fight's level
   if(!d) return '';
+  if(opts.foe) d = maskHiddenSkills(bt3Foe(d)); // BATTLE3 (2026-12-30)
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null; // ENG28 (2026-11-07, owner 22:16 #4): the printed card, its spent one-shots marked used
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
@@ -8420,7 +8432,7 @@ function castleHoverHTML(hqSide){
       // all skills as is"): a unit on the board shows its card as printed (its Attack and Health at its level, every skill it was printed with);
       // what happened to it in this fight (damage, buffs, statuses, a lost skill) stays on its tile. Only its own hit log is still added.
       const liveForLog = liveCardFromHoverEl(el);
-      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead')) /* 2026-12-19 (PIPS5) */, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
+      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, foe: !!(matchState && el.closest('.board-row.enemy, .grave-peek.is-theirs')), sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead')) /* 2026-12-19 (PIPS5) */, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
       if(!html) return;
       pop.innerHTML = html;
       pop.classList.toggle('show-levels', !!el.closest('.show-levels, #nestGrid, #forgePool'));
@@ -10330,7 +10342,7 @@ function costBadgeParts(d){
   const parts = [];
   // 2026-10-06 (user: "don't show 'Lumber 1' - just drawing 1 lumber is enough"): cost as pips,
   // one log per Lumber (a number only past 4, where pips stop being readable at a glance).
-  if(d.cost>0) parts.push(pipsHTML('🪵', d.cost, 'lumber')); // 2026-09-22: cost is paid in Lumber now, not Gold — see costOfCard's call sites in bramblewood-engine.js
+  if(d.cost>0 && !(d.effects||{}).gorge) parts.push(pipsHTML('🪵', d.cost, 'lumber')); // BATTLE3 (2026-12-30): a card that costs nothing (Gorge) has no pip // 2026-09-22: cost is paid in Lumber now, not Gold — see costOfCard's call sites in bramblewood-engine.js
   if(d.graceCost>0) parts.push(`🕊️${d.graceCost}`);
   if(d.prayerReq>0) parts.push(`🙏${d.prayerReq}`);
   if(d.devilryCost>0) parts.push(`★${d.devilryCost}`);
@@ -10520,7 +10532,7 @@ const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw'
 // 2026-12-15 (package BGROLL1): tentative art 2026-12-15 (the owner's later picks swap it; docs/art/bgroll1/README.md): TENT_FLOOR = the pilot top-down floors (art/tentative/floor-<id>.png, wide, replace the square ground);
 // TENT_BG = eye-level battle backgrounds (art/tentative/bg-<id>.png) shown AROUND the board (body.fight-art, syncFightBackdrop); the old floors, grounds and maps stay in art/.
 const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);
-const TENT_BG = new Set(["m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
+const TENT_BG = new Set(["mg","ms","mm","mz","mn","mjd","mlb","mx","mtut" /* 2026-12-30 ART33: the submaps' and tutorial's own eye-level views */,"m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
   if(document.getElementById('art19Css')) return;
@@ -10693,19 +10705,19 @@ function hpStatHTML(n, hp, max, own){ const c = hp < max ? 'amend-down' : amendC
 function armorN(v){ return v === true ? 1 : Math.max(0, Math.round(Number(v)||0)); }
 const SHIELD_MARK = {up:'<path class="mk" d="M10 6.5v8M6 10.5h8"/>', down:'<path class="mk" d="M11.5 2 8 9.5l4 2.5-3 8.5"/>', magic:'<path class="mk fill" d="M10 5.5 14 10.5l-4 5-4-5z"/>'};
 function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
-  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.3 18.7 4v6.5c0 5.2-3.6 8.7-8.7 10.3C4.9 19.2 1.3 15.7 1.3 10.5V4z"/>${mark}</svg>`; }
-// up to 4 shields, the added ones green; a lowered count all red; from 5 (or broken to 0) one shield with the number
+  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 3.6V11c0 4.9-3.7 8.2-8.8 10-5.1-1.8-8.8-5.1-8.8-10V3.6z"/><path class="half" d="M10 1.2 18.8 3.6V11c0 4.9-3.700 8.200-8.800 10z"/>${mark}</svg>`; }
+// 2026-12-30 (package BATTLE3, owner #20: "The armor symbol is not clear"): one big two-tone shield with the number on it (none at 1), not a row of tiny ones
 function shieldRunHTML(now, own, magic){
   if(!(now > 0) && !(own > 0)) return '';
-  const c = amendCls(now, own);
+  const c = amendCls(now, own), num = now !== 1;
   const label = magic ? `${TX('ui.skn-magic-armor')} ${now}: ${TX('ui.eng9-magic-armor', {n: now})}` : `${skillDefOf('armor').label} ${now}: ${TX('ui.eng9-armor', {n: now})}`;
-  const body = now >= 5 || now <= 0 ? shieldSVG(c, magic) + `<b class="ar-n${c ? ' ' + c : ''}">${now}</b>` : Array.from({length: now}, (_, i)=> shieldSVG(now < own ? c : i >= own ? 'amend-up' : '', magic)).join('');
-  return `<span class="ar-run${magic ? ' ar-magic' : ''}${now >= 5 || now <= 0 ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${body}</span>`;
+  return `<span class="ar-run${magic ? ' ar-magic' : ''}${num ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${shieldSVG(c, num ? false : magic)}${num ? `<b class="ar-n">${now}</b>` : ''}</span>`;
 }
 function armorRowHTML(now, own, magic, ownMagic){ const h = shieldRunHTML(now, own, false) + shieldRunHTML(magic, ownMagic, true); return h ? `<span class="armor-row">${h}</span>` : ''; }
 // a def's row; live = {armor, magic} from the engine on a board card
 function armorRowOf(d, live){
   const e = (maskHiddenSkills(d).effects) || {}, o = (ownDefOf(d).effects) || {};
+  if(d._foe && ['armor', 'magicArmor'].some(k=> (d.effects||{})[k] && !e[k])) return ''; // BATTLE3 (2026-12-30): a hidden Armor draws no shield
   const own = armorN(o.armor), ownM = armorN(o.magicArmor);
   return armorRowHTML(live ? live.armor : armorN(e.armor), e.armor === undefined && !live ? 0 : own, live ? live.magic : armorN(e.magicArmor), e.magicArmor === undefined && !live ? 0 : ownM);
 }
@@ -10863,32 +10875,28 @@ function poisonTagHTML(d){
 // greyed out"): one ⚡→X chip per custom trigger, X being what it does (🪦 for anything that works the graveyard). On the
 // board, a reactive trigger is off while its card is still Waiting (the engine's rule), and its ⚡ greys out.
 const TRIGGER_ALWAYS_ON = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge']); // + Sacrifice and Charge (2026-10-14)
+TRIGGER_ALWAYS_ON.add('onLow'); // SKILLS2 (2026-12-30): once a fight, Waiting too
 TRIGGER_ALWAYS_ON.add('onAction'); // Package BX (2026-10-21): it only fires on a unit that is acting (the engine's ALWAYS_ON_HOOKS)
 function triggerActionEmoji(t){
   const defs = getCardDefs();
   switch(t.do){
     case 'spawnCard': return (defs[t.defId] && defs[t.defId].icon) || '🐣';
     case 'damage': return (t.who==='enemy' && t.sub==='random') ? '🏹' : '💥';
-    case 'missile': return '🏹';
+    case 'missile': case 'arrow': return '🏹';
     case 'positionBeam': return '🌈'; // 2026-10-19 (package EE)
     case 'gain': return ({lumber:'🪵', grace:'🕊️', stone:'🪨', devilry:'★'})[t.resource||'lumber'] || '🪵';
-    case 'gainGold': case 'gainLumber': return '🪵';
-    case 'gainGrace': return '🕊️';
-    case 'gainDevilry': return '★';
-    case 'gainStone': return '🪨';
     case 'exileGrave': return '🪦';
-    case 'exileSelf': return '🪦';
-    case 'exile': return t.who==='self' ? '🪦' : '🌫';
+    case 'exile': return whoOfAction(t)==='self' ? '🪦' : '🌫';
     case 'drawCard': return '🂠';
-    case 'buff': case 'buffAttack': case 'buffHealth': case 'buffAlly': return '💪';
-    case 'debuff': case 'debuffAttack': return '🔻';
+    case 'buff': return '💪';
+    case 'debuff': return '🔻';
     case 'poison': return '☠';
     case 'bleed': return '🩸';
     case 'expose': return '🎯';
     case 'stun': return '💫';
     case 'stunPlayer': return '🚫';
     case 'heal': return '💚';
-    case 'shield': case 'grantShield': return '💠'; // + Grant Shield (ENG19)
+    case 'shield': return '💠';
     case 'rebuild': return '🔨'; // Rebuild castle (2026-10-17)
     case 'cleanse': return '🫧';
     case 'addWait': return '⏳';
@@ -10918,7 +10926,7 @@ function triggerSpent(t, live, trs){
 // leads its chip with the skull, as the trigger's own ring glyph already does (TRIGGER_GLYPH.onDeath).
 function eng28DeathTrig(t){ return !!(t && typeof t.on === 'string' && /^onDeath/.test(t.on)); }
 // 2026-11-27 (SKILLS3-B, SKILLS3-1): a trigger's lead icon on chips and card lines: ⬆️ On Play, 💀 On Death, 🃏 On Pitch, 🕐 each round, 🦷 Sacrifice, else ⚡.
-function trigLeadIcon(t){ const on = t && t.on; return (on === 'onRoundStart' || on === 'perTurn') ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
+function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
 function triggerBadges(d, live){
   const trs = (d && d.effects && Array.isArray(d.effects.triggers)) ? d.effects.triggers : [];
   const m = typeof matchState !== 'undefined' ? matchState : null;
@@ -10934,7 +10942,7 @@ function triggerBadges(d, live){
     const tip = trigLeadIcon(t) + ' ' + (()=>{ try{ return triggerPreviewText(t); }catch(e){ return ''; } })() + (off ? ' (off for now: it is Waiting, Stunned, Frozen or Asleep)' : '');
     // a trigger that fires every round leads with a clock instead of the bolt (2026-10-12, user: "Cards that have triggers
     // that depend on turns like every turn, should use the clock emoji instead")
-    const clock = t.on === 'onRoundStart' || t.on === 'perTurn', lead = trigLeadIcon(t);
+    const clock = t.on === 'perTurn', lead = trigLeadIcon(t);
     return `<span class="ab-trig${off ? ' is-off' : ''}${clock ? ' is-clock' : ''}" data-hook="${escapeAttr(t.on || '')}" title="${escapeAttr(tip)}"><i class="ab-bolt">${lead}</i><i class="ab-arrow">→</i>${triggerActionEmoji(t)}</span>`;
   });
 }
@@ -11264,7 +11272,7 @@ function abilityBadges(d, bopts){
   if(e.durian){ const db = bopts && bopts.live ? (Number(bopts.live.thornsBonus)||0) : 0; put('durian', `<span class="ab-durian" title="Durian${numOr(e.durian, 1) > 1 ? ' ' + numOr(e.durian, 1) : ''}: 1 in 2 each round it eats one for Thorns +${numOr(e.durian, 1)}${db ? ` (Thorns +${db} so far)` : ''}">${iconHTML('durian', '🌰')}${db ? '+' + db : ''}</span>`); }
   // 2026-10-31 (package UI11, FF1; owner 18:09, correcting Z6 / UI8): on a board card the Shield is this skill chip on the south edge: the 💠 and the number of Shield left
   // (vis3ShieldHTML), shown only while some is left; at 1 the number fades and the icon alone means 1; at 0 the chip is gone. No badge on the east side any more.
-  if(bopts && bopts.live){ const sa = Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
+  if(bopts && bopts.live){ const sa = d._foe && d._hiddenSkills && !e.shield ? 0 : Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
   else if(e.shield && Number(e.shieldArmor) > 0) put('shield', `<span class="ab-unit-shield" title="${escapeAttr(TX('ui.skn-shield-armor') + ' ' + numOr(e.shield, 1) + ': ' + TX('ui.sk-shield-armor', {n: numOr(e.shield, 1), m: Number(e.shieldArmor)}))}">${iconHTML('shieldArmor', SKILL_ICON.shieldArmor)}${n1(numOr(e.shield, 1))}</span>`); // SKFIN (2026-11-19): Armoured Shield, the two stacked shields
   else if(e.shield) put('shield', `<span class="ab-unit-shield" title="Shield ${numOr(e.shield, 1)}: arrives with temporary Health that soaks damage first">${iconHTML('shield', '💠')}${n1(numOr(e.shield, 1))}</span>`);
   // 2026-11-06 (package UI23 #33): the Delivery skills (Delivery, Delivery every turn, Tribe Delivery) are a context pip too: 📦 and the amount
@@ -12095,8 +12103,8 @@ function referenceHTML(){
     <div class="ref-card"><span class="kind">Resistance</span><b>Resistance</b><p>Takes half damage (min 1) from anything matching an entry in this box.</p></div>
     <div class="ref-card"><span class="kind">Weakness</span><b>Weakness</b><p>Takes DOUBLE damage from anything matching an entry in this box — the mirror of Resistance, same matching rules. Putting the same match-key in both boxes multiplies out to a net 1x (self-cancelling).</p></div>
   </div></div>
-  <div class="panel"><h3 class="ref-heading">Triggers — the "On" half of a custom trigger</h3><div class="ref-grid">${TRIGGER_DEFS.map(t=>`<div class="ref-card"><span class="kind">Trigger</span><b>${trigLeadIcon({on: t.key})} ${t.label}</b><p>Fires ${t.desc}.</p></div>`).join('')}</div></div>
-  <div class="panel"><h3 class="ref-heading">Actions — the "Do" half of a custom trigger</h3><div class="ref-grid">${ACTION_DEFS.filter(a=> !a.retired).map(a=>`<div class="ref-card"><span class="kind">Action</span><b>${a.label}</b><p>${a.desc}</p></div>`).join('')}</div></div>
+  <div class="panel"><h3 class="ref-heading">Triggers — the "On" half of a custom trigger</h3><div class="ref-grid">${TRIGGER_DEFS.filter(t=> !t.retired).map(t=>`<div class="ref-card"><span class="kind">Trigger</span><b>${trigLeadIcon({on: t.key})} ${t.label}</b><p>Fires ${t.desc}.</p></div>`).join('')}</div></div>
+  <div class="panel"><h3 class="ref-heading">Actions — the "Do" half of a custom trigger</h3><div class="ref-grid">${[{label:TX('ui.act-gain'), desc:TX('ui.act-gain-desc')}, {label:TX('ui.act-grant'), desc:TX('ui.act-grant-desc')}, ...ACTION_DEFS.filter(a=> !a.retired && !GRANT_ACTS[a.key])].map(a=>`<div class="ref-card"><span class="kind">Action</span><b>${a.label}</b><p>${a.desc}</p></div>`).join('')}</div></div>
   <div class="panel"><h3 class="ref-heading">New zones &amp; resources</h3><div class="ref-grid">
     <div class="ref-card"><span class="kind">Zone</span><b>🌫 Removal Zone</b><p>Cards here can't be drawn again. Each card sent here gives its owner 1 Echo 🕯️; a Remember card here returns to the board once you have enough Echoes.</p></div>
     <div class="ref-card"><span class="kind">Resource</span><b>🕊️ Grace</b><p>A second currency. On Emerge/Ready → Gain Grace generates it; Grace Cost spends it.</p></div>
@@ -12633,7 +12641,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
 function openCardDetail(defId, opts){
   opts = opts || {};
   const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
-  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
+  const d = v && v.d && (v.kind === 'unit' /* only an enemy's unit (card2UnitOpts) */ ? maskHiddenSkills(bt3Foe(v.d)) : v.d), overlay = document.getElementById('cardDetailOverlay'); // BATTLE3 (2026-12-30)
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
@@ -13546,15 +13554,18 @@ function closeCardEditor(){ editingCard=null; editorPreviewDraft = null; ceNav =
 // values back afterwards (fields by id; skill and trigger rows by position, when rows were only
 // added). It also makes the editor a proper dialog: labelled fields, Escape to close, focus on Name.
 let editorMoreOpen = false;
+// SKILLS2 (2026-12-30): a row's values go back only to the same controls. By count alone, a row redrawn for another action got the old row's values: a number landed
+// on a tick box and ticked it (an Arrow came up "– bramble – poison – bleed").
+const editorCtl = el=> el.getAttribute('data-t') || el.getAttribute('data-sk') || el.type;
 function snapshotEditorForm(overlay){
   const ids = {}; overlay.querySelectorAll('input[id], select[id], textarea[id]').forEach(el=>{ if(el.id!=='fCardId') ids[el.id] = el.type==='checkbox' ? el.checked : el.value; });
-  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null /* EDIT1 (2026-11-05): a row whose skill was just changed is a new row: nothing of the old one is put back */ : [...r.querySelectorAll('input,select,textarea')].map(el=> el.type==='checkbox' ? el.checked : el.value));
+  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null /* EDIT1 (2026-11-05): a row whose skill was just changed is a new row: nothing of the old one is put back */ : [...r.querySelectorAll('input,select,textarea')].map(el=> [editorCtl(el), el.type==='checkbox' ? el.checked : el.value]));
   return {ids, skills: rows('#skillRows .skill-row'), evergreen: rows('#evergreenRows .skill-row'), triggers: rows('#triggerRows .trigger-row')};
 }
 function restoreEditorForm(overlay, snap){
   Object.entries(snap.ids).forEach(([id, v])=>{ const el = document.getElementById(id); if(!el || !overlay.contains(el)) return; if(el.type==='checkbox') el.checked = v; else if(el.value !== v && (el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v))) el.value = v; });
-  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length) return;
-    els.forEach((el, k)=>{ const v = vals[k]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
+  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length || els.some((el, k)=> editorCtl(el) !== vals[k][0])) return;
+    els.forEach((el, k)=>{ const v = vals[k][1]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
   put('#skillRows .skill-row', snap.skills); put('#evergreenRows .skill-row', snap.evergreen); put('#triggerRows .trigger-row', snap.triggers);
 }
 function renderEditor(){
@@ -14216,10 +14227,15 @@ function renderEditorInner(){
     c.effects.triggers[i] = {...cur, on: sel.value};
     renderEditor();
   }));
-  overlay.querySelectorAll('.trigger-row select[data-t="do"]').forEach(sel=> sel.addEventListener('change', ()=>{
+  overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    c.effects.triggers[i] = Object.assign({on: readOnValue(row), do: sel.value}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {}); // UX8: a level stays
+    // SKILLS2 (2026-12-30): the trigger's own parameters stay; Gain <-> Grant of the same thing keeps what it gives; UX8: a level stays
+    const now = readTriggerRow(row), was = c.effects.triggers[i] || {}, keep = {on: now.on, do: now.do}; if(was.lv != null) keep.lv = was.lv;
+    Object.keys(TRIG_PARAMS[now.on] || {}).forEach(f=>{ if(now[f] != null) keep[f] = now[f]; });
+    if(GRANT_ACTS[now.do]) keep.who = now.who;
+    if(was.do === now.do){ ['amount', 'amount2', 'skill', was.skill].forEach(f=>{ if(f && was[f] != null) keep[f] = was[f]; }); }
+    c.effects.triggers[i] = keep;
     renderEditor();
   }));
   // 2026-10-12: changing Target or Distance redraws the row, so the distance and "how many" pickers appear as they apply.
@@ -14491,18 +14507,18 @@ function triggerRowHTML(t,i,withLv){ // 2026-11-16 (UX8, owner 23:35 #5): withLv
   // to one, otherwise t.on itself (a standalone trigger, unaffected by the collapse).
   const family = familyOfTriggerKey(t.on);
   const familyVal = family ? family.familyKey : t.on;
-  const topOptions = topLevelTriggerOptions();
+  const topOptions = topLevelTriggerOptions(t.on);
   const onFamilyHtml = `<select data-t="onFamily" data-i="${i}" title="${escapeAttr(family ? family.desc : ((TRIGGER_DEFS.find(x=>x.key===t.on)||{}).desc||''))}">${[...topOptions].sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.value}" title="${escapeAttr(x.desc)}" ${familyVal===x.value?'selected':''}>${x.label}</option>`).join('')}</select>`;
-  const TURN_OF = [['both','both turns'],['self','your turn'],['enemy',"opponent's turn"]];
-  const turnOfHtml = t.on==='perTurn' ? `<select data-t="turnOf" data-i="${i}" title="Whose turn: both = every round; yours = rounds you strike first; opponent's = rounds they strike first">${TURN_OF.map(([v,l])=> `<option value="${v}" ${(t.turnOf||'both')===v?'selected':''}>${l}</option>`).join('')}</select>` : '';
+  const trigParamHtml = Object.entries(TRIG_PARAMS[t.on] || {}).map(([f, opts])=> `<select data-t="${f}" data-i="${i}">${opts().map(([v, l])=> `<option value="${v}" ${String(t[f] == null ? '' : t[f]) === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`).join('');
   const onSubHtml = family ? `<select data-t="onSub" data-i="${i}" title="${escapeAttr((TRIGGER_DEFS.find(x=>x.key===t.on)||{}).desc||'')}">${family.subs.map(s=>`<option value="${s.key}" title="${escapeAttr((TRIGGER_DEFS.find(x=>x.key===s.key)||{}).desc||'')}" ${t.on===s.key?'selected':''}>${s.sub}</option>`).join('')}</select>` : '';
   return `<div class="trigger-block">
   <div class="trigger-row">
-    <span>On</span>${onFamilyHtml}${onSubHtml}${turnOfHtml}
+    <span>On</span>${onFamilyHtml}${onSubHtml}${trigParamHtml}
     ${filterHtml}
     ${!TRIGGER_ALWAYS_ON.has(t.on) ? `<label class="trig-ready" title="Tick to let this trigger fire while the card is Waiting."><input type="checkbox" data-t="whileWaiting" data-i="${i}" ${t.whileWaiting?'checked':''}> also while Waiting</label>` : ''}
     <span>Pay</span><select data-t="cost" data-i="${i}" title="A cost paid first. With nothing to pay, the trigger doesn't go off."><option value="" ${!t.cost?'selected':''}>nothing</option><option value="burnLumber" ${t.cost==='burnLumber'?'selected':''}>Burn 1 Lumber</option></select>
-    <span>Do</span><select data-t="do" data-i="${i}" title="${escapeAttr((ACTION_DEFS.find(x=>x.key===t.do)||{}).desc||'')}">${[...ACTION_DEFS].filter(x=> !x.retired || x.key === t.do /* EN4 (2026-10-23): retired actions only on a card that still has one */).sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" title="${escapeAttr(x.desc)}" ${t.do===x.key?'selected':''}>${x.label}</option>`).join('')}${t.do && !ACTION_DEFS.some(x=> x.key===t.do) ? `<option value="${escapeAttr(t.do)}" selected>${escapeHtml(t.do)}</option>` /* FIN2-b (2026-10-26): an action the list lacks (exileSelf) stays as it is, not the first option */ : ''}</select>
+    <span>Do</span><select data-t="do" data-i="${i}" title="${escapeAttr(GRANT_ACTS[t.do] ? TX(whoOfAction(t) === 'self' ? 'ui.act-gain-desc' : 'ui.act-grant-desc') : (ACTION_DEFS.find(x=>x.key===t.do)||{}).desc||'')}">${[{key:'@gain', label:TX('ui.act-gain'), desc:TX('ui.act-gain-desc')}, {key:'@grant', label:TX('ui.act-grant'), desc:TX('ui.act-grant-desc')}, ...ACTION_DEFS].filter(x=> !GRANT_ACTS[x.key] && (!x.retired || x.key === t.do) /* EN4 (2026-10-23): retired actions only on a card that still has one */).sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" title="${escapeAttr(x.desc)}" ${(GRANT_ACTS[t.do] ? (whoOfAction(t) === 'self' ? '@gain' : '@grant') : t.do)===x.key?'selected':''}>${x.label}</option>`).join('')}${t.do && !ACTION_DEFS.some(x=> x.key===t.do) ? `<option value="${escapeAttr(t.do)}" selected>${escapeHtml(t.do)}</option>` /* FIN2-b (2026-10-26): an action the list lacks stays as it is, not the first option */ : ''}</select>
+    ${GRANT_ACTS[t.do] ? `<select data-t="doWhat" data-i="${i}">${Object.keys(GRANT_ACTS).map(k=> `<option value="${k}" title="${escapeAttr((ACTION_DEFS.find(x=> x.key === k) || {}).desc || '')}" ${t.do === k ? 'selected' : ''}>${escapeHtml(TX('ui.act-what-' + GRANT_ACTS[k]))}</option>`).join('')}</select>` : ''}
     ${actionFieldsHTML(t,i)}
     ${withLv ? `<span class="sk-lv" ${t.lv != null ? '' : 'hidden'} title="This skill arrives at this level"><span class="sk-lv-t">Lv</span> <select data-tlv="${i}" aria-label="Lv">${Array.from({length:12}, (_, k)=> k).filter(L=> L >= 1 || t.lv === 0).map(L=> `<option value="${L}" ${(t.lv != null ? t.lv : edit1DefaultLv())===L?'selected':''}>${L}</option>`).join('')}</select>${t.lv != null && t.lv > 0 ? `<button type="button" class="btn small ghost sk-rm-lv" data-tlvrm="${i}" aria-label="${escapeAttr(TX('ui.edit1-rm-lv'))}" title="${escapeAttr(TX('ui.edit1-rm-lv'))}">✕</button>` : ''}</span>${t.lv != null ? '' : `<button type="button" class="btn small ghost sk-add-lv" data-tlvadd="${i}" aria-label="${escapeAttr(TX('ui.edit1-add-lv'))}" title="${escapeAttr(TX('ui.edit1-add-lv'))}">${escapeHtml(TX('ui.ux8-lvl-btn'))}</button>`}` : ''}
     <button class="btn small danger rm" data-rm="${i}" aria-label="Remove this trigger" title="Remove this trigger">✕</button>
@@ -14528,8 +14544,9 @@ function readOnValue(row){
 // parser (readEditorFormIntoCard) and the live human-readable preview below each row.
 function readTriggerRow(row){
   const on = readOnValue(row);
-  const doKey = row.querySelector('[data-t="do"]').value;
-  const t = {on, do:doKey};
+  const pick = row.querySelector('[data-t="do"]').value, whatEl = row.querySelector('[data-t="doWhat"]');
+  const t = {on, do: pick[0] === '@' ? (whatEl ? whatEl.value : 'buff') : pick}; // SKILLS2 (2026-12-30): Gain / Grant, then what
+  if(pick === '@gain') t.who = 'self'; else if(pick === '@grant') t.who = 'ally';
   const amountEl = row.querySelector('[data-t="amount"]');
   if(amountEl && amountEl.value!=='') t.amount = Number(amountEl.value);
   // Custom/My-Attack/My-Health selector wins over the numeric Amount field whenever it's not set
@@ -14544,11 +14561,10 @@ function readTriggerRow(row){
   if(matchModeEl) t.matchMode = matchModeEl.value;
   const filterArchEl = row.querySelector('[data-t="filterArchetype"]');
   if(filterArchEl && filterArchEl.value) t.filterArchetype = filterArchEl.value;
-  const turnOfEl = row.querySelector('[data-t="turnOf"]');
-  if(on==='perTurn' && turnOfEl && turnOfEl.value!=='both') t.turnOf = turnOfEl.value;
+  Object.keys(TRIG_PARAMS[on] || {}).forEach(f=>{ const el = row.querySelector(`[data-t="${f}"]`); if(el && el.value) t[f] = /^\d+$/.test(el.value) ? Number(el.value) : el.value; }); // SKILLS2 (2026-12-30)
   const whileWaitingEl = row.querySelector('[data-t="whileWaiting"]');
   if(whileWaitingEl && whileWaitingEl.checked) t.whileWaiting = true;
-  ['adjacent', 'surrounding', 'allies'].forEach(k=>{ const el = row.querySelector(`[data-t="${k}"]`); if(el && el.value !== '' && Number(el.value) > 0) t[k] = Number(el.value); }); // ENG19: Grant Shield's groups
+  { const x = row.querySelector('[data-t="times"]'); if(x && Number(x.value) > 1) t.times = Math.min(8, Math.floor(Number(x.value))); } // Flurry
   const countEl = row.querySelector('[data-t="count"]');
   if(countEl && countEl.value!=='') t.count = Number(countEl.value)||1;
   const dmgEl = row.querySelector('[data-t="dmgType"]');
@@ -14558,12 +14574,13 @@ function readTriggerRow(row){
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
   { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
-  const whoEl = row.querySelector('[data-t="who"]');
+  const whoEl = pick === '@gain' ? null : row.querySelector('[data-t="who"]'); // a Gain has no target
   if(whoEl) t.who = whoEl.value;
-  const subEl = row.querySelector('[data-t="sub"]');
+  const subEl = pick === '@gain' ? null : row.querySelector('[data-t="sub"]');
   if(subEl) t.sub = subEl.value;
   const targetsEl = row.querySelector('[data-t="targets"]');
   if(targetsEl && Number(targetsEl.value) > 1 && t.who !== 'self' && t.sub !== 'all') t.targets = Math.min(8, Math.floor(Number(targetsEl.value)));
+  { const g = row.querySelector('[data-t="grantSkill"]'), n = row.querySelector('[data-t="grantN"]'); if(g && g.value){ t.skill = g.value; t[g.value] = n ? Math.max(1, Number(n.value) || 1) : true; } } // SKILLS2 (2026-12-30): the row's preview lost the granted skill
   const defIdEl = row.querySelector('[data-t="defId"]');
   if(defIdEl && defIdEl.value.trim()) t.defId = defIdEl.value.trim();
   { const brEl = row.querySelector('[data-t="bramble"]'); if(brEl && brEl.checked && EN6_BRAMBLE_ACTS.includes(t.do)) t.bramble = true; } // EN6 (2026-10-24): – bramble
@@ -14579,9 +14596,9 @@ function readTriggerRow(row){
 function triggerPreviewText(t){
   const FILL = '<<>>';
   const trig = TRIGGER_DEFS.find(x=>x.key===t.on);
-  const trigLabel0 = trig ? (t.on === 'onCharge' ? `${trig.label} ${Math.max(1, Math.floor(Number(t.n) || 1))}` /* SKAUD1: Charge N */ : t.filterArchetype ? `${trig.label} (${t.filterArchetype} only)` : (t.on==='perTurn' && t.turnOf && t.turnOf!=='both') ? `${trig.label} (${t.turnOf==='self'?'your turn':"opponent's turn"})` : trig.label) : FILL;
+  const trigLabel0 = trig ? triggerName(t) : FILL;
   const trigLabel = trigLabel0===FILL || TRIGGER_ALWAYS_ON.has(t.on) ? trigLabel0 : (t.whileWaiting ? trigLabel0+' (even while Waiting)' : trigLabel0+' (once Ready)');
-  const aDef = ACTION_DEFS.find(x=>x.key===t.do) || (t.do === 'exileSelf' ? ACTION_DEFS.find(x=>x.key==='exile') : null); // 2026-11-07 (package UI33): the legacy exileSelf reads as Exile: itself
+  const aDef = ACTION_DEFS.find(x=>x.key===t.do);
   if(!aDef) return `${trigLabel}, ${FILL}.`;
   const amt = t.amount==='attack' ? 'its own Attack' : t.amount==='health' ? 'its own Health' : ((t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) ? t.amount : FILL);
   const amt2 = (t.amount2!=null && t.amount2!=='' && !Number.isNaN(t.amount2)) ? t.amount2 : FILL;
@@ -14595,9 +14612,12 @@ function triggerPreviewText(t){
   // 2026-11-26 (TEXTFIX1): a trigger saved without who / sub (Great Horned Owl's and Cave Warlord's On Ready damage) read "to <<>>"; the
   // engine's own defaults fill them now: who enemy (itself for Buff / Shield / Grant Fast-forward / Exile, an ally for Harden / Embolden /
   // Grant), sub from the old target field, else adjacent (Buff, Debuff, Shield, Cleanse, Mind Control keep their own).
-  const who = t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy';
+  const who = whoOfAction(t);
   const sub = t.sub || (t.target === 'all' ? 'all' : t.target === 'random' ? 'random' : ['buff', 'debuff', 'shield', 'cleanse', 'mindControl'].includes(t.do) ? t.sub : 'adjacent');
   const whoTarget = (()=>{ if(who==='self') return 'itself'; if(t.who==='killer') return 'the unit that killed it';
+    if(sub === 'subject') return t.on === 'onAttack' ? 'the unit it hit' : 'it'; // SKILLS2 (2026-12-30): On Strike's own target; "On Ally Played: grant it Sturdy"
+    if(sub === 'beside' || sub === 'around') return sub === 'beside' ? 'each adjacent ally' : 'each ally around it';
+    if(sub === 'all' && GRANT_ACTS[t.do]) return who === 'kin' ? 'all your Kin' : 'every ally';
     const n = t.targets > 1 && sub !== 'all' ? t.targets : 1;
     // Kin (2026-10-18): "a random Kin unit", "an adjacent Kin unit", "2 random Kin units", "all your Kin".
     const noun = {ally: n>1 ? 'allies' : 'ally', enemy: n>1 ? 'opponents' : 'opponent', kin: n>1 ? 'Kin units' : 'Kin unit', any: n>1 ? 'units' : 'unit'}[who];
@@ -14608,19 +14628,11 @@ function triggerPreviewText(t){
     return (lead + adj + noun).replace(/^a (adjacent|opponent|ally)/, 'an $1'); })();
   const resourceLabel = {lumber:'lumber', grace:'grace', stone:'stone', devilry:'Dark Point'}[t.resource] || 'lumber';
   const dmgType = t.dmgType || FILL;
+  const giveOf = what=> who === 'self' ? TX('ui.act-gain-text', {what}) : TX('ui.act-grant-text', {who: whoTarget, skill: what}); // SKILLS2: gain / grant
   let doText;
   switch(t.do){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
-    case 'gain': doText = `gain ${amt} ${resourceLabel}${(t.resource==='devilry'&&amt!==1)?'s':''}`; break;
-    // Legacy keys (2026-09-30 migration): every canonical card was migrated off these onto the
-    // new unified 'gain'/'buff'/'debuff'/'exile' actions above, so this preview text is only ever
-    // reached by outside save data that still carries the old shape — kept so it reads sensibly
-    // rather than falling through to the generic default, same backward-compat stance as the
-    // engine's own still-live legacy case blocks.
-    case 'gainGold': case 'gainLumber': doText = `gain ${amt} lumber`; break;
-    case 'gainGrace': doText = `gain ${amt} grace`; break;
-    case 'gainStone': doText = `gain ${amt} stone`; break;
-    case 'gainDevilry': doText = `gain ${amt} Dark Point${amt===1?'':'s'} (★)`; break;
+    case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14630,13 +14642,8 @@ function triggerPreviewText(t){
     // or Health-only, not both) used to always show BOTH slots jammed together as "+1/+<<>>",
     // literally printing the FILL placeholder marker rather than treating "not set" as "not part
     // of this buff." Now each stat only appears in the sentence when it's actually been set.
-    case 'buff': {
-      const parts = [];
-      if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`+${amt} Attack`);
-      if(t.amount2!=null && t.amount2!=='' && !Number.isNaN(t.amount2)) parts.push(`+${amt2} Health`);
-      doText = `give ${whoTarget} ${parts.length ? parts.join(' and ') : FILL}`;
-      break;
-    }
+    case 'buff': { const set = x=> x != null && x !== '' && !Number.isNaN(x), a = set(t.amount), h = set(t.amount2);
+      doText = giveOf(a && h ? TX('ui.act-what-both', {a: amt, h: amt2}) : a ? TX('ui.act-what-atk', {n: amt}) : h ? TX('ui.act-what-hp', {n: amt2}) : FILL); break; }
     case 'debuff': {
       const parts = [];
       if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`-${amt} Attack`);
@@ -14644,39 +14651,35 @@ function triggerPreviewText(t){
       doText = `${parts.length ? parts.join(' and ') : FILL} to ${whoTarget}`;
       break;
     }
-    case 'buffAttack': doText = `gain +${amt} Attack`; break;
-    case 'debuffAttack': doText = `lower an enemy's Attack by ${amt}`; break;
-    case 'buffHealth': doText = `gain +${amt} Health`; break;
     case 'poison': doText = `apply ${amt} poison to ${whoTarget}`; break;
     case 'bleed': doText = `apply ${amt} bleed to ${whoTarget}`; break;
     case 'expose': doText = `put ${amt} Expose counter${amt==1 ? '' : 's'} on ${whoTarget} (each later hit crits and removes 1)`; break; // 2026-10-15; counters (2026-10-16)
     case 'stun': doText = `stun ${whoTarget}`; break;
     case 'rend': doText = TX('ui.act-rend-text', {n: amt, who: whoTarget}); break; // ENG50 (2026-11-17)
     case 'enfeeble': doText = TX('ui.act-enfeeble-text', {n: amt, who: whoTarget}); break;
-    case 'harden': case 'embolden': doText = TX('ui.act-' + t.do + '-text', {n: amt, who: t.who === 'self' ? TX('ui.eng23-itself') : whoTarget}); break; // FOCUS2 (2026-11-20)
+    case 'harden': case 'embolden': doText = giveOf(TX('ui.act-what-rounds', {skill: TX('ui.act-what-' + GRANT_ACTS[t.do]), n: amt})); break; // FOCUS2 (2026-11-20)
     case 'weaken': doText = TX('ui.act-weaken-text', {n: amt, who: whoTarget}); break;
-    case 'grant': doText = TX('ui.act-grant-text', {who: t.who === 'self' ? TX('ui.eng23-itself') : whoTarget, skill: eng50GrantText(t) || FILL}); break;
+    case 'grant': doText = giveOf(eng50GrantText(t) || FILL); break;
     case 'reduceWaitOfSpawned': doText = `reduce the just-played ally's Wait by ${amt}`; break;
     case 'missile': doText = `deal ${amt} damage to a random enemy unit`; break;
     case 'positionBeam': doText = TX('ui.act-position-beam-desc', {n: amt}); break; // 2026-10-19 (package EE)
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
-    case 'exileSelf': doText = `exile itself instead of going to the graveyard`; break;
-    case 'buffAlly': doText = `give an ally +${amt}/+${amt2}`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
     case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
-    case 'shield': doText = `give ${t.who === 'ally' && t.sub === 'all' ? 'every ally' : t.who && t.who!=='self' ? whoTarget : 'itself'} ${amt} Shield (temporary Health)`; break; // 2026-10-14
-    case 'grantShield': doText = eng19GrantShieldText(t) || FILL; break; // ENG19 (2026-11-02)
+    case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break; // 2026-10-14; ENG19's groups: beside, around, all
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;
     case 'cleanse': { const w = t.who && t.who!=='self' ? whoTarget : 'itself'; doText = t.amount ? `cleanse ${t.amount} ailment${t.amount===1?'':'s'} from ${w} (curses first)` : `cleanse ${w} of every ailment`; break; }
     case 'addWait': doText = `delay ${whoTarget} by ${amt} Wait`; break;
-    case 'grantFastForward': doText = TX('ui.eng23-act-ff-text', {n: amt, who: t.who && t.who !== 'self' ? whoTarget : TX('ui.eng23-itself')}); break; // ENG23 (2026-11-04)
+    case 'grantFastForward': doText = giveOf(TX('ui.act-what-ff', {n: amt})); break; // ENG23 (2026-11-04)
+    case 'arrow': doText = t.times > 1 ? TX('ui.flurry-arrows', {n: amt, k: t.times}) : `${aDef.label} ${amt}`; break; // SKILLS2 (2026-12-30): the number was missing
     case 'fireHit': doText = `its hit also deals ${amt} fire damage`; break; // 2026-10-16
     case 'rebuild': doText = `restore ${amt} Health to your bramble`; break; // 2026-10-17
     default: doText = aDef.label.toLowerCase();
   }
   if(t.bramble && EN6_BRAMBLE_ACTS.includes(t.do)) doText = t.do === 'arrow' ? TX('ui.en6-trig-arrow-bramble', {n: amt}) : t.do === 'missile' ? TX('ui.en6-trig-missile-bramble', {n: amt}) : TX('ui.en6-trig-damage-bramble', {n: amt, type: dmgType === FILL ? '' : dmgWord(dmgType)}); // EN6 (2026-10-24): "Arrow 2 – bramble"
   if(['arrow', 'missile', 'damage'].includes(t.do)){ if(t.withPoison) doText = TX('ui.en7-trig-poison', {text: doText}); if(t.withBleed) doText = TX('ui.en7-trig-bleed', {text: doText}); } // EN7 (2026-10-24): "Arrow 2 – poison"
+  if(t.times > 1 && FLURRY_ACTS_APP.includes(t.do) && (t.do !== 'arrow' || t.bramble)) doText = TX('ui.flurry-text', {text: doText, k: t.times}); // SKILLS2 (2026-12-30, C-6)
   if(t.cost === 'burnLumber') doText = `burn 1 Lumber (if you have it), then ${doText}`; // the cost step (2026-10-16)
   try{ doText = sk2TriggerText(t, doText); }catch(e){} // SK2b (2026-10-19): Forge Weapon's line, a price (t.pay)
   return `${trigLabel}, ${doText}.`;
@@ -14713,7 +14716,7 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('nameMatch')) html += `<input type="text" placeholder="card name" class="w-110" data-t="nameMatch" data-i="${i}" value="${escapeAttr(t.nameMatch||'')}">`;
   if(aDef.fields.includes('matchMode')) html += `<select data-t="matchMode" data-i="${i}"><option value="exact" ${t.matchMode==='exact'?'selected':''}>exact name</option><option value="contains" ${t.matchMode!=='exact'?'selected':''}>name contains…</option></select>`;
   if(aDef.fields.includes('count')) html += `<input type="number" placeholder="count" class="w-56" data-t="count" data-i="${i}" value="${t.count||1}">`;
-  [['gsAdjacent', 'adjacent'], ['gsSurrounding', 'surrounding'], ['gsAllies', 'allies']].forEach(([f, k])=>{ if(aDef.fields.includes(f)) html += `<input type="number" min="0" placeholder="${k}" title="${k}" class="w-64" data-t="${k}" data-i="${i}" value="${t[k]!=null?t[k]:''}">`; }); // ENG19: Grant Shield's groups
+  if(FLURRY_ACTS_APP.includes(t.do)) html += `<span class="t-unit">×</span><input type="number" min="1" max="8" placeholder="1" class="w-56" title="${escapeAttr(TX('ui.sk-flurry-codex'))}" data-t="times" data-i="${i}" value="${t.times>1 ? t.times : ''}">`; // SKILLS2 (2026-12-30, C-6): Flurry
   // ENG50 (2026-11-17): Grant's skill (the priced ones, eng50GrantChoices) and, for a skill with a number, its value
   if(aDef.fields.includes('grantSkill')){ const ks = eng50GrantChoices(), cur = t.skill && ks.includes(t.skill) ? t.skill : '', pd = PASSIVE_DEFS.find(p=> p.key === cur);
     html += `<select data-t="grantSkill" data-i="${i}"><option value="">${escapeHtml(TX('ui.act-grant-pick'))}</option>${ks.map(k=> `<option value="${k}" ${cur===k?'selected':''}>${escapeHtml((PASSIVE_DEFS.find(p=> p.key === k) || {}).label || k)}</option>`).join('')}</select>`;
@@ -14730,21 +14733,22 @@ function actionFieldsHTML(t,i){
   // General who/sub target picker (2026-09-30, replaces every action's own bespoke target
   // vocabulary — see the long comment above ACTION_DEFS). `who` is always offered whenever an
   // action lists it; `sub` only renders once `who` isn't 'self' (a lone target has no sub-pick).
-  if(aDef.fields.includes('who')){
+  const isGain = !!GRANT_ACTS[t.do] && whoOfAction(t) === 'self';
+  if(aDef.fields.includes('who') && !isGain){
     // 2026-10-12 (23:12 list): Self / Ally / Opponent / Any, then distance (Adjacent or Any), then how many targets.
     // Killer (2026-10-14, user: "On Death: Attacking unit gets 5 Poison"): On Death only, the unit whose hit killed it.
     // Kin (2026-10-18, user: "Targets: Ally, Enemy, Kin, Any"): your own units that share a Type with this card.
-    const whoOptions0 = aDef.whoOptions || ['self','ally','enemy','kin','any'];
+    const whoOptions0 = GRANT_ACTS[t.do] ? ['ally', 'kin'] : aDef.whoOptions || ['self','ally','enemy','kin','any'];
     const whoOptions = t.on === 'onDeath' && whoOptions0.includes('enemy') ? whoOptions0.concat('killer') : whoOptions0;
     const whoLabels = {self:'Self', ally:'Ally', enemy:'Opponent', kin:'Kin', any:'Any', killer:'Killer'};
     const curWho = t.who && whoOptions.includes(t.who) ? t.who : whoOptions[0];
     html += `<select data-t="who" data-i="${i}">${whoOptions.map(w=>`<option value="${w}" ${curWho===w?'selected':''}${w==='kin' ? ' title="Your own units that share a Type with this card (not itself)"' : ''}>${whoLabels[w]}</option>`).join('')}</select>`;
     if(aDef.fields.includes('sub') && curWho!=='self' && curWho!=='killer'){
       const subOptions = aDef.subOptions || ['adjacent','random','furthest'];
-      const subLabels = {adjacent:'Adjacent', random:'Any distance', furthest:'Furthest', all:'All of them'};
+      const subLabels = {adjacent:'Adjacent', random:'Any distance', furthest:'Furthest', all:'All of them', beside:'Each adjacent', around:'Each around it'};
       const curSub = t.sub && subOptions.includes(t.sub) ? t.sub : subOptions[0];
       html += `<select data-t="sub" data-i="${i}">${subOptions.map(s=>`<option value="${s}" ${curSub===s?'selected':''}>${subLabels[s]}</option>`).join('')}</select>`;
-      if(aDef.fields.includes('targets') && curSub!=='all') html += `<input type="number" min="1" max="8" placeholder="1" class="w-56" title="How many different targets" data-t="targets" data-i="${i}" value="${t.targets>1 ? t.targets : ''}"><span class="t-unit">target(s)</span>`;
+      if(aDef.fields.includes('targets') && !['all', 'beside', 'around'].includes(curSub)) html += `<input type="number" min="1" max="8" placeholder="1" class="w-56" title="How many different targets" data-t="targets" data-i="${i}" value="${t.targets>1 ? t.targets : ''}"><span class="t-unit">target(s)</span>`;
     }
   }
   // Spawn Card(s)'s defId (2026-09-16, per explicit request — this was a free-text "card id"
@@ -21046,12 +21050,26 @@ async function livePullProgress(){
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
       if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
-      mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
-      if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
+      // 2026-12-30 (NETSTAY1): only a start-up pull (the first 30 s) may move the map; a retry after a lost connection stays where you are
+      if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
+      try{ netRedraw(); }catch(e){}
     } else if(cloudSyncSettled()) livePushProgress(true);
     else LiveData.progressPushPending = true; // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
     return true;
   }catch(e){ return false; }
+}
+// 2026-12-30 (package NETSTAY1, owner C-8: "going in and out of internet zones, bramblewood force refreshes"): a cloud save that arrives
+// mid-session redraws in place. It was renderPlay(), a whole new Play page: the map jumped to its top and its arrival played again, which
+// reads as a reload. Nothing is redrawn during a fight, while you type, or with a window open; the save is stored, the next visit draws it.
+// The game never reloads by itself: every location.reload() / replace() is behind the player's own tap (tests/netstay1-2026-12-30.js).
+function netRedraw(){
+  if(matchState || storyWindowUp()) return;
+  const a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  const y = window.scrollY, body = document.getElementById('playSubBody');
+  if(currentTab === 'home') renderHome();
+  else if(currentTab === 'play'){ if(playSubTab === 'conquest' && body && body.querySelector('.conquest-main')) renderConquestSubTab(body); else renderPlay(); }
+  else return;
+  window.scrollTo(0, y);
 }
 let ui12ProgressRepullAt = 0;
 function livePushProgress(force){
@@ -22051,7 +22069,7 @@ function storyBossPending(mapId, node){ return !!node && !!storyFightScriptId(ma
 function storyBossStage(mapId, nodeKey, node, opts){
   if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
   if(StoryUI.staging()) return true; // a second press while it plays
-  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
+  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < fightEnergyCost(mapId, node)) return false;
   const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
   storyStagePlay(script, id).then(n=>{ if(n < 0 || (matchState && !matchState.over)) return; // closed by the game (2026-12-18, STORYSAFE1: seen only once it ended) or a fight already runs: no second start
     setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
@@ -22323,7 +22341,7 @@ function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEn
 // still draws it, dimmed and marked "hidden", so it can be placed. Bringing it back: drop mapHidden from its FEATURE_SPOTS row.
 // Its tab follows tabOpen / pl2SpotHidden as before (Admin can still open it from the Play tab).
 function ui6SpotOffMap(sp){ if(!sp || !sp.mapHidden) return false; try{ return !decorEditing(); }catch(e){ return true; } }
-function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); }
+function unlockFeature(key){ const u = loadUnlocks() || {unlocked:{}}; u.unlocked[key] = true; saveUnlocks(u); try{ nav3Sync(); }catch(e){} } // 2026-12-25 (FIRSTHOUR1, PT1-9): its bar button opens with it, not at the next page
 function activateSpot(spot, gifts){
   if(spot.needs && !featureUnlocked(spot.needs)) return; // 2026-10-24 (package MAP, owner 13:16 #20)
   const first = !featureUnlocked(spot.key);
@@ -27148,7 +27166,7 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
 const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */, 'raidOffline', 'coop' /* RAIDPOLISH1 (2026-12-25): a raid fight, and a solo Group Dungeon run (gdSaveRun) */]);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUME_FIELDS = ['freeRetry' /* FIRSTHOUR1 (2026-12-25) */, 'matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'dungeon' /* RAIDPOLISH1 (2026-12-25): the brambles of a wave fight; without it the first one won the whole fight */, 'raidFull','raidBoss','raidDef','raidPart','raidCycle','raidCastleStart','raidRoundCap','raidAttacks','raidPending','raidAllies','raidCastleNames','raidFieldRules','raidCommonPool','raidBossUnitId','raidBossHpBonus','raidBossRowDecks','raidStage','raidStageText','raidExtraVolley','raidSeed','raidBossBR','raidSideBR','_alliesOpening','_raidAlliesDue']; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
@@ -27166,7 +27184,7 @@ function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;
     if(matchAlreadyResolved(snap.matchUid)){ clearResumeSnapshot(); return null; } // 2026-10-21 (package ED, owner #9): no Continue into a decided match
-    if(Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
+    if(snap.mode !== 'rogue' /* 2026-12-30 (EXLOOK2): "Saved. Go on any day.": its loss would cost the run a heart */ && Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
@@ -27196,7 +27214,7 @@ function resumeAbandonedMatchNow(){
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
     if(matchState.raidFull && (matchState._alliesOpening || matchState._raidAlliesDue)){ const m = matchState, first = !!m._alliesOpening; m._raidAlliesDue = false; raidAlliesTurn(m, null, first); saveResumeSnapshot(); } // RAIDPOLISH1: saved before the allies' plays of this turn
-    showToast(TX('toast.picking-up-your-unfinished-match-where'));
+    showToast(TX('toast.picking-up-your-unfinished-match-where', {n: matchState.round})); // 2026-12-25 (FIRSTHOUR1, PT1-10): it says which round
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
 }
@@ -27211,7 +27229,7 @@ function raidResumeWire(m){
 }
 // 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
-  matchDefsOverlay = Object.assign({}, snap.defsOverlay);
+  matchDefsOverlay = Object.assign({}, snap.defsOverlay); Object.keys(matchDefsOverlay).forEach(id=>{ matchDefsOverlay[id] = eng35ExpandDef(matchDefsOverlay[id]); }); // SKILLS2 review (2026-12-30): a fight saved with old trigger keys
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
   if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
   invalidateCardDefs(); let defs = getCardDefs(), n = 0;
@@ -29129,9 +29147,10 @@ function startMapMovers(canvas, map, decor){
 // them, the fires hit-test only when the tap landed on nothing else, and the layer is off while an admin edits the layout or the links.
 // 2026-12-15 (TESTFIX1215B): re-run after BGROLL1's tentative map art (m1, m4, m7): those maps have no spots while they wear it (the sway layer copies
 // the art under a spot, so the old painter's spots moved bits of the new pictures); deleting art/tentative/map-<id>.png and a re-run bring them back.
+// 2026-12-30 (ART33): the same holds for every map that now wears PixelLab art.
 // MAP_FX_SPOTS_BEGIN
-// generated by tools/map_fx_spots_2026_10_31.py; skipped (art not from the painter): m1:differs, m4:differs, m7:differs
-const MAP_FX_SPOTS = {"m10":{"t":[[84.2,27.8],[94.7,16.7],[86.9,3.5],[89.3,46.5],[42.8,33.3],[82.6,27.1],[25.6,4.9],[2.5,81.2],[54.9,5.6],[70.5,82.6],[3.7,94.4],[35.0,71.5],[31.4,67.4],[41.2,70.1],[15.0,16.7],[61.9,69.4],[2.1,31.9],[70.5,78.5],[93.9,6.9],[24.8,74.3],[51.4,33.3],[76.4,85.4]]},"m11":{"c":[[47.9,74.7],[12.3,39.2],[51.4,10.1],[40.8,17.0],[88.5,53.1],[88.9,49.0],[59.2,77.4],[15.8,72.6],[46.7,72.6],[35.0,6.6],[46.3,10.1],[6.4,27.4],[85.0,14.9],[41.6,40.6],[79.9,21.2]]},"m2":{"w":[[39.0,10.8,13.7,18.8],[50.0,32.6,20.3,27.8],[32.8,59.9,13.7,20.1],[13.6,68.1,23.0,25.7],[34.5,92.0,12.5,16.0],[3.1,22.6,8.6,5.6],[16.4,20.1,8.6,5.6],[29.7,15.6,8.6,5.6],[43.0,9.7,8.6,5.6],[56.2,6.9,8.6,5.6],[69.5,7.3,8.6,5.6],[82.8,11.5,8.6,5.6],[96.1,16.7,8.6,5.6]],"b":[[34.6,59.7],[49.0,47.2],[68.6,16.0],[65.0,56.2],[45.1,94.4],[36.9,77.1],[63.5,43.8],[42.0,6.2],[54.1,84.0],[33.8,62.5],[58.4,13.2],[34.6,32.6],[86.1,34.0],[83.4,27.1],[44.3,15.3],[20.5,34.0],[40.4,45.8],[72.5,63.9],[56.4,7.6],[41.6,13.2],[67.8,68.1],[34.2,20.8],[30.7,12.5],[52.9,57.6],[7.2,45.1],[66.6,43.8],[11.5,41.7],[26.4,39.6],[17.0,68.1],[31.4,81.9],[93.6,72.2],[81.1,88.2],[43.6,96.5],[10.4,36.8],[59.6,8.3],[49.0,68.8],[2.9,3.5],[65.8,85.4],[6.8,43.1],[23.6,68.8],[6.4,18.1],[58.8,36.8],[78.3,74.3],[59.6,72.9],[71.7,56.9],[76.4,75.0],[34.6,35.4],[88.5,63.2],[61.1,4.2],[15.0,96.5],[50.6,86.8],[93.9,4.9],[88.1,45.8],[10.0,31.9],[14.6,31.9],[92.0,59.0],[17.4,77.1],[79.5,18.8],[38.5,91.7],[63.5,78.5],[93.9,52.8],[68.6,91.7],[67.0,95.8],[81.1,65.3],[56.4,45.8],[10.0,70.1],[74.8,44.4],[64.6,31.2],[17.4,17.4],[50.6,57.6],[34.2,92.4],[32.6,9.0],[56.1,91.7],[90.8,37.5],[66.2,23.6],[45.1,45.1],[90.8,46.5],[20.5,20.8],[31.4,67.4],[8.0,8.3],[48.2,65.3],[44.3,47.9]],"t":[[81.8,38.5],[45.1,12.8],[17.0,77.4],[27.1,69.8],[78.7,15.6],[17.8,66.3],[40.0,85.8],[4.5,6.6],[75.2,95.5],[45.9,69.8],[52.5,5.2],[21.3,28.1],[85.0,67.0],[22.5,35.8],[38.9,19.8],[82.2,69.8],[91.2,84.4],[24.0,22.6]]},"m21":{"w":[[66.0,11.8,10.9,13.9],[25.4,13.4,10.2,12.5],[74.0,64.3,10.5,13.9]],"t":[[8.8,74.7],[38.5,11.5],[71.7,76.7],[60.0,25.3],[85.7,21.9],[43.6,5.2],[43.6,83.0],[2.9,12.8],[17.8,80.9],[88.5,89.9],[8.8,57.3],[53.7,69.8],[27.5,52.4],[9.6,16.3]]},"m22":{"w":[[15.9,31.6,14.5,21.5],[59.3,24.3,5.1,6.2],[41.3,28.0,8.6,13.2],[28.2,80.5,8.2,9.7]],"c":[[81.4,96.2],[82.6,14.2],[76.8,19.8],[4.5,44.1],[51.8,71.2],[29.1,14.9],[78.3,19.8],[9.6,95.5],[96.7,71.9],[68.2,74.0],[42.4,28.8],[24.4,8.0],[43.6,15.6],[35.0,74.7],[9.2,83.7],[61.1,73.3],[43.2,64.2],[60.7,10.1]]},"m23":{},"m24":{"w":[[49.2,29.7,9.0,11.1]],"b":[[21.9,35.8],[78.9,65.6],[20.7,86.5],[51.2,23.3],[46.1,15.6],[46.5,32.3],[7.8,85.1],[85.2,24.0],[4.7,30.2],[34.8,57.3],[87.5,35.8],[13.3,30.9],[55.1,67.7],[32.8,77.4],[9.8,27.4],[18.8,38.5],[93.4,25.3],[12.5,77.4],[12.1,5.2]]},"m3":{"t":[[35.4,96.2],[95.9,96.2],[17.4,85.1],[81.4,22.6],[4.1,4.5],[9.2,96.2],[80.7,15.6],[95.1,26.7],[86.5,74.0],[46.3,30.9],[94.3,43.4],[2.5,82.3],[31.1,17.7],[71.7,17.0],[87.3,67.0],[64.3,79.5],[67.4,12.8],[44.7,24.7],[10.7,68.4],[77.5,13.5],[65.4,74.0],[86.1,76.7],[69.7,65.6],[97.1,24.0],[80.7,94.8]]},"m5":{"w":[[89.3,8.7,10.2,15.3]],"t":[[88.1,67.7],[9.6,19.1],[55.7,78.8],[30.7,79.5],[81.1,60.8],[91.2,44.8],[92.4,10.1],[73.2,71.2],[46.3,69.8],[9.6,36.5],[51.8,29.5],[96.3,79.5],[22.5,76.7],[77.5,94.8],[42.4,89.9],[89.3,89.2],[45.9,85.8],[21.3,71.9],[35.0,14.9],[45.9,94.1],[79.9,3.8],[42.8,8.7],[40.4,64.9],[55.3,19.1],[24.4,94.1]]},"m6":{"w":[[10.3,73.7,13.7,20.1],[53.4,76.3,11.3,17.4]],"t":[[19.7,26.0],[13.9,26.0],[61.5,89.2],[92.4,14.9],[13.5,12.2],[39.6,14.9],[9.2,78.1],[92.0,39.2],[52.5,17.0],[26.8,86.5],[35.7,21.2],[26.0,3.1],[89.3,95.5],[54.1,67.0],[73.2,37.2],[46.7,92.0],[23.2,7.3],[68.6,65.6],[42.8,65.6],[74.8,71.2],[51.4,89.9],[15.0,86.5],[43.9,64.2],[8.4,67.7],[27.5,53.8],[24.4,3.8],[80.3,17.7],[97.5,89.2],[89.6,12.2],[59.6,28.8],[96.7,16.3],[18.6,5.9],[33.8,21.9],[18.9,78.1]]},"m8":{"w":[[51.4,33.0,9.0,11.1],[16.9,33.2,6.6,9.0],[46.6,60.1,29.7,31.9],[9.4,62.0,10.9,14.6],[88.9,72.9,16.4,22.2]],"t":[[93.6,89.2],[30.3,13.5],[52.5,49.0],[89.3,39.2],[93.6,89.9],[90.8,20.5],[76.8,90.6],[79.1,6.6],[13.9,85.1],[69.3,21.2],[31.8,74.7],[49.8,12.2],[88.5,92.0],[66.2,93.4],[63.5,60.8],[77.1,4.5],[82.2,72.6],[95.9,69.8],[52.1,67.7],[92.0,69.8],[7.6,65.6],[88.5,31.6],[31.1,93.4],[6.4,19.8],[46.3,24.7],[96.3,21.2],[45.5,31.6],[8.4,74.0],[37.7,89.9],[44.7,25.3],[80.7,5.2],[38.1,3.8],[60.4,89.2],[61.1,84.4],[70.1,24.7],[50.6,27.4],[6.4,85.8],[89.6,72.6],[69.3,31.6],[18.6,7.3],[13.5,21.9],[97.5,24.7],[9.2,15.6],[42.4,25.3],[29.1,89.9],[74.4,30.2],[57.2,62.2],[17.8,12.8],[6.1,89.2],[97.9,89.2],[89.6,10.1],[11.1,3.8]],"b":[[38.1,43.8],[9.2,81.9],[63.9,81.2],[77.5,64.6],[76.4,92.4],[86.5,88.9],[49.0,20.1],[13.5,22.9],[84.6,45.1],[37.7,83.3],[57.6,16.7],[33.4,63.2],[89.6,66.7],[6.1,93.8],[9.2,45.1],[85.4,96.5],[24.8,55.6],[45.5,60.4],[7.6,38.2],[68.2,7.6],[76.8,59.7],[46.7,93.8],[19.7,88.9],[56.1,31.2],[29.1,16.7],[16.2,24.3],[14.3,74.3],[75.2,35.4],[95.9,95.1],[61.1,59.7],[47.1,16.0],[52.1,79.2],[9.2,27.8],[82.2,8.3],[46.7,43.1],[60.7,76.4],[61.9,58.3],[74.8,58.3],[41.6,65.3],[71.7,31.9],[64.6,13.2],[42.4,38.9],[62.3,85.4],[12.3,50.0],[25.6,58.3],[51.4,33.3],[43.9,16.0],[57.2,24.3],[92.4,50.0],[28.7,18.1],[95.5,50.0],[72.1,75.0],[7.2,9.7],[38.5,36.1],[91.2,70.8],[87.7,8.3],[16.6,61.8],[22.1,88.9],[86.9,93.8],[12.7,51.4],[80.7,50.7],[26.8,57.6],[35.4,19.4],[93.9,23.6],[43.2,72.2],[39.3,88.2],[61.1,43.1],[7.2,58.3],[42.8,74.3],[7.6,68.8],[62.3,25.0],[49.0,84.7],[66.6,49.3],[63.1,39.6],[75.2,91.0],[63.9,74.3],[96.3,15.3],[51.4,30.6],[63.9,13.2],[49.4,56.9],[57.2,18.8],[67.8,28.5],[34.2,73.6]]},"m9":{"w":[[3.1,29.9,8.6,5.6],[16.4,29.5,8.6,5.6],[29.7,26.4,8.6,5.6],[43.0,21.9,8.6,5.6],[56.2,17.0,8.6,5.6],[69.5,12.8,8.6,5.6],[82.8,10.4,8.6,5.6],[96.1,10.1,8.6,5.6]]},"mabyss":{},"marena":{},"mb":{"w":[[26.6,27.1,8.6,11.1],[7.2,31.2,9.0,13.2],[64.3,31.2,6.6,9.0]]},"mc":{},"md":{},"me":{"w":[[57.5,23.3,18.0,35.4],[42.0,71.6,17.6,22.9]]},"mf":{"w":[[3.1,79.2,8.6,5.6],[16.4,85.8,8.6,5.6],[29.7,89.9,8.6,5.6],[43.0,87.5,8.6,5.6],[56.2,81.2,8.6,5.6],[69.5,74.7,8.6,5.6],[82.8,74.7,8.6,5.6],[96.1,80.2,8.6,5.6],[74.6,86.6,10.9,15.3]],"b":[[5.9,35.8],[61.7,93.4],[62.1,33.0],[96.1,83.7],[85.9,63.5],[63.7,19.8],[41.4,85.8],[27.0,88.5],[4.3,24.0],[34.4,12.2],[97.7,89.9],[9.0,13.5],[23.0,64.9],[43.8,86.5],[82.0,71.9],[86.3,79.5],[34.0,88.5],[23.4,32.3],[94.1,30.9],[40.6,35.8],[80.1,80.2],[40.2,28.1],[37.1,38.5],[93.4,10.1],[16.4,16.3],[74.2,4.5],[17.2,60.1],[43.4,89.9],[35.2,40.6],[53.9,85.8],[49.2,94.8],[23.0,4.5]],"t":[[27.5,88.5],[15.0,21.9],[6.1,85.1],[12.3,88.5],[10.4,92.7],[73.2,21.9],[46.7,59.4],[35.4,85.1],[88.1,17.0],[18.2,26.7],[14.6,11.5],[86.5,44.8],[40.4,76.0],[67.8,19.8],[80.7,67.0],[31.4,85.8],[11.5,35.1],[92.8,84.4],[96.3,16.3],[32.2,95.5],[60.0,87.2],[43.2,72.6],[38.5,92.7],[62.7,75.3],[6.4,94.1],[92.8,10.8],[45.9,23.3],[58.8,14.2],[64.6,3.1],[24.8,28.8],[26.4,35.8],[96.7,5.2],[5.7,62.5],[52.1,34.0],[92.8,83.3],[47.1,20.8],[92.4,13.2],[77.1,6.9],[27.9,93.1],[56.4,91.0],[31.4,47.2],[83.0,17.4],[68.2,18.1],[15.4,15.3],[52.9,86.8],[76.8,86.8],[12.7,54.2],[89.6,81.9],[47.1,15.3],[31.1,20.1],[13.1,34.0],[10.7,23.6],[94.7,8.3],[97.9,70.1],[47.1,22.9],[90.0,84.0],[26.4,95.8],[23.6,87.5],[57.2,16.0],[96.7,91.0],[90.8,81.2],[18.6,91.7],[95.9,4.9],[37.3,32.6],[54.5,9.0],[91.6,16.0],[85.7,22.2],[55.3,91.7],[65.4,15.3]]},"mg":{"w":[[68.9,11.0,11.3,17.4],[45.4,19.0,19.1,13.2],[54.4,72.3,8.6,13.2],[17.9,78.5,15.6,20.8]],"c":[[8.0,28.8],[54.9,35.1],[66.6,67.7],[40.4,21.9],[79.1,86.5],[51.4,8.7],[7.6,78.8],[93.2,74.7],[74.8,80.2],[77.9,5.9],[13.9,19.8],[46.7,72.6],[92.4,64.2],[9.2,73.3]]},"mh":{"b":[[29.7,22.6],[26.2,65.6],[42.2,5.2],[24.6,83.7],[89.5,31.6],[11.7,37.2],[93.8,24.0],[10.5,46.9],[92.2,92.7],[49.6,72.6],[59.0,26.7],[43.4,35.1],[80.9,85.8],[20.7,84.4],[76.6,26.7],[94.9,37.2],[45.7,62.2],[44.9,74.0],[60.2,43.4],[10.2,87.2],[44.5,53.8],[77.7,44.8],[15.6,19.1],[47.7,58.0],[53.5,70.5],[33.2,85.8],[13.3,19.1],[48.4,31.6],[23.0,62.2],[35.5,70.5],[23.8,71.9],[83.6,30.2],[87.1,12.2],[20.3,24.7],[78.5,69.8],[37.5,46.9],[14.1,46.2],[77.7,65.6],[52.7,33.0],[69.1,5.9],[19.1,96.2],[84.0,17.7],[75.4,58.0],[19.5,96.2],[84.0,17.7]]},"mj":{},"mk":{"b":[[34.6,41.0],[81.8,71.5],[89.6,75.7],[32.6,95.1],[79.9,61.8],[88.9,37.5],[10.4,19.4],[33.4,22.9],[8.4,47.9],[10.4,95.1],[47.9,65.3],[48.6,22.2],[89.3,27.1],[52.1,9.7],[74.8,56.2],[12.3,25.0],[35.0,87.5],[19.3,88.2],[97.1,82.6],[13.5,4.9],[58.4,93.8],[76.4,70.1],[85.7,19.4],[11.9,11.1],[3.7,23.6],[43.6,66.7],[17.4,35.4],[33.4,72.2],[22.5,45.1],[67.0,68.8],[4.5,44.4],[84.2,82.6],[32.2,21.5],[71.7,70.8],[40.8,67.4],[92.4,85.4],[19.3,13.9],[73.2,92.4],[41.2,64.6],[2.9,8.3],[54.5,34.7],[96.3,40.3],[29.9,52.1],[34.2,45.8],[43.9,22.9],[50.2,47.9],[28.3,12.5],[58.8,75.0],[6.4,66.7],[21.7,92.4],[26.4,28.5],[37.3,56.9],[27.5,14.6],[15.0,41.7],[47.9,9.7],[8.4,12.5],[22.9,32.6],[94.3,80.6],[2.5,93.8],[74.4,5.6],[83.8,71.5],[11.9,18.1],[29.9,93.8],[23.6,30.6],[23.2,70.8],[59.6,68.8],[97.9,25.7],[72.1,63.2],[69.3,43.8],[6.8,72.2],[67.0,31.2],[65.8,25.7],[94.7,54.9],[94.7,37.5],[95.9,13.9],[96.3,44.4],[15.8,36.1],[35.0,39.6],[56.8,38.9],[22.9,71.5],[7.2,87.5],[24.4,63.2],[95.1,95.1],[77.9,75.7],[97.9,25.7],[43.9,52.8],[22.5,13.2],[25.2,90.3],[58.8,88.2],[33.4,14.6],[80.7,70.8],[64.3,36.8],[51.4,72.9],[58.4,16.0],[83.8,29.2],[53.7,16.7],[93.6,3.5],[13.9,7.6],[63.9,59.0],[49.0,70.1]]},"ml":{"w":[[3.1,65.6,8.6,5.6],[16.4,63.9,8.6,5.6],[29.7,64.6,8.6,5.6],[43.0,67.0,8.6,5.6],[56.2,70.5,8.6,5.6],[69.5,74.0,8.6,5.6],[82.8,75.7,8.6,5.6],[96.1,76.0,8.6,5.6]],"t":[[61.5,7.3],[90.4,94.1],[57.2,33.0],[68.9,89.2],[10.4,89.9],[62.7,69.1],[27.1,84.4],[87.3,30.2]]},"mp":{"w":[[36.3,11.0,13.7,18.1],[51.2,37.2,15.2,20.1],[79.7,57.1,28.5,31.2],[37.1,56.8,13.7,18.8]],"b":[[23.2,50.7],[43.2,61.8],[79.5,23.6],[56.4,84.7],[92.0,45.1],[20.5,13.9],[70.9,9.7],[81.4,27.8],[39.3,36.1],[48.2,68.8],[64.3,29.9],[78.7,50.7],[29.1,63.2],[91.6,6.2],[11.1,54.9],[33.8,91.0],[86.5,46.5],[79.5,32.6],[3.3,47.9],[63.9,7.6],[9.2,41.7],[86.5,43.1],[61.5,36.8],[71.3,22.2],[20.1,15.3],[84.2,22.9],[18.2,84.7],[96.7,34.7],[85.4,54.2],[19.3,88.2],[40.8,66.7],[9.2,39.6],[56.8,70.8],[73.6,93.8],[17.8,72.2],[35.7,56.2],[62.7,30.6],[42.8,57.6],[72.9,95.1],[62.3,81.9],[59.6,41.0],[96.7,46.5],[41.6,77.8],[24.0,79.2],[55.7,11.8],[17.0,22.9],[76.8,63.9],[86.5,68.8],[87.3,74.3],[56.1,60.4],[43.6,15.3],[76.8,86.8],[86.1,82.6],[12.7,67.4],[47.1,52.1],[29.9,43.8],[42.0,50.0],[82.6,58.3],[17.8,37.5],[67.8,16.7],[32.2,59.0]],"t":[[79.9,96.2],[80.7,4.5],[50.6,93.4],[64.6,11.5],[36.1,5.9],[44.7,58.0],[47.1,32.3],[42.8,65.6],[47.9,71.2],[15.8,74.7],[92.4,20.5],[52.1,10.1],[48.2,26.0]]},"mpd":{},"mq":{"w":[[3.1,75.7,8.6,5.6],[16.4,77.1,8.6,5.6],[29.7,79.2,8.6,5.6],[43.0,81.2,8.6,5.6],[56.2,84.7,8.6,5.6],[69.5,86.1,8.6,5.6],[82.8,88.2,8.6,5.6],[96.1,88.2,8.6,5.6]],"b":[[52.3,76.7],[54.3,69.1],[52.3,3.8],[22.3,19.1],[82.8,3.1],[91.4,83.7],[18.0,62.8],[76.6,96.9],[40.2,88.5],[60.5,72.6],[75.4,21.2],[80.9,12.2],[52.3,64.9],[24.6,66.3],[77.0,14.2],[10.5,94.8],[54.3,64.9],[9.8,10.8],[78.9,29.5],[53.5,11.5],[37.9,6.6],[79.3,92.7],[44.5,79.5],[77.3,64.2],[44.5,11.5],[84.8,25.3],[33.2,76.7],[25.8,11.5],[36.3,68.4],[3.5,30.9],[11.7,17.0],[54.3,25.3],[65.2,93.4],[55.9,13.5],[75.8,73.3],[23.8,67.0],[4.3,83.0]],"t":[[68.2,15.6],[72.1,78.1],[91.6,28.8],[40.8,76.7],[63.9,5.9],[33.4,17.7],[18.2,35.8],[52.9,9.4]]},"mr":{"b":[[64.1,8.0],[64.1,79.5],[25.8,78.8],[46.9,11.5],[39.8,24.0],[66.4,20.5],[4.7,6.6],[94.5,24.7],[64.8,23.3],[80.5,15.6],[23.4,76.0],[52.7,87.8],[6.2,8.0],[76.6,92.7],[11.3,5.2],[5.1,43.4],[48.8,34.4],[24.6,89.9],[7.4,83.7],[16.4,93.4],[8.6,34.4],[12.1,84.4],[30.5,8.7],[91.0,14.2],[85.9,3.8],[3.9,15.6],[22.3,35.8]]},"mt":{"w":[[3.1,16.0,8.6,5.6],[16.4,10.4,8.6,5.6],[29.7,10.8,8.6,5.6],[43.0,15.3,8.6,5.6],[56.2,22.6,8.6,5.6],[69.5,28.1,8.6,5.6],[82.8,29.5,8.6,5.6],[96.1,25.7,8.6,5.6]],"t":[[14.6,4.2],[79.9,16.0],[63.1,20.1],[5.3,88.2],[21.7,79.9],[16.6,5.6],[42.0,93.8],[64.3,26.4],[16.2,71.5],[69.3,27.8],[67.0,18.8],[33.4,75.0],[47.5,84.7],[3.7,93.8],[50.2,25.7],[13.5,10.4],[57.2,21.5],[82.6,34.0],[72.1,81.2],[86.9,68.1],[81.1,84.0],[31.4,83.3],[68.9,16.7],[20.1,74.3],[73.6,88.9],[50.6,25.0],[32.2,26.4],[51.8,27.8],[49.4,13.2],[68.9,69.4],[31.8,21.5],[72.1,54.2],[29.9,27.1],[85.4,69.4],[35.4,64.6],[35.4,68.1],[31.4,6.2],[71.7,65.3],[70.1,11.1],[70.1,90.3],[56.8,77.8],[73.6,9.0],[50.2,27.1],[35.4,88.9],[26.0,95.8],[35.7,87.5],[96.7,34.0],[37.7,35.4],[63.5,30.6],[51.0,95.8],[25.6,9.7],[97.1,72.2],[63.9,74.3],[16.2,10.4],[60.0,68.8],[77.9,18.1],[7.6,89.6],[26.0,77.8],[25.6,95.1],[46.3,71.5],[25.6,66.7],[5.3,74.3],[95.1,9.7],[13.5,23.6],[2.5,29.9],[33.4,86.1],[26.0,70.1],[79.9,30.9],[76.4,14.9],[20.1,28.8],[86.9,7.3],[67.8,79.5],[45.5,74.0],[14.6,3.1],[59.2,51.0],[47.9,90.6],[83.8,23.3],[56.4,17.7],[35.7,13.5],[6.8,81.6],[66.2,76.7],[30.7,28.8],[42.8,74.7],[68.2,39.9],[45.9,92.7],[74.0,55.9],[36.5,45.5]]},"mtut":{"w":[[3.1,78.5,8.6,5.6],[16.4,76.7,8.6,5.6],[29.7,76.0,8.6,5.6],[43.0,76.4,8.6,5.6],[56.2,78.1,8.6,5.6],[69.5,81.2,8.6,5.6],[82.8,83.3,8.6,5.6],[96.1,86.1,8.6,5.6]],"b":[[73.4,32.3],[32.0,30.2],[47.3,9.4],[81.6,21.2],[39.8,30.2],[10.2,91.3],[10.9,94.8],[91.0,30.9],[27.0,21.9],[43.0,69.1],[46.1,64.2],[89.8,92.7],[80.1,35.1],[81.2,67.0],[24.6,69.1],[43.0,88.5],[72.7,9.4],[38.7,23.3],[74.2,86.5],[64.1,65.6],[15.2,80.9],[31.2,78.8],[93.0,8.7],[43.0,19.8],[80.9,8.0],[16.4,78.1],[90.2,28.8],[7.8,78.1],[65.6,31.6],[23.8,33.0],[37.1,90.6],[46.1,63.5],[43.8,75.3],[72.3,19.8],[44.9,29.5],[46.5,17.0],[6.6,92.7],[10.9,72.6]],"t":[[23.6,71.2],[95.5,85.1],[17.0,35.1],[38.9,15.6],[12.7,74.0],[39.6,11.5],[42.0,17.0],[9.6,22.6],[67.8,19.8],[33.8,84.4]]},"mu":{"t":[[89.6,42.7],[39.6,67.7],[63.1,83.7],[4.9,21.9],[93.2,64.2],[3.7,5.2],[4.9,6.6],[40.8,92.7],[68.9,16.3],[10.7,37.8],[38.5,3.8],[33.0,56.6],[5.7,65.6],[20.5,69.1],[73.2,69.8],[54.5,35.8],[52.5,17.0],[43.9,41.3]]},"mw":{"w":[[78.2,16.5,18.0,23.6],[56.9,20.2,19.5,27.8],[7.5,36.3,13.7,16.7],[91.0,39.4,15.2,20.8],[64.2,60.4,10.2,14.6],[32.6,86.8,32.0,28.5],[58.5,90.4,19.9,20.8]],"b":[[49.8,20.8],[44.3,27.8],[73.2,72.2],[35.7,96.5],[24.8,77.1],[2.9,81.9],[41.6,67.4],[20.9,92.4],[82.2,88.9],[53.7,16.0],[95.1,78.5],[62.7,73.6],[95.9,41.0],[58.4,38.9],[77.5,86.1],[89.3,57.6],[75.6,65.3],[52.5,24.3],[40.8,20.1],[76.4,63.2],[65.0,16.7],[40.8,81.9],[40.8,66.0],[33.0,11.1],[56.8,67.4],[58.8,39.6],[85.0,72.9],[72.9,75.7],[83.4,78.5],[90.4,6.9],[40.4,31.2],[62.3,44.4],[81.1,16.0],[50.6,96.5],[19.7,76.4],[70.1,72.2],[49.8,34.0],[16.6,68.1],[87.3,21.5],[93.9,9.7],[56.4,34.7],[7.2,27.8],[58.0,32.6],[25.2,82.6],[61.1,77.8],[11.5,91.0],[95.5,67.4],[21.7,63.2],[56.8,43.8],[2.5,16.0],[91.6,68.1],[50.2,46.5],[82.2,94.4],[29.5,95.8],[63.1,29.2],[77.5,28.5],[48.2,72.2],[71.3,85.4],[74.0,18.1],[38.5,43.1],[31.8,36.8],[54.9,31.9],[5.7,53.5],[43.9,15.3],[32.6,94.4],[79.5,82.6],[58.8,29.2],[87.7,36.8],[56.4,63.2],[11.1,54.2],[56.4,34.7],[39.6,16.7],[41.6,23.6],[35.7,74.3],[71.3,28.5],[32.2,44.4],[92.0,53.5],[57.6,56.9],[59.2,63.9],[8.8,70.8],[9.2,75.0],[41.6,80.6],[47.5,69.4],[86.9,59.7],[74.4,22.9],[94.3,38.2],[59.6,63.2],[30.7,22.9]],"t":[[8.0,95.5],[86.9,25.3],[62.3,58.7],[53.7,23.3],[11.5,76.0],[81.8,68.4],[74.0,12.2],[36.1,96.2],[9.6,32.3],[36.1,17.7],[20.5,31.6],[77.1,15.6],[49.0,3.8],[55.7,68.4],[2.5,14.9],[45.1,26.0],[83.8,21.2],[72.9,69.8],[38.1,17.0],[10.0,76.7]]},"my":{"t":[[8.0,26.0],[79.5,9.4],[79.1,25.3],[5.3,66.3],[71.3,8.0],[85.0,22.6],[54.9,10.8],[54.5,83.7],[6.1,76.7],[97.5,26.7],[13.9,17.0],[90.4,12.8],[59.6,15.6],[93.9,26.7],[33.8,17.0],[70.1,91.3],[73.6,24.0],[20.5,3.1],[69.7,33.7],[95.5,88.5],[13.9,94.1],[21.7,32.3],[41.6,16.3],[71.7,18.4],[24.0,21.9],[22.5,14.9],[23.2,35.1],[22.9,7.3],[44.7,32.3],[79.5,96.2],[50.2,72.6],[25.2,92.0],[7.6,77.4],[23.2,29.5],[2.9,31.6],[2.9,22.6],[48.6,65.6],[5.3,21.9],[70.9,90.6],[14.6,87.8],[56.1,26.0],[12.3,89.2],[43.2,35.1],[34.6,92.7],[10.7,5.2],[92.0,35.8],[19.7,35.1],[97.9,85.1],[2.9,35.1],[8.8,12.2],[28.7,19.1],[40.4,92.7],[15.0,3.1],[27.1,94.8],[4.5,69.8],[22.5,12.8],[22.9,3.8],[14.3,28.8],[69.7,28.8],[63.5,65.6],[75.6,49.0],[40.8,92.7]],"b":[[62.5,72.6],[48.8,17.0],[34.8,67.0],[20.7,3.8],[59.0,50.3],[43.8,10.8],[35.5,96.2],[74.2,48.3],[24.2,29.5],[17.6,50.3],[14.1,68.4],[73.4,3.1],[64.8,93.4],[7.4,27.4],[19.9,77.4],[87.9,9.4],[53.5,38.5],[94.5,26.0],[85.5,68.4],[62.9,92.7],[62.5,5.9],[75.4,9.4],[55.9,67.7],[23.4,51.7],[44.9,62.2],[43.8,89.9],[82.4,13.5],[32.4,60.8],[71.9,52.4],[28.1,69.8],[74.2,71.9],[48.0,74.7],[9.4,12.2],[21.5,28.8],[82.4,28.8],[84.0,87.2],[23.0,65.6],[91.4,39.2],[89.8,55.2],[38.7,14.9],[66.8,44.8],[63.3,96.9],[52.7,87.2],[88.9,50.0],[67.8,17.4],[85.4,3.5],[55.3,50.0],[58.4,44.4],[46.3,7.6],[88.1,91.0],[22.9,81.2],[12.3,8.3],[84.2,26.4],[71.7,44.4],[41.2,88.9],[55.7,31.9],[47.5,20.1],[55.7,69.4],[44.7,25.0],[28.3,96.5],[56.8,84.7],[89.6,8.3],[31.8,27.8],[79.1,96.5],[52.9,14.6],[22.9,54.2],[92.0,51.4],[40.8,6.2],[83.8,66.7],[48.2,25.0],[75.2,41.7],[13.5,31.2],[10.4,63.9],[10.7,23.6],[33.4,17.4],[61.5,20.8],[27.9,36.8],[60.7,3.5],[24.0,90.3],[54.9,7.6],[88.5,3.5],[53.3,60.4],[72.1,92.4],[81.1,28.5],[26.8,77.8],[40.0,34.0],[41.2,36.1],[81.4,54.2],[83.8,89.6],[30.3,46.5],[72.9,77.1],[93.6,25.7],[54.5,7.6],[8.8,31.9],[59.2,20.8],[77.9,58.3]]},"mz":{}};
+// generated by tools/map_fx_spots_2026_10_31.py; skipped (art not from the painter): m1:differs, m11:differs, m2:differs, m21:differs, m3:differs, m4:differs, m5:differs, m7:differs, m8:differs, mb:differs, mc:differs, md:differs, mf:differs, mg:differs, mh:differs, mk:differs, ml:differs, mp:differs, mpd:differs, mq:differs, mr:differs, mt:differs, mu:differs, mw:differs, my:differs, mz:differs
+const MAP_FX_SPOTS = {"m10":{"t":[[84.2,27.8],[94.7,16.7],[86.9,3.5],[89.3,46.5],[42.8,33.3],[82.6,27.1],[25.6,4.9],[2.5,81.2],[54.9,5.6],[70.5,82.6],[3.7,94.4],[35.0,71.5],[31.4,67.4],[41.2,70.1],[15.0,16.7],[61.9,69.4],[2.1,31.9],[70.5,78.5],[93.9,6.9],[24.8,74.3],[51.4,33.3],[76.4,85.4]]},"m22":{"w":[[15.9,31.6,14.5,21.5],[59.3,24.3,5.1,6.2],[41.3,28.0,8.6,13.2],[28.2,80.5,8.2,9.7]],"c":[[81.4,96.2],[82.6,14.2],[76.8,19.8],[4.5,44.1],[51.8,71.2],[29.1,14.9],[78.3,19.8],[9.6,95.5],[96.7,71.9],[68.2,74.0],[42.4,28.8],[24.4,8.0],[43.6,15.6],[35.0,74.7],[9.2,83.7],[61.1,73.3],[43.2,64.2],[60.7,10.1]]},"m23":{},"m24":{"w":[[49.2,29.7,9.0,11.1]],"b":[[21.9,35.8],[78.9,65.6],[20.7,86.5],[51.2,23.3],[46.1,15.6],[46.5,32.3],[7.8,85.1],[85.2,24.0],[4.7,30.2],[34.8,57.3],[87.5,35.8],[13.3,30.9],[55.1,67.7],[32.8,77.4],[9.8,27.4],[18.8,38.5],[93.4,25.3],[12.5,77.4],[12.1,5.2]]},"m6":{"w":[[10.3,73.7,13.7,20.1],[53.4,76.3,11.3,17.4]],"t":[[19.7,26.0],[13.9,26.0],[61.5,89.2],[92.4,14.9],[13.5,12.2],[39.6,14.9],[9.2,78.1],[92.0,39.2],[52.5,17.0],[26.8,86.5],[35.7,21.2],[26.0,3.1],[89.3,95.5],[54.1,67.0],[73.2,37.2],[46.7,92.0],[23.2,7.3],[68.6,65.6],[42.8,65.6],[74.8,71.2],[51.4,89.9],[15.0,86.5],[43.9,64.2],[8.4,67.7],[27.5,53.8],[24.4,3.8],[80.3,17.7],[97.5,89.2],[89.6,12.2],[59.6,28.8],[96.7,16.3],[18.6,5.9],[33.8,21.9],[18.9,78.1]]},"m9":{"w":[[3.1,29.9,8.6,5.6],[16.4,29.5,8.6,5.6],[29.7,26.4,8.6,5.6],[43.0,21.9,8.6,5.6],[56.2,17.0,8.6,5.6],[69.5,12.8,8.6,5.6],[82.8,10.4,8.6,5.6],[96.1,10.1,8.6,5.6]]},"mabyss":{},"marena":{},"me":{"w":[[57.5,23.3,18.0,35.4],[42.0,71.6,17.6,22.9]]},"mj":{},"mtut":{"w":[[3.1,78.5,8.6,5.6],[16.4,76.7,8.6,5.6],[29.7,76.0,8.6,5.6],[43.0,76.4,8.6,5.6],[56.2,78.1,8.6,5.6],[69.5,81.2,8.6,5.6],[82.8,83.3,8.6,5.6],[96.1,86.1,8.6,5.6]],"b":[[73.4,32.3],[32.0,30.2],[47.3,9.4],[81.6,21.2],[39.8,30.2],[10.2,91.3],[10.9,94.8],[91.0,30.9],[27.0,21.9],[43.0,69.1],[46.1,64.2],[89.8,92.7],[80.1,35.1],[81.2,67.0],[24.6,69.1],[43.0,88.5],[72.7,9.4],[38.7,23.3],[74.2,86.5],[64.1,65.6],[15.2,80.9],[31.2,78.8],[93.0,8.7],[43.0,19.8],[80.9,8.0],[16.4,78.1],[90.2,28.8],[7.8,78.1],[65.6,31.6],[23.8,33.0],[37.1,90.6],[46.1,63.5],[43.8,75.3],[72.3,19.8],[44.9,29.5],[46.5,17.0],[6.6,92.7],[10.9,72.6]],"t":[[23.6,71.2],[95.5,85.1],[17.0,35.1],[38.9,15.6],[12.7,74.0],[39.6,11.5],[42.0,17.0],[9.6,22.6],[67.8,19.8],[33.8,84.4]]}};
 // MAP_FX_SPOTS_END
 const mfxState = {last: 0, stamps: [], per: {}};
 // Rate limit (so spam-clicking doesn't stack dozens of sounds): 110 ms between any two, at most 5 in 1.5 s, 260 ms per spot.
@@ -29726,17 +29745,65 @@ function rollSRankFind(mapId, rank, rng){
   setDialogueFlag(flag, true);
   return pool[Math.floor((rng || Math.random)()*pool.length)];
 }
-// 2026-10-23 (package PG, owner item 13: "After map 0 complete, it doesnt unlock Map 1 automatically"): the win that clears a main map
-// opens the next one at once (isMapUnlocked) and, back on the map, the road takes you there (renderConquestSubTab reads this once).
-var conquestAutoAdvanceTo = null;
+// 2026-12-30 (package NAVMAP2, owner A3): the next map is a stop on the road, the size of a fight: locked until this map's fights are won, then a tap travels there. The first time it
+// is open, back on the map and before any other reward (mapTitleHold waits for .is-opening), the map darkens and its lock opens (mapGateUnlock, run by FX.E's map return). No GSAP: Web Animations.
+// Was: the clearing win moved the view on by itself (PG's conquestAutoAdvanceTo). Reduced motion or effects at None: the stop is simply open.
+function mapGateNext(map){ const mains = mainConquestMaps(), i = mains.indexOf(map); return i < 0 || map.endless || conquestLayoutEdit ? null : mains.slice(i + 1).find(m=> !m.reserved && !m.preview) || null; }
+// the free place nearest to the fight that opens it
+function mapGatePos(taken, from){
+  let at = from, best = -Infinity;
+  for(let y = 10; y <= 90; y += 8) for(let x = 10; x <= 90; x += 8){ const s = 4 * Math.min(22, ...taken.map(q=> Math.hypot(x - q.x, (y - q.y) * .8))) - Math.hypot(x - from.x, (y - from.y) * .8); if(s > best){ best = s; at = {x, y}; } }
+  return at;
+}
+function mapGateHTML(next, pos, open, fresh){
+  const n = mapNumberOf(next.id), label = TX('ui.pg-map-n', {n}) + ' · ' + next.name, why = open ? label : mapLockReason(next);
+  return `<button type="button" class="map-node map-gate${open ? '' : ' is-shut'}${fresh ? ' is-opening' : ''}" id="mapGate" data-gate="${next.id}" style="left:${pos.x}%; top:${pos.y}%;" title="${escapeAttr(why)}" aria-label="${escapeAttr(open ? label : label + '. ' + why)}"${open ? '' : ' aria-disabled="true"'}>
+    <span class="map-node-ico">${next.icon}</span><b class="map-gate-n" aria-hidden="true">${n}</b>${open && !fresh ? '' : '<svg class="mg-lock" viewBox="0 0 32 40" aria-hidden="true"><path class="mgl-shackle" d="M9 20v-8a7 7 0 0 1 14 0v8"/><rect class="mgl-body" x="4" y="18" width="24" height="19" rx="5"/><path class="mgl-key" d="M16 23a3 3 0 0 1 1.6 5.5V33h-3.2v-4.5A3 3 0 0 1 16 23z"/></svg>'}<span class="map-node-tag" aria-hidden="true">${escapeHtml(next.name)}</span></button>`;
+}
+function mapGateUnlock(el){
+  return el._run || (el._run = (async ()=>{
+    const lay = document.getElementById('conquestLayout'), lock = el.querySelector('.mg-lock'), r = el.getBoundingClientRect(), l = lay.getBoundingClientRect(), dark = document.createElement('div'), all = [];
+    dark.className = 'mg-dark'; dark.style.setProperty('--x', r.left + r.width / 2 - l.left + 'px'); dark.style.setProperty('--y', r.top + r.height / 2 - l.top + 'px'); lay.appendChild(dark);
+    const go = (e, frames, o)=>{ const a = e.animate(frames, Object.assign({fill: 'forwards'}, o)); all.push(a); return a; }, snd = (k, at)=> setTimeout(()=>{ try{ if(el.isConnected) SoundKit[k](); }catch(e){} }, at);
+    go(dark, [{opacity: 0}, {opacity: 1, offset: .2}, {opacity: 1, offset: .8}, {opacity: 0}], {duration: 2100});
+    go(lock, [{rotate: '0deg'}, {rotate: '-11deg'}, {rotate: '10deg'}, {rotate: '-7deg'}, {rotate: '0deg'}], {duration: 420, delay: 480}); snd('woodKnock', 480);
+    go(lock.querySelector('.mgl-shackle'), [{transform: 'none'}, {transform: 'translateY(-6px)', offset: .4}, {transform: 'translateY(-6px) rotate(38deg)'}], {duration: 380, delay: 940, easing: 'cubic-bezier(.3,1.6,.5,1)'}); snd('nodeUnlock', 940);
+    go(lock, [{translate: '0 0', opacity: 1}, {translate: '0 34px', opacity: 0}], {duration: 380, delay: 1420, easing: 'ease-in'});
+    go(el, [{scale: 1}, {scale: 1.28}, {scale: 1}], {duration: 460, delay: 1420, easing: 'ease-out'}); snd('unlockChime', 1420);
+    const skip = e=>{ if(!e.target.closest('.map-gate')) all.forEach(a=>{ try{ a.finish(); }catch(_){} }); }; /* a tap on the stop itself travels: nothing of this map starts between its press and its click */ lay.addEventListener('pointerdown', skip, {once: true, capture: true}); // a tap hurries it along
+    await Promise.race([Promise.allSettled(all.map(a=> a.finished)), sleep(2600)]);
+    lay.removeEventListener('pointerdown', skip, true); dark.remove(); lock.remove(); el.classList.remove('is-opening'); setDialogueFlag('gate:' + el.dataset.gate, true);
+  })());
+}
+function mapGateWire(map, body, progress){
+  const el = document.getElementById('mapGate'); if(!el) return; const id = el.dataset.gate;
+  el.addEventListener('click', ()=>{
+    if(el.classList.contains('is-shut')){ denyShake(el); showToast(el.title, 'warn'); return; }
+    if(document.querySelector('.rw-pack-fly')) return; // a won pack on its way up opens first, not over the new map's ribbon
+    document.querySelectorAll('.fxe-banner, .res3-rank-fly').forEach(e=> e.remove()); // "Map cleared!" and the rank emblem stay with their map
+    storyClearDock(); // a line said on this map does not follow you over the new map's ribbon (unfinished, it plays on the next visit)
+    setDialogueFlag('gate:' + id, true); let seen = []; try{ seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]'); }catch(e){}
+    if(seen.includes(id)){ conquestPanTo(id, body, progress); return; }
+    mapTravel = {from: map.id, to: id}; conquestSelectedMap = id; conquestSelectedNodeKey = null; renderConquestSubTab(body); });
+}
+// What the win that opened a map really paid (XP with its milestones, Leaves, Gold Leaves), noted when its results close and said once by the new map's ribbon.
+const MAP_PAID_KEY = 'bramblewood_map_paid_v1';
+function mapPaidNote(m){ const r = m.conquestRewardEarned || {};
+  try{ localStorage.setItem(MAP_PAID_KEY, JSON.stringify({map: m.openedMap, xp: m.xpBefore == null ? 0 : loadXp().xp - m.xpBefore, gold: r.gold || 0, gems: m.conquestGemsEarned || 0})); }catch(e){} } // full storage: no ribbon line, but the results still close
+function mapPaidTake(id){
+  let p = null; try{ p = JSON.parse(localStorage.getItem(MAP_PAID_KEY) || 'null'); }catch(e){} if(!p || p.map !== id) return [];
+  localStorage.removeItem(MAP_PAID_KEY);
+  return [['xp', p.xp], ['gold', p.gold], ['gems', p.gems]].filter(x=> x[1] > 0).map(([k, n])=> k === 'xp' ? {html: escapeHtml(TX('results.xp-gain', {n})), text: TX('results.xp-gain', {n})} : {html: `+${n} ${CURRENCY_META[k].glyph}`, text: `+${n} ${_t(CURRENCY_META[k].label)}`});
+}
 // 2026-12-17 (package MAPUI1, owner: "opening a new map should be slightly more triumphant ... 'travel into' the new map like how we zoom into submaps, but translation instead of zoom"):
 // on the first arrival at a map by the win that opened it, the cleared map's ground slides out to the left and the new map slides in from the right (1.5 s; a tap skips it;
 // reduced motion: a 0.4 s cross-fade). It runs before the title card, which waits (mapTitleHold) as the story lines do.
 let mapTravel = null, mapTravelRuns = 0;
+function mapStageClass(id){ const art = MAP_ART_ALIAS[id]; return `conquest-layout map-theme-${id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || id) ? ' has-map-art' : ''}`; } // the box and ground a map stands on (RAIDGATE: + the borrowed art's theme); the Trek stands on it too (NAVMAP2, 2026-12-30)
 function mapTravelPlay(t){
   const lay = document.getElementById('conquestLayout'); if(!t || !lay || !lay.animate) return;
-  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)', art = MAP_ART_ALIAS[t.from];
-  const g = document.createElement('div'); g.className = `conquest-layout map-travel-ghost map-theme-${t.from}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || t.from) ? ' has-map-art' : ''}`; g.setAttribute('aria-hidden', 'true');
+  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)';
+  const g = document.createElement('div'); g.className = 'map-travel-ghost ' + mapStageClass(t.from); g.setAttribute('aria-hidden', 'true');
   lay.after(g);
   const anims = calm ? [g.animate([{opacity: 1}, {opacity: 0}], {duration: ms})]
     : [g.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-100%)'}], {duration: ms, easing: ease}), lay.animate([{transform: 'translateX(100%)'}, {transform: 'translateX(0)'}], {duration: ms, easing: ease})];
@@ -29752,8 +29819,7 @@ function mapTravelPlay(t){
 // cleared before PG, left the player on Map 0 for good. healMapProgress repairs the progress (old node-id spellings, from a cloud blob
 // or an older build, are read the way the load-time migration reads them) and returns the furthest main map open in order; nothing is
 // ever marked open here, so a map whose fights are not won stays locked (isMapUnlocked is the only rule). renderConquestSubTab then
-// takes a player with the world still hidden there, once for each new furthest map (mkRoadLandedFor).
-var mkRoadLandedFor = null;
+// took a player with the world still hidden there (until 2026-12-30: the next map is a stop on the road, NAVMAP2).
 function healMapProgress(){
   try{
     const p = loadConquestProgress(); let changed = false;
@@ -29800,9 +29866,6 @@ function completeConquestNode(node, rank){
   const progress = loadConquestProgress();
   const id = conquestNodeId(node.mapId, node.nodeId);
   const cos2Was = {first: !progress.completed.includes(id), mapCleared: conquestMapCleared(node.mapId)}; // 2026-12-02 (package PERSONAL2): for cos2AfterClear below
-  try{ const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === node.mapId), nx = here && !here.sub ? mains[mains.indexOf(here) + 1] : null;
-    if(nx && !progress.completed.includes(id) && !isMapUnlocked(nx, progress)){ const p2 = Object.assign({}, progress, {completed: progress.completed.concat([id])});
-      if(isMapUnlocked(nx, p2)) conquestAutoAdvanceTo = nx.id; } }catch(e){}
   if(!progress.completed.includes(id) || (rank && !rankAtLeast(progress.ranks[id], rank))){ try{ if(!node.adminTest) pl2QueueMapMoment(node.mapId, node.nodeId, rank || progress.ranks[id] || null); }catch(e){} } // PL2 (2026-10-25, #8)
   if(!progress.completed.includes(id)) progress.completed.push(id);
   if(!progress.clearedAt) progress.clearedAt = {}; if(!progress.clearedAt[id]) progress.clearedAt[id] = Date.now(); // first-clear time, for side maps that turn up days later (2026-10-12)
@@ -31460,7 +31523,7 @@ function gdResumeRun(snap){
     clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
   GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
   GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
-  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where', {n: snap.round}) /* FIRSTHOUR1 */); return true;
 }
 // Leaving a run for good (Forfeit, or Quit in a room with others): the parts already won are paid as for a lost run, none won gives the Energy back.
 function gdLeaveRun(){
@@ -31968,7 +32031,13 @@ function towerFloorCleared(node, progress){
   try{ return (progress || loadConquestProgress()).completed.includes(conquestNodeId('tw', node.key)); }catch(e){ return false; }
 }
 // What a Conquest fight takes from your Energy right now: 0 for a cleared Spire floor, else nodeEnergyCost (at least 1).
-function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
+// 2026-12-25 (package FIRSTHOUR1, PT1-7; decision FIRSTHOUR1-1): until Map 1's boss is beaten, a fight you lost on Maps 0-1 costs nothing to try again.
+// Not a farm: it ends with the win (a first clear, paid once), and a free try that is lost pays nothing (m.freeRetry).
+const FREE_RETRY_KEY = 'bramblewood_free_retry_v1';
+function freeRetryLost(){ try{ return JSON.parse(localStorage.getItem(FREE_RETRY_KEY) || '[]'); }catch(e){ return []; } }
+function freeRetryNote(m){ const c = m.conquestNode, id = conquestNodeId(c.mapId, c.nodeId), n = mainConquestMaps().findIndex(x=> x.id === c.mapId), was = freeRetryLost(); if((n === 0 || n === 1) && !was.includes(id)) try{ localStorage.setItem(FREE_RETRY_KEY, JSON.stringify(was.concat(id))); }catch(e){} }
+function freeRetry(mapOrId, node){ const id = conquestNodeId(mapOrId && mapOrId.id || mapOrId, node.key); return freeRetryLost().includes(id) && mapsPassed() < 1 && !loadConquestProgress().completed.includes(id); }
+function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node) || freeRetry(mapOrId, node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
 // The node panel's cost line on a Spire floor: "⚡ 0 · free · 0 reward" once cleared, "⚡ N · refunded if you lose" before.
 function towerCostNoteHTML(map, node){
   if(!node || !node.tower || node.virtual) return '';
@@ -32039,22 +32108,19 @@ function cqMapPillMount(mainEl, label, map){
   mainEl.classList.toggle('has-note', !!map); mainEl.classList.add('has-bar');
   const b = lay.querySelector('#cqMapPill'), row = b.parentElement;
   mainEl.querySelectorAll(':scope > .conquest-world-btn, :scope > .conquest-fs-btn, :scope > .conquest-admin-btn, :scope > .conquest-home-btn').forEach(x=> row.appendChild(x));
-  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500) /* 2026-12-25 (BATCHFIX2): the Road tabs join the top bar after this */; b.onclick = ()=> cqMapMenu(b);
+  cqBarPlace(mainEl, row); requestAnimationFrame(()=> cqBarPlace(mainEl, row)); setTimeout(()=> cqBarPlace(mainEl, row), 500) /* the Energy count joins the corner after this */; b.onclick = ()=> cqMapMenu(b);
   const n = row.querySelector('#cqMapNote'); if(n) n.onclick = ()=>{ cqNoteFolded = map.id; n.style.maxHeight = n.offsetHeight + 'px'; void n.offsetHeight; n.classList.add('is-gone'); setTimeout(()=>{ n.remove(); cqBarPlace(mainEl, row); }, reducedMotion() ? 0 : 350); };
 }
-// PC: between the Road tabs and the currencies; phone: a row of its own under them (the name is the map picker there).
+// PC: from the left nav to the corner controls, on their line; phone: a row of its own under them (the name is the map picker there). 2026-12-30 (NAVMAP2, A4): no Road / Expedition / Trek tabs to clear any more.
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
-  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
-  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
-  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
-  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0; // 2026-12-25 (BATCHFIX2): never above the top bar with its Road tabs (68 px), which may not be filled yet here
-  const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
-  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  const lay = mainEl.parentElement, n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
+  const left = lay.offsetLeft + 10, right = wide ? n5.left - 12 : lay.offsetLeft + lay.offsetWidth - 10; // offsets: a map still travelling in is drawn off to the side (2026-12-30: its row stayed there)
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: (wide ? 6 : (ctr ? ctr.bottom : 0) + 6) + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
   // 2026-12-25 (BATCHFIX2): at 900 px+ the pane is the whole screen, so the floor ignores its top, which an entrance animation can move
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top, barB) + 8) + 'px');
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom - mainEl.getBoundingClientRect().top, wide ? 52 : 0) + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 // 2026-12-25 (package MAPUI1, owner "too low and too left"): the stops on show are moved as one so their box sits in the middle of the canvas.
@@ -32616,7 +32682,7 @@ let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;
 let mapTitleDue = false;
 // A map's title banner is due or on screen (FX.G's .fxg-title-stage): a swap window waits for it, at most ~9 s (2026-10-23, package RW4).
 function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
-  const on = Date.now() < mapTitleHoldUntil || shown || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
+  const on = Date.now() < mapTitleHoldUntil || shown || !!document.querySelector('.map-gate.is-opening') /* 2026-12-30 (NAVMAP2): the next map's lock opens first */ || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
   if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
 // 2026-10-24 (package PL1, owner P24-8, SS#1: "The two recommended cards bottom right are basic cards; why recommended? And they were just taken
 // out."): root cause, the right-hand column ("Not in your deck") offered any card you own outside the deck that beats a deck card, so the
@@ -32803,6 +32869,7 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
   mainEl.style.setProperty('--dock-h', lay.querySelector('#mapDock').offsetHeight + 'px'); // 2026-12-24 (NAV6): the trail ends above the sheet
+  nav3Coins(); // 2026-12-30 (NAVMAP2): this fight costs Energy, so the count shows
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function openMapSheet(map, node, body){
@@ -32825,18 +32892,7 @@ function renderConquestSubTab(body){
   if(!loadTutorial2Done() && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit) && conquestSelectedMap !== 'mtut') conquestSelectedMap = 'mtut';
   { const hid = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(hid && dungeonHiddenFromPlayer(hid)) conquestSelectedMap = hid.parent || 'm1';
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; } // 2026-11-07 (CONTENT13): the Drill Grounds left open after Admin Mode went off // 2026-10-23 (TU2): a hidden daily dungeon left open in a save
-  // 2026-10-23 (package MK): a next map that is open but out of reach (world still hidden, a reload since the clearing win, or a save
-  // from before PG) is the road's next stop, once for each new furthest map.
-  if(loadTutorial2Done() && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const far = healMapProgress();
-    if(far && far.id !== mkRoadLandedFor){ mkRoadLandedFor = far.id; const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap);
-      if(!conquestAutoAdvanceTo && here && !here.sub && !worldRevealed() && mains.indexOf(here) < mains.indexOf(far)) conquestAutoAdvanceTo = far.id; } }
-  // 2026-10-23 (package PG): the fight that just cleared a map opened the next one; back on the map, you are taken there (once)
-  if(conquestAutoAdvanceTo && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const nx = CONQUEST_MAPS.find(m=> m.id === conquestAutoAdvanceTo); conquestAutoAdvanceTo = null;
-    if(nx && isMapUnlocked(nx, loadConquestProgress())){
-      // 2026-12-17 (package MAPUI1): the first time a map is opened by the win that cleared the one before it, the view travels there (mapTravelPlay)
-      try{ const was = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap), seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]');
-        if(was && !was.sub && was.id !== nx.id && !seen.includes(nx.id)) mapTravel = {from: was.id, to: nx.id}; }catch(e){}
-      conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
+  if(loadTutorial2Done() && !matchState) healMapProgress(); // 2026-10-23 (package MK): a save's old fight names; 2026-12-30 (NAVMAP2): nothing moves the view on by itself any more, the next map is a stop
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900); // 2026-11-03 (FIX8, QA2 M1)
   setTimeout(raidgateOpen, 1000); // 2026-11-19 (RAIDGATE)
@@ -32930,7 +32986,7 @@ function renderConquestSubTab(body){
   // bounded, themed Conquest panel. Individual .conquest-map-item pills keep their own opaque
   // surface so they stay legible sitting on top of the gradient.
   const layoutEl = document.getElementById('conquestLayout');
-  if(layoutEl){ const art = MAP_ART_ALIAS[map.id]; layoutEl.className = `conquest-layout map-theme-${map.id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || map.id) ? ' has-map-art' : ''}`; } // RAIDGATE: + the borrowed art's theme
+  if(layoutEl) layoutEl.className = mapStageClass(map.id);
   if(conquestWorldView){ document.body.classList.remove('cq-trail-on'); if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
   conquestParallaxMount(layoutEl, map); // 2026-12-16 (package CONQ1): the drifting layers behind the map
   if(!isMapUnlocked(map, progress) && !(adminModeEnabled && map.endless) && !(adminModeEnabled && pl2ProNodeOn(map, conquestSelectedNodeKey))){ // admins may open a locked dungeon or the Tower (2026-10-16); or a map to look at its PRO fight (PL2, 2026-10-25)
@@ -32950,9 +33006,13 @@ function renderConquestSubTab(body){
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  const gateNx = map.id === 'm1' && !loadTutorial2Done() ? null : mapGateNext(map), gateTo = gateNx && (!fogN || isMapUnlocked(gateNx, progress)) ? gateNx : null, gateFrom = gateTo ? Math.max(0, map.nodes.indexOf(mapEnderNodeOf(map.id))) : 0; // 2026-12-30 (NAVMAP2)
+  if(gateTo) positions = positions.concat(mapGatePos(positions.concat(FEATURE_SPOTS.filter(x=> x.map === map.id).map(x=>{ const a = positions[map.nodes.findIndex(n=> n.key === spotAfter(x))]; return a && {x: a.x + 5, y: a.y - 27}; })).filter(Boolean), positions[gateFrom])); // off the stops and the places above them (mapSpotsHTML), centred with the road
   if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss)); // 2026-12-25 (MAPUI1)
   if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340)); // 2026-12-25 (MAPUI1)
   const genDecor = generatedMapDecor(map, positions); // after the stops have moved, so no tree lands on one
+  const gateAt = gateTo ? positions.pop() : null, gateOpen = !!gateTo && isMapUnlocked(gateTo, progress);
+  const gateFresh = gateOpen && !matchState && !reducedMotion() && fxLevel() !== 'none' && !loadDialogueFlags()['gate:' + gateTo.id] && !gateTo.nodes.some(n=> progress.completed.includes(conquestNodeId(gateTo.id, n.key))) && !(localStorage.getItem('bramblewood_maps_opened') || '').includes('"' + gateTo.id + '"');
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
@@ -33005,6 +33065,7 @@ function renderConquestSubTab(body){
       else edgeLines.push(`<line ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" />`);
     });
   });
+  if(gateTo){ const A = positions[gateFrom], my = ((A.y + gateAt.y) / 2).toFixed(2); edgeLines.push(`<path${gateOpen ? '' : ' class="is-dark"'} data-b="gate" d="M ${A.x} ${A.y} C ${A.x} ${my}, ${gateAt.x} ${my}, ${gateAt.x} ${gateAt.y}" />`); }
   // Item #5 (2026-09-18, "the green background represents the map... make it encompass the
   // whole of the lower window, including encompassing the tab pane"): the map-theme-* gradient
   // now lives on .conquest-main itself (this whole scrollable pane — see the CSS) rather than
@@ -33094,7 +33155,7 @@ function renderConquestSubTab(body){
           ${mapStopFaceHTML(map, node, progress, done) /* 2026-12-18 (UIUX1-D) */}${vis3NodeFrameHTML(node) /* VIS3 (2026-10-26, V5): a boss's skull frame, an elite's mark */}${flairLairNode(map, node) ? flairLairNodeHTML() /* FLAIR1 (2026-10-28): the lair's last fight: a molten ring and a crown of flame */ : ''}${(()=>{ const sn = scaleNodeAt(map.id, node.key); if(!sn) return ''; const f = loadDialogueFlags(); if(f[scaleFlagKey(sn)]) return '<span class="map-node-scale is-found" title="You found the Dragon Scale here" aria-hidden="true">🐉</span>'; return scalesFound().length ? '<span class="map-node-scale" title="' + escapeAttr(TX('ui.rw-glint')) + '" aria-hidden="true"></span>' : ''; })()}${KIND_GLYPH[node.kind] ? `<span class="map-node-kind" title="${escapeAttr(KIND_LABEL[node.kind]||'')}" aria-hidden="true">${KIND_GLYPH[node.kind]}</span>` : ''}<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span>${done && node.tower ? `<span class="map-node-free">${escapeHtml(TX('ui.tower-free-tag'))}</span>` : ''}${(()=>{ /* 2026-11-05 (package UI21, IDEA-EARLY-4): the fight's best rank (saved per fight in progress.ranks). 2026-11-05 22:24 (owner: "Do not put the rank beside the skirmish icon. ... make the background green the emblem instead ... but without the letters"): the cleared node's green fill takes the rank emblem's colours, no letter */ const br = done && !node.tower && progress.ranks && progress.ranks[conquestNodeId(map.id, node.key)]; return br ? `<span class="map-node-rankbg rank-${escapeAttr(br)}" title="${escapeAttr(br)}" aria-hidden="true"></span>` : ''; })()}
           ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
         </button>`;
-      }).join('')}
+      }).join('')}${gateTo ? mapGateHTML(gateTo, gateAt, gateOpen, gateFresh) : ''}
 ${fogHTML}
     </div>
     <div class="conquest-node-panel conquest-scrim" id="conquestNodePanel" hidden></div>`;
@@ -33130,6 +33191,7 @@ ${fogHTML}
   { const wb = document.getElementById('conquestWorldBtn'); if(wb) wb.onclick = ()=> openConquestWorld(body); }
   { const ab = document.getElementById('conquestAdminBtn'); if(ab) ab.onclick = ()=>{ conquestAdminBarOpen = !conquestAdminBarOpen; renderConquestSubTab(body); }; }
   { const hb = document.getElementById('conquestHomeBtn'); if(hb) hb.onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); }; } // 2026-10-18 (MB): same place as the header's Home
+  mapGateWire(map, body, progress);
   placeConquestHud();
   if(conquestZoomIn){ mainEl.classList.add('world-zoom-in'); conquestZoomIn = false; }
   // D6 world edges: the neighbouring maps peek in at the canvas edges — click (or swipe) to pan there.
@@ -33146,7 +33208,7 @@ ${fogHTML}
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
+      if(isMapUnlocked(main[21], progress)) canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right')); // 2026-12-30 (NAVMAP2, A3): not before Map 21 is open; until then the road's own stop leads on and the map list has every map
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       // Swipe to the next map (2026-10-12, user: "Pressing down moves me to the next map"): only a quick, clearly sideways
       // finger swipe on the open map counts. A mouse press, a press that starts on a node or button, a slow drag, or a press
@@ -33214,7 +33276,9 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit) mapsk3PayOwed(); }catch(e){} // 2026-12-24 (MAPSK3 review): Map 3's pack and the first egg a save from before the Maps 2 / 3 swap is owed (held, released below)
   try{ if(!tutPhase && !conquestLayoutEdit) freePacksPayOwed(); }catch(e){} // 2026-12-25 (MAPS2238)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
-  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  const paid = matchState ? [] : mapPaidTake(map.id), paidCard = mapTitleDue === true; // 2026-12-30 (NAVMAP2, A3): on the ribbon; where no ribbon plays, a toast says the same
+  if(paid.length && !paidCard) showToast([map.name].concat(paid.map(x=> x.text)).join(' · '), 'ok');
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {paid: paid.map(x=> x.html), id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){} // 2026-12-17 (STORY1-LINES): a map's own people and its guide speak once, in the dock, after the title card
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){} // 2026-12-07 (package VFXC, prop-24 / prop-25): frost on Map 22's title, reeds swaying on Map 4's
   // 2026-10-16 (user: "Ah the Murgle sidemap intro title should follow the same format! But since its a daily dungeon - make the background a
@@ -33271,7 +33335,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     // keyed the same way KIND_LABEL is) -- this tooltip just never surfaced that cost before you
     // committed to it. Skipped for the two virtual tutorial markers (kind:'tutorial') -- they're
     // not fightable nodes and cost nothing.
-    const towerFree = towerFloorCleared(node, progress), energyCost = towerFree ? 0 : nodeEnergyCost(map, node); // 2026-10-18 (package Z): a cleared Spire floor is free
+    const towerFree = towerFloorCleared(node, progress), energyCost = towerFree || node.kind === 'tutorial' ? 0 : fightEnergyCost(map, node); // 2026-10-18 (package Z): a cleared Spire floor is free
     return `<div class="ctt-title"><span class="sk-code">${skirmishCode(map.id, node.key)}</span> ${node.icon} ${node.name}</div>
       <div class="ctt-kind">${KIND_LABEL[node.kind]} · ${castleLineText(node.kind === 'tutorial' ? tutorialSummaryNode(node) : node)}${energyCost?` · ${energyCost}⚡`:''}${towerFree ? ` · ${escapeHtml(TX('ui.tower-free-tag'))}` : ''}</div>
       ${node.flavor?`<div class="ctt-flavor">${node.flavor}</div>`:''}
@@ -37312,10 +37376,10 @@ function startConquestMatch(mapId, nodeKey, opts){
   // -- a normal player always pays here, cost scaled by node kind (see ENERGY_COST).
   // 2026-10-18 (package Z): a cleared Babel Spire floor is free (towerReplay); a new floor's Energy is held (towerEnergyPaid) so a
   // loss can give it back, and it only counts for the "Use N Energy" notice once the floor is won.
-  const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0;
+  const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0, isFreeRetry = false;
   if(!(opts && opts.skipEnergyCost) && !towerReplay){
-    const cost = nodeEnergyCost(mapId, node) || 1;
-    if(!spendEnergy(cost)){
+    const cost = fightEnergyCost(mapId, node); isFreeRetry = !cost; // FIRSTHOUR1 (PT1-7)
+    if(cost && !spendEnergy(cost)){
       energyShortToast(cost);
       return false;
     }
@@ -37374,7 +37438,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     mode:'conquest', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1, aiLevel,
     conquestNode:{mapId, nodeId:nodeKey, kind:node.kind, name:node.name},
     fightSession, transcript: [], dungeonKeyStaked: !!dungeonKeyStaked,
-    towerReplay, towerEnergyPaid, // 2026-10-18 (package Z)
+    towerReplay, towerEnergyPaid, freeRetry: isFreeRetry || undefined, // 2026-10-18 (package Z); FIRSTHOUR1
     energyPaid, // 2026-10-23 (package EB)
     battleMode,
     gladiatorLeaderDefs: battleMode==='gladiator' ? {1: myGlad && myGlad.defId, 2: enemyGlad && enemyGlad.defId} : null,
@@ -37405,6 +37469,15 @@ function expeditionUpdate(fn){
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
 }
+// 2026-12-30 (EXLOOK2, owner 12-27 21:45 A12): the day's Expedition quests count on the day a thing is done, whatever day the run began. A match left unfinished (given up,
+// or lost with its save) is no match played: only settleExpeditionFight's own results come here.
+const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
+let expQuestMet = []; // said when the match is over on screen: its result is counted before its replay (EXLOOK2 review)
+function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
+  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
+function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
@@ -37522,6 +37595,7 @@ function settleExpeditionFight(m){
   expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
     if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, res, hp, Date.now(), facts)) return false;
     out = {won, res, hp: run.hp, over: run.over}; return true; });
+  if(v4 && out && facts && m.endReason !== 'forfeit') expQuestAdd({matches: 1, wins: won ? 1 : 0, kills: facts.kills, cards: facts.played, clean: won && !facts.lost ? 1 : 0, quick: won && facts.turns <= 6 ? 1 : 0});
   return (m.rogueResult = out);
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
@@ -37580,7 +37654,7 @@ function expeditionV4Setup(run){
   invalidateCardDefs();
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: hpOf(fmB, fmA), castle, kind: p.kind,
+  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
     name: boss ? node.name : expFoeName(p.foe), seed: ((p.seed >>> 0) ^ hashStr(String(boss ? 'boss' : p.foe.owner || 'foe'))) >>> 0};
 }
 // Both sides dealt as fight.js deals them: Armour, Shield, Lumber, opening hands (less the other side's smaller hand), perk artefacts; the boss's own bramble.
@@ -37601,9 +37675,9 @@ function expeditionStartV4(runId){
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
   rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
-  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: [], first: f.first}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
-  const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  const players = expeditionV4Deal(engine, f, stats, []); engine.setCoin(f.first); const count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
   rng.round(1); currentMatchSeed = f.seed;
   storyBeforeFight();
   matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
@@ -37676,7 +37750,7 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
+const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'way', '5', '4', '7'] /* EXLOOK2: the map in place of the card pick, which says it itself */, EXP_TIPS = 6;
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
@@ -38108,7 +38182,7 @@ function ui13EditFromGallery(ov, tile){
   // 2026-11-07 (package UI32, owner 18:55 #6): UI27 refreshed only the cards walked to with Previous / Next (nav.visited, empty until the first press), so a card
   // edited and saved where the editor opened (the usual case) kept its old tile until the window was reopened. Every card saved from the editor (ceSavedIds) counts too.
   ceSavedIds = new Set();
-  edOpenCardEditor(id, ov, ()=>{ const seen = [...new Set([id, ...(nav ? [...nav.visited] : []), ...ceSavedIds])]; seen.forEach(v=>{ ov.querySelectorAll('.rv1-tile[data-rv-id]').forEach(t=>{ if(t.dataset.rvId === v) try{ ui13RefreshTile(ov, t); }catch(e){} }); }); ui32McRefreshSkills(ov); /* UI32 #7 */ if(box) box.scrollTop = keep; });
+  edOpenCardEditor(id, ov, ()=>{ const seen = [...new Set([id, ...(nav ? [...nav.visited] : []), ...ceSavedIds])]; seen.forEach(v=>{ ov.querySelectorAll('.rv1-tile[data-rv-id]').forEach(t=>{ if(t.dataset.rvId === v) try{ ui13RefreshTile(ov, t); }catch(e){} }); }); try{ ui37Notify(); }catch(e){} /* 2026-12-30 (MAPCARDS3): the groups and counts too, without a reload */ ui32McRefreshSkills(ov); /* UI32 #7 */ if(box) box.scrollTop = keep; });
 }
 function ui13RefreshTile(ov, tile){
   if(!tile || !tile.isConnected) return;
@@ -38387,7 +38461,7 @@ function ui32McSkillIds(top, mapId, ok){
 function ui47YesIds(top, mapId, ok){
   try{ if(!adminModeEnabled) return null; const isSub = ui44IsSub(mapId);
     if(!isSub && (mpIsSub(mapId) || !ui37MapsData().some(m=> m.id === top))) return null;
-    const defs = getCardDefs(); return ui47YesList(isSub ? mapId : top).filter(id=> defs[id] && ok(id));
+    const defs = getCardDefs(); return [...new Set(ui47YesList(isSub ? mapId : top).concat(!isSub && mapNumberOf(top) === 0 ? [...mc3TutSet()].filter(id=> mc3Flag(top, id) === 'yes') : []))].filter(id=> defs[id] && ok(id)); // 2026-12-30 (MAPCARDS3, 26): Map 0's T cards count
   }catch(e){ return null; }
 }
 // the section redrawn in place (a Cut / Keep toggle, a card added to or removed from SPECIAL, a card saved in the editor): no close and reopen
@@ -38514,14 +38588,19 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   const pill = (cls, key, tipKey, tipArgs)=> ` <i class="ui35-pill is-${cls}" title="${escapeAttr(TX(tipKey, tipArgs))}">${escapeHtml(TX(key))}</i>`;
   const cxo = typeof ui35CodexOf === 'function' ? ui35CodexOf(mapId || top) : null, cx = k=> cxo && cxo.map.has(k) ? pill('cx', 'ui.mapui2-pill-codex', 'ui.ui35-pill-cx' + cxo.map.get(k) + '-tip') : ''; // UI35 #22; 2026-11-24 (MAPUI2): Codex sig. / Codex side are one Codex pill (the hover says which)
   const sugNew = k=> !early.has(k), sugCls = k=> sugNew(k) ? ' is-sug-new' : ''; // 2026-11-26 (FIXPACK1): Suggest New! (on no earlier map) vs Suggested (carried)
-  try{ mapskPrem = typeof mapskPremiere === 'function' ? mapskPremiere(defs, ok) : null; }catch(e){ mapskPrem = null; } // 2026-12-06 (MAPSKILL): the hover window's Premieres line reads it
   const sugPill = (tip, k)=> typeof ui28SugPillHTML === 'function' ? ui28SugPillHTML(tip, sugNew(k)) : ` <i class="ui28-sug" title="${escapeAttr(tip)}">${escapeHtml(TX('ui.ui28-suggested'))}</i>`;
   // 2026-11-22 (MAPRM1, owner 23:05: "if a skill is \"New!\" but shouldn't be ... make it half red, half dark grey - with a pill \"to remove\""): New! on a main map but not in its table row (MAP_FOCUS_SKILLS)
   const rmTbl = tbl0, rmSp = new Set((((typeof MAP_SPECIAL_SKILL_NAMES !== 'undefined' ? MAP_SPECIAL_SKILL_NAMES : {})[mapNumberOf(mapId || top)]) || []).map(x=> x.toLowerCase())); // 2026-11-24 (MAPUI2): typeof guard, tests lift this function alone
   const isRm = r=> !!(rmTbl.size && r.isNew && !r.outside && !rmTbl.has(r.key) && !rmSp.has(String(r.p && r.p.label || '').toLowerCase())); // a skill in the map's Special / Faction column is not to remove
+  try{ mapskPrem = typeof mapskPremiere === 'function' ? mapskPremiere(defs, ok) : null; }catch(e){ mapskPrem = null; } // 2026-12-06 (MAPSKILL): the hover window's Premieres line reads it
+  // 2026-12-30 (MAPCARDS3, owner A15 / A18): a skill a listed card really has at the shown level that this map's row lacks and no earlier map gave is To remove, also when its "?" gate hides it from players
+  // (Diurnal on Map 0 sat grey among the carried tiles); premiering later adds the second line. A skill the cards only get at a higher level is not listed until LEVEL reaches it (mapui2AtLevel).
+  flaggedMain.forEach(r=>{ if(!rmTbl.size || mapN == null || r.late || rmTbl.has(r.key) || early.has(r.key) || rmSp.has(String(r.p.label).toLowerCase()) || !(r.isNew || r.grey)) return;
+    const gate = typeof SKILL_REVEAL !== 'undefined' ? Number(SKILL_REVEAL[r.key]) : NaN, plan = mapskPrem && mapskPrem.plan.get(r.key);
+    r.isNew = true; r.grey = false; r.until = plan > mapN ? plan : gate > mapN ? gate : null; });
   // 2026-11-24 (MAPUI2 #8): one colour rule. New! = red; New! but not in the table row = black / red (To remove); carried = grey; a pill only where the colour needs a word (NEW!, To remove); a skill a listed card carries is never Suggested / Counter / Codex
   const li = r=>{ const rm = isRm(r), why = r.grey ? (r.greyLvl > 0 ? TX('ui.ui28-grey-lvl', {n: r.greyLvl}) : TX('ui.ui28-grey-hidden')) : '';
-    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}</span></li>`; };
+    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (rm ? ' - ' + TX('ui.mc3-on', {cards: r.ids.map(id=> defs[id].name).join(', ')}) : '') + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}${rm && r.until ? `<small class="mc3-until">${escapeHtml(TX('ui.mc3-until', {n: r.until}))}</small>` : ''}</span></li>`; };
   const focusAdd = [...new Set([...focus, ...(typeof mapTableSet === 'function' ? mapTableSet(mapId || top) : [])])].filter(k=> !mainKeys.has(k) && skillDefOf(k)); // 2026-11-16 (UX7): focus skills no main card carries yet, to add; 2026-11-22 (MAPADD1, owner 13:22 #1: "red to the middle ... then blue ... Please add this in!"): every skill of the map's table row, not only the first 3, as a half-red half-blue tile
   const have = new Set(rows.concat(rowsO).map(r=> r.key).concat(focusAdd)), seenRec = new Set(); // 2026-11-07 (UI28 #3): a recommendation tile only for a skill none of this map's cards carries (a grey tile wears the Suggested pill instead)
   // 2026-11-08 (package UI34, owner 23:49): a Counters group (skills that answer the main cards' skills, canonical/skill-counters.json); a counter is a tile once: not in Main / Other, and off the blue group
@@ -38723,7 +38802,7 @@ function ui40Css(){
 function ui51MapLinksHTML(mapId, top){
   const btn = (m, pre)=> `<button type="button" class="btn small ghost" data-ui51-go="${escapeAttr(m.id)}">${escapeHtml(pre + (m.icon ? m.icon + ' ' : '') + m.name)}</button>`;
   if(mapId !== top){ const t = mpMapById(top); return t ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-main-map'))}">${btn(t, '↩ ')}</div>` : ''; }
-  const subs = mpSubsOf(top);
+  const subs = mpSubsOf(top).filter(m=> !adminModeEnabled || m.id !== 'mtut'); // 2026-12-30 (MAPCARDS3): the T section is in the dropdown
   return subs.length ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-side-maps'))}"><span class="panel-sub">${escapeHtml(TX('ui.ui51-side-maps'))}</span>${subs.map(m=> btn(m, '')).join('')}</div>` : '';
 }
 function pk1OpenMapCards(mapId){
@@ -39015,6 +39094,39 @@ function ui42Shown(top, id){ return ui37FlagOf(top, id) === 'yes' ? 'yes' : 'no'
 // cards'): ONLY the T-1 / T-2 list (the mtut12 list of canonical/map-pools.json, read through mapPoolSections as the Map cards overlay does, so the owner's edits
 // count), not every card in the T-3 to T-5 fight decks (UI43 read those).
 function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} return [...s]; }
+// 2026-12-30 (package MAPCARDS3): (owner item 26: "add Tutorial card section just before map 0, as map T w/ its cards") the player's T-1 / T-2 decks and the starter decks of both factions, from the live tutorial config: card id -> where it sits
+function mc3DeckCards(){
+  const out = new Map(), add = (id, l)=>{ if(!out.has(id)) out.set(id, new Set()); out.get(id).add(l); };
+  ['otters', 'hummingbirds', 'both'].forEach(f=>{ [1, 2].forEach(st=>{ try{ Object.keys(tutorialDecksFor(st, f).mine || {}).forEach(id=> add(id, 'T-' + st)); }catch(e){} }); try{ Object.keys(starterDeckParts(f).all).forEach(id=> add(id, TX('ui.ux8-tag-starter'))); }catch(e){} });
+  return out;
+}
+let mc3TutMemo = null;
+function mc3TutList(){ return [...new Set(ui43TutorialCards().concat([...mc3DeckCards().keys()]))]; }
+function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(mc3TutList())}; return mc3TutMemo.set; }
+// what a tile reads: the owner's flag; a T card on Map 0 with no row of its own counts as Yes (26: "The T map cards count!"). Read only: nothing is written into his picks.
+function mc3Flag(top, id){ return ui37FlagOf(top, id) || (mapNumberOf(top) === 0 && mc3TutSet().has(id) ? 'yes' : ''); }
+// C-4 / 28: every map in one dropdown: T first, "number · symbol name", side maps under their map
+function mc3MapSelectHTML(cur){
+  const opt = (v, t)=> `<option value="${escapeAttr(v)}"${v === cur ? ' selected' : ''}>${escapeHtml(t)}</option>`, label = m=> (m.icon ? m.icon + ' ' : '') + m.name, seen = new Set();
+  const mains = mainConquestMaps().filter(m=> !m.reserved && mapNumberOf(m.id) != null).sort((a, b)=> mapNumberOf(a.id) - mapNumberOf(b.id)).map(m=> opt(m.id, mapNumberOf(m.id) + ' · ' + label(m)) + mpSubsOf(m.id).filter(x=> ui44IsSub(x.id)).map(x=>{ seen.add(x.id); return opt(x.id, '\u00a0\u00a0\u00a0↳ ' + label(x)); }).join('')).join('');
+  return `<select class="mc3-map" data-mc3-map aria-label="${escapeAttr(TX('ui.mc3-map'))}">${opt('T', 'T · ' + TX('tutorial.tutorial'))}${mains}${ui44ProsSubs().filter(x=> !seen.has(x.id)).map(x=> opt(x.id, label(x))).join('')}</select>`;
+}
+function mc3Go(v){ if(v === 'T') mc3OpenTutorial(); else pk1OpenMapCards(v); }
+// the T window: the same overlay and tiles, read only (no Yes / No: these are the decks themselves)
+function mc3OpenTutorial(){
+  const ov = document.getElementById('pk1MapCardsOverlay'); if(!ov || !adminModeEnabled) return;
+  const defs = getCardDefs(), decks = mc3DeckCards(), ids = mc3TutList().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
+  ids.sort((a, b)=> roadRarityStep(defs[a].rarity) - roadRarityStep(defs[b].rarity) || String(defs[a].name).localeCompare(String(defs[b].name)));
+  ui38Css(); ui47Css(); ui37Live = null; mapui2Show = null; ov._ui32Skills = null; ov.oncontextmenu = null;
+  const tile = id=> `<div class="ui37-tile ui39-tile" data-ui37-id="${escapeAttr(id)}">${ui39PlainTileHTML(id, defs, '')}<span class="ui37-pills">${[...(decks.get(id) || [])].filter(l=> l.startsWith('T-')).map(l=> `<b class="ui37-from">${l}</b>`).join('')}</span></div>`;
+  ov.innerHTML = `<div class="modal pk1-mc-modal" data-ui39="1" role="dialog" aria-modal="true" aria-labelledby="pk1McTitle"><div class="modal-head-row"><h2 id="pk1McTitle">${escapeHtml(TX('ui.pk1-map-cards-title', {name: 'T · ' + TX('tutorial.tutorial')}))}</h2><button type="button" class="modal-close-btn" id="pk1McClose" aria-label="Close">✕</button></div>`
+    + `<div class="ui37-head">${mc3MapSelectHTML('T')}</div><p class="mc3-line">${escapeHtml(TX('ui.mc3-tut-line'))}</p><section class="pk1-mc-sec ui39-list"><div class="vis4-mc-row rv1-row ui37-row">${ids.map(tile).join('')}</div></section></div>`;
+  ov.hidden = false;
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
+  ov.onchange = e=>{ if(e.target.matches('[data-mc3-map]')) mc3Go(e.target.value); };
+  ov.onclick = e=>{ if(e.target === ov || e.target.closest('#pk1McClose')) return close(); const c = e.target.closest('.rv1-tile .vis4-mc-card'); if(c){ e.stopPropagation(); ui13EditFromGallery(ov, c.closest('.rv1-tile')); } };
+  try{ wireRewardZoom(ov); }catch(e){}
+}
 const UI47_TUT = -1; // 2026-11-11 (UI47): the tutorial's index in ui37CarriedIndex (Map numbers start at 0)
 function ui37CarriedIndex(n, maps){
   const out = new Map();
@@ -39022,6 +39134,7 @@ function ui37CarriedIndex(n, maps){
   // number as Map 0 (Bramblewood Outskirts), so a tutorial card's "Map 0" pill read as "flagged Yes on Map 0". A pill now always names where the card was Yes.
   // 2026-11-12 (package UI48, owner 00:38 #2: "Stop recommending the tutorial cards so much in higher maps"): only Map 0 and Map 1 carry them; from Map 2 on a tutorial card shows by the normal rules
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=>{ if(!out.has(id)) out.set(id, UI47_TUT); }); // 2026-12-30 (MAPCARDS3, 26): the T decks and starter decks carry too
   (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=>{ (m.yes || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }); });
   return out;
 }
@@ -39059,7 +39172,8 @@ function ui37Prospects(top, defs, ok){
   const e = ui37Ent(top); e.yes.concat(e.no).forEach(id=> add(id, 'flag'));
   ui47AdminOf(top).forEach(id=> add(id, 'flag'));
   ui47SuggestedOf(top).forEach(id=> add(id, 'suggest')); // 2026-11-11 (UI47 #7)
-  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut')); // 2026-11-12 (UI48 #2): Map 0 and 1 only; // 2026-11-10 (owner 09:52): Thistlewood shows the tutorial's cards, as Carried; 2026-11-11 (UI47 #1): Map 0 too
+  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut'));
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=> add(id, 'tut')); // 2026-12-30 (MAPCARDS3, 26) // 2026-11-12 (UI48 #2): Map 0 and 1 only; // 2026-11-10 (owner 09:52): Thistlewood shows the tutorial's cards, as Carried; 2026-11-11 (UI47 #1): Map 0 too
   return out;
 }
 // 2026-11-09 (package UI41, owner 21:36 #3: "Don't include the obvious faction cards"): a faction card (cards.json `faction` set to a faction, not 'base') is no
@@ -39149,16 +39263,30 @@ const UI37_SRC_TX = {tut: ()=> TX('tutorial.tutorial'), list: ()=> TX('ui.ui37-s
 // skills, the review pills, ✂ Cut / Keep, ✏️ edit), any other card the same full card with ✏️ (data-rv-kind "ui39"), a proposed concept a card-shaped placeholder
 // (ui39ConceptCardHTML); under it UI38's source pills and the Yes / No toggle. rvMap = card id -> {e, kind} of the map's review (chosen / maybe / cut).
 function ui37TileHTML(top, p, kind, defs, idx, rvMap){
-  const f = ui37FlagOf(top, p.id), fs = f === 'yes' ? 'yes' : 'no' /* 2026-11-09 (UI42): unflagged = No */, c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
-  const src = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest' /* 2026-11-11 (UI47): the Carried pill says Tutorial; Suggested is its own badge */).map(s=> `<b class="ui37-src is-${s}"${s === 'earlier' && p.why ? ` title="${escapeAttr(p.why)}"` /* 2026-11-20 (CARRY1): a carry pick's why */ : ''}>${escapeHtml(UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s)}</b>`).join('');
+  const f = mc3Flag(top, p.id), fs = f === 'yes' ? 'yes' : 'no' /* 2026-11-09 (UI42): unflagged = No */, c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
+  const names = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest' /* 2026-11-11 (UI47): the Carried pill says Tutorial; Suggested is its own badge */);
+  // 2026-12-30 (MAPCARDS3): the facts row is icons and numbers (📋 = on the list); where it comes from sits in row 1, in short (the full words in the hover and aria-label)
+  const short = (cls, mark, full, why)=> `<b class="${cls}" title="${escapeAttr(why || full)}" aria-label="${escapeAttr(full)}">${escapeHtml(mark)}</b>`;
+  const srcText = s=> UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s, SHORT = {claude: 'AI', list1: 'AI', flag: '★', newcard: '🆕', earlier: '↩'};
+  const listed = names.includes('list') ? short('ui37-src is-list', '📋', srcText('list')) : '';
+  const src = [...new Set(names.filter(s=> s !== 'list').map(s=> short('ui37-src is-' + s, SHORT[s] || srcText(s), srcText(s), s === 'earlier' ? p.why : '')))].join('');
   // 2026-11-11 (UI47 #3): the pill says where the card was Yes (Map N), or that the tutorial gives it; never just "was a prospect"
-  const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}">${escapeHtml(TX('tutorial.tutorial'))}</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
-  const admPill = ui47IsAdminAdded(top, p.id) ? `<b class="ui47-adm">${escapeHtml(TX('ui.ui47-admin-added'))}</b>` : '', usedChip = ui47UsedChipHTML(p.id);
-  const sugPill = ui47IsSuggested(top, p.id) ? `<b class="ui47-sug" title="${escapeAttr(TX('ui.ui47-suggested'))}">${escapeHtml(TX('ui.ui47-suggested'))}</b>` : '';
-  const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${fs === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${fs === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
+  const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}" aria-label="${escapeAttr(TX('tutorial.tutorial'))}">T</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
+  const admPill = ui47IsAdminAdded(top, p.id) ? short('ui47-adm', 'AI', TX('ui.ui47-admin-added')) : '', usedChip = ui47UsedChipHTML(p.id);
+  const sugPill = ui47IsSuggested(top, p.id) ? short('ui47-sug', '💡', TX('ui.ui47-suggested')) : '';
+  const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${f === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${f === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
   const card = c ? ui39ConceptCardHTML(c) : rv ? rv1TileHTML(rv.e, rv.kind, defs, 'cards') : ui39PlainTileHTML(p.id, defs, p.why || '');
-  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${card}<span class="ui37-pills">${sugPill}${admPill}${src}${fromPill}${usedChip}${c ? '' : (rv ? rw3PillHTML(p.id, d) : '') + rw3LabelsHTML(top, p.id, d)}</span>`
-    + `<span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</div>`; // 2026-11-22 (REWARD3): Reward / x N controls
+  let facts = c ? '' : rw3LabelsHTML(top, p.id, d), fac = ''; facts = facts.replace(/<b class="ui47-used rw3-lab is-fac"[^>]*>[^<]*<\/b>/, m=>{ fac = m; return ''; });
+  const from1 = fromPill + (rv && !c ? rw3PillHTML(p.id, d) : '') + sugPill + admPill + src + fac;
+  const row1 = card.includes('<span class="rv2-pills">') ? card.replace('<span class="rv2-pills">', ()=> '<span class="rv2-pills">' + from1) : card + `<span class="rv2-pills">${from1}</span>`;
+  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${mc3Short(row1)}<span class="ui37-pills">${listed}${usedChip}${facts}</span>`
+    + `<span class="mc3-row3"><span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</span></div>`; // 2026-11-22 (REWARD3): Reward / x N controls; MAPCARDS3 (19): one row with Yes / No
+}
+// 2026-12-30 (MAPCARDS3): the card's own tags in row 1 as a mark each, so five fit at 11 px on a phone; the word stays in the hover and aria-label
+function mc3Short(html){
+  const M = {starter: '🌱', baby: '👶', rw3: '🎁', claude: 'AI', owner: '★'};
+  return html.replace(/<b class="rv2-pill is-(starter|baby|pack|rw3|claude|owner)"([^>]*)>([^<]*)<\/b>/g, (m, k, attrs, txt)=> `<b class="rv2-pill is-${k}"${attrs} aria-label="${txt.replace(/"/g, '&quot;')}">${k === 'pack' ? '📦' + ((/\d+/.exec(txt) || [''])[0]) : M[k]}</b>`)
+    .replace(/(<b class="(?:ui37-src is-claude|ui47-adm|rv2-pill is-claude)"[^>]*>AI<\/b>)([\s\S]*?)<b class="(?:ui37-src is-(?:claude|list1)|ui47-adm)"[^>]*>AI<\/b>/, '$1$2');
 }
 // a card on no review: the same full card as a review tile (pack pill, power badge, ✏️ for admins), no Cut / Keep (it is on no list to cut from)
 // 2026-11-09 (package UI40): `x` (optional) = {cls, attrs, title, mark, pills}: the Thematic Recommendation and Keyword sections draw the same card with their own
@@ -39179,11 +39307,10 @@ function ui39ConceptCardHTML(c){
 }
 // the counters, map walk, Export and status line (top of the window)
 function ui37HeadHTML(top, sp){
-  const m = mpMapById(top), tg = ui37Targets(top), yes = l=> l.filter(p=> ui37FlagOf(top, p.id) === 'yes').length;
-  const xn = yes(ui47Counted(sp.neu, getCardDefs())) /* 2026-11-11 (UI47 #4): baby cards are not counted */, yc = yes(sp.car), mains = ui37MapsData(), i = mains.findIndex(x=> x.id === top), prev = mains[i - 1], next = mains[i + 1];
+  const tg = ui37Targets(top), yes = l=> l.filter(p=> mc3Flag(top, p.id) === 'yes').length;
+  const xn = yes(ui47Counted(sp.neu, getCardDefs())) /* 2026-11-11 (UI47 #4): baby cards are not counted */, yc = yes(sp.car);
   const ct = (k, x, t, dflt, lab, cls)=> `<span class="ui37-ct ${cls}${x === t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}" aria-label="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}"></span>`;
-  const nav = (mm, dir, lab)=> mm ? `<button type="button" class="btn small ghost ui37-go" data-ui37-go="${escapeAttr(mm.id)}" title="${escapeAttr(lab + ': ' + TX('ui.ui37-from', {n: mm.n}) + ' ' + mm.name)}" aria-label="${escapeAttr(lab)}">${dir}</button>` : `<button type="button" class="btn small ghost ui37-go" disabled aria-label="${escapeAttr(lab)}">${dir}</button>`;
-  return `<div class="ui37-head"><span class="ui37-nav">${nav(prev, '‹', TX('ui.ui37-prev'))}<b class="ui37-map">${escapeHtml(TX('ui.ui37-from', {n: sp.n}) + ' · ' + ((m && m.icon) ? m.icon + ' ' : '') + (m ? m.name : top))}</b>${nav(next, '›', TX('ui.ui37-next'))}</span>`
+  return `<div class="ui37-head">${mc3MapSelectHTML(top)}`
     + ct('n', xn, tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yc, tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
     + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
     + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui38-sub'))}</p>`;
@@ -39194,16 +39321,28 @@ function ui39ReviewMap(top, ok, sec){ // 2026-11-10 (UI44): sec = a submap's lis
   [['chosen', rv.chosen], ['maybe', rv.maybe], ['cut', rv.cut]].forEach(([kind, l])=> (l || []).forEach(e=>{ if(e && ok(e.id) && !out.has(e.id)) out.set(e.id, {e, kind}); }));
   return out;
 }
+let mc3OffOpen = false;
+// the cards an earlier map gives this one (T included): what "+ Carry a card" searches
+function mc3Earlier(top, sp){
+  const n = ui44IsSub(top) ? (sp.n == null ? 0 : sp.n + 1) : sp.n, out = ui37CarriedIndex(n, ui37MapsData());
+  if(!ui44IsSub(top)) list1SideOwnIndex(n, ui37MapsData()).forEach((u, id)=>{ if(!out.has(id)) out.set(id, u); });
+  return out;
+}
 // NEW! then Carried (both open), then any review entry neither group shows (a cut card, say) in the Lists view's own parts, so nothing on the list is lost
 function ui37GroupsHTML(top, defs, sp, rvMap, secKey){ ui47UsageCache = ui47Usage(); rw3Ctx = rw3MakeCtx(top, defs); try{ return ui37GroupsHTML0(top, defs, sp, rvMap, secKey); } finally { ui47UsageCache = null; rw3Ctx = null; } } // 2026-11-22 (REWARD3): the tile labels' lookups, once a draw
 function ui37GroupsHTML0(top, defs, sp, rvMap, secKey){ secKey = secKey || 'cards'; // 2026-11-10 (UI44): a submap's review rows use its own section key
   const rl = (UI38_PROS && UI38_PROS.rules) || {}, mn = {new: rl.newTarget || 45}; // 2026-11-09 (UI38): the pool size and its minimum
-  const grp = (cls, title, list, kind)=> `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap)).join('') : '<span class="panel-sub">–</span>'}</div></section>`;
-  const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id)), rest = {chosen: [], maybe: [], cut: []};
+  // 2026-12-30 (MAPCARDS3, owner A18): each group says what grey, Yes and No mean; a No card leaves its group for the closed fold at the end (one tap on Yes brings it back); Carried can take any card an earlier map gives
+  const offIds = ui37Ent(top).no.filter(id=> ui38Concept(id) || defs[id]), off = new Set(offIds), may = mc3Earlier(top, sp);
+  const tileOf = (p, kind)=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap);
+  const carry = `<input type="search" class="mc3-carry" data-mc3-carry data-text-filter list="mc3Cards" autocomplete="off" placeholder="${escapeAttr(TX('ui.mc3-carry'))}" aria-label="${escapeAttr(TX('ui.mc3-carry'))}"><datalist id="mc3Cards">${[...may].filter(([id])=> defs[id] && mc3Flag(top, id) !== 'yes').map(([id, n])=> `<option value="${escapeAttr(defs[id].name)}" data-id="${escapeAttr(id)}">${escapeHtml(n === UI47_TUT ? 'T' : TX('ui.ui37-from', {n}))}</option>`).sort().join('')}</datalist>`;
+  const grp = (cls, title, all, kind)=>{ const list = all.filter(p=> !off.has(p.id)); return `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><p class="mc3-line">${escapeHtml(TX(kind === 'new' ? 'ui.mc3-new-line' : 'ui.mc3-car-line'))}</p>${kind === 'carried' ? carry : ''}<div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> tileOf(p, kind)).join('') : '<span class="panel-sub">–</span>'}</div></section>`; };
+  const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id).concat(offIds)), rest = {chosen: [], maybe: [], cut: []};
   rvMap.forEach((v, id)=>{ if(!shown.has(id)) rest[v.kind].push(v.e); });
   const part = (kind, label)=> rest[kind].length ? `<div class="rv1-part is-${kind}" data-ui39-rest="${kind}"><h4>${escapeHtml(label)} <small>${rest[kind].length}</small></h4><div class="vis4-mc-row rv1-row">${rv1TilesHTML(rest[kind], kind, defs, secKey)}</div></div>` : '';
+  const fold = offIds.length ? `<details class="pk1-mc-sec rv2-panel mc3-off"${mc3OffOpen ? ' open' : ''}><summary>${escapeHtml(TX('ui.mc3-off', {n: offIds.length}))}</summary><div class="vis4-mc-row rv1-row ui37-row">${offIds.map(id=> tileOf({id, src: new Set(['flag']), why: ''}, sp.idx.has(id) ? 'carried' : 'new')).join('')}</div></details>` : '';
   return grp('is-new', TX('ui.ui37-new'), sp.neu, 'new') + grp('is-car', TX('ui.ui37-carried'), sp.car, 'carried') // UI38: both open, no fold
-    + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut'));
+    + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut')) + fold;
 }
 // 2026-12-05 (package ADMINREQ1, owner 12-05 13:37: "a call in Map cards, like rejecting art ... 'Please add a card here, that potentially could have this ability'"):
 // the admin's Card wanted requests on a map's card list. Kept in this browser (bw_adminreq1_wants_v1) and published by the signed-in admin as a card_overrides row
@@ -39328,7 +39467,7 @@ function ui37Mount(ov, top, mapId, ok){
   const aShow = ()=>{ const defs = getCardDefs(); aRes = ui47Search(aIn.value, defs, ok); aAct = Math.min(aAct, Math.max(0, aRes.length - 1));
     aList.innerHTML = aIn.value.trim() ? (aRes.length ? aRes.map((id, i)=>{ const d = defs[id], yes = ui42Shown(key, id) === 'yes'; return `<li role="option" id="ui47Opt${i}" data-ui47-pick="${escapeAttr(id)}" aria-selected="${i === aAct}" class="${i === aAct ? 'on' : ''}"><b>${escapeHtml(d.name)}</b> <small>${escapeHtml([d.rarity, d.animal].filter(Boolean).join(' · '))}${yes ? ' · ' + escapeHtml(TX('ui.ui47-add-yes')) : ''}</small></li>`; }).join('') : `<li class="ui47-none" role="presentation">${escapeHtml(TX('ui.ui47-add-none'))}</li>`) : '';
     aIn.setAttribute('aria-expanded', aRes.length ? 'true' : 'false'); if(aRes.length) aIn.setAttribute('aria-activedescendant', 'ui47Opt' + aAct); else aIn.removeAttribute('aria-activedescendant'); };
-  const aPick = id=>{ const defs = getCardDefs(); if(!id || !defs[id]) return; if(ui42Shown(key, id) !== 'yes') ui37SetFlag(key, id, 'yes'); aClose(); draw();
+  const aPick = id=>{ const defs = getCardDefs(); if(!id || !defs[id]) return; if(mc3Flag(key, id) !== 'yes') ui37SetFlag(key, id, 'yes'); aClose(); draw();
     const tile = wrap.querySelector(`.ui37-tile[data-ui37-id="${CSS.escape(id)}"]`), g = tile && tile.closest('[data-ui37-grp]'), grp = g ? g.dataset.ui37Grp : '';
     aMsg.textContent = grp ? TX('ui.ui47-added', {name: defs[id].name, group: grp === 'new' ? TX('ui.ui37-new') : TX('ui.ui37-carried')}) : '';
     if(tile){ try{ tile.scrollIntoView({block: 'center'}); }catch(e){} tile.classList.add('ui47-hl'); setTimeout(()=> tile.classList.remove('ui47-hl'), 2500); }
@@ -39340,18 +39479,20 @@ function ui37Mount(ov, top, mapId, ok){
     else if(e.key === 'Enter'){ e.preventDefault(); if(aRes[aAct]) aPick(aRes[aAct]); }
     else if(e.key === 'Escape'){ e.stopPropagation(); aClose(); try{ aBtn.focus(); }catch(x){} } }); // Escape closes the search first, not the window
   aList.addEventListener('click', e=>{ const li = e.target.closest('[data-ui47-pick]'); if(li){ e.stopPropagation(); aPick(li.dataset.ui47Pick); } });
-  const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && ui41Allowed(id, defs) /* 2026-11-09 (UI41): no faction cards */;
+  const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && (ui41Allowed(id, defs) || ui37Ent(key).no.includes(id)) /* 2026-11-09 (UI41): no faction cards */;
     if(isSub){ const sp = ui37ChosenFirst(ui44Split(mapId, defs, ok2), yes0, key); head.innerHTML = ui44HeadHTML(mapId, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(mapId, defs, sp, ui39ReviewMap(top, ok2, subSec), 'sub:' + mapId); }
     else { const sp = ui37ChosenFirst(ui37Split(top, defs, ok2), yes0, key); head.innerHTML = ui37HeadHTML(top, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(top, defs, sp, ui39ReviewMap(top, ok2)); }
     try{ wireRewardZoom(wrap); }catch(e){} try{ wantsBox.draw(); }catch(e){} rv2Update(ov); ui32McRefreshSkills(ov); /* 2026-11-11 (UI47 #2): Skills on these cards follows the Yes flags */ modal.scrollTop = keep; };
   const onClick = e=>{
     const t = e.target; let b;
-    if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, cur = ui42Shown(key, id), want = b.dataset.ui37Flag; if(cur !== want) ui37SetFlag(key, id, want === 'yes' ? 'yes' : ui47IsAdminAdded(key, id) ? 'no' : ''); draw(); return; } // 2026-11-09 (UI42): Yes sets Yes, No goes back to No (no flag); 2026-11-11 (owner 23:27): No on an admin add stores an explicit No, which beats the add
-    if((b = t.closest('[data-ui37-go]'))){ e.stopPropagation(); pk1OpenMapCards(b.dataset.ui37Go); return; }
+    if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, want = b.dataset.ui37Flag === 'yes' ? 'yes' : 'no'; if(mc3Flag(key, id) !== want) ui37SetFlag(key, id, want); draw(); return; } // 2026-12-30 (MAPCARDS3, A18): No is stored as No (it moves the card to the fold), Yes brings it back
     if((b = t.closest('[data-ui37-export]'))){ e.stopPropagation(); ui37ExportFile(b.dataset.ui37Export); return; }
   };
   head.addEventListener('click', onClick); wrap.addEventListener('click', onClick);
+  wrap.addEventListener('toggle', e=>{ if(e.target.matches && e.target.matches('.mc3-off')) mc3OffOpen = e.target.open; }, true);
+  wrap.addEventListener('change', e=>{ const inp = e.target.closest && e.target.closest('[data-mc3-carry]'); if(!inp) return; const o = [...wrap.querySelectorAll('#mc3Cards option')].find(x=> x.value.toLowerCase() === inp.value.trim().toLowerCase()); if(o) aPick(o.dataset.id); });
   head.addEventListener('change', e=>{
+    if(e.target.matches && e.target.matches('[data-mc3-map]')){ mc3Go(e.target.value); return; }
     const sel = e.target.closest && e.target.closest('[data-ui44-after]'); if(sel){ ui44SetAfter(key, sel.value); draw(); return; } // 2026-11-10 (UI44): Carried / NEW! redraw at once
     const inp = e.target.closest && e.target.closest('[data-ui37-target]'); if(!inp) return; ui37SetTarget(key, inp.dataset.ui37Target, inp.value); draw(); });
   ui37Live = {ov, top, draw};
@@ -39405,15 +39546,12 @@ function ui44Split(subId, defs, ok){
   return {n: un, afterId, neu: ui47SuggestFirst(subId, ui41Cap(subId, neu, defs)), car, extra: [], idx};
 }
 // the head: "Unlocks after" select (main maps 0-20 by number and name, plus the current one if it lies past 20), the one-line note, counters, Export, status
-// 2026-11-12 (package UI48, owner 00:38 #6): the side maps in the order of the main map each opens after (ui44After), then the list's own order
-function ui44Ordered(){ return ui44ProsSubs().map((m, i)=> ({m, i, n: mapNumberOf(ui44After(m.id))})).sort((a, b)=> (a.n == null ? 99 : a.n) - (b.n == null ? 99 : b.n) || a.i - b.i).map(x=> x.m); }
 function ui44HeadHTML(subId, sp){
-  const ord = ui44Ordered(), oi = ord.findIndex(x=> x.id === subId), nav = (mm, dir, lab)=> `<button type="button" class="btn small ghost ui37-go" ${mm ? `data-ui37-go="${escapeAttr(mm.id)}" title="${escapeAttr(lab + ': ' + mm.name)}"` : 'disabled'} aria-label="${escapeAttr(lab)}">${dir}</button>`;
-  const m = mpMapById(subId), tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
+  const tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
   const mains = mainConquestMaps().filter(x=> !x.reserved && mapNumberOf(x.id) != null && (mapNumberOf(x.id) <= 20 || x.id === cur || x.id === sp.afterId));
   const opts = mains.map(x=> `<option value="${escapeAttr(x.id)}"${x.id === sp.afterId ? ' selected' : ''}>${escapeHtml(TX('ui.ui37-from', {n: mapNumberOf(x.id)}) + ' · ' + (x.icon ? x.icon + ' ' : '') + x.name + (x.id === cur ? ' ' + TX('ui.ui44-current') : ''))}</option>`).join('');
   const ct = (k, x, t, dflt, lab, cls)=> { const tt = TX('ui.ui44-target-tip', {t: dflt}), lo = k === 'n' && tg.lo != null ? tg.lo : t; /* 2026-11-22 (PACKSET1): 1-3 */ return `<span class="ui37-ct ${cls}${x >= lo && x <= t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(tt)}" aria-label="${escapeAttr(tt)}"></span>`; };
-  return `<div class="ui37-head ui44-head"><span class="ui44-sel"><label class="ui44-after"><span>${escapeHtml(TX('ui.ui44-unlocks-after'))}</span> <select data-ui44-after aria-label="${escapeAttr(TX('ui.ui44-unlocks-after'))}">${opts}</select></label><span class="panel-sub ui44-note">${escapeHtml(TX('ui.ui44-after-note'))}</span></span><span class="ui37-nav">${nav(ord[oi - 1], '‹', TX('ui.ui37-prev'))}<b class="ui37-map">${escapeHtml(((m && m.icon) ? m.icon + ' ' : '') + (m ? m.name : subId))}</b>${nav(ord[oi + 1], '›', TX('ui.ui37-next'))}</span>`
+  return `<div class="ui37-head ui44-head"><span class="ui44-sel"><label class="ui44-after"><span>${escapeHtml(TX('ui.ui44-unlocks-after'))}</span> <select data-ui44-after aria-label="${escapeAttr(TX('ui.ui44-unlocks-after'))}">${opts}</select></label><span class="panel-sub ui44-note">${escapeHtml(TX('ui.ui44-after-note'))}</span></span>${mc3MapSelectHTML(subId)}`
     + ct('n', yes(ui47Counted(sp.neu, getCardDefs())), tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yes(sp.car), tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
     + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
     + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui44-sub'))}</p>`;
@@ -40447,7 +40585,7 @@ function testKitDefaultState(){
     sel: TESTKIT_CARD_ID, search: '', attack: 1, health: 100, dmgType: 'physical',
     skills: {}, extraEffects: {}, skillSearch: '', others: 'random', speed: 1,
     running: true, fieldNo: 0, round: 0, lastReason: '', counts: {}, busy: false, token: 0,
-    stall: 0, subjectUid: null, triggers: [], tour: -1, manualTarget: 'subject', hook: 'onRoundStart',
+    stall: 0, subjectUid: null, triggers: [], tour: -1, manualTarget: 'subject', hook: 'perTurn',
   };
 }
 // UX: remember the last setup (card, stats, skills, speed) so a tester iterating on one card
@@ -40800,7 +40938,7 @@ function testKitTriggersHTML(){
     <button type="button" class="btn small" id="tkAddTrig">＋ Add trigger</button>`;
 }
 // Manual combat: the auto loop pauses and each button runs one real engine step, replayed with full VFX.
-const TESTKIT_HOOKS = ()=> TRIGGER_DEFS.filter(t=> !['onExile','onDiscard'].includes(t.key));
+const TESTKIT_HOOKS = ()=> TRIGGER_DEFS.filter(t=> !t.retired && t.key !== 'onDiscard');
 function testKitManualHTML(){
   const tgt = testKit.manualTarget || 'subject';
   return `<section class="tk-section tk-manual" id="tkManual">
@@ -40907,7 +41045,7 @@ function wireTestKitExtras(){
     const i = Number(wrap.dataset.tki), row = wrap.querySelector('.trigger-row'); if(!row) return;
     let t; try{ t = readTriggerRow(row); }catch(err){ return; }
     const fam = TRIGGER_FAMILIES.find(f=> f.familyKey===t.on); if(fam) t.on = fam.subs[0].key; // picked a family: start on its first option
-    if(e.target.matches('[data-t="do"]')){ const keep = {on:t.on, do:t.do}; if(t.filterArchetype) keep.filterArchetype = t.filterArchetype; if(t.turnOf) keep.turnOf = t.turnOf; if(t.whileWaiting) keep.whileWaiting = true; t = keep; } // new action: drop the old action's fields
+    if(e.target.matches('[data-t="do"], [data-t="doWhat"]')){ const keep = {on:t.on, do:t.do}; if(GRANT_ACTS[t.do]) keep.who = t.who; if(t.filterArchetype) keep.filterArchetype = t.filterArchetype; Object.keys(TRIG_PARAMS[t.on] || {}).forEach(f=>{ if(t[f]) keep[f] = t[f]; }); if(t.whileWaiting) keep.whileWaiting = true; t = keep; } // new action: drop the old action's fields
     testKit.triggers[i] = t; testKitRerenderPanel(); testKitSkillsChanged();
   });
   box.addEventListener('click', e=>{ const rm = e.target.closest('[data-rm]'); if(!rm) return; e.preventDefault(); const wrap = rm.closest('.tk-trig'); if(!wrap) return; testKit.triggers.splice(Number(wrap.dataset.tki), 1); testKitRerenderPanel(); testKitSkillsChanged(); });
@@ -41239,15 +41377,13 @@ const FXL_TRIGGER_SETUPS = {
   onAttacked: {steps:[{attack:'foe'}], note:'The dummy in front swings at it once.'},
   onAttack: {steps:[{attack:'subject'}]},
   onKill: {steps:[{attack:'subject'}], foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health.'},
-  onRoundStart: {}, perTurn: {},
-  onExile: {fire:true, why:'It happens when the card goes to the Removal Zone, which a test stage can\'t do on its own.'},
+  perTurn: {},
+  onBramble: {foes:[], steps:[{attack:'subject'}], note:'Nothing stands in front, so the swing reaches the bramble.'},
+  onLow: {status:{subject:{hp:12}}, steps:[{dmg:'subject', n:8}], note:'The Specimen falls below half its Health.'},
+  onAfflict: {fire:true, why:'It needs a status source beside it.'},
   onAllySpawn: {fire:true, why:'It needs another ability to spawn an ally.'},
-  onEnemySpawn: {fire:true, why:'It needs another ability to spawn an enemy.'},
-  onColumnSpawn: {fire:true, why:'It needs another ability to spawn into its column.'},
   onAllyPlayed: {withhold:'ally'},
   onEnemyPlayed: {withhold:'foe2'},
-  onAllyReady: {wait:{ally:1}, note:'The Sparring Partner starts on Wait 1.'},
-  onEnemyReady: {wait:{foe:1}, note:'The dummy in front starts on Wait 1.'},
   onMove: {subjectFx:{restless:true}, foes:[{role:'foe', slot:2}, {role:'foe2', slot:3}], note:'The Specimen is Restless with no enemy in front, so it moves at the next round\'s start.'},
   onAllyDie: {steps:[{kill:'ally'}]},
   onHeal: {subjectFx:{regen:2}, steps:[{dmg:'subject', n:6}, 'round'], note:'The Specimen has Regen 2 and is wounded first.'},
@@ -41289,7 +41425,7 @@ function fxlEntries(){
   if(fxLib && fxLib.entries) return fxLib.entries;
   const out = [];
   Registry.skills().filter(sd=> !sd.retired).forEach(sd=> out.push({id:'skill:' + sd.key, group: sd.category === 'evergreen' ? 'evergreen' : 'passive', icon: SKILL_ICON[sd.key] || '✨', iconHTML: SKILL_ICON_HTML[sd.key] || '', name: sd.label || sd.key, key: sd.key, sd}));
-  TRIGGER_DEFS.forEach(t=> out.push({id:'on:' + t.key, group:'on', icon:'🎬', name:t.label, key:t.key, desc:t.desc}));
+  TRIGGER_DEFS.filter(t=> !t.retired).forEach(t=> out.push({id:'on:' + t.key, group:'on', icon:'🎬', name:t.label, key:t.key, desc:t.desc}));
   out.push({id:'on:onDeathKiller', group:'on', icon:'🎬', name:'On Perish → the killer', key:'onDeathKiller', desc:'An On Perish action aimed at the unit whose hit killed it (Who: Killer). Nothing happens if it died some other way.'}); // 2026-10-14
   ACTION_DEFS.filter(a=> !a.retired).forEach(a=> out.push({id:'do:' + a.key, group:'do', icon:'⚙️', name:a.label, key:a.key, desc:a.desc}));
   FXL_FIELDS.forEach(f=> out.push({id:'field:' + f.key, group:'field', icon:f.icon, name:f.name, key:f.key, field:f}));
@@ -43403,6 +43539,7 @@ function leaveMatchResumable(){
   // snapshot saved before the round began instead of saving now (2026-10-08 review).
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
   if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
+  if(m && m.mode === 'rogue'){ expView = 'front'; homeGo('play', 'expedition'); showToast(TX('ui.exl-saved'), 'good'); return; } // 2026-12-30 (EXLOOK2, owner A12): save and quit from a match too, to the mode's own title
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
@@ -43411,6 +43548,7 @@ function endMatch(opts){
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; } // 2026-10-28 (package COOP2): leaving a group-dungeon fight leaves its room (gdClose ends the match)
   try{ packHoldForReplay = 0; }catch(e){} // 2026-10-17: leaving a fight lets held packs open (a Play again sets the hold again)
   standardMatchActive = false;
+  if(matchState && matchState.openedMap) mapPaidNote(matchState); // 2026-12-30 (NAVMAP2)
   try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){} // 2026-11-16 (package UX6): no battle notice outlives its fight; 2026-12-24 (EXPASYNC5L): nor the Expedition's hidden levels
   if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial(); // D53: a row's "New!" lasts the fight it first happened in
   try{ EMOTE_LAST_HIT.clear(); }catch(e){}
@@ -43635,7 +43773,7 @@ function leaderWidgetHTML(m){
   // the themed popover alone still names it as the leader via its own tile styling/ribbon.
   // 2026-10-12 (user: "The leader should be greyed out if I don't have enough to cast it").
   const afford = (()=>{ try{ return m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null); }catch(e){ return true; } })();
-  return `<div class="leader-widget summonable ${afford ? '' : 'is-unaffordable'} ${m.tutorialHighlight && m.tutorialHighlight === m.leaderDefId ? 'tut-highlight' : ''}" id="leaderWidget" data-defid="${m.leaderDefId}" draggable="true">
+  return `<div class="leader-widget summonable ${afford ? '' : 'is-unaffordable'} ${m.tutorialHighlight && m.tutorialHighlight === m.leaderDefId ? 'tut-highlight' : ''}" id="leaderWidget" data-defid="${m.leaderDefId}" draggable="true" tabindex="0" role="button" aria-label="${escapeAttr('👑 ' + d.name)}">
     ${cardTileHTML(d, {extraClass:'leader-card-face', inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */})}
     <div class="leader-ribbon">👑${ribbon ? ' ' + ribbon : ''}</div>
   </div>`;
@@ -43680,7 +43818,7 @@ async function attemptSummonLeader(preferredLane){
     // Fixed slots: a dropped leader goes to the requested/nearest legal slot; a plain click picks
     // a random legal slot (the engine re-validates either way).
     const legal = m.engine.legalSlots(me);
-    if(!legal.length){ denyShake(widgetEl); return; }
+    if(!legal.length){ denyShake(widgetEl); battleToast(TX('ui.fh1-row-full'), 'warn', 'drop'); return; }
     lane = (preferredLane!=null && preferredLane!=='') ? preferredLane : legal[Math.floor(Math.random()*legal.length)];
   } else if(preferredLane){
     // Bugfix (2026-09-22, explicit report: "why is my bee knight leader rejecting my drag and
@@ -43711,7 +43849,7 @@ async function attemptSummonLeader(preferredLane){
     if(gc) leaderOrigin = {x:gc.x, y:gc.y, kind:'hand', leader:true, rotate: window.__bwDropTilt != null ? window.__bwDropTilt : undefined, w: window.__bwDropW || (fr && fr.width) || null};
     else if(fr && fr.width) leaderOrigin = {x:fr.left + fr.width/2, y:fr.top + fr.height/2, kind:'hand', leader:true, fromTile:true, w:fr.width}; }catch(e){}
   const ok = m.engine.summonLeader(m.players, m.sideOf, activePid, m.leaderDefId, lane, m.stats, events);
-  if(!ok){ denyShake(widgetEl); return; }
+  if(!ok){ denyShake(widgetEl); battleToast(unplayableReason(me, getCardDefs()[m.leaderDefId]), 'warn', 'drop'); /* FIRSTHOUR1 */ return; }
   const playEv = events.find(ev=>ev.type==='play' && ev.leader);
   if(playEv) m.leaderUid = playEv.uid;
   if(playEv && leaderOrigin) pendingEntranceOrigins.set(String(playEv.uid), leaderOrigin);
@@ -44399,7 +44537,7 @@ function renderMatchUI(){
     <div class="top-play-row">
       ${matchCastleTileHTML(castleCharOf(m, 2), (m.resolving && m.displayHqHp && m.displayHqHp.B != null) ? m.displayHqHp.B : p2.hq.hp, p2.hq.maxHp, 'B', topLabel)}
       <div class="deck-widget hq-tile ${(p2.deck||[]).length ? cardBackClass('unit', 2) /* 2026-10-16 (user: "Card backings -> 4 types…"): a mixed pile shows the unit back; 2026-12-02 (PERSONAL3): in its player's worn back */ : 'is-empty'}" id="deckWidgetTop" style="${deckPileStyle((p2.deck||[]).length)}">
-        ${(p2.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p2)}${fieldResSideHTML(m, false)}
         ${enemyHandCountHTML(p2) /* 2026-10-17 (user: "There should be a counter above the enemy's deck that says "5 <Card Emoji>""): their hand size */}
         ${(p2.graveyard||[]).length ? `<button type="button" class="grave-peek-badge" data-grave-peek="2" title="Enemy Graveyard: ${p2.graveyard.length} card${p2.graveyard.length===1?'':'s'}. Tap to see them." aria-label="Enemy Graveyard, ${p2.graveyard.length} cards">💀 ${p2.graveyard.length}</button>` : '' /* 2026-10-15: the opponent's Graveyard, peekable */}
         ${(p2.exile.length>0||p2.echoes>0)?`<div class="removal-badge" role="button" tabindex="0" data-grave-peek="2" title="Removal Zone: ${p2.exile.length} card${p2.exile.length===1?'':'s'}. Echoes: ${p2.echoes||0}.">🌫 ${p2.exile.length}${p2.echoes?` · 🕯️ ${p2.echoes}`:''}</div>`:''}
@@ -44434,13 +44572,12 @@ function renderMatchUI(){
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
       ${/* 2026-12-18 (FIELDPERF2): the snow is 1-3 animated sheets (was 10-29 flakes): each animated element cost a style pass a tick */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
-      ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m) /* ENG23 (2026-11-04) */}</div>
     <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
-        ${(p1.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
         ${(p1.exile.length>0||p1.echoes>0)?`<div class="removal-badge is-mine" role="button" tabindex="0" data-open-exile="1" data-can-cast="${p1.exile.some(e=> m.engine.canCastFromExile && m.engine.canCastFromExile(p1, e.defId)) ? 1 : 0}" title="Removal Zone: ${p1.exile.length} card${p1.exile.length===1?'':'s'}. Echoes: ${p1.echoes||0}.">🌫 ${p1.exile.length}${p1.echoes?` · 🕯️ ${p1.echoes}`:''}</div>`:''}
       </div>
       <div id="leaderWidgetWrap">${leaderWidgetHTML(m)}</div>
@@ -44521,8 +44658,8 @@ function renderMatchUI(){
         ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
-          ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
+          <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
+          ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1) /* 2026-12-30 (NAVMAP2): Next is that button then */ ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
 
@@ -44601,13 +44738,13 @@ function renderMatchUI(){
   if(ffBtn){
     const steps = speedSteps();
     if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && m.speedMult === 1){ const k2 = speedFallback(keep, steps); m.speedMult = k2; /* 2026-12-19 (UIUX1-E): a saved speed no longer in the cycle falls back to the nearest lower one */ } try{ speedUnlockBanner(m, ffBtn); }catch(e){} /* RW5: "2× unlocked!" */ }
-    ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : 'Faster playback opens after your first skirmish';
+    ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : TX('ui.fh1-speed-when');
     if(steps.length < 2) ffBtn.setAttribute('aria-disabled', 'true');
     // 2026-10-14 (user: "I don't know how to go back in speed. it always goes to 5x, then 1x. Include the 0.5x. Anyway, shift click
     // should go back in speed instead."): a click steps forward through the cycle (1× → 1.5× → … → 0.5× → 1×), Shift-click steps
     // back, and on a touch screen a long press (half a second) steps back.
     const stepSpeed = dir=>{
-      const st = speedSteps(); if(st.length < 2){ try{ denyShake(ffBtn); }catch(e){} return; }
+      const st = speedSteps(); if(st.length < 2){ try{ denyShake(ffBtn); }catch(e){} battleToast(TX('ui.fh1-speed-when'), 'info', 'speed'); return; } // 2026-12-25 (FIRSTHOUR1, PT1-6): the reason was only in a hover title
       const idx = st.indexOf(m.speedMult);
       m.speedMult = st[((idx<0?0:idx) + dir + st.length) % st.length];
       ffBtn.innerHTML = ffBtnLabel(m.speedMult);
@@ -44770,14 +44907,14 @@ function renderMatchUI(){
     // conquest map."): root cause, X (Back to the map) left the fight just won selected (package MK keeps the selection so a replay doesn't send
     // the pawn off), so the pawn stayed on it. A first clear now lets go of it: the panel closes and the pawn walks on to the next fight not yet
     // won (placeMapPawn's own pick; on a map with every fight won it stays where it stands). A replayed fight keeps MK's behaviour.
-    { const mb = document.getElementById('uxgMapBtn'); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); }
+    ['uxgMapBtn', 'wlNextMapBtn'].forEach(id=>{ const mb = document.getElementById(id); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); });
     const wlQuitBtn = document.getElementById('wlQuitBtn'); if(wlQuitBtn) wlQuitBtn.addEventListener('click', ()=>{
       const won = m.mode === 'conquest' && m.winner === 1 && m.fightFirstClear && m.conquestNode && !m.adminTest ? m.conquestNode : null;
       endMatch();
       if(won && conquestSelectedNodeKey === won.nodeId && conquestSelectedMap === won.mapId){ conquestSelectedNodeKey = null; try{ if(currentTab === 'play' && playSubTab === 'conquest') renderConquestSubTab(document.getElementById('playSubBody')); }catch(e){} }
     });
     // 2026-10-04 (D18): a new reward card is only useful once it's in your deck — one tap there.
-    const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+    const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); fix8AutoCamp(); /* FIRSTHOUR1: opens the Camp when it can be and is not yet */ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
     const wlToDeck = document.getElementById('wlToDeckBtn'); if(wlToDeck) wlToDeck.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); showToast(TX('toast.your-new-cards-are-in-the'), 'ok'); });
     // GSAP entrance (2026-09-16, "GSAP-quality" pass): the win/loss modal previously had zero
     // mount animation at all -- it just appeared instantly via innerHTML. Backdrop fades in
@@ -44949,6 +45086,27 @@ function ownRowCenterEmpty(m){
   const pid = viewerHandPid(m);
   return m.players[pid].row.center.length===0;
 }
+function ownRowEl(m){ return m ? document.getElementById(viewerHandPid(m) === 1 ? 'rowMine' : 'rowEnemy') : null; }
+// 2026-12-25 (package FIRSTHOUR1, PT1-2: ten simulated players had 416 cards bounce back without a word): only your row's own band took a drop.
+// Anywhere else on the board the drag now goes on to your row, which snaps it to the nearest free slot; a drop that cannot count says why.
+function heldCardDef(){ const t = document.querySelector('#handStrip .card-tile.dragging, #leaderWidget.dragging'); return t ? getCardDefs()[t.getAttribute('data-defid')] || {} : null; }
+function boardDropWhy(m, d, onBoard, foeHalf){ // a card that needs a target is not placed for you: what it wants, else null
+  if(onBoard && eqIsHazardDef(d)) return TX('toast.eq-hz-no');
+  return onBoard && foeHalf && m.engine.isParasiteDef && m.engine.isParasiteDef(d) ? TX('toast.eq2-para-no') : null;
+}
+function boardDrag(e){
+  const m = matchState, d = m && !m.over ? heldCardDef() : null, bf = document.getElementById('battlefieldEl'), row = ownRowEl(m), el = e.target; if(!d || !bf || !row || !el || !el.closest) return null;
+  const f = bf.getBoundingClientRect(), on = e.clientX > f.left - 24 && e.clientX < f.right + 24 && e.clientY > f.top && e.clientY < f.bottom && !el.closest('#handStrip, #leaderWidgetWrap, .discardzone, .reserve-row');
+  const why = boardDropWhy(m, d, on, e.clientY < f.top + f.height / 2); return {m, d, row, why, send: on && !why && !row.contains(el)};
+}
+function dragToRow(row, type, e){ const ev = new Event(type, {bubbles: true, cancelable: true}); ev.dataTransfer = e.dataTransfer; ev.clientX = e.clientX; ev.clientY = e.clientY; ev.relatedTarget = e.relatedTarget; if(!row.dispatchEvent(ev)) e.preventDefault(); }
+document.addEventListener('dragover', e=>{ const b = boardDrag(e); if(b && b.send) dragToRow(b.row, 'dragover', e); });
+document.addEventListener('dragleave', e=>{ const b = boardDrag(e); if(b && !b.row.contains(e.target)) dragToRow(b.row, 'dragleave', e); });
+document.addEventListener('drop', e=>{
+  if(e.defaultPrevented) return; const b = boardDrag(e); if(!b) return; if(b.send) return dragToRow(b.row, 'drop', e);
+  if(e.target.closest('#handStrip, #leaderWidgetWrap')) return; // put back in the hand
+  const me = b.m.players[viewerHandPid(b.m)]; battleToast(b.m.resolving ? TX('ui.fh1-drop-wait') : me.playedThisTurn ? unplayableReason(me, b.d) : b.why || TX('ui.fh1-drop-board'), 'warn', 'drop');
+});
 function wireDropZones(){
   wireLiveHoverSelfHeal();
   // 2026-10-18 (package C clean-up): the Left/Right .dropzone buttons' wiring (showButtonPreview/clearButtonPreview, their
@@ -45179,7 +45337,7 @@ function wireDropZones(){
         // any tap in your row now plays it on that half (nothing else listens for those taps).
         const rect = ownRow.getBoundingClientRect();
         let side = gravitySideAt(ownRow, e.clientX);
-        if(isSlotMatch(m)){ const t = nearestSlotTarget(ownRow, e.clientX); if(t) side = Number(t.getAttribute('data-slot')); }
+        if(isSlotMatch(m)){ const t = e.target.closest('.slot-target') || nearestSlotTarget(ownRow, e.clientX); if(t) side = Number(t.getAttribute('data-slot')); } // 2026-12-25 (FIRSTHOUR1, PT1-5): Enter on a slot is a click at x = 0: that slot, not the leftmost
         { const onto = e.target && e.target.closest && e.target.closest('.board-card[data-uid]'); if(evolvePlayOnto(m.selectedUid, onto ? Number(onto.getAttribute('data-uid')) : null)) return; } // Package EV (2026-10-21)
         playCardByUid(m.selectedUid, side);
       });
@@ -45488,7 +45646,9 @@ function syncFightBackdrop(m){
   const cssPal = fightPaletteFromCss(bf); _fightPal.set(key, cssPal); apply(cssPal);
   if(art) fightPaletteFromArt(art).then(p=>{ if(p){ _fightPal.set(key, p); if(matchState === m) apply(p); } });
 }
-function initiativeSideOf(m){ if(!m) return null; return m.round%2===0 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
+// EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): who strikes first in a round: the foe in odd rounds, unless an Expedition match's coin flip gave you round 1 (rogue.first).
+function firstPidOf(m, round){ return ((round == null ? m.round : round) % 2 === 0) === !(m.rogue && m.rogue.first === 1) ? 1 : 2; }
+function initiativeSideOf(m){ if(!m) return null; return firstPidOf(m) === 1 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
 function syncInitiativeCoin(){
   const m = matchState, bf = document.getElementById('battlefieldEl');
   if(!bf){ return; }
@@ -47291,9 +47451,10 @@ function fitBattlefieldZoomNow(instant){
   const m = matchState, inner0 = document.getElementById('battlefieldInner'), fill = mb2FillMode(m);
   const before = fill && inner0 && m && m._mb2Pitch ? {pitch: m._mb2Pitch, x: battlefieldLeanX + battlefieldPanX, scale: battlefieldScale || 1, cy: battlefieldCenterY, top: inner0.offsetTop} : null;
   fitBattlefieldZoomNowCore(instant);
+  if(holdFrame) holdFrameIn(); // FIRSTHOUR1: a card is still held
   const sp = m && m._mb2Span, inner = document.getElementById('battlefieldInner');
   if(!fill || !sp || !inner) return;
-  if(!instant && before && sp.changed && inner === inner0) mb2FlipReframe(inner, before, {pitch: sp.pitch, x: battlefieldLeanX + battlefieldPanX, top: inner.offsetTop});
+  if(!instant && before && sp.changed && inner === inner0 && !holdFrame) mb2FlipReframe(inner, before, {pitch: sp.pitch, x: battlefieldLeanX + battlefieldPanX, top: inner.offsetTop});
   m._mb2Pitch = sp.pitch; sp.changed = false;
 }
 // The camera's resting pan to the window's middle (slot `mid` to the frame's middle), in screen px; no lean or turn toward the cards.
@@ -48018,7 +48179,7 @@ function boardCardHTML(c, defs, opts){
   const shinyU = isShinyUnit(matchState, c, opts.pid);
   // Caged Fight (2026-10-10): a cage shows the trapped leader, greyed, behind translucent bars.
   const caged = !!c.cageOf; const cagedDef = caged ? (defs[c.cageOf]||{}) : null;
-  const d = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}); const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
+  const d0 = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}), d = matchState && opts.pid != null && opts.pid !== viewerHandPid(matchState) ? bt3Foe(d0) : d0; /* BATTLE3: an enemy's unpremiered skills read as hidden */ const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
   const [rA, rB] = rarityStops(d.rarity||'common');
   // 2026-10-21 (package FOG): an enemy unit out of the player's reach shows its art and frame; its details are "?" (information only).
   const fogC = caged ? null : fogCardState(matchState, c, d, opts.pid), fog = fogC && fogC.hidden ? fogC : null;
@@ -48327,10 +48488,25 @@ function bountyHoldingNow(){
 let bwPressedCard = null;
 document.addEventListener('pointerdown', e=>{ bwPressedCard = (e.target && e.target.closest) ? e.target.closest('#handStrip .card-tile.playable, #leaderWidget.summonable') : null; }, true);
 ['pointerup','pointercancel'].forEach(t=> document.addEventListener(t, ()=>{ bwPressedCard = null; }, true));
+// 2026-12-25 (package FIRSTHOUR1, PT1-2): on a phone the next free slot could sit off the frame (UI2 sizes the board for the units). While a card is
+// held the camera pulls back just enough to show every free slot of your row; the usual framing eases back once it is let go.
+let holdFrame = false;
+function holdFrameSync(){ const m = matchState, on = bountyHoldingNow() && isSlotMatch(m) && !m.raidFull && !m.coop; if(on === holdFrame) return; holdFrame = on; if(on) holdFrameIn(); else fitBattlefieldZoom(); }
+function holdFrameIn(){
+  const inner = document.getElementById('battlefieldInner'), bf = document.getElementById('battlefieldEl'), row = ownRowEl(matchState); if(!inner || !bf || !row) return;
+  const was = inner.style.transform, wasT = inner.style.transition; inner.style.transition = 'none'; inner.style.transform = ''; // measured at rest, the camera off
+  const f = bf.getBoundingClientRect(), i = inner.getBoundingClientRect(), mid = i.left + i.width / 2, xs = [...row.querySelectorAll('.slot-target, .board-card[data-uid]')].map(e=> e.getBoundingClientRect());
+  const pad = 6, a = Math.min(...xs.map(r=> r.left)) - mid, b = Math.max(...xs.map(r=> r.right)) - mid, lo = f.left + pad - mid, hi = f.right - pad - mid, S = battlefieldScale || 1, at = battlefieldLeanX + battlefieldPanX;
+  const z = Math.min(S, (hi - lo) / (b - a)), x = Math.max(lo - a * z, Math.min(hi - b * z, at));
+  inner.style.transform = was; void inner.offsetWidth; inner.style.transition = wasT;
+  if(!xs.length || (Math.abs(z - S) < 0.002 && Math.abs(x - at) < 0.5)) return;
+  battlefieldCenterY += inner.offsetHeight * (S - z) / 2; battlefieldScale = z; battlefieldLeanX = x; battlefieldPanX = 0; battlefieldPanLo = Math.min(battlefieldPanLo, x); battlefieldPanHi = Math.max(battlefieldPanHi, x);
+  inner.style.transition = 'transform .16s ease-out'; applyBattlefieldTransform(); clearTimeout(holdFrameIn._t); holdFrameIn._t = setTimeout(()=>{ inner.style.transition = ''; }, 200);
+}
 let bountySyncQueued = false;
 function syncBountyHolding(){
   if(bountySyncQueued) return; bountySyncQueued = true;
-  requestAnimationFrame(()=>{ bountySyncQueued = false; document.body.classList.toggle('bw-holding', bountyHoldingNow()); try{ evoSyncTargets(); }catch(e){} }); // + a held evolute's legal bases (EV, 2026-10-21)
+  requestAnimationFrame(()=>{ bountySyncQueued = false; document.body.classList.toggle('bw-holding', bountyHoldingNow()); try{ evoSyncTargets(); }catch(e){} try{ holdFrameSync(); }catch(e){} }); // + a held evolute's legal bases (EV, 2026-10-21)
 }
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, syncBountyHolding, true));
 let bountyPeekTimer = null;
@@ -48649,9 +48825,11 @@ function renderHand(){
     return cardTileHTML(d, {inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */, hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}${lookModeOk(m) ? p3TileCls(hc.defId, 'tile') : '' /* 2026-12-02 (package PERSONAL3) */}`,
       extraAttrs:`tabindex="0" role="button" aria-label="${escapeAttr(d.name+', '+d.attack+' attack, '+d.health+' health'+(whyNot?' — '+whyNot:''))}" draggable="${canDrag}" data-handuid="${hc.uid}"${whyNot?` data-whynot="${escapeAttr(whyNot)}"`:''}`});
   }).join('');
-  // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it) and a cost pip (a free card shows 0)
-  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
-    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
+  // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it). BATTLE3 (2026-12-30, owner: "If the card
+  // doesnt need lumber, DO NOT SHOW (0)"): no "0" pip; a printed cost the fight brings to nothing (Gorge) is shown struck through.
+  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length, defs = getCardDefs();
+    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); const d = defs[el.dataset.defid];
+      if(d && d.cost > 0 && m.engine.costOfCard(el.dataset.defid) === 0) el.insertAdjacentHTML('afterbegin', `<div class="costbadge is-waived" title="${escapeAttr(TX('ui.bt3-cost-waived'))}" aria-label="${escapeAttr(TX('ui.bt3-cost-waived'))}">${pipsHTML('🪵', d.cost, 'lumber')}</div>`); }); }
   try{ handCentre(); }catch(e){} // 2026-12-23 (BATTLE2): the drawn hand is centred on the board before it paints
   ui5TideHandFx(m, strip); // 2026-10-30 (package UI5, W5): red fade-out / green fade-in of a hand card's Tide chip
   applyHandPreviewStats(m, me, strip); // 2026-10-23 (package UI4): blue numbers for what a card would have if played now
@@ -49004,7 +49182,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
   if(m.awaitingPass) return; // hand is hidden behind the pass-the-device overlay right now
   if(!(popts && popts.onto != null) && evolvePlayOnto(uid, null)) return; // Package EV (2026-10-21): an evolute goes only onto a lit base (never a slot)
   // 2026-10-16: nothing goes in while the turn is being committed (the cards landing before the round) or during the upkeep
-  if(m._committing || m._upkeep || m._alliesOpening){ denyShake(document.querySelector(`.card-tile[data-handuid="${uid}"]`)); return; }
+  if(m._committing || m._upkeep || m._alliesOpening){ denyShake(document.querySelector(`.card-tile[data-handuid="${uid}"]`)); battleToast(TX('ui.fh1-drop-wait'), 'warn', 'drop'); /* FIRSTHOUR1 */ return; }
   recordFightAction(m, {a:'play', uid, side: side||null});
   if(m.mode==='liveRanked'){
     if(m.liveRole==='peer'){
@@ -49073,7 +49251,8 @@ async function playCardByUid(uid, side, dropPoint, popts){
       // afterPlayerAction): start it now instead of asking for a Pass that used to do nothing.
       if(pl.playedThisTurn && m._needsCommit && !m._committing && !m.resolving && m.mode!=='liveRanked' && m.mode!=='pc'){ afterPlayerAction(activePid); return; }
       const why = pl.playedThisTurn ? (pl.hugeLock ? TX('ui.bloom2-why-huge') /* BLOOM2 (2026-12-12) */ : 'One play per turn. Press Pass turn to fight.')
-        : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.` : null;
+        : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.`
+        : eqIsHazardDef(d) ? TX('toast.eq-hz-no') : d ? (isSlotMatch(m) && !m.engine.legalSlots(pl, hc.defId).length ? TX('ui.fh1-row-full') : unplayableReason(pl, d)) : null; // 2026-12-25 (FIRSTHOUR1): the rest was a silent shake
       if(why && Date.now() - (m._denyToastAt||0) > 2500){ m._denyToastAt = Date.now(); battleToast(why, 'warn'); }
     }catch(e){}
     return;
@@ -49973,6 +50152,9 @@ function sideResourcePillsHTML(m, p, mine){
   if((p.elementalEnergy||0) > 0) out.push(pill('elementalenergy', 'hudElementalEnergyPill', RESOURCE_TOOLTIP.elementalenergy, `${iconHTML('elemental-energy', '✨')} ${p.elementalEnergy}`));
   return out.join('');
 }
+// 2026-12-30 (package BATTLE3, owner #8): the middle pills are gone; each side's numbers sit on its own deck pile (the count on the pile, Lumber and the rest above it, the enemy's hand on top)
+function deckFaceHTML(p){ const n = (p.deck||[]).length, t = escapeAttr(TX('ui.bt3-deck-n', {n}));
+  return n ? `<div class="ico deck-back-mark">🌰</div><b class="deck-n" title="${t}" aria-label="${t}">${n}</b>` : `<div class="deck-empty-label">Deck<br>Empty</div>`; }
 function fieldResSideHTML(m, mine){
   if(!m || !m.players) return '';
   const mePid = viewerHandPid(m), pid = mine ? mePid : (mePid === 1 ? 2 : 1);
@@ -49981,7 +50163,6 @@ function fieldResSideHTML(m, mine){
   const p = hold ? Object.assign({}, p0, Object.fromEntries(Object.keys(hold).map(k=> [k, Math.max(0, (p0[k]||0) - hold[k])]))) : p0;
   const pills = sideResourcePillsHTML(m, p, mine);
   try{ fxHook('fieldRes', m, pid, p0, mine); }catch(e){} // FX14 (2026-11-17): Barter's Gold and spent Pearls flip out of their pills (FX.H.hooks.fieldRes)
-  // 2026-10-15: the opponent's pills mirror yours on their half of the field (top-left), so they no longer need an "Enemy" tag.
   return mine ? `<div class="field-res mine" id="fieldResMine">${pills}</div>` : `<div class="field-res enemy" id="fieldResEnemy">${pills}</div>`;
 }
 function fieldResourcesHTML(m){ return fieldResSideHTML(m, true) + fieldResSideHTML(m, false); }
@@ -51594,7 +51775,7 @@ async function resolveRoundCore(opts){
   // so it lands in your hand as it is drawn; before, the hand only redrew after the round, beside the next turn's draw.
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
-  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
@@ -52013,7 +52194,7 @@ async function resolveRoundCore(opts){
     else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } } // 2026-10-15: your own castle sinks (FX.C)
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
-    m.over = true;
+    m.over = true; expQuestSay();
     try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
@@ -52027,7 +52208,7 @@ async function resolveRoundCore(opts){
     // onboarding fight against a fixed Basics-tier opponent isn't a real result and shouldn't
     // pollute the player's actual win/loss ledger.
     if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
-    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
+    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate && !(m.freeRetry && m.winner !== 1)) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){} // 2026-10-21 (package AR): + your deck's name and the format, for the Profile's match log
     }
@@ -52045,7 +52226,7 @@ async function resolveRoundCore(opts){
     }
     // 2026-10-25 (package FIX3, F4, owner #1: "you still get an xp under a loss. (+1 at least)"): a lost or drawn fight gives 1 XP, on the same
     // terms as a win's 3 (not a free Spire replay, a fight already paid out, a PRO fight or an admin test)
-    if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest) awardXp(1);
+    if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest && !m.freeRetry /* FIRSTHOUR1: a free try lost pays nothing */) awardXp(1);
     // Match History / Replay (#254) — same eligibility as recordMatchResult just above (a real
     // personal result, not hot-seat/Conquest/Sandbox/tutorial), but ALSO gated on being signed
     // in (see logMatchHistory's own comment) — unlike the local win/loss ledger, this persists
@@ -52074,7 +52255,7 @@ async function resolveRoundCore(opts){
     }
     try{ if(m.mode==='conquest' && typeof cheat2FightEnd === 'function') cheat2FightEnd(m); }catch(e){} // CHEAT2 (2026-11-16): flags only (before the hand-in, so its record lists them)
     if(m.mode==='conquest' && m.fightSession) setTimeout(()=> handInFight(m), 0);
-    if(m.mode==='conquest' && m.winner!==1 && m.conquestNode && !m.adminTest){ try{ m.conquestRankEarned = lossRankFor(m); }catch(e){} } // F / FF / FFF (2026-10-11)
+    if(m.mode==='conquest' && m.winner!==1 && m.conquestNode && !m.adminTest){ try{ m.conquestRankEarned = lossRankFor(m); }catch(e){} freeRetryNote(m); } // F / FF / FFF (2026-10-11); FIRSTHOUR1: the next try is free
     // Daily dungeons (2026-10-16): a lost or forfeited floor keeps the key and sends the climb back to floor 1 (dungeonRunLost);
     // a won floor moves the best floor up (dungeonFloorWon, below, after the first-clear check has read the best floor).
     // 2026-10-18 (package DK): the key was used when the fight started, so neither gives one back.
@@ -52245,7 +52426,8 @@ async function resolveRoundCore(opts){
       setTimeout(()=>{ try{ maybeOpenPitching(); }catch(e){} }, 3400); // held Lumber-cost cards arrive once pitching opens (2026-10-12)
       // 2026-11-07 (package UI25, owner 07:55 #5): all the cards this win added are one message, N = their total (no per-card messages).
       try{ const nWon = (m.conquestCardsEarned||[]).length + ((m.conquestBaseGrowth && m.conquestBaseGrowth.copies) || []).length; if(nWon > 0) setTimeout(()=>{ try{ showToast(TX('toast.card-added-to-your-collection', {n: nWon, s: nWon===1?'':'s'}), 'ok'); }catch(e){} }, 1200); }catch(e){}
-      { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights); }
+      { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights);
+        m.openedMap = (d.acts.map(a=> CONQUEST_MAPS.find(x=> x.id === a.mapId)).find(x=> x && !x.sub) || {}).id || null; } // 2026-12-30 (NAVMAP2, A3)
       // Metal (item #6): "defeating the enemy leader" — every Boss/Raid Boss node is a named
       // leader figure (Cave Warlord, The Alligator King, etc.); plain skirmish/elite nodes
       // aren't, so only those two kinds pay out. A persistent Forge currency, not an in-match
@@ -54300,7 +54482,14 @@ function cos2SlotFor(it, ctx){
   return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
 }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+// 2026-12-30 (EXLOOK2, EXART1-3): the Expedition unlocks' own pictures (art/expedition: one strip a kind, in this order); the card backs are .p3b-<slug>
+const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
+  decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],
+  pet: ['pet', 'pack-beetle', 'lantern-moth', 'wandering-tortoise', 'bumblebee', 'fog-owlet']};
+function cos2Art(id){ const [cat, slug] = String(id).split(':'), a = COS2_ART[cat], i = a ? a.indexOf(slug) - 1 : -1; if(cat === 'card-back' && COS.item(id)) return cos2GlyphHTML(COS.item(id)); if(i < 0) return '';
+  return `<i class="cos2-art" aria-hidden="true" style="background-image:url(art/expedition/${a[0]}.webp);background-size:${100 * (a.length - 1)}% 100%;background-position:${a.length > 2 ? 100 * i / (a.length - 2) : 0}% 0"></i>`; }
 function cos2GlyphHTML(it){
+  if(COS2_ART[it.category]) return cos2Art(it.id) || escapeHtml(it.glyph);
   if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
@@ -54338,9 +54527,9 @@ function cos2NameFxHTML(av, name){
 // Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
-  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
   const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
-  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${cos2GlyphHTML(pet)}</span>`);
   return out.join('');
 }
 function cos2StatValue(id){
@@ -55216,17 +55405,18 @@ function pickNextBattle(m, newFights){
 // Loss tip (2026-10-04, "a tip on loss — like asking you to try to make a new deck"): one short,
 // specific suggestion read off how the match went, plus a button straight into the deck builder.
 // FIX8-4 (ENG24, 2026-11-04): the deck advice needs the Camp (its deck editor); before it opens (it opens by itself after 0-2) the tip is left out
-function eng24DefeatAdviceOk(){ try{ return !!tabOpen('deck'); }catch(e){ return true; } }
+// 2026-12-25 (package FIRSTHOUR1, PT1-3): "opens by itself" waits for the map, so a loss at 0-3 straight after 0-2 had the advice but no way to follow it.
+// As soon as the Camp can be opened (0-1 and 0-2 won) the button is there and opens it; before that the tip is about play.
+function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
 function lossTipHTML(m){
   const enemy = m.players[2].hq, mine = m.players[1].hq;
   const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
-  let tip;
-  if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
+  let tip; const canDeck = eng24DefeatAdviceOk();
+  if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
+  else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
   else if((m.round||0) <= 6) tip = TX('results.you-were-overrun-early-cheaper-cards');
   else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
-  else if(eng24DefeatAdviceOk()) tip = TX('results.try-building-a-new-deck-around');
-  else return ''; // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp
-  const canDeck = tabOpen('deck');
+  else tip = TX('results.try-building-a-new-deck-around'); // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp (canDeck)
   return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
 }
 // Win screen header (2026-10-08, user: "The Hurrah! screen can be improved. +First Clear is blending
@@ -55471,7 +55661,7 @@ function rewardsPanelHTML(m){
   } else (m.unlockedActivities||[]).forEach(a=>{ if(a.mapId){ newMaps.push(a.mapId); return; } openRows.push(`<span class="rw-act" tabindex="0" data-tip="${escapeAttr(a.tip)}">${a.icon} ${escapeHtml(a.label)}</span>`); });
   const mapBanners = newMaps.map(id=> res3MapBannerHTML(id, (m.unlockedFights||[]).filter(f=> f.mapId === id).length)).join('');
   const fightsShown = (m.unlockedFights||[]).filter(f=> !newMaps.includes(f.mapId));
-  const fightRow = fightsShown.length && m.mode!=='tutorial' ? fightsShown.map(f=>{ const n = f.node; const e = nodeEnergyCost(f.mapId, n);
+  const fightRow = fightsShown.length && m.mode!=='tutorial' ? fightsShown.map(f=>{ const n = f.node; const e = n.kind === 'tutorial' ? 0 : fightEnergyCost(f.mapId, n);
       return `<span class="rw-node kind-${n.kind}" tabindex="0" data-tip="${escapeAttr(TX('results.hp', {name: n.name, v2: KIND_LABEL[n.kind]||n.kind, hqHp: skirmishCastle(n).total, v4: e?` · ${e}⚡`:'', v5: n.flavor?'. '+n.flavor:''}))}"><span>${n.icon}</span></span>`; }).join('') : '';
   if(seen.length){
     const defs = getCardDefs(), tiles = seen.filter(id=> defs[id]).map(id=> ({key:id, name:defs[id].name, copy:'', html:`<div class="rw-card is-seen" data-tip="${escapeAttr(TX('results.now-in-your-codex', {v1: escapeAttr(defs[id].name)}))}">${cardTileHTML(defs[id], {inPlay:true, size:'compact' /* 2026-10-30 (CS-B) */})}<span class="rw-new" aria-hidden="true">${TX('results.new')}</span></div>`}));
@@ -55548,6 +55738,7 @@ function rewardsPanelHTML(m){
   return `<div class="rw-panel winloss-conquest-rewards">${secs.join('')}</div>`;
 }
 function nextBattleButtonHTML(m){
+  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)}).replace(/\s*⚔️/, '')}</button>`; // 2026-12-30 (NAVMAP2, A3): the win that opened a map: Next goes back to the map, where its lock opens
   const nb = m.nextBattle; if(!nb || m.winner!==1) return '';
   const e = fightEnergyCost(nb.mapId, nb.node); // 2026-10-18 (package Z)
   if(m.mode==='tutorial') return ''; // 2026-10-13 (user: "On the buttons below only have the button 'Claim Rewards'"), both parts
@@ -55742,7 +55933,7 @@ function uxgBump(k){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || 
 // 2026-12-08 (package A11Y1208): tap-only controls answer Enter / Space (Energy pill, fight stats, landing slots); Escape closes the Energy panel and a passive coach tip (docs/design/a11y-2026-12-08.md)
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-  if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target')){ e.preventDefault(); t.click(); } return; }
+  if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target, #leaderWidget.summonable' /* 2026-12-25 (FIRSTHOUR1, PT1-5): the leader too */)){ e.preventDefault(); t.click(); } return; }
   if(e.key !== 'Escape') return;
   if(document.getElementById('energyPanel')){ closeEnergyPanel(); return; }
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
@@ -56937,15 +57128,6 @@ function hqHitBigVfx(el, dmg){
 // same chips off the top of the tile (more for a bigger hit, the tier of hqHitBigVfx) under a white impact flash that fades in 0.22 s;
 // a repair (rebuildVfx, a mending skill) pulls a few chips back in onto the tile, with a warm green rim and a little settle. The chips are
 // page-level spans with one Web Animation each (no filter, nothing per frame in script). Low effects or reduced motion: none of it.
-// 2026-10-25 (package PL2, owner 00:02 #8): Shift held shows the opponent's resource pills on the field (html.pl2-shift); they are
-// otherwise hidden (kept in place, transparent, so a gain's float still flies to them) and shown in the enemy deck's tooltip.
-(function pl2ShiftWatch(){
-  if(typeof window === 'undefined' || !window.addEventListener) return;
-  const set = on=>{ try{ document.documentElement.classList.toggle('pl2-shift', !!on); }catch(e){} };
-  window.addEventListener('keydown', e=>{ if(e.key === 'Shift') set(true); });
-  window.addEventListener('keyup', e=>{ if(e.key === 'Shift') set(false); });
-  window.addEventListener('blur', ()=> set(false));
-})();
 const PL2_CHIP_COLOURS = ['#6b5a44', '#8a7556', '#4e4234', '#a08a62'];
 function pl2BrambleTile(el){ return el && (el.classList.contains('card-tile') ? el : (el.querySelector('.card-tile') || el)); }
 function pl2BrambleChips(tile, opts){
@@ -57787,7 +57969,7 @@ function pitchCallout(gains, def){
 // are 5 cards in his hand."): a pill straddling the top edge of their Deck tile.
 function enemyHandCountHTML(p){
   if(!p) return ''; const n = (p.hand || []).length;
-  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} 🃏</span>`;
+  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} ✋</span>`; // BATTLE3: a hand, not a deck (the pile's own number is its deck)
 }
 function updateEnemyHandCount(m){
   const el = document.getElementById('enemyHandCount'); if(!el || !m || !m.players || !m.players[2]) return;
@@ -58421,8 +58603,8 @@ function keywordCuesForHit(ev, attEl, targetEl){
 // Triggered abilities (2026-10-08, user: "a trigger vfx and a soft or neutral sfx whenever a
 // triggered ability triggers, like On Death or On Enemy Play"): a gold rune ring opens on the card
 // with the trigger's symbol above it, and a soft two-note chime.
-const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', onRoundStart:'🕐', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
+const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
 // Stat changes (2026-10-10, user: "The improvement of stats should be clear! like esprit. The deprovement of skills
 // also."): a big gold "+N⚔ +N❤" (or a cold violet "−N⚔") over the card, and the stat pill itself swells green or
 // shrinks red. The replay snapshot is kept in step so the number on the card doesn't jump back.
@@ -62032,7 +62214,7 @@ function renderVfxForEvent(ev){
   // resolves first this round, rather than introducing a second, possibly-drifting source of
   // truth for the same fact.
   if(ev.type==='roundStart'){
-    const firstSide = (ev.round%2===0) ? 'A' : 'B';
+    const firstSide = firstPidOf(matchState || {}, ev.round) === 1 ? 'A' : 'B'; // EXLOOK2 (2026-12-30): an Expedition match's coin flip too
     flagFirstFieldFlash(firstSide);
   }
   if(ev.type==='triggerFired'){ triggerFiredVfx(ev); return; }
@@ -63061,7 +63243,8 @@ function overlayDelegateChanges(){
     const key = e.target.getAttribute('data-t');
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;
-    if(key==='do'){ t.do = e.target.value; renderEditor(); return; }
+    if(['times', 'every', 'at'].includes(key)){ if(Number(e.target.value) > 0) t[key] = Number(e.target.value); else delete t[key]; } // SKILLS2 (2026-12-30); Do and its Gain / Grant pick redraw the row themselves (renderEditor)
+    if(['whose', 'status'].includes(key)){ if(e.target.value) t[key] = e.target.value; else delete t[key]; }
     if(key==='amount') t.amount = e.target.value===''?undefined:Number(e.target.value);
     if(key==='amtMode') t.amount = e.target.value==='custom' ? undefined : e.target.value;
     if(key==='amount2') t.amount2 = e.target.value===''?undefined:Number(e.target.value);
@@ -66357,13 +66540,15 @@ try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefaul
 // and from a plain screen goes on back, out of the page.
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen' /* 2026-12-25 (MAPACT1): the wayside scenes and the riddle too */)].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen, .cq-map-menu' /* 2026-12-25 (MAPACT1): the wayside scenes and the riddle too; 2026-12-30 (NAVMAP2): the map list */)].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; } // 2026-12-15 (package MOBFIX1): back closes Settings first (it went on back, out of the page; in a fight it asked to forfeit)
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
+    if(typeof currentTab !== 'undefined' && currentTab === 'play' && playSubTab === 'expedition' && typeof expeditionBack === 'function' && expeditionBack()){ ui51Back.push(); return; } // 2026-12-30 (EXLOOK2): one page up in the Expedition
     if(pageBackOverride && currentTab === 'deck'){ ui51Back.push(); pageBackOverride(); return; }
+    if(currentTab === 'trail'){ ui51Back.push(); ui14GoToMap(); return; } // 2026-12-30 (NAVMAP2): the Trek stands on the road
     try{ history.back(); }catch(e){} } };
 try{ addEventListener('pointerdown', ui51Back.push, true); addEventListener('popstate', ui51Back.onPop); }catch(e){}
 let deckHeroView = false; // Deck → 🦸 Hero: the Hero Hall instead of the deck builder
@@ -67187,7 +67372,7 @@ function backBtnHTML(id, label){ return `<button type="button" class="pb-back" i
 // 2026-12-06 (package NAV4, owner 13:32: "Highest level nav tier: Main Menu, Settings, Profile, Map, Codex, Camp Ground, Shoppes, Arena, Dungeons. Within their pages, sub-nav bars, tier 2 ... no more than 2 nav bars at once"):
 // one table says which Tier 1 page a screen belongs to and what its Tier 2 row holds; refreshPageBar draws the same bar on every page from it (docs/design/nav4-2026-12-06.md).
 function nav4Of(tab){
-  if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : 'map';
+  if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : playSubTab === 'expedition' ? 'expedition' /* 2026-12-30 (NAVMAP2, A4): a game of its own, entered from the main menu */ : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex'; // the Forge is drawn in the Codex view but belongs to the Camp Grounds
   if(tab === 'trail') return 'map';
   if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
@@ -67195,16 +67380,12 @@ function nav4Of(tab){
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;
 }
-const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
+const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), expedition: ()=> TX('ui.ex-title'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
 function nav4Title(tab){ const f = NAV4_TITLE[nav4Of(tab || currentTab)]; return f ? f() : ''; }
 function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
 function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && document.querySelector('[data-nav1shop="' + mode + '"]'); if(b){ b.click(); return; } shopMode = mode; shopSelected = null; switchTab('shop'); }; }
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
-  map: [
-    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, get tip(){ return TX('ui.uxg-road-tip'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
-    {key: 'expedition', icon: '🧭', get name(){ return TX('ui.ex-title'); }, open: ()=> expeditionOpen(), go: nav4PlayGo('expedition'), here: ()=> currentTab === 'play' && playSubTab === 'expedition'}, // ROGUE5 (2026-12-16)
-    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, get tip(){ return TX('ui.uxg-trek-tip'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
   arena: [
     {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
     {key: 'practice', icon: '🤖', get name(){ return TX('ui.sw2-practice'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('practice'), here: ()=> currentTab === 'play' && playSubTab === 'practice' || playSubTab === 'autobattle'},
@@ -67246,7 +67427,7 @@ function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap 
   document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades; 2026-12-16 (LAG3): a live fight's mutations (the tab bars are not on screen) no longer re-arm it
 // UX1207:END
 // UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
-function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('play-full'); /* 2026-12-23 (PLAYRAIL1): a transform would hold the fixed play page inside #view-play, off by the rail: fade only */ el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
+function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('conquest-full'); /* 2026-12-23 (PLAYRAIL1): a transform would hold the fixed play page inside #view-play, off by the rail: fade only (2026-12-30, NAVMAP2: the map too; it jumped for 0.2 s) */ el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
   setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });
 // UXB:END
@@ -67297,7 +67478,12 @@ function nav3MoreSheet(){
       const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
       bwSheetClose(); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } setTimeout(t.go, 0); })});
 }
-function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+// 2026-12-30 (package NAVMAP2, owner A5): layout A's bar shows a resource only where it is needed: Leaves where they are spent, Energy where a fight on the page costs some, or when it is low.
+// The avatar's menu always has the Energy count and its panel.
+function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
+  if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
+  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
   const tb = document.querySelector('.topbar'), chip = document.getElementById('accountChip'); if(!tb) return;
@@ -67306,15 +67492,18 @@ function nav3Mount(){
   back.addEventListener('click', ()=>{ const b = document.querySelector('#pageBackBar .pb-back'); if(b) b.click(); else switchTab('home'); });
   const coins = mk('span', 'nav3Coins', 'energy-pill'); coins.setAttribute('aria-label', 'Maple Leaves'); tb.insertBefore(coins, chip);
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
+  // 2026-12-30 (NAVMAP2, A4): the Trek is an icon with the others at the top right, on the map and on its own page (a second tap goes back to the road); was a tab of a Road / Expedition / Trek row
+  const trek = mk('button', 'nav3Trek', 'account-chip', '<span aria-hidden="true">🚐</span>'); trek.type = 'button'; trek.dataset.trailBadge = ''; trek.title = TX('ui.uxg-trek-tip'); trek.setAttribute('aria-label', TX('ui.res4-trail-name')); tb.appendChild(trek);
+  trek.addEventListener('click', ()=>{ try{ SoundKit.woodKnock(); }catch(_){} if(currentTab === 'trail'){ ui14GoToMap(); return; } exitConquestImmersive(); switchTab('trail'); });
   // 2026-12-23 (NAV5): the controls sit in one box; layout A floats it at the top right (B / C: display:contents)
-  const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
+  const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'nav3Trek', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
   nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
   const menu = mk('div', 'nav3Menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
-  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
+  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()], ['⚡', `${_t('Energy')} ${settleEnergy().ui17Inf ? '∞' : currentEnergy() + '/' + energyMax()}`, ()=> openEnergyPanel(av)]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
   av.addEventListener('click', e=>{ e.stopPropagation(); if(!menu.hidden){ menu.hidden = true; return; } const its = items(); menu.innerHTML = its.map((x, i)=> `<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[0]}</span>${escapeHtml(x[1])}</button>`).join(''); menu.hidden = false;
     menu.onclick = ev=>{ const b = ev.target.closest('[data-i]'); if(!b) return; menu.hidden = true; setTimeout(its[+b.dataset.i][2], 0); }; }); // after this click has bubbled, or the Settings panel's outside-click closer shuts it
   document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
@@ -67338,17 +67527,10 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-25 (BATTLE1, board "Brambles as big as cards, centre strip with pips"): the brambles are card tiles in the Deck rows; hand, deck and Lumber sit on the
-// board's middle line, yours left of centre and the enemy's right, justified outwards (was a left rail). Also keeps the tools' rail at the board's edge.
+// 2026-12-23 (BATTLE2): after each render, centre the hand and keep the tools' rail at the board's edge (BATTLE3 2026-12-30: the middle-line strip is gone)
 function fightRailSync(){
-  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
-  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
-  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
-    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
-  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
-  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
-  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  const m = (typeof matchState !== 'undefined') ? matchState : null;
+  if(!(m && m.players && document.querySelector('#battlefieldEl') && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
   handCentre();
   const bf = document.getElementById('battlefieldEl');
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the tools and hand follow the frame when the fit widens it
@@ -67395,7 +67577,7 @@ if(typeof document !== 'undefined'){
 }
 // HANDPOSE:END
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
-  set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
+  set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.setAttribute('aria-disabled', String(!!ff && ff.getAttribute('aria-disabled') === 'true')); /* FIRSTHOUR1: looks locked too */ e.hidden = !ff; });
   try{ fightRailSync(); }catch(e){} set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
   fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } });
   try{ handCentre(); }catch(e){} /* 2026-12-23 (BATTLE2): Pass is in place now, the hand stays clear of it */ }
@@ -67405,6 +67587,7 @@ function nav3Sync(){
   const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t);
     b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); lock ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); b.title = t.label(); });
   try{ nav3Coins(); nav3FightSync(); }catch(e){}
+  { const t = document.getElementById('nav3Trek'), on = currentTab === 'trail'; if(t){ t.hidden = !(nav4Of(currentTab) === 'map' && res4TrailOpen()); t.classList.toggle('is-here', on); t.toggleAttribute('aria-current', on); } } // 2026-12-30 (NAVMAP2)
   document.body.classList.toggle('n6-named', NAV3_TABS.some(t=> !t.cls && t.here())); // 2026-12-24 (package NAV6): the phone bar names this page
   document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle'))); // 2026-12-18 (UIUX1-A): the bar/rail tabs that are page roots show no back chevron in A
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
@@ -70478,7 +70661,7 @@ function renderTrailPage(){
   ];
   const log = (st.log || []).slice(0, 5).map(x=> `<li><b>+${x.n}</b> ${escapeHtml(TX(x.why, x.vars || {}))}</li>`).join('');
   const fromPts = Math.min(st.seen || 0, st.pts), vanAt = p=> Math.min(TRAIL_TIERS + 0.35, p / TRAIL_TIER_COST);
-  root.innerHTML = `<section class="tr-page">
+  root.innerHTML = `<div class="tr-stage ${mapStageClass(conquestSelectedMap)}" aria-hidden="true"><div class="season-veil season-${currentSeason()}"></div></div><section class="tr-page">
     <header class="tr-head">
       <div class="tr-title"><span class="tr-badge" aria-hidden="true">🚐</span><div><h2>${escapeHtml(TX('ui.res4-trail-name'))}</h2><small>${escapeHtml(TX('ui.res4-tr-sub', {month: res4MonthName(st.month)}))}</small></div></div>
       <div class="tr-facts">
@@ -71478,7 +71661,7 @@ async function setGameLanguage(code){
   try{ if(!matchState) switchTab(currentTab); else I18nM.translateNow(); }catch(e){}
   if(got !== code) showToast(TX('toast.that-language-isn-t-available-yet'));
 }
-try{ if(I18nM) I18nM._boot(); }catch(e){}
+try{ if(I18nM){ I18nM.onChange(()=> wireLanguageSelects()); /* FIRSTHOUR1: the title's picker shows the language found */ I18nM._boot(); } }catch(e){}
 function placeOverlay(cls, html, ms){
   const f = document.createElement('div'); f.className = cls; f.setAttribute('aria-hidden','true'); f.innerHTML = html || '';
   document.body.appendChild(f); setTimeout(()=> f.remove(), ms || 900);
@@ -71532,7 +71715,7 @@ function switchTab(tab, covered){
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
   if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
-  if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
+  if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) { const from = currentTab; setTimeout(()=>{ if(from === 'trail' && currentTab === 'play' && playSubTab === 'conquest') return; uxbPageEnter(currentTab === 'trail' ? document.querySelector('.tr-page') : document.getElementById('view-' + currentTab)); }, 0); } // 2026-12-07 (UXB): the page fades in; 2026-12-30 (NAVMAP2): road and Trek share a stage, so only what stands on it does
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange(); // 2026-11-19 (package REL3)
   setTimeout(()=>{ try{ pl2MapViewed(); }catch(e){} }, 0); // RES3 (2026-10-26, R8): waiting XP plays on whichever screen comes up
@@ -71573,7 +71756,7 @@ function switchTab(tab, covered){
     // 2026-10-08: a screen change is the Codex's quick page turn (forward moving right along the menu, back moving left); a place's own entrance replaces it.
     if(currentTabBeforeSwitch && currentTabBeforeSwitch!==tab && !reduced && !matchState && tab!=='play'){
       // 2026-11-27 (UISWEEP3, UISWEEP-2): the 3D page turn is a 280 ms fade-through now (a place's curtain replaces it; reduced motion swaps at once).
-      const v = tab==='home' ? document.querySelector('#view-home .home-menu') : document.getElementById('view-' + tab);
+      const v = tab==='home' ? document.querySelector('#view-home .home-menu') : tab === 'trail' ? null /* 2026-12-30 (NAVMAP2): same stage as the road, nothing behind it to fade */ : document.getElementById('view-' + tab);
       if(v){ v.classList.remove('view-fade'); void v.offsetWidth; v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
     }
   }catch(e){}
@@ -71897,6 +72080,8 @@ function renderEntranceAuth(){
     // 2026-10-31 (package UI12, GG3, owner: "after signing in, go straight to the main menu; no second Start press")
     if(signInBtn) signInBtn.addEventListener('click', ()=>{ if(ui12CloudLoading()) return; requireSignIn('to sync your progress', ui12EnterAfterSignIn); });
   }
+  // 2026-12-25 (package FIRSTHOUR1, PT1-8): the language, on the title too
+  if(I18nM){ el.insertAdjacentHTML('beforeend', `<label class="entrance-lang"><span aria-hidden="true">🌐</span><select class="lang-select" aria-label="${escapeAttr(_t('Language'))}"></select></label>`); wireLanguageSelects(); }
   refreshAccountUI();
   ui12RefreshFrontLock();
 }
@@ -72032,9 +72217,13 @@ setTimeout(function runLoader(){ // after this script finishes, so every module-
   if(stepEl) stepEl.textContent = 'Lighting the lamps…';
   shaderJob.then(()=>{ shadersDone = true; add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
   // art: the splash, the map backgrounds and the first cards
-  const urls = [];
+  // 2026-12-30 (ART33): the map pictures are three times as big now, so only the player's map and the one after it load here; the others 10 s later, one by one,
+  // where the connection affords it (artWarmAffordsAll). A map opened before that loads its own picture, as any page does.
+  const urls = [], laterMaps = [], firstMaps = new Set(['m1']);
+  try{ const last = loadLastMap(), main = mainConquestMaps(), i = main.findIndex(m=> last && m.id === last.map); if(last && last.map) firstMaps.add(last.map); if(i >= 0 && main[i + 1]) firstMaps.add(main[i + 1].id); }catch(e){}
   try{ const sp = splashArtURL(); if(sp && !/^data:/.test(sp)) urls.push(sp); }catch(e){}
-  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{ /* 2026-11-19 (package PERF6): a style rule is asked for its one property; r.cssText wrote out every rule of the page (about 280 ms at 4x CPU) */ let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(mm && !/^data:/.test(mm[1]) && !urls.includes(mm[1])) urls.push(mm[1]); }); }); }catch(e){}
+  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{ /* 2026-11-19 (package PERF6): a style rule is asked for its one property; r.cssText wrote out every rule of the page (about 280 ms at 4x CPU) */ let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(!mm || /^data:/.test(mm[1])) return; const own = /\.map-theme-([a-z0-9]+)/.exec(r.selectorText || ''), to = own && !firstMaps.has(own[1]) ? laterMaps : urls; if(!to.includes(mm[1])) to.push(mm[1]); }); }); }catch(e){}
+  setTimeout(()=>{ if(!artWarmAffordsAll()) return; const next = ()=>{ const u = laterMaps.shift(); if(!u) return; if(document.hidden || (typeof matchState !== 'undefined' && matchState && !matchState.over)){ laterMaps.unshift(u); setTimeout(next, 4000); return; } const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'low'; im.onload = im.onerror = ()=> setTimeout(next, 200); im.src = u; }; next(); }, 10000);
   try{ Object.values(getCardDefs()).forEach(d=>{ if(d && d.art && !/^data:/.test(d.art) && urls.length < 40) urls.push(d.art); }); }catch(e){}
   const per = urls.length ? 50/urls.length : 50;
   if(!urls.length) add(50);
@@ -72757,7 +72946,7 @@ function wireSettingsButton(idSuffix){
     const current = loadBattlefieldBgOverride();
     bfSelect.innerHTML = `<option value="auto">🗺️ Auto (by map)</option><option value="calm">🌿 Calm (minimal)</option>` +
       // 2026-11-03 (package FIX8, QA2 minor 12): only the maps you can already open (and the one picked now); no Reserved placeholders, no late maps. Admin sees all.
-      CONQUEST_MAPS.filter(map=>{ try{ return adminModeEnabled || map.id === current || (!map.reserved && isMapUnlocked(map, loadConquestProgress())); }catch(e){ return true; } }).map(map=>`<option value="${map.id}">${map.icon} ${escapeAttr(map.name)}</option>`).join('');
+      CONQUEST_MAPS.filter(map=>{ try{ return adminModeEnabled || map.id === current || (!map.reserved && isMapUnlocked(map, loadConquestProgress())); }catch(e){ return true; } }).map(map=>`<option value="${map.id}">${mapNumberOf(map.id) ?? ''} ${map.icon} ${escapeAttr(map.name)}</option>`).join(''); // 2026-12-30 (NAVMAP2, 28): the map's number beside its symbol
     bfSelect.value = current;
     // A stored value from a map that no longer exists (shouldn't happen, but defensive) would
     // otherwise silently leave the <select> on its first option while the pill still applies a

@@ -6,11 +6,110 @@
 - **Fix** (BALROAD17-2): Auto-play, and the road's reference player, got a free Big Bee every turn once out of cards.
 - **Reference decks of Maps 23-40** rebuilt under the cap and cross-checked (`docs/balance/balroad17/ref-decks-crossref.json`). **Not done:** the enemy decks of Maps 9-40 are not retuned to them (picks in `picks-early / -mid / -late.json`, not applied); 36-3 Scrap Yard lacks Home Tithe, the Lumber its map's other fights get (the cause of its 100%).
 - **Test:** `tests/balroad17-2026-12-25.js`.
+## 2026-12-30 RELEASE1230 (owner 15:06: "only release at the end of today")
+- **Shipped:** NAVMAP2, ART33 (and the 42 map pictures), PERFPACK1 + NETSTAY1, EXLOOK2 + EXBAL2, SKILLS2, BATTLE3, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1, MAPS2238, STORY2, MAPACT1, RAIDBAL2, RANK2 (the screens; the server part waits for the owner's "apply it"), POLISHBAR1, POLISH5, PLAYTEST1 (tools), TESTDEBT8.
+- **Not in it:** SKILLS3 (Muster, Unleash), VILLAGE1, DESIGNS5, OPT1.
+- **Known, already on the live site before:** bal9, bal25, side1, level-curve and pref row coverage (balance records behind the card lists), tools1 (a skill names a missing file).
+
+## 2026-12-30 Release check fixes
+- The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
+- "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
+- Tests: 10 pins moved to FIRSTHOUR1's free second try, SKILLS2's folded actions and MAPCARDS3's pills; the reference check skips the beginner deck; the Lab entry of the removed "next map" trail is gone; 11 playtest pictures are WebP.
+
+## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)
+- **The path map:** centred at every size, only powers and the boss on it, no Fight icon and no legend under it. Hover, focus or a first tap says in a few words what a stop is; hold Shift (or "?" on touch) for the legend. Every stop is a fight against another saved army; its power is yours, won or lost, right after it.
+- **Before a match:** the rival's army and the power that waits, then a coin flip with both leaders' faces: that side strikes first in round 1.
+- **Rewards:** a short fanfare says what you got and what changed. "Copy 2 cards" opens the choice at once; the Old Map and "Shells off" work in the Shop you buy them in.
+- **A power's page:** short options above; below, large, what the marked one does, with the card before and after.
+- **Leaving:** the X is gone. A settings button top right: sound, effects, how to play, Save and quit, Give up (asks, and says what is lost). A run of another day goes on where it stopped, off today's leaderboard, and says so first. The phone's Back goes one page up.
+- **Quests:** three a day for Expedition XP. They count for the day a thing is done; a finished one waits to be claimed; a match given up is no match played.
+- **Looks and sound:** full paintings with one centred column and the gold button by the thumb; the activity pictures, wax seals, the twist's banner and the 27 unlocks' art you settled; a fade between pages; a cue for the coin, a power, an artefact, the Shop, the boss and the run's end. The run's end and the match result are readable again.
+- **Refers to:** (a) Slay the Spire, a map that shows the stops ahead; Super Auto Pets, a rival's saved team · (b) Recognition rather than recall and Visibility of system status (Nielsen), Hick's law, Fitts's law, WCAG contrast. Page by page in the doc.
+- **To measure again:** the coin, round 1's choice, chosen copies (list in `docs/design/exlook2-2026-12-30.md`). Saved runs go on.
+- **Code:** `R.mapView`, `coinOf`, `aidIn`, `onDay`, `run.twin`, `EX.L5.POWER / WON / AID`, snapshot rules RV 8; `BramblewoodExProgress.questsView / questAdd / questClaim`; `tools/rogue/exlook.js` (every page in pictures; it replaces `shoot_rogue2.js`, which could not start a run since 12-24). Decisions EXLOOK2-1..5 (DONE), EXLOOK2-6 (the name, yours). Tagalog, Tamil, Japanese and Korean are drafts. Test: `tests/exlook2-2026-12-30.js`.
+
+## 2026-12-25 Package EXBAL2: the new Expedition loop, balanced
+- **Players (new runs):** a much harder day's boss (Maps 24, 30, 34, 36-39); a heart comes back at the 3rd and the 6th win; an army may thin to 10 cards; the six starting cards are close in strength; the Laboratory and the Altar show 3 options; Cook +8, Drill +3/+3, Tales pays 3 Shells, side missions 5, Reinforce +5, Poison boon +2; weak Temple fields and artefacts are worth taking, the automatic ones cost more. The Old Map, Mossy Stone, Reinforce and Tales say what they do now (12 languages; Tagalog, Tamil, Japanese, Korean are drafts). Card stats, the engine and the road are untouched. A run in progress goes on, on the new numbers.
+- **Measured (360 runs a skill, same seeds):** boss won strong / good 82 / 80% -> 46 / 44%; 10 wins 21 / 8% -> 23 / 18%; options over 80% or under 5% 74 of 253 -> 13 of 231. Still misses (cards, Trim, Vigil, Moat, the Temple path): `docs/balance/rogue/exbal2-results-2026-12-25.txt`.
+- **Bots:** the plain foe plays like a beginner (15 cards, not 23); strong and good ones value a Rest or Drill by the hearts left, missions, a third way out, and skills at the worth paired fights gave.
+- **Code:** `EX.L5` (BOSS list, HEAL, BOON, FLOOR, START_SPAN, FX, ACT_N, ART_OUT), `R.healsNext`, `BOT.LEFT / ONE / MIS / PLAIN`, snapshot rules RV 6; `tools/rogue/loop5.js` gains coin leagues, a boss probe, a paired option probe and resumable runs (`--secs`).
+- **Decisions (DONE, reversible):** EXBAL2-1..8.
+## 2026-12-30 Package SKILLS2: one pass over triggers, Gain and Grant (owner 23, 24, C-5, C-6)
+- **Players, card lines:** On Hit, On Round Start and On Kill (Creature) are gone: On Strike (it can now aim at the unit it hit), Every Turn and On Kill say it. "Every Turn" has no "your turn" (Ant Hill: "Every 2 Turns", always from its first Ready turn, a little stronger). Gain is always the unit itself, Grant always others ("gain +2 Attack", "grant every ally 3 Shield"); a resource is delivered.
+- **Players, rules:** Inspire helps only the first hit that lands: one swing of Twin Strike, one prong of Fork, one arrow of several; never Cleave's sides, Volley, Blasts or powders; a miss keeps it. Grant Shield no longer shields the unit itself: Otter Royal Guard 4/12 -> 4/14, Cobalt Talon Captain 3/9 -> 3/10, Hedgehog Herbalist 3/10 -> 3/12 get Health for it, as far as their band goes.
+- **New for card design (names are proposals):** On Breakthrough / On Bramble Struck, On Affliction, At Half Health; Flurry, one hit N times ("Flurry of Arrows 2 (x5)", also on a unit that never attacks). On no card yet; the CPU knows them; prices are estimates. The editor asks Gain or Grant, then what.
+- **Fixed:** a card made in the editor with On Discard or On Exile: Deliver paid nothing (only the old keys were read); an Arrow action's card line showed no number.
+- **Balance:** 23 road fights that field these cards, 100 paired games each: 20 unchanged, 61-6 61 -> 67%, 14-A-4 62 -> 63%, 5-A-4 42 -> 37% (inside the noise). Duels: `docs/balance/skills2/`.
+- **Code:** one table of old keys (`ON_OLD`, `DO_OLD` in `bramblewood-skillparams.js`; live rows and saves still read), one target rule (`grantees`), the SKILLS2 block in the engine (`s2Scan`), `TRIG_PARAMS` / `GRANT_ACTS` in the app. Decisions SKILLS2-1..5 (DONE, reversible); SKILLS2-6 (Muster, Unleash) waits for the owner. Design: `docs/design/skills2-2026-12-30.md`. Test: `tests/skills2-2026-12-30.js`.
+- **Golden:** 307 of 39,920 card-matrix results change, 0 failures: each has Ant Hill, one of the three shield cards or an Inspiring card in it (list at the end of the design note).
+## 2026-12-30 Small fixes before the release (coordinator)
+- The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
+- The sign-in banner: "It's okay" has room for its text again.
+
+## 2026-12-30 Package DESIGNS5: our pages with names, other games beside them, twenty card faces (design only, nothing in the game)
+- 31 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
+  - Refers to: (a) Clash Royale, one Battle button and the timers on one screen · Magic, numbers in their own box · (b) Recognition rather than recall (Nielsen, 6) · Never colour alone (WCAG 1.4.1)
+- Measured: digits on a phone's board are about 9 px high, and a number a fight has changed is still white. Knowledge: `docs/knowledge/card-frame-design.md`, `ui-screens-card-games.md`.
+## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
+- **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
+  - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
+  - The ribbon refers to: (a) Balatro, small signals that stack up into an event · (b) Peak-end rule
+  - "Next" stays in view under a long list of won cards. Refers to: (a) Clash Royale, a reward flow in a few taps · (b) Fitts's law
+- **Players:** once the fog is off a map's road, the next map stands on it as a stop with a small lock; a tap says which fights still open it. The arrows at the bottom are hidden until Map 21 is open. Every open map is in the list under the map's name, with its number.
+  - Refers to: (a) Slay the Spire, a route map where the next stop is on the road itself · (b) Recognition rather than recall (Nielsen, 6)
+- **Players:** the road and the Trek share one stage: same size, same ground, nothing jumps or fades behind. The Road / Expedition / Trek tabs are gone: the Trek is the 🚐 at the top right (tap again for the road), the Expedition is entered from the main menu. On a computer every page's tabs start beside the left menu.
+  - Refers to: (a) Hearthstone, the interface as one physical object · (b) Consistency and standards (Nielsen, 4)
+- **Players:** Leaves show at the shops, the Forge, the Nest and the Guild; Energy where a fight costs some, or when you have less than a fight costs on your map. Your picture's menu always has the Energy count and opens its panel.
+  - Refers to: (a) Marvel Snap, made for a phone · (b) Aesthetic and minimalist design (Nielsen, 8)
+- (The references name what each change is like; the owner's notes, not the games, set the design.)
+- **Players:** a phone's Back closes the map list, and leaves the Trek for the road (it left the game).
+- **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
+- **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
+- **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
+- **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
+- **Backgrounds around the board:** new eye-level pictures for the same six maps.
+- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay), and new near-isometric map art where the old one was flat noise. Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
+- **Card packs:** 15 wrapper pictures and a sample set of parts for an opening animation, not wired in yet (`docs/art/art33-2026-12-30.md`).
+- **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+- The new map art is not used on the five derived maps (Murgle Mayhem, Glimmer Depths, Sunken Grove, Scout Camp, Volcano Lair: `assemble_arena.py` draws their own), so those files were dropped.
+- Maps wearing the new map art carry no sway copies and no tap spots (crystal, water, bush and tree sounds): the old spots were placed on the old pictures.
+
+## 2026-12-30 Package PERFPACK1 + NETSTAY1: the pack screen on a Mac; the game never reloads by itself
+- **Packs:** while the opener is up, the page under it is not painted and nothing loops there (the map's water, clouds, pulses, falling leaves kept running behind every card); the foil slides by transform instead of repainting the pack each frame. 4x CPU, software raster: hovering the won cards 83 -> 17 ms a frame, hover answer 106-129 -> 69 ms. Opening steps are still over 32 ms there.
+- **Lost connection:** no code path reloads by itself (every reload is behind a tap). A cloud save arriving mid-session used to rebuild the whole Play page (map back to its top, arrival played again); it now redraws in place, and not at all while you type or a window is open. It can no longer move the map after the first 30 s.
+- **Code:** `netRedraw`, `html.po2-open` rules. Tests: `tests/netstay1-2026-12-30.js`, `tests/perfpack1-2026-12-30.js`; timings: `tests/e2e/pack_perf.py`.
+## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
+- **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
+- **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).
+- **Free retries on Maps 0-1:** a fight you lost costs no Energy until you win it or Map 1's boss falls. A lost free try pays nothing (decision FIRSTHOUR1-1).
+- **Keyboard:** the leader has a Tab stop (Enter summons it), and Enter on a slot plays into that slot, so Tutorial II can be finished without a mouse.
+- **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
+- **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
+- **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
+## 2026-12-30 Package BALROAD17 (part 1): the first hour for a guest's own deck; no free bees on Auto-play
+- **Players, Maps 0-2:** a starting deck can now win its way through. Spring Rain is off 0-4, 1-3 and 1-4 (it healed the enemy faster than a starting deck hits); the Old Shell (2-5) plays Tide-spout for Tide; easier enemy decks on 0-2, 0-3, 0-4, 1-5 and 2-4; Health 1-3 7 -> 6, the Thistle Baron 12 -> 6 (no Shield), the Old Shell 15 -> 12. The Traveller's line at 0-4 tells of the Timber Fair (12 packs).
+- **Beginner deck** (decision BALROAD17-3): `tools/balroad17/beginner.js build` -> `docs/balance/ref/beginner.json`. Every road measure plays it on Maps 0-2 (row `bg`); `tools/ci/road_summary.js` prints the table and marks a wall.
+- **Numbers** (BALROAD17-4; `docs/balance/balroad17/firsthour-*.jsonl`, measured on the branch with Fortify's cap): the beginner deck wins 60% of every target for both factions on both seeds, within noise at 2-3 (40.3 / 44.5, wanted 42).
+- **Fix** (BALROAD17-2): Auto-play, and the road's reference player, got a free Big Bee every turn once out of cards.
+- **Not in it** (branch balroad17, part 2): Fortify's cap (BALROAD17-1), the reference decks of Maps 23-40 and the retune of Maps 9-40.
+## 2026-12-30 Package BATTLE3: the battle screen and the card face (owner 8, 9, 14, 16, 20, 21, 22, 27)
+- **Players:** the You / Enemy pills are gone from the middle: each deck pile shows its card count, Lumber and other resources above it, the enemy's hand (✋) on top of theirs; the middle line is 5% visible. A card that costs nothing has no cost pip (a cost brought to 0 is struck through in the hand). A pip pill is always one height, its count tucked under the icon. Armor is one bigger two-tone shield with its number. Attack is coral and Health green again; a number a fight changed sits on a green or red chip. On enemy cards a skill not premiered on this map shows no pip and reads "?" (triggers from Map 2); "Learns a skill at Level N" says which level. Shift no longer needed to see the enemy's Lumber.
+- **Code:** `premiereMapOf` / `bt3Foe` (one rule, `MAP_FOCUS_SKILLS`), `deckFaceHTML`; middle strip and `pl2ShiftWatch` removed. Design: `docs/design/battle3-2026-12-30.md`. Test `tests/battle3-2026-12-30.js`.
+
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
 - Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
 - **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
+## 2026-12-30 Package MAPCARDS3 (admin Map cards window; owner items 19, 26, 28, C-4, A15, A18)
+- Every prospect tile is one size: card, then where it comes from / small facts / Yes, No and Reward.
+- New section T (before Map 0): Tutorial and starter deck cards, from the live tutorial config. Map 0 carries them with a "T" pill; they read Yes there until a No.
+- A map dropdown replaces the arrows ("0 · symbol name", side maps under their map).
+- No now stores No and moves the card to a closed "Not on this map (n)" fold; one tap on Yes brings it back. "+ Carry a card" in Carried. One line each says what grey, Yes and No do.
+- A skill a listed card has at the shown level, new here and not in the map's row, reads "To remove" (carriers in the hover), with "Shows as ? until Map N" when it comes later. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+- Facts row at 11 px (📋 list, numbers); source words in row 1 as marks; the Admin's "Side maps: Tutorial" button is gone.
+
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
@@ -45,6 +144,10 @@
 - **Fight:** the field card's label and the enemy hand count are no longer cut off at the top; on a phone the first hand card and its cost pip are no longer clipped; the free '0' cost is full strength.
 - **Deck editor:** 'Wandering Traveller' shows in full, the card count no longer squeezes into a blob. **Codex:** skill names wrap instead of 'Swar...'; the German bramble filters show whole words.
 - **Toast:** placed with room for its 10 px slide-in, so a slow frame no longer leaves it over a card (extour1).
+## 2026-12-25 Package PLAYTEST1: ten simulated players (tools only)
+- **Players:** nothing changes.
+- **Tools:** `tools/playtest/play.js` plays the built page as one of ten scripted players (`personas.json`) with real taps, drags or keys; `.github/workflows/playtest.yml` runs all ten when `tools/playtest/run.json` changes on the branch `playtest1`. A simulation, not real feedback.
+- **Report:** `docs/design/playtest1-2026-12-25.md`; fixes PT1-1 to PT1-10 in the action items. Known script faults: it hardly edits decks after a loss, and its German / Chinese players stayed in English.
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.

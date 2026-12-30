@@ -27,9 +27,9 @@
        dark-mode blocks below) so the on-card badges stay legible no matter which app theme is
        active -- --attack/--health themselves are untouched, still used everywhere else (HUD
        pills, the hover-popover stat row, etc.) that DOES sit on theme-aware backgrounds. */
-    --card-atk-color:#f6ecd2; --card-hp-color:#f6ecd2;
-    /* 2026-12-23 (CARDSTAT2): the numbers are cream; these say higher / lower than the card's own, and draw the Armor shields */
-    --card-up:#6fe04f; --card-down:#ff5c4d; --card-armor:#e9dfc6; --card-armor-magic:#b9a7ff; --card-edge:#15100a;
+    --card-atk-color:#ff7a5e; --card-hp-color:#8de66d; /* BATTLE3 (2026-12-30): own colours back */
+    /* 2026-12-23 (CARDSTAT2): higher / lower than the card's own, and the Armor shields */
+    --card-up:#6fe04f; --card-down:#ff5c4d; --card-armor:#c3d3ea; --card-armor-magic:#b9a7ff; --card-edge:#15100a;
     /* 2026-09-29, per explicit request ("the damage number is still not obvious... make the red
        brighter"): a dedicated, theme-independent bright red for the main damage-float number,
        same reasoning as --card-atk-color just above -- --attack itself swaps to a darker,
@@ -502,8 +502,8 @@
     max-width:min(96vw,760px); width:max-content; padding:8px 10px 8px 14px; border-radius:14px; background:#20281b; color:#f4efdc; border:1px solid #4a3f2c; box-shadow:0 8px 28px rgba(0,0,0,.4);
     font-size:13.5px; font-weight:700; transition:transform .35s cubic-bezier(.2,.9,.25,1);}
   .signin-banner.show{transform:translate(-50%,0);}
-  .signin-banner-actions{display:flex; gap:6px;}
-  .signin-banner .btn{white-space:nowrap;}
+  .signin-banner-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:100%;} /* 2026-12-30: the two buttons stack where a language's words are too long for one row */
+  .signin-banner .btn{white-space:nowrap; flex:none; width:auto;} /* 2026-12-30: a 44 px minimum let the flex row squeeze "It's okay" under its text; .google-btn's width:100% took the whole row */
   body.has-signin-banner #appWrap:not(.in-match){padding-bottom:var(--signin-h,150px);} /* 2026-12-16 (package UISWEEP4): scrolls clear of the banner: no button hides under it */
   .signin-banner .btn.ghost{color:#f4efdc; border-color:rgba(255,255,255,.3); background:transparent;}
   .toast-host{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1150; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:min(92vw,440px);}
@@ -1714,7 +1714,6 @@
   /* the enemy's resource pills: under the fight controls, top right (no longer on the board) */
   .top-right-stack{display:flex; flex-direction:column; align-items:flex-end; gap:6px; margin-left:auto; align-self:flex-start; min-width:0;}
   .top-right-stack > .top-row-controls{margin-left:0; align-self:flex-end;}
-  .top-play-row .field-res.enemy{position:static; max-width:none; justify-content:flex-end; top:auto; right:auto; bottom:auto;}
   /* field cards: the same card face as a Field card, at match-card size beside the enemy's Deck */
   .match-field-tile{width:var(--match-card-w); height:var(--match-card-h); flex-shrink:0; font-size:13.5px; cursor:help;}
   .match-field-tile .stats.field-stats .fld{font-size:calc(var(--match-card-w, 118px) * .082);}
@@ -2055,7 +2054,7 @@
      was a full-strength --surface-border line, reading as a bold hard rule cutting the battlefield
      in half. Faded it toward transparent instead of solid, so it still separates the two rows at a
      glance but recedes behind the cards rather than competing with them. */
-  .battlefield-divider{height:1px; background:color-mix(in srgb, var(--surface-border) 45%, transparent); margin:4px 10px;}
+  .battlefield-divider{height:1px; background:color-mix(in srgb, var(--ink) 5%, transparent); margin:4px 10px;} /* BATTLE3 (2026-12-30): barely there */
   /* 2026-09-16, per explicit request ("the cards are forming a 2nd row. They shouldn't."):
      a row that doesn't fit now scrolls horizontally instead of wrapping to a second visual
      row, which used to break column alignment between the enemy/mine rows entirely (a wrapped
@@ -4657,7 +4656,7 @@
   .entrance.leaving .bush-bc2{transform:translate(25%,70%) rotate(10deg) scaleX(-1); opacity:0;}
   .entrance.leaving .splash-tagline, .entrance.leaving .entrance-login-note,
   .entrance.leaving .entrance-welcome-back, .entrance.leaving .splash-sub,
-  .entrance.leaving .entrance-signin-btn{
+  .entrance.leaving .entrance-signin-btn, .entrance.leaving .entrance-lang{
     opacity:0; transition:opacity .5s ease-in .2s;}
   .entrance.leaving .splash-enter{opacity:0; transition:opacity .5s ease-in .7s;}
   .entrance.leaving #entranceLogoMark{animation:logoMajesticFade 1.1s ease-in 1s forwards;}
@@ -4684,6 +4683,8 @@
      directly on the same banner/wood gradient, not a --surface panel. */
   .entrance-signin-btn{display:block; margin:14px auto 0; color:var(--banner-ink); border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.06);}
   .entrance-signin-btn:hover:not(:disabled){background:rgba(255,255,255,.16);}
+  .entrance-lang{display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding-left:12px; border:1px solid rgba(255,255,255,.35); border-radius:12px; background:rgba(255,255,255,.06); color:var(--banner-ink);} /* 2026-12-25 (FIRSTHOUR1, PT1-8) */
+  .entrance-lang select{min-height:44px; border:0; background:none; color:inherit; font:inherit; font-weight:700; cursor:pointer;} .entrance-lang option{color:#2a2013; background:#fff8e6;}
 
   /* ---- Home landing page (2026-09-20) ---- */
   .home-menu{position:relative; z-index:1; max-width:420px; margin:36px auto; display:flex; flex-direction:column; align-items:stretch; gap:12px; text-align:center;}
@@ -8361,10 +8362,16 @@
   .po2-body, .po2-strip-face{background:
       linear-gradient(115deg, #d8c3ff 0%, #ffc9e8 22%, #fff1b8 44%, #bff3ff 66%, #d9c5ff 88%, #ffd6ec 100%);}
   .po2-body{position:absolute; left:0; right:0; top:12%; bottom:0; border-radius:4px 4px 8px 8px; overflow:hidden;}
-  .po2-foil{position:absolute; inset:0; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
+  /* 2026-12-30 (package PERFPACK1): the foil's slide is a transform on a 3x sheet (same picture); background-position repainted the whole pack every frame */
+  .po2-foil{position:absolute; left:0; top:0; width:300%; height:300%; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
     background:repeating-linear-gradient(115deg, hsl(0 95% 70%) 0%, hsl(50 95% 68%) 7%, hsl(140 85% 66%) 14%, hsl(200 95% 70%) 21%, hsl(270 90% 74%) 28%, hsl(330 95% 72%) 35%, hsl(360 95% 70%) 42%);
-    background-size:300% 300%; animation:po2Foil 5s linear infinite;}
-  @keyframes po2Foil{from{background-position:0% 30%} to{background-position:100% 70%}}
+    animation:po2Foil 5s linear infinite;}
+  @keyframes po2Foil{from{transform:translate(0, -20%)} to{transform:translate(-66.667%, -46.667%)}}
+  /* 2026-12-30 (package PERFPACK1, owner C-1): the opener is opaque and full screen, so the page under it is not painted and its loops wait
+     (the Conquest map's parallax, water and pulses kept running behind every card) */
+  html.po2-open #appWrap{visibility:hidden;}
+  html.po2-open .weather-leaf:not(.star-particle){display:none;} /* the leaves fall behind the opener, each its own layer (a timer removes them) */
+  html.po2-open #appWrap, html.po2-open #appWrap *, html.po2-open #appWrap *::before, html.po2-open #appWrap *::after{animation-play-state:paused !important;}
   .po2-art{position:absolute; left:9%; right:9%; top:9%; height:56%; border-radius:10px; background:#2b1d3a center/cover no-repeat; image-rendering:pixelated; box-shadow:inset 0 0 0 3px rgba(255,255,255,.75), 0 4px 10px rgba(60,20,80,.35);}
   .po2-label{position:absolute; left:6%; right:6%; bottom:9%; display:flex; flex-direction:column; align-items:center; gap:0; padding:8px 6px 7px; border-radius:12px; background:linear-gradient(180deg, #5a2d7a, #3a1a55); color:#fff; box-shadow:0 0 0 2px #ffd98a, 0 6px 14px rgba(40,10,60,.4); text-align:center;}
   .po2-label .po2-ico{font-size:clamp(20px, 4vh, 30px); line-height:1; margin-top:-22px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));}
@@ -10060,18 +10067,12 @@
   /* One pill size on the board (user: "The item bag pill should be consistent with the same size as your resource pills AND the map
      status pills (e.g. flood/ebb)."): the 🎒 bag, both sides' resource pills and the phase / tide / wind / mist pills share one
      height, padding and type size; the bag also takes the resource pills' surface. */
-  #battlefieldEl .field-res .hud-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:26px; min-height:0; box-sizing:border-box; padding:0 10px; font-size:12.5px; line-height:1;
+  #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:26px; min-height:0; box-sizing:border-box; padding:0 10px; font-size:12.5px; line-height:1;
     display:inline-flex; align-items:center; gap:4px; border-radius:999px; border-width:1px;}
   #view-play .hud #hudPackBtn{background:color-mix(in srgb, var(--surface) 82%, transparent); box-shadow:0 2px 6px rgba(0,0,0,.25); color:var(--ink, inherit); font-weight:800;}
-  @media (max-width:560px){ #battlefieldEl .field-res .hud-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:22px; padding:0 7px; font-size:10.5px; gap:3px;} }
+  @media (max-width:560px){ #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:22px; padding:0 7px; font-size:10.5px; gap:3px;} }
   /* The opponent's resources mirror yours (user: "On the opposite side of the field in the same position, I should see the enemy's
      currencies."): yours sit on the field's bottom-left, theirs on its top-left. */
-  #battlefieldEl > .field-res.enemy{left:12px; right:auto; top:12px; bottom:auto; justify-content:flex-start;}
-  @media (max-width:560px){ #battlefieldEl > .field-res.enemy{left:6px; top:8px;} }
-  /* 2026-10-25 (package PL2, owner 00:02 #8): the opponent's pills show only while Shift is held (html.pl2-shift) or in their deck's
-     tooltip; hidden they keep their place (a gain still floats to them). */
-  .field-res.enemy{opacity:0; transition:opacity .16s ease; visibility:hidden;}
-  html.pl2-shift .field-res.enemy{opacity:1; visibility:visible;}
   /* 2026-10-25 (package PL2, PL1-3): the Arena's Modes | Co-op tabs, the Co-op pane, and the map spot's Group Dungeon card */
   .pl2-arena-tabs{display:flex; gap:6px; margin:4px 0 8px;} .pl2-arena-tabs .tab-btn{flex:0 0 auto;}
   .pl2-coop-panel{padding:10px;}
@@ -10318,7 +10319,6 @@
   /* ==== 2026-10-26 (package RES4, PROP1-2): the Trail Mix Trek page. A horizontal road of 30 tiers (the free lane above the asphalt, the locked
      premium placeholder below), the camper van parked at your Stickers, then this week's challenges and the ways to earn. The road scrolls on its
      own; the page never scrolls sideways. The lane labels stick to the left edge. */
-  #view-trail{max-width:1180px; margin:0 auto; width:100%;}
   .tr-page{display:flex; flex-direction:column; gap:12px;}
   .tr-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:14px 16px; border-radius:16px; background:var(--surface); border:1px solid var(--surface-border); box-shadow:0 6px 18px var(--shadow);}
   .tr-title{display:flex; align-items:center; gap:10px; flex:1 1 240px; min-width:0;}
@@ -14976,6 +14976,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .dl-blank{border:1px dashed var(--surface-border); border-radius:8px; box-sizing:border-box; background:var(--surface);}
 .dl-meta{display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; font-size:13px; font-weight:700;} .dl-short{font-style:normal; color:var(--attack);}
 .dl-lead{font-size:12px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dl-c .badges{display:none;} @media (hover:hover){ .dl-lead{padding-right:34px;} } /* 2026-12-30: since BATTLE3 the skill pips hung over the deck's count and rating; the dots stood on a long leader's name */
 .dl-star, .dl-more{position:absolute; width:40px; height:40px; padding:0; border:0; background:none; color:var(--ink-muted); font-size:22px; line-height:1; cursor:pointer;}
 .dl-star{top:2px; right:2px;} .dl-star[aria-pressed="true"]{color:var(--accent-strong);}
 .dl-more{right:2px; bottom:2px;}
@@ -15551,10 +15552,10 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 [data-ui16-border="icicle-fringe"]{--ui16-c1:#e8f6ff; --ui16-c2:#6fa3c9; --ui16-glow:#e8f6ff66;}
 [data-ui16-border="sunbeam"]{--ui16-c1:#ffe38a; --ui16-c2:#e08a1e; --ui16-glow:#ffe38a66;}
 [data-ui16-border="flight-feathers"]{--ui16-c1:#d5d8de; --ui16-c2:#6c7280; --ui16-glow:#d5d8de66;}
-.p3b-folded-map{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23d9c089'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%236b4a26' stroke-width='1.6'/%3E%3Cpath d='M22 3v84M43 3v84' stroke='%23b89a62' stroke-width='1.4'/%3E%3Cpath d='M12 72q14-8 10-22t16-14t12-16' fill='none' stroke='%238a3b24' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M46 14l8 8M54 14l-8 8' stroke='%238a3b24' stroke-width='3'/%3E%3C/svg%3E");}
-.p3b-caravan-canvas{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23b9a27a'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%234d3b22' stroke-width='1.6'/%3E%3Cpath d='M10 58q0-30 22-30t22 30z' fill='%23efe3c4' stroke='%234d3b22' stroke-width='1.4'/%3E%3Cpath d='M21 58V33M32 58V28M43 58V33' stroke='%23a89065' stroke-width='1.2'/%3E%3Cpath d='M10 58h44' stroke='%234d3b22' stroke-width='3'/%3E%3Ccircle cx='19' cy='65' r='6' fill='none' stroke='%234d3b22' stroke-width='2.4'/%3E%3Ccircle cx='45' cy='65' r='6' fill='none' stroke='%234d3b22' stroke-width='2.4'/%3E%3C/svg%3E");}
-.p3b-night-caravan{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%2317203f'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%23aebbe8' stroke-width='1.6'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23f3ecc4'/%3E%3Cpath d='M8 62q0-18 13-18t13 18zM34 66q0-15 11-15t11 15z' fill='%233a4672'/%3E%3Cpath d='M17 54h8v6h-8zM42 58h6v5h-6z' fill='%23ffd56e'/%3E%3Cpath d='M4 70h56' stroke='%23aebbe8' stroke-width='1.4'/%3E%3C/svg%3E");}
-.p3b-five-lanterns{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23142a55'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%23f0d38a' stroke-width='1.6'/%3E%3Cpath d='M6 24q26 16 52 0' fill='none' stroke='%238a6a2a' stroke-width='1.4'/%3E%3Cg fill='%23ffd56e' stroke='%23a5521c' stroke-width='1'%3E%3Cpath d='M9 28h8v11H9zM19 33h8v11h-8zM29 35h8v11h-8zM39 33h8v11h-8zM49 28h8v11h-8z'/%3E%3C/g%3E%3C/svg%3E");}
+.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
+.p3b-caravan-canvas{--p3b:url("art/expedition/back-caravan-canvas.webp");}
+.p3b-night-caravan{--p3b:url("art/expedition/back-night-caravan.webp");}
+.p3b-five-lanterns{--p3b:url("art/expedition/back-five-lanterns.webp");}
 [data-ui16-bg="clover-field"]{--ui16-bg:radial-gradient(ellipse 80% 90% at 20% 110%, rgba(120,220,120,.35), transparent 60%), linear-gradient(150deg, #2f5a2a, #16301a);}
 [data-ui16-bg="swamp-fog"]{--ui16-bg:radial-gradient(ellipse 100% 50% at 50% 100%, rgba(200,215,190,.32), transparent 70%), linear-gradient(170deg, #3d4a3a, #1f2a22 70%);}
 [data-ui16-bg="desert-mirage"]{--ui16-bg:radial-gradient(ellipse 90% 40% at 50% 80%, rgba(255,230,170,.35), transparent 70%), linear-gradient(175deg, #b07a40 0%, #6e421e 60%, #3e2412 100%);}
@@ -16179,16 +16180,17 @@ html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars
   .card-tile .amend-up{color:var(--card-up);} .card-tile .amend-down{color:var(--card-down);}
   :is(.stats .atk, .stats .hp, .statrow) :is(.amend-up, .amend-down)::after{content:'▲'; font-size:max(8px, .5em); vertical-align:top; margin-left:.05em;}
   :is(.stats .atk, .stats .hp, .statrow) .amend-down::after{content:'▼';}
-  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .085); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
+  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .11); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
   .card-tile .ar-run{display:inline-flex; align-items:center; position:relative;}
   .card-tile .ar-run[data-n="4"]:not(.is-num) svg + svg{margin-left:min(-3px, calc(var(--cw, 120px) * -.035));} /* four still clear the two plates */
   .card-tile.is-castle .armor-row{bottom:calc(var(--cw, 120px) * .25);} /* a narrow bramble: above its Health, not over it */
-  .card-tile .armor-row svg{width:max(10px, calc(var(--cw, 120px) * .092)); height:auto; aspect-ratio:20/22; margin:0 -.5px; fill:var(--card-armor); stroke:var(--card-edge); stroke-width:2;}
+  .card-tile .armor-row svg{width:max(15px, calc(var(--cw, 120px) * .17)); height:auto; aspect-ratio:20/22; fill:var(--card-armor); stroke:var(--card-edge); stroke-width:2.4;}
+  .armor-row .sh .half{fill:rgba(20,30,60,.22); stroke:none;}
   .card-tile .armor-row svg.amend-up{fill:var(--card-up);} .card-tile .armor-row svg.amend-down{fill:var(--card-down);}
   .card-tile .armor-row .ar-magic svg{fill:var(--card-armor-magic);} .card-tile .armor-row .ar-magic svg.amend-up{fill:var(--card-up);} .card-tile .armor-row .ar-magic svg.amend-down{fill:var(--card-down);}
   .card-tile .armor-row .mk{fill:none; stroke:var(--card-edge); stroke-width:3.6;} .card-tile .armor-row .mk.fill{fill:var(--card-edge); stroke:none;}
-  .card-tile .armor-row .is-num svg{width:max(12px, calc(var(--cw, 120px) * .12));}
-  .card-tile .armor-row .ar-n{font:800 max(10px, calc(var(--cw, 120px) * .12))/1 'Baloo 2', sans-serif; color:var(--card-atk-color); text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; margin-left:1px;}
+  .armor-row .ar-run{position:relative; display:inline-flex;}
+  .armor-row .ar-n{position:absolute; inset:0 0 8% 0; display:flex; align-items:center; justify-content:center; font:800 max(10px, calc(var(--cw, 120px) * .115))/1 'Baloo 2', sans-serif; color:#fff; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;}
   .statrow .armor-row{display:inline-flex; gap:3px; align-items:center;} .statrow .armor-row svg{width:15px; height:auto; fill:var(--ink-muted); stroke:var(--ink); stroke-width:1;}
   .statrow .armor-row svg.amend-up{fill:var(--health);} .statrow .armor-row svg.amend-down{fill:var(--attack);} .statrow .armor-row .mk{fill:none; stroke:var(--surface); stroke-width:2.6;}
   .statrow .ar-run{display:inline-flex; align-items:center;}
@@ -16323,6 +16325,32 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .ui37-yn-b + .ui37-yn-b{border-left:1px solid var(--surface-border);}
 .ui37-yn-b.is-yes.on{background:#3f7d4e; color:#fff;} .ui37-yn-b.is-no.on{background:#b8463a; color:#fff;}
 .ui37-yn-b:focus-visible{outline:2px solid #ffd98a; outline-offset:-2px;}
+/* 2026-12-30 (package MAPCARDS3, owner 19): every prospect tile one size: card, then three rows (where it comes from / small facts / Yes, No, Reward) */
+.pk1-mc-overlay .ui39-list .ui37-row, .pk1-mc-overlay .mc3-off .ui37-row{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;}
+.pk1-mc-overlay .ui37-tile.ui39-tile{width:148px; position:relative; justify-content:flex-start;}
+.pk1-mc-overlay .ui37-tile > .rv1-tile, .pk1-mc-overlay .ui37-tile > .ui39-ctile{width:100%; align-items:center;}
+.pk1-mc-overlay .ui37-tile .vis4-mc-card.is-large, .pk1-mc-overlay .ui37-tile .vis4-mc-card.ui39-cc{width:var(--card-full-w) !important; height:calc(var(--card-full-w) * 1.25) !important; min-height:0; flex:none; margin:0 auto 14px; overflow:visible;}
+.pk1-mc-overlay .ui37-tile .vis4-mc-card.ui39-cc{overflow:hidden;}
+.pk1-mc-overlay .ui37-tile .rv2-pills, .pk1-mc-overlay .ui37-tile .ui37-pills{display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; width:100%; height:20px; min-height:20px; overflow:hidden; gap:2px;}
+.pk1-mc-overlay .ui37-tile .ui37-pills > *, .pk1-mc-overlay .ui37-tile .rv2-pills > *{min-width:0; flex:0 0 auto; white-space:nowrap; margin:0; padding-left:4px; padding-right:4px;}
+.mc3-row3{display:flex; align-items:center; justify-content:center; gap:4px; width:100%; height:28px;}
+.mc3-row3 .ui37-yn{flex:none;}
+.mc3-row3 .ui37-yn-b{padding:4px 7px; white-space:nowrap;}
+.pk1-mc-overlay .ui37-tile .ui13-acts{display:none;}
+.pk1-mc-overlay .ui37-tile .ui37-pills > *, .pk1-mc-overlay .ui37-tile .rv2-pills > *{font-size:11px; line-height:1.2; padding:2px 3px;}
+.mc3-row3 .rw3-chk{font-size:0; gap:0;} .mc3-row3 .rw3-chk::after{content:'🎁'; font-size:14px;}
+.ui19-sk .mc3-until{display:block; font-size:11px; font-weight:600; opacity:.9;}
+.mc3-row3 .rw3-ctl{display:flex; flex-wrap:nowrap; margin:0; gap:3px; white-space:nowrap;}
+.mc3-row3 .rw3-ctl select, .mc3-row3 .rw3-ctl .rw3-n{position:absolute; left:8px; top:calc(var(--card-full-w) * 1.25 - 54px); z-index:2; max-width:70px; height:22px !important; min-height:0 !important; background:var(--surface-2); border-radius:6px;}
+#pk1MapCardsOverlay .mc3-row3 .rw3-ctl .rw3-n input{height:18px !important; min-height:0 !important; padding:0 2px !important; width:2.6em; margin:0;}
+.mc3-row3 .rw3-ctl .rw3-n{left:auto; right:8px;}
+.mc3-line{margin:0 0 8px; font-size:13px; opacity:.85;}
+.mc3-map, .mc3-carry{font:700 14px system-ui,sans-serif; padding:6px 8px; max-width:100%; min-height:32px; border-radius:8px; background:var(--surface-2); color:var(--ink); border:1px solid var(--surface-border);}
+.mc3-carry{margin:0 0 8px; width:260px;}
+.mc3-off > summary{cursor:pointer; font-weight:800; min-height:28px;}
+.mc3-off[open] > summary{margin-bottom:8px;}
+@media (max-width:560px){ .mc3-row3 .ui37-yn-b{padding:4px 5px;} .pk1-mc-overlay .ui37-tile .ui37-pills, .pk1-mc-overlay .ui37-tile .rv2-pills{gap:1px;} .pk1-mc-overlay .ui37-tile .ui37-pills > *, .pk1-mc-overlay .ui37-tile .rv2-pills > *{min-width:0; padding-left:2px; padding-right:2px;}
+  .pk1-mc-overlay .ui37-tile.ui39-tile{width:calc(50% - 5px); padding-left:2px; padding-right:2px;} .pk1-mc-overlay .ui39-list .ui37-row, .pk1-mc-overlay .mc3-off .ui37-row{gap:8px 10px;} }
 @media (max-width:560px){ .ui37-head{gap:6px 8px;} .ui37-map{white-space:normal;} .ui37-tile{border-radius:12px;} }
 /* #8 the fight's settings panel on a phone: a sheet under the top row, inside the screen (it opened off the left edge), scrolling */
 /* 2026-11-17 (package NAV1, owner 23:43): the main menu. Page tiles in the grid (a lone last tile takes the row), and the notes on one board
@@ -16348,6 +16376,7 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .po2-new{top:-14% !important;} .po2-new-tag{top:-12px !important;} .po2-new-tag.ui23-late{top:-12px !important; left:auto; right:-6px; translate:0 0;}
 /* the tutorial win: Claim Rewards stays on screen while the panel scrolls */
 @media (max-width:560px){ .winloss-card.is-tutorial .winloss-actions{position:sticky; bottom:0; z-index:5; margin:6px -6px 0; padding:14px 6px calc(10px + env(safe-area-inset-bottom, 0px)); background:linear-gradient(to top, rgba(24,16,52,.92) 72%, rgba(24,16,52,0));} }
+.winloss-card:has(#wlNextMapBtn) .winloss-actions{position:sticky; bottom:-32px; z-index:5; margin:6px -6px 0; padding:18px 6px 44px; background:linear-gradient(to top, rgba(24,16,52,.95) 78%, rgba(24,16,52,0));} /* 2026-12-30 (NAVMAP2, A3): a map's last win lists many cards; Next stays in view above them */
 /* the guest sign-in strip never covers a fight */
 body.bw-in-match .signin-banner{display:none;}
 /* NPC bubbles sit under the page header and the sub-tabs, not over them */
@@ -16607,6 +16636,13 @@ html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
 @media (max-width:560px), (pointer:coarse){ /* 2026-12-23 (FIXB-UI1, B40): was 640 */ html[data-layout="A"] .topbar .energy-pill{height:44px !important; min-width:44px; margin:0 2px;} }
 html[data-layout="A"] #nav3Avatar{margin:2px 0; display:inline-flex; order:8; width:40px; height:40px; min-width:40px; padding:0; justify-content:center; align-items:center; border-radius:50%;}
 html[data-layout="A"] body.n3-root .topbar .pb-back{display:none;}
+/* 2026-12-30 (package NAVMAP2, owner A4 / A5): the Trek icon, and resources only where they are needed (nav3Coins sets the classes) */
+#nav3Trek{order:8; position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; min-width:40px; height:40px; padding:0; border-radius:50%; font-size:19px; cursor:pointer;} #nav3Trek[hidden]{display:none !important;} html:not([data-layout="A"]) #nav3Trek{order:5;} /* B, C: before the Energy count, so the rest of their bar keeps its place on every page */
+#nav3Trek::before{content:''; position:absolute; inset:-3px;} #nav3Trek.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);} #nav3Trek .home-badge{position:absolute; right:-6px; top:-6px;}
+html[data-layout="A"] body:not(.res-leaves) #nav3Coins, html[data-layout="A"] body:not(.res-energy) #energyPill{display:none !important;}
+/* the Trek stands in the road's own box, on the same map: nothing moves or changes behind it */
+body[data-tab="trail"] #view-trail{position:fixed; inset:0; left:var(--n3-rail); z-index:50; width:auto; max-width:none; margin:0; box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; padding:calc(62px + env(safe-area-inset-top, 0px)) 14px calc(76px + env(safe-area-inset-bottom, 0px));}
+.tr-stage.conquest-layout{position:fixed; inset:0; left:var(--n3-rail); display:block; width:auto; height:auto; min-height:0; margin:0; border:0; border-radius:0;} .tr-stage ~ .tr-page{position:relative; max-width:1180px; margin:0 auto;}
 html[data-layout="A"] #appWrap .topbar .pb-shortcuts{order:20; margin:2px 0 4px; flex:0 1 auto;}
 html[data-layout="A"] #appWrap .topbar::after{display:block !important; content:''; order:19; flex:0 0 100%; height:0;} /* the sub-nav starts its own row, under the title */
 #n5Ctrls{display:contents;}
@@ -16649,20 +16685,8 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
 }
 @media (min-width:768px){
   html[data-layout="A"]{--n3-rail:92px;}
-  /* 2026-12-23 (POLISH1223): the bar's pills start where the page's content does, so the bar is as wide as that page's column (nav5 test checks each) */
-  html[data-layout="A"] .topbar{max-width:calc(80% - 20px);}
-  html[data-layout="A"] body[data-tab="codex"] .topbar{max-width:min(1294px, calc(100% - 16px));}
-  html[data-layout="A"] body[data-tab="achievements"] .topbar{max-width:min(880px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="friends"] .topbar{max-width:min(760px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="trail"] .topbar{max-width:min(1180px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(760px, calc(80% - 20px));}
-  html[data-layout="A"] body[data-tab="play"] .topbar{max-width:min(1364px, calc(94vw - 36px), calc(100% - 16px));}
-  html[data-layout="A"] body.conquest-full .topbar{max-width:calc(100% - 16px);}
-  html[data-layout="A"] body.play-full .topbar{max-width:min(1100px, calc(100% - 12px));}
-  html[data-layout="A"] body.play-ex .topbar{max-width:min(560px, calc(100% - 12px));}
+  html[data-layout="A"] .topbar{max-width:none; margin-left:0 !important;} /* 2026-12-30 (NAVMAP2, owner A4 "Standardise to beside the left-nav-pane"): every page's controls start beside the rail (they followed each page's column) */
 }
-@media (min-width:1700px) and (min-height:950px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(912px, calc(80% - 20px));} } /* the wide-screen zoom of the profile (1.2, 1.45) */
-@media (min-width:2300px) and (min-height:1250px){ html[data-layout="A"] body[data-tab="profile"] .topbar{max-width:min(1102px, calc(80% - 20px));} }
 @media (min-width:768px){
   html[data-layout="A"] #appWrap{padding-left:var(--n3-rail);}
   /* 2026-12-18 (TESTFIX1218B): the rail is hidden in a fight, so its gutter goes too (the board kept its old width) */
@@ -16824,7 +16848,15 @@ body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-
 .map-dock{position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px, 100%); z-index:9; box-sizing:border-box; max-height:52%; overflow:auto; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); border-bottom:0; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.35); padding:10px 14px 12px;}
 .map-dock .hv2-reward{display:none;} .map-dock .hv2-fight{background:var(--wm-gold); color:var(--wm-ink); border-color:var(--wm-gold);} .map-dock .hv2-sheet{margin:0;} .map-dock-details{display:block; margin:6px auto 0;}
 @media (max-width:899px){ body.cq-trail-on.conquest-full #conquestMapList.conquest-maps{display:none !important;} } /* the pill replaces the phone's map strip */
-body.cq-trail-on .world-edge{display:none !important;} /* the pill's list has the maps (2026-12-24, NAV6); the dock sits where the prev / next arrows were */
+/* 2026-12-30 (package NAVMAP2, owner A3): the next map is a stop on the road (.map-gate, the size of a fight); its lock opens under a brief dark (.mg-dark, a hole at the stop) */
+.map-gate .map-gate-n{position:absolute; left:-6px; top:-6px; min-width:22px; height:22px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:var(--wm-ink, #2f2013); color:var(--wm-cream, #fff3d6); border:1px solid var(--wm-gold, #e8c15c); font:800 13px/20px 'Baloo 2', system-ui, sans-serif; text-align:center;}
+.map-node.map-gate{border:4px solid var(--wm-gold, #e8c15c); overflow:visible;} .map-gate.is-shut, .map-gate.is-opening{border-color:rgba(255,248,225,.4) !important; box-shadow:0 4px 10px rgba(0,0,0,.35) !important;}
+.map-gate:is(.is-shut, .is-opening) .map-node-ico{filter:grayscale(1) brightness(.55);} .conquest-layout .map-gate:is(.is-shut, .is-opening) .map-node-tag{background:rgba(47,32,19,.82) !important; color:#fff3d6 !important;}
+.mg-lock{position:absolute; left:50%; top:50%; width:32px; height:40px; margin:-20px 0 0 -16px; z-index:2; overflow:visible; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));}
+.mgl-shackle{fill:none; stroke:#cfd6dd; stroke-width:4.5; stroke-linecap:round; transform-box:fill-box; transform-origin:100% 100%;} .mgl-body{fill:#e8c15c; stroke:#7a5a22; stroke-width:1.5;} .mgl-key{fill:#4a3412;}
+.map-gate.is-shut .mg-lock{width:22px; height:27px; left:auto; right:-7px; top:auto; bottom:-7px; margin:0;}
+.mg-dark{position:absolute; inset:0; z-index:10; pointer-events:none; opacity:0; background:radial-gradient(circle at var(--x) var(--y), rgba(8,6,3,0) 48px, rgba(8,6,3,.8) 130px);}
+@media (max-width:899px){ body.cq-trail-on .world-edge{display:none !important;} } @media (min-width:900px){ body.cq-trail-on .world-edge{bottom:-38px !important;} } /* the dock sits there on a phone (NAV6: the list has the maps, a swipe turns the page); 2026-12-30 (NAVMAP2): on a computer they are back, under the road, once Map 21 is open */
 html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var(--cq-head, 60px) !important;}
 @media (min-width:900px){
   html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px) !important; padding-left:clamp(12px, calc(100% - var(--cq-col) - 584px), calc(var(--cq-col) + 24px)) !important;}
@@ -16862,6 +16894,7 @@ html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-e
 html[data-layout="A"] body.bw-in-match #nav3FightBar, html[data-layout="C"] body.bw-in-match #nav3FightBar{display:flex; position:fixed; z-index:96; left:0; right:0; bottom:0; gap:8px; align-items:center; padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); background:var(--surface); border-top:1px solid var(--surface-border);}
 #nav3FightBar button{flex:0 0 auto; min-width:44px; height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:800 15px 'Baloo 2', system-ui, sans-serif; cursor:pointer;}
 #nav3FightBar button[hidden]{display:none;}
+#n3fSpeed[aria-disabled="true"], #ffBtn[aria-disabled="true"]{opacity:.5;} /* 2026-12-25 (FIRSTHOUR1, PT1-6): no faster speed open yet */
 #nav3FightBar .n3-pass{margin-left:auto; min-width:108px; background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong); text-transform:uppercase; letter-spacing:.03em;}
 #nav3FightBar .n3-pass.disabled{opacity:.5; pointer-events:none;}
 html[data-layout="A"] #nav3FightBar .n3-c{display:none;}
@@ -17184,11 +17217,21 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:6px !important;} /* 2026-12-25 (BATTLE1): clear of the Deck's stacked backs; 6 px so a 1024 hand stays left of Pass */
 @media (min-width:1200px){ #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:14px !important;} }
 @media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:0 !important;} }
-/* 2026-12-25 (BATTLE1): the centre strip on the board's middle line: yours left of centre, the enemy's right, justified outwards */
-#fightRailL{position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:28px; pointer-events:none; white-space:nowrap; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
-#fightRailL .fr-side{display:flex; align-items:center; gap:6px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--health);}
-#fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-chip i{font-style:normal; margin-right:1px;} #fightRailL em{font-style:normal; color:var(--ink-muted); font-size:10px; text-transform:uppercase;}
-@media (max-width:560px){ #fightRailL{left:calc(50% + 22px); gap:4px; font-size:11px;} #fightRailL .fr-side{gap:3px; padding:1px 4px;} #fightRailL em{font-size:8px;} } /* right of centre: clear of the day pill, with Energy chips */
+/* 2026-12-30 (package BATTLE3): each side's numbers on its own deck pile; a pip pill always one height, a count tucked under its icon; numbers that a fight changed on a filled chip; a waived cost struck through */
+.deck-widget .deck-n{position:absolute; left:50%; bottom:4px; translate:-50% 0; z-index:4; min-width:22px; padding:0 6px; border-radius:999px; background:var(--surface); color:var(--ink); font:800 14px/20px 'Baloo 2', sans-serif; text-align:center;}
+.deck-widget .field-res{position:absolute; left:50%; right:auto; top:4px; bottom:auto; translate:-50% 0; z-index:5; flex-direction:column; flex-wrap:nowrap; gap:2px; max-width:none; justify-content:flex-start;}
+#deckWidgetTop .field-res{top:24px;}
+.deck-widget .field-res .hud-pill{padding:0 6px; font-size:11px; line-height:17px; min-height:0; white-space:nowrap; gap:2px; background:var(--surface);}
+.card-tile .badges, .card-tile .badges-2row{--pill-h:max(18px, calc(var(--cw, 120px) * .21)); height:var(--pill-h); min-width:var(--pill-h); justify-content:center; box-sizing:border-box; flex-wrap:nowrap !important; align-items:center; padding-top:0 !important; padding-bottom:0 !important;}
+.card-tile .badges .badge-pill{height:calc(var(--pill-h) - 3px);}
+.card-tile .badges .p2-pip.p2-col{flex-direction:row;}
+.card-tile .badges .p2-pip.p2-col > .p2-n, .card-tile .badges .p2-pip.p2-col[data-p2n]::after{position:absolute; left:50%; bottom:-.32em; translate:-50% 0; margin:0; font-size:max(7px, .5em); line-height:1; text-shadow:0 0 2px #000, 0 0 2px #000; color:#fff;}
+.card-tile .stats :is(.atk, .hp) :is(.amend-up, .amend-down){color:#fff; display:inline-block; line-height:.92; border-radius:.2em; padding:.02em .1em 0; text-shadow:0 1px 1px #000;}
+.card-tile .stats :is(.atk, .hp) .amend-up{background:#1d7a32;}
+.card-tile .stats :is(.atk, .hp) .amend-down{background:#b3231b;}
+.board-card.has-shield .stats .hp [class^="amend-"], .board-card.pl1-lethal .stats .hp [class^="amend-"]{background:none !important;}
+.card-tile .costbadge.is-waived{filter:grayscale(1); opacity:.8;}
+.card-tile .costbadge.is-waived::after{content:''; position:absolute; left:2px; right:2px; top:50%; height:3px; margin-top:-1.5px; border-radius:2px; background:var(--card-up); rotate:-20deg;}
 #nav3FightBar{gap:6px;}
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
@@ -17265,7 +17308,6 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 #appWrap .deck-top .dt-cap b{white-space:normal; line-height:1.1;}
 #appWrap .cx-lvlsk i{font-size:12px; white-space:normal; text-align:center; border-radius:8px;} /* 'Swarm [Lvl 1]' wraps under its small card instead of 'Swar...' */
 #view-play :is(.castle-label, #enemyHandCount, #dropDiscard > span, #hudPackBtn .hud-pack-n, .bf-pill small, .hud-ref-tag), #battlefieldEl #bfPills .bf-pill small{font-size:12px !important;}
-#fightRailL, #fightRailL em{font-size:12px;} #fightRailL em{text-transform:none;}
 @media (max-width:560px){ .ux2-brambles .ux2-br-bar select{flex:1 1 auto; width:auto;} } /* 'Besitz' and the sort keep their whole word */
 #appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;} /* '0/20 cards' was squeezed into a round blob */
 /* the fight's top row: the chips that hung above the field's edge were cut off; the hand: the strip clipped the first card's fanned edge and cost pip */

@@ -13,12 +13,13 @@ const GROUPS = [
   ['Day, night, weather and senses', 'tide diurnal nocturnal storm heat dry darksight keenSense'],
   ['Resources and cards', 'delivery forestry draw'],
 ];
-// Trigger icons, shared by both views (⏱️ is the round start).
+// Trigger icons, shared by both views.
 const TRIG = { onSpawn: ['⬆️', 'On Emerge'], onDeath: ['💀', 'On Perish'], onAttack: ['⚔️', 'On Strike'], onAttacked: ['🛡', 'On Struck'], onReady: ['✅', 'On Ready'],
   onKill: ['🎯', 'On Kill'], onHealed: ['💚', 'On Nursed'], onHeal: ['🍼', 'On Nurse'], onAction: ['🔁', 'On Action'], perTurn: ['🔁', 'Every Turn'], onPitch: ['🃏', 'On Pitch'],
-  onDiscard: ['🗑', 'On Discard'], onRoundStart: ['⏱️', 'On Round Start'], onAllyPlayed: ['🤝', 'On Ally Played'], onCharge: ['⚡', 'Charge'], onHit: ['👊', 'On Hit'] };
+  onDiscard: ['🗑', 'On Discard'], onAllyPlayed: ['🤝', 'On Ally Played'], onCharge: ['⚡', 'Charge'],
+  onBramble: ['💢', 'On Breakthrough'], onAfflict: ['🧪', 'On Affliction'], onLow: ['💔', 'At Half Health'] }; // SKILLS2 (2026-12-30): + the three new ones; On Round Start is Every Turn, On Hit is On Strike
 // An action whose family is not its own key or label in the game. null: no family, even though a skill shares its label.
-const ACTION_FAMILY = { heal: 'nursing', drawCard: 'draw', grantShield: 'shield', gain: 'delivery', missile: 'skyfall', forage: 'foraging', poisonTick: 'venomPulse', pulse: 'venomPulse',
+const ACTION_FAMILY = { heal: 'nursing', drawCard: 'draw', gain: 'delivery', missile: 'skyfall', forage: 'foraging', pulse: 'venomPulse',
   cleanse: 'cure', spawnCard: 'spawner', swapPositions: 'scurry', vulnerable: null };
 // A skill that is a form of another skill's family (not a trigger form).
 const SKILL_FAMILY = { brittle: 'fragile' };
