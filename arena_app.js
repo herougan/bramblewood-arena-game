@@ -21057,12 +21057,26 @@ async function livePullProgress(){
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
       if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
-      mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
-      if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
+      // 2026-12-30 (NETSTAY1): only a start-up pull (the first 30 s) may move the map; a retry after a lost connection stays where you are
+      if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
+      try{ netRedraw(); }catch(e){}
     } else if(cloudSyncSettled()) livePushProgress(true);
     else LiveData.progressPushPending = true; // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
     return true;
   }catch(e){ return false; }
+}
+// 2026-12-30 (package NETSTAY1, owner C-8: "going in and out of internet zones, bramblewood force refreshes"): a cloud save that arrives
+// mid-session redraws in place. It was renderPlay(), a whole new Play page: the map jumped to its top and its arrival played again, which
+// reads as a reload. Nothing is redrawn during a fight, while you type, or with a window open; the save is stored, the next visit draws it.
+// The game never reloads by itself: every location.reload() / replace() is behind the player's own tap (tests/netstay1-2026-12-30.js).
+function netRedraw(){
+  if(matchState || storyWindowUp()) return;
+  const a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  const y = window.scrollY, body = document.getElementById('playSubBody');
+  if(currentTab === 'home') renderHome();
+  else if(currentTab === 'play'){ if(playSubTab === 'conquest' && body && body.querySelector('.conquest-main')) renderConquestSubTab(body); else renderPlay(); }
+  else return;
+  window.scrollTo(0, y);
 }
 let ui12ProgressRepullAt = 0;
 function livePushProgress(force){

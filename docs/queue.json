@@ -3556,6 +3556,20 @@
    "updated": "2026-12-30T17:31:33",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PERFPACK1",
+   "kind": "package",
+   "branch": "perfpack1",
+   "worktree": "/home/claude/wt-perfpack1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T18:52:00",
+   "updated": "2026-12-30T18:52:00",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

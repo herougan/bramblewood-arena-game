@@ -8362,10 +8362,16 @@
   .po2-body, .po2-strip-face{background:
       linear-gradient(115deg, #d8c3ff 0%, #ffc9e8 22%, #fff1b8 44%, #bff3ff 66%, #d9c5ff 88%, #ffd6ec 100%);}
   .po2-body{position:absolute; left:0; right:0; top:12%; bottom:0; border-radius:4px 4px 8px 8px; overflow:hidden;}
-  .po2-foil{position:absolute; inset:0; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
+  /* 2026-12-30 (package PERFPACK1): the foil's slide is a transform on a 3x sheet (same picture); background-position repainted the whole pack every frame */
+  .po2-foil{position:absolute; left:0; top:0; width:300%; height:300%; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
     background:repeating-linear-gradient(115deg, hsl(0 95% 70%) 0%, hsl(50 95% 68%) 7%, hsl(140 85% 66%) 14%, hsl(200 95% 70%) 21%, hsl(270 90% 74%) 28%, hsl(330 95% 72%) 35%, hsl(360 95% 70%) 42%);
-    background-size:300% 300%; animation:po2Foil 5s linear infinite;}
-  @keyframes po2Foil{from{background-position:0% 30%} to{background-position:100% 70%}}
+    animation:po2Foil 5s linear infinite;}
+  @keyframes po2Foil{from{transform:translate(0, -20%)} to{transform:translate(-66.667%, -46.667%)}}
+  /* 2026-12-30 (package PERFPACK1, owner C-1): the opener is opaque and full screen, so the page under it is not painted and its loops wait
+     (the Conquest map's parallax, water and pulses kept running behind every card) */
+  html.po2-open #appWrap{visibility:hidden;}
+  html.po2-open .weather-leaf:not(.star-particle){display:none;} /* the leaves fall behind the opener, each its own layer (a timer removes them) */
+  html.po2-open #appWrap, html.po2-open #appWrap *, html.po2-open #appWrap *::before, html.po2-open #appWrap *::after{animation-play-state:paused !important;}
   .po2-art{position:absolute; left:9%; right:9%; top:9%; height:56%; border-radius:10px; background:#2b1d3a center/cover no-repeat; image-rendering:pixelated; box-shadow:inset 0 0 0 3px rgba(255,255,255,.75), 0 4px 10px rgba(60,20,80,.35);}
   .po2-label{position:absolute; left:6%; right:6%; bottom:9%; display:flex; flex-direction:column; align-items:center; gap:0; padding:8px 6px 7px; border-radius:12px; background:linear-gradient(180deg, #5a2d7a, #3a1a55); color:#fff; box-shadow:0 0 0 2px #ffd98a, 0 6px 14px rgba(40,10,60,.4); text-align:center;}
   .po2-label .po2-ico{font-size:clamp(20px, 4vh, 30px); line-height:1; margin-top:-22px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));}
