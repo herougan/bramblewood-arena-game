@@ -24,19 +24,18 @@ ok(a > 0 && b > a, 'the MAP_FX_SPOTS block is delimited');
 const block = src.slice(a + '// MAP_FX_SPOTS_BEGIN'.length, b).trim();
 const SPOTS = new Function(block.split('\n').filter(l=> !l.startsWith('//')).join('\n') + '\nreturn MAP_FX_SPOTS;')();
 const ids = Object.keys(SPOTS);
-ok(ids.length >= 5, `spots for ${ids.length} maps`);
+ok(ids.length >= 30, `spots for ${ids.length} maps`);
 let bad = 0, total = {t: 0, b: 0, c: 0, w: 0};
 ids.forEach(id=>{ Object.entries(SPOTS[id]).forEach(([k, list])=>{ total[k] += list.length; list.forEach(p=>{ if(!(p[0] >= 0 && p[0] <= 100 && p[1] >= 0 && p[1] <= 100) || (k === 'w' && !(p[2] > 0 && p[3] > 0))) bad++; }); }); });
 ok(bad === 0, 'every spot is inside the art (0-100%), every pond has a size');
-const TENT = fs.readdirSync(path.join(ROOT, 'art', 'tentative')).map(f=> (/^map-(\w+)\.png$/.exec(f) || [])[1]).filter(Boolean); // 2026-12-15 (TESTFIX1215B) BGROLL1, 2026-12-30 ART33: maps whose art is not the painter's
-ok(total.t + total.b + total.c + total.w > 100, `kinds present: ${JSON.stringify(total)}`); // 2026-12-30 ART33: only the maps still in the painter's art carry spots
+const TENT = ['m1', 'm4', 'm7'].filter(id=> fs.existsSync(path.join(ROOT, 'art', 'tentative', 'map-' + id + '.png'))); // 2026-12-15 (TESTFIX1215B): BGROLL1's tentative map art
+ok(total.t > 100 && total.b > 100 && total.c > (TENT.includes('m4') ? 40 : 50) /* m4's 43 crystals wait for its painter art */ && total.w > 30, `kinds present: ${JSON.stringify(total)}`);
 // 2026-12-15 (TESTFIX1215B): BGROLL1's tentative map art (art/tentative/map-<id>.png) is not the painter's, so those maps carry no spots while they wear it
-ok(TENT.length >= 3 && TENT.every(id=> !SPOTS[id]), `maps in new art carry no spots (${TENT.length})`);
-const painted = id=> !TENT.includes(id); // the checks below hold for a map only while it wears the painter's art
-ok(!painted('m4') || ((SPOTS.m4.c || []).length >= 30 && (SPOTS.m4.w || []).length >= 1), 'Caves & Alcoves (a dark map) has crystals and water (on the painter\'s art)');
-ok(!painted('mg') || (SPOTS.mg.c || []).length >= 5, "Smugglers' Grotto (a dark map) has crystals");
-ok(!painted('m2') || ((SPOTS.m2.w || []).length >= 3 && (SPOTS.m2.b || []).length >= 10 && (SPOTS.m2.t || []).length >= 5), 'Sunken Hollow has water, bushes and trees');
-ok(!painted('m5') || (SPOTS.m5.t || []).length >= 10, 'Savanna Reaches has trees');
+ok(TENT.length === 3 && TENT.every(id=> !SPOTS[id]), `BGROLL1's tentative maps carry no spots (${TENT})`);
+ok(TENT.includes('m4') || ((SPOTS.m4.c || []).length >= 30 && (SPOTS.m4.w || []).length >= 1), 'Caves & Alcoves (a dark map) has crystals and water (on the painter\'s art)');
+ok((SPOTS.mg.c || []).length >= 5, "Smugglers' Grotto (a dark map) has crystals");
+ok((SPOTS.m2.w || []).length >= 3 && (SPOTS.m2.b || []).length >= 10 && (SPOTS.m2.t || []).length >= 5, 'Sunken Hollow has water, bushes and trees');
+ok((SPOTS.m5.t || []).length >= 10, 'Savanna Reaches has trees');
 // the table is what the painter says (and the painter's pictures are the shipped ones: the tool skips any map whose art differs)
 let py = null;
 try{ py = cp.spawnSync('python3', [path.join(ROOT, 'tools', 'map_fx_spots_2026_10_31.py')], {encoding: 'utf8', timeout: 120000, cwd: ROOT}); }catch(e){}
