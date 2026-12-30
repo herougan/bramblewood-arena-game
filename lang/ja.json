@@ -7517,5 +7517,17 @@
  "Full Ranks": "勢揃い",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "場に出たとき：手札から、召集、卵からの孵化、リーダーとして。能力が生み出した・復活させたユニットは除く",
  "{by} makes the other side muster {name}.": "{by}の効果で相手側が{name}を召集した。",
- "Armor": "アーマー"
+ "Armor": "アーマー",
+ "hold": "長押し",
+ "Hold to skip the other packs and see every card.": "長押しすると残りのパックを飛ばして、すべてのカードを見られます。",
+ "{n} to go": "残り{n}",
+ "+{n} Attack for every ally with {skill}.": "{skill}を持つ味方1体につき攻撃+{n}。",
+ "Allies of a Type": "あるタイプの味方",
+ "New on this map": "このマップの新技",
+ "Suggested carry": "引き継ぎ推奨",
+ "Not suggested": "非推奨",
+ "Not unlocked here yet": "ここでは未解放",
+ "Only skills unlocked on": "解放済みの技のみ：",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "リストにはこのマップの新技と前のマップから引き継いだ技が出ます。オフ：すべての技。",
+ "A card here carries this skill, but it does not belong on this map.": "ここのカードがこの技を持っていますが、このマップには合いません。"
 }

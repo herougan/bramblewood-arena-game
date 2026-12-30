@@ -4101,7 +4101,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.mapsk-planned": "planned Map {n}",
   "ui.mapsk-none": "No map yet",
   "ui.mapsk-dni": "Don't include",
-  "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
   "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
   "ui.mapsk-sug-lord": "Suggest Lord",
   "ui.b3-tunnel-wind": "Tunnel Wind",
@@ -5899,7 +5898,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.log-muster": "{by} musters {name}.",
   "ui.log-muster-foe": "{by} makes the other side muster {name}.",
   "ui.muster-cost": "Cost",
-  "ui.muster-armor": "Armor"
+  "ui.muster-armor": "Armor",
+  "ui.po-hold": "hold",
+  "ui.po-hold-tip": "Hold to skip the other packs and see every card.",
+  "ui.po-left": "{n} to go",
+  "ui.swarm-skill": "+{n} Attack for every ally with {skill}.",
+  "ui.em-types": "Allies of a Type",
+  "ui.em-new": "New on this map",
+  "ui.em-sug": "Suggested carry",
+  "ui.em-car": "Carried",
+  "ui.em-not": "Not suggested",
+  "ui.em-rest": "Not unlocked here yet",
+  "ui.em-only": "Only skills unlocked on",
+  "ui.em-only-tip": "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.",
+  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

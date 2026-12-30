@@ -1535,6 +1535,7 @@ function eng35GivesText(o){
 }
 function eng35TipHide(t){ if(eng35TipEl) eng35TipEl.hidden = true; if(t && t.removeAttribute) t.removeAttribute('aria-describedby'); }
 function ms1Act(){ return ensureGroup("admin").then(()=> ms1Act.apply(this, arguments)); }
+function mapskClash(top){ const own = mapTableSet(top), fit = mapskAff(top), keep = MAPSK_KEEP[top] || [], n = mapNumberOf(top); return new Set((MAPSK_CLASH[MAP_BIOME_OF[top]] || []).filter(k=> !own.has(k) && !fit.has(k) && !keep.includes(k)).concat(n != null && n <= 40 ? Object.keys(MAPSK_DNI) : [])); }
 function mapskUnique(key){ const C = SKILL_CLASSES || {}, has = l=> (l || []).some(e=> (e && e.id || e) === key); return has(C.lord) ? 'lord' : has(C.signature) ? 'sig' : ''; }
 function ui34ClaudePicks(mapId, defs, exclude, room){
   const maps = typeof ui22McMaps === 'function' ? ui22McMaps(mapId).filter(Boolean) : [], cn = (typeof CLAUDE_NEW !== 'undefined' && CLAUDE_NEW) || {}, picks = [], seen = new Set();
@@ -3132,6 +3133,20 @@ function baseCardBossGrowth(node, isFirstClear){
   } else return null;
   if(out.dust) grantCurrency('dust', out.dust);
   return (out.levels.length || out.copies.length || out.dust) ? out : null;
+}
+function holdToDo(btn, done){
+  let t0 = 0, raf = 0;
+  const set = p=> btn.style.setProperty('--hold', p), off = ()=>{ t0 = 0; cancelAnimationFrame(raf); btn.classList.remove('is-holding'); };
+  const frame = ()=>{ const p = Math.min(1, (performance.now() - t0) / HOLD_MS); set(p); if(p < 1) raf = requestAnimationFrame(frame); else { off(); done(); } };
+  const start = ()=>{ if(t0) return; t0 = performance.now(); btn.classList.add('is-holding'); raf = requestAnimationFrame(frame); };
+  const end = ()=>{ if(!t0) return; off(); set(0); denyShake(btn); };
+  let pressed = 0;
+  btn.addEventListener('pointerdown', e=>{ if(e.button) return; pressed = 1; try{ btn.setPointerCapture(e.pointerId); }catch(_){} start(); });
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end); btn.addEventListener('contextmenu', e=> e.preventDefault());
+  btn.addEventListener('keydown', e=>{ if(e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if(e.repeat) return; start();
+    const eat = x=>{ if(x.key !== e.key) return; x.preventDefault(); if(x.type === 'keyup'){ removeEventListener('keydown', eat, true); removeEventListener('keyup', eat, true); end(); } }; addEventListener('keydown', eat, true); addEventListener('keyup', eat, true); });
+  btn.addEventListener('blur', end);
+  btn.addEventListener('click', ()=>{ if(!pressed) done(); pressed = 0; });
 }
 function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
 function checkBirthdayGift(){

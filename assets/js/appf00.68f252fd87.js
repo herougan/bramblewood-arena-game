@@ -424,7 +424,7 @@ function triggerRowHTML(t,i,withLv){
   const showFilter = FILTERABLE_TRIGGERS.includes(t.on);
   const filterHtml = showFilter ? `<span>filtered to</span><select data-t="filterArchetype" data-i="${i}" title="Only fires when the other card involved belongs to this Type/archetype. Leave on (any) for no filter.">
     <option value="" ${!t.filterArchetype?'selected':''}>(any)</option>
-    ${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
+    ${cardTypeNames().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
   </select>` : '';
   const family = familyOfTriggerKey(t.on);
   const familyVal = family ? family.familyKey : t.on;
@@ -2883,7 +2883,7 @@ function renderSim(){
       <progress id="ptProgress" value="0" max="1" hidden></progress>
       <div id="ptResultsPanel" hidden>
         <div class="run-row" style="margin-top:4px;">
-          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
+          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${cardTypeNames().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
           <label>Availability: <select id="ptFilterLock"><option value="">All cards</option><option value="locked">Locked only</option><option value="unlocked">Unlocked only</option></select></label>
         </div>
         <p class="hint-text">Effective Score color scale: pink below 25, green at 25, trending red toward 100, trending black toward 999. Click a column header to sort.</p>

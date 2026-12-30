@@ -7518,5 +7518,17 @@
  "Full Ranks": "நிறை அணி",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "இது களத்துக்கு வரும்போது: விளையாடப்பட்டு, திரட்டப்பட்டு, முட்டையிலிருந்து பொரிந்து அல்லது தலைவராக அழைக்கப்பட்டு; ஒரு திறன் உருவாக்கும் அல்லது உயிர்ப்பிக்கும் அலகுக்கு அல்ல",
  "{by} makes the other side muster {name}.": "{by} மறுபக்கத்தை {name} ஐத் திரட்ட வைத்தது.",
- "Armor": "கவசம்"
+ "Armor": "கவசம்",
+ "hold": "அழுத்திப் பிடி",
+ "Hold to skip the other packs and see every card.": "மற்ற பொதிகளைத் தவிர்த்து எல்லா அட்டைகளையும் காண அழுத்திப் பிடி.",
+ "{n} to go": "இன்னும் {n}",
+ "+{n} Attack for every ally with {skill}.": "{skill} உள்ள ஒவ்வொரு நட்புக்கும் +{n} தாக்குதல்.",
+ "Allies of a Type": "ஒரு வகையின் நட்புகள்",
+ "New on this map": "இந்த வரைபடத்தில் புதியது",
+ "Suggested carry": "தொடர பரிந்துரை",
+ "Not suggested": "பரிந்துரை இல்லை",
+ "Not unlocked here yet": "இங்கே இன்னும் திறக்கப்படவில்லை",
+ "Only skills unlocked on": "இங்கே திறந்த திறன்கள் மட்டும்:",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "பட்டியல்கள் இந்த வரைபடத்தின் புதிய திறன்களையும் முந்தைய வரைபடங்களின் திறன்களையும் காட்டும். அணைத்தால்: எல்லா திறன்களும்.",
+ "A card here carries this skill, but it does not belong on this map.": "இங்குள்ள ஒரு அட்டையில் இந்தத் திறன் உள்ளது, ஆனால் அது இந்த வரைபடத்திற்குப் பொருந்தாது."
 }

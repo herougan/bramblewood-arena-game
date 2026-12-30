@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 2026-10-05: the UI fonts are self-hosted (fonts/, from Fontsource, OFL) so the game looks the same without Google Fonts; Google stays only for the per-language script fonts -->
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="page0.9d4740a227.css" onerror="bwPartMissing()"><style data-vars>.map-theme-m1, .battlefield.map-m1{--map-art:url(assets/maps/m1.png?v=1e78783ac8);}
+<link rel="stylesheet" href="page0.0593619ccb.css" onerror="bwPartMissing()"><style data-vars>.map-theme-m1, .battlefield.map-m1{--map-art:url(assets/maps/m1.png?v=1e78783ac8);}
 .map-theme-m2, .battlefield.map-m2{--map-art:url(assets/maps/m2.png?v=8e2de14af9);}
 .map-theme-m3, .battlefield.map-m3{--map-art:url(assets/maps/m3.png?v=f403315264);}
 .map-theme-m4, .battlefield.map-m4{--map-art:url(assets/maps/m4.png?v=fdfcd6c1ba);}
@@ -130,7 +130,7 @@
 <link rel="stylesheet" id="u3Styles" href="page3.a2bf3cd0df.css" onerror="bwPartMissing()">
 <link rel="stylesheet" id="tsStyles" href="page4.f8569e6fc5.css" onerror="bwPartMissing()">
 <link rel="stylesheet" id="uxStyles" href="page5.61002279bf.css" onerror="bwPartMissing()">
-<link rel="stylesheet" id="u4Styles" href="page6.2ec60b280d.css" onerror="bwPartMissing()"><style data-vars>.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
+<link rel="stylesheet" id="u4Styles" href="page6.cb00cbb7d5.css" onerror="bwPartMissing()"><style data-vars>.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
 .p3b-caravan-canvas{--p3b:url("art/expedition/back-caravan-canvas.webp");}
 .p3b-night-caravan{--p3b:url("art/expedition/back-night-caravan.webp");}
 .p3b-five-lanterns{--p3b:url("art/expedition/back-five-lanterns.webp");}</style>
@@ -505,7 +505,7 @@
 <div id="cardDetailOverlay" class="modal-overlay" hidden></div>
 <div id="authGateOverlay" class="modal-overlay" hidden></div>
 
-<script id="bwEngineBlock" src="assets/js/engine.5156667205.js" onerror="bwPartMissing()"></script>
+<script id="bwEngineBlock" src="assets/js/engine.e5149a9837.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/core.46a284f8d7.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/fx.bdd761a3e9.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/fx-a.9248711cd6.js" onerror="bwPartMissing()"></script>
@@ -516,8 +516,8 @@
 <script src="assets/js/fx-f.b103ffc0d0.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/fx-g.6d8186e326.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/fx-h.f0807c925c.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/ui.bf3d83fe28.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/texts.6747eb458d.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/ui.edb5ec2542.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/texts.2219ddbded.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/screens.159132723f.js" onerror="bwPartMissing()"></script>
 <script>
 // 2026-11-19 (package PERF6): the simulator worker's engine text used to be a second, 1.5 MB JSON-escaped copy of the engine in the page.
@@ -532,7 +532,7 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
   var el = document.getElementById('bwEngineBlock'), t = el ? el.textContent : '';
   if(t) return res(window.__BRAMBLEWOOD_ENGINE_SRC__);
   if(window.__BW_ENGINE_TEXT) return res(window.__BW_ENGINE_TEXT);
-  var s = document.createElement('script'); s.src = 'assets/js/engine-text.a2a35f5082.js';
+  var s = document.createElement('script'); s.src = 'assets/js/engine-text.984e015be6.js';
   s.onload = function(){ res(window.__BW_ENGINE_TEXT); }; s.onerror = function(){ rej(new Error('engine text did not load')); };
   document.head.appendChild(s);
 }); };
@@ -541,22 +541,22 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing()"></script>
 <script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){ gsap.registerPlugin(Flip); }</script>
 <script src="assets/js/lib-supabase.84ee9bf456.js" onerror="bwPartMissing()"></script>
-<script id="bwBuild">const BUILD_ID="3f1beea8151f",BUILD_CARD_HASH="5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js", "admin-data": "assets/js/admin-data.d14a4442d6.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.eacc16ed17.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
+<script id="bwBuild">const BUILD_ID="26be6962c8e2",BUILD_CARD_HASH="5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js", "admin-data": "assets/js/admin-data.d14a4442d6.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.652e32779e.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.5419026f14.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
 <script src="assets/js/cards.61e3d7b019.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/tables.babaddd4ea.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf00.457b07ce3c.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf01.e37d4c1224.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf02.9215ec3a29.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf03.f7a60a14c9.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf04.130614ed4a.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf05.efa3e600d8.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf00.68f252fd87.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf01.8ef4e78627.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf02.438c0ea49e.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf03.3caab4867e.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf04.344c6bf4b7.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf05.bfbf5927a0.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/appf06.aa2552a894.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/appf07.922215a8cf.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf08.4b8ab15e5e.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf08.fc0e8201e2.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/appf09.0a574b9b45.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/appf10.d238fa4b45.js" onerror="bwPartMissing()"></script>
-<script src="assets/js/appf11.0741dd9bce.js" onerror="bwPartMissing()"></script>
-<script id="bwAppBlock" src="assets/js/app.a4cf1998ed.js" onerror="bwPartMissing()"></script>
+<script src="assets/js/appf11.daca46d6e2.js" onerror="bwPartMissing()"></script>
+<script id="bwAppBlock" src="assets/js/app.412d9cadad.js" onerror="bwPartMissing()"></script>
 <script src="assets/js/boardfx.a06bdbd648.js" onerror="bwPartMissing()"></script>
 </body>
 </html>

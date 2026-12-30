@@ -7517,5 +7517,17 @@
  "Full Ranks": "Fileiras cheias",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "ao chegar ao campo: jogada, convocada, nascida de um ovo ou invocada como líder; não uma unidade gerada ou reanimada por uma habilidade",
  "{by} makes the other side muster {name}.": "{by} faz o outro lado convocar {name}.",
- "Armor": "Armadura"
+ "Armor": "Armadura",
+ "hold": "mantém premido",
+ "Hold to skip the other packs and see every card.": "Mantém premido para saltar os outros pacotes e ver todas as cartas.",
+ "{n} to go": "faltam {n}",
+ "+{n} Attack for every ally with {skill}.": "+{n} de Ataque por cada aliado com {skill}.",
+ "Allies of a Type": "Aliados de um Tipo",
+ "New on this map": "Novo neste mapa",
+ "Suggested carry": "Vale manter",
+ "Not suggested": "Não recomendado",
+ "Not unlocked here yet": "Ainda bloqueado aqui",
+ "Only skills unlocked on": "Só habilidades liberadas em",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "As listas mostram as habilidades novas deste mapa e as de mapas anteriores. Desligado: todas.",
+ "A card here carries this skill, but it does not belong on this map.": "Uma carta daqui tem esta habilidade, mas ela não combina com este mapa."
 }

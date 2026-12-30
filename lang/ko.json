@@ -7518,5 +7518,17 @@
  "Full Ranks": "꽉 찬 대열",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "필드에 나올 때: 내거나, 소집되거나, 알에서 부화하거나, 리더로 소환될 때; 능력이 만들거나 부활시킨 유닛은 아니에요",
  "{by} makes the other side muster {name}.": "{by} 때문에 상대편이 {name}을(를) 소집했어요.",
- "Armor": "방어구"
+ "Armor": "방어구",
+ "hold": "길게 누르기",
+ "Hold to skip the other packs and see every card.": "길게 누르면 남은 팩을 건너뛰고 모든 카드를 볼 수 있어요.",
+ "{n} to go": "{n}개 남음",
+ "+{n} Attack for every ally with {skill}.": "{skill}을(를) 가진 아군 하나당 공격 +{n}.",
+ "Allies of a Type": "한 유형의 아군",
+ "New on this map": "이 맵의 새 기술",
+ "Suggested carry": "이어 쓰기 추천",
+ "Not suggested": "추천 안 함",
+ "Not unlocked here yet": "여기서는 아직 잠김",
+ "Only skills unlocked on": "해금된 기술만:",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "목록에 이 맵의 새 기술과 이전 맵에서 이어진 기술이 나옵니다. 끄면: 모든 기술.",
+ "A card here carries this skill, but it does not belong on this map.": "이곳의 카드가 이 기술을 갖고 있지만 이 맵에는 어울리지 않습니다."
 }

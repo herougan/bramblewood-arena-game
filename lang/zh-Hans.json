@@ -7517,5 +7517,17 @@
  "Full Ranks": "满员",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "登场时：被打出、集结、从蛋中孵化或作为首领召唤；能力生成或复活的单位不算",
  "{by} makes the other side muster {name}.": "{by}让对方集结了{name}。",
- "Armor": "护甲"
+ "Armor": "护甲",
+ "hold": "按住",
+ "Hold to skip the other packs and see every card.": "按住可跳过其余卡包，查看所有卡牌。",
+ "{n} to go": "还剩 {n} 包",
+ "+{n} Attack for every ally with {skill}.": "每有一个拥有{skill}的友军，攻击+{n}。",
+ "Allies of a Type": "某一类型的友军",
+ "New on this map": "本地图新增",
+ "Suggested carry": "建议沿用",
+ "Not suggested": "不建议",
+ "Not unlocked here yet": "此处尚未解锁",
+ "Only skills unlocked on": "仅显示已解锁技能：",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "列表显示本地图的新技能和之前地图沿用的技能。关闭：显示全部技能。",
+ "A card here carries this skill, but it does not belong on this map.": "此处有卡牌带有该技能，但它不适合本地图。"
 }

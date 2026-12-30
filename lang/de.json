@@ -7516,5 +7516,17 @@
  "Full Ranks": "Volle Reihen",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "wenn sie aufs Feld kommt: gespielt, gemustert, aus einem Ei geschlüpft oder als Anführer beschworen; nicht bei einer von einer Fähigkeit erzeugten oder wiederbelebten Einheit",
  "{by} makes the other side muster {name}.": "{by} lässt die andere Seite {name} mustern.",
- "Armor": "Rüstung"
+ "Armor": "Rüstung",
+ "hold": "halten",
+ "Hold to skip the other packs and see every card.": "Halten, um die übrigen Packs zu überspringen und alle Karten zu sehen.",
+ "{n} to go": "noch {n}",
+ "+{n} Attack for every ally with {skill}.": "+{n} Angriff für jeden Verbündeten mit {skill}.",
+ "Allies of a Type": "Verbündete eines Typs",
+ "New on this map": "Neu auf dieser Karte",
+ "Suggested carry": "Empfohlen mitzunehmen",
+ "Not suggested": "Nicht empfohlen",
+ "Not unlocked here yet": "Hier noch nicht frei",
+ "Only skills unlocked on": "Nur Fähigkeiten, frei auf",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "Die Listen zeigen die neuen Fähigkeiten dieser Karte und die von früheren Karten. Aus: alle Fähigkeiten.",
+ "A card here carries this skill, but it does not belong on this map.": "Eine Spielkarte hier hat diese Fähigkeit, aber sie passt nicht auf diese Karte."
 }

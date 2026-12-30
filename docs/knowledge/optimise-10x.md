@@ -33,3 +33,14 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 
 ## Not found
 - Nintendo's current terms for web-based games (behind their developer portal; needs the owner's own application).
+
+## The server (searched 2026-12-30 23:20, for OPT2 and OPT10X-1)
+- A project is bound to its region; moving = a new project plus a migration. https://supabase.com/kb/troubleshooting/change-project-region-eWJo5Z
+- With the move the address and the keys change, and Google's client id and secret are copied over by hand (the owner's step). https://supabase.com/docs/guides/troubleshooting/change-project-region-eWJo5Z.md
+- Free plan: two active projects by default, paused ones not counted. So a second project in Singapore can cost nothing, if the owner has a free slot. https://supabase.com/docs/guides/platform/billing-faq
+- Loading everything the first screen needs with one database function beat "just enough data" in a real app: about nine calls gone, and no flicker between a fast and a full sync; what remained was the network. https://madmatvey.github.io/posts/ux-when-initial-app-loading
+- One function for the start is worth it; one for every action becomes a burden. https://dev.to/adrianbailador/how-i-fixed-supabase-rate-limiting-in-production-58np
+- Copying accounts: the auth tables, hashed passwords included, move between projects; a data dump holds `auth.users`; from an IPv4 network use the session pooler (port 5432), never the transaction pooler (6543). https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects · https://supabase.com/docs/guides/self-hosting/restore-from-platform.md · https://www.prisma.io/docs/guides/switch-to-prisma-postgres/from-supabase
+- **New tables are not reachable by the game until they get an explicit grant**: the default for new projects since 2026-05-30, enforced on existing ones on 2026-10-30. So every proposal states its grants, and a dump must keep them (no `--no-acl` for public). https://supabase.com/changelog/45329
+- A free project with little activity over 7 days is paused; a paused one can be restored for 90 days, afterwards only its backup file. https://supabase.com/docs/guides/platform/free-project-pausing
+

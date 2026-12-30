@@ -359,7 +359,7 @@ const PASSIVE_DEFS = [
   {key:'sweep', category:'passive', label:'Cleave', kind:'number', min:1, defaultValue:1, desc:v=>`Cleaves through the line: hits the unit in front, and the enemy units on its left and right each take ${numOr(v, 1)} bonus damage.`},
   {key:'rage', category:'passive', label:'Rage', kind:'boolean', desc:()=>`Below 50% health: its Attack doubles (brambles too), and it takes half damage.`},
   {key:'immolation', category:'passive', label:'Immolation', kind:'number', min:0, desc:v=>`At the start of every round it deals ${v} fire damage to the units adjacent to it and to the enemy facing it.`}  ,
-  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).`  ,
+  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).`)  ,
     get:e=> e.swarm ? (Array.isArray(e.swarm) && e.swarm.length ? e.swarm.slice() : true) : undefined,
     apply:(e,v,n)=>{ e.swarm = Array.isArray(v) && v.length ? v.slice() : true; const k = Number(n)||1; if(k > 1) e.swarmN = k; }},
   {key:'hiveMind', category:'passive', hidden:true, retired:true, label:'Hive Mind', kind:'boolean', desc:()=>`When this dies, your newest Swarm ally gains +1/+1.`},
@@ -1333,6 +1333,7 @@ const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};;
 const ARCHETYPE_ICON = {"River":"🏞️","Otter":"🦦","Flora":"🌳","Ocean":"🌊","Cetacean":"🐬","Bee":"🐝","Desert":"🏜️","Frost":"❄️","Insect":"🐜","Owl":"🦉","Oddity":"❓","Village":"🏘️","Leader":"👑","Changeling":"🎭","Shadow":"🌑","Materia":"💠","Equipment":"⚒️","Spell":"✨","Ants":"🐜","Dog":"🐕","Cat":"🐈","Ape":"🦍","Arachnid":"🕷️","Worm":"🪱","Elemental":"🔥","Fish":"🐟","Porcupine":"🦔","Reptile":"🦎","Raccoon":"🦝","Badger":"🦡","Raven":"🐦‍⬛","Wolf":"🐺","Boar":"🐗","Turtle":"🐢","Chipmunk":"🐿️","Eagle":"🦅","Cephalopod":"🐙","Bear":"🐻","Deer":"🦌","Fox":"🦊","Beaver":"🦫","Snake":"🐍","Bat":"🦇","Mouse":"🐭","Horse":"🐴","Frog":"🐸","Rabbit":"🐇","Sloth":"🦥","Duck":"🦆","Shrine":"🙏","Forgotten":"🕯️","Imp":"😈","Devil":"👹","Rainforest":"🌴","Savanna":"🌾","Tundra":"🦣","Coral Reef":"🪸","Mountain":"⛰️","Swamp":"🐊","Cave":"🦇","Volcanic":"🌋","Taiga":"🌲","Coastal":"🌊","Mangrove":"🌱","Structure":"🏗️","King":"👑","Hummingbird":"🐦","Irradiated":"☢️","Dragon":"🐉","Leviathan":"🐋","Dragon-Turtle":"🐢","Fiend":"👺"};;
 if(!ARCHETYPE_ICON.Fungi) ARCHETYPE_ICON.Fungi = '🍄';;
 Object.entries({Tree:'🌳', Fruit:'🍎', Flower:'🌸', Vine:'🌱', Mushroom:'🍄'}).forEach(([k, v])=>{ if(!ARCHETYPE_ICON[k]) ARCHETYPE_ICON[k] = v; });;
+let cardTypesMemo = null;;
 const RESIST_ABILITY_EXCLUDE = new Set([
   'armor','thorns','rage','expose','guardian','quick','swift','reload','shell','stealth','evasive',
   'rally','esprit','regen','stunOnHit','bulwark','reflect','momentum','bloom','frenzy',
@@ -1694,7 +1695,7 @@ const SKILL_DEFS_ONLY_LINES = ['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 
 Object.assign(SKILL_TEXT, {
   converge: v=> `When it becomes Ready, ${v === 'ally' ? 'your units close' : v === 'both' ? 'the units on both sides close' : "the enemy's units close"} their gaps toward the centre.`,
   defiance: (v, n)=> `+${n||1} Attack for every enemy unit that is ${Array.isArray(v) && v.length ? v.join(' or ') : 'of its chosen type'}.`,
-  swarm: (v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`,
+  swarm: (v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`),
   crepuscular: v=> eng23CrepText(v),
   sunshy: ()=> `Blind by day.`,
   nightblind: ()=> `Blind at night, unless an Illuminate unit lights your side (or faces it).`,
@@ -4153,6 +4154,8 @@ let ceNav = null;;
 let cardEditorHooks = null;;
 let editorMoreOpen = false;;
 const editorCtl = el=> el.getAttribute('data-t') || el.getAttribute('data-sk') || el.type;;
+let emOnly = true, emPick = '', emMemo = null;; try{ emOnly = localStorage.getItem('bw_em_only_v1') !== '0'; }catch(e){};
+const EM_ORDER = ['new', 'sug', 'car', 'not', 'rest'];;
 const EDIT1_FROM_LV1 = new Set(['hatchling', 'regen']);;
 const EDIT1_OPTION_ICON = {archerStyle:'🎨'};;
 const ZEIT_TWIN = {diurnal:'diurnalGrant', nocturnal:'nocturnalGrant', tide:'tideGrant', crepuscular:'crepuscularGrant', rainrunner:'rainrunnerGrant', loyal:'loyalGrant', usurper:'usurperGrant', stem:'stemGrant'  , king:'kinglyGrant'  , liege:'liegeGrant'  , timbered:'timberedGrant', bedrock:'bedrockGrant', forged:'forgedGrant', lastStand:'lastStandGrant'  };;
@@ -7022,9 +7025,14 @@ document.addEventListener('click', e=>{ const b = e.target.closest && e.target.c
 let mapui2Lv = null, mapui2Show = null;;
 const MAPUI2_TOP = 15;;
 const SKILL_CLASSES = bwDataInit('admin-data', 'SKILL_CLASSES');;
-const MAPSK_DNI = {forestry: 'ui.mapsk-dni-forestry', magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'};;
-const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter'], water: ['tide', 'swimmer'], reef: ['tide', 'swimmer'], beach: ['tide', 'swimmer'], cave: ['darksight'], tundra: ['frostbite'], swamp: ['poison'], forest: ['stealth']},
+const MAPSK_DNI = {magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'};;
+const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter', 'mountainClimber', 'swift'], water: ['tide', 'swimmer', 'wave', 'wet', 'crabClaws', 'ink'], reef: ['tide', 'swimmer', 'wave', 'ink', 'poisonBarbs', 'evasive'], beach: ['tide', 'swimmer', 'crabClaws', 'armor', 'wet'], cave: ['darksight', 'illuminate', 'sonar', 'keenSense', 'nocturnal', 'stealth'], tundra: ['frostbite', 'pack', 'iceArrow', 'hibernate', 'guardian'], swamp: ['poison', 'ambush', 'strangle', 'parasite', 'bleed', 'cure'], forest: ['stealth', 'thorns', 'pounce', 'bloomCopy', 'web'],
+    meadow: ['swarm', 'foraging', 'diurnal', 'nursing', 'inspiring', 'bloomCopy'], savanna: ['overwhelm', 'bulldoze', 'pounce', 'carnage', 'swift', 'diurnal'], desert: ['dry', 'fireBolt', 'poison', 'nocturnal', 'pierce'], paledesert: ['dry', 'fireBolt', 'poison', 'nocturnal'], ash: ['fireBolt', 'fireArrow', 'dry', 'rage', 'armor'], forge: ['fireBolt', 'dry', 'armor'], warfield: ['arrow', 'shield', 'guardian', 'armor', 'taunt', 'inspiring'], castle: ['shield', 'guardian', 'armor', 'arrow', 'dynamite'], frostfire: ['iceArrow', 'iceBolt', 'fireBolt', 'dry']},
   field: {wind: ['flying', 'arrow'], heavyWind: ['flying', 'arrow'], crosswind: ['flying', 'arrow'], dark: ['darksight'], misty: ['stealth', 'keenEye'], tide: ['tide', 'swimmer'], permaTide: ['tide', 'swimmer'], highTide: ['tide', 'swimmer'], rapids: ['swimmer'], thunderstorm: ['electricity'], frostbite: ['frostbite'], freezing: ['frostbite']}};;
+const MAPSK_WET = ['tide', 'supremeTide', 'wet', 'waterBolt', 'waterBlast', 'waterDart', 'wave', 'ink', 'tsunami', 'crabClaws'], MAPSK_HOT = ['heat', 'fireBolt', 'fireArrow', 'fireDart', 'fireBlast', 'fireball', 'immolation', 'spitfire', 'slashBurn', 'dry'], MAPSK_ICE = ['iceBolt', 'iceArrow', 'iceDart', 'blast', 'brittle', 'brittleHit', 'frostbite', 'hibernate', 'absoluteZero', 'avalanche'], MAPSK_SEA = MAPSK_WET.filter(k=> !/^w(et|aterBolt|aterBlast|aterDart)$/.test(k));;
+const MAPSK_CLASH = {ash: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], forge: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], desert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], paledesert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], savanna: [...MAPSK_WET, ...MAPSK_ICE],
+  tundra: [...MAPSK_HOT, 'bloomCopy', 'sleepPowder', 'poisonPowder', 'paralysisPowder'], alpine: [...MAPSK_SEA, 'illuminate', 'sonar'], cave: ['diurnal', 'dogfighter', 'mountainClimber', 'rainmaker', 'tornado'], water: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], reef: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], beach: [...MAPSK_HOT, 'mountainClimber', 'mining'],
+  swamp: ['dry', 'mountainClimber', ...MAPSK_ICE], forest: [...MAPSK_SEA, 'dry'], meadow: [...MAPSK_SEA, ...MAPSK_ICE, 'darksight', 'sonar'], warfield: MAPSK_SEA, castle: MAPSK_SEA}, MAPSK_KEEP = {msf: MAPSK_SEA, mc: ['tide', 'crabClaws'], m24: ['tide']};;
 let mapskPrem = null;;
 const SKILL_COUNTER_TABLE = __BW_J.SKILL_COUNTER_TABLE;;
 const UI34_COUNTER_MAX = 8, UI34_BLUE_MAX = 15;;
@@ -9000,6 +9008,7 @@ let lastMapEndPacks = null;;
 const BASE_GROWTH_PER_BOSS = 2;;
 let packOpenStop = null;;
 let ui25PackCards = 0;;
+const HOLD_MS = 650;;
 let myGuild = null;;
 let myGuildMembers = null;;
 let guildBrowseList = null;;

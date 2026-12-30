@@ -20,7 +20,7 @@ function resistElementOptionsList(){
   return [...new Set([...dmg, ...abilities])].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
 }
 function resistTypeOptionsList(){
-  return Object.keys(ARCHETYPE_ICON).sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
+  return [...cardTypeNames()].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
 }
 function resistOptionsList(){
   return [...new Set([...resistElementOptionsList(), ...resistTypeOptionsList()])].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
@@ -139,7 +139,7 @@ function openCardEditor(defId, versionDef){
   if(ceNav && !(defId && ceNav.ids.includes(defId))) ceNav = null;
   editingCard = defId ? (rawCardDef(defId) || (getCardDefs()[defId] ? JSON.parse(JSON.stringify(getCardDefs()[defId])) : poolCardForEditor(defId)) || blankCard()) : blankCard();
   if(versionDef){ const art = editingCard.art; editingCard = JSON.parse(JSON.stringify(versionDef)); if(editingCard.art==='__uploaded__'){ if(art) editingCard.art = art; else delete editingCard.art; } editingCard.__fromHistory = true; const ov = document.getElementById('editorOverlay'); if(ov) ov.innerHTML = ''; }
-  delete editingCard.level;
+  delete editingCard.level; emPick = '';
   if(!editingCard.effects) editingCard.effects = {};
   if(!Array.isArray(editingCard.effects.triggers)) editingCard.effects.triggers = [];
   if(editingCard.effects.onReadyDamage && typeof editingCard.effects.onReadyDamage === 'object'){
@@ -378,7 +378,7 @@ function renderEditorInner(){
         <label>Type Tags</label><div class="ed-tags-line">
         <div class="pill-row" id="archPills">${(c.archetypes&&c.archetypes.length?c.archetypes:[]).map((a,i)=>`<span class="pill">${ARCHETYPE_ICON[a]||'🌰'} ${a}<button type="button" class="pill-rm" data-rmarch="${i}" title="Remove ${escapeAttr(a)}">−</button></span>`).join('') || '<span class="pill-empty">No types yet</span>'}</div>
         <div class="pill-add-row">
-          <select id="archAddSel">${Object.keys(ARCHETYPE_ICON).sort().filter(a=>!(c.archetypes||[]).includes(a)).map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select>
+          <select id="archAddSel">${cardTypeNames().filter(a=>!(c.archetypes||[]).includes(a)).map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select>
           <button type="button" class="btn small" id="archAddBtn">+ Add</button>
         </div></div>
       </div>
@@ -442,6 +442,7 @@ function renderEditorInner(){
     </div>
 
     <div class="section-divider subsection"><span class="st-label">Passive abilities</span><span class="st-sub">Always-active modifiers baked directly into combat math — no generic Custom Trigger equivalent</span>
+      ${emBarHTML()}
       <div id="skillRows">${deriveSkillRows(c).map((r,i)=>({r,i})).filter(({r})=>{const s=SKILL_DEFS.find(x=>x.key===r.key); return !s||s.category!=='evergreen';}).map(({r,i})=>skillRowHTML(r,i,'passive',inferMechanicLine(c))).join('')}</div>
       <button class="btn small" id="addSkill">+ Add skill</button>
     </div>
@@ -665,15 +666,17 @@ function renderEditorInner(){
   const gateOkFor = s => !s.mechLineGate || s.mechLineGate===inferMechanicLine(c);
   document.getElementById('addSkill').addEventListener('click', ()=>{
     const used = new Set(deriveSkillRows(c).map(r=>r.key));
-    const next = SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s));
+    const next = emFirst(SKILL_DEFS.filter(s=> s.category!=='evergreen' && !s.hidden && !s.retired && s.label && gateOkFor(s)), used) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s));
     if(!next) return;
     c._skillRows.push(edit1NewRow(c, next.key));
     renderEditor();
   });
+  { const eo = document.getElementById('emOnly'), em = document.getElementById('emMap');
+    if(eo) eo.addEventListener('change', ()=>{ emOnly = eo.checked; try{ localStorage.setItem('bw_em_only_v1', emOnly ? '1' : '0'); }catch(e){} renderEditor(); }); if(em) em.addEventListener('change', ()=>{ emPick = em.value; renderEditor(); }); }
   const addEvergreenBtn = document.getElementById('addEvergreen');
   if(addEvergreenBtn) addEvergreenBtn.addEventListener('click', ()=>{
     const used = new Set(deriveSkillRows(c).map(r=>r.key));
-    const next = SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s));
+    const next = emFirst(SKILL_DEFS.filter(s=> s.category==='evergreen' && !s.hidden && !s.retired && s.label && gateOkFor(s)), used) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s));
     if(!next) return;
     c._skillRows.push(edit1NewRow(c, next.key));
     renderEditor();
@@ -703,7 +706,7 @@ function renderEditorInner(){
     const i = Number(sel.getAttribute('data-i')), rowEl = sel.closest('.skill-row'), hint = rowEl && rowEl.querySelector('.skill-types-hint');
     if(c._skillRows && c._skillRows[i]) c._skillRows[i].value = sel.value ? [sel.value] : [];
     sel.setAttribute('data-first', sel.value); sel.setAttribute('data-extra', '[]');
-    if(hint) hint.textContent = sel.value ? 'Counts ' + sel.value : 'Any shared type';
+    if(hint) hint.textContent = sel.value ? 'Counts ' + swarmWhat(sel.value) : 'Any shared type';
   }));
   overlay.querySelectorAll('#skillRows input[data-sk="valN"], #evergreenRows input[data-sk="valN"]').forEach(inp=> inp.addEventListener('input', ()=>{
     const i = Number(inp.getAttribute('data-i')); if(c._skillRows && c._skillRows[i]) c._skillRows[i].n = Math.max(1, Math.round(Number(inp.value)) || 1);
@@ -792,9 +795,24 @@ function deriveSkillRows(c){
   }
   return c._skillRows;
 }
+function emMaps(){ return mainConquestMaps().filter(m=> !m.reserved).map(m=> ({id: m.id, n: mapNumberOf(m.id), name: m.name})).filter(m=> m.n != null).sort((a, b)=> a.n - b.n); }
+function emMapId(){ if(emPick) return emPick; const c = editingCard, ms = emMaps(), at = c && c.id ? ms.find(m=> m.n === cardObtainMap(c)) : null, ov = document.getElementById('pk1MapCardsOverlay');
+  return at ? at.id : ov && !ov.hidden && typeof rvFlipTop === 'string' && ms.some(m=> m.id === rvFlipTop) ? rvFlipTop : (ms[0] || {}).id; }
+function emStates(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
+  const ok = k=>{ const d = defs[k]; return d && !d.token && !d.test; }, out = new Map(), fit = mapskAff(id), bad = mapskClash(id); let early = new Set(), recs = [];
+  try{ early = ui19McEarlierSkillKeys(id, defs, ok); }catch(e){} try{ recs = ui24McRecs(id, defs).map(r=> r.key); }catch(e){}
+  early.forEach(k=> out.set(k, bad.has(k) ? 'not' : fit.has(k) || recs.includes(k) ? 'sug' : 'car')); mapTableSet(id).forEach(k=> out.set(k, 'new'));
+  return emMemo = {id, defs, out}; }
+function emStateOf(key, alone){ const st = emStates(); if(!st) return 'car'; const own = st.out.get(key) || 'rest';
+  return alone ? own : [own].concat(eng39KindsOf(key).map(k=> st.out.get(k.key) || 'rest')).sort((a, b)=> EM_ORDER.indexOf(a) - EM_ORDER.indexOf(b))[0]; }
+function emOptions(list, cur, val, text){ const L = [...list].sort((a, b)=> a.label.localeCompare(b.label)).map(x=> [x, emStateOf(x.key)]);
+  return EM_ORDER.map(g=>{ const xs = L.filter(([x, st])=> st === g && (g !== 'rest' || !emOnly || x.key === cur)); return xs.length ? `<optgroup label="${escapeAttr(TX('ui.em-' + g))}">${xs.map(([x])=> `<option class="em-${g}" value="${escapeAttr(val(x))}" ${cur === x.key ? 'selected' : ''}>${escapeHtml(text(x))}</option>`).join('')}</optgroup>` : ''; }).join(''); }
+function emBarHTML(){ const id = emMapId(), n = {}; if(!id) return ''; SKILL_DEFS.forEach(s=>{ if(s.hidden || s.retired || !s.label || eng39KindOf(s.key)) return; const g = emStateOf(s.key); n[g] = (n[g] || 0) + 1; });
+  return `<div class="em-bar"><label title="${escapeAttr(TX('ui.em-only-tip'))}"><input type="checkbox" id="emOnly" ${emOnly ? 'checked' : ''}> ${escapeHtml(TX('ui.em-only'))}</label><select id="emMap" class="em-sel" aria-label="${escapeAttr(TX('ui.em-only'))}">${emMaps().map(m=> `<option value="${escapeAttr(m.id)}" ${m.id === id ? 'selected' : ''}>${m.n} ${escapeHtml(m.name)}</option>`).join('')}</select>${['new', 'sug', 'car', 'not'].filter(g=> n[g]).map(g=> `<span class="em-chip em-${g}">${escapeHtml(TX('ui.em-' + g))} ${n[g]}</span>`).join('')}</div>`; }
+function emFirst(list, used){ const L = list.filter(s=> !used.has(s.key) && !eng39KindOf(s.key)); return L.map(s=> [s, EM_ORDER.indexOf(emStateOf(s.key))]).filter(([, o])=> !emOnly || o < 3).sort((a, b)=> a[1] - b[1]).map(x=> x[0])[0]; }
 function grantPickerHTML(i, sk, v, ph){
   const opts = PASSIVE_DEFS.filter(p=> !p.retired && !p.hidden && ['boolean', 'number'].includes(p.kind) && p.label).sort((a, b)=> a.label.localeCompare(b.label));
-  return `<span class="grant-box"><span class="grant-brace">{</span><input type="text" class="w-160 grant-in" data-sk="${sk}" data-i="${i}" placeholder="${escapeAttr(ph || 'evasive, thorns 1')}" value="${escapeAttr(v || '')}" title="Skills, comma separated; +A/+H for stats (e.g. +5/+5, evasive)"><span class="grant-brace">}</span><select class="grant-pick" aria-label="Add a skill to the braces" onchange="grantPickAdd(this)"><option value="">＋ skill</option><option value="+1/+1">+A/+H (stats)</option>${opts.map(p=> `<option value="${escapeAttr(p.label + (p.kind === 'number' ? ' 1' : ''))}">${escapeHtml((SKILL_ICON[p.key] ? SKILL_ICON[p.key] + ' ' : '') + p.label)}</option>`).join('')}</select></span>`;
+  return `<span class="grant-box"><span class="grant-brace">{</span><input type="text" class="w-160 grant-in" data-sk="${sk}" data-i="${i}" placeholder="${escapeAttr(ph || 'evasive, thorns 1')}" value="${escapeAttr(v || '')}" title="Skills, comma separated; +A/+H for stats (e.g. +5/+5, evasive)"><span class="grant-brace">}</span><select class="grant-pick em-sel" aria-label="Add a skill to the braces" onchange="grantPickAdd(this)"><option value="">＋ skill</option><option value="+1/+1">+A/+H (stats)</option>${emOptions(opts, '', p=> p.label + (p.kind === 'number' ? ' 1' : ''), p=> (SKILL_ICON[p.key] ? SKILL_ICON[p.key] + ' ' : '') + p.label)}</select></span>`;
 }
 function grantPickAdd(sel){ const box = sel.closest('.grant-box'), inp = box && box.querySelector('.grant-in'); if(!inp || !sel.value) return;
   inp.value = inp.value.trim() ? inp.value.replace(/[,\s]+$/, '') + ', ' + sel.value : sel.value; sel.value = ''; inp.dispatchEvent(new Event('input', {bubbles:true})); inp.focus(); }
@@ -827,7 +845,7 @@ function eng39KindSelectHTML(row, i){
   const kd = eng39KindOf(row.key), root = kd ? kd[0] : row.key, ks = eng39KindsOf(root), rootDef = SKILL_DEFS.find(x=> x.key === root); if(!ks.length || !rootDef) return '';
   const opts = [{key: root, text: rootDef.label}].concat(ks.map(k=>{ const d = SKILL_DEFS.find(x=> x.key === k.key); return d && (!d.hidden || k.key === row.key) ? {key: k.key, text: d.label + ' (' + Object.keys(k.match).map(p=> p + ' ' + k.match[p]).join(' · ') + ')'} : null; }).filter(Boolean));
   if(opts.length < 2) return '';
-  return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
+  return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" class="em-sel" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option class="em-${emStateOf(o.key, true)}" value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
 }
 function eng39BrambleKeyOf(key){ return Object.keys(EN6_BRAMBLE_APP).find(k=> EN6_BRAMBLE_APP[k].base === key) || null; }
 function eng39BrambleBoxHTML(row, i){
@@ -881,7 +899,8 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
       `<input type="number" min="1" class="w-52" data-sk="val1" data-i="${i}" value="${vals[1]||1}" title="${escapeAttr(s.numberTitle || "Damage threshold — only used by the 'Takes more than N damage' condition")}" ${amountRelevant?'':'hidden'}>`;
   } else if(s.kind==='types'){
     const sel = Array.isArray(row.value) ? row.value : [];
-    valueHtml = `<select class="skill-types" data-sk="vals" data-i="${i}" data-first="${escapeAttr(sel[0]||'')}" data-extra="${escapeAttr(JSON.stringify(sel.slice(1)))}" aria-label="Counts allies of this type (Type: any shared type)" title="Type: any ally that shares a type. Pick a type to count only that type."><option value="" ${sel.length?'':'selected'}>Type</option>${(sel[0] && !Object.prototype.hasOwnProperty.call(ARCHETYPE_ICON, sel[0]) ? [sel[0]] : []).concat(Object.keys(ARCHETYPE_ICON).sort()).map(a=>`<option value="${escapeAttr(a)}" ${sel[0]===a?'selected':''}>${ARCHETYPE_ICON[a]||''} ${escapeHtml(a)}</option>`).join('')}</select><small class="skill-types-hint">${sel.length ? 'Counts ' + escapeHtml(sel.join(', ')) : 'Any shared type'}</small>`;
+    const tyOpt = a=> `<option value="${escapeAttr(a)}" ${sel[0]===a?'selected':''}>${ARCHETYPE_ICON[a]||''} ${escapeHtml(a)} (${cardTypes().n(a)})</option>`, skSel = sel[0] && String(sel[0]).startsWith('skill:') ? sel[0].slice(6) : '';
+    valueHtml = `<select class="skill-types em-sel" data-sk="vals" data-i="${i}" data-first="${escapeAttr(sel[0]||'')}" data-extra="${escapeAttr(JSON.stringify(sel.slice(1)))}" aria-label="Counts allies of this type or with this skill (Type: any shared type)" title="Type: any ally that shares a type. Pick a type, or a skill, to count only the allies that have it."><option value="" ${sel.length?'':'selected'}>Type</option><optgroup label="${escapeAttr(TX('ui.em-types'))}">${(sel[0] && !skSel && !cardTypeNames().includes(sel[0]) ? [sel[0]] : []).concat(cardTypeNames()).map(tyOpt).join('')}</optgroup>${row.key === 'swarm' ? emOptions(PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label && !ZEIT_TWIN_BACK[p.key]), skSel, x=> 'skill:' + x.key, x=> (SKILL_ICON[x.key] || '•') + ' ' + x.label) : ''}</select><small class="skill-types-hint">${sel.length ? 'Counts ' + escapeHtml(sel.map(swarmWhat).join(', ')) : 'Any shared type'}</small>`;
     if(s.numberKey) valueHtml += `<label class="sk-n" title="${escapeAttr(TX('ui.ui19-swarm-n-tip'))}"><span>+</span><input type="number" min="1" max="9" step="1" class="w-52" data-sk="valN" data-i="${i}" aria-label="${escapeAttr(TX('ui.ui19-swarm-n'))}" value="${Math.max(1, Number(row.n)||1)}"><span>${escapeHtml(TX('ui.ui19-swarm-per'))}</span></label>`;
   } else if(s.kind==='cardCount'){
     const vals = Array.isArray(row.value) ? row.value : defaultSkillValue(row.key);
@@ -893,7 +912,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
   const liveReadout = s.kind==='select' && !s.selectOptions ? `<span class="skill-live-readout">${escapeHtml(s.label)} ${escapeHtml(resistOptionLabel(row.value))}</span>` : '';
   const descArg = s.kind==='number' ? (row.value||1) : s.kind==='types' || s.kind==='bloomConds'   ? row.value : s.kind==='select' ? (row.value||'') : s.kind==='cardCount' ? (Array.isArray(row.value)?row.value:defaultSkillValue(row.key)) : 'N';
   return `<div class="skill-row" title="${escapeAttr(s.desc(descArg, row.n))}">
-    <select data-sk="key" data-i="${i}">${[...keyPickerPool].sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" ${row.key===x.key?'selected':''}>${escapeHtml(SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•')} ${x.label}</option>`).join('')}</select>
+    <select data-sk="key" class="em-sel is-${emStateOf(row.key)}" data-i="${i}">${emOptions(keyPickerPool, row.key, x=> x.key, x=> (SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•') + ' ' + x.label)}</select>
     ${twinOf ? (()=>{ const plain = ZEIT_TWIN[row.key] ? row.key : twinOf, adv = ZEIT_TWIN[plain];
       return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt'))   : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}
     ${oneOffTagHTML(s)}${valueHtml}

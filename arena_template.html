@@ -5805,6 +5805,18 @@
      inherit color from the <select> onto its own <option> list. */
   .skill-row select, .skill-row input{padding:5px 7px; font-size:12.5px; border:1px solid var(--surface-border); border-radius:7px; background:var(--surface); color:var(--ink);}
   .skill-row select option{background:var(--surface); color:var(--ink);}
+  /* EDITMAP1 (2026-12-31, owner 00:03): the editor's skill lists in the Map cards window's colours. base-select draws the list in the page, so the colours show on a Mac too;
+     a browser without it still has the named groups */
+  .em-bar{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin:0 0 7px; font-size:12.5px;} .em-bar label{display:inline-flex; align-items:center; gap:6px; font-weight:700; min-height:28px;} .em-bar select{max-width:210px; padding:4px 7px; border:1px solid var(--surface-border); border-radius:7px; background:var(--surface); color:var(--ink);}
+  .em-chip{padding:1px 8px; border-radius:7px; border:1px solid var(--surface-border); font-weight:700; font-size:11.5px;}
+  .em-chip.em-new, .em-sel option.em-new{background:#c62828; border-color:#c62828; color:#fff;}
+  .em-chip.em-sug, .em-sel option.em-sug{background:color-mix(in srgb, #3b7de0 24%, var(--bg)); border-color:#2f6fd0; color:var(--ink);}
+  .em-chip.em-not, .em-sel option.em-not, .ui19-sk.is-notsug, .uiq2-legend .is-notsug{border:2px solid #d32f2f; color:var(--ink);} .ui35-pill.is-notsug{background:#d32f2f; color:#fff;}
+  .skill-row select.em-sel.is-new{border-color:#c62828; box-shadow:inset 4px 0 0 #c62828;} .skill-row select.em-sel.is-sug{border-color:#2f6fd0; box-shadow:inset 4px 0 0 #2f6fd0;} .skill-row select.em-sel.is-not{border:2px solid #d32f2f;}
+  @supports (appearance:base-select){ #editorOverlay .em-sel, #editorOverlay .em-sel::picker(select){appearance:base-select;}
+    #editorOverlay .em-sel{display:inline-flex; align-items:center;} #editorOverlay .em-sel::picker(select){max-height:min(60vh, 460px); overflow:auto; padding:5px; border:1px solid var(--surface-border); border-radius:10px; background:var(--surface); color:var(--ink); box-shadow:0 10px 30px rgba(0,0,0,.45);}
+    #editorOverlay .em-sel optgroup{font-weight:800; font-size:11.5px; color:var(--ink-muted);} #editorOverlay .em-sel option{margin:2px 0; padding:3px 9px; border:1px solid transparent; border-radius:7px; font-weight:600; font-size:12.5px;} #editorOverlay .em-sel option.em-rest{color:var(--ink-muted);}
+    #editorOverlay .em-sel option.em-sug{border-color:#2f6fd0;} #editorOverlay .em-sel option.em-not{border:2px solid #d32f2f;} #editorOverlay .em-sel option:is(:hover, :focus-visible){outline:2px solid var(--ink); outline-offset:-1px;} }
   .skill-row .rm{margin-left:auto;}
 
   /* ---- editor: human-readable trigger preview (item #51) ---- */
@@ -8342,6 +8354,11 @@
   .po2-top-actions{display:flex; gap:8px;}
   .po2-glass{font:800 13px 'Nunito',system-ui,sans-serif; padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
   .po2-glass:hover{background:rgba(255,255,255,.2);}
+  /* 2026-12-30 (PACKHOLD1): Done (hold) and Next, each with a small second line; the ring round Done fills while it is held (--hold, holdToDo) */
+  .po-two{align-items:stretch; gap:22px;} .po-two > button{min-width:124px; min-height:52px; line-height:1.15;} .po-two small{display:block; font:700 12px/1.2 'Nunito',system-ui,sans-serif; opacity:.9;}
+  .po-hold{position:relative; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  .po-hold::after{content:''; position:absolute; inset:-6px; padding:5px; border-radius:inherit; pointer-events:none; background:conic-gradient(#ffcf5a calc(var(--hold,0)*360deg), rgba(255,255,255,.16) 0); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;}
+  .po-hold.is-holding{background:rgba(255,207,90,.22);}
   .po2-stage{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;}
   .po2-hint{min-height:1.4em; font:700 14px 'Nunito',system-ui,sans-serif; opacity:.8; text-align:center;}
   /* the pack */
@@ -16097,7 +16114,7 @@ html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars
 .uiq2-legend .is-sugnew{border-color:#c62828; border-left-color:#2f6fd0; background:linear-gradient(90deg, #2f6fd0 50%, #c62828 50%); color:#fff;}
 /* 2026-12-06 (MAPSKILL): Don't include = black (a rule forbids it here); Lord / Signature = yellow border, Signature with a shiny top-right corner; Suggest Lord inner pill */
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni{background:#2b2b2b; border-color:#555; color:#fff;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni .ui19-sk-main b{color:#fff;}
-.ui35-pill.is-dni{background:#fff; color:#2b2b2b;} .ui35-pill.is-sug-lord, .ui35-pill.is-faction-also{background:#f2c200; color:#2b2b2b;} /* 2026-12-16 (PACKFAC1): is-faction-also = a skill a faction card shares with an outside card */
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-notsug{border:2px solid #d32f2f;} .ui35-pill.is-dni{background:#fff; color:#2b2b2b;} .ui35-pill.is-sug-lord, .ui35-pill.is-faction-also{background:#f2c200; color:#2b2b2b;} /* 2026-12-16 (PACKFAC1): is-faction-also = a skill a faction card shares with an outside card */
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-lord, .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig{border-color:#f2c200; box-shadow:0 0 0 1px #f2c200;}
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig{position:relative; overflow:hidden;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig::after{content:''; position:absolute; top:0; right:0; width:12px; height:12px; background:linear-gradient(225deg, #fff 0 38%, #ffe27a 39% 60%, transparent 61%); pointer-events:none;}
 .ui35-pill.is-cx{background:#2f6fd0; color:#fff;}
@@ -16877,6 +16894,7 @@ html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var
 html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px));}
 html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;}
 @media (min-width:768px){ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:12px; left:calc(var(--n3-rail) + 12px);} html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:24px !important; left:calc(50% + var(--n3-rail) / 2);} }
+html.po2-open[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(6px + env(safe-area-inset-bottom, 0px)) !important;} /* 2026-12-30 (PACKHOLD1): over the pack screen at the bottom edge again (UIFIN3); the layout's 72 px put it on the closing buttons */
 @media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
 /* 2026-12-25 (UISWARM1-HOME, CRIT2-10): every sub-tab is named: beside its icon from 900 px, under it below that */
 @media (max-width:899px){ html[data-layout="A"] #appWrap .topbar .pb-shortcuts{flex:0 1 auto; justify-content:center;} html[data-layout="A"] #appWrap .topbar .pb-sc{flex:1 1 0; flex-direction:column; gap:1px; min-width:44px; max-width:76px; padding:4px 1px; border-radius:14px; white-space:normal; text-align:center;} html[data-layout="A"] #appWrap .topbar .pb-sc b{font-size:11px; line-height:1.1;} }
@@ -17020,6 +17038,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
   #packOpenOverlay .po2-sum-grid.is-balanced{max-width:100%; column-gap:10px;}
   #packOpenOverlay .po2-sum-grid .po2-sum-card{--card-full-w:min(112px, calc((94vw - 50px) / 3)); --card-full-col:var(--card-full-w); width:var(--card-full-w) !important;}
   #packOpenOverlay .po2-summary:not(.po2-all) .pack-open-foot{margin-top:24px;}
+  #packOpenOverlay .po2-all .po2-sum-grid.is-dense{padding-inline:4px; column-gap:8px;} /* 2026-12-30 (PACKHOLD1): three in a row on a phone; the side padding and the scroll bar left room for two */
 }
 /* UXD:END */
 /* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
