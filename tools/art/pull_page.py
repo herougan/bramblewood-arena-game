@@ -14,7 +14,7 @@ def rows(path):
     d = json.load(open(path))
     if isinstance(d, list) and d and isinstance(d[0], dict) and 'text' in d[0]:
         text = d[0]['text']
-        d, _ = json.JSONDecoder().raw_decode(text[re.search(r'["\[]', text).start():])  # a note may follow the value
+        d, _ = json.JSONDecoder().raw_decode(text[re.search(r'["\[{]', text).start():])  # a note may follow the value
     d = json.loads(d) if isinstance(d, str) else d
     return d['pics'] if isinstance(d, dict) else d
 
