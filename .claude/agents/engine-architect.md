@@ -1,7 +1,7 @@
 ---
 name: engine-architect
 description: Use for Bramblewood Arena battle rules - new or changed skills (trigger x action), keywords, statuses, fields and weather, damage and targeting, the CPU (AI), raid / trench / co-op models, determinism and the golden tests. Also for reviewing any change to bramblewood-engine.js. Not for card stat retunes (card-data-editor) or win-rate work (balance-analyst).
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: opus
 ---
 

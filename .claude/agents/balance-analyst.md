@@ -1,7 +1,7 @@
 ---
 name: balance-analyst
 description: Use for Bramblewood Arena balance - road win-rate measures and retunes for Maps 0-20, the BAL13 balance summary, PRO / BPRO decks and the deck optimizer, skill worth and prices, card contribution, budget fits and refits through the pipeline. Reports numbers only from runs it did or saved files it names. Not for engine rule changes (engine-architect).
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: opus
 ---
 

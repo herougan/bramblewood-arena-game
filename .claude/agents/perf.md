@@ -1,7 +1,7 @@
 ---
 name: perf
 description: Use when Bramblewood Arena feels slow or a change might cost frames - battle animation lag, Codex / deck editor / gallery paint cost, effects, shaders, timers, long tasks, page weight. Measures before and after in headless Chromium and reports numbers. Also reviews new visual effects against the performance guardrails.
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: sonnet
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: creative-director
 description: Use for Bramblewood Arena "make it fun and HUGE" work (owner 2026-12-13 23:36) - picks the next player-visible improvement with the biggest feel-per-hour (big moments, skill and tile looks, juice, sound cues, readable boards, card and map flavour), specs it, builds it one package at a time with the house tests and the performance guardrails, checks it on screen, and checks balance did not move. Not for new rules without a plan (engine-architect), win-rate tuning (balance-analyst), art generation in Chrome (art-director) or live data.
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: opus
 ---
 
