@@ -24,6 +24,7 @@ async def run(b, url, w):
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.add_init_script(V.SKIP)
     await pg.goto(url); await pg.wait_for_function("typeof switchTab === 'function' && typeof pk1OpenMapCards === 'function'", timeout=90000); await pg.wait_for_timeout(1500)
+    await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
     await pg.add_style_tag(content=NOTOAST)
     await pg.evaluate("(()=>{ " + V.OWN + " adminModeEnabled = true; })()")
     r = await pg.evaluate("""(()=>{ const out = []; for(const m of mainConquestMaps().slice(0, 12)){ pk1OpenMapCards(m.id); const ov = document.getElementById('pk1MapCardsOverlay');

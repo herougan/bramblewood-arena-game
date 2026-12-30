@@ -24480,9 +24480,10 @@ const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING
 let bwAdminGroupP = null;
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
-  // 2026-12-30 (OPT1): the admin screens come with their tables; a table that does not load leaves them empty, as bwGate does.
+  // 2026-12-30 (OPT1): the admin screens come with their tables. A table that does not load stops the opener: a window on empty
+  // tables would publish wrong picks (review: m10's Yes as 1 yes / 0 no instead of 24 / 3). The next call tries again.
   // One promise for every admin call: a chain per call let "open the editor" finish ahead of the "close" asked before it.
-  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).catch(()=>{}).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; throw e; }));
+  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast('The admin tables did not load. Try again.', 'warn'); }catch(x){} throw e; }));
   return bwGroupScript(name, retry);
 }
 function bwGroupScript(name, retry){
@@ -24494,6 +24495,12 @@ function bwGroupScript(name, retry){
 }
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight); pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);
+// 2026-12-31 (OPT1 review): a saved PRO fight is resumed only once its data file is in; the callers read true as "handled"
+const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;
+resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s.conquestNode && s.conquestNode.nodeId;
+  if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
+  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
+  return true; };
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled); // 2026-12-30 (OPT1): the map's admin labels

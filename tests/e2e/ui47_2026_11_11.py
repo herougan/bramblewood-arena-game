@@ -35,6 +35,7 @@ async def new_page(b, w, h_, url):
     await pg.goto(url)
     await pg.wait_for_function("typeof ui37Picks !== 'undefined' && typeof ui37Split === 'function'", timeout=120000)  # a test bug fixed here: the old tests slept 1.8 s and could run before the page script
     await pg.wait_for_timeout(1500)
+    await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
     return ctx, pg, errs
 
 async def main():

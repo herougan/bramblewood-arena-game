@@ -1,3 +1,4 @@
+if(window.__bwMissing)throw new Error("a piece of the game did not load");
 (function wireDebugBar(){
   try{
     const bar = document.getElementById('debugBar');
@@ -5610,6 +5611,11 @@ const BW_GROUP_URLS = __BW_URLS.group, BW_GROUP_PENDING = {};;
 let bwAdminGroupP = null;;
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor);; renderEditor = bwGate(['skill-costs'], renderEditor);; renderStatBudget = bwGate(['skill-costs'], renderStatBudget);;
 renderAdmin = bwGate(['ref-decks'], renderAdmin);; startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight);; pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);;
+const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;;
+resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s.conquestNode && s.conquestNode.nodeId;
+  if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
+  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
+  return true; };;
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve);; runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);;
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));;
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled);;

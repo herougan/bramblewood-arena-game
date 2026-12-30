@@ -44,10 +44,24 @@ ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed
       ok(r.cards > 0 && r.tiles > 0 && r.concepts > 0 && r.power && r.pro > 0 && r.fx > 0 && errs.length === 0, url.slice(0, 4) + ': Admin Mode brings the screens and tables ' + JSON.stringify(r) + ' ' + errs.join('|'));
       await ctx.close();
     }
-    // a piece that does not arrive says so, with a way to try again
-    { const ctx = await b.newContext(), pg = await ctx.newPage(); await pg.addInitScript(L.INIT); await pg.route(/appf03\./, r=> r.abort());
-      await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(1500);
-      ok(await pg.locator('#bwPartMissing button').isVisible(), 'a missing piece shows "try again"'); await ctx.close(); }
+    // 2026-12-31 (review): a lost piece reloads once by itself; lost again it says so, and the app never starts (nothing to sync from)
+    for(const piece of [/appf03\./, /assets\/js\/cards\./]){
+      const open = async times=>{ const ctx = await b.newContext(), pg = await ctx.newPage(); let lost = 0, navs = 0; await pg.addInitScript(L.INIT); await pg.route(piece, r=> lost++ < times ? r.abort() : r.continue());
+        pg.on('framenavigated', f=> { if(f === pg.mainFrame()) navs++; }); await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}).catch(()=>{}); await pg.waitForTimeout(3000);
+        const r = {navs, note: await pg.locator('#bwPartMissing button').isVisible(), app: await pg.evaluate("(()=>{ try{ return typeof sbClient !== 'undefined' && typeof getCardDefs === 'function' && !!cloudInitPromise; }catch(e){ return false; } })()")}; await ctx.close(); return r; };
+      const once = await open(1), always = await open(99);
+      ok(once.navs === 2 && !once.note && once.app, piece.source + ': lost once, one reload and the game starts ' + JSON.stringify(once));
+      ok(always.navs === 2 && always.note && !always.app, piece.source + ': lost again, "try again", no app and no sync ' + JSON.stringify(always)); }
+    // a lost admin table stops the opener (no window on empty tables) and the next call gets it
+    for(const file of [/admin-data\./, /pro-fights\./]){ const ctx = await b.newContext({viewport: {width: 1200, height: 800}}), pg = await ctx.newPage(); let lost = 0; await pg.addInitScript(L.INIT); await pg.route(file, r=> lost++ ? r.continue() : r.abort());
+      await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(2500);
+      const r = await pg.evaluate(async()=>{ const o = {}; adminModeEnabled = true; try{ await pk1OpenMapCards('m10'); o.first = 'opened'; }catch(e){ o.first = 'refused'; } o.window = !!document.getElementById('pk1MapCardsOverlay');
+        await pk1OpenMapCards('m10'); o.again = !!document.getElementById('pk1MapCardsOverlay'); return o; });
+      ok(r.first === 'refused' && !r.window && r.again, file.source + ' lost: the opener refuses, the retry opens ' + JSON.stringify(r)); await ctx.close(); }
+    // resuming a PRO fight fetches the PRO fights first
+    { const ctx = await b.newContext(), pg = await ctx.newPage(); await pg.addInitScript(L.INIT); await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(2000);
+      const r = await pg.evaluate(async()=>{ const before = bwDataReady('pro-fights'); loadResumeSnapshot = ()=> ({mode: 'conquest', players: {}, conquestNode: {mapId: 'm6', nodeId: '6-PRO-1'}}); const handled = resumeAbandonedMatchNow(); await bwData('pro-fights'); return {before, handled}; });
+      ok(!r.before && r.handled === true, 'a saved PRO fight waits for its data ' + JSON.stringify(r)); await ctx.close(); }
   }catch(e){ ok(false, 'browser run failed: ' + e.message); }
   finally{ await b.close(); S.srv.close(); }
 })().then(()=>{ console.log(fail ? `opt1: ${fail} of ${n} checks failed` : `opt1: ${n} checks passed`); process.exit(fail ? 1 : 0); });

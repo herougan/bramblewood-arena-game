@@ -34,6 +34,7 @@ async function browser() {
     const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 200)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
     const D = await pg.evaluate(() => { adminModeEnabled = true; const maps = mainConquestMaps(), out = [];
       const cat = li => { const c = li.className; return /is-dni/.test(c) ? 4 : /is-(lord|sig)/.test(c) ? 7 : /is-sug-new/.test(c) ? 1 : /is-focus-remove/.test(c) ? 3 : /is-focus-add/.test(c) ? 2 : /is-new/.test(c) ? 0 : /is-(grey|carried|other)/.test(c) ? 5 : 6; };
       maps.slice(0, 21).forEach((m, i) => { pk1OpenMapCards(m.id); const lis = [...document.querySelectorAll('#ui19McSkills > .ui19-sk-list > li')], cs = lis.map(cat), idea = [...document.querySelectorAll('#ui19McIdeas .ui19-sk-list > li')]; // 2026-12-16 (SKALIGN1): the main list is sheet only; the ideas sit in a closed section

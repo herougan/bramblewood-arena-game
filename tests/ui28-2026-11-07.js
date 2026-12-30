@@ -58,6 +58,7 @@ async function browser(){
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
       const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(`@${w}: ` + String(e)));
       await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:90000}); await pg.waitForTimeout(2500);
+      await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
       await pg.addStyleTag({content: '.toast, .toast-host, #toastHost, .xp-float, #signInBanner{display:none !important;}'});
       await pg.evaluate("adminModeEnabled = true; document.body.classList.toggle('is-admin', true); 1");
       const scan = await pg.evaluate(`(()=>{ const out = []; mainConquestMaps().forEach(m=>{ const k = mapNumberOf(m.id); if(k == null || k > 20) return; pk1OpenMapCards(m.id); const o = document.getElementById('pk1MapCardsOverlay');

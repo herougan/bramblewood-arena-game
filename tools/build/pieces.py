@@ -15,7 +15,12 @@ import json, os, re, subprocess
 # the engine block's parts, in order: assemble_arena.py marks where each begins with /*BW-PART:<name>*/
 MARK = "/*BW-PART:%s*/"
 CARD_TABLES = ("CARD_DEFS_BASELINE", "CHARACTER_DEFS")
-NOTE = ("<script>function bwPartMissing(){ if(document.getElementById('bwPartMissing')) return; var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); "
+# 2026-12-31 (OPT1 review): a lost piece reloads the page once (guarded in sessionStorage, cleared by a whole load), then says so; the
+# app's first line stops it when any piece is missing, so nothing syncs a save against half a game.
+GUARD = 'if(window.__bwMissing)throw new Error("a piece of the game did not load");\n'
+NOTE = ("<script>addEventListener('load', function(){ if(!window.__bwMissing) try{ sessionStorage.removeItem('bw_piece_retry'); }catch(e){} }); "
+        "function bwPartMissing(){ window.__bwMissing = 1; if(document.getElementById('bwPartMissing')) return; "
+        "try{ if(!sessionStorage.getItem('bw_piece_retry')){ sessionStorage.setItem('bw_piece_retry', '1'); if(sessionStorage.getItem('bw_piece_retry')){ location.reload(); return; } } }catch(e){} var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); "
         "d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px'; "
         "d.innerHTML = '<p>Part of the game did not load.</p><button type=\"button\" style=\"font:inherit;padding:10px 22px\" onclick=\"location.reload()\">Try again</button>'; "
         "(document.body || document.documentElement).appendChild(d); }</script>\n")
@@ -77,7 +82,7 @@ def app_tags(app_min, js_asset, root):
     d = json.loads(r.stdout.decode("utf-8"))
     tags, names = [], []
     for name, text in d["files"]:
-        url = js_asset(name, text)
+        url = js_asset(name, GUARD + text if name == "app" else text)
         names.append(name)
         tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
