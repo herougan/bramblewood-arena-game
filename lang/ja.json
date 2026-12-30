@@ -2816,7 +2816,6 @@
  "Trapdoor Spider": "トタテグモ",
  "Raccoon": "アライグマ",
  "Trees come down in the gale. The Lumber arrives at the start of the next round.": "強風で木が倒れる。木材は次のラウンド開始時に届く。",
- "Trek": "トレック",
  "Tribute": "貢納",
  "Trickster Fox": "いたずらギツネ",
  "Trigger Test: Mender": "発動テスト：癒し手",
@@ -5269,9 +5268,7 @@
  "a miss": "空振り",
  "This swing always misses {name}": "この攻撃は{name}に必ず外れる",
  "Damage you dealt, damage you took, your biggest hit in one round.": "与えたダメージ、受けたダメージ、1ラウンドでの最大の一撃。",
- "Road: your map of fights.": "ロード：戦いのマップ。",
  "Trek: a monthly pass with steady rewards.": "トレック：安定した報酬がもらえる月間パス。",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "戦うとエナジーを消費（5分ごとに1回復）。ロードはマップ、トレックは月間パスです。",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "フィールド効果は戦いの進み方を変えます。戦いで出会うと詳細が解放されます。",
  "Drop chance per win:": "勝利ごとのドロップ率：",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "コイン投げで毎回の行動が決まる。収穫のときは攻撃せず、打撃時も起きない。木こりが上乗せされる。",
@@ -7410,5 +7407,6 @@
  "Story so far": "これまでの物語",
  "Tap a moment to see it again.": "場面をタップすると、もう一度見られます。",
  "Short scenes": "短い場面",
- "It lies dark.": "暗くなった。"
+ "It lies dark.": "暗くなった。",
+ "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "戦うとエナジーを消費（5分ごとに1回復）。🚐は月間パスです。"
 }

@@ -1,3 +1,12 @@
+## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
+- **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
+- **Players:** the next map is a stop from the start, with a small lock; a tap says which fights still open it. The arrows at the bottom are hidden until Map 21 is open. Every open map is in the list under the map's name, with its number.
+- **Players:** the road and the Trek share one stage: same size, same ground, nothing jumps or fades behind. The Road / Expedition / Trek tabs are gone: the Trek is the 🚐 at the top right (tap again for the road), the Expedition is entered from the main menu. On a computer every page's tabs start beside the left menu.
+- **Players:** Leaves show at the shops, the Forge and the Nest; Energy where a fight costs some, or when it is low. Your picture's menu always has the Energy count and opens its panel.
+- **Players:** a phone's Back closes the map list, and leaves the Trek for the road (it left the game).
+- **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
+- **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
+- **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.

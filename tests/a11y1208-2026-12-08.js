@@ -48,7 +48,7 @@ async function browser(){
       await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(2500);
       await pg.evaluate("(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} })()");
       // Energy pill: Tab-reachable role, Enter opens the panel, Escape closes it
-      await pg.evaluate("switchTab('home')"); await pg.waitForTimeout(800);
+      await pg.evaluate("window.currentEnergy = ()=> 0; switchTab('home')"); await pg.waitForTimeout(800); // 2026-12-30 (NAVMAP2, owner A5): the pill shows where a fight costs Energy, or when it is low, as here
       await pg.evaluate("document.getElementById('energyPill').focus()");
       const ring = await pg.evaluate("(()=>{ const c = getComputedStyle(document.activeElement); return [c.outlineStyle, c.outlineWidth]; })()");
       ok(ring[0] === 'solid' && parseFloat(ring[1]) >= 2, `${tag}: the focused Energy pill shows a ring (${ring})`);

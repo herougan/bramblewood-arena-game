@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '33f365a75fcf', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '111117f23b6e', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20002,12 +20002,56 @@ function rollSRankFind(mapId, rank, rng){
   setDialogueFlag(flag, true);
   return pool[Math.floor((rng || Math.random)()*pool.length)];
 }
-var conquestAutoAdvanceTo = null;
+function mapGateNext(map){ const mains = mainConquestMaps(), i = mains.indexOf(map); return i < 0 || map.endless || conquestLayoutEdit ? null : mains.slice(i + 1).find(m=> !m.reserved && !m.preview) || null; }
+function mapGatePos(taken, from){
+  let at = from, best = -Infinity;
+  for(let y = 10; y <= 90; y += 8) for(let x = 10; x <= 90; x += 8){ const s = 4 * Math.min(22, ...taken.map(q=> Math.hypot(x - q.x, (y - q.y) * .8))) - Math.hypot(x - from.x, (y - from.y) * .8); if(s > best){ best = s; at = {x, y}; } }
+  return at;
+}
+function mapGateHTML(next, pos, open, fresh){
+  const n = mapNumberOf(next.id), label = TX('ui.pg-map-n', {n}) + ' · ' + next.name, why = open ? label : mapLockReason(next);
+  return `<button type="button" class="map-node map-gate${open ? '' : ' is-shut'}${fresh ? ' is-opening' : ''}" id="mapGate" data-gate="${next.id}" style="left:${pos.x}%; top:${pos.y}%;" title="${escapeAttr(why)}" aria-label="${escapeAttr(open ? label : label + '. ' + why)}"${open ? '' : ' aria-disabled="true"'}>
+    <span class="map-node-ico">${next.icon}</span><b class="map-gate-n" aria-hidden="true">${n}</b>${open && !fresh ? '' : '<svg class="mg-lock" viewBox="0 0 32 40" aria-hidden="true"><path class="mgl-shackle" d="M9 20v-8a7 7 0 0 1 14 0v8"/><rect class="mgl-body" x="4" y="18" width="24" height="19" rx="5"/><path class="mgl-key" d="M16 23a3 3 0 0 1 1.6 5.5V33h-3.2v-4.5A3 3 0 0 1 16 23z"/></svg>'}<span class="map-node-tag" aria-hidden="true">${escapeHtml(next.name)}</span></button>`;
+}
+function mapGateUnlock(el){
+  return el._run || (el._run = (async ()=>{
+    const lay = document.getElementById('conquestLayout'), lock = el.querySelector('.mg-lock'), r = el.getBoundingClientRect(), l = lay.getBoundingClientRect(), dark = document.createElement('div'), all = [];
+    dark.className = 'mg-dark'; dark.style.setProperty('--x', r.left + r.width / 2 - l.left + 'px'); dark.style.setProperty('--y', r.top + r.height / 2 - l.top + 'px'); lay.appendChild(dark);
+    const go = (e, frames, o)=>{ const a = e.animate(frames, Object.assign({fill: 'forwards'}, o)); all.push(a); return a; }, snd = (k, at)=> setTimeout(()=>{ try{ if(el.isConnected) SoundKit[k](); }catch(e){} }, at);
+    go(dark, [{opacity: 0}, {opacity: 1, offset: .2}, {opacity: 1, offset: .8}, {opacity: 0}], {duration: 2100});
+    go(lock, [{rotate: '0deg'}, {rotate: '-11deg'}, {rotate: '10deg'}, {rotate: '-7deg'}, {rotate: '0deg'}], {duration: 420, delay: 480}); snd('woodKnock', 480);
+    go(lock.querySelector('.mgl-shackle'), [{transform: 'none'}, {transform: 'translateY(-6px)', offset: .4}, {transform: 'translateY(-6px) rotate(38deg)'}], {duration: 380, delay: 940, easing: 'cubic-bezier(.3,1.6,.5,1)'}); snd('nodeUnlock', 940);
+    go(lock, [{translate: '0 0', opacity: 1}, {translate: '0 34px', opacity: 0}], {duration: 380, delay: 1420, easing: 'ease-in'});
+    go(el, [{scale: 1}, {scale: 1.28}, {scale: 1}], {duration: 460, delay: 1420, easing: 'ease-out'}); snd('unlockChime', 1420);
+    const skip = ()=> all.forEach(a=>{ try{ a.finish(); }catch(e){} }); lay.addEventListener('pointerdown', skip, {once: true, capture: true});
+    await Promise.race([Promise.allSettled(all.map(a=> a.finished)), sleep(2600)]);
+    lay.removeEventListener('pointerdown', skip, true); dark.remove(); lock.remove(); el.classList.remove('is-opening'); setDialogueFlag('gate:' + el.dataset.gate, true);
+  })());
+}
+function mapGateWire(map, body, progress){
+  const el = document.getElementById('mapGate'); if(!el) return; const id = el.dataset.gate;
+  el.addEventListener('click', ()=>{
+    if(el.classList.contains('is-shut')){ denyShake(el); showToast(el.title, 'warn'); return; }
+    if(packRevealInFlight) return;
+    storyClearDock();
+    setDialogueFlag('gate:' + id, true); let seen = []; try{ seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]'); }catch(e){}
+    if(seen.includes(id)){ conquestPanTo(id, body, progress); return; }
+    mapTravel = {from: map.id, to: id}; conquestSelectedMap = id; conquestSelectedNodeKey = null; renderConquestSubTab(body); });
+}
+const MAP_PAID_KEY = 'bramblewood_map_paid_v1';
+function mapPaidNote(m){ const r = m.conquestRewardEarned || {};
+  localStorage.setItem(MAP_PAID_KEY, JSON.stringify({map: m.openedMap, xp: m.xpBefore == null ? 0 : loadXp().xp - m.xpBefore, gold: r.gold || 0, gems: m.conquestGemsEarned || 0})); }
+function mapPaidTake(id){
+  let p = null; try{ p = JSON.parse(localStorage.getItem(MAP_PAID_KEY) || 'null'); }catch(e){} if(!p || p.map !== id) return [];
+  localStorage.removeItem(MAP_PAID_KEY);
+  return [['xp', p.xp], ['gold', p.gold], ['gems', p.gems]].filter(x=> x[1] > 0).map(([k, n])=> k === 'xp' ? {html: escapeHtml(TX('results.xp-gain', {n})), text: TX('results.xp-gain', {n})} : {html: `+${n} ${CURRENCY_META[k].glyph}`, text: `+${n} ${_t(CURRENCY_META[k].label)}`});
+}
 let mapTravel = null, mapTravelRuns = 0;
+function mapStageClass(id){ const art = MAP_ART_ALIAS[id]; return `conquest-layout map-theme-${id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || id) ? ' has-map-art' : ''}`; }
 function mapTravelPlay(t){
   const lay = document.getElementById('conquestLayout'); if(!t || !lay || !lay.animate) return;
-  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)', art = MAP_ART_ALIAS[t.from];
-  const g = document.createElement('div'); g.className = `conquest-layout map-travel-ghost map-theme-${t.from}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || t.from) ? ' has-map-art' : ''}`; g.setAttribute('aria-hidden', 'true');
+  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)';
+  const g = document.createElement('div'); g.className = 'map-travel-ghost ' + mapStageClass(t.from); g.setAttribute('aria-hidden', 'true');
   lay.after(g);
   const anims = calm ? [g.animate([{opacity: 1}, {opacity: 0}], {duration: ms})]
     : [g.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-100%)'}], {duration: ms, easing: ease}), lay.animate([{transform: 'translateX(100%)'}, {transform: 'translateX(0)'}], {duration: ms, easing: ease})];
@@ -20016,7 +20060,6 @@ function mapTravelPlay(t){
   anims[0].finished.then(end, end);
   mapTitleHoldUntil = Math.max(mapTitleHoldUntil, Date.now() + ms + 700);
 }
-var mkRoadLandedFor = null;
 function healMapProgress(){
   try{
     const p = loadConquestProgress(); let changed = false;
@@ -20056,9 +20099,6 @@ function completeConquestNode(node, rank){
   const progress = loadConquestProgress();
   const id = conquestNodeId(node.mapId, node.nodeId);
   const cos2Was = {first: !progress.completed.includes(id), mapCleared: conquestMapCleared(node.mapId)};
-  try{ const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === node.mapId), nx = here && !here.sub ? mains[mains.indexOf(here) + 1] : null;
-    if(nx && !progress.completed.includes(id) && !isMapUnlocked(nx, progress)){ const p2 = Object.assign({}, progress, {completed: progress.completed.concat([id])});
-      if(isMapUnlocked(nx, p2)) conquestAutoAdvanceTo = nx.id; } }catch(e){}
   if(!progress.completed.includes(id) || (rank && !rankAtLeast(progress.ranks[id], rank))){ try{ if(!node.adminTest) pl2QueueMapMoment(node.mapId, node.nodeId, rank || progress.ranks[id] || null); }catch(e){} }
   if(!progress.completed.includes(id)) progress.completed.push(id);
   if(!progress.clearedAt) progress.clearedAt = {}; if(!progress.clearedAt[id]) progress.clearedAt[id] = Date.now();
@@ -21744,14 +21784,11 @@ function cqMapPillMount(mainEl, label, map){
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
-  const lay = mainEl.parentElement.getBoundingClientRect(), tabs = rect('#pageBackBar .pb-shortcuts'), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
-  const left = wide && tabs && tabs.left < lay.left + lay.width / 2 ? tabs.right + 12 : lay.left + 10;
-  const right = wide && ctr && ctr.right > lay.right - 80 ? ctr.left - 12 : lay.right - 10;
-  const barB = wide ? Math.max(68, (document.querySelector('.topbar-wrap') || row).getBoundingClientRect().bottom) : 0;
-  const top = wide ? 6 : Math.max(0, ...[tabs, ctr].map(r=> r ? r.bottom : 0)) + 6;
-  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: top + 'px'});
+  const lay = mainEl.parentElement.getBoundingClientRect(), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
+  const left = lay.left + 10, right = wide ? n5.left - 12 : lay.right - 10;
+  Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: (wide ? 6 : (ctr ? ctr.bottom : 0) + 6) + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
-  mainEl.style.setProperty('--cq-head', Math.round(Math.max(Math.max(row.getBoundingClientRect().bottom, barB) - mainEl.getBoundingClientRect().top, barB) + 8) + 'px');
+  mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom - mainEl.getBoundingClientRect().top, wide ? 52 : 0) + 8) + 'px');
 }
 window.addEventListener('resize', ()=>{ const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) requestAnimationFrame(()=> cqBarPlace(m, r)); });
 function mapCentred(pos, shown){
@@ -22201,7 +22238,7 @@ function ds2CrossSwap(root, pairs){
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;
 let mapTitleDue = false;
 function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
-  const on = Date.now() < mapTitleHoldUntil || shown || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
+  const on = Date.now() < mapTitleHoldUntil || shown || !!document.querySelector('.map-gate.is-opening')   || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
   if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
 const PL1_SWAPPED_OUT_KEY = 'bramblewood_swapped_out_v1';
 function pl1SwappedOut(){ try{ return new Set(JSON.parse(localStorage.getItem(PL1_SWAPPED_OUT_KEY) || '[]')); }catch(e){ return new Set(); } }
@@ -22351,6 +22388,7 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
   mainEl.style.setProperty('--dock-h', lay.querySelector('#mapDock').offsetHeight + 'px');
+  nav3Coins();
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function openMapSheet(map, node, body){
@@ -22368,14 +22406,7 @@ function renderConquestSubTab(body){
   if(!loadTutorial2Done() && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit) && conquestSelectedMap !== 'mtut') conquestSelectedMap = 'mtut';
   { const hid = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(hid && dungeonHiddenFromPlayer(hid)) conquestSelectedMap = hid.parent || 'm1';
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; }
-  if(loadTutorial2Done() && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const far = healMapProgress();
-    if(far && far.id !== mkRoadLandedFor){ mkRoadLandedFor = far.id; const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap);
-      if(!conquestAutoAdvanceTo && here && !here.sub && !worldRevealed() && mains.indexOf(here) < mains.indexOf(far)) conquestAutoAdvanceTo = far.id; } }
-  if(conquestAutoAdvanceTo && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const nx = CONQUEST_MAPS.find(m=> m.id === conquestAutoAdvanceTo); conquestAutoAdvanceTo = null;
-    if(nx && isMapUnlocked(nx, loadConquestProgress())){
-      try{ const was = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap), seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]');
-        if(was && !was.sub && was.id !== nx.id && !seen.includes(nx.id)) mapTravel = {from: was.id, to: nx.id}; }catch(e){}
-      conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
+  if(loadTutorial2Done() && !matchState) healMapProgress();
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900);
   setTimeout(raidgateOpen, 1000);
@@ -22435,7 +22466,7 @@ function renderConquestSubTab(body){
   const mainEl = document.getElementById('conquestMain');
   const map = CONQUEST_MAPS.find(m=>m.id===conquestSelectedMap) || CONQUEST_MAPS[0];
   const layoutEl = document.getElementById('conquestLayout');
-  if(layoutEl){ const art = MAP_ART_ALIAS[map.id]; layoutEl.className = `conquest-layout map-theme-${map.id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || map.id) ? ' has-map-art' : ''}`; }
+  if(layoutEl) layoutEl.className = mapStageClass(map.id);
   if(conquestWorldView){ document.body.classList.remove('cq-trail-on'); if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
   conquestParallaxMount(layoutEl, map);
   if(!isMapUnlocked(map, progress) && !(adminModeEnabled && map.endless) && !(adminModeEnabled && pl2ProNodeOn(map, conquestSelectedNodeKey))){
@@ -22452,9 +22483,13 @@ function renderConquestSubTab(body){
   const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
   const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
   const fogN = fogged.filter(Boolean).length;
+  const gateNx = map.id === 'm1' && !loadTutorial2Done() ? null : mapGateNext(map), gateTo = gateNx && (!fogN || isMapUnlocked(gateNx, progress)) ? gateNx : null, gateFrom = gateTo ? Math.max(0, map.nodes.indexOf(mapEnderNodeOf(map.id))) : 0;
+  if(gateTo) positions = positions.concat(mapGatePos(positions.concat(FEATURE_SPOTS.filter(x=> x.map === map.id).map(x=>{ const a = positions[map.nodes.findIndex(n=> n.key === spotAfter(x))]; return a && {x: a.x + 5, y: a.y - 27}; })).filter(Boolean), positions[gateFrom]));
   if(!conquestLayoutEdit && !map.endless && map.id !== 'mtut' && !(map.id === 'm1' && !loadTutorial2Done())) positions = mapCentred(positions, i=> !fogged[i] && !(trailOn && map.nodes[i] === fogBoss));
   if(!trailOn && !conquestLayoutEdit && !map.endless && innerWidth < 768) positions = mapSpread(positions, innerWidth - 36, Math.max(260, innerHeight - 340));
   const genDecor = generatedMapDecor(map, positions);
+  const gateAt = gateTo ? positions.pop() : null, gateOpen = !!gateTo && isMapUnlocked(gateTo, progress);
+  const gateFresh = gateOpen && !matchState && !reducedMotion() && fxLevel() !== 'none' && !loadDialogueFlags()['gate:' + gateTo.id] && !gateTo.nodes.some(n=> progress.completed.includes(conquestNodeId(gateTo.id, n.key))) && !(localStorage.getItem('bramblewood_maps_opened') || '').includes('"' + gateTo.id + '"');
   const nodeIndexByKey = {}; map.nodes.forEach((n,i)=>{ nodeIndexByKey[n.key]=i; });
   const edgeLines = [], trailGrads = [];
   const tutPhase = map.id === 'm1' && !loadTutorial2Done() && !conquestLayoutEdit;
@@ -22490,6 +22525,7 @@ function renderConquestSubTab(body){
       else edgeLines.push(`<line ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" />`);
     });
   });
+  if(gateTo){ const A = positions[gateFrom], my = ((A.y + gateAt.y) / 2).toFixed(2); edgeLines.push(`<path${gateOpen ? '' : ' class="is-dark"'} data-b="gate" d="M ${A.x} ${A.y} C ${A.x} ${my}, ${gateAt.x} ${my}, ${gateAt.x} ${gateAt.y}" />`); }
   mainEl.className = 'conquest-main' + (map.endless && map.axis === 'x' ? ' endless-x-main' : '') + (map.endless && map.axis !== 'x' ? ' endless-y-main' : '');
   mainEl.dataset.mapId = map.id;
   { const lay = mainEl.parentElement; if(lay){ lay.querySelectorAll(':scope > .season-veil').forEach(v=> v.remove()); lay.insertAdjacentHTML('beforeend', `<div class="season-veil season-${currentSeason()}" aria-hidden="true"></div>`); if(getComputedStyle(lay).position==='static') lay.style.position = 'relative'; } }
@@ -22540,7 +22576,7 @@ function renderConquestSubTab(body){
           ${mapStopFaceHTML(map, node, progress, done)  }${vis3NodeFrameHTML(node)  }${flairLairNode(map, node) ? flairLairNodeHTML()   : ''}${(()=>{ const sn = scaleNodeAt(map.id, node.key); if(!sn) return ''; const f = loadDialogueFlags(); if(f[scaleFlagKey(sn)]) return '<span class="map-node-scale is-found" title="You found the Dragon Scale here" aria-hidden="true">🐉</span>'; return scalesFound().length ? '<span class="map-node-scale" title="' + escapeAttr(TX('ui.rw-glint')) + '" aria-hidden="true"></span>' : ''; })()}${KIND_GLYPH[node.kind] ? `<span class="map-node-kind" title="${escapeAttr(KIND_LABEL[node.kind]||'')}" aria-hidden="true">${KIND_GLYPH[node.kind]}</span>` : ''}<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span>${done && node.tower ? `<span class="map-node-free">${escapeHtml(TX('ui.tower-free-tag'))}</span>` : ''}${(()=>{   const br = done && !node.tower && progress.ranks && progress.ranks[conquestNodeId(map.id, node.key)]; return br ? `<span class="map-node-rankbg rank-${escapeAttr(br)}" title="${escapeAttr(br)}" aria-hidden="true"></span>` : ''; })()}
           ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
         </button>`;
-      }).join('')}
+      }).join('')}${gateTo ? mapGateHTML(gateTo, gateAt, gateOpen, gateFresh) : ''}
 ${fogHTML}
     </div>
     <div class="conquest-node-panel conquest-scrim" id="conquestNodePanel" hidden></div>`;
@@ -22569,6 +22605,7 @@ ${fogHTML}
   { const wb = document.getElementById('conquestWorldBtn'); if(wb) wb.onclick = ()=> openConquestWorld(body); }
   { const ab = document.getElementById('conquestAdminBtn'); if(ab) ab.onclick = ()=>{ conquestAdminBarOpen = !conquestAdminBarOpen; renderConquestSubTab(body); }; }
   { const hb = document.getElementById('conquestHomeBtn'); if(hb) hb.onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); }; }
+  mapGateWire(map, body, progress);
   placeConquestHud();
   if(conquestZoomIn){ mainEl.classList.add('world-zoom-in'); conquestZoomIn = false; }
   {
@@ -22581,7 +22618,7 @@ ${fogHTML}
       return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
+      if(isMapUnlocked(main[21], progress)) canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       let sx = null, sy = null, st = 0;
       canvasEl.addEventListener('pointerdown', e=>{ sx = null; if(conquestLayoutEdit || e.pointerType !== 'touch' || e.target.closest('button, [data-node], .map-node, .map-node-panel, a, input')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); });
@@ -22630,7 +22667,9 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit) mapsk3PayOwed(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit) freePacksPayOwed(); }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
-  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  const paid = matchState ? [] : mapPaidTake(map.id), paidCard = mapTitleDue === true;
+  if(paid.length && !paidCard) showToast([map.name].concat(paid.map(x=> x.text)).join(' · '), 'ok');
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {paid: paid.map(x=> x.html), id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){}
   try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){}
@@ -29778,6 +29817,7 @@ function endMatch(opts){
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; }
   try{ packHoldForReplay = 0; }catch(e){}
   standardMatchActive = false;
+  if(matchState && matchState.openedMap) mapPaidNote(matchState);
   try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){}
   if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial();
   try{ EMOTE_LAST_HIT.clear(); }catch(e){}
@@ -30544,7 +30584,7 @@ function renderMatchUI(){
         ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
           ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -30706,7 +30746,7 @@ function renderMatchUI(){
       conquestSelectedMap = nb.mapId; playSubTab = 'conquest';
       if(!startConquestMatch(nb.mapId, nb.key, {stage:true})){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); }
     });
-    { const mb = document.getElementById('uxgMapBtn'); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); }
+    ['uxgMapBtn', 'wlNextMapBtn'].forEach(id=>{ const mb = document.getElementById(id); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); });
     const wlQuitBtn = document.getElementById('wlQuitBtn'); if(wlQuitBtn) wlQuitBtn.addEventListener('click', ()=>{
       const won = m.mode === 'conquest' && m.winner === 1 && m.fightFirstClear && m.conquestNode && !m.adminTest ? m.conquestNode : null;
       endMatch();
@@ -35561,7 +35601,8 @@ async function resolveRoundCore(opts){
       setTimeout(()=>{ try{ maybeOfferErrand(); }catch(e){} }, 2600);
       setTimeout(()=>{ try{ maybeOpenPitching(); }catch(e){} }, 3400);
       try{ const nWon = (m.conquestCardsEarned||[]).length + ((m.conquestBaseGrowth && m.conquestBaseGrowth.copies) || []).length; if(nWon > 0) setTimeout(()=>{ try{ showToast(TX('toast.card-added-to-your-collection', {n: nWon, s: nWon===1?'':'s'}), 'ok'); }catch(e){} }, 1200); }catch(e){}
-      { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights); }
+      { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights);
+        m.openedMap = (d.acts.map(a=> CONQUEST_MAPS.find(x=> x.id === a.mapId)).find(x=> x && !x.sub) || {}).id || null; }
       if(['boss','raidboss','finalboss'].includes(baseKind(m.conquestNode.kind))){
         const metalFull = m.conquestNode.kind==='finalboss' ? 3 : 1, metalAmt = m.conquestFirstClearNow ? metalFull : econPay('conquestRepeat', 'metal', metalFull);
         fightGrant(m, 'metal', metalAmt);
@@ -38053,6 +38094,7 @@ function rewardsPanelHTML(m){
   return `<div class="rw-panel winloss-conquest-rewards">${secs.join('')}</div>`;
 }
 function nextBattleButtonHTML(m){
+  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)})}</button>`;
   const nb = m.nextBattle; if(!nb || m.winner!==1) return '';
   const e = fightEnergyCost(nb.mapId, nb.node);
   if(m.mode==='tutorial') return '';
@@ -46641,13 +46683,14 @@ function deckLeaveGuard(then){
 try{ window.addEventListener('beforeunload', e=>{ if(deckDirty){ e.preventDefault(); e.returnValue = ''; } }); }catch(e){}
 const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
-  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen'  )].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
+  topPanel(){ return [...document.querySelectorAll('.modal-overlay, .way-scene, .pz-screen, .cq-map-menu'  )].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
     if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; }
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
     if(pageBackOverride && currentTab === 'deck'){ ui51Back.push(); pageBackOverride(); return; }
+    if(currentTab === 'trail'){ ui51Back.push(); ui14GoToMap(); return; }
     try{ history.back(); }catch(e){} } };
 try{ addEventListener('pointerdown', ui51Back.push, true); addEventListener('popstate', ui51Back.onPop); }catch(e){}
 let deckHeroView = false;
@@ -47291,7 +47334,7 @@ const PB_BACK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" str
 var pageBackOverride = null;
 function backBtnHTML(id, label){ return `<button type="button" class="pb-back" id="${id}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}">${PB_BACK_SVG}</button>`; }
 function nav4Of(tab){
-  if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : 'map';
+  if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : playSubTab === 'expedition' ? 'expedition'   : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex';
   if(tab === 'trail') return 'map';
   if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
@@ -47299,16 +47342,12 @@ function nav4Of(tab){
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;
 }
-const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
+const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), expedition: ()=> TX('ui.ex-title'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
 function nav4Title(tab){ const f = NAV4_TITLE[nav4Of(tab || currentTab)]; return f ? f() : ''; }
 function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
 function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && document.querySelector('[data-nav1shop="' + mode + '"]'); if(b){ b.click(); return; } shopMode = mode; shopSelected = null; switchTab('shop'); }; }
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
-  map: [
-    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, get tip(){ return TX('ui.uxg-road-tip'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
-    {key: 'expedition', icon: '🧭', get name(){ return TX('ui.ex-title'); }, open: ()=> expeditionOpen(), go: nav4PlayGo('expedition'), here: ()=> currentTab === 'play' && playSubTab === 'expedition'},
-    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, get tip(){ return TX('ui.uxg-trek-tip'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
   arena: [
     {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
     {key: 'practice', icon: '🤖', get name(){ return TX('ui.sw2-practice'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('practice'), here: ()=> currentTab === 'play' && playSubTab === 'practice' || playSubTab === 'autobattle'},
@@ -47345,7 +47384,7 @@ function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap 
 { let tm = 0; const go = ()=>{ clearTimeout(tm); tm = setTimeout(ux1207TabFades, 120); };
   document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
   document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); }
-function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('play-full');   el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
+function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('conquest-full');   el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
   setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });
 function refreshPageBar(tab){
@@ -47389,7 +47428,10 @@ function nav3MoreSheet(){
       const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
       bwSheetClose(); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } setTimeout(t.go, 0); })});
 }
-function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
+  if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || (currentTab === 'codex' && codexSubTab === 'forge'));
+    document.body.classList.toggle('res-energy', currentEnergy() < ENERGY_COST.skirmish || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
+  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
   const tb = document.querySelector('.topbar'), chip = document.getElementById('accountChip'); if(!tb) return;
@@ -47398,14 +47440,16 @@ function nav3Mount(){
   back.addEventListener('click', ()=>{ const b = document.querySelector('#pageBackBar .pb-back'); if(b) b.click(); else switchTab('home'); });
   const coins = mk('span', 'nav3Coins', 'energy-pill'); coins.setAttribute('aria-label', 'Maple Leaves'); tb.insertBefore(coins, chip);
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
-  const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
+  const trek = mk('button', 'nav3Trek', 'account-chip', '<span aria-hidden="true">🚐</span>'); trek.type = 'button'; trek.dataset.trailBadge = ''; trek.title = TX('ui.uxg-trek-tip'); trek.setAttribute('aria-label', TX('ui.res4-trail-name')); tb.appendChild(trek);
+  trek.addEventListener('click', ()=>{ try{ SoundKit.woodKnock(); }catch(_){} if(currentTab === 'trail'){ ui14GoToMap(); return; } exitConquestImmersive(); switchTab('trail'); });
+  const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'nav3Trek', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
   nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
   const menu = mk('div', 'nav3Menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
-  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
+  const items = ()=> [['⚡', `${_t('Energy')} ${settleEnergy().ui17Inf ? '∞' : currentEnergy() + '/' + energyMax()}`, ()=> openEnergyPanel(av)], ['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
   av.addEventListener('click', e=>{ e.stopPropagation(); if(!menu.hidden){ menu.hidden = true; return; } const its = items(); menu.innerHTML = its.map((x, i)=> `<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[0]}</span>${escapeHtml(x[1])}</button>`).join(''); menu.hidden = false;
     menu.onclick = ev=>{ const b = ev.target.closest('[data-i]'); if(!b) return; menu.hidden = true; setTimeout(its[+b.dataset.i][2], 0); }; });
   document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
@@ -47490,6 +47534,7 @@ function nav3Sync(){
   const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t);
     b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); lock ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); b.title = t.label(); });
   try{ nav3Coins(); nav3FightSync(); }catch(e){}
+  { const t = document.getElementById('nav3Trek'), on = currentTab === 'trail'; if(t){ t.hidden = !(nav4Of(currentTab) === 'map' && res4TrailOpen()); t.classList.toggle('is-here', on); t.toggleAttribute('aria-current', on); } }
   document.body.classList.toggle('n6-named', NAV3_TABS.some(t=> !t.cls && t.here()));
   document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle')));
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
@@ -49461,7 +49506,7 @@ function renderTrailPage(){
   ];
   const log = (st.log || []).slice(0, 5).map(x=> `<li><b>+${x.n}</b> ${escapeHtml(TX(x.why, x.vars || {}))}</li>`).join('');
   const fromPts = Math.min(st.seen || 0, st.pts), vanAt = p=> Math.min(TRAIL_TIERS + 0.35, p / TRAIL_TIER_COST);
-  root.innerHTML = `<section class="tr-page">
+  root.innerHTML = `<div class="tr-stage ${mapStageClass(conquestSelectedMap)}" aria-hidden="true"><div class="season-veil season-${currentSeason()}"></div></div><section class="tr-page">
     <header class="tr-head">
       <div class="tr-title"><span class="tr-badge" aria-hidden="true">🚐</span><div><h2>${escapeHtml(TX('ui.res4-trail-name'))}</h2><small>${escapeHtml(TX('ui.res4-tr-sub', {month: res4MonthName(st.month)}))}</small></div></div>
       <div class="tr-facts">
@@ -50414,7 +50459,7 @@ function switchTab(tab, covered){
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
   if(tab === 'inventory'){ openInventory(); return; }
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true);
-  if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0);
+  if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) { const from = currentTab; setTimeout(()=>{ if(from === 'trail' && currentTab === 'play' && playSubTab === 'conquest') return; uxbPageEnter(currentTab === 'trail' ? document.querySelector('.tr-page') : document.getElementById('view-' + currentTab)); }, 0); }
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner();
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange();
   setTimeout(()=>{ try{ pl2MapViewed(); }catch(e){} }, 0);
@@ -50444,7 +50489,7 @@ function switchTab(tab, covered){
     Object.entries(PLACES).forEach(([t, pl])=>{ const v = document.getElementById('view-' + t); if(v){ v.classList.add(pl.cls); v.dataset.sign = pl.icon + ' ' + (window.i18 ? i18(pl.sign) : pl.sign); } });
     const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(currentTabBeforeSwitch && currentTabBeforeSwitch!==tab && !reduced && !matchState && tab!=='play'){
-      const v = tab==='home' ? document.querySelector('#view-home .home-menu') : document.getElementById('view-' + tab);
+      const v = tab==='home' ? document.querySelector('#view-home .home-menu') : tab === 'trail' ? null   : document.getElementById('view-' + tab);
       if(v){ v.classList.remove('view-fade'); void v.offsetWidth; v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
     }
   }catch(e){}
@@ -51327,7 +51372,7 @@ function wireSettingsButton(idSuffix){
   if(bfSelect){
     const current = loadBattlefieldBgOverride();
     bfSelect.innerHTML = `<option value="auto">🗺️ Auto (by map)</option><option value="calm">🌿 Calm (minimal)</option>` +
-      CONQUEST_MAPS.filter(map=>{ try{ return adminModeEnabled || map.id === current || (!map.reserved && isMapUnlocked(map, loadConquestProgress())); }catch(e){ return true; } }).map(map=>`<option value="${map.id}">${map.icon} ${escapeAttr(map.name)}</option>`).join('');
+      CONQUEST_MAPS.filter(map=>{ try{ return adminModeEnabled || map.id === current || (!map.reserved && isMapUnlocked(map, loadConquestProgress())); }catch(e){ return true; } }).map(map=>`<option value="${map.id}">${mapNumberOf(map.id) ?? ''} ${map.icon} ${escapeAttr(map.name)}</option>`).join('');
     bfSelect.value = current;
     if(bfSelect.value !== current){ bfSelect.value = 'auto'; saveBattlefieldBgOverride('auto'); }
     bfSelect.addEventListener('change', ()=>{

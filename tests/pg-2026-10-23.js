@@ -80,7 +80,7 @@ const act = fnSrc('performDialogueAct');
 ok(/isMapUnlocked\(tm, loadConquestProgress\(\)\)/.test(act) && /mapLockReason\(tm\)/.test(act), '3. a signpost to a locked map stays put and says why');
 ok(/text:'Thistlewood is the next one along\. Want to see where it sits\?', options:\[\{label:'Show me the road\.', goto:'go', act:'map:mf'\}/.test(src) && !/act:'map:mq'/.test(src), '3. Map 0\'s signpost points at Thistlewood, the real next map (it named Clovermead, a side map that waits on Map 12)');
 ok(!/This map is locked — clear the previous map/.test(src) && /id="pgLockedBack"/.test(src), '3. the locked notice names what opens the map and offers the way back');
-ok(/conquestAutoAdvanceTo = nx\.id/.test(fnSrc('completeConquestNode')) && /conquestAutoAdvanceTo && !matchState/.test(fnSrc('renderConquestSubTab')), '3. the fight that clears a map takes you to the next one');
+ok(/mapTravel = \{from: map\.id, to: id\}/.test(fnSrc('mapGateWire')) && /mapGateWire\(map, body, progress\)/.test(fnSrc('renderConquestSubTab')), '3. a cleared map has the next one as a stop that takes you there (2026-12-30, NAVMAP2; was: moved on by itself)');
 { // mapLockReason with a small map table
   const maps = [{id:'m1', nodes:[{key:'0-1', kind:'skirmish'}, {key:'0-2', kind:'skirmish'}]}, {id:'mf', unlockAfter:'m1', nodes:[{key:'1-1', kind:'skirmish'}]},
     {id:'mq', sub:true, parent:'mf', entry:{after:'1-1'}, nodes:[{key:'1-A-1', kind:'skirmish'}]}];

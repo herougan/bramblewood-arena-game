@@ -2818,7 +2818,6 @@
  "Trapdoor Spider": "Gagambang Patibong",
  "Raccoon": "Raccoon",
  "Trees come down in the gale. The Lumber arrives at the start of the next round.": "Bumabagsak ang mga puno sa unos. Darating ang Kahoy sa simula ng susunod na round.",
- "Trek": "Biyahe",
  "Tribute": "Tributo",
  "Trickster Fox": "Pilyong Soro",
  "Trigger Test: Mender": "Trigger Test: Manggagamot",
@@ -5269,9 +5268,7 @@
  "a miss": "sablay",
  "This swing always misses {name}": "Laging sablay ang atakeng ito kay {name}",
  "Damage you dealt, damage you took, your biggest hit in one round.": "Pinsalang nagawa mo, pinsalang natanggap mo, ang pinakamalakas mong tama sa isang round.",
- "Road: your map of fights.": "Daan: ang mapa ng mga laban mo.",
  "Trek: a monthly pass with steady rewards.": "Biyahe: buwanang pass na may tuloy-tuloy na gantimpala.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Ang mga laban ay may Enerhiya (1 kada 5 min). Ang Daan ay mapa mo, ang Biyahe ay buwanang pass.",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Binabago ng field effect ang takbo ng laban. Mabubuksan ang detalye nito kapag naranasan mo ito sa laban.",
  "Drop chance per win:": "Tsansa ng drop bawat panalo:",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Barya ang pumipili ng bawat aksiyon. Kapag umani ito: walang hampas, walang Kapag humampas. Nadadagdag ang Mangangahoy.",
@@ -7409,5 +7406,6 @@
  "Story so far": "Ang kuwento hanggang ngayon",
  "Tap a moment to see it again.": "I-tap ang isang eksena para mapanood muli.",
  "Short scenes": "Maiikling eksena",
- "It lies dark.": "Madilim ito."
+ "It lies dark.": "Madilim ito.",
+ "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Ang mga laban ay may Enerhiya (1 kada 5 min). Ang 🚐 ay buwanang pass."
 }

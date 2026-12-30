@@ -2816,7 +2816,6 @@
  "Trapdoor Spider": "Falltürspinne",
  "Raccoon": "Waschbär",
  "Trees come down in the gale. The Lumber arrives at the start of the next round.": "Im Sturm stürzen Bäume. Das Holz kommt zu Beginn der nächsten Runde.",
- "Trek": "Tour",
  "Tribute": "Tribut",
  "Trickster Fox": "Gaunerfuchs",
  "Trigger Test: Mender": "Auslösertest: Heiler",
@@ -5268,9 +5267,7 @@
  "a miss": "ein Fehlschlag",
  "This swing always misses {name}": "Dieser Schlag verfehlt {name} immer",
  "Damage you dealt, damage you took, your biggest hit in one round.": "Verursachter Schaden, erlittener Schaden, dein stärkster Treffer in einer Runde.",
- "Road: your map of fights.": "Weg: deine Karte der Kämpfe.",
  "Trek: a monthly pass with steady rewards.": "Tour: ein Monatspass mit stetigen Belohnungen.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Kämpfe kosten Energie (1 zurück alle 5 Min.). Weg ist deine Karte, Tour ein Monatspass.",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Ein Feldeffekt verändert den Kampf. Seine Details werden frei, sobald du ihm in einem Kampf begegnest.",
  "Drop chance per win:": "Beutechance pro Sieg:",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Ein Münzwurf bestimmt jede Aktion. Bei einer Ernte gibt es keinen Schlag und kein Beim Zuschlagen. Holzfäller zählt dazu.",
@@ -7409,5 +7406,6 @@
  "Story so far": "Die Geschichte bisher",
  "Tap a moment to see it again.": "Tippe auf eine Szene, um sie noch einmal zu sehen.",
  "Short scenes": "Kurze Szenen",
- "It lies dark.": "Er ist dunkel."
+ "It lies dark.": "Er ist dunkel.",
+ "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Kämpfe kosten Energie (1 zurück alle 5 Min.). Der 🚐 ist ein Monatspass."
 }

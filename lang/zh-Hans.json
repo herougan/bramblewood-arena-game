@@ -2816,7 +2816,6 @@
  "Trapdoor Spider": "活板门蛛",
  "Raccoon": "浣熊",
  "Trees come down in the gale. The Lumber arrives at the start of the next round.": "大风刮倒树木。木材在下回合开始时到账。",
- "Trek": "旅程",
  "Tribute": "贡金",
  "Trickster Fox": "诡术狐",
  "Trigger Test: Mender": "触发测试：治愈者",
@@ -5269,9 +5268,7 @@
  "a miss": "落空",
  "This swing always misses {name}": "这一击总是打不中{name}",
  "Damage you dealt, damage you took, your biggest hit in one round.": "你造成的伤害、你受到的伤害、单回合最高一击。",
- "Road: your map of fights.": "征途：你的战斗地图。",
  "Trek: a monthly pass with steady rewards.": "旅程：提供稳定奖励的月度通行证。",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "战斗消耗能量（每 5 分钟恢复 1）。征途是你的地图，旅程是月度通行证。",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "场地效果会改变战斗的玩法。在战斗中遇到它之后，才会解锁详情。",
  "Drop chance per win:": "每场胜利的掉落几率：",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "每次行动由抛硬币决定。收获时：不攻击，不触发打击时。伐木工会加成。",
@@ -7410,5 +7407,6 @@
  "Story so far": "故事至今",
  "Tap a moment to see it again.": "点一个片段，重看一遍。",
  "Short scenes": "精简场景",
- "It lies dark.": "它暗着。"
+ "It lies dark.": "它暗着。",
+ "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "战斗消耗能量（每 5 分钟恢复 1）。🚐 是月度通行证。"
 }

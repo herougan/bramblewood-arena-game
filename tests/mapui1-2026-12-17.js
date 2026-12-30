@@ -66,12 +66,13 @@ async function browser(){
         if(ab){ const a = ab.getBoundingClientRect(); out.adminOpaque = +getComputedStyle(ab).opacity === 1;
           out.adminClash = [...document.querySelectorAll('#conquestCanvas .map-node')].filter(e=> { const c = e.getBoundingClientRect(); return c.width && hit(a, c); }).length; }
         adminModeEnabled = false; conquestAdminBarOpen = false; renderPlay(); await sleep(500);
-        // the travel-into pan: first arrival by the clearing win, once, skippable
+        // the travel-into pan: first arrival, once, skippable (2026-12-30, NAVMAP2: by a tap on the next map's stop, there once every fight of Map 26 is won)
+        if(world){
         localStorage.setItem('bramblewood_maps_opened', JSON.stringify(mains.slice(0, 27).map(m=> m.id)));
-        conquestSelectedMap = mains[26].id; conquestAutoAdvanceTo = mains[27].id; const runs0 = mapTravelRuns; renderPlay(); await sleep(300);
+        conquestSelectedMap = mains[26].id; const runs0 = mapTravelRuns; renderPlay(); await sleep(300); document.getElementById('mapGate').click(); await sleep(300);
         out.runs1 = mapTravelRuns - runs0; const g = document.querySelector('.map-travel-ghost'); out.ghost = !!g;
         if(g){ g.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); await sleep(300); out.skipped = !document.querySelector('.map-travel-ghost'); }
-        conquestSelectedMap = mains[26].id; conquestAutoAdvanceTo = mains[27].id; renderPlay(); await sleep(300); out.runs2 = mapTravelRuns - runs0; // the map is seen now: no second pan
+        conquestSelectedMap = mains[26].id; renderPlay(); await sleep(300); document.getElementById('mapGate').click(); await sleep(500); out.runs2 = mapTravelRuns - runs0; } // the map is seen now: no second pan
         // clearable notices
         const q = loadQuestState(); const last = q.dailyList.slice().sort((a, b)=> a.slot - b.slot).pop(); q.daily = q.daily || {}; q.daily[last.counter] = (last.base || 0) + last.goal; saveQuestState(q);
         openQuestsModal(); await sleep(200);
@@ -85,7 +86,7 @@ async function browser(){
       ok(!r.clash.length /* 2026-12-19 (UIUX1-D2): on a trail map only the stops still to fight count; the pill and the dock are bars */, `${t}: no node under a bar: ${r.clash.join('; ')}`);
       ok(!r.adminBar && !r.adminBtn, `${t}: no admin tools for a player`);
       ok(r.adminOpen && r.adminOpaque && r.adminClash === 0, `${t}: the admin row is not faded and covers no node (${r.adminOpen}, ${r.adminOpaque}, ${r.adminClash})`);
-      ok(r.runs1 === 1 && r.ghost, `${t}: the travel pan ran once on the first arrival (${r.runs1})`); ok(r.skipped, `${t}: a tap skips the pan`); ok(r.runs2 === 1, `${t}: no second pan (${r.runs2})`);
+      if(world){ ok(r.runs1 === 1 && r.ghost, `${t}: the travel pan ran once on the first arrival (${r.runs1})`); ok(r.skipped, `${t}: a tap skips the pan`); ok(r.runs2 === 1, `${t}: no second pan (${r.runs2})`); }
       ok(r.firstClear && r.clearN >= 1 && !r.otherClear, `${t}: a clearable notice sorts first and carries the class (${r.clearN})`);
       ok(!errs.length, `${t}: no page errors ${errs.join('|')}`); await ctx.close();
     }

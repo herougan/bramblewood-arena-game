@@ -21151,7 +21151,6 @@ css('return', `
 .fxe-banner .fb-rib::before{left:-22px; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 30% 50%);} .fxe-banner .fb-rib::after{right:-22px; clip-path:polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%);}
 .fxe-banner .fb-sub{margin-top:6px; font:800 14px/1.2 'Baloo 2',system-ui,sans-serif; color:#fff3d0; text-shadow:0 1px 3px rgba(0,0,0,.85); white-space:nowrap;}
 .fxe-glow{z-index:1205; border-radius:14px; background:radial-gradient(ellipse at 50% 45%, rgba(255,246,210,.55), rgba(255,220,140,.18) 50%, transparent 75%); mix-blend-mode:screen;}
-.fxe-newmap{z-index:1226; font:900 13px/1 'Baloo 2',system-ui,sans-serif; color:#2b1d08; background:#ffe08a; padding:4px 8px; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.4); white-space:nowrap;}
 .fxe-scale{z-index:1240; display:grid; place-items:center; align-content:center; perspective:600px;}
 .fxe-scale::before{content:''; position:absolute; inset:-60px; border-radius:50%; z-index:-1; background:radial-gradient(circle, rgba(20,4,2,.82) 30%, rgba(20,4,2,.5) 55%, transparent 72%);}
 .fxe-scale .fs-s{width:86px; height:100px; border-radius:50% 50% 50% 50% / 38% 38% 62% 62%; position:relative; transform-style:preserve-3d;
@@ -21330,19 +21329,6 @@ M.mapCleared_B = function(canvas, opts){
     .to(ban, {opacity:0, duration:.4}, 2.1));
 };
 css('lantern', `.fxe-lantern{filter:drop-shadow(0 0 10px rgba(255,170,80,.95));} .fxe-crit{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)); text-shadow:none;}`);
-M.nextMapUnlocked = function(edge, fromEl){
-  const g = G(); if(!edge || !g) return Promise.resolve();
-  const chip = edge.querySelector('span') || edge, b = centre(edge), a = fromEl ? centre(fromEl) : {x:b.x - 140, y:b.y}, dots = [], n = Math.max(6, Math.min(16, Math.round(Math.hypot(b.x - a.x, b.y - a.y)/22)));
-  for(let i = 1; i < n; i++){ const t = i/n, x = a.x + (b.x - a.x)*t, y = a.y + (b.y - a.y)*t - Math.sin(t*Math.PI)*24; const d = bit(x, y, '', 'fxe-dot'); g.set(d, {xPercent:-50, yPercent:-50, scale:0}); dots.push(d); }
-  const lab = layer('fxe-at fxe-newmap', 'New map!'), cr = (canvasOf(edge) || document.body).getBoundingClientRect(); lab.style.left = Math.max(cr.left + 44, Math.min(cr.right - 44, b.x)) + 'px'; lab.style.top = (b.y - 34) + 'px'; g.set(lab, {xPercent:-50, yPercent:-50, opacity:0});
-  return new Promise(res=> g.timeline({onComplete:()=>{ dots.forEach(d=> d.remove()); lab.remove(); g.set(chip, {clearProps:'transform'}); res(); }})
-    .to(dots, {scale:1, duration:.12, stagger:{each:.06, onStart:()=> sound('pawnStep')}})
-    .add(()=>{ ring(b.x, b.y, '#ffe08a', 90, .7); sound('unlockChime'); })
-    .fromTo(chip, {scale:1}, {scale:1.45, duration:.18, yoyo:true, repeat:3, ease:'power1.inOut'})
-    .to(lab, {opacity:1, y:-6, duration:.3}, '<')
-    .to(dots, {opacity:0, duration:.4, stagger:.02}, '+=.4')
-    .to(lab, {opacity:0, duration:.3}, '<.3'));
-};
 M.scaleFound = function(opts){
   opts = opts || {}; const g = G(); if(!g) return Promise.resolve();
   const host = opts.host, r = host ? host.getBoundingClientRect() : {left:0, top:0, width:innerWidth, height:innerHeight};
@@ -21719,9 +21705,8 @@ function snapshot(canvas, map){
   canvas.querySelectorAll(':scope > .map-node').forEach(n=>{ const k = keyOf(n); if(!k || n.classList.contains('kind-tutorial')) return; all.add(k); if(n.classList.contains('done')) done.add(k); if(!n.classList.contains('map-node-hidden') && !n.classList.contains('is-ambush') && !n.classList.contains('is-jumper')) vis.add(k);
     if(n.querySelector('.map-node-scale.is-found')) scales.add(k); });
   canvas.querySelectorAll('.map-subcave:not(.is-locked)').forEach(e=> subs.add(e.dataset.lkey));
-  const edge = canvas.querySelector('.world-edge-right'), nextOpen = !!(edge && !edge.classList.contains('is-locked'));
   let cleared = false; try{ cleared = typeof conquestMapCleared === 'function' ? conquestMapCleared(map.id) : (all.size > 0 && done.size === all.size); }catch(e){}
-  return {done, vis, all, scales, subs, nextOpen, cleared};
+  return {done, vis, all, scales, subs, cleared};
 }
 function whenMapVisible(fn, tries){
   tries = tries || 0;
@@ -21743,6 +21728,7 @@ async function playReturn(mapId, d, progress){
     const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
     window.__pl2MapReturnBusy = true;
     try{
+    { const gate = cv.querySelector('.map-gate.is-opening'); if(gate) await mapGateUnlock(gate); }
     hideNew(cv, pend);
     for(const k of doneKeys){ const n = q(cv, k); if(!n) continue; const rank = (progress && progress.ranks ? progress.ranks[conquestIdOf(mapId, k)] : null) || qRank[k] || null;
       if(rank && /^[A-Z]+$/.test(rank)) await M.nodeRankEmblem(n, rank); else await M.nodeCleared(n, {rank: rank || '✓'}); }
@@ -21758,7 +21744,6 @@ async function playReturn(mapId, d, progress){
     if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
       let name = ''; try{ const m = CONQUEST_MAPS.find(x=> x.id === mapId); name = m ? m.name : ''; }catch(e){}
       await M.mapCleared(cur, {name, critters: mv ? [mv, mv, '🐿️', mv, '🦔', mv] : null}); } }
-    if(d.nextOpen){ const cur = document.getElementById('conquestCanvas'), e = cur && cur.querySelector('.world-edge-right'); if(e){ const boss = cur.querySelector(':scope > .map-node.kind-boss, :scope > .map-node.kind-finalboss'); await M.nextMapUnlocked(e, boss); } }
     } finally { window.__pl2MapReturnBusy = false; }
   });
 }
@@ -21774,12 +21759,13 @@ M.hooks.mapShown = function(host, map, canvas, progress, env){
   if(high && fk && !dark && Date.now() - lastFront > 240000 && Math.random() < .3){ lastFront = Date.now(); later(()=>{ const h = document.getElementById('conquestLayout'); if(h && h.isConnected) M.weatherFront(h, fk, {duration:18}); }, 2500); }
   const now = snapshot(canvas, map), prev = SEEN[map.id]; SEEN[map.id] = now;
   let pendQ = false; try{ pendQ = typeof pl2HasMapMoments === 'function' && pl2HasMapMoments(map.id); }catch(e){}
-  const none = ()=> ({newDone:[], newVis:[], chance:new Set(), newScales:[], newSubs:[], cleared:false, nextOpen:false});
+  pendQ = pendQ || !!canvas.querySelector('.map-gate.is-opening');
+  const none = ()=> ({newDone:[], newVis:[], chance:new Set(), newScales:[], newSubs:[], cleared:false});
   if(!prev){ if(pendQ) playReturn(map.id, none(), progress); return; }
   let d = {newDone:[...now.done].filter(k=> !prev.done.has(k)), newVis:[...now.vis].filter(k=> !prev.vis.has(k) && !now.done.has(k)), chance:new Set([...now.all].filter(k=> !prev.all.has(k))),
-    newScales:[...now.scales].filter(k=> !prev.scales.has(k)), newSubs:[...now.subs].filter(k=> !prev.subs.has(k)), cleared:now.cleared && !prev.cleared, nextOpen:now.nextOpen && !prev.nextOpen};
+    newScales:[...now.scales].filter(k=> !prev.scales.has(k)), newSubs:[...now.subs].filter(k=> !prev.subs.has(k)), cleared:now.cleared && !prev.cleared};
   if(d.newDone.length > 4){ if(!pendQ) return; d = none(); }
-  if(pendQ || d.newDone.length || d.newVis.length || d.newScales.length || d.newSubs.length || d.cleared || d.nextOpen) playReturn(map.id, d, progress);
+  if(pendQ || d.newDone.length || d.newVis.length || d.newScales.length || d.newSubs.length || d.cleared) playReturn(map.id, d, progress);
 };
 const WORLD_KEY = 'bramblewood_fxe_world_v1';
 M.hooks.mapWorldShown = function(mainEl, env){
@@ -24116,6 +24102,7 @@ css('titles', `
 .fxg-tb-tail.l{clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 36% 50%);} .fxg-tb-tail.r{clip-path:polygon(0 0, 100% 0, 64% 50%, 100% 100%, 0 100%);}
 .fxg-tb-name{font:400 var(--fs)/1.1 'MedievalSharp', 'Baloo 2', Georgia, serif; letter-spacing:.02em; white-space:nowrap; text-shadow:0 2px 0 rgba(0,0,0,.5), 0 0 18px var(--glow); perspective:400px;}
 .fxg-tb-shine{position:absolute; inset:0; overflow:hidden; pointer-events:none;} .fxg-tb-shine i{position:absolute; top:-30%; bottom:-30%; width:26%; left:-40%; transform:skewX(-22deg); background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);}
+.fxg-paid{position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px;} .fxg-paid span{display:inline-flex; align-items:center; gap:4px; padding:5px 14px; border-radius:999px; background:rgba(20,14,8,.82); color:#fff3d6; border:1px solid var(--trim); font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;} .fxg-paid svg{width:18px; height:18px;}
 .fxg-sub{position:relative; z-index:2; font:800 max(11px, calc(var(--fs)*.3))/1.2 'Baloo 2', system-ui, sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--ink); text-shadow:0 2px 5px rgba(0,0,0,.9); margin-top:calc(var(--fs)*.3); display:flex; align-items:center; gap:10px; white-space:nowrap;}
 .fxg-sub::before, .fxg-sub::after{content:''; width:calc(var(--fs)*.9); height:2px; background:linear-gradient(90deg, transparent, var(--trim));} .fxg-sub::after{transform:scaleX(-1);}
 .fxg-ti-wrap{position:relative; padding:calc(var(--fs)*.2) calc(var(--fs)*.7);}
@@ -24260,6 +24247,8 @@ M.mapTitle = function(host, opts){ opts = opts || {}; const g = G(); if(!g) retu
     (PARTICLES[T.p] || PARTICLES.leaves)(L, opts.lite ? 14 : 28, 2800);
     if(opts.grand !== false) (opts.extra || []).concat(T.grand).forEach(n=> GRAND[n] && call(()=> GRAND[n](L, T, {ms:4400, lite:!!opts.lite, delay:n === 'dragonShadow' ? 1200 : 0})));
     const {tl} = TITLES[style](L, T, Object.assign({name:'Bramblewood'}, opts, {variant: opts.variant !== undefined ? opts.variant : T.variant}));
+    if((opts.paid || []).length){ const tt = L.querySelector('.fxg-tt'); tt.insertAdjacentHTML('beforeend', `<div class="fxg-paid">${opts.paid.map(x=> `<span>${x}</span>`).join('')}</div>`);
+      tl.from(tt.querySelectorAll('.fxg-paid span'), {opacity:0, y:12, scale:.6, duration:.4, stagger:.14, ease:'back.out(2.2)'}, 1.1); }
     const hurry = ()=> tl.timeScale(14)  ; try{ host && host.addEventListener && host.addEventListener('pointerdown', hurry, {once:true}); }catch(e){}
     return new Promise(res=>{ tl.eventCallback('onComplete', ()=>{ g.to(L, {opacity:0, duration:.6, onComplete:()=>{ try{ host.removeEventListener('pointerdown', hurry); }catch(e){} done(L); opts.onDone && call(opts.onDone); res(); }}); }); }); };
   return opts.delay ? wait(opts.delay).then(go) : go(); };
@@ -25686,7 +25675,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1bbb5b07a3", "es": "assets/lang/es.js?v=4b55d3d93e", "fr": "assets/lang/fr.js?v=55ee7fd238", "id": "assets/lang/id.js?v=799f3c224f", "it": "assets/lang/it.js?v=2048792065", "ja": "assets/lang/ja.js?v=36e3a22cbc", "ko": "assets/lang/ko.js?v=e570ae70ea", "pt": "assets/lang/pt.js?v=40e743d79b", "ta": "assets/lang/ta.js?v=b8e431f3ae", "tl": "assets/lang/tl.js?v=641de58530", "zh-Hans": "assets/lang/zh-Hans.js?v=af61b0cd09", "zh-Hant": "assets/lang/zh-Hant.js?v=2929c6f0c0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9b93e3c33a", "es": "assets/lang/es.js?v=3616e61ed3", "fr": "assets/lang/fr.js?v=3ca7d37207", "id": "assets/lang/id.js?v=cc528c4867", "it": "assets/lang/it.js?v=0d45292d75", "ja": "assets/lang/ja.js?v=863dc07deb", "ko": "assets/lang/ko.js?v=04db7f0df2", "pt": "assets/lang/pt.js?v=2a4e025956", "ta": "assets/lang/ta.js?v=04c188627e", "tl": "assets/lang/tl.js?v=907ebf21b4", "zh-Hans": "assets/lang/zh-Hans.js?v=412aac3edf", "zh-Hant": "assets/lang/zh-Hant.js?v=bcf11cafd8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28691,7 +28680,6 @@ const TEXT =  {
   "ui.sk-e10-throng": "While the field holds {n} or more units (both sides): {skills}.",
   "ui.sk-e10-thr-codex": "Plain, it gives +2/+2. It turns on and off as the count changes. Deaths count tokens too, not Structures; units count every row, not Structures or a riding Parasite.",
   "ui.res4-trail-name": "Trail Mix Trek",
-  "ui.res4-trail-short": "Trek",
   "ui.res4-stickers": "Stickers",
   "ui.res4-tr-sub": "{month}'s road · resets on the 1st",
   "ui.res4-tr-done": "all 30 tiers",
@@ -29841,7 +29829,6 @@ const TEXT =  {
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
   "ui.sk-huge-one": "On this board it takes 1 slot. It takes your next turn's play too.",
   "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
-  "ui.nav3-road": "Road",
   "ui.nav3-layout-a": "Bottom tabs",
   "ui.nav3-layout-b": "Top bar",
   "ui.nav3-layout-c": "Home tiles",
@@ -29932,9 +29919,8 @@ const TEXT =  {
   "ui.engprev-miss": "a miss",
   "ui.engprev-sure-miss": "This swing always misses {name}",
   "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
-  "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
-  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.",
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.",
   "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.",
   "ui.skn-desperado": "Desperado",
   "ui.sk-desperado": "At a quarter of its Health or less: strikes twice and takes double damage.",

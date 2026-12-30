@@ -2816,7 +2816,6 @@
  "Trapdoor Spider": "Mygale maçonne",
  "Raccoon": "Raton laveur",
  "Trees come down in the gale. The Lumber arrives at the start of the next round.": "Les arbres tombent dans la bourrasque. Le Bois arrive au début de la manche suivante.",
- "Trek": "Rando",
  "Tribute": "Tribut",
  "Trickster Fox": "Renard filou",
  "Trigger Test: Mender": "Test déclencheur : Guérisseur",
@@ -5269,9 +5268,7 @@
  "a miss": "un coup dans le vide",
  "This swing always misses {name}": "Ce coup rate toujours {name}",
  "Damage you dealt, damage you took, your biggest hit in one round.": "Dégâts infligés, dégâts subis, votre plus gros coup en un tour.",
- "Road: your map of fights.": "Route : votre carte des combats.",
  "Trek: a monthly pass with steady rewards.": "Rando : un pass mensuel aux récompenses régulières.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Les combats coûtent de l'Énergie (1 toutes les 5 min). Route : votre carte ; Rando : un pass mensuel.",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Un effet de terrain change le déroulement du combat. Ses détails se débloquent dès que vous le rencontrez en combat.",
  "Drop chance per win:": "Chance de butin par victoire :",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Une pièce décide de chaque action. Quand elle récolte : pas de coup, pas d’effet À la frappe. Bûcheronne s’y ajoute.",
@@ -7410,5 +7407,6 @@
  "Story so far": "L'histoire jusqu'ici",
  "Tap a moment to see it again.": "Touche un moment pour le revoir.",
  "Short scenes": "Scènes courtes",
- "It lies dark.": "Elle est éteinte."
+ "It lies dark.": "Elle est éteinte.",
+ "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Les combats coûtent de l'Énergie (1 toutes les 5 min). Le 🚐 est un pass mensuel."
 }
