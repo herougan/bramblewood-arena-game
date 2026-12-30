@@ -1,3 +1,9 @@
+## 2026-12-30 Package OPT2 part A: fewer waits for the server (owner 19:06)
+- **Nothing changes for players yet.** Counted from one day's log: a signed-in start sends 19 requests and is in step after 3.8 s (5.9 s with an expired sign-in); 61% of all requests had to open a new line to Virginia (three trips of 240 ms).
+- **Waits for your "apply it" (OPT2-1):** `start_up_v1`, one read-only answer for all of it, with the player's own rights; an unchanged part costs a few bytes. Local check: `bash supabase/proposed/opt2-check/check_local.sh`, 56 of 56.
+- **Plans:** card edits from a file made at each release; saves that send less and survive a closed tab; the move to Singapore as a step list (OPT10X-1). `docs/design/opt2-2026-12-30.md`, `docs/design/opt2-region-move.md`.
+- **Found on the way:** an account with more than 1,000 different cards would lose sight of the rest on a load (the largest has 902); a win's Leaves are lost if the tab closes within 10 s. Both are part B. `perf_events` has been live since 12-17 without a sender.
+- **Code:** `bramblewood-start.js` (the versions, not in the build yet); test `tests/opt2-2026-12-30.js`.
 ## 2026-12-30 Package SKILLS3: Muster and Unleash (owner 11:47, 17:40)
 - **New for card design, on no card yet:** Muster brings a random unit card from your hand onto the field, unpaid: any unit, or one that fits what you ask (Wait, cost, Attack, Health, Armor, an archetype or species, a skill). "The enemy musters" does it from the enemy's hand onto its side. Unleash goes off only when the card is played from the hand; a mustered card, a hatched egg or a summoned leader has On Emerge, never Unleash; a revived unit has neither. The help of all three says so.
 - **One rule in every mode:** Muster takes only from the hand of the player who owns the unit: in co-op that player's hand and row, for a raid ally (no hand) nothing.
