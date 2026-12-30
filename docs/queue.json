@@ -3794,6 +3794,20 @@
    "updated": "2026-12-31T07:39:23",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT7",
+   "kind": "package",
+   "branch": "opt7",
+   "worktree": "/home/claude/wt-opt7",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T07:40:38",
+   "updated": "2026-12-31T07:40:39",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
