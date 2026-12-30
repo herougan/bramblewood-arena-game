@@ -7608,6 +7608,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         rarity:'common', token:true, sk2Palisade:true, archetypes:['Structure'], species:[], effects: Object.assign({}, SK2.fortifyEffects || {})}; }
     return id;
   }
+  const FORTIFY_ARMOR_MAX = 2;
   const FORTIFY_PARTS = ['health', 'thorns', 'regen', 'bolt', 'shield', 'armor'], UNFORTIFY_PARTS = ['vulnerable', 'health'];
   function fortifyParts(v, neg){ const out = {}, keys = neg ? UNFORTIFY_PARTS : FORTIFY_PARTS; if(v === true && neg) return {vulnerable: 1}; if(!v) return out;
     if(typeof v === 'object'){ keys.forEach(k=>{ const n = Math.abs(Math.round(Number(v[k])||0)); if(n > 0) out[k] = n; }); return out; }
@@ -7645,7 +7646,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(p.regen) pl.castleRegen = (pl.castleRegen||0) + p.regen;
       if(p.bolt) pl.castleBolt = (pl.castleBolt||0) + p.bolt;
       if(p.shield) pl.hq.shield = (pl.hq.shield||0) + p.shield;
-      if(p.armor) pl.hqArmor = (pl.hqArmor||0) + p.armor; }
+      if(p.armor){ p.armor = Math.max(0, Math.min(p.armor, FORTIFY_ARMOR_MAX - ((pl.eng27Fort || {}).armor || 0)));
+        if(p.armor) pl.hqArmor = (pl.hqArmor||0) + p.armor; else delete p.armor; }
+      if(!Object.keys(p).length) return p; }
     { const f = pl.eng27Fort = pl.eng27Fort || {}; Object.keys(p).forEach(k=>{ const kk = neg && k === 'health' ? 'minusHealth' : k; f[kk] = (f[kk]||0) + p[k]; }); }
     if(recordEvents && events) events.push({type:'fortify', side:sideOf(pid), uid:src.uid, defId:src.defId, parts:p, neg: neg || undefined, fort: Object.assign({}, pl.eng27Fort), hp:pl.hq.hp, maxHp:pl.hq.maxHp, shield:pl.hq.shield||0});
     return p;

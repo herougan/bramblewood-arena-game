@@ -49,7 +49,7 @@ async function browser() {
     const F = await pg.evaluate(() => { const defs = getCardDefs(), id = 'ant-scout', d2 = Object.assign({}, defs, { 'zz-forest': Object.assign({}, defs[id], { id: 'zz-forest', effects: { forestry: 1 }, levelSkills: {} }) });
       const h = ui19McSkillsHTML('m1', [id, 'zz-forest'], d2, () => true, 'm1', []), el = document.createElement('div'); el.innerHTML = h; const li = el.querySelector('[data-ui19-skill="forestry"]');
       return { cls: li ? li.className : null, pill: li ? !!li.querySelector('.ui35-pill.is-dni') : false, first: el.querySelectorAll('.ui19-sk-list > li').length }; });
-    ok(F.cls && /is-dni/.test(F.cls) && F.pill, '2. Forestry on Map 0 is Don\'t include (black, with its pill): ' + JSON.stringify(F));
+    ok(F.cls && /is-focus-remove/.test(F.cls) && !F.pill, '2. Forestry on Map 0 is To remove, as any skill its sheet lacks (EDITMAP1, 2026-12-31: the owner\'s table gives it to Map 21): ' + JSON.stringify(F));
     ok(D[0].legend.length === 4 && !D[0].legend.some(t => /include|suggest/i.test(t)), '2. SKALIGN1: the legend has 4 entries (new, to add, to remove, carried): ' + D[0].legend);
     const G = D.find(d => d.id === 'mc'), carried = G.keys.filter((k, i) => G.cats[i] === 5);
     ok(G && G.keys[0] === 'flying' && carried.length > 0, '2. Gannet Cliffs (wind, alpine): Flying is the first tile of the sheet list (NEW!): ' + carried.slice(0, 4));

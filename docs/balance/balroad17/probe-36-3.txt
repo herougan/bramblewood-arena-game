@@ -1,0 +1,9 @@
+T                100  hp 15 sh 18 r 9.9  
+T noSulphur      100  hp 15 sh 18 r 9.3  
+T noFog          100  hp 15 sh 18 r 9.8  
+T none          98.8  hp 15 sh 18 r 8.7  
+T kinds         96.3  hp 15 sh 18 r 13.5  
+T as 36-2       73.8  hp 15 sh 18 r 12.4  
+36-2 itself     73.8  hp 15 sh 18 r 12.4  
+36-2 sulphur    96.3  hp 15 sh 18 r 13.5  
+36-2 noKinds     100  hp 15 sh 18 r 9.3  

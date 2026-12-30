@@ -56,7 +56,8 @@ ok(rule('ml', '15-3').phase === 'day' && !rule('ml', '15-3').tallGrass && !rule(
 ok(!rule('mr', '13-1').undergrowth && !rule('mr', '13-1').canopy && rule('mr', '13-1').field === 'rain', '4. The Redwood Deep 13-1: Spring Rain (Fern Thicket names Evasive, Map 15; High Canopy Bounty, Map 24)');
 // 2026-12-03 (PACKS3b, FIELD4-1 a): Dune Jackal carries Dry, so Dry premieres on the Glass Dunes and the Sandstorm is back there (18-4's Sand Veil included);
 // the boss is tuned to Quicksand 3, as the blinding Sandstorm names Keen Sense, Sonar and Storm. Was: no Sandstorm before the Pale Desert.
-ok(at('dry') <= 19 && rule('md', '18-1').sandstorm === true && rule('md', '18-4').boon === 'sandVeil' && rule('md', '18-4').sandstorm === true && rule('md', '18-7').sandstorm !== 'blind', '4. the Sandstorm is back on the Glass Dunes (Dry premieres on Map 19: Dune Jackal); 18-4 Sand Veil has its storm; the boss does not blind');
+// 2026-12-31 (BALROAD17-9): off 18-1 (19-1), the map's first fight, too hard; 18-3, 18-4, 18-6 and 18-7 keep it
+ok(at('dry') <= 19 && rule('md', '18-4').boon === 'sandVeil' && rule('md', '18-4').sandstorm === true && rule('md', '18-7').sandstorm !== 'blind', '4. the Sandstorm is back on the Glass Dunes (Dry premieres on Map 19: Dune Jackal); 18-4 Sand Veil has its storm; the boss does not blind');
 // 2026-12-19 (FIELDFIX1): Mountain Climber premieres on Map 28 now, so Icefall left the Scout Camp (Map 24) too
 ok(rule('mi', '17-A-2').field === 'frozen' && !rule('mi', '17-A-2').icefall && !rule('mv', '11-A-2').icefall && rule('mv', '11-A-2').undergrowthAs === 'prairieGrass', '4. Icefall (Mountain Climbers) is on neither the Ice Hollow nor the Scout Camp (Prairie Grass there)');
 ok(!rule('mj', '10-A-2').fogOfWar && rule('mj', '10-A-2').awash === true && !rule('m4', '8-2').fogOfWar, '4. no Fog of War (True Sight is on no card) on Maps 16 and 33');
