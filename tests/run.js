@@ -240,6 +240,8 @@ solo.forEach(t => queue.splice(queue.indexOf(t), 1));
 // browser tests or a simulation never run beside it (timing checks failed at load 8-9); its time limit starts once it holds the lock
 const LOCK_UI = process.env.CI !== 'true' && !process.env.PIPELINE_LOCK_HELD && !process.env.BW_NO_LOCK;
 const LOCK_WAIT = +process.env.BW_LOCK_WAIT || 3600;
+// 2026-12-31 (LAG4): a test that times frames, loading or the main thread runs alone (class ui); the others share two lanes (class test)
+const TIMED = t => SOLO.has(t.file) || /perf|lag\d|startcost|stage|opt\d|animspeed|poll\d|loadcut|codexlag/i.test(t.file);
 // 2026-12-24 (E2E-RPG): a long browser test that takes and gives back the lock per segment itself (each segment under locked.sh), so other packages' tests run between its segments
 const SELF_LOCK = new Set(['tests/e2e/rpg_flow_2026_12_24.py']);
 const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
@@ -251,7 +253,7 @@ function runOne(t) {
     const locked = LOCK_UI && isBrowser(t) && !SELF_LOCK.has(t.file);
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
     const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
-    const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', 'ui', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
+    const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', TIMED(t) ? 'ui' : 'test', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
       : spawn(t.cmd, argv, { cwd: ROOT, env });
     let out = '';
     // 2026-11-12: a hung test stalled the 11-12 suite for its whole 2-hour limit; one test may take 10 min (BW_TEST_TIMEOUT seconds), then it fails
