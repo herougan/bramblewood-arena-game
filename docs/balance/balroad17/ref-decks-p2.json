@@ -1,0 +1,252 @@
+{
+ "note": "BALROAD17 part 2: tools/balroad17/refcheck.js, 400 games a fight on seed 700000 (p2-ref2.jsonl)",
+ "road": {
+  "9": {
+   "score": 76,
+   "level": 0,
+   "generated": "2026-12-30",
+   "from": "the Map 8 deck, cut to what the player holds at Map 9",
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "pond-paddler",
+     "name": "Pond Paddler",
+     "n": 3
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "n": 4
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "name": "Glintsnatch Magpie",
+     "n": 4
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "n": 1
+    },
+    {
+     "id": "river-dolphin",
+     "name": "River Dolphin",
+     "n": 1
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "n": 1
+    },
+    {
+     "id": "fen-mink",
+     "name": "Fen Mink",
+     "n": 1
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "n": 3
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "n": 1
+    }
+   ]
+  },
+  "11": {
+   "score": 80.4,
+   "level": 3,
+   "generated": "2026-12-30",
+   "from": "the Map 17 deck, cut to what the player holds at Map 11",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "mist-net-otter",
+     "name": "Mist-net Otter",
+     "n": 1
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "name": "Glintsnatch Magpie",
+     "n": 1
+    },
+    {
+     "id": "fen-mink",
+     "name": "Fen Mink",
+     "n": 3
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 2
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "n": 1
+    }
+   ]
+  },
+  "19": {
+   "score": 72.1,
+   "level": 3.72,
+   "generated": "2026-12-30",
+   "from": "the Map 25 deck, cut to what the player holds at Map 19",
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 2
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 1
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 3
+    },
+    {
+     "id": "tsetse-drainer",
+     "name": "Tsetse Fly",
+     "n": 1
+    }
+   ]
+  },
+  "21": {
+   "score": 83.9,
+   "level": 4.08,
+   "generated": "2026-12-30",
+   "from": "the Map 25 deck, cut to what the player holds at Map 21",
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "optio-of-the-ford",
+     "name": "Optio of the Ford",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    }
+   ]
+  }
+ }
+}
