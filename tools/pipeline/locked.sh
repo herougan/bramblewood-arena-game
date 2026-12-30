@@ -3,11 +3,13 @@
 # waiting for it, so a hand-run tool (skirmish_pass.js measure, bench.js, deck1) never plays beside another agent's sims on the 2 cores.
 # 2026-12-15 (package AGENT2): browser and timing tests take the same lock (--class ui; tests/run.js does it for each browser test), so
 # two packages never run e2e at once; it refuses below 3 GB free (BW_DISK_MIN_GB) and runs tools/hooks/guard.py on the command.
-#   bash tools/pipeline/locked.sh [--class sim|ui] <command> [args...]
+# 2026-12-31 (LAG4): two lanes. "test" takes either one, so two behaviour tests run side by side (they mostly wait on animations: five jobs queued while the machine stood at load 0.7);
+# "ui" takes both and runs alone: anything that times frames, loading or the main thread. An older copy of this file knows only the first lane, and still never overlaps with "ui".
+#   bash tools/pipeline/locked.sh [--class sim|ui|test] <command> [args...]
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CLASS=sim
-if [[ "${1:-}" == "--class" ]]; then CLASS="${2:?--class sim|ui}"; shift 2; fi
+if [[ "${1:-}" == "--class" ]]; then CLASS="${2:?--class sim|ui|test}"; shift 2; fi
 python3 "$ROOT/tools/agent/disk.py" --need "${BW_DISK_MIN_GB:-3}" >&2 || exit 75
 python3 "$ROOT/tools/hooks/guard.py" --bash "$*" || exit 2
 if [[ -n "${PIPELINE_LOCK_HELD:-}" ]]; then echo "locked.sh: holding the lock [already held]" >&2; exec "$@"; fi # a second flock here would wait on itself
@@ -19,7 +21,12 @@ LOCK="${PIPELINE_LOCK:-$COMMON/bramble-pipeline.lock}"
 if [[ "$CLASS" == sim && -z "${PIPELINE_LOCK:-}" ]]; then LOCK="$COMMON/bramble-sim.lock"; renice -n 10 -p $$ >/dev/null 2>&1; fi
 exec 9>>"$LOCK"
 echo "locked.sh: waiting for the lock ($(tr '\n' ' ' < "$LOCK" | tail -c 120))..." >&2
-flock 9
+LANE2="${LOCK%.lock}-2.lock"
+case "$CLASS" in
+  test) exec 8>>"$LANE2"; while :; do flock -n 9 && { exec 8>&-; break; }; flock -n 8 && { exec 9>&-; LOCK="$LANE2"; break; }; sleep 0.5; done ;;
+  ui) exec 8>>"$LANE2"; flock 9; flock 8 ;;
+  *) flock 9 ;;
+esac
 : > "$LOCK"; echo "locked [$CLASS] '$*' pid $$ since $(date +%H:%M:%S) in $ROOT" >> "$LOCK"
 echo "locked.sh: holding the lock [$CLASS]" >&2 # tests/run.js starts a test's time limit at this line
 export PIPELINE_LOCK_HELD=1 PIPELINE_LOCK_CLASS="$CLASS"
