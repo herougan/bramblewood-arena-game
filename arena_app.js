@@ -45511,10 +45511,10 @@ function showPlacementPreview(row, side){
   // cardTileHTML's real waitbadge, and never included it at all — so a card with a real Wait
   // showed no hint of that during the whole drag, only once it actually landed. Mirrors
   // cardTileHTML's own waitbadge exactly so the preview genuinely previews what you're about to get.
-  ghost.innerHTML = `<div class="card-tile ${rarityTierClass(d.rarity)} ${biomeClass(d)}" style="--rarity-a:${rA}; --rarity-b:${rB}">
+  ghost.innerHTML = `<div class="card-tile ${cardFrameClasses(d, {})} ${rarityTierClass(d.rarity)} ${biomeClass(d)}" style="--rarity-a:${rA}; --rarity-b:${rB}">
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}
     <div class="ico">${cardIcoHTML(d)}</div><div class="rarity-band"></div>${nmHTML(d.name||'', null, d.wait) /* UI20 */}
-    <div class="stats"><span class="atk${atkPlateCls(d)}${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}">${atkGlyphOf(d)}${d.attack}</span><span class="hp">❤${d.health}</span>${armorRowOf(d)}</div>
+    <div class="stats"><span class="atk${atkPlateCls(d)}${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}"><i class="sg">${atkGlyphOf(d)}</i>${cfNum(d.attack)}</span><span class="hp"><i class="sg">❤</i>${cfNum(d.health)}</span>${armorRowOf(d)}</div>
   </div>`;
   if(actualSide==='center'){
     const centerSlot = row.querySelector('.center-slot-empty');
@@ -48102,7 +48102,7 @@ function fogPopHTML(boardEl){
 }
 // A live status patch must not light up a fogged card: take the status classes off again.
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield)$/.test(k)) el.classList.remove(k); }); // + VFXG's Desperado mark (2026-12-09)
+  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield|pl1-lethal)$/.test(k)) el.classList.remove(k); }); // + VFXG's Desperado mark (2026-12-09)
 }
 // The drifting layer: one for the enemy side, a bank per out-of-reach column (positions read from the row's own cells).
 let fogVisHooked = false;
@@ -50451,7 +50451,8 @@ function updateHqHpDisplay(side, hpOverride){
   // convention fixes both: it now matches every other card's own HP badge, and the
   // shorter string no longer overflows on mobile.
   const hpText = el.querySelector('.hp');
-  if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${Math.max(0,hp)}`;
+  const own = (castleCharOf(m, pid) || {}).health; // 2026-12-31 (package CARDFACE1): as cardTileHTML writes it (arrow, three digits)
+  if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${hpStatHTML(Math.max(0,hp), hp, hq.maxHp, own != null ? own : hq.maxHp)}`;
   updateCastleCracks(el, hp, hq.maxHp);
   updateHpRibbon(side, hp);
   castleShieldSync(side, hpOverride!==undefined && m.displayHqShield ? m.displayHqShield[side] : undefined);
@@ -50740,7 +50741,7 @@ function isFireDef(d){ return !!(d && !isMagicDef(d) && (d.dmgType === 'heat' ||
 const ATK_ELEM_GLYPH = {heat:'🔥', cold:'❄️', acid:'🧪', poison:'☠️', decay:'🍂', magic:'🪄', water:'💧', stone:'🪨', metal:'⚙️', shock:'⚡'};
 function atkElementOf(d){ if(!d) return null; if(isMagicDef(d)) return 'magic'; const t = d.dmgType === 'fire' ? 'heat' : d.dmgType; return t && ATK_ELEM_GLYPH[t] ? t : null; }
 function atkGlyphOf(d){ const k = atkElementOf(d); return k ? ATK_ELEM_GLYPH[k] : '⚔'; }
-function atkPlateCls(d){ const k = atkElementOf(d); return k ? ' atk-' + (k === 'heat' ? 'fire' : k) : ''; }
+function atkPlateCls(d){ const k = atkElementOf(d); return k ? ' atk-el atk-' + (k === 'heat' ? 'fire' : k) : ''; }
 function updateCardAtkDisplay(uid){
   const el = boardCardEl(uid); const c = currentCardByUid(uid); if(!el || !c) return;
   const a = el.querySelector('.stats .atk'); if(!a) return;
@@ -50766,7 +50767,8 @@ const PL2_BOUNCE = new WeakMap();
 function pl2StatNum(el){ const m = /(-?\d+)\s*$/.exec((el && el.textContent || '').trim()); return m ? Number(m[1]) : null; }
 function pl2WrapNum(el){
   // the number is the plate's last text (after the <i class="sg"> glyph), or the .amend-up / -down span when it is amended
-  const sp = el.querySelector('.amend-up, .amend-down, .d3'); if(sp){ sp.classList.add('pl2-num'); return sp; }
+  const sp = el.querySelector('.amend-up, .amend-down, .d3'); if(sp){ // 2026-12-31 (package CARDFACE1): scale an inner span, or the transformed one anchors its own arrow on the number
+    let i = sp.querySelector('.pl2-num'); if(!i){ i = document.createElement('span'); i.className = 'pl2-num'; i.textContent = sp.textContent; sp.textContent = ''; sp.appendChild(i); } return i; }
   const tn = [...el.childNodes].reverse().find(n=> n.nodeType === 3 && /\d/.test(n.nodeValue)); if(!tn) return null;
   const s = document.createElement('span'); s.className = 'pl2-num'; s.textContent = tn.nodeValue; el.replaceChild(s, tn); return s;
 }

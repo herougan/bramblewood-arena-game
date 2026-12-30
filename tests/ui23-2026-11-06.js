@@ -28,7 +28,7 @@ ok(/#editorOverlay \.modal\.has-ce-side\{width:min\(95vw, 1400px\)/.test(tpl) &&
 // ---- 1/18 heart, engine
 { const heart = new Function(fnSrc('vis3ShieldAmount') + fnSrc('ui23HeartOf') + 'return ui23HeartOf;')();
   ok(heart({hp: 1, shield: 4}) === 5 && heart({hp: 3, shield: 2}) === 5 && heart({hp: 1, shield: 0}) === 1 && heart({hp: 2, shield: 1, tempHp: 2}) === 5, '1/18: the heart is Health + Shield (with Shell / Bolster temporary Health)'); }
-ok(/vis3ShieldAmount\(c\) > 0 \? 'has-shield'/.test(app) && /* 2026-12-31 (CARDFACE1-1): the heart is the Health shape itself now, its rim blue (#6cc4ff); was a hue-rotated heart glyph */ /\.board-card\.has-shield \.card-tile \.stats \.hp\{--cf-bg:url\("[^"]*%236cc4ff/.test(tpl), '1/18: blue heart while any Shield is left');
+ok(/vis3ShieldAmount\(c\) > 0 \? 'has-shield'/.test(app) && /* 2026-12-31 (CARDFACE1-1): the heart is the Health shape itself now, its rim blue (#6cc4ff), not on a fogged enemy; was a hue-rotated heart glyph */ /\.board-card\.has-shield:not\(\.is-fogged\) \.card-tile \.stats \.hp\{--cf-bg:url\("[^"]*%236cc4ff/.test(tpl), '1/18: blue heart while any Shield is left');
 { const U = (id, effects)=> ({id, name: id, attack: 0, health: 10, wait: 5, cost: 0, effects: effects || {}});
   const defs = Object.assign({}, H.loadCardDefs(), {'ui23-w': U('ui23-w')}), so = id=> id === 1 ? 'A' : 'B';
   const mk = ()=>{ const e = E.makeSimEngine(defs, E.mulberry32(3), {recordEvents: true, battleMode: 'open', rules: {}}); const P = {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})};
