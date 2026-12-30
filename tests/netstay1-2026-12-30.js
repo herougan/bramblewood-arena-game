@@ -28,11 +28,13 @@ ok(!/serviceWorker\s*\.\s*register/.test(src) && !/http-equiv=["']refresh/i.test
   await L.sleep(2500);
 
   await pg.evaluate(()=>{ const m = document.querySelector('.conquest-main'); m.scrollTop = 120; window.__main = m; window.__y = m.scrollTop; });
+  await pg.evaluate(()=>{ window.__said = []; const t = showToast; showToast = (m, k)=>{ window.__said.push(String(m)); return t(m, k); }; });
   await cycle();
   ok(await alive() && !navs, 'map: offline and back, no reload');
   ok(await pg.evaluate(()=> window.__main.isConnected && window.__main.scrollTop === window.__y), 'map: the same map, not scrolled');
   ok(await pg.evaluate(()=> !!document.querySelector('#versionBanner.is-update')), 'a new version shows the small notice');
-  ok(await pg.evaluate(()=> document.querySelectorAll('.toast-host .toast').length) <= 1, 'at most one quiet line about it');
+  const said = await pg.evaluate(()=> window.__said);
+  ok(said.length <= 1, 'at most one quiet line about it ' + JSON.stringify(said));
 
   const redraw = await pg.evaluate(()=>{ const m = document.querySelector('.conquest-main'); m.scrollTop = 120; const y = m.scrollTop;
     const inp = document.createElement('input'); document.getElementById('playSubBody').appendChild(inp); inp.value = 'typed'; inp.focus(); netRedraw(); const held = inp.isConnected && inp.value === 'typed';
@@ -40,13 +42,14 @@ ok(!/serviceWorker\s*\.\s*register/.test(src) && !/http-equiv=["']refresh/i.test
   ok(redraw.held, 'a cloud save arriving while you type redraws nothing');
   ok(redraw.after === redraw.y, 'and a redraw keeps the map scroll (' + redraw.y + ' -> ' + redraw.after + ')');
 
-  await pg.evaluate(async()=>{ switchTab('deck'); await new Promise(r=> setTimeout(r, 800)); const id = Object.keys(myDeckCounts)[0]; myDeckCounts[id]++; markDeckDirty(); window.__deck = JSON.stringify(myDeckCounts); });
+  await pg.evaluate(async()=>{ switchTab('deck'); await new Promise(r=> setTimeout(r, 800)); window.__was = Object.assign({}, myDeckCounts); const id = Object.keys(myDeckCounts)[0]; myDeckCounts[id]++; markDeckDirty(); window.__deck = JSON.stringify(myDeckCounts); });
   await cycle();
   ok(await alive() && !navs && await pg.evaluate(()=> deckDirty && JSON.stringify(myDeckCounts) === window.__deck && currentTab === 'deck'), 'deck editor: the unsaved change is still there');
 
-  await pg.evaluate(async()=>{ deckDirty = false; playSubTab = 'arena'; switchTab('play'); await startMatch('ai'); await new Promise(r=> setTimeout(r, 1500)); window.__m = matchState; });
+  await pg.evaluate(async()=>{ myDeckCounts = window.__was; deckDirty = false; playSubTab = 'arena'; switchTab('play'); await startMatch('ai'); await new Promise(r=> setTimeout(r, 1500)); window.__m = matchState; });
   await cycle();
-  ok(await alive() && !navs && await pg.evaluate(()=> !!window.__m && matchState === window.__m), 'fight: the same fight goes on');
+  ok(await pg.evaluate(()=> !!window.__m), 'a fight starts');
+  ok(await alive() && !navs && await pg.evaluate(()=> matchState === window.__m), 'fight: the same fight goes on');
   ok(!pg.errs.filter(e=> e.startsWith('pageerror')).length, 'no page errors ' + pg.errs.slice(0, 3).join(' | '));
   await b.close(); s.close();
   console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

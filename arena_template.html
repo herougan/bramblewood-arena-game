@@ -8370,6 +8370,7 @@
   /* 2026-12-30 (package PERFPACK1, owner C-1): the opener is opaque and full screen, so the page under it is not painted and its loops wait
      (the Conquest map's parallax, water and pulses kept running behind every card) */
   html.po2-open #appWrap{visibility:hidden;}
+  html.po2-open .weather-leaf:not(.star-particle){display:none;} /* the leaves fall behind the opener, each its own layer (a timer removes them) */
   html.po2-open #appWrap, html.po2-open #appWrap *, html.po2-open #appWrap *::before, html.po2-open #appWrap *::after{animation-play-state:paused !important;}
   .po2-art{position:absolute; left:9%; right:9%; top:9%; height:56%; border-radius:10px; background:#2b1d3a center/cover no-repeat; image-rendering:pixelated; box-shadow:inset 0 0 0 3px rgba(255,255,255,.75), 0 4px 10px rgba(60,20,80,.35);}
   .po2-label{position:absolute; left:6%; right:6%; bottom:9%; display:flex; flex-direction:column; align-items:center; gap:0; padding:8px 6px 7px; border-radius:12px; background:linear-gradient(180deg, #5a2d7a, #3a1a55); color:#fff; box-shadow:0 0 0 2px #ffd98a, 0 6px 14px rgba(40,10,60,.4); text-align:center;}
