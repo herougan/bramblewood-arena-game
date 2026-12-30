@@ -3528,6 +3528,34 @@
    "updated": "2026-12-30T14:42:15",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "NAVMAP2",
+   "kind": "package",
+   "branch": "navmap2",
+   "worktree": "/home/claude/wt-navmap2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T17:24:27",
+   "updated": "2026-12-30T17:24:27",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ART33",
+   "kind": "package",
+   "branch": "art33",
+   "worktree": "/home/claude/wt-art33",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T17:31:33",
+   "updated": "2026-12-30T17:31:33",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

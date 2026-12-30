@@ -16,6 +16,33 @@
 - **Bots:** the plain foe plays like a beginner (15 cards, not 23); strong and good ones value a Rest or Drill by the hearts left, missions, a third way out, and skills at the worth paired fights gave.
 - **Code:** `EX.L5` (BOSS list, HEAL, BOON, FLOOR, START_SPAN, FX, ACT_N, ART_OUT), `R.healsNext`, `BOT.LEFT / ONE / MIS / PLAIN`, snapshot rules RV 6; `tools/rogue/loop5.js` gains coin leagues, a boss probe, a paired option probe and resumable runs (`--secs`).
 - **Decisions (DONE, reversible):** EXBAL2-1..8.
+## 2026-12-30 Small fixes before the release (coordinator)
+- The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
+- The sign-in banner: "It's okay" has room for its text again.
+
+## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
+- **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
+  - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
+  - The ribbon refers to: (a) Balatro, small signals that stack up into an event · (b) Peak-end rule
+  - "Next" stays in view under a long list of won cards. Refers to: (a) Clash Royale, a reward flow in a few taps · (b) Fitts's law
+- **Players:** once the fog is off a map's road, the next map stands on it as a stop with a small lock; a tap says which fights still open it. The arrows at the bottom are hidden until Map 21 is open. Every open map is in the list under the map's name, with its number.
+  - Refers to: (a) Slay the Spire, a route map where the next stop is on the road itself · (b) Recognition rather than recall (Nielsen, 6)
+- **Players:** the road and the Trek share one stage: same size, same ground, nothing jumps or fades behind. The Road / Expedition / Trek tabs are gone: the Trek is the 🚐 at the top right (tap again for the road), the Expedition is entered from the main menu. On a computer every page's tabs start beside the left menu.
+  - Refers to: (a) Hearthstone, the interface as one physical object · (b) Consistency and standards (Nielsen, 4)
+- **Players:** Leaves show at the shops, the Forge, the Nest and the Guild; Energy where a fight costs some, or when you have less than a fight costs on your map. Your picture's menu always has the Energy count and opens its panel.
+  - Refers to: (a) Marvel Snap, made for a phone · (b) Aesthetic and minimalist design (Nielsen, 8)
+- (The references name what each change is like; the owner's notes, not the games, set the design.)
+- **Players:** a phone's Back closes the map list, and leaves the Trek for the road (it left the game).
+- **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
+- **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
+- **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
+- **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
+- **Backgrounds around the board:** new eye-level pictures for the same six maps.
+- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay). Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
+- **Card packs:** 15 wrapper pictures and a sample set of parts for an opening animation, not wired in yet (`docs/art/art33-2026-12-30.md`).
+- **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+
 ## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
 - **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
 - **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).

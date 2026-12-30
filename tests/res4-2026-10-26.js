@@ -76,7 +76,7 @@ function constSrc(name){ const a = src.indexOf('\nconst ' + name + ' = '); if(a 
 // ---------------- the page: reachable, no price ----------------
 { const page = fnSrc('renderTrailPage'), block = src.slice(src.indexOf('// ==== Package RES4 (2026-10-26), PROP1-2'), src.indexOf('\nfunction profileHeroHTML('));
   ok(/<div id="view-trail" hidden><\/div>/.test(tpl) && /if\(tab==='trail'\) safeRender\('Trail', renderTrailPage\);/.test(src), 'its own page (view-trail)');
-  ok(/res4TrailOpen\(\)\) add\('trek'/.test(fnSrc('homePlaces')) && /key: 'trek'/.test(src) && /switchTab\('trail'\)/.test(src), 'reachable from Home (a note) and the map Tier 2 row (NAV4)');
+  ok(/res4TrailOpen\(\)\) add\('trek'/.test(fnSrc('homePlaces')) && /'nav3Trek'/.test(src) && /switchTab\('trail'\)/.test(src), 'reachable from Home (a note) and its icon on the map (NAVMAP2, 2026-12-30; was the map Tier 2 row)');
   ok(/class="tr-road"/.test(page) && /id="trVan"/.test(page) && /res4TrailStopHTML\(i \+ 1/.test(page) && /\.tr-van\{position:absolute;[^}]*left:calc\(var\(--k\)/.test(tpl), 'a horizontal road of tiers with the camper van on it');
   ok(/class="tr-ch-list"/.test(page) && /res4TrailDaysLeft\(\)/.test(page), 'this week\'s challenges with progress, and days left');
   ok(!/\$\s*\d|USD|€|\bprice\b|4\.99/i.test(block.replace(/\/\/[^\n]*/g, '')), 'the premium lane is locked with no price');
@@ -93,7 +93,7 @@ function constSrc(name){ const a = src.indexOf('\nconst ' + name + ' = '); if(a 
 
 // ---------------- texts in 12 packs ----------------
 { const keys = Object.keys(texts.TEXT).filter(k=> /\.res4-/.test(k));
-  ok(keys.length >= 50, 'texts: ' + keys.length + ' RES4 keys');
+  ok(keys.length >= 49, 'texts: ' + keys.length + ' RES4 keys'); // 2026-12-30 (NAVMAP2): one fewer, the tab name "Trek" went
   ok(keys.every(k=> new RegExp("'" + k.replace(/[.-]/g, m=> '\\' + m) + "'").test(src)), 'texts: every RES4 key is used');
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
     const miss = keys.map(k=> texts.TEXT[k]).filter(en=> !(en in pack)); ok(!miss.length, `texts: ${code} has every RES4 text ${miss.slice(0, 3)}`); }); }

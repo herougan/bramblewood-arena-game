@@ -51,8 +51,8 @@ if(fnSrc('healMapProgress')){ const a = src.indexOf('// ---- Node ids follow the
 
 // --- 3. static: the landing
 { const r = fnSrc('renderConquestSubTab');
-  ok(/const far = healMapProgress\(\);\s*\n\s*if\(far && far\.id !== mkRoadLandedFor\)\{ mkRoadLandedFor = far\.id;/.test(r) && /!here\.sub && !worldRevealed\(\) && mains\.indexOf\(here\) < mains\.indexOf\(far\)\) conquestAutoAdvanceTo = far\.id;/.test(r), '3. the road opens on the furthest map while the world is hidden, once for each new furthest map');
-  ok(r.indexOf('const far = healMapProgress()') < r.indexOf('if(conquestAutoAdvanceTo && !matchState'), '3. before the PG step that reads conquestAutoAdvanceTo'); }
+  // 2026-12-30 (NAVMAP2, owner A3): nothing moves the view on by itself any more; the next map is a stop on the cleared one (tests/navmap2-2026-12-30.js), so it is never out of reach
+  ok(/if\(loadTutorial2Done\(\) && !matchState\) healMapProgress\(\);/.test(r) && /mapGateHTML\(gateTo/.test(r), '3. each map drawn repairs old fight names, and shows the way to the next map'); }
 ok(/^## 2026-10-23 \(package MK/m.test(fs.readFileSync(path.join(ROOT, 'docs', 'CHANGELOG.md'), 'utf8')), 'CHANGELOG entry');
 
 // ---- browser

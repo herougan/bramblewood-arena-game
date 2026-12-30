@@ -22,6 +22,9 @@ Each track works in layers: a strategy pass first (a short design doc + owner de
 5. **Also:** CPU play quality, onboarding and tutorial clarity, performance, test robustness, accessibility and translations, new species (art through the `pixellab-pull` skill), open owner decisions waiting on a build.
 Never: purchases; live database writes without "apply it". (The 11-27 11:22 pause on map-list, pack, Special and reward changes was lifted 2026-12-17 08:22: "27 Nov - no pause -> continue".)
 
+## Research first (owner 2026-12-30 17:40)
+"Always seek assistance online and not trust the pure LLM results ... bolster their repository of specific knowledge/context before attempting the given task." Every package starts with its file in `docs/knowledge/` (README there: sources with links, what failed for others, what it means for us). No file, no build. The brief names it. The owner also said: search the register for the greater items, don't let them go, and make the calls.
+
 ## Always: one look at the game's visuals and one at a page (owner 2026-12-30 15:23)
 "When continuing, by default, always consider possible gameplay visual improvements and overall UI improvements (of any page) ... develop and improve skills, then always show that you refer to (a) best-in-bred examples and (b) top principles, explicitly labelled with names."
 - **Each "continue"** picks one gameplay visual (hits, spawns, fields, bosses, card looks) and one page that has waited longest since its last look, and puts them in the work list beside the current packages. Small ones are built at once, big ones become a package.

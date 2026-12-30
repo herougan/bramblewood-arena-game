@@ -88,7 +88,8 @@ ok(/function rollEggDrop\(node, mapId, firstClear\)\{\n  const p = eggChanceFor\
   ok((four.match(/<i>/g) || []).length === 4 && !/<b>/.test(four), '5. 4 or less is still a row of logs');
   ok(/\.pips\.is-res-num b\{position:absolute; left:50%; top:50%; transform:translate\(-50%, -50%\);[^}]*color:#fff;/.test(tpl) && /\.pips\.is-res-num b\{[^}]*-webkit-text-stroke:[^}]*text-shadow:/.test(tpl),
     '5. the number sits in the centre of the icon, white with a dark outline');
-  ok((src.match(/pipsHTML\('🪵'/g) || []).length === 1 && /costParts = isCastle \? \[\] : costBadgeParts\(d\)/.test(src) && /const statCostParts = costBadgeParts\(d\);/.test(src), '5. the tile (hand, Codex, deck lists) and the detail view draw cost through costBadgeParts/pipsHTML'); }
+  // 2026-12-30: BATTLE3 draws one more, the struck-through cost of a hand card the fight makes free
+  ok((src.replace(/costbadge is-waived.*/g, '').match(/pipsHTML\('🪵'/g) || []).length === 1 && /costParts = isCastle \? \[\] : costBadgeParts\(d\)/.test(src) && /const statCostParts = costBadgeParts\(d\);/.test(src), '5. the tile (hand, Codex, deck lists) and the detail view draw cost through costBadgeParts/pipsHTML'); }
 
 // --- 6. the golden card in the opening hand
 { const defs = {a:{}, b:{}, c:{}, g:{}, 'g-plain':{derivedFrom:'g'}};
