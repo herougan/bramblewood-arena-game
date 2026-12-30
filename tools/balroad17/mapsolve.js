@@ -13,7 +13,7 @@ require('../lib/gzfs.js');
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const T = require('../road4160c/trials.js'), R = T.rules(), G = R.G, D = R.D;
 const rowsOf = fs_ => [].concat(...fs_.split(',').map(f => fs.readFileSync(path.resolve(ROOT, f), 'utf8').split('\n').filter(l => l[0] === '{').map(l => JSON.parse(l))));
-const size = d => Object.values(d).reduce((t, k) => t + k, 0), keyOf = d => Object.keys(d).sort().map(id => id + ':' + d[id]).join(','), at = r => Math.max(r.mapNo, r.unlock || 0);
+const size = d => Object.values(d).reduce((t, k) => t + k, 0), _k = new WeakMap(), keyOf = d => { let k = _k.get(d); if (k == null) _k.set(d, k = Object.keys(d).sort().map(id => id + ':' + d[id]).join(',')); return k; }, at = r => Math.max(r.mapNo, r.unlock || 0);
 const [mLo, mHi] = arg('maps', '21-40').split('-').map(Number), only = (arg('fights', '') || '').split(',').filter(Boolean), picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(arg('picks')), 'utf8')) : {};
 let rs = (+arg('seed', 1) * 7919 + 13) >>> 0; const rand = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, pickOf = a => a[Math.floor(rand() * a.length)];
 // the fights of the range, their win rate now (the mean of the base files' seeds)
@@ -22,16 +22,18 @@ Object.values(base).forEach(o => { o.win = o.w.reduce((a, b) => a + b, 0) / o.w.
 const maps = {}; Object.entries(base).forEach(([k, b]) => { (maps[b.map] = maps[b.map] || []).push(k); });
 const nodeOf = b => { const m = G.CONQUEST_MAPS.find(x => x.id === b.map); return { m, n: m.nodes.find(x => x.key === b.key) }; };
 const reuse = s => /of the map's fights|the map's decks show/.test(s); // the rules that read the map's other fights
+// ROADFIX8-1 a (owner 12-01): a too-easy fight's deck may grow toward 20 cards from its own list; --grow: gen plays only bigger decks of the too-easy fights
+const GROW = argv.includes('--grow'), MAXN = 20, grown = x => { const z = /^(\d+) cards, not (\d+)$/.exec(x); return !!z && +z[1] > +z[2] && +z[1] <= MAXN; }, easy = b => b.win > b.target + 6;
 const common = b => ({ map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: b.win });
 
 function gen() {
   const N = +arg('n', 48), out = [];
-  for (const [k, b] of Object.entries(base)) { if (only.length && !only.includes(b.code)) continue; const { m, n } = nodeOf(b), F = R.fightOf(m, n), decks = T.mapDecks(G, b.map, picks), s = decks[b.key], p = picks[k] || {}, S = size(s);
-    const was = new Set(R.S.breaks(b.map, b.key, s, decks)), ok = d => !R.S.breaks(b.map, b.key, d, Object.assign({}, decks, { [b.key]: d })).some(x => !was.has(x) && !reuse(x));
-    const seen = new Set([keyOf(s)]), add = (d, id) => out.push(Object.assign({ id: b.code + '~' + id, why: id === '0' ? 'start' : 'varied', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp }, common(b))); add(s, '0');
-    let got = 0, tries = 0; while (got < N && tries++ < 6000) { let d; const far = got % 3 !== 0;
+  for (const [k, b] of Object.entries(base)) { if ((only.length && !only.includes(b.code)) || (GROW && (!easy(b) || size(nodeOf(b).n.deck) >= MAXN))) continue; const { m, n } = nodeOf(b), F = R.fightOf(m, n), decks = T.mapDecks(G, b.map, picks), s = decks[b.key], p = picks[k] || {}, S0 = size(s);
+    const was = new Set(R.S.breaks(b.map, b.key, s, decks)), ok = d => !R.S.breaks(b.map, b.key, d, Object.assign({}, decks, { [b.key]: d })).some(x => !was.has(x) && !reuse(x) && !grown(x));
+    const seen = new Set([keyOf(s)]), add = (d, id) => out.push(Object.assign({ id: b.code + '~' + id, why: id === '0' ? 'start' : 'varied', deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp }, common(b))); if (!GROW) add(s, '0');
+    let got = 0, tries = 0; while (got < N && tries++ < 6000) { let d; const S = GROW ? S0 + 1 + Math.floor(rand() * (MAXN - S0)) : S0, far = GROW || got % 3 !== 0;
       if (!far) { d = Object.assign({}, s); for (let j = 0, z = 1 + Math.floor(rand() * 2); j < z; j++) { const mv = T.moves(F, d); if (!mv.length) break; d = pickOf(mv).d; } }
-      else { d = {}; F.keep.forEach((c, id) => { d[id] = c; }); const want = F.dMin + Math.floor(rand() * (F.dMax - F.dMin + 1)); let g = 0;
+      else { d = GROW && got % 2 ? Object.assign({}, s) : {}; F.keep.forEach((c, id) => { d[id] = Math.max(d[id] || 0, c); }); const want = F.dMin + Math.floor(rand() * (F.dMax - F.dMin + 1)); let g = 0;
         while (Object.keys(d).length < want && g++ < 60) { const id = pickOf(F.pool); if (!d[id]) d[id] = 1; } g = 0; while (size(d) < S && g++ < 200) { const id = pickOf(Object.keys(d)); if (d[id] < F.cap(id)) d[id]++; } }
       if (size(d) !== S || seen.has(keyOf(d)) || !ok(d)) continue; seen.add(keyOf(d)); got++; add(d, arg('tag', 'r') + got); }
     console.log(`${b.code.padEnd(7)} win ${b.win.toFixed(1)} t ${b.target.toFixed(1)}: ${got} decks (${tries} tries)`); }
@@ -61,21 +63,35 @@ function fit(mapId, rows) {
 }
 
 function badness(mapId, decks, orig, wasOf) { let bad = 0; const m = G.CONQUEST_MAPS.find(x => x.id === mapId);
-  for (const n of R.L.fightsOf(m)) { bad += R.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !wasOf[n.key].has(x)).length;
+  for (const n of R.L.fightsOf(m)) { bad += R.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !wasOf[n.key].has(x) && !grown(x)).length;
     if (keyOf(decks[n.key]) !== keyOf(orig[n.key])) { if ((n.kind || 'skirmish') === 'skirmish' && R.share(decks[n.key]) < 0.25 && R.share(decks[n.key]) < R.share(orig[n.key]) - 1e-9) bad++; bad += Math.max(0, R.repeats(decks[n.key]) - R.repeats(orig[n.key])); } }
   return bad + (R.spreadOk(mapId, orig, decks) ? 0 : 1); }
+// the same count, quick (the search asks it a hundred thousand times): a deck's own rules once per deck, the reuse line counted here; every set the
+// search would keep is read by badness() itself
+function quickBad(mapId, orig, wasOf) { const m = G.CONQUEST_MAPS.find(x => x.id === mapId), fl = R.L.fightsOf(m), F = Object.fromEntries(fl.map(n => [n.key, R.fightOf(m, n)])), own = {}, sp = {};
+  const cap = +((/at most (\d+)/.exec([].concat(...fl.map(n => R.S.breaks(mapId, n.key, Object.fromEntries(F[n.key].pool.map(id => [id, 1])), Object.fromEntries(fl.map(x => [x.key, Object.fromEntries(F[x.key].pool.map(id => [id, 1]))]))))).join(' ')) || [])[1] || 99);
+  const useOf = decks => { const u = {}; fl.forEach(n => Object.keys(decks[n.key]).forEach(id => { if (!F[n.key].keep.has(id)) u[id] = (u[id] || 0) + 1; })); return u; }, u0 = useOf(orig);
+  return decks => { let bad = 0; fl.forEach(n => { const d = decks[n.key], q = n.key + '|' + keyOf(d); if (own[q] == null) { let z = R.S.breaks(mapId, n.key, d, decks).filter(x => !wasOf[n.key].has(x) && !reuse(x) && !grown(x)).length; if (keyOf(d) !== keyOf(orig[n.key])) { if ((n.kind || 'skirmish') === 'skirmish' && R.share(d) < 0.25 && R.share(d) < R.share(orig[n.key]) - 1e-9) z++; z += Math.max(0, R.repeats(d) - R.repeats(orig[n.key])); } own[q] = z; } bad += own[q]; });
+    Object.entries(useOf(decks)).forEach(([id, c]) => { bad += Math.max(0, c - Math.max(cap, u0[id] || 0)); }); const q = fl.map(n => keyOf(decks[n.key]).replace(/:\d+/g, '')).join('|'); if (sp[q] == null) sp[q] = R.spreadOk(mapId, orig, decks) ? 0 : 1; return bad + sp[q]; }; }
 const loss = (w, b) => { const g = w - b.target, a = Math.abs(g); return (g / 8) ** 2 + (a > 7 ? 1.5 : 0) + (a > 18 ? 4 : 0); };
 
+// one random legal-looking step (moves() lists them all, too slow for a search): j copies of a card that is not kept become another card of the pool
+function step1(F, d, more) { const t = size(d); if (more && t < MAXN && rand() < 0.3) { const y = pickOf(F.pool), r = Math.min(MAXN - t, F.cap(y) - (d[y] || 0)); if (r > 0 && (d[y] || Object.keys(d).length < F.dMax)) return Object.assign({}, d, { [y]: (d[y] || 0) + 1 + Math.floor(rand() * r) }); }
+  const free = Object.keys(d).filter(id => d[id] > (F.keep.get(id) || 0) && !F.L0.includes(id)); /* the fight's leader keeps its copies */ for (let g = 0; g < 8 && free.length; g++) { const x = pickOf(free), y = pickOf(F.pool); if (x === y) continue; const room = F.cap(y) - (d[y] || 0), most = Math.min(d[x] - (F.keep.get(x) || 0), room); if (most < 1) continue;
+    const o = Object.assign({}, d), j = rand() < 0.45 ? most : 1 + Math.floor(rand() * most); o[x] -= j; if (!o[x]) delete o[x]; o[y] = (o[y] || 0) + j; const c = Object.keys(o).length; if (c >= F.dMin && c <= F.dMax) return o; } return null; }
 function solve() {
-  const rows = rowsOf(arg('rows')), top = +arg('top', 3), out = [], STEPS = +arg('steps', 5000);
+  const rows = rowsOf(arg('rows')), top = +arg('top', 3), out = [];
   for (const mapId of Object.keys(maps)) { const M = fit(mapId, rows), orig = T.mapDecks(G, mapId, {}), start = T.mapDecks(G, mapId, picks), m = G.CONQUEST_MAPS.find(x => x.id === mapId), wasOf = {};
     R.L.fightsOf(m).forEach(n => { wasOf[n.key] = new Set(R.S.breaks(mapId, n.key, orig[n.key], orig)); });
-    const fk = maps[mapId].filter(k => (!only.length || only.includes(base[k].code)) && Object.keys(M).some(x => x.startsWith(k + '|'))), mod = k => { const s = (picks[k] || {}).shieldOverride; return M[k + '|' + (s == null ? '' : s)] || M[k + '|']; }; if (!fk.length) continue;
+    const fk = maps[mapId].filter(k => (!only.length || only.includes(base[k].code)) && Object.keys(M).some(x => x.startsWith(k + '|'))), mod = k => { const s = (picks[k] || {}).shieldOverride; return M[k + '|' + (s == null ? '' : s)] || M[k + '|']; }; if (!fk.length) continue; const STEPS = +arg('steps', 4000) * fk.length;
     const moved = (k, d) => { const o = orig[base[k].key]; return Object.keys(Object.assign({}, o, d)).reduce((t, id) => t + Math.max(0, (d[id] || 0) - (o[id] || 0)), 0); };
-    const F = Object.fromEntries(fk.map(k => { const z = nodeOf(base[k]); return [k, R.fightOf(z.m, z.n)]; })), val = {}, one = (k, d) => { const q = k + '|' + keyOf(d); return val[q] != null ? val[q] : (val[q] = loss(pct(mod(k).pred(d)), base[k]) + 0.03 * moved(k, d)); };
-    const found = []; for (let run = 0; run < 4; run++) { let cur = JSON.parse(JSON.stringify(start)), cb = badness(mapId, cur, orig, wasOf), cl = fk.reduce((t, k) => t + one(k, cur[base[k].key]), 0), best = null;
-      for (let i = 0; i < STEPS; i++) { const temp = 1.2 * (1 - i / STEPS) + 0.02, k = pickOf(fk), key = base[k].key, mv = T.moves(F[k], cur[key]); if (!mv.length) continue; const nx = Object.assign({}, cur, { [key]: pickOf(mv).d });
-        const l = cl - one(k, cur[key]) + one(k, nx[key]), rough = l - cl; if (rough > temp * 8) continue; const nb = badness(mapId, nx, orig, wasOf), dd = rough + 1.5 * (nb - cb) * (1 + 3 * i / STEPS); if (dd <= 0 || rand() < Math.exp(-dd / temp)) { cur = nx; cl = l; cb = nb; if (!cb && (!best || cl < best.l - 1e-9)) best = { l: cl, decks: cur }; } }
+    const F = Object.fromEntries(fk.map(k => { const z = nodeOf(base[k]); return [k, R.fightOf(z.m, z.n)]; })), val = {}, one = (k, d) => { const q = k + '|' + keyOf(d); return val[q] != null ? val[q] : (val[q] = loss(pct(mod(k).pred(d)), base[k]) + (moved(k, d) ? 0.07 * moved(k, d) + (Math.abs(base[k].win - base[k].target) < 6 ? 0.4 : 0.1) : 0)); /* few cards moved, a fight on target left alone */ };
+    const big = Object.fromEntries(fk.map(k => [k, easy(base[k]) && rows.some(r => r.map === base[k].map && r.key === base[k].key && size(r.deck) > size(orig[base[k].key]))])), quick = quickBad(mapId, orig, wasOf), found = []; for (let run = 0; run < 4; run++) { let cur = JSON.parse(JSON.stringify(start)), cb = quick(cur), cl = fk.reduce((t, k) => t + one(k, cur[base[k].key]), 0), best = badness(mapId, cur, orig, wasOf) ? null : { l: cl, decks: cur };
+      for (let i = 0; i < STEPS; i++) { const temp = 1.2 * (1 - i / STEPS) + 0.02, k = pickOf(fk), key = base[k].key, nd = step1(F[k], cur[key], big[k]); if (!nd) continue; const nx = Object.assign({}, cur, { [key]: nd });
+        let l = cl - one(k, cur[key]) + one(k, nx[key]); if (rand() < 0.4) { // a trade: what this fight took leaves another fight, what it gave may go there (the reuse line blocks one-sided moves)
+          const got = Object.keys(nd).filter(id => !cur[key][id]), gave = Object.keys(cur[key]).filter(id => !nd[id]), k2 = got.length && pickOf(fk), key2 = k2 && base[k2].key; if (k2 && k2 !== k && cur[key2][got[0]] && !F[k2].L0.includes(got[0]) && !F[k2].keep.has(got[0])) { const d2 = Object.assign({}, cur[key2]), c = d2[got[0]]; delete d2[got[0]]; const y = gave.length && F[k2].pool.includes(gave[0]) ? gave[0] : pickOf(F[k2].pool); d2[y] = Math.min(F[k2].cap(y), (d2[y] || 0) + c); let g = 0; while (size(d2) < size(cur[key2]) && g++ < 40) { const z = pickOf(Object.keys(d2)); if (d2[z] < F[k2].cap(z)) d2[z]++; }
+            if (size(d2) === size(cur[key2]) && Object.keys(d2).length >= F[k2].dMin) { nx[key2] = Object.assign({}, d2); l += one(k2, nx[key2]) - one(k2, cur[key2]); } } }
+        const rough = l - cl; if (rough > temp * 8) continue; const nb = quick(nx), dd = rough + 1.5 * (nb - cb) * (1 + 5 * i / STEPS); if (dd <= 0 || rand() < Math.exp(-dd / temp)) { cur = nx; cl = l; cb = nb; if (!cb && (!best || cl < best.l - 1e-9) && !badness(mapId, cur, orig, wasOf)) best = { l: cl, decks: cur }; } }
       if (best) found.push(best); }
     found.sort((a, b) => a.l - b.l); const st = fk.reduce((t, k) => t + one(k, start[base[k].key]), 0), uniq = []; found.forEach(f => { const q = fk.map(k => keyOf(f.decks[base[k].key])).join('|'); if (!uniq.some(u => u.q === q)) uniq.push({ q, f }); });
     console.log(`Map ${at(base[fk[0]])} ${mapId}: loss ${st.toFixed(1)} -> ${uniq.map(u => u.f.l.toFixed(1)).join(', ') || 'none legal'}   (fit error ${fk.map(k => mod(k).err.toFixed(1)).join(' ')})`);
