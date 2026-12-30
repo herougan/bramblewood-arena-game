@@ -3,6 +3,11 @@
 - **Renamed:** the old skill Muster ("your side has N or more units", on no card) is Full Ranks.
 - **Prices:** On Emerge, any unit 5.7 (measured 4.7, range 3.7 to 5.6; it helps a deck of big cards twice as much), any one narrowing condition 3.7 (measured: Wait at most 2 4.3, Cost at most 1 3.1, a Bird 2.1), the enemy musters -2.4 (measured -2.4). The last two are still wide.
 - **Code:** `musterOne`, `musterFits`, trigger `onPlay` in the engine; `musterWhat` and the condition fields in the editor; `tests/lib/app-registry.js` builds the page's trigger and action tables for tests. No road fight and no golden result moves. Decisions SKILLS2-6, MUSTER-1 (DONE), MUSTER-2 (three cards, waiting). Design: `docs/design/skills3-2026-12-30.md`. Test: `tests/skills3-2026-12-30.js`.
+## 2026-12-30 RELEASE1230 (owner 15:06: "only release at the end of today")
+- **Shipped:** NAVMAP2, ART33 (and the 42 map pictures), PERFPACK1 + NETSTAY1, EXLOOK2 + EXBAL2, SKILLS2, BATTLE3, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1, MAPS2238, STORY2, MAPACT1, RAIDBAL2, RANK2 (the screens; the server part waits for the owner's "apply it"), POLISHBAR1, POLISH5, PLAYTEST1 (tools), TESTDEBT8.
+- **Not in it:** SKILLS3 (Muster, Unleash), VILLAGE1, DESIGNS5, OPT1.
+- **Known, already on the live site before:** bal9, bal25, side1, level-curve and pref row coverage (balance records behind the card lists), tools1 (a skill names a missing file).
+
 ## 2026-12-30 Release check fixes
 - The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
 - "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
