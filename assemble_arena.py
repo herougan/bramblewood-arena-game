@@ -758,6 +758,23 @@ if not INLINE:
                   "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n"),
                   "card-notes": _js_asset("card-notes", '(window.__BW_DATA=window.__BW_DATA||{})["card-notes"]=' + json.dumps(card_notes_obj, ensure_ascii=False, separators=(",", ":")) + ";\n")}  # 2026-12-25 (CLEANUP1-P1)
     out = out[:_a] + "bwDataInit('ref-decks')" + out[_b:]
+    # 2026-12-30 (package OPT1): what only an admin (or a PRO fight link) reads leaves the players' script: each table's baked JSON goes to a data file
+    # and `const NAME = bwDataInit(file, NAME)` stands in for it (arena_app.js bwDataApply fills it). tests/opt1-2026-12-30.js keeps the list honest.
+    _OPT1 = {"admin-data": ["CARD_POWER", "MAP_REVIEW", "UI38_PROS", "CLAUDE_NEW", "PACK_PLAN", "PACKSET_SUG", "MAP_PICKS_BASE", "MAP_SWAPS", "UI44_SIDE", "POOL_CARD_DEFS",
+                            "BAL24_PRO_MARKS", "REF6_LABELS", "MAP_INTRO_SUGG", "UI35_CODEX", "SKILL_CLASSES", "CARRY1_PICKS"],
+             "pro-fights": ["PRO_SKIRMISHES"]}
+    for _file, _names in _OPT1.items():
+        _tab = []
+        for _n in _names:
+            _m = _re.search(r"^const %s = " % _n, out, _re.M)
+            if not _m: raise SystemExit("OPT1: no `const %s = ` in the page" % _n)
+            _end = json.JSONDecoder().raw_decode(out, _m.end())[1]
+            _tab.append(json.dumps(_n) + ":" + out[_m.end():_end])
+            out = out[:_m.end()] + "bwDataInit('%s', '%s')" % (_file, _n) + out[_end:]
+        _data_urls[_file] = _js_asset(_file, '(window.__BW_DATA=window.__BW_DATA||{})["%s"]={' % _file + ",".join(_tab) + "};\n")
+    # LIST1_SIDE_FIT is read by no code since CARRY1 (the source keeps it for tests/list1); not shipped
+    out, _k = _re.subn(r"^(const LIST1_SIDE_FIT = )\{.*\};$", r"\1{};", out, flags=_re.M)
+    if _k != 1: raise SystemExit("OPT1: LIST1_SIDE_FIT is no longer one line")
     _U0, _U1 = "/*BW-DATA-URLS*/", "/*BW-DATA-URLS-END*/"
     _a = out.index(_U0) + len(_U0); _b = out.index(_U1, _a)
     out = out[:_a] + json.dumps(_data_urls) + out[_b:]
@@ -776,12 +793,16 @@ if not INLINE:
     _app_text = out[_a + len(_AB):_b]
     _pa, _pb = _app_text.index("/*BW-PUZZLE-START*/"), _app_text.index("/*BW-PUZZLE-END*/")
     _pz_text = _app_text[_pa:_pb]; _app_text = _app_text[:_pa] + _app_text[_pb:]
+    # 2026-12-30 (package OPT1): admin-only tables written as code (they hold functions) ride behind the admin group's functions
+    _aa, _ab = _app_text.index("/*BW-ADMIN-DATA-START*/"), _app_text.index("/*BW-ADMIN-DATA-END*/")
+    _adm_text = _app_text[_aa:_ab]; _app_text = _app_text[:_aa] + _app_text[_ab:]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src)
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src + _adm_text)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
     _sp = json.loads(_r.stdout.decode("utf-8"))
+    _sp["groups"]["admin"] += _adm_text + "\n"
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
     _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))

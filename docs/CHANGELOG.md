@@ -1,3 +1,7 @@
+## 2026-12-30 Package OPT1: a lighter start (owner 19:06, optimisation)
+- **Players:** nothing looks or plays differently; admin review tables, the PRO fights and the Effects library are no longer in your download (app script 7.37 MB -> 6.56 MB).
+- **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
+
 ## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)
 - **The path map:** centred at every size, only powers and the boss on it, no Fight icon and no legend under it. Hover, focus or a first tap says in a few words what a stop is; hold Shift (or "?" on touch) for the legend. Every stop is a fight against another saved army; its power is yours, won or lost, right after it.
 - **Before a match:** the rival's army and the power that waits, then a coin flip with both leaders' faces: that side strikes first in round 1.

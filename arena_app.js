@@ -2772,6 +2772,9 @@ const TAG_SUGGESTIONS = [
   'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
   'Deep Sea','Forest','Mountain','Desert','Arctic','Plains','Swamp','Cave','Sky','Ruins','River',
 ];
+// 2026-12-30 (OPT1): above every table that calls bwDataInit (the shipped build replaces those tables' text with a call)
+const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
+const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 const ARCHETYPE_ICON = __ARCHETYPE_ICON__;
 if(!ARCHETYPE_ICON.Fungi) ARCHETYPE_ICON.Fungi = '🍄'; // ENG9 (2026-10-26, owner G9: "There's no Funghi type"): Fungi, a kingdom beside Flora
 // ENG10 (2026-10-26, owner ENG9-5: "flora is the phyla, and trees, fruits, flowers etc are the type"): the Flora types (bramblewood-taxonomy.js: children of Flora)
@@ -18198,17 +18201,21 @@ function syncAdminModeToAccount(){
   try{ adminModeEnabled = adminAllowed() && localStorage.getItem(ADMIN_MODE_KEY)==='1'; }catch(e){ adminModeEnabled = false; }
   syncTestRules(); // 2026-10-16: the rule tests follow Admin Mode
   try{ c13SyncAdminSubMaps(); }catch(e){} // 2026-11-07 (CONTENT13): the Drill Grounds come and go with Admin Mode
+  bwAdminWarm();
   // 2026-10-14 (user: "Make sure admin functions in codex such as show hidden and get all only for admin"): the Codex redraws too.
   // 2026-12-15 (package MOBFIX1, owner "i lose the admin controls"): the answer lands after the first screen and a resumed fight drew, so the screen or the fight redraws
   if(was !== adminModeEnabled){ try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
     try{ if(matchState){ if(!matchState.resolving && !matchState.over) renderMatchUI(); } else if(currentTab) switchTab(currentTab); }catch(e){} }
 }
+// 2026-12-30 (OPT1): in Admin Mode the admin screens and tables are fetched at once, so they are there when opened
+function bwAdminWarm(){ if(adminModeEnabled) setTimeout(()=> ensureGroup('admin').catch(()=>{}), 0); }
 function setAdminMode(on){
   if(on && !adminAllowed()){ try{ showToast('Admin tools need an admin account.', 'warn'); }catch(e){} adminModeEnabled = false; syncTestRules(); try{ c13SyncAdminSubMaps(); }catch(e){} return; }
   const was = adminModeEnabled; adminModeEnabled = !!on;
   try{ localStorage.setItem(ADMIN_MODE_KEY, adminModeEnabled?'1':'0'); }catch(e){}
   syncTestRules(); // 2026-10-16: the rule tests follow Admin Mode
   try{ c13SyncAdminSubMaps(); }catch(e){} // 2026-11-07 (CONTENT13): the Drill Grounds come and go with Admin Mode
+  bwAdminWarm();
   // 2026-10-12 (user: "When admin is turned off, remove the admin controls in the card"): redraw what's on screen so no
   // admin button (skirmish panel, card details, Codex) survives the switch.
   if(was !== adminModeEnabled){ try{ document.body.classList.toggle('is-admin', adminModeEnabled); }catch(e){}
@@ -24361,11 +24368,20 @@ function simulateReferenceFight(mapId, node, games, opts){
 // assets/js/<name>.<hash>.js (sets window.__BW_DATA[name]; a plain script tag, so it also works over file://) and lists the URLs in BW_DATA_URLS; the two
 // consts start empty and bwData(name) fills them (Object.assign) on first need. A source / inline build has no URLs and the tables stay inline.
 // The screens that read them are gated below (bwGate: the first call waits for the file, later calls run at once). Node tests / tools read this file's source.
-const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
-const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
-function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
+function bwDataInit(name, key){ const f = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(f) BW_DATA_LOADED[name] = true; return Object.assign({}, (key ? f && f[key] : f) || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
-function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; if(name === 'card-notes') bwCardNotesApply(__BW_DATA[name]); else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+// 2026-12-30 (OPT1): admin-data and pro-fights hold several tables each, filled in place, so what was computed from them at load is computed again
+function bwAdminTables(){ return {CARD_POWER, MAP_REVIEW, UI38_PROS, CLAUDE_NEW, PACK_PLAN, PACKSET_SUG, MAP_PICKS_BASE, MAP_SWAPS, UI44_SIDE, POOL_CARD_DEFS, BAL24_PRO_MARKS, REF6_LABELS, MAP_INTRO_SUGG, UI35_CODEX, SKILL_CLASSES, CARRY1_PICKS}; }
+function bwDataApply(name){
+  if(BW_DATA_LOADED[name]) return;
+  const d = __BW_DATA[name];
+  if(name === 'card-notes') bwCardNotesApply(d);
+  else if(name === 'admin-data' || name === 'pro-fights'){ const t = name === 'pro-fights' ? {PRO_SKIRMISHES} : bwAdminTables(); Object.keys(d).forEach(k=> Object.assign(t[k], d[k])); }
+  else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, d);
+  BW_DATA_LOADED[name] = true;
+  if(name === 'skill-costs') SB_SC = null;
+  if(name === 'admin-data'){ Object.assign(UI38_CONCEPTS, ui38BuildConcepts()); Object.keys(MAP_PICKS_BASE.maps || {}).forEach(top=>{ if(!ui37Picks[top]) ui37Picks[top] = ui37FileEntry(top); }); }
+}
 // 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
 function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
@@ -24387,17 +24403,24 @@ function bwGate(names, fn, when){ return function(){
 const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
+  // 2026-12-30 (OPT1): the admin screens come with their tables; a table that does not load leaves them empty, as bwGate does
+  if(name === 'admin' && !(bwDataReady('admin-data') && bwDataReady('pro-fights'))) return Promise.all(['admin-data', 'pro-fights'].map(bwData)).catch(()=>{}).then(()=> bwGroupScript(name, retry));
+  return bwGroupScript(name, retry);
+}
+function bwGroupScript(name, retry){
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
     const s = document.createElement('script'); s.src = BW_GROUP_URLS[name];
     s.onload = ()=> res();
-    s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> ensureGroup(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
+    s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
     document.head.appendChild(s); }));
 }
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
-renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
+renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight); pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
-renderConquestSubTab = bwGate(['ref-decks'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
+renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
+renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled); // 2026-12-30 (OPT1): the map's admin labels
 startConquestMatch = bwGate(['ref-decks'], startConquestMatch, (m, n, o)=> adminModeEnabled || !!(o && o.refSet));
+bwAdminWarm(); // 2026-12-30 (OPT1): a dev host that starts in Admin Mode
 // 2026-10-25 (package PREF, owner 10-25 17:53: "Can I toggle on a mode to use that map's reference deck as well - to override my deck."; 22:36
 // REF-2: "all Level 0 at Map 0, +1 level to 5 random cards per map"): the reference sets a fight can hand you instead of your deck. 'map' is the
 // map's reference deck above (referenceDeckFor, the one the road measure plays, at referencePlayerLevel). The others are files in
@@ -39577,10 +39600,11 @@ function ui44ExportRows(rows, defs){
 // recent map first) A proposed card is not added once its animal family is in its group rules.familyCap times. The split follows the
 // flags as UI37 does (ui37CarriedIndex); a concept is flagged by its stable id (concept-<name>) in the same `__cfg:map-picks:<map>` row. No side-map cards.
 const UI38_PROS = __MAP_PROSPECTS__;
-const UI38_CONCEPTS = (()=>{ const o = {}; try{ Object.keys(UI38_PROS.maps || {}).forEach(mid=> (UI38_PROS.maps[mid].concepts || []).forEach(c=>{ if(c && c.id) o[c.id] = Object.assign({mapId: mid, mapNo: mapNumberOf(mid)}, c); })); }catch(e){}
+const UI38_CONCEPTS = ui38BuildConcepts();
+function ui38BuildConcepts(){ const o = {}; try{ Object.keys(UI38_PROS.maps || {}).forEach(mid=> (UI38_PROS.maps[mid].concepts || []).forEach(c=>{ if(c && c.id) o[c.id] = Object.assign({mapId: mid, mapNo: mapNumberOf(mid)}, c); })); }catch(e){}
   try{ MAP_SWAPS.maps.forEach(m=> m.add.forEach(x=>{ if(x.concept && !o[x.concept.id]) o[x.concept.id] = Object.assign({}, x.concept); })); }catch(e){} // 2026-11-22 (MAPSWAP1): the swap ideas can be flagged
   try{ const l1 = (typeof CLAUDE_NEW !== 'undefined' && CLAUDE_NEW && CLAUDE_NEW.list1) || {}; Object.keys(l1).forEach(mid=> ((l1[mid] || {}).concepts || []).forEach(c=>{ if(c && c.id && !o[c.id]) o[c.id] = Object.assign({mapId: mid, mapNo: mapNumberOf(mid)}, c); })); }catch(e){} // 2026-11-13 (LIST1 #14): the gap concepts
-  return o; })();
+  return o; }
 function ui38Concept(id){ return (typeof id === 'string' && UI38_CONCEPTS[id]) || null; }
 function ui38Family(id, defs){ const c = ui38Concept(id); return c ? c.family : ((UI38_PROS.family || {})[id] || (defs[id] && defs[id].animal) || ''); }
 // side-map cards, as the lists are now: a card only on side maps' lists (on no main map's MAP list), and, for a map `top`, a card on its own side maps' lists
@@ -41166,6 +41190,7 @@ const FXL_TIDE_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Tide Diver', i
 const FXL_PHASE_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Night Owl', icon:'🦉', effects:{nocturnal:2, nocturnalHp:2}}}, {role:'ally', slot:-1, def:{name:'Sun Lark', icon:'🐦', effects:{diurnal:2, diurnalHp:2}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]};
 const FXL_FLYER_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1}]};
 const FXL_DARK_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Mole', icon:'🐀', effects:{darksight:true}}}, {role:'ally', slot:-1, def:{name:'Lantern Bearer', icon:'🏮', effects:{illuminate:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]};
+/*BW-ADMIN-DATA-START*/ // 2026-12-30 (OPT1): the Effects library's tables (Admin only) ship with the admin group
 const FXL_FIELDS = [
   {key:'frozen', icon:'❄️', name:'Frigid (frost)', text:()=> FIELD_TEXT.frozen.text, rules:{field:'frozen', frostCount:2}, note:'One round, then the frost chills at the next round\'s start.'},
   {key:'frostbite', icon:'🥶', name:'Frost + Frostbite', text:()=> 'Frigid ground where an enemy unit the frost chills gains +2/+2.', rules:{field:'frozen', frostCount:2, frostbite:2}},
@@ -41369,6 +41394,7 @@ const FXL_SKILL_SETUPS = {
   relic: {status:{subject:{hp:1}}, steps:['round', 'round'], note:'It falls to the first hit and leaves its Relic, a 1/1 with its plain keywords.'}, // 2026-10-19 (package E)
   smokeBomb: {steps:['round', 'round', 'round'], note:'Three rounds, so you see a bomb or two (1 in 2 a round), at an ally or an enemy.'},
 };
+/*BW-ADMIN-DATA-END*/
 // Trigger events: the Specimen deals 3 damage to a random enemy when the event fires.
 const FXL_TRIGGER_SETUPS = {
   onSpawn: {withhold:'subject'},

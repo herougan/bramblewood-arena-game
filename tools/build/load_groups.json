@@ -13,7 +13,10 @@
    "edOpenCardEditor",
    "openMapCardsEditor",
    "openTutorialEditor",
-   "renderStatBudget"
+   "renderStatBudget",
+   "pk1OpenMapCards",
+   "ui29OpenPackEditor",
+   "ms1Act"
   ],
   "expedition": [
    "renderExpeditionSubTab"
@@ -27,7 +30,9 @@
  },
  "topOk": [
   "renderAdmin",
-  "edOpenCardEditor"
+  "edOpenCardEditor",
+  "pk1OpenMapCards",
+  "ms1Act"
  ],
  "testCalls": [
   "applyLevelStatsEditor",
