@@ -99,7 +99,7 @@ async function browser(){
       const keep = {}; const read = id=>{ openCardEditor(id); const c = readEditorFormIntoCard(); closeCardEditor(); return c.effects; };
       const t = id=> (read(id).triggers || []);
       keep.whenReady = t('scraper-of-skies').some(x=> x.whenReady === true); keep.once = t('nest').some(x=> x.once === true);
-      keep.exileSelf = t('marsh-wisp').some(x=> x.do === 'exileSelf') && !t('marsh-wisp').some(x=> x.do === 'arrow');
+      keep.exileSelf = t('marsh-wisp').some(x=> x.do === 'exile' && x.who === 'self') /* 2026-12-30: SKILLS2 folded exileSelf into Exile */ && !t('marsh-wisp').some(x=> x.do === 'arrow');
       // 2026-11-19 (TESTFIX6): the sample cards moved on: ECONSK1 made Elder Willow's Delivery every round Forestry 1, SKAUD1 merged Magma Titan's lasting Exploit (Scar) into Exploit 3, the redesign took Hollow-belly Rat's Devour (Pit Glutton keeps one)
       // 2026-12-05 (TESTFIX29): Forestry is past Map 40 (owner 12-05 01:48) and Elder Willow is Guardian now (SKDIST3); the faction card Old Willow of the Ford keeps Forestry 1
       keep.forestry = read('old-willow-of-the-ford').forestry === 1; keep.exploit = read('antlion-pit').exploit === 2; /* 2026-12-12 (SKMAP1-CARDS): the Magma Titan's Exploit 3 became Pulverise (Map 39); the Antlion Pit's Exploit 2 (Map 19) stands in */ keep.devour = !!read('pit-glutton').devour;

@@ -261,7 +261,7 @@ ok(fieldRun(0, 4) === false, 'Spring Rain: the CPU holds it when it would heal y
   ok(/'rating','leaderGrant','ai','enemyLevel'(,'\w+')*\]\.forEach/.test(src) /* 2026-10-23 (TU2): + 'tutHp' after it */ && /ai:'CPU difficulty'/.test(src), 'Edit skirmish: clearing Difficulty back to Auto is saved and listed like the other fields');
   ok(/const aiLevel = cpuAiLevelForNode\(mapId, node\);/.test(src) && /rules: fightRules\(mapId, node\), aiLevel\}/.test(src), "startConquestMatch gives the engine the fight's level");
   // 2026-10-21 (package TT): package ED put 'matchUid' first in RESUME_FIELDS; 'aiLevel' is still saved
-  ok(/m\.engine\.setAiLevel\(cpuAiLevelOfMatch\(m\)\)/.test(src) && /const RESUME_FIELDS = \['matchUid' \/\*[^*]*\*\/, 'aiLevel',/.test(src), "the CPU's turn applies the match's level (a resumed fight too)");
+  ok(/m\.engine\.setAiLevel\(cpuAiLevelOfMatch\(m\)\)/.test(src) && /const RESUME_FIELDS = \[(?:'freeRetry' \/\*[^*]*\*\/, )?'matchUid' \/\*[^*]*\*\/, 'aiLevel',/.test(src), "the CPU's turn applies the match's level (a resumed fight too)");
   // 2026-11-03 (release 11-03a): UI16 (owner 22:15 #9: "Not including info like 'Wild Beasts' or 'Smart CPU'") took the CPU line off the versus card
   { const vo = (src.match(/function showVersusOpener[\s\S]*?\n}\n/) || [''])[0]; ok(vo && !/cpuAiPillHTML\(lv\)/.test(vo), 'the VS opener no longer shows the CPU difficulty pill (UI16)'); } }
 

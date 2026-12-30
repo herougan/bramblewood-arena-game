@@ -7,6 +7,7 @@
 //                                 since 2026-12-30: Duelist Cadet, Talon Skirmisher, Violet Vane Fletcher) and <side>-start (the starting deck, never touched)
 //   measure --games 200 --seed 7300 [--sides a,b] [--fights 1-5,..] [--trial picks.json] [--out rows.jsonl]     the fights against each deck
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const FILE = path.join(ROOT, 'docs', 'balance', 'ref', 'beginner.json'), B = require('../lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, size = d => Object.values(d).reduce((a, b) => a + b, 0);
 const SIDES = { otters: { side: 'otters' }, 'otters-start': { side: 'otters', still: true }, hummingbirds: { side: 'hummingbirds' }, 'hummingbirds-start': { side: 'hummingbirds', still: true } };

@@ -22,7 +22,7 @@ const START = '/*REF-DECK-SETS-START*/', END = '/*REF-DECK-SETS-END*/';
 function readSets(root) {
   const dir = path.join(root || ROOT, 'docs', 'balance', 'ref'), cards = JSON.parse(fs.readFileSync(path.join(root || ROOT, 'canonical', 'cards.json'), 'utf8'));
   const known = new Set((Array.isArray(cards) ? cards : Object.values(cards)).map(c => c.id)), sets = {}, toolSets = {}, problems = [];
-  (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json')).sort().forEach(f => {
+  (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json') && f !== 'beginner.json' /* 2026-12-30: BALROAD17-3's measure, decks by side and fight (tools/balroad17/beginner.js), not a reference set */).sort().forEach(f => {
     let j; try { j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { problems.push(f + ': not JSON'); return; }
     if (!j || !j.id) return;
     // 2026-10-27 (package BAL6, K17): a per-map set ("decks": {"<map>": counts}, the Pool reference) is played by the tools only (ref_pool.js

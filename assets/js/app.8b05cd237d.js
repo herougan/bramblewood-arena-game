@@ -2993,7 +2993,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '758cb72d4848', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '1641e2911128', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16451,7 +16451,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a6db80e72.js", "expedition": "assets/js/grp-expedition.a7a54b36e2.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a6db80e72.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.5c2f265e2b.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -26946,7 +26946,7 @@ function ui37GroupsHTML0(top, defs, sp, rvMap, secKey){ secKey = secKey || 'card
   const rl = (UI38_PROS && UI38_PROS.rules) || {}, mn = {new: rl.newTarget || 45};
   const offIds = ui37Ent(top).no.filter(id=> ui38Concept(id) || defs[id]), off = new Set(offIds), may = mc3Earlier(top, sp);
   const tileOf = (p, kind)=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap);
-  const carry = `<input type="search" class="mc3-carry" data-mc3-carry list="mc3Cards" autocomplete="off" placeholder="${escapeAttr(TX('ui.mc3-carry'))}" aria-label="${escapeAttr(TX('ui.mc3-carry'))}"><datalist id="mc3Cards">${[...may].filter(([id])=> defs[id] && mc3Flag(top, id) !== 'yes').map(([id, n])=> `<option value="${escapeAttr(defs[id].name)}" data-id="${escapeAttr(id)}">${escapeHtml(n === UI47_TUT ? 'T' : TX('ui.ui37-from', {n}))}</option>`).sort().join('')}</datalist>`;
+  const carry = `<input type="search" class="mc3-carry" data-mc3-carry data-text-filter list="mc3Cards" autocomplete="off" placeholder="${escapeAttr(TX('ui.mc3-carry'))}" aria-label="${escapeAttr(TX('ui.mc3-carry'))}"><datalist id="mc3Cards">${[...may].filter(([id])=> defs[id] && mc3Flag(top, id) !== 'yes').map(([id, n])=> `<option value="${escapeAttr(defs[id].name)}" data-id="${escapeAttr(id)}">${escapeHtml(n === UI47_TUT ? 'T' : TX('ui.ui37-from', {n}))}</option>`).sort().join('')}</datalist>`;
   const grp = (cls, title, all, kind)=>{ const list = all.filter(p=> !off.has(p.id)); return `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><p class="mc3-line">${escapeHtml(TX(kind === 'new' ? 'ui.mc3-new-line' : 'ui.mc3-car-line'))}</p>${kind === 'carried' ? carry : ''}<div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> tileOf(p, kind)).join('') : '<span class="panel-sub">–</span>'}</div></section>`; };
   const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id).concat(offIds)), rest = {chosen: [], maybe: [], cut: []};
   rvMap.forEach((v, id)=>{ if(!shown.has(id)) rest[v.kind].push(v.e); });

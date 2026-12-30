@@ -1,3 +1,8 @@
+## 2026-12-30 Release check fixes
+- The sign-in banner's two buttons stack on a phone where they do not fit side by side (German, Tamil).
+- "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
+- Tests: 10 pins moved to FIRSTHOUR1's free second try, SKILLS2's folded actions and MAPCARDS3's pills; the reference check skips the beginner deck; the Lab entry of the removed "next map" trail is gone; 11 playtest pictures are WebP.
+
 ## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)
 - **The path map:** centred at every size, only powers and the boss on it, no Fight icon and no legend under it. Hover, focus or a first tap says in a few words what a stop is; hold Shift (or "?" on touch) for the legend. Every stop is a fight against another saved army; its power is yours, won or lost, right after it.
 - **Before a match:** the rival's army and the power that waits, then a coin flip with both leaders' faces: that side strikes first in round 1.
