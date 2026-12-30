@@ -22,7 +22,7 @@ const app = rd('arena_app.js');
 { const i = app.indexOf('function trigLeadIcon('), src = app.slice(i, app.indexOf('\n', i));
   const trigLeadIcon = new Function('eng28DeathTrig', src + '\nreturn trigLeadIcon;')(t=> /^onDeath/.test(t.on));
   ok(trigLeadIcon({on:'onSpawn'}) === '⬆️' && trigLeadIcon({on:'onDeath'}) === '💀' && trigLeadIcon({on:'onPitch'}) === '🃏', '1. lead icons: ⬆️ On Play, 💀 On Death, 🃏 On Pitch');
-  ok(trigLeadIcon({on:'onAttack'}) === '⚡' && trigLeadIcon({on:'onRoundStart'}) === '🕐' && trigLeadIcon({on:'onSacrifice'}) === '🦷', '1. the other triggers keep ⚡ / 🕐 / 🦷');
+  ok(trigLeadIcon({on:'onAttack'}) === '⚡' && trigLeadIcon({on:'perTurn'}) === '🕐' /* 2026-12-30 (SKILLS2): On Round Start is Every Turn */ && trigLeadIcon({on:'onSacrifice'}) === '🦷', '1. the other triggers keep ⚡ / 🕐 / 🦷');
   ok(/onSpawn:'⬆️'/.test(app) && /onPitch:'🃏'/.test(app) && !/onPitch:'♻️'/.test(app), '1. the ring glyphs (TRIGGER_GLYPH)');
   ok((app.match(/trigLeadIcon\(t\)/g) || []).length >= 3 && /🃏 Scavenge - /.test(app), '1. chips (live and spent) and card lines use it');
   ok((app.match(/const tip = trigLeadIcon\(t\) \+ ' ' \+/g) || []).length === 2 && /<b>\$\{trigLeadIcon\(\{on: t\.key\}\)\} \$\{t\.label\}<\/b>/.test(app), '1. the chip tooltips and the Codex trigger reference lead with it'); }

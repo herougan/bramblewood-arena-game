@@ -743,7 +743,11 @@ function renderEditorInner(){
   overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    const now = readTriggerRow(row); c.effects.triggers[i] = Object.assign({on: now.on, do: now.do}, GRANT_ACTS[now.do] ? {who: now.who} : {}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {});
+    const now = readTriggerRow(row), was = c.effects.triggers[i] || {}, keep = {on: now.on, do: now.do}; if(was.lv != null) keep.lv = was.lv;
+    Object.keys(TRIG_PARAMS[now.on] || {}).forEach(f=>{ if(now[f] != null) keep[f] = now[f]; });
+    if(GRANT_ACTS[now.do]) keep.who = now.who;
+    if(was.do === now.do){ ['amount', 'amount2', 'skill', was.skill].forEach(f=>{ if(f && was[f] != null) keep[f] = was[f]; }); }
+    c.effects.triggers[i] = keep;
     renderEditor();
   }));
   overlay.querySelectorAll('#triggerRows .trigger-row select[data-t="who"], #triggerRows .trigger-row select[data-t="sub"]').forEach(sel=> sel.addEventListener('change', ()=>{

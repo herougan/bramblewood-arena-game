@@ -14227,7 +14227,12 @@ function renderEditorInner(){
   overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    const now = readTriggerRow(row); c.effects.triggers[i] = Object.assign({on: now.on, do: now.do}, GRANT_ACTS[now.do] ? {who: now.who} : {}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {}); // UX8: a level stays
+    // SKILLS2 (2026-12-30): the trigger's own parameters stay; Gain <-> Grant of the same thing keeps what it gives; UX8: a level stays
+    const now = readTriggerRow(row), was = c.effects.triggers[i] || {}, keep = {on: now.on, do: now.do}; if(was.lv != null) keep.lv = was.lv;
+    Object.keys(TRIG_PARAMS[now.on] || {}).forEach(f=>{ if(now[f] != null) keep[f] = now[f]; });
+    if(GRANT_ACTS[now.do]) keep.who = now.who;
+    if(was.do === now.do){ ['amount', 'amount2', 'skill', was.skill].forEach(f=>{ if(f && was[f] != null) keep[f] = was[f]; }); }
+    c.effects.triggers[i] = keep;
     renderEditor();
   }));
   // 2026-10-12: changing Target or Distance redraws the row, so the distance and "how many" pickers appear as they apply.
@@ -14566,9 +14571,9 @@ function readTriggerRow(row){
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
   { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
-  const whoEl = row.querySelector('[data-t="who"]');
+  const whoEl = pick === '@gain' ? null : row.querySelector('[data-t="who"]'); // a Gain has no target
   if(whoEl) t.who = whoEl.value;
-  const subEl = row.querySelector('[data-t="sub"]');
+  const subEl = pick === '@gain' ? null : row.querySelector('[data-t="sub"]');
   if(subEl) t.sub = subEl.value;
   const targetsEl = row.querySelector('[data-t="targets"]');
   if(targetsEl && Number(targetsEl.value) > 1 && t.who !== 'self' && t.sub !== 'all') t.targets = Math.min(8, Math.floor(Number(targetsEl.value)));

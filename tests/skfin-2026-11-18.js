@@ -45,7 +45,7 @@ ok(/if\(p\.key === 'shield' && Number\(e\.shieldArmor\) > 0\)\{ lines\.push\(`\$
 ok(/else if\(e\.shield && Number\(e\.shieldArmor\) > 0\) (out\.push\(|put\('shield', )`<span class="ab-unit-shield" title="\$\{escapeAttr\(TX\('ui\.skn-shield-armor'\)/.test(app) /* 2026-12-03 (TESTFIX24): UIORDER1 (11-28) adds chips through put(key, html) */ && /iconHTML\('shieldArmor', SKILL_ICON\.shieldArmor\)/.test(app), '5. and its chip shows the two shields');
 
 // ---- 6. On Nurse / On Nursed
-ok(/\{key:'onHeal', label:'On Nurse'/.test(app) && /\{key:'onHealed', label:'On Nursed'/.test(app) && /\{key:'onAllyHealed', label:'On Ally Nursed'/.test(app) && /\{key:'onAllyHealed', sub:'Nursed'\}/.test(app), '6. the triggers read On Nurse / On Nursed / On Ally Nursed (keys unchanged)');
+ok(/\{key:'onHeal', label:'On Nurse'/.test(app) && /\{key:'onHealed', label:'On Nursed'/.test(app) && /\{key:'onAllyHealed', retired:true, label:'On Ally Nursed'/.test(app) /* 2026-12-30 (SKILLS2): off the picker, no card used it */, '6. the triggers read On Nurse / On Nursed / On Ally Nursed (keys unchanged)');
 ok(!/label:'On Heal(ed)?'|label:'On Ally Healed'/.test(app), '6. no On Heal / On Healed label is left');
 ok(['onHeal', 'onHealed', 'onAllyHealed'].every(k=> /Nurse/.test(costs.triggers.find(t=> t.id === k).label)), '6. skill-costs.json labels follow');
 { const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
