@@ -13357,7 +13357,7 @@
   "area": "conquest-map",
   "name": "Next map unlocked",
   "trigger": "isMapUnlocked flips after a boss",
-  "current": "world stop opens next time",
+  "current": "retired 2026-12-30: NAVMAP2 shows the next map as a stop on the road, with a lock that opens (fxg-paid, mapGate)",
   "quality": "missing — nothing on screen",
   "priority": 2,
   "themeNotes": "Trail to the next world stop draws in.",
@@ -13367,7 +13367,7 @@
    "arena_app.js:15782"
   ],
   "batch": "E",
-  "status": "live",
+  "status": "retired",
   "lab": "e.js",
   "inGameHook": "hooks.mapShown: the right-hand world edge opened since the last view"
  },

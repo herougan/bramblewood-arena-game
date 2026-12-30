@@ -28,3 +28,14 @@
 3. Each piece is cut out with its own foot and shadow, an anchor point and a layer number, so a layout is a small list, and he can rearrange it.
 4. Places open one by one from fights, as empty plots first; opening is free; a place opens only with something to do in it.
 5. Next fight stays one tap; every place at most two taps; no pop-ups on arrival.
+
+## What we learned (VILLAGE1, 2026-12-30, from our own layout and check)
+- With pieces of about 60 px, 8 named places fit a phone window (17 pieces fully grown) and a PC window (18) without touching; a first arrangement of 37 pieces on a PC plate of 512 x 288 was too crowded.
+- A plate seen from above has no sky, so nothing can end in mid-air; the plate must be larger than the window at the next whole scale, and the places must fit a window about three quarters of its width.
+- Name tags are the tight part, not the houses. Moving them by hand fails in the next language; one rule (under the door, sideways, two lines) placed them in 13 languages at eight window sizes.
+- Look at the page itself: houses drew over the open sheet and the banner (the scene's layers were not kept to themselves), and no scanner, rule check or fake page had said so.
+- A landmark must be the tallest thing around it, or it reads as a toy: the lighthouse got more stripes (same pixels), the statue a smaller plinth.
+- Paths are drawn from the road to each open door, not painted on the plate: a painted path would lead to a house that is not there yet.
+
+## To read (found by search 2026-12-30, titles only, the text did not load: not findings yet)
+- Do towns that hide closed places keep new players better? https://developer.apple.com/app-store/onboarding-for-games/ · https://create.roblox.com/docs/en-us/production/game-design/onboarding · https://80.lv/articles/how-to-solve-player-drop-off-in-modern-mobile-game-design

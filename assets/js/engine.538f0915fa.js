@@ -713,11 +713,13 @@ const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onK
 const ALWAYS_ON_HOOKS = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge','onEnterSlot'  ]);
 TRIGGER_KEYS.push('onEnemyEnter', 'perTurn', 'onCharge');
 TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow');
+TRIGGER_KEYS.push('onPlay'); ALWAYS_ON_HOOKS.add('onPlay');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature');
 TRIGGER_KEYS.push('onAction'); ALWAYS_ON_HOOKS.add('onAction');
 const TRIGGER_LAYER_CAP = 5;
 const ACTION_KEYS = ['damage','gain','refine','drawCard','exileGrave','spawnCard','buff','debuff','poison','bleed','exile','expose','reduceWaitOfSpawned','stun','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet'];
 ACTION_KEYS.push('forgeWeapon', 'disarm', 'revive'  );
+ACTION_KEYS.push('muster');
 ACTION_KEYS.push('exploit', 'pulse');
 ACTION_KEYS.push('arrow');
 ACTION_KEYS.push('strangle', 'constrict');
@@ -3934,6 +3936,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     else { markPlayed(pl); if(isHugePlayDef(fdef)){ pl.hugeOwed = (pl.hugeOwed||0) + 1; pl.hugeOwedDefId = hc.defId; } }
     pl.cardsPlayedEver = (pl.cardsPlayedEver||0) + 1;
     const boardCard = arrivalBoardCard(players, sideOf, playerId, hc, fdef, firstCardEver, events);
+    boardCard.fromHand = true;
     pl.lastPlayedUid = boardCard.uid;
     if(pl.hugeOwed && pl.hugeOwedDefId === hc.defId) pl.hugeOwedUid = boardCard.uid;
     if(evoBase) return evoluteMerge(players, sideOf, playerId, boardCard, evoBase, stats, events);
@@ -4198,6 +4201,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     base.chargeLeft = fresh.chargeLeft; base.chained = !!fresh.chained; base.chains = fresh.chains || 0;
     base.invincible = (base.invincible || 0) + (fresh.invincible || 0); base.invisible = (base.invisible || 0) + (fresh.invisible || 0);
     ['mimicked', 'transformed', 'fullMoonRisen', 'devoured', 'revivedOnce', 'hasRemovalCounter', 'readyDone'  ].forEach(k=>{ if(base[k]) base[k] = false; });
+    base.fromHand = true;
     if(fresh.vanguardUp) base.vanguardUp = fresh.vanguardUp;
     if(fresh.consterned) base.consterned = (base.consterned || 0) + fresh.consterned;
     base.evolvedTurn = turnNo;
@@ -5314,6 +5318,25 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       return [opp.card].concat(sk3Beside(players[foe], opp.card)).filter(sk3Live).map(c=> ({pid:foe, c, single:false})); }
     const r = resolveGeneralTarget(players, pid, src, who, sub); return r && r.card ? [{pid: who === 'ally' || who === 'kin' ? pid : foe, c: r.card, single:true}] : [];
   }
+  const MUSTER_FITS = {wait: d=> d.wait || 0, cost: (d, id)=> costOfCard(id) + ['stoneCost', 'metalCost', 'uraniumCost', 'graceCost', 'devilryCost'].reduce((a, k)=> a + (Number(d[k]) || 0), 0), attack: d=> d.attack || 0, health: d=> d.health || 0, armor: d=> Number((d.effects || {}).armor) || 0};
+  function musterFits(id, fit){ const d = CARD_DEFS[id], f = fit || {}; if(!d || d.cardType || d.field || isEquipDef(d) || isHazardDef(d) || isEvoluteDef(id) || isParasiteDef(d)) return false;
+    if(f.type && !txIsA(d, f.type)) return false; if(f.skill && !(d.effects && d.effects[f.skill])) return false;
+    return Object.keys(MUSTER_FITS).every(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || ''); if(!m) return true; const x = MUSTER_FITS[k](d, id), n = +m[2]; return m[1] === '<=' ? x <= n : m[1] === '>=' ? x >= n : x === n; }); }
+  function musterOne(players, sideOf, byPid, pid, src, fit, stats, events){
+    const pl = players[pid]; if(!pl) return null; const mine = byPid === pid ? src : null, sr = mine && slotMode ? reserveRowOf(pl, mine) : 0,
+      from = (opts.musterFrom && opts.musterFrom(pl, mine, sr)) || {hand: mine && mine.allyOf ? null : pl.hand, row: sr}, r = from.row || 0, own = mine && Number.isInteger(mine.slot) ? mine.slot : 0;
+    const legal = id=> !slotMode ? [0] : r ? Array.from({length: 31}, (_, i)=> own - 15 + i).filter(sl=> freeCellOk(pl, r, sl)) : legalSlots(pl, id);
+    const hc = eng38Pick((from.hand || []).filter(h=> musterFits(h.defId, fit) && legal(h.defId).length)); if(!hc) return null;
+    from.hand.splice(from.hand.indexOf(hc), 1);
+    const nc = arrivalBoardCard(players, sideOf, pid, hc, CARD_DEFS[hc.defId], false, events),
+      sl = eng38Best(legal(hc.defId), (a, b)=> Math.abs(a - own) - Math.abs(b - own)), lane = r ? null : slotMode ? putInSlot(pl, nc, sl) : flankOrShorter(pl, (mine && findCardSide(pl, mine.uid)) || 'left');
+    if(r) rowPut(pl, r, sl, nc, mine); else if(!slotMode) pl.row[lane].push(nc);
+    if(from.seat != null){ nc.coopSeat = from.seat; if(r) nc.holdRow = true; }
+    { const st = ensureStat(stats, sideOf(pid), hc.defId); st.mustered = (st.mustered || 0) + 1; }
+    if(recordEvents && events) events.push({type:'spawn', side:sideOf(pid), defId:hc.defId, count:1, cause:'triggerSpawn', kind:'muster', uids:[nc.uid], handUid:hc.uid, lane, row: r || undefined, slot:nc.slot, nearUid: mine ? mine.uid : null, byUid: src ? src.uid : null, byDefId: src ? src.defId : null});
+    nc._readyAtPlay = true; applyOnSpawnEffects(players, sideOf, pid, nc, stats, events); delete nc._readyAtPlay;
+    if(nc.hp > 0) fireSpawnFamilyTriggers(players, sideOf, pid, nc, stats, events, 'spawned');
+    return nc; }
   function sk3SpawnAdjacent(players, sideOf, pid, src, defId, stats, events, kind, prep){
     const pl = players[pid]; if(!pl || !CARD_DEFS[defId]) return null; let lane, sl = null;
     const srcRow = slotMode ? reserveRowOf(pl, src) : 0;
@@ -6046,6 +6069,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(def.effects.meteor && !(boardCard.wait > 0) && !boardCard._readyAtPlay) fireMeteor(players, sideOf, playerId, boardCard, numN(def.effects.meteor, 20), stats, events);
     if(def.effects.chilli && !(boardCard.wait > 0) && !boardCard._readyAtPlay) eatChilli(sideOf, playerId, boardCard, numN(def.effects.chilli, 2), events);
     runCustomTriggers(players, sideOf, playerId, boardCard, def, 'onSpawn', stats, events);
+    if(boardCard.fromHand){ delete boardCard.fromHand; if(boardCard.hp > 0) runCustomTriggers(players, sideOf, playerId, boardCard, def, 'onPlay', stats, events); }
   }
   function helmetDeflects(target, side, events){
     const c = target && target.kind === 'card' ? target.card : null; if(!c || !(c.hp > 0)) return false;
@@ -6598,6 +6622,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, t.amount||0, stats, events, mySide, 'addWait', c=>{ c.wait = (c.wait||0)+(t.amount||0); });
           break;
         }
+        case 'muster': for(let k = 0; k < Math.max(1, t.count|0); k++) if(!musterOne(players, sideOf, playerId, t.who === 'enemy' ? otherId(playerId) : playerId, boardCard, t.fit, stats, events)) break; break;
         case 'reduceWaitOfSpawned': { if(extra && extra.spawnedCard && extra.spawnedCard.wait>0){ extra.spawnedCard.wait = Math.max(0, extra.spawnedCard.wait-(t.amount||1)); } break; }
         case 'spawnCard': {
           if(t.near){ for(let i = 0; i < (t.count||1); i++){ if(!sk3SpawnAdjacent(players, sideOf, playerId, boardCard, t.defId, stats, events, t.keyword || 'spawner')) break; } break; }
@@ -6831,6 +6856,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(t.on === 'onBramble') v += t.whose === 'own' ? (ai.hq && ai.hq.hp < ai.hq.maxHp / 2 ? 1.5 : 0.5) : foes.length < mine.length ? 1.5 : e.flying || e.stealth || e.arrowBramble ? 1 : 0.25;
       if(t.on === 'onAfflict') v += Math.min(3, mine.filter(c=> S2_SOURCES.some(k=> effectsOf(c)[k])).length + (S2_SOURCES.some(k=> e[k]) ? 1 : 0)) * 0.6;
       if(t.on === 'onLow') v += Math.min(1, (d.health || 0) / 12);
+      if(t.do === 'muster'){ if(t.who === 'enemy') v -= (foe.hand || []).length ? 2 : 0; else { const fits = ai.hand.filter(h=> h.defId !== defId && musterFits(h.defId, t.fit)); if(fits.length && t.on !== 'onDeath') v += 1 + 0.15 * Math.max(...fits.map(h=>{ const x = CARD_DEFS[h.defId]; return (x.attack || 0) * 2 + (x.health || 0) * 0.5; })); } }
       if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
     if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
     return v; }
@@ -10493,6 +10519,8 @@ function createTable(opts){
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs));
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
   const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
+    musterFrom: (pl, src, r)=>{ if(pl.id !== 1) return null; const s = src ? ownerOf(T, src, r) : T.loaded;
+      return s == null ? {hand: null} : {hand: s === T.loaded ? pl.hand : pl === T.players[1] ? T.ctx[s].hand : null, row: rowOfSeat(T.typeId, s), seat: s}; },
     reserveRows: Math.max(1, n - 1)  , reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
@@ -25678,7 +25706,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e3a776d2a0", "es": "assets/lang/es.js?v=d2f74759dd", "fr": "assets/lang/fr.js?v=fc7c93b6c6", "id": "assets/lang/id.js?v=9217b1e5da", "it": "assets/lang/it.js?v=b4aa721651", "ja": "assets/lang/ja.js?v=d664f0c938", "ko": "assets/lang/ko.js?v=e3c30c86b3", "pt": "assets/lang/pt.js?v=215a72a644", "ta": "assets/lang/ta.js?v=e64db3b5e6", "tl": "assets/lang/tl.js?v=6661af983a", "zh-Hans": "assets/lang/zh-Hans.js?v=4498a228e1", "zh-Hant": "assets/lang/zh-Hant.js?v=e4b51eae38"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=25c9b2fbe1", "es": "assets/lang/es.js?v=d1a7bcacdf", "fr": "assets/lang/fr.js?v=a928cf55fd", "id": "assets/lang/id.js?v=bce17b103f", "it": "assets/lang/it.js?v=2d710894f2", "ja": "assets/lang/ja.js?v=b3818e14e7", "ko": "assets/lang/ko.js?v=a55bafaf36", "pt": "assets/lang/pt.js?v=f9c29f9b88", "ta": "assets/lang/ta.js?v=037295da40", "tl": "assets/lang/tl.js?v=444e9bd1c1", "zh-Hans": "assets/lang/zh-Hans.js?v=905b05c41d", "zh-Hant": "assets/lang/zh-Hant.js?v=68b19abb7f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28663,7 +28691,7 @@ const TEXT =  {
   "ui.skn-e10-requiem": "Requiem",
   "ui.skn-e10-dirge": "Dirge",
   "ui.skn-e10-carnage": "Carnage",
-  "ui.skn-e10-muster": "Muster",
+  "ui.skn-e10-muster": "Full Ranks",
   "ui.skn-e10-beset": "Beset",
   "ui.skn-e10-throng": "Throng",
   "ui.sk-e10-requiem": "While {n} or more units have died this fight: {skills}.",
@@ -31669,7 +31697,25 @@ const TEXT =  {
   "ui.act-what-shield-n": "{n} Shield",
   "ui.trg-strike-desc": "right after each of its attacks, hit or miss; an action can aim at the unit it hit",
   "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)",
-  "ui.mc3-until": "Shows as ? until Map {n}"
+  "ui.mc3-until": "Shows as ? until Map {n}",
+  "ui.trg-unleash": "Unleash",
+  "ui.trg-unleash-desc": "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)",
+  "ui.trg-emerge-desc": "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives",
+  "ui.act-muster": "Muster",
+  "ui.act-muster-desc": "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.",
+  "ui.act-muster-text": "muster {what}",
+  "ui.act-muster-foe": "the enemy musters {what}",
+  "ui.muster-any": "any unit",
+  "ui.muster-unit": "a unit",
+  "ui.muster-type": "a {type} unit",
+  "ui.muster-n": "{n} units",
+  "ui.muster-n-type": "{n} {type} units",
+  "ui.muster-mine": "from your hand",
+  "ui.muster-theirs": "the enemy, from its hand",
+  "ui.log-muster": "{by} musters {name}.",
+  "ui.log-muster-foe": "{by} makes the other side muster {name}.",
+  "ui.muster-cost": "Cost",
+  "ui.muster-armor": "Armor"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
@@ -32956,7 +33002,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
     return t; }
   const r2 = v=> Math.round(v * 100) / 100;
   const COWER_ARMOR_UPTIME = 0.4;
-  const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady'];
+  const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady', 'onPlay'  ];
   const numOf = v=> typeof v === 'number' ? v : (Array.isArray(v) ? v.reduce((a, b)=> a + (+b || 0), 0) : 0);
   function levelOf(d){ const k = d.source && d.source.kind, qs = k === 'quest' || k === 'errand' || k === 'base';
     return (d.faction || d.id === 'wandering-traveller') ? 1 : ((d.basic || d.rarity === 'starter' || d.tutorial || d.quest || qs) ? 0 : 1); }
@@ -32994,6 +33040,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
         v += (+a.value || 0) * x; });
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel);
+      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.42) : 1) * Math.pow(mod('musterFit', 0.65), Object.values(t.fit || {}).filter(x=> !/^>=/.test(x)).length);
       if(t.sub === 'all') v *= mod('subAll', 2);
       if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0);
       if(t.everyone) v *= mod('everyone', 1);

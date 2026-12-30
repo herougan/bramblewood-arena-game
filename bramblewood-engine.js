@@ -414,6 +414,9 @@ TRIGGER_KEYS.push('onEnemyEnter', 'perTurn', 'onCharge'); // SKILLS2 (2026-12-30
 // SKILLS2 (2026-12-30): three new triggers (rules: the SKILLS2 block in makeSimEngine). onBramble: its swing or shot hurts the enemy bramble (whose 'own': yours is
 // hurt); onAfflict: an enemy gains a status (status: one of S2_AFFLICT); onLow: its Health first falls to at% (50) or less.
 TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow');
+// SKILLS3 (2026-12-30, owner 11:47 "Unleash - for spawn from hand", 17:40 "Yes."): onPlay (Unleash) fires only for a card played from the hand. On Emerge fires when it is
+// played, mustered, hatched from an egg or summoned as a leader (not when an ability spawns or revives it). Muster (the action) never fires Unleash: docs/knowledge/muster-unleash.md.
+TRIGGER_KEYS.push('onPlay'); ALWAYS_ON_HOOKS.add('onPlay');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature'); // SK1 (2026-10-19)
 // Package BX (2026-10-21, owner: Stonedrop Vulture "instead has Archer N (Cannot attack, instead Arrow N every action)"): On Action fires
 // each time the unit takes its turn in the combat order (an Archer's instead of a swing; anyone else's just before On Attack). It only
@@ -427,6 +430,7 @@ const TRIGGER_LAYER_CAP = 5;
 // SKILLS2 (2026-12-30): the old doubles (gainGold ..., buffAttack ..., exileSelf, poisonTick, buffAll, grantShield) are gone: bramblewood-skillparams.js DO_OLD
 const ACTION_KEYS = ['damage','gain','refine','drawCard','exileGrave','spawnCard','buff','debuff','poison','bleed','exile','expose','reduceWaitOfSpawned','stun','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet']; // + Fire on hit (2026-10-16), Rebuild castle (2026-10-17), Position Beam (2026-10-19, package EE)
 ACTION_KEYS.push('forgeWeapon', 'disarm', 'revive' /* ENG9 (2026-10-26): Revive N, the action */); // Package SK2b (2026-10-19 / owner Oct 21): a smith lays a weapon; Disarm takes one
+ACTION_KEYS.push('muster'); // SKILLS3 (2026-12-30): a card from a hand onto the field
 ACTION_KEYS.push('exploit', 'pulse'); // Package SK1 (2026-10-19): Exploit N tokens, Poison Tick N; + Pulse N (EN4, 2026-10-23: Poison Tick is retired, it reads as Pulse)
 ACTION_KEYS.push('arrow');
 ACTION_KEYS.push('strangle', 'constrict'); // ENG36 (2026-11-08): Strangle / Constrict as actions
@@ -5633,6 +5637,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     else { markPlayed(pl); if(isHugePlayDef(fdef)){ pl.hugeOwed = (pl.hugeOwed||0) + 1; pl.hugeOwedDefId = hc.defId; } } // BLOOM2: Huge owes the next turn's play
     pl.cardsPlayedEver = (pl.cardsPlayedEver||0) + 1;
     const boardCard = arrivalBoardCard(players, sideOf, playerId, hc, fdef, firstCardEver, events); // 2026-10-23 (package UI4): shared with previewPlayStats
+    boardCard.fromHand = true; // SKILLS3 (2026-12-30): Unleash (applyOnSpawnEffects)
     pl.lastPlayedUid = boardCard.uid; // CONTENT3 (2026-10-26): the unit this side played last (the golem's stun spares the enemy's)
     if(pl.hugeOwed && pl.hugeOwedDefId === hc.defId) pl.hugeOwedUid = boardCard.uid; // BLOOM2: the unit the lock names
     if(evoBase) return evoluteMerge(players, sideOf, playerId, boardCard, evoBase, stats, events); // Package EV (2026-10-21): onto its base, as one stack
@@ -6003,6 +6008,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     base.chargeLeft = fresh.chargeLeft; base.chained = !!fresh.chained; base.chains = fresh.chains || 0; /* ENG-RC1 */
     base.invincible = (base.invincible || 0) + (fresh.invincible || 0); base.invisible = (base.invisible || 0) + (fresh.invisible || 0);
     ['mimicked', 'transformed', 'fullMoonRisen', 'devoured', 'revivedOnce', 'hasRemovalCounter', 'readyDone' /* ENG9 */].forEach(k=>{ if(base[k]) base[k] = false; }); // a new card: its once-a-unit skills are fresh
+    base.fromHand = true; // SKILLS3 (2026-12-30): an evolute is played from the hand (Unleash)
     if(fresh.vanguardUp) base.vanguardUp = fresh.vanguardUp;
     if(fresh.consterned) base.consterned = (base.consterned || 0) + fresh.consterned;
     base.evolvedTurn = turnNo;
@@ -7714,6 +7720,31 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       return [opp.card].concat(sk3Beside(players[foe], opp.card)).filter(sk3Live).map(c=> ({pid:foe, c, single:false})); }
     const r = resolveGeneralTarget(players, pid, src, who, sub); return r && r.card ? [{pid: who === 'ally' || who === 'kin' ? pid : foe, c: r.card, single:true}] : [];
   }
+  // ==== SKILLS3: Muster (rules and sources: docs/knowledge/muster-unleash.md) ====
+  // One random unit card among those in pid's hand that fit (the fight's seeded rnd) comes onto pid's own side, its cost not paid, its Wait as printed: the free
+  // slot nearest src's column in src's own row (the centre of the front for the other side). One rule in every mode: only from the hand of the player who owns the unit; a
+  // raid ally has none, so nothing; a co-op table says whose hand and row it is (opts.musterFrom: {hand, row, seat}, null = the rule here). It arrived by an effect: On Emerge and On Ally Spawn go off, Unleash and On Ally Played don't, and it uses no
+  // play. Nothing fits or no free slot: nothing happens (null). A spell, a field, a piece of gear, an evolute or a parasite is no unit to muster.
+  // fit: {wait, cost, attack, health, armor: '<=2' | '>=3' | '==0'; type: an archetype or animal type; skill: a skill it holds}, all of them must hold.
+  const MUSTER_FITS = {wait: d=> d.wait || 0, cost: (d, id)=> costOfCard(id) + ['stoneCost', 'metalCost', 'uraniumCost', 'graceCost', 'devilryCost'].reduce((a, k)=> a + (Number(d[k]) || 0), 0), attack: d=> d.attack || 0, health: d=> d.health || 0, armor: d=> Number((d.effects || {}).armor) || 0};
+  function musterFits(id, fit){ const d = CARD_DEFS[id], f = fit || {}; if(!d || d.cardType || d.field || isEquipDef(d) || isHazardDef(d) || isEvoluteDef(id) || isParasiteDef(d)) return false;
+    if(f.type && !txIsA(d, f.type)) return false; if(f.skill && !(d.effects && d.effects[f.skill])) return false;
+    return Object.keys(MUSTER_FITS).every(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || ''); if(!m) return true; const x = MUSTER_FITS[k](d, id), n = +m[2]; return m[1] === '<=' ? x <= n : m[1] === '>=' ? x >= n : x === n; }); }
+  function musterOne(players, sideOf, byPid, pid, src, fit, stats, events){
+    const pl = players[pid]; if(!pl) return null; const mine = byPid === pid ? src : null, sr = mine && slotMode ? reserveRowOf(pl, mine) : 0,
+      from = (opts.musterFrom && opts.musterFrom(pl, mine, sr)) || {hand: mine && mine.allyOf ? null : pl.hand, row: sr}, r = from.row || 0, own = mine && Number.isInteger(mine.slot) ? mine.slot : 0;
+    const legal = id=> !slotMode ? [0] : r ? Array.from({length: 31}, (_, i)=> own - 15 + i).filter(sl=> freeCellOk(pl, r, sl)) : legalSlots(pl, id);
+    const hc = eng38Pick((from.hand || []).filter(h=> musterFits(h.defId, fit) && legal(h.defId).length)); if(!hc) return null;
+    from.hand.splice(from.hand.indexOf(hc), 1);
+    const nc = arrivalBoardCard(players, sideOf, pid, hc, CARD_DEFS[hc.defId], false, events),
+      sl = eng38Best(legal(hc.defId), (a, b)=> Math.abs(a - own) - Math.abs(b - own)), lane = r ? null : slotMode ? putInSlot(pl, nc, sl) : flankOrShorter(pl, (mine && findCardSide(pl, mine.uid)) || 'left');
+    if(r) rowPut(pl, r, sl, nc, mine); else if(!slotMode) pl.row[lane].push(nc);
+    if(from.seat != null){ nc.coopSeat = from.seat; if(r) nc.holdRow = true; }
+    { const st = ensureStat(stats, sideOf(pid), hc.defId); st.mustered = (st.mustered || 0) + 1; }
+    if(recordEvents && events) events.push({type:'spawn', side:sideOf(pid), defId:hc.defId, count:1, cause:'triggerSpawn', kind:'muster', uids:[nc.uid], handUid:hc.uid, lane, row: r || undefined, slot:nc.slot, nearUid: mine ? mine.uid : null, byUid: src ? src.uid : null, byDefId: src ? src.defId : null});
+    nc._readyAtPlay = true; applyOnSpawnEffects(players, sideOf, pid, nc, stats, events); delete nc._readyAtPlay; // a Wait-0 unit's Ready (Fireball, Meteor, On Ready) comes once, at this round's end; the mark goes, so an egg's own hatching still fires them
+    if(nc.hp > 0) fireSpawnFamilyTriggers(players, sideOf, pid, nc, stats, events, 'spawned');
+    return nc; }
   // A unit put into play by an ability, in the free slot right beside src (open boards; packed rows: the shorter flank).
   // 2026-11-03 (package DEC1, ENG18-5 b, Claude's call under owner 11-03 09:39): a raid's / group dungeon's middle- or back-row Spawner (or
   // a Duplicate of a unit there) puts its unit into its own row, the free slot nearest it there, as Brood, Twin and Sprout do (spawnBeside,
@@ -8710,6 +8741,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Coffee N (2026-10-13): Wait -N on play and a nap N rounds later. Retired 2026-10-27 (package ENG11, owner K2): Coffee N acts twice
     // every Nth round it acts, then naps (coffeeRound, below; the crash in endOfRoundUpkeep).
     runCustomTriggers(players, sideOf, playerId, boardCard, def, 'onSpawn', stats, events);
+    if(boardCard.fromHand){ delete boardCard.fromHand; if(boardCard.hp > 0) runCustomTriggers(players, sideOf, playerId, boardCard, def, 'onPlay', stats, events); } // SKILLS3: Unleash, once
   }
   // Earthquake: AOE version of Gash/Missile's "one-shot on-spawn skill" shape — instead of
   // targeting the single opposing card, it loops every live enemy across all three lanes (same
@@ -9537,6 +9569,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, t.amount||0, stats, events, mySide, 'addWait', c=>{ c.wait = (c.wait||0)+(t.amount||0); });
           break;
         }
+        // Muster (SKILLS3, 2026-12-30, owner 11:47 "Muster - bring card from hand"; 17:40: "Muster can choose <Any> as well. Or even let the enemy muster something.
+        // Other parameters are by Wait timing (<=, >=, ==), cost, attack, defence, archetype, type, holding a skill."): t.fit narrows it (MUSTER_FITS), who 'enemy':
+        // the enemy, from its own hand onto its own side; t.count cards.
+        case 'muster': for(let k = 0; k < Math.max(1, t.count|0); k++) if(!musterOne(players, sideOf, playerId, t.who === 'enemy' ? otherId(playerId) : playerId, boardCard, t.fit, stats, events)) break; break;
         case 'reduceWaitOfSpawned': { if(extra && extra.spawnedCard && extra.spawnedCard.wait>0){ extra.spawnedCard.wait = Math.max(0, extra.spawnedCard.wait-(t.amount||1)); } break; }
         // FIXED 2026-09-21 ("Spawning: Cards should look like they jump out of the spawner"):
         // this custom-trigger spawn (used by e.g. "On Round Start: Spawn 2 Maggots" style cards
@@ -9906,6 +9942,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(t.on === 'onBramble') v += t.whose === 'own' ? (ai.hq && ai.hq.hp < ai.hq.maxHp / 2 ? 1.5 : 0.5) : foes.length < mine.length ? 1.5 : e.flying || e.stealth || e.arrowBramble ? 1 : 0.25; // an open column to strike through
       if(t.on === 'onAfflict') v += Math.min(3, mine.filter(c=> S2_SOURCES.some(k=> effectsOf(c)[k])).length + (S2_SOURCES.some(k=> e[k]) ? 1 : 0)) * 0.6; // its partners on the field
       if(t.on === 'onLow') v += Math.min(1, (d.health || 0) / 12); // a big body gets there
+      // SKILLS3 (2026-12-30): Muster by the unit cards of its own hand that fit; the enemy's hand counts as a card or none (it is hidden)
+      if(t.do === 'muster'){ if(t.who === 'enemy') v -= (foe.hand || []).length ? 2 : 0; else { const fits = ai.hand.filter(h=> h.defId !== defId && musterFits(h.defId, t.fit)); if(fits.length && t.on !== 'onDeath') v += 1 + 0.15 * Math.max(...fits.map(h=>{ const x = CARD_DEFS[h.defId]; return (x.attack || 0) * 2 + (x.health || 0) * 0.5; })); } }
       if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
     if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
     return v; }
