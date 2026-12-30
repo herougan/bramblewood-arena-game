@@ -30,6 +30,8 @@ Lessons from the Home v2 set (2026-12-14):
 - Text over art needs a scrim that is about 80% dark by its middle (the detector caught 3:1 on a lighter one).
 - Card faces: names only at 104 px wide or more (name 12 px); smaller cards drop the name strip and keep it in `aria-label`.
 - Pixel art at whole-number scales (2x, 3x), `image-rendering: pixelated`.
+- DESIGNS5 (2026-12-30): measure digits on the real phone board (about 9 px today), not on a full card scaled down; colour plus shape plus place, never colour alone; a wireframe of another game says which part was read and which is from memory.
+- Names for our parts: `tools/ui/label.py` (pictures with numbered pins, `docs/design/designs5/label-*.webp`). Use those names in briefs and reports: "Results, number 12".
 - The game's pressable buttons carry a solid 3-4 px base; the detector lists it as advisory `hard-offset-shadow`. That is house style: keep it.
 
 ## 3. Look (every pass)

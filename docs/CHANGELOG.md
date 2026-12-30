@@ -43,6 +43,10 @@
 - The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
 - The sign-in banner: "It's okay" has room for its text again.
 
+## 2026-12-30 Package DESIGNS5: our pages with names, other games beside them, twenty card faces (design only, nothing in the game)
+- 31 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
+  - Refers to: (a) Clash Royale, one Battle button and the timers on one screen · Magic, numbers in their own box · (b) Recognition rather than recall (Nielsen, 6) · Never colour alone (WCAG 1.4.1)
+- Measured: digits on a phone's board are about 9 px high, and a number a fight has changed is still white. Knowledge: `docs/knowledge/card-frame-design.md`, `ui-screens-card-games.md`.
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
 - **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
