@@ -181,7 +181,7 @@ KEYS.forEach(k=> ok(TEXT[k] && src.includes(`'${k}'`), `5. ${k} is a TX key the 
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
   ok(KEYS.every(k=> p[TEXT[k]]), `5. ${code}: every ECON1 text translated`); });
 ok(/if\(cloudBlossomsColumn !== false\) row\.blossoms = /.test(fnSrc('cloudPushCurrencies')) && /cloudBlossomsColumn = false; delete row\.blossoms/.test(fnSrc('cloudPushCurrencies')), '5. the push sends blossoms, and drops the column once when the server has none');
-ok(/blossoms: cur\.blossoms != null \? /.test(fnSrc('walletTake')) && /walletTake\(cur, cloudUserId\)/.test(fnSrc('cloudPullState')), '5. the pull reads blossoms, or keeps this browser\'s');
+ok(/blossoms: cur\.blossoms != null \? /.test(fnSrc('walletTake')) && /walletSettle\(cur, cloudUserId, true\)/.test(fnSrc('cloudPullState')) && /walletTake\(cur, uid\)/.test(fnSrc('walletSettle')), '5. the pull reads blossoms, or keeps this browser\'s');
 ok(/blossoms: Math\.max\(0, Math\.floor\(Number\(parsed\.blossoms\)\|\|0\)\)/.test(fnSrc('loadCurrencies')), '5. saved locally with the other currencies');
 // 2026-11-03: applied (owner 23:01 #12), so the file moved to migrations/.
 const sql = fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', '20261030_bramble_resource.sql'), 'utf8');
