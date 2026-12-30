@@ -1,3 +1,7 @@
+## 2026-12-31 BATTLE3-a: the poison goo behind the numbers (with CARDFACE1)
+- **Players:** the poison pool on a unit, and the bubbles of a lethal dose, now lie behind the Attack and Health; the numbers stay clear.
+- **Refers to:** (a) Slay the Spire, exact numbers always readable (from memory) · (b) Visibility of system status (Nielsen).
+
 ## 2026-12-31 RESULTS2: the won cards on a phone (with CARDFACE1)
 - **Players:** after a win on a phone, the won cards stand two or three in a row, with "Unlocked" and the rewards under them, not one narrow column beside an empty half. On a win that opens a map, "Next" and "Play again" share one solid row and the end of the list scrolls clear of it. The PC layout is as before.
 - **Refers to:** (a) Clash Royale, rewards in one look (from memory) · (b) Gestalt proximity.

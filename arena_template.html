@@ -2719,6 +2719,9 @@
   .board-card.pl1-lethal .stats .hp::after{content:''; position:absolute; left:10%; right:10%; bottom:60%; height:150%; pointer-events:none;
     background:radial-gradient(circle at 20% 80%, rgba(170,255,110,.95) 0 1.6px, transparent 2.2px), radial-gradient(circle at 62% 70%, rgba(140,255,80,.9) 0 2.2px, transparent 2.8px), radial-gradient(circle at 85% 90%, rgba(200,255,150,.9) 0 1.3px, transparent 1.9px);
     background-size:100% 100%; animation:pl1LethalBub 1.6s ease-in infinite;}
+  /* 2026-12-31 (package CARDFACE1, BATTLE3-a): the poison goo and the lethal bubbles lie behind the numbers (the goo's host was z 4, over both) */
+  .card-tile .fxd-st.fxd-st-poison{z-index:2;}
+  .board-card.pl1-lethal .stats .hp::after{z-index:-1;}
   .board-card.pl1-lethal .fxd-psn-svg{height:18% !important; transition:height .5s ease-out;}
   .board-card.pl1-lethal .fxd-st-poison{--psn-wash:48%;}
   @keyframes pl1LethalBub{0%{transform:translateY(40%); opacity:0;} 25%{opacity:1;} 100%{transform:translateY(-35%); opacity:0;}}
