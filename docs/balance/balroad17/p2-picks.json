@@ -1897,8 +1897,8 @@
   "map": "mbk",
   "key": "71-3",
   "deck": {
-   "anvilwhisker-otter": 2,
-   "woodpecker-finch": 3,
+   "anvilwhisker-otter": 3,
+   "woodpecker-finch": 2,
    "stag-beetle": 3,
    "marsh-gas-toad": 4,
    "mouse-sapper": 3
@@ -1909,7 +1909,7 @@
   ],
   "why": "anvilwhisker-otter 2, woodpecker-finch 3, stag-beetle 3, marsh-gas-toad 4, mouse-sapper 3 | awayChill+homeTithe",
   "a0": 99.9,
-  "a": 57.3,
+  "a": 59.5,
   "target": 53,
   "lo": 45,
   "hi": 61,
@@ -1920,7 +1920,8 @@
    "stag-beetle": 3
   },
   "b0": 100,
-  "b": 64.8
+  "b": 64.8,
+  "note": "2026-12-31, after the review: 3 otters and 2 finches (SKLEAD1: a leader sits in its deck as 3+ copies), p2-t9-7300 row 36-3~x15; b and the final measures are of 2 and 3"
  },
  "mbk:71-4": {
   "code": "36-4",
