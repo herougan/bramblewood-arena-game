@@ -1,5 +1,8 @@
 ## 2026-12-30 Package OPT1: a lighter start (owner 19:06, optimisation)
 - **Players:** nothing looks or plays differently; admin review tables, the PRO fights and the Effects library are no longer in your download (app script 7.37 MB -> 6.56 MB).
+- **Pieces (O3, O7):** cards and large tables are data files read as JSON; engine, effects, texts, screens, styles and libraries are files of their own, the app's functions spread over 12. A one-line fix in an app function now downloads about 145 kB (brotli) instead of about 2.2 MB. Script read at start 10.96 -> 10.15 MB; the very first download grew 3.12 -> 3.23 MB (many small files compress a little worse). A missing piece shows "Part of the game did not load." with Try again.
+- **Budgets (O23):** `tools/audit/budget.json` "start" (script at start, first download, one-line fix), checked by audit1; `node tools/perf/weight.js` prints them.
+- **Not done (O5):** effects still load at start (patches that run at load and 17 places that start a fight need gating first); they are files of their own, so a release no longer downloads them again unless they changed.
 - **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
 
 ## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)

@@ -5,7 +5,7 @@
 // stdin: the script. stdout: {files: [[name, text], ...] (load order), order: [[file, characters], ...] (puts the script back together)}.
 'use strict';
 function load(){ for(const p of ['acorn', __dirname + '/../node_modules/acorn', '/opt/npm-tools/node_modules/acorn']){ try{ return require(p); }catch(e){} } throw new Error('acorn not found'); }
-const N = 16; // 2026-12-30: about 350 kB of functions a file (under 100 kB compressed)
+const N = 12; // 2026-12-30: about 400 kB of functions a file (under 130 kB compressed); 16 files cost 30 kB more on a first visit, 8 put a one-line fix near 0.2 MB
 const src = require('fs').readFileSync(0, 'utf8');
 const ast = load().parse(src, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, allowHashBang: true});
 if(ast.body.some(n=> n.directive)) throw new Error('the app script starts with a directive: each file would need it');

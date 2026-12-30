@@ -2,7 +2,7 @@
 // 2026-12-06 (package AUDIT1): what the shipped files weigh (cheap: no browser), and who owns the bytes inside the built scripts (top-level statements, by acorn).
 const L = require('./lib');
 const {fs, path, ROOT, zlib} = L;
-const kind = f=> /^app(f\d+)?\./.test(f) ? 'app' /* 2026-12-30 (OPT1): the app and its function files are one budget */ : /^engine-text\./.test(f) ? 'engine-text' : /^engine\./.test(f) ? 'engine' : /^(skill-costs|ref-decks|admin-data|pro-fights|grp-[a-z0-9]+|core|fx|boardfx|ui|texts|screens|cards|tables|lib-[a-z]+)\./.test(f) ? f.split('.')[0] : 'other' /* 2026-12-07 (AUDIT2): the lazy data files; 2026-12-09 (LOAD2): and the screen groups */;
+const kind = f=> /^app(f\d+)?\./.test(f) ? 'app' /* 2026-12-30 (OPT1): the app and its function files are one budget */ : /^engine-text\./.test(f) ? 'engine-text' : /^engine\./.test(f) ? 'engine' : /^(skill-costs|ref-decks|admin-data|pro-fights|grp-[a-z0-9]+|core|fx(-[a-h])?|boardfx|ui|texts|screens|cards|tables|lib-[a-z]+)\./.test(f) ? f.split('.')[0] : 'other' /* 2026-12-07 (AUDIT2): the lazy data files; 2026-12-09 (LOAD2): and the screen groups */;
 function sizes(){
   const o = {}, idx = L.rawRead.call(fs, path.join(ROOT, 'index.html')); o['index.html'] = idx.length;
   const dir = path.join(ROOT, 'assets/js'); if(fs.existsSync(dir)) for(const f of fs.readdirSync(dir)) { const k = 'assets/js/' + kind(f); o[k] = (o[k] || 0) + fs.statSync(path.join(dir, f)).size; }
