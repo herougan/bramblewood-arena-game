@@ -39019,7 +39019,7 @@ function ui42Shown(top, id){ return ui37FlagOf(top, id) === 'yes' ? 'yes' : 'no'
 // Yes; its pill reads Map 0, the tutorial's number. 2026-11-10 (package UI44, owner 16:02: 'Thistlewood "carried" units will show the tutorial (1-2)'s "unique"
 // cards'): ONLY the T-1 / T-2 list (the mtut12 list of canonical/map-pools.json, read through mapPoolSections as the Map cards overlay does, so the owner's edits
 // count), not every card in the T-3 to T-5 fight decks (UI43 read those).
-function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} try{ mc3DeckCards().forEach((v, id)=> s.add(id)); }catch(e){} return [...s]; }
+function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} return [...s]; }
 // 2026-12-30 (package MAPCARDS3): (owner item 26: "add Tutorial card section just before map 0, as map T w/ its cards") the player's T-1 / T-2 decks and the starter decks of both factions, from the live tutorial config: card id -> where it sits
 function mc3DeckCards(){
   const out = new Map(), add = (id, l)=>{ if(!out.has(id)) out.set(id, new Set()); out.get(id).add(l); };
@@ -39027,7 +39027,8 @@ function mc3DeckCards(){
   return out;
 }
 let mc3TutMemo = null;
-function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(ui43TutorialCards())}; return mc3TutMemo.set; }
+function mc3TutList(){ return [...new Set(ui43TutorialCards().concat([...mc3DeckCards().keys()]))]; }
+function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(mc3TutList())}; return mc3TutMemo.set; }
 // what a tile reads: the owner's flag; a T card on Map 0 with no row of its own counts as Yes (26: "The T map cards count!"). Read only: nothing is written into his picks.
 function mc3Flag(top, id){ return ui37FlagOf(top, id) || (mapNumberOf(top) === 0 && mc3TutSet().has(id) ? 'yes' : ''); }
 // C-4 / 28: every map in one dropdown: T first, "number · symbol name", side maps under their map
@@ -39040,7 +39041,7 @@ function mc3Go(v){ if(v === 'T') mc3OpenTutorial(); else pk1OpenMapCards(v); }
 // the T window: the same overlay and tiles, read only (no Yes / No: these are the decks themselves)
 function mc3OpenTutorial(){
   const ov = document.getElementById('pk1MapCardsOverlay'); if(!ov || !adminModeEnabled) return;
-  const defs = getCardDefs(), decks = mc3DeckCards(), ids = ui43TutorialCards().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
+  const defs = getCardDefs(), decks = mc3DeckCards(), ids = mc3TutList().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
   ids.sort((a, b)=> roadRarityStep(defs[a].rarity) - roadRarityStep(defs[b].rarity) || String(defs[a].name).localeCompare(String(defs[b].name)));
   ui38Css(); ui47Css(); ui37Live = null; mapui2Show = null; ov._ui32Skills = null; ov.oncontextmenu = null;
   const tile = id=> `<div class="ui37-tile ui39-tile" data-ui37-id="${escapeAttr(id)}">${ui39PlainTileHTML(id, defs, '')}<span class="ui37-pills">${[...(decks.get(id) || [])].filter(l=> l.startsWith('T-')).map(l=> `<b class="ui37-from">${l}</b>`).join('')}</span></div>`;
@@ -39059,6 +39060,7 @@ function ui37CarriedIndex(n, maps){
   // number as Map 0 (Bramblewood Outskirts), so a tutorial card's "Map 0" pill read as "flagged Yes on Map 0". A pill now always names where the card was Yes.
   // 2026-11-12 (package UI48, owner 00:38 #2: "Stop recommending the tutorial cards so much in higher maps"): only Map 0 and Map 1 carry them; from Map 2 on a tutorial card shows by the normal rules
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=>{ if(!out.has(id)) out.set(id, UI47_TUT); }); // 2026-12-30 (MAPCARDS3, 26): the T decks and starter decks carry too
   (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=>{ (m.yes || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }); });
   return out;
 }
@@ -39096,7 +39098,8 @@ function ui37Prospects(top, defs, ok){
   const e = ui37Ent(top); e.yes.concat(e.no).forEach(id=> add(id, 'flag'));
   ui47AdminOf(top).forEach(id=> add(id, 'flag'));
   ui47SuggestedOf(top).forEach(id=> add(id, 'suggest')); // 2026-11-11 (UI47 #7)
-  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut')); // 2026-11-12 (UI48 #2): Map 0 and 1 only; // 2026-11-10 (owner 09:52): Thistlewood shows the tutorial's cards, as Carried; 2026-11-11 (UI47 #1): Map 0 too
+  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut'));
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=> add(id, 'tut')); // 2026-12-30 (MAPCARDS3, 26) // 2026-11-12 (UI48 #2): Map 0 and 1 only; // 2026-11-10 (owner 09:52): Thistlewood shows the tutorial's cards, as Carried; 2026-11-11 (UI47 #1): Map 0 too
   return out;
 }
 // 2026-11-09 (package UI41, owner 21:36 #3: "Don't include the obvious faction cards"): a faction card (cards.json `faction` set to a faction, not 'base') is no
@@ -39455,8 +39458,6 @@ function ui44Split(subId, defs, ok){
   return {n: un, afterId, neu: ui47SuggestFirst(subId, ui41Cap(subId, neu, defs)), car, extra: [], idx};
 }
 // the head: "Unlocks after" select (main maps 0-20 by number and name, plus the current one if it lies past 20), the one-line note, counters, Export, status
-// 2026-11-12 (package UI48, owner 00:38 #6): the side maps in the order of the main map each opens after (ui44After), then the list's own order
-function ui44Ordered(){ return ui44ProsSubs().map((m, i)=> ({m, i, n: mapNumberOf(ui44After(m.id))})).sort((a, b)=> (a.n == null ? 99 : a.n) - (b.n == null ? 99 : b.n) || a.i - b.i).map(x=> x.m); }
 function ui44HeadHTML(subId, sp){
   const tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
   const mains = mainConquestMaps().filter(x=> !x.reserved && mapNumberOf(x.id) != null && (mapNumberOf(x.id) <= 20 || x.id === cur || x.id === sp.afterId));

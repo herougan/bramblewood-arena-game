@@ -45,7 +45,7 @@ async function browser(){
       out.newN = box.querySelector('[data-ui35-new]').dataset.ui35New; out.newCount = tiles.filter(t=> t.classList.contains('is-new')).length; out.swift = key(tiles.find(t=> t.classList.contains('is-focus-add') && key(t) === 'swift') || tiles[0]);
       out.pounceOther = tiles.filter(t=> t.classList.contains('is-other') && key(t) === 'pounce').length;
       // minor NEW!: a main skill new on the map but not focus wears the small tag, no red
-      const bl = tiles.find(t=> key(t) === 'bleed'); out.bleedMinor = !!bl && !!bl.querySelector('.ui35-pill.is-remove') && bl.classList.contains('is-new') && !bl.classList.contains('is-focus'); // 2026-11-24 (MAPUI2): New! outside the row wears To remove // UIQ2: NEW! is red, no minor tag
+      const bl = tiles.find(t=> key(t) === 'bleed'); out.bleedMinor = !!bl && bl.classList.contains('is-soon') && !bl.classList.contains('is-focus'); // 2026-12-30 (MAPCARDS3, owner A15): premieres later, "?" // 2026-11-24 (MAPUI2): New! outside the row wears To remove // UIQ2: NEW! is red, no minor tag
       // the table is overridable
       mapFocusCfg = {5: ['bleed']}; const h2 = document.createElement('div'); h2.innerHTML = ui19McSkillsHTML(mapId, [arrow, bleed], defs, ()=> true, mapId, []);
       out.cfgRed = [...h2.querySelectorAll('.ui19-sk.is-focus')].map(key); mapFocusCfg = null;
@@ -56,7 +56,7 @@ async function browser(){
     // 2026-12-07 (TESTFIX33): MAPSKILL (owner 12-06 21:44) set one category order: New (red), Suggest New, To add, To remove, Don't include, carried, Suggested (carried),
     // Lord / Signature; re-pointed from MAPUI2's red, to-add, blue, grey (Suggest New tiles now sit before To add, the carried skills before the Suggested ones)
     ok(r.cls.indexOf('red') < r.cls.indexOf('add') && r.cats.every((c, k)=> k === 0 || c >= r.cats[k - 1]), `red, Suggest New, to-add, carried, Suggested order (${r.cls.join(',')} / ${r.cats.join(',')})`);
-    ok(r.newN === String(r.newCount) && r.newCount >= 3, /* 2026-11-22 (NOC7): the picked Arrow card can bring another skill that is New! here (Owl Fletcher's Nocturnal, now first on Map 7), so count the red tiles, not a fixed 3 */ `N new counts the red chips (${r.newN} of ${r.newCount})`);
+    ok(r.newN === String(r.newCount) && r.newCount >= 1 /* 2026-12-30 (MAPCARDS3): a later premiere is not red */, /* 2026-11-22 (NOC7): the picked Arrow card can bring another skill that is New! here (Owl Fletcher's Nocturnal, now first on Map 7), so count the red tiles, not a fixed 3 */ `N new counts the red chips (${r.newN} of ${r.newCount})`);
     ok(r.bleedMinor && r.pounceOther === (F[5].slice(0, 3).includes('pounce') ? 0 : 1), /* 2026-12-02 (BIOAUDIT1): Pounce is no longer Map 5's focus, so it stays in the muted group */ `a new non-focus skill keeps a muted tag; a focus skill leaves the muted group (${r.bleedMinor} ${r.pounceOther})`);
     ok(r.cfgRed.join() === 'bleed', `a map-focus row overrides (${r.cfgRed})`);
     ok(r.subRed === 0, 'a side map has no focus skills');

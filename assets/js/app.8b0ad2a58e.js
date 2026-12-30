@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'fa8ed318ad49', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '4d15030ab572', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -26689,14 +26689,15 @@ function ui37Arr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> t
 function ui37Ent(top){ const e = ui37Picks[top] || {}; return {yes: ui37Arr(e.yes), no: ui37Arr(e.no), t: (e.t && typeof e.t === 'object') ? e.t : {}, after: typeof e.after === 'string' ? e.after : ''  , localAt: e.localAt || 0}; }
 function ui37FlagOf(top, id){ const e = ui37Ent(top); return e.yes.includes(id) ? 'yes' : e.no.includes(id) ? 'no' : ui47IsAdminAdded(top, id) ? 'yes' : ''; }
 function ui42Shown(top, id){ return ui37FlagOf(top, id) === 'yes' ? 'yes' : 'no'; }
-function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} try{ mc3DeckCards().forEach((v, id)=> s.add(id)); }catch(e){} return [...s]; }
+function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} return [...s]; }
 function mc3DeckCards(){
   const out = new Map(), add = (id, l)=>{ if(!out.has(id)) out.set(id, new Set()); out.get(id).add(l); };
   ['otters', 'hummingbirds', 'both'].forEach(f=>{ [1, 2].forEach(st=>{ try{ Object.keys(tutorialDecksFor(st, f).mine || {}).forEach(id=> add(id, 'T-' + st)); }catch(e){} }); try{ Object.keys(starterDeckParts(f).all).forEach(id=> add(id, TX('ui.ux8-tag-starter'))); }catch(e){} });
   return out;
 }
 let mc3TutMemo = null;
-function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(ui43TutorialCards())}; return mc3TutMemo.set; }
+function mc3TutList(){ return [...new Set(ui43TutorialCards().concat([...mc3DeckCards().keys()]))]; }
+function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(mc3TutList())}; return mc3TutMemo.set; }
 function mc3Flag(top, id){ return ui37FlagOf(top, id) || (mapNumberOf(top) === 0 && mc3TutSet().has(id) ? 'yes' : ''); }
 function mc3MapSelectHTML(cur){
   const opt = (v, t)=> `<option value="${escapeAttr(v)}"${v === cur ? ' selected' : ''}>${escapeHtml(t)}</option>`, label = m=> (m.icon ? m.icon + ' ' : '') + m.name, seen = new Set();
@@ -26706,7 +26707,7 @@ function mc3MapSelectHTML(cur){
 function mc3Go(v){ if(v === 'T') mc3OpenTutorial(); else pk1OpenMapCards(v); }
 function mc3OpenTutorial(){
   const ov = document.getElementById('pk1MapCardsOverlay'); if(!ov || !adminModeEnabled) return;
-  const defs = getCardDefs(), decks = mc3DeckCards(), ids = ui43TutorialCards().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
+  const defs = getCardDefs(), decks = mc3DeckCards(), ids = mc3TutList().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
   ids.sort((a, b)=> roadRarityStep(defs[a].rarity) - roadRarityStep(defs[b].rarity) || String(defs[a].name).localeCompare(String(defs[b].name)));
   ui38Css(); ui47Css(); ui37Live = null; mapui2Show = null; ov._ui32Skills = null; ov.oncontextmenu = null;
   const tile = id=> `<div class="ui37-tile ui39-tile" data-ui37-id="${escapeAttr(id)}">${ui39PlainTileHTML(id, defs, '')}<span class="ui37-pills">${[...(decks.get(id) || [])].filter(l=> l.startsWith('T-')).map(l=> `<b class="ui37-from">${l}</b>`).join('')}</span></div>`;
@@ -26722,6 +26723,7 @@ const UI47_TUT = -1;
 function ui37CarriedIndex(n, maps){
   const out = new Map();
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
   (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=>{ (m.yes || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }); });
   return out;
 }
@@ -26753,6 +26755,7 @@ function ui37Prospects(top, defs, ok){
   ui47AdminOf(top).forEach(id=> add(id, 'flag'));
   ui47SuggestedOf(top).forEach(id=> add(id, 'suggest'));
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut'));
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=> add(id, 'tut'));
   return out;
 }
 function ui41YesAnywhere(id){ try{ return ui37MapsData().some(m=> m.yes.includes(id)); }catch(e){ return false; } }
@@ -27058,7 +27061,6 @@ function ui44Split(subId, defs, ok){
   car.sort((a, b)=> idx.get(a.id) - idx.get(b.id) || rs(a.id) - rs(b.id) || nm(a.id).localeCompare(nm(b.id)));
   return {n: un, afterId, neu: ui47SuggestFirst(subId, ui41Cap(subId, neu, defs)), car, extra: [], idx};
 }
-function ui44Ordered(){ return ui44ProsSubs().map((m, i)=> ({m, i, n: mapNumberOf(ui44After(m.id))})).sort((a, b)=> (a.n == null ? 99 : a.n) - (b.n == null ? 99 : b.n) || a.i - b.i).map(x=> x.m); }
 function ui44HeadHTML(subId, sp){
   const tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
   const mains = mainConquestMaps().filter(x=> !x.reserved && mapNumberOf(x.id) != null && (mapNumberOf(x.id) <= 20 || x.id === cur || x.id === sp.afterId));
