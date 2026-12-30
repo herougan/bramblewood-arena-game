@@ -94,7 +94,7 @@ function fakeDb(tables, opts){
   })().catch(e=>{ ok(false, '1. load threw ' + e.stack); });
 
   const poll = fnSrc('pollCloudOverrides'), load = fnSrc('loadCloudCardOverrides');
-  ok(/if\(!cloudCardAdmin && Date\.now\(\) - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS\) return;/.test(poll) && /document\.hidden/.test(poll), '1. the poll: hidden tab never, players every 15 minutes, admins every 2');
+  ok(/if\(!cloudCardAdmin && Date\.now\(\) - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS - 30e3\) return;/.test(poll) && /document\.hidden/.test(poll), '1. the poll: hidden tab never, players every 15 minutes, admins every 2');
   ok(/net1OvrCacheWrite\(data, 0, true\)/.test(poll), '1. a poll keeps this device\'s copy up to date');
   ok(/await net1OvrLoadRows\(\)/.test(load) && !/from\('card_overrides'\)/.test(load), '1. the load goes through the copy');
   ok(/bwLoop\(pollCloudOverrides, 120000, \(\)=> cloudCardAdmin, 60000\)/.test(src), '1. the 2 minute timer (OPT2 2026-12-31; was 30 s) is for admins only (POLL1 2026-11-18: through bwLoop, none while hidden)');

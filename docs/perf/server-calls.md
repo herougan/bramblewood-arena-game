@@ -9,15 +9,15 @@ One row per call: what it is, where it is made, when, how often, how big, before
 | | Before | After |
 |---|---|---|
 | Page load, signed in | 19 + live line, 6 one after another **[c]** | **3, side by side [c]** |
-| Return to the tab | 6 **[c]** | **3 [c]** |
+| Return to the tab | 6 **[c]** | **3 [c]**, 4 when the raid's question is due |
 | Page load, guest | 6 **[e]** | **1 [c]** |
-| The 30 s after a load | 4 **[c]** | 1 **[c]** |
+| The 30 s after a load | 4 **[c]** | 2 **[c]** |
 | One won fight, player | 6 to 7 **[c]** | 4 to 5 **[e]** |
 | The admin's debug journal, a fight | 3 **[c]** | 1.2 **[c, test]** |
 | Opening the Guild page (in a guild) | 5, one after another **[e]** | **1 [c, test]** |
 | Opening the market | 4, one after another **[e]** | 4, two in a row **[c, test]** |
 | The first card opened in the Codex, signed in | about 750 KB **[e]** (30 logs of 25 KB, the live average **[c]**) | a few KB **[e]** |
-| The same day again, an admin | 307 **[c]** | about 125 **[e]** |
+| The same day again, an admin | 307 **[c]** | about 140 **[e]** |
 Kept by `tests/e2e/opt2_calls_2026_12_31.js` (the browser counts; over the budget is a failure), `tests/opt2d-2026-12-31.js` and `tests/opt2f-2026-12-31.js`.
 
 ## At a start
@@ -43,11 +43,12 @@ Kept by `tests/e2e/opt2_calls_2026_12_31.js` (the browser counts; over the budge
 ## While the game is on screen
 | Call | Made in | When | 24 h before [c] | After [e] | Size | Verdict |
 |---|---|---|---|---|---|---|
-| PATCH `profiles`: the look | `cloudLook` | 4 min after the last one, on coming back, on opening a page or picking a fight when the wallet's last contact is over a minute old | 40 ("last seen" alone, every 2 min) | about 30 | 43 B up, 250 to 360 B down | **joined**: "I am here", and when the wallet and the decks last changed, friend requests, invites. Replaces the deck and wallet reads on every return |
+| PATCH `profiles`: the look | `cloudLook` | 4 min after the last one, on coming back, on opening a page or picking a fight when the wallet's last contact is over a minute old | 40 ("last seen" alone, every 2 min) | about 30 | 43 B up, 450 to 550 B down | **joined**: "I am here", and when the wallet and the decks last changed, friend requests, invites. Replaces the deck and wallet reads on every return |
 | GET `player_currencies` | `walletRead` | the look says the wallet changed; after a sale or a purchase the server booked | 0 | 1 or 2 | 272 B | **only when needed** |
 | GET `card_overrides` (newer than) | `pollCloudOverrides` | admin every 2 min (was 30 s), player every 15 min (was 5), and on coming back | 118 | about 40 for the admin, 4 an hour for a player | 2 B | **needed**; was a third of all requests. Fewer would need the time of the newest edit inside another answer: the table has no link to the profile, so that is a database change |
 | GET `world_events` | `net1WorldCheck` | 20 s after a start, then every 15 min | 18 | 18 | 2 B | **needed**, a guest's too. Same remark as above |
-| GET `raid_restarts`, `raid_week_attempts`, `raid_instance_members` | `checkRaidFalls` | with the notices | 15 + 15 + 1 | 1 to 3 each | 2 B | **only when needed**: every 15 min for who fought in this week's raid, else once an hour |
+| GET `raid_week_attempts` (the newest strike) | `raidStruckSince` | with the notices, for everybody | 0 | about 18 | 2 B | **needed**: "has anybody struck this week's raid since I looked?" A raid can only have fallen if so, and everybody online when it falls gets a small reward |
+| GET `raid_restarts`, `raid_week_attempts`, `raid_instance_members` | `checkRaidFalls` | somebody struck since, and on the raid's page | 15 + 15 + 1 | 0 to 3 each | 2 B | **only when needed** |
 | GET `profiles` (friends' last seen) | `net1RefreshFriendsSeen` | on the Friends page, once a minute at most | 0 | 0 | 80 B a friend | needed |
 | `version.json` (Vercel, not the database) | `checkGameVersion` | every 20 min and on coming back | not in this log | the same | 0.1 KB | needed |
 

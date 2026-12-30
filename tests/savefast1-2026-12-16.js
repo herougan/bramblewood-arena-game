@@ -75,7 +75,7 @@ function fakeDb(tables, opts){
   // the poll: three timers at once send one request; its columns leave the snapshot out
   const pdb = fakeDb({card_overrides: table});
   const pctx = {sbClient: pdb, document: {hidden: false}, Date, Array, Object, String, JSON, cloudOverridesSince: '2026-11-01T00:00:00Z', cloudCardAdmin: true, NET1_OVR_POLL_PLAYER_MS: 300000,
-    net1OvrCacheWrite(){}, applyOverrideRow: ()=> 'card', onCardsChanged(){}, currentTab: 'home'};
+    net1OvrCacheWrite(){}, applyOverrideRow: ()=> 'card', ovrListed: true, onCardsChanged(){}, currentTab: 'home'};
   if(run('var net1OvrPolledAt = 0;\n' + between('const NET1_OVR_COLS', ';') + '\n' + (lineOf('const SAVEFAST1_OVR_GAP_MS') || '') + '\n' + fnSrc('net1OvrSnaps') + '\n' + fnSrc('pollCloudOverrides') + '\nthis.poll = pollCloudOverrides;', pctx)){
     await Promise.all([pctx.poll(), pctx.poll(), pctx.poll()]);
     const polls = pdb.log.filter(e=> e.f.some(f=> f[0] === 'gt'));

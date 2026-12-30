@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), {fakeSupabase, serveBuild, device, playwright, inStep} = require('../lib/fake-supabase.js');
 const ROOT = path.join(__dirname, '..', '..'), LIST = process.argv.includes('--list'), LAT = 200;
 // the most requests each may take (CORS checks not counted); lower them when a step ships, never raise one without a reason here
-const BUDGET = {load: 3, trips: 1, after: 1, back: 3, guest: 1, guestAfter: 1}; // before OPT2, from the live log of 12-30: 19 at a load, 6 on a return
+const BUDGET = {load: 3, trips: 1, after: 2, back: 4, guest: 1, guestAfter: 2}; // after / back: + "has anybody struck this week's raid?" (12-31 review: the reward for being there when it falls); // before OPT2, from the live log of 12-30: 19 at a load, 6 on a return
 let bad = 0, n = 0; const ok = (c, m)=>{ n++; if(!c) bad++; console.log((c ? '  ok ' : '  ✗ ') + m); }, sleep = ms=> new Promise(r=> setTimeout(r, ms));
 (async ()=>{
   const UID = '11111111-2222-4333-8444-555555555555', S = await fakeSupabase({latency: LAT, uid: UID});

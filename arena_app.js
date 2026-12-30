@@ -5767,8 +5767,8 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
 // Now this device keeps the rows it read (kept across deploys since SAVEFAST1, for good since OPT2 2026-12-31: the list checks every row) and a load asks only for each row's id + updated_at,
-// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
-// on coming back to the tab after 5 minutes).
+// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Between loads admins look every 2 minutes, players every 15 (and
+// on coming back to the tab when one is due).
 const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 15 * 60e3; // OPT2 (2026-12-31): 15 minutes (was 5)
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
 function net1OvrPlan(cache, list, build){
@@ -5825,9 +5825,10 @@ async function net1OvrLoadRows(){
 let net1OvrPolledAt = 0;
 const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
-  if(!sbClient || document.hidden || !cloudOverridesSince) return;
-  if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return; // NET1: players every 5 minutes, admins every 30 s
+  if(!sbClient || document.hidden || (ovrListed && !cloudOverridesSince)) return;
   if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return; // SAVEFAST1: one poll per tab return (3 timers fired)
+  if(!ovrListed){ net1OvrPolledAt = Date.now(); return loadCloudCardOverrides(); } // the start's list never came: only the whole list shows what was removed
+  if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS - 30e3) return; // players every 15 minutes, admins every 2. 30 s less: the timer starts a second before the start's list lands, and its tick at minute 15 was skipped
   net1OvrPolledAt = Date.now();
   try{
     let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
@@ -5845,13 +5846,13 @@ async function pollCloudOverrides(){
     }
   }catch(e){}
 }
-bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS); // 2026-11-18 (POLL1): players every 5 minutes (was a 30 s timer that returned early 9 times in 10), none while hidden
+bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS); // 2026-11-18 (POLL1): players every 15 minutes (OPT2; was 5; before that a 30 s timer that returned early 9 times in 10), none while hidden
 bwLoop(pollCloudOverrides, 120000, ()=> cloudCardAdmin, 60000); // admins: 2 minutes (OPT2 2026-12-31; 30 s was a third of all requests). The device that edits shows it at once, another one on coming back to its tab
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } }); // MOBFIX1 (2026-12-15): a failed admin check, asked again
 const cloudOverrideIds = new Set();
 // one row onto this page: a setting ('cfg') or a card's edit or deletion ('card')
-let ovrOnPage = {}; // {id: updated_at} of the rows applied
+let ovrOnPage = {}, ovrListed = false; // {id: updated_at} of the rows applied; the server's list has arrived on this page
 function applyOverrideRow(r){
   if(!r || typeof r.id !== 'string') return null;
   ovrOnPage[r.id] = r.updated_at;
@@ -5859,7 +5860,7 @@ function applyOverrideRow(r){
   if(CARD_ID_RENAMED[r.id]) return null; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
   cloudOverrideIds.add(r.id);
   if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-  else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+  else { const d = r.data && cloudCardData(r); if(d) liveCards[r.id] = d; else delete liveCards[r.id]; delete liveDeletes[r.id]; delete liveTombstones[r.id]; } // an emptied row: the card as it ships
   return 'card';
 }
 // a row that is gone from the server: the card as it ships, the setting at its default
@@ -5875,7 +5876,7 @@ async function loadCloudCardOverrides(){
   try{
     const data = await net1OvrLoadRows(); // NET1 (2026-11-12): only the changed rows when this device has a current copy
     if(!Array.isArray(data)) return; // unreachable: the next return to the tab looks again
-    net1OvrPolledAt = Date.now();
+    net1OvrPolledAt = Date.now(); ovrListed = true;
     const there = new Set(data.map(r=> r.id)), gone = Object.keys(ovrOnPage).filter(id=> !there.has(id)); // read before the loop below fills it
     const kinds = data.filter(r=> ovrOnPage[r.id] !== r.updated_at).map(applyOverrideRow).concat(gone.map(dropOverrideRow)); ovrSince(data);
     if(kinds.includes('card')) onCardsChanged();
@@ -15739,7 +15740,7 @@ function cloudOwnProfile(drop){
 const CLOUD_FR = c=> `asked:friendships!friendships_requester_id_fkey(${c}),got:friendships!friendships_addressee_id_fkey(${c}),invites:match_invites!match_invites_to_id_fkey`, CLOUD_WHO = 'id,display_name,rating,friend_code,last_seen_at';
 const CLOUD_ALL = `*,wallet:player_currencies(*),unlocks:player_card_unlocks(card_id,level,copies),unlocks_n:player_card_unlocks(count),decks:player_decks(*),asked:friendships!friendships_requester_id_fkey(*,who:profiles!friendships_addressee_id_fkey(${CLOUD_WHO})),`
   + `got:friendships!friendships_addressee_id_fkey(*,who:profiles!friendships_requester_id_fkey(${CLOUD_WHO})),invites:match_invites!match_invites_to_id_fkey(*)`;
-const CLOUD_LOOK = `id,wallet:player_currencies(updated_at),decks:player_decks(id,updated_at,deleted_at),${CLOUD_FR('id,status')}(id,created_at)`; // the 4 minute look: only what tells whether something changed
+const CLOUD_LOOK = `id,wallet:player_currencies(*),decks:player_decks(id,updated_at,deleted_at),${CLOUD_FR('id,status')}(id,created_at)`; // the 4 minute look: only what tells whether something changed
 // an invite is good for 15 minutes. The request asks from the hour before (the browser remembers its CORS check by address, so the address stays the same for an hour) and the
 // device keeps the ones still good
 const cloudSince = ()=> new Date((Math.floor(Date.now() / 3600e3) - 1) * 3600e3).toISOString(), cloudGood = l=> (l || []).filter(x=> Date.parse(x.created_at) >= Date.now() - 15*60000);
@@ -15783,7 +15784,8 @@ async function cloudLook(gap){
     const { data: d, error } = cloudJoined ? await cloudMe(uid, CLOUD_LOOK) : {error: {code: 'off'}}; if(uid !== cloudUserId) return;
     if(cloudCannot(error)){ cloudJoined = false; await Promise.all([sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid), deckSyncPull('wake'), walletRead()]); return; }
     if(error || !d) return; // no connection: the next one
-    const w = cloudOne(d.wallet), rec = walletRec(uid); if(w && rec && walletAt(w.updated_at) === walletAt(rec.at)) walletSeenAt = Date.now(); else if(w && rec && !cloudCurPushInFlight) walletRead();
+    const w = cloudOne(d.wallet), rec = walletRec(uid); if(w && rec && walletAt(w.updated_at) === walletAt(rec.at) && walletSame(rec.b, w)) walletSeenAt = Date.now(); // the numbers too: an older version of the game writes without moving the time
+     else if(w && rec && !cloudCurPushInFlight) walletRead();
     const seen = deckSyncRead(deckSyncKey(DECK_SYNC_SEEN_KEY)), there = (d.decks || []).filter(x=> !x.deleted_at);
     if(there.length !== Object.keys(seen).length || there.some(x=> Number(seen[x.id]) !== Date.parse(x.updated_at)) || (d.decks || []).some(x=> x.deleted_at && (myDecks || []).some(m=> m.id === x.id))) deckSyncPull('wake');
     else if(deckSyncDirty || deckSyncPending(myDecks, seen).length || Object.keys(deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY))).length) deckSyncFlush(); // an edit made without a connection
@@ -21286,9 +21288,11 @@ function sf1ProgressDelta(k, snap){
 // The row onto this device, one key at a time against its value at the last contact (k, the prints): changed only there: the row's, also when it is gone there (a run
 // that ended, a quest claimed); changed only here: this device's; on both: `ours` says (the quests are joined). Keys with a merge rule are joined before (progressUnionCloud). Gems sit in a socket
 // or in the bag, so those two keys go together. k null (no contact yet, or one side has less than then: a reset, a wiped device): what this device has stays on a push
-// (ours) and gives way on a pull, what it lacks comes from the row (gone: a mark of an older build cannot tell it from removed here). Answers {stuck: the keys the storage did not take, got: something changed here}
+// (ours) and gives way on a pull, what it lacks comes from the row (gone: on a push, a mark of an older build cannot tell it from removed here). Quests: joined only on a
+// device that has met this account (last); a guest's were paid into a wallet that is gone, so the account's count. Answers {stuck: the keys the storage did not take, got: something changed here}
 // Both devices changed the quests since: what was claimed on either stays claimed (each pays once), every notice keeps the further progress, a later day or week wins whole.
-// A day's notices are rolled from the date, so their ids are the same on every device; a slot swapped here but paid there is paid
+// A day's notices are rolled from the date, so their ids are the same on every device; a slot paid on one side is paid, whatever
+// the other made of it (swapped here, paid there, or the other way round)
 function questsJoin(a, b){
   let A = null, B = null; try{ A = JSON.parse(a); B = JSON.parse(b); }catch(e){} if(!A || !B || typeof A !== 'object' || typeof B !== 'object') return a;
   const o = Object.assign({}, B, A), both = (x, y)=> Array.from(new Set([].concat(x || [], y || []))), later = (x, y)=> String(x || '') > String(y || ''), take = l=> l.forEach(k=>{ o[k] = B[k]; });
@@ -21297,17 +21301,18 @@ function questsJoin(a, b){
   if(later(B.day, A.day)) take(['day', 'daily', 'claimedDaily', 'dailyList', 'swapUsed']);
   else if(A.day && A.day === B.day){ const n = (q, x)=> (q.daily || {})[x.counter] || 0, done = (q, x)=> Math.max(0, Math.min(x.goal, n(q, x) - (x.base || 0))), at = (x, p)=> Object.assign({}, x, {base: n(A, x) - p}), L = (A.dailyList || []).slice();
     (B.dailyList || []).forEach(y=>{ const i = L.findIndex(x=> x.slot === y.slot), x = L[i];
-      if(!x) L.push(at(y, done(B, y))); else if(x.id === y.id) L[i] = at(x, Math.max(done(A, x), done(B, y))); else if((B.claimedDaily || []).includes(y.id) || (B.swapUsed && !A.swapUsed)) L[i] = at(y, done(B, y)); });
+      if(!x) L.push(at(y, done(B, y))); else if(x.id === y.id) L[i] = at(x, Math.max(done(A, x), done(B, y))); else if(!(A.claimedDaily || []).includes(x.id) && ((B.claimedDaily || []).includes(y.id) || (B.swapUsed && !A.swapUsed))) L[i] = at(y, done(B, y)); });
     o.dailyList = L; o.claimedDaily = both(A.claimedDaily, B.claimedDaily); o.swapUsed = !!(A.swapUsed || B.swapUsed); }
   return JSON.stringify(o);
 }
 const sf1Known = (last, ...scores)=> last && last.k && scores.every(x=> x >= last.score) ? last.k : null;
-function sf1Merge(row, k, ours, gone){
-  const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pr = v=> typeof v === 'string' ? sf1Print(v) : '', stuck = {}; let got = false;
+function sf1Merge(row, last, k, ours){
+  const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pr = v=> typeof v === 'string' ? sf1Print(v) : '', stuck = {}, gone = ours && !!last && !last.k; let got = false;
   PROGRESS_KEYS.forEach(n=>{ if(PROGRESS_MERGE_KEYS[n] || n === gems[1]) return;
     const u = n === gems[0] ? gems : [n], H = u.map(x=> pr(here[x])).join(), R = u.map(x=> pr(row[x])).join(), K = k && u.every(x=> x in k) ? u.map(x=> k[x]).join() : null, none = u.map(()=> '').join();
-    if(n === 'bramblewood_quests_v1' && H && R && H !== R && (K === null || (H !== K && R !== K))){ try{ const q = questsJoin(here[n], row[n]); if(q !== here[n]){ localStorage.setItem(n, q); got = true; } }catch(e){} return; }
-    if(H === R || (K !== null ? H !== K && (R === K || ours) : H === none ? gone : ours || R === none)) return;
+    const quests = n === 'bramblewood_quests_v1' && H && R && H !== R;
+    if(quests && last && (K === null || (H !== K && R !== K))){ try{ const q = questsJoin(here[n], row[n]); if(q !== here[n]){ localStorage.setItem(n, q); got = true; } }catch(e){} return; }
+    if(H === R || (quests && !last ? false : K !== null ? H !== K && (R === K || ours) : H === none ? gone : ours || R === none)) return;
     u.forEach(x=>{ try{ if(typeof row[x] === 'string') localStorage.setItem(x, row[x]); else localStorage.removeItem(x); got = true; expeditionSaveChanged(x); }catch(e){ stuck[x] = pr(here[x]); } }); });
   return {stuck, got};
 }
@@ -21349,7 +21354,7 @@ async function sf1ProgressSend(uid, snap, h, now, shrinkOk){
     if(uid !== cloudUserId) return true;
     const had = row && row.data, score = had ? progressScore(row.data) : 0, was = h;
     // 2026-11-26 (FIXPACK1): the cloud's merged lists are folded in first
-    if(had){ const cloud = sf1Now(row.data); progressUnionCloud(cloud); if(!shrinkOk) there = sf1Merge(cloud, sf1Known(sf1Last(last, row.data), score, progressScore(snap)), true, !!last && !last.k); if(there.got){ progressReload(); try{ netRedraw(); }catch(e){} } snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
+    if(had){ const cloud = sf1Now(row.data); progressUnionCloud(cloud); if(!shrinkOk) there = sf1Merge(cloud, last, sf1Known(sf1Last(last, row.data), score, progressScore(snap)), true); if(there.got){ progressReload(); try{ netRedraw(); }catch(e){} } snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
     const mine = progressScore(snap);
     if(!had || shrinkOk){ // a new account's first save, or an admin's reset: the whole blob, and nothing else stays
       // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
@@ -21387,7 +21392,7 @@ async function livePullProgress(){
     LiveData.cloudProgress = {uid, score: cloudScore};
     const decision = progressPullDecision({hasRow, cloudAt: hasRow ? Date.parse(data.updated_at) || 0 : 0, localAt, cloudScore, localScore, shrinkOk: progressShrinkOk()});
     if(decision === 'pull'){
-      const there = sf1Now(data.data); progressUnionCloud(there); const {stuck} = sf1Merge(there, sf1Known(sf1Last(sf1ProgressMarkOf(uid, true), data.data), cloudScore, localScore), false); progressReload();
+      const there = sf1Now(data.data); progressUnionCloud(there); const last = sf1ProgressMarkOf(uid, true), {stuck} = sf1Merge(there, last, sf1Known(sf1Last(last, data.data), cloudScore, localScore), false); progressReload();
       const snap = progressSnapshot(), k = Object.assign(sf1Prints(data.data), stuck), d = sf1ProgressDelta(k, snap);
       LiveData.progressPushedHash = Object.keys(d.set).length || d.unset.length ? null : snapshotHash(snap); // 2026-11-26 (FIXPACK1): what the cloud lacks goes up on the next tick
       sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k, x: sf1Foreign(data.data), w: sf1Saves(data.data)}); // SAVEFAST1
@@ -34097,8 +34102,8 @@ async function confirmAdminRestartRaid(def){
 // World call-out (2026-10-12, 11:26 list: "Defeating the raid gives a world-wide call out ... then everybody gets a toast. If
 // this is the hardest raid available right now, everyone online at that moment gets a small reward. Like <1% materia unit"):
 // every few minutes the game reads the week's shared raid attempts (the same table the raid bars use). When a raid falls,
-// everyone sees "🌍 ... has fallen!" once. If it was the hardest live raid and it fell while you were on (in the last 10
-// minutes), you get 0.8% of a Materia Unit (5 Dust, 4 Maple Leaves). A proper message board would be a small world_events
+// everyone sees "🌍 ... has fallen!" once. If it was the hardest live raid and it fell while you were on (in the last 16
+// minutes: the look comes every 15; it was 10, so a third of the players online missed it), you get 0.8% of a Materia Unit (5 Dust, 4 Maple Leaves). A proper message board would be a small world_events
 // table (D55); this reads what is already there.
 async function checkRaidFalls(){
   try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return;
@@ -34110,7 +34115,7 @@ async function checkRaidFalls(){
       const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(flags[key]) continue; // 2026-10-19: once per life of the raid
       setDialogueFlag(key, true);
       const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
-      const fresh = last && Date.now() - (last.at||0) < 10*60*1000;
+      const fresh = last && Date.now() - (last.at||0) < NET1_WORLD_MS + 60e3;
       showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
       if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4)); /* 2026-10-30 (ECON1): halved */ setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
     } }catch(e){}
@@ -34141,16 +34146,24 @@ async function sendWorldEvent(kind, title, body, hours){
   const { error } = await sbClient.from('world_events').insert(row);
   return error ? {ok:false, why: /relation|does not exist|schema cache/i.test(error.message||'') ? 'The world_events table is not set up yet (needs "apply it").' : (error.message||'Error')} : {ok:true};
 }
-// 2026-11-12 (NET1): a hidden tab checks every 9 minutes instead of 3 (one tab left open in the background made 346 of each read a day); that is
-// still inside the 10 minutes that count as "there when it fell", and coming back to the tab checks at once when one is due
-let net1WorldCheckAt = 0, net1RaidCheckAt = 0;
+// 2026-11-12 (NET1): a hidden tab checks less often than one on screen (one tab left open in the background made 346 of each read a day; none since POLL1), and coming back
+// to the tab checks at once when one is due
+let net1WorldCheckAt = 0;
 const NET1_WORLD_MS = 15*60*1000; // 2026-11-18 (POLL1): the raid-fall and world-event reads, at most this often (and when the tab comes back after it)
 function net1WorldCheck(){
   if(typeof document !== 'undefined' && document.hidden && Date.now() - net1WorldCheckAt < 9*60*1000) return;
   net1WorldCheckAt = Date.now(); checkWorldEvents();
-  // OPT2 (2026-12-31): the raid's three reads at once for who fought in it this week, else once an hour (they ran 20 s after every load for everybody)
-  let fought = false; try{ const c = RaidM.cycleOf(Date.now()); fought = loadRaidPartAttempts().some(a=> a && a.cycle === c); }catch(e){}
-  if(!net1RaidCheckAt) net1RaidCheckAt = Date.now(); if(fought || Date.now() - net1RaidCheckAt >= 3600e3){ net1RaidCheckAt = Date.now(); checkRaidFalls(); }
+  raidStruckSince().then(async s=>{ if(!s) return; await checkRaidFalls();
+    if(liveRaidDefs().every(d=> (liveRaidParts[d.id + ':' + s.cycle] || {}).full)) try{ localStorage.setItem(RAID_STRUCK_KEY, JSON.stringify(s)); }catch(e){} }).catch(()=>{}); // not read: asked again
+}
+// OPT2 (2026-12-31): one small question instead of the raid's three reads: has anybody struck this week's raid since this device last looked? If not (null), nothing can have fallen
+const RAID_STRUCK_KEY = 'bw_raid_struck_v1';
+async function raidStruckSince(){
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return null;
+    const cycle = RaidM.cycleOf(Date.now()); let seen = null; try{ seen = JSON.parse(localStorage.getItem(RAID_STRUCK_KEY) || 'null'); }catch(e){} if(!seen || seen.cycle !== cycle) seen = null;
+    let q = sbClient.from('raid_week_attempts').select('fought_at').eq('cycle', cycle); if(seen) q = q.gt('fought_at', seen.at);
+    const { data, error } = await q.order('fought_at', {ascending: false}).limit(1); return error || !data || !data[0] ? null : {cycle, at: data[0].fought_at};
+  }catch(e){ return null; }
 }
 setTimeout(()=>{ net1WorldCheck(); bwLoop(net1WorldCheck, NET1_WORLD_MS); }, 20000); // 2026-11-18 (POLL1): every 15 minutes (was 3), none while hidden
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });
@@ -42636,7 +42649,7 @@ function adminu1ErrorText(err){
 // UI17_OVERVIEW:BEGIN (tests/ui17-2026-11-03.js evaluates this block)
 // Admin -> Players overview (2026-11-03, package UI17, owner 18:37: "The players screen has to be more filled with typical administrative
 // 'viewing' controls also. How many online now, server load etc."): read-only tiles above the player list. From what the client can read
-// already: profiles (public read: total accounts, new today, and last_seen_at, which the signed-in heartbeat bumps every 2 minutes, so
+// already: profiles (public read: total accounts, new today, and last_seen_at, which the signed-in heartbeat (cloudLook) bumps every 4 minutes, so
 // "online now" is seen in the last 5 minutes; the live presence channel's count rides along), raid_week_attempts (public read). From the
 // proposed admin_overview() (supabase/migrations/20261103_admin_overview.sql, applied 2026-11-03, admin only): fights and matches in the last hour, database
 // connections and size; those tiles say "needs SQL" until it is applied. The health line: a cheap Supabase read's round trip, the
@@ -71408,7 +71421,7 @@ async function socialInit(){
   await socialRefresh();
   // 2026-11-12 (package NET1): no more 'bw-online' presence channel. Every signed-in player sat in that one channel, so each join or leave was
   // sent to everyone online: messages grow with the square of the players (about 83,000 a second at 10,000 online, against Supabase's 100-2,500
-  // a second plan limits). A friend now shows as online when the game's own heartbeat (profiles.last_seen_at, every 2 minutes while the game is
+  // a second plan limits). A friend now shows as online when the game's own heartbeat (profiles.last_seen_at, every 4 minutes while the game is
   // on screen) was seen in the last 5 minutes (net1RefreshFriendsSeen), the same rule Admin's "online now" count uses.
   // The live channel opens in socialLive, once somebody can write on it.
   if((cloudAsked && cloudAsked.invites) || socialBuckets().friends.length) socialLoadInvites();
