@@ -1,5 +1,5 @@
 ## 2026-12-30 Package DESIGNS5: our pages with names, other games beside them, twenty card faces (design only, nothing in the game)
-- 29 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
+- 31 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
   - Refers to: (a) Clash Royale, one Battle button and the timers on one screen · Magic, numbers in their own box · (b) Recognition rather than recall (Nielsen, 6) · Never colour alone (WCAG 1.4.1)
 - Measured: digits on a phone's board are about 9 px high, and a number a fight has changed is still white. Knowledge: `docs/knowledge/card-frame-design.md`, `ui-screens-card-games.md`.
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar

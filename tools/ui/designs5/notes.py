@@ -4,7 +4,7 @@ _m = '/home/claude/out/designs5/metrics.json'
 METRICS = {k: v for k, v in (json.load(open(_m)) if os.path.exists(_m) else {}).items() if 'num64' in v and 'art120' in v}
 SHOTS = '/home/claude/wt-designs5/docs/screens'; RAW = '/home/claude/out/designs5/raw'; BEF = '/home/claude/out/designs5/raw-before'
 # the tiles once both builds are shot; until then the window's top, which shows the map picker
-TILES = ('/maptiles-1366.png', (.14, .03, .74, .95), 'uneven tiles, four rows', 'one size, three rows') if os.path.exists(RAW + '/maptiles-1366.png') and os.path.exists(BEF + '/maptiles-1366.png') else ('/mapcards-1366.png', (.14, .03, .74, .52), 'arrows, one map at a time', 'any map from a list')
+TILES = ('/maptiles-1366.png', (.09, .04, .56, .75), 'uneven tiles, four rows', 'one size, three rows') if os.path.exists(RAW + '/maptiles-1366.png') and os.path.exists(BEF + '/maptiles-1366.png') else ('/mapcards-1366.png', (.14, .03, .74, .52), 'arrows, one map at a time', 'any map from a list')
 PICKS = {
  'shapes': (1, 'Colour, shape and place all say the same thing, so it still works when coral and green look alike. The rim keeps the colour even when the number has changed.'),
  'foot': (2, 'The calmest one. Nothing overlaps, every number stands on the same dark strip, and it is the smallest change to the game.'),
@@ -42,7 +42,7 @@ COMPARE = {
               principle='Von Restorff effect: the one that differs is the one you see.',
               proposal='Every pack wears its own painted wrapper (15 are ready, PACKART1), today\'s pack hangs twice as big, and bread gets its own small shelf.'),
  'pack': dict(they=['Hearthstone: all cards lie face down and you choose which to turn. Ours come one by one, in our order.',
-                    'Clash Royale: each card says how many you have and how many the next level needs. Ours says only New or Get.',
+                    'Clash Royale: each card says how many you have and how many the next level needs. Ours says New or Get, not how far the next level is.',
                     'What not to copy: Hearthstone\'s players find no skip when they open many packs. Ours shows Skip only for sets.'],
               principle='User control and freedom (Nielsen 3), and the peak-end rule for the last card.',
               proposal='A small Skip from the very first pack, and "3 of 4 to Level 2" under every card you already had.'),
@@ -70,11 +70,11 @@ CHANGES = [
  dict(name='Resources by the deck', what='The You and Enemy pills left the middle of the board. Each count now sits on the pile it counts.',
       a='Slay the Spire: energy beside the hand (search extract)', b='Gestalt: proximity', verdict=('part', 'Half works'),
       honest='The middle is calm and the counts explain themselves. But Lumber, the number you need every turn, is now one of the smallest things on the screen.',
-      before=(BEF + '/fight-1366.png', 610, (.07, .22, .93, 1), 'pills in the middle'), after=(RAW + '/fight-1366.png', 610, (.07, .22, .93, 1), 'counts on the piles')),
+      before=(BEF + '/fight-1366.png', 610, (.07, .47, .62, .99), 'pills in the middle, Lumber in the corner'), after=(RAW + '/fight-1366.png', 610, (.07, .47, .62, .99), 'counts on your deck pile')),
  dict(name='The button after a win', what='After the win that opens a map, "Next" with the map\'s name is back as the first and brightest button, and stays in view under a long list of cards.',
       a='Clash Royale: a reward flow in a few taps (not checked)', b='Fitts\'s law', verdict=('yes', 'It works'),
-      honest='The way on is one tap. Still too much around it: Play again, Back to the map and two corner buttons compete with it (Hick\'s law).',
-      before=(BEF + '/mapwin-390.png', 330, (0, 0, 1, 1), 'the same win, the build before'), after=(SHOTS + '/navmap2/next-after-390.webp', 330, (0, 0, 1, 1), 'the next map is the first button')),
+      honest='The way on is one tap. But the two buttons now lie over the end of the list and hide a won card, and Play again and two corner buttons still compete with Next (Hick\'s law).',
+      before=(BEF + '/mapwin-390.png', 330, (0, 0, 1, 1), 'the same win, no way on in sight'), after=(RAW + '/mapwin-390.png', 330, (0, 0, 1, 1), 'the next map is the first button')),
  dict(name='The map cards list', what='Every card tile has one size and three rows, the map is chosen from a list, and No puts a card in a closed fold instead of losing it.',
       a='A sorted card binder: every pocket the same size', b='Gestalt: similarity, and user control and freedom (Nielsen 3)', verdict=('part', 'Half works'),
       honest='Tiles compare well and No can be undone. The window still asks a lot: many small marks per tile that only a hover explains.',
