@@ -49401,7 +49401,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },

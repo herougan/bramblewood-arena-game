@@ -29,7 +29,7 @@ const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
   // 2026-11-21 (SKM5): later re-measures move the mean (6.12 at BAL15, 6.29 at 1,000 fights) while re-pricing waits for the owner (SKM4-1),
   // so the price must sit inside the measure's 95% interval rather than equal today's mean
   { const v = AC['grantShield.allies'].value, w = R['global|' + RG].test.worthRuler, k = 3 * tw * pm;
-    ok(v * k >= w.lo && v * k <= w.hi && v < 1.2, `grantShield.allies ${v} a point inside its measure (${r2(v * k)} in [${w.lo}, ${w.hi}] for 3 to every ally; was 1.2 by logic)`); }
+    const own = 2.7; /* 2026-12-30 (SKILLS2): the measure had the unit's own Shield 3 in it; Grant is others now */ ok(v * k + own >= w.lo && v * k + own <= w.hi && v < 1.2, `grantShield.allies ${v} a point inside its measure (${r2(v * k)} + its own Shield ${own} in [${w.lo}, ${w.hi}] for 3 to every ally)`); }
   const A = require(path.join(ROOT, 'tools', 'skill2_apply_2026_10_31.js'));
   ok(typeof A.ownFieldOf === 'function' && A.ownFieldOf(R['global|' + RG]).id === 'grantShield.allies' && A.ownFieldOf(R['global|T:onSpawn>shield {"on":"onSpawn","do":"shield","amount":2,"who":"self"}']) === null, 'the price tool prices a Grant Shield field from its own trigger item (ownFieldOf)');
   const curve = (e, N) => e.value * Math.pow(N, e.pow);

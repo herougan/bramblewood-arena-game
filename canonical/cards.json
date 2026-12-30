@@ -53616,7 +53616,7 @@
     "uuid": "3c8d9fb7-0fa4-5297-ab6c-29204138faba",
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 11,
     "flavor": "Blue wings in a ring, and the captain in the middle.",
     "rarity": "superrare",
     "effects": {
@@ -53681,7 +53681,7 @@
       ]
     },
     "numericId": 9324,
-    "creatorNote": "2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): new Hummingbird card, Map 30 of the faction track (\u2b06\ufe0f Shield every ally (H); mirror of the Royal Guard). No art yet: the emoji stands in. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/11 -> 3/11 (Level 10 4/16 -> 4/16); use L1 95% L3 89% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/11 -> 3/9 by the refit rule (cap-1 use 0.95 before, 1.07 with the new prices, now within the band). 2026-12-19 (LVLCAP1, level table only; LVLCAP1-1): over L1 98% L3 92% L10 101%! -> L1 98% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/1 10:0/3 -> 7:1/1 10:0/3 (skills and their levels kept). 2026-12-30 (SKILLS2): 3/9 -> 3/12: Grant is others now, so its own Shield 3 from On Emerge is 3 Health (paired duels, docs/balance/skills2/duels-2026-12-30.txt).",
+    "creatorNote": "2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): new Hummingbird card, Map 30 of the faction track (\u2b06\ufe0f Shield every ally (H); mirror of the Royal Guard). No art yet: the emoji stands in. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/11 -> 3/11 (Level 10 4/16 -> 4/16); use L1 95% L3 89% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/11 -> 3/9 by the refit rule (cap-1 use 0.95 before, 1.07 with the new prices, now within the band). 2026-12-19 (LVLCAP1, level table only; LVLCAP1-1): over L1 98% L3 92% L10 101%! -> L1 98% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/1 10:0/3 -> 7:1/1 10:0/3 (skills and their levels kept). 2026-12-30 (SKILLS2): 3/9 -> 3/11: Grant is others now, so its own Shield 3 from On Emerge is 2 Health (3 is over its band: Flying) (paired duels, docs/balance/skills2/duels-2026-12-30.txt).",
     "levelBonus": {
       "7": {
         "attack": 1,
